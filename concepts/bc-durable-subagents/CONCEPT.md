@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-28 launch skill list (075): blind FAIL 3/3, changed 2/3 after one tune (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+test_status: pass # 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
 tested: 2026-11-28
 deployed: 2026-11-28
 ---
@@ -47,7 +47,7 @@ Moved here with their rules (history stays valid; they were run against the pre-
 [targeted packets](tests/pressure-targeted-packets.md), [private overlay](tests/pressure-private-overlay.md).
 The post-split rerun of the recovery, manifest and packet scenarios is in
 [tests/pressure-split-2026-11-28.md](tests/pressure-split-2026-11-28.md). The obligations-file fallback and the
-report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PARTIAL: changed 2/3 after one tune).
+report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun).
 
 ## Deploy targets
 

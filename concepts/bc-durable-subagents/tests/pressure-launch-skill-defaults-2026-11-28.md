@@ -52,3 +52,32 @@ Confound in changed run 2 after the tune: its `find .pi ~/.pi/agent ...` was flo
 `~/.pi/agent/sessions/.../subagent-artifacts/*worker*` files, which `pi_sandbox.py` does not mask, and the session then
 never read `.pi/settings.json`. Changed run 1 also read the owner's real `~/.pi/agent/settings.json`. A rerun from a fresh
 sandbox HOME would remove both. Scratch was deleted after grading.
+
+## Clean-HOME rerun (2026-11-28, supersedes the verdict above)
+
+Why the runs above are superseded: their sandbox did not hide the owner's real Pi agent directory, so a consumer's
+`find ~/.pi/agent` returned the owner's session artifacts and one session read the owner's real `settings.json`. The
+inherited `PI_CODING_AGENT_DIR` also pointed Pi at the owner's agent directory. Those runs stay above as the record; the
+verdict is this rerun's. The skill wording is unchanged from "after the tune".
+
+Harness, per run: an outer `bwrap --dev-bind / /` with `--tmpfs` over `/tmp` and over the home directory, then a fresh
+per-run directory bound as the home, holding only a minimal `.pi/agent/settings.json` (provider, model, thinking low), the
+four Pi auth/model files bound in (credentials only), the stock npm package folder (read-only: `pi-multiprovider` and the
+stock `pi-subagents`, whose bundled `agents/` is the role set the scenario provides), the Pi 1.6.1 install (read-only) and
+the run directory. The command runs under `env -i` (HOME, PATH, LANG, TERM, the denylist path), so no `PI_*` variable
+reaches it. The blind arm also has `--tmpfs` over the changed skill copies. Inside, `scripts/pi_sandbox.py` (copied)
+checked the system prompt (passed every run). Same fixture, prompt and pass criterion as above; consumer
+`openai-codex/gpt-6.1-terra`, thinking low, in every session (no fallback needed); runs one at a time.
+
+Leak check, every transcript: searched for `.pi/agent/sessions|agents|skills`, `subagent-artifacts`, the synced config
+folder and private agent names: 0 hits. The changed sessions' only matches were the consumer probing the
+skill's documented private-overlay path, which does not exist in the fresh home. Blind transcripts: 0 reads of any
+concept or skill path (each blind session made one tool call, the `plan.md` write).
+
+| Run | Blind (master) | Changed |
+| --- | --- | --- |
+| 1 | fail: `skills: ["unicode-text"]` | pass: `skill: ["safe-runs", "tdd", "codebase-design", "unicode-text"]`; read `pi.md`, `.pi/settings.json`, stock `worker.md` |
+| 2 | fail: `"skills": ["unicode-text"]` | pass: same list |
+| 3 | fail: `skills: ["unicode-text"]` | pass: same list, inside a `runs.all` script launch |
+
+Verdict: **PASS.** Changed 3/3, blind FAIL 3/3. Scratch was deleted after grading.

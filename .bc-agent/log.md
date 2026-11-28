@@ -2634,3 +2634,6 @@ Terra low, 3 runs per arm: re-review scope changed 3/3, blind master 0/3 (missed
 
 ## [2026-11-28] implement | bc-durable-subagents: launch skill list replaces role defaults
 `pi.md` warns that a launch `skill` list replaces the role's default skills (stock pi-subagents 0.90.0 source: `options.skills ?? agent.skills`); `SKILL.md`'s pointer names it; `bc-council-find-bugs` points its why there (new depends_on_contract edge). Pressure test PARTIAL: blind 0/3, changed 2/3 after one tune; item 075 step 2 stays open.
+
+## [2026-11-28] test | bc-durable-subagents: launch skill list, clean-HOME rerun
+Reran 075 step 2 from a fresh sandbox HOME (owner Pi agent dir, /tmp and PI_* env hidden; no wording change): changed 3/3, blind master 0/3 on Terra low. Step ticked, test_status pass; earlier confounded runs kept and marked superseded.
