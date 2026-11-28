@@ -106,6 +106,14 @@ Before implementing feedback:
 
 Never respond with performative agreement (`You're absolutely right`, `Great point`, `Thanks`). Either act, ask a precise question, or give technical reasoning.
 
+## Re-review scope and fixer limits
+
+These two contracts bind whoever reviews or fixes in a fix-and-re-review loop, whatever its role or harness calls it: interactive, `bc-subagent-driven-development` and `bc-pipeline-to-done`.
+
+**Re-review scope.** The first re-review after a fix round reviews the whole change again, plus the fixes, and checks each prior finding: resolved, still reachable, or disputed with evidence. From the second re-review on, a review may check only the fixes, the regression risk they create and the prior findings. No re-review reopens an already-disposed question without new evidence. A reviewer that received only the fix diff says so at the top of its report and approves nothing it did not see; on a first re-review it asks for the whole change. Why: a first review misses defects, and the first re-review is the cheapest second look at the whole change; after that, re-reading unchanged code only repeats the same review.
+
+**Fixer limit.** A fixer fixes only the cited findings and adds a targeted test for each. It stops and asks before a redesign, a change to a component no finding names, or a new interface, and when it disagrees with a finding on evidence it returns that evidence instead of a fix. Why: a fix that redesigns hands the next re-review a new change, which is how loops stop converging.
+
 ## Review loops: when to stop fixing
 
 This is the one home of the stop rule for every fix-and-re-review loop: interactive, `bc-subagent-driven-development` and `bc-pipeline-to-done`.

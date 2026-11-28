@@ -2625,3 +2625,6 @@ Work item 073-audit-pi-subagents-patches: four patches inventoried (three cosmet
 
 ## [2026-11-28] implement | bc-self-improve: stock session-folder name
 The 073 audit found the skill called the owner-patched `--@-` folder name current; it now describes stock Pi naming.
+
+## [2026-11-28] implement | bc-code-review: re-review scope and fixer limits
+Work item 074-public-review-roles: the whole-change first re-review and the fixer limit, previously private role profiles, are now contracts in bc-code-review that any reviewer or fixer follows; the drain's focused re-review and rework packet and subagent-driven-development defer to them. Relationship reasons updated.

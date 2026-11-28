@@ -37,8 +37,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when a review round blocks and rework is considered.
-  The rework stop rule, including the drain's three-cycle cap, has one home in bc-code-review's Review loops section; the drain keeps tier, axes and deferral mechanics.
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when a review round blocks, rework is considered, or a re-review is dispatched.
+  The re-review scope and fixer limit contracts and the rework stop rule, including the drain's three-cycle cap, have one home in bc-code-review; the drain keeps tier, axes, standing-approval invalidation and deferral mechanics, and its rework packet carries the fixer limit.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): adapts this concept — required.
@@ -49,6 +49,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Judgement-call standards findings are proposed as bc-code-review standards; mechanical ones become checks.
   Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#every-proposal-names-its-home)
 
-- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when a spec or quality review blocks and the fix loop repeats.
-  The review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) has one home in bc-code-review's Review loops section.
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
+  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) have one home in bc-code-review.
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#per-task-loop)

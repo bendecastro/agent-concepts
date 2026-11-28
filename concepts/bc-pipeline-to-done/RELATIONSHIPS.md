@@ -7,8 +7,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- loads `bc-code-review` — required, when a review round blocks and rework is considered.
-  The rework stop rule, including the drain's three-cycle cap, has one home in bc-code-review's Review loops section; the drain keeps tier, axes and deferral mechanics.
+- loads `bc-code-review` — required, when a review round blocks, rework is considered, or a re-review is dispatched.
+  The re-review scope and fixer limit contracts and the rework stop rule, including the drain's three-cycle cap, have one home in bc-code-review; the drain keeps tier, axes, standing-approval invalidation and deferral mechanics, and its rework packet carries the fixer limit.
   Source: [body/SKILL.md](body/SKILL.md#independent-lean-review-and-bounded-rework)
 
 - loads `bc-codebase-docs` — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.

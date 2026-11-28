@@ -1335,18 +1335,18 @@
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
-      "when": "a spec or quality review blocks and the fix loop repeats",
+      "when": "a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
       "source": "concepts/bc-subagent-driven-development/body/SKILL.md#per-task-loop",
-      "reason": "The review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) has one home in bc-code-review's Review loops section."
+      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) have one home in bc-code-review."
     },
     {
       "from": "bc-pipeline-to-done",
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
-      "when": "a review round blocks and rework is considered",
+      "when": "a review round blocks, rework is considered, or a re-review is dispatched",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
-      "reason": "The rework stop rule, including the drain's three-cycle cap, has one home in bc-code-review's Review loops section; the drain keeps tier, axes and deferral mechanics."
+      "reason": "The re-review scope and fixer limit contracts and the rework stop rule, including the drain's three-cycle cap, have one home in bc-code-review; the drain keeps tier, axes, standing-approval invalidation and deferral mechanics, and its rework packet carries the fixer limit."
     },
     {
       "from": "bc-code-review",

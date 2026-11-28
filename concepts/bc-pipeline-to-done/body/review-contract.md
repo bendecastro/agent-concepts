@@ -102,4 +102,4 @@ Before landing, the driver verifies that every axis holds a standing approval wh
 
 ## Focused re-review
 
-A fresh re-review receives the round's packet, previous findings/dispositions, and its assigned scope. It focuses on the changed hunks, whether each prior material finding is resolved, and regression risk created by the fix. It retains authority to report a newly introduced material defect, but must not reopen unchanged, already-disposed questions without new evidence or expand into a full-codebase review. Output uses the same schema.
+A fresh re-review receives the round's packet, previous findings/dispositions, and its assigned scope. Its scope follows `bc-code-review`'s Re-review scope rule: the axis that raised the findings takes the unit's first re-review over the whole diff for its axis, and later rounds focus on the rework. An axis re-dispatched only because an invalidation trigger fired focuses on the rework delta. Neither expands into a full-codebase review. Output uses the same schema.
