@@ -2657,3 +2657,6 @@ Classed every line of the eight private overlays (tool, personal, obsolete); non
 
 ## [2026-11-28] test | lone driver proof pressure run (081-lone-driver-proof)
 Scenarios E and F of the drain's work-item scenario, Terra low clean-home dry runs under `--unshare-pid`: clean evidence changed 3/3 claim and dispatch vs master 0/3; another driver's worktree both arms 3/3 stop. Results in `concepts/bc-pipeline-to-done/tests/`.
+
+## [2026-11-28] implement | see-your-work starter item (080-starter-item-see-your-work)
+`bc-setup-project` offers an opt-in `see-your-work` starter item (unchecked) for choosing how to see the work; scaffold work-item reasons now point at your dashboard via `work_index.py --json` (README only where its table shows it) instead of "the owner's dashboard". MIGRATIONS entry; this repo's `.bc-agent/AGENTS.md` and `work_index.py` copy match.

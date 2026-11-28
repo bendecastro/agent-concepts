@@ -38,7 +38,7 @@ the name. A valid owner order is a fixed point: ranking by
 it reproduces it. `--check` writes nothing and exits 1 while the
 table is out of date, and, when work/order.md exists, while it leaves out an
 open item or lists an item above an item it
-is Blocked by. The owner's dashboard writes every open item and never puts one
+is Blocked by. A dashboard that writes order.md lists every open item and never puts one
 above its blocker, so either fault comes from an agent.
 
 Where --check says to add a missing item: an item whose Kind is a top kind goes
@@ -363,7 +363,7 @@ def build_block(work: Path, stages: tuple[str, ...]) -> str:
 def owner_order_errors(work: Path, stages: tuple[str, ...], top_kinds: tuple[str, ...] = DEFAULT_TOP_KINDS) -> list[str]:
     """What --check reports about work/order.md: open items it leaves out, and items listed above an item they wait on.
 
-    The owner's dashboard writes every open item and refuses to put one above its blocker, so either fault means an
+    A dashboard that writes order.md lists every open item and refuses to put one above its blocker, so either fault means an
     agent created an item or added a Blocked by line without placing it; the message says where it goes.
     """
     if not (work / "order.md").is_file():

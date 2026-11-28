@@ -1446,16 +1446,16 @@ __WORKTREE_NUMBERING_RULE__
   never what an item waits for.
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
-  The owner's dashboard shows it. Why: placement in `work/order.md` follows the kind.
+  Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Needs owner: <what the owner must decide or do, and when>` flags owner work ahead.** Write
   it on any item that will need an owner decision or action before or during its build: a choice
   only the owner can make, an approval, an account or store action, a hands-on check. Remove it
-  when that is settled, and record the decision as usual. Why: the owner's dashboard shows it, so
-  the owner can plan time away.
+  when that is settled, and record the decision as usual. Why: your dashboard shows it
+  (`work_index.py --json` carries it), so the owner can plan time away.
 - **`Changes UI: <what the user will see change>` flags UI work.** Write it on any item whose build
   changes what users see or operate: screens, controls, labels, keys, layout, styling. Leave it off
-  otherwise, and keep it current when the plan changes. Why: the owner's dashboard shows it, so the
-  owner can plan when to review UI work.
+  otherwise, and keep it current when the plan changes. Why: your dashboard shows it
+  (`work_index.py --json` carries it), so the owner can plan when to review UI work.
 - **Never reorder `work/order.md`; place what you add.** When it exists, a new item whose kind is
   on the `Top kinds:` line below goes directly below the run of top-kind items at the top of the
   list (at the top when there is none; several new ones oldest first); any other new item goes
@@ -1465,8 +1465,8 @@ __WORKTREE_NUMBERING_RULE__
   `--check` can no longer tell that a new item jumped ahead of one the owner placed.
   Before adding a `Blocked by:` line that names an item listed below this one, check with the owner.
   `work_index.py --check` fails while the file leaves out an open item or lists an item above
-  one it waits on, and says where the item goes. Why: the owner sets this order on their
-  dashboard, which lists every item and refuses a blocker below its dependant; an unplaced
+  one it waits on, and says where the item goes. Why: the owner sets this order, in `order.md`
+  or on a dashboard that writes it, and never puts a blocker below its dependant; an unplaced
   item or a new blocker silently pushed the owner's items to the bottom.
 - **A building block gets its own item.** When two items would wait on one step of a third,
   that step becomes its own item, and both name it. Why: an item can only wait on a whole item,
@@ -1517,7 +1517,7 @@ __WORKTREE_NUMBERING_RULE__
   indented `Superseded <date>: <why>; replaced by <step title>` line. Scope cut from the item
   becomes a new planned item without a `Planned:` line, or an ideas line; a slice that was its
   own item and is dropped moves to dropped with its reason. Rewrite stale pending notes under
-  the steps rather than leaving them. Why: ticks are the history the dashboard reads, and an
+  the steps rather than leaving them. Why: ticks are the history your dashboard and `work/README.md` read, and an
   untick erases what landed.
 - **An integration that changes a planned decision records the amendment.** When integrating
   changes or reverts what a step, the requirements or a recorded decision planned (for example
@@ -1542,7 +1542,7 @@ __WORKTREE_NUMBERING_RULE__
   even with steps left, and in the commit that moves it to done or dropped. A worker in a worktree
   leaves the line to the session that dispatched it. `work_index.py --check` warns about a
   malformed line and about one left in a done or dropped item.
-  Why: the owner's dashboard shows who holds each active item and since when; a line left behind
+  Why: your dashboard shows who holds each active item and since when (`work_index.py --json`); a line left behind
   looks like live work, and a missing one looks abandoned.
 - **`Review:` and `Gate:` lines record a step's checks.** When a step is reviewed or the project's
   check (gate) command runs on it, add one line per result in the step's Notes, each on its own
@@ -1553,7 +1553,7 @@ __WORKTREE_NUMBERING_RULE__
   `Gate: pass make check at 3f2a9c1 2026-11-25`. Write them in the commit that ticks the step, or
   in the next commit on the item when the step stays open. `work_index.py --check` warns about a
   malformed line.
-  Why: the owner's dashboard shows whether each step passed review and the gate; a result left in
+  Why: your dashboard shows whether each step passed review and the gate (`work_index.py --json`); a result left in
   chat or a run log is lost.
 - **A step's tick and its results each have one writer.** Whoever builds a step ticks its checkbox
   in the change that lands it and reruns `python3 .bc-agent/scripts/work_index.py`, committing the
@@ -1562,7 +1562,7 @@ __WORKTREE_NUMBERING_RULE__
   gate (the driver) writes the step's `Review:` and `Gate:` lines and the blocking-review count on
   the item's `Rounds:` line. Reviewers never edit the item.
   Why: two rules that each named a different owner for the same line leave a project with two
-  writers or none, and the dashboard then shows a tick or a result nobody vouches for.
+  writers or none, and your dashboard then shows a tick or a result nobody vouches for.
 - **A `Spent:` line records what a finished item cost.** When you finish an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
   the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;
@@ -1570,7 +1570,7 @@ __WORKTREE_NUMBERING_RULE__
   estimates it from the agent tools' own session files for the item's active period; never write
   or adjust the figures yourself, and paste a line that says `cost unknown` or `not measured` as it is.
   `--json` lists the sessions it counted. `work_index.py --check` warns about a malformed line.
-  Why: the owner's dashboard shows what each item cost; a guessed figure is worse than none.
+  Why: your dashboard shows what each item cost (`work_index.py --json`); a guessed figure is worse than none.
 - **Several items may be active at once.**
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.

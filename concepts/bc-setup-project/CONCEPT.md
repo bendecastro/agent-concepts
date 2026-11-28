@@ -100,6 +100,7 @@ Later work packages and other skills read project paths through this contract, n
 - **Timer install procedure lives in bc-wiki-maintain (2026-11-28).** Step 10 keeps the
   offer and loads `bc-wiki-maintain/body/INSTALL-TIMER.md` for the procedure, so the runner
   and its install steps have one home. Read-through: [tests/readthrough-timer-install-move-2026-11-28.md](tests/readthrough-timer-install-move-2026-11-28.md).
+- **See-your-work is an opt-in starter item (owner decision 2026-11-28).** Setup offers `see-your-work` unchecked for every code, ops or hybrid project: it asks how the person wants to see their work (the `work/README.md` table, a view from `work_index.py --json`, or a tool they already use) and records the choice. The package ships no dashboard. The work-item rules' reasons say "your dashboard shows it (`work_index.py --json` carries it)", naming `work/README.md` only where its table shows the thing (ticks), because that table has no Kind, owner, UI, holder, review or cost columns. Migration: [MIGRATIONS.md](body/MIGRATIONS.md#dashboard-reasons-that-point-somewhere).
 - **TODO stubs, not invented facts.** `validation.md`, `file-layout.md`, `references/*`, and the glossary ship as explicit TODO stubs for the project's agents to fill — preserving epistemic honesty rather than fabricating project facts.
 - **Teach integration is an explicit adapter, not a second tutor.** Learning and hybrid overlays
   emit `.bc-agent/references/teach-skill.md` with the approved mission/review/records/knowledge/

@@ -88,7 +88,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   never what an item waits for.
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
-  The owner's dashboard shows it. Why: placement in `work/order.md` follows the kind.
+  Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **Never reorder `work/order.md`; place what you add.** When it exists, a new item whose kind is
   on the `Top kinds:` line below goes directly below the run of top-kind items at the top of the
   list (at the top when there is none; several new ones oldest first); any other new item goes
@@ -98,8 +98,8 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   `--check` can no longer tell that a new item jumped ahead of one the owner placed.
   Before adding a `Blocked by:` line that names an item listed below this one, check with the owner.
   `work_index.py --check` fails while the file leaves out an open item or lists an item above
-  one it waits on, and says where the item goes. Why: the owner sets this order on their
-  dashboard, which lists every item and refuses a blocker below its dependant; an unplaced
+  one it waits on, and says where the item goes. Why: the owner sets this order, in `order.md`
+  or on a dashboard that writes it, and never puts a blocker below its dependant; an unplaced
   item or a new blocker silently pushed the owner's items to the bottom.
 - **A building block gets its own item.** When two items would wait on one step of a third,
   that step becomes its own item, and both name it. Why: an item can only wait on a whole item,
@@ -130,7 +130,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   gate (the driver) writes the step's `Review:` and `Gate:` lines and the blocking-review count on
   the item's `Rounds:` line. Reviewers never edit the item.
   Why: two rules that each named a different owner for the same line leave a project with two
-  writers or none, and the dashboard then shows a tick or a result nobody vouches for.
+  writers or none, and your dashboard then shows a tick or a result nobody vouches for.
 - **Several items may be active at once.**
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.
