@@ -161,10 +161,10 @@ Only after verifying that **every axis holds a standing approval whose `diff_sha
 
 1. inspects status and the exact reviewed diff;
 2. runs final relevant/full project validation once (the only full run after the cached baseline);
-3. commits only unit-authored changes using project conventions, plus the source's progress update (for a work item, its ticked step; for an issue, the work-item update in [source-issues.md](source-issues.md#landing));
+3. commits only unit-authored changes using project conventions, plus the source's progress update (for a work item, the builder's tick in the reviewed diff and the driver's `Review:` and `Gate:` lines; for an issue, the work-item update in [source-issues.md](source-issues.md#landing));
 4. verifies authorization for the exact recorded destination; for a no-policy yes, use the current run's manifest without re-asking or extending its scope. A changed destination is not authorized. In local-only mode, skip the publish check and all remote writes;
 5. pushes with `git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values; skips the push in local-only mode;
-6. finishes the unit as the source page says (closes the issue, or ticks the step and finishes the item);
+6. finishes the unit as the source page says (closes the issue, or finishes the item once its last step has landed);
 7. releases worktree, local branch, and claim only where authorized; preserve any local-only commit on a named branch and report it.
 
 A rebase that changes the reviewed diff changes its hash, so no standing approval covers it: update the base, validate, and obtain fresh focused approval on both axes before push. The driver owns commit/push/close so implementation and rework workers cannot bypass the independent gate.

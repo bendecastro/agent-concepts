@@ -111,6 +111,16 @@ def test_generated_work_rules_resume_unfinished_active_items_first(tmp_path, arc
     assert 'If another agent is still working on it, ask that agent rather than take the item.' in rules
 
 
+@pytest.mark.parametrize('archetype', VISIBLE)
+def test_generated_work_rules_give_each_item_line_one_writer(tmp_path, archetype):
+    _run(tmp_path, archetype)
+    rules = ' '.join((tmp_path / '.bc-agent/AGENTS.md').read_text().split())
+    assert 'Whoever builds a step ticks its checkbox in the change that lands it' in rules
+    assert 'committing the regenerated index with the tick' in rules
+    assert 'the session that runs review and the gate (the driver) writes the step\'s `Review:` and `Gate:` lines and the blocking-review count on the item\'s `Rounds:` line' in rules
+    assert 'Reviewers never edit the item.' in rules
+
+
 @pytest.mark.parametrize('archetype', (*VISIBLE, 'learning', 'knowledge'))
 def test_generated_text_does_not_assume_master(tmp_path, archetype):
     _run(tmp_path, archetype)

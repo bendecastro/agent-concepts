@@ -550,3 +550,17 @@ Nothing parses the line; no script changes. Check: the project's `.bc-agent/AGEN
 sentence starting "An integration that changes a planned decision records the amendment". To adopt
 it, copy that rule from the Work items section of a fresh scaffold, below the rule on superseded
 steps (or below `Waiting on owner:` when the project has no Replanning rules).
+
+## Step tick and results ownership
+
+Arrived in: 0.6.0
+
+Since 2026-11-28 the Work items rules in `.bc-agent/AGENTS.md` name one writer for each part of a
+step's record: whoever builds a step ticks it in the change that lands it and reruns the work index
+script, committing the regenerated index with the tick (when another session commits the builder's
+reviewed change, the tick rides in it); the session that runs review and the gate writes the
+`Review:` and `Gate:` lines and the blocking-review count on `Rounds:`; reviewers never edit the
+item. Nothing parses the rule; no script changes. Check: the project's `.bc-agent/AGENTS.md` lacks
+the sentence starting "Whoever builds a step ticks its checkbox". To adopt it, copy that rule from
+the Work items section of a fresh scaffold, below the `Review:` and `Gate:` rule (or below the last
+work-item rule when the project has none).

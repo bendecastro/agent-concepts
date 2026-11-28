@@ -2643,3 +2643,6 @@ Reran 075 step 2 from a fresh sandbox HOME (owner Pi agent dir, /tmp and PI_* en
 
 ## [2026-11-28] implement | file 081 lone driver proof
 The 077 stranger run landed no build: single-driver mode could not rule out other drivers in a sandbox. Filed as a release blocker for 0.6.0.
+
+## [2026-11-28] implement | step tick ownership (078-step-tick-ownership)
+Scaffold work-item rules gain one writer per step record: the builder ticks and reruns the index, the driver writes Review/Gate/Rounds, reviewers never edit the item. `bc-pipeline-to-done` follows it with the builder's tick riding in its reviewed diff (the builder never commits); MIGRATIONS, test and this repo's AGENTS.md updated.

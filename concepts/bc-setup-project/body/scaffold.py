@@ -1555,6 +1555,14 @@ __WORKTREE_NUMBERING_RULE__
   malformed line.
   Why: the owner's dashboard shows whether each step passed review and the gate; a result left in
   chat or a run log is lost.
+- **A step's tick and its results each have one writer.** Whoever builds a step ticks its checkbox
+  in the change that lands it and reruns `python3 .bc-agent/scripts/work_index.py`, committing the
+  regenerated index with the tick; when a separate session commits the builder's reviewed change,
+  the tick rides in that change. When a step is reviewed, the session that runs review and the
+  gate (the driver) writes the step's `Review:` and `Gate:` lines and the blocking-review count on
+  the item's `Rounds:` line. Reviewers never edit the item.
+  Why: two rules that each named a different owner for the same line leave a project with two
+  writers or none, and the dashboard then shows a tick or a result nobody vouches for.
 - **A `Spent:` line records what a finished item cost.** When you finish an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
   the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;

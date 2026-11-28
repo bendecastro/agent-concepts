@@ -123,6 +123,14 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   without the line.
   Why: an item filed without planning starts with unstated requirements and no slices, and the
   work drifts from what the owner decided.
+- **A step's tick and its results each have one writer.** Whoever builds a step ticks its checkbox
+  in the change that lands it and reruns `python3 .bc-agent/scripts/work_index.py`, committing the
+  regenerated index with the tick; when a separate session commits the builder's reviewed change,
+  the tick rides in that change. When a step is reviewed, the session that runs review and the
+  gate (the driver) writes the step's `Review:` and `Gate:` lines and the blocking-review count on
+  the item's `Rounds:` line. Reviewers never edit the item.
+  Why: two rules that each named a different owner for the same line leave a project with two
+  writers or none, and the dashboard then shows a tick or a result nobody vouches for.
 - **Several items may be active at once.**
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.
