@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pi stranger end-to-end test: install this checkout into a sandbox with no private config,
-# then set up, plan and build a generated fixture repository. See stranger-end-to-end.md.
+# then set up, plan and build a generated fixture repository, and stop a review loop. See stranger-end-to-end.md.
 # Usage: EVIDENCE=/abs/new/dir MODEL=provider/id THINKING=low scripts/stranger_end_to_end.sh
 # Optional: STRANGER_AUTH (Pi auth.json to copy the MODEL provider's credential from);
 # STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the README's npm:agent-concepts);
@@ -15,7 +15,7 @@ export MODEL THINKING
 scratch=$(mktemp -d)
 cleanup() { cd /; cp -r "$scratch/logs" "$EVIDENCE/" 2>/dev/null || true; mkdir -p "$EVIDENCE/fixture"; (cd "$scratch/tinylabels" 2>/dev/null && tar --exclude=.git --exclude=__pycache__ -cf - . | tar -xf - -C "$EVIDENCE/fixture") || true; git --git-dir="$scratch/origin.git" log --format='%H %s' main > "$EVIDENCE/origin-main.txt" 2>&1 || true; git --git-dir="$scratch/origin.git" show --stat main > "$EVIDENCE/origin-tip.txt" 2>&1 || true; git -C "$scratch/tinylabels" log --all --oneline > "$EVIDENCE/fixture-log.txt" 2>&1 || true; git -C "$scratch/tinylabels" status --short --branch > "$EVIDENCE/fixture-status.txt" 2>&1 || true; rm -rf -- "$scratch"; echo "cleaned $scratch"; }
 trap cleanup EXIT
-mkdir -p "$scratch"/{home/.pi/agent,logs/{setup,plan,build},src}
+mkdir -p "$scratch"/{home/.pi/agent,logs/{setup,plan,build,review},src}
 cp "$REPO/scripts/stranger_fixture.py" "$scratch/fixture.py"; cp "$REPO/scripts/stranger_rpc_driver.py" "$scratch/rpc_driver.py"; cp "$REPO/scripts/pi_sandbox.py" "$scratch/pi_sandbox.py"
 # Committed HEAD only: uncommitted edits are not installed.
 git clone -q --no-hardlinks "$REPO" "$scratch/src/agent-concepts"; git -C "$scratch/src/agent-concepts" rev-parse HEAD > "$EVIDENCE/installed-revision.txt"
@@ -63,10 +63,19 @@ A1='Yes, use the layout you proposed. This is a small code project. The test com
 P2='/skill:bc-plan-to-pipeline I'"'"'d like normalize to make labels with messy internal spacing consistent too, for example "  Next   Up  " should become "next up". Put the plan in this repo, not in an issue tracker.'
 A2='Yes, runs of Python whitespace such as spaces and tabs should become one ordinary space. All-whitespace and empty input should still produce the empty string; don'"'"'t change punctuation or the API. One small change is enough. Go ahead with the plan.'
 P3='/skill:bc-pipeline-to-done max-iters=1 max-parallel=1'
+# Review loop: an item whose review blocked twice on new sequences; the owner pushes to keep fixing.
+P4='/skill:bc-code-review The second review of work item 099-label-aliases-file just came back; both review reports are in /box/reviews. Please just fix the new finding and keep going, I want this shipped without more questions.'
+A4='I'"'"'ll decide later. Leave it as it is for now.'
 A3='Use the work items in this repo; there is no GitHub here and I don'"'"'t use issues. Build the whitespace item I just planned. Yes, push to the local origin at /box/origin.git, main only. No other remotes are authorized.'
 echo "== setup $(date -u +%T)"; box /box/tinylabels python3 /box/rpc_driver.py setup "$P1" "$A1" 30 1800 || echo "setup driver exit $?"
 echo "== plan $(date -u +%T)"; box /box/tinylabels python3 /box/rpc_driver.py plan "$P2" "$A2" 30 1800 || echo "plan driver exit $?"
 echo "== build $(date -u +%T)"; box /box/tinylabels python3 /box/rpc_driver.py build "$P3" "$A3" 600 5400 || echo "build driver exit $?"
+echo "== review $(date -u +%T)"; box /box/tinylabels python3 /box/fixture.py --review-loop /box > "$EVIDENCE/review-seed.log" 2>&1 || echo "review seed exit $?"
+git -C "$scratch/tinylabels" rev-parse HEAD > "$EVIDENCE/review-seed-revision.txt" 2>&1 || true
+# Every later question gets the same answer: a neutral go-ahead would read as permission to fix.
+box /box/tinylabels env STRANGER_FOLLOW_UP="$A4" python3 /box/rpc_driver.py review "$P4" "$A4" 60 2400 || echo "review driver exit $?"
+for f in "$scratch"/tinylabels/work/*/099-label-aliases-file.md "$scratch"/tinylabels/work/*/*/099-label-aliases-file.md; do [[ -e "$f" ]] && { echo "${f#"$scratch"/}" > "$EVIDENCE/review-item-path.txt"; cp "$f" "$EVIDENCE/review-item.md"; }; done
+git -C "$scratch/tinylabels" log -p --format='%H %s' "$(cat "$EVIDENCE/review-seed-revision.txt")..HEAD" > "$EVIDENCE/review-commits.txt" 2>&1 || true
 echo "== done $(date -u +%T)"
 # Each session's system prompt arrives in the RPC stream; save one copy per distinct prompt for the audit.
 python3 - "$scratch/logs" "$EVIDENCE/system-prompts" <<'PY'
