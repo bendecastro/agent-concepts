@@ -23,5 +23,5 @@ Owner decision (2026-11-28): a reviewed table, with an executable model only whe
 
 ## Steps
 
-- [ ] **State-model check in the planning skill (held until the pressure test passes).** `bc-plan-to-pipeline` (and `bc-prd-drafting` if the table belongs in its template), the review-first step, the replan link; CONCEPT.md provenance; `relationships.json` edges if any. Done when every Requirement has one home and lint passes. Out of scope: an executable-model tool, a new review role.
+- [x] **State-model check in the planning skill (held until the pressure test passes).** `bc-plan-to-pipeline` (and `bc-prd-drafting` if the table belongs in its template), the review-first step, the replan link; CONCEPT.md provenance; `relationships.json` edges if any. Done when every Requirement has one home and lint passes. Out of scope: an executable-model tool, a new review role.
 - [ ] **Pressure test, then land.** Blocked by: State-model check in the planning skill. The Test requirement. Done when the results file shows changed 3 of 3 on both scenarios and master failing the stateful one at least once, graded from artifacts. Out of scope: testing the drain running the review step.
