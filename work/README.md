@@ -22,14 +22,13 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [074-public-review-roles](2-active/074-public-review-roles.md) | active, ready for agent | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | 2/2 |
-| 2 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned, ready for agent | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | 0/2 |
-| 3 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned, ready for agent | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | 0/2 |
-| 4 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned, ready for agent | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | 0/3 |
-| 5 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned, ready for agent | — | — | overlays are meant to name only the owner's tools. | 0/4 |
-| 6 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned, ready for agent | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | 0/3 |
+| 1 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned, ready for agent | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | 0/2 |
+| 2 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned, ready for agent | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | 0/2 |
+| 3 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned, ready for agent | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | 0/3 |
+| 4 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned, ready for agent | — | — | overlays are meant to name only the owner's tools. | 0/4 |
+| 5 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned, ready for agent | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | 0/3 |
 
 - [Ideas](0-ideas.md): 13
-- [Done](3-done/): 71
+- [Done](3-done/): 72
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->
