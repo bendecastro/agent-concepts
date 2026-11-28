@@ -2601,5 +2601,6 @@ bc-plan-to-pipeline writes a `### State model` table for changes touching shared
 
 ## [2026-11-28] implement | no extra agent roles for strangers
 Owner: the private role set is too fine-grained for others. Added an AGENTS.md convention; 074 now ports review limits as contracts without new roles; 076 uses stock roles only.
+
 ## [2026-11-28] implement | integration amendments and removal fallout (070)
 `Amended` step lines live in the scaffold's work-item rules (MIGRATIONS 0.6.0); the removal check (search the tests for an old user-visible name, run the matches) lives in `bc-pipeline-to-done`'s `execute-issue.md`; `bc-dispatching-parallel-agents` points at both. Terra low: amendments changed 3/3 vs master 0/3; removal round 2 changed 3/3 vs master 1/3 (round 1 fixture too small: both 3/3).
