@@ -2640,3 +2640,6 @@ Reran 075 step 2 from a fresh sandbox HOME (owner Pi agent dir, /tmp and PI_* en
 
 ## [2026-11-28] implement | 077 private parity check: release-guide comparison and stranger review loop
 `releasing.md` step 2 gains the minor-release private-versus-public comparison (three reports, PUBLIC-GAP/PUBLIC-PARTIAL/PRIVATE-RIGHT, private paths in an overlay). The stranger test gains a review-loop scenario (seeded item blocked twice on new sequences, graded on the replan stop); one run: review loop pass with one partial, build phase failed on the single-driver check, both filed as ideas.
+
+## [2026-11-28] implement | file 081 lone driver proof
+The 077 stranger run landed no build: single-driver mode could not rule out other drivers in a sandbox. Filed as a release blocker for 0.6.0.
