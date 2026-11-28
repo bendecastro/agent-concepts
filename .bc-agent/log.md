@@ -2622,3 +2622,6 @@ Work item 071-obligations-without-todo-tool: § Manifest events, todo obligation
 
 ## [2026-11-28] test | audit of the owner's local pi-subagents carry patches
 Work item 073-audit-pi-subagents-patches: four patches inventoried (three cosmetic `pi-subagents` renderer patches, one owner-only Pi core session cwd alias patch); stock Pi 1.6.1 and `pi-subagents` 0.90.0 checked in a clean sandbox. One gap: `bc-self-improve` calls the alias-patched session-folder name current; recorded as an ideas line. Report: `docs/research/2026-11-28-pi-subagents-patches/`.
+
+## [2026-11-28] implement | bc-self-improve: stock session-folder name
+The 073 audit found the skill called the owner-patched `--@-` folder name current; it now describes stock Pi naming.
