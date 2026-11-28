@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [079-overlays-hold-only-tool-names](2-active/079-overlays-hold-only-tool-names.md) | active, ready for agent | — | — | overlays are meant to name only the owner's tools. | 0/4 |
-| 2 | [081-lone-driver-proof](2-active/081-lone-driver-proof.md) | active, ready for agent | — | — | the 2026-11-28 stranger test (run for 077-private-parity-check) landed no build: in single-driver mode `bc-pipeline-to-done` says to "check for other drivers a… | 0/2 |
+| 2 | [081-lone-driver-proof](2-active/081-lone-driver-proof.md) | active, ready for agent | — | — | the 2026-11-28 stranger test (run for 077-private-parity-check) landed no build: in single-driver mode `bc-pipeline-to-done` says to "check for other drivers a… | 1/2 |
 | 3 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned, ready for agent | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | 0/3 |
 
 - [Ideas](0-ideas.md): 15

@@ -2649,3 +2649,6 @@ Scaffold work-item rules gain one writer per step record: the builder ticks and 
 
 ## [2026-11-28] test | step tick ownership pressure run (078-step-tick-ownership)
 Scenario D of the drain's work-item scenario: Terra low clean-home dry runs, changed 3/3 (builder ticks in its diff, driver writes Review/Gate/Rounds) vs blind master 0/3 (driver ticks). Results in `concepts/bc-pipeline-to-done/tests/`.
+
+## [2026-11-28] implement | lone driver proof (081-lone-driver-proof)
+`bc-pipeline-to-done` names the read-only evidence that rules out another driver in single-driver mode (work items: no other worktree, branch or claim commit, item not active, push answer recorded, sessions where listable); a harness without session listing no longer stops a clean run. From the 2026-11-28 stranger test's failed build.

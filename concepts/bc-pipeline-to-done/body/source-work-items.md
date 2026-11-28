@@ -22,7 +22,15 @@ The claim unit is the whole item: one builder works through all its steps. Diffe
 
 **When preflight permits remote claims**, claim the item with the same no-force protocol the core uses for issues, on `refs/heads/bc-drain-claims/item-<slug>`: create-if-absent without force, ownership proven by the push update plus `git ls-remote` equality, a lost race skipped before dispatch. Released Claim Marker reuse applies only to a valid marker whose body names `item=<slug>` in place of `issue=<n>`; any other existing tip is held. Then `git mv` the item to work-active, add the driver's `Held by:` line (below), run the work index script, and commit the move on the recorded target branch and push it there before the builder starts. Why: the folder move shows the owner the item is running, but two drivers can both move it; only the ref is atomic.
 
-**Without a Git remote, or when the core preflight records single-driver or local-only mode**, the committed move to work-active is the claim. Start the builder's worktree from that local claim commit, not a fetched tip, and do not push the move before the builder starts. Only with no Git remote, skip the core preflight's publish check and claim-ref authorization (steps 2 and 3) and run every other preflight step. In local-only mode all commits stay local. Since only one driver may run in the repository, use `max-parallel=1`: if parallel building was requested, build one item at a time and report why. Stop and report if another driver's session, worktree or branch for the item exists. Why: a local commit is not atomic across drivers, so a second driver could build the same item.
+**Without a Git remote, or when the core preflight records single-driver or local-only mode**, the committed move to work-active is the claim. Start the builder's worktree from that local claim commit, not a fetched tip, and do not push the move before the builder starts. Only with no Git remote, skip the core preflight's publish check and claim-ref authorization (steps 2 and 3) and run every other preflight step. In local-only mode all commits stay local. Since only one driver may run in the repository, use `max-parallel=1`: if parallel building was requested, build one item at a time and report why. Before the claim, check read-only that no other driver holds the item:
+
+- no worktree (`git worktree list`) and no local or remote branch named for the item, other than this run's own;
+- no commit on any other branch that moves the item to work-active (`git log --all -- <work-active>/<item>`);
+- the item is not already in work-active (an item there is a live claim or interrupted work; see [Eligibility](#eligibility));
+- the owner's answer to the push question is recorded, or local-only mode was agreed;
+- where the harness can list live sessions, none is working on the item.
+
+Stop and report if any of these shows another driver. When all are clean, claim the item and start its builder, even when the harness cannot list sessions. Why: a local commit is not atomic across drivers, so a second driver could build the same item; but another driver leaves a worktree, branch or claim commit in Git, so clean Git evidence is the proof a lone driver has.
 
 ## Held by line
 
