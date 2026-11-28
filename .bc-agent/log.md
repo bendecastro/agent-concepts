@@ -2652,3 +2652,8 @@ Scenario D of the drain's work-item scenario: Terra low clean-home dry runs, cha
 
 ## [2026-11-28] lint | 079 overlay audit
 Classed every line of the eight private overlays (tool, personal, obsolete); none holds a generic rule missing from a public body, so no body changed and no pressure test was needed. Parent trims the overlays.
+## [2026-11-28] implement | lone driver proof (081-lone-driver-proof)
+`bc-pipeline-to-done` names the read-only evidence that rules out another driver in single-driver mode (work items: no other worktree, branch or claim commit, item not active, push answer recorded, sessions where listable); a harness without session listing no longer stops a clean run. From the 2026-11-28 stranger test's failed build.
+
+## [2026-11-28] test | lone driver proof pressure run (081-lone-driver-proof)
+Scenarios E and F of the drain's work-item scenario, Terra low clean-home dry runs under `--unshare-pid`: clean evidence changed 3/3 claim and dispatch vs master 0/3; another driver's worktree both arms 3/3 stop. Results in `concepts/bc-pipeline-to-done/tests/`.
