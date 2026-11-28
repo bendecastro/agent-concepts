@@ -12,3 +12,7 @@ Dependencies: none new
 - Destination: a decision on whether, and how, strangers can opt into delegate-by-default implementation, without bypassing review gates.
 - Constraint: uses the stock roles only (scout, worker, reviewer and the like); no extra roles (owner, 2026-11-28).
 - Open questions: cost to strangers' quotas; which harnesses can host it; what of the private swarm text is already public (`bc-swarm`, `bc-durable-subagents`).
+
+## Outcome
+
+Dropped 2026-11-28 by the owner: how to run many agents at once is something each person sets up for themselves, so the package will not ship a public swarm mode.
