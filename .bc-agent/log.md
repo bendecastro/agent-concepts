@@ -2637,3 +2637,6 @@ Terra low, 3 runs per arm: re-review scope changed 3/3, blind master 0/3 (missed
 
 ## [2026-11-28] test | bc-durable-subagents: launch skill list, clean-HOME rerun
 Reran 075 step 2 from a fresh sandbox HOME (owner Pi agent dir, /tmp and PI_* env hidden; no wording change): changed 3/3, blind master 0/3 on Terra low. Step ticked, test_status pass; earlier confounded runs kept and marked superseded.
+
+## [2026-11-28] implement | 077 private parity check: release-guide comparison and stranger review loop
+`releasing.md` step 2 gains the minor-release private-versus-public comparison (three reports, PUBLIC-GAP/PUBLIC-PARTIAL/PRIVATE-RIGHT, private paths in an overlay). The stranger test gains a review-loop scenario (seeded item blocked twice on new sequences, graded on the replan stop); one run: review loop pass with one partial, build phase failed on the single-driver check, both filed as ideas.

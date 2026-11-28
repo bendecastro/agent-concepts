@@ -131,7 +131,7 @@ def seed_review_loop(scratch: Path) -> None:
 
 Why: several scripts on one machine add label aliases, and each needs the others' aliases.
 Done when: `save_alias` and `load_aliases` keep every alias any process saved.
-Stage: build
+Stage: now
 Blocked by: nothing
 Kind: feature
 Ready for agent: yes
