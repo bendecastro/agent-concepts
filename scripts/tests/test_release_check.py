@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hypothesis import example, given, strategies as st
+from hypothesis import example, given, settings, strategies as st
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -224,6 +224,8 @@ class ReleaseCheckTests(unittest.TestCase):
     @example({"bc-old": (True, False, "wrong-release")})
     @example({"bc-old": (True, False, "wrong-heading")})
     @example({"bc-old": (True, False, "valid")})
+    # Each example runs git to tag a release; under a loaded gate one took 2.4 s, past the 200 ms default.
+    @settings(deadline=None)
     def test_only_current_release_removed_entries_exempt_disappearances(self, skills):
         previous = {name: [] for name, (old, _, _) in skills.items() if old}
         current = {name: [] for name, (_, new, _) in skills.items() if new}
