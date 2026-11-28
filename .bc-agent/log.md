@@ -2649,3 +2649,6 @@ Scaffold work-item rules gain one writer per step record: the builder ticks and 
 
 ## [2026-11-28] test | step tick ownership pressure run (078-step-tick-ownership)
 Scenario D of the drain's work-item scenario: Terra low clean-home dry runs, changed 3/3 (builder ticks in its diff, driver writes Review/Gate/Rounds) vs blind master 0/3 (driver ticks). Results in `concepts/bc-pipeline-to-done/tests/`.
+
+## [2026-11-28] lint | 079 overlay audit
+Classed every line of the eight private overlays (tool, personal, obsolete); none holds a generic rule missing from a public body, so no body changed and no pressure test was needed. Parent trims the overlays.
