@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-11-25
+test_status: partial # 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+tested: 2026-11-28
 deployed: yes
 ---
 # Concept: bc-dispatching-parallel-agents
@@ -10,6 +10,7 @@ Model-invoked coordination pattern for splitting independent investigations or r
 
 ## Design decisions
 
+- **Removal check and amendments are pointers (2026-11-28, item 070-integration-amendments-and-removals).** A packet that removes or renames a user-visible name copies the removal check from `bc-pipeline-to-done`'s builder contract, and an integration that changes a planned decision records it as the scaffold's work-item rules say (`Amended` line). Both rules have their home elsewhere, so this skill names the moment and the home only.
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
 - **Coordination, not abdication.** Parallel agents accelerate independent domains; the parent still scopes prompts, reviews outputs, checks conflicts, and verifies the combined result.

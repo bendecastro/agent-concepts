@@ -1519,6 +1519,14 @@ __WORKTREE_NUMBERING_RULE__
   own item and is dropped moves to dropped with its reason. Rewrite stale pending notes under
   the steps rather than leaving them. Why: ticks are the history the dashboard reads, and an
   untick erases what landed.
+- **An integration that changes a planned decision records the amendment.** When integrating
+  changes or reverts what a step, the requirements or a recorded decision planned (for example
+  the merged tree disproves a planned detail), add an indented
+  `Amended <YYYY-MM-DD>: <what changed> because <evidence>` line under the step, and when the
+  decision is also recorded elsewhere (a decision record, the log), record the amendment there,
+  in the same commit as the change. The step keeps its tick and the item its state. Why: an
+  amendment kept only in chat or a run folder is lost, and the next reader trusts a plan the
+  tree no longer matches.
 - **`Rounds: <n> blocking reviews, <m> replans` counts the churn.** Add it to the header at the
   item's first blocking review, raise a count at each blocking review and at each completed
   replan (when `bc-plan-to-pipeline` removes `Replanning:`, not when fixing stops), never

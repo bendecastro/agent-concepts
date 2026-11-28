@@ -11,9 +11,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-pipeline-to-done`'s contract — required, when a packet removes or renames a user-visible name.
+  The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
+  Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
+
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [body/SKILL.md](body/SKILL.md)
+
+- depends on `bc-setup-project`'s contract — required, when integration changes or reverts a planned or recorded decision.
+  The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules.
+  Source: [body/SKILL.md](body/SKILL.md#parent-responsibilities)
 
 ## Incoming
 

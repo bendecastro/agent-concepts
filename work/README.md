@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [070-integration-amendments-and-removals](2-active/070-integration-amendments-and-removals.md) | active, ready for agent | — | — | in another project's integration a planned detail was disproved by the merged tree (a shortcut row that made a list scroll) and reverted mid-integration; the a… | 0/2 |
+| 1 | [070-integration-amendments-and-removals](2-active/070-integration-amendments-and-removals.md) | active, ready for agent | — | — | in another project's integration a planned detail was disproved by the merged tree (a shortcut row that made a list scroll) and reverted mid-integration; the a… | 2/2 |
 | 2 | [071-obligations-without-todo-tool](1-planned/071-obligations-without-todo-tool.md) | planned | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | — |
 | 3 | [072-background-job-wake-recipe](1-planned/072-background-job-wake-recipe.md) | planned | — | — | `bc-durable-subagents` requires a completion wake for the background full gate, but only the owner's private wake helper arranges one for a shell job; native s… | — |
 | 4 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | — |

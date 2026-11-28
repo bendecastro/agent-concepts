@@ -39,6 +39,7 @@ Each agent gets:
 - Constraints: files not to touch, no broad refactors, no production changes if diagnostic-only.
 - Evidence to inspect: error messages, paths, commands, relevant snippets.
 - Output contract: root cause, changed files, tests run, residual risks.
+- When the task removes or renames a user-visible name: the removal check from `bc-pipeline-to-done`'s builder contract (`execute-issue.md`, Build loop), copied into the packet.
 
 Bad: “Fix all tests.”
 Good: “Diagnose the three failures in `tests/abort.test.ts`; determine timing bug vs assertion drift; do not change unrelated tests; return root cause, patch summary, and verification command/output.”
@@ -58,6 +59,7 @@ Parallel agents do not make the combined result true. The parent must:
 - Check whether two agents edited the same files or made incompatible assumptions.
 - Run relevant full verification once for the integrated change, or inspect recorded results for that exact tree; reviewers reuse that evidence.
 - Escalate if an agent reports uncertainty rather than papering it over.
+- When integrating changes or reverts a planned or recorded decision, record the amendment in the same commit, as the project's work-item rules say (`bc-setup-project`'s scaffold: an `Amended` line under the step).
 
 ## Red flags
 
