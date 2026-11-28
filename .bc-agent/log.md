@@ -2610,3 +2610,6 @@ Planned in place from the owner's 2026-11-28 answers (todo-file fallback, whole-
 
 ## [2026-11-28] implement | release-check property test: no deadline
 The git-backed property test failed the gate on a 2.4 s example (Hypothesis 200 ms deadline); it now has no deadline.
+
+## [2026-11-28] implement | drop 072 background-job wake recipe
+Owner: each person sets up their own way to resume after background work; no public wake tool or recipe.

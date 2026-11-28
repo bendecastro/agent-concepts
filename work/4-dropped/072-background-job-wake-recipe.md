@@ -11,3 +11,7 @@ Dependencies: none new
 
 - Detect whether the harness can wake the session on a job's completion; give a portable recipe where it can (for example running the job as a subagent task, or a marker file plus the harness's own wake), and a stated manual-resume fallback where it cannot.
 - The wake message names the next action and re-checks authority, as the private one does.
+
+## Outcome
+
+Dropped 2026-11-28 by the owner: how a session resumes after a background job is something each person sets up for themselves, so the package will not ship a wake tool or recipe. The owner's private wake helper stays private.
