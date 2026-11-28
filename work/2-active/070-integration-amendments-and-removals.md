@@ -19,4 +19,9 @@ Dependencies: none new
 ## Steps
 
 - [x] **Amendment and removal rules in the skills (held until the pressure test passes).** Done when both Requirements have one home, pointers and `relationships.json` edges are in place, and lint passes. Out of scope: running the full suite in workers (still the integrator's job), changes to the Replanning line.
-- [ ] **Pressure test, then land.** Blocked by: Amendment and removal rules in the skills. The Test requirement. Done when the results file shows changed 3 of 3 on both scenarios and master failing each at least once, graded from artifacts. Out of scope: re-testing `068-replan-protocol`'s rules.
+- [x] **Pressure test, then land.** Blocked by: Amendment and removal rules in the skills. The Test requirement. Done when the results file shows changed 3 of 3 on both scenarios and master failing each at least once, graded from artifacts. Out of scope: re-testing `068-replan-protocol`'s rules.
+
+## Outcome
+
+Done 2026-11-28. When integration changes or reverts a planned or recorded decision, the scaffold's work-item rules (next to the superseded-step rule from `068-replan-protocol`) have the integrator add `Amended <date>: <what changed> because <evidence>` under the step and amend the decision record or log in the same commit; a MIGRATIONS entry (0.6.0) carries it to existing projects. A builder whose unit removes or renames a user-visible name searches the tests for each old name and runs the matches before handoff (`bc-pipeline-to-done`'s `execute-issue.md`). `bc-dispatching-parallel-agents` points at both (two `depends_on_contract` edges). Pressure test on Terra low ([results](../../../concepts/bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md)): amendments changed 3/3, master 0/3 (master rewrote the requirement and left the step unannotated); removal check changed 3/3, master 1/3 in round 2. Round 1's three-test fixture did not separate the arms (both 3/3), so round 2 used a larger project; no wording was tuned.
+Not tested: a packet written through `bc-dispatching-parallel-agents` carrying the removal check, and the drain driver amending a step at landing.

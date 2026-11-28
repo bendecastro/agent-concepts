@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-11-25
+test_status: partial # 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+tested: 2026-11-28
 deployed: yes
 ---
 # Concept: bc-dispatching-parallel-agents
