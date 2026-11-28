@@ -2598,3 +2598,6 @@ One review-loop stop rule in bc-code-review (drain cap merged in, pointers from 
 
 ## [2026-11-28] implement | 069 plan models state first
 bc-plan-to-pipeline writes a `### State model` table for changes touching shared state and makes "Review the state model" the first, blocking step; replans add their unmodelled sequences to the table. Executable model only when project rules ask.
+
+## [2026-11-28] implement | no extra agent roles for strangers
+Owner: the private role set is too fine-grained for others. Added an AGENTS.md convention; 074 now ports review limits as contracts without new roles; 076 uses stock roles only.
