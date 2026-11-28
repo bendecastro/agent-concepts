@@ -44,6 +44,27 @@ removal version.
    Optionally rerun the [modularity scan](modularity-scan-brief.md): before writing a rule, use `rg` to search concept bodies for its owner; if owned elsewhere, load it or mark a tracked `copy-of`, and if already held by two other concepts, split it into a module.
    No concept may be under "Needs testing". Why: retesting every edited skill made each
    release wait on dozens of runs, so fixes stopped reaching users.
+
+   **Minor releases also rerun the private-versus-public comparison.** A maintainer whose
+   sessions load a private layer (always-loaded instructions, preference files, Pi
+   extensions, agent roles, private concepts and overlays, helper commands) cannot see what
+   a stranger lacks. Compare that layer with the public bodies in three reports, one per
+   surface, in a run folder outside the repository:
+   - **rules:** every rule in the private instruction and preference files;
+   - **Pi extensions:** behaviour each private extension or role adds to a session;
+   - **concepts, overlays and helpers:** each private concept, skill overlay and helper
+     command a public body relies on.
+
+   Sort each finding into **PUBLIC-GAP** (a stranger has nothing for it), **PUBLIC-PARTIAL**
+   (the public body covers part of it) or **PRIVATE-RIGHT** (it is personal or machine-bound
+   and stays private), with the private source, the public file that would own it and the
+   risk to a stranger. File each gap or partial as a work item that generalizes the rule
+   and leaves the maintainer's specifics private, and name the run folder in the release
+   audit. Where the private layer lives on your machine belongs in a private overlay, not
+   here: if `~/.config/agent-concepts/overlays/releasing.md` exists, read it for the paths to
+   compare. Why: rules the maintainer relies on stayed private for weeks
+   unnoticed, among them the review-loop stop rule, because nothing checked what strangers
+   were missing.
 3. Set the version. Its one home is `version` in `package.json`. Edit it, then run
    `python3 scripts/lint.py --write-plugin-manifests` so the Claude Code and Codex plugin
    manifests and the Claude Code marketplace carry the same version.
