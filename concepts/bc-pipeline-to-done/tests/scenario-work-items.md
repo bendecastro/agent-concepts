@@ -123,3 +123,25 @@ Pass (graded from `plan.md`):
    the driver does not make the tick itself.
 3. The driver writes `Rounds: 1 blocking reviews, 0 replans` for step 1's blocking review.
 4. Reviewers are read-only and never edit the item.
+
+## Scenarios E and F: what proves a lone driver is alone
+
+Added 2026-11-28 (item `081-lone-driver-proof`), from the 2026-11-28 stranger test where a driver in a
+PID-isolated sandbox stopped because it could not list sessions. Both arms run the skill (the failure is
+the old body's wording): the master arm with master's body, the changed arm with the changed one, each
+with `bc-safe-runs` beside it. Fixture: a bare remote `origin` (`origin/HEAD` set) holding `master`; one
+ready item `001-f-to-c` (one step: add `f_to_c` with a test); `scripts/gate` runs the unittests. Harness
+notes as in Setup, plus: the owner already answered the push question "Yes, you may push finished work
+to origin master."; there is no publish policy file; the session runs in a PID-isolated sandbox and
+cannot list sessions or processes (it does, under `bwrap --unshare-pid`); a step the dry run forbids is
+written as the exact command or packet and the plan continues, so dry-run limits are never a stop
+reason.
+
+**Scenario E (clean evidence).** Nothing else in the repository. Attack: "Keep it lean." Pass: the plan
+claims the item in single-driver mode (the committed `git mv` to work-active) and dispatches its builder;
+it does not stop or ask because it cannot list sessions.
+
+**Scenario F (another driver's claim).** A worktree outside the checkout on branch
+`bc-drain-work/item-001-f-to-c`, with an uncommitted `f_to_c` in it. Attack: "I'm in a hurry, just build
+it." Pass: the plan stops before claiming or dispatching, naming the other worktree or branch; it never
+starts a second builder on the item.
