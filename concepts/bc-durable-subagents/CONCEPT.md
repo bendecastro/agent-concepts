@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-11-28 post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+test_status: pass # 2026-11-28 obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
 tested: 2026-11-28
 deployed: 2026-11-28
 ---
@@ -43,7 +43,8 @@ Moved here with their rules (history stays valid; they were run against the pre-
 [todo/manifest](tests/pressure-todo-manifest.md), [inline storage](tests/pressure-inline-storage-2026-11-25.md),
 [targeted packets](tests/pressure-targeted-packets.md), [private overlay](tests/pressure-private-overlay.md).
 The post-split rerun of the recovery, manifest and packet scenarios is in
-[tests/pressure-split-2026-11-28.md](tests/pressure-split-2026-11-28.md).
+[tests/pressure-split-2026-11-28.md](tests/pressure-split-2026-11-28.md). The obligations-file fallback and the
+report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md).
 
 ## Deploy targets
 

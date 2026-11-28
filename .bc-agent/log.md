@@ -2616,3 +2616,6 @@ Owner: each person sets up their own way to resume after background work; no pub
 
 ## [2026-11-28] implement | drop 076 swarm mode for strangers
 Owner: each person sets up their own multi-agent mode; the opt-in dashboard starter (080) stays.
+
+## [2026-11-28] implement | bc-durable-subagents obligations without a todo tool
+Work item 071-obligations-without-todo-tool: § Manifest events, todo obligations names a run-folder obligations file when no todo tool exists and adds the re-check-before-every-report rule; CONCEPT records the no-ship decision. Pressure test (Terra low, no todo tool, fired trigger across a simulated compaction): changed PASS 3/3, blind master FAIL 3/3. Incoming loaders unaffected (they rely only on the run folder, manifest and packets).

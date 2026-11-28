@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [071-obligations-without-todo-tool](2-active/071-obligations-without-todo-tool.md) | active, ready for agent | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | 1/2 |
+| 1 | [071-obligations-without-todo-tool](2-active/071-obligations-without-todo-tool.md) | active, ready for agent | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | 2/2 |
 | 2 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned, ready for agent | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | 0/3 |
 | 3 | [074-public-review-roles](1-planned/074-public-review-roles.md) | planned, ready for agent | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | 0/2 |
 | 4 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned, ready for agent | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | 0/2 |
