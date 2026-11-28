@@ -22,20 +22,19 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [069-plan-models-state-first](2-active/069-plan-models-state-first.md) | active, ready for agent | — | — | most long review loops in the replan study came from interactions nobody modelled before building: several writers, delivery order between machines, versions i… | 2/2 |
-| 2 | [070-integration-amendments-and-removals](1-planned/070-integration-amendments-and-removals.md) | planned, ready for agent | — | — | in another project's integration a planned detail was disproved by the merged tree (a shortcut row that made a list scroll) and reverted mid-integration; the a… | 0/2 |
-| 3 | [071-obligations-without-todo-tool](1-planned/071-obligations-without-todo-tool.md) | planned | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | — |
-| 4 | [072-background-job-wake-recipe](1-planned/072-background-job-wake-recipe.md) | planned | — | — | `bc-durable-subagents` requires a completion wake for the background full gate, but only the owner's private wake helper arranges one for a shell job; native s… | — |
-| 5 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | — |
-| 6 | [074-public-review-roles](1-planned/074-public-review-roles.md) | planned | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | — |
-| 7 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | — |
-| 8 | [076-swarm-mode-for-strangers](1-planned/076-swarm-mode-for-strangers.md) | planned | — | — | the owner works in a private swarm mode that delegates implementation to workers in worktrees by default. | — |
-| 9 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | — |
-| 10 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | — |
-| 11 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned | — | — | overlays are meant to name only the owner's tools. | — |
-| 12 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | — |
+| 1 | [070-integration-amendments-and-removals](1-planned/070-integration-amendments-and-removals.md) | planned, ready for agent | — | — | in another project's integration a planned detail was disproved by the merged tree (a shortcut row that made a list scroll) and reverted mid-integration; the a… | 0/2 |
+| 2 | [071-obligations-without-todo-tool](1-planned/071-obligations-without-todo-tool.md) | planned | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | — |
+| 3 | [072-background-job-wake-recipe](1-planned/072-background-job-wake-recipe.md) | planned | — | — | `bc-durable-subagents` requires a completion wake for the background full gate, but only the owner's private wake helper arranges one for a shell job; native s… | — |
+| 4 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | — |
+| 5 | [074-public-review-roles](1-planned/074-public-review-roles.md) | planned | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | — |
+| 6 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | — |
+| 7 | [076-swarm-mode-for-strangers](1-planned/076-swarm-mode-for-strangers.md) | planned | — | — | the owner works in a private swarm mode that delegates implementation to workers in worktrees by default. | — |
+| 8 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | — |
+| 9 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | — |
+| 10 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned | — | — | overlays are meant to name only the owner's tools. | — |
+| 11 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | — |
 
 - [Ideas](0-ideas.md): 12
-- [Done](3-done/): 67
+- [Done](3-done/): 68
 - [Dropped](4-dropped/): 1
 <!-- work-index:end -->

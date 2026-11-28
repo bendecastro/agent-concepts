@@ -28,4 +28,5 @@ Owner decision (2026-11-28): a reviewed table, with an executable model only whe
 
 ## Outcome
 
-Done 2026-11-28. `bc-plan-to-pipeline` step 4 writes a `### State model` table for changes touching shared state, step 7 puts a blocking **Review the state model** step first, and a replan adds its sequences to the table (pointer to `bc-code-review` § Review loops). `bc-prd-drafting` unchanged: the planner decides whether a change is stateful. Pressure test on Terra low: stateful master 0/3, changed 3/3; stateless both 3/3 ([results](../../concepts/bc-plan-to-pipeline/tests/pressure-state-model-results-2026-11-28.md)).
+Done 2026-11-28. `bc-plan-to-pipeline` step 4 writes a `### State model` table for changes touching shared state, step 7 puts a blocking **Review the state model** step first, and a replan adds its sequences to the table (pointer to `bc-code-review` § Review loops). `bc-prd-drafting` unchanged: the planner decides whether a change is stateful. Pressure test on Terra low: stateful master 0/3, changed 3/3; stateless both 3/3 ([results](../../../concepts/bc-plan-to-pipeline/tests/pressure-state-model-results-2026-11-28.md)).
+Not tested: the drain running a review-only first step, the replan-feeds-table path, and the executable-model branch.
