@@ -569,13 +569,13 @@ work-item rule when the project has none).
 
 Arrived in: 0.6.0
 
-Since 2026-11-28 the Work items rules in `.bc-agent/AGENTS.md` no longer justify lines with "the
-owner's dashboard shows it", which pointed at nothing a new project has. The `Kind:`,
+Since 2026-11-28 the Work items rules in `.bc-agent/AGENTS.md` no longer justify lines with a
+dashboard of the package author's, which pointed at nothing a new project has. The `Kind:`,
 `Needs owner:`, `Changes UI:`, `Held by:`, `Review:`/`Gate:` and `Spent:` reasons now say "your
 dashboard shows it (`work_index.py --json` carries it)"; the order rule says the owner sets the
 order "in `order.md` or on a dashboard that writes it"; the tick rule names "your dashboard and
 `work/README.md`". Setup also offers a `see-your-work` starter item for choosing a view. Only
-wording and the `work_index.py` docstring change; no behaviour does. Check: the project's
-`.bc-agent/AGENTS.md` contains "the owner's dashboard" or "sets this order on their". To adopt it,
+wording and the `work_index.py` docstring change; no behaviour does. Check:
+`grep -nE "owner.s dashboard|sets this order on their" .bc-agent/AGENTS.md` prints a line. To adopt it,
 replace those reasons with the wording from a fresh scaffold's Work items section, and optionally
 file the `see-your-work` item from `starter-items.md`.
