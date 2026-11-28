@@ -34,7 +34,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 10 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned | — | — | overlays are meant to name only the owner's tools. | — |
 | 11 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | — |
 
-- [Ideas](0-ideas.md): 12
+- [Ideas](0-ideas.md): 13
 - [Done](3-done/): 68
 - [Dropped](4-dropped/): 1
 <!-- work-index:end -->

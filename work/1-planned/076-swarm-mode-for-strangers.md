@@ -10,4 +10,5 @@ Dependencies: none new
 ## Requirements (not planned yet: run bc-plan-to-pipeline as a map)
 
 - Destination: a decision on whether, and how, strangers can opt into delegate-by-default implementation, without bypassing review gates.
+- Constraint: uses the stock roles only (scout, worker, reviewer and the like); no extra roles (owner, 2026-11-28).
 - Open questions: cost to strangers' quotas; which harnesses can host it; what of the private swarm text is already public (`bc-swarm`, `bc-durable-subagents`).
