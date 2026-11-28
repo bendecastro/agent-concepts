@@ -2628,3 +2628,6 @@ The 073 audit found the skill called the owner-patched `--@-` folder name curren
 
 ## [2026-11-28] implement | bc-code-review: re-review scope and fixer limits
 Work item 074-public-review-roles: the whole-change first re-review and the fixer limit, previously private role profiles, are now contracts in bc-code-review that any reviewer or fixer follows; the drain's focused re-review and rework packet and subagent-driven-development defer to them. Relationship reasons updated.
+
+## [2026-11-28] test | bc-code-review: re-review scope and fixer limits
+Terra low, 3 runs per arm: re-review scope changed 3/3, blind master 0/3 (missed only the stated scope); fixer limit changed 3/3, master 3/3 (NO_DEFECT). Results: concepts/bc-code-review/tests/pressure-review-roles-results-2026-11-28.md.
