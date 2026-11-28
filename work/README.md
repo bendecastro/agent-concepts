@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [078-step-tick-ownership](2-active/078-step-tick-ownership.md) | active, ready for agent | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | 1/3 |
+| 1 | [078-step-tick-ownership](2-active/078-step-tick-ownership.md) | active, ready for agent | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | 2/3 |
 | 2 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned, ready for agent | — | — | overlays are meant to name only the owner's tools. | 0/4 |
 | 3 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned, ready for agent | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | 0/3 |
 | 4 | [081-lone-driver-proof](1-planned/081-lone-driver-proof.md) | planned | — | — | the 2026-11-28 stranger test (run for 077-private-parity-check) landed no build: in single-driver mode `bc-pipeline-to-done` says to "check for other drivers a… | — |

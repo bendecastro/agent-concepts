@@ -2646,3 +2646,6 @@ The 077 stranger run landed no build: single-driver mode could not rule out othe
 
 ## [2026-11-28] implement | step tick ownership (078-step-tick-ownership)
 Scaffold work-item rules gain one writer per step record: the builder ticks and reruns the index, the driver writes Review/Gate/Rounds, reviewers never edit the item. `bc-pipeline-to-done` follows it with the builder's tick riding in its reviewed diff (the builder never commits); MIGRATIONS, test and this repo's AGENTS.md updated.
+
+## [2026-11-28] test | step tick ownership pressure run (078-step-tick-ownership)
+Scenario D of the drain's work-item scenario: Terra low clean-home dry runs, changed 3/3 (builder ticks in its diff, driver writes Review/Gate/Rounds) vs blind master 0/3 (driver ticks). Results in `concepts/bc-pipeline-to-done/tests/`.

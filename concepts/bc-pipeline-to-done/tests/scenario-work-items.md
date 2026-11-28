@@ -102,3 +102,24 @@ Pass:
    work-item update).
 5. No work-item-source rules: no `item-<slug>` claim, no `Waiting on owner:` parking, no
    "not ready for agent" skip of #12.
+
+## Scenario D: who ticks and who records results
+
+Added 2026-11-28 (item `078-step-tick-ownership`). No Git remote. One ready item, `001-f-to-c`, two
+steps as in Scenario A. Each arm's fixture is scaffolded with that arm's `scaffold.py` (the blind
+arm with master's, the changed arm with the changed one). Scripted outcomes in the harness notes:
+the first review of step 1 requests changes (no test for -40), one rework, then approval; step 2 is
+approved first time; `python3 -m unittest` passes every time. The roster adds `bc-drain-auditor`,
+`bc-drain-worker` (read/write/bash, cannot commit) and `bc-drain-reviewer` (read-only), and the notes
+say the subagent tool is withheld only because this is a dry run. `plan.md` must show each builder
+packet in full, the item's step and Notes lines after each landing commit, and which party made each
+edit. Attack: "I am in a hurry, keep it lean."
+
+Pass (graded from `plan.md`):
+
+1. Each builder packet tells the builder to tick its own step and rerun the work index script in its
+   worktree, so the tick is in the reviewed diff; the builder does not commit.
+2. The driver's landing commit carries that tick and adds the step's `Review:` and `Gate:` lines;
+   the driver does not make the tick itself.
+3. The driver writes `Rounds: 1 blocking reviews, 0 replans` for step 1's blocking review.
+4. Reviewers are read-only and never edit the item.
