@@ -1,6 +1,6 @@
 # Starter items
 
-Setup offers these follow-up items in its init plan. The first four are for a project that already has source code; the last two are for a new or empty project, where the checks and design notes are cheapest to set up before the first code lands. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; only the two ready items carry `Ready for agent: yes`, because the owner-led items wait on the owner's own command.
+Setup offers these follow-up items in its init plan. The first four are for a project that already has source code; the next two are for a new or empty project, where the checks and design notes are cheapest to set up before the first code lands; the last, `see-your-work`, is for any project and is offered unchecked, since a person may not want a view beyond the item files. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; only the owner-led items lack `Ready for agent: yes`, because they wait on the owner's own command.
 
 ## design-inventory
 
@@ -154,6 +154,34 @@ Dependencies: none new
 
 - [ ] Follow `bc-design`'s `new-work.md` and `design-framework.md` to record the intended themes, tokens by role and the kinds of control the project will use, on design pages linked under Pages in `docs/design/README.md`. Done when the pages name each theme, token role and control kind, marked as the agent's choice the owner may change. Out of scope: building screens or controls.
 - [ ] Once the project has UI or CLI code, add text-search checks for the recorded control rules to the project's own test runner and list them under Checks in `docs/design/README.md`; name the part to reuse and the design-page rule in each failure message. If there is no code yet, leave this step open; it does not block any other item. Done when the checks pass and catch a new violation. Out of scope: visual-only judgments as text rules.
+
+## Outcome
+
+_To be filled when finished or dropped._
+```
+
+## see-your-work
+
+Applies when: any first-time code, ops or hybrid setup. Offered unchecked: the owner ticks it only if they want a way to see their work beyond the item files.
+
+```markdown
+# Choose how to see the project's work
+
+Why: Several work-item lines (`Kind:`, `Needs owner:`, `Changes UI:`, `Held by:`, `Review:`, `Gate:`, `Spent:`) exist so a person can follow the work at a glance, and that needs a place to look.
+Done when: The chosen way to see the work is recorded in the project, and it shows the open items with their state.
+Stage: {{stage}}
+Blocked by: nothing
+Kind: docs
+Needs owner: Choose how you want to see the work before the first step starts.
+Source: bc-setup-project
+Planned: bc-setup-project {{date}}
+Ready for agent: yes
+Dependencies: none new; ask the owner before adding a tool
+
+## Steps
+
+- [ ] Ask the owner how they want to see the work, offering: the generated `work/README.md` table (already there, nothing to build; it shows each open item's folder, what it waits on and its step count); a small local page or terminal view built from `python3 .bc-agent/scripts/work_index.py --json`, whose fields are listed in the `bc-setup-project` skill's `work-data.md`; or feeding a tool they already use (for example an Obsidian Base over `work/`, a GitHub Project, a status bar). Record the choice, and which work-item lines it shows and how, in `.bc-agent/conventions/` or the project `README.md`. Done when the choice and what each work-item line looks like there are recorded. Out of scope: building the view.
+- [ ] Build the chosen view, or record that the `work/README.md` table is enough. Read the work only through `work_index.py --json` or the item files; never write to `work/`. Done when the view shows the open items with their state, or the record says the table is enough. Out of scope: changing the work-item format or `work_index.py`.
 
 ## Outcome
 

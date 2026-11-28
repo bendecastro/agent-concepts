@@ -99,6 +99,7 @@ def test_published_starter_items_are_all_covered():
     assert published_starters().keys() == {
         "architecture-review", "design-inventory", "guardrails-setup-checks",
         "issue-triage", "design-for-new-project", "guardrails-for-new-project",
+        "see-your-work",
     }
 
 
@@ -107,3 +108,19 @@ def test_setup_offers_new_project_starter_items():
     assert "Skip starter items for new or empty projects" not in skill
     assert "guardrails-for-new-project" in skill
     assert "design-for-new-project" in skill
+
+
+def test_see_your_work_starter_item_passes_work_index_check(project):
+    file_starters(project, {"see-your-work": ("docs", None)})
+    item = published_starters()["see-your-work"]
+    header = item.split("\n## Steps\n")[0]
+    # The person chooses the view; the item records the choice, it ships no view of its own.
+    assert any(line.startswith("Needs owner: ") for line in header.splitlines())
+    for option in ("work/README.md", "work_index.py --json", "work-data.md"):
+        assert option in item, option
+
+
+def test_setup_offers_see_your_work_unticked():
+    skill = (BODY / "SKILL.md").read_text(encoding="utf-8")
+    offer = next(line for line in skill.splitlines() if "see-your-work" in line)
+    assert "unchecked" in offer
