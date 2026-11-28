@@ -30,12 +30,15 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 - **Obligations without a todo tool (2026-11-28, owner decision, work item 071-obligations-without-todo-tool).** The session `todo` tool the rule named is a private Pi extension that the npm package does not ship, and the rule to re-check every trigger before a report lived only in the owner's private instructions, so a stranger lost deferred work. The todo extension stays unshipped; the public mechanism is the fallback: without a todo tool, obligations go in one plain file in the run directory beside the manifest, still separate from its events. The report-time re-check is now a public rule that applies wherever obligations live. Incoming loaders (`bc-swarm`, `bc-council-mode`, `bc-pipeline-to-done` and the rest) depend only on the run folder, manifest and packet contract, which this change leaves as they were, so no consumer changes.
 - **Private overlay follows the rules it names.** The overlay supplies the full-gate wrapper, so its path is now `~/.config/agent-concepts/overlays/bc-durable-subagents.md`. Moving the owner's file is step 3 of item 053 (outside the repository).
 
+- **Launch skill list warning (2026-11-28, work item 075-launch-skill-replaces-defaults).** On Pi a launch's `skill` list replaces the role's default skills, and only a private routing skill and `bc-council-find-bugs` (for its own launch) said so; a stranger customising a launch silently dropped safety skills. The warning has one home in `body/pi.md` beside the roles paragraph, because it is Pi mechanics; `bc-council-find-bugs` keeps its own list and points its why here (a `depends_on_contract` edge). Role defaults are unchanged.
+
 ## Provenance
 
 - [bc-swarm CONCEPT](../bc-swarm/CONCEPT.md) (formerly `bc-delegate-investigation`): every rule's origin, incidents and earlier pressure runs.
 - Work item `053-split-swarm-and-durable-subagents` (requirements for the split).
 - Private-to-public audit 2026-11-28 (run folder `2026-11-28-private-to-public`: `rules.md` item 2 and the gap "todo tool portability", `pi-ext.md` item 1) and work item `071-obligations-without-todo-tool`: the obligations-file fallback and the report-time re-check.
 - Pi mechanics in `body/pi.md`: observed `pi-subagents` behaviour on this machine, recorded in its failure-mode notes.
+- Launch `skill` list replaces the role's defaults (work item `075-launch-skill-replaces-defaults`; private-to-public audit 2026-11-28, run folder `2026-11-28-private-to-public`, `concepts.md` item 6): confirmed on stock `pi-subagents` 0.90.0 from npm (`npm pack pi-subagents`), whose runtime resolves a child's skills as `options.skills ?? agent.skills ?? []` (`bundle/chunk-AJWRYQPH.js:6729`, `src/runs/foreground/execution.js:1792`; async path `params.skills ?? agentConfig.skills ?? []`) and whose `docs/agents.md` calls a runtime `skill` an override. The stock built-in roles declare no `skills:`, so the defaults at stake are those a user configures in an agent file or `subagents.agentOverrides`.
 
 ## Tests
 

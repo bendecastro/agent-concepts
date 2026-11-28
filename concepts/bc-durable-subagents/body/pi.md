@@ -33,6 +33,8 @@ The script goes in `options.script`; do not also pass `workflow: true` (the tool
 
 Pick roles by authority, not convenience: `scout` for bounded recon, `researcher` for external facts, `reviewer` for independent critique, `oracle` for hard judgment. Fan-out of `scout` children is the common shape. To give read-only roles a default tool-call budget (soft nudge, then a hard stop on reads), set `subagents.agentOverrides` in Pi's `settings.json`; [examples/pi-settings-snippet.json](examples/pi-settings-snippet.json) shows the values this skill was tuned with (scout 100/110, reviewer 45/50).
 
+A launch's `skill` list replaces the role's default skills; it does not add to them. When you pass `skill`, list the role's defaults too: the `skills:` line in its agent file, or `subagents.agentOverrides.<role>.skills` in `settings.json` (`subagent({ action: "get", agent: "<role>" })` shows them). `skill: false` drops them all. Why: a launch customised with one extra skill otherwise runs without the role's safety skills, and nothing reports it.
+
 Before sending a `reviewer` to check a worktree worker's commit, write `git diff <baseCommit> <tip>` to a file in the run directory and give the reviewer that path. Why: the reviewer role has no shell, and once the worker's worktree is cleaned up the commit exists only as git objects it cannot read (2026-11-21: a reviewer stopped and asked for the diff).
 
 For ordinary dispatch, omit both `model` and child `thinking` when the selected role's configured route is correct. Child `thinking` is not a routing control: current child execution ignores it. If an explicit override is needed, preserve the full effective model value, including its thinking suffix, for example:

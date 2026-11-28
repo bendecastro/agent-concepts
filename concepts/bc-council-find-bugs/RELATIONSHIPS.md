@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-durable-subagents`'s contract — required, when launching the reproduction worker.
+  The reproduction worker's skill list repeats the worker's default skills because a launch skill list replaces them on Pi; the why for that has one home in bc-durable-subagents' Pi mechanics (pi.md).
+  Source: [body/SKILL.md](body/SKILL.md#reproduction)
+
 - loads `bc-find-bugs` — required, when every council bug hunt.
   Scope, hunted kinds, candidate block, reproduction, report and filing have one home in bc-find-bugs.
   Source: [body/SKILL.md](body/SKILL.md)

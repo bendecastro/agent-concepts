@@ -1160,6 +1160,15 @@
       "reason": "The reproduction worker gets bc-safe-runs in its skill list and its packet line in the task, since children do not load skills on their own."
     },
     {
+      "from": "bc-council-find-bugs",
+      "to": "bc-durable-subagents",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "launching the reproduction worker",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md#reproduction",
+      "reason": "The reproduction worker's skill list repeats the worker's default skills because a launch skill list replaces them on Pi; the why for that has one home in bc-durable-subagents' Pi mechanics (pi.md)."
+    },
+    {
       "from": "bc-prototype",
       "to": "bc-safe-runs",
       "relation": "loads",

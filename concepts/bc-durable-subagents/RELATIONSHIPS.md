@@ -13,6 +13,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-council-find-bugs](../bc-council-find-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when launching the reproduction worker.
+  The reproduction worker's skill list repeats the worker's default skills because a launch skill list replaces them on Pi; the why for that has one home in bc-durable-subagents' Pi mechanics (pi.md).
+  Source: [bc-council-find-bugs/body/SKILL.md](../bc-council-find-bugs/body/SKILL.md#reproduction)
+
 - incoming from [bc-council-mode](../bc-council-mode/RELATIONSHIPS.md): loads this concept — required, when every council launch and every advisor pass.
   Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
   Source: [bc-council-mode/body/SKILL.md](../bc-council-mode/body/SKILL.md)
