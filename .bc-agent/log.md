@@ -2631,3 +2631,6 @@ Work item 074-public-review-roles: the whole-change first re-review and the fixe
 
 ## [2026-11-28] test | bc-code-review: re-review scope and fixer limits
 Terra low, 3 runs per arm: re-review scope changed 3/3, blind master 0/3 (missed only the stated scope); fixer limit changed 3/3, master 3/3 (NO_DEFECT). Results: concepts/bc-code-review/tests/pressure-review-roles-results-2026-11-28.md.
+
+## [2026-11-28] implement | bc-durable-subagents: launch skill list replaces role defaults
+`pi.md` warns that a launch `skill` list replaces the role's default skills (stock pi-subagents 0.90.0 source: `options.skills ?? agent.skills`); `SKILL.md`'s pointer names it; `bc-council-find-bugs` points its why there (new depends_on_contract edge). Pressure test PARTIAL: blind 0/3, changed 2/3 after one tune; item 075 step 2 stays open.
