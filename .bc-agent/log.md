@@ -2604,3 +2604,6 @@ Owner: the private role set is too fine-grained for others. Added an AGENTS.md c
 
 ## [2026-11-28] implement | integration amendments and removal fallout (070)
 `Amended` step lines live in the scaffold's work-item rules (MIGRATIONS 0.6.0); the removal check (search the tests for an old user-visible name, run the matches) lives in `bc-pipeline-to-done`'s `execute-issue.md`; `bc-dispatching-parallel-agents` points at both. Terra low: amendments changed 3/3 vs master 0/3; removal round 2 changed 3/3 vs master 1/3 (round 1 fixture too small: both 3/3).
+
+## [2026-11-28] implement | plan private-to-public items 071, 073-075, 077-080
+Planned in place from the owner's 2026-11-28 answers (todo-file fallback, whole-change first re-review plus fixer limit, worker ticks on landing, opt-in see-your-work starter item); each skill change carries a Terra-low pressure step. All eight marked ready.

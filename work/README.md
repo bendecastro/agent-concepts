@@ -22,16 +22,16 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [071-obligations-without-todo-tool](1-planned/071-obligations-without-todo-tool.md) | planned | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | — |
+| 1 | [071-obligations-without-todo-tool](1-planned/071-obligations-without-todo-tool.md) | planned, ready for agent | — | — | `bc-durable-subagents` tells the reader to record obligations in a session `todo` tool whose list is re-shown every turn. | 0/2 |
 | 2 | [072-background-job-wake-recipe](1-planned/072-background-job-wake-recipe.md) | planned | — | — | `bc-durable-subagents` requires a completion wake for the background full gate, but only the owner's private wake helper arranges one for a shell job; native s… | — |
-| 3 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | — |
-| 4 | [074-public-review-roles](1-planned/074-public-review-roles.md) | planned | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | — |
-| 5 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | — |
+| 3 | [073-audit-pi-subagents-patches](1-planned/073-audit-pi-subagents-patches.md) | planned, ready for agent | — | — | the owner's Pi reapplies local patches to `pi-subagents` (the private `bc-subagents-carry-patches` extension), and strangers install the stock package. | 0/3 |
+| 4 | [074-public-review-roles](1-planned/074-public-review-roles.md) | planned, ready for agent | — | — | the owner's review loops use private roles: `re-reviewer` (the first re-review covers the whole change plus fixes), `post-review-patcher` (fixes only cited fin… | 0/2 |
+| 5 | [075-launch-skill-replaces-defaults](1-planned/075-launch-skill-replaces-defaults.md) | planned, ready for agent | — | — | on Pi, passing `skill` when launching a subagent replaces the role's default skills instead of adding to them. | 0/2 |
 | 6 | [076-swarm-mode-for-strangers](1-planned/076-swarm-mode-for-strangers.md) | planned | — | — | the owner works in a private swarm mode that delegates implementation to workers in worktrees by default. | — |
-| 7 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | — |
-| 8 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | — |
-| 9 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned | — | — | overlays are meant to name only the owner's tools. | — |
-| 10 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | — |
+| 7 | [077-private-parity-check](1-planned/077-private-parity-check.md) | planned, ready for agent | — | — | the owner's sessions always load the private layer, so the owner cannot see a stranger's experience; the review stop rule and the items filed with this one wer… | 0/2 |
+| 8 | [078-step-tick-ownership](1-planned/078-step-tick-ownership.md) | planned, ready for agent | — | — | the owner's preferences tell each worker to tick its own steps and regenerate the index; `bc-pipeline-to-done` says only the driver writes results, never build… | 0/3 |
+| 9 | [079-overlays-hold-only-tool-names](1-planned/079-overlays-hold-only-tool-names.md) | planned, ready for agent | — | — | overlays are meant to name only the owner's tools. | 0/4 |
+| 10 | [080-starter-item-see-your-work](1-planned/080-starter-item-see-your-work.md) | planned, ready for agent | — | — | the scaffold justifies about six work-item rules (`Needs owner:`, `Changes UI:`, `Held by:`, review results, costs, order placement) with "the owner's dashboar… | 0/3 |
 
 - [Ideas](0-ideas.md): 13
 - [Done](3-done/): 69
