@@ -1365,6 +1365,24 @@
       "when": "a review loop stops for replanning",
       "source": "concepts/bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing",
       "reason": "Recommends the owner return the item to planning; bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-pipeline-to-done",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a packet removes or renames a user-visible name",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
+      "reason": "The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "integration changes or reverts a planned or recorded decision",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#parent-responsibilities",
+      "reason": "The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules."
     }
   ]
 }

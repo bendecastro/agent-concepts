@@ -537,3 +537,16 @@ and `rounds`. Check: the project's `.bc-agent/AGENTS.md` lacks the sentence star
 
 Without step 3 the lines are still written and read from the item files; only the table marker,
 the error and the JSON fields are missing.
+
+## Amended step lines
+
+Arrived in: 0.6.0
+
+Since 2026-11-28 the Work items rules in `.bc-agent/AGENTS.md` say that an integration which changes
+or reverts a planned or recorded decision adds an indented
+`Amended <YYYY-MM-DD>: <what changed> because <evidence>` line under the step and records the
+amendment wherever else the decision is recorded (a decision record, the log), in the same commit.
+Nothing parses the line; no script changes. Check: the project's `.bc-agent/AGENTS.md` lacks the
+sentence starting "An integration that changes a planned decision records the amendment". To adopt
+it, copy that rule from the Work items section of a fresh scaffold, below the rule on superseded
+steps (or below `Waiting on owner:` when the project has no Replanning rules).

@@ -101,6 +101,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolves glossary, decisions and ideas in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-diagnosing-bugs/CONCEPT.md](../bc-diagnosing-bugs/CONCEPT.md)
 
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): depends on this concept's contract — required, when integration changes or reverts a planned or recorded decision.
+  The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules.
+  Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#parent-responsibilities)
+
 - incoming from [bc-domain-modeling](../bc-domain-modeling/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Resolves glossary and decisions in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md)

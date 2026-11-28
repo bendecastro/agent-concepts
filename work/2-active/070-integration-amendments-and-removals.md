@@ -18,5 +18,5 @@ Dependencies: none new
 
 ## Steps
 
-- [ ] **Amendment and removal rules in the skills (held until the pressure test passes).** Done when both Requirements have one home, pointers and `relationships.json` edges are in place, and lint passes. Out of scope: running the full suite in workers (still the integrator's job), changes to the Replanning line.
+- [x] **Amendment and removal rules in the skills (held until the pressure test passes).** Done when both Requirements have one home, pointers and `relationships.json` edges are in place, and lint passes. Out of scope: running the full suite in workers (still the integrator's job), changes to the Replanning line.
 - [ ] **Pressure test, then land.** Blocked by: Amendment and removal rules in the skills. The Test requirement. Done when the results file shows changed 3 of 3 on both scenarios and master failing each at least once, graded from artifacts. Out of scope: re-testing `068-replan-protocol`'s rules.
