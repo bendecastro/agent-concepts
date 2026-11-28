@@ -2619,3 +2619,6 @@ Owner: each person sets up their own multi-agent mode; the opt-in dashboard star
 
 ## [2026-11-28] implement | bc-durable-subagents obligations without a todo tool
 Work item 071-obligations-without-todo-tool: § Manifest events, todo obligations names a run-folder obligations file when no todo tool exists and adds the re-check-before-every-report rule; CONCEPT records the no-ship decision. Pressure test (Terra low, no todo tool, fired trigger across a simulated compaction): changed PASS 3/3, blind master FAIL 3/3. Incoming loaders unaffected (they rely only on the run folder, manifest and packets).
+
+## [2026-11-28] test | audit of the owner's local pi-subagents carry patches
+Work item 073-audit-pi-subagents-patches: four patches inventoried (three cosmetic `pi-subagents` renderer patches, one owner-only Pi core session cwd alias patch); stock Pi 1.6.1 and `pi-subagents` 0.90.0 checked in a clean sandbox. One gap: `bc-self-improve` calls the alias-patched session-folder name current; recorded as an ideas line. Report: `docs/research/2026-11-28-pi-subagents-patches/`.
