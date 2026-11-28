@@ -6,6 +6,7 @@ Blocked by: nothing
 Kind: fix
 Source: [stranger test 2026-11-28](../../docs/research/2026-11-28-stranger-end-to-end-077-review-loop.md)
 Dependencies: none new
+Owner choice 2026-11-28: option 1 — clean read-only evidence (no other worktree, branch or claim for the item; item not already active; live sessions listed where the harness can) means go; a real claim still stops the driver.
 
 ## Requirements (not planned yet: run bc-plan-to-pipeline)
 
