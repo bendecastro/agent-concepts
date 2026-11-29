@@ -73,6 +73,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
   Source: [bc-find-bugs/body/SKILL.md](../bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers)
 
+- incoming from [bc-grilling](../bc-grilling/RELATIONSHIPS.md): hands off to this concept — optional, when the confirmed result is to become work and this grilling was not loaded by the planning skill.
+  Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill.
+  Source: [bc-grilling/body/SKILL.md](../bc-grilling/body/SKILL.md)
+
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — required, when after filing chosen findings in a project with a Where things go table.
   Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each chosen item, passing the grilling's settled answers; a sequential handoff, not a nested call. bc-council-improve-architecture inherits this through its filing step.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding-projects-with-the-table)

@@ -7,7 +7,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-None.
+- hands off to `bc-plan-to-pipeline` — optional, when the confirmed result is to become work and this grilling was not loaded by the planning skill.
+  Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
 

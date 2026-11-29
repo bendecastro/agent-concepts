@@ -136,6 +136,15 @@
       "reason": "Step 1 interviews the idea before any artifact is written."
     },
     {
+      "from": "bc-grilling",
+      "to": "bc-plan-to-pipeline",
+      "relation": "hands_off",
+      "required": false,
+      "when": "the confirmed result is to become work and this grilling was not loaded by the planning skill",
+      "source": "concepts/bc-grilling/body/SKILL.md",
+      "reason": "Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill."
+    },
+    {
       "from": "bc-plan-to-pipeline",
       "to": "bc-domain-modeling",
       "relation": "loads",
