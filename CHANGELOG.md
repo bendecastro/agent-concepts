@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+- This repository's clones merge worker branches without hand-fixing `.bc-agent/log.md` (union merge) or `work/README.md` (a merge driver regenerates the index for the merged tree) after the one-time `python3 scripts/work_index_merge_driver.py --install`; the `bc-setup-project` scaffold is unchanged.
+
 ## [0.6.0] - 2026-11-29
 
 Review loops now stop and send the work back to planning instead of fixing forever, plans model shared state before building, and the work-item rules say who writes what. Existing projects adopt the new work-item lines through `MIGRATIONS.md`.
