@@ -10,7 +10,6 @@ Planned: bc-plan-to-pipeline 2026-11-29
 Dependencies: none new
 Rounds: 1 blocking review
 Ready for agent: yes
-Held by: pi 01a22940 since 2026-11-29 21:42 +00:00
 
 Report: the reflection report of 2026-11-29 for that session, proposal 1 (in the owner's reflection report folder; not in this repository).
 
@@ -34,8 +33,11 @@ Report: the reflection report of 2026-11-29 for that session, proposal 1 (in the
   Review: changes requested by reviewer 2026-11-29 (Important: the code-case recommendation still read as unconditional; fixed by the integrator)
   Review: approved by re-reviewer 2026-11-29 (two Minor notes, fixed by the integrator: mixed plan-and-code reviews keep the code recommendation; CONCEPT.md wording)
 - [x] **Pressure test, both arms.** Blocked by: Add the plan-under-review clause to the stop rule. Done when the scenario and the control are stored under `concepts/bc-code-review/tests/` with results: the plan scenario fails on the unchanged text and holds on the changed text, the control holds on both, run on the model named in the private pressure-test file with the baseline blind to the concept. Out of scope: tuning other clauses the test happens to expose (file them).
-- [ ] **Deploy and record.** Blocked by: Pressure test, both arms. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the gate passes and the change is committed. Out of scope: the release, which follows the releasing guide for the integrated batch.
+- [x] **Deploy and record.** Blocked by: Pressure test, both arms. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the gate passes and the change is committed. Out of scope: the release, which follows the releasing guide for the integrated batch.
+  Gate: pass PYTEST_CMD=bc-pytest scripts/gate at 43fb657 2026-11-29
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Done. `bc-code-review` rule 2: when both stopping reviews reviewed only a plan, the owner question recommends changing what is checked (never-happen outcomes tested against a pure core, a scope cut, or a throwaway model) or stopping, lists another whole-plan round only as an option, and says why; code loops still recommend a return to planning. Commits: 14af574 (clause), c4de598 and cdd5232 (review fixes), a1ad3f3 (pressure test: plan scenario master 0/3, changed 3/3; code control 3/3 both arms, Terra low), 43fb657 (status, index, log). Full gate passed at 43fb657. Untested: whether the agent picks a scope cut, a throwaway model or stopping when one fits better than the first option.
+
+Spent: 1h 3m active, 12M tokens, $5.94 (estimated; pi 7 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

@@ -22,10 +22,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [086-stop-rule-for-plan-reviews](2-active/086-stop-rule-for-plan-reviews.md) | active, ready for agent | — | — | the stop rule in `bc-code-review` ("Review loops: when to stop fixing") ends a loop by recommending a return to planning. | 2/3 |
-| 2 | [087-work-index-collapses-repeated-warnings](2-active/087-work-index-collapses-repeated-warnings.md) | active, ready for agent | — | — | `work_index.py --check` prints a warning line for every planned item with no `Planned:` line, on every run and again from the pre-commit hook. | 1/1 |
 
 - [Ideas](0-ideas.md): 14
-- [Done](3-done/): 82
+- [Done](3-done/): 84
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->

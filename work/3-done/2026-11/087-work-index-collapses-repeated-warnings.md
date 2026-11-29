@@ -9,7 +9,6 @@ Source: self-improve
 Planned: bc-plan-to-pipeline 2026-11-29
 Dependencies: none new
 Ready for agent: yes
-Held by: pi 01a22940 since 2026-11-29 21:42 +00:00
 
 Report: the reflection report of 2026-11-29 for that session, proposal 3 (in the owner's reflection report folder; not in this repository).
 
@@ -31,7 +30,10 @@ Report: the reflection report of 2026-11-29 for that session, proposal 3 (in the
 
 - [x] **Collapse repeated warnings and add `--verbose`.** Done when the tests above exist, fail on the current script for the collapsed form, and pass on the changed one; both copies of the script are identical; the usage text and the options reference name `--verbose`; `python3 scripts/lint.py` passes. Out of scope: changing which conditions warn, refreshing copies of the script in other projects (they take it at their next scaffold update).
   Review: approved by reviewer 2026-11-29 (two Minor test findings, fixed by the integrator)
+  Gate: pass PYTEST_CMD=bc-pytest scripts/gate at 43fb657 2026-11-29
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Done. `work_index.py --check` collapses a warning kind that applies to more than three items into one line (count, item names, fix); errors are unchanged and printed last; `--verbose` prints every warning as before; exit code and `--json` unchanged. Commits: 36a7713 (build, 16 CLI tests that failed 10/16 on the old script), c4de598 (review fixes: exact count asserts). Both script copies identical; `work-data.md` documents `--verbose`. Full gate passed at 43fb657 (790 passed).
+
+Spent: 1h 3m active, 12M tokens, $5.94 (estimated; pi 7 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
