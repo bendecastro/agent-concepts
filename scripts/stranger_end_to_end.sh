@@ -9,7 +9,9 @@
 # subagent worktree, whose timeout removes the directory mid-run.
 set -euo pipefail
 : "${EVIDENCE:?Set an absolute evidence path}" "${MODEL:?Set provider/model}" "${THINKING:?Set effort}"
-[[ "$EVIDENCE" = /* ]]; mkdir -m 700 "$EVIDENCE"
+[[ "$EVIDENCE" = /* ]] || { echo "EVIDENCE must be an absolute path" >&2; exit 2; }
+[[ ! -e "$EVIDENCE" ]] || { echo "EVIDENCE must be a new folder; $EVIDENCE already exists" >&2; exit 2; }
+mkdir -m 700 "$EVIDENCE"
 REPO=$(cd "$(dirname "$0")/.." && pwd); AUTH=${STRANGER_AUTH:-$HOME/.pi/agent/auth.json}
 export MODEL THINKING
 scratch=$(mktemp -d)

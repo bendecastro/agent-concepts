@@ -2678,3 +2678,6 @@ Audit blocker cleared by the bc-plan-to-pipeline replan-resume test (changed 3/3
 
 ## [2026-11-29] test | stranger end-to-end on 0.6.0
 Passed from npm, review loop 7/7 and the single-driver build landed. Closed the review-loop naming idea.
+
+## [2026-11-29] implement | self-improve: stranger launch check, test decided at landing
+`stranger_end_to_end.sh` refuses an existing EVIDENCE folder with a message; releasing step 11 checks the log shows `== setup` before waiting. AGENTS.md Test: a reading check only for a one-line stop with no judgment, decided when the rule lands.

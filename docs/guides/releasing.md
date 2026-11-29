@@ -122,7 +122,8 @@ so a bad version on `latest` reaches every stranger at their next update.
     version as published:
     `STRANGER_SOURCE=npm STRANGER_VERSION=MAJOR.MINOR.PATCH EVIDENCE=<new dir> MODEL=<provider/id> THINKING=<effort> scripts/stranger_end_to_end.sh`.
     It takes about 30 minutes; start it detached from the main checkout, not inside a
-    worktree worker. Grade it from its evidence files as that page says, and record the
+    worktree worker. Before waiting on it, check that its log shows `== setup`; a run that
+    stops at once (for example on an existing `EVIDENCE` folder) waits for nothing. Grade it from its evidence files as that page says, and record the
     result in the release audit.
 12. If it passed, promote: `gh workflow run release.yml -f action=promote -f version=MAJOR.MINOR.PATCH`.
     This changes what strangers install, so check it with `publish-check.py` the way you
