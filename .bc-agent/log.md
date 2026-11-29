@@ -2666,3 +2666,6 @@ Terra low clean-home setup runs on a new project: changed 3/3 (see-your-work off
 
 ## [2026-11-28] implement | 080 landing: dashboard reasons in pipeline, planning and sync skills
 The "Why" clauses in bc-pipeline-to-done source-work-items, bc-plan-to-pipeline and bc-work-sync now say "your dashboard", like the scaffold. Wording only, no rule change (read check).
+
+## [2026-11-29] lint | release audit for v0.6.0 (blocked)
+Wrote `docs/research/2026-11-29-release-audit-0.6.0.md` (releasing step 2): rule changes from items 068–081 with their Terra tests and commit times, wording changes, and how the 2026-11-28 private-versus-public items ended. Blocker: bc-plan-to-pipeline's "Item being replanned" resume path (068, with 069's state-model clause) has no held test; preparation stopped before step 3.
