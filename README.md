@@ -297,7 +297,7 @@ Every concept is listed in [index.md](index.md). To see how agents test the code
 
 ## Install
 
-Pick your agent, open its box, and paste the command. Each installs a **release** — a fixed, named version (its name, such as `v0.5.1`, is called a tag) — not the newest code, which can hold unfinished work. The newest release is `v0.5.1`; if the [releases page](https://github.com/bendecastro/agent-concepts/releases) lists a newer tag, use it in place of `v0.5.1`.
+Pick your agent, open its box, and paste the command. Each installs a **release** — a fixed, named version (its name, such as `v0.6.0`, is called a tag) — not the newest code, which can hold unfinished work. The newest release is `v0.6.0`; if the [releases page](https://github.com/bendecastro/agent-concepts/releases) lists a newer tag, use it in place of `v0.6.0`.
 
 | Agent | Method |
 |---|---|
@@ -332,7 +332,7 @@ The council skills run only in Pi, through `pi-subagents`; other install methods
 <details>
 <summary>Try a release early, or stay on one release</summary>
 
-`pi install npm:agent-concepts` installs the release on npm's `latest` tag, and `pi update --extensions` moves you to each new one. A new release goes first to the `next` tag and moves to `latest` after it passes an end-to-end test; to try it before then, install `pi install npm:agent-concepts@next`, which `pi update --extensions` keeps on `next`. To stay on one release instead, name its version (updates then skip it): `pi install npm:agent-concepts@0.5.1`, or from GitHub by tag, `pi install git:github.com/bendecastro/agent-concepts@v0.5.1`.
+`pi install npm:agent-concepts` installs the release on npm's `latest` tag, and `pi update --extensions` moves you to each new one. A new release goes first to the `next` tag and moves to `latest` after it passes an end-to-end test; to try it before then, install `pi install npm:agent-concepts@next`, which `pi update --extensions` keeps on `next`. To stay on one release instead, name its version (updates then skip it): `pi install npm:agent-concepts@0.6.0`, or from GitHub by tag, `pi install git:github.com/bendecastro/agent-concepts@v0.6.0`.
 
 </details>
 
@@ -359,7 +359,7 @@ pi remove npm:agent-concepts
 **Install** — adds this repository as a plugin source and installs the skills plugin and the [agent kernel](#optional-agent-kernel) (requires `python3`):
 
 ```bash
-claude plugin marketplace add bendecastro/agent-concepts#v0.5.1 && \
+claude plugin marketplace add bendecastro/agent-concepts#v0.6.0 && \
   claude plugin install -y agent-concepts@agent-concepts && \
   claude plugin install agent-kernel@agent-concepts --scope user
 ```
@@ -392,7 +392,7 @@ claude plugin uninstall agent-kernel@agent-concepts --scope user && \
 **Install:**
 
 ```bash
-codex plugin marketplace add bendecastro/agent-concepts --ref v0.5.1 && \
+codex plugin marketplace add bendecastro/agent-concepts --ref v0.6.0 && \
   codex plugin add agent-concepts@agent-concepts && \
   codex plugin add agent-kernel@agent-concepts
 ```
@@ -434,7 +434,7 @@ For a smaller install (one skill plus the skills it needs), see [docs/guides/ins
 Install all public skills:
 
 ```bash
-npx -y skills add bendecastro/agent-concepts@v0.5.1 -g -a cursor -y \
+npx -y skills add bendecastro/agent-concepts@v0.6.0 -g -a cursor -y \
   --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
   bc-council-audit-security bc-council-chain bc-council-challenge-plan \
   bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
@@ -474,10 +474,10 @@ npx -y skills remove -g -a cursor -y \
 Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Cursor has no global instructions file, so run this from each project's root to add the kernel to that project's `AGENTS.md` (usually a committed file, so the kernel block enters the project's history and reaches its collaborators):
 
 ```bash
-npx -y agent-concepts@0.5.1 kernel install AGENTS.md
+npx -y agent-concepts@0.6.0 kernel install AGENTS.md
 ```
 
-Remove it with `npx -y agent-concepts@0.5.1 kernel remove AGENTS.md`; this deletes only the kernel's marked block.
+Remove it with `npx -y agent-concepts@0.6.0 kernel remove AGENTS.md`; this deletes only the kernel's marked block.
 
 </details>
 
@@ -487,7 +487,7 @@ Remove it with `npx -y agent-concepts@0.5.1 kernel remove AGENTS.md`; this delet
 Install all public skills:
 
 ```bash
-npx -y skills add bendecastro/agent-concepts@v0.5.1 -g -a gemini-cli -y \
+npx -y skills add bendecastro/agent-concepts@v0.6.0 -g -a gemini-cli -y \
   --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
   bc-council-audit-security bc-council-chain bc-council-challenge-plan \
   bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
@@ -527,10 +527,10 @@ npx -y skills remove -g -a gemini-cli -y \
 Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Gemini CLI loads `~/.gemini/GEMINI.md`:
 
 ```bash
-npx -y agent-concepts@0.5.1 kernel install ~/.gemini/GEMINI.md
+npx -y agent-concepts@0.6.0 kernel install ~/.gemini/GEMINI.md
 ```
 
-Remove it with `npx -y agent-concepts@0.5.1 kernel remove ~/.gemini/GEMINI.md`; this deletes only the kernel's marked block.
+Remove it with `npx -y agent-concepts@0.6.0 kernel remove ~/.gemini/GEMINI.md`; this deletes only the kernel's marked block.
 
 </details>
 
@@ -540,7 +540,7 @@ Remove it with `npx -y agent-concepts@0.5.1 kernel remove ~/.gemini/GEMINI.md`; 
 Install all public skills:
 
 ```bash
-npx -y skills add bendecastro/agent-concepts@v0.5.1 -g -a github-copilot -y \
+npx -y skills add bendecastro/agent-concepts@v0.6.0 -g -a github-copilot -y \
   --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
   bc-council-audit-security bc-council-chain bc-council-challenge-plan \
   bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
@@ -580,10 +580,10 @@ npx -y skills remove -g -a github-copilot -y \
 Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Copilot CLI loads `~/.copilot/copilot-instructions.md` (for VS Code, name the repository's `.github/copilot-instructions.md` instead):
 
 ```bash
-npx -y agent-concepts@0.5.1 kernel install ~/.copilot/copilot-instructions.md
+npx -y agent-concepts@0.6.0 kernel install ~/.copilot/copilot-instructions.md
 ```
 
-Remove it with `npx -y agent-concepts@0.5.1 kernel remove ~/.copilot/copilot-instructions.md`; this deletes only the kernel's marked block.
+Remove it with `npx -y agent-concepts@0.6.0 kernel remove ~/.copilot/copilot-instructions.md`; this deletes only the kernel's marked block.
 
 </details>
 
@@ -593,7 +593,7 @@ Remove it with `npx -y agent-concepts@0.5.1 kernel remove ~/.copilot/copilot-ins
 Install all public skills:
 
 ```bash
-npx -y skills add bendecastro/agent-concepts@v0.5.1 -g -a opencode -y \
+npx -y skills add bendecastro/agent-concepts@v0.6.0 -g -a opencode -y \
   --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
   bc-council-audit-security bc-council-chain bc-council-challenge-plan \
   bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
@@ -633,10 +633,10 @@ npx -y skills remove -g -a opencode -y \
 Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). OpenCode V1 loads `~/.config/opencode/AGENTS.md` (for the V2 plugin, see [Optional agent kernel](#optional-agent-kernel)):
 
 ```bash
-npx -y agent-concepts@0.5.1 kernel install ~/.config/opencode/AGENTS.md
+npx -y agent-concepts@0.6.0 kernel install ~/.config/opencode/AGENTS.md
 ```
 
-Remove it with `npx -y agent-concepts@0.5.1 kernel remove ~/.config/opencode/AGENTS.md`; this deletes only the kernel's marked block.
+Remove it with `npx -y agent-concepts@0.6.0 kernel remove ~/.config/opencode/AGENTS.md`; this deletes only the kernel's marked block.
 
 </details>
 
@@ -648,7 +648,7 @@ Change `<agent>` to your agent's id from [the `skills` agent list](https://githu
 Install all public skills:
 
 ```bash
-npx -y skills add bendecastro/agent-concepts@v0.5.1 -g -a <agent> -y \
+npx -y skills add bendecastro/agent-concepts@v0.6.0 -g -a <agent> -y \
   --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
   bc-council-audit-security bc-council-chain bc-council-challenge-plan \
   bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
@@ -688,10 +688,10 @@ npx -y skills remove -g -a <agent> -y \
 Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Name the instructions file your agent loads:
 
 ```bash
-npx -y agent-concepts@0.5.1 kernel install /path/to/instructions.md
+npx -y agent-concepts@0.6.0 kernel install /path/to/instructions.md
 ```
 
-Remove it with `npx -y agent-concepts@0.5.1 kernel remove /path/to/instructions.md`; this deletes only the kernel's marked block.
+Remove it with `npx -y agent-concepts@0.6.0 kernel remove /path/to/instructions.md`; this deletes only the kernel's marked block.
 
 </details>
 
@@ -763,7 +763,7 @@ Claude Code and Codex install the kernel with their skills, from the same releas
 | Codex (requires `python3`) | Included in the [Codex install](#codex); no checkout needed. Review and trust the SessionStart hook with `/hooks`; it won't load until trusted. | Disable the kernel plugin in `/plugins`. | `codex plugin remove agent-kernel@agent-concepts`. Keep the marketplace if you still use its skills. |
 | OpenCode V2 | In global `opencode.json(c)`, add the absolute path to `packages/agent-kernel-opencode/` to `plugins`. | Delete that entry from `plugins`; leave the package files in place to re-enable later. | Delete the same entry; the checkout can stay. |
 | OpenCode V1 | In global `opencode.json(c)`, add the absolute path to the checkout's `packages/agent-kernel/AGENT-KERNEL.md` to `instructions`. There is no V1 kernel plugin. | Delete that entry from `instructions`; keep the file to re-enable later. | Delete the same entry; the checkout can stay. |
-| Other harnesses or manual file install | `npx -y agent-concepts@0.5.1 kernel install /path/to/instructions.md` (needs Node.js and Python 3.9 or later; Windows is not supported), naming the instructions file your harness loads. From a checkout, `python3 packages/agent-kernel/install.py /path/to/instructions.md` does the same. | There is no separate switch; remove the block and rerun install to re-enable it. | Run `npx -y agent-concepts@0.5.1 kernel remove /path/to/instructions.md` (or the checkout command with `--remove`); it removes only the marked block. |
+| Other harnesses or manual file install | `npx -y agent-concepts@0.6.0 kernel install /path/to/instructions.md` (needs Node.js and Python 3.9 or later; Windows is not supported), naming the instructions file your harness loads. From a checkout, `python3 packages/agent-kernel/install.py /path/to/instructions.md` does the same. | There is no separate switch; remove the block and rerun install to re-enable it. | Run `npx -y agent-concepts@0.6.0 kernel remove /path/to/instructions.md` (or the checkout command with `--remove`); it removes only the marked block. |
 
 Start a fresh session after install, disable or removal; an old session may still carry earlier instructions. For OpenCode, restart the server before starting the new session. The manual installer pins the **copied bytes**: to change versions, rerun install (from the new package or pinned checkout) against the same file. See [delivery behavior and manual deltas](docs/guides/harnesses.md#standalone-kernel) for details.
 

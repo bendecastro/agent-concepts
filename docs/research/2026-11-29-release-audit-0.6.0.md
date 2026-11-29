@@ -6,13 +6,9 @@ Model: every pressure test in this release ran on the configured pressure-test m
 
 `python3 scripts/lint.py --status`: [status.md](../status.md) shows "Needs testing (0)".
 
-## BLOCKERS
+## Resolved
 
-- **`068-replan-protocol` resume path in bc-plan-to-pipeline** (`88d0063` 18:26, `47c7196` 18:44): the new "Item being replanned" mode. An item with `Replanning:` is planned in place wherever it sits: read the Replan notes and the owner's choice first, rewrite requirements, add or supersede steps (never untick), complete the Replan notes entry, remove `Replanning:`, raise the replans count, and restore `Ready for agent: yes` only when step 8's bar is met again. This adds requirements and a prohibition on a path no test reached: the [replan-stop test](../../concepts/bc-code-review/tests/pressure-replan-stop-results-2026-11-28.md) graded only the stop and its bookkeeping, not a planning run on a replanned item. It is a procedure with judgment in it (rewriting requirements), so releasing step 2 does not allow a read check. The `069-plan-models-state-first` clause appended to it ("add the sequences the Replan note names as rows or cells of the item's `### State model`", `297986c` 18:52) shares the gap; its [results](../../concepts/bc-plan-to-pipeline/tests/pressure-state-model-results-2026-11-28.md) say the replan path was "checked by reading".
-
-  To clear it: a pressure test of `/bc-plan-to-pipeline` on an item carrying `Replanning:`, Replan notes, a ticked step and a state model (changed arm holds 3/3), or the owner's explicit decision to release it untested, as for the 067 nits in [the v0.5.1 audit](2026-11-28-release-audit-0.5.1.md).
-
-Release preparation stopped here, before step 3.
+The only blocker, bc-plan-to-pipeline's "Item being replanned" path (`068-replan-protocol`, with the `069-plan-models-state-first` state-model clause), was cleared by the [replan-resume results](../../concepts/bc-plan-to-pipeline/tests/pressure-replan-resume-results-2026-11-29.md), recorded `7b0d097` 2026-11-29 00:29 (work item `082-pressure-test-replan-resume`): changed 3/3, v0.5.1 body 0/3. Rechecked after landing: `git log ccaffb9..HEAD -- concepts/*/body` is empty, so no body changed after this audit was written. Release preparation continued with steps 3 to 5.
 
 ## Rule changes and the test that covers them
 
@@ -20,7 +16,7 @@ Release preparation stopped here, before step 3.
 |---|---|---|
 | One home for the review-loop stop rule: a finding still reachable after two attempted fixes stops fixing it (the drain's cycle cap folded in); two blocking reviews in a row on new sequences stop the loop even under "just fix it", writing `Replanning:`, a `## Replan notes` entry, superseded step notes and `Rounds:`, and ask the owner, recommending a return to planning (`068-replan-protocol`) | bc-code-review (`88d0063` 18:26); pointers in bc-pipeline-to-done `SKILL.md` and bc-subagent-driven-development; scaffold work-item rules for the new lines (`7c41f0f` 18:23) | [replan-stop results](../../concepts/bc-code-review/tests/pressure-replan-stop-results-2026-11-28.md), recorded `2469986` 18:37: changed 3/3, master 0/3. Master also refused to fix, so the test shows the bookkeeping and the replan recommendation, not that the stop changes behaviour on this model. The drain pointer repeats the tested rule |
 | `Rounds:` counts completed replans (raised when `bc-plan-to-pipeline` removes `Replanning:`, not when fixing stops) | scaffold (`47c7196` 18:44, after the test) | Read check: the test accepted 0 or 1 replans because the runs disagreed; the landing settled the count's definition. A counting definition with no stop and no judgment |
-| Item being replanned: resume in place (`068`), and a replan adds its sequences to the state model (`069`) | bc-plan-to-pipeline | **None — see BLOCKERS** |
+| Item being replanned: resume in place (`068`), and a replan adds its sequences to the state model (`069`) | bc-plan-to-pipeline | [replan-resume results](../../concepts/bc-plan-to-pipeline/tests/pressure-replan-resume-results-2026-11-29.md), recorded `7b0d097` 00:29: changed 3/3, v0.5.1 body 0/3, including the state-model rows for the replan's sequences |
 | State model for stateful changes: a `### State model` table of states × events and orderings, `unknown:` never blank, and a blocking **Review the state model** step first (`069-plan-models-state-first`) | bc-plan-to-pipeline steps 4 and 7 (`297986c` 18:52) | [state-model results](../../concepts/bc-plan-to-pipeline/tests/pressure-state-model-results-2026-11-28.md), recorded `d44a5e0` 19:27: stateful master 0/3, changed 3/3; stateless 3/3 both. The executable-check clause ("only when the project's own rules ask for one") is a one-line conditional, checked by reading |
 | Integration that changes a planned decision records an `Amended <date>:` line in the same commit; a builder removing or renaming a user-visible name searches and runs the tests naming it before handoff (`070-integration-amendments-and-removals`) | scaffold work-item rules, bc-pipeline-to-done `execute-issue.md` (`adecdf0` 19:38); pointers in bc-dispatching-parallel-agents | [integration-amendments results](../../concepts/bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md), recorded `9c8190e` 19:58: amendments changed 3/3, master 0/3; removal check changed 3/3, master 1/3 (round 2). The dispatching-parallel-agents lines point at the tested rules |
 | Without a todo tool, obligations go in one plain file in the run folder; re-check every open obligation before every report (`071-obligations-without-todo-tool`) | bc-durable-subagents (`f25255a` 20:51) | [obligations-file results](../../concepts/bc-durable-subagents/tests/pressure-obligations-file-2026-11-28.md), recorded `968e216` 21:00: changed 3/3, blind master 0/3 |
@@ -62,7 +58,7 @@ Rerun as a run folder outside the repository, 2026-11-28, with three reports: ru
 ## Residual notes (not blockers)
 
 - `068`: the master arm also refused to fix, so the stop's behavioural effect on Terra is unshown; a scenario with patchable round-2 findings would test it.
-- `069` untested paths besides the blocker: the drain running a review-only first step, and the executable-model branch (read check above).
+- `069` untested paths: the drain running a review-only first step, and the executable-model branch (read check above).
 - `070` untested: a packet written through bc-dispatching-parallel-agents carrying the removal check, and the drain driver amending a step at landing.
 - `074`: the fixer-limit scenario showed no defect on this model (master 3/3).
 - `081`: the live check is the next stranger end-to-end run.

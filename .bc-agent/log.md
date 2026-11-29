@@ -2672,3 +2672,6 @@ Wrote `docs/research/2026-11-29-release-audit-0.6.0.md` (releasing step 2): rule
 
 ## [2026-11-29] test | bc-plan-to-pipeline replan resume (082)
 Pressure-tested the Item being replanned path on Terra low in a clean home: changed 3/3, master v0.5.1 0/3 (master dropped the item's state model). No tune. Results in `concepts/bc-plan-to-pipeline/tests/pressure-replan-resume-results-2026-11-29.md`; clears the v0.6.0 release blocker.
+
+## [2026-11-29] implement | prepare release 0.6.0
+Audit blocker cleared by the bc-plan-to-pipeline replan-resume test (changed 3/3, v0.5.1 body 0/3); no body changed since the audit. Version 0.6.0 in package.json and plugin manifests, CHANGELOG entry grouped for installers, README install pins moved to v0.6.0. Tag, push and soak left to the integrating session.

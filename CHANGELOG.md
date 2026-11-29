@@ -9,17 +9,32 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
+Review loops now stop and send the work back to planning instead of fixing forever, plans model shared state before building, and the work-item rules say who writes what. Existing projects adopt the new work-item lines through `MIGRATIONS.md`.
+
 ### Changed
 
-- `bc-setup-project` now offers an opt-in `see-your-work` starter item (unchecked by default) that asks how the person wants to see their work: the `work/README.md` table, a small view from `work_index.py --json`, or a tool they already use. The scaffold's work-item rules stop citing "the owner's dashboard" and point at your dashboard via `work_index.py --json`, or `work/README.md` where the table shows it. Existing projects: see MIGRATIONS "Dashboard reasons that point somewhere".
-- `bc-pipeline-to-done` now says what proves a lone driver is alone: in single-driver or local-only mode, clean read-only evidence (for a work item: no other worktree, branch or claim commit for it, the item not already active, the push answer recorded, and live sessions where the harness can list them) means go, a harness that cannot list sessions is no reason to stop, and any sign of another driver still stops it.
-- A step's tick and its results now have one writer each: the scaffold's work-item rules say whoever builds a step ticks it and reruns the work index, the session running review and the gate writes `Review:`, `Gate:` and `Rounds:`, and reviewers never edit the item; `bc-pipeline-to-done`'s builder ticks in its reviewed diff and the driver's landing commit adds the results. Existing projects: see MIGRATIONS "Step tick and results ownership".
-- `bc-durable-subagents`' Pi mechanics now warn that a launch's `skill` list replaces the role's default skills (confirmed on stock `pi-subagents` 0.90.0), so a launch that adds a skill looks up and lists the defaults too; `bc-council-find-bugs` points its why there.
-- `bc-code-review` now states two contracts for every fix-and-re-review loop, without new agent roles: the first re-review after a fix round reviews the whole change plus the fixes (later rounds may check only the fixes), and a fixer fixes only the cited findings, adds a targeted test for each and asks before a redesign, an unrelated change or a new interface. `bc-pipeline-to-done`'s focused re-review and rework packet and `bc-subagent-driven-development`'s fix loops defer to them.
-- `bc-durable-subagents` no longer needs a private todo tool: without one, open obligations and their check-triggers go in one plain file in the run folder next to the manifest (for example `obligations.md`), and before every report the agent re-checks each trigger and records each fired item's disposition. The todo extension stays unshipped.
+#### Review and fix loops
+
 - A review loop now stops in every mode, by one rule in `bc-code-review`: two blocking reviews in a row on new sequences stop fixing even under "just ship it", mark the work item `Replanning:` with a Replan note and a cumulative `Rounds:` count, and ask the owner, recommending a return to planning. `bc-pipeline-to-done`'s three-cycle cap and `bc-subagent-driven-development`'s fix loops point at it, and `bc-plan-to-pipeline` replans such an item in place. `work_index.py` shows a replanning item, rejects `Replanning:` next to `Ready for agent:`, and `--json` reports `replanning` and `rounds`; existing projects adopt the lines through `MIGRATIONS.md`.
+- `bc-code-review` now states two contracts for every fix-and-re-review loop, without new agent roles: the first re-review after a fix round reviews the whole change plus the fixes (later rounds may check only the fixes), and a fixer fixes only the cited findings, adds a targeted test for each and asks before a redesign, an unrelated change or a new interface. `bc-pipeline-to-done`'s focused re-review and rework packet and `bc-subagent-driven-development`'s fix loops defer to them.
+
+#### Planning
+
 - `bc-plan-to-pipeline` now writes a `### State model` table (states × events and orderings, each with its required outcome) when a change touches state shared across writers, machines, versions or identity, and makes reviewing that table the first step, blocking every build step. Stateless changes are unchanged.
+
+#### Work items and the pipeline
+
+- A step's tick and its results now have one writer each: the scaffold's work-item rules say whoever builds a step ticks it and reruns the work index, the session running review and the gate writes `Review:`, `Gate:` and `Rounds:`, and reviewers never edit the item; `bc-pipeline-to-done`'s builder ticks in its reviewed diff and the driver's landing commit adds the results. Existing projects: see MIGRATIONS "Step tick and results ownership".
 - An integration that changes or reverts a planned decision now records it: the scaffold's work-item rules add an indented `Amended <date>: <what changed> because <evidence>` line under the step and amend the decision record or log in the same commit (`bc-dispatching-parallel-agents` points there; existing projects adopt the rule through `MIGRATIONS.md`). `bc-pipeline-to-done`'s builder contract now has a builder that removes or renames a user-visible name search the tests for the old name and run the matches before handoff; packets written with `bc-dispatching-parallel-agents` copy that check.
+- `bc-pipeline-to-done` now says what proves a lone driver is alone: in single-driver or local-only mode, clean read-only evidence (for a work item: no other worktree, branch or claim commit for it, the item not already active, the push answer recorded, and live sessions where the harness can list them) means go, a harness that cannot list sessions is no reason to stop, and any sign of another driver still stops it.
+- `bc-setup-project` now offers an opt-in `see-your-work` starter item (unchecked by default) that asks how the person wants to see their work: the `work/README.md` table, a small view from `work_index.py --json`, or a tool they already use. The scaffold's work-item rules stop citing "the owner's dashboard" and point at your dashboard via `work_index.py --json`, or `work/README.md` where the table shows it. Existing projects: see MIGRATIONS "Dashboard reasons that point somewhere".
+
+#### Subagents
+
+- `bc-durable-subagents` no longer needs a private todo tool: without one, open obligations and their check-triggers go in one plain file in the run folder next to the manifest (for example `obligations.md`), and before every report the agent re-checks each trigger and records each fired item's disposition. The todo extension stays unshipped.
+- `bc-durable-subagents`' Pi mechanics now warn that a launch's `skill` list replaces the role's default skills (confirmed on stock `pi-subagents` 0.90.0), so a launch that adds a skill looks up and lists the defaults too; `bc-council-find-bugs` points its why there.
 
 ## [0.5.1] - 2026-11-28
 
@@ -240,7 +255,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/bendecastro/agent-concepts/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/bendecastro/agent-concepts/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/bendecastro/agent-concepts/compare/v0.4.0...v0.4.1
