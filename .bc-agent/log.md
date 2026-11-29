@@ -2685,3 +2685,6 @@ Passed from npm, review loop 7/7 and the single-driver build landed. Closed the 
 Added `.gitattributes` (union for `.bc-agent/log.md`) and `scripts/work_index_merge_driver.py` for `work/README.md`, set up once per clone with `--install`. CHANGELOG stays a normal merge: union misfiles lines across a release cut.
 ## [2026-11-29] implement | lint accepts Outcome links from the done folder
 An open work item's `## Outcome` links now resolve from `work/3-done/<current month>/` too, so workers stop hitting broken-link errors for links written for the item's final home (work item 084).
+
+## [2026-11-29] implement | bc-grilling hands open questions to bc-plan-to-pipeline's map check
+085: a standalone grill no longer drafts a breakdown, and a finished grilling with unsettled questions now charts a map; pressure test on Haiku low master 0/3, changed 3/3, control 3/3. Map mode also drops the one-step-per-session limit (owner).

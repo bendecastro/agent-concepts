@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-09-23
+test_status: pass # 2026-11-29 hand-off to the planning skill's map check (085) PASS on Haiku low (tests/pressure-grill-hands-off-to-map-results-2026-11-29.md)
+tested: 2026-11-29
 deployed: yes
 ---
 # Concept: grilling
