@@ -10,6 +10,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ## [Unreleased]
 
 - This repository's clones merge worker branches without hand-fixing `.bc-agent/log.md` (union merge) or `work/README.md` (a merge driver regenerates the index for the merged tree) after the one-time `python3 scripts/work_index_merge_driver.py --install`; the `bc-setup-project` scaffold is unchanged.
+### Changed
+
+- Lint accepts an open work item's `## Outcome` links when they resolve from the done month folder the item will move to, so active items no longer report them as broken.
 
 ## [0.6.0] - 2026-11-29
 

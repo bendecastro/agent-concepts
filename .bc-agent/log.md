@@ -2683,3 +2683,5 @@ Passed from npm, review loop 7/7 and the single-driver build landed. Closed the 
 `stranger_end_to_end.sh` refuses an existing EVIDENCE folder with a message; releasing step 11 checks the log shows `== setup` before waiting. AGENTS.md Test: a reading check only for a one-line stop with no judgment, decided when the rule lands.
 ## [2026-11-29] implement | merge-friendly log and work index
 Added `.gitattributes` (union for `.bc-agent/log.md`) and `scripts/work_index_merge_driver.py` for `work/README.md`, set up once per clone with `--install`. CHANGELOG stays a normal merge: union misfiles lines across a release cut.
+## [2026-11-29] implement | lint accepts Outcome links from the done folder
+An open work item's `## Outcome` links now resolve from `work/3-done/<current month>/` too, so workers stop hitting broken-link errors for links written for the item's final home (work item 084).

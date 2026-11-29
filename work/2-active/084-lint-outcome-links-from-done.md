@@ -19,6 +19,8 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Teach lint the Outcome rule, with tests. Blocked by: nothing. Done when the requirements hold, the tests pass, `.bc-agent/log.md` and CHANGELOG `[Unreleased]` have a line, and `python3 scripts/lint.py` shows 0 ERROR.
+- [x] Teach lint the Outcome rule, with tests. Blocked by: nothing. Done when the requirements hold, the tests pass, `.bc-agent/log.md` and CHANGELOG `[Unreleased]` have a line, and `python3 scripts/lint.py` shows 0 ERROR.
 
 ## Outcome
+
+`lint_links` in [scripts/lint.py](../../../scripts/lint.py) now checks a `work/1-planned/` or `work/2-active/` item's `## Outcome` links from the item's folder or from `work/3-done/<current month>/`; other sections keep today's check. Tests: [test_lint_outcome_links.py](../../../scripts/tests/test_lint_outcome_links.py). The scaffold lint does not share this code, and no doc told agents to expect these errors.
