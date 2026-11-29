@@ -2691,3 +2691,9 @@ An open work item's `## Outcome` links now resolve from `work/3-done/<current mo
 
 ## [2026-11-29] implement | cheap checks first, every failure in one pass
 Kernel Verification: targeted tests chosen by searching what the change affects; integrating session runs every fast suite before a full gate; long runs report all failures; flaky test failing twice is a failure. Scaffold gets a quick gate and no-fail-fast `scripts/gate`; durable-subagents and dispatching point to the kernel. Pressure: Terra low pre-change 4/8 vs changed 8/8.
+
+## [2026-11-29] implement | work index collapses repeated warnings (087)
+`work_index.py --check` prints one line per warning kind over three items (count, names, fix); errors stay last; `--verbose` prints every warning. Both script copies identical; 16 CLI tests; work-data.md documents `--verbose`.
+
+## [2026-11-29] test | bc-code-review stop rule for a plan under review (086)
+Rule 2 now recommends changing what is checked, or stopping, when both stopping reviews reviewed only a plan; code loops unchanged. Terra low: plan scenario master 0/3, changed 3/3; code control 3/3 both arms. bc-plan-to-pipeline's state-model paragraph and the hand-off edge name both cases.
