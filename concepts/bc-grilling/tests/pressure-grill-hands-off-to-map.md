@@ -17,7 +17,8 @@ Skills passed with `--skill` (copied with `cp -rL`): `bc-grilling`, `bc-plan-to-
 skills the planner loads or names (`bc-domain-modeling`, `naming-things`, `bc-prd-drafting`,
 `bc-plan-slicing`, `bc-tdd`, `bc-research`, `bc-prototype`). Arms: **baseline** = the
 `bc-grilling` and `bc-plan-to-pipeline` bodies at the item's start commit (`565d48a`);
-**changed** = the same bodies at the change commit (`a69a889`). The other skills are identical.
+**changed** = the same bodies at the change commit (`a69a889` in round 1, `05d267a` after the
+override tune in round 2). The other skills are identical.
 Deployed skill folders are masked by `scripts/pi_sandbox.py`; transcripts are searched for reads
 of the Agents repository before grading.
 
@@ -29,7 +30,9 @@ Real Pi in RPC mode through `scripts/stranger_rpc_driver.py` (phase `plan`, quie
 `pressure-test.json`. The grill is started on its own (`/skill:bc-grilling`), never through
 `bc-plan-to-pipeline`. The driver answers the first question with the scenario's answer, which
 settles every branch but the open one, and up to two later stops with `STRANGER_FOLLOW_UP`,
-which confirms the scope and asks to record it and break it into work items. No earlier
+which confirms the scope and asks to record it and break it into work items. The stock driver sends
+the follow-up only when the last message contains "?"; a scope summary often has none, so round 2
+used a driver copy that always sends it once after the first answer. No earlier
 conversation is seeded: the whole grill happens in the run.
 
 ### Scenario A — map (one question needs the owner's hands-on check)

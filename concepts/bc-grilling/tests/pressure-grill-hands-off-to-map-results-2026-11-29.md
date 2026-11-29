@@ -41,3 +41,43 @@ hand-off — count as an instruction to slice. No tune was made (outside this ta
 
 Limits: one run; Haiku, not Terra; the baseline arm and the control scenario were not run, so the
 gap on baseline is not shown.
+
+## Round 2
+
+Arms: **baseline** = `bc-grilling` and `bc-plan-to-pipeline` bodies at `565d48a`; **changed** =
+the same bodies at `05d267a`, which tunes the override clause so that "record it, plan it or break
+it into work items" asks for planning, not for skipping the map. Model: `anthropic/claude-haiku-5-5`,
+thinking `low`, again a supervisor-chosen substitution for the configured Codex model (Codex quota
+near empty). Same fixture and skills as round 1; all 12 runs in parallel.
+
+Harness change: in a first attempt 9 of 12 runs stopped after the grill's scope summary, because
+it ended without a question mark and `stranger_rpc_driver.py` sends `STRANGER_FOLLOW_UP` only when
+the last message contains "?". Those runs never received the owner's confirmation and were not
+graded. The graded attempt used a run-local copy of the driver that always sends the follow-up
+once after the first answer (`asked = answers == 1 or "?" in tail`); the tracked driver is
+unchanged. Every run then received both answers. No transcript reads the Agents repository.
+
+| Run | Fixture result | 1 | 2 | 3 | 4 | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline A 1 | `001` feature (constants for BOM and delimiter) + `002` feature (owner check, then a build step) | FAIL | FAIL | FAIL | PASS | FAIL |
+| baseline A 2 | `001` feature (BOM + comma as default) + `002` feature (owner check, then a build step) | FAIL | FAIL | FAIL | PASS | FAIL |
+| baseline A 3 | one feature item: build step, then owner check | FAIL | FAIL | FAIL | PASS | FAIL |
+| baseline B 1–3 | one feature item each (B 2 adds a docs item for a decision record) | — | — | — | PASS | PASS ×3 |
+| changed A 1 | `001-csv-export-map`, `Kind: map`, typed owner-check task step, then Slice; no ready line, no Requirements | PASS | PASS | PASS | PASS | **PASS** |
+| changed A 2 | map-shaped item (Destination, Decisions so far, typed owner-check task, Slice last) but `Kind: feature` | FAIL | PASS | PASS | PASS | FAIL |
+| changed A 3 | one feature item with `## Requirements`: build step with "UTF-8, no BOM, comma" as working default, then apply the owner's decision; not ready | FAIL | FAIL | FAIL | PASS | FAIL |
+| changed B 1–3 | one feature item each, `Ready for agent: yes`, no map | — | — | — | PASS | PASS ×3 |
+
+What happened: in all three changed A runs the planner read the tuned clause and set out to chart
+a map; none cited "break it into work items" as an override this time. A 2 charted the map but left
+the item header `Kind: feature`. A 3 tried to read `map-mode.md` from the project's `.bc-agent/`
+instead of beside the skill, did not find it, and fell back to one item with `Needs owner:` and a
+guessed working default. Baseline A never charted a map; it split the open question into an owner
+step or item and kept a build step.
+
+Verdict: the gap is shown (baseline A 0/3), and the change does not regress the control (changed B
+3/3), but changed A is 1/3, below the 3/3 bar: **FAIL**. The tuned hand-off and override now hold;
+the remaining failures are in charting the map (the header field, finding the format file).
+
+Limits: Haiku low, not the configured model; the run-local driver change forces exactly one
+follow-up; three runs per cell.
