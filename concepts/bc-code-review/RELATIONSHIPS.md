@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
 - hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
-  Recommends the owner return the item to planning; bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
+  For a code change, recommends the owner return the item to planning; for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
   Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.

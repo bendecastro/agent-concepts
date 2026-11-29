@@ -58,7 +58,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.
-  Recommends the owner return the item to planning; bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
+  For a code change, recommends the owner return the item to planning; for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): hands off to this concept — required, when after the owner's answers are written into the plan.
