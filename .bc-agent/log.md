@@ -2660,3 +2660,6 @@ Scenarios E and F of the drain's work-item scenario, Terra low clean-home dry ru
 
 ## [2026-11-28] implement | see-your-work starter item (080-starter-item-see-your-work)
 `bc-setup-project` offers an opt-in `see-your-work` starter item (unchecked) for choosing how to see the work; scaffold work-item reasons now point at your dashboard via `work_index.py --json` (README only where its table shows it) instead of "the owner's dashboard". MIGRATIONS entry; this repo's `.bc-agent/AGENTS.md` and `work_index.py` copy match.
+
+## [2026-11-28] test | see-your-work starter item pressure run (080-starter-item-see-your-work)
+Terra low clean-home setup runs on a new project: changed 3/3 (see-your-work offered unchecked, filed only when ticked, scaffold reasons name `work/README.md`) vs master 0/3. Results in `concepts/bc-setup-project/tests/`.
