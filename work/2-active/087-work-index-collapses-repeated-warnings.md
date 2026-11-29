@@ -30,6 +30,7 @@ Report: the reflection report of 2026-11-29 for that session, proposal 3 (in the
 ## Steps
 
 - [x] **Collapse repeated warnings and add `--verbose`.** Done when the tests above exist, fail on the current script for the collapsed form, and pass on the changed one; both copies of the script are identical; the usage text and the options reference name `--verbose`; `python3 scripts/lint.py` passes. Out of scope: changing which conditions warn, refreshing copies of the script in other projects (they take it at their next scaffold update).
+  Review: approved by reviewer 2026-11-29 (two Minor test findings, fixed by the integrator)
 
 ## Outcome
 

@@ -60,7 +60,7 @@ def test_five_unplanned_items_collapse_to_one_line_naming_all_five(root, script)
     lines = warnings_of(result)
     assert len(lines) == 1, result.stderr
     line = lines[0]
-    assert "5" in line and "no Planned: line" in line
+    assert "warning: 5 items have no Planned: line" in line
     assert all(name in line for name in NAMES)
     assert "1-planned/" not in line and ".md" not in line
     assert "bc-plan-to-pipeline" in line
@@ -94,7 +94,7 @@ def test_malformed_held_by_warnings_collapse_too(root, script):
     result = run(script, root, "--check")
     lines = warnings_of(result)
     assert len(lines) == 1, result.stderr
-    assert "4" in lines[0] and "malformed Held by: line" in lines[0]
+    assert "warning: 4 items have a malformed Held by: line" in lines[0]
     assert all(name in lines[0] for name in NAMES[:4])
 
 
@@ -111,7 +111,7 @@ def test_missing_dependencies_warnings_collapse_too(root, script):
 
 def test_error_still_exits_non_zero_and_is_the_last_line(root, script):
     files = unplanned(NAMES)
-    # Planned on the day the dependency check started, so a missing Dependencies: line is an error, not a warning.
+    # Planned after the dependency check started, so a missing Dependencies: line is an error, not a warning.
     files["work/1-planned/006-broken.md"] = item("Planned: bc-plan-to-pipeline 2026-11-29\nReady for agent: yes\n")
     prepare(script, root, files)
     result = run(script, root, "--check")
