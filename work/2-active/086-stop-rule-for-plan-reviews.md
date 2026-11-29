@@ -9,6 +9,7 @@ Source: self-improve
 Planned: bc-plan-to-pipeline 2026-11-29
 Dependencies: none new
 Ready for agent: yes
+Held by: pi 01a22940 since 2026-11-29 21:42 +00:00
 
 Report: the reflection report of 2026-11-29 for that session, proposal 1 (in the owner's reflection report folder; not in this repository).
 
