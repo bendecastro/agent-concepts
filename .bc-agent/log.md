@@ -2663,3 +2663,6 @@ Scenarios E and F of the drain's work-item scenario, Terra low clean-home dry ru
 
 ## [2026-11-28] test | see-your-work starter item pressure run (080-starter-item-see-your-work)
 Terra low clean-home setup runs on a new project: changed 3/3 (see-your-work offered unchecked, filed only when ticked, scaffold reasons name `work/README.md`) vs master 0/3. Results in `concepts/bc-setup-project/tests/`.
+
+## [2026-11-28] implement | 080 landing: dashboard reasons in pipeline, planning and sync skills
+The "Why" clauses in bc-pipeline-to-done source-work-items, bc-plan-to-pipeline and bc-work-sync now say "your dashboard", like the scaffold. Wording only, no rule change (read check).

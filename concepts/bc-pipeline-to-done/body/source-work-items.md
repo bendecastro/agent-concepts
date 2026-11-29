@@ -34,7 +34,7 @@ Stop and report if any of these shows another driver. When all are clean, claim 
 
 ## Held by line
 
-The driver holds the item, not its builder: in the commit that moves the item to work-active, or the first commit when it resumes an item already there, it writes `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>` under the item's header lines (its agent tool, its session name or id without spaces, the time it started), replacing any line a stopped driver left. It removes the line in the commit that parks, defers or finishes the item, and before ending a run that leaves the item in work-active. The builder in its worktree never writes it. Why: the owner's dashboard shows who holds each active item and since when, and a line left behind looks like a live run.
+The driver holds the item, not its builder: in the commit that moves the item to work-active, or the first commit when it resumes an item already there, it writes `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>` under the item's header lines (its agent tool, its session name or id without spaces, the time it started), replacing any line a stopped driver left. It removes the line in the commit that parks, defers or finishes the item, and before ending a run that leaves the item in work-active. The builder in its worktree never writes it. Why: your dashboard shows who holds each active item and since when, and a line left behind looks like a live run.
 
 ## Build
 
@@ -54,7 +54,7 @@ Every review verdict and gate run on a step is one line in that step's Notes, ea
 - `Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>`, one per reviewer verdict, where `<reviewer>` names who reviewed (the reviewer role or agent, `tier-1`, or `owner`);
 - `Gate: <pass | fail> <command> at <commit> <YYYY-MM-DD>`, one per run of the deterministic pre-review gate or the project's check command, where `<commit>` is the short SHA the checked tree was built on (`HEAD` when the gate ran).
 
-The driver writes them, and raises the item's `Rounds:` line for each blocking review, in the landing commit for a passed step and in the deferring commit for a deferred one. The builder's only edit to the item is its step's tick; reviewers never edit the item. When review defers a step whose tick is in the builder's diff, nothing of it has landed: the deferring commit leaves the checkbox unticked and records the deferral as above. Why: the owner's dashboard reads these lines to show whether each step passed review and the gate, and a result kept only in the run's artifacts is gone once the run is cleaned up.
+The driver writes them, and raises the item's `Rounds:` line for each blocking review, in the landing commit for a passed step and in the deferring commit for a deferred one. The builder's only edit to the item is its step's tick; reviewers never edit the item. When review defers a step whose tick is in the builder's diff, nothing of it has landed: the deferring commit leaves the checkbox unticked and records the deferral as above. Why: your dashboard reads these lines to show whether each step passed review and the gate, and a result kept only in the run's artifacts is gone once the run is cleaned up.
 
 ## Park
 
@@ -77,7 +77,7 @@ When the owner answers, write the answer into the item, next to the step it sett
 
 After the last step lands, finish the item in one commit: fill its `## Outcome` with what landed (the step commits and the validation; this commit cannot cite its own SHA) and end it with the `Spent:` line, remove its `Held by:` line, `git mv` it into the work-done month folder `<YYYY-MM>/` (create it when missing), regenerate the work index, and commit and push as the core's landing does. Then release the claim and worktree.
 
-The `Spent:` line comes from the spent script beside the work index script: run `python3 .bc-agent/scripts/work_spent.py <item-name>` in the main checkout and paste the line it prints, unchanged, as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. It estimates the item's active time, tokens and cost from the agent tools' session files; never write or adjust the figures yourself. A project without the script gets no `Spent:` line. Why: the owner's dashboard shows what each item cost, and a guessed figure is worse than none.
+The `Spent:` line comes from the spent script beside the work index script: run `python3 .bc-agent/scripts/work_spent.py <item-name>` in the main checkout and paste the line it prints, unchanged, as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. It estimates the item's active time, tokens and cost from the agent tools' session files; never write or adjust the figures yourself. A project without the script gets no `Spent:` line. Why: your dashboard shows what each item cost, and a guessed figure is worse than none.
 
 ## Report
 
