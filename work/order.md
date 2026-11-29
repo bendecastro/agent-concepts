@@ -55,3 +55,5 @@
 55. 080-starter-item-see-your-work
 56. 081-lone-driver-proof
 57. 082-pressure-test-replan-resume
+58. 083-merge-friendly-append-files
+59. 084-lint-outcome-links-from-done
