@@ -45,7 +45,7 @@ User-invoked planning orchestrator that runs the whole interactive planning fron
 - `concepts/bc-triage/`, `concepts/bc-prototype/`, `concepts/bc-improve-codebase-architecture/` — optional intake/evidence/runway skills integrated around the planning front.
 - `concepts/bc-prompting-agents/body/SKILL.md` — composition boundary and gate phrasing.
 - [fission-ai-openspec-readme.md](https://github.com/Fission-AI/OpenSpec/) — OpenSpec README; source of the living-specs (archive-merge) idea adapted into step 6 and the per-change folder adapted into steps 4/5/8 (2026-07-12).
-- [pocock-wayfinder/](../../docs/research/raw/ingested/pocock-wayfinder/SOURCE.md) — Matt Pocock's wayfinder skill (MIT, `mattpocock/skills` at `bbadaa631c37`): map of decision tickets, destination, fog of war, out of scope, typed tickets, one ticket per session, plan-don't-do; adapted into map mode (2026-11-28, `067-planning-map-mode`).
+- [pocock-wayfinder/](../../docs/research/raw/ingested/pocock-wayfinder/SOURCE.md) — Matt Pocock's wayfinder skill (MIT, `mattpocock/skills` at `bbadaa631c37`): map of decision tickets, destination, fog of war, out of scope, typed tickets, one ticket per session, plan-don't-do; adapted into map mode (2026-11-28, `067-planning-map-mode`); one-step-per-session limit removed by the owner 2026-11-29 (collided with starting every unblocked part).
 - Owner decision 2026-11-28 and the replan-experience study (run folder `2026-11-28-replan-experience`): the state-model table and review-first step (`069-plan-models-state-first`).
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 

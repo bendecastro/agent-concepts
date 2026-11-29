@@ -6,7 +6,7 @@ A **map** holds decisions, never build steps: `/bc-pipeline-to-done` never build
 
 Maps live in project files (see [Where project files go](SKILL.md#where-project-files-go)); numbering, `Source:`, `Blocked by:`, `work/order.md` placement and the worktree rule are unchanged.
 
-- **With a "Where things go" table:** a work item in work-planned with `Kind: map`. Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item>, one step per session (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, so moving it to active follows the project's normal rule. No `Dependencies:` line; the slice step asks that question.
+- **With a "Where things go" table:** a work item in work-planned with `Kind: map`. Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item> (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, so moving it to active follows the project's normal rule. No `Dependencies:` line; the slice step asks that question.
 - **Without a "Where things go" table:** `docs/changes/<slug>/map.md` (in a legacy `.bc-agent/` vault, its plans folder), holding the sections below and its steps.
 
 If asked to file the map itself in GitHub instead of in project files, record the idea and its unsettled question as one line in `work/0-ideas.md` (use the project's ideas role if it names one; without a table, note the request in `map.md` itself). Create no map issues.
@@ -35,13 +35,13 @@ Name the destination (usually what the grill settled), put settled answers in De
 
 ## Work the map
 
-When the source is a map, resolve **one** step per session; several research steps may run in parallel as subagents.
+When the source is a map, work every open step whose blockers are resolved; independent research steps may run in parallel as subagents. A grilling step is answered only by the owner.
 
-1. Read the map's sections, not every step's detail. Take the step the owner named, or the first open step whose blockers are resolved. If Slice is the only open step and Not yet specified is not empty, turn each remaining question into a grilling step asking the owner to sharpen it or rule it out of scope.
+1. Read the map's sections, not every step's detail. Take the step the owner named, or the open steps whose blockers are resolved. If Slice is the only open step and Not yet specified is not empty, turn each remaining question into a grilling step asking the owner to sharpen it or rule it out of scope.
 2. Resolve it as its type says. A grilling step with no one to answer follows the entry file's absent-owner rule.
 3. Record the answer under the step (link to a long answer in the item's or map's folder; turn a single-file item into a folder or use the project's research folder), then tick the step. Add one line to Decisions so far pointing at it.
 4. Graduate any Not yet specified question the answer made sharp into a new step, removing it from that section. When an answer shows a step or question lies past the destination, remove it and add one line to Out of scope. Update or remove steps the decision invalidates; keep Slice blocked by every other step.
-5. Stop and report the decision, the map's changes and the next step.
+5. Repeat for any step this answer unblocked. Stop when no open step is workable without a pending answer, then report the decisions, the map's changes and the next step.
 
 ## Slice
 
