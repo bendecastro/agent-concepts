@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the pipeline table in work/README.md from the open work items.
 
-Usage: python3 .bc-agent/scripts/work_index.py [--check | --json] [work-dir]
+Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --json] [work-dir]
 
 --json prints the work data of every item (all four folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
@@ -58,7 +58,10 @@ about a malformed `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +H
 line, and about any `Held by:` line in a done or dropped item. An item with
 `Ready for agent: yes` and no `Dependencies:` line is an error when its `Planned:`
 date is on or after DEPENDENCIES_REQUIRED_FROM (the date this check shipped), and
-a warning otherwise.
+a warning otherwise. When one kind of warning applies to more than three items, `--check`
+prints one line for that kind instead: the count, what is wrong, the item names and the fix
+once. `--verbose` prints every warning on its own line. Errors are never collapsed: they
+print one per line, after the warnings, so they end the output.
 Python 3.9 or later, standard library only.
 """
 from __future__ import annotations
@@ -67,8 +70,10 @@ import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
 DEFAULT_STAGES = ("now", "next", "later", "unscheduled")
 DEFAULT_TOP_KINDS = ("security", "bug", "build", "architecture")
@@ -108,6 +113,33 @@ class WorkIndexError(Exception):
 
 class StageError(WorkIndexError):
     pass
+
+
+class Finding(NamedTuple):
+    """A `--check` warning. `kind` is (what is wrong for a group of items, the fix once); findings
+    of one kind collapse to one line when there are more than three. `text` is the full line
+    --verbose prints, as before; `item` is the name a collapsed line lists."""
+    kind: tuple[str, str]
+    item: str
+    text: str
+
+
+def item_name(rel: str) -> str:
+    path = Path(rel)
+    return path.parent.name if path.name == "plan.md" else path.stem
+
+
+def print_warnings(findings: list[Finding], verbose: bool) -> None:
+    counts = Counter(finding.kind for finding in findings)
+    collapsed = set()
+    for finding in findings:
+        if verbose or counts[finding.kind] <= 3:
+            print(f"work-index: warning: {finding.text}", file=sys.stderr)
+        elif finding.kind not in collapsed:
+            collapsed.add(finding.kind)
+            names = [other.item for other in findings if other.kind == finding.kind]
+            what, fix = finding.kind
+            print(f"work-index: warning: {len(names)} {what} ({', '.join(names)}); {fix}", file=sys.stderr)
 
 
 def read_text(path: Path) -> str:
@@ -441,7 +473,7 @@ def step_records(notes: str | None) -> dict[str, list[dict]]:
     return records
 
 
-def step_record_warnings(work: Path) -> list[str]:
+def step_record_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Review:` or `Gate:` line in any item's step Notes."""
     warnings = []
     for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
@@ -453,7 +485,9 @@ def step_record_warnings(work: Path) -> list[str]:
                 for key, (label, _, fields, form) in STEP_RECORDS.items():
                     for record in step[key]:
                         if record[fields[0]] is None:
-                            warnings.append(f"{rel} step {number} has a malformed {label}: line; write `{form}`")
+                            warnings.append(Finding((f"steps have a malformed {label}: line in their Notes", f"write `{form}`"),
+                                                    f"{item_name(rel)} step {number}",
+                                                    f"{rel} step {number} has a malformed {label}: line; write `{form}`"))
     return warnings
 
 
@@ -550,7 +584,7 @@ def spent_data(outcome: str | None) -> dict | None:
     return {**dict(zip(("active", "tokens", "cost", "sources"), fields)), "text": found.group(1).strip()}
 
 
-def spent_warnings(work: Path) -> list[str]:
+def spent_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Spent:` line in any item's Outcome."""
     warnings = []
     for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
@@ -560,12 +594,15 @@ def spent_warnings(work: Path) -> list[str]:
                 continue
             data = spent_data(section(read_text(work / rel), "Outcome"))
             if data and data["active"] is None and not data["text"].startswith("not measured"):
-                warnings.append(f"{rel} has a malformed Spent: line; write `{SPENT_FORM}` "
-                                f"(python3 .bc-agent/scripts/work_spent.py <item> prints it)")
+                warnings.append(Finding(("items have a malformed Spent: line",
+                                         f"write `{SPENT_FORM}` (python3 .bc-agent/scripts/work_spent.py <item> prints it)"),
+                                        item_name(rel),
+                                        f"{rel} has a malformed Spent: line; write `{SPENT_FORM}` "
+                                        f"(python3 .bc-agent/scripts/work_spent.py <item> prints it)"))
     return warnings
 
 
-def held_by_warnings(work: Path) -> list[str]:
+def held_by_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Held by:` line, or one left in a done or dropped item."""
     warnings = []
     for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
@@ -577,9 +614,12 @@ def held_by_warnings(work: Path) -> list[str]:
             if not match:
                 continue
             if folder[0] in "34":
-                warnings.append(f"{rel} has a Held by: line but is closed; remove it")
+                warnings.append(Finding(("items have a Held by: line but are closed", "remove the lines"), item_name(rel),
+                                        f"{rel} has a Held by: line but is closed; remove it"))
             elif not HELD_BY.match(match.group(1).strip()):
-                warnings.append(f"{rel} has a malformed Held by: line; write `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`")
+                form = "write `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`"
+                warnings.append(Finding(("items have a malformed Held by: line", form), item_name(rel),
+                                        f"{rel} has a malformed Held by: line; {form}"))
     return warnings
 
 
@@ -611,17 +651,19 @@ def work_data(work: Path, stages: tuple[str, ...]) -> dict:
     return {"format_version": JSON_FORMAT_VERSION, "stages": list(stages), "items": items}
 
 
-def unplanned_items(work: Path) -> list[str]:
+def unplanned_items(work: Path) -> list[Finding]:
     """Items in 1-planned/ without a `Planned:` line (bc-plan-to-pipeline writes it)."""
     missing = []
     for name in entries(work, "1-planned"):
         rel = f"1-planned/{name}/plan.md" if (work / "1-planned" / name).is_dir() else f"1-planned/{name}"
         if (work / rel).is_file() and not re.search(r"^Planned:", read_text(work / rel), re.M):
-            missing.append(rel)
+            missing.append(Finding(("items have no Planned: line", "run bc-plan-to-pipeline on each before it moves to 2-active/"),
+                                   item_name(rel),
+                                   f"{rel} has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
     return missing
 
 
-def missing_dependencies(work: Path) -> tuple[list[str], list[str]]:
+def missing_dependencies(work: Path) -> tuple[list[str], list[Finding]]:
     """Ready items without a `Dependencies:` line: (errors for items planned on or after
     DEPENDENCIES_REQUIRED_FROM, warnings for older or undated ones)."""
     errors, warnings = [], []
@@ -634,15 +676,20 @@ def missing_dependencies(work: Path) -> tuple[list[str], list[str]]:
             if not re.search(r"^Ready for agent:[ \t]*yes[ \t]*$", text, re.M | re.I) or re.search(r"^Dependencies:", text, re.M):
                 continue
             planned = re.search(r"^Planned:.*?(\d{4}-\d{2}-\d{2})", text, re.M)
-            message = (f"{rel} is ready for an agent but has no Dependencies: line; write `Dependencies: none new`, "
-                       "`Dependencies: may add <name> (<why>) (owner's answer, <date>)`, or the owner's refusal")
-            (errors if planned and planned.group(1) >= DEPENDENCIES_REQUIRED_FROM else warnings).append(message)
+            fix = ("write `Dependencies: none new`, `Dependencies: may add <name> (<why>) (owner's answer, <date>)`, "
+                   "or the owner's refusal")
+            message = f"{rel} is ready for an agent but has no Dependencies: line; {fix}"
+            if planned and planned.group(1) >= DEPENDENCIES_REQUIRED_FROM:
+                errors.append(message)
+            else:
+                warnings.append(Finding(("items are ready for an agent but have no Dependencies: line", fix),
+                                        item_name(rel), message))
     return errors, warnings
 
 
 def main(argv: list[str]) -> int:
     check = "--check" in argv
-    paths = [arg for arg in argv if arg not in ("--check", "--json")]
+    paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose")]
     work = Path(paths[0]) if paths else Path(__file__).resolve().parents[2] / "work"
     try:
         if "--json" in argv:
@@ -657,13 +704,9 @@ def main(argv: list[str]) -> int:
         updated = readme[:start] + block + readme[end + len(END):]
         if check:
             project = work.resolve().parent
-            for rel in unplanned_items(work):
-                print(f"work-index: warning: {rel} has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/", file=sys.stderr)
-            for warning in held_by_warnings(work) + step_record_warnings(work) + spent_warnings(work):
-                print(f"work-index: warning: {warning}", file=sys.stderr)
             dependency_errors, dependency_warnings = missing_dependencies(work)
-            for warning in dependency_warnings:
-                print(f"work-index: warning: {warning}", file=sys.stderr)
+            print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work)
+                           + spent_warnings(work) + dependency_warnings, "--verbose" in argv)
             errors = owner_order_errors(work, read_stages(project), read_top_kinds(project)) + dependency_errors
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
