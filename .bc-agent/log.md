@@ -2688,3 +2688,6 @@ An open work item's `## Outcome` links now resolve from `work/3-done/<current mo
 
 ## [2026-11-29] implement | bc-grilling hands open questions to bc-plan-to-pipeline's map check
 085: a standalone grill no longer drafts a breakdown, and a finished grilling with unsettled questions now charts a map; pressure test on Haiku low master 0/3, changed 3/3, control 3/3. Map mode also drops the one-step-per-session limit (owner).
+
+## [2026-11-29] implement | cheap checks first, every failure in one pass
+Kernel Verification: targeted tests chosen by searching what the change affects; integrating session runs every fast suite before a full gate; long runs report all failures; flaky test failing twice is a failure. Scaffold gets a quick gate and no-fail-fast `scripts/gate`; durable-subagents and dispatching point to the kernel. Pressure: Terra low pre-change 4/8 vs changed 8/8.

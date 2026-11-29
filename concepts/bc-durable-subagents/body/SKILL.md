@@ -56,7 +56,7 @@ After applying a valid patch, verify the resulting diff/tree before any commit o
 
 **Parent integration on receipt.** On the first turn a completed worktree result is in front of the parent — a completion wake, status poll, or user report — apply its validated handoff patch or integrate its validated full commit range before any other dispatch. This is completion-wake behavior, never a reason to block or wait on the launch turn; rule 2 remains intact.
 
-**Full gate on the integrated tree.** After integrating, start the project's full gate (through the project's or machine's offload/heavy-run wrapper if its instructions name one; otherwise run the gate directly) in the background with a completion wake, and dispatch the independent reviewer on the same tree in parallel; record the tree SHA (`git rev-parse HEAD^{tree}`) and the gate result. The reviewer reports the gate as pending; the parent combines the gate result with the review verdict before landing. Never wait with sleep or poll loops. Why: the gate and the review are independent, so running them in sequence doubles the wait.
+**Full gate on the integrated tree.** After integrating and once every fast suite passes on that tree (kernel Verification), start the project's full gate (through the project's or machine's offload/heavy-run wrapper if its instructions name one; otherwise run the gate directly) in the background with a completion wake, and dispatch the independent reviewer on the same tree in parallel; record the tree SHA (`git rev-parse HEAD^{tree}`) and the gate result. The reviewer reports the gate as pending; the parent combines the gate result with the review verdict before landing. Never wait with sleep or poll loops. Why: the gate and the review are independent, so running them in sequence doubles the wait.
 
 Artifacts are scratch, not knowledge. Anything worth keeping gets explicitly promoted into the repo, a concept, or a note; the run directory is disposable by design. For worktree workers, the Git commit and harness patch are the durable handoff records used before that promotion.
 
@@ -85,7 +85,8 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   The returned summary is not the only copy of those records.
 - For implementation/testing: follow kernel Storage safety; run pytest through
   the configured guarded runner or, if absent, plain `pytest` with `tmp_path`
-  for test fixtures and cleanup even on failure. Never use custom `--basetemp`. Run only these targeted checks: <test files or IDs, typecheck, lint>.
+  for test fixtures and cleanup even on failure. Never use custom `--basetemp`. Run only these targeted checks: <test files or IDs, typecheck, lint>,
+  plus tests found by searching for what your change affects (kernel Verification); say what you searched.
   No browser/e2e tests and no full gate; the parent runs it on the integrated tree.
   Why: fresh workers must not multiply full suites or unmanaged test roots.
 ```

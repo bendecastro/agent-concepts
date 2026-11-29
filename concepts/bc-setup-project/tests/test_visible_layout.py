@@ -839,6 +839,10 @@ def test_validation_page_has_owned_stages_with_budgets(tmp_path, archetype):
     assert 'combines the gate result with the review verdict before landing' in full
     assert 'one full gate at a time' in full.lower()
     assert 'only the failing tests' in full
+    assert 'known-flaky list' in full
+    assert 'every stage even after one fails' in full
+    quick = text.split('## Quick gate')[1].split('## Full gate')[0]
+    assert 'scripts/gate quick' in quick and 'only\nwhen it passes' in quick
     assert 'two over-budget runs in a row' in full.lower()
     assert '## Release' in text
 
@@ -853,6 +857,22 @@ def test_gate_stub_is_executable_and_fails_until_filled(tmp_path):
     result = subprocess.run([str(gate)], cwd=root, capture_output=True, text=True)
     assert result.returncode != 0
     assert 'scripts/gate' in result.stderr
+
+
+def test_gate_template_reports_every_failed_stage_and_has_quick_mode(tmp_path):
+    root = _scaffold(tmp_path, 'code')
+    gate = root / 'scripts/gate'
+    text = gate.read_text()
+    todo = next(line for line in text.splitlines() if line.startswith('stage todo '))
+    text = text.replace(todo, 'stage first false\nstage second false')
+    text = text.replace('  : # stage e2e <all browser/e2e tests>', '  stage slow false')
+    gate.write_text(text)
+    full = subprocess.run([str(gate)], cwd=root, capture_output=True, text=True)
+    assert full.returncode != 0
+    assert 'failed stages: first second slow' in full.stderr
+    quick = subprocess.run([str(gate), 'quick'], cwd=root, capture_output=True, text=True)
+    assert quick.returncode != 0
+    assert 'failed stages: first second\n' in quick.stderr
 
 
 def test_ci_workflow_runs_gate_on_clean_checkout(tmp_path):

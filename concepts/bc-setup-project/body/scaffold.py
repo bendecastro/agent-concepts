@@ -788,7 +788,8 @@ first test or build step lands.
 ## While working
 
 Owner: the worker, job or reviewer. Run targeted checks only: typecheck, lint, and the unit
-tests affected by the change (name the test files or IDs). Budget: 60 s. Workers, jobs and
+tests affected by the change (name the test files or IDs; find them by searching the tests for
+the changed names, messages and user-typed strings, not by file name). Budget: 60 s. Workers, jobs and
 reviewers run no browser or e2e tests and not the full gate.
 Why: each full run costs minutes and parallel workers multiply it; the full gate runs once on
 the integrated tree.
@@ -799,11 +800,18 @@ the integrated tree.
 # TODO: <run the named unit tests>
 ```
 
+## Quick gate
+
+Owner: the session that integrates changes. `scripts/gate quick` runs the fast stages only
+(typecheck, lint, every unit test). Run it on the integrated tree and start the full gate only
+when it passes. Why: a minute here saves a full gate run that a fast suite would have failed.
+
 ## Full gate
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
-so CI runs the same file on a clean checkout. Start it in the background with a wake, through
+so CI runs the same file on a clean checkout. It runs every stage even after one fails and
+ends with a list of the failed stages, so one run shows every failure. Start it in the background with a wake, through
 the machine's offload wrapper if its agent instructions name one; otherwise run the script directly.
 Budget 300 s, measured, not enforced:
 pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
@@ -819,7 +827,8 @@ scripts/gate
   Why: the same tree gives the same result; a second run only adds minutes.
 - Run one full gate at a time on a host; queue the others (an offload wrapper may do this).
   Why: two gates on one host slow each other and the owner's machine.
-- For a flaky failure, rerun only the failing tests, never the whole gate in a loop.
+- For a flaky failure, rerun only the failing tests, never the whole gate in a loop. A test
+  that fails on the rerun too is a failure, even when it is on a known-flaky list.
 - Budget: 5 minutes on the host that runs it. After two over-budget runs in a row, open a work item
   to make the gate fast again before more feature work.
   Why: an unmeasured gate only grows, and every later change pays for it.
@@ -867,16 +876,32 @@ GATE_SCRIPT = """#!/usr/bin/env bash
 # CI runs this file unchanged. Agents run it through the machine's offload wrapper if its agent
 # instructions name one; otherwise run the script directly.
 # Stages and owners: .bc-agent/conventions/validation.md
-set -euo pipefail
+# `scripts/gate quick` runs the fast stages only. Every stage runs even after one fails, and the
+# summary lists all failures, so one run shows every failure.
+set -uo pipefail
 
-# TODO: replace the lines below with the real steps, in order, for example:
-# <install command>
-# <typecheck command>
-# <lint command>
-# <all tests, including every browser/e2e test>
-# <build command>
-echo "scripts/gate: no gate steps yet; fill in this file (see .bc-agent/conventions/validation.md)" >&2
-exit 1
+failed=()
+stage() {  # stage <name> <command...>
+  echo "== $1"
+  if ! "${@:2}"; then failed+=("$1"); fi
+}
+
+# TODO: replace the lines below with the real steps, cheapest first, for example:
+# stage install <install command>
+# stage typecheck <typecheck command>
+# stage lint <lint command>
+# stage unit <all unit tests>
+stage todo sh -c 'echo "scripts/gate: no gate steps yet; fill in this file (see .bc-agent/conventions/validation.md)" >&2; exit 1'
+if [ "${1:-}" != quick ]; then
+  : # stage e2e <all browser/e2e tests>
+  : # stage build <build command>
+fi
+
+if [ ${#failed[@]} -gt 0 ]; then
+  echo "scripts/gate: failed stages: ${failed[*]}" >&2
+  exit 1
+fi
+echo "scripts/gate: all stages passed"
 """
 
 CI_WORKFLOW = """# Runs the full gate on a clean checkout. Before landing, check the latest trunk run.
