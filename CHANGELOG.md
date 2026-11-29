@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Lint accepts an open work item's `## Outcome` links when they resolve from the done month folder the item will move to, so active items no longer report them as broken.
+
 ## [0.6.0] - 2026-11-29
 
 Review loops now stop and send the work back to planning instead of fixing forever, plans model shared state before building, and the work-item rules say who writes what. Existing projects adopt the new work-item lines through `MIGRATIONS.md`.

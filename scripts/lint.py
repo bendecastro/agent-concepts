@@ -16,6 +16,7 @@ import subprocess
 import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -181,13 +182,34 @@ def historical_record(md: Path) -> bool:
     return False
 
 
+OPEN_WORK_FOLDERS = {("work", "1-planned"), ("work", "2-active")}
+
+
+def split_outcome_section(text: str) -> tuple[str, str]:
+    """(text outside ## Outcome, text of ## Outcome up to the next ## heading)."""
+    rest, outcome, in_outcome = [], [], False
+    for line in text.splitlines(keepends=True):
+        if line.startswith("## "):
+            in_outcome = line.strip() == "## Outcome"
+        (outcome if in_outcome else rest).append(line)
+    return "".join(rest), "".join(outcome)
+
+
 def lint_links(issues: list[Issue]) -> None:
+    # An open item's Outcome links are written for work/3-done/<YYYY-MM>/, where it will live once done.
+    done_month = ROOT / "work" / "3-done" / date.today().strftime("%Y-%m")
     for md in workspace_markdown():
         if historical_record(md):
             continue
         text = read(md)
+        outcome = ""
+        if md.relative_to(ROOT).parts[:2] in OPEN_WORK_FOLDERS:
+            text, outcome = split_outcome_section(text)
         for link in markdown_links(text):
             if not link_target_exists(md.parent, link):
+                issues.append(Issue("ERROR", f"broken markdown link in {rel(md)}: {link}"))
+        for link in markdown_links(outcome):
+            if not (link_target_exists(md.parent, link) or link_target_exists(done_month, link)):
                 issues.append(Issue("ERROR", f"broken markdown link in {rel(md)}: {link}"))
 
 
