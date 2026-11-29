@@ -34,7 +34,7 @@ Report: the reflection report of 2026-11-29 for that session, proposal 1 (in the
   Review: approved by re-reviewer 2026-11-29 (two Minor notes, fixed by the integrator: mixed plan-and-code reviews keep the code recommendation; CONCEPT.md wording)
 - [x] **Pressure test, both arms.** Blocked by: Add the plan-under-review clause to the stop rule. Done when the scenario and the control are stored under `concepts/bc-code-review/tests/` with results: the plan scenario fails on the unchanged text and holds on the changed text, the control holds on both, run on the model named in the private pressure-test file with the baseline blind to the concept. Out of scope: tuning other clauses the test happens to expose (file them).
 - [x] **Deploy and record.** Blocked by: Pressure test, both arms. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the gate passes and the change is committed. Out of scope: the release, which follows the releasing guide for the integrated batch.
-  Gate: pass PYTEST_CMD=bc-pytest scripts/gate at 43fb657 2026-11-29
+  Gate: pass scripts/gate at 43fb657 2026-11-29
 
 ## Outcome
 
