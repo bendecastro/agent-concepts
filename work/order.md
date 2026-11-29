@@ -57,3 +57,5 @@
 57. 082-pressure-test-replan-resume
 58. 083-merge-friendly-append-files
 59. 084-lint-outcome-links-from-done
+60. 086-stop-rule-for-plan-reviews
+61. 087-work-index-collapses-repeated-warnings
