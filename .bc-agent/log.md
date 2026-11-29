@@ -2678,3 +2678,6 @@ Audit blocker cleared by the bc-plan-to-pipeline replan-resume test (changed 3/3
 
 ## [2026-11-29] test | stranger end-to-end on 0.6.0
 Passed from npm, review loop 7/7 and the single-driver build landed. Closed the review-loop naming idea.
+
+## [2026-11-29] implement | merge-friendly log and work index
+Added `.gitattributes` (union for `.bc-agent/log.md`) and `scripts/work_index_merge_driver.py` for `work/README.md`, set up once per clone with `--install`. CHANGELOG stays a normal merge: union misfiles lines across a release cut.

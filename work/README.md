@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [083-merge-friendly-append-files](2-active/083-merge-friendly-append-files.md) | active, ready for agent | — | — | landing a worker branch stops on `.bc-agent/log.md` and `work/README.md` almost every time (081 landing, resolved by a hand-written regex), and one earlier lan… | 0/1 |
+| 1 | [083-merge-friendly-append-files](2-active/083-merge-friendly-append-files.md) | active, ready for agent | — | — | landing a worker branch stops on `.bc-agent/log.md` and `work/README.md` almost every time (081 landing, resolved by a hand-written regex), and one earlier lan… | 1/1 |
 | 2 | [084-lint-outcome-links-from-done](2-active/084-lint-outcome-links-from-done.md) | active, ready for agent | — | — | an item's `## Outcome` must link relative to `work/3-done/<YYYY-MM>/`, where it will live once done, so while it sits in `work/2-active/` lint reports every Ou… | 0/1 |
 
 - [Ideas](0-ideas.md): 14

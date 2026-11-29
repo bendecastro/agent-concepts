@@ -21,6 +21,10 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Add the attributes, driver and setup, with tests. Blocked by: nothing. Done when the requirements hold, the new test passes, `.bc-agent/log.md` and CHANGELOG `[Unreleased]` have a line, and `python3 scripts/lint.py` shows 0 ERROR (apart from this item's Outcome links before its move to done).
+- [x] Add the attributes, driver and setup, with tests. Blocked by: nothing. Done when the requirements hold, the new test passes, `.bc-agent/log.md` and CHANGELOG `[Unreleased]` have a line, and `python3 scripts/lint.py` shows 0 ERROR (apart from this item's Outcome links before its move to done).
 
 ## Outcome
+
+Done 2026-11-29. [`.gitattributes`](../../../.gitattributes) union-merges `.bc-agent/log.md` and sends `work/README.md` to [`scripts/work_index_merge_driver.py`](../../../scripts/work_index_merge_driver.py), installed once per clone with `--install` (documented under Work items in [.bc-agent/AGENTS.md](../../../.bc-agent/AGENTS.md)). While a driver runs the working tree still holds our side, so the driver rebuilds the merged `work/` and `.bc-agent/` with `git merge-tree` from HEAD and the `GITHEAD_<sha>` branch, regenerates the index there and writes it to `%A`; it exits 1 (a normal conflict) outside `git merge` (rebase, cherry-pick), when an item file conflicts, when README text outside the markers differs, or when `work_index.py` fails. Tests: [`scripts/tests/test_work_index_merge_driver.py`](../../../scripts/tests/test_work_index_merge_driver.py).
+
+`CHANGELOG.md` is not union-merged: when one side cuts a release (a new `## [x.y.z]` heading under `[Unreleased]`) and the other adds an `[Unreleased]` line, union silently files that line at the end of the new release section (reproduced in a scratch repo). Two branches' `[Unreleased]` lines therefore still conflict as before.
