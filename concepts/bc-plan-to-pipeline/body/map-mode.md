@@ -6,7 +6,7 @@ A **map** holds decisions, never build steps: `/bc-pipeline-to-done` never build
 
 Maps live in project files (see [Where project files go](SKILL.md#where-project-files-go)); numbering, `Source:`, `Blocked by:`, `work/order.md` placement and the worktree rule are unchanged.
 
-- **With a "Where things go" table:** a work item in work-planned with `Kind: map`. Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item> (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, so moving it to active follows the project's normal rule. No `Dependencies:` line; the slice step asks that question.
+- **With a "Where things go" table:** a work item in work-planned whose header line is `Kind: map`, never the work's own kind (feature, bug and so on go on the build items Slice creates). Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item> (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, so moving it to active follows the project's normal rule. No `Dependencies:` line; the slice step asks that question.
 - **Without a "Where things go" table:** `docs/changes/<slug>/map.md` (in a legacy `.bc-agent/` vault, its plans folder), holding the sections below and its steps.
 
 If asked to file the map itself in GitHub instead of in project files, record the idea and its unsettled question as one line in `work/0-ideas.md` (use the project's ideas role if it names one; without a table, note the request in `map.md` itself). Create no map issues.
