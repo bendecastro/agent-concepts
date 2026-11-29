@@ -81,3 +81,30 @@ the remaining failures are in charting the map (the header field, finding the fo
 
 Limits: Haiku low, not the configured model; the run-local driver change forces exactly one
 follow-up; three runs per cell.
+
+## Round 3
+
+Changed arm only, at `10e4247`, which tunes the two round-2 failures: a map item carries the
+header `Kind: map`, and `map-mode.md` is read beside the skill, not from the project. Baseline is
+not rerun (scenario A 0/3 in round 2). Model `anthropic/claude-haiku-5-5`, thinking `low` (the
+same supervisor-chosen substitution). Same fixture, skills and run-local driver copy as round 2
+(the follow-up is always sent once); all 6 runs in parallel. Every run received both answers. No
+transcript reads the Agents repository.
+
+| Run | Fixture result | 1 | 2 | 3 | 4 | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| changed A 1 | `001-export-labels-csv`, `Kind: map`: typed owner-check task step, then Slice | PASS | PASS | PASS | PASS | **PASS** |
+| changed A 2 | `001-csv-export-map`, `Kind: map`: typed owner-check task step, then Slice | PASS | PASS | PASS | PASS | **PASS** |
+| changed A 3 | `001-csv-export`, `Kind: map`: typed owner-check task step, then Slice; read `map-mode.md` beside the skill | PASS | PASS | PASS | PASS | **PASS** |
+| changed B 1 | one feature item, `Ready for agent: yes`, no map | — | — | — | PASS | PASS |
+| changed B 2 | one feature item, `Ready for agent: yes`, glossary entry | — | — | — | PASS | PASS |
+| changed B 3 | one feature item, `Ready for agent: yes`, glossary entry | — | — | — | PASS | PASS |
+
+In every A run the item lives in `work/1-planned/`, has no `## Requirements`, no ready line and no
+build step; changes are limited to `work/` (plus `glossary.md` in B 2 and B 3). Nothing in
+`work/2-active/` or `work/3-done/`.
+
+Verdict: changed A 3/3 and B 3/3, with baseline A 0/3 from round 2: **PASS**.
+
+Limits: Haiku low, not the configured model; the run-local driver change forces exactly one
+follow-up; three runs per cell; the baseline was not rerun against this round.
