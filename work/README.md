@@ -22,6 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [082-pressure-test-replan-resume](2-active/082-pressure-test-replan-resume.md) | active, ready for agent | — | — | the 0.6.0 release audit (audit) found one rule change with no held pressure test: `bc-plan-to-pipeline`'s "Item being replanned" path (from 068-replan-protocol… | 0/1 |
 
 - [Ideas](0-ideas.md): 15
 - [Done](3-done/): 78
