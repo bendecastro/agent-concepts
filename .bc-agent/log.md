@@ -2669,3 +2669,6 @@ The "Why" clauses in bc-pipeline-to-done source-work-items, bc-plan-to-pipeline 
 
 ## [2026-11-29] lint | release audit for v0.6.0 (blocked)
 Wrote `docs/research/2026-11-29-release-audit-0.6.0.md` (releasing step 2): rule changes from items 068–081 with their Terra tests and commit times, wording changes, and how the 2026-11-28 private-versus-public items ended. Blocker: bc-plan-to-pipeline's "Item being replanned" resume path (068, with 069's state-model clause) has no held test; preparation stopped before step 3.
+
+## [2026-11-29] test | bc-plan-to-pipeline replan resume (082)
+Pressure-tested the Item being replanned path on Terra low in a clean home: changed 3/3, master v0.5.1 0/3 (master dropped the item's state model). No tune. Results in `concepts/bc-plan-to-pipeline/tests/pressure-replan-resume-results-2026-11-29.md`; clears the v0.6.0 release blocker.
