@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 
-- [Ideas](0-ideas.md): 15
+- [Ideas](0-ideas.md): 14
 - [Done](3-done/): 79
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->

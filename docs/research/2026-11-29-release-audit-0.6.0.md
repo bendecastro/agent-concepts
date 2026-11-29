@@ -61,4 +61,8 @@ Rerun as a run folder outside the repository, 2026-11-28, with three reports: ru
 - `069` untested paths: the drain running a review-only first step, and the executable-model branch (read check above).
 - `070` untested: a packet written through bc-dispatching-parallel-agents carrying the removal check, and the drain driver amending a step at landing.
 - `074`: the fixer-limit scenario showed no defect on this model (master 3/3).
-- `081`: the live check is the next stranger end-to-end run.
+- `081`: the live check is the next stranger end-to-end run — passed on 0.6.0 ([record](2026-11-29-stranger-end-to-end-0.6.0.md)).
+
+## Stranger end-to-end (step 11)
+
+Passed on `npm:agent-concepts@0.6.0`, every check including the full review loop: [record](2026-11-29-stranger-end-to-end-0.6.0.md).

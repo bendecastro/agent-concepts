@@ -2675,3 +2675,6 @@ Pressure-tested the Item being replanned path on Terra low in a clean home: chan
 
 ## [2026-11-29] implement | prepare release 0.6.0
 Audit blocker cleared by the bc-plan-to-pipeline replan-resume test (changed 3/3, v0.5.1 body 0/3); no body changed since the audit. Version 0.6.0 in package.json and plugin manifests, CHANGELOG entry grouped for installers, README install pins moved to v0.6.0. Tag, push and soak left to the integrating session.
+
+## [2026-11-29] test | stranger end-to-end on 0.6.0
+Passed from npm, review loop 7/7 and the single-driver build landed. Closed the review-loop naming idea.
