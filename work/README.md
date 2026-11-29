@@ -22,6 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [085-grilling-hands-off-to-map-check](2-active/085-grilling-hands-off-to-map-check.md) | active | — | — | a grilling run on its own ended at "confirm the scope", then the agent wrote build items from its own head and the owner approved them, while questions the ses… | 0/4 |
 
 - [Ideas](0-ideas.md): 14
 - [Done](3-done/): 81
