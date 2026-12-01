@@ -2706,3 +2706,6 @@ Terra low: scenario changed 3/3, master 0/3; grilling control 3/3 both. Found un
 
 ## [2026-12-01] implement | prepare release 0.7.0
 Release audit (docs/research/2026-12-01-release-audit-0.7.0.md), private-versus-public comparison with no new gaps, version 0.7.0, changelog, README pins.
+
+## [2026-12-01] deploy | release 0.7.0
+Tagged v0.7.0, npm next then latest after the stranger test (all checks pass except check 7, partial; owner chose to promote). Item 089 done.

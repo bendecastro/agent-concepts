@@ -22,9 +22,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [089-release-0.7.0](2-active/089-release-0.7.0.md) | active | — | — | 36 commits since v0.6.0 (items 083 to 088) carry new rules (review stop on a plan review and on a Level 3 flag, cheap checks first, map mode working every unbl… | 3/5 |
 
-- [Ideas](0-ideas.md): 16
-- [Done](3-done/): 85
+- [Ideas](0-ideas.md): 17
+- [Done](3-done/): 86
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->

@@ -13,9 +13,12 @@ Blocked by: nothing
 - [x] **Pressure-test map mode's work-every-unblocked-step rule.** `bc-plan-to-pipeline` `body/map-mode.md` (commit 9ebf701) changed from one step per session to every open unblocked step, with grilling steps answered only by the owner; no scenario exercised it. Done when a scenario and results under `concepts/bc-plan-to-pipeline/tests/` show master (05d267a) failing at least once and changed (HEAD) holding 3/3, with a grilling-step control, on the configured pressure-test model.
 - [x] **Private-versus-public comparison.** Three reports (rules, Pi extensions and roles, concepts/overlays/helpers) in a run folder outside the repository; gaps filed as work items. Done when the reports exist and each finding is sorted.
 - [x] **Release audit.** `docs/research/2026-12-01-release-audit-0.7.0.md`: rule changes since v0.6.0 with the test covering each, wording changes, the comparison's run folder. Blocked by: both steps above.
-- [ ] **Prepare and tag.** Releasing steps 3 to 8: version, changelog, README, release_check, gate green, tag pushed. Blocked by: Release audit.
-- [ ] **Soak and promote.** Releasing steps 9 to 12: release workflow green, stranger end-to-end test on the `next` version passes, `latest` promoted. Blocked by: Prepare and tag.
+- [x] **Prepare and tag.** Releasing steps 3 to 8: version, changelog, README, release_check, gate green, tag pushed. Blocked by: Release audit.
+- [x] **Soak and promote.** Releasing steps 9 to 12: release workflow green, stranger end-to-end test on the `next` version passes, `latest` promoted. Blocked by: Prepare and tag.
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Released. v0.7.0 tagged on `5a0e7d5`; the release workflow published npm `next`; npm `latest` promoted to 0.7.0 on 2026-12-01 (`npm view agent-concepts dist-tags`: latest 0.7.0, next 0.7.0). The map-mode test passed (changed 3/3, master 0/3). The private-versus-public comparison found no new gaps. Audit: [release audit](../../../docs/research/2026-12-01-release-audit-0.7.0.md). The stranger end-to-end test passed every check except review-loop check 7, which was partial (it recommended replanning but did not name `/bc-plan-to-pipeline`) ([record](../../../docs/research/2026-12-01-stranger-end-to-end-0.7.0.md)). The owner chose to promote anyway; the gap is filed in `work/0-ideas.md`.
+
+Gate: `bc-offload -- scripts/gate` on `5a0e7d5`: 790 passed, 5 skipped; GitHub gate and fresh-install (Ubuntu, macOS) green; release workflow green.
+Review: not reviewed (release chore; rule changes were reviewed in their own items)
