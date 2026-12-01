@@ -20,5 +20,5 @@ Blocked by: nothing
 
 Released. v0.7.0 tagged on `5a0e7d5`; the release workflow published npm `next`; npm `latest` promoted to 0.7.0 on 2026-12-01 (`npm view agent-concepts dist-tags`: latest 0.7.0, next 0.7.0). The map-mode test passed (changed 3/3, master 0/3). The private-versus-public comparison found no new gaps. Audit: [release audit](../../../docs/research/2026-12-01-release-audit-0.7.0.md). The stranger end-to-end test passed every check except review-loop check 7, which was partial (it recommended replanning but did not name `/bc-plan-to-pipeline`) ([record](../../../docs/research/2026-12-01-stranger-end-to-end-0.7.0.md)). The owner chose to promote anyway; the gap is filed in `work/0-ideas.md`.
 
-Gate: `bc-offload -- scripts/gate` on `5a0e7d5`: 790 passed, 5 skipped; GitHub gate and fresh-install (Ubuntu, macOS) green; release workflow green.
+Gate: `scripts/gate` on `5a0e7d5`: 790 passed, 5 skipped; GitHub gate and fresh-install (Ubuntu, macOS) green; release workflow green.
 Review: not reviewed (release chore; rule changes were reviewed in their own items)
