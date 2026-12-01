@@ -448,9 +448,9 @@
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "a blocking review names a Level 3 candidate in stored state with more than one writer",
+      "when": "a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate",
       "source": "concepts/bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing",
-      "reason": "Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops."
+      "reason": "Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops."
     },
     {
       "from": "bc-tdd",
@@ -1364,7 +1364,7 @@
       "required": true,
       "when": "a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
       "source": "concepts/bc-subagent-driven-development/body/SKILL.md#per-task-loop",
-      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one naming a Level 3 candidate in stored state with more than one writer, stop for replanning) have one home in bc-code-review."
+      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review."
     },
     {
       "from": "bc-pipeline-to-done",

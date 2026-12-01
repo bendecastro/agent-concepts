@@ -41,8 +41,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and checks new test files against tdd’s Test layout norms.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
-- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a blocking review names a Level 3 candidate in stored state with more than one writer.
-  Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops.
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate.
+  Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when reviewing tests, the Test levels block or a Level 3 proof.

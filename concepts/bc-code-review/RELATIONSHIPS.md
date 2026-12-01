@@ -31,8 +31,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and checks new test files against tdd’s Test layout norms.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
-- depends on `bc-tdd`'s contract — required, when a blocking review names a Level 3 candidate in stored state with more than one writer.
-  Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops.
+- depends on `bc-tdd`'s contract — required, when a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate.
+  Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops.
   Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-tdd` — required, when reviewing tests, the Test levels block or a Level 3 proof.
@@ -54,5 +54,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#every-proposal-names-its-home)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
-  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one naming a Level 3 candidate in stored state with more than one writer, stop for replanning) have one home in bc-code-review.
+  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review.
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#per-task-loop)

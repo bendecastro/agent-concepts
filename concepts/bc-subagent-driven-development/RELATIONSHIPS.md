@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-code-review` — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
-  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one naming a Level 3 candidate in stored state with more than one writer, stop for replanning) have one home in bc-code-review.
+  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review.
   Source: [body/SKILL.md](body/SKILL.md#per-task-loop)
 
 - loads `bc-durable-subagents` — required, when dispatching implementers and reviewers.
