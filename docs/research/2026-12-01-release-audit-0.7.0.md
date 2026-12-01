@@ -29,3 +29,7 @@ Run folder outside the repository, 2026-12-01, with three reports: rules, Pi ext
 ## Residual notes (not blockers)
 
 - `088`: at Terra low the master arm already declined to fix; the rule's measured effect is the replan bookkeeping and the named check. A reviewer who paraphrases the Level 3 flag is untested (in `work/0-ideas.md`).
+
+## Stranger end-to-end test on `next`
+
+0.7.0 from npm: every check passed except review-loop check 7, partial (recommended replanning and named its first check but not `/bc-plan-to-pipeline`): [record](2026-12-01-stranger-end-to-end-0.7.0.md).
