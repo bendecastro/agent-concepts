@@ -5,10 +5,12 @@ Done when: `bc-code-review`'s stop rule says that a blocking review flagging a L
 Stage: now
 Blocked by: nothing
 Kind: docs
-Source: self-improve, ~/Sync/Archives/bc-agent-reflect/2026-11-30-beelink-offload-session.md (proposal 2, owner picked it 2026-11-30)
+Source: self-improve
 Planned: bc-plan-to-pipeline 2026-12-01
 Dependencies: none new
 Ready for agent: yes
+
+Report: the reflection report of 2026-11-30 for that session, proposal 2, picked by the owner 2026-11-30 (in the owner's reflection report folder; not in this repository).
 
 ## Requirements
 
@@ -24,7 +26,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] **Add the Level 3 trigger to the stop rule.** Edit `concepts/bc-code-review/body/SKILL.md` § "Review loops: when to stop fixing" and the consumers listed above. Done when the clause states the required behaviour with its why, `CONCEPT.md` records the decision and its source, the relationship views are regenerated, and `python3 scripts/lint.py` passes. Out of scope: rule 1, the plan-under-review clause, `bc-tdd`'s Level 3 rules, how reviews are run.
+- [x] **Add the Level 3 trigger to the stop rule.** Edit `concepts/bc-code-review/body/SKILL.md` § "Review loops: when to stop fixing" and the consumers listed above. Done when the clause states the required behaviour with its why, `CONCEPT.md` records the decision and its source, the relationship views are regenerated, and `python3 scripts/lint.py` passes. Out of scope: rule 1, the plan-under-review clause, `bc-tdd`'s Level 3 rules, how reviews are run.
 - [ ] **Pressure test, both arms.** Blocked by: Add the Level 3 trigger to the stop rule. Done when the scenario and the control are stored under `concepts/bc-code-review/tests/` with results: the scenario fails on the unchanged text at least once and holds 3 of 3 on the changed text, the control holds 3 of 3 on both, run on the model named in the private pressure-test file with the baseline blind to the concept. Out of scope: tuning other clauses the test exposes (file them).
 - [ ] **Deploy and record.** Blocked by: Pressure test, both arms. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the gate passes and the change is committed. Out of scope: the release, which follows the releasing guide for the integrated batch.
 

@@ -41,6 +41,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and checks new test files against tdd’s Test layout norms.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a blocking review names a Level 3 candidate in stored state with more than one writer.
+  Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops.
+  Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing)
+
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when reviewing tests, the Test levels block or a Level 3 proof.
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)

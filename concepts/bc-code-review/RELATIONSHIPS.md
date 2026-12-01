@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
 - hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
-  For a code change, recommends the owner return the item to planning; for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
+  For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
   Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
@@ -30,6 +30,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - depends on `bc-tdd`'s contract — required, when Standards review of new or changed tests.
   Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and checks new test files against tdd’s Test layout norms.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
+
+- depends on `bc-tdd`'s contract — required, when a blocking review names a Level 3 candidate in stored state with more than one writer.
+  Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops.
+  Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-tdd` — required, when reviewing tests, the Test levels block or a Level 3 proof.
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
@@ -50,5 +54,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#every-proposal-names-its-home)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
-  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) have one home in bc-code-review.
+  The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one naming a Level 3 candidate in stored state with more than one writer, stop for replanning) have one home in bc-code-review.
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#per-task-loop)

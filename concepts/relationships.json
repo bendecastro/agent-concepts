@@ -444,6 +444,15 @@
       "reason": "Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical."
     },
     {
+      "from": "bc-code-review",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a blocking review names a Level 3 candidate in stored state with more than one writer",
+      "source": "concepts/bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing",
+      "reason": "Rule 3 of the stop rule fires on tdd's `Level 3 candidate` line for a risk-class component and relies on its meaning (model the states before more code); a change to that line's name or risk classes changes when the loop stops."
+    },
+    {
       "from": "bc-tdd",
       "to": "bc-pipeline-to-done",
       "relation": "depends_on_contract",
@@ -1355,7 +1364,7 @@
       "required": true,
       "when": "a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
       "source": "concepts/bc-subagent-driven-development/body/SKILL.md#per-task-loop",
-      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences stop for replanning) have one home in bc-code-review."
+      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one naming a Level 3 candidate in stored state with more than one writer, stop for replanning) have one home in bc-code-review."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -1382,7 +1391,7 @@
       "required": false,
       "when": "a review loop stops for replanning",
       "source": "concepts/bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing",
-      "reason": "For a code change, recommends the owner return the item to planning; for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness."
+      "reason": "For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness."
     },
     {
       "from": "bc-dispatching-parallel-agents",
