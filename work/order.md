@@ -60,4 +60,4 @@
 60. 086-stop-rule-for-plan-reviews
 61. 087-work-index-collapses-repeated-warnings
 62. 088-level-3-flag-stops-fix-rounds-early
-62. 089-release-0.7.0
+63. 089-release-0.7.0
