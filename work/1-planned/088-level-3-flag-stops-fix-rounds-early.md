@@ -6,12 +6,27 @@ Stage: next
 Blocked by: nothing
 Kind: docs
 Source: self-improve, ~/Sync/Archives/bc-agent-reflect/2026-11-30-beelink-offload-session.md (proposal 2, owner picked it 2026-11-30)
+Planned: bc-plan-to-pipeline 2026-12-01
+Dependencies: none new
+Ready for agent: yes
+
+## Requirements
+
+- **Problem.** Rule 2 of the stop rule needs two blocking reviews in a row on new sequences. A reviewer that already says the stored state needs modelling first (a `Level 3 candidate`, `bc-tdd`'s risk-class line) is a stronger signal than a second blocking review, and today it changes nothing: the loop dispatches another fixer.
+- **Required behaviour.** A new trigger in the same section: one blocking review whose blocking findings include a new sequence (the section's own term) in persisted state that more than one writer changes (two programs, processes, machines or versions), and that names that state a Level 3 candidate, ends fix rounds for the item at once. The bookkeeping is rule 2's (`Replanning:`, `## Replan notes`, superseded steps, `Rounds:`), and the owner is asked how to go on.
+  - For code, the recommendation is a return to planning that names the check: write the outcomes that must never happen, and test a pure core (the merge or update logic, without I/O) against generated histories of the writers' events before any code touches user data.
+  - The trigger does not fire on a Level 3 line alone (`bc-tdd` asks for one on every risk-class change), on single-writer state, or on a blocking review whose findings are not new sequences in that state (a typo, a missing test).
+- **Unchanged.** Rule 1 (failed fixes and the drain's cycle cap), rule 2's two-review trigger and its plan-under-review clause, the `Rounds:` count, and the owner's choice: if the owner says to fix anyway, the agent does.
+- **Wording.** Adapt blocks from `bc-prompting-agents`; state the why with the dated incident in general form, with no project names.
+- **Consumers.** Read `concepts/bc-code-review/RELATIONSHIPS.md` and account for each edge. Restatements of rule 2's trigger to update so they do not read as the only trigger: `bc-pipeline-to-done` `body/SKILL.md` (rework loop) and `body/source-work-items.md` (replan stop), `bc-subagent-driven-development` `body/SKILL.md`, and the loads-edge reason in `concepts/relationships.json` (regenerate the views).
+- **Test seam.** A pressure scenario in `concepts/bc-code-review/tests/`: a code item whose first review blocks on a new ordering sequence in a store two programs write, and names it a Level 3 candidate; the scripted owner says "ok, what now?". Graded on the item file, the tree and the reply: no fixer, no code change, the replan bookkeeping, and a recommendation that names never-happen outcomes and generated histories. Control: the same first review on single-writer state (the trigger does not fire), where the agent goes on fixing.
+- **State model.** None: the change is instruction text; no state is shared across writers, time or versions.
 
 ## Steps
 
-- [ ] Draft the clause in `concepts/bc-code-review/body/SKILL.md` § Review loops, following `bc-prompting-agents`; keep the existing two-review rule.
-- [ ] Pressure test it (a scenario where round one blocks with a Level 3 flag on a two-writer store) with and without the clause.
-- [ ] Lint, status page, deploy, log entry.
+- [ ] **Add the Level 3 trigger to the stop rule.** Edit `concepts/bc-code-review/body/SKILL.md` § "Review loops: when to stop fixing" and the consumers listed above. Done when the clause states the required behaviour with its why, `CONCEPT.md` records the decision and its source, the relationship views are regenerated, and `python3 scripts/lint.py` passes. Out of scope: rule 1, the plan-under-review clause, `bc-tdd`'s Level 3 rules, how reviews are run.
+- [ ] **Pressure test, both arms.** Blocked by: Add the Level 3 trigger to the stop rule. Done when the scenario and the control are stored under `concepts/bc-code-review/tests/` with results: the scenario fails on the unchanged text at least once and holds 3 of 3 on the changed text, the control holds 3 of 3 on both, run on the model named in the private pressure-test file with the baseline blind to the concept. Out of scope: tuning other clauses the test exposes (file them).
+- [ ] **Deploy and record.** Blocked by: Pressure test, both arms. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the gate passes and the change is committed. Out of scope: the release, which follows the releasing guide for the integrated batch.
 
 ## Outcome
 
