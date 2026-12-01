@@ -9,8 +9,30 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-01
+
+Review loops stop sooner when a reviewer says shared stored state needs modelling, plan-only review rounds stop with a different recommendation, checks run cheapest first with every failure reported in one pass, and map mode works through every step it can in one session.
+
 ### Changed
 
+#### Review and fix loops
+
+- `bc-code-review`'s stop rule has a third trigger: one blocking review that finds a new sequence in stored state that more than one writer changes, and names that state a Level 3 candidate, stops fix rounds at once. It keeps the replan bookkeeping and asks the owner, recommending for code a return to planning that starts with the outcomes that must never happen and tests of a pure core against generated histories. A builder's own Level 3 line, single-writer state or other findings do not fire it. `bc-pipeline-to-done` and `bc-subagent-driven-development` carry the full trigger.
+- When the two blocking reviews that stop a loop reviewed only a plan (a state model or requirements), `bc-code-review` no longer recommends another planning round: it recommends one option that changes what is checked (never-happen outcomes tested against generated histories with one independent review, a cut to the part every review found sound, or a throwaway model first), or stopping.
+
+#### Verification
+
+- The agent kernel's Verification section now runs checks cheapest first: after integrating, every fast suite (typecheck, lint, all unit tests) passes before the full gate starts; targeted tests are chosen by searching the tests for what the change affects, not by file name; a long run reports every failure in one pass, and a known-flaky test that fails on both tries is a failure. `bc-durable-subagents` and `bc-dispatching-parallel-agents` point there.
+- `bc-setup-project`'s `scripts/gate` template runs every stage even after one fails, lists all failed stages at the end, and has a `quick` mode with the fast stages only; the validation page gains a Quick gate section.
+
+#### Planning
+
+- `bc-grilling` hands questions it cannot settle to `bc-plan-to-pipeline`'s map check; map items carry `Kind: map`, and the map-mode instructions live in `map-mode.md`.
+- Map mode works every open step whose blockers are resolved, and the steps those answers unblock, in one session instead of one step per session. A grilling step is still answered only by the owner.
+
+#### Work index and this repository
+
+- `work_index.py --check` collapses repeated warnings into one line with a count; `--verbose` lists every one.
 - This repository's clones merge worker branches without hand-fixing `.bc-agent/log.md` (union merge) or `work/README.md` (a merge driver regenerates the index for the merged tree) after the one-time `python3 scripts/work_index_merge_driver.py --install`; the `bc-setup-project` scaffold is unchanged.
 - Lint accepts an open work item's `## Outcome` links when they resolve from the done month folder the item will move to, so active items no longer report them as broken.
 
@@ -260,7 +282,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/bendecastro/agent-concepts/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/bendecastro/agent-concepts/compare/v0.4.1...v0.5.0

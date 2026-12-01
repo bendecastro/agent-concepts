@@ -11,8 +11,8 @@ Blocked by: nothing
 ## Steps
 
 - [x] **Pressure-test map mode's work-every-unblocked-step rule.** `bc-plan-to-pipeline` `body/map-mode.md` (commit 9ebf701) changed from one step per session to every open unblocked step, with grilling steps answered only by the owner; no scenario exercised it. Done when a scenario and results under `concepts/bc-plan-to-pipeline/tests/` show master (05d267a) failing at least once and changed (HEAD) holding 3/3, with a grilling-step control, on the configured pressure-test model.
-- [ ] **Private-versus-public comparison.** Three reports (rules, Pi extensions and roles, concepts/overlays/helpers) in a run folder outside the repository; gaps filed as work items. Done when the reports exist and each finding is sorted.
-- [ ] **Release audit.** `docs/research/2026-12-01-release-audit-0.7.0.md`: rule changes since v0.6.0 with the test covering each, wording changes, the comparison's run folder. Blocked by: both steps above.
+- [x] **Private-versus-public comparison.** Three reports (rules, Pi extensions and roles, concepts/overlays/helpers) in a run folder outside the repository; gaps filed as work items. Done when the reports exist and each finding is sorted.
+- [x] **Release audit.** `docs/research/2026-12-01-release-audit-0.7.0.md`: rule changes since v0.6.0 with the test covering each, wording changes, the comparison's run folder. Blocked by: both steps above.
 - [ ] **Prepare and tag.** Releasing steps 3 to 8: version, changelog, README, release_check, gate green, tag pushed. Blocked by: Release audit.
 - [ ] **Soak and promote.** Releasing steps 9 to 12: release workflow green, stranger end-to-end test on the `next` version passes, `latest` promoted. Blocked by: Prepare and tag.
 

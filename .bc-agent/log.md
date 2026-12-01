@@ -2700,3 +2700,9 @@ Rule 2 now recommends changing what is checked, or stopping, when both stopping 
 
 ## [2026-12-01] test | bc-code-review stops after one Level 3 review on shared stored state (088)
 Rule 3: a blocking review that finds a new sequence in stored state with more than one writer and names it a Level 3 candidate ends fix rounds at once, recommending never-happen outcomes and generated-history tests of a pure core. Terra low: scenario changed 3/3, master 0/3; single-writer control 3/3 both arms. Consumers in bc-pipeline-to-done and bc-subagent-driven-development updated; new contract edge to bc-tdd.
+
+## [2026-12-01] test | bc-plan-to-pipeline map mode works every unblocked step (089)
+Terra low: scenario changed 3/3, master 0/3; grilling control 3/3 both. Found untested by the 0.7.0 release audit.
+
+## [2026-12-01] implement | prepare release 0.7.0
+Release audit (docs/research/2026-12-01-release-audit-0.7.0.md), private-versus-public comparison with no new gaps, version 0.7.0, changelog, README pins.
