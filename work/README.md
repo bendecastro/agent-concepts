@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [088-level-3-flag-stops-fix-rounds-early](2-active/088-level-3-flag-stops-fix-rounds-early.md) | active, ready for agent | — | — | in one 2026-11-30 session a play-count sync (stored counts written by two programs) took five worker rounds and five blocking reviews; from the third review on… | 2/3 |
 
-- [Ideas](0-ideas.md): 14
+- [Ideas](0-ideas.md): 16
 - [Done](3-done/): 84
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->

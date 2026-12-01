@@ -2697,3 +2697,6 @@ Kernel Verification: targeted tests chosen by searching what the change affects;
 
 ## [2026-11-29] test | bc-code-review stop rule for a plan under review (086)
 Rule 2 now recommends changing what is checked, or stopping, when both stopping reviews reviewed only a plan; code loops unchanged. Terra low: plan scenario master 0/3, changed 3/3; code control 3/3 both arms. bc-plan-to-pipeline's state-model paragraph and the hand-off edge name both cases.
+
+## [2026-12-01] test | bc-code-review stops after one Level 3 review on shared stored state (088)
+Rule 3: a blocking review that finds a new sequence in stored state with more than one writer and names it a Level 3 candidate ends fix rounds at once, recommending never-happen outcomes and generated-history tests of a pure core. Terra low: scenario changed 3/3, master 0/3; single-writer control 3/3 both arms. Consumers in bc-pipeline-to-done and bc-subagent-driven-development updated; new contract edge to bc-tdd.
