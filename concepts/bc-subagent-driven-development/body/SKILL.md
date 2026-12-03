@@ -53,6 +53,7 @@ Do not dispatch multiple implementers in parallel unless tasks are proven indepe
 - Scene-setting: what came before and what this enables.
 - Files/commands expected by the plan.
 - Constraints: do not broaden scope, ask when unclear, commit if repo rules require.
+- Before handoff, follow `bc-minimal-solution-ladder`’s Simplification pass on your own finished diff.
 - Report format: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`; include files changed, tests run, evidence, concerns.
 
 ## Completion

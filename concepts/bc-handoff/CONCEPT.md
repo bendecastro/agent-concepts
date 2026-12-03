@@ -137,7 +137,11 @@ user's word.
 
 - **Work items and ledgers by role (2026-11-12).** The Goal names the work item by number and folder, and the Ledgers homes are looked up by role (work-active, decisions, research, glossary, ideas, work-dropped) in the project's "Where things go" table, with the earlier homes (`glossary.md`, ADRs, `.bc-agent/out-of-scope/`, `docs/changes/`, `docs/specs/`) as the fallback for projects without one. The `.handoffs/` store and the guard block are not layout roles and are unchanged. Check 8 in `tests/pressure-handoff.md` covers it and has not been run. Source: [visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md), decision 20. The table and its role keys are the contract of `bc-setup-project` (see its `CONCEPT.md`, "Interface").
 
+**Reading check (work item 090).** The tone line follows [AGENTS.md § Spirit](../../AGENTS.md#spirit): “defaults with reasons” rather than commandments. Read alongside [the writing format](body/writing.md), it leaves Next steps, Decisions and dead ends, and verification evidence intact. Trust means letting the next agent choose how to proceed from those facts, not withholding constraints or loosening the hard rules in subagent task packets; this change applies only to session handoffs.
+
 ## Provenance
+
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
 
 Sources captured 2026-08-21; see
 [`docs/research/raw/ingested/handoff-skills-upstream/`](../../docs/research/raw/ingested/handoff-skills-upstream/SOURCE.md)

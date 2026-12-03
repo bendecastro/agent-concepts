@@ -24,7 +24,11 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 - **Intensity collapsed from persistent mode state to an invocation argument.** With no mode store, `lite|full|ultra` cannot persist; `argument-hint` is the honest equivalent. `full` remains the default.
 - **Upstream's effect sizes are cited but not relied on.** The headline (−54% LOC, −22% tokens, 100% safety-preserved, Haiku 4.5, n=4) is self-measured. It is more credible than a typical README claim because upstream publicly retracted an earlier inflated 80–94% figure after issue #126 identified a conversational-baseline artifact — but it is still the author's own benchmark, and the local test rule governs deployment, not their numbers.
 
+- **One pass on the finished diff.** The ladder prevents speculative work up front; the pass removes complexity visible only after implementation. Workers own it before review so integration does not repeat it. The pass preserves required behavior and test evidence and aligns with `bc-code-review`’s Findings are not obligations and guard-labelling rules without changing them.
+
 ## Provenance
+
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#simplification) — the finished-diff simplification pass.
 
 - [`docs/research/raw/ingested/ponytail-upstream/`](../../docs/research/raw/ingested/ponytail-upstream/SOURCE.md) — immutable MIT snapshot of `DietrichGebert/ponytail` at commit `2ed6c52c9d7e5e56942508591085fd45dea277d3` (2026-08-07): `skills/ponytail/SKILL.md` (the adapted body), the five companion skills, upstream `AGENTS.md`, `README.md`, `LICENSE`, and the 2026-06-18 agentic benchmark writeup.
 - `concepts/bc-codebase-design/body/SKILL.md` — the deep-module vocabulary this skill defers to for shape; source of arbitration 1.

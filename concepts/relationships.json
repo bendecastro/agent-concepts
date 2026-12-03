@@ -2,6 +2,24 @@
   "schema": 1,
   "edges": [
     {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "before worker handoff",
+      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#review-ready-gate",
+      "reason": "The worker follows the finished-diff Simplification pass; the integrator does not repeat it."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "before worker handoff",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials",
+      "reason": "The worker follows the finished-diff Simplification pass; the integrator does not repeat it."
+    },
+    {
       "from": "agent-kernel",
       "to": "bc-tdd",
       "relation": "loads",

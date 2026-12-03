@@ -17,7 +17,11 @@ User-invoked completion workflow for choosing what to do with a finished develop
 - **Cleanup only when owned.** Worktree cleanup is provenance-based and never applied to harness-owned workspaces.
 - **Prune after integration.** Local merge or already-integrated unique work prunes the owned worktree without a second confirmation. Keep is only for work that is not yet integrated. Aligns with `bc-using-git-worktrees` standing prune-after-done so the finish menu cannot reintroduce leftover isolation.
 
+- **Commit series only for review.** Coherent, independently checked increments make history easier to review. Building the series separately and comparing tip trees protects the original work; local merges do not pay the rewrite cost.
+
 ## Provenance
+
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#incremental-commits) — incremental, reviewable commits.
 
 - [obra/superpowers `skills/finishing-a-development-branch/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/finishing-a-development-branch/SKILL.md) — structured completion options, environment detection, cleanup rules, discard confirmation.
 - `~/.config/agent-concepts/publish.yaml` and repo `AGENTS.md` — local publish/default-deny and git-discipline constraints adapted into the body.

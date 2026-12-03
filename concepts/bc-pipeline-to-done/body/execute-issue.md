@@ -42,6 +42,7 @@ Add only the dependencies the issue or item names. A dependency is any library, 
 
 Before handoff:
 
+- follow `bc-minimal-solution-ladder`’s Simplification pass on your own finished diff;
 - map every acceptance-matrix row/criterion to observable evidence that would differ if the criterion were false;
 - run relevant targeted validation and distinguish known baseline failures from regressions;
 - inspect `git status`, changed files, and `git diff <base-sha>` for scope;

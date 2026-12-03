@@ -83,6 +83,8 @@ pickup is a `mv`.
 
 ## Route
 
+Write for a capable, trusted agent: pass on real constraints and evidence, not defensive instructions for every choice. Why: the workspace’s `AGENTS.md` § Spirit treats agents as capable of applying judgment.
+
 1. **Apply the gate above.** If nothing is travelling, route and stop.
 2. Resolve `<base>`. List `<base>/active/`.
 3. **An argument was given** → write, scoped to that focus.

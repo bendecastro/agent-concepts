@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates.
   Source: [CONCEPT.md](CONCEPT.md)
 
+- depends on `bc-minimal-solution-ladder`'s contract — required, when before worker handoff.
+  The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
+  Source: [body/execute-issue.md](body/execute-issue.md#review-ready-gate)
+
 - loads `bc-performance-guardrails` — required, when fixing a performance, size, memory, or structure regression.
   Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
