@@ -1428,6 +1428,42 @@
       "when": "integration changes or reverts a planned or recorded decision",
       "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#parent-responsibilities",
       "reason": "The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "before the first tester launch",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#roles",
+      "reason": "Run folder, manifest and per-agent artifacts have one home in bc-durable-subagents."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "setting up throwaway profiles and scratch",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#1-set-up-a-disposable-world",
+      "reason": "Scratch folders and cleanup have one home in bc-safe-runs."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "filing after the owner picks",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
+      "reason": "Filing rules have one home in bc-file-findings."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-design",
+      "relation": "loads",
+      "required": false,
+      "when": "judging a visual or wording finding",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
+      "reason": "UI critique principles have one home in bc-design."
     }
   ]
 }

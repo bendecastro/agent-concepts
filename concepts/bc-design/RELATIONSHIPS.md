@@ -32,3 +32,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): hands off to this concept — optional, when existing codebase with a UI or CLI, or new project with a planned UI or CLI, and accepted design starter item.
   The design items file the existing-surface inventory, or for a new project the intended design, plus reuse checks for later execution.
   Source: [bc-setup-project/body/starter-items.md](../bc-setup-project/body/starter-items.md#design-inventory)
+
+- incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — optional, when judging a visual or wording finding.
+  UI critique principles have one home in bc-design.
+  Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter)

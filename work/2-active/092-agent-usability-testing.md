@@ -9,7 +9,7 @@ Source: bc-grilling session on the owner's Manicule friction list, 2026-12-03 (t
 
 ## Steps
 
-- [ ] Draft the concept (CONCEPT.md, body/SKILL.md, body reference files, tests/ scenarios); not deployed
+- [x] Draft the concept (CONCEPT.md, body/SKILL.md, body reference files, tests/ scenarios); not deployed
 - [ ] Calibration run: same two personas on Sonnet medium, Haiku high and Terra high against one build; score found, false alarms, cost and time per model
 - [ ] Blind run on Manicule before its fixes land; score against the owner's list
 - [ ] Revise the concept from the score; pressure test; deploy

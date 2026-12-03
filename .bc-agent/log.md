@@ -2712,3 +2712,6 @@ Tagged v0.7.0, npm next then latest after the stranger test (all checks pass exc
 
 ## [2026-12-03] implement | Hashimoto prompts (090)
 Ingested hashimoto-goated-prompts: finished-diff simplification pass in bc-minimal-solution-ladder (workers run it before handoff), optional reviewable commit series in bc-finishing-development-branch, trusting tone line in bc-handoff. Both discipline clauses tightened after Terra-low pressure tests (old 0/3, tightened 3/3, controls 3/3).
+
+## [2026-12-03] implement | bc-usability-testing draft (092)
+New public concept: agent-assisted friction pass with persona testers in a throwaway profile, mandatory replay by a separate agent, severity/confidence/label sorting, scoring mode and model calibration procedure. Not tested, not deployed.

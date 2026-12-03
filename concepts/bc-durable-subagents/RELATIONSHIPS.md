@@ -41,6 +41,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture.
   Source: [bc-swarm/body/SKILL.md](../bc-swarm/body/SKILL.md)
 
+- incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — required, when before the first tester launch.
+  Run folder, manifest and per-agent artifacts have one home in bc-durable-subagents.
+  Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#roles)
+
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): loads this concept — required, when before launching the fresh reviewer after owner approval.
   The single reviewer launch uses the shared durability contract and fallback; owner review launches nothing.
   Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md)

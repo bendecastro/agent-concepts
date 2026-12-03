@@ -36,3 +36,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-self-improve](../bc-self-improve/RELATIONSHIPS.md): loads this concept — optional, when a picked proposal becomes later work in a project with a work pipeline.
   Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#decisions-record)
+
+- incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — required, when filing after the owner picks.
+  Filing rules have one home in bc-file-findings.
+  Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter)

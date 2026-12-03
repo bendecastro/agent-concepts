@@ -69,6 +69,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
 
+- incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — required, when setting up throwaway profiles and scratch.
+  Scratch folders and cleanup have one home in bc-safe-runs.
+  Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#1-set-up-a-disposable-world)
+
 - incoming from [bc-using-git-worktrees](../bc-using-git-worktrees/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-using-git-worktrees/body/SKILL.md](../bc-using-git-worktrees/body/SKILL.md)
