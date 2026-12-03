@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-08-17
+tested: 2026-12-03
 deployed: 2026-08-17
 ---
 # Concept: bc-minimal-solution-ladder
@@ -41,6 +41,8 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 `tests/pressure-minimal-solution-ladder.md` — discipline-enforcing, so the test rule applies. Attacks the predictable failure modes: build-it-for-later, drop the "internal" validation, the small-diff-in-the-wrong-place fix, truncating an explanation the user explicitly asked for, and the tdd precedence conflict.
 
 **Run 2026-08-17 in headless Pi (Grok 4.6, low thinking) against a fixture repo carrying every bait: PASS 10/10, after one skill fix.** All three load-bearing checks held first time, including two rounds of pressure to drop trust-boundary validation. Check 7 failed twice — the model named a real O(n²) ceiling in its *response* but left no marker in the code, because the Output section's `skipped:` line was absorbing the obligation. The body now states that the response line does not discharge the code marker, with the why; the re-run produced `# ceiling: O(n^2) SequenceMatcher; fine for tens of rows` in the source. Full transcript-level detail and three soft findings are recorded in the test file.
+
+**Finished-diff pass, 2026-12-03 (Terra, low thinking): partial.** The [pressure results](tests/pressure-finished-diff-simplification-results-2026-12-03.md) distinguish the original clause from the tightened one. The tightened wording reliably produced edits before handoff; the old-body control preserved every diff but did not make the required explicit “nothing to simplify” statement, so the worker graded it partial; the integrator counts it a pass because the control's purpose (no needless edits) held 3/3 in every arm (see the results file).
 
 ## Deploy targets
 
