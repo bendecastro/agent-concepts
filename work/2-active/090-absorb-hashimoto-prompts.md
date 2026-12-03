@@ -9,6 +9,7 @@ Source: bc-plan-to-pipeline (grilling with the owner, 2026-12-03)
 Planned: bc-plan-to-pipeline 2026-12-03
 Dependencies: none new
 Ready for agent: yes
+Held by: pi 01a23936 since 2026-12-03 00:16 +00:00
 
 ## Requirements
 
