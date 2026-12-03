@@ -9,7 +9,6 @@ Source: bc-plan-to-pipeline (grilling with the owner, 2026-12-03)
 Planned: bc-plan-to-pipeline 2026-12-03
 Dependencies: none new
 Ready for agent: yes
-Held by: pi 01a23936 since 2026-12-03 00:16 +00:00
 
 ## Requirements
 
@@ -40,5 +39,7 @@ Decisions settled in the grill (owner's answers, 2026-12-03):
   Gate: pass scripts/lint.py + work_index.py --check at c120765 2026-12-03
 - [x] **Pressure tests.** Blocked by: Simplification pass, Commit series. Done when scenarios and results for both are under each concept's `tests/`: each scenario fails on the unchanged text at least once and holds 3/3 on the changed text, controls hold 3/3 on both. Out of scope: tuning other clauses the tests expose (file them).
   Review: approved by bc-drain-reviewer 2026-12-03 (base clauses); tightened wording from the tests reviewed in Deploy and record
-  Gate: pass scripts/lint.py at c6aef12 2026-12-03
-- [ ] **Deploy and record.** Blocked by: Pressure tests, Handoff tone line. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the source moved to `ingested/`, the gate passes and the change is committed. Out of scope: the release.
+  Gate: pass scripts/gate (790 passed, 5 skipped) at cea139a 2026-12-03; lint pass at bb91383
+  Review: re-review found one grading mismatch, fixed in bb91383 after owner accepted the narrowed control bar
+  Rounds: 2
+- [x] **Deploy and record.** Blocked by: Pressure tests, Handoff tone line. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the source moved to `ingested/`, the gate passes and the change is committed. Out of scope: the release.
