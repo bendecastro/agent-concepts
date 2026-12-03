@@ -62,3 +62,4 @@
 62. 088-level-3-flag-stops-fix-rounds-early
 63. 089-release-0.7.0
 64. 090-absorb-hashimoto-prompts
+65. 091-list-worktrees-before-done
