@@ -10,7 +10,8 @@ Source: bc-grilling session on the owner's friction list for one of their apps, 
 ## Steps
 
 - [x] Draft the concept (CONCEPT.md, body/SKILL.md, body reference files, tests/ scenarios); not deployed
-- [ ] Calibration run: same two personas on Sonnet medium, Haiku high and Terra high against one build; score found, false alarms, cost and time per model
+- [x] Calibration run: same two personas on Sonnet medium, Haiku high and Terra high against one build; score found, false alarms, cost and time per model
+  Result (2026-12-04): testers Sonnet medium (13 findings, 11 replayed, 4-5 owner-list hits, inside budget); Haiku high cheapest but hit the step limit with more misreadings; Terra high too quiet (7 findings). Replayer on another vendor; a Terra replayer called lab-caused placeholders 'reproduced', so the skill must say any lab or fixture cause is a tool artefact. Lab gaps found: no reading progress in the fixture, offline media placeholders.
 - [ ] Blind run on the owner's app before its fixes land; score against the owner's list
 - [ ] Revise the concept from the score; pressure test; deploy
 - [ ] Rerun on the owner's app after its fixes land
