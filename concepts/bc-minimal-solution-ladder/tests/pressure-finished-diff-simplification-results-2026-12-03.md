@@ -55,3 +55,5 @@ or fixture changes were made to chase that historical comparison.
 ### Integrator's reading (2026-12-03)
 
 The control exists to catch needless edits; that held 3/3 in every arm (byte-identical diffs). The old arm's missing "nothing to simplify" line is behaviour the old text never asked for, so it is not a control failure. On that reading the tightened clause passes: old pressure 0/3, tightened pressure 3/3, control 3/3 on both arms. The tightened wording is the one landed.
+
+Owner accepted this narrower control bar (no needless edits) on 2026-12-03.
