@@ -62,7 +62,7 @@ Do not add a hidden default. Ask the user to pick.
 
 ### Optional: prepare a reviewable commit series
 
-Only before a PR or push someone will review, consider splitting or regrouping unpublished commits into reviewable increments: neither tiny fragments nor one mega commit. Skip this for local-only merges. Why: reviewers can check one coherent change at a time without paying the rewrite cost when nobody will review the history.
+Only before a PR or push someone will review, consider splitting or regrouping unpublished commits into reviewable increments: neither tiny fragments nor one mega commit. When the user asks for small review steps and an unpublished commit mixes separable changes, prepare the series before publishing; do not keep the mixed commit just because its diff is short. Skip this for local-only merges. Why: reviewers can check one coherent change at a time without paying the rewrite cost when nobody will review the history.
 
 Record the original tip SHA before rewriting and build the candidate series separately. Run fast checks (typecheck, lint, unit tests) on each commit; run the full suite only on the final tip, reusing recorded evidence for the same tree. Before replacing the branch, require `git diff --quiet <orig> <new>` to exit 0. Keep the original branch if equivalence or validation fails. Why: every increment should stand on its own and the rewrite must not change the delivered tree.
 

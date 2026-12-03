@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [090-absorb-hashimoto-prompts](2-active/090-absorb-hashimoto-prompts.md) | active, ready for agent | — | — | a note of prompts Mitchell Hashimoto uses (screenshot, 2026-12-03) holds three habits our concepts lack: a pass over a finished diff whose goal is less code, r… | 4/6 |
+| 1 | [090-absorb-hashimoto-prompts](2-active/090-absorb-hashimoto-prompts.md) | active, ready for agent | — | — | a note of prompts Mitchell Hashimoto uses (screenshot, 2026-12-03) holds three habits our concepts lack: a pass over a finished diff whose goal is less code, r… | 5/6 |
 
 - [Ideas](0-ideas.md): 17
 - [Done](3-done/): 86

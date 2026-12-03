@@ -141,7 +141,7 @@ user's word.
 
 ## Provenance
 
-- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
 
 Sources captured 2026-08-21; see
 [`docs/research/raw/ingested/handoff-skills-upstream/`](../../docs/research/raw/ingested/handoff-skills-upstream/SOURCE.md)

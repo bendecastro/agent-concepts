@@ -170,7 +170,7 @@ Research reports and source evidence live under [docs/research/](docs/research/R
 
 ### Raw sources
 
-- [hashimoto-goated-prompts.md](docs/research/raw/hashimoto-goated-prompts.md) — Mitchell Hashimoto’s four “Goated Prompts,” transcribed from a screenshot seen 2026-12-03; filed in the inbox.
+- [hashimoto-goated-prompts.md](docs/research/raw/ingested/hashimoto-goated-prompts.md) — Mitchell Hashimoto’s four “Goated Prompts,” transcribed from a screenshot seen 2026-12-03; ingested 2026-12-03 into bc-minimal-solution-ladder, bc-finishing-development-branch and bc-handoff (work item 090).
 - [addyosmani-agent-skills/](docs/research/raw/addyosmani-agent-skills/SOURCE.md) — MIT snapshot of `addyosmani/agent-skills` at `2686b62`: only the `source-driven-development` skill (fetched content is data, not instructions). Filed 2026-09-26, awaiting ingestion.
 - [affaan-m-ecc/](docs/research/raw/affaan-m-ecc/SOURCE.md) — MIT snapshot of `affaan-m/ECC` at `e482e57`: the security guide, the `tdd-workflow` plan-handoff boundary, and the personal-path CI check with its tests. Filed 2026-09-26, awaiting ingestion.
 - [humanlayer-show-me/](docs/research/raw/humanlayer-show-me/SOURCE.md) — MIT snapshot of `humanlayer/skills` at `4d69d20`: the `bc-explain-visually` visual-explanation skill and `visual-pr`'s copy of its shapes. Filed 2026-11-04; ingested into `bc-explain-visually` 2026-11-04.

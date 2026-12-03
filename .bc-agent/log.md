@@ -2709,3 +2709,6 @@ Release audit (docs/research/2026-12-01-release-audit-0.7.0.md), private-versus-
 
 ## [2026-12-01] deploy | release 0.7.0
 Tagged v0.7.0, npm next then latest after the stranger test (all checks pass except check 7, partial; owner chose to promote). Item 089 done.
+
+## [2026-12-03] implement | Hashimoto prompts (090)
+Ingested hashimoto-goated-prompts: finished-diff simplification pass in bc-minimal-solution-ladder (workers run it before handoff), optional reviewable commit series in bc-finishing-development-branch, trusting tone line in bc-handoff. Both discipline clauses tightened after Terra-low pressure tests (old 0/3, tightened 3/3, controls 3/3).

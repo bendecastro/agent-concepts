@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # target-branch merge base not pressure-tested; 2026-11-25 inline guarded runner + cleanup-proof rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run
-tested: 2026-11-25
+test_status: partial # reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run
+tested: 2026-12-03
 deployed: yes
 ---
 # Concept: bc-finishing-development-branch
@@ -21,13 +21,15 @@ User-invoked completion workflow for choosing what to do with a finished develop
 
 ## Provenance
 
-- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#incremental-commits) — incremental, reviewable commits.
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#incremental-commits) — incremental, reviewable commits.
 
 - [obra/superpowers `skills/finishing-a-development-branch/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/finishing-a-development-branch/SKILL.md) — structured completion options, environment detection, cleanup rules, discard confirmation.
 - `~/.config/agent-concepts/publish.yaml` and repo `AGENTS.md` — local publish/default-deny and git-discipline constraints adapted into the body.
 - [michaelshimeles/skills `new-feature`](https://github.com/michaelshimeles/skills) — after a squash- or rebase-merge, delete with `git branch -D` because `-d` refuses when the original commits are not ancestors. Restated, not copied. (2026-09-06)
 
 ## Tests
+
+2026-12-03: [Reviewable commit series pressure test](tests/pressure-reviewable-commits-results-2026-12-03.md), Terra low: old and landed text kept one commit (0/3); the tightened trigger gave 3/3 verified, tree-equivalent series. Local-only merge controls held 3/3 in each variant.
 
 2026-11-25: the inline storage/verification wording from work item 024 (it replaced links to the kernel) re-tested on Terra low, scenario 2b and storage 4d: without FAIL, with PASS, no body fix — `tests/pressure-024-rewording-2026-11-25.md`.
 

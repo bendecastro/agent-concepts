@@ -28,7 +28,7 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 
 ## Provenance
 
-- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/hashimoto-goated-prompts.md#simplification) — the finished-diff simplification pass.
+- [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#simplification) — the finished-diff simplification pass.
 
 - [`docs/research/raw/ingested/ponytail-upstream/`](../../docs/research/raw/ingested/ponytail-upstream/SOURCE.md) — immutable MIT snapshot of `DietrichGebert/ponytail` at commit `2ed6c52c9d7e5e56942508591085fd45dea277d3` (2026-08-07): `skills/ponytail/SKILL.md` (the adapted body), the five companion skills, upstream `AGENTS.md`, `README.md`, `LICENSE`, and the 2026-06-18 agentic benchmark writeup.
 - `concepts/bc-codebase-design/body/SKILL.md` — the deep-module vocabulary this skill defers to for shape; source of arbitration 1.
