@@ -5,15 +5,15 @@ Done when: a public concept `bc-usability-testing` exists (CONCEPT.md, body/SKIL
 Stage: now
 Kind: concept
 Blocked by: nothing
-Source: bc-grilling session on the owner's Manicule friction list, 2026-12-03 (the owner's pick: draft, run blind, score, revise, rerun after fixes)
+Source: bc-grilling session on the owner's friction list for one of their apps, 2026-12-03 (the owner's pick: draft, run blind, score, revise, rerun after fixes)
 
 ## Steps
 
 - [x] Draft the concept (CONCEPT.md, body/SKILL.md, body reference files, tests/ scenarios); not deployed
 - [ ] Calibration run: same two personas on Sonnet medium, Haiku high and Terra high against one build; score found, false alarms, cost and time per model
-- [ ] Blind run on Manicule before its fixes land; score against the owner's list
+- [ ] Blind run on the owner's app before its fixes land; score against the owner's list
 - [ ] Revise the concept from the score; pressure test; deploy
-- [ ] Rerun on Manicule after its fixes land
+- [ ] Rerun on the owner's app after its fixes land
 
 ## Outcome
 
