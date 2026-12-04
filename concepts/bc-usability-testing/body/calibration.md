@@ -8,6 +8,8 @@ Run this before the first real pass in a harness, and again when the available m
 4. **Run the same tester tasks on each candidate**, fresh each time, from the same starting state.
 5. **Replay every finding** with one fixed replayer so the comparison is fair.
 6. **Score each candidate:** known defects found (recall), false alarms after replay, tokens or cost, and wall time.
-7. **Assign roles.** Tester: the cheapest candidate whose recall is close to the best. Replayer: a candidate with few false alarms, preferably a different model from the tester. Record the choice, the scores and the date in the harness configuration and in the run folder.
+7. **Assign roles.** Tester: the cheapest candidate whose recall is close to the best and that finishes its tasks inside the step limit. Replayer: a candidate with few false alarms, from another vendor than the tester. Record the choice, the scores and the date in the harness configuration and in the run folder.
+
+What one calibration found (2026-12, a browser-extension bookmark manager, three candidates): a mid-tier model at medium reasoning found the most owner-listed problems per step and finished inside its step limit; the smallest model at high reasoning was cheapest but ran out of steps and misread more; another vendor's model at high reasoning reported too little to be a tester. The replayer must come from another vendor than the tester, so it does not share the tester's blind spots. Treat this as evidence for your own run, not a choice: models change.
 
 A calibration run is small: two personas, one build. Do not grow it into a benchmark.

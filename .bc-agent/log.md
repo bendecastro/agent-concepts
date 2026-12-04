@@ -2715,3 +2715,6 @@ Ingested hashimoto-goated-prompts: finished-diff simplification pass in bc-minim
 
 ## [2026-12-03] implement | bc-usability-testing draft (092)
 New public concept: agent-assisted friction pass with persona testers in a throwaway profile, mandatory replay by a separate agent, severity/confidence/label sorting, scoring mode and model calibration procedure. Not tested, not deployed.
+
+## [2026-12-04] implement | bc-usability-testing revised from two runs (092)
+Added lab.md (frozen build, seeded fixture, upgrade path, tester/replayer command split, offline media, cleanup, smoke test; run locally), replayer per persona with six verdicts and the lab-cause tool-artefact rule, looking tasks and a manual check list, found vs confirmed recall, calibration evidence. Not pressure-tested, not deployed.

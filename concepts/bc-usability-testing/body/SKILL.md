@@ -14,7 +14,7 @@ What it catches: broken flows, extra steps, unclear status, actions that fail on
 ## Roles
 
 - **Testers**: one fresh agent per persona. They see only the running product.
-- **Replayer**: a separate fresh agent, preferably on a different model from the testers. It replays every finding.
+- **Replayer**: a separate fresh agent, on another vendor's model than the testers. It replays every finding.
 - **Sorter**: the session running this skill. It dedupes, ranks, labels and reports.
 
 Which model fills which role is set in the harness configuration from a calibration run ([calibration.md](calibration.md)), not in this skill. With no recorded choice, run calibration first or say in the report that roles were assigned without it.
@@ -29,7 +29,7 @@ Load `bc-durable-subagents` before the first launch: one run folder for the whol
 - Run hidden or headless where the host allows, so no window takes over the owner's screen.
 - Load `bc-safe-runs` for scratch folders and temp files. Else: make scratch with `mktemp -d` outside `/tmp`. Either way, delete the throwaway profiles and temp files when the pass ends, and say in the report what was removed.
 
-Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state.
+Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state. What a reusable lab holds (frozen build, seeded fixture, upgrade path, tester-only and replayer-only commands, offline media, cleanup, smoke test): [lab.md](lab.md).
 
 ## 2. Build personas from the product's users
 
@@ -43,6 +43,10 @@ Default set to adapt (drop what does not fit, add what the product needs):
 - **Task-specific heavy user**: the product's main job done at length (for example reading or media).
 - **Constrained run**: narrow viewport, dark theme, zoom, keyboard only. It finds layout and focus problems; it is not a stand-in for disabled users and must not be reported as accessibility testing.
 
+Give every visual-only concern a task that makes the tester look at it ("tell which source each result came from" for icons, "find the overdue items" for colour). Why: testers report what their tasks touch, and in the blind run the one owner item no task touched was missed.
+
+Concerns the lab cannot reach — browser-level shortcuts, native menus and toolbars in a headless host — get no tester task; put them on a manual check list in the report.
+
 Bound each tester: a step limit and a retry limit per task (for example 60 actions, 3 retries). When a limit is hit, the tester logs where it stopped and moves on. Why: an unbounded agent works around problems and the workaround hides the friction.
 
 ## 3. Discovery pass (testers)
@@ -51,13 +55,19 @@ Each tester gets: the persona, its tasks with success conditions, how to start t
 
 **Testers never see source code, hints, diagnostics, the owner's friction list, a ground-truth list or another tester's log.** Why: a tester that knows the answer finds the answer, so the pass measures the briefing instead of the interface. Inputs are screenshots and normal user input (pointer, keyboard, typing).
 
-Each tester writes a friction log in the format in [friction-log.md](friction-log.md). It logs friction **even when the task succeeds**: backtracks, a wrong first action, repeated steps, workarounds, waiting with no visible status. It keeps what it saw (**observed**) apart from why it might matter (**inferred**).
+Each tester writes a friction log in the format in [friction-log.md](friction-log.md). It logs friction **even when the task succeeds**: backtracks, a wrong first action, repeated steps, workarounds, waiting with no visible status. It keeps what it saw (**observed**) apart from why it might matter (**inferred**), and logs actions exactly — the keys pressed and the pointer positions clicked — so the replayer can rebuild them.
 
 ## 4. Replay every finding (replayer)
 
-Every finding goes to the replayer before it counts. The replayer starts a clean run from the same build and fixture, follows the logged steps, and may use source, the accessibility tree, logs and diagnostics to explain what it sees. For each finding it records: **reproduced**, **not reproduced**, or **tool artefact** (the harness, not the product, caused it), with its own screenshot or trace.
+Every finding goes to a replayer before it counts. Launch one replayer per persona (or per small batch of findings), on another vendor's model than the tester, with a step limit. Why: one replayer for a whole pass left nearly a quarter of the findings not fully replayed. The replayer starts a clean run from the same build and fixture, follows the logged steps, and may use source, the accessibility tree, logs and diagnostics to explain what it sees. For each finding it records one verdict with its own screenshot or trace:
 
-Drop tool artefacts and claims with no observed evidence. A finding that was not replayed is **unconfirmed** — never report it as confirmed, however obvious it looks. Why: in one study of agent web testing (WebProber, 2025) 85% of reported bugs were false positives, mostly the automation's own limits; "the finding is obvious" is exactly the claim replay exists to check.
+- **reproduced**, or **reproduced with differences** (say which);
+- **not reproduced**;
+- **not fully replayed** (ran out of steps or could not reach the state);
+- **tool artefact**: any cause in the lab, harness or fixture is a tool artefact, whatever the screen showed. Why: a replayer once marked offline-media placeholders "reproduced, cause: offline lab";
+- **misreading**: the tester misread what the screen showed.
+
+Drop tool artefacts, misreadings and claims with no observed evidence. A finding that was not replayed or not fully replayed is **unconfirmed** — never report it as confirmed, however obvious it looks. Why: in one study of agent web testing (WebProber, 2025) 85% of reported bugs were false positives, mostly the automation's own limits; "the finding is obvious" is exactly the claim replay exists to check.
 
 ## 5. Sort and report (sorter)
 
@@ -67,7 +77,7 @@ Drop tool artefacts and claims with no observed evidence. A finding that was not
 - **Label**: bug, quality of life, or feature request.
 - Persona agreement only orders findings. Never present persona counts, votes, agent timings or satisfaction scores as user evidence.
 
-Write the report in the run folder: method name and its limits (the opening of this skill), build and fixture, personas, then findings by severity with label, confidence, evidence links (screenshots, traces) and the replay result; then unconfirmed and dropped items with the reason; then what a human should still try. For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here.
+Write the report in the run folder: method name and its limits (the opening of this skill), build and fixture, personas, then findings by severity with label, confidence, evidence links (screenshots, traces) and the replay result; then unconfirmed and dropped items with the reason; then the manual check list and what a human should still try. For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here.
 
 Confirmed deterministic bugs become regression tests in the project's test framework, written when the bug is fixed or filed with the bug.
 
@@ -78,5 +88,5 @@ Then file: load `bc-file-findings` with Kind `bug`, `quality-of-life` or `featur
 When the owner or another human has their own friction list for the same build, score the skill before its output drives decisions:
 
 1. Run the whole pass **blind**: no tester, replayer or sorter sees the human list until the report is written.
-2. Then match: **recall** = human items the pass found ÷ human items; **precision** = replayed-and-reproduced findings ÷ all findings reported.
-3. Report both numbers, the human items missed, and findings the human list lacks. A low recall means the personas or fixture need work, not that the human list is wrong.
+2. Then match: **found recall** = human items any tester found ÷ human items; **confirmed recall** = human items found and reproduced on replay ÷ human items; **precision** = reproduced findings ÷ all findings reported.
+3. Report all three numbers, the human items missed (and whether a task touched them), and the confirmed findings the human list lacks. A low recall means the personas or fixture need work, not that the human list is wrong.

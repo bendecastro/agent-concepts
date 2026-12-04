@@ -8,7 +8,7 @@ Build: <version or commit>        Host: <app window, browser + panel, terminal, 
 Size/zoom/theme: <e.g. 360x600, 125%, dark>     Input: <pointer | keyboard only | touch>
 Fixture: <fixture name/version and the item(s) involved>
 Task: <the persona task and its success condition>
-Actions: <numbered list of what you did, including wrong turns>
+Actions: <numbered list of exact actions, including wrong turns: keys pressed, text typed, click positions or the words clicked>
 Expected: <what you expected to happen, and from which cue>
 Observed: <what the interface did — only what you saw>
 Inferred: <why it may matter — kept apart from Observed>
