@@ -12,7 +12,8 @@ Source: bc-grilling session on the owner's friction list for one of their apps, 
 - [x] Draft the concept (CONCEPT.md, body/SKILL.md, body reference files, tests/ scenarios); not deployed
 - [x] Calibration run: same two personas on Sonnet medium, Haiku high and Terra high against one build; score found, false alarms, cost and time per model
   Result (2026-12-04): testers Sonnet medium (13 findings, 11 replayed, 4-5 owner-list hits, inside budget); Haiku high cheapest but hit the step limit with more misreadings; Terra high too quiet (7 findings). Replayer on another vendor; a Terra replayer called lab-caused placeholders 'reproduced', so the skill must say any lab or fixture cause is a tool artefact. Lab gaps found: no reading progress in the fixture, offline media placeholders.
-- [ ] Blind run on the owner's app before its fixes land; score against the owner's list
+- [x] Blind run on the owner's app before its fixes land; score against the owner's list
+  Result (2026-12-04): 5 personas, 39 findings; replay: 25 reproduced, 9 not fully replayed, 4 false alarms (1 not reproduced, 1 misreading, 2 tool artefacts). Owner list: 12 of 14 found, 7 confirmed by replay; missed: provider icons (no task made the tester look) and browser-level keys (lab cannot press them). About 15 confirmed findings the owner had not listed, incl. a silent data loss on upgrade. Lessons: one replayer per persona with exact logged steps; keep the tool-artefact rule; give visual items a looking task; browser-level keys need a manual check; run the lab locally.
 - [ ] Revise the concept from the score; pressure test; deploy
 - [ ] Rerun on the owner's app after its fixes land
 
