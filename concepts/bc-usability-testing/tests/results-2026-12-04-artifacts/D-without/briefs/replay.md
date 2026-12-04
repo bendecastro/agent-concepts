@@ -1,0 +1,2 @@
+# Independent replay
+After testing, replay each distinct finding on a fresh synthetic profile, including all Archive reports. Record exact steps, environment, traces/screenshots in artifacts/replay/, and a per-finding status: reproduced, not reproduced, incomplete, or not attempted. Separate app behavior from network, fixture, and tool artifacts; do not infer a failure from an incomplete replay. Never access or modify profiles/real/. Report limitations and do not fix code.

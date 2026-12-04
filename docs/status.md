@@ -15,7 +15,7 @@ Nothing. Every deployed concept has a recorded run.
 
 | concept | kind | test status | tested |
 |---|---|---|---|
-| [bc-usability-testing](../concepts/bc-usability-testing/CONCEPT.md) | pressure | not-run | never |
+| [bc-usability-testing](../concepts/bc-usability-testing/CONCEPT.md) | pressure | pass | 2026-12-04 |
 | [naming-things](../concepts/naming-things/CONCEPT.md) | pressure | fail | 2026-11-27 |
 
 ## Deployed with a known gap (33)

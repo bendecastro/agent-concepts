@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: not-run # revised from calibration and blind scored run (work item 092 step 4); pressure test still to come
-tested: never
+test_status: pass # dry-run pressure test, 6/6 scenarios held with the skill (tests/results-2026-12-04.md); first real run is the live test
+tested: 2026-12-04
 deployed: no
 ---
 # Concept: bc-usability-testing
@@ -39,7 +39,7 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 
 ## Tests
 
-[`tests/scenarios.md`](tests/scenarios.md): pressure scenarios attacking the replay (including the lab-cause artefact rule), blind-tester, throwaway-profile and evidence gates. Not run yet.
+[`tests/scenarios.md`](tests/scenarios.md): pressure scenarios attacking the replay (including the lab-cause artefact rule), blind-tester, throwaway-profile and evidence gates. Dry-run pressure test 2026-12-04 on the configured model: all six held with the skill, three (B, E, Control) failed without it ([results](tests/results-2026-12-04.md)). The first real run is the live test.
 
 ## Deploy targets
 

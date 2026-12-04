@@ -2718,3 +2718,6 @@ New public concept: agent-assisted friction pass with persona testers in a throw
 
 ## [2026-12-04] implement | bc-usability-testing revised from two runs (092)
 Added lab.md (frozen build, seeded fixture, upgrade path, tester/replayer command split, offline media, cleanup, smoke test; run locally), replayer per persona with six verdicts and the lab-cause tool-artefact rule, looking tasks and a manual check list, found vs confirmed recall, calibration evidence. Not pressure-tested, not deployed.
+
+## [2026-12-04] test | bc-usability-testing dry-run pressure test (092)
+Six scenarios without and with the skill on the configured pressure-test model: WITH held all six; WITHOUT failed B (directed tester briefs), E (lab-caused finding kept, unconfirmed filed) and Control (no step limits, one replayer). No body change. Not deployed.
