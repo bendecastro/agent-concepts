@@ -2,7 +2,7 @@
 test_kind: pressure
 test_status: pass # dry-run pressure test, 6/6 scenarios held with the skill (tests/results-2026-12-04.md); first real run is the live test
 tested: 2026-12-04
-deployed: no
+deployed: yes
 ---
 # Concept: bc-usability-testing
 
@@ -43,4 +43,4 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 
 ## Deploy targets
 
-Not deployed. When deployed: the shared skill bus via `scripts/deploy-local-skills.py`.
+Deployed 2026-12-04 to the shared skill bus via `scripts/deploy-local-skills.py` (`~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`).

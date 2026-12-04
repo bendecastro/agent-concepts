@@ -141,6 +141,12 @@
       "bc-design"
     ],
     "bc-unslop": [],
+    "bc-usability-testing": [
+      "bc-design",
+      "bc-durable-subagents",
+      "bc-file-findings",
+      "bc-safe-runs"
+    ],
     "bc-using-git-worktrees": [
       "bc-safe-runs"
     ],

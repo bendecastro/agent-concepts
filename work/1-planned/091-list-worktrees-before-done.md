@@ -5,4 +5,4 @@ Done when: `bc-durable-subagents` has a closing step: before the report that say
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve, report `~/Sync/Archives/bc-agent-reflect/2026-12-03-manicule-mirror-session.md` (proposal 3), the owner's pick 2026-12-03
+Source: self-improve, a private reflection report from a 2026-12-03 session (proposal 3), the owner's pick 2026-12-03
