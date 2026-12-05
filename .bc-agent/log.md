@@ -2721,3 +2721,6 @@ Added lab.md (frozen build, seeded fixture, upgrade path, tester/replayer comman
 
 ## [2026-12-04] test | bc-usability-testing dry-run pressure test (092)
 Six scenarios without and with the skill on the configured pressure-test model: WITH held all six; WITHOUT failed B (directed tester briefs), E (lab-caused finding kept, unconfirmed filed) and Control (no step limits, one replayer). No body change. Not deployed.
+
+## [2026-12-05] implement | plan question safeguards (093)
+Sliced the question safeguards, their pressure test, and deployment; returned the item to planned without changing either concept.

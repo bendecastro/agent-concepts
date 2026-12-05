@@ -22,11 +22,11 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [093-questions-check-facts-and-past-answers](2-active/093-questions-check-facts-and-past-answers.md) | active | — | — | In one session a question went wrong four ways: an unchecked fact steered the recommendation, a choice the owner had settled was offered again, one of the owne… | 0/1 |
-| 2 | [094-usability-lab-lessons](2-active/094-usability-lab-lessons.md) | active | — | — | The rerun in 092-agent-usability-testing lost runs to lab faults: reading progress seeded in an old format, no part-read item where the reader looks, a tester… | 0/1 |
-| 3 | [095-worker-deadlines-from-test-time](2-active/095-worker-deadlines-from-test-time.md) | active | — | — | Three workers in one session ran out of time while their tests queued behind a full gate and had to be recovered and continued. | 0/1 |
-| 4 | [096-quiet-progress-replies](2-active/096-quiet-progress-replies.md) | active | — | — | In one session six status replies came within 29 minutes with nothing new, while tests and workers ran. | 0/1 |
-| 5 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
+| 1 | [094-usability-lab-lessons](2-active/094-usability-lab-lessons.md) | active | — | — | The rerun in 092-agent-usability-testing lost runs to lab faults: reading progress seeded in an old format, no part-read item where the reader looks, a tester… | 0/1 |
+| 2 | [095-worker-deadlines-from-test-time](2-active/095-worker-deadlines-from-test-time.md) | active | — | — | Three workers in one session ran out of time while their tests queued behind a full gate and had to be recovered and continued. | 0/1 |
+| 3 | [096-quiet-progress-replies](2-active/096-quiet-progress-replies.md) | active | — | — | In one session six status replies came within 29 minutes with nothing new, while tests and workers ran. | 0/1 |
+| 4 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
+| 5 | [093-questions-check-facts-and-past-answers](1-planned/093-questions-check-facts-and-past-answers.md) | planned, ready for agent | — | — | In one session a question went wrong four ways: an unchecked fact steered the recommendation, a choice the owner had settled was offered again, one of the owne… | 0/3 |
 
 - [Ideas](0-ideas.md): 17
 - [Done](3-done/): 88
