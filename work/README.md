@@ -30,5 +30,5 @@ Write project-specific notes outside the markers; the script keeps them.
 
 - [Ideas](0-ideas.md): 17
 - [Done](3-done/): 88
-- [Dropped](4-dropped/): 4
+- [Dropped](4-dropped/): 5
 <!-- work-index:end -->
