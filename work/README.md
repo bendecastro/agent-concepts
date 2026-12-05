@@ -22,10 +22,9 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [092-agent-usability-testing](2-active/092-agent-usability-testing.md) | active | — | — | agents that build a product rarely use it the way its owner does, so day-to-day friction (wrong-looking labels, extra steps, actions that fail on some rows, un… | 4/5 |
-| 2 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
+| 1 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
 
-- [Ideas](0-ideas.md): 17
-- [Done](3-done/): 87
+- [Ideas](0-ideas.md): 18
+- [Done](3-done/): 88
 - [Dropped](4-dropped/): 3
 <!-- work-index:end -->
