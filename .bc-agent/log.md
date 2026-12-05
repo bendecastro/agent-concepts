@@ -2730,3 +2730,6 @@ Sliced persona fixture preflight, tester assignments, manual checks, pressure te
 
 ## [2026-12-05] implement | plan worker deadline guidance (095)
 Planned deadline inputs, checkpoint and split checks, pressure testing, and deploy; no runtime or concept changes.
+
+## [2026-12-05] implement | plan quieter progress replies (096)
+Planned the kernel rule, a waiting transcript with positive controls, and post-test deploy; no kernel changes.
