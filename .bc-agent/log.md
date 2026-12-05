@@ -2727,3 +2727,6 @@ Sliced the question safeguards, their pressure test, and deployment; returned th
 
 ## [2026-12-05] implement | plan usability lab lessons (094)
 Sliced persona fixture preflight, tester assignments, manual checks, pressure testing, and deployment; no concept changes.
+
+## [2026-12-05] implement | plan worker deadline guidance (095)
+Planned deadline inputs, checkpoint and split checks, pressure testing, and deploy; no runtime or concept changes.
