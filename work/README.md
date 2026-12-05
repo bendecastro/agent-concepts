@@ -23,8 +23,12 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
+| 2 | [093-questions-check-facts-and-past-answers](1-planned/093-questions-check-facts-and-past-answers.md) | planned | — | — | In one session a question went wrong four ways: an unchecked fact steered the recommendation, a choice the owner had settled was offered again, one of the owne… | 0/1 |
+| 3 | [094-usability-lab-lessons](1-planned/094-usability-lab-lessons.md) | planned | — | — | The rerun in 092-agent-usability-testing lost runs to lab faults: reading progress seeded in an old format, no part-read item where the reader looks, a tester… | 0/1 |
+| 4 | [095-worker-deadlines-from-test-time](1-planned/095-worker-deadlines-from-test-time.md) | planned | — | — | Three workers in one session ran out of time while their tests queued behind a full gate and had to be recovered and continued. | 0/1 |
+| 5 | [096-quiet-progress-replies](1-planned/096-quiet-progress-replies.md) | planned | — | — | In one session six status replies came within 29 minutes with nothing new, while tests and workers ran. | 0/1 |
 
-- [Ideas](0-ideas.md): 18
+- [Ideas](0-ideas.md): 17
 - [Done](3-done/): 88
-- [Dropped](4-dropped/): 3
+- [Dropped](4-dropped/): 4
 <!-- work-index:end -->

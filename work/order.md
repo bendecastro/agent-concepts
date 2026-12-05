@@ -64,3 +64,7 @@
 64. 090-absorb-hashimoto-prompts
 65. 091-list-worktrees-before-done
 66. 092-agent-usability-testing
+67. 093-questions-check-facts-and-past-answers
+68. 094-usability-lab-lessons
+69. 095-worker-deadlines-from-test-time
+70. 096-quiet-progress-replies
