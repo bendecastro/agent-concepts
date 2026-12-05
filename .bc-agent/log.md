@@ -2724,3 +2724,6 @@ Six scenarios without and with the skill on the configured pressure-test model: 
 
 ## [2026-12-05] implement | plan question safeguards (093)
 Sliced the question safeguards, their pressure test, and deployment; returned the item to planned without changing either concept.
+
+## [2026-12-05] implement | plan usability lab lessons (094)
+Sliced persona fixture preflight, tester assignments, manual checks, pressure testing, and deployment; no concept changes.
