@@ -579,3 +579,15 @@ wording and the `work_index.py` docstring change; no behaviour does. Check:
 `grep -nE "owner.s dashboard|sets this order on their" .bc-agent/AGENTS.md` prints a line. To adopt it,
 replace those reasons with the wording from a fresh scaffold's Work items section, and optionally
 file the `see-your-work` item from `starter-items.md`.
+
+
+## Ready/needs-plan tiers and Kind order ladder
+
+Arrived in: unreleased
+
+Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of active, `ready` planned items with `Ready for agent: yes` and no open needs-plan blocker, and `needs plan` planned items) and replaces the flat `Top kinds:` line with a `Kind order:` ladder (`security, bug, build, tests, architecture, performance, *, docs, chore, polish`; legacy `Top kinds:` still works as a two-band fallback). Placement inside each tier is soft (`Replanning:` first in `needs plan`, then `Kind order:`, then `Stages:`), and `--check` flags missing items and items on the wrong side of the ready/needs-plan boundary with exact placement instructions. Check: `grep -n "^Top kinds:" .bc-agent/AGENTS.md` prints a line, or `.bc-agent/scripts/work_index.py` lacks `read_kind_order`. To adopt it:
+
+1. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+2. In `.bc-agent/AGENTS.md`, replace `Top kinds: …` with `Kind order: security, bug, build, tests, architecture, performance, *, docs, chore, polish` (or your project's ladder) and update the two `work/order.md` rules in Work items from a fresh scaffold.
+3. Optionally update the `work/README.md` intro sentence from three tiers to four tiers.
+4. Run `python3 .bc-agent/scripts/work_index.py --check`, move any out-of-tier line in `work/order.md` where it says, and rerun `python3 .bc-agent/scripts/work_index.py`.

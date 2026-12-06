@@ -71,11 +71,11 @@ def file_starters(project, expected):
 
 
 def test_starter_items_pass_work_index_check(project):
-    # Architecture is a top kind in the scaffold's ordering rules.
+    # Ready items sit above needs-plan items; within each pile Kind order places performance > design and architecture > none.
     expected = {
-        "architecture-review": ("architecture", "/bc-improve-codebase-architecture"),
-        "design-inventory": ("design", None),
         "guardrails-setup-checks": ("performance", None),
+        "design-inventory": ("design", None),
+        "architecture-review": ("architecture", "/bc-improve-codebase-architecture"),
         "issue-triage": ("none", "/bc-triage"),
     }
     file_starters(project, expected)

@@ -22,7 +22,7 @@ a numbered list (`1. 012-search-ranking`, ASCII digits); other lines are ignored
 Lines end at \r\n, \r or \n; whitespace in a line is space or tab only.
 Names in 3-done/ or 4-dropped/ (or their month folders) are skipped unless an
 open item has the same name; an unknown or repeated name is an error.
-Without the file there is no owner order; the three tiers below still apply.
+Without the file there is no owner order; the four tiers below still apply.
 Unlisted blockers do not inherit a listed item’s rank; dashboard-written orders list every open item, so this
 only affects hand-written partial lists.
 
