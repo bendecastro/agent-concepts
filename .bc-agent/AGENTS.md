@@ -86,26 +86,30 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   puts an item before what it waits for.
   Why: what each item waits for is written once, on the item, where it changes.
 - **The owner may rank open items in `work/order.md`**, a numbered list of item names, top
-  first (`1. 012-search-ranking`). The table has three tiers: active items, then planned items
-  an active item waits on, then other planned items. Within each tier listed items come first,
-  in list order, unless an item waits on another; `work_index.py` rejects unknown and repeated
-  names and skips done and dropped ones. Why: the owner's priority beats the computed tiebreaks, but
-  never what an item waits for.
+  first (`1. 012-search-ranking`). The table has four tiers: active items, then planned items
+  an active item waits on, then ready planned items (`Ready for agent: yes` with no open
+  needs-plan blocker), then other planned items (`needs plan`). Within each tier listed items
+  come first, in list order, unless an item waits on another; `work_index.py` rejects unknown
+  and repeated names and skips done and dropped ones. Why: the owner's priority beats the
+  computed tiebreaks, but never what an item waits for or the ready/needs-plan split.
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
-- **Never reorder `work/order.md`; place what you add.** When it exists, a new item whose kind is
-  on the `Top kinds:` line below goes directly below the run of top-kind items at the top of the
-  list (at the top when there is none; several new ones oldest first); any other new item goes
-  directly above the first listed item that waits on it, or at the bottom. An item never goes above
-  an item it waits on. No other line moves. Create the item file first, run `work_index.py --check`
-  before touching `order.md`, and add the line exactly where it says. Why: once the line is listed,
-  `--check` can no longer tell that a new item jumped ahead of one the owner placed.
-  Before adding a `Blocked by:` line that names an item listed below this one, check with the owner.
-  `work_index.py --check` fails while the file leaves out an open item or lists an item above
-  one it waits on, and says where the item goes. Why: the owner sets this order, in `order.md`
-  or on a dashboard that writes it, and never puts a blocker below its dependant; an unplaced
-  item or a new blocker silently pushed the owner's items to the bottom.
+- **Never reorder `work/order.md`; place what you add or promote.** When it exists, each new
+  item (or item whose `Ready for agent: yes` status just changed) goes inside its target tier
+  (`ready` above `needs plan`), ordered softly by `Replanning:` first in `needs plan`, then the
+  `Kind order:` ladder below (`*` for unlisted/missing kinds; `none` disables kind stacking;
+  legacy `Top kinds:` falls back to a two-band ladder), then `Stages:` within the same kind band
+  (several items in the same spot go oldest first). An item never goes above an item it waits on
+  or below an item that waits on it. No other line moves. Create or update the item file first,
+  run `work_index.py --check` before touching `order.md`, and add or move the line exactly where
+  it says. Why: once a line is listed in its tier, `--check` can no longer tell that a new item
+  jumped ahead of one the owner placed. Before adding a `Blocked by:` line that names an item
+  listed below this one, check with the owner. `work_index.py --check` fails while the file
+  leaves out an open item, lists an item on the wrong side of the ready/needs-plan boundary, or
+  lists an item above one it waits on, and says where the item goes. Why: the owner sets this
+  order, in `order.md` or on a dashboard that writes it, and never puts a blocker below its
+  dependant; an unplaced item or a new blocker silently pushed the owner's items to the bottom.
 - **A building block gets its own item.** When two items would wait on one step of a third,
   that step becomes its own item, and both name it. Why: an item can only wait on a whole item,
   and a shared building block buried in a large item hides what is ready.
@@ -147,7 +151,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   line in `work/0-ideas.md`. Why: `work/` stays the single place that shows what is pending.
 
 Stages: now, next, later, unscheduled
-Top kinds: security, bug, build, architecture
+Kind order: security, bug, build, tests, architecture, performance, *, docs, chore, polish
 
 ## Keep it current
 

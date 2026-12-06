@@ -2736,3 +2736,6 @@ Planned the kernel rule, a waiting transcript with positive controls, and post-t
 
 ## [2026-12-06] implement | plan ready/needs-plan tiers and Kind order ladder (102)
 Planned four-tier work ordering, configurable Kind order ladder with Stage tie-break, Replanning placement, contract updates, and self-adoption in work item 102; no concept changes yet.
+
+## [2026-12-06] implement | ready/needs-plan tiers and Kind order ladder (102)
+Upgraded work_index.py to four hard tiers and configurable Kind order ladder with Stage tie-break and Replanning placement; updated scaffold, docs, migration, skill contracts, and adopted locally (378 tests + portability check pass).

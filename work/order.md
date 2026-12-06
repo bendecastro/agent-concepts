@@ -64,10 +64,10 @@
 64. 088-level-3-flag-stops-fix-rounds-early
 65. 089-release-0.7.0
 66. 090-absorb-hashimoto-prompts
-67. 091-list-worktrees-before-done
-68. 092-agent-usability-testing
-69. 093-questions-check-facts-and-past-answers
-70. 094-usability-lab-lessons
-71. 095-worker-deadlines-from-test-time
-72. 096-quiet-progress-replies
-73. 099-fix-the-class-not-the-instance
+67. 092-agent-usability-testing
+68. 093-questions-check-facts-and-past-answers
+69. 094-usability-lab-lessons
+70. 095-worker-deadlines-from-test-time
+71. 096-quiet-progress-replies
+72. 099-fix-the-class-not-the-instance
+73. 091-list-worktrees-before-done
