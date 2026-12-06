@@ -22,7 +22,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [102-ready-needs-plan-piles-and-kind-ladder](2-active/102-ready-needs-plan-piles-and-kind-ladder.md) | active, ready for agent | — | — | Today `work_index.py` treats all `1-planned/` items as one tier and lifts only a flat `Top kinds:` set (`security, bug, build, architecture`), so newly created… | 0/3 |
+| 1 | [102-ready-needs-plan-piles-and-kind-ladder](2-active/102-ready-needs-plan-piles-and-kind-ladder.md) | active, ready for agent | — | — | Today `work_index.py` treats all `1-planned/` items as one tier and lifts only a flat `Top kinds:` set (`security, bug, build, architecture`), so newly created… | 1/3 |
 | 2 | [100-subagent-model-mismatch-warning](1-planned/100-subagent-model-mismatch-warning.md) | planned, ready for agent | — | — | A reviewer ran on a fallback model while the configured provider still had allowance, and nothing said so until the owner asked (2026-12-06); the written routi… | 0/2 |
 | 3 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
 | 4 | [093-questions-check-facts-and-past-answers](1-planned/093-questions-check-facts-and-past-answers.md) | planned, ready for agent | — | — | In one session a question went wrong four ways: an unchecked fact steered the recommendation, a choice the owner had settled was offered again, one of the owne… | 0/3 |

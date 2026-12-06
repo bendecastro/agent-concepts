@@ -639,12 +639,12 @@ def test_new_top_kind_item_goes_at_the_top_when_the_top_item_is_not_a_top_kind(t
     assert "order.md does not list 009-build; add it at the top" in stderr
 
 
-def test_several_new_top_kind_items_go_oldest_first(tmp_path):
+def test_several_new_items_of_same_kind_go_oldest_first(tmp_path):
     stderr = top_kind_case(tmp_path, "1. 001-sec\n2. 002-feat\n3. 003-plain\n",
-                           **{"008_arch": item("v1", "Arch.", kind="architecture"),
-                              "009_bug": item("v1", "Bug.", kind="bug")})
-    assert "order.md does not list 008-arch; add it directly below 001-sec" in stderr
-    assert "order.md does not list 009-bug; add it directly below 008-arch" in stderr
+                           **{"008_bug_a": item("v1", "Bug A.", kind="bug"),
+                              "009_bug_b": item("v1", "Bug B.", kind="bug")})
+    assert "order.md does not list 008-bug-a; add it directly below 001-sec" in stderr
+    assert "order.md does not list 009-bug-b; add it directly below 008-bug-a" in stderr
 
 
 def test_top_kinds_line_replaces_the_defaults(tmp_path):
@@ -681,10 +681,10 @@ def test_new_top_kind_item_stays_above_the_first_item_that_waits_on_it(tmp_path)
     assert "order.md does not list 009-bug; add it at the top" in result.stderr
 
 
-def test_new_item_of_another_kind_keeps_bottom_placement(tmp_path):
+def test_new_item_of_unlisted_kind_keeps_bottom_placement(tmp_path):
     stderr = top_kind_case(tmp_path, "1. 001-sec\n2. 002-feat\n3. 003-plain\n",
-                           **{"009_tests": item("v1", "Tests.", kind="tests")})
-    assert "order.md does not list 009-tests; add it at the bottom" in stderr
+                           **{"009_release": item("v1", "Release.", kind="release")})
+    assert "order.md does not list 009-release; add it at the bottom" in stderr
 
 
 def test_check_warns_about_planned_items_without_planned_line_but_still_passes(tmp_path):

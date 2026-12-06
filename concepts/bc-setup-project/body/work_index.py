@@ -28,28 +28,30 @@ only affects hand-written partial lists.
 
 The table is a topological order of the open items: an item never precedes an
 open item it is transitively blocked by. Among the items available at each
-point it picks: active items, then planned items that an active item is
-(transitively) blocked by, then other planned items, then owner order (listed before
-unlisted), ready before not ready, more open items transitively unblocked
-first, then the stage order from the
-`Stages:` line in `.bc-agent/AGENTS.md` (default: now, next, later,
-unscheduled; an item without a `Stage:` line sorts after every stage), then
-the name. A valid owner order is a fixed point: ranking by
-it reproduces it. `--check` writes nothing and exits 1 while the
-table is out of date, and, when work/order.md exists, while it leaves out an
-open item or lists an item above an item it
-is Blocked by. A dashboard that writes order.md lists every open item and never puts one
-above its blocker, so either fault comes from an agent.
+point it picks by four hard tiers: active items, then planned items that an
+active item is (transitively) blocked by, then ready planned items (`Ready for
+agent: yes` with no open needs-plan transitive blocker), then other planned
+items (`needs plan`). Within each tier it picks owner order (listed before
+unlisted), then soft placement order (`Replanning:` first in `needs plan`, then
+the `Kind order:` ladder from `.bc-agent/AGENTS.md`, default: security, bug,
+build, tests, architecture, performance, *, docs, chore, polish; legacy
+`Top kinds:` falls back to a two-band ladder; `none` disables kind stacking),
+then ready before waiting, more open items transitively unblocked first, then
+the stage order from the `Stages:` line in `.bc-agent/AGENTS.md` (default: now,
+next, later, unscheduled; an item without a `Stage:` line sorts after every
+stage), then the name. A valid owner order is a fixed point: ranking by it
+reproduces it. `--check` writes nothing and exits 1 while the table is out of
+date, and, when work/order.md exists, while it leaves out an open item, lists
+an item on the wrong side of the ready/needs-plan tier boundary, or lists an
+item above an item it is Blocked by. A dashboard that writes order.md lists
+every open item, keeps ready items above needs-plan items, and never puts one
+above its blocker, so any fault comes from an agent.
 
-Where --check says to add a missing item: an item whose Kind is a top kind goes
-directly below the top group (the run of listed items at the top of order.md
-whose Kind is a top kind), or at the top when there is none, so it never jumps
-ahead of a top item the owner placed; several new top items go oldest first.
-Every other item goes directly above the first listed item that waits on it,
-else at the bottom. Either way an item stays below every item it is Blocked by
-and above the first item that waits on it. Top kinds come from the
-`Top kinds:` line in `.bc-agent/AGENTS.md` (default: security, bug, build,
-architecture; `none` turns top placement off).
+Where --check says to add a missing item or move an out-of-tier item: within
+its target tier, it scans from the top past items of equal or higher placement
+key (`Replanning:` in `needs plan`, then `Kind order:`, then `Stages:`), stops
+before the first lower-ranked item, and clamps below every open blocker and
+above the first item that waits on it; ties go oldest first.
 
 `--check` also warns, on stderr and without changing the exit code, about each
 item in 1-planned/ that has no `Planned:` line: it has not been through
@@ -76,6 +78,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 DEFAULT_STAGES = ("now", "next", "later", "unscheduled")
+DEFAULT_KIND_ORDER = ("security", "bug", "build", "tests", "architecture", "performance", "*", "docs", "chore", "polish")
 DEFAULT_TOP_KINDS = ("security", "bug", "build", "architecture")
 DEPENDENCIES_REQUIRED_FROM = "2026-11-28"
 START = "<!-- work-index:start -->"
@@ -157,6 +160,35 @@ def read_stages(project: Path) -> tuple[str, ...]:
     return DEFAULT_STAGES
 
 
+def parse_kind_order(tokens: tuple[str, ...]) -> tuple[frozenset[str], ...]:
+    """Turn a Kind order token sequence (with optional `*` wildcard, or `none`) into ordered kind bands."""
+    if not tokens or tokens == ("none",):
+        return ()
+    bands = [frozenset((t,)) for t in tokens]
+    if frozenset(("*",)) not in bands:
+        bands.append(frozenset(("*",)))
+    return tuple(bands)
+
+
+DEFAULT_KIND_BANDS = parse_kind_order(DEFAULT_KIND_ORDER)
+
+
+def read_kind_order(project: Path) -> tuple[frozenset[str], ...]:
+    """Read `Kind order:` from `.bc-agent/AGENTS.md` (falling back to legacy `Top kinds:`, then DEFAULT_KIND_ORDER)."""
+    agents = project / ".bc-agent" / "AGENTS.md"
+    if agents.is_file():
+        text = read_text(agents)
+        match = re.search(r"^Kind order:[ \t]*(.+)$", text, re.M)
+        if match:
+            tokens = tuple(k.strip().lower() for k in match.group(1).split(",") if k.strip())
+            return parse_kind_order(tokens)
+        top_match = re.search(r"^Top kinds:[ \t]*(.+)$", text, re.M)
+        if top_match:
+            kinds = tuple(k.strip().lower() for k in top_match.group(1).split(",") if k.strip())
+            return () if not kinds or kinds == ("none",) else (frozenset(kinds), frozenset(("*",)))
+    return DEFAULT_KIND_BANDS
+
+
 def read_top_kinds(project: Path) -> tuple[str, ...]:
     agents = project / ".bc-agent" / "AGENTS.md"
     if agents.is_file():
@@ -165,6 +197,25 @@ def read_top_kinds(project: Path) -> tuple[str, ...]:
             kinds = tuple(k.strip().lower() for k in match.group(1).split(",") if k.strip())
             return () if kinds == ("none",) else kinds
     return DEFAULT_TOP_KINDS
+
+
+def kind_rank(kind: str | None, kind_bands: tuple[frozenset[str], ...]) -> int:
+    if not kind_bands:
+        return 0
+    wildcard = len(kind_bands)
+    for idx, band in enumerate(kind_bands):
+        if kind is not None and kind in band:
+            return idx
+        if "*" in band and wildcard == len(kind_bands):
+            wildcard = idx
+    return wildcard
+
+
+def placement_key(item: dict, tier: int, stages: tuple[str, ...], kind_bands: tuple[frozenset[str], ...]) -> tuple[int, int, int]:
+    replan_rank = 0 if (tier == 3 and item["replanning"]) else 1
+    k_rank = kind_rank(item["kind"], kind_bands)
+    s_rank = stages.index(item["stage"]) if item["stage"] in stages else len(stages)
+    return (replan_rank, k_rank, s_rank)
 
 
 def entries(work: Path, folder: str) -> list[str]:
@@ -226,6 +277,7 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
         "blockers": blockers,
         "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder[2:],
         "status": folder[2:] + marker, "why": why, "steps": f"{done}/{total}" if total else "—",
+        "ready": ready, "replanning": replanning, "waiting": waiting,
     }
 
 
@@ -272,7 +324,42 @@ def read_owner_order(work: Path, open_items: dict | set, closed: dict[str, str])
     return rank, errors
 
 
-def order_items(work: Path, items: list[dict], stages: tuple[str, ...]) -> list[dict]:
+def item_tiers(open_items: dict[str, dict], waits: dict[str, list[str]]) -> dict[str, int]:
+    """Four hard tiers for open items: 0 active, 1 open transitive blocker of active, 2 ready for agents
+    (Ready for agent: yes with no open needs-plan transitive blocker), 3 needs plan (all other planned items)."""
+    feeds_active: set[str] = set()
+    stack = [b for n, i in open_items.items() if i["folder"] == "active" for b in waits[n]]
+    while stack:
+        b = stack.pop()
+        if b not in feeds_active:
+            feeds_active.add(b)
+            stack.extend(waits[b])
+
+    dependents: dict[str, list[str]] = {n: [] for n in open_items}
+    for n, blockers in waits.items():
+        for b in blockers:
+            dependents[b].append(n)
+
+    needs_plan: set[str] = {
+        n for n, i in open_items.items()
+        if i["folder"] == "planned" and n not in feeds_active and not i["ready"]
+    }
+    np_stack = list(needs_plan)
+    while np_stack:
+        cur = np_stack.pop()
+        for dep in dependents[cur]:
+            if dep not in needs_plan and open_items[dep]["folder"] == "planned" and dep not in feeds_active:
+                needs_plan.add(dep)
+                np_stack.append(dep)
+
+    return {
+        n: (0 if i["folder"] == "active" else 1 if n in feeds_active else 3 if n in needs_plan else 2)
+        for n, i in open_items.items()
+    }
+
+
+def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
+                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[dict]:
     open_items = {i["name"]: i for i in items}
     closed = closed_names(work)
     rank, errors = read_owner_order(work, open_items, closed)
@@ -304,18 +391,13 @@ def order_items(work: Path, items: list[dict], stages: tuple[str, ...]) -> list[
                 reach(d, seen)
         return seen
 
-    feeds_active: set[str] = set()
-    stack = [b for n, i in open_items.items() if i["folder"] == "active" for b in waits[n]]
-    while stack:
-        b = stack.pop()
-        if b not in feeds_active:
-            feeds_active.add(b)
-            stack.extend(waits[b])
+    tiers = item_tiers(open_items, waits)
 
     def key(n: str) -> tuple:
         i = open_items[n]
-        tier = 0 if i["folder"] == "active" else 1 if n in feeds_active else 2
-        return (tier, rank.get(n, float("inf")), bool(waits[n]), -len(reach(n, set())), stages.index(i["stage"]) if i["stage"] else len(stages), n)
+        tier = tiers[n]
+        replan_rank, k_rank, s_rank = placement_key(i, tier, stages, kind_bands)
+        return (tier, rank.get(n, float("inf")), replan_rank, k_rank, bool(waits[n]), -len(reach(n, set())), s_rank, n)
 
     for n, i in open_items.items():
         i["waits"] = ", ".join(f"[{b}]({open_items[b]['path']})" for b in waits[n]) or "—"
@@ -356,7 +438,8 @@ def find_cycle(waits: dict[str, list[str]]) -> list[str] | None:
     return None
 
 
-def build_block(work: Path, stages: tuple[str, ...]) -> str:
+def build_block(work: Path, stages: tuple[str, ...],
+                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> str:
     items = []
     errors = []
     for folder in ("2-active", "1-planned"):
@@ -369,7 +452,7 @@ def build_block(work: Path, stages: tuple[str, ...]) -> str:
         open_names = {n.removesuffix(".md") for f in ("2-active", "1-planned") for n in entries(work, f)}
         errors += read_owner_order(work, open_names, closed_names(work))[1]
         raise WorkIndexError("\n".join(errors))
-    items = order_items(work, items, stages)
+    items = order_items(work, items, stages, kind_bands)
     done = sum(len(entries(work, f)) for f in archive_folders(work, "3-done"))
     dropped = sum(len(entries(work, f)) for f in archive_folders(work, "4-dropped"))
     ideas_path = work / "0-ideas.md"
@@ -392,17 +475,36 @@ def build_block(work: Path, stages: tuple[str, ...]) -> str:
     ])
 
 
-def owner_order_errors(work: Path, stages: tuple[str, ...], top_kinds: tuple[str, ...] = DEFAULT_TOP_KINDS) -> list[str]:
-    """What --check reports about work/order.md: open items it leaves out, and items listed above an item they wait on.
+def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str, int]) -> list[str]:
+    """Return the minimal set of Tier 2/3 items in `listed` that must move to separate ready (2) above needs plan (3)."""
+    planned = [m for m in listed if tiers[m] in (2, 3)]
+    best_key = None
+    best_moved: list[str] = []
+    for split in range(len(planned) + 1):
+        moved = [m for m in planned[:split] if tiers[m] == 3] + [m for m in planned[split:] if tiers[m] == 2]
+        demoted_signal = 0 if any(items[m]["replanning"] or items[m]["waiting"] for m in moved) else 1
+        cand_key = (len(moved), demoted_signal, split)
+        if best_key is None or cand_key < best_key:
+            best_key = cand_key
+            best_moved = moved
+    return best_moved
 
-    A dashboard that writes order.md lists every open item and refuses to put one above its blocker, so either fault means an
-    agent created an item or added a Blocked by line without placing it; the message says where it goes.
+
+def owner_order_errors(work: Path, stages: tuple[str, ...],
+                       kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[str]:
+    """What --check reports about work/order.md: open items it leaves out, items listed on the wrong side of
+    the ready/needs-plan tier boundary, and items listed above an item they wait on.
+
+    A dashboard that writes order.md lists every open item, keeps ready items above needs-plan items, and refuses
+    to put one above its blocker, so any fault means an agent created an item, changed its readiness, or added a
+    Blocked by line without placing it; the message says where it goes.
     """
     if not (work / "order.md").is_file():
         return []
     items = {i["name"]: i for i in (read_item(work, f, n, stages) for f in ("2-active", "1-planned") for n in entries(work, f))}
     rank, _ = read_owner_order(work, items, closed_names(work))
     waits = {n: [b for b in i["blockers"] if b in items] for n, i in items.items()}
+    tiers = item_tiers(items, waits)
 
     def waits_on(n: str, target: str, seen: set[str]) -> bool:
         for b in waits[n]:
@@ -411,24 +513,57 @@ def owner_order_errors(work: Path, stages: tuple[str, ...], top_kinds: tuple[str
         return False
 
     listed = sorted(rank, key=rank.get)
-    missing = sorted(set(items) - set(rank))
-    placed = list(listed)
+    missing = set(items) - set(rank)
+    wrong_tier = set(out_of_tier_items(listed, items, tiers))
+    placed = [m for m in listed if m not in wrong_tier]
+    to_place = missing | wrong_tier
+
+    # Place items in topological order (blockers first), breaking ties by (tier, placement_key, name).
+    ordered_to_place: list[str] = []
+    remaining = set(to_place)
+    while remaining:
+        avail = [n for n in remaining if all(b not in remaining for b in waits[n])]
+        pool = avail or list(remaining)
+        nxt = min(pool, key=lambda n: (tiers[n], placement_key(items[n], tiers[n], stages, kind_bands), n))
+        ordered_to_place.append(nxt)
+        remaining.remove(nxt)
+
     where: dict[str, str] = {}
-    for n in (m for m in missing if items[m]["kind"] in top_kinds):
-        at = next((i for i, m in enumerate(placed) if items[m]["kind"] not in top_kinds), len(placed))
+    for n in ordered_to_place:
+        tier = tiers[n]
+        p_key = placement_key(items[n], tier, stages, kind_bands)
+        lo = max([0] + [i + 1 for i, m in enumerate(placed) if tiers[m] < tier])
+        hi = min([len(placed)] + [i for i, m in enumerate(placed) if tiers[m] > tier])
+        at = hi
+        for i in range(lo, hi):
+            if placement_key(items[placed[i]], tiers[placed[i]], stages, kind_bands) > p_key:
+                at = i
+                break
         at = max([at] + [i + 1 for i, m in enumerate(placed) if waits_on(n, m, set())])
-        at = min([at] + [i for i, m in enumerate(placed) if waits_on(m, n, set())])
-        where[n] = f"directly below {placed[at - 1]}" if at else "at the top"
+        first_waiter = next((i for i, m in enumerate(placed) if waits_on(m, n, set())), None)
+        clamped_by_waiter = first_waiter is not None and first_waiter < at
+        if clamped_by_waiter:
+            at = first_waiter
+        if at == 0:
+            where[n] = "at the top"
+        elif clamped_by_waiter:
+            where[n] = f"directly above {placed[at]}, the first listed item that waits on it"
+        elif at == len(placed):
+            where[n] = "at the bottom"
+        else:
+            where[n] = f"directly below {placed[at - 1]}"
         placed.insert(at, n)
-    for n in missing:
-        if n not in where:
-            first = next((m for m in placed if waits_on(m, n, set())), None)
-            where[n] = f"directly above {first}, the first listed item that waits on it" if first else "at the bottom"
-    errors = [f"order.md does not list {n}; add it {where[n]}, and move no other line (the owner sets this order)"
-              for n in missing]
+
+    errors = []
+    for n in ordered_to_place:
+        if n in missing:
+            errors.append(f"order.md does not list {n}; add it {where[n]}, and move no other line (the owner sets this order)")
+        else:
+            label = "ready for agents" if tiers[n] == 2 else "needs plan"
+            errors.append(f"order.md lists {n} in the wrong tier (it is {label}); move it {where[n]}, and move no other line")
     for n in listed:
-        for b in waits[n]:
-            if b in rank and rank[b] > rank[n]:
+        for b in listed:
+            if rank[b] > rank[n] and waits_on(n, b, set()):
                 errors.append(f"order.md lists {n} above {b}, which it waits on; check with the owner before changing the Blocked by line or the order")
     return errors
 
@@ -692,10 +827,12 @@ def main(argv: list[str]) -> int:
     paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose")]
     work = Path(paths[0]) if paths else Path(__file__).resolve().parents[2] / "work"
     try:
+        project = work.resolve().parent
         if "--json" in argv:
-            print(json.dumps(work_data(work, read_stages(work.resolve().parent)), ensure_ascii=False, indent=2))
+            print(json.dumps(work_data(work, read_stages(project)), ensure_ascii=False, indent=2))
             return 0
-        block = build_block(work, read_stages(work.resolve().parent))
+        kind_bands = read_kind_order(project)
+        block = build_block(work, read_stages(project), kind_bands)
         readme_path = work / "README.md"
         readme = read_text(readme_path)
         start, end = readme.find(START), readme.find(END)
@@ -707,7 +844,7 @@ def main(argv: list[str]) -> int:
             dependency_errors, dependency_warnings = missing_dependencies(work)
             print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work)
                            + spent_warnings(work) + dependency_warnings, "--verbose" in argv)
-            errors = owner_order_errors(work, read_stages(project), read_top_kinds(project)) + dependency_errors
+            errors = owner_order_errors(work, read_stages(project), kind_bands) + dependency_errors
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
             if errors:
