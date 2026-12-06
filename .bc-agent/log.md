@@ -2733,3 +2733,6 @@ Planned deadline inputs, checkpoint and split checks, pressure testing, and depl
 
 ## [2026-12-05] implement | plan quieter progress replies (096)
 Planned the kernel rule, a waiting transcript with positive controls, and post-test deploy; no kernel changes.
+
+## [2026-12-06] implement | plan ready/needs-plan tiers and Kind order ladder (102)
+Planned four-tier work ordering, configurable Kind order ladder with Stage tie-break, Replanning placement, contract updates, and self-adoption in work item 102; no concept changes yet.
