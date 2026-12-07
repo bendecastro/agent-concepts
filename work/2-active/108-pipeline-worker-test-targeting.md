@@ -24,7 +24,7 @@ Test seam: a one-sentence mechanical rule (run only the named test file/module, 
 - [x] Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and tighten the targeted-test guidance in `concepts/bc-pipeline-to-done/body/execute-issue.md` and `concepts/bc-pipeline-to-done/body/agents/bc-drain-worker.md`.
   Done when: worker instructions name exact targeted commands and disallow directory-wide discovery when multiple test files exist, and `python3 scripts/lint.py` exits 0.
   Out of scope: modifying `scripts/stranger_fixture.py`, `scripts/stranger-end-to-end.md`, or `agent-kernel`.
-- [ ] Reading-check the changed wording, update `CONCEPT.md` frontmatter (`test_kind`) and `docs/status.md` (`lint.py --write-status`), deploy symlinks, and pass `scripts/lint.py`.
+- [x] Reading-check the changed wording, update `CONCEPT.md` frontmatter (`test_kind`) and `docs/status.md` (`lint.py --write-status`), deploy symlinks, and pass `scripts/lint.py`.
   Blocked by: Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and tighten the targeted-test guidance in `concepts/bc-pipeline-to-done/body/execute-issue.md` and `concepts/bc-pipeline-to-done/body/agents/bc-drain-worker.md`.
   Done when: the reading check is recorded under `concepts/bc-pipeline-to-done/tests/`, `docs/status.md` is current, and `python3 scripts/lint.py` exits 0.
 
