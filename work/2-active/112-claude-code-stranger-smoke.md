@@ -35,6 +35,7 @@ Test seam: Level 1 unit tests under `scripts/tests/` with a fake `claude` CLI st
   Blocked by: Implement the isolated multi-phase Claude Code stranger test harness (`setup`, `plan`, `review` loop), short usage doc under `scripts/`, and Level 1 fake-CLI unit tests under `scripts/tests/`.
   Done when: dated results under `docs/research/` grade Setup, Planning, and Review loop 1–7 from artifacts, prompt check has `0` hits, and `python3 scripts/lint.py` exits 0.
   Out of scope: modifying unrelated concepts unless fixing a confirmed Claude Code failure discovered during the run (or filing a follow-up item).
+  BLOCKED: quota (2026-12-07): the live run stopped at the setup phase with `[setup] fatal error: You've hit your weekly limit · resets 3am (UTC) · out of usage credits` (exit 4). Sandbox isolation, plugin install, SessionStart kernel check and the personal-term audit (0 hits) passed on that run. Resume after the reset with `EVIDENCE=/absolute/new/dir MODEL=claude-haiku-5-5 EFFORT=low scripts/claude_stranger_end_to_end.sh` then `python3 scripts/claude_stranger_audit.py /absolute/new/dir`, and grade per scripts/claude-stranger-end-to-end.md.
 
 ## Outcome
 
