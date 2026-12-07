@@ -1,0 +1,26 @@
+"""Work-item rules that bc-setup-project's scaffold writes into a generated `.bc-agent/AGENTS.md`."""
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCAFFOLD = ROOT / "concepts/bc-setup-project/body/scaffold.py"
+
+
+@pytest.fixture
+def generated_agents(tmp_path):
+    root = tmp_path / "demo"
+    root.mkdir()
+    subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--root", str(root),
+         "--slug", "demo", "--date", "2026-01-02", "--archetype", "code"],
+        check=True, capture_output=True, text=True,
+    )
+    return " ".join((root / ".bc-agent/AGENTS.md").read_text(encoding="utf-8").split())
+
+
+def test_graduation_to_ready_removes_old_needs_plan_line_before_check(generated_agents):
+    assert ("When adding `Ready for agent: yes` to an item already listed in `work/order.md`, "
+            "remove its old `needs plan` line first") in generated_agents

@@ -22,10 +22,10 @@ Test seam: a one-sentence mechanical rule, so a reading check replaces the press
 
 ## Steps
 
-- [ ] Read `RELATIONSHIPS.md` for `bc-plan-to-pipeline` and `bc-setup-project`, update `concepts/bc-plan-to-pipeline/body/SKILL.md`, `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md`, and `.bc-agent/AGENTS.md` with the remove-old-line-before-`--check` rule on graduation to `Ready for agent: yes`, and add a Level 1 scaffold unit test verifying generated `.bc-agent/AGENTS.md` includes the rule.
+- [x] Read `RELATIONSHIPS.md` for `bc-plan-to-pipeline` and `bc-setup-project`, update `concepts/bc-plan-to-pipeline/body/SKILL.md`, `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md`, and `.bc-agent/AGENTS.md` with the remove-old-line-before-`--check` rule on graduation to `Ready for agent: yes`, and add a Level 1 scaffold unit test verifying generated `.bc-agent/AGENTS.md` includes the rule.
   Done when: skill, scaffold, migration, and repo rules agree cleanly, the scaffold test passes (after failing on pre-change scaffold), and `python3 scripts/lint.py` exits 0.
   Out of scope: modifying `.bc-agent/scripts/work_index.py` or `concepts/bc-setup-project/body/work_index.py` logic.
-- [ ] Reading-check the changed wording against the rule, update `CONCEPT.md` frontmatter (`test_kind`) and `docs/status.md` (`lint.py --write-status`), deploy symlinks via `scripts/deploy-local-skills.py`, and pass `scripts/lint.py`.
+- [x] Reading-check the changed wording against the rule, update `CONCEPT.md` frontmatter (`test_kind`) and `docs/status.md` (`lint.py --write-status`), deploy symlinks via `scripts/deploy-local-skills.py`, and pass `scripts/lint.py`.
   Blocked by: Read `RELATIONSHIPS.md` for `bc-plan-to-pipeline` and `bc-setup-project`, update `concepts/bc-plan-to-pipeline/body/SKILL.md`, `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md`, and `.bc-agent/AGENTS.md` with the remove-old-line-before-`--check` rule on graduation to `Ready for agent: yes`, and add a Level 1 scaffold unit test verifying generated `.bc-agent/AGENTS.md` includes the rule.
   Done when: the reading check is recorded under `concepts/bc-plan-to-pipeline/tests/`, `docs/status.md` is current, and `python3 scripts/lint.py` exits 0.
 

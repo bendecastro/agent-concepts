@@ -591,3 +591,17 @@ Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of activ
 2. In `.bc-agent/AGENTS.md`, replace `Top kinds: …` with `Kind order: security, bug, build, tests, architecture, performance, *, docs, chore, polish` (or your project's ladder) and update the two `work/order.md` rules in Work items from a fresh scaffold.
 3. Optionally update the `work/README.md` intro sentence from three tiers to four tiers.
 4. Run `python3 .bc-agent/scripts/work_index.py --check`, move any out-of-tier line in `work/order.md` where it says, and rerun `python3 .bc-agent/scripts/work_index.py`.
+
+## Remove the old line when an item becomes ready
+
+Arrived in: unreleased
+
+Since 2026-12-07 the `work/order.md` placement rule in Work items says that when an item already
+listed in `work/order.md` gets `Ready for agent: yes`, you remove its old `needs plan` line first,
+then run `work_index.py --check` and insert the line where it says. Without it, an item at the top
+of `needs plan` already sits on the ready side of the boundary, so `--check` never re-places it
+in its `Kind order:` band. Only wording changes; `work_index.py` does not. Check:
+`grep -n "remove its old .needs plan. line" .bc-agent/AGENTS.md` prints nothing. To adopt it, copy
+the sentence starting "When adding `Ready for agent: yes` to an item already listed" and its Why
+from the `work/order.md` placement rule in a fresh scaffold's Work items section into the same
+rule in `.bc-agent/AGENTS.md`.
