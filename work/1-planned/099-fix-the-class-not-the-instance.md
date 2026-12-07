@@ -5,7 +5,7 @@ Done when: bc-code-review's review-loop rules say a failure that shows a class o
 Stage: next
 Kind: concept
 Blocked by: nothing
-Source: self-improve, reflection on the 2026-12-05 to 2026-12-06 Manicule extension-errors session, proposal 4 (owner picked it 2026-12-06; report `~/Sync/Archives/bc-agent-reflect/2026-12-06-manicule-errors-session.md`)
+Source: self-improve, reflection on the 2026-12-05 to 2026-12-06 extension-errors session (private reflection archive), proposal 4 (owner picked it 2026-12-06)
 Planned: bc-plan-to-pipeline 2026-12-06
 Ready for agent: yes
 Dependencies: none new

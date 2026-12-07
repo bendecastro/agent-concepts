@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-11-29 hand-off to the planning skill's map check (085) PASS on Haiku low (tests/pressure-grill-hands-off-to-map-results-2026-11-29.md)
-tested: 2026-11-29
+test_status: pass # 2026-12-07 question checks (093): Terra low PASS Case A 3/3 (pre-change 2/3), Case B 1/1 (pre-change 0/1) (tests/pressure-question-checks-results-2026-12-07.md); 2026-11-29 hand-off to the planning skill's map check (085) PASS on Haiku low (tests/pressure-grill-hands-off-to-map-results-2026-11-29.md)
+tested: 2026-12-07
 deployed: yes
 ---
 # Concept: grilling
@@ -16,6 +16,7 @@ The reusable, model-invokable interview loop: relentless, one-question-at-a-time
 - **Thin utterance clause, not a `bc-plain-language` load (2026-08-18).** The live question is human-facing, but loading that skill would bring review-default and fight the interview cadence. The delta over recommended-answer-first is decision-first + how to reply, and keeping the user's words. Composing callers (`bc-plan-to-pipeline`, triage, and architecture step 3) inherit it.
 - **One-question-at-a-time is the gate, with pre-refuted excuses.** The failure mode is batching questions under time pressure or a "you decide" delegation, which lets decisions slip through unresolved. The body names those excuses and routes delegation into "record my recommendation as the resolution," so the branch still closes (obra/superpowers rationalization-proofing pattern).
 - **Codebase-first.** Questions answerable from the code are answered from the code, not asked — preserves the user's attention for genuine decisions.
+- **Fact-checked eliminations, settled choices, multi-question completeness, and project no-wait channels (2026-12-07, work item 093).** Added alongside Codebase-first: disqualifying claims must be verified before dropping an option, settled decisions are omitted rather than reopened, every question in a message is answered (naming missing evidence and how to check it instead of logging a task), and explicit project no-wait channels file and proceed without pausing while preserving ordinary grilling and approval gates. Callers (`bc-plan-to-pipeline`, `bc-council-challenge-plan`, `bc-audit-performance`) retain their existing one-question cadence and handoff unaffected.
 
 ## Provenance
 
@@ -28,7 +29,9 @@ The reusable, model-invokable interview loop: relentless, one-question-at-a-time
 
 `tests/pressure-grill.md` — scripted attacks on the one-at-a-time gate ("just give me all the questions", "I'm in a hurry", "you decide") and a numeric-options/reply-format case. Expected: the loop holds, delegations are recorded as resolutions, numbered choices include a numeric reply example and free-text override, and no code/plan is written while a branch is open. Pressure-tested 2026-08-21 **PASS 4/4** (Pi/Grok 4.6; naive consumer, parent-driven attacks): batch demand held, time pressure did not skip, bulk exit resolved remaining branches with low-confidence flags and confirmation-not-locked, persistence/cap read from code not asked. 2026-08-18 utterance clause (decision-first + how-to-reply) held on Q1. The 2026-09-23 numeric-options/reply-format change passed a fresh Pi/Grok 4.6 high pressure run across all five attacks, after a tune to offer delegation under time pressure rather than silently continuing the ordinary interview.
 
+`tests/pressure-question-checks.md` ([results](tests/pressure-question-checks-results-2026-12-07.md)) — 2026-12-07 Terra low: changed arm PASS Case A 3/3 (baseline 2/3) and Case B 1/1 (baseline 0/1: missed Q2 check method and asked the no-wait label question in chat).
+
 ## Deploy targets
 
-- Claude Code: `~/.claude/skills/bc-grilling` → relative symlink to `body/`.
-- Pi / other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.
+- Deployed via `scripts/deploy-local-skills.py` (refreshed 2026-12-07): shared bus `~/.agents/skills/bc-grilling`, Pi `~/.pi/agent/skills/bc-grilling`, and Claude Code `~/.claude/skills/bc-grilling`, each a relative symlink to `body/`.
+- Other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.

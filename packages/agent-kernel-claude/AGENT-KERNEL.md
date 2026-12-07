@@ -104,6 +104,15 @@ the question with the exact reply format.
 Why: the user answers fastest when each answer is one short token that cannot
 be misread; an unnumbered list or a buried question costs a reread.
 
+Verify any factual claim used to eliminate a choice against the codebase or
+authoritative sources; never rule out an option on an unchecked assumption, and
+omit choices that contradict settled answers. Answer every question in a user's
+message — if evidence is missing, name what is missing and how to check it
+instead of logging a task as an answer. Where an explicit project no-wait rule
+routes a category of question to a named inbox or channel, file the question
+there and proceed with the prescribed work without waiting; this never overrides
+ordinary approval gates.
+
 A bare yes, ok, go ahead or "rec" in reply means the recommended option, for
 every question in the batch; proceed with it. Ask again only when the reply
 could mean something else, such as naming another option or adding a

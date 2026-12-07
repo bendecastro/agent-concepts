@@ -17,7 +17,7 @@ Walk down each branch of the design tree, resolving dependencies between decisio
 
 The exit trades the one-at-a-time *cadence*, never the *resolution*: every branch still gets an explicit, recorded answer, you still never silently skip a branch, and you flag any resolution you're genuinely unsure about so the user can override it before the plan is locked.
 
-If a question can be answered by reading the codebase, **read the codebase instead of asking.** Don't spend the user's attention on things you can find out yourself.
+If a question can be answered by reading the codebase, **read the codebase instead of asking.** Don't spend the user's attention on things you can find out yourself. Check every fact you use to rule an option out against authoritative evidence first; if you cannot verify a disqualifying claim, keep that option open. Drop choices that conflict with answers already settled in this thread or in recorded decisions instead of offering them again. If the user asks multiple questions in one message, answer each one — when evidence is missing, name the gap and how you will check it rather than merely logging a task. Only when an explicit project rule names a no-wait channel for a question class should you file it there and keep executing without pausing; ordinary grilling and approval gates still stop and ask.
 
 Stop when every branch is resolved, or open only on something this session cannot settle (a hands-on check, research, a task done first, or the owner's "not sure yet"), and you could restate the plan back without hand-waving. Then summarize the resolved scope so the user can confirm it, listing those unsettled questions under their own heading.
 

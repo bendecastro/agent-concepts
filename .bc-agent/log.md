@@ -2770,3 +2770,6 @@ Planned `work/1-planned/091-list-worktrees-before-done.md` in place (`Ready for 
 
 ## [2026-12-07] implement | subagent model mismatch guard and reviewer diff warning (100)
 Added Pi extension `subagent-launch-guard.ts` + 10 unit tests (15/15 bun tests + 13/13 live prompt-cache hits pass) and documented `substitute: <why>` in private `pi-subagent-routing` (config commit `46641a9`); closed item `100-subagent-model-mismatch-warning`.
+
+## [2026-12-07] deploy | question fact-checks, settled choices, multi-question completeness, and project no-wait channels (093)
+Aligned `bc-grilling/body/SKILL.md` and `agent-kernel/body/AGENT-KERNEL.md` for item `093`; pressure-tested both on `openai-codex/gpt-6.1-terra:low` (`bc-grilling` PASS Case A 3/3, Case B 1/1; `agent-kernel` PASS Case A 2/2 with tool hint, Case B 1/1 vs baseline 0/1); deployed symlinks (`deploy-local-skills.py`), staged `packages/agent-kernel*/`, and updated all six manual kernel copies (private config `83b69eb`).
