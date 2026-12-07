@@ -466,7 +466,7 @@
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate",
+      "when": "a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate or says the states must be modelled first",
       "source": "concepts/bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing",
       "reason": "Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops."
     },
