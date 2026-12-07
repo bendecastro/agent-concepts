@@ -2824,3 +2824,6 @@ Added `lint_conflict_markers()` to `scripts/lint.py` (tracked UTF-8 files, colum
 
 ## [2026-12-07] implement | proportionate tests: one-sentence reading-check bar and batched small items
 Owner decision: widened the Test rule's reading-check bar in `AGENTS.md` and `docs/guides/releasing.md` step 2 from "a one-line stop with no judgment" to "a one-sentence mechanical rule", and added a **Batch small items** rule (one gate and one review per batch of small items). Replanned `114-plan-replaces-order-on-ready` to a reading check.
+
+## [2026-12-07] implement | Built by / Planned by / Reviewed by work-item headers
+Added optional `built_by`, `planned_by`, and `reviewed_by` header fields to `work_index.py --json` (`work-data.md` + `test_work_index_json.py`), documented `Planned by:` / `Built by:` / `Reviewed by:` in `bc-setup-project` (`scaffold.py`, `MIGRATIONS.md`, `test_setup_work_item_rules.py`), and added recording instructions in `bc-pipeline-to-done` and `bc-plan-to-pipeline`.

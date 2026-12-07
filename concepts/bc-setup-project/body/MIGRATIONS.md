@@ -617,3 +617,15 @@ build items. Only wording changes; `work_index.py` does not. Check:
 `grep -n "Kind: map" .bc-agent/AGENTS.md` prints nothing. To adopt it, copy the
 "`Kind: map` items are never built" rule from a fresh scaffold's Work items section into
 `.bc-agent/AGENTS.md`, below the `Kind:` rule.
+
+## Built by, Planned by, and Reviewed by headers
+
+Arrived in: unreleased
+
+Since 2026-12-07 `work_index.py --json` exposes `built_by`, `planned_by`, and `reviewed_by`
+under `header`, and Work items rules + `work-item.md` document `Planned by:`, `Built by:`, and
+`Reviewed by:` (`<harness> · <model>:<effort>`). Check:
+`grep -n "built_by" .bc-agent/scripts/work_index.py` prints nothing. To adopt it, copy the
+updated `work_index.py` to `.bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
+`Reviewed by:` rule and template lines from a fresh scaffold into `.bc-agent/AGENTS.md` and
+`.bc-agent/templates/work-item.md`.

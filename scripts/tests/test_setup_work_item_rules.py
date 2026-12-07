@@ -30,3 +30,19 @@ def test_kind_map_items_are_worked_by_planning_and_never_built(generated_agents)
     assert ("Items with `Kind: map` hold unresolved decision maps, not build work: they are worked "
             "through `bc-plan-to-pipeline` (map mode) and never moved to `work/2-active/` or claimed "
             "or built by a builder or drain") in generated_agents
+
+
+def test_agent_header_lines_are_documented_and_templated(tmp_path):
+    root = tmp_path / "demo"
+    root.mkdir()
+    subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--root", str(root),
+         "--slug", "demo", "--date", "2026-01-02", "--archetype", "code"],
+        check=True, capture_output=True, text=True,
+    )
+    rules = " ".join((root / ".bc-agent/AGENTS.md").read_text(encoding="utf-8").split())
+    template = (root / ".bc-agent/templates/work-item.md").read_text(encoding="utf-8")
+    assert "`Planned by:`, `Built by:`, and `Reviewed by:`" in rules
+    assert "Planned by:" in template
+    assert "Built by:" in template
+    assert "Reviewed by:" in template

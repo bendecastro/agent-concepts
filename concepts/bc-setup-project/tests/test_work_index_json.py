@@ -42,7 +42,7 @@ def fixture(root):
         "work/0-ideas.md": "# Ideas\n",
         ".bc-agent/AGENTS.md": AGENTS,
         "work/2-active/025-dashboard-data/plan.md": ACTIVE,
-        "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\n",
+        "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\nBuilt by: pi · anthropic/claude-opus-5-5:low\nPlanned by: antigravity · Gemini 4 Neon (High)\nReviewed by: codex · openai-codex/gpt-6.1-terra:high\n",
         "work/3-done/2026-11/001-base/plan.md": DONE,
         "work/4-dropped/002-gone.md": "# Gone\n\nWhy: g.\n\n## Outcome\n\nNot needed.\n",
     }
@@ -78,6 +78,7 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
             "blocked_by": "001-base", "kind": "feature", "needs_owner": None, "changes_ui": None, "source": "bc-plan-to-pipeline",
             "planned": "bc-plan-to-pipeline 2026-11-25", "ready_for_agent": "yes", "waiting_on_owner": None,
             "replanning": None, "rounds": None, "held_by": None,
+            "built_by": None, "planned_by": None, "reviewed_by": None,
         },
         "steps": [
             {"text": "First step: does a thing.", "checked": True, "notes": "done 2026-11-25; see the test.", "review": [], "gate": []},
@@ -94,6 +95,9 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
     assert data["items"][0]["header"]["waiting_on_owner"] == "which colour?"
     assert data["items"][0]["header"]["needs_owner"] == "approve the colours once drafted."
     assert data["items"][0]["header"]["changes_ui"] == "new colour picker in settings."
+    assert data["items"][0]["header"]["built_by"] == "pi · anthropic/claude-opus-5-5:low"
+    assert data["items"][0]["header"]["planned_by"] == "antigravity · Gemini 4 Neon (High)"
+    assert data["items"][0]["header"]["reviewed_by"] == "codex · openai-codex/gpt-6.1-terra:high"
 
 
 def test_json_writes_no_files(tmp_path):

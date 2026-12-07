@@ -54,6 +54,9 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 | `replanning` | `Replanning:` (the raw line; parsed in the item's `replanning` field) | best-effort |
 | `rounds` | `Rounds:` (the raw line; parsed in the item's `rounds` field) | best-effort |
 | `held_by` | `Held by:` (the raw line; parsed in the item's `held_by` field) | best-effort |
+| `built_by` | `Built by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `planned_by` | `Planned by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `reviewed_by` | `Reviewed by:` (`<harness> · <model>:<effort>`) | best-effort |
 
 ## Held by (`held_by`)
 

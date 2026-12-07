@@ -1608,6 +1608,10 @@ __WORKTREE_NUMBERING_RULE__
   the item's `Rounds:` line. Reviewers never edit the item.
   Why: two rules that each named a different owner for the same line leave a project with two
   writers or none, and your dashboard then shows a tick or a result nobody vouches for.
+- **`Planned by:`, `Built by:`, and `Reviewed by:` record which agent ran each phase.** Write
+  `<harness> · <model>:<effort>` (for example `pi · anthropic/claude-opus-5-5:low`, omitting any
+  unknown part) when an item is planned, built, or reviewed, for `work_index.py --json` and
+  dashboards.
 - **A `Spent:` line records what a finished item cost.** When you finish an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
   the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;
@@ -1740,6 +1744,9 @@ Dependencies: <required with Ready for agent: yes: none new, may add <name> (<wh
 Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it with Ready for agent>
 Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept with Ready for agent; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
+Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
+Built by: <optional: <harness> · <model>:<effort>; written when work starts or lands; delete the line until then>
+Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete the line until then>
 
 ## Steps
 
