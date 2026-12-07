@@ -88,7 +88,7 @@ Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-p
 
 ### Running it as a software factory
 
-Writing code is the fast part with agents; what breaks down over time is intake, review, and upkeep. To run a project continuously with agents, group the skills by cadence: settle decisions once per idea before unattended builds start, sweep the codebase regularly for tangles, slow paths, and bugs, and tighten your checks after each session so mistakes do not repeat.
+The loop above builds one change at a time. To keep a whole project healthy as agents work on it day after day, run these skills on a simple rhythm:
 
 **Once, when you start a project**
 - `/bc-setup-project` gets the project ready for agents.
