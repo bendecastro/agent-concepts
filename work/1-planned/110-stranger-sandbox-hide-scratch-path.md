@@ -15,16 +15,16 @@ Ready for agent: yes
 - Update `box()` in `scripts/stranger_end_to_end.sh` to pass host-path arguments (`--bind "$scratch" /box` and any host bind options) to `bwrap` via `--args <fd>` (NUL-separated arguments fed from a dedicated file descriptor / pipe) instead of directly on `bwrap`'s command line, keeping `scratch=$(mktemp -d)` respecting `$TMPDIR` (never hardcoding `/tmp/`).
 - Extend the initial sandbox isolation check in `scripts/stranger_end_to_end.sh` to assert that `/proc/1/cmdline` (and readable `/proc/*/cmdline` entries inside `--unshare-pid`) contain neither `$HOME` nor the host `$scratch` path.
 
-Test seam: an automated test in `scripts/tests/test_stranger_sandbox.py` (Level 1; skipped cleanly when `bwrap` is unavailable or on non-Linux) invoking the `bwrap --args` pattern or `box` helper in a scratch directory inside `$HOME` (or a mock `$HOME` dir) and asserting `/box` is mounted writable while `/proc/1/cmdline` and `/proc/*/cmdline` do not contain `$HOME` or the scratch path.
+Test seam: an automated test under `scripts/tests/` (`test_stranger_sandbox.py`, Level 1; skipped cleanly when `bwrap` is unavailable or on non-Linux) invoking the `bwrap --args` pattern or `box` helper in a scratch directory inside `$HOME` (or a mock `$HOME` dir) and asserting `/box` is mounted writable while `/proc/1/cmdline` and `/proc/*/cmdline` do not contain `$HOME` or the scratch path.
 
 ## Steps
 
 - [ ] Update `box()` and the isolation check in `scripts/stranger_end_to_end.sh` to pass host-path bind arguments via `bwrap --args FD` (NUL-delimited) and verify `/proc/1/cmdline` contains neither `$HOME` nor `$scratch`.
   Done when: `box()` uses `--args FD`, `bash -n scripts/stranger_end_to_end.sh` succeeds, and the live `bwrap` isolation snippet passes.
   Out of scope: modifying `scripts/stranger_fixture.py`, `scripts/stranger_rpc_driver.py`, or running a full 30-minute npm soak test.
-- [ ] Add automated verification in `scripts/tests/test_stranger_sandbox.py` checking `bwrap --args` mount behavior and `/proc/*/cmdline` omission of `$HOME`/`$scratch`, and run `pytest` plus `scripts/lint.py`.
+- [ ] Add automated verification under `scripts/tests/` checking `bwrap --args` mount behavior and `/proc/*/cmdline` omission of `$HOME`/`$scratch`, and run `pytest` plus `scripts/lint.py`.
   Blocked by: Update `box()` and the isolation check in `scripts/stranger_end_to_end.sh` to pass host-path bind arguments via `bwrap --args FD` (NUL-delimited) and verify `/proc/1/cmdline` contains neither `$HOME` nor `$scratch`.
-  Done when: `python3 -m pytest -q scripts/tests/test_stranger_sandbox.py` and `python3 scripts/lint.py` exit 0 with zero temp-dir leaks.
+  Done when: the new sandbox `pytest` test file and `python3 scripts/lint.py` exit 0 with zero temp-dir leaks.
   Out of scope: changing how `stranger_end_to_end.sh` handles npm vs pack vs checkout install modes.
 
 ## Outcome

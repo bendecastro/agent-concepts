@@ -20,12 +20,12 @@ Ready for agent: yes
   - any line whose stripped text is `=======` while inside an open `<<<<<<<` conflict block (never flag Markdown Setext `=======` heading underlines outside an open `<<<<<<<` block).
 - Do not change `.sync-conflict-` filename checks or edit immutable raw/evidence files.
 
-Test seam: `lint_conflict_markers(issues, tmp_path)` called directly in `scripts/tests/test_lint_conflict_markers.py` (Level 1 unit tests + Level 2 Hypothesis property tests generating clean Markdown/text with Setext `=======` underlines vs injected conflict blocks).
+Test seam: `lint_conflict_markers(issues, tmp_path)` called directly in a new test file under `scripts/tests/` (`test_lint_conflict_markers.py`, Level 1 unit tests + Level 2 Hypothesis property tests generating clean Markdown/text with Setext `=======` underlines vs injected conflict blocks).
 
 ## Steps
 
-- [ ] Inspect tracked repo files against the conflict-marker rule (confirming clean repo passes and checking whether any non-raw fixture needs explicit exemption), add `lint_conflict_markers(issues, root)` in `scripts/lint.py` wired into `main()`, and add Level 1 + Level 2 tests in `scripts/tests/test_lint_conflict_markers.py`.
-  Done when: `python3 -m pytest -q scripts/tests/test_lint_conflict_markers.py` and `python3 scripts/lint.py` exit 0 with new tests failing before `lint_conflict_markers` exists and passing after.
+- [ ] Inspect tracked repo files against the conflict-marker rule (confirming clean repo passes and checking whether any non-raw fixture needs explicit exemption), add `lint_conflict_markers(issues, root)` in `scripts/lint.py` wired into `main()`, and add Level 1 + Level 2 tests under `scripts/tests/`.
+  Done when: the new conflict-marker test file and `python3 scripts/lint.py` exit 0 with new tests failing before `lint_conflict_markers` exists and passing after.
   Out of scope: modifying `.sync-conflict-` filename checks, editing immutable `docs/research/raw/**` or `docs/research/**/evidence/**` files, or scanning untracked local scratch folders.
 
 ## Outcome
