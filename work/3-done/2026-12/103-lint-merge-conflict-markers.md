@@ -9,6 +9,9 @@ Source: 064 integration 2026-11-28
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: OK with notes (independent reviewer, 0 blocking); optional notes left open: property test does not assert the exact error count (a `>>>>>>>` that failed to close a block would go unnoticed), the immutable-capture exemption is a second copy of the personal-terms one, `splitlines()` can shift line numbers on rare control characters.
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (808 passed, 5 skipped) on tree c8a3ca75, 2026-12-07.
+Rounds: 0 blocking reviews
 
 ## Requirements
 
@@ -30,4 +33,4 @@ Test seam: `lint_conflict_markers(issues, tmp_path)` called directly in a new te
 
 ## Outcome
 
-Pending.
+`scripts/lint.py` gained `lint_conflict_markers()`: tracked UTF-8 files (via `git ls-files`) are scanned and lines starting with `<<<<<<<` or `>>>>>>>` at column 0, or a bare `=======` inside an open block, are ERRORs; `docs/research/raw/**` and `docs/research/**/evidence/**` are exempt. `scripts/tests/test_lint_conflict_markers.py` holds 6 unit and 2 Hypothesis tests, watched failing before the function existed. The repository passes.

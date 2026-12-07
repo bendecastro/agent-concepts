@@ -9,6 +9,9 @@ Source: 039-stranger-rerun finding R3
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: OK with notes (independent reviewer, 0 blocking); optional notes left open: skip probe for hosts where bwrap is installed but user namespaces are blocked, an empty process-substitution pipe fd may reach the sandboxed command (no host path).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (808 passed, 5 skipped) on tree c8a3ca75, 2026-12-07.
+Rounds: 0 blocking reviews
 
 ## Requirements
 
@@ -29,4 +32,4 @@ Test seam: an automated test under `scripts/tests/` (`test_stranger_sandbox.py`,
 
 ## Outcome
 
-Pending.
+`box()` in `scripts/stranger_end_to_end.sh` now passes `--bind "$scratch" /box` to `bwrap` through `--args 3` (NUL-separated, fed from process substitution), and a new isolation check fails the run if any `/proc/*/cmdline` inside the sandbox shows `$HOME` or `$scratch`. `scripts/tests/test_stranger_sandbox.py` (2 tests, skipped without `bwrap` or off Linux) failed before the change and passes after. The full 30-minute stranger run was not executed.

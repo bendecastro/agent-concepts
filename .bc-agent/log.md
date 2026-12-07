@@ -2815,3 +2815,9 @@ Moved `113-stranger-soak-fail-fast-on-quota` (`bug`), `112-claude-code-stranger-
 
 ## [2026-12-07] implement | plan 114-plan-replaces-order-on-ready ready for agent
 Planned `114-plan-replaces-order-on-ready` in place (`Dependencies: none new`, `Planned: bc-plan-to-pipeline 2026-12-07`, `Ready for agent: yes`) with owner option `1` (rule-only fix: drop old `needs plan` line from `work/order.md` before `work_index.py --check`), re-placed `114` directly below `113-stranger-soak-fail-fast-on-quota`, and regenerated `work/README.md`.
+
+## [2026-12-07] implement | hide host scratch path from stranger sandbox (110)
+`scripts/stranger_end_to_end.sh` passes the scratch bind to `bwrap` via `--args 3` and checks `/proc/*/cmdline` inside the sandbox for `$HOME`/`$scratch`; new `scripts/tests/test_stranger_sandbox.py`. Full gate passed on tree c8a3ca75; review OK with notes.
+
+## [2026-12-07] implement | lint committed merge-conflict markers (103)
+Added `lint_conflict_markers()` to `scripts/lint.py` (tracked UTF-8 files, column-0 markers, `=======` only inside an open block; raw/evidence captures exempt) with `scripts/tests/test_lint_conflict_markers.py`. Full gate passed on tree c8a3ca75; review OK with notes.
