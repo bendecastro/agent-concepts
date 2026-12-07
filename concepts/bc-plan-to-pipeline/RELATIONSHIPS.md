@@ -19,6 +19,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 1 interviews the idea before any artifact is written.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
+- loads `bc-naming-things` — required, when choosing domain or public code names.
+  Apply shared naming criteria without changing the surrounding workflow gates.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - hands off to `bc-pipeline-to-done` — optional.
   Close-out recommends draining the published queue; the user decides.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
@@ -49,10 +53,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - depends on `bc-teach`'s contract — required, when visible-layout hybrid project.
   In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
-  Source: [body/SKILL.md](body/SKILL.md)
-
-- loads `naming-things` — required, when choosing domain or public code names.
-  Apply shared naming criteria without changing the surrounding workflow gates.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

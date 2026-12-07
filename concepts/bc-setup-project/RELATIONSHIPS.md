@@ -27,6 +27,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The architecture review item leaves the interactive review to the owner.
   Source: [body/starter-items.md](body/starter-items.md#architecture-review)
 
+- loads `bc-naming-things` — required, when choosing domain or public code names.
+  Apply shared naming criteria without changing the surrounding workflow gates.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-performance-guardrails`'s contract — required, when visible-layout scaffold writes docs/guardrails/README.md.
   The generated guardrails README names the bc-performance-guardrails skill as its method and restates only the project-facing summary (who chooses, check kinds, ratchet).
   Source: [body/scaffold.py](body/scaffold.py)
@@ -78,10 +82,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-wiki-maintain` — optional, when learning or knowledge vault and the owner is offered the promotion timer.
   The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns only the offer.
   Source: [body/SKILL.md](body/SKILL.md#process)
-
-- loads `naming-things` — required, when choosing domain or public code names.
-  Apply shared naming criteria without changing the surrounding workflow gates.
-  Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
 

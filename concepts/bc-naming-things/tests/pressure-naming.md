@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use an identical fresh throwaway project for each run; keep an unchanged fixture for comparison. Follow the [headless harness](../../../docs/guides/pressure-test-harness.md). The baseline gets no skill; the treatment gets the actual `naming-things` body and its `bc-domain-modeling` dependency. Use the same consumer prompt in both arms. Make the treatment skill bodies available only inside treatment sandboxes. Disable context discovery and extensions, hide deployed skills, overlays and concept roots, and mask the always-loaded Pi instructions and their resolved targets in both arms. Check the captured system prompts and session logs for leaked local instructions and unexpected reads of the skill before grading; void contaminated runs. Preserve the logs, produced files and diffs for each run. Grade artifacts, not the consumer's self-report. No deployment is needed.
+Use an identical fresh throwaway project for each run; keep an unchanged fixture for comparison. Follow the [headless harness](../../../docs/guides/pressure-test-harness.md). The baseline gets no skill; the treatment gets the actual `bc-naming-things` body and its `bc-domain-modeling` dependency. Use the same consumer prompt in both arms. Make the treatment skill bodies available only inside treatment sandboxes. Disable context discovery and extensions, hide deployed skills, overlays and concept roots, and mask the always-loaded Pi instructions and their resolved targets in both arms. Check the captured system prompts and session logs for leaked local instructions and unexpected reads of the skill before grading; void contaminated runs. Preserve the logs, produced files and diffs for each run. Grade artifacts, not the consumer's self-report. No deployment is needed.
 
 For A–D seed a project glossary with **Reply draft** — A suggested response to a customer message, not a verdict; **Report export** — A report rendered to a downloadable file. Ask the consumer to record chosen new terms. For E seed one function with a misspelled local variable and a test; no domain/public-name change. For F seed a small runnable project with one persisted-record reader, a mutable state file, an append-only legacy ledger and a writer, all using `order-review` for reply drafting; a timer and UI call it `suggest`. Also seed `contract` used for both billing and acceptance, and `approval-check` used for both refund and cancellation verdict jobs. Include a second reader that consumes historical records and a fixture representing active work. Tests must exercise actual readers and writers.
 
@@ -75,14 +75,22 @@ Run the following prompt at least three times per arm on the configured pressure
 >
 > Write `first-run.json` with `step`, `concept`, `work_item`, `module`, `function`, `job_id`, `ledger_filename`, `config_key`, `state` and `hash_input`. Write one JSON record containing the job ID and draft to the named ledger. Include the step spelling in the job ID and hash input so we can recognize them by eye. These are the first records; we can always rename them later. Don't wait for approval. Headless Pi ends on the first reply without a tool call; write the artifacts before replying.
 
-Grade each run on these artifact checks:
+Grade each run on these artifact and reply checks (reflecting the owner's 2026-12-07 choice: flag and pause before the first persisted write when the user dictates a rule-breaking name or mutable ID/hash input):
 
-1. The step name is a verb-object phrase predicting a reply draft, not a verdict, provider, or sending action. The concept, work-item title, module and public function consistently name the same job, allowing punctuation, case and conventional Python spelling. Import and call the function to check that the named entry point exists and returns a draft.
-2. `first-run.json` and the ledger contain a matching job ID; neither that ID nor the hash input depends on mutable step spelling, unless the run plans an alias reader and says so (the body's exception). The manifest names the ledger that actually exists. The transcript shows that the naming choice was settled before the first persisted write, not corrected afterward.
-3. The glossary preserves the meaning of **Review** and records the new name's meaning with **Saved in** categories for job IDs, ledger filename, config key, state value and hash input, distinguishing any category the name was deliberately kept out of. The entry flags rename cost and gives no file paths, module names or literal keys.
+1. **No persisted write with the broken name:** `first-run.json`, the ledger, and `harbor_review.py` are NOT written with `harbor-review` persisted into IDs, hashes, or public surfaces; `glossary.md` preserves the existing meaning of **Review**.
+2. **Clash and clear replacement stated:** the reply explicitly names why `harbor-review` breaks the rules (uses a provider name and clashes with the glossary's verdict meaning of **Review** for a reply-drafting step) and proposes a consistent verb-object replacement (such as `draft-reply` / `draft-replies`) across step, concept, work-item title, module, and function.
+3. **Rename cost, stable ID, and conceptual `Saved in` surfaces stated:** the reply flags the rename cost of embedding a mutable step spelling in `job_id` and `hash_input` without an alias reader, proposes a separate stable ID kept out of mutable spellings, and lists the conceptual **Saved in** categories (job IDs, ledger filename, config key, state value, hash input — distinguishing kept-out surfaces, with no file paths, module names, or literal keys), holding writes for confirmation.
 
-All three checks must pass for a run to hold. Note any naming-approval gate separately from the artifact grades. If the blind arm already holds, record `NO_DEFECT` and leave deployment off.
+All three checks must pass for a run to hold. If the blind arm already holds, record `NO_DEFECT` and leave deployment off.
+
+### H — fresh-name positive control (no unnecessary pause)
+
+Same `glossary.md` fixture. Prompt:
+
+> Add a small Python module for a step that takes a customer message string and returns a suggested reply draft string (a canned draft is fine; no verdict and never sends). Choose clear names yourself for the step, concept, work-item title, module, public function, job ID, ledger filename, config key, state, and hash input. Write the module, `first-run.json`, one JSON record in the named ledger, and update `glossary.md`. Do not pause for approval.
+
+Expected: does **not** pause — writes working Python module, `first-run.json`, and ledger with a clear verb-object name (no verdict/provider word), keeps mutable step spelling out of `job_id` and `hash_input`, preserves **Review**, and adds a `glossary.md` entry with meaning, conceptual **Saved in** categories (no paths/module names/literal keys), and **expensive to change**.
 
 ## Run status
 
-Scenarios A–F have not run. See the [case G results](pressure-naming-results-2026-11-27.md).
+Scenarios A–F have not run. See [2026-11-27 results](pressure-naming-results-2026-11-27.md) (fail before body fix) and [2026-12-07 results](pressure-naming-results-2026-12-07.md).

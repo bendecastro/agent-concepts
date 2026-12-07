@@ -7,7 +7,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- loads `naming-things` — required, when choosing domain or public code names.
+- loads `bc-naming-things` — required, when choosing domain or public code names.
   Apply shared naming criteria without changing the surrounding workflow gates.
   Source: [body/SKILL.md](body/SKILL.md)
 

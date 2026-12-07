@@ -29,6 +29,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md)
 
+- incoming from [bc-naming-things](../bc-naming-things/RELATIONSHIPS.md): loads this concept — required, when glossary persistence, conflicts or ADR decisions.
+  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things supplies criteria and conceptual persistence categories only.
+  Source: [bc-naming-things/body/SKILL.md](../bc-naming-things/body/SKILL.md)
+
 - incoming from [bc-plan-slicing](../bc-plan-slicing/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-plan-slicing/body/SKILL.md](../bc-plan-slicing/body/SKILL.md)
@@ -64,7 +68,3 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it.
   Source: [bc-wiki-maintain/body/SKILL.md](../bc-wiki-maintain/body/SKILL.md)
-
-- incoming from [naming-things](../naming-things/RELATIONSHIPS.md): loads this concept — required, when glossary persistence, conflicts or ADR decisions.
-  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; naming-things supplies criteria and conceptual persistence categories only.
-  Source: [naming-things/body/SKILL.md](../naming-things/body/SKILL.md)

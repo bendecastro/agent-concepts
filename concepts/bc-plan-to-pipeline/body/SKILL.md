@@ -21,7 +21,7 @@ Decide both modes before step 1 and state them in one line (for example "Mode: w
 
 Slicing (step 7) never stops for approval, in any mode.
 
-This orchestrator composes **model-invoked disciplines only** (`bc-grilling`, `bc-domain-modeling`, `naming-things`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`) — never another user-invoked orchestrator. It owns the publication steps itself. User-invoked exploration tools (`bc-prototype`, `bc-improve-codebase-architecture`, `bc-triage`) can feed this command, but this command does not invoke them as nested orchestrators. A skill that files planned items (`bc-improve-codebase-architecture`, `bc-find-bugs`) runs this command on them after its own filing has finished: a handoff in sequence, not a nested call, so each run keeps its own gates.
+This orchestrator composes **model-invoked disciplines only** (`bc-grilling`, `bc-domain-modeling`, `bc-naming-things`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`) — never another user-invoked orchestrator. It owns the publication steps itself. User-invoked exploration tools (`bc-prototype`, `bc-improve-codebase-architecture`, `bc-triage`) can feed this command, but this command does not invoke them as nested orchestrators. A skill that files planned items (`bc-improve-codebase-architecture`, `bc-find-bugs`) runs this command on them after its own filing has finished: a handoff in sequence, not a nested call, so each run keeps its own gates.
 
 ## Where project files go
 
@@ -65,7 +65,7 @@ In a hybrid project the glossary is shared with `bc-teach`: follow the shared-gl
 
 3. **Capture inline — don't batch.** As terms and decisions crystallize *during* the grill, run `/bc-domain-modeling`: canonical names → the glossary (a pure glossary, no implementation detail); a decision that is costly to reverse AND would surprise a future reader AND reflects a real trade-off → a record in the decisions folder. Capture the moment it crystallizes, not at the end.
    - **Guard:** if the current directory isn't a project where a glossary and decision records belong (empty/scratch dir, unrelated files), confirm with the user before creating docs, or grill without persisting.
-   Apply `naming-things` when choosing domain or public code names during the grill.
+   Apply `bc-naming-things` when choosing domain or public code names during the grill.
 
 4. **Open the plan's home and draft the PRD.** With a table, create the work item, or plan the existing build item in place (see [Where project files go](#where-project-files-go)). Without a table, create the change folder `docs/changes/<change-slug>/` (dash-case, named for the feature), or reuse the map's folder for `prd.md` and `tasks.md` when the settled source is `map.md`. Either is the single physical home for this change's planning artifacts; without it they scatter across tracker bodies, comments, and temp files. Run `/bc-prd-drafting`: synthesize from the grill + codebase (no re-interview), sketch and confirm the test seams, and write the PRD to the standard template as the item's requirements (`## Requirements` in a small item, `requirements.md` in a large one) or as `docs/changes/<change-slug>/prd.md`. If pre-planning evidence exists that's worth keeping (a `/bc-prototype` verdict, an architecture-review excerpt), file it in the large item's folder or the change folder, or as a dated folder in the research role for a small item — these otherwise die as temp files. (Step 3's guard applies here as well: confirm before creating docs in a directory that isn't a real project.)
 

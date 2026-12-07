@@ -7,7 +7,7 @@ Personal terms: lint errors or warns on hits from an optional private `~/.config
 
 - [bc-security-audit](concepts/bc-security-audit/CONCEPT.md) — guidance by default; explicit source-focused audit with invariant hunting, fresh refutation, evidence-capped verdicts and repo-local ignored reports. Validator unit tests pass; 4 pressure scenarios pass (2026-11-03); deployed to shared bus + Pi + Claude.
 
-- [naming-things](concepts/naming-things/CONCEPT.md) — model-invoked advisory naming criteria for domain/public code names; glossary handoff to bc-domain-modeling, progressive audit/rename recipe. Decisive pressure case failed (Terra low, 0/3 with skill, 0/3 blind); not deployed.
+- [bc-naming-things](concepts/bc-naming-things/CONCEPT.md) — model-invoked naming criteria for domain and public code names: chooses fresh undictated names without pausing, pauses before the first persisted write when a user-dictated name clashes with the glossary or embeds mutable spellings in IDs/hashes, delegates glossary persistence to `bc-domain-modeling`, and keeps an audit/rename recipe in `rename-recipe.md`. Pressure-tested 2026-12-07 PASS (Case G 3/3 WITH vs 0/3 WITHOUT + Case H fresh-name control PASS on Terra low; Cases A–F unrun); deployed 2026-12-07.
 
 Storage safety (2026-10-27): kernel and test/fan-out/worktree consumers updated; new pressure scenarios pending, historical deployment is not certification. See [scenario matrix](concepts/agent-kernel/tests/storage-safety.md). 2026-11-17: temp-cleanup rule added; scenario 5 passed (kernel alone, kernel + tdd; no baseline). 2026-11-26: plain pytest with `tmp_path` when no guarded runner is configured; absent storage checks are reported and skipped, not confused with failed checks.
 

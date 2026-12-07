@@ -285,7 +285,7 @@
     },
     {
       "from": "bc-brainstorming",
-      "to": "naming-things",
+      "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
       "when": "choosing domain or public code names",
@@ -294,7 +294,7 @@
     },
     {
       "from": "bc-plan-to-pipeline",
-      "to": "naming-things",
+      "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
       "when": "choosing domain or public code names",
@@ -303,7 +303,7 @@
     },
     {
       "from": "bc-writing-plans",
-      "to": "naming-things",
+      "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
       "when": "choosing domain or public code names",
@@ -312,7 +312,7 @@
     },
     {
       "from": "bc-setup-project",
-      "to": "naming-things",
+      "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
       "when": "choosing domain or public code names",
@@ -320,13 +320,13 @@
       "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
     },
     {
-      "from": "naming-things",
+      "from": "bc-naming-things",
       "to": "bc-domain-modeling",
       "relation": "loads",
       "required": true,
       "when": "glossary persistence, conflicts or ADR decisions",
-      "source": "concepts/naming-things/body/SKILL.md",
-      "reason": "Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; naming-things supplies criteria and conceptual persistence categories only."
+      "source": "concepts/bc-naming-things/body/SKILL.md",
+      "reason": "Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things supplies criteria and conceptual persistence categories only."
     },
     {
       "from": "bc-improve-codebase-architecture",

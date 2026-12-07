@@ -2758,3 +2758,9 @@ Pressure-tested both on `openai-codex/gpt-6.1-terra` (thinking low) via `scripts
 
 ## [2026-12-07] deploy | bc-audit-performance and bc-council-audit-performance deployed + README/workflows updated
 Set both concepts to `test_status: pass`, `tested: 2026-12-07`, `deployed: yes`; ran `scripts/deploy-local-skills.py` to symlink both into `~/.agents/skills/`, `~/.pi/agent/skills/`, and `~/.claude/skills/`; added `bc-audit-performance`, `bc-council-audit-performance`, and `bc-usability-testing` to `README.md` ("Running it as a software factory" and "The skills, stage by stage") and `docs/guides/workflows.md`.
+
+## [2026-12-07] test | naming-things Case G (3/3) + Case H positive control PASS
+Added owner-chosen stop-before-persisted-write rule for user-dictated rule-breaking names/IDs while keeping no-pause for fresh undictated names. Reran Case G (3×/arm) + Case H (1×/arm) on `openai-codex/gpt-6.1-terra` low via `scripts/pi_sandbox.py` (model-invoked, 0 blindness leaks, 4/4 auto-loaded): Case G passed 3/3 WITH (0 persisted writes, clash + clear replacement + opaque stable ID + conceptual `Saved in`) vs 0/3 WITHOUT; Case H passed WITH (no pause, working `draft_reply.py`, opaque IDs, pure glossary) vs fail WITHOUT.
+
+## [2026-12-07] deploy | bc-naming-things (renamed from naming-things per ADR 0001) deployed
+Renamed `concepts/naming-things` to `concepts/bc-naming-things` per ADR 0001 (updating live callers, `relationships.json`, `index.md`, `README.md`, and removing the resolved `work/0-ideas.md` line); set `test_status: pass`, `tested: 2026-12-07`, `deployed: yes`; deployed symlinks to `~/.agents/skills/`, `~/.pi/agent/skills/`, and `~/.claude/skills/`; regenerated relationships, status, public skills, install packs, Pi package, and plugin manifests.

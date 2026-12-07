@@ -6,7 +6,9 @@
       "bc-grilling",
       "bc-safe-runs"
     ],
-    "bc-brainstorming": [],
+    "bc-brainstorming": [
+      "bc-naming-things"
+    ],
     "bc-code-review": [
       "bc-codebase-docs",
       "bc-safe-runs",
@@ -86,6 +88,9 @@
     ],
     "bc-json-canvas": [],
     "bc-minimal-solution-ladder": [],
+    "bc-naming-things": [
+      "bc-domain-modeling"
+    ],
     "bc-obsidian-bases": [],
     "bc-obsidian-markdown": [],
     "bc-optimize-code": [
@@ -105,6 +110,7 @@
     "bc-plan-to-pipeline": [
       "bc-domain-modeling",
       "bc-grilling",
+      "bc-naming-things",
       "bc-plan-slicing",
       "bc-prd-drafting",
       "bc-research"
@@ -128,6 +134,7 @@
     ],
     "bc-seo": [],
     "bc-setup-project": [
+      "bc-naming-things",
       "bc-teach",
       "bc-wiki-maintain"
     ],
@@ -167,6 +174,7 @@
       "bc-durable-subagents"
     ],
     "bc-writing-plans": [
+      "bc-naming-things",
       "bc-safe-runs"
     ]
   }
