@@ -34,7 +34,7 @@ Test seam: blind-baseline `scripts/pi_sandbox.py` scenarios (3 runs/clause, arch
   Blocked by: Inventory candidate clauses in `concepts/agent-kernel/body/AGENT-KERNEL.md` and the largest discipline skills, run 3-trial blind baselines via `scripts/pi_sandbox.py` on the weak test model, and record the per-clause audit table under `docs/research/`.
   Done when: trimmed bodies hold existing targeted/regression checks, `packages/agent-kernel*/` and `docs/status.md` are synced, and `scripts/lint.py` exits 0.
   Out of scope: running a full 30-minute stranger end-to-end soak.
-- [ ] Add `lint_kernel_budget` enforcing the post-audit `AGENT-KERNEL.md` line ceiling in `scripts/lint.py` with Level 1 unit tests under `scripts/tests/`, document the periodic audit check in `docs/guides/releasing.md`, and run `scripts/lint.py` plus the full gate.
+- [x] Add `lint_kernel_budget` enforcing the post-audit `AGENT-KERNEL.md` line ceiling in `scripts/lint.py` with Level 1 unit tests under `scripts/tests/`, document the periodic audit check in `docs/guides/releasing.md`, and run `scripts/lint.py` plus the full gate.
   Blocked by: Delete clauses that passed 3/3 blind runs from `AGENT-KERNEL.md` and audited skill bodies, update `CONCEPT.md` / `tests/` / `packages/agent-kernel*/` / `docs/status.md`, deploy symlinks, and verify remaining tests pass.
   Done when: new unit tests fail above cap and pass at/below cap, `scripts/lint.py` passes with 0 errors, and `scripts/gate` succeeds.
   Out of scope: enforcing hard line caps on individual non-kernel skills.

@@ -65,6 +65,17 @@ removal version.
    compare. Why: rules the maintainer relies on stayed private for weeks
    unnoticed, among them the review-loop stop rule, because nothing checked what strangers
    were missing.
+
+   **Minor releases also prune the kernel.** `scripts/lint.py` fails when
+   `concepts/agent-kernel/body/AGENT-KERNEL.md` grows past `MAX_KERNEL_LINES`, so a new kernel
+   rule must displace an old one or raise the cap with a reason in the kernel's `CONCEPT.md`.
+   Before adding kernel text, and at least once per minor release, rerun the blind-baseline
+   deletion audit on the configured pressure-test model: pick the generic-practice clauses, run
+   each 3 times with the kernel hidden, delete every clause that passes 3/3 and is not a
+   contract, and lower the cap to the new count. Method and fixtures:
+   [the 2026-12-07 audit](../research/2026-12-07-kernel-deletion-audit.md). Why: every rule
+   had an entry test and none had an exit test, so clauses current models follow untold kept
+   costing attention on every turn.
 3. Set the version. Its one home is `version` in `package.json`. Edit it, then run
    `python3 scripts/lint.py --write-plugin-manifests` so the Claude Code and Codex plugin
    manifests and the Claude Code marketplace carry the same version.

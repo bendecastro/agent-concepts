@@ -518,6 +518,20 @@ def lint_relationships(issues: list[Issue]) -> None:
     lint_moment_triggers(issues, edges)
 
 
+# Post-audit length of the always-loaded kernel body (work item 111); see agent-kernel CONCEPT.md.
+MAX_KERNEL_LINES = 114
+
+
+def lint_kernel_budget(issues: list[Issue], root: Path | None = None) -> None:
+    """Fail when the kernel body grows past MAX_KERNEL_LINES: new text must displace old text."""
+    path = (root or ROOT) / "concepts/agent-kernel/body/AGENT-KERNEL.md"
+    count = len(path.read_text(encoding="utf-8").splitlines())
+    if count > MAX_KERNEL_LINES:
+        issues.append(Issue("ERROR", f"concepts/agent-kernel/body/AGENT-KERNEL.md has {count} lines, over the "
+                                     f"cap {MAX_KERNEL_LINES}; delete a clause or raise MAX_KERNEL_LINES "
+                                     "with a reason in concepts/agent-kernel/CONCEPT.md"))
+
+
 def lint_kernel_package(issues: list[Issue]) -> None:
     for error in kernel_package.check_staged_kernel(ROOT):
         issues.append(Issue("ERROR", f"agent kernel package: {error}"))
@@ -1197,6 +1211,7 @@ def main() -> int:
     lint_status_doc(issues)
     lint_relationships(issues)
     lint_public_skills(issues)
+    lint_kernel_budget(issues)
     lint_kernel_package(issues)
     lint_pi_package(issues)
     lint_plugin_manifests(issues)
