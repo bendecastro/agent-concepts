@@ -2806,3 +2806,6 @@ Added `111-kernel-and-skill-deletion-audit` and `112-claude-code-stranger-smoke`
 
 ## [2026-12-07] implement | file fail-fast stranger soak on quota error (113)
 Added `113-stranger-soak-fail-fast-on-quota` as a needs-plan bug item in `work/1-planned/`, placed it in `work/order.md` where `work_index.py --check` directed, and regenerated `work/README.md`.
+
+## [2026-12-07] implement | plan work items 111-113 ready for agent
+Planned work items `111`–`113` in place under `work/1-planned/` (`Dependencies: none new`, `Planned: bc-plan-to-pipeline 2026-12-07`, `Ready for agent: yes`) with owner choices (`1b`: direct deletion of 3/3 blind-passing rules + hard `AGENT-KERNEL.md` line cap in `scripts/lint.py`; `2b`: multi-phase Claude Code stranger smoke covering setup, plan, and review loop), regenerated `work/README.md`, and verified `work_index.py --check` plus `scripts/lint.py`.
