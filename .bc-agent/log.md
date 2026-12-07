@@ -2791,3 +2791,6 @@ Completed minor-release private-to-public comparison (no new PUBLIC-GAP), wrote 
 
 ## [2026-12-07] test | stranger end-to-end soak on agent-concepts@0.8.0 (Haiku fallback)
 Ran `scripts/stranger_end_to_end.sh` against `npm:agent-concepts@0.8.0` on `next` using `anthropic/claude-haiku-5-5:low` after Codex weekly quota ran out: isolation clean (`0` personal-term hits across 5 system prompts), zero stalls, Setup/Planning/Build and Review loop 1/3/4/5/6 passed, and three checks graded partial (Full suite, Review loop 2 date, Review loop 7 `/bc-plan-to-pipeline` name). Recorded in `docs/research/2026-12-07-stranger-end-to-end-0.8.0.md`; `latest` left on `0.7.0` pending owner decision.
+
+## [2026-12-07] deploy | promote agent-concepts@0.8.0 to npm latest
+Promoted `agent-concepts@0.8.0` from `next` to `latest` via `release.yml` (`action=promote`, run `47879340184`) after owner approval; verified `npm view agent-concepts dist-tags` reports `{ latest: '0.8.0', next: '0.8.0' }`. Recorded the promotion in `docs/research/2026-12-07-release-audit-0.8.0.md` and appended the `0.8.0` soak follow-ups to `work/0-ideas.md`.
