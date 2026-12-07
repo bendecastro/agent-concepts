@@ -327,15 +327,23 @@ OBSIDIAN_APPEARANCE = """{
 CANONICAL_VAULT_READ_PATH = """<!-- BEGIN canonical vault read path -->
 ## First move: search the vault, do not read the index
 
-For any task that needs a fact from this vault, run these two lines from the directory
-containing this `AGENTS.md`. Copy them as written and change only the search terms: the first
-line picks a contributor checkout when `AGENT_CONCEPTS` is set, and the second falls back to
-the default install. If `bc-wiki-maintain` is installed elsewhere, replace the default with the
-directory holding its `SKILL.md` and `wiki_search.py`.
+For any task that needs a fact from this vault, run this block from the directory containing
+this `AGENTS.md`. Copy it as written and change only the search terms: the loop takes the first
+directory holding `wiki_search.py`, trying a contributor checkout when `AGENT_CONCEPTS` is set,
+then the skill folders, then `pi install` packages. If `bc-wiki-maintain` is installed
+elsewhere, add the directory holding its `SKILL.md` and `wiki_search.py` to the list.
 
 ```bash
-wiki_skill_dir="${AGENT_CONCEPTS:+$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body}"
-python3 "${wiki_skill_dir:-$HOME/.agents/skills/bc-wiki-maintain}/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
+wiki_skill_dir=
+for d in ${AGENT_CONCEPTS:+"$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body"} \\
+  "$HOME/.agents/skills/bc-wiki-maintain" "$HOME/.pi/agent/skills/bc-wiki-maintain" \\
+  "$HOME/.claude/skills/bc-wiki-maintain" \\
+  "$HOME/.pi/agent/npm/node_modules/agent-concepts/concepts/bc-wiki-maintain/body" \\
+  "$HOME"/.pi/agent/npm/node_modules/*/concepts/bc-wiki-maintain/body \\
+  "$HOME"/.pi/agent/git/*/*/*/concepts/bc-wiki-maintain/body; do
+  test -f "$d/wiki_search.py" && { wiki_skill_dir=$d; break; }
+done
+python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
 Use **2–4 meaningful content keywords**, not the user's full question. Open the returned pages

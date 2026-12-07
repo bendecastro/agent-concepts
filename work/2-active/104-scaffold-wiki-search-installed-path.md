@@ -29,10 +29,10 @@ Test seam: unit tests in `scripts/tests/` (and/or `concepts/bc-wiki-maintain/tes
 
 ## Steps
 
-- [ ] Read `RELATIONSHIPS.md` for both concepts and update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` alongside the pasteable and inline lookup blocks in `concepts/bc-wiki-maintain/body/SKILL.md` so all installed `wiki_search.py` locations resolve deterministically.
+- [x] Read `RELATIONSHIPS.md` for both concepts and update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` alongside the pasteable and inline lookup blocks in `concepts/bc-wiki-maintain/body/SKILL.md` so all installed `wiki_search.py` locations resolve deterministically.
   Done when: both files carry identical lookup blocks matching all listed install paths, and `python3 scripts/lint.py` exits 0.
   Out of scope: migrating already-scaffolded external vaults outside this repository or changing `wiki_search.py` search ranking.
-- [ ] Add alignment and shell-resolution tests in `scripts/tests/` covering `$AGENT_CONCEPTS`, `~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`, and `pi install` npm/git layouts, refresh local symlinks if needed, and pass targeted tests plus `scripts/lint.py`.
+- [x] Add alignment and shell-resolution tests in `scripts/tests/` covering `$AGENT_CONCEPTS`, `~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`, and `pi install` npm/git layouts, refresh local symlinks if needed, and pass targeted tests plus `scripts/lint.py`.
   Blocked by: Read `RELATIONSHIPS.md` for both concepts and update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` alongside the pasteable and inline lookup blocks in `concepts/bc-wiki-maintain/body/SKILL.md` so all installed `wiki_search.py` locations resolve deterministically.
   Done when: new tests pass across all layouts (after failing on the old snippet for `pi install`) and `scripts/lint.py` exits 0.
   Out of scope: changing how `deploy-local-skills.py` or `pi install` lays out directories.
