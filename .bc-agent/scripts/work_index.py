@@ -95,7 +95,8 @@ HEADER_LINES = {"why": "Why", "done_when": "Done when", "stage": "Stage", "block
                 "kind": "Kind", "needs_owner": "Needs owner", "changes_ui": "Changes UI",
                 "source": "Source", "planned": "Planned", "ready_for_agent": "Ready for agent",
                 "waiting_on_owner": "Waiting on owner", "replanning": "Replanning", "rounds": "Rounds",
-                "held_by": "Held by"}
+                "held_by": "Held by", "built_by": "Built by", "planned_by": "Planned by",
+                "reviewed_by": "Reviewed by"}
 REPLANNING = re.compile(r"^(\S.*?)[ \t]+—[ \t]+decides:[ \t]*(owner|agent)$")
 ROUNDS = re.compile(r"^(\d+) blocking reviews?, (\d+) replans?$")
 HELD_BY = re.compile(r"^(\S+) (\S+) since (\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:UTC|[+-]\d{2}:\d{2}))$")
