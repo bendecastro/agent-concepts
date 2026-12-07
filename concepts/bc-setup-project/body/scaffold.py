@@ -1473,6 +1473,11 @@ __WORKTREE_NUMBERING_RULE__
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
+- **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
+  build work: they are worked through `bc-plan-to-pipeline` (map mode) and never moved to
+  `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of build
+  items. Why: a map's steps are decisions and research, so building one would act on questions
+  nobody has answered yet.
 - **`Needs owner: <what the owner must decide or do, and when>` flags owner work ahead.** Write
   it on any item that will need an owner decision or action before or during its build: a choice
   only the owner can make, an approval, an account or store action, a hands-on check. Remove it

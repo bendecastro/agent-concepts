@@ -95,6 +95,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
+- **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
+  build work: they are worked through `bc-plan-to-pipeline` (map mode) and never moved to
+  `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of build
+  items. Why: a map's steps are decisions and research, so building one would act on questions
+  nobody has answered yet.
 - **Never reorder `work/order.md`; place what you add or promote.** When it exists, each new
   item (or item whose `Ready for agent: yes` status just changed) goes inside its target tier
   (`ready` above `needs plan`), ordered softly by `Replanning:` first in `needs plan`, then the

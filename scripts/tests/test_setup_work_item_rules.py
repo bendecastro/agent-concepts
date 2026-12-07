@@ -24,3 +24,9 @@ def generated_agents(tmp_path):
 def test_graduation_to_ready_removes_old_needs_plan_line_before_check(generated_agents):
     assert ("When adding `Ready for agent: yes` to an item already listed in `work/order.md`, "
             "remove its old `needs plan` line first") in generated_agents
+
+
+def test_kind_map_items_are_worked_by_planning_and_never_built(generated_agents):
+    assert ("Items with `Kind: map` hold unresolved decision maps, not build work: they are worked "
+            "through `bc-plan-to-pipeline` (map mode) and never moved to `work/2-active/` or claimed "
+            "or built by a builder or drain") in generated_agents

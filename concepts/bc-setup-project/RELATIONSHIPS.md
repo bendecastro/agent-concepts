@@ -44,7 +44,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/scaffold.py](body/scaffold.py)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when project has a Where things go table.
-  The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode.
+  The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
 - depends on `bc-tdd`'s contract — required, when generated visible-layout validation page.

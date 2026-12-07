@@ -20,10 +20,10 @@ Test seam: Level 1 unit tests against `scaffold.py` generating a temporary code/
 
 ## Steps
 
-- [ ] Read `concepts/bc-setup-project/RELATIONSHIPS.md` and add the `Kind: map` non-build pickup rule to `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md` (`Arrived in: unreleased`), and `.bc-agent/AGENTS.md` in this repository.
+- [x] Read `concepts/bc-setup-project/RELATIONSHIPS.md` and add the `Kind: map` non-build pickup rule to `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md` (`Arrived in: unreleased`), and `.bc-agent/AGENTS.md` in this repository.
   Done when: fresh scaffolded `.bc-agent/AGENTS.md` files, `.bc-agent/AGENTS.md`, and `MIGRATIONS.md` document the `Kind: map` rule and migration check cleanly.
   Out of scope: changing `bc-plan-to-pipeline/body/map-mode.md`, changing `work_index.py` tier/sorting rules, or migrating external repos.
-- [ ] Add unit assertions in `scripts/tests/` verifying generated `.bc-agent/AGENTS.md` includes the `Kind: map` rule, and run `scripts/lint.py` plus `.bc-agent/scripts/work_index.py --check`.
+- [x] Add unit assertions in `scripts/tests/` verifying generated `.bc-agent/AGENTS.md` includes the `Kind: map` rule, and run `scripts/lint.py` plus `.bc-agent/scripts/work_index.py --check`.
   Blocked by: Read `concepts/bc-setup-project/RELATIONSHIPS.md` and add the `Kind: map` non-build pickup rule to `concepts/bc-setup-project/body/scaffold.py`, `concepts/bc-setup-project/body/MIGRATIONS.md` (`Arrived in: unreleased`), and `.bc-agent/AGENTS.md` in this repository.
   Done when: targeted unit tests pass (failing before the scaffold edit and passing after) and `scripts/lint.py` exits 0.
   Out of scope: running full pressure tests for a project-template wording rule.

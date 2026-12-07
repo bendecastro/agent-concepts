@@ -605,3 +605,15 @@ in its `Kind order:` band. Only wording changes; `work_index.py` does not. Check
 the sentence starting "When adding `Ready for agent: yes` to an item already listed" and its Why
 from the `work/order.md` placement rule in a fresh scaffold's Work items section into the same
 rule in `.bc-agent/AGENTS.md`.
+
+## Kind: map items are never built
+
+Arrived in: unreleased
+
+Since 2026-12-07 the Work items rules in `.bc-agent/AGENTS.md` say that items with `Kind: map`
+hold unresolved decision maps, are worked through `bc-plan-to-pipeline` (map mode), and are never
+moved to `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of
+build items. Only wording changes; `work_index.py` does not. Check:
+`grep -n "Kind: map" .bc-agent/AGENTS.md` prints nothing. To adopt it, copy the
+"`Kind: map` items are never built" rule from a fresh scaffold's Work items section into
+`.bc-agent/AGENTS.md`, below the `Kind:` rule.
