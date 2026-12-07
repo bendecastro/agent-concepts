@@ -2803,3 +2803,6 @@ Planned work items `103`–`110` in place under `work/1-planned/` (`Dependencies
 
 ## [2026-12-07] implement | file deletion-audit (111) and Claude Code stranger smoke (112) in work/1-planned
 Added `111-kernel-and-skill-deletion-audit` and `112-claude-code-stranger-smoke` as needs-plan items in `work/1-planned/`, narrowed the `work/0-ideas.md` harness-smoke bullet to Codex only, appended both items to `work/order.md`, and regenerated `work/README.md`.
+
+## [2026-12-07] implement | file fail-fast stranger soak on quota error (113)
+Added `113-stranger-soak-fail-fast-on-quota` as a needs-plan bug item in `work/1-planned/`, placed it in `work/order.md` where `work_index.py --check` directed, and regenerated `work/README.md`.

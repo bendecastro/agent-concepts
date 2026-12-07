@@ -79,5 +79,6 @@
 79. 109-pi-sandbox-fresh-home
 80. 105-setup-map-item-pickup
 81. 106-pipeline-review-only-step
-82. 112-claude-code-stranger-smoke
-83. 111-kernel-and-skill-deletion-audit
+82. 113-stranger-soak-fail-fast-on-quota
+83. 112-claude-code-stranger-smoke
+84. 111-kernel-and-skill-deletion-audit

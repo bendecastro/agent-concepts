@@ -31,8 +31,9 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [109-pi-sandbox-fresh-home](1-planned/109-pi-sandbox-fresh-home.md) | planned, ready for agent | — | — | `scripts/pi_sandbox.py` masks only global instruction files and skill folders, so the host Pi agent directory's `settings.json` (role skill defaults), `agents/… | 0/3 |
 | 7 | [105-setup-map-item-pickup](1-planned/105-setup-map-item-pickup.md) | planned, ready for agent | — | — | `bc-plan-to-pipeline` handles `Kind: map` items via `map-mode.md`, but `bc-setup-project`'s generated work-item rules do not yet state that `Kind: map` is work… | 0/2 |
 | 8 | [106-pipeline-review-only-step](1-planned/106-pipeline-review-only-step.md) | planned, ready for agent | — | — | `069-plan-models-state-first` places `**Review the state model**` first in stateful items, but `bc-pipeline-to-done` currently assumes each buildable step disp… | 0/2 |
-| 9 | [112-claude-code-stranger-smoke](1-planned/112-claude-code-stranger-smoke.md) | planned | — | — | `scripts/fresh_install_test.py` checks installation across harnesses, while every behavioral soak and pressure test currently runs only on Pi, leaving Claude C… | 0/2 |
-| 10 | [111-kernel-and-skill-deletion-audit](1-planned/111-kernel-and-skill-deletion-audit.md) | planned | — | — | every new discipline rule has a blind-vs-changed pressure entry gate, but there is no exit gate: `concepts/agent-kernel/body/AGENT-KERNEL.md` is now 122 lines… | 0/2 |
+| 9 | [113-stranger-soak-fail-fast-on-quota](1-planned/113-stranger-soak-fail-fast-on-quota.md) | planned | — | — | during the `0.8.0` stranger end-to-end soak, both a Codex usage-limit failure in `setup` and an Anthropic `429 rate_limit_error` on turn 1 continued through `p… | 0/2 |
+| 10 | [112-claude-code-stranger-smoke](1-planned/112-claude-code-stranger-smoke.md) | planned | — | — | `scripts/fresh_install_test.py` checks installation across harnesses, while every behavioral soak and pressure test currently runs only on Pi, leaving Claude C… | 0/2 |
+| 11 | [111-kernel-and-skill-deletion-audit](1-planned/111-kernel-and-skill-deletion-audit.md) | planned | — | — | every new discipline rule has a blind-vs-changed pressure entry gate, but there is no exit gate: `concepts/agent-kernel/body/AGENT-KERNEL.md` is now 122 lines… | 0/2 |
 
 - [Ideas](0-ideas.md): 7
 - [Done](3-done/): 96
