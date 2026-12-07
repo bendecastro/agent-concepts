@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [110-stranger-sandbox-hide-scratch-path](2-active/110-stranger-sandbox-hide-scratch-path.md) | active, ready for agent | — | — | in the stranger test sandbox (`039-stranger-rerun` finding R3), a worker inspecting the process list can see the outer `bwrap` PID 1 command line containing th… | 0/2 |
+| 1 | [110-stranger-sandbox-hide-scratch-path](2-active/110-stranger-sandbox-hide-scratch-path.md) | active, ready for agent | — | — | in the stranger test sandbox (`039-stranger-rerun` finding R3), a worker inspecting the process list can see the outer `bwrap` PID 1 command line containing th… | 2/2 |
 | 2 | [103-lint-merge-conflict-markers](2-active/103-lint-merge-conflict-markers.md) | active, ready for agent | — | — | a previous integration merge (`064`) committed `<<<<<<<`/`>>>>>>>` lines into `.bc-agent/log.md` and `CHANGELOG.md` and the full gate still passed because `scr… | 0/1 |
 | 3 | [104-scaffold-wiki-search-installed-path](1-planned/104-scaffold-wiki-search-installed-path.md) | planned, ready for agent | — | — | `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` still falls back to `$HOME/.agents/skills/bc-wiki-maintain` when calling `wiki_sear… | 0/2 |
 | 4 | [107-code-review-loop-polish](1-planned/107-code-review-loop-polish.md) | planned, ready for agent | — | — | four small gaps remain in `concepts/bc-code-review/body/SKILL.md` review-loop rules: rule 2's override clause should match rule 3 ("only an instruction given b… | 0/2 |

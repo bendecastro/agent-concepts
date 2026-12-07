@@ -19,10 +19,10 @@ Test seam: an automated test under `scripts/tests/` (`test_stranger_sandbox.py`,
 
 ## Steps
 
-- [ ] Update `box()` and the isolation check in `scripts/stranger_end_to_end.sh` to pass host-path bind arguments via `bwrap --args FD` (NUL-delimited) and verify `/proc/1/cmdline` contains neither `$HOME` nor `$scratch`.
+- [x] Update `box()` and the isolation check in `scripts/stranger_end_to_end.sh` to pass host-path bind arguments via `bwrap --args FD` (NUL-delimited) and verify `/proc/1/cmdline` contains neither `$HOME` nor `$scratch`.
   Done when: `box()` uses `--args FD`, `bash -n scripts/stranger_end_to_end.sh` succeeds, and the live `bwrap` isolation snippet passes.
   Out of scope: modifying `scripts/stranger_fixture.py`, `scripts/stranger_rpc_driver.py`, or running a full 30-minute npm soak test.
-- [ ] Add automated verification under `scripts/tests/` checking `bwrap --args` mount behavior and `/proc/*/cmdline` omission of `$HOME`/`$scratch`, and run `pytest` plus `scripts/lint.py`.
+- [x] Add automated verification under `scripts/tests/` checking `bwrap --args` mount behavior and `/proc/*/cmdline` omission of `$HOME`/`$scratch`, and run `pytest` plus `scripts/lint.py`.
   Blocked by: Update `box()` and the isolation check in `scripts/stranger_end_to_end.sh` to pass host-path bind arguments via `bwrap --args FD` (NUL-delimited) and verify `/proc/1/cmdline` contains neither `$HOME` nor `$scratch`.
   Done when: the new sandbox `pytest` test file and `python3 scripts/lint.py` exit 0 with zero temp-dir leaks.
   Out of scope: changing how `stranger_end_to_end.sh` handles npm vs pack vs checkout install modes.

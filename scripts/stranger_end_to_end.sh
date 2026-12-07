@@ -35,24 +35,29 @@ PY
 # Every Pi session runs through scripts/pi_sandbox.py (STRANGER_PI below): it masks any global
 # instruction file and fails the phase before it starts when the system prompt leaks a private
 # term or misses the project's AGENTS.md. The fresh home holds none, which the isolation step checks.
+# Host paths (the scratch bind) reach bwrap as NUL-separated --args on a file descriptor, so
+# /proc/1/cmdline inside the sandbox does not show the host home or scratch path.
 box() {
   local dir=$1; shift
-  bwrap --die-with-parent --unshare-pid --clearenv \
+  bwrap --args 3 --die-with-parent --unshare-pid --clearenv \
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/bin /sbin \
     --symlink usr/lib /lib --symlink "$(realpath --relative-to=/ /lib64)" /lib64 \
     --dev /dev --proc /proc --tmpfs /tmp \
     --ro-bind "$(readlink -f /etc/resolv.conf)" /etc/resolv.conf --ro-bind-try /etc/hosts /etc/hosts \
     --ro-bind /etc/ssl /etc/ssl --ro-bind-try /etc/ca-certificates /etc/ca-certificates \
-    --bind "$scratch" /box --chdir "$dir" \
+    --chdir "$dir" \
     --setenv HOME /box/home --setenv PATH /box/cli/node_modules/.bin:/usr/bin --setenv TMPDIR /tmp \
     --setenv LANG C.UTF-8 --setenv GIT_CONFIG_NOSYSTEM 1 --setenv GIT_ALLOW_PROTOCOL file \
     --setenv MODEL "$MODEL" --setenv THINKING "$THINKING" --setenv STRANGER_PI "python3 /box/pi_sandbox.py -- pi" \
-    -- "$@"
+    -- "$@" 3< <(printf '%s\0' --bind "$scratch" /box)
 }
 box /box bash -ec 'for f in "$HOME/.config/agent-concepts" /home /root; do test ! -e "$f"; done
   if compgen -c bc- | grep -q .; then echo "private tools on PATH" >&2; exit 1; fi
   python3 -c "import sys; sys.path.insert(0, \"/box\"); import pi_sandbox; assert pi_sandbox.mask_plan(\"/box\") == ([], []), \"global instruction files or skill folders present\""
   echo isolation ok' | tee "$EVIDENCE/isolation.txt"
+box /box bash -c 'cat /proc/[0-9]*/cmdline 2>/dev/null' | tr '\0' ' ' > "$scratch/cmdlines.txt"
+if grep -qF -e "$HOME" -e "$scratch" "$scratch/cmdlines.txt"; then echo "host path visible in sandbox /proc/*/cmdline" >&2; exit 1; fi
+rm -f "$scratch/cmdlines.txt"; echo "cmdline isolation ok" | tee -a "$EVIDENCE/isolation.txt"
 box /box python3 /box/fixture.py /box > "$EVIDENCE/fixture.log" 2>&1
 box /box npm install --prefix /box/cli --no-audit --no-fund @earendil-works/pi-coding-agent@1.6.1 > "$EVIDENCE/npm.log" 2>&1
 # The README's Pi install block, with this checkout (or its npm pack) in place of the release source.
