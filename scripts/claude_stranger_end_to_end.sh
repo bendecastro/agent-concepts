@@ -66,6 +66,8 @@ if grep -qF -e "$HOME" -e "$scratch" "$scratch/cmdlines.txt" || { [[ -n "${ANTHR
 rm -f "$scratch/cmdlines.txt"; echo "cmdline isolation ok" | tee -a "$EVIDENCE/isolation.txt"
 box /box python3 /box/fixture.py /box > "$EVIDENCE/fixture.log" 2>&1
 box /box npm install --prefix /box/cli --no-audit --no-fund "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION" > "$EVIDENCE/npm.log" 2>&1
+# npm 11 blocks the package's postinstall, which links the native binary; run it explicitly.
+box /box/cli node node_modules/@anthropic-ai/claude-code/install.cjs >> "$EVIDENCE/npm.log" 2>&1
 # The README's Claude Code install block, with this checkout in place of the release tag.
 box /box bash -ec 'claude plugin marketplace add "$1"; claude plugin install agent-concepts@agent-concepts
   claude plugin install agent-kernel@agent-concepts --scope user' _ "$SOURCE" > "$EVIDENCE/install.log" 2>&1
