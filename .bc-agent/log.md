@@ -2764,3 +2764,6 @@ Added owner-chosen stop-before-persisted-write rule for user-dictated rule-break
 
 ## [2026-12-07] deploy | bc-naming-things (renamed from naming-things per ADR 0001) deployed
 Renamed `concepts/naming-things` to `concepts/bc-naming-things` per ADR 0001 (updating live callers, `relationships.json`, `index.md`, `README.md`, and removing the resolved `work/0-ideas.md` line); set `test_status: pass`, `tested: 2026-12-07`, `deployed: yes`; deployed symlinks to `~/.agents/skills/`, `~/.pi/agent/skills/`, and `~/.claude/skills/`; regenerated relationships, status, public skills, install packs, Pi package, and plugin manifests.
+
+## [2026-12-07] implement | plan list worktrees before done (091)
+Planned `work/1-planned/091-list-worktrees-before-done.md` in place (`Ready for agent: yes`, `Dependencies: none new`): harness-neutral closing inventory in `bc-durable-subagents/body/SKILL.md`, Pi commands (`git worktree list`, `pi-subagents/*`, `pi-parallel-*`) in `pi.md`, proof-only disposal keeping dirty/unmerged/unowned items with reasons, pressure test, and deploy; no concept changes yet.

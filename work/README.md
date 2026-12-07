@@ -28,9 +28,9 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [095-worker-deadlines-from-test-time](1-planned/095-worker-deadlines-from-test-time.md) | planned, ready for agent | — | — | Three workers in one session ran out of time while their tests queued behind a full gate and had to be recovered and continued. | 0/3 |
 | 4 | [096-quiet-progress-replies](1-planned/096-quiet-progress-replies.md) | planned, ready for agent | — | — | In one session six status replies came within 29 minutes with nothing new, while tests and workers ran. | 0/3 |
 | 5 | [099-fix-the-class-not-the-instance](1-planned/099-fix-the-class-not-the-instance.md) | planned, ready for agent | — | — | A fix round fixed only the error sites a failing test named although the same error came from every site of that kind, and the next 40-minute gate failed on fo… | 0/1 |
-| 6 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | — |
+| 6 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned, ready for agent | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | 0/3 |
 
-- [Ideas](0-ideas.md): 17
+- [Ideas](0-ideas.md): 16
 - [Done](3-done/): 90
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->
