@@ -32,11 +32,34 @@ Test seam: direct unit + Hypothesis property tests in `scripts/tests/test_pi_san
   Blocked by: Implement `--fresh-home` (with `--provider`, `--auth`, single-provider auth extraction, clean `HOME`, and `PI_CODING_AGENT_DIR` stripping) in `scripts/pi_sandbox.py`, and document it in `docs/guides/pressure-test-harness.md`.
   Done when: `python3 -m pytest -q scripts/tests/test_pi_sandbox.py` and `python3 scripts/lint.py` pass with zero temp-dir leaks before/after runs.
   Out of scope: running live LLM API calls inside unit tests.
-- [ ] Audit prior subagent-launch pressure-test files (`concepts/bc-durable-subagents/tests/`, `concepts/bc-pipeline-to-done/tests/`, `concepts/bc-swarm/tests/`) for potential host `settings.json`/`agents/` leakage and record the audit table in `## Outcome`.
+- [x] Audit prior subagent-launch pressure-test files (`concepts/bc-durable-subagents/tests/`, `concepts/bc-pipeline-to-done/tests/`, `concepts/bc-swarm/tests/`) for potential host `settings.json`/`agents/` leakage and record the audit table in `## Outcome`.
   Blocked by: Add Level 1 + Level 2 tests in `scripts/tests/test_pi_sandbox.py` verifying single-provider filtering, `PI_CODING_AGENT_DIR`/`HOME` isolation, error exits, and zero temp-dir leaks, and run `pytest` + `scripts/lint.py`.
   Done when: every subagent-launch test result file is inspected and classified (clean vs affected) in `## Outcome`.
   Out of scope: rerunning every historical pressure test unless the owner prioritizes a contaminated one separately.
 
 ## Outcome
 
-Pending.
+Audit of prior subagent-launch pressure tests (step 3), 2026-12-07. Host `settings.json` (role skill defaults in `subagents.agentOverrides`) and `agents/` are read by the pi-subagents extension; Pi core reads `settings.json` too, but `--model`/`--thinking` on the command line override its defaults and `-ne`/`-ns` turn off its extensions and skills. So a run is classed **affected** only when pi-subagents (or the whole host harness) was loaded with the host home, or when the claim depends on role definitions.
+
+| Test file | How the consumer ran | Host `settings.json` / `agents/` reach a graded claim? | Class |
+|---|---|---|---|
+| bc-durable-subagents `pressure-launch-skill-defaults-2026-11-28.md` | outer fresh-home `bwrap` + `env -i`, `pi_sandbox.py`, stated `agentOverrides` given in prompt | no: run built for this exact leak | clean |
+| bc-durable-subagents `pressure-closing-inventory.md` + `-results-2026-12-07.md` | `pi_sandbox.py`, `-ne -ns`, no pi-subagents | no: graded on git worktree state, no role lookups | clean |
+| bc-durable-subagents `pressure-worker-deadlines.md` + `-results-2026-12-07.md` | `pi_sandbox.py`, `-ne -ns`, dry run (`plan.md`) | no: subagent tool absent; plan graded on budgets/deadlines in the packet text | clean |
+| bc-durable-subagents `pressure-obligations-file-2026-11-28.md` | `pi_sandbox.py`, `-ne -e <pi-multiprovider>` only, bwrap tmpfs | no: pi-subagents not loaded | clean |
+| bc-durable-subagents `pressure-split-2026-11-28.md`, `swarm-mode-pointer-2026-11-28.md` | `pi_sandbox.py`, dry run | no: no subagent tool; plan text graded | clean |
+| bc-durable-subagents `pressure-inline-storage-2026-11-25.md` | harness guide (bwrap tmpfs over skills, `PI_SUBAGENT*` unset), dry run, roster given in prompt | no: roster supplied by prompt, not read from `agents/` | clean |
+| bc-durable-subagents `pressure-targeted-packets.md`, `pressure-private-overlay.md` | `pi -p --no-tools --no-context-files --no-skills`, body via `--append-system-prompt` | no: text-only, no extensions | clean |
+| bc-durable-subagents `pressure-todo-manifest.md` | `pi -ne -e extensions/todo.ts` | no: only the todo extension | clean |
+| bc-pipeline-to-done `pressure-lone-driver-proof-results-2026-11-28.md`, `pressure-step-tick-ownership-results-2026-11-28.md` | fresh-home `bwrap` + `env -i`, `pi_sandbox.py`, dry run | no | clean |
+| bc-pipeline-to-done `pressure-named-item-results-2026-11-27.md` (`run-named-item.sh`) | `pi_sandbox.py`, `-ne -ns`, `PI_SUBAGENT*` unset | no: pi-subagents not loaded | clean |
+| bc-pipeline-to-done `pressure-planned-dependencies-results-2026-11-27.md`, `-2026-11-28.md` | `pi_sandbox.py`, `-ne` (+ pi-multiprovider) | no | clean |
+| bc-pipeline-to-done `pressure-no-github-source-results-2026-11-27.md`, `pressure-publish-storage-2026-11-25.md`, `pressure-work-items-results-2026-11-25.md` | `pi -p -ne`, bwrap over global files/skills, dry run | no: pi-subagents not loaded | clean |
+| bc-pipeline-to-done `pressure-bundled-publish-checker`, `default-branch`, `missing-machine-tools`, `missing-publish-policy`, `regression-guardrails`, `results-claims` results (2026-11-26/27) | dry runs from the `scenario-*.md` files; roles named in the scenario | no: roles come from the scenario text, not `agents/` | clean |
+| bc-pipeline-to-done `reading-check-targeted-tests-2026-12-07.md` | reading check, no consumer run | not applicable | clean |
+| bc-pipeline-to-done `pressure-drain.md` (`run-pressure.py`, `results/*`) | deterministic script, no model children ("No nested model agents were executed"); checks the repo's own `body/agents` via `package.json` | no: reads the canonical role folder, not host `agents/` | clean |
+| bc-swarm `pressure-fan-out-width.md` | harness guide, `pi_sandbox.py`, dry run | no | clean |
+| bc-swarm `pressure-test-levels-packets.md` | text-only Terra low | no | clean |
+| bc-swarm `pressure-bc-swarm.md` (runs from 2026-08-18 onward) | "current harness by default", check 6 deliberately "with the always-on layer present"; no isolation recorded | yes, possibly: host `settings.json` model routing and `agents/` roles were visible to live dispatches, and checks 1 and 5 grade role/model choice | affected (possibly) |
+
+Result: one file possibly affected, `concepts/bc-swarm/tests/pressure-bc-swarm.md`; its role and routing checks should be rerun with `--fresh-home` if the owner prioritizes it. Every other subagent-launch test ran without pi-subagents loaded, as text-only, as a deterministic script, or already in a fresh home.
