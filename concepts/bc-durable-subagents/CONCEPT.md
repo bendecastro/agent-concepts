@@ -1,8 +1,8 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
-tested: 2026-11-28
-deployed: 2026-11-28
+test_status: pass # 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+tested: 2026-12-07
+deployed: 2026-12-07
 ---
 # Concept: bc-durable-subagents
 
@@ -32,6 +32,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 - **Launch skill list warning (2026-11-28, work item 075-launch-skill-replaces-defaults).** On Pi a launch's `skill` list replaces the role's default skills, and only a private routing skill and `bc-council-find-bugs` (for its own launch) said so; a stranger customising a launch silently dropped safety skills. The warning has one home in `body/pi.md` beside the roles paragraph, because it is Pi mechanics; `bc-council-find-bugs` keeps its own list and points its why here (a `depends_on_contract` edge). Role defaults are unchanged.
 
+- **Worker deadlines from task + test + queue time (2026-12-07, work item 095).** `body/SKILL.md` specifies sizing worker deadlines from estimated task work, targeted check duration, and credible shared-runner queue time (labelled estimates, keeping full gates with the integrating session), scheduling a pre-deadline checkpoint with margin, splitting oversized packets at independently verifiable steps, and keeping read-only scouts/reviewers on tool budgets. `body/pi.md` documents the verified `pi-subagents` options (`options.timeoutMs`/`maxRuntimeMs`, `options.checkpointBeforeDeadlineMs` for async single-agent runs, `options.toolTimeoutMs`). Audited all incoming callers in `RELATIONSHIPS.md`: none assumes a fixed deadline or conflicts with deadline splitting, so `relationships.json` is unchanged.
+
 ## Provenance
 
 - [bc-swarm CONCEPT](../bc-swarm/CONCEPT.md) (formerly `bc-delegate-investigation`): every rule's origin, incidents and earlier pressure runs.
@@ -47,8 +49,8 @@ Moved here with their rules (history stays valid; they were run against the pre-
 [targeted packets](tests/pressure-targeted-packets.md), [private overlay](tests/pressure-private-overlay.md).
 The post-split rerun of the recovery, manifest and packet scenarios is in
 [tests/pressure-split-2026-11-28.md](tests/pressure-split-2026-11-28.md). The obligations-file fallback and the
-report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun).
+report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun). Worker deadlines and checkpoints: [tests/pressure-worker-deadlines.md](tests/pressure-worker-deadlines.md) ([results](tests/pressure-worker-deadlines-results-2026-12-07.md): Terra low dry-run PASS changed 2/2, blind FAIL 2/2).
 
 ## Deploy targets
 
-Deployed 2026-11-28 via `scripts/deploy-local-skills.py` from the main checkout after integration: shared bus `~/.agents/skills/bc-durable-subagents`, Pi `~/.pi/agent/skills/bc-durable-subagents` and Claude Code `~/.claude/skills/bc-durable-subagents`, each a relative symlink to `body/`; also shipped in the npm package through `concepts/public-skills.json`. Other harnesses: manual bootstrap; see `../../docs/guides/harnesses.md`.
+Deployed 2026-12-07 via `scripts/deploy-local-skills.py` from the main checkout after integration: shared bus `~/.agents/skills/bc-durable-subagents`, Pi `~/.pi/agent/skills/bc-durable-subagents` and Claude Code `~/.claude/skills/bc-durable-subagents`, each a relative symlink to `body/`; also shipped in the npm package through `concepts/public-skills.json`. Other harnesses: manual bootstrap; see `../../docs/guides/harnesses.md`.

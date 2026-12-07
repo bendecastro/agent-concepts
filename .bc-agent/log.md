@@ -2773,3 +2773,6 @@ Added Pi extension `subagent-launch-guard.ts` + 10 unit tests (15/15 bun tests +
 
 ## [2026-12-07] deploy | question fact-checks, settled choices, multi-question completeness, and project no-wait channels (093)
 Aligned `bc-grilling/body/SKILL.md` and `agent-kernel/body/AGENT-KERNEL.md` for item `093`; pressure-tested both on `openai-codex/gpt-6.1-terra:low` (`bc-grilling` PASS Case A 3/3, Case B 1/1; `agent-kernel` PASS Case A 2/2 with tool hint, Case B 1/1 vs baseline 0/1); deployed symlinks (`deploy-local-skills.py`), staged `packages/agent-kernel*/`, and updated all six manual kernel copies (private config `83b69eb`).
+
+## [2026-12-07] deploy | worker deadlines from task + test + queue time (095)
+Added Worker deadlines and checkpoints to `bc-durable-subagents/body/SKILL.md` and verified Pi options (`options.timeoutMs`/`maxRuntimeMs`, `options.checkpointBeforeDeadlineMs`, `options.toolTimeoutMs`) to `body/pi.md`; dry-run pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 (blind FAIL 2/2); refreshed local skill symlinks.
