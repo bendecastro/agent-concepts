@@ -2812,3 +2812,6 @@ Planned work items `111`–`113` in place under `work/1-planned/` (`Dependencies
 
 ## [2026-12-07] implement | re-place 111-113 by Kind order and file ready-boundary item (114)
 Moved `113-stranger-soak-fail-fast-on-quota` (`bug`), `112-claude-code-stranger-smoke` (`tests`), and `111-kernel-and-skill-deletion-audit` (`architecture`) into their `Kind order:` bands in `work/order.md`, filed `114-plan-replaces-order-on-ready` (`bug`, needs-plan) in `work/1-planned/`, and regenerated `work/README.md`.
+
+## [2026-12-07] implement | plan 114-plan-replaces-order-on-ready ready for agent
+Planned `114-plan-replaces-order-on-ready` in place (`Dependencies: none new`, `Planned: bc-plan-to-pipeline 2026-12-07`, `Ready for agent: yes`) with owner option `1` (rule-only fix: drop old `needs plan` line from `work/order.md` before `work_index.py --check`), re-placed `114` directly below `113-stranger-soak-fail-fast-on-quota`, and regenerated `work/README.md`.

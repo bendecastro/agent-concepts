@@ -76,10 +76,10 @@
 76. 104-scaffold-wiki-search-installed-path
 77. 107-code-review-loop-polish
 78. 113-stranger-soak-fail-fast-on-quota
-79. 108-pipeline-worker-test-targeting
-80. 109-pi-sandbox-fresh-home
-81. 112-claude-code-stranger-smoke
-82. 111-kernel-and-skill-deletion-audit
-83. 105-setup-map-item-pickup
-84. 106-pipeline-review-only-step
-85. 114-plan-replaces-order-on-ready
+79. 114-plan-replaces-order-on-ready
+80. 108-pipeline-worker-test-targeting
+81. 109-pi-sandbox-fresh-home
+82. 112-claude-code-stranger-smoke
+83. 111-kernel-and-skill-deletion-audit
+84. 105-setup-map-item-pickup
+85. 106-pipeline-review-only-step
