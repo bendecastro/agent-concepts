@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned, ready for agent | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | 0/3 |
+| 1 | [091-list-worktrees-before-done](2-active/091-list-worktrees-before-done.md) | active, ready for agent | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | 0/3 |
 
 - [Ideas](0-ideas.md): 16
 - [Done](3-done/): 95
