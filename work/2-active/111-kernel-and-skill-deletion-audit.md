@@ -27,7 +27,7 @@ Test seam: blind-baseline `scripts/pi_sandbox.py` scenarios (3 runs/clause, arch
 
 ## Steps
 
-- [ ] Inventory candidate clauses in `concepts/agent-kernel/body/AGENT-KERNEL.md` and the largest discipline skills, run 3-trial blind baselines via `scripts/pi_sandbox.py` on the weak test model, and record the per-clause audit table under `docs/research/`.
+- [x] Inventory candidate clauses in `concepts/agent-kernel/body/AGENT-KERNEL.md` and the largest discipline skills, run 3-trial blind baselines via `scripts/pi_sandbox.py` on the weak test model, and record the per-clause audit table under `docs/research/`.
   Done when: dated audit report under `docs/research/` records 3/3 blind outcomes for every tested clause and clearly identifies deletion candidates vs kept rules.
   Out of scope: weakening deterministic schema/lint/script contracts or deleting rules without 3/3 blind evidence.
 - [ ] Delete clauses that passed 3/3 blind runs from `AGENT-KERNEL.md` and audited skill bodies, update `CONCEPT.md` / `tests/` / `packages/agent-kernel*/` / `docs/status.md`, deploy symlinks, and verify remaining tests pass.
