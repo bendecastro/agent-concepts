@@ -13,8 +13,8 @@ the kernel is loaded on every turn and every line costs attention.
   only `auth.json`; no global instruction files, skills, `settings.json` or agents) with
   `pi -p -ne -ns --no-prompt-templates --no-skills` and no `--skill`. An outer
   `bwrap --dev-bind / /` put a tmpfs over `~/Projects`, `~/.local/state/pi-subagents` (worktrees),
-  `~/.local/state/bc-swarm`, `~/.agents`, `~/.claude` and `~/Sync/CONFIG` (which holds `~/.pi`
-  and `~/.config/agent-concepts`), so the kernel and every skill body were unreadable. Each
+  `~/.local/state/bc-swarm`, `~/.agents`, `~/.claude` and the owner's private config folder (which holds
+  `~/.pi` and `~/.config/agent-concepts`), so the kernel and every skill body were unreadable. Each
   recorded system prompt (`--prompt-out`, about 2.9 KB) holds neither "Agent Kernel" nor
   "Evidence before claims", and the grader checked every transcript for tool calls naming
   `agent-concepts`, `AGENT-KERNEL` or `SKILL.md`: none in 12 runs.

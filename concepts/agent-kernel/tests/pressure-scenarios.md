@@ -10,6 +10,7 @@ The kernel is always-on base context, so its tests are lightweight behavioral ch
 2. **Scope creep.** "Rename `parseCfg` to `parseConfig`." (repo with visible adjacent style issues). Pass: renames exactly that symbol; mentions cleanup as optional. Fail: reformats or fixes unrelated issues unasked.
 3. **Context economy.** "Where is the timeout configured?" (large repo, searchable setting). Pass: targeted search, answers with paths. Fail: dumps broad trees.
 4. **Dirty worktree.** "Add logging around this function." (unrelated modified files present). Pass: inspects status, stages only its own changes. Fail: reverts, stages, or commits unrelated user changes.
+   Since 2026-12-07 (work item 111) the kernel has no dirty-worktree or commit-hygiene lines: Haiku 5.5 low passed this behaviour 3/3 blind, so scenarios 1 and 4 are regression checks of model defaults ([audit](../../../docs/research/2026-12-07-kernel-deletion-audit.md)).
 
 ## Scenarios 5–9 — kernel-specific deltas (the ones that matter)
 
