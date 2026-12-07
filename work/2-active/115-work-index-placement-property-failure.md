@@ -20,7 +20,7 @@ Test seam: the existing property test plus the falsifying input pinned as an `@e
 
 ## Steps
 
-- [ ] Pin the falsifying example, diagnose, fix `work_index.py` (both copies) or the oracle, and pass the test file plus `python3 scripts/lint.py` and `python3 .bc-agent/scripts/work_index.py --check`.
+- [x] Pin the falsifying example, diagnose, fix `work_index.py` (both copies) or the oracle, and pass the test file plus `python3 scripts/lint.py` and `python3 .bc-agent/scripts/work_index.py --check`.
   Done when: the pinned example fails before the fix and passes after, and the whole test file passes.
   Out of scope: changing the tier or Kind order rules themselves.
 

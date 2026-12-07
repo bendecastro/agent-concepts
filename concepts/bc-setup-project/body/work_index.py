@@ -475,8 +475,11 @@ def build_block(work: Path, stages: tuple[str, ...],
     ])
 
 
-def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str, int]) -> list[str]:
-    """Return the minimal set of Tier 2/3 items in `listed` that must move to separate ready (2) above needs plan (3)."""
+def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str, int],
+                      waits: dict[str, list[str]]) -> list[str]:
+    """Return the items in `listed` that must move: the minimal set of Tier 2/3 items that separates ready (2) above
+    needs plan (3), plus each Tier 0/1 item listed below a needs-plan item that stays when a ready item waits on it.
+    Why the second part: that ready item has no slot both below its blocker and above the needs-plan item."""
     planned = [m for m in listed if tiers[m] in (2, 3)]
     best_key = None
     best_moved: list[str] = []
@@ -487,7 +490,15 @@ def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str
         if best_key is None or cand_key < best_key:
             best_key = cand_key
             best_moved = moved
-    return best_moved
+    blocks_ready: set[str] = set()
+    stack = [b for n in items if tiers[n] == 2 for b in waits[n]]
+    while stack:
+        b = stack.pop()
+        if b not in blocks_ready:
+            blocks_ready.add(b)
+            stack.extend(waits[b])
+    first_kept_needs_plan = next((i for i, m in enumerate(listed) if tiers[m] == 3 and m not in best_moved), len(listed))
+    return best_moved + [m for m in listed[first_kept_needs_plan:] if tiers[m] in (0, 1) and m in blocks_ready]
 
 
 def owner_order_errors(work: Path, stages: tuple[str, ...],
@@ -514,7 +525,7 @@ def owner_order_errors(work: Path, stages: tuple[str, ...],
 
     listed = sorted(rank, key=rank.get)
     missing = set(items) - set(rank)
-    wrong_tier = set(out_of_tier_items(listed, items, tiers))
+    wrong_tier = set(out_of_tier_items(listed, items, tiers, waits))
     placed = [m for m in listed if m not in wrong_tier]
     to_place = missing | wrong_tier
 
@@ -559,7 +570,7 @@ def owner_order_errors(work: Path, stages: tuple[str, ...],
         if n in missing:
             errors.append(f"order.md does not list {n}; add it {where[n]}, and move no other line (the owner sets this order)")
         else:
-            label = "ready for agents" if tiers[n] == 2 else "needs plan"
+            label = ("active", "an open blocker of active work", "ready for agents", "needs plan")[tiers[n]]
             errors.append(f"order.md lists {n} in the wrong tier (it is {label}); move it {where[n]}, and move no other line")
     for n in listed:
         for b in listed:

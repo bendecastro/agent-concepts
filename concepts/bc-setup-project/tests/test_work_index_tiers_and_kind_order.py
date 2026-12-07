@@ -215,7 +215,7 @@ def test_check_flags_promoted_and_demoted_items_crossing_tier_boundary(tmp_path)
 
 
 import re
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 KINDS = [None, "security", "bug", "build", "tests", "architecture", "performance", "feature", "release", "docs", "chore", "polish"]
 STAGES = ("now", "next", "later", "unscheduled")
@@ -344,6 +344,22 @@ def test_check_flags_transitive_blocker_inversion_through_unlisted_item(tmp_path
     assert "order.md lists 005-c above 001-a, which it waits on" in result.stderr
 
 
+def pinned_item(name: str, folder: str, ready: bool = False, blockers: tuple[str, ...] = ()) -> dict:
+    folder_dir = "2-active" if folder == "active" else "1-planned"
+    return {"name": name, "path": f"{folder_dir}/{name}.md", "folder": folder, "status": folder, "stage": None,
+            "kind": None, "blockers": list(blockers), "why": "w.", "steps": "0/1", "ready": ready,
+            "replanning": False, "waiting": False}
+
+
+# Pinned Hypothesis counterexample: 003 is ready and waits on active 002, which order.md lists below needs-plan 005,
+# so no slot for 003 is both below its blocker and above the needs-plan item.
+@example(data=([
+    pinned_item("001-item", "active"),
+    pinned_item("002-item", "active"),
+    pinned_item("003-item", "planned", ready=True, blockers=("001-item", "002-item")),
+    pinned_item("004-item", "active"),
+    pinned_item("005-item", "planned"),
+], ["005-item", "002-item"]))
 @given(data=open_pipeline())
 def test_property_applying_check_placement_yields_passing_order(tmp_path_factory, data):
     mod = load_module()

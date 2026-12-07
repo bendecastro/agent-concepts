@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [115-work-index-placement-property-failure](2-active/115-work-index-placement-property-failure.md) | active, ready for agent | — | — | `test_property_applying_check_placement_yields_passing_order` in `concepts/bc-setup-project/tests/test_work_index_tiers_and_kind_order.py` fails on master (and… | 0/1 |
+| 1 | [115-work-index-placement-property-failure](2-active/115-work-index-placement-property-failure.md) | active, ready for agent | — | — | `test_property_applying_check_placement_yields_passing_order` in `concepts/bc-setup-project/tests/test_work_index_tiers_and_kind_order.py` fails on master (and… | 1/1 |
 | 2 | [104-scaffold-wiki-search-installed-path](2-active/104-scaffold-wiki-search-installed-path.md) | active, ready for agent | — | — | `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` still falls back to `$HOME/.agents/skills/bc-wiki-maintain` when calling `wiki_sear… | 2/2 |
 | 3 | [107-code-review-loop-polish](2-active/107-code-review-loop-polish.md) | active, ready for agent | — | — | four small gaps remain in `concepts/bc-code-review/body/SKILL.md` review-loop rules: rule 2's override clause should match rule 3 ("only an instruction given b… | 0/2 |
 | 4 | [113-stranger-soak-fail-fast-on-quota](2-active/113-stranger-soak-fail-fast-on-quota.md) | active, ready for agent | — | — | during the `0.8.0` stranger end-to-end soak, both a Codex usage-limit failure in `setup` and an Anthropic `429 rate_limit_error` on turn 1 continued through `p… | 2/2 |
