@@ -2767,3 +2767,6 @@ Renamed `concepts/naming-things` to `concepts/bc-naming-things` per ADR 0001 (up
 
 ## [2026-12-07] implement | plan list worktrees before done (091)
 Planned `work/1-planned/091-list-worktrees-before-done.md` in place (`Ready for agent: yes`, `Dependencies: none new`): harness-neutral closing inventory in `bc-durable-subagents/body/SKILL.md`, Pi commands (`git worktree list`, `pi-subagents/*`, `pi-parallel-*`) in `pi.md`, proof-only disposal keeping dirty/unmerged/unowned items with reasons, pressure test, and deploy; no concept changes yet.
+
+## [2026-12-07] implement | subagent model mismatch guard and reviewer diff warning (100)
+Added Pi extension `subagent-launch-guard.ts` + 10 unit tests (15/15 bun tests + 13/13 live prompt-cache hits pass) and documented `substitute: <why>` in private `pi-subagent-routing` (config commit `46641a9`); closed item `100-subagent-model-mismatch-warning`.

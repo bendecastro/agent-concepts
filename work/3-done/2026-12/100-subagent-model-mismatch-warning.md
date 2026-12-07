@@ -22,7 +22,13 @@ Recon: `~/.local/state/bc-swarm/2026-12-06-self-improve-planning/launch.md`. `~/
 
 ## Steps
 
-- [ ] **Block an unannounced model substitution.** Blocked by: nothing. Covers 1, 2, 4, 5. Done when: a `tool_call` handler compares each launch's model with the role's resolved configured model and blocks a mismatch without a `substitute:` line; tests cover direct, parallel and workflow launches, a lower thinking level, a quota-pace worker with and without the line, and an unknown role; `pi-subagent-routing` names the form. Out of scope: changing routing or fallbacks.
-- [ ] **Warn a reviewer launch that has no diff file.** Blocked by: Block an unannounced model substitution. Covers 3. Done when: the same handler warns (does not block) on reviewer-type launches that name a commit without a diff or patch path, and tests cover a sha with and without a diff path and a non-reviewer role.
+- [x] **Block an unannounced model substitution.** Blocked by: nothing. Covers 1, 2, 4, 5. Done when: a `tool_call` handler compares each launch's model with the role's resolved configured model and blocks a mismatch without a `substitute:` line; tests cover direct, parallel and workflow launches, a lower thinking level, a quota-pace worker with and without the line, and an unknown role; `pi-subagent-routing` names the form. Out of scope: changing routing or fallbacks.
+- [x] **Warn a reviewer launch that has no diff file.** Blocked by: Block an unannounced model substitution. Covers 3. Done when: the same handler warns (does not block) on reviewer-type launches that name a commit without a diff or patch path, and tests cover a sha with and without a diff path and a non-reviewer role.
 
 ## Outcome
+
+Done 2026-12-07 (private config commit `46641a9`, pushed):
+- Added `subagent-launch-guard.ts` in the Pi extensions directory: resolves each role's configured model across project/user settings and agent frontmatter, blocks model mismatches on `subagent` (direct/parallel/chain) and `subagent_launch` calls unless the first non-empty line of `task` states `substitute: <why>` (including `substitute: quota-pace`), and emits a non-blocking `warning` notification plus `tool_result` note when `reviewer`/`re-reviewer`/`fix-verifier`/`bc-drain-reviewer` names a commit or branch tip without a `.diff` or `.patch` path.
+- Added 10 unit tests in `subagent-launch-guard.test.ts`; all 15 tests across `subagent-launch-guard.test.ts` and `work-item-launch-guard.test.ts` passed (`bun test`).
+- Live prompt-cache check (`tests/prompt-cache/check.py`) passed: 13 of 13 follow-up calls read the full previous context from cache (exit 0).
+- Updated `pi-subagent-routing` with the `substitute: <why>` guard rule.
