@@ -25,10 +25,10 @@ Test seam: Level 1 unit tests in `scripts/tests/test_stranger_rpc_driver.py` usi
 
 ## Steps
 
-- [ ] Update `scripts/stranger_rpc_driver.py` to detect settled `stopReason: "error"` (and non-zero child exits) and exit `4` immediately, and update `scripts/stranger_end_to_end.sh` to abort on phase failure while still extracting `system-prompts/` in `cleanup()`.
+- [x] Update `scripts/stranger_rpc_driver.py` to detect settled `stopReason: "error"` (and non-zero child exits) and exit `4` immediately, and update `scripts/stranger_end_to_end.sh` to abort on phase failure while still extracting `system-prompts/` in `cleanup()`.
   Done when: fatal errors stop the phase without waiting `quiet` or launching subsequent phases, `bash -n scripts/stranger_end_to_end.sh` passes, and `cleanup()` still populates `logs/` and `system-prompts/`.
   Out of scope: running a live 30-minute npm soak or modifying `scripts/stranger_fixture.py`.
-- [ ] Add Level 1 tests in `scripts/tests/test_stranger_rpc_driver.py` covering Codex usage-limit and HTTP 429 `stopReason: "error"` fail-fast behavior plus normal exit `0`, and run `pytest` plus `scripts/lint.py`.
+- [x] Add Level 1 tests in `scripts/tests/test_stranger_rpc_driver.py` covering Codex usage-limit and HTTP 429 `stopReason: "error"` fail-fast behavior plus normal exit `0`, and run `pytest` plus `scripts/lint.py`.
   Blocked by: Update `scripts/stranger_rpc_driver.py` to detect settled `stopReason: "error"` (and non-zero child exits) and exit `4` immediately, and update `scripts/stranger_end_to_end.sh` to abort on phase failure while still extracting `system-prompts/` in `cleanup()`.
   Done when: `python3 -m pytest -q scripts/tests/test_stranger_rpc_driver.py` passes (new tests fail before the change and pass after) and `python3 scripts/lint.py` exits 0.
   Out of scope: adding retry/backoff logic inside `stranger_rpc_driver.py`.

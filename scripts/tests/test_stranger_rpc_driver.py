@@ -90,3 +90,45 @@ def test_follow_up_answer_comes_from_the_environment(tmp_path, monkeypatch):
     monkeypatch.setenv("STRANGER_FOLLOW_UP", "Not sure yet; anything else is fine.")
     assert run_driver(tmp_path, BUILD_PI, "plan", None) == [
         "Start", "Scripted answer.", "Not sure yet; anything else is fine.", "Not sure yet; anything else is fine."]
+
+
+ERROR_PI = r'''#!/usr/bin/env python3
+import json, sys
+for line in sys.stdin:
+    with open("prompts.txt", "a") as f:
+        f.write(json.loads(line)["message"] + "\n")
+    for event in ({"type": "agent_start"},
+                  {"type": "message_end", "message": {"role": "assistant", "content": [],
+                   "stopReason": "error", "errorMessage": ERROR}},
+                  {"type": "agent_settled"}):
+        print(json.dumps(event), flush=True)
+'''
+
+
+def run_failing_driver(tmp_path, error):
+    fake = tmp_path / "fake-pi"
+    fake.write_text(ERROR_PI.replace("ERROR", json.dumps(error)))
+    fake.chmod(0o755)
+    env = {**os.environ, "STRANGER_PI": str(fake), "STRANGER_LOG_DIR": str(tmp_path / "logs"),
+           "MODEL": "p/m", "THINKING": "low"}
+    # A quiet period of 60 s would outlast the timeout if the driver waited it out.
+    return subprocess.run([sys.executable, str(DRIVER), "setup", "Start", "Scripted answer.", "60", "120"],
+                          cwd=tmp_path, env=env, capture_output=True, text=True, timeout=20)
+
+
+def test_codex_usage_limit_error_fails_the_phase_at_once(tmp_path):
+    error = "You have hit your ChatGPT usage limit (plus plan). Try again in 3 days."
+    result = run_failing_driver(tmp_path, error)
+    assert result.returncode == 4
+    assert f"[setup] fatal error: {error}" in result.stdout
+    assert (tmp_path / "prompts.txt").read_text().splitlines() == ["Start"]
+    assert (tmp_path / "logs/setup/final.txt").exists()
+
+
+def test_rate_limit_429_error_fails_the_phase_at_once(tmp_path):
+    error = '429 {"type":"error","error":{"type":"rate_limit_error","message":"This request would exceed your rate limit."}}'
+    result = run_failing_driver(tmp_path, error)
+    assert result.returncode == 4
+    assert "[setup] fatal error: 429" in result.stdout
+    assert (tmp_path / "prompts.txt").read_text().splitlines() == ["Start"]
+    assert (tmp_path / "logs/setup/final.txt").exists()
