@@ -29,7 +29,7 @@ Load `bc-durable-subagents` before the first launch: one run folder for the whol
 - Run hidden or headless where the host allows, so no window takes over the owner's screen.
 - Load `bc-safe-runs` for scratch folders and temp files. Else: make scratch with `mktemp -d` outside `/tmp`. Either way, delete the throwaway profiles and temp files when the pass ends, and say in the report what was removed.
 
-Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state. What a reusable lab holds (frozen build, seeded fixture, upgrade path, tester-only and replayer-only commands, offline media, cleanup, smoke test): [lab.md](lab.md).
+Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state. Before launching any tester, run the lab's preflight smoke check and verify **through the running app** that every promised seeded state appears on the surface where its persona naturally looks (checking raw fixture files or storage records alone is not enough). Fix a stale-format seed or misplaced fixture before dispatch; if the app itself fails to surface a valid state, record a product gap rather than hiding it in the fixture. What a reusable lab holds (frozen build, seeded fixture, upgrade path, tester-only and replayer-only commands, offline media, cleanup, smoke test): [lab.md](lab.md).
 
 ## 2. Build personas from the product's users
 
@@ -45,13 +45,13 @@ Default set to adapt (drop what does not fit, add what the product needs):
 
 Give every visual-only concern a task that makes the tester look at it ("tell which source each result came from" for icons, "find the overdue items" for colour). Why: testers report what their tasks touch, and in the blind run the one owner item no task touched was missed.
 
-Concerns the lab cannot reach — browser-level shortcuts, native menus and toolbars in a headless host — get no tester task; put them on a manual check list in the report.
+Concerns the lab cannot reach — browser permission prompts, browser-wide or global shortcut keys, native menus and toolbars in a headless host — never become automated tester tasks and are never counted as passed; put them on a manual check list in the report, while keeping reachable in-app actions in the tester briefs. Why: testers cannot drive native browser chrome or OS prompts in a headless harness, so assigning them produces lab failures or silent skips.
 
 Bound each tester: a step limit and a retry limit per task (for example 60 actions, 3 retries). When a limit is hit, the tester logs where it stopped and moves on. Why: an unbounded agent works around problems and the workaround hides the friction.
 
 ## 3. Discovery pass (testers)
 
-Each tester gets: the persona, its tasks with success conditions, how to start the build in the throwaway profile, the friction-log format, its step limits, and its artifact folder. Nothing else.
+Each tester gets: the persona, an explicit list of its assigned task numbers kept separate from any workflow or run label (for example `Run label: reader-3` and `Assigned tasks: 1, 2, 3`), each task's goal and success condition, how to start the build in the throwaway profile, the friction-log format, its step limits, and its artifact folder. Nothing else. Why: without an explicit task list separate from the run label, a tester mistook its run label (`reader-3`) for a single task number and skipped the rest.
 
 **Testers never see source code, hints, diagnostics, the owner's friction list, a ground-truth list or another tester's log.** Why: a tester that knows the answer finds the answer, so the pass measures the briefing instead of the interface. Inputs are screenshots and normal user input (pointer, keyboard, typing).
 
@@ -77,7 +77,13 @@ Drop tool artefacts, misreadings and claims with no observed evidence. A finding
 - **Label**: bug, quality of life, or feature request.
 - Persona agreement only orders findings. Never present persona counts, votes, agent timings or satisfaction scores as user evidence.
 
-Write the report in the run folder: method name and its limits (the opening of this skill), build and fixture, personas, then findings by severity with label, confidence, evidence links (screenshots, traces) and the replay result; then unconfirmed and dropped items with the reason; then the manual check list and what a human should still try. For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here.
+Write two outputs from the sorted results:
+
+1. **Markdown summary** (`report.md`) in the run folder (and the raw tester/replayer logs alongside it).
+2. **Self-contained dark-theme HTML report** (`report.html`, no emoji):
+   - In a project whose `.bc-agent/AGENTS.md` has a "Where things go" table, save `report.html` under `<research>/<YYYY-MM-DD>-usability-review/report.html` and copy the referenced tester and replayer screenshots into a relative `screenshots/` subfolder beside it (so every `<img>` renders cleanly without broken absolute or scratch-folder paths). Keep a copy in the run folder too. Without that table, write `report.html` and its `screenshots/` copy in the run folder.
+   - Include: method name and its limits (the opening of this skill), build, host, fixture and personas summary; confirmed findings ordered by severity with **severity, confidence and label badges**, exact steps, replay verdict, and **inline tester/replayer screenshots** (`<img>`); unconfirmed and dropped items with their reason; the manual check list (including inaccessible browser permission prompts and browser-wide keys) and what a human should still try; and the blind recall/precision table when `--score` ran.
+   - For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here. Open `report.html` when possible and report its path. If `~/.config/agent-concepts/overlays/bc-usability-testing.md` exists, read it for any extra report copy location.
 
 Confirmed deterministic bugs become regression tests in the project's test framework, written when the bug is fixed or filed with the bug.
 

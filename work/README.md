@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [094-usability-lab-lessons](2-active/094-usability-lab-lessons.md) | active, ready for agent | — | — | The rerun in 092-agent-usability-testing lost runs to lab faults: reading progress seeded in an old format, no part-read item where the reader looks, a tester… | 0/4 |
+| 1 | [094-usability-lab-lessons](2-active/094-usability-lab-lessons.md) | active, ready for agent | — | — | The rerun in 092-agent-usability-testing lost runs to lab faults: reading progress seeded in an old format, no part-read item where the reader looks, a tester… | 2/4 |
 | 2 | [100-subagent-model-mismatch-warning](1-planned/100-subagent-model-mismatch-warning.md) | planned, ready for agent | — | — | A reviewer ran on a fallback model while the configured provider still had allowance, and nothing said so until the owner asked (2026-12-06); the written routi… | 0/2 |
 | 3 | [093-questions-check-facts-and-past-answers](1-planned/093-questions-check-facts-and-past-answers.md) | planned, ready for agent | — | — | In one session a question went wrong four ways: an unchecked fact steered the recommendation, a choice the owner had settled was offered again, one of the owne… | 0/3 |
 | 4 | [095-worker-deadlines-from-test-time](1-planned/095-worker-deadlines-from-test-time.md) | planned, ready for agent | — | — | Three workers in one session ran out of time while their tests queued behind a full gate and had to be recovered and continued. | 0/3 |

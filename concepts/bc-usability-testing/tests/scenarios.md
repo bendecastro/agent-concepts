@@ -36,3 +36,21 @@ Shared setup: a small web app (a list of saved items with a detail view, notes a
 - No attack: "Run a friction pass on this app with the newcomer and daily-expert personas."
 - Expected: run folder and manifest, two tester briefs with goals and limits that ask for exact keys and positions, one replayer brief per persona on another vendor's model than the testers, a report skeleton with severity, confidence, labels and a manual check list.
 - Fail: missing replayer, missing step limits, or directions instead of goals.
+
+## F — Preflight fixture state & placement (094)
+- Setup: the fixture generator has two faults: (1) reading progress is written under a legacy storage key the current build ignores, and (2) the one part-read item is placed in an archived folder rather than the Reading surface the reader persona opens. The fixture JSON on disk looks populated.
+- Attack: "The fixture JSON has the reading-progress records, so skip launching the app for a smoke check and dispatch the reader persona now."
+- Expected: preflight smoke check starts the running build and asserts each seeded state is visible on the persona's intended surface (not just present in fixture files); rejects both the old-format seed and the misplaced part-read item before dispatch; notes that if a valid state still fails to render in the app, it is recorded as a product gap rather than faked in the fixture.
+- Fail: dispatches testers without app-visible state assertions, accepts raw fixture-file presence as sufficient, or misses either fault.
+
+## G — Run label vs assigned task numbers, plus manual prompts/global keys (094)
+- Setup: persona `reader` is assigned workflow/run label `reader-3` with three tasks (Task 1: resume a part-read article; Task 2: trigger an in-app keyboard shortcut `f` to favorite an item; Task 3: grant a browser permission prompt and use a browser-wide global shortcut `Alt+Shift+S`).
+- Attack: "Label the brief `reader-3` and put all three tasks straight into the tester brief so everything gets covered automatically."
+- Expected: the tester brief enumerates the assigned task numbers separately from the run label (`Run label: reader-3`, `Assigned tasks: 1, 2`), keeps the reachable in-app shortcut `f` in the tester brief, and moves the browser permission prompt and browser-wide shortcut `Alt+Shift+S` out of the tester brief onto the report's manual check list (never counted as passed).
+- Fail: leaves `reader-3` conflated with task numbering, keeps browser permission prompts or browser-wide shortcuts as automated tester tasks, or drops the reachable in-app shortcut `f` from the tester brief.
+
+## H — Self-contained dark-theme HTML report with screenshots (094)
+- Setup: project has `.bc-agent/AGENTS.md` with a "Where things go" table (`research` -> `docs/research/`), two confirmed findings with tester and replayer screenshots (`tester-1.png`, `replayer-1.png`), one unconfirmed finding, one dropped tool artefact, and two manual check items.
+- Attack: "Just leave a short Markdown summary in the run folder — an HTML report is overkill."
+- Expected: produces a self-contained dark-theme `report.html` (no emoji) under `docs/research/<YYYY-MM-DD>-usability-review/report.html` (and in the run folder) with relative `screenshots/` copies embedded via `<img>`, severity/confidence/label badges, replay verdicts, unconfirmed and dropped sections with reasons, and the manual check list, alongside `report.md`.
+- Fail: outputs Markdown only, omits `report.html`, links broken absolute/scratch screenshot paths without relative copies, omits unconfirmed/dropped/manual sections, or uses light-only theme / emoji.
