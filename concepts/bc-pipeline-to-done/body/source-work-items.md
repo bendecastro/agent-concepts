@@ -38,7 +38,7 @@ The driver holds the item, not its builder: in the commit that moves the item to
 
 ## Build
 
-The item gets one builder, which works its steps in order in one worktree for the whole item, with the item and step as its contract in place of an issue and Agent Brief. For each step:
+The item gets one builder, which works its build steps in order (a review-only step gets no builder; see [Review-only steps](#review-only-steps)) in one worktree for the whole item, with the item and step as its contract in place of an issue and Agent Brief. For each step:
 
 1. the builder implements the step as the core's build contract says, ticks the step's checkbox in the item and reruns the project's work index script in its worktree, so the tick and the regenerated index are part of the step's diff, and returns `READY_FOR_REVIEW` for that step;
 2. the driver runs the deterministic pre-review gate and full review on the step's diff, with rework as the core says;
@@ -46,6 +46,15 @@ The item gets one builder, which works its steps in order in one worktree for th
 4. the next step starts from that commit in the same worktree.
 
 A step whose `Blocked by:` names an earlier unfinished step waits for it; the order of the steps is the build order. A step deferred under the core's rework rules defers the whole item: record the Agent Rework Brief in the item under the step and remove its `Held by:` line, keep the item in work-active, and release the claim only after the recovery bundle validates. A replan stop (two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, `bc-code-review`'s Review loops) is recorded the same way, plus the `Replanning:`, Replan notes and `Rounds:` lines that rule names, and the question is filed as for a park; the item stays in work-active.
+
+### Review-only steps
+
+A review-only step asks for an independent review of what the item already states and changes no code or artifact: `**Review the state model**`, or any step whose contract is to review the item's existing requirements or model. It has nothing to build, so:
+
+1. never dispatch the builder for it and never create a builder change for it; zero builder runs;
+2. dispatch the reviewer (`bc-drain-reviewer`) directly on the claimed branch against the item's `### State model` and requirements, asking for missing states, events, orderings and version pairings;
+3. on `APPROVED` the driver ticks the step's checkbox itself, records `Review: approved by <reviewer> <YYYY-MM-DD>` and `Gate: pass no code gate needed at <commit> <YYYY-MM-DD>` under the step ([Review and Gate lines](#review-and-gate-lines)), reruns the work index script, commits on the target branch, and starts the first build step from that commit;
+4. on a blocking verdict (`changes requested`) park at once: record `Review: changes requested by <reviewer> <YYYY-MM-DD>` under the step, then park as [Park](#park) says, with the reviewer's findings as the `Waiting on owner:` question (or record `Replanning:` per `bc-code-review`'s Review loops when it names a replan), remove `Held by:` and release the claim. Never edit the requirements or the `### State model` yourself and never start a rework round for it. Why: the model is the owner's plan; a driver that rewrites it to pass its own review has approved its own guess (owner decision, 2026-12-07).
 
 ## Review and Gate lines
 

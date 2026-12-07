@@ -23,7 +23,7 @@ Test seam: dry-run pressure test per `AGENTS.md § Test` (`concepts/bc-pipeline-
 
 ## Steps
 
-- [ ] Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and update `concepts/bc-pipeline-to-done/body/source-work-items.md` (and `SKILL.md` if needed) to define review-only step execution (reviewer-only dispatch, driver tick on approval, immediate park without editing requirements/model on blocking verdict).
+- [x] Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and update `concepts/bc-pipeline-to-done/body/source-work-items.md` (and `SKILL.md` if needed) to define review-only step execution (reviewer-only dispatch, driver tick on approval, immediate park without editing requirements/model on blocking verdict).
   Done when: contract language covers detection, approval commit bookkeeping, and immediate park-on-block, and `python3 scripts/lint.py` exits 0.
   Out of scope: modifying `bc-plan-to-pipeline`'s state-model table rules, `bc-drain-worker.md`, or implementing automatic state-model rewriting.
 - [ ] Run the blind-vs-changed dry-run pressure test via `scripts/pi_sandbox.py`, file dated results under `concepts/bc-pipeline-to-done/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), deploy local symlinks, and pass `scripts/lint.py`.
