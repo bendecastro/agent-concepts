@@ -38,6 +38,16 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
   denylist (`~/.config/agent-concepts/personal-terms.txt`) or misses the text of the project's
   `AGENTS.md`. Keep the `--prompt-out` file with the grading evidence; it shows what both arms
   were told. `--check-only` checks without running.
+- `--fresh-home` (before the `--`) runs the check and the run with `HOME` set to a temporary
+  folder (under `$TMPDIR`, deleted on exit and on error) holding only
+  `.pi/agent/auth.json` (mode 0600) with one provider's entry, copied from `--auth <file>`
+  (default `~/.pi/agent/auth.json`). No `settings.json`, `agents/`, skills or global
+  instruction files reach Pi, and `PI_CODING_AGENT_DIR` and `PI_SUBAGENT*` are removed from
+  the environment. The provider is `--provider <name>`, else the part before the first `/` of
+  the command's `--model`; the helper exits 2 when neither gives one or `auth.json` has no
+  entry for it. Use it for skills that launch subagents. Why: the host `settings.json` (role
+  skill defaults) and `agents/` otherwise reach the consumer, and one test needed an outer
+  fresh-home `bwrap` plus `env -i` to keep them out.
 - No `-nc`. Why: in the 2026-11-26 drain, and in the stranger test's driver, `-nc` was used to
   keep out the global files and also hid the project's own `AGENTS.md`, so the run never saw
   the project's rules. The helper masks

@@ -25,10 +25,10 @@ Test seam: direct unit + Hypothesis property tests in `scripts/tests/test_pi_san
 
 ## Steps
 
-- [ ] Implement `--fresh-home` (with `--provider`, `--auth`, single-provider auth extraction, clean `HOME`, and `PI_CODING_AGENT_DIR` stripping) in `scripts/pi_sandbox.py`, and document it in `docs/guides/pressure-test-harness.md`.
+- [x] Implement `--fresh-home` (with `--provider`, `--auth`, single-provider auth extraction, clean `HOME`, and `PI_CODING_AGENT_DIR` stripping) in `scripts/pi_sandbox.py`, and document it in `docs/guides/pressure-test-harness.md`.
   Done when: `scripts/pi_sandbox.py --fresh-home` builds an isolated home containing only single-provider `0600` `auth.json`, cleans up on exit/error, and leaves existing mode unchanged.
   Out of scope: modifying `scripts/stranger_end_to_end.sh` or rewriting existing non-subagent pressure tests.
-- [ ] Add Level 1 + Level 2 tests in `scripts/tests/test_pi_sandbox.py` verifying single-provider filtering, `PI_CODING_AGENT_DIR`/`HOME` isolation, error exits, and zero temp-dir leaks, and run `pytest` + `scripts/lint.py`.
+- [x] Add Level 1 + Level 2 tests in `scripts/tests/test_pi_sandbox.py` verifying single-provider filtering, `PI_CODING_AGENT_DIR`/`HOME` isolation, error exits, and zero temp-dir leaks, and run `pytest` + `scripts/lint.py`.
   Blocked by: Implement `--fresh-home` (with `--provider`, `--auth`, single-provider auth extraction, clean `HOME`, and `PI_CODING_AGENT_DIR` stripping) in `scripts/pi_sandbox.py`, and document it in `docs/guides/pressure-test-harness.md`.
   Done when: `python3 -m pytest -q scripts/tests/test_pi_sandbox.py` and `python3 scripts/lint.py` pass with zero temp-dir leaks before/after runs.
   Out of scope: running live LLM API calls inside unit tests.

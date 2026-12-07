@@ -117,3 +117,139 @@ def test_mask_plan_resolves_symlinks_and_skips_absent_files(sandbox, tmp_path):
     files, dirs = pi_sandbox.mask_plan(str(project))
     assert files == sorted([str(real), str(agent / "APPEND_SYSTEM.md")])
     assert str(Path(os.environ["HOME"]) / ".agents/skills") in dirs
+
+
+# --fresh-home: Pi runs with HOME set to a temporary folder holding only one provider's auth.
+
+from hypothesis import given, settings, HealthCheck, strategies as st  # noqa: E402
+
+ENV_PI = r'''#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+home = Path(os.environ["HOME"])
+files = sorted(str(p.relative_to(home)) for p in home.rglob("*") if p.is_file())
+if "--mode" in sys.argv:
+    sys.stdin.readline()
+    print(json.dumps({"type": "message_start", "message": {"role": "system", "sections": {
+        "project_context": (Path.cwd() / "AGENTS.md").read_text()}}}), flush=True)
+    sys.stdin.readline()
+    sys.exit(0)
+auth = home / ".pi/agent/auth.json"
+Path("ran.json").write_text(json.dumps({
+    "files": files, "auth": json.loads(auth.read_text()), "mode": oct(auth.stat().st_mode & 0o777),
+    "env": {k: v for k, v in os.environ.items() if k == "HOME" or k.startswith("PI_")}}))
+'''
+
+provider_names = st.text(alphabet="abcdefghijklmnopqrstuvwxyz-", min_size=1, max_size=12)
+
+
+@pytest.fixture
+def fresh(sandbox, tmp_path, monkeypatch):
+    project, _ = sandbox
+    agent = Path(os.environ["HOME"]) / ".pi/agent"
+    (agent / "settings.json").write_text('{"defaultModel": "host"}')
+    (agent / "agents").mkdir()
+    (agent / "auth.json").write_text(json.dumps({"anthropic": {"key": "a"}, "openai": {"key": "o"}}))
+    fake = tmp_path / "env-pi"
+    fake.write_text(ENV_PI)
+    fake.chmod(0o755)
+    scratch = tmp_path / "tmpdir"
+    scratch.mkdir()
+    monkeypatch.setenv("TMPDIR", str(scratch))
+    monkeypatch.setenv("PI_CODING_AGENT_DIR", str(agent))
+    monkeypatch.setenv("PI_SUBAGENT_DEPTH", "1")
+    return project, fake, scratch
+
+
+def run_fresh(fake, *args, model="anthropic/claude-x"):
+    return subprocess.run([sys.executable, str(HELPER), "--fresh-home", *args, "--",
+                           str(fake), "-p", "--model", model, "go"],
+                          capture_output=True, text=True, timeout=60)
+
+
+def test_resolve_provider_from_flag_or_model_argument():
+    assert pi_sandbox.resolve_provider(["pi", "--model", "openai/gpt"], "anthropic") == "anthropic"
+    assert pi_sandbox.resolve_provider(["pi", "--model", "openai/gpt-5"], None) == "openai"
+    assert pi_sandbox.resolve_provider(["pi", "--model=google/gem/x"], None) == "google"
+    assert pi_sandbox.resolve_provider(["pi", "--model", "bare"], None) is None
+    assert pi_sandbox.resolve_provider(["pi", "-p", "go"], None) is None
+
+
+@given(provider=provider_names, model=st.text(alphabet="abc-.0123456789/", min_size=1, max_size=10),
+       equals=st.booleans())
+def test_resolve_provider_takes_the_part_before_the_first_slash(provider, model, equals):
+    spec = f"{provider}/{model}"
+    command = ["pi", f"--model={spec}"] if equals else ["pi", "--model", spec]
+    assert pi_sandbox.resolve_provider(command, None) == provider
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture], max_examples=30)
+@given(auth=st.dictionaries(provider_names, st.dictionaries(st.text(max_size=5), st.text(max_size=5)),
+                            min_size=1, max_size=5),
+       data=st.data())
+def test_fresh_home_holds_only_the_chosen_provider_auth(tmp_path, auth, data):
+    provider = data.draw(st.sampled_from(sorted(auth)))
+    auth_path = tmp_path / "auth.json"
+    auth_path.write_text(json.dumps(auth))
+    before = set(tmp_path.iterdir())
+    with pi_sandbox.fresh_home(auth_path, provider, parent=tmp_path) as home:
+        written = Path(home) / ".pi/agent/auth.json"
+        assert json.loads(written.read_text()) == {provider: auth[provider]}
+        assert written.stat().st_mode & 0o777 == 0o600
+        assert [p for p in Path(home).rglob("*") if p.is_file()] == [written]
+    assert set(tmp_path.iterdir()) == before
+
+
+@given(extra=st.dictionaries(st.sampled_from(["PI_CODING_AGENT_DIR", "PI_SUBAGENT_DEPTH", "PI_SUBAGENT_X",
+                                              "PATH", "LANG", "PI_OTHER"]), st.text(max_size=5)))
+def test_fresh_home_env_strips_agent_dir_and_subagent_vars(extra):
+    env = pi_sandbox.fresh_home_env({"HOME": "/host", **extra}, "/fresh")
+    assert env["HOME"] == "/fresh"
+    assert "PI_CODING_AGENT_DIR" not in env
+    assert not any(k.startswith("PI_SUBAGENT") for k in env)
+    assert {k: v for k, v in extra.items() if k in ("PATH", "LANG", "PI_OTHER")}.items() <= env.items()
+
+
+def test_fresh_home_cleans_up_when_the_body_raises(tmp_path):
+    auth_path = tmp_path / "auth.json"
+    auth_path.write_text('{"anthropic": {}}')
+    with pytest.raises(RuntimeError):
+        with pi_sandbox.fresh_home(auth_path, "anthropic", parent=tmp_path) as home:
+            raise RuntimeError(home)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["auth.json"]
+
+
+@needs_bwrap
+def test_fresh_home_runs_pi_in_a_clean_home_without_leaking_temp_dirs(fresh):
+    project, fake, scratch = fresh
+    result = run_fresh(fake)
+    assert result.returncode == 0, result.stderr
+    ran = json.loads((project / "ran.json").read_text())
+    assert ran["files"] == [".pi/agent/auth.json"]
+    assert ran["auth"] == {"anthropic": {"key": "a"}} and ran["mode"] == "0o600"
+    assert ran["env"]["HOME"] != os.environ["HOME"]
+    assert "PI_CODING_AGENT_DIR" not in ran["env"] and "PI_SUBAGENT_DEPTH" not in ran["env"]
+    assert list(scratch.iterdir()) == []
+
+
+@pytest.mark.parametrize("args,model,message", [
+    ((), "bare-model", "no provider"),
+    (("--provider", "google"), "anthropic/claude-x", "'google' not in"),
+])
+def test_fresh_home_fails_clearly_without_a_usable_provider(fresh, args, model, message):
+    project, fake, scratch = fresh
+    result = run_fresh(fake, *args, model=model)
+    assert result.returncode == 2
+    assert message in result.stderr
+    assert not (project / "ran.json").exists()
+    assert list(scratch.iterdir()) == []
+
+
+def test_fresh_home_uses_auth_flag_path(fresh, tmp_path):
+    project, fake, scratch = fresh
+    other = tmp_path / "other-auth.json"
+    other.write_text('{"openai": {"key": "z"}}')
+    result = run_fresh(fake, "--auth", str(other), model="openai/gpt")
+    assert result.returncode == 0, result.stderr
+    assert json.loads((project / "ran.json").read_text())["auth"] == {"openai": {"key": "z"}}
+    assert list(scratch.iterdir()) == []

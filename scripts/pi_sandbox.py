@@ -1,6 +1,7 @@
 """Run Pi with the harness's global instruction files emptied, after checking the session's system prompt.
 
-Usage: pi_sandbox.py [--check-only] [--prompt-out FILE] -- pi [PI_ARGS...]
+Usage: pi_sandbox.py [--check-only] [--prompt-out FILE]
+                     [--fresh-home [--provider NAME] [--auth FILE]] -- pi [PI_ARGS...]
 
 Masks, for the whole run (bwrap over the real filesystem, only for paths that exist):
   - every global instruction file Pi 1.6.1 reads from its agent directory ($PI_CODING_AGENT_DIR,
@@ -16,7 +17,15 @@ prompt, takes the system message Pi records before its first model request, abor
 or ~/.config/agent-concepts/personal-terms.txt, same format as scripts/lint.py; skipped with a
 note when absent) or when a project AGENTS.md between the working directory and its repository
 root has text that is missing from the prompt's project context.
+
+--fresh-home runs the check and Pi with HOME set to a temporary folder (under $TMPDIR, deleted
+on exit and on error) that holds only <home>/.pi/agent/auth.json (mode 0600) with one
+provider's entry copied from --auth (default ~/.pi/agent/auth.json): no settings.json, agents/,
+skills or global instruction files. PI_CODING_AGENT_DIR and PI_SUBAGENT* are removed from the
+environment. The provider is --provider, else the part before the first `/` of the wrapped
+command's --model; exit 2 when neither gives one or auth.json has no entry for it.
 """
+import contextlib
 import json
 import os
 import re
@@ -33,6 +42,7 @@ GLOBAL_INSTRUCTION_FILES = CONTEXT_FILE_NAMES + ("SYSTEM.md", "APPEND_SYSTEM.md"
 HIDDEN_HOME_DIRS = (".agents/skills", ".pi/agent/skills", ".claude/skills", ".config/agent-concepts/overlays")
 CHECK_PROMPT = "Reply with the single word OK."
 CHECK_TIMEOUT = 120
+_HOST_TERMS = object()
 
 
 def agent_dir():
@@ -140,7 +150,7 @@ def project_context_files(cwd):
     return found
 
 
-def check_system_prompt(command, cwd):
+def check_system_prompt(command, cwd, pattern=_HOST_TERMS):
     """Return (problems, sections). An empty problem list means the prompt passed."""
     sections = read_system_sections(command, cwd)
     if sections is None:
@@ -150,7 +160,8 @@ def check_system_prompt(command, cwd):
     for path, text in project_context_files(cwd):
         if text not in project_context:
             problems.append(f"project instructions did not load: {path}")
-    pattern = personal_terms()
+    if pattern is _HOST_TERMS:
+        pattern = personal_terms()
     if pattern is None:
         print("pi_sandbox: no private denylist; personal-term check skipped", file=sys.stderr)
     else:
@@ -164,21 +175,43 @@ def check_system_prompt(command, cwd):
     return problems, sections
 
 
-def main(argv):
-    check_only, prompt_out = False, None
-    while argv and argv[0] != "--":
-        flag = argv.pop(0)
-        if flag == "--check-only":
-            check_only = True
-        elif flag == "--prompt-out" and argv:
-            prompt_out = argv.pop(0)
-        else:
-            sys.exit(__doc__)
-    command = argv[1:]
-    if not command:
-        sys.exit(__doc__)
-    cwd = os.getcwd()
-    problems, sections = check_system_prompt(command, cwd)
+def resolve_provider(command, provider):
+    """--provider wins; else the provider prefix of the wrapped command's --model, or None."""
+    if provider:
+        return provider
+    for index, arg in enumerate(command):
+        model = arg[len("--model="):] if arg.startswith("--model=") else (
+            command[index + 1] if arg == "--model" and index + 1 < len(command) else None)
+        if model and "/" in model:
+            return model.split("/", 1)[0] or None
+    return None
+
+
+@contextlib.contextmanager
+def fresh_home(auth_path, provider, parent=None):
+    """Yield a temporary home holding only {provider: auth[provider]} in .pi/agent/auth.json."""
+    auth = json.loads(Path(auth_path).expanduser().read_text(encoding="utf-8"))
+    if provider not in auth:
+        raise KeyError(provider)
+    with tempfile.TemporaryDirectory(prefix="pi-fresh-home-", dir=parent) as home:
+        agent = Path(home) / ".pi/agent"
+        agent.mkdir(parents=True)
+        fd = os.open(agent / "auth.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as out:
+            json.dump({provider: auth[provider]}, out)
+        yield home
+
+
+def fresh_home_env(environ, home):
+    """environ with HOME replaced and Pi's agent-dir and subagent variables removed."""
+    env = {k: v for k, v in environ.items()
+           if k != "PI_CODING_AGENT_DIR" and not k.startswith("PI_SUBAGENT")}
+    env["HOME"] = str(home)
+    return env
+
+
+def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, replace_process=True):
+    problems, sections = check_system_prompt(command, cwd, pattern)
     if prompt_out and sections is not None:
         Path(prompt_out).write_text(json.dumps(sections, ensure_ascii=False, indent=1), encoding="utf-8")
     if problems:
@@ -188,9 +221,57 @@ def main(argv):
     print("pi_sandbox: system prompt check passed", file=sys.stderr)
     if check_only:
         return 0
-    argv, _fds = sandboxed(command, cwd)
-    os.execvp(argv[0], argv)
+    argv, fds = sandboxed(command, cwd)
+    if replace_process:
+        os.execvp(argv[0], argv)
+    try:  # a child, not exec, so the fresh home is deleted when Pi exits
+        return subprocess.run(argv, cwd=cwd, pass_fds=fds).returncode
+    finally:
+        for fd in fds:
+            os.close(fd)
 
+
+def main(argv):
+    check_only, prompt_out, fresh, provider = False, None, False, None
+    auth_path = Path.home() / ".pi/agent/auth.json"
+    while argv and argv[0] != "--":
+        flag = argv.pop(0)
+        if flag == "--check-only":
+            check_only = True
+        elif flag == "--prompt-out" and argv:
+            prompt_out = argv.pop(0)
+        elif flag == "--fresh-home":
+            fresh = True
+        elif flag == "--provider" and argv:
+            provider = argv.pop(0)
+        elif flag == "--auth" and argv:
+            auth_path = Path(argv.pop(0))
+        else:
+            sys.exit(__doc__)
+    command = argv[1:]
+    if not command:
+        sys.exit(__doc__)
+    cwd = os.getcwd()
+    if not fresh:
+        return checked_run(command, cwd, check_only, prompt_out)
+    provider = resolve_provider(command, provider)
+    if provider is None:
+        print("pi_sandbox: --fresh-home found no provider: pass --provider or --model <provider>/<id>",
+              file=sys.stderr)
+        return 2
+    pattern = personal_terms()  # the host's denylist, read before HOME changes
+    stack = contextlib.ExitStack()
+    try:
+        home = stack.enter_context(fresh_home(auth_path, provider))
+    except (OSError, ValueError, KeyError) as error:
+        print(f"pi_sandbox: --fresh-home: provider {provider!r} not in {auth_path} ({error!r})",
+              file=sys.stderr)
+        return 2
+    with stack:
+        env = fresh_home_env(os.environ, home)
+        os.environ.clear()
+        os.environ.update(env)
+        return checked_run(command, cwd, check_only, prompt_out, pattern, replace_process=False)
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
