@@ -14,9 +14,9 @@
 
 ---
 
-Most coding agents rush into code, guess what you meant, and forget everything once the chat closes. Here, questions get settled first, every test proves it can fail before anyone trusts it, and work lives in files so your project builds intrinsic long-term memory.
+Most coding agents rush into code, guess what you meant, and forget everything once the chat closes. Here, questions get settled first, every test proves it can fail before anyone trusts it, and work lives in files so your project keeps a written memory across sessions.
 
-Install them once and use them in **Claude Code**, **Codex**, **Pi**, Cursor, or almost any other coding tool. Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
+Works in **Pi**, **Claude Code**, **Codex**, Cursor, and other skill-aware coding tools (council skills are Pi-only). Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
 
 <br>
 
@@ -26,61 +26,43 @@ Seven ideas run through the whole set.
 
 ### Settle questions before building
 
-An agent that guesses what you wanted only builds the wrong thing faster. These skills slow it down first: exploring rough ideas with you, asking questions one at a time until every decision is settled, and bringing real choices to you instead of quietly picking a side.
+Explore rough ideas first, ask questions one at a time until every decision is settled, and bring real trade-offs to you instead of quietly picking a side.
 
-**Skills:** [bc-grilling](concepts/bc-grilling/body/SKILL.md) · [bc-brainstorming](concepts/bc-brainstorming/body/SKILL.md) · [bc-plan-to-pipeline](concepts/bc-plan-to-pipeline/body/SKILL.md) · the [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md), a short set of rules the agent reads in every session
-
-<br>
+**Skills:** [bc-grilling](concepts/bc-grilling/body/SKILL.md) · [bc-brainstorming](concepts/bc-brainstorming/body/SKILL.md) · [bc-plan-to-pipeline](concepts/bc-plan-to-pipeline/body/SKILL.md) · the [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md), a short set of rules loaded in every session
 
 ### Test first, and prove the test can fail
 
-Once a plan is settled, the agent writes a test and watches it fail before writing the code that makes it pass. A test that never failed proves nothing (it might approve anything), so on existing code the agent breaks things on purpose, checks the test catches it, and undoes the break.
-
-Every change gets ordinary example tests. Rule-based logic (calculations, sorting, or reading structured text) also gets automated tests that try hundreds of inputs at once. Mathematical proof stays off unless you turn it on, suggested only where mistakes are costly.
-
-Agents often call a job done too early, so "done" comes with proof: the agent runs the tests, reads the output, and shows you. Bugs follow the same rule — first made to happen on demand, so the fix can be shown to stop them.
+Every change starts with a test watched failing before production code is written; on existing code, the agent introduces a temporary break to prove the test catches it. Rule-based logic also gets property-based tests across many generated inputs, formal proof stays opt-in for high-stakes logic, and "done" requires fresh command output rather than a guess.
 
 **Skills:** [bc-tdd](concepts/bc-tdd/body/SKILL.md) · [bc-diagnosing-bugs](concepts/bc-diagnosing-bugs/body/SKILL.md)
 
-<br>
-
 ### Simple on purpose
 
-Simple code is easier to trust, test and change, yet it rarely happens by accident. Before writing anything new, the agent looks for the smallest move that works: something the project already has, a feature built into the language, or a single line. New code comes only when those fall short. What it does build gets shaped into tidy parts that are easy to use from outside, with the hard work tucked inside, so the next person or agent can use a part without understanding all of it.
+Before writing new code, the agent climbs a ladder: does this need to exist, does the project already have it, will the standard library or one line do? What it does build is shaped into small, deep modules with simple interfaces and hidden complexity.
 
 **Skills:** [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) · [bc-codebase-design](concepts/bc-codebase-design/body/SKILL.md)
 
-<br>
-
 ### Independent checking
 
-The agent that wrote the code is the worst judge of it, just as writers struggle to proofread their own drafts. A separate agent reviews every change with fresh eyes, checking whether it does what was asked and is well made. On big questions, several AI models challenge each other's answers.
+A separate fresh agent reviews every change for spec fidelity and code quality. On high-stakes plans, bugs, security or performance audits, several AI models cross-examine each other's findings.
 
 **Skills:** [bc-code-review](concepts/bc-code-review/body/SKILL.md) · [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) · the [council skills](#running-several-agents)
 
-<br>
-
 ### Work lives in files, not chat
 
-A chat vanishes when a session ends, while files stay put. Plans, work items and handoff notes live inside the project, surviving crashes so the next agent or a dashboard can read them. Over time they become the project's long-term memory: past facts any session can look up.
+Plans, work items, decisions and handoff notes live in the repository, surviving crashes and session boundaries so the next agent or a dashboard can read them.
 
 **Skills:** [bc-setup-project](concepts/bc-setup-project/body/SKILL.md) · [bc-handoff](concepts/bc-handoff/body/SKILL.md) · [bc-swarm](concepts/bc-swarm/body/SKILL.md) · [bc-wiki-maintain](concepts/bc-wiki-maintain/body/SKILL.md) · the [work-data format](concepts/bc-setup-project/body/work-data.md) a dashboard reads
 
-<br>
-
 ### Keep the project consistent, and stop it getting worse
 
-Many short-lived agents on one project will slowly pull it apart unless something holds it together. Every colour, size and wording pattern is defined once and reused. Automatic checks guard the rest, failing whenever a change makes things slower, bigger or more tangled: performance budgets cap time, size or memory, and structural checks (fitness functions) enforce ground rules such as "the screen code never talks to the database directly".
+Shared colours, sizes and wording live in `docs/design/` and are verified with screenshots before a UI change ships. Speed, size and layering limits live in `docs/guardrails/README.md` and run on every change, so fixes stay fixed and a limit you set is never loosened without asking.
 
 **Skills:** [bc-design](concepts/bc-design/body/SKILL.md) · [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md)
 
-<br>
+### Instructions are sourced, tested and improved from use
 
-### The instructions are sourced, tested and improved from use
-
-The same care goes into the skills themselves. Every skill records where its ideas came from ([hard rules](AGENTS.md)), and no discipline skill ships until it passes a pressure test: a test agent faces scripted excuses ("I'm short on time", "just trust me"), and wording gets tightened until it holds the line.
-
-When a session ends, the agent can also look back and suggest sharper instructions for itself, plus improvements to the setup you built for it to work in (recursive self-improvement 😉).
+Every skill records its sources ([hard rules](AGENTS.md)), and no discipline skill ships until it holds under a pressure test facing scripted excuses ("we're in a rush", "just trust me"). At the end of a session, the agent can review what slowed it down and propose tighter checks or skill updates.
 
 **Skills:** [bc-self-improve](concepts/bc-self-improve/body/SKILL.md) · [bc-prompting-agents](concepts/bc-prompting-agents/body/SKILL.md)
 
@@ -100,7 +82,7 @@ flowchart LR
 Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-plan-to-pipeline`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
 
 > [!TIP]
-> **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items marked `Ready for agent: yes` (set by `/bc-plan-to-pipeline`) or GitHub issues labelled `ready-for-agent`. Since nobody is there to answer, it takes on only the work those marks cover, because you already settled its questions, and then diligently verifies the work before merging. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
+> **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items marked `Ready for agent: yes` (set by `/bc-plan-to-pipeline`) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
 
 <br>
 
@@ -201,13 +183,9 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-subagent-driven-development](concepts/bc-subagent-driven-development/body/SKILL.md) | Works through a written plan by giving each step to a fresh helper agent, with a review after each one. | automatically |
 | [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | `/bc-pipeline-to-done` |
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
-| [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent: colours, sizes and wording are defined once and reused. A visual change counts as done only with screenshots and a written critique of each. | automatically |
+| [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
-| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets limits on speed, size and structure, plus automatic checks that fail when a change breaks them, so the project cannot quietly get slower or messier. | automatically |
-
-**Design consistency.** Each project records its design choices in `docs/design/`. A colour, size or wording pattern is defined once, as a named value or shared building block, and every screen reuses it instead of typing the value again. Rules that can be checked by scanning the code become automatic checks, and a visual change is not done until the agent has taken screenshots and critiqued each one.
-
-**Guardrails and fitness functions.** Each project lists its limits and checks in `docs/guardrails/README.md`, and they run alongside the project's other tests on every change. An agent can set a limit from a measurement or published guideline, marking it as its own choice so you can adjust it; a limit you set is never loosened without asking. After fixing something that got slower, bigger or more tangled, the agent adds a check so it cannot return.
+| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in `docs/guardrails/README.md` with automatic checks on every change; adds a guardrail after fixing any regression. | automatically |
 
 </details>
 
@@ -294,7 +272,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 
 </details>
 
-The [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md) supplies always-on rules for how the agent behaves and checks its work. The Pi and Codex installs include it; for other agents, [install the optional kernel](#optional-agent-kernel) separately.
+The [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md) supplies always-on rules for how the agent behaves and checks its work. The Pi, Claude Code and Codex installs include it; for other agents, [install the optional kernel](#optional-agent-kernel) separately.
 
 Every concept is listed in [index.md](index.md). To see how agents test the code they change, read [workflows.md § How the skills test code](docs/guides/workflows.md#how-the-skills-test-code).
 
@@ -433,224 +411,17 @@ Use the [`skills` command-line tool](https://github.com/vercel-labs/skills) thro
 
 For a smaller install (one skill plus the skills it needs), see [docs/guides/install-packs.md](docs/guides/install-packs.md).
 
-<details>
-<summary><b>Cursor</b></summary>
+Pick your `<agent>` id (or look up another id in [the `skills` agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)) and kernel instructions path:
 
-Install all public skills:
+| Agent | `<agent>` id | Kernel instructions path |
+|---|---|---|
+| Cursor | `cursor` | `AGENTS.md` (run in each project root; commits into project history) |
+| Gemini CLI | `gemini-cli` | `~/.gemini/GEMINI.md` |
+| GitHub Copilot | `github-copilot` | `~/.copilot/copilot-instructions.md` (VS Code: `.github/copilot-instructions.md`) |
+| OpenCode | `opencode` | `~/.config/opencode/AGENTS.md` (V1; for V2 plugin see [Optional agent kernel](#optional-agent-kernel)) |
+| Any other agent | `<agent>` | `/path/to/instructions.md` |
 
-```bash
-npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a cursor -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Uninstall:
-
-```bash
-npx -y skills remove -g -a cursor -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Cursor has no global instructions file, so run this from each project's root to add the kernel to that project's `AGENTS.md` (usually a committed file, so the kernel block enters the project's history and reaches its collaborators):
-
-```bash
-npx -y agent-concepts@0.7.0 kernel install AGENTS.md
-```
-
-Remove it with `npx -y agent-concepts@0.7.0 kernel remove AGENTS.md`; this deletes only the kernel's marked block.
-
-</details>
-
-<details>
-<summary><b>Gemini CLI</b></summary>
-
-Install all public skills:
-
-```bash
-npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a gemini-cli -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Uninstall:
-
-```bash
-npx -y skills remove -g -a gemini-cli -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Gemini CLI loads `~/.gemini/GEMINI.md`:
-
-```bash
-npx -y agent-concepts@0.7.0 kernel install ~/.gemini/GEMINI.md
-```
-
-Remove it with `npx -y agent-concepts@0.7.0 kernel remove ~/.gemini/GEMINI.md`; this deletes only the kernel's marked block.
-
-</details>
-
-<details>
-<summary><b>GitHub Copilot</b></summary>
-
-Install all public skills:
-
-```bash
-npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a github-copilot -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Uninstall:
-
-```bash
-npx -y skills remove -g -a github-copilot -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Copilot CLI loads `~/.copilot/copilot-instructions.md` (for VS Code, name the repository's `.github/copilot-instructions.md` instead):
-
-```bash
-npx -y agent-concepts@0.7.0 kernel install ~/.copilot/copilot-instructions.md
-```
-
-Remove it with `npx -y agent-concepts@0.7.0 kernel remove ~/.copilot/copilot-instructions.md`; this deletes only the kernel's marked block.
-
-</details>
-
-<details>
-<summary><b>OpenCode</b></summary>
-
-Install all public skills:
-
-```bash
-npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a opencode -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Uninstall:
-
-```bash
-npx -y skills remove -g -a opencode -y \
-  --skill bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs \
-  bc-council-audit-security bc-council-chain bc-council-challenge-plan \
-  bc-council-find-bugs bc-council-improve-architecture bc-council-mode \
-  bc-delegate-investigation bc-diagnosing-bugs bc-dispatching-parallel-agents \
-  bc-domain-modeling bc-executing-plans bc-explain-visually bc-find-bugs \
-  bc-finishing-development-branch bc-grilling bc-handoff \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
-  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
-  bc-prototype bc-qmd bc-research bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-tdd bc-teach bc-to-spec \
-  bc-to-tickets bc-triage bc-design bc-unslop bc-using-git-worktrees \
-  bc-wiki-maintain bc-work-sync bc-writing-plans
-```
-
-Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). OpenCode V1 loads `~/.config/opencode/AGENTS.md` (for the V2 plugin, see [Optional agent kernel](#optional-agent-kernel)):
-
-```bash
-npx -y agent-concepts@0.7.0 kernel install ~/.config/opencode/AGENTS.md
-```
-
-Remove it with `npx -y agent-concepts@0.7.0 kernel remove ~/.config/opencode/AGENTS.md`; this deletes only the kernel's marked block.
-
-</details>
-
-<details>
-<summary><b>Any other agent</b></summary>
-
-Change `<agent>` to your agent's id from [the `skills` agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
-
-Install all public skills:
+**Install all public skills** (replace `<agent>`):
 
 ```bash
 npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a <agent> -y \
@@ -670,7 +441,7 @@ npx -y skills add bendecastro/agent-concepts@v0.7.0 -g -a <agent> -y \
   bc-wiki-maintain bc-work-sync bc-writing-plans
 ```
 
-Uninstall (use the same `-a <agent>` you installed for):
+**Uninstall** (use the same `-a <agent>`):
 
 ```bash
 npx -y skills remove -g -a <agent> -y \
@@ -690,15 +461,13 @@ npx -y skills remove -g -a <agent> -y \
   bc-wiki-maintain bc-work-sync bc-writing-plans
 ```
 
-Add the [agent kernel](#optional-agent-kernel) (needs Python 3.9 or later; Windows is not supported). Name the instructions file your agent loads:
+**Optional [agent kernel](#optional-agent-kernel)** (needs Python 3.9+; Windows is not supported — use the path from the table above):
 
 ```bash
-npx -y agent-concepts@0.7.0 kernel install /path/to/instructions.md
+npx -y agent-concepts@0.7.0 kernel install <instructions-path>
 ```
 
-Remove it with `npx -y agent-concepts@0.7.0 kernel remove /path/to/instructions.md`; this deletes only the kernel's marked block.
-
-</details>
+Remove it with `npx -y agent-concepts@0.7.0 kernel remove <instructions-path>`; this deletes only the kernel's marked block.
 
 **Refresh, for every agent** (stays on the release you installed; to move to a newer release, remove the skills and install again with the new tag):
 
@@ -754,7 +523,7 @@ A symlink pointing to a skill this checkout does not own is reported and left al
 
 ### Optional agent kernel
 
-The kernel is a short instruction file loaded into every session, whatever the task: answer questions before editing, check claims before reporting them, keep changes small, and ask before choices you might weigh differently. The [Pi package](#pi) and the [Codex install](#codex) include it; for other agents it is a separate, optional install.
+The kernel is a short instruction file loaded into every session, whatever the task: answer questions before editing, check claims before reporting them, keep changes small, and ask before choices you might weigh differently. The [Pi package](#pi), [Claude Code install](#claude-code) and [Codex install](#codex) include it; for other agents it is a separate, optional install.
 
 <details>
 <summary><b>Install, disable or remove the kernel</b> (Claude Code, Codex, OpenCode, other agents)</summary>
