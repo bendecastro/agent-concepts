@@ -106,7 +106,7 @@ Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-p
 
 ### Running it as a software factory
 
-A factory is more than its machines. Nothing enters the line until its questions are settled, every piece is checked along the way, and each defect that slips out changes the line itself so it cannot escape twice. These skills cover each step.
+Writing code is the fast part with agents; what breaks down over time is intake, review, and upkeep. To run a project continuously with agents, group the skills by cadence: settle decisions once per idea before unattended builds start, sweep the codebase regularly for tangles, slow paths, and bugs, and tighten your checks after each session so mistakes do not repeat.
 
 **Once, when you start a project**
 - `/bc-setup-project` gets the project ready for agents.
@@ -152,7 +152,7 @@ flowchart TD
     improve -- "#nbsp;better skills and checks#nbsp;" --> build
 ```
 
-When a bug gets out, fix it, then ask what would have caught it: a test, a guardrail or a change to a skill? Add that too. That is how both the line and the product get better.
+When a bug gets out, fix it, then ask what would have caught it: a test, a guardrail or a change to a skill? Add that too. That is how both your checks and the product get better.
 
 <br>
 
