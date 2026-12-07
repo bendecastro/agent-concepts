@@ -2779,3 +2779,6 @@ Added Worker deadlines and checkpoints to `bc-durable-subagents/body/SKILL.md` a
 
 ## [2026-12-07] deploy | quiet progress replies while work runs (096)
 Added the unsolicited progress rule under `## Final response` in `agent-kernel/body/AGENT-KERNEL.md`; timer-tick transcript pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 vs pre-change 0/2; staged `packages/agent-kernel*/` and refreshed all six manual kernel copies.
+
+## [2026-12-07] deploy | class-fix and mechanism-test rule in Fixer limit (099)
+Extended `**Fixer limit.**` in `bc-code-review/body/SKILL.md` so fixers fix every site of an exposed failure class found by search (naming the search) and run all mechanism-exercising targeted tests before the next gate; Terra low pressure test passed 2/3 vs pre-change 0/3; refreshed symlinks via `deploy-local-skills.py`.

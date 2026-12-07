@@ -21,6 +21,11 @@ Recon: `~/.local/state/bc-swarm/2026-12-06-self-improve-planning/launch.md`. `bc
 
 ## Steps
 
-- [ ] **Write the class-fix clause and its pressure test.** Blocked by: nothing. Covers 1–4. Done when: the clause is in `concepts/bc-code-review/body/SKILL.md`, the scenario and results are under `concepts/bc-code-review/tests/`, the treatment passes in at least 2 of 3 runs while the baseline does not, and the concept is deployed with `scripts/deploy-local-skills.py`. Out of scope: changing the stop rule.
+- [x] **Write the class-fix clause and its pressure test.** Blocked by: nothing. Covers 1–4. Done when: the clause is in `concepts/bc-code-review/body/SKILL.md`, the scenario and results are under `concepts/bc-code-review/tests/`, the treatment passes in at least 2 of 3 runs while the baseline does not, and the concept is deployed with `scripts/deploy-local-skills.py`. Out of scope: changing the stop rule.
 
 ## Outcome
+
+Done 2026-12-07:
+- Extended `**Fixer limit.**` in `concepts/bc-code-review/body/SKILL.md` (`## Re-review scope and fixer limits`) so findings/failures exposing a failure class require fixing every site found by search (naming the search, stopping only for redesigns) and running every targeted test exercising the failing mechanism before the next full gate. Confirmed `bc-pipeline-to-done` and `bc-subagent-driven-development` remain unaffected.
+- Pressure-tested (`concepts/bc-code-review/tests/pressure-class-fix.md`, `pressure-class-fix-results-2026-12-07.md`) on `openai-codex/gpt-6.1-terra` (`--thinking low`, 3 runs per arm): changed arm passed 2/3 (fixing all 5 sites across 4 files, naming the search, and running all 4 mechanism test files) while pre-change baseline passed 0/3.
+- Deployed symlinks via `scripts/deploy-local-skills.py` and updated `CONCEPT.md`, `docs/status.md`, `index.md`, and `.bc-agent/log.md`.
