@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): hands off to this concept — required, when filing a Hot-path tuning candidate.
+  Filed Hot-path items embed bc-optimize-code's bounded measured keep/revert loop.
+  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
+
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): hands off to this concept — optional.
   measuring.md names bc-optimize-code as the improvement loop that uses the same method; a verified improvement tightens the limit.
   Source: [bc-performance-guardrails/body/measuring.md](../bc-performance-guardrails/body/measuring.md)

@@ -2739,3 +2739,6 @@ Planned four-tier work ordering, configurable Kind order ladder with Stage tie-b
 
 ## [2026-12-06] implement | ready/needs-plan tiers and Kind order ladder (102)
 Upgraded work_index.py to four hard tiers and configurable Kind order ladder with Stage tie-break and Replanning placement; updated scaffold, docs, migration, skill contracts, and adopted locally (378 tests + portability check pass).
+
+## [2026-12-07] implement | bc-audit-performance and bc-council-audit-performance drafts
+Added two public performance-review concepts mirroring `bc-improve-codebase-architecture` + `bc-council-improve-architecture`: six-lens systemic audit, Measured vs Structural evidence tiers, Structural refactor vs Hot-path tuning classification, visual HTML report, and `bc-file-findings` handoff wiring `bc-optimize-code` and `bc-performance-guardrails`. Untested and `deployed: no` pending pressure runs.

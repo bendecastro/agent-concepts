@@ -1464,6 +1464,87 @@
       "when": "judging a visual or wording finding",
       "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
       "reason": "UI critique principles have one home in bc-design."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": false,
+      "when": "running a quick measurement during exploration",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence",
+      "reason": "Storage-safe scratch and measurement rules have one home in bc-safe-runs."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner picks candidates to explore",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#4-grill-chosen-candidates",
+      "reason": "Resolving scale targets and constraints before filing runs through bc-grilling."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "filing chosen, rejected and remaining candidates",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Filing rules, numbering, work_index checks and planning handoff live in bc-file-findings."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-optimize-code",
+      "relation": "hands_off",
+      "required": true,
+      "when": "filing a Hot-path tuning candidate",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Filed Hot-path items embed bc-optimize-code's bounded measured keep/revert loop."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-performance-guardrails",
+      "relation": "hands_off",
+      "required": true,
+      "when": "naming the check per card and closing every filed performance item",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-plan-to-pipeline",
+      "relation": "hands_off",
+      "required": true,
+      "when": "planning filed Structural refactor items",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence",
+      "reason": "Structural refactors are sliced through bc-plan-to-pipeline after filing."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-audit-performance",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Six lenses, evidence tiers, HTML report, grilling and filing live in bc-audit-performance."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Advisor launching, relaying, resuming and pass cap live in bc-council-mode."
     }
   ]
 }

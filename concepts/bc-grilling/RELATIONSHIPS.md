@@ -13,6 +13,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): loads this concept — required, when after the owner picks candidates to explore.
+  Resolving scale targets and constraints before filing runs through bc-grilling.
+  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#4-grill-chosen-candidates)
+
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): loads this concept — required, when every council plan challenge.
   Asking the owner one question at a time, recommended answer first, has one home in grilling.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)

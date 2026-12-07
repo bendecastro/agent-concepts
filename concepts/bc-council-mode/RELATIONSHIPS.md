@@ -13,6 +13,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-council-audit-performance](../bc-council-audit-performance/RELATIONSHIPS.md): loads this concept — required, when every council performance audit.
+  Advisor launching, relaying, resuming and pass cap live in bc-council-mode.
+  Source: [bc-council-audit-performance/body/SKILL.md](../bc-council-audit-performance/body/SKILL.md)
+
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): loads this concept — required, when every council security audit.
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md)

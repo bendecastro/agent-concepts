@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): hands off to this concept — required, when naming the check per card and closing every filed performance item.
+  Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails.
+  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
+
 - incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with docs/guardrails/README.md.
   Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)

@@ -13,6 +13,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-council-audit-performance](../bc-council-audit-performance/RELATIONSHIPS.md): loads this concept — required, when every council performance audit.
+  Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain.
+  Source: [bc-council-audit-performance/body/SKILL.md](../bc-council-audit-performance/body/SKILL.md)
+
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): loads this concept — required, when every council security audit.
   Roster, passes, merge, fallbacks and cleanup have one home in bc-council-chain.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md)
