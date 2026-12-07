@@ -127,7 +127,7 @@ For replacement work, inventory the complete old public interface from source, t
 
 ## Build and deterministic pre-review gate
 
-Dispatch a fresh builder with [execute-issue.md](execute-issue.md), the unit's contract (issue/Agent Brief, or work item and step), acceptance matrix, worktree, remote identity, base SHA, and baseline summary. For a performance, size, memory, or structure regression, include `bc-performance-guardrails` and require the check or explanation from the builder contract. Keep validation artifacts outside the project worktree.
+Dispatch a fresh builder with [execute-issue.md](execute-issue.md), the unit's contract (issue/Agent Brief, or work item and step), acceptance matrix, worktree, remote identity, base SHA, and baseline summary. For a performance, size, memory, or structure regression, include `bc-performance-guardrails` and require the check or explanation from the builder contract. Keep validation artifacts outside the project worktree. A work item's review-only step (such as `**Review the state model**`) gets no builder: follow [source-work-items.md § Review-only steps](source-work-items.md#review-only-steps).
 
 When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must deterministically verify:
 
