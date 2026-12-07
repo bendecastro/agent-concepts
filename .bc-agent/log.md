@@ -2821,3 +2821,6 @@ Planned `114-plan-replaces-order-on-ready` in place (`Dependencies: none new`, `
 
 ## [2026-12-07] implement | lint committed merge-conflict markers (103)
 Added `lint_conflict_markers()` to `scripts/lint.py` (tracked UTF-8 files, column-0 markers, `=======` only inside an open block; raw/evidence captures exempt) with `scripts/tests/test_lint_conflict_markers.py`. Full gate passed on tree c8a3ca75; review OK with notes.
+
+## [2026-12-07] implement | proportionate tests: one-sentence reading-check bar and batched small items
+Owner decision: widened the Test rule's reading-check bar in `AGENTS.md` and `docs/guides/releasing.md` step 2 from "a one-line stop with no judgment" to "a one-sentence mechanical rule", and added a **Batch small items** rule (one gate and one review per batch of small items). Replanned `114-plan-replaces-order-on-ready` to a reading check.

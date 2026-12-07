@@ -37,8 +37,8 @@ removal version.
    - **Rule changes** add or change a stop, a requirement or a prohibition. Each needs a held
      pressure test after the change (see the Test operation in `AGENTS.md`). A rule repeated
      across skills is tested once, in one of them; the audit names that test for the others.
-     A one-line stop with no judgment in it (for example "stop if the tool is missing") may be
-     checked by reading instead.
+     A one-sentence mechanical rule (one fixed action at a named moment, nothing to weigh; for
+     example "stop if the tool is missing") may be checked by reading instead.
    - **Wording changes** (renames, links, moved text, plainer wording with the same meaning)
      need no retest.
    Optionally rerun the [modularity scan](modularity-scan-brief.md): before writing a rule, use `rg` to search concept bodies for its owner; if owned elsewhere, load it or mark a tracked `copy-of`, and if already held by two other concepts, split it into a module.
