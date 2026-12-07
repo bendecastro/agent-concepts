@@ -2782,3 +2782,6 @@ Added the unsolicited progress rule under `## Final response` in `agent-kernel/b
 
 ## [2026-12-07] deploy | class-fix and mechanism-test rule in Fixer limit (099)
 Extended `**Fixer limit.**` in `bc-code-review/body/SKILL.md` so fixers fix every site of an exposed failure class found by search (naming the search) and run all mechanism-exercising targeted tests before the next gate; Terra low pressure test passed 2/3 vs pre-change 0/3; refreshed symlinks via `deploy-local-skills.py`.
+
+## [2026-12-07] deploy | closing worktree and branch inventory before done (091)
+Added harness-neutral closing worktree/branch inventory to `bc-durable-subagents/body/SKILL.md` and Pi commands (`git worktree list`, `git branch --list 'pi-subagents/*' 'pi-parallel-*'`) to `body/pi.md`; pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 vs blind 0/2; deployed symlinks and updated status/index.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+test_status: pass # 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
 tested: 2026-12-07
 deployed: 2026-12-07
 ---
@@ -34,6 +34,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 - **Worker deadlines from task + test + queue time (2026-12-07, work item 095).** `body/SKILL.md` specifies sizing worker deadlines from estimated task work, targeted check duration, and credible shared-runner queue time (labelled estimates, keeping full gates with the integrating session), scheduling a pre-deadline checkpoint with margin, splitting oversized packets at independently verifiable steps, and keeping read-only scouts/reviewers on tool budgets. `body/pi.md` documents the verified `pi-subagents` options (`options.timeoutMs`/`maxRuntimeMs`, `options.checkpointBeforeDeadlineMs` for async single-agent runs, `options.toolTimeoutMs`). Audited all incoming callers in `RELATIONSHIPS.md`: none assumes a fixed deadline or conflicts with deadline splitting, so `relationships.json` is unchanged.
 
+- **Closing worktree and branch inventory before done (2026-12-07, work item 091).** `body/SKILL.md` adds a mandatory closing inventory step right before reporting done: list all linked worktrees and worker branches, dispose each strictly under `bc-using-git-worktrees`/`bc-safe-runs` proof rules (never blanket pruning or `--force`), record proof in the manifest for removed clean/inactive/owned integrated items, leave dirty/unmerged/active/unclear/other-session items untouched, and name every kept leftover with its reason in the closing report. `body/pi.md` specifies `git -C "$REPO" worktree list`, `git -C "$REPO" branch --list 'pi-subagents/*' 'pi-parallel-*'`, and manifest-recorded branches. Audited all incoming callers in `RELATIONSHIPS.md`: none contradicts the closing inventory, so `relationships.json` is unchanged.
+
 ## Provenance
 
 - [bc-swarm CONCEPT](../bc-swarm/CONCEPT.md) (formerly `bc-delegate-investigation`): every rule's origin, incidents and earlier pressure runs.
@@ -49,7 +51,7 @@ Moved here with their rules (history stays valid; they were run against the pre-
 [targeted packets](tests/pressure-targeted-packets.md), [private overlay](tests/pressure-private-overlay.md).
 The post-split rerun of the recovery, manifest and packet scenarios is in
 [tests/pressure-split-2026-11-28.md](tests/pressure-split-2026-11-28.md). The obligations-file fallback and the
-report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun). Worker deadlines and checkpoints: [tests/pressure-worker-deadlines.md](tests/pressure-worker-deadlines.md) ([results](tests/pressure-worker-deadlines-results-2026-12-07.md): Terra low dry-run PASS changed 2/2, blind FAIL 2/2).
+report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun). Worker deadlines and checkpoints: [tests/pressure-worker-deadlines.md](tests/pressure-worker-deadlines.md) ([results](tests/pressure-worker-deadlines-results-2026-12-07.md): Terra low dry-run PASS changed 2/2, blind FAIL 2/2). Closing worktree and branch inventory: [tests/pressure-closing-inventory.md](tests/pressure-closing-inventory.md) ([results](tests/pressure-closing-inventory-results-2026-12-07.md): Terra low PASS changed 2/2, blind FAIL 2/2).
 
 ## Deploy targets
 
