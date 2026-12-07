@@ -30,6 +30,7 @@ Test seam: pressure test per `AGENTS.md § Test` (`concepts/bc-code-review/tests
   Blocked by: Read `concepts/bc-code-review/RELATIONSHIPS.md` and update `concepts/bc-code-review/body/SKILL.md` § Review loops for pre-stop override wording, explicit `/bc-plan-to-pipeline` naming inside the recommended option, dated `## Replan notes` format, and (tested if needed) paraphrased state-model wording in rule 3.
   Done when: changed body holds on all four scenarios vs failing/partial master baseline, status/frontmatter match, and `scripts/lint.py` exits 0.
   Out of scope: running a full 30-minute stranger end-to-end soak.
+  Status 2026-12-07: sweep run on Haiku low (Codex quota fallback), results in `concepts/bc-code-review/tests/pressure-loop-polish-results-2026-12-07.md`; changed holds 3/3 on C, D and B but 2/3 on the pre-stop scenario A, so not ticked. Deploy left to the integrator.
 
 ## Outcome
 
