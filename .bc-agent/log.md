@@ -2776,3 +2776,6 @@ Aligned `bc-grilling/body/SKILL.md` and `agent-kernel/body/AGENT-KERNEL.md` for 
 
 ## [2026-12-07] deploy | worker deadlines from task + test + queue time (095)
 Added Worker deadlines and checkpoints to `bc-durable-subagents/body/SKILL.md` and verified Pi options (`options.timeoutMs`/`maxRuntimeMs`, `options.checkpointBeforeDeadlineMs`, `options.toolTimeoutMs`) to `body/pi.md`; dry-run pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 (blind FAIL 2/2); refreshed local skill symlinks.
+
+## [2026-12-07] deploy | quiet progress replies while work runs (096)
+Added the unsolicited progress rule under `## Final response` in `agent-kernel/body/AGENT-KERNEL.md`; timer-tick transcript pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 vs pre-change 0/2; staged `packages/agent-kernel*/` and refreshed all six manual kernel copies.
