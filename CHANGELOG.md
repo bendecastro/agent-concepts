@@ -9,6 +9,42 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-07
+
+New performance-audit, council performance-audit, usability-testing, and naming skills join the catalog; fix rounds tackle whole error classes and run mechanism tests before the next gate; subagents size deadlines from task, test, and queue time and inventory leftover worktrees before closing; and agents check facts, settled choices, and quiet wait-tick rules.
+
+### Added
+
+- `bc-audit-performance` and `bc-council-audit-performance`: six-lens systemic performance review (Measured vs Structural evidence tiers, Structural refactor vs Hot-path tuning classification, visual HTML report, and `bc-file-findings` handoff into `bc-optimize-code` and `bc-performance-guardrails`).
+- `bc-usability-testing`: persona testers in a throwaway app profile with mandatory independent replay, severity/confidence sorting, app-visible preflight smoke checks, explicit task numbers, manual browser-permission/global-shortcut checklist, and dark-theme HTML report.
+- `bc-naming-things`: renamed from `naming-things` per ADR 0001, with a pause-before-persisted-write check when dictated names or IDs break project naming rules.
+
+### Changed
+
+#### Review and fix loops
+
+- `bc-code-review`: `**Fixer limit.**` now treats a finding or failing check that exposes a class of failure as covering every site of that class found by search (naming the search; stopping only if a class requires a redesign) and requires running every targeted test that exercises the failing mechanism before the next full gate.
+
+#### Verification and simplification
+
+- `bc-minimal-solution-ladder` (pointed to by `bc-subagent-driven-development` and `bc-pipeline-to-done`): adds a finished-diff simplification pass before review (10+ changed lines) that applies worthwhile simplifications and reruns affected tests.
+- `bc-finishing-development-branch`: adds an optional step to split mixed unpublished commits into reviewable increments before a reviewed push or PR, preserving tree equivalence and test checks.
+
+#### Planning and questions
+
+- `bc-grilling` and `agent-kernel`: verify every fact used to rule an option out against the codebase or authoritative sources, omit choices contradicting settled answers, answer every question in a message (naming missing evidence and how to check it instead of merely logging a task), and follow explicit project no-wait channels without relaxing ordinary approval or grilling gates.
+- `agent-kernel`: while work is running, send unprompted progress replies only on a meaningful change, blocker, or needed user answer — never on a timer tick, unchanged poll, or inventory of the same running work — while preserving requested status, launch disclosures, final handoffs, and durable updates.
+
+#### Subagents
+
+- `bc-durable-subagents`: size worker deadlines from estimated task work, expected targeted test duration, and credible shared-runner queue time as labelled estimates with a pre-deadline checkpoint margin, splitting oversized packets at independently verifiable steps; Pi mechanics document `options.timeoutMs`, `options.checkpointBeforeDeadlineMs`, and `options.toolTimeoutMs`.
+- `bc-durable-subagents`: adds a mandatory closing inventory of every linked worktree and worker branch right before reporting done (`git worktree list`, `git branch --list 'pi-subagents/*' 'pi-parallel-*'`, and manifest branches on Pi), disposing strictly by proof rules without `--force` and naming every kept leftover with its reason.
+
+#### Work index and scaffold
+
+- `work_index.py` and the `bc-setup-project` scaffold (`bc-plan-to-pipeline`, `bc-work-sync`): four hard ordering tiers (`active`, `active blockers`, `ready`, `needs plan`) driven by `Ready for agent: yes`, plus a configurable `Kind order:` ladder with `Stages:` tie-breaking and `Replanning:` priority in `needs plan`.
+- `bc-handoff`: notes writing for a capable, trusted agent by passing real constraints and evidence rather than defensive instructions.
+
 ## [0.7.0] - 2026-12-01
 
 Review loops stop sooner when a reviewer says shared stored state needs modelling, plan-only review rounds stop with a different recommendation, checks run cheapest first with every failure reported in one pass, and map mode works through every step it can in one session.
@@ -282,7 +318,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/bendecastro/agent-concepts/compare/v0.5.0...v0.5.1

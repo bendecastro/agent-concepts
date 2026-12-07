@@ -2785,3 +2785,6 @@ Extended `**Fixer limit.**` in `bc-code-review/body/SKILL.md` so fixers fix ever
 
 ## [2026-12-07] deploy | closing worktree and branch inventory before done (091)
 Added harness-neutral closing worktree/branch inventory to `bc-durable-subagents/body/SKILL.md` and Pi commands (`git worktree list`, `git branch --list 'pi-subagents/*' 'pi-parallel-*'`) to `body/pi.md`; pressure test on `openai-codex/gpt-6.1-terra:low` passed 2/2 vs blind 0/2; deployed symlinks and updated status/index.
+
+## [2026-12-07] implement | prepare release v0.8.0
+Completed minor-release private-to-public comparison (no new PUBLIC-GAP), wrote `docs/research/2026-12-07-release-audit-0.8.0.md`, bumped version to `0.8.0`, regenerated manifests/packs/status, and updated `CHANGELOG.md` and `README.md`.
