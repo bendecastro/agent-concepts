@@ -5,7 +5,7 @@ Done when: a subagent launch whose model differs from the role's configured mode
 Stage: next
 Kind: build
 Blocked by: nothing
-Source: self-improve, reflection on the 2026-12-05 to 2026-12-06 Manicule extension-errors session, proposals 5 and 6 (owner picked it 2026-12-06; report `~/Sync/Archives/bc-agent-reflect/2026-12-06-manicule-errors-session.md`)
+Source: self-improve, reflection on the 2026-12-05 to 2026-12-06 extension-errors session (private reflection archive), proposals 5 and 6 (owner picked it 2026-12-06)
 Planned: bc-plan-to-pipeline 2026-12-06
 Ready for agent: yes
 Dependencies: none new
