@@ -122,8 +122,9 @@ A factory is more than its machines. Nothing enters the line until its questions
 
 **Regularly, as the code grows**
 
-Agents write code quickly, and speed quietly builds up tangles and unreported bugs. Every few finished pieces of work, or whenever one area has grown rapidly:
+Agents write code quickly, and speed quietly builds up tangles, slow paths and unreported bugs. Every few finished pieces of work, or whenever one area has grown rapidly:
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
+- `/bc-audit-performance` scans startup, scaling, storage, rendering, queues and guardrails for systemic slowness, groups fixes by root cause, and wires chosen items to benchmarks and guardrails.
 - `/bc-find-bugs` hunts for bugs in the newest or busiest code and proves each with a failing test.
 
 **As needed**
@@ -131,6 +132,7 @@ Agents write code quickly, and speed quietly builds up tangles and unreported bu
 | Situation | Run |
 |---|---|
 | A release is coming, or the code handles logins, payments or personal data | `/bc-security-audit` |
+| Before a release, or after big changes to what users see and click | `/bc-usability-testing` |
 | The list of planned work no longer matches what is actually happening | `/bc-work-sync` |
 | The project's agent notes contradict each other or have gone stale | `/bc-wiki-maintain` |
 
@@ -144,7 +146,7 @@ flowchart TD
     challenge -.-> queue
     queue --> build["Build and review<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-pipeline-to-done</span><br/>when you are away"]
     build --> merged(["Merged"])
-    merged -- "#nbsp;as the code grows#nbsp;" --> sweep["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-improve-codebase-architecture</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-find-bugs</span>"]
+    merged -- "#nbsp;as the code grows#nbsp;" --> sweep["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-improve-codebase-architecture</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-audit-performance</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-find-bugs</span>"]
     sweep -- "#nbsp;findings#nbsp;" --> queue
     build -- "#nbsp;end of session#nbsp;" --> improve["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-self-improve</span>"]
     improve -- "#nbsp;better skills and checks#nbsp;" --> build
@@ -218,7 +220,9 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-diagnosing-bugs](concepts/bc-diagnosing-bugs/body/SKILL.md) | Finds the real cause of a bug by first making it happen on demand, then fixes it with a test that keeps it from coming back. | [`/bc-diagnosing-bugs`](docs/guides/workflows.md#bc-diagnosing-bugs) |
 | [bc-find-bugs](concepts/bc-find-bugs/body/SKILL.md) | Goes looking for bugs nobody has reported yet in a part of the code, and proves each one with a failing test. | [`/bc-find-bugs`](docs/guides/workflows.md#bc-find-bugs-and-bc-council-find-bugs) |
 | [bc-security-audit](concepts/bc-security-audit/body/SKILL.md) | Looks for security holes, answers security questions, and in a full audit proves each finding before reporting it. Council version: [`/bc-council-audit-security`](docs/guides/workflows.md#bc-council-audit-security). | automatically for security questions; [`/bc-security-audit`](docs/guides/workflows.md#bc-council-audit-security) for a full audit |
+| [bc-audit-performance](concepts/bc-audit-performance/body/SKILL.md) | Scans startup, scaling, storage, UI rendering, queues and guardrail drift for systemic slowness, shows an HTML report separating structural refactors from hot-path tuning, then grills and files chosen items wired to benchmarks and guardrails. Council version: [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance). | [`/bc-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
 | [bc-optimize-code](concepts/bc-optimize-code/body/SKILL.md) | Makes code faster or smaller in measured steps, keeping a change only when the measurement shows a real gain and nothing broke. | [`/bc-optimize-code`](docs/guides/workflows.md#bc-optimize-code) |
+| [bc-usability-testing](concepts/bc-usability-testing/body/SKILL.md) | Runs fresh persona testers on the real build in a throwaway profile, replays every finding independently on another model, and outputs both a Markdown summary and a dark-theme HTML report with screenshots. | [`/bc-usability-testing`](docs/guides/workflows.md#bc-usability-testing) |
 
 </details>
 
@@ -286,6 +290,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-council-find-bugs](concepts/bc-council-find-bugs/body/SKILL.md) | Bug hunting with several models, each searching from a different angle and checking the others' finds. | [`/bc-council-find-bugs`](docs/guides/workflows.md#bc-find-bugs-and-bc-council-find-bugs) |
 | [bc-council-audit-security](concepts/bc-council-audit-security/body/SKILL.md) | A security audit with several models, each attacking different weak points and trying to disprove the others' findings. | [`/bc-council-audit-security`](docs/guides/workflows.md#bc-council-audit-security) |
 | [bc-council-improve-architecture](concepts/bc-council-improve-architecture/body/SKILL.md) | Several models propose ways to reshape the code, cross-examine each other, and rank the ideas they agree are best. | [`/bc-council-improve-architecture`](docs/guides/workflows.md#bc-improve-codebase-architecture-and-bc-council-improve-architecture) |
+| [bc-council-audit-performance](concepts/bc-council-audit-performance/body/SKILL.md) | Several models audit performance from a shared map, cross-examine each other to filter premature optimization, and rank evidence-backed fixes. | [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
 
 </details>
 

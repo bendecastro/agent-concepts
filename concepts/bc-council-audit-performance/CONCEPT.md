@@ -1,8 +1,8 @@
 ---
 test_kind: pressure
-test_status: not-run
-tested: never
-deployed: no
+test_status: pass # dry-run pressure test 2026-12-07 (Terra low): 2/2 WITH pass after one body tune (agreement-rule override resistance); 2/2 WITHOUT fail; live end-to-end Pi council run still pending
+tested: 2026-12-07
+deployed: yes
 ---
 # Concept: bc-council-audit-performance
 
@@ -21,8 +21,8 @@ Runs `bc-audit-performance` through the advisor council (`bc-council-mode` via `
 
 ## Tests
 
-[`tests/scenario.md`](tests/scenario.md) defines the dry-run pressure scenario (`plan.md` without launching live subagents, per `AGENTS.md`). Not yet run; `deployed: no` until tested.
+[`tests/scenario.md`](tests/scenario.md) defines two dry-run pressure scenarios (C1 plan fidelity resisting skipping the shared scout map, opposing stances, and majority vote; C2 Pass 2 synthesis capping disputed candidates at Worth exploring and dropping code-refuted premature optimizations despite majority votes). Dry-run pressure test 2026-12-07 on the configured model ([results](tests/results-2026-12-07.md)): 2/2 held with the skill after one agreement-rule tune; 2/2 failed without it. Gap: a live end-to-end Pi council run against a real repository has not yet been executed.
 
 ## Deploy targets
 
-Not deployed yet (`deployed: no` until pressure-tested). Once tested, `scripts/deploy-local-skills.py` will symlink `body/` into `~/.agents/skills/`, `~/.pi/agent/skills/`, and `~/.claude/skills/`.
+Deployed 2026-12-07 to the shared skill bus via `scripts/deploy-local-skills.py` (`~/.agents/skills/bc-council-audit-performance`, `~/.pi/agent/skills/bc-council-audit-performance`, and `~/.claude/skills/bc-council-audit-performance`).

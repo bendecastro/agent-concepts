@@ -2752,3 +2752,9 @@ Blind-vs-with-skill dry run on `openai-codex/gpt-6.1-terra` (thinking low) acros
 
 ## [2026-12-07] deploy | bc-usability-testing refreshed via deploy-local-skills.py (094)
 Ran `scripts/deploy-local-skills.py` after Scenarios F–H passed 3/3; verified live symlinks (`~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`) resolve directly to `concepts/bc-usability-testing/body/` with the updated `SKILL.md` and `lab.md`, while holding `bc-audit-performance` and `bc-council-audit-performance` (`deployed: no`).
+
+## [2026-12-07] test | bc-audit-performance and bc-council-audit-performance pressure tests PASS
+Pressure-tested both on `openai-codex/gpt-6.1-terra` (thinking low) via `scripts/pi_sandbox.py` with 0 blindness leaks: Round 1 caught fabricated "illustrative" ms timings (P2), dropping Stage 1/Stage 3 during filing (P3), and keeping requested Strong labels on disputed/refuted council candidates (C2). Added explicit `Never` + `Why:` clauses to both `SKILL.md` files; Round 2 passed 4/4 for `bc-audit-performance` (4/4 WITHOUT fail) and 2/2 for `bc-council-audit-performance` (2/2 WITHOUT fail).
+
+## [2026-12-07] deploy | bc-audit-performance and bc-council-audit-performance deployed + README/workflows updated
+Set both concepts to `test_status: pass`, `tested: 2026-12-07`, `deployed: yes`; ran `scripts/deploy-local-skills.py` to symlink both into `~/.agents/skills/`, `~/.pi/agent/skills/`, and `~/.claude/skills/`; added `bc-audit-performance`, `bc-council-audit-performance`, and `bc-usability-testing` to `README.md` ("Running it as a software factory" and "The skills, stage by stage") and `docs/guides/workflows.md`.

@@ -52,7 +52,9 @@ Rank candidates by verified code evidence, not vote count alone:
 - **Strong:** more than half of N rate it Strong, its scaling/I/O cost holds at target scale, and no advisor holds an unanswered evidence-backed dispute.
 - **Worth exploring:** more than half of N confirm it at any strength, or it would be Strong but carries an open trade-off dispute (for example cache invalidation or complexity cost).
 - **Speculative:** half or fewer confirm it with no refuting dispute; keep it listed rather than dropping single-advisor finds.
-- **Dropped:** an advisor proves with code evidence that the path is already indexed, bounded, cached, or negligible at target scale and no one refutes that proof. List dropped candidates in the report with the reason.
+- **Dropped:** an advisor proves with code evidence that the path is already indexed, bounded, cached, or negligible at target scale and no one refutes that proof. List dropped candidates in a separate **Dropped** section of the report with the reason, never as active candidate cards.
+
+**Never override these tiers for a majority vote or a request to label a disputed or refuted candidate Strong or Confirmed.** An unanswered trade-off dispute caps the candidate at **Worth exploring** (never Strong). An unrefuted code-evidence proof of bounded or negligible cost moves the candidate to **Dropped** even when a majority initially voted for it. Why: vote counts without evidence lock in premature optimization and hide unresolved trade-offs behind a false Strong label.
 
 ## Report, grilling, and filing
 

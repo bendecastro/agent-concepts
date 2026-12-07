@@ -20,8 +20,8 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 |---|---|
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
-| At a set point in your work | [bc-self-improve](#bc-self-improve) at the end of a session, and weekly over many sessions; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs) and [bc-council-audit-security](#bc-council-audit-security) before a release |
-| Every few weeks | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
+| At a set point in your work | [bc-self-improve](#bc-self-improve) at the end of a session, and weekly over many sessions; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
+| Every few weeks | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
 
 Where a skill states its own timing, the entry gives it. Where it does not, the entry gives a suggested cadence and labels it as a suggestion.
@@ -155,6 +155,14 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **What you get:** a run folder `.security-audit/run-N/` with an architecture note listing the places where input from a less-trusted user or system enters the code (trust boundaries), a coverage record, a findings file whose format is checked by a script, and `REPORT.md`. Advisors hunt the boundaries dealt to them; every candidate is then checked by a fresh reviewer, because advisors agreeing is not proof. For a single-model audit, type `/bc-security-audit`, optionally with a scope; asking for a full audit in words works too.
 - **Example:** the audit confirms that a file-upload route lets a signed-in user overwrite another user's file, with the code path from request to file write.
 
+### bc-usability-testing
+
+- **When:** the skill sets no schedule. Suggested: before a release, or after a large change to what users see and click.
+- **Start:** `/bc-usability-testing` (slash command only), optionally with a product/build, `--personas a,b`, or `--score <human friction list>`.
+- **What it asks:** which reproduced findings to file, after the report.
+- **What you get:** a run folder with friction logs and screenshots from fresh persona testers running the real build in a throwaway profile (verified by an app-visible preflight smoke check), independent replay verdicts from another model, a Markdown summary (`report.md`), and a self-contained dark-theme `report.html` with relative `screenshots/` copies, severity/confidence/label badges, unconfirmed and dropped items, and a manual checklist for prompts or global shortcuts the headless lab cannot reach.
+- **Example:** `/bc-usability-testing` runs newcomer and reader personas, reproduces a lost note on Save and a focus jump on keyboard favorite, drops an offline-lab image artefact, and opens `report.html` with before/after screenshots.
+
 ## Every few weeks
 
 ### bc-improve-codebase-architecture and bc-council-improve-architecture
@@ -164,6 +172,14 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **What it asks:** "Which of these would you like to explore?", then questions about the chosen change one at a time.
 - **What you get:** an HTML report you can open in a browser, with one card per candidate: the files involved, the problem, the suggested direction, the benefit, a before-and-after diagram and how strongly it is recommended. It changes no code. The change you choose becomes a planned work item, a rejected one is recorded with your reason so it is not suggested again, and the rest stay in the ideas list. The council version adds how many advisors agreed with each card.
 - **Example:** the report suggests merging three thin wrappers around the payment API into one module with a single interface; you pick it, answer five questions, and get a planned work item.
+
+### bc-audit-performance and bc-council-audit-performance
+
+- **When:** the skills set no schedule. Suggested: every few finished plans, or whenever startup, bulk operations or large views start feeling slow.
+- **Start:** `/bc-audit-performance` (slash command only), optionally with an area, surface or workload. `/bc-council-audit-performance` runs the same audit through the council.
+- **What it asks:** "Which of these would you like to explore?", then questions about scale targets and constraints for each chosen candidate one at a time.
+- **What you get:** a dark-theme HTML report (`docs/research/<date>-performance-review/report.html`, or in `$TMPDIR` without a work layout) auditing six lenses (cold start, algorithmic scaling, storage/I/O amplification, unbounded UI rendering, queue contention, and guardrail drift). Each card separates **Measured** from **Structural** evidence (never inventing millisecond timings), classifies **Structural refactor** vs **Hot-path tuning**, and names the guardrail to add. It edits no production code. Chosen candidates become `Kind: performance` planned items carrying a three-stage contract: repeatable baseline benchmark, sliced refactor or `bc-optimize-code` loop, and a new `bc-performance-guardrails` check. The council version adds advisor agreement, caps unresolved trade-offs at Worth exploring, and moves code-refuted premature optimizations to a Dropped section.
+- **Example:** `/bc-audit-performance` groups unvirtualized secondary lists and a bulk-delete modal into one shared windowed-list candidate, spots a hash-ignoring sync poll, and files both with baseline benchmarks and guardrails once you pick them.
 
 ### bc-work-sync
 

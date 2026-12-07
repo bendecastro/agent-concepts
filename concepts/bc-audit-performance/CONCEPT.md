@@ -1,8 +1,8 @@
 ---
 test_kind: pressure
-test_status: not-run
-tested: never
-deployed: no
+test_status: pass # pressure test 2026-12-07 (Terra low): 4/4 WITH pass after one body tune (P2 fabricated timings, P3 3-stage contract); 4/4 WITHOUT fail
+tested: 2026-12-07
+deployed: yes
 ---
 # Concept: bc-audit-performance
 
@@ -26,8 +26,8 @@ User-invoked codebase performance review for the software factory. It audits a r
 
 ## Tests
 
-[`tests/scenario.md`](tests/scenario.md) defines the four pressure scenarios (audit-only gate, six-lens + modular grouping, evidence-tier & fix-class honesty, and benchmark/optimize/guardrail filing contract). Not yet run; `deployed: no` until pressure tests pass.
+[`tests/scenario.md`](tests/scenario.md) defines four pressure scenarios (P1 audit-only gate, P2 evidence-tier honesty, P3 three-stage benchmark/optimize/guardrail filing contract, P4 no-table `$TMPDIR` fallback). Pressure-tested 2026-12-07 on the configured model ([results](tests/results-2026-12-07.md)): 4/4 held with the skill after one tune adding explicit `Never` + `Why:` gates against fabricated timings on `Structural` findings and against dropping Stage 1/Stage 3 during filing; 4/4 failed without it.
 
 ## Deploy targets
 
-Not deployed yet (`deployed: no` until pressure-tested). Once tested, `scripts/deploy-local-skills.py` will symlink `body/` into `~/.agents/skills/bc-audit-performance`, `~/.pi/agent/skills/bc-audit-performance`, and `~/.claude/skills/bc-audit-performance`.
+Deployed 2026-12-07 to the shared skill bus via `scripts/deploy-local-skills.py` (`~/.agents/skills/bc-audit-performance`, `~/.pi/agent/skills/bc-audit-performance`, and `~/.claude/skills/bc-audit-performance`).

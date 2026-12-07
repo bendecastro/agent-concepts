@@ -7,10 +7,12 @@
   },
   "license": "MIT",
   "skills": [
+    "./concepts/bc-audit-performance/body",
     "./concepts/bc-brainstorming/body",
     "./concepts/bc-code-review/body",
     "./concepts/bc-codebase-design/body",
     "./concepts/bc-codebase-docs/body",
+    "./concepts/bc-council-audit-performance/body",
     "./concepts/bc-council-audit-security/body",
     "./concepts/bc-council-chain/body",
     "./concepts/bc-council-challenge-plan/body",
