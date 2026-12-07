@@ -7,8 +7,10 @@ reports them in an RPC system message. The bwrap masks are real.
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -268,4 +270,23 @@ def test_fresh_home_strips_the_host_home_prefix_from_the_prompt(fresh, tmp_path)
     fake.chmod(0o755)
     result = run_fresh(fake, "--check-only")
     assert result.returncode == 0, result.stderr
+    assert list(scratch.iterdir()) == []
+
+
+@needs_bwrap
+def test_fresh_home_is_deleted_on_sigterm(fresh, tmp_path):
+    project, _, scratch = fresh
+    fake = tmp_path / "slow-pi"
+    fake.write_text(ENV_PI.replace("auth = home /", 'Path("started").write_text("")\n'
+                                   'import time; time.sleep(60)\nauth = home /'))
+    fake.chmod(0o755)
+    helper = subprocess.Popen([sys.executable, str(HELPER), "--fresh-home", "--", str(fake), "-p",
+                               "--model", "anthropic/x", "go"], stderr=subprocess.PIPE)
+    for _ in range(300):
+        if (project / "started").exists():
+            break
+        time.sleep(0.05)
+    assert list(scratch.iterdir()), "fresh home should exist while Pi runs"
+    helper.send_signal(signal.SIGTERM)
+    assert helper.wait(timeout=30) == 143
     assert list(scratch.iterdir()) == []

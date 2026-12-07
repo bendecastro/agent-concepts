@@ -29,6 +29,7 @@ import contextlib
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -265,6 +266,8 @@ def main(argv):
         return 2
     pattern = personal_terms()  # the host's denylist and home, read before HOME changes
     host_home = str(Path.home())
+    # SIGTERM (timeout, process killers) must unwind the stack so the credential copy is deleted.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     stack = contextlib.ExitStack()
     try:
         home = stack.enter_context(fresh_home(auth_path, provider))
