@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [099-fix-the-class-not-the-instance](1-planned/099-fix-the-class-not-the-instance.md) | planned, ready for agent | — | — | A fix round fixed only the error sites a failing test named although the same error came from every site of that kind, and the next 40-minute gate failed on fo… | 0/1 |
+| 1 | [099-fix-the-class-not-the-instance](2-active/099-fix-the-class-not-the-instance.md) | active, ready for agent | — | — | A fix round fixed only the error sites a failing test named although the same error came from every site of that kind, and the next 40-minute gate failed on fo… | 0/1 |
 | 2 | [091-list-worktrees-before-done](1-planned/091-list-worktrees-before-done.md) | planned, ready for agent | — | — | a long swarm session reported cleanup as done while 13 worker worktrees and their branches were still in the repository; it had removed only the integration wo… | 0/3 |
 
 - [Ideas](0-ideas.md): 16
