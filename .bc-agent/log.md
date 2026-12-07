@@ -2797,3 +2797,6 @@ Promoted `agent-concepts@0.8.0` from `next` to `latest` via `release.yml` (`acti
 
 ## [2026-12-07] implement | promote eight ideas to work/1-planned (103-110)
 Moved eight ideas from `work/0-ideas.md` into `work/1-planned/` (`103`–`110`: lint conflict markers, scaffold `wiki_search.py` fallback, setup `Kind: map` pickup, pipeline review-only steps, bundled `bc-code-review` loop polish, worker test targeting, `pi_sandbox.py --fresh-home`, and `bwrap` scratch path hiding), appended them to `work/order.md`, and regenerated `work/README.md`.
+
+## [2026-12-07] implement | plan work items 103-110 ready for agent
+Planned work items `103`–`110` in place under `work/1-planned/` (`Dependencies: none new`, `Planned: bc-plan-to-pipeline 2026-12-07`, `Ready for agent: yes`) with owner decisions (`1a`: immediate park without editing state model on blocking review of review-only steps; `2a`: copy only selected provider auth into `--fresh-home`), regenerated `work/README.md`, and verified `work_index.py --check`.

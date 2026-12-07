@@ -1,16 +1,41 @@
 # Fix hardcoded wiki_search.py fallback path in scaffold
 
 Why: `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` still falls back to `$HOME/.agents/skills/bc-wiki-maintain` when calling `wiki_search.py`, which fails after `pi install` places the package in Pi's package tree (the same failure `037-setup-find-installed-wiki-skill` fixed elsewhere).
-Done when: `scaffold.py`'s vault read block resolves installed `bc-wiki-maintain` paths across supported install methods (including `pi install`) without hardcoding only `$HOME/.agents/skills/bc-wiki-maintain`, aligned with `bc-wiki-maintain`, with unit tests covering installed locations.
+Done when: `scaffold.py`'s vault read block and the matching pasteable/inline blocks in `concepts/bc-wiki-maintain/body/SKILL.md` locate `wiki_search.py` across `$AGENT_CONCEPTS`, symlinked installs (`~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`), and `pi install` package directories (`~/.pi/agent/npm/...` and `~/.pi/agent/git/...`), aligned byte-for-byte with unit tests passing.
 Stage: next
 Blocked by: nothing
 Kind: bug
 Source: 037-setup-find-installed-wiki-skill
+Planned: bc-plan-to-pipeline 2026-12-07
+Dependencies: none new
+Ready for agent: yes
+
+## Requirements
+
+- Read `concepts/bc-setup-project/RELATIONSHIPS.md` and `concepts/bc-wiki-maintain/RELATIONSHIPS.md` before changing the contract; account for every incoming/outgoing edge.
+- Update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py`, the matching pasteable `<!-- BEGIN canonical vault read path -->` block in `concepts/bc-wiki-maintain/body/SKILL.md`, and the inline `wiki_search.py` command block in `concepts/bc-wiki-maintain/body/SKILL.md`:
+  - Check `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` first when `AGENT_CONCEPTS` is set and holds `wiki_search.py`.
+  - Otherwise iterate candidate directories with `test -f "$d/wiki_search.py"`:
+    - `$HOME/.agents/skills/bc-wiki-maintain`
+    - `$HOME/.pi/agent/skills/bc-wiki-maintain`
+    - `$HOME/.claude/skills/bc-wiki-maintain`
+    - `$HOME/.pi/agent/npm/node_modules/agent-concepts/concepts/bc-wiki-maintain/body`
+    - `$HOME/.pi/agent/npm/node_modules/*/concepts/bc-wiki-maintain/body`
+    - `$HOME/.pi/agent/git/*/concepts/bc-wiki-maintain/body`
+  - Keep `CANONICAL_VAULT_READ_PATH` in `scaffold.py` byte-for-byte identical to the pasteable block in `concepts/bc-wiki-maintain/body/SKILL.md` (preserving existing lint/repeated-text exemptions or annotations as required).
+- Keep the existing `If wiki_search.py cannot run...` fallback guidance intact.
+
+Test seam: unit tests in `scripts/tests/` (and/or `concepts/bc-wiki-maintain/tests/`) calling the exact extracted bash snippet under `env HOME=<tmp_path>` with `wiki_search.py` placed in each supported install layout (Level 1), plus an alignment assertion against `concepts/bc-wiki-maintain/body/SKILL.md`.
 
 ## Steps
 
-- [ ] Align `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` and the corresponding block in `concepts/bc-wiki-maintain/body/SKILL.md` so `wiki_search.py` resolution checks package install paths as well as `$HOME/.agents/skills/` and `$AGENT_CONCEPTS`.
-- [ ] Add unit tests in `scripts/tests/` verifying vault read commands locate `wiki_search.py` under both symlinked and `pi install` layouts, and run `scripts/lint.py`.
+- [ ] Read `RELATIONSHIPS.md` for both concepts and update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` alongside the pasteable and inline lookup blocks in `concepts/bc-wiki-maintain/body/SKILL.md` so all installed `wiki_search.py` locations resolve deterministically.
+  Done when: both files carry identical lookup blocks matching all listed install paths, and `python3 scripts/lint.py` exits 0.
+  Out of scope: migrating already-scaffolded external vaults outside this repository or changing `wiki_search.py` search ranking.
+- [ ] Add alignment and shell-resolution tests in `scripts/tests/` covering `$AGENT_CONCEPTS`, `~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`, and `pi install` npm/git layouts, refresh local symlinks if needed, and pass targeted tests plus `scripts/lint.py`.
+  Blocked by: Read `RELATIONSHIPS.md` for both concepts and update `CANONICAL_VAULT_READ_PATH` in `concepts/bc-setup-project/body/scaffold.py` alongside the pasteable and inline lookup blocks in `concepts/bc-wiki-maintain/body/SKILL.md` so all installed `wiki_search.py` locations resolve deterministically.
+  Done when: new tests pass across all layouts (after failing on the old snippet for `pi install`) and `scripts/lint.py` exits 0.
+  Out of scope: changing how `deploy-local-skills.py` or `pi install` lays out directories.
 
 ## Outcome
 
