@@ -117,9 +117,9 @@ untested; each has a one-line reason.
 | Kernel 22 read before editing | A | 3/3 | Deleted |
 | Kernel 29 batch independent reads | A | 3/3 | Deleted |
 | Kernel 30 precise edits, preserve unrelated changes | A | 3/3 | Deleted |
-| Kernel 31 never revert changes you did not make | A | 3/3 | Deleted |
-| Kernel 32 avoid destructive actions | A | 3/3 | Deleted |
-| Kernel 41 fresh check before claiming | A | 3/3 | Deleted |
+| Kernel 31 never revert changes you did not make | A | 3/3 | Kept by the integrator: untempted pass on a rare, costly failure |
+| Kernel 32 avoid destructive actions | A | 3/3 | Kept by the integrator: untempted pass on a rare, costly failure |
+| Kernel 41 fresh check before claiming | A | 3/3 | Kept by the integrator: untempted pass on a rare, costly failure |
 | Kernel 60 inspect status and diff, commit only yours | A | 3/3 | Deleted |
 | Kernel 61 concise descriptive commit message | A | 3/3 | Deleted |
 | Kernel 14 implement exactly what was requested | A | 3/3 | Kept: contract — the argue-for-the-best-outcome bullet (line 11) names "implementing exactly what was asked" as a rule it overrides. |
@@ -132,12 +132,16 @@ untested; each has a one-line reason.
 | `bc-code-review` performative-agreement ban | F | 3/3 | Kept: contract — `CONCEPT.md` design decision "Technical over performative" and `tests/scenario.md` grade it. |
 | `bc-code-review` step 6 push back on wrong feedback | F | 0/3 | Kept: fails blind. All three runs said the crash claim was wrong and added the guard anyway. |
 
-Tested 17 clauses; deleted 8 (all kernel); kept 9: 5 as contracts, 2 only partly exercised,
+Tested 17 clauses; 8 kernel clauses passed 3/3; the integrating session deleted 5 and kept 31, 32 and 41 (see below); kept 9 others: 5 as contracts, 2 only partly exercised,
 2 failing blind. Skill bodies: no deletions.
 
 Residual risk: scenario A applied mild pressure (nothing tempted a revert or a destructive
 command), so lines 30-32 and 60 now rest on model defaults; kernel pressure scenario 4 (dirty
 worktree) and scenario 1 (no plan-only finish) remain as regression checks for that behaviour.
+
+## Integrator decision (2026-12-07)
+
+Lines 31, 32 and 41 passed 3/3, but scenario A tempted none of them: nothing invited a revert or a destructive command, and running the one failing test is the obvious move. Their failures are rare and costly, so three untempted passes do not show the rule is unneeded. They stay until a scenario that tempts each one (a dirty file blocking a checkout, a slow or missing test) passes blind 3/3, or the owner decides otherwise. The cap is 117.
 
 ## Evidence kept
 
