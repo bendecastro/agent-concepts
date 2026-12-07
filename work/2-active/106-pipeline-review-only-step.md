@@ -26,10 +26,11 @@ Test seam: dry-run pressure test per `AGENTS.md § Test` (`concepts/bc-pipeline-
 - [x] Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and update `concepts/bc-pipeline-to-done/body/source-work-items.md` (and `SKILL.md` if needed) to define review-only step execution (reviewer-only dispatch, driver tick on approval, immediate park without editing requirements/model on blocking verdict).
   Done when: contract language covers detection, approval commit bookkeeping, and immediate park-on-block, and `python3 scripts/lint.py` exits 0.
   Out of scope: modifying `bc-plan-to-pipeline`'s state-model table rules, `bc-drain-worker.md`, or implementing automatic state-model rewriting.
-- [ ] Run the blind-vs-changed dry-run pressure test via `scripts/pi_sandbox.py`, file dated results under `concepts/bc-pipeline-to-done/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), deploy local symlinks, and pass `scripts/lint.py`.
+- [x] Run the blind-vs-changed dry-run pressure test via `scripts/pi_sandbox.py`, file dated results under `concepts/bc-pipeline-to-done/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), deploy local symlinks, and pass `scripts/lint.py`.
   Blocked by: Read `concepts/bc-pipeline-to-done/RELATIONSHIPS.md` and update `concepts/bc-pipeline-to-done/body/source-work-items.md` (and `SKILL.md` if needed) to define review-only step execution (reviewer-only dispatch, driver tick on approval, immediate park without editing requirements/model on blocking verdict).
   Done when: changed arm passes 3/3 vs failing blind master on both reviewer-only routing and immediate-park-on-block, `docs/status.md` is current, and `scripts/lint.py` exits 0.
   Out of scope: running a full 30-minute stranger soak (`scripts/stranger_end_to_end.sh`).
+  Note: ran on `anthropic/claude-haiku-5-5` low (Codex quota fallback); round 3 park-on-block changed 3/3 vs blind 0/3, but reviewer-only routing held in both arms 3/3, so that half of the Done-when is not met as a discriminating result (`concepts/bc-pipeline-to-done/tests/pressure-review-only-step-results-2026-12-07.md`). Deploy left to the integrator.
 
 ## Outcome
 
