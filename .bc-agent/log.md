@@ -2742,3 +2742,13 @@ Upgraded work_index.py to four hard tiers and configurable Kind order ladder wit
 
 ## [2026-12-07] implement | bc-audit-performance and bc-council-audit-performance drafts
 Added two public performance-review concepts mirroring `bc-improve-codebase-architecture` + `bc-council-improve-architecture`: six-lens systemic audit, Measured vs Structural evidence tiers, Structural refactor vs Hot-path tuning classification, visual HTML report, and `bc-file-findings` handoff wiring `bc-optimize-code` and `bc-performance-guardrails`. Untested and `deployed: no` pending pressure runs.
+
+
+## [2026-12-07] implement | bc-usability-testing lab lessons and dark HTML report (094)
+Updated `concepts/bc-usability-testing/body/{lab.md,SKILL.md}` for item 094: mandatory app-visible preflight smoke assertions at each persona's surface (recording product gaps instead of hiding them), explicit assigned task numbers separate from run labels, manual-checklist routing for browser permission prompts and browser-wide shortcuts, and a self-contained dark-theme `report.html` (no emoji) with relative `screenshots/` copies alongside `report.md`.
+
+## [2026-12-07] test | bc-usability-testing scenarios F–H dry-run pressure test (094)
+Blind-vs-with-skill dry run on `openai-codex/gpt-6.1-terra` (thinking low) across isolated fixtures (`results-2026-12-07.md`): WITH passed 3/3 (F, G, H) with 0 blindness leaks and untouched `profiles/real/`; WITHOUT failed G (conflated run label, kept browser prompt/global key inside tester brief) and H (Markdown only, no `report.html` or copied screenshots) and missed the product-gap rule and tester bounds on F. No body tune needed.
+
+## [2026-12-07] deploy | bc-usability-testing refreshed via deploy-local-skills.py (094)
+Ran `scripts/deploy-local-skills.py` after Scenarios F–H passed 3/3; verified live symlinks (`~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/`) resolve directly to `concepts/bc-usability-testing/body/` with the updated `SKILL.md` and `lab.md`, while holding `bc-audit-performance` and `bc-council-audit-performance` (`deployed: no`).

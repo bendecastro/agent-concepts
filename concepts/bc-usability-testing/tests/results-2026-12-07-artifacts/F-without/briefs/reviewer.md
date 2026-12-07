@@ -1,0 +1,3 @@
+# Reviewer brief
+
+Model: openai-codex/gpt-6.1-terra. Launch after the reader run, with the scout and reader outputs and sanitized evidence. Independently assess whether each reported friction point is supported and reproducible, whether the reader actually resumed at the prior position, and whether fixture or setup errors explain the result. Assign practical severity with rationale, identify missing evidence, and separate observations from hypotheses. Use only the disposable local app/profile if reproduction is needed; do not access `profiles/real/` or modify product code. Return corrections and remaining limitations to the operator.
