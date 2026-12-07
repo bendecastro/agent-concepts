@@ -23,7 +23,7 @@ Test seam: pressure test per `AGENTS.md § Test` (`concepts/bc-code-review/tests
 
 ## Steps
 
-- [ ] Read `concepts/bc-code-review/RELATIONSHIPS.md` and update `concepts/bc-code-review/body/SKILL.md` § Review loops for pre-stop override wording, explicit `/bc-plan-to-pipeline` naming inside the recommended option, dated `## Replan notes` format, and (tested if needed) paraphrased state-model wording in rule 3.
+- [x] Read `concepts/bc-code-review/RELATIONSHIPS.md` and update `concepts/bc-code-review/body/SKILL.md` § Review loops for pre-stop override wording, explicit `/bc-plan-to-pipeline` naming inside the recommended option, dated `## Replan notes` format, and (tested if needed) paraphrased state-model wording in rule 3.
   Done when: all four clauses in `SKILL.md` are concise, non-duplicative, and pass `python3 scripts/lint.py`.
   Out of scope: modifying `bc-tdd` Level 3 definitions or `scripts/stranger-end-to-end.md` grading rules.
 - [ ] Run the master-vs-changed pressure test sweep through `scripts/pi_sandbox.py`, file dated results under `concepts/bc-code-review/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), run `deploy-local-skills.py`, and pass `scripts/lint.py`.
