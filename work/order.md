@@ -71,3 +71,11 @@
 71. 096-quiet-progress-replies
 72. 099-fix-the-class-not-the-instance
 73. 091-list-worktrees-before-done
+74. 110-stranger-sandbox-hide-scratch-path
+75. 103-lint-merge-conflict-markers
+76. 104-scaffold-wiki-search-installed-path
+77. 107-code-review-loop-polish
+78. 108-pipeline-worker-test-targeting
+79. 109-pi-sandbox-fresh-home
+80. 105-setup-map-item-pickup
+81. 106-pipeline-review-only-step

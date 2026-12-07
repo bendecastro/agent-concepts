@@ -2794,3 +2794,6 @@ Ran `scripts/stranger_end_to_end.sh` against `npm:agent-concepts@0.8.0` on `next
 
 ## [2026-12-07] deploy | promote agent-concepts@0.8.0 to npm latest
 Promoted `agent-concepts@0.8.0` from `next` to `latest` via `release.yml` (`action=promote`, run `47879340184`) after owner approval; verified `npm view agent-concepts dist-tags` reports `{ latest: '0.8.0', next: '0.8.0' }`. Recorded the promotion in `docs/research/2026-12-07-release-audit-0.8.0.md` and appended the `0.8.0` soak follow-ups to `work/0-ideas.md`.
+
+## [2026-12-07] implement | promote eight ideas to work/1-planned (103-110)
+Moved eight ideas from `work/0-ideas.md` into `work/1-planned/` (`103`–`110`: lint conflict markers, scaffold `wiki_search.py` fallback, setup `Kind: map` pickup, pipeline review-only steps, bundled `bc-code-review` loop polish, worker test targeting, `pi_sandbox.py --fresh-home`, and `bwrap` scratch path hiding), appended them to `work/order.md`, and regenerated `work/README.md`.
