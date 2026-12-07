@@ -24,7 +24,7 @@ Test seam: `lint_conflict_markers(issues, tmp_path)` called directly in a new te
 
 ## Steps
 
-- [ ] Inspect tracked repo files against the conflict-marker rule (confirming clean repo passes and checking whether any non-raw fixture needs explicit exemption), add `lint_conflict_markers(issues, root)` in `scripts/lint.py` wired into `main()`, and add Level 1 + Level 2 tests under `scripts/tests/`.
+- [x] Inspect tracked repo files against the conflict-marker rule (confirming clean repo passes and checking whether any non-raw fixture needs explicit exemption), add `lint_conflict_markers(issues, root)` in `scripts/lint.py` wired into `main()`, and add Level 1 + Level 2 tests under `scripts/tests/`.
   Done when: the new conflict-marker test file and `python3 scripts/lint.py` exit 0 with new tests failing before `lint_conflict_markers` exists and passing after.
   Out of scope: modifying `.sync-conflict-` filename checks, editing immutable `docs/research/raw/**` or `docs/research/**/evidence/**` files, or scanning untracked local scratch folders.
 

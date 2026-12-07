@@ -1072,6 +1072,48 @@ def lint_skill_copies(issues: list[Issue]) -> None:
             issues.append(Issue("WARN", f"skill copies: cannot inspect {display(skills)}: {exc}"))
 
 
+def lint_conflict_markers(issues: list[Issue], root: Path | None = None) -> None:
+    """Flag merge-conflict marker lines committed into tracked text files.
+
+    `=======` counts only inside an open `<<<<<<<` block, so Markdown Setext underlines pass.
+    """
+    root = root or ROOT
+    try:
+        tracked = subprocess.run(["git", "-C", str(root), "ls-files", "-z"],
+                                 capture_output=True, check=True).stdout.decode().split("\0")
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        issues.append(Issue("WARN", "conflict markers: cannot list tracked files with git"))
+        return
+    for name in filter(None, tracked):
+        parts = Path(name).parts
+        # Raw sources and evidence captures are immutable; they may quote markers verbatim.
+        if parts[:3] == ("docs", "research", "raw") or (
+                parts[:2] == ("docs", "research") and "evidence" in parts[2:-1]):
+            continue
+        path = root / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            data = path.read_bytes()
+        except OSError:
+            continue
+        if b"\0" in data:
+            continue
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        in_block = False
+        for number, line in enumerate(text.splitlines(), 1):
+            if line.startswith("<<<<<<<"):
+                in_block = True
+            elif line.startswith(">>>>>>>"):
+                in_block = False
+            elif not (in_block and line.strip() == "======="):
+                continue
+            issues.append(Issue("ERROR", f"merge-conflict marker committed in {name}:{number}"))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Lint the agents workspace")
     parser.add_argument("--strict", action="store_true", help="treat warnings as failures")
@@ -1165,6 +1207,7 @@ def main() -> int:
     lint_kernel_copies(issues)
     lint_skill_copies(issues)
     lint_personal_terms(issues)
+    lint_conflict_markers(issues)
 
     if not issues:
         print("agents lint: ok")
