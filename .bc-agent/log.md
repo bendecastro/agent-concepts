@@ -2800,3 +2800,6 @@ Moved eight ideas from `work/0-ideas.md` into `work/1-planned/` (`103`–`110`: 
 
 ## [2026-12-07] implement | plan work items 103-110 ready for agent
 Planned work items `103`–`110` in place under `work/1-planned/` (`Dependencies: none new`, `Planned: bc-plan-to-pipeline 2026-12-07`, `Ready for agent: yes`) with owner decisions (`1a`: immediate park without editing state model on blocking review of review-only steps; `2a`: copy only selected provider auth into `--fresh-home`), regenerated `work/README.md`, and verified `work_index.py --check`.
+
+## [2026-12-07] implement | file deletion-audit (111) and Claude Code stranger smoke (112) in work/1-planned
+Added `111-kernel-and-skill-deletion-audit` and `112-claude-code-stranger-smoke` as needs-plan items in `work/1-planned/`, narrowed the `work/0-ideas.md` harness-smoke bullet to Codex only, appended both items to `work/order.md`, and regenerated `work/README.md`.
