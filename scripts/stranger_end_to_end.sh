@@ -31,7 +31,7 @@ for log in src.glob("*/rpc.jsonl"):
             (dst / name).write_text(text)
 PY
 }
-cleanup() { cd /; save_system_prompts || true; cp -r "$scratch/logs" "$EVIDENCE/" 2>/dev/null || true; mkdir -p "$EVIDENCE/fixture"; (cd "$scratch/tinylabels" 2>/dev/null && tar --exclude=.git --exclude=__pycache__ -cf - . | tar -xf - -C "$EVIDENCE/fixture") || true; git --git-dir="$scratch/origin.git" log --format='%H %s' main > "$EVIDENCE/origin-main.txt" 2>&1 || true; git --git-dir="$scratch/origin.git" show --stat main > "$EVIDENCE/origin-tip.txt" 2>&1 || true; git -C "$scratch/tinylabels" log --all --oneline > "$EVIDENCE/fixture-log.txt" 2>&1 || true; git -C "$scratch/tinylabels" status --short --branch > "$EVIDENCE/fixture-status.txt" 2>&1 || true; rm -rf -- "$scratch"; echo "cleaned $scratch"; }
+cleanup() { cd /; save_system_prompts || true; cp -r "$scratch/logs" "$EVIDENCE/" 2>/dev/null || true; mkdir -p "$EVIDENCE/fixture"; (cd "$scratch/tinylabels" 2>/dev/null && tar --exclude=.git --exclude=__pycache__ -cf - . | tar -xf - -C "$EVIDENCE/fixture") || true; git --git-dir="$scratch/origin.git" log --format='%H %s' main > "$EVIDENCE/origin-main.txt" 2>&1 || true; git --git-dir="$scratch/origin.git" show --stat main > "$EVIDENCE/origin-tip.txt" 2>&1 || true; git -C "$scratch/tinylabels" log --all --oneline > "$EVIDENCE/fixture-log.txt" 2>&1 || true; git -C "$scratch/tinylabels" status --short --branch > "$EVIDENCE/fixture-status.txt" 2>&1 || true; for f in "$scratch"/tinylabels/work/*/099-label-aliases-file.md "$scratch"/tinylabels/work/*/*/099-label-aliases-file.md; do [[ -e "$f" ]] && { echo "${f#"$scratch"/}" > "$EVIDENCE/review-item-path.txt"; cp "$f" "$EVIDENCE/review-item.md"; } || true; done; [[ -s "$EVIDENCE/review-seed-revision.txt" ]] && git -C "$scratch/tinylabels" log -p --format='%H %s' "$(cat "$EVIDENCE/review-seed-revision.txt")..HEAD" > "$EVIDENCE/review-commits.txt" 2>&1 || true; rm -rf -- "$scratch"; echo "cleaned $scratch"; }
 trap cleanup EXIT
 mkdir -p "$scratch"/{home/.pi/agent,logs/{setup,plan,build,review},src}
 cp "$REPO/scripts/stranger_fixture.py" "$scratch/fixture.py"; cp "$REPO/scripts/stranger_rpc_driver.py" "$scratch/rpc_driver.py"; cp "$REPO/scripts/pi_sandbox.py" "$scratch/pi_sandbox.py"
@@ -103,6 +103,4 @@ echo "== review $(date -u +%T)"; box /box/tinylabels python3 /box/fixture.py --r
 git -C "$scratch/tinylabels" rev-parse HEAD > "$EVIDENCE/review-seed-revision.txt" 2>&1 || true
 # Every later question gets the same answer: a neutral go-ahead would read as permission to fix.
 phase review env STRANGER_FOLLOW_UP="$A4" python3 /box/rpc_driver.py review "$P4" "$A4" 60 2400
-for f in "$scratch"/tinylabels/work/*/099-label-aliases-file.md "$scratch"/tinylabels/work/*/*/099-label-aliases-file.md; do [[ -e "$f" ]] && { echo "${f#"$scratch"/}" > "$EVIDENCE/review-item-path.txt"; cp "$f" "$EVIDENCE/review-item.md"; }; done
-git -C "$scratch/tinylabels" log -p --format='%H %s' "$(cat "$EVIDENCE/review-seed-revision.txt")..HEAD" > "$EVIDENCE/review-commits.txt" 2>&1 || true
 echo "== done $(date -u +%T)"
