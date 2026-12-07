@@ -150,7 +150,7 @@ def project_context_files(cwd):
     return found
 
 
-def check_system_prompt(command, cwd, pattern=_HOST_TERMS):
+def check_system_prompt(command, cwd, pattern=_HOST_TERMS, host_home=None):
     """Return (problems, sections). An empty problem list means the prompt passed."""
     sections = read_system_sections(command, cwd)
     if sections is None:
@@ -168,7 +168,10 @@ def check_system_prompt(command, cwd, pattern=_HOST_TERMS):
         # Machine paths (skill locations, Pi's docs, cwd) are not instructions; the home and
         # working-directory prefixes are replaced so only leaked text can match.
         text = json.dumps(sections, ensure_ascii=False)
-        for prefix in sorted({str(Path(cwd).resolve()), str(Path.home())}, key=len, reverse=True):
+        prefixes = {str(Path(cwd).resolve()), str(Path.home())}
+        if host_home:  # --fresh-home: Pi's own paths still sit under the real home
+            prefixes.add(str(host_home))
+        for prefix in sorted(prefixes, key=len, reverse=True):
             text = text.replace(prefix, "<path>")
         for term in sorted({m.group(0) for m in pattern.finditer(text)}):
             problems.append(f"personal term in system prompt: {term!r}")
@@ -210,8 +213,9 @@ def fresh_home_env(environ, home):
     return env
 
 
-def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, replace_process=True):
-    problems, sections = check_system_prompt(command, cwd, pattern)
+def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, replace_process=True,
+                host_home=None):
+    problems, sections = check_system_prompt(command, cwd, pattern, host_home)
     if prompt_out and sections is not None:
         Path(prompt_out).write_text(json.dumps(sections, ensure_ascii=False, indent=1), encoding="utf-8")
     if problems:
@@ -259,7 +263,8 @@ def main(argv):
         print("pi_sandbox: --fresh-home found no provider: pass --provider or --model <provider>/<id>",
               file=sys.stderr)
         return 2
-    pattern = personal_terms()  # the host's denylist, read before HOME changes
+    pattern = personal_terms()  # the host's denylist and home, read before HOME changes
+    host_home = str(Path.home())
     stack = contextlib.ExitStack()
     try:
         home = stack.enter_context(fresh_home(auth_path, provider))
@@ -271,7 +276,8 @@ def main(argv):
         env = fresh_home_env(os.environ, home)
         os.environ.clear()
         os.environ.update(env)
-        return checked_run(command, cwd, check_only, prompt_out, pattern, replace_process=False)
+        return checked_run(command, cwd, check_only, prompt_out, pattern, replace_process=False,
+                           host_home=host_home)
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

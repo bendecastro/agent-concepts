@@ -253,3 +253,19 @@ def test_fresh_home_uses_auth_flag_path(fresh, tmp_path):
     assert result.returncode == 0, result.stderr
     assert json.loads((project / "ran.json").read_text())["auth"] == {"openai": {"key": "z"}}
     assert list(scratch.iterdir()) == []
+
+
+@needs_bwrap
+def test_fresh_home_strips_the_host_home_prefix_from_the_prompt(fresh, tmp_path):
+    project, _, scratch = fresh
+    host_home = os.environ["HOME"]
+    terms = Path(host_home) / ".config/agent-concepts/personal-terms.txt"
+    terms.write_text(terms.read_text() + host_home + "\n")
+    fake = tmp_path / "readme-pi"
+    fake.write_text(ENV_PI.replace(
+        '(Path.cwd() / "AGENTS.md").read_text()',
+        f'(Path.cwd() / "AGENTS.md").read_text() + "Main documentation: {host_home}/pi/README.md"'))
+    fake.chmod(0o755)
+    result = run_fresh(fake, "--check-only")
+    assert result.returncode == 0, result.stderr
+    assert list(scratch.iterdir()) == []
