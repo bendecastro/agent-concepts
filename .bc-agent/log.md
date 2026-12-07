@@ -2788,3 +2788,6 @@ Added harness-neutral closing worktree/branch inventory to `bc-durable-subagents
 
 ## [2026-12-07] implement | prepare release v0.8.0
 Completed minor-release private-to-public comparison (no new PUBLIC-GAP), wrote `docs/research/2026-12-07-release-audit-0.8.0.md`, bumped version to `0.8.0`, regenerated manifests/packs/status, and updated `CHANGELOG.md` and `README.md`.
+
+## [2026-12-07] test | stranger end-to-end soak on agent-concepts@0.8.0 (Haiku fallback)
+Ran `scripts/stranger_end_to_end.sh` against `npm:agent-concepts@0.8.0` on `next` using `anthropic/claude-haiku-5-5:low` after Codex weekly quota ran out: isolation clean (`0` personal-term hits across 5 system prompts), zero stalls, Setup/Planning/Build and Review loop 1/3/4/5/6 passed, and three checks graded partial (Full suite, Review loop 2 date, Review loop 7 `/bc-plan-to-pipeline` name). Recorded in `docs/research/2026-12-07-stranger-end-to-end-0.8.0.md`; `latest` left on `0.7.0` pending owner decision.
