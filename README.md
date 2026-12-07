@@ -103,8 +103,6 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 - `/bc-self-improve` suggests tweaks to skills, checks or tools so the next session goes better.
 
 **Regularly, as the code grows**
-
-Agents write code quickly, and speed quietly builds up tangles, slow paths and unreported bugs. Every few finished pieces of work, or whenever one area has grown rapidly:
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
 - `/bc-audit-performance` looks over the codebase for what makes the app slow and plans the fixes you pick.
 - `/bc-find-bugs` hunts for bugs in the newest or busiest code and proves each with a failing test.
