@@ -28,7 +28,7 @@ Test seam: Level 1 unit tests under `scripts/tests/` with a fake `claude` CLI st
 
 ## Steps
 
-- [ ] Implement the isolated multi-phase Claude Code stranger test harness (`setup`, `plan`, `review` loop), short usage doc under `scripts/`, and Level 1 fake-CLI unit tests under `scripts/tests/`.
+- [x] Implement the isolated multi-phase Claude Code stranger test harness (`setup`, `plan`, `review` loop), short usage doc under `scripts/`, and Level 1 fake-CLI unit tests under `scripts/tests/`.
   Done when: unit tests under `scripts/tests/` pass with zero temp-dir leaks, syntax/lint checks pass, and the harness fails fast on stubbed API errors while preserving evidence.
   Out of scope: implementing `pi-subagents`-style build drain or Codex CLI stranger testing.
 - [ ] Run the live multi-phase Claude Code stranger smoke on `claude-haiku-5-5`, audit saved prompts against `personal_terms()` (`0` hits), file the dated graded results table under `docs/research/`, update `work/0-ideas.md` if needed, and pass `scripts/lint.py`.
