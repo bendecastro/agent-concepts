@@ -2857,3 +2857,6 @@ Planned `119-ideas-review-reminder` from the owner's answers (data output, index
 
 ## [2026-12-08] implement | plan 116; file narrowness items 123 to 125
 A recon of the other 57 skills found seven narrower than their descriptions. Filed and planned `123-performance-skills-ask-for-target`, `124-skills-narrower-than-they-claim` and `125-test-rule-covers-other-project-types` (owner decisions in chat). Planned `116-driver-skips-built-by-headers` with a reproduce-first scenario; it is now ready for an agent.
+
+## [2026-12-08] implement | correct the reason on item 120
+A recon of role-default skills showed a default reaches a subagent as a list entry, not as the full text. Corrected the `Why:` of `120-trim-role-default-skills` to the measured read rates; its targets are unchanged.

@@ -1,6 +1,6 @@
 # Trim the skills every worker and reviewer loads
 
-Why: four skills are given to every worker or reviewer launch on the owner's setup, about 44 KB per launch (251 worker and 127 reviewer launches in 60 days); they cost far more context than any skill the owner loads by hand, and the 2026-12-07 deletion audit covered only the kernel and one part of `bc-code-review`.
+Why: these four skills are the ones subagents open most on the owner's setup: a role's default skills reach a child as a short list (name, description, path), and the child reads the file when the task fits; over 60 days reviewers opened `bc-code-review` (23.6 KB) in about 42% of launches that carried the list and workers opened `bc-tdd` (18 KB) in about 15 to 20%. Each read costs the whole entry file, and the 2026-12-07 deletion audit covered only the kernel and one part of `bc-code-review`. (An earlier version of this line said about 44 KB was given to every launch; a second recon, `~/.local/state/bc-swarm/2026-12-08-role-defaults/defaults.md` on the owner's machine, showed the text is not injected.)
 Done when: `bc-code-review` and `bc-tdd` entry files meet the sizes below with their rules intact and their scenarios passing, and `bc-minimal-solution-ladder` and `bc-codebase-docs` have been read against the method with the saving, or the finding that nothing can go, recorded.
 Stage: next
 Blocked by: nothing
