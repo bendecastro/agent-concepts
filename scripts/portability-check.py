@@ -14,41 +14,15 @@ Exit 0 = portable. Exit 1 = a check failed; the report says which.
 from __future__ import annotations
 
 import os
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+import host_paths
+
 REPO = Path(__file__).resolve().parents[1]
-
-# Paths that only the person running this check has (their real home), plus the
-# author's private config tree. A live file naming one of these is a bug,
-# because nobody else can follow it.
-#
-# Deliberately NOT matched: the author's GitHub username. It appears legitimately
-# in the clone URL, the licence, and provenance citations crediting where a design
-# decision came from. Attribution is not a portability defect, and conflating the
-# two would pressure a future maintainer to strip credit to make a check go green.
-PERSONAL = re.compile(re.escape(str(Path.home())) + r"(?![\w.-])|Sync/CONFIG")
-
-# Historical records: an append-only journal and dated run reports. Their paths
-# were accurate on the machine and date they describe, and rewriting them would
-# falsify the record.
-EXEMPT = {
-    ".bc-agent/log.md",
-    "work/3-done/2026-08/012-portability.md",  # quotes the problem it exists to solve
-    "work/3-done/2026-08/014-bc-wiki-maintain.md",  # quotes a wrong path it records fixing
-    "concepts/agent-kernel/CONCEPT.md",  # dated per-harness deploy records
-    "concepts/agent-kernel/tests/codex-smoke-2026-06-12.md",
-    "scripts/portability-check.py",  # defines the pattern above
-}
-
-# Recorded research evidence: council transcripts, measurements, and immutable
-# raw sources quote the paths they observed. Rewriting them would falsify the
-# evidence, so the whole tree is exempt; maintained plans and concepts are not.
-EXEMPT_PREFIXES = ("docs/research/",)
 
 failures: list[str] = []
 notes: list[str] = []
@@ -92,7 +66,7 @@ def main() -> int:
               f"{len(deployed)} link(s)")
         # Only the link target can point into the author's tree; the link path itself lives under
         # the scratch HOME, which is inside the author's home whenever their TMPDIR is.
-        strays = [l for l in deployed if PERSONAL.search(l.split(" -> ", 1)[1])]
+        strays = [l for l in deployed if host_paths.PERSONAL.search(l.split(" -> ", 1)[1])]
         check("no planned symlink points into the author's tree", not strays,
               strays[0] if strays else "")
         absolute = [l for l in deployed if "-> /" in l]
@@ -115,18 +89,7 @@ def main() -> int:
               r.stdout.strip())
 
         # 5. No live file may name a path only the author has.
-        offenders = []
-        for p in tracked:
-            rel = str(p.relative_to(clone))
-            if rel in EXEMPT or rel.startswith((".git", *EXEMPT_PREFIXES)):
-                continue
-            try:
-                text = p.read_text()
-            except (UnicodeDecodeError, OSError):
-                continue
-            for i, line in enumerate(text.splitlines(), 1):
-                if PERSONAL.search(line):
-                    offenders.append(f"{rel}:{i}")
+        offenders = list(host_paths.occurrences(clone, tracked))
         check("no live file references the author's machine", not offenders,
               f"{len(offenders)} occurrence(s): {', '.join(offenders[:3])}" if offenders else "")
 

@@ -2949,3 +2949,6 @@ Stall-check and item 123 target branches held before tagging; stranger end-to-en
 
 ## [2026-12-08] implement | file self-improve findings 131-133
 Owner picked all three proposals of the 0.10.0 release-session self-improve review: 131 (lint and pi_sandbox catch host paths in evidence; replaces the ideas line), 132 (publish check covers release tags and promotion), 133 (macOS fresh-install hang leaves a log). Each is planned and ready for agent.
+
+## [2026-12-08] implement | host paths in pressure evidence
+Pi validates the original system prompt and redacts home and agent-folder paths only in saved evidence. Lint and the archive portability check now share the host-path scan and historical exemptions.

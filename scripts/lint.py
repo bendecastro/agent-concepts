@@ -20,6 +20,7 @@ from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import host_paths
 import install_packs
 import kernel_package
 import pi_package
@@ -1086,6 +1087,15 @@ def lint_skill_copies(issues: list[Issue]) -> None:
             issues.append(Issue("WARN", f"skill copies: cannot inspect {display(skills)}: {exc}"))
 
 
+def lint_host_paths(issues: list[Issue]) -> None:
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True)
+    if tracked.returncode:  # The portability check also runs lint on an archive without .git.
+        return
+    paths = (ROOT / name for name in os.fsdecode(tracked.stdout).split("\0") if name)
+    for occurrence in host_paths.occurrences(ROOT, paths):
+        issues.append(Issue("ERROR", f"host path in {occurrence}"))
+
+
 def lint_conflict_markers(issues: list[Issue], root: Path | None = None) -> None:
     """Flag merge-conflict marker lines committed into tracked text files.
 
@@ -1222,6 +1232,7 @@ def main() -> int:
     lint_kernel_copies(issues)
     lint_skill_copies(issues)
     lint_personal_terms(issues)
+    lint_host_paths(issues)
     lint_conflict_markers(issues)
 
     if not issues:

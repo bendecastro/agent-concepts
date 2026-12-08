@@ -14,7 +14,7 @@ Ready for agent: yes
 ## Requirements
 
 1. **Redact at capture.** In `scripts/pi_sandbox.py`, before `prompt_out` is written, replace every occurrence of `os.path.realpath(agent_dir())`, `str(agent_dir())` and `str(Path.home())` (longest first) with `<home>/.pi/agent` or `<home>` respectively, matching the redaction already used in committed evidence. The system-prompt check itself still runs on the unredacted text.
-2. **One pattern, two callers.** Move the host-path pattern (`PERSONAL` in `scripts/portability-check.py`: the home folder and `Sync/CONFIG`) and its exemptions to one place both scripts import, and have `scripts/lint.py` report a match in a tracked, non-exempt file as an ERROR with file and line. `scripts/portability-check.py` keeps its own check (the gate and CI still call it).
+2. **One pattern, two callers.** Move the host-path pattern (`PERSONAL` in `scripts/portability-check.py`: the home folder and the private CONFIG tree under Sync) and its exemptions to one place both scripts import, and have `scripts/lint.py` report a match in a tracked, non-exempt file as an ERROR with file and line. `scripts/portability-check.py` keeps its own check (the gate and CI still call it).
 3. Lint's runtime on this repo grows by no more than one second.
 
 ### Testing decisions
@@ -30,7 +30,7 @@ Ready for agent: yes
 ## Steps
 
 - [x] Redact host paths in `pi_sandbox.py`'s saved `prompt.json`, with its test.
-- [ ] Share the host-path pattern and have `lint.py` report it with its test.
+- [x] Share the host-path pattern and have `lint.py` report it with its test.
 
 ## Outcome
 

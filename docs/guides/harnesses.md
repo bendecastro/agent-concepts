@@ -83,6 +83,7 @@ The `bc-handoff` concept was pressure-tested **PASS 7/7** (after two tunes) and 
 
 ## Portability rules
 
+- **Keep host paths out of pressure evidence.** The Pi sandbox replaces the home and agent-folder paths in saved prompt JSON. Workspace lint and the portability check flag host paths in non-exempt tracked files.
 - **Canon stays harness-neutral.** Edit `concepts/<name>/body/`, not a deployed copy or generated harness variant.
 - **Frontmatter is optional metadata.** Agent Skills-aware harnesses may use it; other harnesses should ignore the YAML block and follow the Markdown body.
 - **Bootstrap beats copying.** If a harness lacks native skills, use a paste/read instruction that points at the canonical file instead of duplicating the concept.
