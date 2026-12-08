@@ -39,7 +39,7 @@ Ready for agent: yes
 
 - [x] Write the landing-only scenario and fixture, and run the baseline three times on the current body
   Done when: the scenario and fixture are in `tests/`, and a results file records three graded runs showing which lines the landing commit holds.
-- [ ] Move the header lines into the landing list, then rerun
+- [x] Move the header lines into the landing list, then rerun (not needed: baseline held 3/3, item stops per Testing decisions)
   Blocked by: Write the landing-only scenario and fixture, and run the baseline three times on the current body
   Done when: 3/3 runs write all four lines, a second-step landing replaces the headers, results and tune rounds are recorded, `CONCEPT.md` test status is updated, and `python3 scripts/lint.py` exits 0. If requirement 3 was needed, the item says so and its scaffold tests pass.
 
