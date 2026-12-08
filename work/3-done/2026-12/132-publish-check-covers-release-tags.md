@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer on the combined 131–133 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in d212b48e).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (870 passed, 5 skipped) on tree d212b48e, 2026-12-08.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -34,3 +39,4 @@ Ready for agent: yes
 
 ## Outcome
 
+`publish-check.py` takes `--tag` (alternative to `--branch`, matched against `tags:` globs) and `--action` (default `git_push`, must be in `allow:`). Deliberate: no match stays the existing `ASK:` with exit 2 rather than a new "NO MATCH" string, because callers and the portability check already read `ASK:`; the release guide says `ASK:` means ask the owner. Branch mode now also requires the action in `allow:` (fails closed; the owner's rules all list `git_push`), and a test fixture's `allow: [push]` became `git_push`. A non-list `tags:`/`branches:` fails closed (review follow-up). Example policy and release guide steps 8 and 12 updated. The owner rule to paste is drafted in the run's b132 report (the owner adds it).

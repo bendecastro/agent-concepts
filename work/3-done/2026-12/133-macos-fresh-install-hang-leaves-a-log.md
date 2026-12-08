@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · anthropic/claude-haiku-5-5:high
+Review: pass (independent reviewer on the combined 131–133 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in d212b48e).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (870 passed, 5 skipped) on tree d212b48e, 2026-12-08.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -32,3 +37,4 @@ Ready for agent: yes
 
 ## Outcome
 
+`scripts/fresh_install_test.py` stamps each command with `HH:MM:SS` and fails a command that runs past 300 s (`FRESH_INSTALL_COMMAND_TIMEOUT` overrides), naming it with its partial stdout and stderr; a timeout fails even with `check=False`. `.github/workflows/gate.yml` gives the fresh-install job `timeout-minutes: 10`. Acceptance is the next CI run on master, not yet observed.
