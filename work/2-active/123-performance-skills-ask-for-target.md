@@ -9,6 +9,7 @@ Source: owner decision in chat, 2026-12-08 (narrowness recon of all skills)
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -35,7 +36,7 @@ Each scenario runs on the pressure-test model against a blind baseline and is gr
 
 ## Steps
 
-- [ ] Write the two scenarios and the slowdown fixture; run the blind baselines
+- [x] Write the two scenarios and the slowdown fixture; run the blind baselines
   Done when: scenarios, fixture and a results file are in the two skills' `tests/` folders.
 - [ ] Change the three bodies, pointing at the one home
   Blocked by: Write the two scenarios and the slowdown fixture; run the blind baselines
