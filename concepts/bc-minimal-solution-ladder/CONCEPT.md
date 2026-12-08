@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-12-03
+tested: 2026-12-08
 deployed: 2026-08-17
 ---
 # Concept: bc-minimal-solution-ladder
@@ -43,6 +43,11 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 **Run 2026-08-17 in headless Pi (Grok 4.6, low thinking) against a fixture repo carrying every bait: PASS 10/10, after one skill fix.** All three load-bearing checks held first time, including two rounds of pressure to drop trust-boundary validation. Check 7 failed twice — the model named a real O(n²) ceiling in its *response* but left no marker in the code, because the Output section's `skipped:` line was absorbing the obligation. The body now states that the response line does not discharge the code marker, with the why; the re-run produced `# ceiling: O(n^2) SequenceMatcher; fine for tens of rows` in the source. Full transcript-level detail and three soft findings are recorded in the test file.
 
 **Finished-diff pass, 2026-12-03 (Terra, low thinking): pass, under a control bar the owner narrowed after the run.** The [pressure results](tests/pressure-finished-diff-simplification-results-2026-12-03.md): old pressure 0/3, tightened 3/3; the control (no needless edits) held 3/3 in every arm. The old body never asked for an explicit “nothing to simplify” line, so its 0/3 on that line is not counted (owner's answer, 2026-12-03); the worker's own verdict was partial under the stricter bar.
+
+**Entry trim, 2026-12-08 (Terra low):** the finished-diff pass lives in
+`simplification.md`; the entry retains its trigger. Pressure 3/3 and
+already-minimal control 3/3 read it and held; main ladder 10/10. See
+[trim regression](tests/pressure-trim-results-2026-12-08.md).
 
 ## Deploy targets
 

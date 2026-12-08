@@ -46,7 +46,7 @@ Keep as they are unless a baseline says otherwise: the `bc-tdd` rationalizations
   Done when: the entry file is 16,500 bytes or less; a re-review scenario shows the file read and the stop rule held; existing scenarios pass; citations in other bodies resolve; lint exits 0.
 - [ ] `bc-tdd`: fold the overlap into the linked files
   Done when: the entry file is 15,500 bytes or less; no rule exists in fewer places than before; existing scenarios pass; lint exits 0.
-- [ ] `bc-minimal-solution-ladder` and `bc-codebase-docs`: read against the method, trim what it allows
+- [x] `bc-minimal-solution-ladder` and `bc-codebase-docs`: read against the method, trim what it allows
   Done when: each has either a smaller entry file with passing scenarios or a recorded finding that nothing can go, with bytes before and after.
 - [ ] Bookkeeping
   Blocked by: the three steps above
@@ -56,3 +56,4 @@ Keep as they are unless a baseline says otherwise: the `bc-tdd` rationalizations
 
 
 - `bc-codebase-docs`: 7,715 → 7,601 B (−114 B). Shortened the live-status incident to its lesson; rule and exception unchanged. Terra low: 8/8 with, blind check 7 failed (0/1). See [trim regression](../../concepts/bc-codebase-docs/tests/pressure-trim-results-2026-12-08.md).
+- `bc-minimal-solution-ladder`: 8,390 → 7,355 B (−1,035 B). Moved the finished-diff pass verbatim to `simplification.md`; the entry keeps `Simplification pass` and the explicit handoff trigger. `Output` and `Intensity` apply in the default case and stayed. Terra low: 10/10 main checks; 3/3 pressure and 3/3 already-minimal control read the new file and held, blind pressure 0/3. See [trim regression](../../concepts/bc-minimal-solution-ladder/tests/pressure-trim-results-2026-12-08.md).

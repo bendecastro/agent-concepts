@@ -2889,3 +2889,6 @@ Moved migration, scaffold-output and existing-project validation details out of 
 
 ## [2026-12-08] implement | trim bc-codebase-docs entry
 Shortened the live-status incident to its lesson; the Why, source pointer and existing-log exception stay. Terra low regression held 8/8; blind rank pressure failed.
+
+## [2026-12-08] implement | trim bc-minimal-solution-ladder entry
+Moved the finished-diff pass unchanged behind its review/handoff trigger; retained the cited heading. Terra low: main 10/10, moved-block pressure 3/3 and control 3/3.
