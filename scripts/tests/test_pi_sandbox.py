@@ -127,7 +127,7 @@ from hypothesis import example, given, settings, HealthCheck, strategies as st  
 
 
 @settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
-@given(text=st.text(alphabet=st.characters(blacklist_characters="/<>"), max_size=30))
+@given(text=st.text(alphabet=st.characters(blacklist_categories=("Cs",), blacklist_characters="/<>"), max_size=30))
 @example(text='"quoted" \\ résumé\n')
 @example(text="")
 def test_checked_run_redacts_host_paths_only_in_the_saved_prompt(tmp_path, monkeypatch, text):
