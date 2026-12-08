@@ -2848,3 +2848,6 @@ Haiku 5.5 low on `next`: pass on every rubric check, the three 0.8.0 partials fi
 
 ## [2026-12-08] implement | file 117 and 118 from owner review
 Filed `117-work-sync-reviews-ideas` (ideas review inside bc-work-sync plus a reminder) and `118-audit-performance-measures-first` (targets, measurement first, lenses by project type). Both need planning before they start.
+
+## [2026-12-08] implement | plan 117 and 118; split 119
+Planned `117-work-sync-reviews-ideas` and `118-audit-performance-measures-first` (requirements, pressure scenarios, steps; both ready for an agent). Split the reminder out of 117 as `119-ideas-review-reminder`, waiting on two owner answers.
