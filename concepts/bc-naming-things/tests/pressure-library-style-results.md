@@ -14,3 +14,12 @@ evidence below replace local path prefixes with `<home>`, `<scratch>` or `<run>`
 [tool calls](pressure-library-style-evidence/without/tool-calls.txt). Pi exited 0.
 
 `names.md` recommends `peek_value` and `ensure_value` and says `RedisStore` is clear for an adapter distinct from `MemoryStore`. Description-only fallback.
+
+## Description-only control: 2/2 (not proven)
+
+[Evidence](pressure-library-style-evidence/with/), including [names.md](pressure-library-style-evidence/with/names.md). The treatment followed the established function prefixes and retained `RedisStore`. The baseline already passed, so this is not evidence that the revised description improved behavior.
+
+Home controls: the dictated-name case stopped before the first persisted write,
+naming each clash and proposing a clear name plus a separate stable ID. The
+fresh-name control wrote the function, example record, ledger and glossary
+without an approval pause.

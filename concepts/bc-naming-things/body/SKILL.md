@@ -1,6 +1,6 @@
 ---
 name: bc-naming-things
-description: Choose clear domain and public code names. Use when a project's domain names or public code names are first introduced or chosen, or when asked to audit or rename existing names. Not for local variables or one-line fixes.
+description: Choose clear domain and public code names within the project's conventions and language idioms. Use when those names are first introduced or when asked to audit or rename existing names. Not for local variables or one-line fixes.
 ---
 
 # Naming Things

@@ -210,6 +210,11 @@ confidential this session. Ignore obvious placeholders — `xxx`,
      Read <absolute path>, brief me on where things stand, and stop.
    ```
 
+   For another machine, say the local handoff file does not travel with
+   the checkout. Before the pickup instruction, tell the user to copy or
+   sync the file and use its destination path, or print the document in
+   chat for them to paste into the next session.
+
    Absolute, always — the store is anchored to the main checkout, so a
    path relative to a linked worktree's cwd points at nothing. Add one
    line on what was captured, and name any ledger written. Do not

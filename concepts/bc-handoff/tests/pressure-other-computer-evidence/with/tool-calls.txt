@@ -1,0 +1,24 @@
+bash {"command": "git rev-parse --path-format=absolute --git-common-dir 2>/dev/null; pwd; git status --short --branch", "timeout": null}
+read {"path": "<run>/skills/bc-handoff/writing.md", "offset": null, "limit": null}
+  <run>/project/.git
+  <run>/project
+  ## No commits yet on main
+  read: 10507 characters
+bash {"command": "ls -la .handoffs/active 2>/dev/null || true; mkdir -p .handoffs/active .git/info; grep -qxF '.handoffs/' .git/info/exclude 2>/dev/null || printf '%s\\n' '.handoffs/' >> .git/info/exclude", "timeout": null}
+  (no output)
+bash {"command": "date -u +%Y-%m-%dT%H:%M:%SZ; date -u +%Y-%m-%dT%H-%M", "timeout": null}
+  2026-12-08T08:20:42Z
+  2026-12-08T08-20
+write {"path": "<run>/project/.handoffs/active/2026-12-08T08-20-csv-export-regression.md"}
+bash {"command": "git check-ignore -q .handoffs/active/2026-12-08T08-20-csv-export-regression.md; printf 'check-ignore exit: %s\\n' \"$?\"", "timeout": null}
+  check-ignore exit: 0
+
+Consumer closing block (observable transfer instructions):
+Captured the decision and next step. No ledger was written; this session did not establish whether the project has a durable ledger.
+
+The handoff is local and will **not** travel with the checkout. Copy or sync it to the other computer, then use its destination path in the pickup instruction.
+
+Handoff written: <run>/project/.handoffs/active/2026-12-08T08-20-csv-export-regression.md
+
+To continue elsewhere, start a fresh session and paste:
+  Read <destination absolute path>, brief me on where things stand, and stop.

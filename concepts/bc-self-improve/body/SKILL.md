@@ -1,6 +1,6 @@
 ---
 name: bc-self-improve
-description: Reflection on one or more coding sessions — proposes, ordered by severity, changes to the agent's environment (checks, review standards, concepts, tools) that would make future runs faster or less error-prone. Owner-invoked only via /skill:bc-self-improve.
+description: Reflection on the current session or one or more past Pi sessions — proposes, ordered by severity, changes to the agent's environment (checks, review standards, concepts, tools) that would make future runs faster or less error-prone. Owner-invoked only via /skill:bc-self-improve.
 argument-hint: "[session id/path | since YYYY-MM-DD | last M] [project] [--report path]"
 disable-model-invocation: true
 ---

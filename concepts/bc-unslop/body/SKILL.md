@@ -1,7 +1,7 @@
 ---
 name: bc-unslop
 description: >
-  Remove the tells that make human-facing text read as machine-generated,
+  Remove the tells that make human-facing English text read as machine-generated,
   and put specifics back in their place. Use for docs, READMEs,
   announcements, emails, blog and marketing copy, research writeups, and
   shipped artifacts like commit messages and PR bodies. Triggers: unslop,
