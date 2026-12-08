@@ -1610,8 +1610,10 @@ __WORKTREE_NUMBERING_RULE__
   writers or none, and your dashboard then shows a tick or a result nobody vouches for.
 - **`Planned by:`, `Built by:`, and `Reviewed by:` record which agent ran each phase.** Write
   `<harness> · <model>:<effort>` (for example `pi · anthropic/claude-opus-5-5:low`, omitting any
-  unknown part) when an item is planned, built, or reviewed, for `work_index.py --json` and
-  dashboards.
+  unknown part), for `work_index.py --json` and dashboards. The planner writes `Planned by:`; the
+  session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
+  reviewers never do.
+  Why: a line with two writers ends up with two values or none, like the tick and results above.
 - **A `Spent:` line records what a finished item cost.** When you finish an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
   the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;
@@ -1745,7 +1747,7 @@ Waiting on owner: <optional: the question that parks this item; delete the line 
 Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept with Ready for agent; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
 Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
-Built by: <optional: <harness> · <model>:<effort>; written when work starts or lands; delete the line until then>
+Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
 Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete the line until then>
 
 ## Steps
