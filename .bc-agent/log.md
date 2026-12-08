@@ -2960,3 +2960,5 @@ The publish checker matches tag globs and allowed actions; the release guide and
 `scripts/fresh_install_test.py` stamps each command with the time and fails a command that runs past 300 s (override `FRESH_INSTALL_COMMAND_TIMEOUT`), naming it with its partial output; the CI fresh-install job gets a 10-minute limit. Review follow-ups: publish-check fails closed on a non-list `tags:`/`branches:`, the host-path scan covers `.github/`, and a home of `/` is not treated as a host path.
 ## [2026-12-08] implement | give the reason for SEO refusals
 The link-scheme and no-pixels rules now state the consequence before the legitimate alternative. Terra low: 3/3 with the final rules for each scenario; neither blind scenario met its full rubric.
+## [2026-12-08] implement | temporary safety copies carry a reason and review date
+Added the retained-copy rule to bc-safe-runs without changing its runner packet, scratch floor or worktree proof. In a synthetic config migration Terra low held 4/4 with the rule vs 2/4 blind; the blind consumer deleted both old copies without asking.

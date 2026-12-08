@@ -1,11 +1,11 @@
 ---
 name: bc-safe-runs
-description: Storage-safe test runs, scratch folders and worktree removal. Use before running tests, making scratch folders, running a full suite, creating a worktree, launching workers or reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
+description: Storage-safe test runs, scratch folders, temporary safety copies and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching workers or reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
 ---
 
 # Safe runs
 
-Rules for running code without filling the disk or losing work. They derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it: it names this machine's guarded test runner and storage health check. The project's own instructions take precedence over it.
+Rules for working without filling the disk or losing recovery material. The test-run and scratch rules derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it: it names this machine's guarded test runner and storage health check. The project's own instructions take precedence over it.
 
 ## Test runs
 
@@ -18,6 +18,12 @@ Rules for running code without filling the disk or losing work. They derive from
 
 <!-- repeated-text-allow: agent-kernel — this module restates the kernel's Storage safety rule for agents that run without the kernel -->
 Make scratch folders (prototypes, throwaway projects, build output, logs; not durable run folders) with `mktemp -d` and no path argument, which uses `$TMPDIR`, or in a git-ignored folder inside your worktree. Never type `/tmp/` into a command, a `CARGO_TARGET_DIR` or a worker's task unless the user named that exact path. Delete the scratch folder before you finish. Why: `/tmp` may be a small RAM-backed disk that also holds agent runner state; one Rust build there took 5.7 GB of 7.7 GB and three agent runs died without a log line.
+
+## Temporary safety copies
+
+When you save a temporary safety copy — for example, a pre-change backup or rescued evidence kept until a recovery is verified — write a `KEEP.md` alongside it with `Reason: <what it protects>` and `Keep until: YYYY-MM-DD` (when you expect to verify the change or recovery). Use an appropriate project-approved location outside disposable scratch. Keep lasting records in their proper home.
+
+At cleanup, treat a passed or missing date as a reason to ask, not permission to delete. Check what the copy protects, even if it has no note, and tell the owner when asking whether to keep or delete it. If there is no answer, leave it in place. Why: a review date prompts a decision without discarding material that may still be needed for recovery.
 
 ## Storage health check
 

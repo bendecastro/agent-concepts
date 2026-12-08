@@ -27,7 +27,7 @@ Scheduled or automatic disposal, migrating existing archives, owner paths/checke
 
 ## Steps
 
-- [ ] **Own and verify the safety-copy rule** (blocked by: none; covers requirements 1–2). **Done when:** `bc-safe-runs` contains the discoverable rule, relationship impacts are recorded, blind/with evidence and status are current, and lint passes. **Out of scope:** scheduling, cleanup of real data, deployment before pressure evidence, and changes to other cleanup contracts.
+- [x] **Own and verify the safety-copy rule** (blocked by: none; covers requirements 1–2). **Done when:** `bc-safe-runs` contains the discoverable rule, relationship impacts are recorded, blind/with evidence and status are current, and lint passes. **Out of scope:** scheduling, cleanup of real data, deployment before pressure evidence, and changes to other cleanup contracts.
 
 ## Outcome
 
