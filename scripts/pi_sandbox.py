@@ -215,10 +215,21 @@ def fresh_home_env(environ, home):
 
 
 def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, replace_process=True,
-                host_home=None):
+                host_home=None, host_agent_dir=None):
     problems, sections = check_system_prompt(command, cwd, pattern, host_home)
     if prompt_out and sections is not None:
-        Path(prompt_out).write_text(json.dumps(sections, ensure_ascii=False, indent=1), encoding="utf-8")
+        paths = {str(Path.home()): "<home>"}
+        if host_home:
+            paths[host_home] = "<home>"
+        for directory in (agent_dir(), host_agent_dir):
+            if directory is not None:
+                paths[str(directory)] = paths[os.path.realpath(directory)] = "<home>/.pi/agent"
+        # Match the JSON-escaped spelling, including occurrences in keys, without changing sections.
+        replacements = {json.dumps(path, ensure_ascii=False)[1:-1]: value for path, value in paths.items()}
+        alternatives = "|".join(map(re.escape, sorted(replacements, key=len, reverse=True)))
+        text = re.sub(alternatives, lambda match: replacements[match[0]],
+                      json.dumps(sections, ensure_ascii=False, indent=1))
+        Path(prompt_out).write_text(text, encoding="utf-8")
     if problems:
         for problem in problems:
             print(f"pi_sandbox: {problem}", file=sys.stderr)
@@ -264,8 +275,9 @@ def main(argv):
         print("pi_sandbox: --fresh-home found no provider: pass --provider or --model <provider>/<id>",
               file=sys.stderr)
         return 2
-    pattern = personal_terms()  # the host's denylist and home, read before HOME changes
+    pattern = personal_terms()  # read host paths and denylist before HOME changes
     host_home = str(Path.home())
+    host_agent_dir = agent_dir()
     # SIGTERM (timeout, process killers) must unwind the stack so the credential copy is deleted.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     stack = contextlib.ExitStack()
@@ -280,7 +292,7 @@ def main(argv):
         os.environ.clear()
         os.environ.update(env)
         return checked_run(command, cwd, check_only, prompt_out, pattern, replace_process=False,
-                           host_home=host_home)
+                           host_home=host_home, host_agent_dir=host_agent_dir)
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

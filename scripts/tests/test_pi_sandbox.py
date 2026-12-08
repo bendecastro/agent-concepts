@@ -123,7 +123,40 @@ def test_mask_plan_resolves_symlinks_and_skips_absent_files(sandbox, tmp_path):
 
 # --fresh-home: Pi runs with HOME set to a temporary folder holding only one provider's auth.
 
-from hypothesis import given, settings, HealthCheck, strategies as st  # noqa: E402
+from hypothesis import example, given, settings, HealthCheck, strategies as st  # noqa: E402
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(text=st.text(alphabet=st.characters(blacklist_characters="/<>"), max_size=30))
+@example(text='"quoted" \\ résumé\n')
+@example(text="")
+def test_checked_run_redacts_host_paths_only_in_the_saved_prompt(tmp_path, monkeypatch, text):
+    home = tmp_path / 'host "home"'
+    real_agent = home / "synced" / "agent"
+    real_agent.mkdir(parents=True, exist_ok=True)
+    agent = home / ".pi" / "agent"
+    agent.parent.mkdir(exist_ok=True)
+    if not agent.is_symlink():
+        agent.symlink_to(real_agent)
+    project = tmp_path / "project"
+    if not project.exists():
+        subprocess.run(["git", "init", "-q", str(project)], check=True)
+    instructions = f"Use {real_agent}/rules.md and {agent}/config.json."
+    (project / "AGENTS.md").write_text(instructions, encoding="utf-8")
+    sections = {
+        "project_context": instructions,
+        "extra": [text, {f"{home}/file": f"{agent} and {real_agent} and {home}"}],
+    }
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("PI_CODING_AGENT_DIR", raising=False)
+    monkeypatch.setattr(pi_sandbox, "read_system_sections", lambda *_: sections)
+    output = tmp_path / "prompt.json"
+
+    assert pi_sandbox.checked_run(["pi"], project, True, output, pattern=None) == 0
+    assert json.loads(output.read_text(encoding="utf-8")) == {
+        "project_context": "Use <home>/.pi/agent/rules.md and <home>/.pi/agent/config.json.",
+        "extra": [text, {"<home>/file": "<home>/.pi/agent and <home>/.pi/agent and <home>"}],
+    }
 
 ENV_PI = r'''#!/usr/bin/env python3
 import json, os, sys

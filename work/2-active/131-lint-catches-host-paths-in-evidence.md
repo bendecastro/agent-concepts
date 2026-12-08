@@ -29,7 +29,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Redact host paths in `pi_sandbox.py`'s saved `prompt.json`, with its test.
+- [x] Redact host paths in `pi_sandbox.py`'s saved `prompt.json`, with its test.
 - [ ] Share the host-path pattern and have `lint.py` report it with its test.
 
 ## Outcome
