@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -81,6 +82,22 @@ class FreshInstallCheckTest(unittest.TestCase):
 
     def test_helper_exists_in_the_source(self):
         self.assertTrue((fit.ROOT / "concepts" / fit.HELPER_SKILL / "body" / fit.HELPER_RELPATH).is_file())
+
+
+def test_command_past_its_timeout_fails_naming_the_command(tmp_path, monkeypatch):
+    monkeypatch.setenv(fit.COMMAND_TIMEOUT_ENV, "0.5")
+    box = fit.Sandbox(tmp_path, "hang")
+    args = (sys.executable, "-c", "import time; time.sleep(30)")
+    with pytest.raises(fit.CheckFailed) as info:
+        box.run(*args)
+    assert " ".join(args) in str(info.value)
+    assert "0.5 seconds" in str(info.value)
+
+
+def test_each_printed_command_is_stamped_with_the_time(tmp_path, capsys):
+    box = fit.Sandbox(tmp_path, "stamp")
+    box.run(sys.executable, "-c", "pass")
+    assert re.match(r"\d\d:\d\d:\d\d  \$ " + re.escape(sys.executable) + r" -c pass\n", capsys.readouterr().out)
 
 
 def test_npx_pack_alias_completes_without_the_unrelated_helper(tmp_path, monkeypatch):

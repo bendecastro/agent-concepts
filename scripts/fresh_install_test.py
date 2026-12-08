@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,6 +112,12 @@ if (command) {
 await session._prepareRun({ messageType: "user", prompt: "check", images: [] });
 console.log(JSON.stringify(session.systemPrompt));
 """
+
+
+# A command that runs longer than this fails the check, naming the command; the limit is
+# overridable by this environment variable (seconds).
+COMMAND_TIMEOUT_SECONDS = 300
+COMMAND_TIMEOUT_ENV = "FRESH_INSTALL_COMMAND_TIMEOUT"
 
 
 class CheckFailed(Exception):
@@ -194,9 +201,19 @@ class Sandbox:
         }
 
     def run(self, *args: str, check: bool = True) -> str:
-        print("  $", " ".join(args), flush=True)
-        proc = subprocess.run(args, cwd=self.cwd, env=self.env, stdin=subprocess.DEVNULL,
-                              capture_output=True, text=True, timeout=600)
+        stamp = datetime.now().strftime("%H:%M:%S")
+        print(f"{stamp}  $", " ".join(args), flush=True)
+        timeout = float(os.environ.get(COMMAND_TIMEOUT_ENV, COMMAND_TIMEOUT_SECONDS))
+        try:
+            proc = subprocess.run(args, cwd=self.cwd, env=self.env, stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            partial = exc.stdout or ""
+            if isinstance(partial, bytes):
+                partial = partial.decode(errors="replace")
+            raise CheckFailed(f"{' '.join(args)} did not finish within {timeout:g} seconds "
+                              f"(stopped; set {COMMAND_TIMEOUT_ENV} to change the limit). "
+                              f"Partial output:\n{partial}") from exc
         if check and proc.returncode != 0:
             raise CheckFailed(f"{args[0]} exited {proc.returncode}:\n{proc.stdout}\n{proc.stderr}")
         return proc.stdout

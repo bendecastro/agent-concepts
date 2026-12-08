@@ -21,6 +21,8 @@ jobs:
   # Installs this checkout through each install method in a fresh HOME (scripts/fresh_install_test.py).
   # macOS runs only this job: the gate needs Bash 4 (mapfile) and GNU tools.
   fresh-install:
+    # A normal run takes 30 to 70 seconds; a stuck step should fail the job, not hold it for hours.
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:

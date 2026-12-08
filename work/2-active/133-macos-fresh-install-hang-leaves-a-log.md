@@ -28,7 +28,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Timestamp commands and fail timed-out commands by name in `fresh_install_test.py`, with the test, and add the job timeout in `gate.yml`.
+- [x] Timestamp commands and fail timed-out commands by name in `fresh_install_test.py`, with the test, and add the job timeout in `gate.yml`.
 
 ## Outcome
 
