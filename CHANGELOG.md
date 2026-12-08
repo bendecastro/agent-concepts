@@ -9,6 +9,35 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-08
+
+The ideas file now gets reviewed: `bc-work-sync` gives every idea a verdict, and the work index reminds you when the file is due. `bc-audit-performance` starts from agreed targets and measurements for any kind of project, and three other performance skills ask what counts as fast enough. Seven skills now handle the cases their descriptions promised or say what they do not cover. Eleven of the most-loaded or largest skills are shorter: detail moved into files loaded only when needed.
+
+### Added
+
+- `bc-work-sync`: the approval plan has an ideas section that gives every line of `work/0-ideas.md` one verdict (promote, remove with evidence, or keep) and records `Last reviewed:`.
+- Work index: when the ideas file has lines and its last review is older than the project's interval, `work_index.py` prints a reminder once per period. New projects ignore the reminder record in `.gitignore`; `bc-setup-project` tells existing projects how to add the line ([migration](concepts/bc-setup-project/body/MIGRATIONS.md#ideas-review-reminders)).
+
+### Changed
+
+#### Performance
+
+- `bc-audit-performance` and `bc-council-audit-performance`: agree journeys, workloads and a target per journey first, measure locally before reading bottleneck code, and use sections by project type instead of six patterns from one kind of app.
+- `bc-diagnosing-bugs`, `bc-optimize-code` and `bc-performance-guardrails`: ask for the owner's target, or record that there is none, before judging something slow.
+
+#### Skills that say what they cover
+
+- `bc-code-review`, `bc-safe-runs`, `bc-usability-testing`, `bc-handoff`, `bc-self-improve`, `bc-naming-things` and `bc-unslop` either handle the situation their description promised (other languages and runners, other harnesses, other machines, command-line products) or name it as out of scope.
+- Workspace manual: a new or changed skill is pressure-tested on at least one project unlike the one it came from, and its description names its limits.
+
+#### Shorter skills
+
+- Trimmed entry files, with detail moved unchanged into supporting files: `bc-code-review`, `bc-tdd`, `bc-minimal-solution-ladder`, `bc-codebase-docs`, `bc-plan-to-pipeline`, `bc-durable-subagents`, `bc-self-improve`, `bc-improve-codebase-architecture`, `bc-pipeline-to-done`, `bc-setup-project` and `bc-seo`.
+
+#### Subagents
+
+- `bc-durable-subagents` (Pi): judge whether a child is still working by the age of its log files, not by the status line's "last activity".
+
 ## [0.9.0] - 2026-12-08
 
 The agent kernel is shorter: five rules current models follow without being told are gone, and a line cap keeps it from growing back. The pipeline gains review-only steps and optional `Built by:`, `Planned by:` and `Reviewed by:` lines on work items; review loops get clearer stop wording; and several scaffold and work-index fixes land.
@@ -351,7 +380,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...v0.7.0
