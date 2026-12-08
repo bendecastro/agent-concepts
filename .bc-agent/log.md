@@ -2974,3 +2974,6 @@ Added one sentence to the Automated checks candidate, listed the tests and CI au
 
 ## [2026-12-08] test | size performance guardrail cadence to the risk
 Kept one gate entry point and recorded cost and cadence for short and full checks. Terra low held the four-minute case and all three existing scenarios after a cadence tune; the blind case ran the full soak on every change.
+
+## [2026-12-08] test | tests and CI audit on two project types
+Terra low held 12/12 with the skill versus 2/12 blind. Tightened the first-action note and required an agent prediction even without an owner expectation. Deployment waits for the integrating checkout.

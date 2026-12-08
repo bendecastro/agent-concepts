@@ -1623,7 +1623,7 @@
       "to": "bc-file-findings",
       "relation": "loads",
       "required": true,
-      "when": "when filing after the owner picks",
+      "when": "filing after the owner picks",
       "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
       "reason": "Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence."
     },

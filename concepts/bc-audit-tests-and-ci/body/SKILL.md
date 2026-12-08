@@ -11,7 +11,7 @@ Audit a project's tests, local gate and CI: what each costs, what it catches and
 
 ## Write expectations first
 
-Before any audit reading or search, start the report draft with a note with the owner's expectation and your own as separate hypotheses, not conclusions. Use answers already given; record “none stated” if the owner gave no view. E.g. “Owner: CI takes longest. Agent: the local gate repeats CI's slowest check.” Keep the original note unchanged as you read; carry it into the final table. Why: audit claims that reverse a starting belief are as important as ones that confirm it.
+Make writing the owner's and your own expectations as separate hypotheses the first audit action, even before a directory listing, git status or search. If the report destination isn't known yet, use a unique temporary note (`mktemp` on Unix); remove it after carrying the hypotheses into the report. Record “none stated” only for an owner who gave no view; always make your own testable prediction. E.g. “Owner: CI takes longest. Agent: the local gate repeats CI's slowest check.” Keep the original note unchanged as you read; carry it into the final table. Why: audit claims that reverse a starting belief are as important as ones that confirm it.
 
 ## 1. Explore the records
 

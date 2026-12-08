@@ -7,7 +7,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- loads `bc-file-findings` — required, when when filing after the owner picks.
+- loads `bc-file-findings` — required, when filing after the owner picks.
   Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence.
   Source: [body/SKILL.md](body/SKILL.md#5-file-through-the-projects-workflow)
 

@@ -17,7 +17,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Filing rules, numbering, work_index checks and planning handoff live in bc-file-findings.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
-- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when when filing after the owner picks.
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when filing after the owner picks.
   Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence.
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
 
