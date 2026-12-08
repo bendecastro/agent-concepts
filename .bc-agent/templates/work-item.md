@@ -9,6 +9,9 @@ Kind: <optional: security, bug, build, architecture, performance, tests, feature
 Source: <optional: the skill or review that produced this item, e.g. bc-plan-to-pipeline; delete the line when unknown>
 Planned: <written by bc-plan-to-pipeline once it has planned this item, e.g. bc-plan-to-pipeline 2026-11-24; delete the line until then>
 Dependencies: <required with Ready for agent: yes: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
+Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
+Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
+Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete the line until then>
 
 ## Steps
 

@@ -148,6 +148,12 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   the item's `Rounds:` line. Reviewers never edit the item.
   Why: two rules that each named a different owner for the same line leave a project with two
   writers or none, and your dashboard then shows a tick or a result nobody vouches for.
+- **`Planned by:`, `Built by:`, and `Reviewed by:` record which agent ran each phase.** Write
+  `<harness> · <model>:<effort>` (for example `pi · anthropic/claude-opus-5-5:low`, omitting any
+  unknown part), for `work_index.py --json` and dashboards. The planner writes `Planned by:`; the
+  session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
+  reviewers never do.
+  Why: a line with two writers ends up with two values or none, like the tick and results above.
 - **Several items may be active at once.**
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.

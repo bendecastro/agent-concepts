@@ -625,7 +625,8 @@ Arrived in: unreleased
 Since 2026-12-07 `work_index.py --json` exposes `built_by`, `planned_by`, and `reviewed_by`
 under `header`, and Work items rules + `work-item.md` document `Planned by:`, `Built by:`, and
 `Reviewed by:` (`<harness> · <model>:<effort>`). Check:
-`grep -n "built_by" .bc-agent/scripts/work_index.py` prints nothing. To adopt it, copy the
-updated `work_index.py` to `.bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
+`grep -n "built_by" .bc-agent/scripts/work_index.py` or `grep -n "Built by:" .bc-agent/AGENTS.md`
+prints nothing. To adopt it, run
+`cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
 `Reviewed by:` rule and template lines from a fresh scaffold into `.bc-agent/AGENTS.md` and
 `.bc-agent/templates/work-item.md`.
