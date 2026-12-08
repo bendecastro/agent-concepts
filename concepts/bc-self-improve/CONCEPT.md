@@ -12,6 +12,7 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Design decisions
 
+- **Check proposals state cost and cadence (2026-12-08, item 134).** One sentence under Automated checks; verified by reading check (one-sentence mechanical rule), no pressure run.
 - **Conditional batch instructions (2026-12-08, item 121).** `batch.md` contains sampling, headless carry-over and report writing. Shared report discovery lives in `report-history.md`; the interactive checkpoint stays in the entry.
 
 - **Scope (2026-12-08, item 124).** The description promises retrospective support for Pi sessions only; the blind other-harness consumer already asked for transcript evidence, so no behavior change was justified.

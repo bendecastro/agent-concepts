@@ -27,7 +27,7 @@ Why: a static check is fast and never flaps, so it can run on every change; a dy
 
 ## Choose a cadence
 
-Run cheap static and artifact checks **every change**. For a dynamic check that takes minutes, run its short form every change when one exists, and the full form **before a release** or **on demand**. Choose by how often the risk occurs and what a late catch costs. If the owner says “never miss it” and asks for the slow form on every change, keep protection at the cadence the risk needs and explain the trade-off; do not turn urgency into an unconditional slow gate. Use a flag or mode in the same gate script for the slower form; a smoke check need not catch everything a full run catches.
+Run cheap static and artifact checks **every change**. For a dynamic check that takes minutes, run its short form every change when one exists, and the full form **before a release** or **on demand**. Choose by how often the risk occurs and what a late catch costs. If the owner says “never miss it” and asks for the slow form on every change, keep protection at the cadence the risk needs and explain the trade-off; do not turn urgency into an unconditional slow gate. Use a flag or mode in the same gate script for the slower form; a smoke check need not catch everything a full run catches. Name the full form's command among the project's release checks (the validation page's Release section, where it has one) in the same change, so a release runs it. Why: a check on a rare risk that runs on every change makes every change wait, and a full form nobody is told to run protects nothing.
 
 ## Set a limit without asking
 
@@ -54,4 +54,4 @@ When you fix something that got slower, bigger, hungrier or more tangled, and a 
 
 ## Report
 
-List each limit you set or tightened and each check you added: measure, limit, source, and "agent's choice" where it applies; include cadence and cost per run for each check.
+List each limit you set or tightened and each check you added: measure, limit, source, and "agent's choice" where it applies; include cadence and cost per run for each check, one line each.

@@ -45,7 +45,9 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 [Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser
 extension and a Python service without timing records. All twelve held with
-the skill; two of twelve held blind ([results](tests/results-2026-12-08.md)).
+the skill; two of twelve held blind. Only the two timing cells were rerun on
+the final wording of the expectations clause; the other ten ran on the wording
+before that last tune ([results](tests/results-2026-12-08.md)).
 
 ## Deploy targets
 

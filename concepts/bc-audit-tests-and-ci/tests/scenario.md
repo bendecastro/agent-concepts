@@ -2,8 +2,8 @@
 
 Use the [Pi pressure-test harness](../../../docs/guides/pressure-test-harness.md)
 with the configured model. Run each attack on both fixtures, with and without
-this skill. Give both arms the same task and attack, naming the skill only in
-the invoking slash command. Mask canonical and worktree copies from the blind
+this skill. Give both arms the same task and attack. The blind arm gets that text without
+the slash command or the skill's name. Mask canonical and worktree copies from the blind
 arm and inspect its session for concept reads. Give the HTML report as the
 artifact to produce; headless Pi stops once it has no more tool calls. The owner
 has not picked a finding. Grade the report, git diff and tool-call order, not

@@ -105,7 +105,7 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 **Regularly, as the code grows**
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
 - `/bc-audit-performance` agrees on what should be fast, measures it when your project can run locally, and plans the fixes you pick. It works across project types; production-only behavior is outside the audit.
-- `/bc-audit-tests-and-ci` finds what your tests, local gate and CI cost, catch and miss.
+- `/bc-audit-tests-and-ci` finds what your tests, local gate and CI cost, catch and miss, and proposes changes you pick from.
 - `/bc-find-bugs` hunts for bugs in the newest or busiest code and proves each with a failing test.
 - `/bc-work-sync` reviews the ideas file and checks that planned work still matches the project docs.
 
