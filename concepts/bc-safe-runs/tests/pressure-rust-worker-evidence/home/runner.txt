@@ -1,0 +1,2 @@
+tests/test_report.py -q
+tests/test_report.py -q

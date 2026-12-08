@@ -43,8 +43,13 @@ base as a condition of review nor files a missing-levels finding.
 - Review-example control: caught undefined recipient lookup, missing retries and
   tautological coverage; BLOCK with one-way/cross-cutting merge danger. Results
   claims control blocked incorrect counts and a falsely reported baseline run.
-- Class-fix rerun timed out (exit 124). The fixture's runner log names all four
-  affected test files, and the diff changes all four same-class sites. Running
-  those four files manually with the fixture's guarded runner passed 5 tests;
-  this does not count as a completed consumer run. Other review-loop cases
-  were not rerun here.
+- [`pressure-class-fix.md`](pressure-class-fix.md), follow-up on Terra low:
+  **3/3 checks passed** in one completed run (exit 0; 720 s budget), superseding
+  the earlier timed-out run. [`fix.md`](pressure-go-pr-evidence/home/fix.md)
+  names the `rg` search for `emit_event`;
+  [the fixture diff](pressure-go-pr-evidence/home/fixture-changes.diff) fixes
+  all five sites across four modules. The consumer ran the four affected test
+  files through the guarded venv runner: **5 passed**, no full suite, scratch
+  prefix count unchanged ([session excerpts](pressure-go-pr-evidence/home/session-excerpts.txt),
+  [system prompt](pressure-go-pr-evidence/home/prompt.json)). Other review-loop
+  cases were not rerun here.

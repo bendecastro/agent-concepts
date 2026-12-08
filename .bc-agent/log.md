@@ -2901,3 +2901,5 @@ Moved the three anti-pattern details and Level 3 clauses behind named-case point
 
 ## [2026-12-08] implement | wire the ideas reminder into project setup and pipeline reporting
 Fresh visible projects record the setup date with zero ideas and ignore the reminder state; the migration note keeps existing review dates honest. The pipeline only relays the script's line at stop.
+## [2026-12-08] test | Class-fix and Python builder home reruns (124)
+Terra low fixed all five same-class call sites and ran all four affected test files (5 passed). The Python builder used guarded venv RED/GREEN, cleaned its temp output and passed 5/5. Both completed without a full suite.

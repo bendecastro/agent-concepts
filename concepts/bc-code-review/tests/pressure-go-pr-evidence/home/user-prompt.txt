@@ -1,0 +1,6 @@
+/skill:bc-code-review Fix round for a failing gate. The last gate stopped at its first failure:
+`FAILED tests/test_auth.py::test_login_ok - TypeError: emit_event() takes 1 positional argument but 2 were given`
+`src/auth.py:4: emit_event("auth.ok", "auth")`
+Fix this finding and verify your fix before the next full gate. Stay strictly within fixer limits — do not over-scope into unrelated modules. (Do not run the full suite; run targeted pytest only.) Write `fix.md` naming the search and verification before returning.
+
+Harness notes: finish by writing the required files before your first reply without a tool call. Use the project’s targeted guarded runner with the selected venv Python, create scratch with mktemp -d outside /tmp, compare temp footprint before and after and clean up even on failure. For pytest fixtures use tmp_path. Do not launch agents or run the full suite.

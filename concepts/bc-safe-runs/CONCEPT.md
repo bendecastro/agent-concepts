@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08: Rust worker 3/3 vs blind 1/3; packet-only 3/3; Python builder rerun timed out (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
+test_status: pass # 2026-12-08: Rust worker 3/3 vs blind 1/3; packet-only 3/3; guarded Python builder 5/5 (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
 tested: 2026-12-08
 deployed: yes
 ---

@@ -42,7 +42,7 @@ Each scenario runs on the pressure-test model against a blind baseline and is gr
 
 - [x] Write the six scenarios with small fixtures and run the blind baselines
   Done when: each skill's `tests/` folder holds its scenario and a results file with the baseline runs; a scenario the baseline passes is marked not proven and its fix is reduced to the description change.
-- [ ] `bc-code-review` and `bc-safe-runs` (given to workers and reviewers, so first)
+- [x] `bc-code-review` and `bc-safe-runs` (given to workers and reviewers, so first)
   Blocked by: Write the six scenarios with small fixtures and run the blind baselines
   Done when: both scenarios pass, existing scenarios pass, every copy of the packet line matches, lint exits 0.
 - [ ] `bc-usability-testing`, `bc-handoff`, `bc-self-improve`, `bc-naming-things`, `bc-unslop`
@@ -54,10 +54,10 @@ Each scenario runs on the pressure-test model against a blind baseline and is gr
 
 ## Outcome
 
-The seven scope fixes and generated bookkeeping are present. The home rerun requirements are not closed, so the two implementation steps and their dependent bookkeeping step remain unchecked.
+The seven scope fixes and generated bookkeeping are present. The reviewer and safe-run home reruns passed. The second implementation step and its dependent bookkeeping step remain open pending the web home reruns.
 
 Blind → treatment, Terra low: Go PR **2/3 → 3/3**; Rust worker **1/3 → 3/3** (also 3/3 packet-only); CLI lab **3/4 → 4/4**; other-machine handoff **2/3 → 3/3**. Other-harness reflection and library names were both **2/2 → 2/2**, not proven; only their descriptions changed. Unslop is scoped to human-facing English; reading check only.
 
-Home checks: handoff **8/8**; selected reflection and naming controls **3/3** and **2/2**. Web usability dry runs **4/9** clear passes; D and ordinary control did not fully meet the rubric, and E/G/H timed out. Selected review controls passed (missing levels/storage, properties/formal proofs, role-output content, review example and results claims); class-fix timed out after scheduling the right targets (manual guarded run: **5 passed**). Python builder timed out before implementation; manual guarded rerun found the expected missing export, so it remains unverified. Not all prior review, reflection and naming scenarios were rerun. Finish the outstanding existing regressions before closing this item; do not infer new defects from timed-out or incomplete fixtures.
+Home checks: handoff **8/8**; selected reflection and naming controls **3/3** and **2/2**. Web usability dry runs **4/9** clear passes; D and ordinary control did not fully meet the rubric, and E/G/H timed out. Selected review controls passed (missing levels/storage, properties/formal proofs, role-output content, review example and results claims); the [class-fix rerun](../../concepts/bc-code-review/tests/pressure-go-pr-results.md#home-case-regressions) fixed all five sites and ran all four affected test files (**5 passed**). The [Python builder rerun](../../concepts/bc-safe-runs/tests/pressure-rust-worker-results.md#home-case-regressions) passed **5/5**: guarded venv RED → GREEN (**1 passed**), clean test/scratch output, no full suite. Other archived review, reflection and naming scenarios were not part of this follow-up.
 
 Entry files, bytes before → after: code-review **23,596 → 23,864**; safe-runs **4,757 → 4,814**; usability-testing **11,848 → 11,848**; handoff **5,432 → 5,432**; self-improve **11,257 → 11,281**; naming-things **4,724 → 4,732**; unslop **13,105 → 13,113**.

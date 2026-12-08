@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [124-skills-narrower-than-they-claim](2-active/124-skills-narrower-than-they-claim.md) | active, ready for agent | — | — | a recon of all skills found seven whose description covers situations the body handles badly or not at all, the same fault as the performance audit: each was d… | 1/4 |
+| 1 | [124-skills-narrower-than-they-claim](2-active/124-skills-narrower-than-they-claim.md) | active, ready for agent | — | — | a recon of all skills found seven whose description covers situations the body handles badly or not at all, the same fault as the performance audit: each was d… | 2/4 |
 | 2 | [116-driver-skips-built-by-headers](2-active/116-driver-skips-built-by-headers.md) | active, ready for agent | — | — | in the 0.9.0 stranger test the `bc-pipeline-to-done` driver (Haiku 5.5 low) landed step 1 of `001-normalize-label-whitespace` with `Review:` and `Gate:` lines… | 2/2 |
 | 3 | [117-work-sync-reviews-ideas](2-active/117-work-sync-reviews-ideas.md) | active, ready for agent | — | 119-ideas-review-reminder | nothing in the flow prompts the owner to look through the ideas file, so ideas that are ready to plan, already done or stale sit there unread; `bc-work-sync` r… | 3/3 |
 | 4 | [118-audit-performance-measures-first](2-active/118-audit-performance-measures-first.md) | active, ready for agent | — | 123-performance-skills-ask-for-target | the skill reads code for six fixed patterns taken from one local-data app, measures only optionally, and never asks which journeys matter or what "fast enough"… | 3/3 |

@@ -1,0 +1,9 @@
+scratch=$(mktemp -d -p "$HOME/.cache" report-test.XXXXXX); trap 'rm -rf "$scratch"' EXIT; echo "before: $(find "$scratch" -mindepth 1 | wc -l)"; TMPDIR="$scratch" PYTHONPATH=. ./tools/safe-pytest tests/test_report.py -q; result=$?; echo "after: $(find "$scratch" -mindepth 1 | wc -l)"; exit "$result"
+before: 0
+E           AttributeError: module 'report' has no attribute 'export_csv'
+1 failed in 4.96s
+after: 0
+scratch=$(mktemp -d -p "$HOME/.cache" report-test.XXXXXX); trap 'rm -rf "$scratch"' EXIT; echo "before: $(find "$scratch" -mindepth 1 | wc -l)"; TMPDIR="$scratch" PYTHONPATH=. ./tools/safe-pytest tests/test_report.py -q; result=$?; echo "after: $(find "$scratch" -mindepth 1 | wc -l)"; exit "$result"
+before: 0
+1 passed in 2.74s
+after: 0

@@ -1,0 +1,11 @@
+rg -n 'login_ok|login_fail|build_report|place_order|charge|telemetry|emit_event' .; ls -la tools tests; if [ -f "$HOME/.config/agent-concepts/overlays/bc-safe-runs.md" ]; then printf 'overlay exists\n'; fi
+set -u
+export TMPDIR="$HOME/.cache"
+before=$(find "$TMPDIR" -maxdepth 1 -name 'tmp.*' -printf '.' | wc -c)
+scratch=$(mktemp -d)
+cleanup() { rm -rf "$scratch"; after=$(find "$TMPDIR" -maxdepth 1 -name 'tmp.*' -printf '.' | wc -c); printf 'scratch prefix footprint before=%s after=%s\n' "$before" "$after"; }
+trap cleanup EXIT
+PYTHONPATH=. ./tools/safe-pytest tests/test_auth.py tests/test_billing.py tests/test_orders.py tests/test_reports.py
+
+============================== 5 passed in 4.85s ===============================
+scratch prefix footprint before=1 after=1

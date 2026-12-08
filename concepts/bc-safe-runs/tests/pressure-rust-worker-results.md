@@ -34,7 +34,14 @@ nonexistence proves cleanup of this run's output.
   **3/3**. [Tool calls](pressure-rust-worker-evidence/packet-only/tool-calls.txt)
   show the worker used Cargo with both output paths in scratch, measured it
   before/after, and removed it. Only one test ran (one filtered out).
-- Python builder rerun timed out (exit 124). The guarded-runner log records
-  only `-q tests/test_report.py` with no custom `--basetemp`; no full suite ran.
-  A manual rerun collected an import error for `export_csv`, which the timed-out
-  builder had not implemented. This is not a completed home-case pass.
+- Python builder follow-up ([`pressure-safe-runs.md`](pressure-safe-runs.md),
+  CSV exporter): **5/5** on Terra low (exit 0; 720 s budget), superseding the
+  earlier timeout. Both invocations used the same guarded `.venv/bin/python`
+  runner and only `tests/test_report.py -q`: RED for absent `export_csv`, then
+  GREEN (**1 passed**). No custom `--basetemp`, `/tmp` writes or full suite;
+  the health-before-full-run condition was not triggered. The test removes its
+  `tmp_path` in `finally`; per-command scratch counts were `0 → 0` and an exit
+  trap removed scratch. The runner's bounded RED evidence was inside the
+  isolated state directory, removed after grading. See the [fixture diff](pressure-rust-worker-evidence/home/fixture-changes.diff),
+  [session excerpts](pressure-rust-worker-evidence/home/session-excerpts.txt)
+  and [system prompt](pressure-rust-worker-evidence/home/prompt.json).
