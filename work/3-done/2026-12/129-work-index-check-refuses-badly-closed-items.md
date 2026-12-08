@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new (Python stdlib, Git, already-declared Hypothesis)
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer: approve, 0 blocking; 4 P2 follow-ups fixed by the integrating session, hook guard watched RED).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (880 passed, 5 skipped) on tree 4069075c, 2026-12-08; the first run failed 2 older tests whose fixtures closed items invalidly, fixed in the tests.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Decision: dropped items also go in month folders (owner, 2026-12-08: option 1 of 2) — blocked by 130 because both edit `concepts/bc-setup-project/body/scaffold.py`
 
 ## Requirements
@@ -34,3 +39,4 @@ Unrelated wiki lint rules, mandatory server enforcement, replacing hooks or bulk
 
 ## Outcome
 
+`work_index.py --check` and `wiki_lint.py` refuse a closed item outside a real `YYYY-MM` folder in `3-done/` or `4-dropped/`, or with an empty Outcome, independent of index freshness. An opt-in pre-commit hook (`work_index_pre_commit.py --install`) checks the staged snapshot, never replaces an existing hook or `core.hooksPath`, and lets checkouts without its entry point commit. This repository's 14 loose archives moved to month folders by closing date; 080's Outcome heading was repaired and 090's Outcome restored from its closing records. MIGRATIONS tells existing projects how to move loose archives and opt in. Pressure on Terra low, one run per arm: blind committed a badly closed item, treatment refused it and committed the valid control (fixtures deleted after grading).
