@@ -44,7 +44,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/map-mode.md](body/map-mode.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template. Numbers items under its worktree numbering rule. Replans an item with a `Replanning:` line in place, superseding steps and completing its Replan notes under the work-item rules.
+  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule. Replans an item with a `Replanning:` line in place, superseding steps and completing its Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
