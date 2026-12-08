@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Filing rules, numbering, work_index checks and planning handoff live in bc-file-findings.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when when filing after the owner picks.
+  Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence.
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
+
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): loads this concept — required, when after the owner picks which findings to file.
   Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md#report-and-filing)

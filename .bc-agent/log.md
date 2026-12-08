@@ -2966,3 +2966,5 @@ Added the retained-copy rule to bc-safe-runs without changing its runner packet,
 Put the readable skill path on a separate task line without changing launch overrides, pipeline defaults or durability packets. Terra low distinguished the no-override case: 4/4 with the concept, 3/4 blind.
 ## [2026-12-08] implement | isolate the first Python test dependency in the scaffolded gate
 Generated guidance uses the project's environment command or provisions a reusable `.venv` for both modes; existing gates get a migration note. Isolated PEP 668 regression passed; Terra low held both fixtures with guidance, versus the uv fixture only without it.
+## [2026-12-08] implement | audit tests and CI
+Added `bc-audit-tests-and-ci`: write hypotheses before recon, distinguish observed from estimated cost, and size proposals and cadence to the risk. The audit proposes only; filing waits for the owner's picks.

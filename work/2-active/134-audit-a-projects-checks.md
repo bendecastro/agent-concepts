@@ -1,7 +1,7 @@
 # A skill that audits a project's checks
 
 Why: the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a check costs, what it has caught, or whether it runs more often than its risk needs. A live audit of one project (2026-12-08) found a 45-minute gate of which 20 minutes was one soak added after one incident, unit tests run twice on the same tree, 26 flaky tests with no record, a size limit raised five times to make the check pass, and several user-visible escapes where no test looked. `bc-performance-guardrails` contributed: it says every check runs inside the full gate.
-Done when: a deployed `bc-audit-checks` skill takes any project from "these are our checks" to a ranked, evidence-backed list of changes the owner picks from; it has held under pressure on its origin kind of project and on a different kind; `bc-performance-guardrails` sizes a check's cadence instead of putting everything in the full gate; `bc-self-improve` states the cost and cadence of any check it proposes; and the README's factory section lists the new skill.
+Done when: a deployed `bc-audit-tests-and-ci` skill takes any project from "these are our checks" to a ranked, evidence-backed list of changes the owner picks from; it has held under pressure on its origin kind of project and on a different kind; `bc-performance-guardrails` sizes a check's cadence instead of putting everything in the full gate; `bc-self-improve` states the cost and cadence of any check it proposes; and the README's factory section lists the new skill.
 Stage: next
 Blocked by: nothing
 Kind: feature
@@ -13,7 +13,7 @@ Ready for agent: yes
 
 ## Requirements
 
-### The new skill `bc-audit-checks`
+### The new skill `bc-audit-tests-and-ci`
 
 Owner-invoked (`disable-model-invocation: true`), shaped like `bc-audit-performance` (explore, evidence, report, owner picks, grill, file through `bc-file-findings`). It proposes only; it changes no check. Works for any project type because it reads records (run logs, CI history, git history, work items), not one test tool. Its description states its limits: it does not judge production monitoring, and on a project with no checks it hands off to `bc-setup-project`.
 
@@ -27,7 +27,7 @@ Owner-invoked (`disable-model-invocation: true`), shaped like `bc-audit-performa
 8. **Proposals, sized by common sense.** Each proposal names: the waiting it saves or the blind spot it closes, its evidence tier, and the simplest form that works. Each check gets one of three cadences: every change, before a release, on demand; chosen by how often the risk occurs and what a late catch costs. A proposal that needs new machinery (a ledger service, attestation, a trigger rule set) must say why a flag, a file or a rule in the validation page would not do. Why: in the origin audit thorough recon still proposed heavy machinery, and the owner had to say that "we must catch this" meant at sensible cost.
 9. **Pilot before adopting a tool.** A proposal to adopt a new tool (mutation testing, a new runner, a coverage gate) is filed as a time-boxed pilot on a small part with a stop rule and stated measurements, not as adoption.
 10. **Never weaken silently.** Removing a check, lowering its cadence or loosening a limit is always a proposal the owner picks, with what it stops catching stated in plain words. An owner-chosen limit is never loosened by the audit.
-11. **Report and filing.** Same shape as `bc-audit-performance` step 3 to 5: an HTML report saved under the project's research folder as `<date>-checks-review/` when the "Where things go" table exists (temp directory otherwise), commit subject containing `checks review`, the exact stop question, grilling on picks, filing through `bc-file-findings` with `Kind: tests` and `Source: audit-checks`. Many linked decisions go to a map through `bc-plan-to-pipeline`.
+11. **Report and filing.** Same shape as `bc-audit-performance` step 3 to 5: an HTML report saved under the project's research folder as `<date>-tests-and-ci-review/` when the "Where things go" table exists (temp directory otherwise), commit subject containing `tests and ci review`, the exact stop question, grilling on picks, filing through `bc-file-findings` with `Kind: tests` and `Source: audit-tests-and-ci`. Many linked decisions go to a map through `bc-plan-to-pipeline`.
 
 Keep the entry `SKILL.md` near the size of `bc-audit-performance`'s; put per-ecosystem hints (where run records usually live for common CI systems and runners) in a second file loaded on need.
 
@@ -35,7 +35,7 @@ Keep the entry `SKILL.md` near the size of `bc-audit-performance`'s; put per-eco
 
 12. `bc-performance-guardrails`: replace "Every check runs inside the project's existing full gate; add no separate runner" with: a check runs through the project's existing gate script (no separate runner), at the cadence its risk needs. Cheap static and artifact checks run on every change; a dynamic check that takes minutes runs in a short form on every change when one exists and in full before a release or on demand; the guardrails page records each check's cadence and cost per run. Account for every incoming and outgoing edge in its `RELATIONSHIPS.md`.
 13. `bc-self-improve`: a proposal that adds or changes a check states its cost per run and its cadence (candidate 2, Automated checks).
-14. README "Running it as a software factory": add `/bc-audit-checks` under "Regularly, as the code grows" in the list and the diagram, in one plain sentence.
+14. README "Running it as a software factory": add `/bc-audit-tests-and-ci` under "Regularly, as the code grows" in the list and the diagram, in one plain sentence.
 15. Not in this item: `bc-setup-project` making the scaffolded gate keep a run record. Item `130-scaffold-gate-installs-into-system-python` is changing that skill now; file an ideas line for it instead.
 
 ### Testing decisions
@@ -53,8 +53,8 @@ Keep the entry `SKILL.md` near the size of `bc-audit-performance`'s; put per-eco
 
 ## Steps
 
-- [ ] Write the `bc-audit-checks` concept folder (CONCEPT.md with provenance, body, tests), relationships, index and log entries.
-- [ ] Pressure-test `bc-audit-checks` on the origin-kind and away fixtures; tune until it holds; record results.
+- [x] Write the `bc-audit-tests-and-ci` concept folder (CONCEPT.md with provenance, body, tests), relationships, index and log entries.
+- [ ] Pressure-test `bc-audit-tests-and-ci` on the origin-kind and away fixtures; tune until it holds; record results.
 - [ ] Change `bc-performance-guardrails` and pressure-test the cadence scenario with its regressions.
 - [ ] Change `bc-self-improve` (reading check) and the README factory section; file the two ideas lines.
 - [ ] Deploy, regenerate status and relationship views, run lint.

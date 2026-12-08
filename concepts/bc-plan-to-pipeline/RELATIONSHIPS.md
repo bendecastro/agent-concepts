@@ -61,6 +61,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Structural refactors are sliced through bc-plan-to-pipeline after filing.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence)
 
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): hands off to this concept — required, when many linked decisions need sequencing.
+  Linked choices are mapped in map mode instead of filing disconnected work.
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
+
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.
   For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
   Source: [bc-code-review/body/review-loops.md](../bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing)

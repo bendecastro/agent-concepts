@@ -1,0 +1,52 @@
+---
+test_kind: pressure
+test_status: not-run
+tested: never
+deployed: no
+---
+# Concept: bc-audit-tests-and-ci
+
+Owner-invoked audit of a project's tests, local gate and CI. It traces what runs,
+what people wait for, and what the checks caught, missed or reported as noise.
+It proposes changes but never makes them. It works from records across stacks;
+production monitoring is outside scope, and no checks means a setup handoff.
+
+## Design decisions
+
+- **Hypotheses precede evidence.** Keep the owner's and agent's expectations
+  separate, don't prime readers with them, and reconcile both in the report.
+  A surprising result is a finding, not something to explain away.
+- **Costs and test value need different evidence.** A recorded slow test is a
+  timing lead, not a deletion candidate. In the origin pilot, a test with zero
+  reported kills failed when its behavior was independently broken. A missing
+  record calls for one timed run and a run-record proposal, not estimated facts.
+- **Cadence is part of the proposal.** Match checks to risk frequency and the
+  cost of a late catch. A short check and full soak can guard different things;
+  use the project's runner and the smallest way to select them. Any weaker
+  coverage is an owner decision after describing the detection lost or delayed.
+- **Report, stop, grill, file.** The `tests and ci review` subject makes the report
+  findable in history. This skill names the evidence and trade-off that follow a
+  pick; the shared filing and planning skills own their respective contracts.
+  [Record locations](body/record-locations.md) are hints, not required tools.
+
+## Provenance
+
+- A live audit of a browser-extension project, 2026-12-08, and its scoped
+  mutation pilot: little supported bulk pruning, material repeated soak time,
+  and an independent failure check that contradicted a zero-kill label.
+- Work item 134, *Audit a project's checks* —
+  owner decisions about research first, simple proposals and sensible cadence.
+- [bc-audit-performance](../bc-audit-performance/CONCEPT.md) — staged audit,
+  evidence tiers, visual report and owner selection.
+- [bc-prompting-agents](../bc-prompting-agents/CONCEPT.md) — rule-plus-why and
+  progressive disclosure.
+
+## Tests
+
+[Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser
+extension and a Python service without timing records.
+
+## Deploy targets
+
+Not deployed. After the pressure test holds, deploy via the shared skill bus
+with `scripts/deploy-local-skills.py` from the integrating checkout.

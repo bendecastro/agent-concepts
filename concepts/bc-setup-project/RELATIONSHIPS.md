@@ -89,6 +89,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): hands off to this concept — required, when the project has no checks.
+  Setup owns adding checks when there are none; the audit does not design a first gate.
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md)
+
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a review loop stops for replanning in a project with work items.
   Writes the `Replanning:`, `Rounds:` and superseded-step lines and the Replan notes entry in the formats of the scaffold's work-item rules.
   Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md)

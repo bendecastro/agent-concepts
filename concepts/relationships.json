@@ -1590,6 +1590,51 @@
       "when": "every council performance audit",
       "source": "concepts/bc-council-audit-performance/body/SKILL.md",
       "reason": "Advisor launching, relaying, resuming and pass cap live in bc-council-mode."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-setup-project",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the project has no checks",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md",
+      "reason": "Setup owns adding checks when there are none; the audit does not design a first gate."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "before timing a normal project check without recorded durations",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#1-explore-the-records",
+      "reason": "The existing run-safety contract applies to the single timing run."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner picks candidates with open constraints",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#4-grill-chosen-candidates",
+      "reason": "Grilling resolves cadence and coverage trade-offs before filing."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "when filing after the owner picks",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
+      "reason": "Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-plan-to-pipeline",
+      "relation": "hands_off",
+      "required": true,
+      "when": "many linked decisions need sequencing",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
+      "reason": "Linked choices are mapped in map mode instead of filing disconnected work."
     }
   ]
 }

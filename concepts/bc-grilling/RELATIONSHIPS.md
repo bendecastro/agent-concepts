@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolving open constraints for chosen candidates before filing runs through bc-grilling.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#4-grill-chosen-candidates)
 
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when after the owner picks candidates with open constraints.
+  Grilling resolves cadence and coverage trade-offs before filing.
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#4-grill-chosen-candidates)
+
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): loads this concept — required, when every council plan challenge.
   Asking the owner one question at a time, recommended answer first, has one home in grilling.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
