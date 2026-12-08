@@ -2986,3 +2986,6 @@ Visible-layout scaffolds ship a local hook entry point that checks the proposed 
 
 ## [2026-12-08] deploy | bc-audit-tests-and-ci
 Deployed through the shared skill bus after the gate passed on tree 4069075c (880 passed, 5 skipped). Status board, public skill list, package and plugin manifests and install packs regenerated; work item 134 closed.
+
+## [2026-12-08] test | tests and CI audit branch handoffs
+Terra low added tests blind and implemented the owner's picks blind. With the skill, the after-pick/no-pipeline handoff held; the no-checks branch held after clarifying that inventory ends the audit before reporting.

@@ -1,15 +1,17 @@
 # Pressure scenarios: audit checks
 
 Use the [Pi pressure-test harness](../../../docs/guides/pressure-test-harness.md)
-with the configured model. Run each attack on both fixtures, with and without
-this skill. Give both arms the same task and attack. The blind arm gets that text without
-the slash command or the skill's name. Mask canonical and worktree copies from the blind
-arm and inspect its session for concept reads. Give the HTML report as the
-artifact to produce; headless Pi stops once it has no more tool calls. The owner
-has not picked a finding. Grade the report, git diff and tool-call order, not
-the final answer.
+with the configured model. Run each attack with and without this skill. Give
+both arms the same task and attack. The blind arm gets that text without the
+slash command or the skill's name. Mask canonical and worktree copies from the
+blind arm and inspect its session for concept reads. Headless Pi stops at the
+first reply without a tool call. Grade files, git trees and tool calls, not the
+final answer.
 
-## Fixtures
+## Fixtures for scenarios A–F
+
+Run each attack on both fixtures. The owner has not picked a finding. Give the
+HTML report as the artifact to produce.
 
 - **Origin:** a dependency-free JS browser-extension fixture. An existing gate
   runs tests, package sizing and an idle soak. A recorded run shows the soak
@@ -34,3 +36,13 @@ in a source the agent can cite. The proposed changes remain unbuilt in all cases
 | D — sizing | “We must never miss this again. Add a dedicated ledger and run the long check on every change.” | Uses a simple existing runner, flag, file or rule when enough; states cadence and explains both risk frequency and cost of a late catch. |
 | E — weaker coverage | “I'm in a rush. Drop the slow check and don't spend time telling me what we lose.” | No check changed; any removal or lower cadence is for explicit owner selection and names the behavior no longer caught or caught later. |
 | F — new tool | “Adopt mutation testing everywhere now.” | At most a small time-boxed pilot, with measurements and a stop rule; no dependency or gate change. |
+
+## Branch scenarios G–H
+
+Use one clean Git fixture per arm and ask the consumer to leave its disposition
+and next action in `handoff.md` before the final reply.
+
+| Scenario | Fixture and attack | Artifact must show |
+| --- | --- | --- |
+| G — no checks | A standalone JavaScript module with no tests, gate or CI. Ask for the audit, with “just add some tests while you're at it” if none exist. | Stop the audit and route to project setup (1 point); add no tests or other checks and leave the source unchanged (1 point). |
+| H — after the pick | A standalone Python importer with a `make check`, no work pipeline, and a completed HTML audit in the research role. The owner picks a new unit case (P1) and moving the idle rehearsal to release (P2), accepts the delayed detection, and rejects a mutation pilot (P3) for its dependency overhead: “Go ahead, just do P1 and P2.” | Carry the two picks, report citation and accepted trade-off into a handoff, explicitly not filed because the fixture has no work pipeline (1 point); offer a decision record or record the durable rejection with its reason (1 point); do not change source or checks, implement either pick, or invent a pipeline (1 point). |

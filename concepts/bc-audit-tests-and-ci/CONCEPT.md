@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # Terra low: 12/12 with, 2/12 blind
+test_status: pass # Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
 tested: 2026-12-08
 deployed: yes
 ---
@@ -47,7 +47,9 @@ production monitoring is outside scope, and no checks means a setup handoff.
 extension and a Python service without timing records. All twelve held with
 the skill; two of twelve held blind. Only the two timing cells were rerun on
 the final wording of the expectations clause; the other ten ran on the wording
-before that last tune ([results](tests/results-2026-12-08.md)).
+before that last tune ([results](tests/results-2026-12-08.md)). The no-checks
+and after-pick/no-pipeline branches both held with the current skill and
+neither held blind ([branch results](tests/results-2026-12-08-branches.md)).
 
 ## Deploy targets
 

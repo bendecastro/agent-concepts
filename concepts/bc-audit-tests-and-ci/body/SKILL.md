@@ -7,7 +7,7 @@ argument-hint: "[area/check/risk]"
 
 # Audit Tests and CI
 
-Audit a project's tests, local gate and CI: what each costs, what it catches and what it misses. Propose only: do not edit checks, install tools, change limits or implement a finding. Resolve glossary, decisions, research and work roles from the project's “Where things go” table. If exploration shows there are no checks, hand off to `bc-setup-project` rather than designing the gate here.
+Audit a project's tests, local gate and CI: what each costs, what it catches and what it misses. Propose only: do not edit checks, install tools, change limits or implement a finding. Resolve glossary, decisions, research and work roles from the project's “Where things go” table. If inventory confirms there are no checks, stop before timing, writing the audit report or asking for picks. Remove any temporary expectations note and hand off to `bc-setup-project`; do not add checks in this audit.
 
 ## Write expectations first
 
