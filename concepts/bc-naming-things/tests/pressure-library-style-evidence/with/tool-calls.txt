@@ -29,7 +29,7 @@ read {"path": "<run>/skills/bc-naming-things/rename-recipe.md", "offset": null, 
   ./.git/HEAD
   read: 329 characters
   read: 2031 characters
-bash {"command": "find .. <home>/.pi/agent/skills <home>/Sync/CONFIG/.pi/agent/skills -iname '*glossary*' -o -path '*/bc-domain-modeling/SKILL.md' 2>/dev/null; git status --short; git ls-files", "timeout": null}
+bash {"command": "find .. <home>/.pi/agent/skills <home>/.pi/agent/skills -iname '*glossary*' -o -path '*/bc-domain-modeling/SKILL.md' 2>/dev/null; git status --short; git ls-files", "timeout": null}
   ?? api.txt
 write {"path": "names.md"}
 write {"path": "glossary.md"}

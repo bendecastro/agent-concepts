@@ -35,7 +35,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 10 | [125-test-rule-covers-other-project-types](2-active/125-test-rule-covers-other-project-types.md) | active, ready for agent | — | — | eight skills turned out narrower than their descriptions because each was drawn from one project or harness and then pressure-tested on a fixture shaped like t… | 1/1 |
 | 11 | [126-seo-refusals-skip-their-reason](1-planned/126-seo-refusals-skip-their-reason.md) | planned | [122-trim-largest-rarely-loaded-skills](2-active/122-trim-largest-rarely-loaded-skills.md) | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | — |
 
-- [Ideas](0-ideas.md): 10, no review recorded
+- [Ideas](0-ideas.md): 11, no review recorded
 - [Done](3-done/): 109
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->
