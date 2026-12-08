@@ -106,6 +106,7 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
 - `/bc-audit-performance` looks over the codebase for what makes the app slow and plans the fixes you pick.
 - `/bc-find-bugs` hunts for bugs in the newest or busiest code and proves each with a failing test.
+- `/bc-work-sync` reviews the ideas file and checks that planned work still matches the project docs.
 
 **As needed**
 
@@ -113,7 +114,6 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 |---|---|
 | A release is coming, or the code handles logins, payments or personal data | `/bc-security-audit` |
 | Before a release, or after big changes to what users see and click | `/bc-usability-testing` |
-| The list of planned work no longer matches what is actually happening | `/bc-work-sync` |
 | The project's agent notes contradict each other or have gone stale | `/bc-wiki-maintain` |
 
 ```mermaid
@@ -220,7 +220,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | Skill | What it does | How it starts |
 |---|---|---|
 | [bc-handoff](concepts/bc-handoff/body/SKILL.md) | Writes down where a session got to, so another session, agent or day can pick up right where it left off. | automatically |
-| [bc-work-sync](concepts/bc-work-sync/body/SKILL.md) | Checks that the project's list of planned work matches its docs: finds missing, finished or stale items and proposes fixes before changing anything. | [`/bc-work-sync`](docs/guides/workflows.md#bc-work-sync) |
+| [bc-work-sync](concepts/bc-work-sync/body/SKILL.md) | Reviews ideas and checks planned work against the project docs. Proposes idea verdicts and fixes before changing anything. | [`/bc-work-sync`](docs/guides/workflows.md#bc-work-sync) |
 
 **Dashboard.** Each project's work items are machine-readable. `python3 .bc-agent/scripts/work_index.py --json` prints every item as JSON (stage, steps, blockers, holding agent, review and gate results, time and cost), and `python3 .bc-agent/scripts/work_spent.py <item>` estimates one item's time and cost from session files. See the [work-data reference](concepts/bc-setup-project/body/work-data.md) for fields and [workflows.md § Building your own dashboard](docs/guides/workflows.md#building-your-own-dashboard) to build a dashboard on them.
 

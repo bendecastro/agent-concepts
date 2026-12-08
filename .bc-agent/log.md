@@ -2865,3 +2865,5 @@ A recon of role-default skills showed a default reaches a subagent as a list ent
 Manual Test operation now asks for one scenario on a different kind of project and a description that names its limits; pressure-test guide says how to pick the away fixture. Reading check only (manual, not a skill).
 ## [2026-12-08] test | reproduce pipeline landing-header omission
 The unchanged driver body wrote both agent headers and both result lines in 3/3 isolated Terra-low landing commits. Item 116 stops without a wording change per its reproduce-first rule; the full stranger-drain omission is not explained by this result.
+## [2026-12-08] implement | work sync reviews the ideas file
+Work item 117 adds evidence-backed idea verdicts to the existing approval plan, files approved promotions unplanned, and records the last review of the remaining ideas. Terra low: updated 3/3 vs blind 1/3, plus both regressions passed after one wording tune.

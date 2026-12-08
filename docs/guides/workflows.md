@@ -186,7 +186,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **When:** the skill sets no schedule. Suggested: once a month, or after you change a requirements document or record decisions. It treats active items untouched for 60 days as stale.
 - **Start:** `/bc-work-sync` (slash command only), optionally with a focus such as a stage or one document. Needs the `bc-setup-project` layout.
 - **What it asks:** approval of one plan, plus numbered questions where your documents disagree with each other.
-- **What you get:** a plan listing planned work with no work item, finished items not yet moved to done, stale items, work that already landed, and missing stage or blocker lines. It writes nothing until you approve, then commits the approved changes and has them reviewed.
+- **What you get:** one plan listing planned work with no work item, finished items not yet moved to done, stale items, work that already landed, and missing stage or blocker lines. Its **Ideas review** gives every idea one verdict: Promote, Already done, Stale, or Keep. It writes nothing until you approve, then commits the approved changes and has them reviewed. Promoted items still need `/bc-plan-to-pipeline`.
 - **Example:** the plan shows a requirement added last week with no work item and an item whose steps are all ticked; you approve both fixes.
 
 ### bc-wiki-maintain

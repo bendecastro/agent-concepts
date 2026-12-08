@@ -68,10 +68,14 @@ Test seam: `concepts/bc-work-sync/tests/`.
   Blocked by: Write scenarios 5 to 7, extend the fixture, and run the blind baseline on the current body
   Done when: `body/SKILL.md` and `body/PLAN.md` carry requirements 1 to 4 and the new description within the size limit; the with-concept runs of 5 to 7 pass and scenarios 1 and 4 still pass, recorded with the tune rounds needed; `CONCEPT.md` status and design decisions are updated; `python3 scripts/lint.py` exits 0.
   Out of scope: README and guides (next step); any reminder.
-- [ ] Bring the public docs and the relationship graph in line
+- [x] Bring the public docs and the relationship graph in line
   Blocked by: Add the ideas review to the skill body and the plan format
   Done when: README shows `/bc-work-sync` under "Regularly" with the ideas review, `docs/guides/workflows.md` and `index.md` match, the `hands_off` edge and regenerated views are in, `docs/status.md` is regenerated, `.bc-agent/log.md` has the entry, and `python3 scripts/lint.py` exits 0.
   Out of scope: a release.
 
 ## Outcome
 
+
+`bc-work-sync` gives every idea one verdict in its approval plan. Approved promotions are filed but not planned; evidenced removals, kept lines and `Last reviewed:` are recorded as specified. The README lists it under regular upkeep, and the guide, catalog and planner handoff match.
+
+Terra low: ideas scenarios **3/3** updated vs **1/3** blind (the evidence guard held in both), regressions **2/2** updated, one wording tune. The review-line reading check passed. `SKILL.md`: **7,059 → 7,612 bytes** (+553, within +900).
