@@ -2932,3 +2932,6 @@ Guardrails owns target agreement and fallbacks; diagnosis verifies the target on
 
 ## [2026-12-08] implement | follow up on the ready-wave reviews
 Restored the tested map-mode location clarification, corrected reference and evidence pointers and catalog notes, and filed the audit target overlap and landing-header reproduction as ideas.
+
+## [2026-12-08] implement | ready wave 116–125 done
+Combined review (4 reviewers, 0 blocking) and one fix round (fix verifier PASS); full gate passed on b1028764 (859 passed). Items moved to done; host agent-folder path redacted from new pressure evidence.

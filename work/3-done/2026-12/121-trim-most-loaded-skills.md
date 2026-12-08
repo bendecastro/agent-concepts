@@ -10,6 +10,10 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Built by: pi · openai-codex/gpt-6.2-sol · medium
+Review: should-fix findings fixed (`map-mode.md` absent-owner citations, restored map-file location clause); fixes confirmed by a fix verifier (anthropic/claude-sonnet-5-5:medium) (independent reviewer on the integrated ready-wave diff, 0 blocking).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (859 passed, 5 skipped) on tree b1028764, 2026-12-08.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Ready for agent: yes
 
 ## Requirements
