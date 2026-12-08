@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-audit-performance` — required, when every council performance audit.
-  Six lenses, evidence tiers, HTML report, grilling and filing live in bc-audit-performance.
+  Journey targets, local measurement, categories and type lenses, evidence tiers, HTML report, grilling and filing live in bc-audit-performance.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-council-chain` — required, when every council performance audit.

@@ -66,7 +66,7 @@ Test seam: `concepts/bc-audit-performance/tests/` (scenarios, fixture, results f
   Blocked by: Write scenarios A to D and the service fixture, and run the blind baseline on the current body
   Done when: `body/SKILL.md` carries requirements 1 to 7 at no more than 8,615 bytes, `body/lenses.md` holds the four type sections with the current six lenses under the local-data app, the with-concept runs of A to D pass and the four older scenarios still pass, results are recorded with the tune rounds needed, `CONCEPT.md` status and design decisions are updated, and `python3 scripts/lint.py` exits 0.
   Out of scope: the council skill, README and guides (next step).
-- [ ] Bring `bc-council-audit-performance` and the public docs in line
+- [x] Bring `bc-council-audit-performance` and the public docs in line
   Blocked by: Rewrite the audit body: targets first, measure first, lenses by project type, coverage table, cleared-baseline rule
   Done when: the council body uses the category names, the type-based map contents and the agreed targets in its brief; its existing scenario passes on the new body and is recorded; README, `docs/guides/workflows.md`, `index.md`, both `CONCEPT.md` files, `concepts/relationships.json` with regenerated views, `docs/status.md` and `.bc-agent/log.md` match; `python3 scripts/lint.py` exits 0.
   Out of scope: the council's agreement rule and tiers; a release.
@@ -74,3 +74,4 @@ Test seam: `concepts/bc-audit-performance/tests/` (scenarios, fixture, results f
 ## Outcome
 
 The audit now starts with agreed journeys, two workloads and targets, runs local measurements before reading bottleneck code, uses four type-specific sections, and records coverage and the cleared-baseline rule. Entry skill: 8,615 → 8,599 bytes. Terra low: 0/4 blind controls met every check, 4/4 new scenarios and 4/4 regressions passed with the skill after three rule tunes.
+The council now uses the same targets, category names and type-based map; its agreement rule and tiers are unchanged. Both council dry runs passed on Terra low after one map-brief tune. README, workflow guide, index and generated views match.

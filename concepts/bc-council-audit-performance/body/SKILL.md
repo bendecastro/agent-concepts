@@ -1,6 +1,6 @@
 ---
 name: bc-council-audit-performance
-description: "Run bc-audit-performance through the advisor council: one scout maps entry points, stores, queues, lists, and guardrails; every council advisor proposes and cross-examines systemic performance candidates; candidates are ranked by evidence-backed agreement before the report, grilling, and filing. Pi only: runs on bc-council-mode."
+description: "Run the measured bc-audit-performance review through the advisor council for any project type. One scout maps the project and how it can be measured; advisors cross-examine findings against agreed targets and rank by evidence-backed agreement. Production-only behavior is outside the audit. Pi only: runs on bc-council-mode."
 disable-model-invocation: true
 ---
 
@@ -9,23 +9,21 @@ disable-model-invocation: true
 This skill joins three skills and copies none. Load all three before starting:
 
 - `bc-council-chain`: shared council steps (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and what a chain must supply.
-- `bc-audit-performance`: the six performance lenses, evidence tiers, structural vs hot-path classification, visual HTML report, grilling, and filing contract.
+- `bc-audit-performance`: journey targets, local measurement, general categories and type-specific lenses, evidence tiers, visual HTML report, grilling, and filing.
 - `bc-council-mode`: advisor briefing, launching, relaying, resuming, and the pass cap.
 
 Run the `bc-council-chain` steps in order. Where this file is silent, those three skills decide.
 
 ## Pre-reading and map
 
-Pre-reading: the first step of `bc-audit-performance` — read the glossary, decision records, `docs/guardrails/README.md`, and performance lines in the ideas file.
+Before starting the chain, follow `bc-audit-performance`'s “Agree what matters first” and its local measurement protocol: establish journeys, workloads and targets, and measure before exploring bottlenecks when runnable. Read the glossary, decisions, guardrails and prior observations as the parent audit directs.
 
 Map contents:
-- Every user-facing and background entry point (app, popups, workers, CLI, timers/alarms) and its startup read chain.
-- Storage schemas, indexes, full-table or `get(null)` readers, and IPC/serialization boundaries.
-- Queues, locks, event subscribers, and polling loops.
-- Every rendered list, table, and modal with whether it is windowed/virtualized and what runs per row.
+- How the project runs and can be measured: entry points, benchmarks, harnesses, profilers and build timings, or what prevents running here.
+- The project type(s). In the scout brief, turn only their matching sections of the parent audit's `lenses.md` into concrete mechanisms to map, not just lens names. For a type without a section, derive checks from the general categories. Map relevant paths to each agreed journey.
 - Existing guardrails and limits in `docs/guardrails/README.md`.
 
-Brief extras: the glossary, decision-record, and guardrail paths, recorded rejections not to re-propose, and the realistic scale target (for example 10x to 100x typical data). Deal no stances.
+Brief extras: agreed journeys, ordinary and largest workloads, per-journey targets (confirmed or assumed), and measurements or why none could run. Include glossary, decision-record and guardrail paths, and recorded rejections not to re-propose. Deal no stances.
 
 ## Candidate format
 
@@ -33,10 +31,10 @@ Return each candidate as:
 
 ```
 Candidate: <short name>
-Lens: cold-path | scaling | persistence-io | rendering | contention | guardrail-drift
+Lens: Computing | Waiting | Memory growth | Startup | Size and transfer | Fixed per-action delays | Worst-case latency | Perceived speed | Developer loop | Running cost | Guardrail coverage and drift
 Fix class: structural | hot-path
 Files / surfaces: <paths from the map>
-Problem: <what degrades at scale, with big-O or I/O count>
+Problem: <what degrades, which journey and target it affects (or latent risk), with measurement, big-O, or I/O count>
 Modular direction: <reusable fix across the app>
 Guardrail: <static | artifact | dynamic check that catches it>
 Evidence: <file:line for every claim>

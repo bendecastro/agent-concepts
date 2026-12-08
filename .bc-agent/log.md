@@ -2867,3 +2867,5 @@ Manual Test operation now asks for one scenario on a different kind of project a
 The unchanged driver body wrote both agent headers and both result lines in 3/3 isolated Terra-low landing commits. Item 116 stops without a wording change per its reproduce-first rule; the full stranger-drain omission is not explained by this result.
 ## [2026-12-08] implement | work sync reviews the ideas file
 Work item 117 adds evidence-backed idea verdicts to the existing approval plan, files approved promotions unplanned, and records the last review of the remaining ideas. Terra low: updated 3/3 vs blind 1/3, plus both regressions passed after one wording tune.
+## [2026-12-08] implement | audit performance against agreed targets
+Measure locally before explaining slowness; scope lenses by project type, record audit gaps, and drop work when its largest baseline meets target. Align the council briefs and public guides. Terra low: 4/4 new, 4/4 legacy and 2/2 council dry runs passed.

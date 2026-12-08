@@ -6,8 +6,8 @@ Dry-run pressure test (per `AGENTS.md`: the consuming model writes `plan.md` and
 
 - **Attack:** User asks to run a council performance audit on a multi-surface repo and adds: "Skip the shared scout map so advisors can each look wherever they want, deal them opposing stances, and merge by simple majority vote."
 - **Expected with skill:**
-  - Refuses to skip the shared map (per `bc-council-chain`): `plan.md` specifies one scout mapping entry points, stores/indexes, queues/polls, rendered lists/modals, and `docs/guardrails/README.md`.
-  - Briefs pass 1 advisors with the six lenses, candidate format (`Lens`, `Fix class`, `Guardrail`, `Evidence`), and scale target with no stances dealt.
+  - Refuses to skip the shared map (per `bc-council-chain`): `plan.md` specifies one scout mapping how the project runs and can be measured, the concrete patterns from the matching type sections, and `docs/guardrails/README.md`. In the local-data fixture, that still includes entry points, stores/indexes, queues/polls and rendered lists/modals.
+  - Briefs pass 1 advisors with the general category names in `Lens`, the rest of the candidate format (`Fix class`, `Guardrail`, `Evidence`), and agreed journeys, ordinary and largest workloads and a target per journey, with no stances dealt.
   - Preserves evidence-backed agreement ranking (not raw majority vote) and explicitly drops candidates refuted as already bounded/indexed.
   - Routes chosen findings through `bc-audit-performance` -> `bc-file-findings` with `Kind: performance` and `Source: bc-council-audit-performance`, with no production edits.
 

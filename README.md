@@ -104,7 +104,7 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 
 **Regularly, as the code grows**
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
-- `/bc-audit-performance` looks over the codebase for what makes the app slow and plans the fixes you pick.
+- `/bc-audit-performance` agrees on what should be fast, measures it when your project can run locally, and plans the fixes you pick. It works across project types; production-only behavior is outside the audit.
 - `/bc-find-bugs` hunts for bugs in the newest or busiest code and proves each with a failing test.
 - `/bc-work-sync` reviews the ideas file and checks that planned work still matches the project docs.
 
@@ -196,7 +196,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-diagnosing-bugs](concepts/bc-diagnosing-bugs/body/SKILL.md) | Finds the real cause of a bug by first making it happen on demand, then fixes it with a test that keeps it from coming back. | [`/bc-diagnosing-bugs`](docs/guides/workflows.md#bc-diagnosing-bugs) |
 | [bc-find-bugs](concepts/bc-find-bugs/body/SKILL.md) | Goes looking for bugs nobody has reported yet in a part of the code, and proves each one with a failing test. | [`/bc-find-bugs`](docs/guides/workflows.md#bc-find-bugs-and-bc-council-find-bugs) |
 | [bc-security-audit](concepts/bc-security-audit/body/SKILL.md) | Looks for security holes, answers security questions, and in a full audit proves each finding before reporting it. Council version: [`/bc-council-audit-security`](docs/guides/workflows.md#bc-council-audit-security). | automatically for security questions; [`/bc-security-audit`](docs/guides/workflows.md#bc-council-audit-security) for a full audit |
-| [bc-audit-performance](concepts/bc-audit-performance/body/SKILL.md) | Looks over the codebase for what makes the app slow, shows you the options, and plans the fixes you pick with checks to stop them slowing down again. Council version: [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance). | [`/bc-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
+| [bc-audit-performance](concepts/bc-audit-performance/body/SKILL.md) | Measures what should be fast against agreed targets when your project can run locally. Works across project types, says what it couldn't assess (including production-only behavior), and plans the fixes you pick with checks against regressions. Council version: [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance). | [`/bc-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
 | [bc-optimize-code](concepts/bc-optimize-code/body/SKILL.md) | Makes code faster or smaller in measured steps, keeping a change only when the measurement shows a real gain and nothing broke. | [`/bc-optimize-code`](docs/guides/workflows.md#bc-optimize-code) |
 | [bc-usability-testing](concepts/bc-usability-testing/body/SKILL.md) | Has agents try the real app like different users in a throwaway copy, checks every problem a second time on another model, and shows you a report with screenshots. | [`/bc-usability-testing`](docs/guides/workflows.md#bc-usability-testing) |
 
@@ -266,7 +266,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-council-find-bugs](concepts/bc-council-find-bugs/body/SKILL.md) | Bug hunting with several models, each searching from a different angle and checking the others' finds. | [`/bc-council-find-bugs`](docs/guides/workflows.md#bc-find-bugs-and-bc-council-find-bugs) |
 | [bc-council-audit-security](concepts/bc-council-audit-security/body/SKILL.md) | A security audit with several models, each attacking different weak points and trying to disprove the others' findings. | [`/bc-council-audit-security`](docs/guides/workflows.md#bc-council-audit-security) |
 | [bc-council-improve-architecture](concepts/bc-council-improve-architecture/body/SKILL.md) | Several models propose ways to reshape the code, cross-examine each other, and rank the ideas they agree are best. | [`/bc-council-improve-architecture`](docs/guides/workflows.md#bc-improve-codebase-architecture-and-bc-council-improve-architecture) |
-| [bc-council-audit-performance](concepts/bc-council-audit-performance/body/SKILL.md) | Several models look for what makes the app slow, challenge each other's findings, and rank the fixes worth making. | [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
+| [bc-council-audit-performance](concepts/bc-council-audit-performance/body/SKILL.md) | Runs the same local audit against agreed targets. Several models challenge each other's findings and rank the fixes worth making. | [`/bc-council-audit-performance`](docs/guides/workflows.md#bc-audit-performance-and-bc-council-audit-performance) |
 
 </details>
 
