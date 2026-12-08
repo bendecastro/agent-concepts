@@ -2911,3 +2911,6 @@ Kept the legacy extract verbatim and put the table check and bounded-fetch point
 
 ## [2026-12-08] test | rerun archived planning and durability trim cases (121)
 Owner and stranger durability overlay checks both held on Terra low; ticked durability. Planning's archived reruns still missed legacy manifest, settled source, unattended pickup and producer-filing checks; kept the planning step open without changing its body.
+
+## [2026-12-08] implement | load code review loop rules on demand
+Moved the complete review-loop contracts unchanged; the 16,203-byte entry keeps both cited headings and the item 124 scope. Terra low loop reruns read the reference and held; the Go PR and other ordinary reviews did not open it.

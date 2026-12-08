@@ -48,7 +48,7 @@ Keep as they are unless a baseline says otherwise: the `bc-tdd` rationalizations
   Done when: the entry file is 15,500 bytes or less; no rule exists in fewer places than before; existing scenarios pass; lint exits 0.
 - [x] `bc-minimal-solution-ladder` and `bc-codebase-docs`: read against the method, trim what it allows
   Done when: each has either a smaller entry file with passing scenarios or a recorded finding that nothing can go, with bytes before and after.
-- [ ] Bookkeeping
+- [x] Bookkeeping
   Blocked by: the three steps above
   Done when: `CONCEPT.md` files, relationship views, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
 
