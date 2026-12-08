@@ -7,7 +7,7 @@ description: Use when there are two or more independent investigations, reviews,
 
 Dispatch one fresh agent per independent problem domain. Parallelism is useful only when the domains do not depend on each other and agents will not edit or rely on the same mutable state.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), `mktemp -d` outside `/tmp`, targeted tests; before full suites, worktrees or fan-out, run configured storage check; stop on critical, unknown or unavailable.
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.
 

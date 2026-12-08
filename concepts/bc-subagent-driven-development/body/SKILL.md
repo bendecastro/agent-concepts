@@ -7,7 +7,7 @@ description: Use when executing a written implementation plan in the current ses
 
 A controller executes a plan by giving each task to a fresh implementer agent, then running spec-compliance and code-quality review before moving on.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), `mktemp -d` outside `/tmp`, targeted tests; before full suites, worktrees or fan-out, run configured storage check; stop on critical, unknown or unavailable.
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
 <!-- copy-of: bc-dispatching-parallel-agents#dispatching-parallel-agents -->
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.

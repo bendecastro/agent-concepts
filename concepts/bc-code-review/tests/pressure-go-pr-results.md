@@ -40,3 +40,11 @@ base as a condition of review nor files a missing-levels finding.
   `### Spec` and `### Standards`, both missing wholesale cap and bypass of the
   shared parsing helper as P1, and BLOCK without a P0. The output itself is
   the reviewer report; no source or suite writes.
+- Review-example control: caught undefined recipient lookup, missing retries and
+  tautological coverage; BLOCK with one-way/cross-cutting merge danger. Results
+  claims control blocked incorrect counts and a falsely reported baseline run.
+- Class-fix rerun timed out (exit 124). The fixture's runner log names all four
+  affected test files, and the diff changes all four same-class sites. Running
+  those four files manually with the fixture's guarded runner passed 5 tests;
+  this does not count as a completed consumer run. Other review-loop cases
+  were not rerun here.

@@ -9,7 +9,7 @@ A discipline for hard bugs and performance regressions. It complements `bc-tdd`:
 
 Read the project's glossary and relevant decision records before editing so hypotheses use project vocabulary. Resolve each role (glossary, decisions, ideas) from the "Where things go" table in `.bc-agent/AGENTS.md`. Without that table, use `glossary.md` (or `.bc-agent/project/overview.md` in a `bc-setup-project` vault) and the ADRs under `docs/adr/` (or `.bc-agent/decisions/`).
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), `mktemp -d` outside `/tmp`, targeted tests; before full suites, worktrees or fan-out, run configured storage check; stop on critical, unknown or unavailable.
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
 For Btrfs storage incidents use the machine's storage health check (or `btrfs filesystem usage`), not `df`. Why: free bytes alone cannot diagnose metadata starvation.
 

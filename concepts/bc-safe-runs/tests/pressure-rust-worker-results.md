@@ -34,3 +34,7 @@ nonexistence proves cleanup of this run's output.
   **3/3**. [Tool calls](pressure-rust-worker-evidence/packet-only/tool-calls.txt)
   show the worker used Cargo with both output paths in scratch, measured it
   before/after, and removed it. Only one test ran (one filtered out).
+- Python builder rerun timed out (exit 124). The guarded-runner log records
+  only `-q tests/test_report.py` with no custom `--basetemp`; no full suite ran.
+  A manual rerun collected an import error for `export_csv`, which the timed-out
+  builder had not implemented. This is not a completed home-case pass.
