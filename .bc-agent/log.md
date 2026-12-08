@@ -2833,3 +2833,6 @@ Blind-baseline audit (Haiku 5.5 low, 4 scenarios x 3 runs): 8 generic-practice c
 
 ## [2026-12-07] implement | agent-header review fixes
 Named the writers of `Planned by:` / `Built by:` / `Reviewed by:` (planner; driver at landing, replacing per step), moved `Planned by:` next to `Planned:`, widened the migration check to `.bc-agent/AGENTS.md` and adopted the rule here, updated relationship reasons and recorded reading checks.
+
+## [2026-12-08] test | Claude Code stranger smoke live run
+First live run of `scripts/claude_stranger_end_to_end.sh` on `claude-haiku-5-5` low (the pressure-test fallback model): setup, planning and review-loop checks 1–7 all pass, the kernel matches, and the audit finds 0 personal-term hits (`docs/research/2026-12-08-claude-code-stranger-smoke.md`).
