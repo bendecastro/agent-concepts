@@ -9,6 +9,7 @@ Source: owner decision in chat, 2026-12-08
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -38,7 +39,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Add the due rule, the `--json` fields, the README line and `--ideas-reminder` to `work_index.py` and its scaffold copy, with tests
+- [x] Add the due rule, the `--json` fields, the README line and `--ideas-reminder` to `work_index.py` and its scaffold copy, with tests
   Done when: the tests above pass, each seen failing first; the two copies are byte-identical; `python3 .bc-agent/scripts/work_index.py --check` passes here; the temp-folder count is the same before and after the tests.
   Out of scope: any skill body.
 - [ ] Scaffold and migration note, then the one sentence in `bc-pipeline-to-done`

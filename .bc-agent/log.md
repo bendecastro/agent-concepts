@@ -2895,3 +2895,6 @@ Moved the finished-diff pass unchanged behind its review/handoff trigger; retain
 
 ## [2026-12-08] implement | trim bc-tdd entry
 Moved the three anti-pattern details and Level 3 clauses behind named-case pointers; retained storage and core gates. Terra low: 17/17 existing cases and 1/1 active-proof trigger; all four files read in case.
+
+## [2026-12-08] implement | compute ideas review reminders in the work index
+`work_index.py` now reports ideas review data, keeps README facts independent of the calendar, and limits optional reminder output to one line per week.
