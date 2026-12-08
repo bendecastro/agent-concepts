@@ -2827,3 +2827,9 @@ Owner decision: widened the Test rule's reading-check bar in `AGENTS.md` and `do
 
 ## [2026-12-07] implement | Built by / Planned by / Reviewed by work-item headers
 Added optional `built_by`, `planned_by`, and `reviewed_by` header fields to `work_index.py --json` (`work-data.md` + `test_work_index_json.py`), documented `Planned by:` / `Built by:` / `Reviewed by:` in `bc-setup-project` (`scaffold.py`, `MIGRATIONS.md`, `test_setup_work_item_rules.py`), and added recording instructions in `bc-pipeline-to-done` and `bc-plan-to-pipeline`.
+
+## [2026-12-07] implement | kernel deletion audit and line cap
+Blind-baseline audit (Haiku 5.5 low, 4 scenarios x 3 runs): 8 generic-practice clauses passed 3/3; 5 deleted, 3 kept as untempted passes. `MAX_KERNEL_LINES = 117` in `scripts/lint.py`; releasing guide now reruns the audit each minor release (`docs/research/2026-12-07-kernel-deletion-audit.md`).
+
+## [2026-12-07] implement | agent-header review fixes
+Named the writers of `Planned by:` / `Built by:` / `Reviewed by:` (planner; driver at landing, replacing per step), moved `Planned by:` next to `Planned:`, widened the migration check to `.bc-agent/AGENTS.md` and adopted the rule here, updated relationship reasons and recorded reading checks.
