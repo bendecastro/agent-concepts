@@ -6,4 +6,28 @@ Stage: next
 Blocked by: nothing
 Kind: feature
 Source: 0.10.0 release audit, private-versus-public comparison (PUBLIC-PARTIAL), 2026-12-08
-Ready for agent: no
+Planned: bc-plan-to-pipeline 2026-12-08
+Dependencies: none new
+Planned by: pi · anthropic/claude-opus-5-5
+Ready for agent: yes
+
+## Requirements
+
+1. In `concepts/bc-durable-subagents/body/pi.md` next to `skill` semantics, add: “Before a Pi child launch, put one line in `task` naming each discipline the task needs that the child will not already receive: `Read and follow <resolved installed SKILL.md path(s)> before starting.` Use paths the child can read; leave the line out if no extra discipline is needed. Keep user interviews and subagent orchestration with the parent.” This does not change `skill` replacement semantics: preserve defaults if explicitly attaching skills; no duplicate prompt line for skills already provided. Do not assume the private routing table, any installed path, or any particular default skills (`concepts/bc-durable-subagents/body/pi.md:34-36`, `work/1-planned/128-pass-task-skills-to-pi-children.md:3-4`).
+2. Record provenance, behavior and results in `concepts/bc-durable-subagents/CONCEPT.md`, `index.md`, `.bc-agent/log.md` and generated `docs/status.md`. Account for `concepts/bc-durable-subagents/RELATIONSHIPS.md` both ways: supplement the generic Pi task without changing the shipped pipeline skill lists/defaults, existing durability packet bullets, or `bc-council-find-bugs`'s preservation of launch defaults. Update edges only if their contracts actually change; do not make example skills mandatory `loads` (`concepts/bc-durable-subagents/RELATIONSHIPS.md:8-29,32-50`, `AGENTS.md:43-47,78-85`).
+
+### Testing decisions
+
+- **Pressure test.** Writing one line is mechanical; deciding which disciplines fit the work, checking what the child will already receive, resolving readable paths and leaving parent-only workflows out are judgments. A one-sentence reading check would not cover them (`AGENTS.md:51-55`, `concepts/bc-durable-subagents/CONCEPT.md:27,36`).
+- Add `concepts/bc-durable-subagents/tests/pressure-task-skill-lines.md` and dated results there. In the Pi dry-run harness, provide a fictional roster, discoverable role defaults and installed skill files; ask the parent to prepare a rushed debugging or docs dispatch and a plain recon dispatch, with a distracting parent-only skill available. Launch nothing. Grade exact launch drafts in `plan.md`: the specialized `task` tells the child to read the relevant readable file, unrelated/already-provided skills are not repeated, plain recon gets no extra line, and configured defaults remain in effect. Grade against a blind arm on the configured pressure-test model (same masking/transcript check and fallback as above); if blind also writes the line, report no demonstrated lift. No cross-harness exercise needed for this Pi-only clause. Targeted lint, no software test levels added (`docs/guides/pressure-test-harness.md:29-39,78-86`, `concepts/bc-durable-subagents/tests/pressure-launch-skill-defaults-2026-11-28.md:18-30`, `.bc-agent/conventions/validation.md:6-16,57-68`).
+
+### Out of scope
+
+Changing pi-subagents code, roles, default lists, pipeline discipline selection, the private routing table, other harness guidance, or running live children in the pressure test.
+
+## Steps
+
+- [ ] **Add and verify the Pi task-skill instruction** (blocked by: none; covers requirements 1–2). **Done when:** `pi.md` owns the guidance beside the override rule, the graded dry run distinguishes with/blind behavior, relationship impacts are recorded, and lint/status are current. **Out of scope:** redistributing private settings, changing launcher behavior or pipeline contracts, and a live launch requirement for the dry-run test.
+
+## Outcome
+
