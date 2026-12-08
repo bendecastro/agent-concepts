@@ -63,7 +63,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.
   For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
-  Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing)
+  Source: [bc-code-review/body/review-loops.md](../bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): hands off to this concept — required, when after the owner's answers are written into the plan.
   Slicing runs in bc-plan-to-pipeline's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.

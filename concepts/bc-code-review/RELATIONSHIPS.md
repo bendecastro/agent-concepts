@@ -13,7 +13,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
   For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
-  Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
+  Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
@@ -33,7 +33,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - depends on `bc-tdd`'s contract — required, when a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate or says the states must be modelled first.
   Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops.
-  Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
+  Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-tdd` — required, when reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels.
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
