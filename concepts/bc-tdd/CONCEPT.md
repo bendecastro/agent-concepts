@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-pipeline-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating
-tested: 2026-11-28
+test_status: partial # 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-pipeline-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: tdd
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 
 ## Design decisions
+
+- **Load the anti-pattern detail only at its trigger (2026-12-08).** Implementation-coupled assertions, mock internals and refactor-while-RED guidance is unchanged in `tests.md`, `mocking.md` and `refactoring.md`, respectively. Formal details are in `formal.md`; the entry names active proof work and the risk classes. The Test levels block, storage fallback and always-needed test gates stay inline.
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
@@ -59,6 +61,8 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 - [michaelshimeles/skills `evidence-driven-testing`](https://github.com/michaelshimeles/skills) — prompted the blocked-cycle clause (a test that cannot be executed is not a RED). The upstream `untested` result was considered for this skill and rejected (see design decisions). Restated; upstream has no root LICENSE. (2026-09-06)
 
 ## Tests
+
+2026-12-08: [entry trim regression](tests/pressure-trim-results-2026-12-08.md), Terra low: 17/17 existing scored cases, including all moved blocks read at their trigger. Broader status remains partial for the historical unattended/discovery gaps.
 
 2026-11-19 (generic tool wording): wording-only change to two advisory references (the rule itself is the kernel's); no pressure run, as the same wording was checked in `bc-diagnosing-bugs` and `bc-pipeline-to-done` the same day.
 

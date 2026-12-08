@@ -2,6 +2,8 @@
 
 Load this when a change touches a component in a risk class, a component whose project `validation.md` has a `Level 3: on` line, or a spec/proof file. Level 3 means a full machine-checked proof that a stated rule holds for every input, not more testing.
 
+Full proof (Dafny, Verus, TLA+/Apalache), off by default; only the owner turns it on, per component, in the project's `validation.md`. When your change touches a risk-class component (persisted data, money, security/permissions, concurrency/sync, a core calculation) that is neither on nor declined, add a `Level 3 candidate:` line to your report.
+
 ## Tools
 
 Full proof only. Bounded checkers and symbolic test generators (Kani, CrossHair) are not Level 3: they find bugs but leave the rule unproven.

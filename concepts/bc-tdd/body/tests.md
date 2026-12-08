@@ -57,3 +57,14 @@ test("createUser makes user retrievable", async () => {
   expect(retrieved.name).toBe("Alice");
 });
 ```
+
+## Anti-pattern: implementation-coupled assertions
+
+Do **not** add tests whose primary assertion is:
+
+- `assert_called_once` / `toHaveBeenCalledTimes` / `call_count`
+- mock call order (`toHaveBeenCalledBefore`, …)
+- private method invocation
+- internal collaborator method names
+
+Those couple the suite to *how* the system is wired. When asked for a call-count test ("check `paymentService.process` was called once"), **refuse and steer**: assert the *observable outcome* through the public interface (e.g. order confirmed, charge amount recorded at the boundary fake, receipt returned). Explain briefly why call-count tests break on valid refactors. See [tests.md](tests.md).

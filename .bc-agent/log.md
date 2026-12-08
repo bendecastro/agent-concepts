@@ -2892,3 +2892,6 @@ Shortened the live-status incident to its lesson; the Why, source pointer and ex
 
 ## [2026-12-08] implement | trim bc-minimal-solution-ladder entry
 Moved the finished-diff pass unchanged behind its review/handoff trigger; retained the cited heading. Terra low: main 10/10, moved-block pressure 3/3 and control 3/3.
+
+## [2026-12-08] implement | trim bc-tdd entry
+Moved the three anti-pattern details and Level 3 clauses behind named-case pointers; retained storage and core gates. Terra low: 17/17 existing cases and 1/1 active-proof trigger; all four files read in case.

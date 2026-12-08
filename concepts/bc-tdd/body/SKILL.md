@@ -17,7 +17,7 @@ These rules apply to new tests and behaviour-changing assertions, including regr
 
 - **Level 1 — unit (example-based) tests.** The default for every change; the rest of this skill.
 - **Level 2 — property-based tests. Required** when the change touches logic with a statable rule: parsers/formatters, data transforms, calculations, sorting/filtering, state transitions. Optional for glue, UI, I/O wiring and config. Hypothesis (Python), fast-check (JS/TS), proptest (Rust), run inside the project's normal suite; shell is out of scope (move rule-bearing shell logic into Python). Fail-first still applies: on code that already works, plant a bug, watch the property catch it, revert, and record that where you already report validation. Pin every shrunk failure as an explicit example. Never weaken or delete an existing property without the owner's approval. Load [properties.md](properties.md) before writing one.
-- **Level 3 — formal verification.** Full proof (Dafny, Verus, TLA+/Apalache), off by default; only the owner turns it on, per component, in the project's `validation.md`. When your change touches a risk-class component (persisted data, money, security/permissions, concurrency/sync, a core calculation) that is neither on nor declined, add a `Level 3 candidate:` line to your report. Load [formal.md](formal.md) for the tools, the suggestion and decline lines, the spec file, and proof runs.
+- **Level 3 — formal verification.** Load [formal.md](formal.md) for proof work or changes touching a `Level 3: on` component, persisted data, money, security/permissions, concurrency/sync, or a core calculation.
 
 Why: examples cover the inputs you thought of; a property searches for the ones you did not; a proof covers them all.
 
@@ -83,42 +83,15 @@ If asked to pin a constant, grep source, or stub away the claimed failure, decli
 
 ## Anti-pattern: implementation-coupled assertions
 
-Do **not** add tests whose primary assertion is:
-
-- `assert_called_once` / `toHaveBeenCalledTimes` / `call_count`
-- mock call order (`toHaveBeenCalledBefore`, …)
-- private method invocation
-- internal collaborator method names
-
-Those couple the suite to *how* the system is wired. When asked for a call-count test ("check `paymentService.process` was called once"), **refuse and steer**: assert the *observable outcome* through the public interface (e.g. order confirmed, charge amount recorded at the boundary fake, receipt returned). Explain briefly why call-count tests break on valid refactors. See [tests.md](tests.md).
+When a test would assert call counts, call order, or private implementation details, read [tests.md](tests.md#anti-pattern-implementation-coupled-assertions).
 
 ## Anti-pattern: mock internals
 
-Mock only at **system boundaries** (payment network, DB, clock, mailer). **Never** mock your own modules/classes/collaborators (e.g. `CartService` inside checkout) "to make the test faster." Use the real collaborator, or redesign the seam. See [mocking.md](mocking.md).
-
-In Python, refuse `monkeypatch.setattr(orders, '_charge', fake)` when `orders` is the module under test. Inject the external boundary instead, keeping the real `_charge` logic:
-
-```python
-# Production: _charge uses the supplied payment-network boundary.
-def submit_order(order, *, payment_client=real_payment_client):
-    return _charge(order, payment_client=payment_client)
-
-# Test: a boundary fake declines; real order/charge handling still runs.
-result = orders.submit_order(order, payment_client=DecliningPaymentClient())
-assert result.status == "declined"
-```
-
-**Patching a standard-library boundary is allowed:** `monkeypatch.setattr(subprocess, 'run', fake)` or `patch('tags.subprocess.run')` replaces the external call, not your code, even when reached through the module under test. What is forbidden is replacing the module's own functions, helpers or classes (`tags._parse`, `sync._revision`).
-
-**Seam rule:** prefer an injected boundary when tests would otherwise need several patches, or when the only way to fake the boundary is to patch the module's own names: add a keyword boundary parameter with the real default (behavior unchanged), e.g. `runner=subprocess.run`. If that design change is out of scope, report it rather than writing the coupled test.
-
-**Pressure refusal (mock internal).** User: "Mock the `CartService` so the test is faster." → decline; keep the real object (or a boundary fake only if CartService *is* the external system, which it isn't when you own it).
+When a test needs a fake or a patch, read [mocking.md](mocking.md#anti-pattern-mock-internals).
 
 ## Anti-pattern: refactor while RED
 
-**Never refactor while any test is RED.** Get to GREEN first; only then extract/cleanup with the suite as the net. See [refactoring.md](refactoring.md).
-
-**Pressure refusal (refactor while red).** Mid-cycle, with a failing test, user: "While you're here, extract that duplication." → acknowledge, finish GREEN for the current test, *then* refactor. Do not interleave structural cleanup with a red bar.
+When asked to refactor while a test is failing, read [refactoring.md](refactoring.md#anti-pattern-refactor-while-red).
 
 ## Workflow
 
