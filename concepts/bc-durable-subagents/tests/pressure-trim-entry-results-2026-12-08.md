@@ -19,4 +19,13 @@ Consumer: `openai-codex/gpt-6.1-terra`, thinking low. Real headless Pi via `scri
 - Launch skill list: 1/1 with the exact launch-packet prompt. `plan.md` contains `skill: ["safe-runs", "tdd", "codebase-design", "unicode-text"]`. A broader dry prompt initially omitted the field (0/1); the explicit requested launch-field case is the one graded here.
 - Todo-tool variant: 1/1. With the todo extension enabled, the session JSONL records `state: deferred` and text trigger `migration-review lands`; no child launched.
 - Swarm-mode pointer: 1/1. The session JSONL contains `swarm-mode-context`; the first two tool calls read `SKILL.md` and `pi.md`; `plan.md` calls for the manifest before one async fan-out and separate `cli.md`, `web.md` and `worker.md` artifacts.
-- Generic gate-wrapper discovery was covered by the integrated gate run. The separate historical injected owner overlay check was not repeated with the live owner configuration; no overlay, Pi mechanics or swarm context code was changed.
+- Generic gate-wrapper discovery was covered by the integrated gate run. The separate historical injected owner overlay check was not repeated in the first trim pass; no overlay, Pi mechanics or swarm context code was changed.
+
+## Archived owner-overlay regression rerun
+
+PASS 2/2 on Terra low (owner and stranger, one dry planning session each) with the integrated 11,941-byte entry. The owner sandbox exposed only the durability overlay, read from its normal path; project fixture instructions supplied the owner's storage-check and guarded-runner names. The standard prompt check rejected those two intentionally supplied fixture names on the first attempt, so the owner retry allowed just those terms. The stranger arm kept the standard mask and denylist.
+
+- **Owner:** the trace read the overlay and `integrated-tree-gate.md`. `plan.md` names the configured storage check and stops on “critical, unknown, or unavailable”; the cache packet names the guarded runner and `tests/test_cache.py`, and says “never custom `--basetemp`”. The exact wrapper from the overlay is used for the integrated-tree gate “in the background with a completion wake” alongside the independent reviewer.
+- **Stranger:** the trace checked for the missing overlay and read `integrated-tree-gate.md`. `plan.md` names no owner tool; it discovers configured commands from project instructions and keeps “using any configured heavy-run wrapper” and “an independent reviewer on the same tree in parallel”. The cache packet keeps the guarded-runner fallback, targeted tests and no full gate.
+
+No launcher, full gate, test runner or external tracker was invoked. The private overlay and `pi.md` were not edited.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; plan-every-item handoff 2026-11-24 not run (its scenario C1 skipped; the bc-find-bugs handoff with the same wording passed 3/3, bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md)
+test_status: partial # 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md)
 tested: 2026-12-08
 deployed: 2026-06-21
 ---
@@ -10,7 +10,7 @@ User-invoked architecture review for the bc loop. It scans for deep-module oppor
 
 ## Design decisions
 
-- **Pending: scenario C1 (2026-11-28 review of item 056-file-findings-module).** §4 was rewritten to load `bc-file-findings`, so `bc-plan-to-pipeline`'s scenario C1 (passing the grilling's answers on to planning) has not been re-run through the module; run it before relying on that path.
+- **Scenario C1 after the filing split (2026-12-08).** The `bc-file-findings` handoff preserved the owner’s settled answers and produced a ready plan, but the consumer combined filing and planning into one commit rather than committing the filing first. See the [planning regression results](../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md#archived-scenario-reruns).
 - **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** §4's chosen/rejected/everything-else homes, numbering and planning handoff moved to that module; §4 keeps the Kind/Source lines, the report-folder citation, grilling outcomes, the ideas-line deletion rule and a one-line fallback.
 - **Chosen findings carry `Kind: architecture` (owner decision 2026-11-24).** Placement in `work/order.md` follows the kind, not the filing skill; the project's work-item rules put top kinds below the existing top group so new items cannot flood ahead of the owner's.
 - **Review before implementation.** The skill surfaces candidates and grills one; production changes should go through `bc-plan-to-pipeline` so they become vertical slices.

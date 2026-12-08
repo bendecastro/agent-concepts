@@ -2908,3 +2908,6 @@ Terra low fixed all five same-class call sites and ran all four affected test fi
 D, Control, G and H passed. E filed too early in 3/3 item-124 runs vs 0/3 pre-124; scoping the lab paragraph did not help. Clarifying that owner selection comes from the sorted report held 2/2; all nine web home cases now have a passing dry run.
 ## [2026-12-08] implement | verify the architecture-review entry trim (121)
 Kept the legacy extract verbatim and put the table check and bounded-fetch pointer first. The 8,362-byte entry passed the strict default bound and no-legacy-load control 3/3 each on Terra low; the legacy, alias and disposition reruns also held.
+
+## [2026-12-08] test | rerun archived planning and durability trim cases (121)
+Owner and stranger durability overlay checks both held on Terra low; ticked durability. Planning's archived reruns still missed legacy manifest, settled source, unattended pickup and producer-filing checks; kept the planning step open without changing its body.
