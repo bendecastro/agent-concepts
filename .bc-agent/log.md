@@ -2971,3 +2971,6 @@ Added `bc-audit-tests-and-ci`: write hypotheses before recon, distinguish observ
 
 ## [2026-12-08] implement | show check cost and cadence in self-improvement proposals
 Added one sentence to the Automated checks candidate, listed the tests and CI audit in the README factory, and filed the two follow-up ideas.
+
+## [2026-12-08] test | size performance guardrail cadence to the risk
+Kept one gate entry point and recorded cost and cadence for short and full checks. Terra low held the four-minute case and all three existing scenarios after a cadence tune; the blind case ran the full soak on every change.

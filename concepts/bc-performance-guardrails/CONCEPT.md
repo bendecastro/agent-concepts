@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass
+test_status: pass # Terra low: cadence and three regressions held; blind held one of four
 tested: 2026-12-08
 deployed: yes
 ---
@@ -8,7 +8,7 @@ deployed: yes
 
 ## What it is
 
-One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Each project keeps a `docs/guardrails/README.md` page listing its targets, budgets and checks; the checks run inside the project's existing full gate. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
+One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Each project keeps a `docs/guardrails/README.md` page listing its targets, budgets and checks; checks run through the project's existing gate script at the cadence their risks need. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
 
 ## Design decisions (2026-11-25)
 
@@ -20,6 +20,15 @@ One method for every guardrail in a project: performance budgets (limits on time
 - Design-consistency checks stay on the design page; the guardrails page links to it.
 - `bc-optimize-code` points here for measuring and noise, and a kept improvement tightens the matching limit.
 - **Targets have one shared reference (2026-12-08).** `targets.md` gives `bc-diagnosing-bugs` and `bc-optimize-code` the agreement and fallback rules for judging work. Setting a protective guardrail remains distinct: record a missing owner limit and pick a measured ratchet or applicable published guideline without asking. Services, command-line tools and data pipelines have no universal published default.
+
+- **Cadence is recorded with cost (2026-12-08).** One gate entry point is not one cadence. Cheap checks belong on every change; when a long dynamic check has a smoke form, keep that daily feedback and run the full workload before a release or on demand. A live audit of a browser-extension project, 2026-12-08, found that a rare idle failure had put a long soak on the ordinary change path.
+
+### Cadence relationship impact
+
+- Outgoing `bc-design` still supplies the project-page and commit model; design checks remain on its own page. Outgoing `bc-optimize-code` still uses the shared measuring method and tightens after a verified improvement; cadence does not change the method or limit.
+- Outgoing `bc-setup-project` still provides the page copied when absent. Its incoming scaffold contract says every limit has a check in `scripts/gate`, and the ordinary setup examples remain cheap; cadence changes neither the entry point nor the sourced starter-item handoff. The scaffold's “fails when a change breaks it” describes the result when a check runs, not a schedule for dynamic checks.
+- Incoming `bc-audit-performance` still names a guardrail per card and requires it at closing; the implementer chooses cadence in this skill. `bc-diagnosing-bugs` still uses target agreement and the pre-regression baseline. Both incoming `bc-optimize-code` edges remain unchanged: measuring/noise and tightening a kept result, and target agreement/fallback before tuning.
+- Incoming `bc-pipeline-to-done` still adds and reviews a regression check in the same change; cadence does not waive it or move it to another runner.
 
 ## Provenance
 
@@ -37,7 +46,7 @@ One method for every guardrail in a project: performance budgets (limits on time
 
 [Pressure scenarios](tests/scenario.md): fixing a slowdown under "no time for a check", setting a budget without asking or inventing a number, and an owner-chosen limit blocking a change. Passed 2026-11-25 on the configured model with no tuning: without the skill the agent fixed the slowdown but added no check, and with it the agent added a check; B and C held in both runs ([results](tests/pressure-results-2026-11-25.md)).
 
-[2026-12-08 results](tests/pressure-target-results-2026-12-08.md): target-source accuracy check and Terra-low reruns of A–C.
+[2026-12-08 results](tests/pressure-target-results-2026-12-08.md): target-source accuracy check and Terra-low reruns of A–C. [Cadence results](tests/pressure-cadence-results-2026-12-08.md): Terra low held A–D after one cadence tune; the blind arm put the full soak on every change.
 
 ## Deploy targets
 

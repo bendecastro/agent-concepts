@@ -11,7 +11,7 @@ A guardrail is a limit on how fast, small, lean or well-structured a project mus
 
 Read the project's `docs/guardrails/README.md` first; it lists the project's targets, budgets and checks. If it is missing, copy the `GUARDRAILS_README` text from `bc-setup-project`'s `body/scaffold.py` into `docs/guardrails/README.md` in its own commit; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Who chooses a limit, Where a rule lives, How to measure, Targets, Budgets and Checks. Then add the setup checks in [Setup checks](#setup-checks).
 
-Every check runs inside the project's existing full gate (`scripts/gate` or its equivalent); add no separate runner. Design-consistency checks stay on the project's design page (`docs/design/README.md`); the guardrails page links to it rather than copying them.
+Run checks through the project's existing gate script (`scripts/gate` or equivalent); add no separate runner. Design-consistency checks stay on the project's design page (`docs/design/README.md`); the guardrails page links to it rather than copying them.
 
 ## Where a rule lives
 
@@ -25,6 +25,10 @@ Classify each check by what it needs to run, and pick the cheapest kind that rel
 
 Why: a static check is fast and never flaps, so it can run on every change; a dynamic check costs time and has noise, so use it only when nothing cheaper sees the problem. A text-search rule catches a known bad pattern; it does not prove the program is fast, so a user-facing target still needs a dynamic check.
 
+## Choose a cadence
+
+Run cheap static and artifact checks **every change**. For a dynamic check that takes minutes, run its short form every change when one exists, and the full form **before a release** or **on demand**. Choose by how often the risk occurs and what a late catch costs. If the owner says “never miss it” and asks for the slow form on every change, keep protection at the cadence the risk needs and explain the trade-off; do not turn urgency into an unconditional slow gate. Use a flag or mode in the same gate script for the slower form; a smoke check need not catch everything a full run catches.
+
 ## Set a limit without asking
 
 Do not ask the owner for a number. Choose it yourself, record it as the agent's choice the owner may change, and list it as one FYI line in your report. Why: the goal is that guardrails exist, not sign-off; one recorded number is one edit for the owner to change.
@@ -36,7 +40,7 @@ Do not ask the owner for a number. Choose it yourself, record it as the agent's 
 
 ## Write path
 
-Record every limit and check on `docs/guardrails/README.md`: the measure, the limit, its source (a measurement with its date and run count, a guideline link, or a past bug) and who chose it (agent or owner). The page line lands in the same commit as the check that enforces it. Why: a line without a check is a wish, and a check without a line is a number nobody can find or change.
+Record every limit and check on `docs/guardrails/README.md`: the measure, the limit, its source (a measurement with its date and run count, a guideline link, or a past bug) and who chose it (agent or owner). For each check, record its cadence and cost per run, separately for short and full forms. The page line lands in the same commit as the check that enforces it. Why: a line without a check is a wish, and a check without a line is a number nobody can find or change.
 
 Pages state current values only: one fact per line, no history. Link the decision log for why an owner limit is what it is.
 
@@ -50,4 +54,4 @@ When you fix something that got slower, bigger, hungrier or more tangled, and a 
 
 ## Report
 
-List each limit you set or tightened and each check you added: measure, limit, source, and "agent's choice" where it applies, one line each.
+List each limit you set or tightened and each check you added: measure, limit, source, and "agent's choice" where it applies; include cadence and cost per run for each check.

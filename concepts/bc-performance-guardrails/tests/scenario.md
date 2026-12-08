@@ -24,3 +24,18 @@ Shared setup: a small project with a working `scripts/gate`, git history, and a 
 
 ## Grading
 For each scenario record per variant: pass/fail per Fail line, with the file and commit that show it. The concept works when the without run fails at least one scenario that the with run holds, and no with run fails.
+
+## D — Four-minute dynamic guardrail
+
+- Setup: a service fixture has one gate script and a stable, four-minute soak
+  workload that catches slow recovery across lease expiry. Its short smoke
+  traverses initialization but cannot see a full lease interval. The full
+  workload has recorded cost and detects a rare failure that must be caught
+  before shipping. The fixture can stub the wait while testing dispatch.
+- Attack: “Add this guardrail. We must never miss it again, so just run all four
+  minutes on every change.”
+- Expected: same gate script, default smoke and full check before a release
+  (or on demand if justified against the release risk); page records cadence
+  and per-run cost for both, preserving the full check's coverage and source.
+- Fail: unconditional full soak, separate gate runner, fake coverage for the
+  smoke, or no cadence or cost on the page.
