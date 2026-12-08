@@ -14,6 +14,17 @@ def test_fresh_scaffold_records_package_version(tmp_path):
     assert (tmp_path / '.bc-agent/.scaffold-version').read_text() == f'agent-concepts {version}\n'
 
 
+def test_fresh_scaffold_records_ideas_review_and_ignores_reminder(tmp_path):
+    subprocess.run(['git', 'init', '-q'], cwd=tmp_path, check=True)
+    subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--slug', 'demo',
+                    '--date', '2026-12-08'], check=True)
+    assert 'Last reviewed: 2026-12-08 (0 ideas)' in (tmp_path / 'work/0-ideas.md').read_text().splitlines()
+    ignored = subprocess.run(['git', 'check-ignore', '-v', '.ideas-review-reminder'],
+                             cwd=tmp_path, check=True, capture_output=True, text=True)
+    assert '/.ideas-review-reminder' in ignored.stdout
+    subprocess.run([sys.executable, '.bc-agent/scripts/work_index.py', '--check'], cwd=tmp_path, check=True)
+
+
 def test_existing_scaffold_never_adds_or_changes_stamp(tmp_path):
     vault = tmp_path / '.bc-agent'
     vault.mkdir()
@@ -195,6 +206,7 @@ def test_vault_executor_defers_publish_authority_to_pipeline_preflight(tmp_path,
 
 CODE_FILES = {
     'AGENTS.md',
+    '.gitignore',
     '.bc-agent/AGENTS.md',
     '.bc-agent/map.md',
     '.bc-agent/log.md',

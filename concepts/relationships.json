@@ -513,7 +513,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
-      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script."
+      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -667,6 +667,24 @@
       "when": "project has a Where things go table",
       "source": "concepts/bc-work-sync/body/SKILL.md",
       "reason": "Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-work-sync",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "the work index reads an ideas review",
+      "source": "concepts/bc-setup-project/body/work-data.md#ideas-ideas",
+      "reason": "The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-work-sync",
+      "relation": "hands_off",
+      "required": false,
+      "when": "the work index prints an ideas review reminder at end of run",
+      "source": "concepts/bc-pipeline-to-done/CONCEPT.md#design-decisions",
+      "reason": "The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it."
     },
     {
       "from": "bc-swarm",

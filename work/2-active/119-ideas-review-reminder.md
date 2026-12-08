@@ -42,7 +42,7 @@ Ready for agent: yes
 - [x] Add the due rule, the `--json` fields, the README line and `--ideas-reminder` to `work_index.py` and its scaffold copy, with tests
   Done when: the tests above pass, each seen failing first; the two copies are byte-identical; `python3 .bc-agent/scripts/work_index.py --check` passes here; the temp-folder count is the same before and after the tests.
   Out of scope: any skill body.
-- [ ] Scaffold and migration note, then the one sentence in `bc-pipeline-to-done`
+- [x] Scaffold and migration note, then the one sentence in `bc-pipeline-to-done`
   Blocked by: Add the due rule, the `--json` fields, the README line and `--ideas-reminder` to `work_index.py` and its scaffold copy, with tests
   Done when: a freshly scaffolded project has the `Last reviewed:` line and ignores the reminder record; `MIGRATIONS.md` has the note; "Stop and report" in `concepts/bc-pipeline-to-done/body/SKILL.md` has the sentence; `CONCEPT.md` files, `index.md`, `.bc-agent/log.md` and `docs/status.md` match; `python3 scripts/lint.py` exits 0.
   Out of scope: a release.

@@ -14,6 +14,19 @@
 | `format_version` | the script (currently `1`) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered planned, active, done, dropped, then by folder and name | stable |
+| `ideas` | ideas review data from `work/0-ideas.md` | stable |
+
+## Ideas (`ideas`)
+
+| Field | Source | Reliability |
+|---|---|---|
+| `count` | lines starting with `- ` | stable |
+| `last_reviewed` | date from `bc-work-sync`'s `Last reviewed: YYYY-MM-DD (N ideas)` line, or `null` if absent or invalid | stable |
+| `review_due` | false with no ideas; otherwise true with no recorded review, after 30 days with a higher count, or after 90 days regardless of count change | stable |
+
+The generated work index shows the count and last review only; the passing of time cannot make it stale.
+`--ideas-reminder [work-dir]` separately prints one line, at most once in seven days when a review is due.
+It records the day in the project's ignored `.ideas-review-reminder` and does not affect `--check`.
 
 ## Per item
 

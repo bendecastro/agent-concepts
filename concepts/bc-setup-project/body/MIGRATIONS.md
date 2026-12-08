@@ -11,6 +11,15 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Ideas review reminders
+
+For an existing visible-layout project, update its `work_index.py`, add `/.ideas-review-reminder`
+to the root `.gitignore` if missing, and regenerate `work/README.md` by running
+`python3 .bc-agent/scripts/work_index.py`. Do not backfill `Last reviewed:` with the upgrade date:
+a project without that line is first reminded once `work/0-ideas.md` has idea lines, and the next
+approved ideas review records the real date and count. The ignored file records only the last
+reminder, not the last review.
+
 ## Visible layout
 
 Arrived in: 0.1.0

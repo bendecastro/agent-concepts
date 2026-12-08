@@ -48,7 +48,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script.
+  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required, when deterministic pre-review gate.
@@ -58,6 +58,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-tdd` — required, when feature/enhancement work.
   Feature workers follow red-green-refactor.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
+
+- hands off to `bc-work-sync` — optional, when the work index prints an ideas review reminder at end of run.
+  The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it.
+  Source: [CONCEPT.md](CONCEPT.md#design-decisions)
 
 ## Incoming
 

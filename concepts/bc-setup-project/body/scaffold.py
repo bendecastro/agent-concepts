@@ -1763,6 +1763,8 @@ IDEAS = """# Ideas
 
 Undecided ideas and observations, one line each, newest at the bottom. An idea that
 someone decides to do becomes a numbered work item in `1-planned/`; delete its line here.
+
+Last reviewed: {date} (0 ideas)
 """
 
 WORK_README = """# Work
@@ -1794,7 +1796,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 
-- [Ideas](0-ideas.md): 0
+- [Ideas](0-ideas.md): 0, last reviewed {date}
 - [Done](3-done/): 0
 - [Dropped](4-dropped/): 0
 <!-- work-index:end -->
@@ -2054,9 +2056,10 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str) -> list[tu
         "scripts/work_spent.py": WORK_SPENT_SCRIPT.read_text(),
     }
     root_files: dict[str, str] = {
+        ".gitignore": "/.ideas-review-reminder\n",
         "glossary.md": GLOSSARY,
-        "work/0-ideas.md": IDEAS,
-        "work/README.md": WORK_README,
+        "work/0-ideas.md": IDEAS.format(date=date),
+        "work/README.md": WORK_README.format(date=date),
         **{f"work/{stage}/.gitkeep": "" for stage in WORK_STATUS_FOLDERS},
         "docs/decisions/.gitkeep": "",
         "docs/research/.gitkeep": "",

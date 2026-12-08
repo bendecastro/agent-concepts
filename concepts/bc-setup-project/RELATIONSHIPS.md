@@ -83,6 +83,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns only the offer.
   Source: [body/SKILL.md](body/SKILL.md#process)
 
+- depends on `bc-work-sync`'s contract — required, when the work index reads an ideas review.
+  The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review.
+  Source: [body/work-data.md](body/work-data.md#ideas-ideas)
+
 ## Incoming
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a review loop stops for replanning in a project with work items.
@@ -126,7 +130,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-performance-guardrails/body/SKILL.md](../bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script.
+  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
   Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md)
 
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

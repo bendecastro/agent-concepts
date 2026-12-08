@@ -2898,3 +2898,6 @@ Moved the three anti-pattern details and Level 3 clauses behind named-case point
 
 ## [2026-12-08] implement | compute ideas review reminders in the work index
 `work_index.py` now reports ideas review data, keeps README facts independent of the calendar, and limits optional reminder output to one line per week.
+
+## [2026-12-08] implement | wire the ideas reminder into project setup and pipeline reporting
+Fresh visible projects record the setup date with zero ideas and ignore the reminder state; the migration note keeps existing review dates honest. The pipeline only relays the script's line at stop.

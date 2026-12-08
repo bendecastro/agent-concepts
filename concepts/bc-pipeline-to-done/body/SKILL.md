@@ -197,6 +197,8 @@ Write the full report to the run log (a `report.md` in the run artifact root) an
 
 The chat report is for someone who may be new to the pipeline. Lead with what landed and where (each unit, its commit, the branch it reached), then whether the checks passed and whether the reviews approved, then anything that needs the user (a blocked unit and its question, a deferred unit, a failure that stopped the run) and why the run stopped. Use plain words; leave out internal terms such as claim commit, review tier, marker or standing approval, recovery and artifact paths, and nothing-to-report lines (no stale claims, no storage check configured). Name the run log path once so the detail can be found. Why: in a stranger's test run, the chat report led with tiers, claims and `$unavailable` rows, which told a newcomer nothing they could act on.
 
+After the run, from the main checkout run `python3 .bc-agent/scripts/work_index.py --ideas-reminder 2>/dev/null || true` and put any line it prints last in the chat report.
+
 Show the child cost table in chat only when at least one child's cost is known; when every cost is unavailable, the table stays in the run log only. The table lists children, not tokens. A token sum is noise here: cache swamps it, and Luna tokens are not Grok tokens. The comparable unit is list-API dollars. Each row is one dispatched auditor, worker, reviewer, or rework child — drain-phase role (`audit` / `build` / `review-spec` / `review-standards` / `review-combined` / `rework`), the launched model and thinking level, and that child's list-API cost — then `List-API estimate` as their sum:
 
 ```text

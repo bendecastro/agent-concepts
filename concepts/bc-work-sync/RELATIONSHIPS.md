@@ -21,4 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-None.
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): hands off to this concept — optional, when the work index prints an ideas review reminder at end of run.
+  The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it.
+  Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md#design-decisions)
+
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when the work index reads an ideas review.
+  The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review.
+  Source: [bc-setup-project/body/work-data.md](../bc-setup-project/body/work-data.md#ideas-ideas)
