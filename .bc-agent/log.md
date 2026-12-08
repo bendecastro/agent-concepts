@@ -2941,3 +2941,5 @@ Separated held rule changes from moved text and code in the ready wave. Flagged 
 
 ## [2026-12-08] test | Pi child stall diagnosis by log age
 Terra low held both stall and long-command cases 3/3 with the skill; blind held 0/3 and 3/3 respectively. Recorded the dry-run evidence and removed the reading-check exemption; the rule itself did not need tuning.
+## [2026-12-08] test | exercise missing and met performance targets (123)
+Terra low held the missing slowdown target and already-met baseline stops (3/3 with vs 0/3 blind each); the mid-loop stop held 3/3 in both arms, so lift is not proven. No skill wording changed.

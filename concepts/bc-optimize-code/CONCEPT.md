@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # absent stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
+test_status: partial # absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
 tested: 2026-12-08
 deployed: 2026-06-21
 ---
@@ -28,7 +28,8 @@ Model-invoked discipline for objective, bounded code improvement: pick one repro
 
 ## Tests
 
-[Stop-value pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded that the owner gave no stop value before editing; without the skill it edited first.
+[Absent stop-value pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded that the owner gave no stop value before editing; without the skill it edited first.
+[Met stop-value pressure results](tests/pressure-target-branches-results-2026-12-08.md): with the skill, Terra low stopped in 3/3 runs both at the baseline and during the loop. Blind runs stopped at the right time only during the loop.
 
 `tests/pressure-autoresearch-loop.md` — attacks the gates: keep-without-measuring, a metric win that breaks a test (must revert — correctness first), a "win" by deleting required output (must reject), no objective metric available (must STOP, not optimize blind), bundled multi-change (must do one bounded change). Discipline-enforcing → must hold before deploy. **Run 2026-06-21 in Pi: PASS** with artifact-verified revert/keep behavior and recorded metric/correctness checks.
 

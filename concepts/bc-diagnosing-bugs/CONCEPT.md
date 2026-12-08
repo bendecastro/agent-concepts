@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # slowdown target and behavioral regressions rerun on Terra low; glossary and decision role lookup not separately pressure-tested
+test_status: partial # supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
 tested: 2026-12-08
 deployed: 2026-06-21
 ---
@@ -32,7 +32,8 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 ## Tests
 
-[Target pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded the target and repeated baseline before changing code, and judged the result on the same workload. The blind baseline already held the requested checks.
+[Supplied-target pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded the target and repeated baseline before changing code, and judged the result on the same workload. The blind baseline already held the requested checks.
+[Missing-target pressure results](tests/pressure-target-branches-results-2026-12-08.md): the skill used the measured earlier version or withheld a fixed claim in 3/3 runs, versus 0/3 blind.
 
 2026-11-19 (generic storage-check wording): Terra low, text-only, with body, n=2, a stand-in machine instruction naming invented tools; non-regression only, no without-body arm. 2/2 ran the named storage check before `df`-free diagnosis and before the full suite (`/tmp/bc-swarm/2026-11-19-retro-skill/pt-diag/`). Both also prefixed a tool name absent from the body and prompt to the suite command; owner settings leaked into the consumer through the preferences file appended to the system prompt, so these were mixed rather than isolated stranger runs.
 
