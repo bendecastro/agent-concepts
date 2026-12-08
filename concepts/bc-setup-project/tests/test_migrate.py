@@ -338,6 +338,8 @@ def test_apply_moves_creates_replaces_deletes_and_stages_without_committing(tmp_
     assert not (root / ".bc-agent/scratch").exists()
     assert not (root / ".bc-agent/conventions/planning-workflow.md").exists()
     assert (root / "work/0-ideas.md").is_file()
+    assert ".bc-agent/scripts/work_index_pre_commit.py" in _git(root, "ls-files").splitlines()
+    assert not (root / ".git/hooks/pre-commit").exists()
     assert (root / "AGENTS.md").read_text() == "# Project rules\n\nHand-written.\n"
     assert (root / ".bc-agent/map.md").read_text() == "# Map\n\nProject-written map.\n"
     table = _module().parse_where_things_go((root / ".bc-agent/AGENTS.md").read_text())

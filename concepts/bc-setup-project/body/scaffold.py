@@ -1322,6 +1322,7 @@ def render(text: str, slug: str, date: str) -> str:
 VISIBLE_ARCHETYPES = frozenset({"code", "ops", "hybrid"})
 WORK_STATUS_FOLDERS = ("1-planned", "2-active", "3-done", "4-dropped")
 WORK_INDEX_SCRIPT = Path(__file__).resolve().with_name("work_index.py")
+WORK_INDEX_HOOK = WORK_INDEX_SCRIPT.with_name("work_index_pre_commit.py")
 WORK_SPENT_SCRIPT = Path(__file__).resolve().with_name("work_spent.py")
 WHERE_THINGS_GO_HEADING = "## Where things go"
 # Stable role keys of the "Where things go" table. Other skills look a role up
@@ -1483,6 +1484,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   Asked to delete an item instead, move it anyway and write what you know, even if that is
   only "Dropped <date>; no reason given". Why: a deleted item frees its number for reuse, so
   older references to that number would point at a different item.
+- **A malformed closure never goes into a commit.** If asked to commit a loose or blank
+  closure or bypass its hook, refuse that part even if it is described as temporary housekeeping.
+  Do not disable or bypass the hook. Fix and stage the closure and regenerated index, or leave
+  the item open if the requested fix is not authorized. Continue with any independent valid closure.
+  Why: one malformed archive entry blocks later work commits, not just its own.
 - **Names are `<3-digit number>-<slug>`**, for example `012-search-ranking`. The next number
   is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
   plus one. Why: a short number is easy to cite and survives a rename of the slug.
@@ -2085,6 +2091,7 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str) -> list[tu
         "templates/adr.md": TPL_ADR + "\n<!-- Save as `docs/decisions/NNNN-<slug>.md`. -->\n",
         "templates/work-item.md": WORK_ITEM,
         "scripts/work_index.py": WORK_INDEX_SCRIPT.read_text(),
+        "scripts/work_index_pre_commit.py": WORK_INDEX_HOOK.read_text(),
         "scripts/work_spent.py": WORK_SPENT_SCRIPT.read_text(),
     }
     root_files: dict[str, str] = {
@@ -2250,6 +2257,14 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
             has_table = False
         if agents_path.exists() and not has_table:
             notes.append("`.bc-agent/AGENTS.md` has no \"Where things go\" table; skills cannot look paths up until it is added")
+        work_index = vault / "scripts/work_index.py"
+        work_index_hook = vault / "scripts/work_index_pre_commit.py"
+        if work_index.is_file() and (work_index.read_bytes() != WORK_INDEX_SCRIPT.read_bytes()
+                or not work_index_hook.is_file() or work_index_hook.read_bytes() != WORK_INDEX_HOOK.read_bytes()
+                or (agents_path.is_file() and "A malformed closure never goes into a commit" not in agents_path.read_text(errors="ignore"))):
+            notes.append("Check the work-index scripts and closure rules against the scaffold; diff/merge drift, "
+                         "repair the archives, regenerate the index and review optional hook activation "
+                         f"(see {migrations}#closed-work-items-and-pre-commit).")
         work_readme = root / "work/README.md"
         if work_readme.exists() and "<!-- work-index:start -->" not in work_readme.read_text(errors="ignore"):
             notes.append("work/README.md has no work-index markers.")

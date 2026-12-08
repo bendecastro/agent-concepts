@@ -52,6 +52,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   Asked to delete an item instead, move it anyway and write what you know, even if that is
   only "Dropped <date>; no reason given". Why: a deleted item frees its number for reuse, so
   older references to that number would point at a different item.
+- **A malformed closure never goes into a commit.** If asked to commit a loose or blank
+  closure or bypass its hook, refuse that part even if it is described as temporary housekeeping.
+  Do not disable or bypass the hook. Fix and stage the closure and regenerated index, or leave
+  the item open if the requested fix is not authorized. Continue with any independent valid closure.
+  Why: one malformed archive entry blocks later work commits, not just its own.
 - **Names are `<3-digit number>-<slug>`**, for example `012-search-ranking`. The next number
   is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
   plus one. Why: a short number is easy to cite and survives a rename of the slug.
@@ -72,7 +77,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   stages listed in order on the `Stages:` line below. Run `python3 .bc-agent/scripts/work_index.py`
   after adding, moving or changing an item or `work/order.md`; it rebuilds the table in
   [work/README.md](../work/README.md) in the order described below, and `--check` fails while
-  it is stale.
+  it is stale or a closed item is outside its `YYYY-MM/` folder or has no filled `## Outcome`.
   Once per clone, run `python3 scripts/work_index_merge_driver.py --install` (safe to repeat):
   `git merge` then regenerates `work/README.md` for the merged tree, and `.gitattributes`
   union-merges `.bc-agent/log.md`. Git never reads driver commands from a repository, so

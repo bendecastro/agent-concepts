@@ -230,6 +230,7 @@ CODE_FILES = {
     '.bc-agent/templates/adr.md',
     '.bc-agent/templates/work-item.md',
     '.bc-agent/scripts/work_index.py',
+    '.bc-agent/scripts/work_index_pre_commit.py',
     '.bc-agent/scripts/work_spent.py',
     'glossary.md',
     'work/0-ideas.md',

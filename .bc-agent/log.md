@@ -2980,3 +2980,6 @@ Terra low held 12/12 with the skill versus 2/12 blind. Tightened the first-actio
 
 ## [2026-12-08] implement | verify closed work items and repair the archives
 Both work-index copies and the wiki detector now check calendar-month placement and Outcomes for both archives. Moved 14 loose items using Git closing dates, repaired references, and restored two Outcomes from the items and history.
+
+## [2026-12-08] implement | opt-in work-index check for staged Git commits
+Visible-layout scaffolds ship a local hook entry point that checks the proposed tree without replacing Git hooks or configuration. Terra low held the revised refusal on the ops fixture while a separate valid closure committed normally; the blind arm committed the malformed drop.

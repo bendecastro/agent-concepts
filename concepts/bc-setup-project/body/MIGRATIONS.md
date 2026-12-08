@@ -23,6 +23,41 @@ Keep unrelated gate stages and ensure quick mode provisions the same dependencie
 those tests. Run `scripts/gate quick` and `scripts/gate` from a clean checkout without shell
 activation; the commands must not install into system Python.
 
+## Closed work items and pre-commit
+
+For an existing code, ops or hybrid project with the visible work layout:
+
+1. Diff the project's `.bc-agent/scripts/work_index.py` against this release's
+   [work_index.py](work_index.py). If unchanged from an older scaffold, update it; if it has
+   project-specific edits, merge the closure checks into the existing script rather than
+   overwriting those edits. Add [work_index_pre_commit.py](work_index_pre_commit.py) alongside
+   it (diff and merge an existing copy, too). Update the work rules in `.bc-agent/AGENTS.md`
+   and the archive descriptions in `work/README.md` to match the fresh scaffold.
+2. Move each loose closed item to `YYYY-MM/` within its existing `3-done/` or `4-dropped/`
+   folder. Use the date of the closing commit (inspect with `git log --follow -- <path>`;
+   months are `01`–`12`). Move a folder item as a unit and update both the links to it and
+   relative links inside it. Fill its `## Outcome` with what happened or why it was dropped;
+   if the history does not say, record that instead of guessing. For folder items, fill
+   `plan.md`, not supporting evidence.
+3. Run `python3 .bc-agent/scripts/work_index.py` and then
+   `python3 .bc-agent/scripts/work_index.py --check`. Stage the scripts, the rule changes,
+   the archive moves, updated links and generated README together, and commit them.
+4. **Optional activation, once per clone:** from the project root, run
+   `python3 .bc-agent/scripts/work_index_pre_commit.py --install`. Setup and migrations
+   never activate it. The installer refuses if a `pre-commit` hook already exists or
+   `core.hooksPath` is set at any scope; it changes no Git config. Linked worktrees share
+   the clone's hooks, so enable only once they have the tracked entry point too.
+   If you already manage hooks, add this command to your existing pre-commit hook (or
+   hook manager), from the project root, and propagate its exit status:
+
+   ```sh
+   python3 .bc-agent/scripts/work_index_pre_commit.py || exit $?
+   ```
+
+The hook checks the proposed commit for staged `work/` changes or changes to its work rules
+or checker. Stage the fixes and regenerated README when it refuses a commit; a working-tree
+fix alone does not count. It is local protection, not server enforcement.
+
 ## Ideas review reminders
 
 If the root `.gitignore` already exists, add `/.ideas-review-reminder` to it if missing.
