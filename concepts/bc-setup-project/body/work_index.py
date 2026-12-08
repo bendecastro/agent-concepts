@@ -802,7 +802,7 @@ def read_ideas(work: Path) -> tuple[int, date | None, int]:
     path = work / "0-ideas.md"
     text = read_text(path) if path.is_file() else ""
     count = len(re.findall(r"^- ", text, re.M))
-    match = re.search(r"^Last reviewed: (\d{4}-\d{2}-\d{2}) \(([0-9]+) ideas\)[ \t]*$", text, re.M)
+    match = re.search(r"^Last reviewed: (\d{4}-\d{2}-\d{2}) \(([0-9]+) ideas?\)[ \t]*$", text, re.M)
     if match:
         try:
             return count, date.fromisoformat(match[1]), int(match[2])

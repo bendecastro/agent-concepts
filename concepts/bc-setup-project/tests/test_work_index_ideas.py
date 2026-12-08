@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 REPO_SCRIPT = SCRIPT.parents[3] / ".bc-agent/scripts/work_index.py"
@@ -51,6 +51,17 @@ def test_ideas_review_due_at_30_days_with_new_line(tmp_path, cli):
     write_ideas(tmp_path / "work", 2, 1)
     data = json.loads(cli(REVIEWED + timedelta(days=30), "--json"))
     assert data.get("ideas") == {"count": 2, "last_reviewed": "2026-11-01", "review_due": True}
+
+
+def test_ideas_review_accepts_singular_metadata(tmp_path, cli):
+    @given(reviewed=st.dates(min_value=date(2000, 1, 1), max_value=REVIEWED))
+    @example(reviewed=date(2000, 1, 1))
+    def rule(reviewed):
+        (tmp_path / "work/0-ideas.md").write_text(f"# Ideas\n\nLast reviewed: {reviewed} (1 idea)\n\n- An idea\n")
+        data = json.loads(cli(reviewed + timedelta(days=30), "--json"))
+        assert data["ideas"] == {"count": 1, "last_reviewed": str(reviewed), "review_due": False}
+
+    rule()
 
 
 def test_ideas_reminder_prints_at_most_once_in_seven_days(tmp_path, cli):
@@ -124,9 +135,18 @@ def test_check_stays_clean_when_reminder_becomes_due(tmp_path, cli):
     assert readme.read_bytes() == before
 
 
-def test_ideas_reminder_silent_when_its_record_cannot_be_written(tmp_path, cli):
+def test_ideas_reminder_silent_when_its_record_cannot_be_written(tmp_path, cli, monkeypatch):
     write_ideas(tmp_path / "work", 1, None)
-    (tmp_path / ".ideas-review-reminder").mkdir()
+    record = (tmp_path / ".ideas-review-reminder").resolve()
+    record.write_text("2026-10-01\n")
+    write_text = Path.write_text
+
+    def reject_record_write(path, *args, **kwargs):
+        if path == record:
+            raise PermissionError("record is not writable")
+        return write_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", reject_record_write)
     assert cli(REVIEWED, "--ideas-reminder") == ""
 
 

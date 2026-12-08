@@ -25,6 +25,16 @@ def test_fresh_scaffold_records_ideas_review_and_ignores_reminder(tmp_path):
     subprocess.run([sys.executable, '.bc-agent/scripts/work_index.py', '--check'], cwd=tmp_path, check=True)
 
 
+def test_scaffold_reports_missing_reminder_ignore_rule_without_overwriting(tmp_path):
+    gitignore = tmp_path / '.gitignore'
+    gitignore.write_text('/build/\n')
+    result = subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--slug', 'demo'],
+                            check=True, capture_output=True, text=True)
+    assert gitignore.read_text() == '/build/\n'
+    assert any('`/.ideas-review-reminder`' in line and 'MIGRATIONS.md#ideas-review-reminders' in line
+               for line in result.stdout.splitlines())
+
+
 def test_existing_scaffold_never_adds_or_changes_stamp(tmp_path):
     vault = tmp_path / '.bc-agent'
     vault.mkdir()

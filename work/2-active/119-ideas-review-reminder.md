@@ -49,3 +49,5 @@ Ready for agent: yes
 
 ## Outcome
 
+If the reminder record cannot be written, the command deliberately stays silent so it cannot print the same reminder on every run.
+

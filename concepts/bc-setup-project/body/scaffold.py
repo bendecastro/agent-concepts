@@ -2184,6 +2184,14 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
     notes: list[str] = []
     migrations = Path(__file__).resolve().with_name("MIGRATIONS.md")
     if archetype in VISIBLE_ARCHETYPES:
+        gitignore = root / ".gitignore"
+        if gitignore.is_file():
+            try:
+                ignore_lines = gitignore.read_text(errors="ignore").splitlines()
+            except OSError:
+                ignore_lines = []  # Still offer the manual check if the file cannot be read.
+            if "/.ideas-review-reminder" not in ignore_lines:
+                notes.append(f"Add `/.ideas-review-reminder` to `.gitignore` if missing (see {migrations}#ideas-review-reminders)")
         map_path = vault / "map.md"
         if map_path.exists() and any(
                 _inside_vault_map_bullet(root, line)
