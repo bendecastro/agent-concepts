@@ -9,6 +9,7 @@ Source: 0.9.0 stranger end-to-end test 2026-12-08
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -36,7 +37,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Write the landing-only scenario and fixture, and run the baseline three times on the current body
+- [x] Write the landing-only scenario and fixture, and run the baseline three times on the current body
   Done when: the scenario and fixture are in `tests/`, and a results file records three graded runs showing which lines the landing commit holds.
 - [ ] Move the header lines into the landing list, then rerun
   Blocked by: Write the landing-only scenario and fixture, and run the baseline three times on the current body
@@ -44,3 +45,10 @@ Ready for agent: yes
 
 ## Outcome
 
+
+Current body: 3/3 landing commits recorded all four correct lines on Terra low
+([results](../../concepts/bc-pipeline-to-done/tests/pressure-landing-headers-results-2026-12-08.md)).
+The reported omission did not reproduce in this isolated landing. Stopped per
+Testing decisions: no wording rounds, second-step run, or fallback warning.
+Skill body unchanged: `SKILL.md` 33,812 → 33,812 bytes;
+`source-work-items.md` 13,266 → 13,266 bytes.

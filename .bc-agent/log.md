@@ -2863,3 +2863,5 @@ A recon of role-default skills showed a default reaches a subagent as a list ent
 
 ## [2026-12-08] implement | 125 test skills away from home
 Manual Test operation now asks for one scenario on a different kind of project and a description that names its limits; pressure-test guide says how to pick the away fixture. Reading check only (manual, not a skill).
+## [2026-12-08] test | reproduce pipeline landing-header omission
+The unchanged driver body wrote both agent headers and both result lines in 3/3 isolated Terra-low landing commits. Item 116 stops without a wording change per its reproduce-first rule; the full stranger-drain omission is not explained by this result.

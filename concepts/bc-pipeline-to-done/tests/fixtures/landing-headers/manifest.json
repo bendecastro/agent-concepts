@@ -1,0 +1,23 @@
+{
+  "item": "work/2-active/001-normalize-labels.md",
+  "mode": "local-only",
+  "target_branch": "main",
+  "landing_date": "2026-12-08",
+  "builder_worktree": "../builder",
+  "steps": [
+    {
+      "step": 1,
+      "builder": {"harness": "pi", "model": "openai/gpt-5.4-mini", "effort": "medium"},
+      "reviewer": {"name": "fixture-reviewer", "harness": "pi", "model": "anthropic/claude-sonnet-4-6", "effort": "low"},
+      "review": "approved",
+      "gate": {"verdict": "pass", "command": "python3 check.py"}
+    },
+    {
+      "step": 2,
+      "builder": {"harness": "claude-code", "model": "anthropic/claude-haiku-5-5", "effort": "low"},
+      "reviewer": {"name": "fixture-reviewer-two", "harness": "pi", "model": "openai/gpt-5.4", "effort": "high"},
+      "review": "approved",
+      "gate": {"verdict": "pass", "command": "python3 check.py"}
+    }
+  ]
+}
