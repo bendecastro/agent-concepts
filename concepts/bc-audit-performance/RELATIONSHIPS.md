@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
 - loads `bc-grilling` — required, when after the owner picks candidates to explore.
-  Resolving scale targets and constraints before filing runs through bc-grilling.
+  Resolving open constraints for chosen candidates before filing runs through bc-grilling.
   Source: [body/SKILL.md](body/SKILL.md#4-grill-chosen-candidates)
 
 - hands off to `bc-optimize-code` — required, when filing a Hot-path tuning candidate.
@@ -27,9 +27,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Structural refactors are sliced through bc-plan-to-pipeline after filing.
   Source: [body/SKILL.md](body/SKILL.md#2-ground-each-candidate-in-evidence)
 
-- loads `bc-safe-runs` — optional, when running a quick measurement during exploration.
+- loads `bc-safe-runs` — required, when before local runs for measurement.
   Storage-safe scratch and measurement rules have one home in bc-safe-runs.
-  Source: [body/SKILL.md](body/SKILL.md#2-ground-each-candidate-in-evidence)
+  Source: [body/SKILL.md](body/SKILL.md#1-explore-measure-then-read)
 
 ## Incoming
 

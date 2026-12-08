@@ -17,9 +17,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): loads this concept — optional, when running a quick measurement during exploration.
+- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): loads this concept — required, when before local runs for measurement.
   Storage-safe scratch and measurement rules have one home in bc-safe-runs.
-  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence)
+  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#1-explore-measure-then-read)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.

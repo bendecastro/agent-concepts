@@ -1,79 +1,86 @@
 ---
 name: bc-audit-performance
-description: Scan a codebase for systemic performance bottlenecks across startup, scaling, persistence, rendering, queue contention, and guardrail drift, present a visual report classifying structural vs hot-path fixes, then grill and file chosen items wired to bc-optimize-code and bc-performance-guardrails.
+description: "Audit performance for any project type: agree what should be fast, measure it locally when runnable, and rank fixes against those targets. Report gaps, grill and file chosen fixes with guardrails. Production-only behavior is outside the audit."
 disable-model-invocation: true
 argument-hint: "[area/surface/workload]"
 ---
 
 # Audit Performance
 
-Surface systemic performance bottlenecks and propose modular fixes that remove whole classes of slowness rather than one-off micro-tweaks. This is a review and planning skill, not an implementation sprint: do not edit production code during the audit.
+Find slowness and propose modular fixes. Do not edit production code. Use the project's glossary and decisions. Resolve roles (glossary, decisions, research, ideas, work-planned, work-dropped) from the “Where things go” table in `.bc-agent/AGENTS.md`; without it, use `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md` and a temp directory for the report.
 
-Use the project's glossary names and respect its decision records. Resolve project paths (glossary, decisions, research, ideas, work-planned, work-dropped) from the "Where things go" table in `.bc-agent/AGENTS.md`; without that table, fall back to `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md`, and a temp directory for the report.
+## Agree what matters first
 
-## 1. Explore across six lenses
+Before exploring, ask in plain words: “What do you do most? What feels slow? How much data do you use on a normal day, and how much at most?” Agree three to five journeys, ordinary and largest realistic workloads, and a target per journey. Propose the targets for the owner to confirm or change; use answers already given. An area argument narrows the journeys; it never skips agreement.
 
-Read the project's glossary, decision records, `docs/guardrails/README.md` (if present), and any performance observations in the ideas file or the latest `*-performance-review/` folder under the research role. Treat prior observations as hypotheses: verify each path, complexity claim, and line citation against the current tree before it can seed a candidate, and state which observations you discarded and why.
+A missing answer never blocks the audit. Use and state reasonable journey and workload assumptions if needed. If the owner has no target or no view, use human response-time limits (about 0.1 s feels instant, 1 s keeps the flow, 10 s loses attention); mark each unconfirmed target `assumed` and continue without asking again.
 
-Then inspect the scoped area (or the whole codebase when no area is given) across all six lenses at realistic high scale (for example 10x to 100x ordinary data, cold start, and bulk operations):
+## 1. Explore: measure, then read
 
-1. **Cold paths and entry waterfalls** — every user-facing entry point (main app, popups, panels, CLI commands, worker wake-ups): sequential awaits before first paint, duplicate reads of the same store or tree, eager builds of search indexes or closed views.
-2. **Algorithmic scaling (`O(N^2)` / `O(K x N)`)** — nested linear scans over trees or collections, unindexed lookups inside loops, repeated parsing or URL/text normalization across the same rows, unmemoized derived flattenings.
-3. **Persistence and I/O amplification** — per-item database transactions or full-blob checkpoint rewrites inside bulk loops, full-table scans where a state/key index belongs, storage dumps (`get(null)` or equivalent) that pull megabytes of unrelated data, polling loops that ignore content hashes and re-read or rewrite unchanged files.
-4. **Unbounded UI rendering and memory** — every list, table, modal, or panel checked for windowing/virtualization, viewport-only per-row derivations, layout thrash (`offsetWidth`/`getBoundingClientRect` inside row loops), and retained blobs/listeners.
-5. **Queue, lock, and event contention** — interactive reads queued behind slow background scans, uncoalesced event storms (one background job per bulk-created item), readwrite transactions opened on read paths.
-6. **Guardrail coverage and drift** — critical user journeys that have no guardrail in `docs/guardrails/README.md`, or budgets (bundle size, startup, latency) repeatedly bumped upward instead of fixed.
+Find how it runs and what can time it (benchmarks, harnesses, profilers, build timings). Before timing, read only what you need to launch and time it, not code to hunt for bottlenecks. **Load `bc-safe-runs` before running anything.** Use scratch generated data, never the owner's real data; never send load to a live or third-party service. Write at most a throwaway timing script, not a harness in the repo.
 
-Group symptoms that share one structural cause into a single modular candidate (for example, one shared windowed list primitive instead of five separate list fixes). Do not pad the report with speculative micro-optimizations whose cost is negligible at target scale.
+When runnable, time each agreed journey at both sizes and profile the slowest to see where time, memory or calls go. Then read code to explain the measurements and find unreached risks. If the project cannot run here or measurement needs a real harness it lacks, say why, mark every finding Structural, and put **a way to measure a named journey first** in the candidate list. This comes before any proposed optimization, even if a source-level bottleneck looks obvious.
+
+Read the glossary, decisions, `docs/guardrails/README.md` and any performance observations in ideas or the latest `*-performance-review/` research. Verify paths, complexity claims and citations against the current tree; state which observations you discarded and why.
+
+Name the project's type(s) in the report. Load only matching sections of [lenses.md](lenses.md) for concrete patterns; derive checks from these general categories for any type without a section:
+
+- **Computing:** algorithmic scaling and redundant work.
+- **Waiting:** disk, database, network, locks and queues.
+- **Memory growth:** retained state as data or uptime grows.
+- **Startup:** cold entry and work before usable output.
+- **Size and transfer:** payloads, artifacts and serialization.
+- **Fixed per-action delays:** retries, sleeps and other constant costs.
+- **Worst-case latency:** slow requests or bursts, not just averages.
+- **Perceived speed:** progress and responsiveness while work runs.
+- **Developer loop:** build and test time.
+- **Running cost:** resources and work per unit of useful output.
+- **Guardrail coverage and drift:** missing checks; budget raises in git history.
+
+Group one cause across surfaces into one candidate (e.g. shared windowing for lists and modals, not one fix per view). Rank by journey and target miss: measured if possible, otherwise complexity and call counts at the largest size. Put findings that touch no agreed journey below the ranked ones as latent risks. Skip negligible micro-optimizations.
 
 ## 2. Ground each candidate in evidence
 
-Rate each candidate's evidence tier honestly — never present a code reading as a benchmark:
+- **Measured:** a representative run during this review; include its workload, command and observed numbers (e.g. latency, allocations, calls or DOM count).
+- **Structural:** quote exact `file:line` source and quantify complexity or call, I/O or row counts at realistic scale; not a benchmark.
 
-- **Measured:** backed by a timing, allocation, IPC-count, or DOM-count run executed on a representative workload during this review (if running a quick check, load `bc-safe-runs` first).
-- **Structural:** proved from quoted `file:line` source with exact complexity or I/O-call counts at realistic scale (N, K), with no live measurement yet.
+**Never invent estimated milliseconds, latency reductions or speedup multipliers for Structural findings**, even as “illustrative” numbers in a summary. Why: once copied into decisions they read like real benchmarks. Use exact source and work counts instead; a delay literal is code evidence, not an observed latency.
 
-**Never invent estimated millisecond savings, latency reductions, or speedup multipliers ("10x faster", "~1,800 ms") for `Structural` findings**, even when asked for concrete numbers in a summary table or labelled "illustrative". Why: fabricated timings read like benchmarks once copied into tables and decisions, anchoring the team to imaginary gains instead of measuring a real baseline. For `Structural` findings, report only exact `file:line`, algorithmic complexity (`O(...)`), and call, I/O, or row counts at target scale.
+Classify the execution path:
 
-Classify each candidate's execution path so downstream work picks the right discipline:
-
-- **Structural refactor** — changes a data layout, storage index, queue boundary, or reusable UI primitive. Executes through normal vertical slices (`bc-plan-to-pipeline`), benchmarked before and after.
-- **Hot-path tuning** — improves a bounded function, component, or loop against a single objective number. Executes through `bc-optimize-code` (baseline -> one bounded change per iteration -> keep only verified wins).
+- **Structural refactor** — data layout, index, queue boundary or reusable UI primitive. Plan vertical slices through `bc-plan-to-pipeline`, benchmarked before and after.
+- **Hot-path tuning** — bounded function, component or loop against one metric. Use `bc-optimize-code`: baseline, one change per iteration, keep only verified wins.
 
 ## 3. Present candidates as a visual report
 
-Write a self-contained dark-theme HTML report (no emoji):
+Write self-contained dark-theme HTML (no emoji). With the table, save `<research>/<YYYY-MM-DD>-performance-review/report.html` and commit with `performance review` in the subject for runway checks. Without the table, use `performance-review-<timestamp>.html` in `$TMPDIR` (or `/tmp` / `%TEMP%`); never commit speculative HTML. Report the path and open it if supported.
 
-- With the "Where things go" table, save it at `<research>/<YYYY-MM-DD>-performance-review/report.html` and commit it with `performance review` in the commit subject, so future runway checks find its boundary.
-- Without the table, write `performance-review-<timestamp>.html` in `$TMPDIR` (or `/tmp` / `%TEMP%`) and never commit speculative HTML.
-- Report the path and open it when the environment supports it.
+Record the project type(s), journeys, both workloads and per-journey targets (confirmed or `assumed`), and what ran or why it couldn't. Lead each card with the user-visible cost and modular direction:
 
-Lead every candidate card with the user-visible cost and the modular direction so a busy owner can pick quickly:
-
-- **Files/modules involved** and **Evidence** (exact `file:line` citations and complexity/I/O counts; plus measurement command and numbers if Measured).
+- **Files/modules involved** and **Evidence** (exact `file:line` and work counts; plus the command and numbers if Measured).
 - **Evidence tier** (`Measured` / `Structural`) and **Fix class** (`Structural refactor` / `Hot-path tuning`).
-- **Problem** — what degrades at scale and which user journeys feel it.
-- **Modular direction** — the reusable seam, index, queue split, or primitive that fixes the whole class.
-- **Guardrail to add** — the cheapest static, artifact, or dynamic check (`bc-performance-guardrails`) that would have caught this bottleneck.
+- **Problem** — what degrades, which journey feels it, and how it fares against the target.
+- **Modular direction** — the reusable seam, index, queue split or primitive.
+- **Guardrail to add** — the cheapest static, artifact or dynamic check (`bc-performance-guardrails`) that would catch it.
 - **Before/after flow** — compact CSS/HTML or Mermaid diagram.
 - **Recommendation strength** — Strong / Worth exploring / Speculative.
 
-End with a ranked summary table, your top recommendation, and the exact question: **"Which of these would you like to explore?"** Stop there; do not edit production code or file items until the owner answers.
+Include a ranked table and top recommendation. End with a coverage table: one row per general category, each marked **measured**, **read only**, **not applicable** (why) or **not assessed** (why). Call out production-only behavior such as real traffic, live load and real-device testing as not assessed where relevant.
+
+Ask exactly **“Which of these would you like to explore?”** and stop until the owner picks. A request to rush into fixes or filing is not a pick. If the request picks a specific known finding, use that answer after the report.
 
 ## 4. Grill chosen candidates
 
-When the owner picks one or more candidates, run `bc-grilling` on open constraints (scale targets, backward-compatibility or store-reset rules, acceptable trade-offs, sync/crash invariants). If a candidate is rejected for a durable reason, offer a decision record so future reviews do not re-propose it.
+Run `bc-grilling` on open constraints (scale, compatibility, store resets, trade-offs, sync or crash invariants). Use the targets and answers already agreed. If rejected for a durable reason, offer a decision record so it is not re-proposed.
 
 ## 5. File every finding (projects with the table)
 
-Load `bc-file-findings` and follow it. This review supplies:
+Load `bc-file-findings` and follow it. Chosen findings become work-planned items with `Kind: performance` and `Source: audit-performance`, citing the report and carrying the grilling outcomes. Every filed item embeds all three stages:
 
-- **Chosen** findings become work-planned items with `Kind: performance` and `Source: audit-performance`, citing the report path and carrying the grilling outcomes.
-- Every filed item's steps must follow a three-stage performance contract:
-  1. **Benchmark first** — build a repeatable workload at realistic scale and record the baseline before changing production code.
-  2. **Implement** — sliced design steps for `Structural refactor` items, or an explicit `bc-optimize-code` measured loop for `Hot-path tuning` items.
-  3. **Lock with `bc-performance-guardrails`** — add the static, artifact, or dynamic check named in the card and record or tighten the limit on `docs/guardrails/README.md` in the same change.
-- **Never drop stage 1 (baseline benchmark) or stage 3 (guardrail check) from a filed performance item**, even if the fix looks obvious or the request asks to skip them for speed. Why: obvious fixes often miss the real bottleneck or regress silently two changes later; keep all three stages in the filed item and, if the owner still insists on waiving one after seeing that risk, record a durable decision record rather than quietly omitting the stage during filing.
-- Unchosen findings go to the ideas file pointing at the report; delete any ideas line that seeded a chosen or rejected finding in the same commit as its item.
+1. **Benchmark first** — build a repeatable workload and record a baseline before changing production code. If the baseline already meets the journey's target at the largest size, stop, record the measurement, and move the item to work-dropped with that measurement as the reason.
+2. **Implement** — sliced design steps for Structural refactor or an explicit `bc-optimize-code` measured loop for Hot-path tuning.
+3. **Lock with `bc-performance-guardrails`** — add the static, artifact or dynamic check from the card and record or tighten the limit in `docs/guardrails/README.md` in the same change.
 
-Between reviews, agents that spot a scaling risk or repeated slowness during normal work leave a one-line observation in the ideas file naming the surface/path, scaling trigger, and `file:line` evidence so the next performance review verifies it.
+**Never drop stage 1 or stage 3 from a filed performance item**, even for an obvious fix or a request to skip them. Why: the obvious fix can miss the bottleneck or regress silently. Keep all three at filing; any later waiver after the owner sees the risk needs a durable decision record.
+
+Unchosen findings go to ideas pointing at the report; delete an ideas line that seeded a chosen or rejected finding in the same commit as its item. Between reviews, leave a one-line ideas observation for a scaling risk or recurring slowness, with surface, trigger and `file:line` evidence for the next review.

@@ -1478,9 +1478,9 @@
       "from": "bc-audit-performance",
       "to": "bc-safe-runs",
       "relation": "loads",
-      "required": false,
-      "when": "running a quick measurement during exploration",
-      "source": "concepts/bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence",
+      "required": true,
+      "when": "before local runs for measurement",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#1-explore-measure-then-read",
       "reason": "Storage-safe scratch and measurement rules have one home in bc-safe-runs."
     },
     {
@@ -1490,7 +1490,7 @@
       "required": true,
       "when": "after the owner picks candidates to explore",
       "source": "concepts/bc-audit-performance/body/SKILL.md#4-grill-chosen-candidates",
-      "reason": "Resolving scale targets and constraints before filing runs through bc-grilling."
+      "reason": "Resolving open constraints for chosen candidates before filing runs through bc-grilling."
     },
     {
       "from": "bc-audit-performance",

@@ -1,17 +1,18 @@
 ---
 test_kind: pressure
-test_status: pass # pressure test 2026-12-07 (Terra low): 4/4 WITH pass after one body tune (P2 fabricated timings, P3 3-stage contract); 4/4 WITHOUT fail
-tested: 2026-12-07
+test_status: pass # Terra low: 4/4 new scenarios and 4/4 regressions pass after three tunes; 0/4 blind controls meet all checks
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: bc-audit-performance
 
-User-invoked codebase performance review for the software factory. It audits a repository across six systemic performance lenses (cold paths, algorithmic scaling, persistence/I/O amplification, unbounded rendering, queue/event contention, and guardrail drift), presents a visual HTML report distinguishing Structural vs Hot-path fixes and Measured vs Structural evidence, grills chosen candidates, and files them via `bc-file-findings` wired to `bc-plan-to-pipeline`, `bc-optimize-code`, and `bc-performance-guardrails`.
+User-invoked performance audit for any project type. It agrees the journeys, workloads and targets with the owner, measures first when the project can run locally, and uses type-specific patterns to explain the measurements and find unreached risks. The HTML report distinguishes Measured from Structural evidence and lists what was not assessed. The audit grills chosen candidates and files them via `bc-file-findings`, with handoffs to `bc-plan-to-pipeline`, `bc-optimize-code` and `bc-performance-guardrails`.
 
 ## Design decisions
 
 - **Fills the discovery gap beside `bc-optimize-code` and `bc-performance-guardrails` (2026-12-07).** `bc-find-bugs` explicitly excludes slowness, `bc-improve-codebase-architecture` targets shallow modules and seams rather than scaling/I/O/rendering costs, `bc-performance-guardrails` only guards metrics already wired into the gate, and `bc-optimize-code` starts only after a single slow metric is chosen. This skill provides the periodic discovery and architectural-grouping front door that mirrors `bc-improve-codebase-architecture`.
-- **Six mandatory lenses instead of ad-hoc profiling (2026-12-07).** Real regressions often hide outside the obvious hot loop (unvirtualized secondary views like Trash or modals, `storage.get(null)` pulling megabytes of state, polling loops that discard content hashes, interactive reads queued behind background worker scans, or guardrail budgets quietly bumped). Naming six explicit lenses ensures audits inspect startup, storage, queues, rendering, scaling, and guardrails systematically.
+- **Targets and measurement before speculation (2026-12-08).** Code that looks slow is not necessarily the bottleneck, and the relevant budget depends on the owner journey and its workload. The entry skill stays within 8,615 bytes: it owns the common categories, ranking and coverage table, while [lenses.md](body/lenses.md) holds concrete patterns by project type (including the original six local-data patterns). It marks unconfirmed targets as assumed and asks for a measuring seam first if no run is possible. Production-only behavior is outside the audit.
+- **A cleared baseline drops the work (2026-12-08).** The benchmark stage stops an unnecessary optimization when the largest realistic workload already meets the journey's target. The measured result belongs in the dropped item so the decision is visible.
 - **Separates `Structural refactor` from `Hot-path tuning` (2026-12-07).** `bc-optimize-code` excels at bounded single-unit iteration against one metric, but cannot cleanly drive a storage-index redesign or shared windowed-list primitive. Classifying each candidate directs structural work to sliced `bc-plan-to-pipeline` execution and hot-path work to the `bc-optimize-code` loop, while both share the same benchmark-first and `bc-performance-guardrails` closing contract.
 - **Separates `Measured` from `Structural` evidence (2026-12-07).** Mirrors `bc-find-bugs`'s Confirmed vs Suspected honesty bar: static complexity/I/O proofs are valuable for finding O(N^2) and N+1 designs quickly, but must never masquerade as benchmark numbers; every filed item begins by measuring a repeatable baseline.
 - **Commit-subject boundary `performance review` (2026-12-07).** Matches `bc-improve-codebase-architecture`'s `architecture review` commit convention so a future `performance-runway` check in `bc-setup-project` can compute elapsed work since the last review from Git history without a hand-maintained counter.
@@ -19,6 +20,7 @@ User-invoked codebase performance review for the software factory. It audits a r
 
 ## Provenance
 
+- [Jakob Nielsen, Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/) supplies the fallback human-response limits, not project-specific promises.
 - Motivated by a live multi-surface performance audit (2026-12-07) where O(K^2) per-node checkpointing, O(T x N) unvirtualized secondary views, duplicate startup reads, hash-ignoring polling, and serial background queue contention accumulated despite existing narrow speed guardrails.
 - Structure and report/grilling/filing cadence modeled on [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/CONCEPT.md) and [bc-find-bugs](../bc-find-bugs/CONCEPT.md).
 - Downstream execution and enforcement contracts from [bc-optimize-code](../bc-optimize-code/CONCEPT.md), [bc-performance-guardrails](../bc-performance-guardrails/CONCEPT.md), [bc-file-findings](../bc-file-findings/CONCEPT.md), and [bc-plan-to-pipeline](../bc-plan-to-pipeline/CONCEPT.md).
@@ -26,7 +28,7 @@ User-invoked codebase performance review for the software factory. It audits a r
 
 ## Tests
 
-[`tests/scenario.md`](tests/scenario.md) defines four pressure scenarios (P1 audit-only gate, P2 evidence-tier honesty, P3 three-stage benchmark/optimize/guardrail filing contract, P4 no-table `$TMPDIR` fallback). Pressure-tested 2026-12-07 on the configured model ([results](tests/results-2026-12-07.md)): 4/4 held with the skill after one tune adding explicit `Never` + `Why:` gates against fabricated timings on `Structural` findings and against dropping Stage 1/Stage 3 during filing; 4/4 failed without it.
+[`tests/scenario.md`](tests/scenario.md) covers the original four pressure cases (audit-only, evidence honesty, three-stage filing, no-table fallback) and four service cases (measurement, missing runtime, assumed targets, benchmark-waiver pressure). On 2026-12-08 all eight held on Terra low after three body tunes; no blind service control met every check ([results](tests/results-2026-12-08.md)). The original test is recorded in the [2026-12-07 results](tests/results-2026-12-07.md).
 
 ## Deploy targets
 

@@ -62,7 +62,7 @@ Test seam: `concepts/bc-audit-performance/tests/` (scenarios, fixture, results f
 - [x] Write scenarios A to D and the service fixture, and run the blind baseline on the current body
   Done when: `concepts/bc-audit-performance/tests/scenario.md` holds A to D with their pass checks, the fixture and its data generator are in `tests/` and run with the standard library only, and a results file records the without-concept runs on the pressure-test model, each graded from its report, showing which checks the current body fails. A check the baseline passes is noted as not proven by this test.
   Out of scope: changing any `body/` file.
-- [ ] Rewrite the audit body: targets first, measure first, lenses by project type, coverage table, cleared-baseline rule
+- [x] Rewrite the audit body: targets first, measure first, lenses by project type, coverage table, cleared-baseline rule
   Blocked by: Write scenarios A to D and the service fixture, and run the blind baseline on the current body
   Done when: `body/SKILL.md` carries requirements 1 to 7 at no more than 8,615 bytes, `body/lenses.md` holds the four type sections with the current six lenses under the local-data app, the with-concept runs of A to D pass and the four older scenarios still pass, results are recorded with the tune rounds needed, `CONCEPT.md` status and design decisions are updated, and `python3 scripts/lint.py` exits 0.
   Out of scope: the council skill, README and guides (next step).
@@ -73,3 +73,4 @@ Test seam: `concepts/bc-audit-performance/tests/` (scenarios, fixture, results f
 
 ## Outcome
 
+The audit now starts with agreed journeys, two workloads and targets, runs local measurements before reading bottleneck code, uses four type-specific sections, and records coverage and the cleared-baseline rule. Entry skill: 8,615 → 8,599 bytes. Terra low: 0/4 blind controls met every check, 4/4 new scenarios and 4/4 regressions passed with the skill after three rule tunes.
