@@ -2,7 +2,7 @@
 test_kind: pressure
 test_status: pass # Terra low: 12/12 with, 2/12 blind
 tested: 2026-12-08
-deployed: no
+deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
 
@@ -51,5 +51,4 @@ before that last tune ([results](tests/results-2026-12-08.md)).
 
 ## Deploy targets
 
-Not deployed from the worktree. Deploy via the shared skill bus
-with `scripts/deploy-local-skills.py` from the integrating checkout.
+Deployed 2026-12-08 with `scripts/deploy-local-skills.py` (the shared skill bus) from the integrating checkout.

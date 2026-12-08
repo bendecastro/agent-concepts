@@ -13,6 +13,7 @@
   "pi": {
     "skills": [
       "./concepts/bc-audit-performance/body",
+      "./concepts/bc-audit-tests-and-ci/body",
       "./concepts/bc-brainstorming/body",
       "./concepts/bc-code-review/body",
       "./concepts/bc-codebase-design/body",
@@ -85,6 +86,7 @@
   },
   "files": [
     "concepts/bc-audit-performance/body/",
+    "concepts/bc-audit-tests-and-ci/body/",
     "concepts/bc-brainstorming/body/",
     "concepts/bc-code-review/body/",
     "concepts/bc-codebase-design/body/",

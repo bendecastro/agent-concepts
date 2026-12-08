@@ -6,6 +6,11 @@
       "bc-grilling",
       "bc-safe-runs"
     ],
+    "bc-audit-tests-and-ci": [
+      "bc-file-findings",
+      "bc-grilling",
+      "bc-safe-runs"
+    ],
     "bc-brainstorming": [
       "bc-naming-things"
     ],

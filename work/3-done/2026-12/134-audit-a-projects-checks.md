@@ -10,6 +10,9 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Ready for agent: yes
+Review: pass (independent reviewer: merge after must-fixes; 1 must-fix and 3 should-fix, all fixed by the integrating session in 2d950b66; picks on master 04609c56..2d950b66).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (880 passed, 5 skipped) on tree 4069075c, 2026-12-08.
+Rounds: 1 review, fixes not re-reviewed (wording and record changes only)
 
 ## Requirements
 
@@ -57,7 +60,12 @@ Keep the entry `SKILL.md` near the size of `bc-audit-performance`'s; put per-eco
 - [x] Pressure-test `bc-audit-tests-and-ci` on the origin-kind and away fixtures; tune until it holds; record results.
 - [x] Change `bc-performance-guardrails` and pressure-test the cadence scenario with its regressions.
 - [x] Change `bc-self-improve` (reading check) and the README factory section; file the two ideas lines.
-- [ ] Deploy, regenerate status and relationship views, run lint.
+- [x] Deploy, regenerate status and relationship views, run lint.
 
 ## Outcome
 
+`bc-audit-tests-and-ci` is deployed: an owner-invoked, propose-only audit of a project's tests, local gate and CI. It writes the owner's and the agent's expectations as hypotheses first, reads cost and catches from source and run records, and proposes changes with one of three cadences (every change, before a release, on demand). `bc-performance-guardrails` now sizes a check's cadence to its risk and names the full form among the release checks; `bc-self-improve` gained a reading check; the README lists the skill in the factory rhythm.
+
+Pressure tests (configured model, both arms, two fixtures, six scenarios): 12 of 12 pass with the skill; without it the browser-extension fixture fails five of six and the service fixture five of six. Only the timing scenario was rerun on the final wording.
+
+Not tested: the stages after the owner picks (grilling, filing), the no-checks handoff, and any second real project. Two follow-ups are idea lines in `work/0-ideas.md`; asking the owner's expectation before starting was suggested in review and left out because it needs its own test round.

@@ -12,7 +12,7 @@ Each command names its skills, so concepts not published as skills are never ins
 ## All public skills
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-audit-performance bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs bc-council-audit-performance bc-council-audit-security bc-council-chain bc-council-challenge-plan bc-council-find-bugs bc-council-improve-architecture bc-council-mode bc-delegate-investigation bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype bc-qmd bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync bc-writing-plans
+npx skills add <source> -g -a <agent> -y --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming bc-code-review bc-codebase-design bc-codebase-docs bc-council-audit-performance bc-council-audit-security bc-council-chain bc-council-challenge-plan bc-council-find-bugs bc-council-improve-architecture bc-council-mode bc-delegate-investigation bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype bc-qmd bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync bc-writing-plans
 ```
 
 ## Packs
@@ -23,6 +23,12 @@ Each pack is one skill plus every skill it needs, directly or through another ne
 
 ```bash
 npx skills add <source> -g -a <agent> -y --skill bc-audit-performance bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
+```
+
+### bc-audit-tests-and-ci
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-audit-tests-and-ci bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-brainstorming

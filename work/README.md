@@ -23,9 +23,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 4/5 |
 
 - [Ideas](0-ideas.md): 12, no review recorded
-- [Done](3-done/): 127
+- [Done](3-done/): 128
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->

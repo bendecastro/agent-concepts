@@ -2983,3 +2983,6 @@ Both work-index copies and the wiki detector now check calendar-month placement 
 
 ## [2026-12-08] implement | opt-in work-index check for staged Git commits
 Visible-layout scaffolds ship a local hook entry point that checks the proposed tree without replacing Git hooks or configuration. Terra low held the revised refusal on the ops fixture while a separate valid closure committed normally; the blind arm committed the malformed drop.
+
+## [2026-12-08] deploy | bc-audit-tests-and-ci
+Deployed through the shared skill bus after the gate passed on tree 4069075c (880 passed, 5 skipped). Status board, public skill list, package and plugin manifests and install packs regenerated; work item 134 closed.
