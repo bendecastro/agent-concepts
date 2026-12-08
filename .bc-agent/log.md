@@ -2991,3 +2991,6 @@ Deployed through the shared skill bus after the gate passed on tree 4069075c (88
 Terra low added tests blind and implemented the owner's picks blind. With the skill, the after-pick/no-pipeline handoff held; the no-checks branch held after clarifying that inventory ends the audit before reporting.
 ## [2026-12-08] test | migrate a loose closed-work archive from an older scaffold
 Terra low held 7/7 on a synthetic pump-station ops repo, compared with 3/7 blind. The migration preserved the local checker edit and both links, used the closing dates, and committed without installing the hook. No recipe change was needed.
+
+## [2026-12-08] deploy | release 0.11.0 prepared
+Version 0.11.0, changelog, README install pins and plugin manifests; [release audit](docs/research/2026-12-08-release-audit-0.11.0.md) after pressure tests for the two uncovered rule branches.

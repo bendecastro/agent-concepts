@@ -9,6 +9,30 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-08
+
+A new skill, `bc-audit-tests-and-ci`, audits what a project's tests and CI cost and catch. The work index now refuses badly closed work items. Scaffolded Python gates install their test dependencies into a project `.venv` instead of the system Python. `scripts/publish-check.py` can now check release tag pushes and promotions.
+
+### Added
+
+- `bc-audit-tests-and-ci`: an owner-invoked audit of a project's tests, local gate and CI. It reads what each check costs and has caught, then proposes ranked changes, each with a cadence (every change, before a release, on demand). The owner picks which to make.
+- Work index: `work_index.py --check` and the wiki lint refuse a closed item that is outside a `YYYY-MM` month folder in `work/3-done/` or `work/4-dropped/`, or whose `## Outcome` is empty. An opt-in pre-commit hook (`work_index_pre_commit.py --install`) checks the staged commit. It never replaces an existing hook or `core.hooksPath`. Existing projects: see [MIGRATIONS](concepts/bc-setup-project/body/MIGRATIONS.md#closed-work-items-and-pre-commit).
+- `scripts/publish-check.py`: `--tag` and `--action` check a release tag push (`git_push_tag`) or a promotion (`release_promote`) against a policy rule's `tags:` globs and `allow:` list. A `tags:` or `branches:` value that is not a list fails closed. The example policy shows a release rule.
+
+### Changed
+
+- `bc-setup-project`: the scaffolded validation page and gate stub give Python projects a reusable project `.venv` recipe. Test dependencies install there and never into the system Python, and an install failure fails the unit stage. Gates for other languages are unchanged ([migration](concepts/bc-setup-project/body/MIGRATIONS.md)).
+- `bc-performance-guardrails`: a check's cadence is sized to its risk, instead of every check running in the full gate. `bc-self-improve` states the cost and cadence of any check it proposes.
+- `bc-safe-runs`: a temporary safety copy gets a note with its reason and a keep-until date. At cleanup, a passed or missing date means asking, never deleting.
+- `bc-durable-subagents` (Pi): when a child needs a skill outside its role's defaults, its task names that skill file on a separate line.
+- `bc-seo`: refusing a ranking shortcut or guessed image alt text now tells the user the consequence (lost rankings, misled screen-reader users) before offering the next step.
+- Skills that drop work items (`bc-triage`, `bc-find-bugs`, `bc-improve-codebase-architecture`, `bc-file-findings`, `bc-audit-performance`) defer to the project's rule for where dropped items go.
+
+### Fixed
+
+- The pressure-test sandbox redacts the home and agent folders from saved prompt evidence, and lint reports host paths in tracked files, including `.github/`.
+- The fresh-install test fails a command that runs past 300 seconds (`FRESH_INSTALL_COMMAND_TIMEOUT`), naming the command with its partial output. A hung macOS job now leaves a log.
+
 ## [0.10.0] - 2026-12-08
 
 The ideas file now gets reviewed: `bc-work-sync` gives every idea a verdict, and the work index reminds you when the file is due. `bc-audit-performance` starts from agreed targets and measurements for any kind of project, and three other performance skills ask what counts as fast enough. Seven skills now handle the cases their descriptions promised or say what they do not cover. Eleven of the most-loaded or largest skills are shorter: detail moved into files loaded only when needed.
@@ -380,7 +404,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...v0.8.0
