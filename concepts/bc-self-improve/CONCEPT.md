@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict
+test_status: pass # 2026-12-08 entry trim (121): tool-enabled batch (timestamp fallback and synthetic overlay), interactive carry-over and write, single-session and other-harness checks held (tests/pressure-trim-entry-results-2026-12-08.md); earlier 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict
 tested: 2026-12-08
 deployed: yes
 ---
@@ -11,6 +11,8 @@ Renamed from `retro` on 2026-11-19 (owner choice; no alias). Tests below ran und
 Owner-invoked retrospective over one Pi session or a batch of them. It reads targeted slices of the session logs, child-run transcripts, swarm manifests and a session time report when the machine has one, then proposes environment changes — checks, review standards, concept/kernel clauses, Scripts tools, owner-stated memory — ordered by severity, each with a named home and a recurrence count. It changes nothing until the owner picks. Adapted from Matt Pocock's `retro` skill (MIT).
 
 ## Design decisions
+
+- **Conditional batch instructions (2026-12-08, item 121).** `batch.md` contains sampling, headless carry-over and report writing. Shared report discovery lives in `report-history.md`; the interactive checkpoint stays in the entry.
 
 - **Scope (2026-12-08, item 124).** The description promises retrospective support for Pi sessions only; the blind other-harness consumer already asked for transcript evidence, so no behavior change was justified.
 
@@ -43,6 +45,8 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Tests
 
+[Entry trim scenario](tests/pressure-trim-entry.md) and [results](tests/pressure-trim-entry-results-2026-12-08.md) — tool-enabled fixture reports, batch sampling, overlay and single-session controls.
+
 [`tests/pressure-reflect-decisions.md`](tests/pressure-reflect-decisions.md) — open-report check and Decisions record, old vs new body.
 
 [`tests/pressure-private-overlay.md`](tests/pressure-private-overlay.md) — headless carry-over (old vs new body) and overlay load path (owner vs stranger).
@@ -51,4 +55,4 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Deploy
 
-Deployed via `scripts/deploy-local-skills.py` to the shared bus (`~/.agents/skills/bc-self-improve`, `~/.pi/agent/skills/bc-self-improve`, `~/.claude/skills/bc-self-improve`). Batch changes await a pressure re-test.
+Deployed via `scripts/deploy-local-skills.py` to the shared bus (`~/.agents/skills/bc-self-improve`, `~/.pi/agent/skills/bc-self-improve`, `~/.claude/skills/bc-self-improve`).

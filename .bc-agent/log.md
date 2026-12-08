@@ -2914,3 +2914,5 @@ Owner and stranger durability overlay checks both held on Terra low; ticked dura
 
 ## [2026-12-08] implement | load code review loop rules on demand
 Moved the complete review-loop contracts unchanged; the 16,203-byte entry keeps both cited headings and the item 124 scope. Terra low loop reruns read the reference and held; the Go PR and other ordinary reviews did not open it.
+## [2026-12-08] implement | trim the reflection entry (121)
+Moved batch sampling, carry-over and output verbatim behind `batch.md`; shared report discovery has its own reference. The 7,895-byte entry keeps the interactive checkpoint, with Terra low batch and archived report checks held.

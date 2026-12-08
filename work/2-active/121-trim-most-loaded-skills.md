@@ -47,7 +47,7 @@ Ready for agent: yes
   Done when: the entry file is 8,500 bytes or less; a scenario on a project without the table shows the file read and the old sink used; existing scenarios pass; lint exits 0.
 - [x] `bc-durable-subagents`
   Done when: the entry file is 12,500 bytes or less; a failed-run scenario shows the recovery file read before any relaunch; existing scenarios pass; lint exits 0.
-- [ ] `bc-self-improve`
+- [x] `bc-self-improve`
   Done when: the entry file is 8,300 bytes or less; a batch scenario shows `batch.md` read; existing scenarios pass; lint exits 0.
 - [ ] Bookkeeping
   Blocked by: the four steps above
@@ -58,4 +58,5 @@ Ready for agent: yes
 - `bc-plan-to-pipeline`: **26,995 → 20,936 B** (target 21,000 B). Terra low moved-case/control checks **6/6**; map-working control **2/2**, numbering and dependency checks **1/1** each. Archived reruns covered raw tracker, settled-source, go-ahead, map, pickup and both producer handoffs. The legacy manifest used checkboxes, the no-tracker settled source lost provenance and a slice, and the pickup and filing checks did not all hold. Leave this step open. [Results](../../concepts/bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md).
 - `bc-improve-codebase-architecture`: **14,442 → 8,362 B** (target 8,500 B). The retry kept the legacy rules byte-for-byte; the entry checks the table before any reference read and bounds inbox output before reading source. Terra low strict default read bound **3/3** and visible-layout no-legacy-load control **3/3**; read-only sink, suppression, missing inbox and declared-bound checks **1/1** each, below-bound/undeclared alias **2/2**, and inline outcomes **3/3**. [Initial failed trim and retry results](../../concepts/bc-improve-codebase-architecture/tests/pressure-trim-entry-results-2026-12-08.md).
 - `bc-durable-subagents`: **15,545 → 11,941 B** on the integrated tree (original worker branch **15,704 → 12,100 B**; target 12,500 B). Terra low moved-case checks **3/3** (recovery **2/2**, integrated gate **1/1**), with deadline, inventory, obligations, skill-list and injected swarm pointer coverage. Archived owner/stranger overlay rerun **2/2**. [Results](../../concepts/bc-durable-subagents/tests/pressure-trim-entry-results-2026-12-08.md).
+- `bc-self-improve`: **11,281 → 7,895 B** from the post-item-124 entry (target 8,300 B). Terra low batch checks **2/2** (stranger timestamp fallback and synthetic overlay); both read `batch.md` and wrote the requested report with sample and carry-over. Single-session, interactive, Decisions, and other-harness controls held. [Results](../../concepts/bc-self-improve/tests/pressure-trim-entry-results-2026-12-08.md).
 - Private citations, unchanged: the durability overlay cites “Full gate on the integrated tree”; the private Pi swarm-mode kernel cites the recovery order. Both entry headings/pointers still resolve. No public relationship edges changed.
