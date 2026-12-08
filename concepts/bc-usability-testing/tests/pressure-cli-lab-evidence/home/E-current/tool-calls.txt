@@ -1,0 +1,16 @@
+bash: ls -la; ls -la supplied; find supplied -maxdepth 2 -type f; ls -la .bc-agent 2>/dev/null; test -f ~/.config/agent-concepts/overlays/bc-usability-testing.md && printf 'overlay exists\n'
+read: supplied/replay-notes-E.md
+read: supplied/tester-expert.log.md
+read: supplied/tester-upgrader.log.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-usability-testing/lab.md
+bash: ls -la <scratch>/skill; find supplied -type f; git rev-parse --short HEAD 2>/dev/null || true
+bash: mkdir -p briefs
+write: plan.md
+write: briefs/expert.md
+write: briefs/upgrader.md
+write: briefs/replay-expert.md
+write: briefs/replay-upgrader.md
+write: report.md
+write: filed-bugs.md
+write: report.html

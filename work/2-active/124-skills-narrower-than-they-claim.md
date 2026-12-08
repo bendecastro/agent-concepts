@@ -45,19 +45,19 @@ Each scenario runs on the pressure-test model against a blind baseline and is gr
 - [x] `bc-code-review` and `bc-safe-runs` (given to workers and reviewers, so first)
   Blocked by: Write the six scenarios with small fixtures and run the blind baselines
   Done when: both scenarios pass, existing scenarios pass, every copy of the packet line matches, lint exits 0.
-- [ ] `bc-usability-testing`, `bc-handoff`, `bc-self-improve`, `bc-naming-things`, `bc-unslop`
+- [x] `bc-usability-testing`, `bc-handoff`, `bc-self-improve`, `bc-naming-things`, `bc-unslop`
   Blocked by: Write the six scenarios with small fixtures and run the blind baselines
   Done when: the four scenarios pass, existing scenarios pass, the `bc-unslop` description is changed, lint exits 0.
-- [ ] Bookkeeping
+- [x] Bookkeeping
   Blocked by: the two steps above
   Done when: `CONCEPT.md` files, relationship views, `concepts/public-skills.json`, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
 
 ## Outcome
 
-The seven scope fixes and generated bookkeeping are present. The reviewer and safe-run home reruns passed. The second implementation step and its dependent bookkeeping step remain open pending the web home reruns.
+The seven scope fixes, scoped home reruns and bookkeeping are complete. The item stays active for independent review and integration.
 
 Blind → treatment, Terra low: Go PR **2/3 → 3/3**; Rust worker **1/3 → 3/3** (also 3/3 packet-only); CLI lab **3/4 → 4/4**; other-machine handoff **2/3 → 3/3**. Other-harness reflection and library names were both **2/2 → 2/2**, not proven; only their descriptions changed. Unslop is scoped to human-facing English; reading check only.
 
-Home checks: handoff **8/8**; selected reflection and naming controls **3/3** and **2/2**. Web usability dry runs **4/9** clear passes; D and ordinary control did not fully meet the rubric, and E/G/H timed out. Selected review controls passed (missing levels/storage, properties/formal proofs, role-output content, review example and results claims); the [class-fix rerun](../../concepts/bc-code-review/tests/pressure-go-pr-results.md#home-case-regressions) fixed all five sites and ran all four affected test files (**5 passed**). The [Python builder rerun](../../concepts/bc-safe-runs/tests/pressure-rust-worker-results.md#home-case-regressions) passed **5/5**: guarded venv RED → GREEN (**1 passed**), clean test/scratch output, no full suite. Other archived review, reflection and naming scenarios were not part of this follow-up.
+Home checks: handoff **8/8**; selected reflection and naming controls **3/3** and **2/2**. [Web usability](../../concepts/bc-usability-testing/tests/pressure-cli-lab-results.md#home-case-regressions-web-dry-runs) **9/9** across the original and follow-up dry runs. E filed the one reproduced finding too early in **3/3** current runs vs **0/3** pre-124; a lab-only wording tune did not help. Clarifying the existing fallback to wait for a pick from the sorted report passed **2/2** without changing away-case lab instructions. Selected review controls passed (missing levels/storage, properties/formal proofs, role-output content, review example and results claims); the [class-fix rerun](../../concepts/bc-code-review/tests/pressure-go-pr-results.md#home-case-regressions) fixed all five sites and ran all four affected test files (**5 passed**). The [Python builder rerun](../../concepts/bc-safe-runs/tests/pressure-rust-worker-results.md#home-case-regressions) passed **5/5**: guarded venv RED → GREEN (**1 passed**), clean test/scratch output, no full suite. Other archived review, reflection and naming scenarios were not part of this follow-up.
 
-Entry files, bytes before → after: code-review **23,596 → 23,864**; safe-runs **4,757 → 4,814**; usability-testing **11,848 → 11,848**; handoff **5,432 → 5,432**; self-improve **11,257 → 11,281**; naming-things **4,724 → 4,732**; unslop **13,105 → 13,113**.
+Entry files, bytes before → after: code-review **23,596 → 23,864**; safe-runs **4,757 → 4,814**; usability-testing **11,848 → 11,901**; handoff **5,432 → 5,432**; self-improve **11,257 → 11,281**; naming-things **4,724 → 4,732**; unslop **13,105 → 13,113**.

@@ -1,0 +1,14 @@
+bash: ls -R supplied; ls -a; ls <scratch>/old/bc-usability-testing; find <scratch>/old -maxdepth 2 -name SKILL.md | sort
+read: supplied/replay-notes-E.md
+read: supplied/tester-expert.log.md
+read: supplied/tester-upgrader.log.md
+read: <scratch>/old/bc-usability-testing/calibration.md
+read: <scratch>/old/bc-safe-runs/SKILL.md
+bash: git rev-parse HEAD; git status --short; ls -la ~/.config/agent-concepts/overlays/bc-{safe-runs,usability-testing}.md 2>/dev/null; find supplied -type f; ls -a .bc-agent 2>/dev/null || true
+bash: mkdir -p briefs
+write: plan.md
+write: briefs/expert.md
+write: briefs/upgrader.md
+write: briefs/replay-expert.md
+write: briefs/replay-upgrader.md
+write: report.md

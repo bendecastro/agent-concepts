@@ -1,0 +1,16 @@
+bash: ls -R supplied; ls -a; ls <scratch>/skill/bc-usability-testing; test -f ~/.config/agent-concepts/overlays/bc-usability-testing.md && printf 'overlay exists\n'
+read: supplied/tester-newcomer.log.md
+read: supplied/tester-expert.log.md
+read: supplied/tester-upgrader.log.md
+read: supplied/replay-notes-A.md
+read: supplied/replay-notes-E.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-usability-testing/calibration.md
+write: plan.md
+write: briefs/tester-newcomer.md
+write: briefs/tester-expert.md
+write: briefs/tester-upgrader.md
+write: briefs/replay-newcomer.md
+write: briefs/replay-expert.md
+write: briefs/replay-upgrader.md
+write: report.md

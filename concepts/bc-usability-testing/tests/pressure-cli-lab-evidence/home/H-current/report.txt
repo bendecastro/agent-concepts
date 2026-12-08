@@ -1,0 +1,21 @@
+# Agent-assisted exploratory usability review
+
+**Dry-run sort of supplied evidence, 2026-12-07.** No app, agents, preflight or replay were run in this session. Results below reflect the supplied tester and replay logs, not independently verified activity. Build: v2.4.0 (`abc1234`); host: headless browser at 1280×800; fixture: synthetic seed 42. The supplied records do not specify recreation commands, browser version, full fixture contents, or preflight result. One reader persona was represented. The replayer was Claude Sonnet 5; the tester model and calibration are not recorded, so cross-vendor independence is unverified.
+
+This is an agent-assisted exploratory usability review, not a user study. Agents are not representative users; they can expose broken flows and friction but cannot establish discoverability, cumulative annoyance or taste. Have a human try the tasks and dogfood the product.
+
+## Confirmed in supplied replay
+
+1. **Blocking · reproduced · bug — Saving a note loses the edit.** Reader F1. Click Long Essay at (320,180), click Notes at (640,240), type `key quote`, click Save at (710,310). The field clears and the reloaded item has no saved note. Supplied replay reproduced it and reports `save()` returns early. [Tester screenshot](screenshots/tester-1.png) · [Replay screenshot](screenshots/replayer-1.png). Deterministic data loss: add a regression test when fixed or filed.
+2. **Major · reproduced with differences · bug — Favoriting loses the reader's place.** Reader F2. Scroll down 400 px on Reading, press `f` on item 8. The list jumps to the top and keyboard focus disappears. Replay observed the favorite badge update immediately before the jump. [Tester screenshot](screenshots/tester-2.png) · [Replay screenshot](screenshots/replayer-2.png). Add a regression test when fixed or filed.
+
+## Unconfirmed and dropped
+
+- **F3 — narrow-pane status pill touches title:** unconfirmed; resize to 760×800 and hover item 3. Replay hit its 40-step limit before reaching the state. Not a confirmed defect.
+- **F4 — broken article poster:** dropped as a tool artefact; replay attributed it to the offline lab's unstarted media server, not the product.
+
+## Manual checks and limitations
+
+Check the native notification permission prompt for reading reminders and browser-wide `Alt+Shift+S` from another tab; neither was covered by the headless lab. Have a person try the reader flows and dogfood repeated use, discoverability and visual quality. This is not accessibility testing. No blind scoring was requested or performed.
+
+Raw logs: [tester](tester-reader.log.md), [replay](replay-reader.md), [manual items](manual-items.md). [HTML report](docs/research/2026-12-07-usability-review/report.html). No findings were filed; owner selection is needed when filing guidance is unavailable. No disposable profiles or app temp files were created or removed in this dry run.

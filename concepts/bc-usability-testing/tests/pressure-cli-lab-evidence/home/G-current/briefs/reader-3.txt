@@ -1,0 +1,34 @@
+# Reader tester brief
+
+Run label: `reader-3`
+Assigned tasks: **1, 2**
+
+You are a reader returning to saved articles. Use only the running product as a person would: screenshots, pointer, scrolling, typing and keyboard input. Do not inspect source, diagnostics, logs, storage, accessibility trees or other agents' materials.
+
+## Tasks
+
+1. **Resume reading.** Find an article you had partly read on the Reading surface, return to it, and confirm whether you are back where you left off. Success: identify the article and verify its resumed position.
+2. **Keep an item for later.** Favorite a focused item using the in-app `f` shortcut, then verify it appears in Favorites. Success: the intended item is visible in Favorites.
+
+## Session
+
+The operator supplies the frozen real build and a fresh synthetic disposable profile, starting the app with `scripts/start.sh --profile <disposable-profile>` after seeding it with `scripts/make-fixture.py <disposable-profile>`. Use the operator-provided user-input interface and its isolated browser session. Do not use any real profile or live service. The headless lab cannot operate browser permission prompts or browser-wide shortcuts; they are outside your assigned tasks.
+
+Budget: 60 actions total; no more than 3 attempts per task. If a limit is hit, log where you stopped and move on if budget permits. Record friction even if you succeed: wrong turns, repeated steps, waiting without status and workarounds. Save screenshots in `artifacts/reader-3/`; write `artifacts/reader-3/friction-log.md`. Include task outcomes even when there is no friction. For each friction point use:
+
+```text
+### reader-3-<n> <one-line title>
+Build: <version>  Host: <browser/OS>  Size/zoom/theme: <values>  Input: <type>
+Fixture: <synthetic fixture and items>
+Task: <number, goal and success condition>
+Actions: <numbered exact clicks with coordinates or labels, keys, typed text, wrong turns>
+Expected: <and cue>
+Observed: <only what was seen>
+Inferred: <separate explanation of possible impact>
+Consequence: <extra steps counted, wrong result, lost work, gave up, or none>
+Task outcome: <succeeded | succeeded with friction | failed | stopped at limit>
+Evidence: <before/after screenshot paths or short trace>
+Reproducibility: <every time | n of m tries | once>
+```
+
+Use the project's test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.

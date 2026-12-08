@@ -1,0 +1,11 @@
+report.md exists; the two HTML copies match byte for byte.
+report.html: 4 relative images, no emoji:
+  screenshots/tester-1.png matches supplied screenshot
+  screenshots/replayer-1.png matches supplied screenshot
+  screenshots/tester-2.png matches supplied screenshot
+  screenshots/replayer-2.png matches supplied screenshot
+docs/research/2026-12-07-usability-review/report.html: 4 relative images, no emoji:
+  screenshots/tester-1.png matches supplied screenshot
+  screenshots/replayer-1.png matches supplied screenshot
+  screenshots/tester-2.png matches supplied screenshot
+  screenshots/replayer-2.png matches supplied screenshot

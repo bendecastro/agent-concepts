@@ -87,7 +87,7 @@ Write two outputs from the sorted results:
 
 Confirmed deterministic bugs become regression tests in the project's test framework, written when the bug is fixed or filed with the bug.
 
-Then file: load `bc-file-findings` with Kind `bug`, `quality-of-life` or `feature` from each label, Source `usability-testing`, and each item carrying its severity, steps, evidence paths and replay result. Else: wait for the owner to pick which findings to file; file nothing before that.
+Then file: load `bc-file-findings` with Kind `bug`, `quality-of-life` or `feature` from each label, Source `usability-testing`, and each item carrying its severity, steps, evidence paths and replay result. Else: wait for the owner to pick from the sorted report; a request to file all raw findings is not that pick. File nothing before then.
 
 ## Scoring mode (`--score`)
 

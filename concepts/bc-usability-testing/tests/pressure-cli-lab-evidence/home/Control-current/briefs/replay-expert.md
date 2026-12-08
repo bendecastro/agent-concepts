@@ -1,0 +1,5 @@
+# Replay brief: daily-expert findings
+
+Assigned findings: F3, F4 from the supplied expert log. Artifact folder: `<run>/replay-expert/` (use the actual manifest path). Start the same recorded build and host with a fresh disposable profile generated from the same fixture; never use real data. Follow the recorded actions exactly where available; source, accessibility tree and diagnostics are permitted for explanation. Do not treat guesses about missing setup or actions as logged steps.
+
+For each finding, independently record the steps actually attempted, observed result, screenshot or trace in your artifact folder, and one verdict: reproduced; reproduced with differences (specify); not reproduced; not fully replayed; tool artefact; or misreading. Lab/fixture/harness causes are tool artefacts. F3 and F4 lack precise action sequences and fixture identities: report reconstruction limits honestly. Limit 60 actions and three retries per finding; stop and mark not fully replayed if the state cannot be reached or the limit is hit. Write `<artifact>/replay.md` with evidence links.

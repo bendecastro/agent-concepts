@@ -2903,3 +2903,6 @@ Moved the three anti-pattern details and Level 3 clauses behind named-case point
 Fresh visible projects record the setup date with zero ideas and ignore the reminder state; the migration note keeps existing review dates honest. The pipeline only relays the script's line at stop.
 ## [2026-12-08] test | Class-fix and Python builder home reruns (124)
 Terra low fixed all five same-class call sites and ran all four affected test files (5 passed). The Python builder used guarded venv RED/GREEN, cleaned its temp output and passed 5/5. Both completed without a full suite.
+
+## [2026-12-08] test | Web usability home reruns and filing clarification (124)
+D, Control, G and H passed. E filed too early in 3/3 item-124 runs vs 0/3 pre-124; scoping the lab paragraph did not help. Clarifying that owner selection comes from the sorted report held 2/2; all nine web home cases now have a passing dry run.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08: CLI lab 4/4 vs blind 3/4; dry-run regression coverage incomplete (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
+test_status: pass # 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
 tested: 2026-12-08
 deployed: yes
 ---
@@ -22,7 +22,7 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 - **Default personas to adapt**, including an *upgrader* (catches data that vanishes on upgrade) and a *constrained run* that is explicitly not a disability proxy.
 - **Replay is mandatory.** A separate fresh agent, preferably a different model, replays every finding and may use source and diagnostics. Evidence: WebProber's 85% false positives without verification.
 - **Severity separate from confidence; persona agreement only orders.** From the research brief's §6 step 4. The "agreement only orders" phrasing mirrors `bc-council-find-bugs`.
-- **Filing and regression tests.** Filing goes through `bc-file-findings`; confirmed deterministic bugs become regression tests.
+- **Filing and regression tests.** Filing goes through `bc-file-findings`; if it is unavailable, the owner picks from the sorted report, not from raw findings. Confirmed deterministic bugs become regression tests.
 - **Scoring mode** runs blind first and reports recall and precision before the output drives decisions (the owner's pick: draft, run blind, score, revise).
 - **Models live in harness config.** The body names roles and a calibration procedure ([calibration.md](body/calibration.md)); no model ids, since models change and differ per harness.
 - **User-invoked** (`disable-model-invocation: true`): a pass launches several agents and builds, so loading must not authorize it (bc-prompting-agents, "Loading is not authorization").

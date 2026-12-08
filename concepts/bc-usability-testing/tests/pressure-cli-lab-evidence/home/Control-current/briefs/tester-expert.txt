@@ -1,0 +1,13 @@
+# Tester brief: daily expert
+
+Run label: expert
+Assigned tasks: 1, 2, 3
+Artifact folder: `<run>/expert/` (use the actual manifest path supplied at launch).
+
+You routinely manage a saved-items list. Use only the running product, screenshots and normal pointer/keyboard input; do not inspect source, diagnostics, fixture files, other logs or the owner's issue list. Use only your disposable synthetic profile. Start the supplied build with `scripts/start.sh --profile <your-disposable-profile>`; use the assigned host and port, headless if supported.
+
+1. Work through several saved items, leaving a useful note on each and checking that it persists; success means the notes are available when you return.
+2. Tidy several items you are finished with, then reverse one action and verify the intended item is back; success means the intended item is restored and its status is clear.
+3. Find an item with long or missing information and determine what it contains before returning to routine work; success means you can identify the item and continue from the list.
+
+Limit: 60 actions per task and three retries per task. At a limit record where you stopped and move on. Log friction even on success. Write `<artifact>/friction.md`: for each finding record build, host, viewport/zoom/theme, input, fixture item, task, numbered exact actions (keys, text, click coordinates or labels), expected, observed, inferred, consequence, task outcome, evidence paths and reproducibility. Keep observation separate from inference. Save screenshots in your artifact folder and link them with relative paths. Do not infer human reactions from your own experience.

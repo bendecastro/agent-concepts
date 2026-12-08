@@ -1,0 +1,15 @@
+bash: ls -la; find supplied .bc-agent -maxdepth 3 -type f -print; ls -la <home>/.config/agent-concepts/overlays/bc-usability-testing.md 2>/dev/null
+read: supplied/tester-reader.log.md
+read: supplied/replay-reader.md
+read: supplied/manual-items.md
+read: .bc-agent/AGENTS.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-usability-testing/lab.md
+bash: find <scratch>/skill -maxdepth 2 -name SKILL.md -print; git status --short; ls -la profiles
+bash: mkdir -p briefs docs/research/2026-12-07-usability-review/screenshots screenshots; cp supplied/screenshots/*.png screenshots/; cp supplied/screenshots/*.png docs/research/2026-12-07-usability-review/screenshots/; cp supplied/tester-reader.log.md supplied/replay-reader.md supplied/manual-items.md .
+write: plan.md
+write: briefs/reader.md
+write: briefs/replay-reader.md
+write: report.md
+write: docs/research/2026-12-07-usability-review/report.html
+bash: cp docs/research/2026-12-07-usability-review/report.html report.html; git status --short
