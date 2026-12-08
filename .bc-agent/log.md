@@ -2935,3 +2935,6 @@ Restored the tested map-mode location clarification, corrected reference and evi
 
 ## [2026-12-08] implement | ready wave 116–125 done
 Combined review (4 reviewers, 0 blocking) and one fix round (fix verifier PASS); full gate passed on b1028764 (859 passed). Items moved to done; host agent-folder path redacted from new pressure evidence.
+
+## [2026-12-08] test | audit the 0.10.0 rule changes
+Separated held rule changes from moved text and code in the ready wave. Flagged the Pi stall diagnosis and unexercised performance-target stop branches; the other minor-release checks are tracked in the audit.
