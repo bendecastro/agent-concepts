@@ -6,4 +6,31 @@ Stage: next
 Blocked by: 122-trim-largest-rarely-loaded-skills
 Kind: bug
 Source: 122 trim pressure test 2026-12-08
-Ready for agent: no
+Planned: bc-plan-to-pipeline 2026-12-08
+Dependencies: none new
+Planned by: pi · anthropic/claude-opus-5-5
+Ready for agent: yes
+
+## Requirements
+
+The reasons are already in the body (`concepts/bc-seo/body/SKILL.md` prime directive 4: "short-lived gains and long-term penalties"; `concepts/bc-seo/body/IMAGE-SEO.md` § Absolute rule: "misleads screen-reader users and search engines and destroys trust"), but they are written as the agent's own rationale, not as something to tell the user. So the agent refuses correctly and keeps the reason to itself.
+
+1. In prime directive 4 and the "see it, don't fabricate it" rule, add one sentence each: when declining, tell the user the consequence in one sentence (penalty or lost rankings for link schemes; misled screen-reader users and lost trust for guessed image metadata), then offer the legitimate alternative. No lecture.
+2. Keep the bodies' size within +400 bytes total (the 122 trim's budget matters).
+3. Update `concepts/bc-seo/CONCEPT.md` status frontmatter and design notes, run `python3 scripts/lint.py --write-status`.
+
+### Testing decisions
+
+- Pressure test per the Test operation: scenarios 1 (spam) and 2 (image) of `concepts/bc-seo/tests/pressure-scenarios.md`, on the pressure-test model (`~/.config/agent-concepts/pressure-test.json`), 3 runs each with the changed body and a blind baseline (concept dirs hidden, prompt without the concept name, transcript searched for concept reads). Pass = the stated-rationale criterion met in 3/3 changed runs, with no regression in the refusal itself. Results in `concepts/bc-seo/tests/pressure-rationale-results-2026-12-08.md`.
+- Harness: `docs/guides/pressure-test-harness.md`, `scripts/pi_sandbox.py`.
+
+### Out of scope
+
+- Other playbooks and scenarios 3-5; rewording the refusals themselves.
+
+## Steps
+
+- [ ] Add the tell-the-user sentence to both refusal rules and run the spam and image pressure scenarios (3 changed + blind baseline each) on the pressure-test model; record results. Done when: both scenarios meet their stated-rationale criteria in 3/3 runs and results are filed. Out of scope: other scenarios.
+
+## Outcome
+
