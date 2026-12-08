@@ -2854,3 +2854,6 @@ Planned `117-work-sync-reviews-ideas` and `118-audit-performance-measures-first`
 
 ## [2026-12-08] implement | plan 119 and file trim items 120 to 122
 Planned `119-ideas-review-reminder` from the owner's answers (data output, index page and a once-a-week line in the end-of-run report; due at 30 days with new ideas, 90 without). Filed and planned three skill-trim items from a 60-day usage recon: `120-trim-role-default-skills`, `121-trim-most-loaded-skills`, `122-trim-largest-rarely-loaded-skills`.
+
+## [2026-12-08] implement | plan 116; file narrowness items 123 to 125
+A recon of the other 57 skills found seven narrower than their descriptions. Filed and planned `123-performance-skills-ask-for-target`, `124-skills-narrower-than-they-claim` and `125-test-rule-covers-other-project-types` (owner decisions in chat). Planned `116-driver-skips-built-by-headers` with a reproduce-first scenario; it is now ready for an agent.

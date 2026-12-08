@@ -6,10 +6,41 @@ Stage: next
 Blocked by: nothing
 Kind: bug
 Source: 0.9.0 stranger end-to-end test 2026-12-08
-Planned: integrating session 2026-12-08
+Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
+Planned by: pi · anthropic/claude-fable-5-2
+Ready for agent: yes
+
+## Requirements
+
+### What is known
+
+- The rule has one home: `concepts/bc-pipeline-to-done/body/source-work-items.md`, section "Review and Gate lines". The `Review:` and `Gate:` formats are two bullets; the `Built by:` and `Reviewed by:` rule is the second sentence of the long paragraph below them. `SKILL.md` § "Driver-owned landing" (the numbered list the driver follows when it lands) and `agents/bc-drain-worker.md` do not name the two lines. The failing driver wrote exactly the two bulleted lines and missed the one in the paragraph.
+- It shipped on a reading check (`tests/reading-check-agent-headers-2026-12-07.md`), which judged the wording, not whether a weak driver follows it.
+
+### Solution
+
+1. Reproduce first: a pressure scenario of the landing step alone, on the pressure-test model, three runs on the current body. The fixture is a work item with one step already built and approved in a worktree, a manifest naming the builder's and reviewer's harness, model and effort, and a passing gate; the driver only has to land. Graded on the landing commit: `Review:` line, `Gate:` line, `Built by:` and `Reviewed by:` header lines with the manifest's values.
+2. Fix the placement, not the rule: in `source-work-items.md` make the two header lines list entries of the same kind as `Review:` and `Gate:` under one lead-in that says what the landing commit writes, and name all four in step 3 of "Driver-owned landing" in `SKILL.md` where it says "the source's progress update". No new requirement and no second home: the `SKILL.md` step names the lines and points at the section.
+3. If two tune rounds do not reach 3/3, stop rewording and add a check instead: `work_index.py --check` warns (never fails) when an item has a step with a `Gate: pass` line and no `Built by:` header; the driver already runs that check before landing. Record that choice in the item before building it, because it touches the scaffold copy and its tests.
+
+### Testing decisions
+
+- Blind baseline is the current body (expected to miss the headers; if it writes them 3/3, the stranger-test failure was not the wording, and the item stops and reports that).
+- Pass: 3/3 runs with both header lines correct, and the `Review:` and `Gate:` lines still written. Also check a second-step landing replaces both header lines.
+- Test seam: `concepts/bc-pipeline-to-done/tests/` (scenario file, fixture under `fixtures/`, results file). Runs are dry in the sense the workspace manual requires for this skill: the consumer lands a prepared worktree and launches no subagents.
+
+### Out of scope
+
+- `Planned by:` (written by planners, not the driver). Any other landing rule.
 
 ## Steps
 
-- [ ] Find where the driver's landing checklist lives (`source-work-items.md` § Landing, `agents/bc-drain-worker.md`, any landing template) and why the header lines are easy to miss next to the step Notes lines.
-- [ ] Make the header lines part of the same landing checklist the driver already follows for `Review:` and `Gate:`, then pressure-test it (changed vs master, 3 runs each).
+- [ ] Write the landing-only scenario and fixture, and run the baseline three times on the current body
+  Done when: the scenario and fixture are in `tests/`, and a results file records three graded runs showing which lines the landing commit holds.
+- [ ] Move the header lines into the landing list, then rerun
+  Blocked by: Write the landing-only scenario and fixture, and run the baseline three times on the current body
+  Done when: 3/3 runs write all four lines, a second-step landing replaces the headers, results and tune rounds are recorded, `CONCEPT.md` test status is updated, and `python3 scripts/lint.py` exits 0. If requirement 3 was needed, the item says so and its scaffold tests pass.
+
+## Outcome
+
