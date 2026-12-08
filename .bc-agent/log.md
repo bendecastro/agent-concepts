@@ -2938,3 +2938,6 @@ Combined review (4 reviewers, 0 blocking) and one fix round (fix verifier PASS);
 
 ## [2026-12-08] test | audit the 0.10.0 rule changes
 Separated held rule changes from moved text and code in the ready wave. Flagged the Pi stall diagnosis and unexercised performance-target stop branches; the other minor-release checks are tracked in the audit.
+
+## [2026-12-08] test | Pi child stall diagnosis by log age
+Terra low held both stall and long-command cases 3/3 with the skill; blind held 0/3 and 3/3 respectively. Recorded the dry-run evidence and removed the reading-check exemption; the rule itself did not need tuning.
