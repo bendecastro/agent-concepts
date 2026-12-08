@@ -53,7 +53,7 @@ Keep the entry `SKILL.md` near the size of `bc-audit-performance`'s; put per-eco
 
 ## Steps
 
-- [ ] Write `concepts/bc-audit-checks/` (CONCEPT.md with provenance, body, tests), relationships, index and log entries.
+- [ ] Write the `bc-audit-checks` concept folder (CONCEPT.md with provenance, body, tests), relationships, index and log entries.
 - [ ] Pressure-test `bc-audit-checks` on the origin-kind and away fixtures; tune until it holds; record results.
 - [ ] Change `bc-performance-guardrails` and pressure-test the cadence scenario with its regressions.
 - [ ] Change `bc-self-improve` (reading check) and the README factory section; file the two ideas lines.
