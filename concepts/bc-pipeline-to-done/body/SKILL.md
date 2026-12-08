@@ -56,13 +56,8 @@ Stop and report if a required check fails; AFK work must not invent mid-run deci
 
 Before any claims, worktrees or baseline validation, verify that the harness can launch fresh subagents and that executable roles are available for all three jobs above. In Pi, check the `subagent` tool and its role list. If the tool is missing, ask once whether to run `pi install npm:pi-subagents`; if the user agrees, run it, then stop and tell them to restart Pi and start the pipeline again; otherwise stop. If a role is missing or does not meet the job's limits, stop, name the job and point to [roles.md](roles.md). In other harnesses, name the missing capability or job and ask the user to configure it. Do not substitute the driver for a required job.
 
-1. Resolve the **target branch** (where work lands) once. An explicit target in the project's instructions wins. Otherwise read `git symbolic-ref refs/remotes/origin/HEAD` and strip `refs/remotes/origin/`. Only when there is no Git remote, use the current named branch (`git symbolic-ref --short HEAD`). If the target cannot be determined, stop and report; do not guess. Confirm the target repo is clean and checked out on that branch. Capture the remote and base SHA and record them with `target_branch` in the run manifest. Use the recorded branch throughout the run, including recovery; if resuming, verify the checkout against the manifest rather than resolving the branch again.
-2. For this repo, remote and recorded target branch, run the checker named by the private overlay, or, if none is named, run `python3 <skill-dir>/scripts/publish-check.py --repo <repo> --remote <remote-url> --branch <target-branch>` from the installed skill's copy. A pass authorizes only the configured operations and conditions. Only when the checker explicitly reports that the policy file does not exist:
-   - If the owner can answer, ask once per run, in plain words that name no policy file, claim or tier: “May I push finished work to `<remote name>` `<target branch>`?” (for example “May I push finished work to `origin` `main`?”) Record the answer and exact destination in the run manifest. An explicit yes authorizes only this run’s target-branch push and sets single-driver mode in the manifest (`max-parallel=1`, no remote claim-ref writes). If more parallelism was requested, build one unit at a time and say why in the report. The yes does not authorize issue mutations. A no stops the run unless local-only was agreed. On resume, use the recorded decision for the same run and destination; do not ask again.
-   - If the owner is away or cannot be asked, record local-only mode, commit locally, push nothing, and report that outcome.
+For preflight steps 1–3 (target, publish and claim authorization), read [publishing-preflight.md](publishing-preflight.md) before continuing.
 
-   Otherwise, a denial or missing/unusable check aborts unless the user pre-agreed to commit-only-local mode. Never write or edit the policy to authorize a run. A push that includes a policy change still requires separate, explicit current user instruction covering that change.
-3. Skip claim-ref authorization in preflight’s single-driver or local-only mode. Otherwise, confirm no-force creation/deletion of `bc-drain-claims/issue-<n>` is authorized. For marker reuse, also confirm authorization for lease-guarded fast-forward acquisition from a valid marker; optional marker cleanup requires lease-guarded deletion authorization. Both leases must name the exact inspected marker SHA. This never authorizes force-updating a non-marker tip. Without that authorization, stop unless the user explicitly selected single-run mode; in that case record single-driver mode in the manifest and use its limits. Without marker authorization, continue, but report each valid-marker issue and skip it for the run. Why: the marker paths update an existing ref, which a no-force-only policy does not cover, and an unauthorized marker should cost one issue, not the run. Labels/comments are advisory, not locks.
 4. Run the chosen source's preflight checks.
 5. Record the launch caps: `max-iters` (default 20) and `max-parallel` (default 3; 1 in single-driver or local-only mode), plus the review bound: the stop rule in `bc-code-review`'s Review loops section.
 6. Choose a run artifact root outside every worktree for review packets, `review-packet/issue-<n>/round-<r>/`, and verify it is writable.
@@ -72,25 +67,15 @@ Before any claims, worktrees or baseline validation, verify that the harness can
 10. If a global qmd collection covers the repo, run `qmd update && qmd embed` once. Workers search it but never re-index.
 11. Cache full project baseline validation once per base SHA: command, exit status, failing test IDs, concise summary, raw-log path outside the worktree, and content hash. This separates known failures from regressions without paying for a full suite every round.
 
-## Resuming an interrupted run
-
-A drain dies between phases more easily than it fails: a killed pane, a lost harness session, a restarted machine. Claims, worktrees, and uncommitted diffs all outlive it. Recover before relaunching — dispatching a fresh drain over live state pays again for work already on disk and can strand a reviewed diff that nobody is left to land.
-
-After preflight and before the loop, list `refs/heads/bc-drain-claims/*` on the remote, then the worktree and recovery roots. The remote claims are the authoritative index of surviving coordination state, not proof that a local run owns every claim, and they are authoritative precisely because they are the one record that does not live in a context that just proved it can vanish. Apply the source's resume checks first (for issues, the cloud-lane provenance gate in [source-issues.md](source-issues.md#resuming-an-interrupted-run)) before marker classification and before any adoption, restore, release, or cleanup. For each ref, inspect its observed tip commit before recovery. A **Released Claim Marker** has subject exactly `bc-drain-claim released`, body lines `issue=<n>`, `run=<run-id>`, `claim=<claim sha>`, and exactly one parent: the released claim commit. Require one of each body field, a nonempty run ID, `issue` matching the ref's issue number, and `claim` equal to that parent SHA. An absent ref or a valid marker tip is **FREE**, not a live claim. Why: cloud runs release by fast-forwarding to this marker because they cannot delete refs.
-
-- **Valid marker tip** — treat the ref as free; acquire through the marker path below before adopting/restoring any surviving local work.
-- **Marker-looking but malformed, or unreadable tip** — held/unaccounted: leave it, report it, and skip. Never infer release from the subject alone or guess through missing/mismatched fields or parents.
-
-For remaining held claims, apply these dispositions only with the required claim authorization; otherwise leave them untouched, report and skip:
-
-- **Worktree present with an uncommitted diff** — adopt it. Re-derive the packet, re-run the deterministic pre-review gate, and take full fresh review on every axis. No standing approval survives a run whose reviewer records are gone; an approval is a record, and an unreadable record is not one.
-- **Valid recovery bundle** — restore through [recovery-bundle.md](recovery-bundle.md) exactly as for a `rework-for-agent` candidate.
-- **Neither, and the unit is untouched** — release the claim and the source's claim marks, then treat it as ready, unless the source page excludes it.
-- **Anything else** — leave the claim, report it, and skip the unit for this run. Never release a claim you cannot account for, and never delete a worktree to make an inconsistency go away: the inconsistency is the evidence.
-
 State the run artifact root and the recovery root in the run's opening report, as `bc-durable-subagents` states a run folder before launch.
 
+## Resuming an interrupted run
+
+If a run was interrupted, read [resume.md](resume.md) after preflight and before the loop.
+
 ## Select, classify, and claim
+When inspecting existing claim tips, use the Released Claim Marker definition in [resume.md](resume.md).
+
 Select the next eligible unit as the chosen source page says, skipping live claims (not valid marker refs) and in-flight units. Prioritize units with a valid local recovery bundle. Vague or decision-incomplete work becomes `HUMAN_BLOCKED`, not guessed work.
 
 Classify risk cheaply in the driver before claim: **high-risk** means compatibility replacement/retirement, migration/cutover, systemd or external-service semantics, or a broad public acceptance surface. Classification may choose effort and packet shape, but no auditor/worker is dispatched before ownership is acquired.
@@ -181,13 +166,7 @@ When the same failure shape appears across at least two workers/reviews, patch t
 
 ## Optional architecture observation
 
-After successful landing, the driver may include at most one optional structural `architecture_observation` field per unit in the final report. Generate structural candidates separately from report assembly: duplicate candidates may be reduced to at most one report field, while an ordinary landed issue with no structural signal, shape-only observations, and deferred issues emit none. Its exact fields are `source`, `module`, `interface_or_seam`, `friction`, `deletion_test`, `evidence`, and `status: open`. The observation records evidence and friction only; it must never contain a proposed refactor, interface design, or implementation direction. Use `bc-codebase-design` vocabulary (`module`, `interface`, `depth`, `seam`, `adapter`) where applicable; record concrete structural friction that survives the deletion test or leaves behavior untestable through an interface, and omit shape-only taste. Bind `source` to the landed issue and commit and current tree; never cite an unlanded worker diff.
-
-**With the table**, the sink is the project's ideas file. In the main checkout, after landing, append the observation as one line at the bottom, in the file's newest-last order, naming the landed issue and commit and its `module`, `interface_or_seam`, `friction` and `deletion_test` consequence; append in the same step one line for each follow-up the worker's handoff listed (workers never edit the ideas file themselves; see [execute-issue.md](execute-issue.md)). Commit these lines as a separate driver-owned context-only commit after landing, outside the review packet and implementation diff. Report the ideas-file path and that commit, or `not persisted` with the reason when the file is missing or unwritable. Why: the visible layout keeps agents' observations and follow-ups with other undecided ideas, a separate observation inbox is retired there, and a single writer after landing avoids parallel workers conflicting on one file.
-
-**Without the table**, resolve the scaffolded-project inbox at `.bc-agent/research/architecture-observations.md`, or an explicitly declared equivalent path in project instructions. In that inbox the driver writes each new entry by prepending it in the consumer's current newest-first order, so bounded reads cannot hide new observations below older history. This remains a separate driver-owned context-only update after landing, outside the review packet and implementation diff. Report the inbox path and context commit, or report `not persisted` with the reason when the sink is missing or unwritable. Worker follow-ups go in the final report.
-
-In both cases, pass the assembled report, review packet, seeded review/rework dispatches, approval, tier, landing, labels, issue state, and observation through an explicit handoff; return report/context copies carrying only the observation while leaving those authority inputs unchanged. This handoff does not dispatch a child and cannot affect review, rework, tier, approval, landing, labels, or issue state.
+After landing, read [architecture-observation.md](architecture-observation.md) when considering a structural observation or handling worker follow-ups.
 
 ## Stop and report
 

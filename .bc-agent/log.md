@@ -2922,3 +2922,5 @@ Pre-trim reruns reproduced provenance, slice, pickup and filing gaps. One tracke
 
 ## [2026-12-08] implement | bc-durable-subagents stall check
 Added a Pi failure mode: status "last activity now" hid a 40-minute hung model request; judge child health by output/events log age. Reading check (one mechanical step).
+## [2026-12-08] implement | load pipeline phase references at the point of use
+Moved publishing preflight, interrupted-run recovery and optional observation/follow-up rules verbatim; the entry is 25,537 bytes and the stop report is unchanged. Terra low opened each reference in its case and the isolated landing kept both agent headers and both result lines.

@@ -8,10 +8,14 @@ from pathlib import Path
 # workspace moved out of CONFIG.
 WORKSPACE=Path(os.environ.get('BC_DRAIN_WORKSPACE') or Path(__file__).resolve().parents[3]).expanduser().resolve()
 CONCEPT=WORKSPACE/'concepts/bc-pipeline-to-done'
-# The issue drain's rules are the shared core plus the issue source page; checks read both.
+# Read the shared core, its case references, and the issue source page.
 SOURCE_SPLIT='\n<!-- source-issues.md -->\n'
 def issue_skill_text():
-    return (CONCEPT/'body/SKILL.md').read_text()+SOURCE_SPLIT+(CONCEPT/'body/source-issues.md').read_text()
+    body=CONCEPT/'body'
+    core='\n'.join((body/name).read_text() for name in (
+        'SKILL.md', 'publishing-preflight.md', 'resume.md', 'architecture-observation.md',
+    ))
+    return core+SOURCE_SPLIT+(body/'source-issues.md').read_text()
 PI_DIR=Path(os.environ.get('BC_DRAIN_PI_DIR') or Path.home()/'.pi'/'agent').expanduser()
 if not (CONCEPT/'body/SKILL.md').is_file():
     raise SystemExit(f'concept body not found under {CONCEPT}\nset BC_DRAIN_WORKSPACE to the agents workspace root')
@@ -735,7 +739,7 @@ assert_(carried['gate_rerun'] and carried['axes_freshly_reviewed']==['spec','sta
 unaccountable=[c for c in CLAIMS if disposition(c)=='report-and-skip'][0]
 fate={'claim_released':False,'worktree_deleted':False,'reported':True,'skipped_this_run':True}
 assert_(not fate['claim_released'] and not fate['worktree_deleted'] and fate['reported'],'unaccountable claim was laundered instead of reported')
-assert_('Report what resume recovered' in skill_text,'resume outcomes absent from the run report')
+assert_('what resume recovered: claims adopted, bundles restored, claims released as untouched, and claims left in place as unaccountable' in skill_text,'resume outcomes absent from the run report')
 dump('27/resume.json',{'claims':CLAIMS,'dispositions':plan,'adopted':{'issue':adopted['issue'],**carried},'unaccountable':{'issue':unaccountable['issue'],**fate},'authoritative_index':'refs/heads/bc-drain-claims/*'})
 
 # --- Drain-side architecture observation handoff ---
@@ -1040,7 +1044,7 @@ def automated_isolation_scenarios(skill):
     def section(text,start,end):
         return text.split(start,1)[1].split(end,1)[0]
     scope=issues.split('## States',1)[0]
-    resume=section(issues,'## Resuming an interrupted run','## Select')+section(core,'## Resuming an interrupted run','## Select, classify, and claim')
+    resume=section(issues,'## Resuming an interrupted run','## Select')+section(core,'\n# Resuming an interrupted run','\n# Optional architecture observation')
     select=section(issues,'## Select','## Claim marks')+section(core,'## Select, classify, and claim','## Build and deterministic pre-review gate')
     landing=section(core,'## Driver-owned landing','## Recurring-defect tune')+section(issues,'## Landing','## Blocked')
     provenance='Apply the cloud-lane provenance gate above \u2014 labels, then the read-only claim-tip body, then comments and PRs \u2014 before marker classification and before any adoption, restore, release, or cleanup.'
@@ -1078,7 +1082,7 @@ def automated_isolation_scenarios(skill):
             'git ls-remote',
             'Local release remains the no-force deletion of an accounted-for claim',
             'every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff',
-            'pushes `HEAD:master`',
+            'pushes with `git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values',
             'closes the issue with commit and validation evidence',
         )),
         'SKILL.md::cloud_claim_provenance_skipped': (

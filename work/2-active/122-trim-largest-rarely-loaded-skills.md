@@ -46,7 +46,7 @@ Do this after `120-trim-role-default-skills` and `121-trim-most-loaded-skills`: 
   Done when: the entry file is 13,500 bytes or less; a scenario on one playbook topic shows only that file read; existing scenarios pass; lint exits 0.
 - [x] `bc-setup-project`: migration to its own file
   Done when: the entry file is 25,500 bytes or less; a scenario on an older-layout project shows the file read; a fresh-project scenario reads none of it; lint exits 0.
-- [ ] `bc-pipeline-to-done`: resume and observation to their own files
+- [x] `bc-pipeline-to-done`: resume and observation to their own files
   Done when: the entry file is 26,000 bytes or less; an interrupted-run scenario (dry run) shows the resume file read; existing dry-run scenarios pass; lint exits 0.
 - [ ] Bookkeeping
   Blocked by: the three steps above
@@ -56,5 +56,6 @@ Do this after `120-trim-role-default-skills` and `121-trim-most-loaded-skills`: 
 
 - `bc-seo`: 26,126 → 13,417 bytes. Moved all 11 playbooks without changing their rules. Terra low: 11/11 single-topic routes pass; existing scenarios 3/5 pass, 2/5 partial. The spam and image refusals held, but the stated-rationale criteria were unmet in both the trimmed and original arms. Owner accepted parity on 2026-12-08 (the trim moved text only); the missing rationale is filed as `126-seo-refusals-skip-their-reason`. See [scenario verdicts](../../concepts/bc-seo/tests/pressure-trim-results-2026-12-08.md).
 - `bc-setup-project`: 33,413 → 24,829 bytes. Terra low: 4/4 moved-case checks pass. Clean and dirty earlier-layout fixtures read the migration reference; the fresh fixture read scaffold output only; the existing ops fixture used the validation reference and ran its local gate. The approved migration was a separate continuation. See [scenario verdicts and regression limitations](../../concepts/bc-setup-project/tests/pressure-trim-results-2026-12-08.md).
+- `bc-pipeline-to-done`: 33,997 → 25,537 bytes. Moved publishing preflight, interrupted-run recovery and post-landing observation/follow-up filing without changing their rules. The item 119 ideas-reminder sentence is unchanged. Terra low read all three references in their cases; the item 116 landing replay read none and kept all four landing fields. See [scenario verdicts](../../concepts/bc-pipeline-to-done/tests/pressure-trim-results-2026-12-08.md).
 - Private citations to moved sections: none found in the checked private concepts, overlays, project notes, or configured copied-skill source checkout. No private files were edited.
 
