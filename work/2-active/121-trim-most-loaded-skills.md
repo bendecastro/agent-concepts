@@ -55,5 +55,7 @@ Ready for agent: yes
 
 ## Outcome
 
-
 - `bc-plan-to-pipeline`: **26,995 → 20,936 B** (target 21,000 B). Terra low moved-case/control checks **6/6**; map-working control **2/2**, numbering and dependency checks **1/1** each. The combined archived regression set, including multi-turn producer handoffs, is not fully rerun. [Results](../../concepts/bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md).
+- `bc-improve-codebase-architecture`: **14,442 → 8,285 B** (target 8,500 B). Terra low loaded the reference and wrote the declared legacy disposition **1/1**; second-run suppression, missing-inbox and declared-bound checks **1/1** each, inline dispositions **3/3**. Strict default read bound **0/2** and visible-layout no-legacy-load control **0/2**; trim commit held back from master, step remains open. [Results](../../concepts/bc-improve-codebase-architecture/tests/pressure-trim-entry-results-2026-12-08.md).
+- `bc-durable-subagents`: **15,704 → 12,100 B** (target 12,500 B). Terra low moved-case checks **3/3** (recovery **2/2**, integrated gate **1/1**), with deadline, inventory, obligations, skill-list and injected swarm pointer coverage. Historical owner-overlay check not rerun. [Results](../../concepts/bc-durable-subagents/tests/pressure-trim-entry-results-2026-12-08.md).
+- Private citations, unchanged: the durability overlay cites “Full gate on the integrated tree”; the private Pi swarm-mode kernel cites the recovery order. Both entry headings/pointers still resolve. No public relationship edges changed.

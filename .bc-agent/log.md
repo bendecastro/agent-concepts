@@ -2874,3 +2874,9 @@ Made review portable across spec and diff sources, worker packets project-runner
 
 ## [2026-12-08] implement | trim the planning entry (121)
 Moved conditional planning detail behind case pointers. The entry is 20,936 bytes; the work-items-only fixture never opened tracker publication, and the tracker fixture published via a stub after reading it. Other moved-case checks held; archived regression coverage is partial.
+
+## [2026-12-08] implement | trim the architecture-review entry (121)
+Moved the table-less inbox and ledger instructions verbatim. The entry is 8,285 bytes and the legacy sink worked, but strict read-bound and unnecessary-load pressure failures keep the step open.
+
+## [2026-12-08] implement | trim the durable-subagents entry (121)
+Moved the recovery ladder and gate rules verbatim behind entry pointers (12,100 bytes). Both recovery scenarios and the gate dry run passed on Terra low; the historical owner-overlay case was not rerun.
