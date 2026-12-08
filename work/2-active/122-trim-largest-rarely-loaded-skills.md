@@ -48,7 +48,7 @@ Do this after `120-trim-role-default-skills` and `121-trim-most-loaded-skills`: 
   Done when: the entry file is 25,500 bytes or less; a scenario on an older-layout project shows the file read; a fresh-project scenario reads none of it; lint exits 0.
 - [x] `bc-pipeline-to-done`: resume and observation to their own files
   Done when: the entry file is 26,000 bytes or less; an interrupted-run scenario (dry run) shows the resume file read; existing dry-run scenarios pass; lint exits 0.
-- [ ] Bookkeeping
+- [x] Bookkeeping
   Blocked by: the three steps above
   Done when: `CONCEPT.md` files, relationship views, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
 
