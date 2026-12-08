@@ -78,8 +78,9 @@ def test_check_warns_on_malformed_and_closed_held_by_without_changing_exit(tmp_p
     write(tmp_path, "work/0-ideas.md", "# Ideas\n")
     write(tmp_path, "work/2-active/001-good.md", plan("pi s1 since 2026-11-02 09:30 +01:00"))
     write(tmp_path, "work/2-active/002-bad.md", plan("someone, yesterday"))
-    write(tmp_path, "work/3-done/2026-11/003-done.md", plan("pi s2 since 2026-11-02 09:30 UTC"))
-    write(tmp_path, "work/4-dropped/004-dropped.md", plan("pi s3 since 2026-11-02 09:30 UTC"))
+    # Closed fixtures are validly closed (month folder, Outcome) so only Held by: warnings remain.
+    write(tmp_path, "work/3-done/2026-11/003-done.md", plan("pi s2 since 2026-11-02 09:30 UTC") + "Shipped.\n")
+    write(tmp_path, "work/4-dropped/2026-11/004-dropped.md", plan("pi s3 since 2026-11-02 09:30 UTC") + "Dropped.\n")
     assert run(tmp_path).returncode == 0
     result = run(tmp_path, "--check")
     assert result.returncode == 0, result.stderr

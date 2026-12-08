@@ -68,7 +68,7 @@ def test_json_keeps_malformed_lines_with_null_fields(tmp_path):
 
 def test_check_warns_on_malformed_review_and_gate_without_changing_exit(tmp_path):
     project(tmp_path, **{"work/2-active/001-bad.md": plan(BAD), "work/2-active/002-good.md": plan(STEPS),
-                         "work/3-done/2026-11/003-done.md": plan(BAD)})
+                         "work/3-done/2026-11/003-done.md": plan(BAD) + "Shipped.\n"})
     assert run(tmp_path).returncode == 0
     result = run(tmp_path, "--check")
     assert result.returncode == 0, result.stderr
