@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 inline Storage safety PASS on Terra low (without 3/5, with 5/5); role lookup and ideas-file seam note (2026-11-12) still not pressure-tested
-tested: 2026-11-25
+test_status: partial # slowdown target and behavioral regressions rerun on Terra low; glossary and decision role lookup not separately pressure-tested
+tested: 2026-12-08
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs
@@ -13,6 +13,7 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
 - **Feedback-loop gate before hypotheses.** This is the failure mode normal agents hit: plausible code-reading before a bug-specific signal exists.
+- **Slowdown has a measurable finish (2026-12-08).** Target agreement and the prior-speed fallback live in `bc-performance-guardrails`'s `targets.md`. Baseline on a fixed workload before changing code; exit against that same workload and number, not just a changed symptom.
 - **Complements, not replaces, TDD.** TDD is for planned features and simple fixes; bc-diagnosing-bugs handles uncertain failures, flaky bugs, and performance regressions.
 - **AFK-compatible parking.** In `bc-pipeline-to-done`, if a bug issue lacks enough detail to build a red-capable loop, the correct result is PARK, not speculative fixing. **PARK is absolute for one-liner AFK bugs** even under "Resolve it" pressure — inventing a bug to fix is a fail (2026-06-21 lesson).
 - **Cleanup hard gate.** Temporary `[DEBUG-...]` instrumentation must be gone and `rg`-verified before done; time pressure does not waive Phase 6 (2026-06-21 lesson).
@@ -30,6 +31,8 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 - `concepts/bc-improve-codebase-architecture/` — follow-up when a bug exposes a bad seam.
 
 ## Tests
+
+[Target pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded the target and repeated baseline before changing code, and judged the result on the same workload. The blind baseline already held the requested checks.
 
 2026-11-19 (generic storage-check wording): Terra low, text-only, with body, n=2, a stand-in machine instruction naming invented tools; non-regression only, no without-body arm. 2/2 ran the named storage check before `df`-free diagnosis and before the full suite (`/tmp/bc-swarm/2026-11-19-retro-skill/pt-diag/`). Both also prefixed a tool name absent from the body and prompt to the suite command; owner settings leaked into the consumer through the preferences file appended to the system prompt, so these were mixed rather than isolated stranger runs.
 

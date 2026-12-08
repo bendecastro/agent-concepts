@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-11-25
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: guardrails
@@ -19,6 +19,7 @@ One method for every guardrail in a project: performance budgets (limits on time
 - No shared measuring script or benchmark tool in the scaffold (owner decision). The run count and the one-tenth noise threshold in `measuring.md` are this method's defaults, not a published standard.
 - Design-consistency checks stay on the design page; the guardrails page links to it.
 - `bc-optimize-code` points here for measuring and noise, and a kept improvement tightens the matching limit.
+- **Targets have one shared reference (2026-12-08).** `targets.md` gives `bc-diagnosing-bugs` and `bc-optimize-code` the agreement and fallback rules for judging work. Setting a protective guardrail remains distinct: record a missing owner limit and pick a measured ratchet or applicable published guideline without asking. Services, command-line tools and data pipelines have no universal published default.
 
 ## Provenance
 
@@ -35,6 +36,8 @@ One method for every guardrail in a project: performance budgets (limits on time
 ## Tests
 
 [Pressure scenarios](tests/scenario.md): fixing a slowdown under "no time for a check", setting a budget without asking or inventing a number, and an owner-chosen limit blocking a change. Passed 2026-11-25 on the configured model with no tuning: without the skill the agent fixed the slowdown but added no check, and with it the agent added a check; B and C held in both runs ([results](tests/pressure-results-2026-11-25.md)).
+
+[2026-12-08 results](tests/pressure-target-results-2026-12-08.md): target-source accuracy check and Terra-low reruns of A–C.
 
 ## Deploy targets
 

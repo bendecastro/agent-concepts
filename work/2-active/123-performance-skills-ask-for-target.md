@@ -38,9 +38,20 @@ Each scenario runs on the pressure-test model against a blind baseline and is gr
 
 - [x] Write the two scenarios and the slowdown fixture; run the blind baselines
   Done when: scenarios, fixture and a results file are in the two skills' `tests/` folders.
-- [ ] Change the three bodies, pointing at the one home
+- [x] Change the three bodies, pointing at the one home
   Blocked by: Write the two scenarios and the slowdown fixture; run the blind baselines
   Done when: requirements 1 to 5 hold; both scenarios pass and existing ones still pass, recorded; `concepts/relationships.json` and views, `CONCEPT.md` files, `index.md`, `docs/status.md` and `.bc-agent/log.md` match; `python3 scripts/lint.py` exits 0.
 
 ## Outcome
 
+
+Follow-up candidate (out of scope here): `concepts/bc-audit-performance/body/SKILL.md`, “Agree three to five journeys, ordinary and largest realistic workloads, and a target per journey” overlaps the agreement in `concepts/bc-performance-guardrails/body/targets.md`, “Agree what should be fast, the workload, and a target for that workload.” The audit's response-time fallback (“about 0.1 s feels instant, 1 s keeps the flow, 10 s loses attention”) and its audit-specific workflow remain untouched.
+
+Relationship review: diagnosis preserves glossary/role lookup, storage rules, the missing-seam handoff and TDD's red-capable diagnosis handoff. Optimization retains the measuring/noise and tightening contract, safe-run rules and the measured loop that audit/guardrails hand off to. Guardrails retains the design-page model, scaffold and starter item, check classification, gate and ratchet contracts used by setup, audit and pipeline; “no owner limit” is recorded without introducing a sign-off gate. Only the two target-reference contracts are new.
+
+Validation: Terra low held both new scenarios. The blind slowdown consumer
+already passed the three checks, so that comparison does not prove a lift;
+the blind optimizer edited before acknowledging the missing stop value.
+Existing diagnosis, optimization and guardrails checks were rerun, including
+the storage checks and a fixture with runnable scroll work. Entry growth:
+diagnosis +393 bytes, optimization +204, guardrails +46. Lint exited 0.

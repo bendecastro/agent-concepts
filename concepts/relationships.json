@@ -1026,6 +1026,24 @@
       "reason": "The generated guardrails README names the bc-performance-guardrails skill as its method and restates only the project-facing summary (who chooses, check kinds, ratchet)."
     },
     {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "diagnosing a slowdown before changing code",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Target agreement and the pre-regression speed fallback live in targets.md."
+    },
+    {
+      "from": "bc-optimize-code",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "setting a stop value before the first iteration",
+      "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
+      "reason": "Target agreement and the no-stop-value budget fallback live in targets.md."
+    },
+    {
       "from": "bc-optimize-code",
       "to": "bc-performance-guardrails",
       "relation": "depends_on_contract",

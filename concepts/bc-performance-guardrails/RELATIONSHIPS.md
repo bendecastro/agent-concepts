@@ -25,8 +25,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
+- incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when diagnosing a slowdown before changing code.
+  Target agreement and the pre-regression speed fallback live in targets.md.
+  Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
+
 - incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with docs/guardrails/README.md.
   Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.
+  Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)
+
+- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — required, when setting a stop value before the first iteration.
+  Target agreement and the no-stop-value budget fallback live in targets.md.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when fixing a performance, size, memory, or structure regression.

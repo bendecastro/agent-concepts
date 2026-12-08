@@ -15,6 +15,8 @@ For Btrfs storage incidents use the machine's storage health check (or `btrfs fi
 
 ## Phase 1 — Build a feedback loop
 
+For a slowdown, read `bc-performance-guardrails`'s `targets.md` (Agree the target before changing code). Record a baseline on that workload; repeat enough to distinguish a change from noise. If there is no local repro, ask for production evidence or add observability first.
+
 This is the skill. If you have a tight pass/fail signal that catches **this exact bug**, the rest is mechanical. If you don't, staring at code only creates vibes.
 
 Try, in roughly this order:
@@ -60,7 +62,7 @@ If a correct test seam exists, turn the minimised repro into a failing regressio
 
 Before calling it done (hard gate — "done" claims without this are false):
 
-- Original repro no longer reproduces.
+- Original repro no longer reproduces; for a slowdown, done means the repeated measurement meets the recorded target on that workload. Report both numbers.
 - Regression test passes, or no-seam finding is documented.
 - **All `[DEBUG-...]` instrumentation is removed**, verified by running `rg '\[DEBUG-'` (or equivalent) on the tree and getting **zero** hits in production/source files you touched. Leaving DEBUG markers committed is a fail even if the bug is fixed.
 - Throwaway harnesses are deleted or clearly parked.

@@ -2926,3 +2926,6 @@ Added a Pi failure mode: status "last activity now" hid a 40-minute hung model r
 Moved publishing preflight, interrupted-run recovery and optional observation/follow-up rules verbatim; the entry is 25,537 bytes and the stop report is unchanged. Terra low opened each reference in its case and the isolated landing kept both agent headers and both result lines.
 ## [2026-12-08] test | performance target blind baselines (123)
 The synthetic nightly-import baseline recorded and met the supplied target; that contrast is not proven. The byte-optimization baseline edited without acknowledging the missing stop value.
+
+## [2026-12-08] implement | agree performance targets before changing code (123)
+Guardrails owns target agreement and fallbacks; diagnosis verifies the target on the recorded workload, and optimization records a stop value or its absence. Terra low held both new cases; only the no-stop-value case distinguished the skill from the blind baseline.

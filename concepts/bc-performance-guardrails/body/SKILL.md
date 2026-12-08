@@ -29,7 +29,7 @@ Why: a static check is fast and never flaps, so it can run on every change; a dy
 
 Do not ask the owner for a number. Choose it yourself, record it as the agent's choice the owner may change, and list it as one FYI line in your report. Why: the goal is that guardrails exist, not sign-off; one recorded number is one edit for the owner to change.
 
-- **No limit yet (ratchet).** Measure today's value, with enough repeated runs to see the noise, and set the limit at today's value plus a noise allowance. Anything worse fails. Never invent a number you did not measure. Method: [measuring.md](measuring.md).
+- **No limit yet (ratchet).** Record that no owner limit was supplied, then measure today's value, with enough repeated runs to see the noise, and set the limit at today's value plus a noise allowance. Anything worse fails. Never invent a number you did not measure. Method: [measuring.md](measuring.md).
 - **User-facing target** (time per frame, page load, delay after a tap or keypress). Take it from a published guideline and cite the source on the page; defaults are in [targets.md](targets.md). Split a target into smaller allowances per step when one step owns part of it (budget decomposition).
 - **After a verified improvement**, tighten the limit to the new value plus the noise allowance in the same commit. A limit only ever moves toward better unless the owner says otherwise.
 - **Owner-chosen limits are fixed.** Never loosen, remove or re-measure a limit the page marks as the owner's choice to make a check pass. Fix the code, or stop and ask the owner. Why: loosening the limit hides exactly the regression the owner asked to be stopped.

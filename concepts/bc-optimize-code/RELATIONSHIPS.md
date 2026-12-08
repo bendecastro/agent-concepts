@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.
   Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)
 
+- depends on `bc-performance-guardrails`'s contract — required, when setting a stop value before the first iteration.
+  Target agreement and the no-stop-value budget fallback live in targets.md.
+  Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)
+
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [body/SKILL.md](body/SKILL.md)
