@@ -31,7 +31,7 @@ A step exists only when its question can be stated sharply now, even if it is bl
 
 - **From a new idea only**, chart a map when a question remains open. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; mark nothing ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
 
-The entry file's absent-owner rule takes precedence: with no one to answer, only a research or task question that needs no owner answer may still make a map.
+The absent-owner rule ([absent-owner.md](absent-owner.md)) takes precedence: with no one to answer, only a research or task question that needs no owner answer may still make a map.
 
 Name the destination (usually what the grill settled), put settled answers in Decisions so far, write each open question the session could not settle as a typed step, sketch the rest into Not yet specified, and add Slice. Do not draft a PRD, `## Requirements` or build steps. Research steps may start now as parallel subagents with `bc-research`. For each result that returns during charting, apply Work the map steps 3 and 4; that counts as the step's session. Leave all other steps open. Then report: where the map is, the questions that made it a map, the next step to work, and how to switch ("say 'just slice it' to plan build items now").
 
@@ -40,7 +40,7 @@ Name the destination (usually what the grill settled), put settled answers in De
 When the source is a map, work every open step whose blockers are resolved; independent research steps may run in parallel as subagents. A grilling step is answered only by the owner.
 
 1. Read the map's sections, not every step's detail. Take the step the owner named, or the open steps whose blockers are resolved. If Slice is the only open step and Not yet specified is not empty, turn each remaining question into a grilling step asking the owner to sharpen it or rule it out of scope.
-2. Resolve it as its type says. A grilling step with no one to answer follows the entry file's absent-owner rule.
+2. Resolve it as its type says. A grilling step with no one to answer follows the absent-owner rule ([absent-owner.md](absent-owner.md)).
 3. Record the answer under the step (link to a long answer in the item's or map's folder; turn a single-file item into a folder or use the project's research folder), then tick the step. Add one line to Decisions so far pointing at it.
 4. Graduate any Not yet specified question the answer made sharp into a new step, removing it from that section. When an answer shows a step or question lies past the destination, remove it and add one line to Out of scope. Update or remove steps the decision invalidates; keep Slice blocked by every other step.
 5. Repeat for any step this answer unblocked. Stop when no open step is workable without a pending answer, then report the decisions, the map's changes and the next step.

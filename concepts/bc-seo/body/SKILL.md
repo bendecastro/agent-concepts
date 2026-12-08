@@ -143,7 +143,7 @@ to Google as the dominant engine; the principles transfer to Bing and others.)
 ### Tier 3 — real but smaller / situational
 
 - Structured data (doesn't rank you directly, but earns rich results and feeds
-  AI features — see GEO below).
+  AI features — see [AI search](geo.md)).
 - Freshness (matters a lot for time-sensitive queries, little for evergreen).
 - URL structure, descriptive anchor text, image optimization, breadcrumbs.
 

@@ -17,7 +17,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - depends on `bc-performance-guardrails`'s contract — required, when diagnosing a slowdown before changing code.
   Target agreement and the pre-regression speed fallback live in targets.md.
-  Source: [body/SKILL.md](body/SKILL.md)
+  Source: [body/SKILL.md](body/SKILL.md#phase-1-—-build-a-feedback-loop)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.

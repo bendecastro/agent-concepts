@@ -19,7 +19,7 @@ This skill names roles — glossary, decisions, research, ideas, work-planned, w
 
 ## Projects without the table
 
-Only if the first check found no "Where things go" table (or no file), read `without-the-table.md` from this skill's folder. Before inspecting source, use a shell filter to return only the eligible inbox entries up to the bound (default 10); never read the whole inbox and filter afterward.
+Only if the first check found no "Where things go" table (or no file), read `without-the-table.md` from this skill's folder. In that case, before inspecting source, use a shell filter to return only the eligible inbox entries up to the bound (default 10); never read the whole inbox and filter afterward.
 
 ## 1. Explore
 

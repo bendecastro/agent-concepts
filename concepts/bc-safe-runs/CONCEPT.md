@@ -16,7 +16,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 - **Derived from the kernel, not a replacement for it.** The rules derive from the `agent-kernel` Storage safety and Verification sections; the kernel keeps its copy because it is always loaded where installed. The `depends_on_contract` edge to `agent-kernel` marks that a kernel change must update this module and the fallbacks. The test-runner and scratch-folder passages are derived restatements, not identical copies, so they carry `repeated-text-allow: agent-kernel` markers instead of `copy-of`. The kernel is always-injected instruction text, not a skill body that can carry a `copy-of` contract across install targets.
 - **Packet line.** Children do not load skills on their own (subagent roles often run without inherited skills), so the module ships one quotable line for worker and reviewer tasks instead of each caller wording its own.
 - **Worktree removal keeps its full recipe in `bc-using-git-worktrees` § Cleanup.** The module states the proof rule and names that section for resolved conflict picks and branch deletion, so the recipe is not duplicated.
-- **Owner specifics go in a private overlay.** The body names "the guarded test runner the project's or machine's instructions name"; a machine may supply its tool names in `~/.config/agent-concepts/overlays/bc-safe-runs.md`.
+- **Owner specifics go in a private overlay.** The body names "the guarded runner the project or machine names"; a machine may supply its tool names in `~/.config/agent-concepts/overlays/bc-safe-runs.md`.
 
 ## Provenance
 

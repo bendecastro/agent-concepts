@@ -2929,3 +2929,6 @@ The synthetic nightly-import baseline recorded and met the supplied target; that
 
 ## [2026-12-08] implement | agree performance targets before changing code (123)
 Guardrails owns target agreement and fallbacks; diagnosis verifies the target on the recorded workload, and optimization records a stop value or its absence. Terra low held both new cases; only the no-stop-value case distinguished the skill from the blind baseline.
+
+## [2026-12-08] implement | follow up on the ready-wave reviews
+Restored the tested map-mode location clarification, corrected reference and evidence pointers and catalog notes, and filed the audit target overlap and landing-header reproduction as ideas.

@@ -27,7 +27,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when diagnosing a slowdown before changing code.
   Target agreement and the pre-regression speed fallback live in targets.md.
-  Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
+  Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md#phase-1-—-build-a-feedback-loop)
 
 - incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with docs/guardrails/README.md.
   Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.

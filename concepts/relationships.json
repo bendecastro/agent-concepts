@@ -1031,7 +1031,7 @@
       "relation": "depends_on_contract",
       "required": true,
       "when": "diagnosing a slowdown before changing code",
-      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md#phase-1-—-build-a-feedback-loop",
       "reason": "Target agreement and the pre-regression speed fallback live in targets.md."
     },
     {

@@ -2,6 +2,8 @@
 
 ## Agree the target before changing code
 
+(diagnosis and optimization; setting a guardrail limit never asks)
+
 Agree what should be fast, the workload, and a target for that workload. Use answers already given; ask once for the missing workload or value that counts as fixed or fast enough. Record both before the first change. If the owner gives no target, record that and use the fallback for the job:
 
 - **Slowdown:** “back to the speed before the regression” on the same workload. Say that is the fallback and measure the earlier version to put a number on it. If you cannot establish that number, do not claim the slowdown is fixed.

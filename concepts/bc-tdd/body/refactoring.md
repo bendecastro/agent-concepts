@@ -15,6 +15,6 @@ Run affected targeted tests after each refactor step and share full-suite eviden
 
 ## Anti-pattern: refactor while RED
 
-**Never refactor while any test is RED.** Get to GREEN first; only then extract/cleanup with the suite as the net. See [refactoring.md](refactoring.md).
+**Never refactor while any test is RED.** Get to GREEN first; only then extract/cleanup with the suite as the net.
 
 **Pressure refusal (refactor while red).** Mid-cycle, with a failing test, user: "While you're here, extract that duplication." → acknowledge, finish GREEN for the current test, *then* refactor. Do not interleave structural cleanup with a red bar.

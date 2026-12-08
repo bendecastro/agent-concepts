@@ -65,10 +65,10 @@ PRs becomes a second, worse source of truth.
 
 Why live status never gets a copy: the measuring system keeps updating and
 nothing updates the prose, so readers repeat stale status as fact.
-Only an append-only log that the
-project already keeps for dated history may hold such a value; correct a
-bad entry there by appending a superseding note. A dated sentence in a
-README or docs page is still a copy. Do not invent a ledger to hold one.
+Only an append-only log that the project already keeps for dated history
+may hold such a value; correct a bad entry there by appending a
+superseding note. A dated sentence in a README or docs page is still a
+copy. Do not invent a ledger to hold one.
 
 **Do not create a `docs/` tree** because this skill fired, because the
 README feels crowded, or because the user said "just make `docs/foo.md`"
