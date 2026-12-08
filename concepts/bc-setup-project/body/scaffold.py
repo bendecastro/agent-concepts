@@ -841,6 +841,36 @@ scripts/gate
   to make the gate fast again before more feature work.
   Why: an unmeasured gate only grows, and every later change pays for it.
 
+## First Python test dependency
+
+Declare the dependency in the project's test extra, dependency group or test requirements file.
+If the project already declares an environment command, use it to provision that set and run
+its normal test command in both gate modes that need it (for example `uv run --group test pytest`
+for a uv project with a `test` group). Do not add a competing environment or rely on shell activation.
+
+Otherwise, add `/.venv/` to the root `.gitignore`. In `scripts/gate`, run from the project root and
+replace the placeholder unit stage with this block, before the quick/full split. This example uses a
+declared `requirements-test.txt` and unittest; substitute the project's test command and, for a
+`pyproject.toml` test extra, use `-m pip install '.[test]'` instead of `-m pip install -r requirements-test.txt`.
+
+```sh
+python_unit() {
+  if [[ ! -x .venv/bin/python ]] || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+    python3 -m venv .venv || {
+      echo 'scripts/gate: cannot provision .venv; install venv/ensurepip support for python3, then retry.' >&2
+      return 1
+    }
+  fi
+  .venv/bin/python -m pip install -r requirements-test.txt &&
+    .venv/bin/python -m unittest discover
+}
+stage unit python_unit
+```
+
+Run any other checks that use these dependencies through the same interpreter, only after successful
+provisioning. Do not fall back to system pip; an install failure fails the dependent stage. Leave
+no-dependency Python and non-Python gates on their existing commands.
+
 ## Release
 
 Owner: the session cutting a release. **TODO:** checks that run only before a release
@@ -863,6 +893,7 @@ The `bc-tdd` skill defines these levels.
 - Level 2: property-based tests — required for logic with a statable rule. They run inside the
   project's test command, with no separate gate. **TODO:** when the first property test lands,
   name the library here (Hypothesis, fast-check or proptest) and add it as a dev dependency.
+  For Python, follow [First Python test dependency](#first-python-test-dependency).
   Keep the local failure cache out of version control (Hypothesis already writes its own
   `.gitignore` inside `.hypothesis/`; add any other library's cache to `.gitignore`). It is
   machine-local state: add it to a sync tool's ignore list only when the project sits in a folder a sync tool
@@ -884,6 +915,7 @@ GATE_SCRIPT = """#!/usr/bin/env bash
 # CI runs this file unchanged. Agents run it through the machine's offload wrapper if its agent
 # instructions name one; otherwise run the script directly.
 # Stages and owners: .bc-agent/conventions/validation.md
+# Python test dependency setup: .bc-agent/conventions/validation.md#first-python-test-dependency
 # `scripts/gate quick` runs the fast stages only. Every stage runs even after one fails, and the
 # summary lists all failures, so one run shows every failure.
 set -uo pipefail

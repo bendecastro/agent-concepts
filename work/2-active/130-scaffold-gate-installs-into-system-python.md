@@ -27,7 +27,7 @@ Installing uv or OS packages automatically, migrating projects to a different pa
 
 ## Steps
 
-- [ ] **Teach and verify direct isolated Python gates.** Done when generated guidance and migration note are actionable, the scaffold-derived gate passes fresh/reused PEP 668 runs (including dev-dependent quick checks), and pressure artifacts show correct environment selection without system pip. Out of scope: universal Python gate generation or external-project rollout.
+- [x] **Teach and verify direct isolated Python gates.** Done when generated guidance and migration note are actionable, the scaffold-derived gate passes fresh/reused PEP 668 runs (including dev-dependent quick checks), and pressure artifacts show correct environment selection without system pip. Out of scope: universal Python gate generation or external-project rollout.
 
 ## Outcome
 

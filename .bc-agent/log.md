@@ -2964,3 +2964,5 @@ The link-scheme and no-pixels rules now state the consequence before the legitim
 Added the retained-copy rule to bc-safe-runs without changing its runner packet, scratch floor or worktree proof. In a synthetic config migration Terra low held 4/4 with the rule vs 2/4 blind; the blind consumer deleted both old copies without asking.
 ## [2026-12-08] implement | name missing task skills in Pi child launches
 Put the readable skill path on a separate task line without changing launch overrides, pipeline defaults or durability packets. Terra low distinguished the no-override case: 4/4 with the concept, 3/4 blind.
+## [2026-12-08] implement | isolate the first Python test dependency in the scaffolded gate
+Generated guidance uses the project's environment command or provisions a reusable `.venv` for both modes; existing gates get a migration note. Isolated PEP 668 regression passed; Terra low held both fixtures with guidance, versus the uv fixture only without it.

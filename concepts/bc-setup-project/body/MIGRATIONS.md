@@ -11,6 +11,18 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Python gates that install into system Python
+
+If `scripts/gate` installs Python test dependencies with bare `pip` or `python3 -m pip`,
+replace that install and the test invocation together. Keep the project's declared test extra,
+group or requirements file. Use its declared environment command if it has one; otherwise
+copy the **First Python test dependency** recipe from a newly scaffolded
+`.bc-agent/conventions/validation.md`, adapt it to the existing test command, and add `/.venv/`
+to the root `.gitignore`. Update the existing validation page to name those commands.
+Keep unrelated gate stages and ensure quick mode provisions the same dependencies if it runs
+those tests. Run `scripts/gate quick` and `scripts/gate` from a clean checkout without shell
+activation; the commands must not install into system Python.
+
 ## Ideas review reminders
 
 If the root `.gitignore` already exists, add `/.ideas-review-reminder` to it if missing.
