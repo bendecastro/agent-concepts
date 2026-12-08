@@ -9,6 +9,39 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-08
+
+The agent kernel is shorter: five rules current models follow without being told are gone, and a line cap keeps it from growing back. The pipeline gains review-only steps and optional `Built by:`, `Planned by:` and `Reviewed by:` lines on work items; review loops get clearer stop wording; and several scaffold and work-index fixes land.
+
+### Changed
+
+#### Agent kernel
+
+- `agent-kernel`: a blind-baseline audit removed five generic-practice rules (read before editing, batch independent reads, precise edits, inspect status and commit only your own changes, short commit messages). Three rules that also passed are kept because the test never tempted a violation: never revert changes you did not make, avoid destructive actions, run a fresh check before claiming success. Lint now fails if the kernel grows past 117 lines, and each minor release reruns the audit ([releasing guide](docs/guides/releasing.md)).
+
+#### Review and fix loops
+
+- `bc-code-review`: the review-loop stop lets the owner override before the stop, names `/bc-plan-to-pipeline` inside the recommended option, dates `## Replan notes` entries, and fires on paraphrased "model these states first" wording.
+
+#### Pipeline and planning
+
+- `bc-pipeline-to-done`: a review-only step gets a reviewer and no builder; the driver ticks it on approval and parks it at once on a blocking verdict.
+- `bc-pipeline-to-done`: workers run only the named test file or module, never directory-wide discovery when several test files exist.
+- Work items can carry optional `Built by:`, `Planned by:` and `Reviewed by:` lines (`harness · model:effort`). The planner writes `Planned by:`; the session that lands a step writes `Built by:` and `Reviewed by:`; builders and reviewers never do. `work_index.py --json` reports them. Projects adopt this through `bc-setup-project`'s migrations.
+- `bc-plan-to-pipeline`: when an item becomes ready, its old needs-plan line in `work/order.md` is removed before `--check`.
+
+#### Work index and scaffold
+
+- `bc-setup-project`: generated work-item rules say a `Kind: map` item is never picked up for building.
+- `work_index.py`: flags an active-tier blocker of a ready item that is listed below a needs-plan item (found by the placement property test).
+- `bc-setup-project` and `bc-wiki-maintain`: the vault read path finds `wiki_search.py` in a checkout, the symlinked skill folders, and `pi install` npm and git package trees.
+
+#### Testing harness (this repository)
+
+- `scripts/pi_sandbox.py --fresh-home` runs Pi with a clean home and one provider's login, so host roles and settings cannot leak into pressure tests.
+- The stranger end-to-end test stops at once on a provider quota or rate-limit error and still saves its evidence.
+- A Claude Code stranger test (`scripts/claude_stranger_end_to_end.sh`) runs setup, planning and a review loop through the Claude Code plugins; its first live run passed.
+
 ## [0.8.0] - 2026-12-07
 
 New performance-audit, council performance-audit, usability-testing, and naming skills join the catalog; fix rounds tackle whole error classes and run mechanism tests before the next gate; subagents size deadlines from task, test, and queue time and inventory leftover worktrees before closing; and agents check facts, settled choices, and quiet wait-tick rules.
@@ -318,7 +351,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...v0.6.0
