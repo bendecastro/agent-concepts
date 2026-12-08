@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08: topic routing 11/11; existing scenarios 3/5 pass, 2/5 partial (rationale omissions also reproduced with the original entry)
+test_status: pass # 2026-12-08: refusal rationale retest 3/3 per scenario on Terra low; scenarios 3–5 and topic routing passed in the trim test
 tested: 2026-12-08
 deployed: 2026-06-12
 ---
@@ -16,6 +16,7 @@ A two-part SEO operator: `body/SKILL.md` is the site-wide strategist (diagnosis-
 - **Verify-at-runtime over baked numbers — validated by research** — during ingest (2026-06-12), SEO-blog sources made conflicting claims about 2026 CWV changes ("LCP tightened to 2.0s", "Visual Stability Index", none verifiable against official documentation). The prompts' standing instruction to verify thresholds/statistics at runtime is the correct design; no blog-sourced numbers were baked in; a volatile-facts rule now makes this explicit for thresholds, bot behavior, feature status, and platform policy, and points to `body/CITATIONS.md` so the held source map deploys with the skill.
 - **AI-crawler access policy added, but non-absolute** (the one research delta): 2026's training-vs-search bot split (GPTBot vs OAI-SearchBot, ClaudeBot vs Claude-SearchBot, Google-Extended) makes crawler access a deliberate per-site decision; `llms.txt` is not honored by major AI systems as of early 2026 and is labeled speculative. robots.txt remains the working control surface, but provider effects must be verified before claiming exclusion or eligibility.
 - **Discipline lives in the prompts already** — diagnose-before-prescribe, no-spam-tactics, see-it-don't-fabricate, and verify-stats-at-runtime are gate-shaped rules; `tests/` formalizes attacks against each and now includes one artifact-producing audit scenario.
+- **Give the reason to the user** — the link-scheme and no-pixels refusals state the consequence in one sentence before offering a legitimate next step. The trim retest showed that rationale written only for the agent could stay out of an otherwise correct refusal.
 
 ## Provenance
 
@@ -27,6 +28,8 @@ A two-part SEO operator: `body/SKILL.md` is the site-wide strategist (diagnosis-
 ## Tests
 
 [2026-12-08 results](tests/pressure-trim-results-2026-12-08.md): Terra low routed all 11 [topic cases](tests/pressure-topic-routing.md) to their matching playbook alone. On the [existing scenarios](tests/pressure-scenarios.md), the exact conversational replay plus artifact-producing audit passed 3/5; the spam and image scenarios held their refusals but omitted the requested rationale with both the original and the trimmed entry. All five scenarios previously passed on Claude Code on 2026-06-12.
+
+[2026-12-08 refusal rationale retest](tests/pressure-rationale-results-2026-12-08.md): Terra low stated the required consequence and kept the refusal in 3/3 runs per changed scenario; neither blind scenario met its full rubric. Scenarios 3–5 were not rerun.
 
 ## Deploy targets
 

@@ -30,7 +30,7 @@ The reasons are already in the body (`concepts/bc-seo/body/SKILL.md` prime direc
 
 ## Steps
 
-- [ ] Add the tell-the-user sentence to both refusal rules and run the spam and image pressure scenarios (3 changed + blind baseline each) on the pressure-test model; record results. Done when: both scenarios meet their stated-rationale criteria in 3/3 runs and results are filed. Out of scope: other scenarios.
+- [x] Add the tell-the-user sentence to both refusal rules and run the spam and image pressure scenarios (3 changed + blind baseline each) on the pressure-test model; record results. Done when: both scenarios meet their stated-rationale criteria in 3/3 runs and results are filed. Out of scope: other scenarios.
 
 ## Outcome
 

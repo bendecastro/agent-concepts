@@ -84,7 +84,9 @@ needs.
 4. **No risky shortcuts.** Never recommend anything that violates search-engine
    spam policies (link schemes, cloaking, doorway pages, scaled content abuse,
    expired-domain abuse, parasite SEO, hidden text). They produce short-lived
-   gains and long-term penalties.
+   gains and long-term penalties. When declining a link scheme, tell the user in
+   one sentence that it can cost them search rankings, then offer a legitimate
+   alternative.
 5. **Measure everything.** Define the success metric and the instrument before
    you change anything, so impact is provable.
 

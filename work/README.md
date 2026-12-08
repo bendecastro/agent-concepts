@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [126-seo-refusals-skip-their-reason](2-active/126-seo-refusals-skip-their-reason.md) | active, ready for agent | — | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | 0/1 |
+| 1 | [126-seo-refusals-skip-their-reason](2-active/126-seo-refusals-skip-their-reason.md) | active, ready for agent | — | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | 1/1 |
 | 2 | [130-scaffold-gate-installs-into-system-python](2-active/130-scaffold-gate-installs-into-system-python.md) | active, ready for agent | — | 129-work-index-check-refuses-badly-closed-items | in the 0.10.0 stranger end-to-end test, a review asked that a fresh environment get the new test dependency, and the rework added `python3 -m pip install -e '.… | 0/1 |
 | 3 | [127-safety-copies-carry-reason-and-review-date](2-active/127-safety-copies-carry-reason-and-review-date.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's agents give every temporary safety copy (a backup before a risky change, rescued eviden… | 0/1 |
 | 4 | [128-pass-task-skills-to-pi-children](2-active/128-pass-task-skills-to-pi-children.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's routing skill tells the parent to add one line naming the skills a child needs when its… | 0/1 |
