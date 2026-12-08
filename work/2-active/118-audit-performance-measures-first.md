@@ -9,6 +9,7 @@ Source: owner decision in chat, 2026-12-08
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -58,7 +59,7 @@ Test seam: `concepts/bc-audit-performance/tests/` (scenarios, fixture, results f
 
 ## Steps
 
-- [ ] Write scenarios A to D and the service fixture, and run the blind baseline on the current body
+- [x] Write scenarios A to D and the service fixture, and run the blind baseline on the current body
   Done when: `concepts/bc-audit-performance/tests/scenario.md` holds A to D with their pass checks, the fixture and its data generator are in `tests/` and run with the standard library only, and a results file records the without-concept runs on the pressure-test model, each graded from its report, showing which checks the current body fails. A check the baseline passes is noted as not proven by this test.
   Out of scope: changing any `body/` file.
 - [ ] Rewrite the audit body: targets first, measure first, lenses by project type, coverage table, cleared-baseline rule
