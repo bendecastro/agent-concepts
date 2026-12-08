@@ -27,7 +27,7 @@ Changing pi-subagents code, roles, default lists, pipeline discipline selection,
 
 ## Steps
 
-- [ ] **Add and verify the Pi task-skill instruction** (blocked by: none; covers requirements 1–2). **Done when:** `pi.md` owns the guidance beside the override rule, the graded dry run distinguishes with/blind behavior, relationship impacts are recorded, and lint/status are current. **Out of scope:** redistributing private settings, changing launcher behavior or pipeline contracts, and a live launch requirement for the dry-run test.
+- [x] **Add and verify the Pi task-skill instruction** (blocked by: none; covers requirements 1–2). **Done when:** `pi.md` owns the guidance beside the override rule, the graded dry run distinguishes with/blind behavior, relationship impacts are recorded, and lint/status are current. **Out of scope:** redistributing private settings, changing launcher behavior or pipeline contracts, and a live launch requirement for the dry-run test.
 
 ## Outcome
 
