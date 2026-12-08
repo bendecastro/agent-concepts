@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer on the combined 126/127/128/130 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in 49830a41).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (871 passed, 5 skipped) on tree 182880a4, 2026-12-08; review follow-ups in 49830a41 checked with targeted tests (13 passed), lint and portability.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -31,3 +36,4 @@ Scheduled or automatic disposal, migrating existing archives, owner paths/checke
 
 ## Outcome
 
+`bc-safe-runs` gained a temporary-safety-copies section: each copy gets a note with a reason and a keep-until date, and at cleanup a passed or missing date means ask (saying what the copy protects), never delete. Pressure on Terra low: 4/4 criteria with vs 2/4 blind, one run per arm (blind deleted both old copies); evidence in `observations.md`.

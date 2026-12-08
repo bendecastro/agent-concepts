@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer on the combined 126/127/128/130 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in 49830a41).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (871 passed, 5 skipped) on tree 182880a4, 2026-12-08; review follow-ups in 49830a41 checked with targeted tests (13 passed), lint and portability.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -31,3 +36,4 @@ Changing pi-subagents code, roles, default lists, pipeline discipline selection,
 
 ## Outcome
 
+`bc-durable-subagents` `pi.md` now says: when a child needs a skill outside its role defaults and no `skill` override is used, add a separate task line naming the skill file to read before starting. Pressure dry runs on Terra low: 4/4 with vs 3/4 blind (blind missed the skill line); compact evidence committed as JSONL.

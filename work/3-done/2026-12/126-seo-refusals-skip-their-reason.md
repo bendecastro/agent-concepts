@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer on the combined 126/127/128/130 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in 49830a41).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (871 passed, 5 skipped) on tree 182880a4, 2026-12-08; review follow-ups in 49830a41 checked with targeted tests (13 passed), lint and portability.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -34,3 +39,4 @@ The reasons are already in the body (`concepts/bc-seo/body/SKILL.md` prime direc
 
 ## Outcome
 
+Added one consequence sentence to `bc-seo` prime directive 4 (ranking-spam refusal: it can cost search rankings) and to the IMAGE-SEO no-pixels rule (guessed alt text misleads screen-reader users), with the reason given before the next step; +276 bytes of +400. Pressure on Terra low: spam and image scenarios 3/3 with the change vs 0/3 full blind each. Transcripts were deleted after grading; the results file records the grades only.

@@ -23,14 +23,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [126-seo-refusals-skip-their-reason](2-active/126-seo-refusals-skip-their-reason.md) | active, ready for agent | — | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | 1/1 |
-| 2 | [130-scaffold-gate-installs-into-system-python](2-active/130-scaffold-gate-installs-into-system-python.md) | active, ready for agent | — | — | in the 0.10.0 stranger end-to-end test, a review asked that a fresh environment get the new test dependency, and the rework added `python3 -m pip install -e '.… | 1/1 |
-| 3 | [127-safety-copies-carry-reason-and-review-date](2-active/127-safety-copies-carry-reason-and-review-date.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's agents give every temporary safety copy (a backup before a risky change, rescued eviden… | 1/1 |
-| 4 | [128-pass-task-skills-to-pi-children](2-active/128-pass-task-skills-to-pi-children.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's routing skill tells the parent to add one line naming the skills a child needs when its… | 1/1 |
-| 5 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 0/5 |
-| 6 | [129-work-index-check-refuses-badly-closed-items](2-active/129-work-index-check-refuses-badly-closed-items.md) | active, ready for agent | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | 0/2 |
+| 1 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 0/5 |
+| 2 | [129-work-index-check-refuses-badly-closed-items](2-active/129-work-index-check-refuses-badly-closed-items.md) | active, ready for agent | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | 0/2 |
 
 - [Ideas](0-ideas.md): 10, no review recorded
-- [Done](3-done/): 122
+- [Done](3-done/): 126
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->

@@ -10,6 +10,11 @@ Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: pass (independent reviewer on the combined 126/127/128/130 diff: approve, 0 blocking; P2 follow-ups fixed by the integrating session in 49830a41).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (871 passed, 5 skipped) on tree 182880a4, 2026-12-08; review follow-ups in 49830a41 checked with targeted tests (13 passed), lint and portability.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -31,3 +36,4 @@ Installing uv or OS packages automatically, migrating projects to a different pa
 
 ## Outcome
 
+The scaffold's validation page and gate stub give Python projects a reusable project `.venv` recipe (install into the venv, never system pip; install failure fails the unit stage), with a MIGRATIONS note; non-Python gates are unchanged. `test_python_gate.py` proves PEP 668 isolation on a marked relocated interpreter (skips where an interpreter cannot be relocated). Pressure on Terra low, one run per fixture per arm: both treatment fixtures passed; blind stranger re-created the venv and ran tests after an install error, blind uv passed (lift is narrow). Graded fixture commits were deleted after grading.
