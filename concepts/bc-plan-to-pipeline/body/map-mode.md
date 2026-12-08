@@ -29,6 +29,8 @@ A step exists only when its question can be stated sharply now, even if it is bl
 
 ## Chart the map
 
+- **From a new idea only**, chart a map when a question remains open. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; mark nothing ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
+
 The entry file's absent-owner rule takes precedence: with no one to answer, only a research or task question that needs no owner answer may still make a map.
 
 Name the destination (usually what the grill settled), put settled answers in Decisions so far, write each open question the session could not settle as a typed step, sketch the rest into Not yet specified, and add Slice. Do not draft a PRD, `## Requirements` or build steps. Research steps may start now as parallel subagents with `bc-research`. For each result that returns during charting, apply Work the map steps 3 and 4; that counts as the step's session. Leave all other steps open. Then report: where the map is, the questions that made it a map, the next step to work, and how to switch ("say 'just slice it' to plan build items now").

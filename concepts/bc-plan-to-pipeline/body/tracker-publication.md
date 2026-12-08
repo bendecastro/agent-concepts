@@ -1,0 +1,25 @@
+# Tracker publication
+
+## Parent
+
+5. **Publish the PRD parent issue (tracker mode only; skip without a tracker).** The parent is a planning/coordination artifact, not a drainable implementation task, so do **not** label it `ready-for-agent`. Its body is a coordination pointer, not a second copy of the PRD (a duplicated PRD drifts from the canonical one): the problem/solution summary plus `Planning artifacts: <path of the work item or change folder>`.
+   ```
+   gh issue create --title "PRD: <feature name>" --body-file <summary-with-pointer>
+   ```
+   Keep the returned issue number as the parent and record it on the work item's `Issue:` line (in `plan.md` for a large item). Only implementation slices get the `ready-for-agent` label. A small item with a single slice skips the parent: its one slice issue goes on the `Issue:` line in step 8.
+
+## Pending tags
+
+Tag each new or changed requirement `(pending #<parent>)` (the single slice's issue for a small item) so unimplemented spec text is detectable; whoever touches the spec after the queue drains drops the tag.
+
+## Slices
+
+With a tracker: in dependency order (blockers first) so real `#NN` fill each "Blocked by", each with `--label ready-for-agent` and `## Parent #<parent>`. These are the only newly-created issues that enter the drain queue. Each slice body must include an `## Agent Brief`-equivalent contract (desired behavior, key interfaces/domain concepts, acceptance criteria, out-of-scope, blockers) so `/bc-pipeline-to-done` can run AFK without prior conversation:
+   ```
+   gh issue create --title "<slice title>" --label ready-for-agent --body-file <path>
+   ```
+   Then record the real numbers. With a table: write the final breakdown into the item's `## Steps` (a large item's `plan.md`), each unchecked step with slice title, its issue `#NN`, blocked-by references and user stories covered; a small item's single slice goes on its `Issue:` line. The folder the item sits in and its checked steps are its status, so add no status text. Without a table: write `docs/changes/<change-slug>/tasks.md` with the same entries. It's the map of the change, written once the real numbers exist — **not** a status board: completion state lives only in the tracker (duplicated state drifts; whoever wants status runs `gh issue list`).
+
+## Close-out
+
+Report the parent issue and the slice issue numbers. Then recommend the handoff: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."**

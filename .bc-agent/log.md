@@ -2871,3 +2871,6 @@ Work item 117 adds evidence-backed idea verdicts to the existing approval plan, 
 Measure locally before explaining slowness; scope lenses by project type, record audit gaps, and drop work when its largest baseline meets target. Align the council briefs and public guides. Terra low: 4/4 new, 4/4 legacy and 2/2 council dry runs passed.
 ## [2026-12-08] implement | Scope seven skills to what their bodies support (124)
 Made review portable across spec and diff sources, worker packets project-runner-aware, labs interface-aware and handoffs explicit about cross-machine transfer. Scoped reflection to Pi, naming to host conventions and idioms, and unslop to English. Away-case evidence and incomplete home reruns are in the concept test results and item outcome.
+
+## [2026-12-08] implement | trim the planning entry (121)
+Moved conditional planning detail behind case pointers. The entry is 20,936 bytes; the work-items-only fixture never opened tracker publication, and the tracker fixture published via a stub after reading it. Other moved-case checks held; archived regression coverage is partial.

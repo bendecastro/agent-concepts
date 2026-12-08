@@ -9,6 +9,7 @@ Source: owner request in chat, 2026-12-08 (skill usage recon)
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -54,3 +55,5 @@ Ready for agent: yes
 
 ## Outcome
 
+
+- `bc-plan-to-pipeline`: **26,995 → 20,936 B** (target 21,000 B). Terra low moved-case/control checks **6/6**; map-working control **2/2**, numbering and dependency checks **1/1** each. The combined archived regression set, including multi-turn producer handoffs, is not fully rerun. [Results](../../concepts/bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md).
