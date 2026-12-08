@@ -23,6 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [116-driver-skips-built-by-headers](1-planned/116-driver-skips-built-by-headers.md) | planned | — | — | in the 0.9.0 stranger test the `bc-pipeline-to-done` driver (Haiku 5.5 low) landed step 1 of `001-normalize-label-whitespace` with `Review:` and `Gate:` lines… | 0/2 |
 
 - [Ideas](0-ideas.md): 8
 - [Done](3-done/): 109

@@ -2842,3 +2842,6 @@ Moved 104, 105, 106, 107, 108, 109, 111, 112, 113, 114 and 115 to `work/3-done/2
 
 ## [2026-12-08] deploy | release 0.9.0
 Version 0.9.0 in package.json and plugin manifests, CHANGELOG entry, README install tags, release audit `docs/research/2026-12-08-release-audit-0.9.0.md`.
+
+## [2026-12-08] test | stranger end-to-end on npm 0.9.0
+Haiku 5.5 low on `next`: pass on every rubric check, the three 0.8.0 partials fixed. Driver omitted `Built by:`/`Reviewed by:`; filed `116-driver-skips-built-by-headers`. Recorded in the 0.9.0 release audit.

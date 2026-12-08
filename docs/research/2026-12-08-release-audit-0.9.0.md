@@ -38,4 +38,4 @@ First live run of `scripts/claude_stranger_end_to_end.sh` on `claude-haiku-5-5` 
 
 ## Stranger end-to-end test on `next`
 
-Pending: recorded here after the `next` publish.
+Pass on every rubric check, on `npm:agent-concepts@0.9.0` from `next`, Haiku 5.5 low ([report](2026-12-08-stranger-end-to-end-0.9.0.md)). The three 0.8.0 partials (full suite, Replan notes date, `/bc-plan-to-pipeline` named) all pass. One finding outside the rubric, the driver omitting `Built by:` / `Reviewed by:`, is filed as `116-driver-skips-built-by-headers` and does not block promotion: work-data.md marks the lines best-effort.
