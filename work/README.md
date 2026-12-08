@@ -24,6 +24,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [116-driver-skips-built-by-headers](1-planned/116-driver-skips-built-by-headers.md) | planned | — | — | in the 0.9.0 stranger test the `bc-pipeline-to-done` driver (Haiku 5.5 low) landed step 1 of `001-normalize-label-whitespace` with `Review:` and `Gate:` lines… | 0/2 |
+| 2 | [117-work-sync-reviews-ideas](1-planned/117-work-sync-reviews-ideas.md) | planned | — | — | nothing in the flow prompts the owner to look through the ideas file, so ideas that are ready to plan, already done or stale sit there unread; `bc-work-sync` r… | 0/5 |
+| 3 | [118-audit-performance-measures-first](1-planned/118-audit-performance-measures-first.md) | planned | — | — | the skill reads code for six fixed patterns taken from one local-data app, measures only optionally, and never asks which journeys matter or what "fast enough"… | 0/6 |
 
 - [Ideas](0-ideas.md): 8
 - [Done](3-done/): 109

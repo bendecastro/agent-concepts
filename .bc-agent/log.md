@@ -2845,3 +2845,6 @@ Version 0.9.0 in package.json and plugin manifests, CHANGELOG entry, README inst
 
 ## [2026-12-08] test | stranger end-to-end on npm 0.9.0
 Haiku 5.5 low on `next`: pass on every rubric check, the three 0.8.0 partials fixed. Driver omitted `Built by:`/`Reviewed by:`; filed `116-driver-skips-built-by-headers`. Recorded in the 0.9.0 release audit.
+
+## [2026-12-08] implement | file 117 and 118 from owner review
+Filed `117-work-sync-reviews-ideas` (ideas review inside bc-work-sync plus a reminder) and `118-audit-performance-measures-first` (targets, measurement first, lenses by project type). Both need planning before they start.

@@ -85,3 +85,5 @@
 85. 111-kernel-and-skill-deletion-audit
 86. 105-setup-map-item-pickup
 87. 106-pipeline-review-only-step
+88. 117-work-sync-reviews-ideas
+89. 118-audit-performance-measures-first
