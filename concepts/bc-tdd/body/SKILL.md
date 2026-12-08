@@ -5,7 +5,7 @@ description: Use when writing new tests or behaviour-changing assertions, includ
 
 # Test-Driven Development
 
-Load `bc-safe-runs`. Else: guarded test runner (fallback `pytest`; no custom `--basetemp`), `mktemp -d` outside `/tmp`, targeted tests; configured storage check before full suites, worktrees, fan-out: stop if critical or unknown, or if the check cannot run.
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), `mktemp -d` outside `/tmp`, targeted tests; before full suites, worktrees or fan-out, run configured storage check; stop on critical, unknown or unavailable.
 
 Use targeted RED/GREEN checks; tests you write delete every temporary file and folder they create, even on failure; run the full suite, after the health check, not each cycle. Why: fast feedback does not require repeated full suites.
 

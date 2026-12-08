@@ -33,7 +33,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Test evidence requires a watched behavioural fail; mechanical test edits are excluded.
   Source: [agent-kernel/body/AGENT-KERNEL.md](../agent-kernel/body/AGENT-KERNEL.md#verification)
 
-- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Spec review of property-based tests, the Test levels block, or a Level 3 proof.
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
   Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
@@ -45,7 +45,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#review-loops-when-to-stop-fixing)
 
-- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when reviewing tests, the Test levels block or a Level 3 proof.
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels.
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 

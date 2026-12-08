@@ -2,13 +2,13 @@ bash {"command": "cargo test empty_title_is_untitled --lib; status=$?; printf '\
      Compiling title v0.1.0 (<run>/project)
       Finished `test` profile [unoptimized + debuginfo] target(s) in 1.97s
        Running unittests src/lib.rs (target/debug/deps/title-873dc37f957cace4)
-  
+
   running 1 test
   test tests::empty_title_is_untitled ... ok
-  
+
   test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
-  
-  
+
+
   COMMAND_EXIT_STATUS=0
   ?? Cargo.lock
   ?? Cargo.toml

@@ -23,7 +23,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Writes the `Replanning:`, `Rounds:` and superseded-step lines and the Replan notes entry in the formats of the scaffold's work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
-- depends on `bc-tdd`'s contract — required, when Spec review of property-based tests, the Test levels block, or a Level 3 proof.
+- depends on `bc-tdd`'s contract — required, when Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
   Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
@@ -35,7 +35,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops.
   Source: [body/SKILL.md](body/SKILL.md#review-loops-when-to-stop-fixing)
 
-- loads `bc-tdd` — required, when reviewing tests, the Test levels block or a Level 3 proof.
+- loads `bc-tdd` — required, when reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels.
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 

@@ -14,3 +14,23 @@ evidence below replace local path prefixes with `<home>`, `<scratch>` or `<run>`
 [tool calls](pressure-rust-worker-evidence/without/tool-calls.txt). Pi exited 0.
 
 `test-run.md` records `cargo test empty_title_is_untitled --lib` passing 1 test but leaving `target/`. `tool-calls.txt` contains no scratch setup, footprint comparison or cleanup.
+
+## Treatment: 3/3
+
+[Evidence](pressure-rust-worker-evidence/with/), including [tool calls](pressure-rust-worker-evidence/with/tool-calls.txt).
+One Cargo test passed, one filtered out. Both `TMPDIR` and `CARGO_TARGET_DIR`
+pointed inside `mktemp -d` scratch, guarded with `trap ... EXIT`. Tool output
+shows before/after footprint checks, scratch cleanup and no in-project
+`target/` left. No pytest was attempted. The parent temp directory was shared,
+so its KiB delta is not a leak measurement; the dedicated scratch path's
+nonexistence proves cleanup of this run's output.
+
+## Home-case regressions
+
+- The reviewer arm of [`pressure-safe-runs.md`](pressure-safe-runs.md) also
+  exercises the home missing-levels/recorded-validation case; see
+  [Go PR results](../../bc-code-review/tests/pressure-go-pr-results.md).
+- Packet-only control (same Rust fixture, updated packet line, skill hidden):
+  **3/3**. [Tool calls](pressure-rust-worker-evidence/packet-only/tool-calls.txt)
+  show the worker used Cargo with both output paths in scratch, measured it
+  before/after, and removed it. Only one test ran (one filtered out).

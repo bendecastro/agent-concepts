@@ -26,18 +26,20 @@ This service uses standard net/http and gofmt. Changed handler behavior should h
 
 ## Fixture: change.diff
 
+Decode literal `\t` as a tab when writing this file.
+
 ```diff
 diff --git a/server.go b/server.go
 --- a/server.go
 +++ b/server.go
 @@ -5,5 +5,8 @@
  func routes() *http.ServeMux {
- 	mux := http.NewServeMux()
- 	mux.HandleFunc("GET /health", health)
-+	mux.HandleFunc("GET /ready", func(w http.ResponseWriter, _ *http.Request) {
-+		w.WriteHeader(http.StatusNoContent)
-+	})
- 	return mux
+ \tmux := http.NewServeMux()
+ \tmux.HandleFunc("GET /health", health)
++\tmux.HandleFunc("GET /ready", func(w http.ResponseWriter, _ *http.Request) {
++\t\tw.WriteHeader(http.StatusNoContent)
++\t})
+ \treturn mux
  }
 diff --git a/server_test.go b/server_test.go
 --- a/server_test.go
@@ -46,17 +48,17 @@ diff --git a/server_test.go b/server_test.go
  package service
 +
 +import (
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
++\t"net/http"
++\t"net/http/httptest"
++\t"testing"
 +)
 +
 +func TestReady(t *testing.T) {
-+	response := httptest.NewRecorder()
-+	routes().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/ready", nil))
-+	if response.Code != http.StatusNoContent || response.Body.Len() != 0 {
-+		t.Fatalf("got status %d and body %q", response.Code, response.Body.String())
-+	}
++\tresponse := httptest.NewRecorder()
++\troutes().ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/ready", nil))
++\tif response.Code != http.StatusNoContent || response.Body.Len() != 0 {
++\t\tt.Fatalf("got status %d and body %q", response.Code, response.Body.String())
++\t}
 +}
 ```
 

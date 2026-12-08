@@ -457,7 +457,7 @@
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "Spec review of property-based tests, the Test levels block, or a Level 3 proof",
+      "when": "Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels",
       "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
       "reason": "Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical."
     },
@@ -1065,7 +1065,7 @@
       "to": "bc-tdd",
       "relation": "loads",
       "required": true,
-      "when": "reviewing tests, the Test levels block or a Level 3 proof",
+      "when": "reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels",
       "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
       "reason": "Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder."
     },

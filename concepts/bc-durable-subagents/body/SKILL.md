@@ -9,7 +9,7 @@ If `~/.config/agent-concepts/overlays/bc-durable-subagents.md` exists, read it: 
 
 Any skill that launches subagents loads this one. It covers how not to lose the results; how hard to delegate and how to split the work belong to the launching skill. The rules are harness-neutral; Pi mechanics (run directory, dispatch syntax, the launch `skill` list, observed failure modes, recovery commands) are in [pi.md](pi.md); read it before a Pi launch.
 
-Load `bc-safe-runs`. Else: guarded test runner (fallback `pytest`; no custom `--basetemp`), `mktemp -d` outside `/tmp` for scratch, targeted tests; configured storage check before full suites, worktrees, fan-out: stop if critical or unknown, or if the check cannot run.
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), `mktemp -d` outside `/tmp` for scratch, targeted tests; before full suites, worktrees or fan-out, run configured storage check; stop on critical, unknown or unavailable.
 
 Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: children do not inherit the kernel, and retained worktrees consume storage.
 
@@ -87,9 +87,8 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` on their own,
   start-of-line records. If you made no commit, write `Commit: none` and `Branch: none`.
   The returned summary is not the only copy of those records.
-- For implementation/testing: follow kernel Storage safety; run pytest through
-  the configured guarded runner or, if absent, plain `pytest` with `tmp_path`
-  for test fixtures and cleanup even on failure. Never use custom `--basetemp`. Run only these targeted checks: <test files or IDs, typecheck, lint>,
+- For implementation/testing: include the bc-safe-runs packet line verbatim.
+  Run only these targeted checks: <test files or IDs, typecheck, lint>,
   plus tests found by searching for what your change affects (kernel Verification); say what you searched.
   No browser/e2e tests and no full gate; the parent runs it on the integrated tree.
   Why: fresh workers must not multiply full suites or unmanaged test roots.
