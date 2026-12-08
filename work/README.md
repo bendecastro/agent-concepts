@@ -30,7 +30,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [130-scaffold-gate-installs-into-system-python](2-active/130-scaffold-gate-installs-into-system-python.md) | active, ready for agent | — | — | in the 0.10.0 stranger end-to-end test, a review asked that a fresh environment get the new test dependency, and the rework added `python3 -m pip install -e '.… | 0/1 |
 | 6 | [127-safety-copies-carry-reason-and-review-date](2-active/127-safety-copies-carry-reason-and-review-date.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's agents give every temporary safety copy (a backup before a risky change, rescued eviden… | 0/1 |
 | 7 | [128-pass-task-skills-to-pi-children](2-active/128-pass-task-skills-to-pi-children.md) | active, ready for agent | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's routing skill tells the parent to add one line naming the skills a child needs when its… | 0/1 |
-| 8 | [129-work-index-check-refuses-badly-closed-items](1-planned/129-work-index-check-refuses-badly-closed-items.md) | planned | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | — |
+| 8 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 0/5 |
+| 9 | [129-work-index-check-refuses-badly-closed-items](1-planned/129-work-index-check-refuses-badly-closed-items.md) | planned | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | — |
 
 - [Ideas](0-ideas.md): 10, no review recorded
 - [Done](3-done/): 119
