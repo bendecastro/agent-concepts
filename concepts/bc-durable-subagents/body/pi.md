@@ -63,6 +63,8 @@ Children do not inherit the swarm kernel, so the swarm-mode parent must copy the
 
 **A long command inside a worktree worker dies with the worker.** 2026-11-27: two `worker` children each ran a stranger end-to-end script of about 30 minutes in their managed worktrees and hit the child timeout (`Subagent timed out after 1800000ms`). A timed-out worker's worktree is removed, which pulls the directory out from under a script still running there; the parent had to resume one child and grade the other run itself. Run any command expected to take more than about 20 minutes from the parent's own checkout, detached, with a completion wake (see Waiting), and give a worker only the bounded part: preparing the change before, or grading the evidence and fixing after.
 
+**"Last activity now" does not mean the child is working.** 2026-12-08: a `worker` sat for about 40 minutes on one model request that never returned, at 16 turns. Throughout, `subagent({ action: "status" })` said `active but long-running · last activity now`, because that field tracks the process, not progress. The parent read it, told the owner the worker was fine, and was wrong. Before you call a child healthy, check when its `output-0.log` and `events.jsonl` (in the run's `Dir:`) last changed. If neither changed for more than about 10 minutes and no long command shows in the log, treat the child as stalled: interrupt it, then resume the same run so its worktree and uncommitted files are kept.
+
 ## Worktree lifecycle (pi-subagents 0.56.0)
 
 A successful managed-worktree handoff captures the child diff as a patch and records

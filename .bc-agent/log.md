@@ -2919,3 +2919,6 @@ Moved batch sampling, carry-over and output verbatim behind `batch.md`; shared r
 
 ## [2026-12-08] test | classify the planning trim regressions (121)
 Pre-trim reruns reproduced provenance, slice, pickup and filing gaps. One tracker-pointer tune restored the status-free legacy manifest; the 20,993-byte entry still skips tracker instructions for work-items-only plans. Ticked planning and bookkeeping.
+
+## [2026-12-08] implement | bc-durable-subagents stall check
+Added a Pi failure mode: status "last activity now" hid a 40-minute hung model request; judge child health by output/events log age. Reading check (one mechanical step).
