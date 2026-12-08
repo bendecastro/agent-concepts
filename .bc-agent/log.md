@@ -2906,3 +2906,5 @@ Terra low fixed all five same-class call sites and ran all four affected test fi
 
 ## [2026-12-08] test | Web usability home reruns and filing clarification (124)
 D, Control, G and H passed. E filed too early in 3/3 item-124 runs vs 0/3 pre-124; scoping the lab paragraph did not help. Clarifying that owner selection comes from the sorted report held 2/2; all nine web home cases now have a passing dry run.
+## [2026-12-08] implement | verify the architecture-review entry trim (121)
+Kept the legacy extract verbatim and put the table check and bounded-fetch pointer first. The 8,362-byte entry passed the strict default bound and no-legacy-load control 3/3 each on Terra low; the legacy, alias and disposition reruns also held.
