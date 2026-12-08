@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [132-publish-check-covers-release-tags](2-active/132-publish-check-covers-release-tags.md) | active, ready for agent | — | — | `docs/guides/releasing.md` steps 8 and 12 tell the agent to check the tag push and the `latest` promotion with `scripts/publish-check.py`, but the script only… | 0/2 |
+| 1 | [132-publish-check-covers-release-tags](2-active/132-publish-check-covers-release-tags.md) | active, ready for agent | — | — | `docs/guides/releasing.md` steps 8 and 12 tell the agent to check the tag push and the `latest` promotion with `scripts/publish-check.py`, but the script only… | 2/2 |
 | 2 | [131-lint-catches-host-paths-in-evidence](2-active/131-lint-catches-host-paths-in-evidence.md) | active, ready for agent | — | — | in the 2026-12-08 ready wave, workers ran `scripts/lint.py` but not `scripts/portability-check.py`, so 30 pressure-evidence `prompt.json` files carrying the ho… | 2/2 |
 | 3 | [133-macos-fresh-install-hang-leaves-a-log](2-active/133-macos-fresh-install-hang-leaves-a-log.md) | active, ready for agent | — | — | on 2026-12-07, seven gate runs (#338, #340 to #343, #346, #347) went red because the macOS `fresh-install` job ran about 15 minutes and was cancelled, against… | 0/1 |
 | 4 | [126-seo-refusals-skip-their-reason](1-planned/126-seo-refusals-skip-their-reason.md) | planned, ready for agent | — | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | 0/1 |

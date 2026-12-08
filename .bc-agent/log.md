@@ -2952,3 +2952,5 @@ Owner picked all three proposals of the 0.10.0 release-session self-improve revi
 
 ## [2026-12-08] implement | host paths in pressure evidence
 Pi validates the original system prompt and redacts home and agent-folder paths only in saved evidence. Lint and the archive portability check now share the host-path scan and historical exemptions.
+## [2026-12-08] implement | check authorization for release tags and promotions
+The publish checker matches tag globs and allowed actions; the release guide and example policy show both checks without changing the release workflow.

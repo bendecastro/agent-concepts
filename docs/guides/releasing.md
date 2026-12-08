@@ -102,10 +102,14 @@ removal version.
 ## Tag and push
 
 7. Tag the released commit: `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH"`.
-8. Push the tag the way this machine's publish policy allows. Check it first with
-   `python3 scripts/publish-check.py` as shown under "Externally owned authority" in
-   `AGENTS.md`, and verify the matched rule's conditions yourself. Then
-   `git push origin vMAJOR.MINOR.PATCH`.
+8. Before pushing the tag, run this from the repository root, replacing `vX.Y.Z` with the release tag:
+
+   ```sh
+   python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vX.Y.Z --action git_push_tag
+   ```
+
+   `ASK:` (exit 2) means there is no applicable authorization; ask the owner before pushing.
+   On `MATCH:`, verify the rule's `when` conditions yourself, then run `git push origin vMAJOR.MINOR.PATCH`.
 
 ## After the push
 
@@ -136,11 +140,16 @@ so a bad version on `latest` reaches every stranger at their next update.
     worktree worker. Before waiting on it, check that its log shows `== setup`; a run that
     stops at once (for example on an existing `EVIDENCE` folder) waits for nothing. Grade it from its evidence files as that page says, and record the
     result in the release audit.
-12. If it passed, promote: `gh workflow run release.yml -f action=promote -f version=MAJOR.MINOR.PATCH`.
-    This changes what strangers install, so check it with `publish-check.py` the way you
-    checked the tag push (step 8). The `set-latest` job refuses a version that is not the one
-    on `next`. Confirm with `npm view agent-concepts dist-tags` that `latest` is the new
-    version.
+12. If it passed, check the promotion for the same release tag:
+
+    ```sh
+    python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vX.Y.Z --action release_promote
+    ```
+
+    `ASK:` (exit 2) means ask the owner before dispatching. On `MATCH:`, verify the rule's
+    `when` conditions yourself, then run `gh workflow run release.yml -f action=promote -f version=MAJOR.MINOR.PATCH`.
+    The `set-latest` job refuses a version that is not the one on `next`. Confirm with
+    `npm view agent-concepts dist-tags` that `latest` is the new version.
 13. If it failed, leave `latest` where it is. Fix the problem on `master` and release the
     next patch, which replaces this version on `next`. If anyone may have installed it from
     `next`, deprecate it as in [Withdraw a bad release](#withdraw-a-bad-release) step 2.

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Answer the objective part of the publish policy: may this push be allowed?
+"""Answer the objective part of the publish policy: may this action be allowed?
 
 Usage:
-  publish-check.py --repo PATH --remote URL --branch NAME [--changed-file F]...
+  publish-check.py --repo PATH --remote URL (--branch NAME | --tag NAME)
+                   [--action NAME] [--changed-file F]...
 
-Checks path/remote/branch against the user-owned policy at
+Checks path, remote, branch or tag, and action (default git_push) against the user-owned policy at
 ~/.config/agent-concepts/publish.yaml and enforces self-amendment immunity (a
 commit touching the policy file is never publishable by rule). The subjective
 `when` conditions (agent-authored-only, after-agent-commit) remain the agent's
@@ -15,7 +16,7 @@ in-repo fallback: a private authorization file living inside a public checkout
 is one `git add -f` away from being published. See policies/publish.example.yaml.
 
 Exit codes: 0 = rule matches, or the repo has no remote so publishing cannot
-apply (verify `when` conditions yourself before any push), 2 = no rule matches
+apply (verify `when` conditions yourself before publishing), 2 = no rule matches
 (ask the user; if asking is impossible, do not publish).
 """
 
@@ -103,10 +104,16 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--remote", required=True)
-    ap.add_argument("--branch", required=True)
+    ref = ap.add_mutually_exclusive_group(required=True)
+    ref.add_argument("--branch")
+    ref.add_argument("--tag")
+    ap.add_argument("--action", default="git_push")
     ap.add_argument("--changed-file", action="append", default=[],
                     help="repo-relative path changed by the commits to be pushed (repeatable)")
     args = ap.parse_args()
+    ref_kind, ref_name, pattern_key = (
+        ("tag", args.tag, "tags") if args.tag is not None else ("branch", args.branch, "branches")
+    )
 
     if not POLICY.is_file():
         print(f"ASK: no policy at {POLICY} — no rule can match; ask the user or do not publish")
@@ -136,10 +143,10 @@ def main() -> int:
             continue
         if args.remote not in scope.get("remotes", []):
             continue
-        # Branch patterns support glob wildcards (fnmatch); a plain name with no
-        # wildcards still matches only itself. Lets rules authorize families like
-        # `bc-drain-claims/issue-*` without listing every issue number.
-        if not any(fnmatch.fnmatch(args.branch, b) for b in rule.get("branches", [])):
+        if not any(fnmatch.fnmatch(ref_name, pattern) for pattern in rule.get(pattern_key, [])):
+            continue
+        allowed = rule.get("allow", [])
+        if not isinstance(allowed, list) or args.action not in allowed:
             continue
         excluded = list(rule.get("exclude_changes_under", []))
         own_path = policy_path_within(repo)
@@ -148,12 +155,12 @@ def main() -> int:
         hits = [f for f in args.changed_file
                 if any(f.startswith(e.rstrip("/") + "/") or f == e.rstrip("/") for e in excluded)]
         if hits:
-            print(f"ASK: rule '{rule.get('id')}' matches repo/remote/branch, but these changes "
+            print(f"ASK: rule '{rule.get('id')}' matches repo/remote/{ref_kind} and action, but these changes "
                   f"are excluded from rule-based publishing: {', '.join(hits)} — "
                   "policy changes require current explicit user instruction")
             return 2
         when = ", ".join(rule.get("when", [])) or "none"
-        print(f"MATCH: rule '{rule.get('id')}' allows {', '.join(rule.get('allow', []))} here.")
+        print(f"MATCH: rule '{rule.get('id')}' allows {', '.join(allowed)} here.")
         print(f"Before pushing, verify these conditions yourself (not machine-checkable): {when}.")
         print("PUSH AFTER COMMIT clause from policy:")
         clause = push_after_commit_clause(policy_text)
@@ -163,7 +170,7 @@ def main() -> int:
             print(clause)
         return 0
 
-    print("ASK: no allow rule matches this repo/remote/branch — "
+    print(f"ASK: no allow rule matches this repo/remote/{ref_kind} {ref_name!r} for action {args.action!r} — "
           "publishing requires current explicit user instruction; if asking is impossible, do not publish")
     return 2
 

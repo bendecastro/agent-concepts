@@ -29,8 +29,8 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Add `--tag` and `--action` to the publish checker, with tests.
-- [ ] Update the example policy and releasing steps 8 and 12; report the rule for the owner.
+- [x] Add `--tag` and `--action` to the publish checker, with tests.
+- [x] Update the example policy and releasing steps 8 and 12; report the rule for the owner.
 
 ## Outcome
 

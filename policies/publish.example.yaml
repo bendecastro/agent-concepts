@@ -5,8 +5,8 @@ version: 1
 #
 # ENFORCEMENT MODEL: this file is interpreted by agents, not mechanically
 # enforced. Keep rules simple enough that misreading is impossible.
-# scripts/publish-check.py answers the objective parts (path/remote/branch
-# match and policy-file immunity); the `when` semantics remain agent judgment.
+# scripts/publish-check.py answers the objective parts (path, remote, branch or
+# tag, action, and policy-file immunity); the `when` semantics remain agent judgment.
 #
 # SELF-AMENDMENT IMMUNITY: changes to the policy file itself are NEVER
 # publishable under rules in this file, including rules added later. Pushing a
@@ -85,3 +85,14 @@ rules:
       never_include_unrelated_user_changes: true
       close_only_issues_directly_completed_by_the_agent_work: true
       leave_comment_with_commit_and_validation_summary_when_closing_issue: true
+
+  # Optional release rule (docs/guides/releasing.md, steps 8 and 12).
+  # - id: example-release
+  #   scope:
+  #     paths: [~/src/your-repo]
+  #     remotes: [https://github.com/your-user/your-repo.git]
+  #   allow: [git_push_tag, release_promote]
+  #   tags: ["v*"]
+  #   when:
+  #     - The gate is green on the tagged commit.
+  #     - For release_promote only, the stranger end-to-end test passed for this release on next.
