@@ -2952,5 +2952,9 @@ Owner picked all three proposals of the 0.10.0 release-session self-improve revi
 
 ## [2026-12-08] implement | host paths in pressure evidence
 Pi validates the original system prompt and redacts home and agent-folder paths only in saved evidence. Lint and the archive portability check now share the host-path scan and historical exemptions.
+
 ## [2026-12-08] implement | check authorization for release tags and promotions
 The publish checker matches tag globs and allowed actions; the release guide and example policy show both checks without changing the release workflow.
+
+## [2026-12-08] implement | fresh-install commands time out by name
+`scripts/fresh_install_test.py` stamps each command with the time and fails a command that runs past 300 s (override `FRESH_INSTALL_COMMAND_TIMEOUT`), naming it with its partial output; the CI fresh-install job gets a 10-minute limit. Review follow-ups: publish-check fails closed on a non-list `tags:`/`branches:`, the host-path scan covers `.github/`, and a home of `/` is not treated as a host path.

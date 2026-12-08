@@ -47,3 +47,13 @@ def test_lint_rejects_tracked_host_paths_but_not_exempt_paths(tmp_path):
     (repo / fixture).write_text(f"{home}/untracked\n", encoding="utf-8")
     clean = run_lint()
     assert clean.returncode == 0, clean.stdout + clean.stderr
+
+
+def test_host_path_scan_covers_dot_github_files(tmp_path):
+    sys.path.insert(0, str(SCRIPTS))
+    import host_paths
+
+    workflow = tmp_path / ".github" / "workflows" / "gate.yml"
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text(f"run: cat {Path.home()}/notes\n", encoding="utf-8")
+    assert list(host_paths.occurrences(tmp_path, [workflow])) == [".github/workflows/gate.yml:1"]

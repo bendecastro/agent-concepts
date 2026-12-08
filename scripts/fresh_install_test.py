@@ -208,9 +208,9 @@ class Sandbox:
             proc = subprocess.run(args, cwd=self.cwd, env=self.env, stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired as exc:
-            partial = exc.stdout or ""
-            if isinstance(partial, bytes):
-                partial = partial.decode(errors="replace")
+            partial = "\n".join(
+                part.decode(errors="replace") if isinstance(part, bytes) else part
+                for part in (exc.stdout, exc.stderr) if part)
             raise CheckFailed(f"{' '.join(args)} did not finish within {timeout:g} seconds "
                               f"(stopped; set {COMMAND_TIMEOUT_ENV} to change the limit). "
                               f"Partial output:\n{partial}") from exc

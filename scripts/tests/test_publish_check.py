@@ -94,6 +94,13 @@ def test_publish_check_rejects_tag_outside_glob(check_release):
     assert result.stdout.startswith("ASK: no allow rule matches")
 
 
+def test_publish_check_rejects_tag_glob_written_as_a_plain_string(check_release):
+    # YAML `tags: v*` without brackets is a string; iterating it would yield the pattern "*".
+    result = check_release("foo", "git_push_tag", tags="v*", allow=["git_push_tag"])
+    assert (result.returncode, result.stderr) == (2, "")
+    assert result.stdout.startswith("ASK: no allow rule matches")
+
+
 def test_publish_check_rejects_tag_with_only_branch_rule(check_release):
     result = check_release("v1.2.3", "git_push_tag", branches=["v*"], allow=["git_push_tag"])
     assert (result.returncode, result.stderr) == (2, "")

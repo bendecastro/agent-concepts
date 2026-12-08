@@ -218,9 +218,8 @@ def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, repla
                 host_home=None, host_agent_dir=None):
     problems, sections = check_system_prompt(command, cwd, pattern, host_home)
     if prompt_out and sections is not None:
-        paths = {str(Path.home()): "<home>"}
-        if host_home:
-            paths[host_home] = "<home>"
+        # A home of "/" would turn every slash into <home>; leave such a home unredacted.
+        paths = {h: "<home>" for h in (str(Path.home()), host_home) if h and len(Path(h).parts) > 1}
         for directory in (agent_dir(), host_agent_dir):
             if directory is not None:
                 paths[str(directory)] = paths[os.path.realpath(directory)] = "<home>/.pi/agent"

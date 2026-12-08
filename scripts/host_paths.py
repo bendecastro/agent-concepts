@@ -13,7 +13,9 @@ from pathlib import Path
 # in the clone URL, the licence, and provenance citations crediting where a design
 # decision came from. Attribution is not a portability defect, and conflating the
 # two would pressure a future maintainer to strip credit to make a check go green.
-PERSONAL = re.compile(re.escape(str(Path.home())) + r"(?![\w.-])|Sync/CONFIG")
+# A home of "/" (a container user without a passwd entry) would match every path; skip it.
+_HOME = [re.escape(str(Path.home())) + r"(?![\w.-])"] if len(Path.home().parts) > 1 else []
+PERSONAL = re.compile("|".join(_HOME + ["Sync/CONFIG"]))
 
 # Historical records: an append-only journal and dated run reports. Their paths
 # were accurate on the machine and date they describe, and rewriting them would
@@ -37,7 +39,7 @@ def occurrences(root: Path, paths: Iterable[Path]) -> Iterator[str]:
     """Yield repo-relative file:line entries, once per matching line."""
     for path in paths:
         name = path.relative_to(root).as_posix()
-        if name in EXEMPT or name.startswith((".git", *EXEMPT_PREFIXES)):
+        if name in EXEMPT or name == ".git" or name.startswith((".git/", *EXEMPT_PREFIXES)):
             continue
         try:
             text = path.read_text(encoding="utf-8")

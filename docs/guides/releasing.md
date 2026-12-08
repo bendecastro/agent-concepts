@@ -102,10 +102,10 @@ removal version.
 ## Tag and push
 
 7. Tag the released commit: `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH"`.
-8. Before pushing the tag, run this from the repository root, replacing `vX.Y.Z` with the release tag:
+8. Before pushing the tag, run this from the repository root:
 
    ```sh
-   python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vX.Y.Z --action git_push_tag
+   python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vMAJOR.MINOR.PATCH --action git_push_tag
    ```
 
    `ASK:` (exit 2) means there is no applicable authorization; ask the owner before pushing.
@@ -143,7 +143,7 @@ so a bad version on `latest` reaches every stranger at their next update.
 12. If it passed, check the promotion for the same release tag:
 
     ```sh
-    python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vX.Y.Z --action release_promote
+    python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vMAJOR.MINOR.PATCH --action release_promote
     ```
 
     `ASK:` (exit 2) means ask the owner before dispatching. On `MATCH:`, verify the rule's

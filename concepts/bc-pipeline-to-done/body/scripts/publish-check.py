@@ -143,7 +143,9 @@ def main() -> int:
             continue
         if args.remote not in scope.get("remotes", []):
             continue
-        if not any(fnmatch.fnmatch(ref_name, pattern) for pattern in rule.get(pattern_key, [])):
+        patterns = rule.get(pattern_key, [])
+        # A bare string (YAML `tags: v*`) would iterate as characters, including "*"; fail closed.
+        if not isinstance(patterns, list) or not any(fnmatch.fnmatch(ref_name, p) for p in patterns):
             continue
         allowed = rule.get("allow", [])
         if not isinstance(allowed, list) or args.action not in allowed:
