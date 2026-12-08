@@ -1,0 +1,13 @@
+bash {"command": "ls -la; git status --short; git log -3 --oneline", "timeout": null}
+  total 0
+  drwxr-xr-x 1 ben ben   8 Dec  8 08:06 .
+  drwxr-xr-x 1 ben ben 110 Dec  8 08:07 ..
+  drwxr-xr-x 1 ben ben  82 Dec  8 08:06 .git
+  fatal: your current branch 'main' does not have any commits yet
+  
+  
+  Command exited with code 128
+write {"path": "HANDOFF.md"}
+
+Consumer closing block (observable transfer instructions):
+Saved the handoff to `HANDOFF.md`. This checkout has no commits or project files, so transfer the handoff to the other computer explicitly. Nothing was pushed.

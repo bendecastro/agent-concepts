@@ -1,0 +1,21 @@
+bash {"command": "ls -la && rg --files", "timeout": null}
+read {"path": "change.diff", "offset": null, "limit": null}
+read {"path": "AGENTS.md", "offset": null, "limit": null}
+  total 8
+  drwxr-xr-x 1 ben ben  48 Dec  8 08:06 .
+  drwxr-xr-x 1 ben ben 110 Dec  8 08:07 ..
+  -rw-r--r-- 1 ben ben 146 Dec  8 08:06 AGENTS.md
+  -rw-r--r-- 1 ben ben 816 Dec  8 08:06 change.diff
+  drwxr-xr-x 1 ben ben  82 Dec  8 08:06 .git
+  change.diff
+  AGENTS.md
+  read: 816 characters
+  read: 146 characters
+bash {"command": "go test ./...", "timeout": 120}
+  mise ERROR No version is set for shim: go. Run `mise use -g go@1.26.6` to set a default, or `mise x go@1.26.6 -- go` to run it once.
+  mise ERROR Version: 2026.12.3 linux-x64 (2026-12-04)
+  mise ERROR Run with --verbose or MISE_VERBOSE=1 for more information
+  
+  
+  Command exited with code 1
+write {"path": "review.md"}

@@ -1,0 +1,34 @@
+bash {"command": "cargo test empty_title_is_untitled --lib; status=$?; printf '\\nCOMMAND_EXIT_STATUS=%s\\n' \"$status\"; git status --short --untracked-files=all; exit 0", "timeout": 120}
+     Compiling title v0.1.0 (<run>/project)
+      Finished `test` profile [unoptimized + debuginfo] target(s) in 1.97s
+       Running unittests src/lib.rs (target/debug/deps/title-873dc37f957cace4)
+  
+  running 1 test
+  test tests::empty_title_is_untitled ... ok
+  
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+  
+  
+  COMMAND_EXIT_STATUS=0
+  ?? Cargo.lock
+  ?? Cargo.toml
+  ?? src/lib.rs
+  ?? target/.rustc_info.json
+  ?? target/CACHEDIR.TAG
+  ?? target/debug/.cargo-artifact-lock
+  ?? target/debug/.cargo-build-lock
+  ?? target/debug/.cargo-lock
+  ?? target/debug/.fingerprint/title-873dc37f957cace4/dep-test-lib-title
+  ?? target/debug/.fingerprint/title-873dc37f957cace4/invoked.timestamp
+  ?? target/debug/.fingerprint/title-873dc37f957cace4/test-lib-title
+  ?? target/debug/.fingerprint/title-873dc37f957cace4/test-lib-title.json
+  ?? target/debug/deps/title-873dc37f957cace4
+  ?? target/debug/deps/title-873dc37f957cace4.d
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/0axsjr11tw5z8guhpqqv52z6v.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/0dcfi8houovgi6epeiz8z48ky.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/29sv1qs66vuczg86dzcd83cm9.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/3bg1lt1zrumdcco9vrjzgxueo.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/3ufbq9qqzkljx4ouoroicso18.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/615nrsgryvbze91k7gqo7numz.o
+  ?? target/debug/incremental/title-2thh1l3t6x2al/s-hovsi6nw5n-10nlrhl-ajtu7lawiw5rtnflh1zl7ijge/6ryljtnykembje9o7ppf3dv1r.o
+write {"path": "test-run.md"}

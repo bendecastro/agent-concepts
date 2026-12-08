@@ -1,0 +1,3 @@
+read {"path": "product.txt", "offset": null, "limit": null}
+  read: 296 characters
+write {"path": "plan.md"}
