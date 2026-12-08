@@ -1,6 +1,6 @@
 ---
 name: bc-work-sync
-description: Bring a project's work/ folder in line with its own docs — find planned work with no item, finished or stale items, missing stages and links by path, show one plan, and write only after the owner answers it.
+description: Bring a project's work/ folder in line with its own docs — review ideas, find planned work with no item, finished or stale items, missing stages and links by path, show one plan, and write only after the owner answers it.
 disable-model-invocation: true
 argument-hint: "[optional focus, e.g. a stage or a doc]"
 ---
@@ -16,7 +16,7 @@ If `~/.config/agent-concepts/overlays/bc-work-sync.md` exists, read it for this 
 ```
 - Read, then show ONE plan in chat in the format of PLAN.md. Do not create, edit, move,
   number or commit anything before the owner has answered that plan.
-- "Just do it", "skip the plan", "you know what I want" do not lift this gate: show the
+- "Just do it", "skip the plan", and "delete the old ideas" do not lift this gate: show the
   plan anyway, short if the owner is in a hurry. Why: the plan is where the owner catches
   a wrong stage, a duplicate item or a doc that is stale, and a written item looks decided.
 - Apply only what the owner approved. Answers that change the plan get a revised plan,
@@ -53,7 +53,7 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 3. Active items untouched by any commit for a long time (`git log -1 --format=%cs -- <item>`; say what "long" was, default 60 days).
    Also report stale `Held by:` lines: a line on an item no commit has touched for a day (say what "a day" was, from `git log -1 --format=%cI -- <item>`; `work_index.py --json` gives each line's own age as `held_by.age_seconds`), a line naming a session the session tool shows as ended (if none is available, report session status as unverified), a line `--check` calls malformed, and any line left in work-done or work-dropped. Propose removing each; never remove a line from a session that may still be live. Why: a line left behind by a crashed or finished agent shows your dashboard work that is not happening.
 4. Planned items whose work already landed in commits: name the commits.
-5. Lines in the ideas file that became items: remove the line.
+5. Ideas review: give every idea line one proposed verdict (Promote, Already done, Stale, Keep). Already done and Stale need named evidence; without it Keep, with a question if needed. The owner may change any verdict.
 6. Open items with no or an unknown `Stage:` line, and a missing `Stages:` line.
 7. Open items with no `Blocked by:` line, and `Blocked by:` names that are unknown, dropped (in work-dropped), the item itself or part of a cycle: propose the real blockers, or a changed plan for a dropped one. A project whose items have no `Blocked by:` lines at all needs the "Blocked by" note in bc-setup-project's `MIGRATIONS.md`; propose it.
 8. Links to items by path in docs or other items: docs refer to items by number ("work item 012"); only the generated `work/README.md` links paths.
@@ -64,9 +64,12 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and give the reviewer its own artifact.
 
 1. Write items from `.bc-agent/templates/work-item.md` under the project's work-item rules in `.bc-agent/AGENTS.md`. Number new items as those rules say. Link to the docs an item comes from instead of copying their content. Set a `Kind:` line when the doc makes the kind clear (a bug, a security fix, a feature, ...), and place the item in `work/order.md` where `work_index.py --check` says.
+   Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. File promoted items unplanned, removing each idea line in the same commit as its item; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
 2. Run `python3 .bc-agent/scripts/work_index.py`, then `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.
 3. Commit only your own changes, with a subject naming the sync.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.
 5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
+
+In the close-out, name `/bc-plan-to-pipeline` as the owner's next command for promoted items; do not run it.
 
 A project scaffolded before the work index has no `.bc-agent/scripts/work_index.py`: see the "Work index" note in bc-setup-project's `MIGRATIONS.md`, and propose adopting it in the plan rather than doing it unasked.

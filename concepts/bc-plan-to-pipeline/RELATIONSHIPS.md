@@ -104,3 +104,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — optional, when a work item's Dependencies line says to manage without the property library.
   A `Dependencies:` line marked as the owner's answer, the form bc-plan-to-pipeline writes when the owner answered, counts as quoting the owner for skipping the property library; an unmarked line does not.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md#test-levels)
+
+- incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): hands off to this concept — required, when the approved ideas review promoted work items.
+  Files promoted ideas as unplanned work items, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md#after-the-owner-approves)

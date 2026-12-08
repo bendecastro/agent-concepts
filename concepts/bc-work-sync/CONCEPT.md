@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 stale Held by report not run; passed 2026-11-16; 2026-11-25 generic publish step PASS after one wording fix (baseline never ran the check); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run
-tested: 2026-11-25
+test_status: partial # 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps
+tested: 2026-12-08
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync
@@ -21,14 +21,18 @@ All agreed with the owner on 2026-11-16.
 - **After approval:** write under the project's template and work-item rules (numbers only in the main checkout, links instead of copied content), regenerate and check the index, commit, independent review, fixes, then run the machine's publish policy check (named in the private overlay, not in the body, since 024-skill-delivery) and check the matched rule's `when:` conditions. If the check is unavailable or no rule matches, ask; do not restate the policy.
 - **Step 5 points at the overlay (2026-11-25).** Before: "run the publish policy check ..., if the machine has one." The Terra-low run skipped the overlay line at the top of the skill, searched `PATH` for a check, and asked instead of checking. After: "...; the overlay named at the top of this skill names it, so read that file now if you have not." The rerun read the overlay and ran the check. Why: the publish step comes last, long after the top-of-skill overlay line has left the agent's attention.
 - **The plan format is a separate file** ([body/PLAN.md](body/PLAN.md)) so `SKILL.md` stays short.
+- **Ideas review (owner decision 2026-12-08, work item 117).** One verdict per idea in the same approval gate. Removal needs evidence the owner can check; without it an idea stays visible. Promotion only files an unplanned item, with the old line removed in the same commit, so the owner can run the interactive planner separately. The `Last reviewed:` line records when the remaining ideas were last reviewed; it does not schedule another review.
 
 ## Provenance
 
 - The 2026-11-16 tidy-up of one of the owner's projects' work pipeline, done with the owner: its `work/README.md` table, its work-index script (ported to bc-setup-project's `body/work_index.py`), the `Stage:` rule in its `.bc-agent/AGENTS.md`, and the owner's decisions about sources, conflicts and the plan gate recorded above.
 - Gate phrasing adapted from [bc-prompting-agents](../bc-prompting-agents/body/SKILL.md) (Scope discipline and Loading is not authorization). The gate deliberately ends the turn on a plan.
 - Work-item rules (status folders, numbering in the main checkout, ideas file) from the scaffold in [bc-setup-project](../bc-setup-project/CONCEPT.md).
+- Ideas review requirements and rationale: owner decision, 2026-12-08 (work item 117).
 
 ## Tests
+
+2026-12-08: [ideas review results](tests/pressure-ideas-review-2026-12-08.md) on Terra low. The updated body passed ideas scenarios 5–7 and regression scenarios 1 and 4 after one wording tune and fixture corrections; the blind baseline passed only the evidence-or-Keep scenario. The review-line placement and count also passed a reading check.
 
 2026-11-25 (Held by line, 025): "What the plan covers" item 3 also reports stale `Held by:` lines (no commit on the item for a day, an ended session, malformed, or left in a closed item) with a PLAN.md section; it proposes removal and never removes a possibly live session's line. Stale follows decision 0003: the JSON gives the age, the reader judges; this skill's default is a day. Not pressure-tested.
 

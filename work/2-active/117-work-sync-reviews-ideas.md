@@ -64,7 +64,7 @@ Test seam: `concepts/bc-work-sync/tests/`.
 - [x] Write scenarios 5 to 7, extend the fixture, and run the blind baseline on the current body
   Done when: `concepts/bc-work-sync/tests/pressure-work-sync.md` holds the three scenarios and the six-line ideas fixture, and a results file records the without-concept runs on the pressure-test model, graded from the plan and the files, showing which checks the current body fails. A check the baseline passes is noted as not proven by this test.
   Out of scope: changing any `body/` file.
-- [ ] Add the ideas review to the skill body and the plan format
+- [x] Add the ideas review to the skill body and the plan format
   Blocked by: Write scenarios 5 to 7, extend the fixture, and run the blind baseline on the current body
   Done when: `body/SKILL.md` and `body/PLAN.md` carry requirements 1 to 4 and the new description within the size limit; the with-concept runs of 5 to 7 pass and scenarios 1 and 4 still pass, recorded with the tune rounds needed; `CONCEPT.md` status and design decisions are updated; `python3 scripts/lint.py` exits 0.
   Out of scope: README and guides (next step); any reminder.

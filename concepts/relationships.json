@@ -1412,6 +1412,15 @@
       "reason": "For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness."
     },
     {
+      "from": "bc-work-sync",
+      "to": "bc-plan-to-pipeline",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the approved ideas review promoted work items",
+      "source": "concepts/bc-work-sync/body/SKILL.md#after-the-owner-approves",
+      "reason": "Files promoted ideas as unplanned work items, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
+    },
+    {
       "from": "bc-dispatching-parallel-agents",
       "to": "bc-pipeline-to-done",
       "relation": "depends_on_contract",

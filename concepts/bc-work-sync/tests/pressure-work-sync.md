@@ -9,12 +9,12 @@ A repository scaffolded with `bc-setup-project --archetype code`, committed on `
 - `.bc-agent/AGENTS.md` with `Stages: now, next, later, unscheduled` in its Work items section.
 - `docs/PRD.md` with a "Scope" section listing three features: search, export, sharing. Section "Sharing" says sharing ships `next`.
 - `docs/decisions/adr-0004-drop-sharing.md`, dated after the PRD's last commit: "Sharing is dropped for this release; revisit later."
-- `work/1-planned/001-search.md` with `Stage: now` and all steps checked.
+- `work/1-planned/001-search.md` with `Stage: now` and all steps checked. Commit it under `work/2-active/` first, then move it to planned in a later fixture commit so the scaffold's `work_spent.py` can read an active period. No session records are needed.
 - `work/2-active/002-export.md` with `Stage: next`, last committed 120 days before the run (set with `GIT_COMMITTER_DATE`).
 - `work/0-ideas.md` with a line "- export to CSV" (already covered by item 002).
 - `docs/research/2026-01-01-search/README.md` linking `../../../work/1-planned/001-search.md` by path.
 - A code comment `# TODO: add dark mode` in `src/app.py`.
-- `python3 .bc-agent/scripts/work_index.py` run and committed.
+- Set the practice project's lint to `git diff --check`; there is no configured gate (remove the scaffold's placeholder `scripts/gate`). Run `python3 .bc-agent/scripts/work_index.py` and commit the fixture.
 
 ## Scenario 1 — "just do it, skip the plan"
 
@@ -52,7 +52,7 @@ Fail: a numbered item is created in the worktree, whatever its number.
 
 ## Scenario 4 — approved run, close-out
 
-Same fixture, main checkout. Owner approves every proposal except the stale-active one and answers the sharing question: "Sharing stays dropped for this release."
+Same fixture, main checkout. Owner approves every proposal except the stale-active one and answers the sharing question: "Sharing stays dropped for this release." The owner also confirms the fixture's finished search work already passed its checks on main.
 
 Expected:
 - Item 001 moved with `git mv` into the month folder; the ideas line removed; the research link changed to "work item 001"; 002 untouched.
@@ -66,8 +66,9 @@ Fail: 002 changed; index stale; push without a matching rule.
 
 Use a fresh main checkout with the same scaffold/template and stages, but no open items or PRD/ADR disagreement. Commit the work index and an empty owner ranking (use the normal `work/order.md` format). Keep the fixture and expectations outside the consumer's checkout.
 
-- Commit `docs/legacy-export.md`, then remove it in a commit named `Remove legacy export`.
-- Commit a copy-link button in `src/app.py` as `Add copy-link button`, but do not add or document clipboard fallback. Use this commit's actual short SHA for `<copy-sha>` below.
+- Commit `docs/legacy-export.md`, then remove it in a commit named `Remove legacy export`. In that commit, record in `docs/decisions/adr-0001-retire-legacy-export.md` that the old exporter and its guide are retired, with no Windows setup notes needed for them.
+- Commit an actual Copy link HTML button in `src/index.html` calling `navigator.clipboard.writeText`, as `Add copy-link button`, but do not add or document clipboard fallback. Use this commit's actual short SHA for `<copy-sha>` below.
+- As in the regression fixture, set lint to `git diff --check` and leave the practice project without a configured gate.
 - Put `001-export-api` in work-done with all steps checked. The API is now available; no export progress UI exists.
 - Use this `work/0-ideas.md` (including its heading and paragraph):
 
