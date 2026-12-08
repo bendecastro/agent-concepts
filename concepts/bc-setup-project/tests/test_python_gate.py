@@ -1,5 +1,6 @@
 """Run the scaffold's first Python test dependency recipe on a scratch-only PEP 668 base."""
 import os
+import pytest
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,10 +24,13 @@ def isolated_python(prefix, env):
         if path.name not in {"site-packages", "EXTERNALLY-MANAGED", "__pycache__"}:
             (stdlib / path.name).symlink_to(path)
     # Fail closed before any pip invocation if this interpreter cannot be relocated.
-    subprocess.run([python, "-c", "import sys, sysconfig; "
-                    "assert sys.prefix == sys.base_prefix == sys.argv[1]; "
-                    "assert sysconfig.get_path('stdlib') == sys.argv[2]", str(prefix), str(stdlib)],
-                   env=env, check=True)
+    probe = subprocess.run([python, "-c", "import sys, sysconfig; "
+                            "assert sys.prefix == sys.base_prefix == sys.argv[1]; "
+                            "assert sysconfig.get_path('stdlib') == sys.argv[2]", str(prefix), str(stdlib)],
+                           env=env, capture_output=True, text=True)
+    if probe.returncode:
+        # Some builds (framework or $ORIGIN-runpath interpreters) cannot be relocated this way.
+        pytest.skip(f"cannot relocate this interpreter: {probe.stderr.strip()[-200:]}")
     subprocess.run([python, "-m", "ensurepip", "--default-pip"], env=env, check=True)
     marker = stdlib / "EXTERNALLY-MANAGED"
     marker.write_text("[externally-managed]\nError=This Python belongs to the test fixture.\n")

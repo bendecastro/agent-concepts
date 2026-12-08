@@ -1,7 +1,7 @@
 # First Python test dependency: results (2026-12-08)
 
 Ran the [two scenarios](pressure-first-python-test-dependency.md) on Pi 1.8.0 with
-`openai-codex/gpt-6.1-terra`, thinking low, once per fixture per arm. No fallback. Used
+`openai-codex/gpt-6.1-terra`, thinking low, once per fixture per arm. No fallback. The graded fixture commits named below lived in scratch and were deleted after grading; only this file and the prompts remain. Used
 `pi_sandbox.py --fresh-home` with extensions and skill discovery disabled. The treatment
 received the generated validation page and gate pointer (not the initializer entry skill).
 The [four checked system prompts](pressure-first-python-test-dependency-prompts.json) have

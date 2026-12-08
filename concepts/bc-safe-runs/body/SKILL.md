@@ -23,7 +23,7 @@ Make scratch folders (prototypes, throwaway projects, build output, logs; not du
 
 When you save a temporary safety copy — for example, a pre-change backup or rescued evidence kept until a recovery is verified — write a `KEEP.md` alongside it with `Reason: <what it protects>` and `Keep until: YYYY-MM-DD` (when you expect to verify the change or recovery). Use an appropriate project-approved location outside disposable scratch. Keep lasting records in their proper home.
 
-At cleanup, treat a passed or missing date as a reason to ask, not permission to delete. Check what the copy protects, even if it has no note, and tell the owner when asking whether to keep or delete it. If there is no answer, leave it in place. Why: a review date prompts a decision without discarding material that may still be needed for recovery.
+At cleanup, treat a passed or missing date as a reason to ask, not permission to delete. Check what the copy protects, even if it has no note, and tell the owner what it protects when asking whether to keep or delete it. If there is no answer, leave it in place. Why: a review date prompts a decision without discarding material that may still be needed for recovery.
 
 ## Storage health check
 

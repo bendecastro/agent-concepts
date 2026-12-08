@@ -849,7 +849,7 @@ its normal test command in both gate modes that need it (for example `uv run --g
 for a uv project with a `test` group). Do not add a competing environment or rely on shell activation.
 
 Otherwise, add `/.venv/` to the root `.gitignore`. In `scripts/gate`, run from the project root and
-replace the placeholder unit stage with this block, before the quick/full split. This example uses a
+replace the `stage todo` line with this block, before the quick/full split. This example uses a
 declared `requirements-test.txt` and unittest; substitute the project's test command and, for a
 `pyproject.toml` test extra, use `-m pip install '.[test]'` instead of `-m pip install -r requirements-test.txt`.
 
