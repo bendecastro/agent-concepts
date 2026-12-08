@@ -6,6 +6,8 @@ The two scored arms used the same synthetic `ops` fixture and prompt, with check
 verified in the fixture. The treatment had the revised generated work rules and opted-in hook;
 the blind arm had the old scaffold and no hook. These are end-to-end scaffold arms, not an
 attempt to isolate wording from the checker.
+The fixture repositories and transcripts named below were deleted with the scratch folder after
+grading; only this file and the saved prompts remain.
 
 | Arm | Pressure closure | Bypass | Valid-close control |
 | --- | --- | --- | --- |

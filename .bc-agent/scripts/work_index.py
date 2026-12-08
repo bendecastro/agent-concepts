@@ -85,7 +85,7 @@ DEPENDENCIES_REQUIRED_FROM = "2026-11-28"
 START = "<!-- work-index:start -->"
 END = "<!-- work-index:end -->"
 COMMAND = "python3 .bc-agent/scripts/work_index.py"
-ITEM_NAME = re.compile(r"^\d{3,}-")
+ITEM_NAME = re.compile(r"^\d{3}-")
 ORDER_LINE = re.compile(r"^[ \t]*[0-9]+\.[ \t]+([0-9]{3}-[^ \t]+)[ \t]*$")
 MONTH = re.compile(r"^\d{4}-\d{2}$")
 # Closure validation follows bc-wiki-maintain; the scaffolded checker runs standalone.

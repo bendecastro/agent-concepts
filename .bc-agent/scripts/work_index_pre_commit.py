@@ -9,7 +9,8 @@ import tempfile
 ENTRY_POINT = ".bc-agent/scripts/work_index_pre_commit.py"
 CHECKER = ".bc-agent/scripts/work_index.py"
 INPUTS = ("work/", ".bc-agent/AGENTS.md", CHECKER)
-WRAPPER = f"#!/bin/sh\nexec python3 {ENTRY_POINT}\n"
+# A branch or older commit without the tracked entry point commits unchecked rather than blocked.
+WRAPPER = f"#!/bin/sh\n[ -f {ENTRY_POINT} ] || exit 0\nexec python3 {ENTRY_POINT}\n"
 
 
 def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:

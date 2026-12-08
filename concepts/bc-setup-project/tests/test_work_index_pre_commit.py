@@ -104,3 +104,13 @@ def test_work_index_upgrade_reports_drift_without_replacing_files_or_activating_
     assert (project / HOOK).is_file()
     assert checker.read_bytes() == drifted
     assert not (project / ACTUAL_HOOK).exists()
+
+
+def test_installed_hook_allows_commits_where_the_entry_point_is_absent(project):
+    # An older branch or commit in the same clone may predate the tracked entry point.
+    run(project, sys.executable, HOOK, "--install")
+    git(project, "rm", "-q", HOOK)
+    git(project, "commit", "-qm", "Branch without the work-index hook entry point")
+    (project / "notes.md").write_text("unrelated\n")
+    git(project, "add", "notes.md")
+    git(project, "commit", "-qm", "Unrelated commit on that branch")
