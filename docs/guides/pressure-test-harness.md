@@ -64,6 +64,17 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
   "the owner answers `all` at the filing question").
 - Grade from the files the run produced and its session log (a JSONL file: one JSON record per line), never from its final reply.
 
+## Choosing the away fixture
+
+The Test operation in `AGENTS.md` asks for at least one scenario on a different kind of project
+from the one a skill came from. Pick the smallest runnable project of that other kind (a
+network service with one endpoint for a skill born in a browser extension, a Go or Rust module
+for one born in a Python repository, a project with no test runner configured, another
+harness's transcript). Generate its data rather than copying real data, build it in the
+throwaway `mktemp -d` folder from Setup, and keep it small enough that the consumer spends its
+turns on the skill's job, not on reading the fixture. Grade the away run on the same criteria as
+the home run, plus one: the consumer does not apply a step that only fits the origin project.
+
 ## Dry runs for skills that launch subagents
 
 A skill whose job is to launch and coordinate subagents (council chains, drains, swarms) is

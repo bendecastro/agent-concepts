@@ -2860,3 +2860,6 @@ A recon of the other 57 skills found seven narrower than their descriptions. Fil
 
 ## [2026-12-08] implement | correct the reason on item 120
 A recon of role-default skills showed a default reaches a subagent as a list entry, not as the full text. Corrected the `Why:` of `120-trim-role-default-skills` to the measured read rates; its targets are unchanged.
+
+## [2026-12-08] implement | 125 test skills away from home
+Manual Test operation now asks for one scenario on a different kind of project and a description that names its limits; pressure-test guide says how to pick the away fixture. Reading check only (manual, not a skill).

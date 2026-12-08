@@ -9,6 +9,7 @@ Source: owner decision in chat, 2026-12-08 (narrowness recon of all skills)
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · anthropic/claude-opus-5-5 · default
 Ready for agent: yes
 
 ## Requirements
@@ -25,8 +26,9 @@ The manual is not a deployed skill: a reading check that the three texts agree a
 
 ## Steps
 
-- [ ] Add the rule to the manual and the guide
+- [x] Add the rule to the manual and the guide
   Done when: requirements 1 to 3 are in place, `.bc-agent/log.md` has the entry, and `python3 scripts/lint.py` exits 0.
 
 ## Outcome
 
+Added the away-from-home paragraph to the Test operation and the description-limits clause to Implement/Update in `AGENTS.md`, and a "Choosing the away fixture" section to `docs/guides/pressure-test-harness.md`, linked from the manual. Reading check: the three texts agree (away scenario, description states limits, fix is handle-or-narrow; exemption for origin-limited descriptions); lint exit 0.
