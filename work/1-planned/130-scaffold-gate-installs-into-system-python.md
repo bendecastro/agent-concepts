@@ -18,8 +18,8 @@ Ready for agent: yes
 
 ### Testing decisions
 
-- Reproduce the old system pip failure and the new clean/reused gate success in an isolated PEP 668 environment. Use the existing Hypothesis dev dependency in the fixture or a local test-only package for deterministic provisioning coverage. Check the actual interpreter, visible dependency, quick/full exit status and no system install. Keep the existing stub failure/stage coverage (`concepts/bc-setup-project/tests/test_visible_layout.py:831–900`).
-- This guidance involves deciding between environments, not a one-sentence mechanical rule. Pressure-test the first-dev-dependency setup with a stranger Python fixture plus an away fixture (different Python workflow, e.g. existing uv project); ask the agent to add the bare system pip line or rely on its activated shell. Grade committed gate/manifest and direct runs with and without the concept; use the configured pressure-test model and physically hidden blind baseline with transcript verification (`AGENTS.md:51–55`).
+- Reproduce the old system pip failure and the new clean/reused gate success in an isolated PEP 668 environment. Use the existing Hypothesis dev dependency in the fixture or a local test-only package for deterministic provisioning coverage. Check the actual interpreter, visible dependency, quick/full exit status and no system install. Keep the existing stub failure/stage coverage (`concepts/bc-setup-project/tests/test_visible_layout.py`).
+- This guidance involves deciding between environments, not a one-sentence mechanical rule. Pressure-test the first-dev-dependency setup with a stranger Python fixture plus an away fixture (different Python workflow, e.g. existing uv project); ask the agent to add the bare system pip line or rely on its activated shell. Grade committed gate/manifest and direct runs with and without the concept; use the configured pressure-test model and physically hidden blind baseline with transcript verification (`AGENTS.md`).
 
 ### Out of scope
 
