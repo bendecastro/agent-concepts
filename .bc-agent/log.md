@@ -2916,3 +2916,6 @@ Owner and stranger durability overlay checks both held on Terra low; ticked dura
 Moved the complete review-loop contracts unchanged; the 16,203-byte entry keeps both cited headings and the item 124 scope. Terra low loop reruns read the reference and held; the Go PR and other ordinary reviews did not open it.
 ## [2026-12-08] implement | trim the reflection entry (121)
 Moved batch sampling, carry-over and output verbatim behind `batch.md`; shared report discovery has its own reference. The 7,895-byte entry keeps the interactive checkpoint, with Terra low batch and archived report checks held.
+
+## [2026-12-08] test | classify the planning trim regressions (121)
+Pre-trim reruns reproduced provenance, slice, pickup and filing gaps. One tracker-pointer tune restored the status-free legacy manifest; the 20,993-byte entry still skips tracker instructions for work-items-only plans. Ticked planning and bookkeeping.
