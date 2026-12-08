@@ -40,11 +40,11 @@ Model: the cited ready-wave pressure runs used `openai-codex/gpt-6.1-terra` at l
 
 ## Kernel prune (minor release)
 
-PARENT FILLS
+No kernel change since `v0.9.0` (`git diff v0.9.0..HEAD -- concepts/agent-kernel/body` is empty). The blind-baseline deletion audit ran for 0.9.0 the same day (item `111`, [deletion audit](2026-12-07-kernel-deletion-audit.md)); with no new clause to test, it is not rerun. The cap stays at 117 lines.
 
 ## Private-versus-public comparison (minor release)
 
-PARENT FILLS
+Incremental rerun (run folder `2026-12-08-private-to-public`, `delta.md`): only the private files changed since the 2026-12-07 reports were compared (preference files, Pi settings, the private routing concept, one overlay, helper commands). 1 PUBLIC-GAP and 1 PUBLIC-PARTIAL, filed as `127-safety-copies-carry-reason-and-review-date` and `128-pass-task-skills-to-pi-children`; the rest are PRIVATE-RIGHT (quota routing, local inventory, Pi startup defaults, machine helpers). Neither finding is a regression in this release, so neither blocks it.
 
 ## Stranger end-to-end test on next
 

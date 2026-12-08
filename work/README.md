@@ -24,6 +24,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [126-seo-refusals-skip-their-reason](1-planned/126-seo-refusals-skip-their-reason.md) | planned | — | — | in the 122 trim pressure test, `bc-seo` refused link schemes and invented image metadata correctly, but in both the trimmed and the original body it did not sa… | — |
+| 2 | [127-safety-copies-carry-reason-and-review-date](1-planned/127-safety-copies-carry-reason-and-review-date.md) | planned | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's agents give every temporary safety copy (a backup before a risky change, rescued eviden… | — |
+| 3 | [128-pass-task-skills-to-pi-children](1-planned/128-pass-task-skills-to-pi-children.md) | planned | — | — | the 0.10.0 private-versus-public comparison found that the maintainer's routing skill tells the parent to add one line naming the skills a child needs when its… | — |
 
 - [Ideas](0-ideas.md): 11, no review recorded
 - [Done](3-done/): 119
