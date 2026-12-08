@@ -9,6 +9,10 @@ Source: 037-setup-find-installed-wiki-skill
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -39,4 +43,4 @@ Test seam: unit tests in `scripts/tests/` (and/or `concepts/bc-wiki-maintain/tes
 
 ## Outcome
 
-Pending.
+`scaffold.py`'s vault read block and both lookup blocks in `bc-wiki-maintain/body/SKILL.md` now search `$AGENT_CONCEPTS`, the symlinked skill folders and the `pi install` npm and git package trees, byte-for-byte aligned; new tests in `scripts/tests/` cover every layout. Deviation: the git package path uses the glob `$HOME/.pi/agent/git/*/*/*/concepts/bc-wiki-maintain/body` rather than an exact path.

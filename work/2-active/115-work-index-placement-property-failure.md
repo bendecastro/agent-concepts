@@ -9,6 +9,10 @@ Source: integrating session 2026-12-07 (batch-small fast suites)
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -26,4 +30,4 @@ Test seam: the existing property test plus the falsifying input pinned as an `@e
 
 ## Outcome
 
-Pending.
+The property test's falsifying example is pinned; `work_index.py` (both copies) now flags an active-tier blocker of a ready item listed below a needs-plan item. A deferred follow-up (Tier 0/1 blocker moves can be non-minimal) is in `work/0-ideas.md`.

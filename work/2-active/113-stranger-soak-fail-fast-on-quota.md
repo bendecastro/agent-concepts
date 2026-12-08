@@ -9,6 +9,10 @@ Source: 0.8.0 stranger soak 2026-12-07
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -35,4 +39,4 @@ Test seam: Level 1 unit tests in `scripts/tests/test_stranger_rpc_driver.py` usi
 
 ## Outcome
 
-Pending.
+`scripts/stranger_rpc_driver.py` exits 4 on a settled `stopReason: "error"` or a non-zero child exit, and `stranger_end_to_end.sh` aborts the remaining phases while `cleanup()` still saves logs and system prompts; tests in `scripts/tests/test_stranger_rpc_driver.py` cover usage-limit and HTTP 429 errors.

@@ -9,6 +9,10 @@ Source: 075-launch-skill-replaces-defaults
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -38,6 +42,8 @@ Test seam: direct unit + Hypothesis property tests in `scripts/tests/test_pi_san
   Out of scope: rerunning every historical pressure test unless the owner prioritizes a contaminated one separately.
 
 ## Outcome
+
+`scripts/pi_sandbox.py --fresh-home` runs Pi with a clean `HOME`, one provider's auth and no `PI_CODING_AGENT_DIR`; documented in `docs/guides/pressure-test-harness.md` and covered by `scripts/tests/test_pi_sandbox.py`. The review fix strips the real home prefix in fresh-home mode (a live `--check-only` run with the private denylist passed). Audit of earlier subagent-launch tests:
 
 Audit of prior subagent-launch pressure tests (step 3), 2026-12-07. Host `settings.json` (role skill defaults in `subagents.agentOverrides`) and `agents/` are read by the pi-subagents extension; Pi core reads `settings.json` too, but `--model`/`--thinking` on the command line override its defaults and `-ne`/`-ns` turn off its extensions and skills. So a run is classed **affected** only when pi-subagents (or the whole host harness) was loaded with the host home, or when the claim depends on role definitions.
 

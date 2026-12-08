@@ -9,6 +9,10 @@ Source: work/0-ideas.md
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -30,4 +34,4 @@ Test seam: Level 1 unit tests against `scaffold.py` generating a temporary code/
 
 ## Outcome
 
-Pending.
+Generated `.bc-agent/AGENTS.md`, this repository's `.bc-agent/AGENTS.md` and `MIGRATIONS.md` now say a `Kind: map` item is never picked up for building; a scaffold unit test covers it.

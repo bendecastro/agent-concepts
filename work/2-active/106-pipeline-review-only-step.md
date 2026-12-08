@@ -9,6 +9,10 @@ Source: 069-plan-models-state-first
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -34,4 +38,4 @@ Test seam: dry-run pressure test per `AGENTS.md § Test` (`concepts/bc-pipeline-
 
 ## Outcome
 
-Pending.
+`bc-pipeline-to-done/body/source-work-items.md` defines review-only steps: reviewer-only dispatch, driver tick on approval, immediate park on a blocking verdict. Pressure test on `anthropic/claude-haiku-5-5` low (fallback for the configured test model): park-on-block changed 3/3 vs blind 0/3; reviewer-only routing held 3/3 in both arms, so that half does not discriminate. The rule was kept anyway (results: `concepts/bc-pipeline-to-done/tests/pressure-review-only-step-results-2026-12-07.md`).

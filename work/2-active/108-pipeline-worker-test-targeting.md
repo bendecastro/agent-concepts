@@ -9,6 +9,10 @@ Source: 0.8.0 stranger soak 2026-12-07
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -30,4 +34,4 @@ Test seam: a one-sentence mechanical rule (run only the named test file/module, 
 
 ## Outcome
 
-Pending.
+`execute-issue.md` and `agents/bc-drain-worker.md` now name exact targeted test commands and forbid directory-wide discovery when several test files exist. Reading check: `concepts/bc-pipeline-to-done/tests/reading-check-targeted-tests-2026-12-07.md`; `test_kind` stays `pressure` because the concept's other gates are pressure-tested.

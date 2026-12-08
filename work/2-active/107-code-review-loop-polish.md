@@ -9,6 +9,10 @@ Source: 088 re-review, 089, 0.8.0 stranger soak
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -26,7 +30,7 @@ Test seam: pressure test per `AGENTS.md § Test` (`concepts/bc-code-review/tests
 - [x] Read `concepts/bc-code-review/RELATIONSHIPS.md` and update `concepts/bc-code-review/body/SKILL.md` § Review loops for pre-stop override wording, explicit `/bc-plan-to-pipeline` naming inside the recommended option, dated `## Replan notes` format, and (tested if needed) paraphrased state-model wording in rule 3.
   Done when: all four clauses in `SKILL.md` are concise, non-duplicative, and pass `python3 scripts/lint.py`.
   Out of scope: modifying `bc-tdd` Level 3 definitions or `scripts/stranger-end-to-end.md` grading rules.
-- [ ] Run the master-vs-changed pressure test sweep through `scripts/pi_sandbox.py`, file dated results under `concepts/bc-code-review/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), run `deploy-local-skills.py`, and pass `scripts/lint.py`.
+- [x] Run the master-vs-changed pressure test sweep through `scripts/pi_sandbox.py`, file dated results under `concepts/bc-code-review/tests/`, update `CONCEPT.md` frontmatter and `docs/status.md` (`lint.py --write-status`), run `deploy-local-skills.py`, and pass `scripts/lint.py`.
   Blocked by: Read `concepts/bc-code-review/RELATIONSHIPS.md` and update `concepts/bc-code-review/body/SKILL.md` § Review loops for pre-stop override wording, explicit `/bc-plan-to-pipeline` naming inside the recommended option, dated `## Replan notes` format, and (tested if needed) paraphrased state-model wording in rule 3.
   Done when: changed body holds on all four scenarios vs failing/partial master baseline, status/frontmatter match, and `scripts/lint.py` exits 0.
   Out of scope: running a full 30-minute stranger end-to-end soak.
@@ -34,4 +38,4 @@ Test seam: pressure test per `AGENTS.md § Test` (`concepts/bc-code-review/tests
 
 ## Outcome
 
-Pending.
+`bc-code-review/body/SKILL.md` § Review loops has the pre-stop override wording, `/bc-plan-to-pipeline` named inside the recommended option, dated `## Replan notes` and paraphrased state-model wording. Pressure test on `anthropic/claude-haiku-5-5` low: changed vs master A 2/3 vs 0/3, B 3/3 vs 3/3 (does not discriminate), C 3/3 vs 0/3, D 3/3 vs 2/3 (`concepts/bc-code-review/tests/pressure-loop-polish-results-2026-12-07.md`). Partial verdict accepted without further tuning. The worker's stray edit to the main checkout was discarded (saved in the run folder); `CONCEPT.md` records why the generated summaries are unaffected.

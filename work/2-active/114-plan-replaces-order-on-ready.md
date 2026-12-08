@@ -9,6 +9,10 @@ Source: session review 2026-12-07
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff, 1 blocking: `pi_sandbox.py --fresh-home` kept the host home prefix in the prompt check, fixed with SIGTERM cleanup and stranger review-evidence saving); deferred note filed in `work/0-ideas.md`.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -31,4 +35,4 @@ Test seam: a one-sentence mechanical rule, so a reading check replaces the press
 
 ## Outcome
 
-Pending.
+On graduation to `Ready for agent: yes`, `bc-plan-to-pipeline`, the scaffold, `MIGRATIONS.md` and `.bc-agent/AGENTS.md` now remove the item's old `work/order.md` line before `--check`; a scaffold unit test covers it. Reading check: `concepts/bc-plan-to-pipeline/tests/reading-check-ready-replaces-order-line-2026-12-07.md`.

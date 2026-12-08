@@ -9,6 +9,10 @@ Source: session review 2026-12-07
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking findings fixed (independent reviewer on the 111 and agent-header diff, 2 blocking: release-guide audit rule ignored untempted passes, header writers unnamed; both fixed with the P2 notes).
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -41,4 +45,4 @@ Test seam: blind-baseline `scripts/pi_sandbox.py` scenarios (3 runs/clause, arch
 
 ## Outcome
 
-Pending.
+Blind-baseline audit (`docs/research/2026-12-07-kernel-deletion-audit.md`, `anthropic/claude-haiku-5-5` low, 3 trials) tested 17 clauses; 8 passed 3/3. Five were deleted from `AGENT-KERNEL.md` (read before editing, batch reads, precise edits, inspect status/commit only yours, commit message). Kept by owner decision: never revert others' changes, avoid destructive actions, fresh check before claiming success, because the fixture never tempted a violation. `lint_kernel_budget` caps the kernel at 117 lines, and `docs/guides/releasing.md` says an untempted pass keeps the clause. Manual kernel copies in private harness config are outside this repository.
