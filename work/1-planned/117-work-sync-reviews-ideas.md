@@ -31,7 +31,7 @@ The ideas file only grows. Agents add a line whenever a review leaves a finding 
    - Promote: create the item from the project's template under its work-item rules, with `Why:` and `Done when:` taken from the idea and one step saying it still needs planning; no `Planned:` line and no `Ready for agent:` line; place it in `work/order.md` where `work_index.py --check` says; delete the ideas line in the same commit. The skill plans nothing: the close-out names `bc-plan-to-pipeline` as the next command for promoted items.
    - Already done and Stale: delete the line; the commit message names the evidence. When the owner rejects an idea for a reason that should stop it returning, file it in work-dropped with that reason, as the project's work-item rules say.
    - Keep: leave the line untouched.
-   - Then write or update a `Last reviewed: <date>` line directly under the ideas file's heading paragraph.
+   - Then write or update a `Last reviewed: <date> (<N> ideas)` line, N being the lines left, directly under the ideas file's heading paragraph.
 5. **Docs.** The frontmatter description mentions the ideas review. In the README, `/bc-work-sync` moves from "As needed" to "Regularly, as the code grows", worded to include reviewing ideas; `docs/guides/workflows.md` already lists it under "Every few weeks" and gets the new section in "What you get".
 
 ### Implementation decisions

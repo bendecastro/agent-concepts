@@ -1,0 +1,55 @@
+# Trim the skills every worker and reviewer loads
+
+Why: four skills are given to every worker or reviewer launch on the owner's setup, about 44 KB per launch (251 worker and 127 reviewer launches in 60 days); they cost far more context than any skill the owner loads by hand, and the 2026-12-07 deletion audit covered only the kernel and one part of `bc-code-review`.
+Done when: `bc-code-review` and `bc-tdd` entry files meet the sizes below with their rules intact and their scenarios passing, and `bc-minimal-solution-ladder` and `bc-codebase-docs` have been read against the method with the saving, or the finding that nothing can go, recorded.
+Stage: next
+Blocked by: nothing
+Kind: refactor
+Source: owner request in chat, 2026-12-08 (skill usage recon)
+Planned: bc-plan-to-pipeline 2026-12-08
+Dependencies: none new
+Planned by: pi · anthropic/claude-fable-5-2
+Ready for agent: yes
+
+## Requirements
+
+`~/.local/state/bc-swarm/2026-12-08-skill-usage-trim/usage.md` is the owner-machine recon this plan came from (not in the repository); its line numbers are from commit `ee5bfd3d` and every candidate in it is unverified.
+
+### Targets
+
+| skill | entry file now | target | main candidates |
+|---|---:|---:|---|
+| `bc-code-review` | 23,596 B | 16,500 B or less | "Re-review scope and fixer limits" and the stop rule (`SKILL.md:109-139`, 7,988 B) to `review-loops.md`, needed only in a fix-and-re-review loop; storage lines restating `bc-safe-runs`; the test-levels paragraph restating `bc-tdd` |
+| `bc-tdd` | 18,104 B | 15,500 B or less | "Anti-pattern" sections (`SKILL.md:84-116`, 2,481 B) overlapping the linked `mocking.md` and `tests.md`; Level 3 text to `formal.md`; storage lines |
+| `bc-minimal-solution-ladder` | 8,390 B | set after reading | no candidate known; "Intensity" and "Output" are the first places to look |
+| `bc-codebase-docs` | 7,715 B | set after reading | no candidate known |
+
+Keep as they are unless a baseline says otherwise: the `bc-tdd` rationalizations table and "Tests that lie", and the `bc-code-review` Standards smell list.
+
+### Method (same for every skill in this item)
+
+- **Move, do not reword.** Text that applies only in a named case moves, unchanged, to a load-when-needed file in the same `body/` folder. The entry file keeps one line that names the case and the file ("In a fix-and-re-review loop, read `review-loops.md` first"). A heading other skills cite stays in the entry file as that pointer, so citations still resolve.
+- **Delete only with proof.** A sentence is deleted only when it restates a rule whose owner is another loaded skill or the kernel (name the owner and line, and keep a pointer where the reader needs one), or when a blind baseline on the pressure-test model follows it 3/3 without the text, the method of `docs/research/2026-12-07-kernel-deletion-audit.md`. A "Why" stays; a dated incident story may shrink to its one-line lesson.
+- **Check the move worked.** The risk of a move is an agent that does not load the file when the case arises. For each moved block, run one existing or new scenario that hits the case, on the pressure-test model with the new body: pass means the transcript shows the file read and the behaviour held. Rerun the skill's existing pressure scenarios once as a regression check.
+- Before touching a skill, read its `RELATIONSHIPS.md` and `rg` the other bodies for citations of the text being moved; update each in the same change. Private files outside this repository that cite a moved section are listed in the outcome for the owner, not edited.
+- Record bytes before and after per skill in the outcome. A target that cannot be met without rewording a tested rule is reported with the reason, not forced.
+
+### Out of scope
+
+- Which skills each role loads by default: that is the owner's private settings, raised with the owner separately.
+- Any change to what a rule requires.
+
+## Steps
+
+- [ ] `bc-code-review`: move the loop contracts to `review-loops.md`, remove proven restatements
+  Done when: the entry file is 16,500 bytes or less; a re-review scenario shows the file read and the stop rule held; existing scenarios pass; citations in other bodies resolve; lint exits 0.
+- [ ] `bc-tdd`: fold the overlap into the linked files
+  Done when: the entry file is 15,500 bytes or less; no rule exists in fewer places than before; existing scenarios pass; lint exits 0.
+- [ ] `bc-minimal-solution-ladder` and `bc-codebase-docs`: read against the method, trim what it allows
+  Done when: each has either a smaller entry file with passing scenarios or a recorded finding that nothing can go, with bytes before and after.
+- [ ] Bookkeeping
+  Blocked by: the three steps above
+  Done when: `CONCEPT.md` files, relationship views, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
+
+## Outcome
+

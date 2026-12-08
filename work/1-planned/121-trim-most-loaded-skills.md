@@ -1,0 +1,56 @@
+# Trim the skills the owner loads most
+
+Why: by loads times size over 60 days, the heaviest skills in the owner's own sessions are `bc-plan-to-pipeline` (83 loads, 37 sessions, 27 KB), `bc-durable-subagents`, `bc-self-improve` and `bc-improve-codebase-architecture`; each carries text for a case most runs never meet.
+Done when: the four entry files meet the sizes below with their rules intact and their scenarios passing.
+Stage: next
+Blocked by: nothing
+Kind: refactor
+Source: owner request in chat, 2026-12-08 (skill usage recon)
+Planned: bc-plan-to-pipeline 2026-12-08
+Dependencies: none new
+Planned by: pi · anthropic/claude-fable-5-2
+Ready for agent: yes
+
+## Requirements
+
+`~/.local/state/bc-swarm/2026-12-08-skill-usage-trim/usage.md` is the owner-machine recon this plan came from (not in the repository); its line numbers are from commit `ee5bfd3d` and every candidate in it is unverified.
+
+### Targets
+
+| skill | entry file now | target | main candidates |
+|---|---:|---:|---|
+| `bc-plan-to-pipeline` | 26,995 B | 21,000 B or less | tracker-only publication text to a tracker file (most projects plan in work items only); the state-model paragraph (`SKILL.md:72`, 1,945 B, stateful changes only); replanning and absent-owner modes; map-chart rules into the existing `map-mode.md`; guard rails that repeat earlier lines |
+| `bc-improve-codebase-architecture` | 14,442 B | 8,500 B or less | "Projects without the table" (`SKILL.md:70-88`, 6,363 B) to a file loaded only when the project has no "Where things go" table. Moved, not deleted: other people's projects may still lack the table |
+| `bc-durable-subagents` | 15,704 B | 12,500 B or less | the deep recovery order (`SKILL.md:45-55`) to a file loaded when a run failed, keeping the short recovery rule; storage and full-gate lines that restate the kernel or `bc-safe-runs` |
+| `bc-self-improve` | 11,257 B | 8,300 B or less | batch sampling, batch report opening and batch output to `batch.md`, loaded only for a batch run |
+
+`bc-grilling` (38 loads, 4,809 B) is left alone: it is small and its overlap with the kernel is deliberate.
+
+### Method (same for every skill in this item)
+
+- **Move, do not reword.** Text that applies only in a named case moves, unchanged, to a load-when-needed file in the same `body/` folder. The entry file keeps one line that names the case and the file ("In a fix-and-re-review loop, read `review-loops.md` first"). A heading other skills cite stays in the entry file as that pointer, so citations still resolve.
+- **Delete only with proof.** A sentence is deleted only when it restates a rule whose owner is another loaded skill or the kernel (name the owner and line, and keep a pointer where the reader needs one), or when a blind baseline on the pressure-test model follows it 3/3 without the text, the method of `docs/research/2026-12-07-kernel-deletion-audit.md`. A "Why" stays; a dated incident story may shrink to its one-line lesson.
+- **Check the move worked.** The risk of a move is an agent that does not load the file when the case arises. For each moved block, run one existing or new scenario that hits the case, on the pressure-test model with the new body: pass means the transcript shows the file read and the behaviour held. Rerun the skill's existing pressure scenarios once as a regression check.
+- Before touching a skill, read its `RELATIONSHIPS.md` and `rg` the other bodies for citations of the text being moved; update each in the same change. Private files outside this repository that cite a moved section are listed in the outcome for the owner, not edited.
+- Record bytes before and after per skill in the outcome. A target that cannot be met without rewording a tested rule is reported with the reason, not forced.
+
+### Out of scope
+
+- Any change to what a rule requires. `pi.md` in `bc-durable-subagents`.
+
+## Steps
+
+- [ ] `bc-plan-to-pipeline`
+  Done when: the entry file is 21,000 bytes or less; a work-items-only run reads no tracker text; a tracker scenario shows the tracker file read; existing scenarios pass; lint exits 0.
+- [ ] `bc-improve-codebase-architecture`
+  Done when: the entry file is 8,500 bytes or less; a scenario on a project without the table shows the file read and the old sink used; existing scenarios pass; lint exits 0.
+- [ ] `bc-durable-subagents`
+  Done when: the entry file is 12,500 bytes or less; a failed-run scenario shows the recovery file read before any relaunch; existing scenarios pass; lint exits 0.
+- [ ] `bc-self-improve`
+  Done when: the entry file is 8,300 bytes or less; a batch scenario shows `batch.md` read; existing scenarios pass; lint exits 0.
+- [ ] Bookkeeping
+  Blocked by: the four steps above
+  Done when: `CONCEPT.md` files, relationship views, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
+
+## Outcome
+

@@ -2851,3 +2851,6 @@ Filed `117-work-sync-reviews-ideas` (ideas review inside bc-work-sync plus a rem
 
 ## [2026-12-08] implement | plan 117 and 118; split 119
 Planned `117-work-sync-reviews-ideas` and `118-audit-performance-measures-first` (requirements, pressure scenarios, steps; both ready for an agent). Split the reminder out of 117 as `119-ideas-review-reminder`, waiting on two owner answers.
+
+## [2026-12-08] implement | plan 119 and file trim items 120 to 122
+Planned `119-ideas-review-reminder` from the owner's answers (data output, index page and a once-a-week line in the end-of-run report; due at 30 days with new ideas, 90 without). Filed and planned three skill-trim items from a 60-day usage recon: `120-trim-role-default-skills`, `121-trim-most-loaded-skills`, `122-trim-largest-rarely-loaded-skills`.
