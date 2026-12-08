@@ -9,6 +9,11 @@ Source: owner decision 5a 2026-11-27, session review 2026-12-07
 Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
+Review: blocking finding fixed (independent reviewer on the integrated wave diff covering step 1, 1 blocking in `pi_sandbox.py`, not this harness; the harness's review-evidence save in `cleanup()` came from the same fix round). Step 2 is a test run, checked by the integrator against its evidence (audit rerun: 0 personal-term hits).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (841 passed, 5 skipped) on tree ff57dac5, 2026-12-08.
+Rounds: 1 blocking review
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Requirements
 
@@ -39,4 +44,4 @@ Test seam: Level 1 unit tests under `scripts/tests/` with a fake `claude` CLI st
 
 ## Outcome
 
-Pending.
+`scripts/claude_stranger_end_to_end.sh` (with `claude_stranger_driver.py`, `claude_stranger_audit.py`, usage doc and fake-CLI tests) runs setup, planning and a review loop through the Claude Code plugins in isolation. The first live run, on `claude-haiku-5-5` low (the pressure-test fallback), passed setup, planning and all seven review-loop checks, and the audit found the canonical kernel delivered with 0 personal-term hits ([report](../../../docs/research/2026-12-08-claude-code-stranger-smoke.md)). An earlier attempt stopped at setup on the Claude weekly quota and is not graded.

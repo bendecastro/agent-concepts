@@ -10,6 +10,7 @@ Planned: bc-plan-to-pipeline 2026-12-07
 Dependencies: none new
 Ready for agent: yes
 Review: blocking findings fixed (independent reviewer on the 111 and agent-header diff, 2 blocking: release-guide audit rule ignored untempted passes, header writers unnamed; both fixed with the P2 notes).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (841 passed, 5 skipped) on tree ff57dac5, 2026-12-08.
 Rounds: 1 blocking review
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium

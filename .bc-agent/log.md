@@ -2836,3 +2836,6 @@ Named the writers of `Planned by:` / `Built by:` / `Reviewed by:` (planner; driv
 
 ## [2026-12-08] test | Claude Code stranger smoke live run
 First live run of `scripts/claude_stranger_end_to_end.sh` on `claude-haiku-5-5` low (the pressure-test fallback model): setup, planning and review-loop checks 1–7 all pass, the kernel matches, and the audit finds 0 personal-term hits (`docs/research/2026-12-08-claude-code-stranger-smoke.md`).
+
+## [2026-12-08] implement | finish wave-2 items 104-109, 111-115
+Moved 104, 105, 106, 107, 108, 109, 111, 112, 113, 114 and 115 to `work/3-done/2026-12/` with Review, Gate (841 passed, 5 skipped on ff57dac5), Rounds and Outcome lines; deployed local skills. Partial verdicts (106 routing, 107 scenario A/B) recorded in their Outcomes.
