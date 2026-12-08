@@ -67,6 +67,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The issue triage item leaves the interactive disposition of open issues to the owner.
   Source: [body/starter-items.md](body/starter-items.md#issue-triage)
 
+- depends on `bc-wiki-maintain`'s contract — required, when checking closed work items.
+  The standalone work-index checker mirrors calendar-month and filled Outcome semantics, without the other wiki checks.
+  Source: [body/work_index.py](body/work_index.py)
+
 - depends on `bc-wiki-maintain`'s contract — required, when generated map links.
   Generated map links rely on bc-wiki-maintain's existing links parser and resolver to participate in the vault graph.
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)
@@ -116,6 +120,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-domain-modeling](../bc-domain-modeling/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Resolves glossary and decisions in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md)
+
+- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): depends on this concept's contract — required, when filing rejected findings in a project with work items.
+  Uses the generated work-item rules for archive placement of rejected items.
+  Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
 
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.
   Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule.

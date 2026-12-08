@@ -514,22 +514,22 @@ def folder_entries(folder: Path, project: Path, found: list[dict]) -> list[Path]
     return entries
 
 
-def stage_items(stage: Path, done: bool, project: Path, found: list[dict]) -> list[Path]:
-    """Items in one stage folder; in the done folder, items sit inside month folders."""
+def stage_items(stage: Path, closed: bool, project: Path, found: list[dict]) -> list[Path]:
+    """Items in one stage folder; in closed folders, items sit inside month folders."""
     entries = folder_entries(stage, project, found) if stage.is_dir() else []
-    if not done:
+    if not closed:
         return entries
     items: list[Path] = []
     for entry in entries:
         if entry.is_dir() and MONTH_FOLDER_RE.match(entry.name):
             items.extend(folder_entries(entry, project, found))
-        elif entry.is_dir() and not WORK_ITEM_NAME_RE.match(entry.name):
+        elif entry.is_dir() and (re.fullmatch(r"\d{4}-\d{2}", entry.name) or not WORK_ITEM_NAME_RE.match(entry.name)):
             found.append(finding("error", "done-month-folder", entry, project,
-                                 "month folder name is not YYYY-MM.", "rename it to the item's finishing month, e.g. 2026-03"))
+                                 "month folder name is not a valid YYYY-MM.", "rename it to the item's closing month, e.g. 2026-03"))
             items.extend(folder_entries(entry, project, found))
         else:
             found.append(finding("error", "done-month-folder", entry, project,
-                                 "item sits directly in the done folder.", "git mv it into a <year>-<month>/ folder"))
+                                 "item sits directly in a closed folder.", "git mv it into a <year>-<month>/ folder"))
             items.append(entry)
     return items
 
@@ -568,7 +568,7 @@ def work_findings(project: Path, table: dict[str, str], agents_text: str) -> lis
         if stage in seen_stages:
             continue  # two roles hand-edited to one path: count its items once
         seen_stages.add(stage)
-        for item in stage_items(project / table[role], role == "work-done", project, found):
+        for item in stage_items(project / table[role], role in {"work-done", "work-dropped"}, project, found):
             number = item_name_number(item)
             if number is not None:
                 numbered.setdefault(number, []).append(item)

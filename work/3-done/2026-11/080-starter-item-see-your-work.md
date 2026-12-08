@@ -13,6 +13,8 @@ Ready for agent: yes
 
 Owner answer 2026-11-28: (a) an opt-in starter item offered at setup with the others.
 
-- **Starter item.** A new entry in `concepts/bc-setup-project/body/starter-items.md` (same shape as the others: heading, when it applies, `## Steps`, `## Outcome
+- **Starter item.** A new entry in `concepts/bc-setup-project/body/starter-items.md` (same shape as the others: heading, when it applies, `## Steps`, `## Outcome`).
+
+## Outcome
 
 Setup offers an opt-in `see-your-work` starter item ([starter-items.md](../../../concepts/bc-setup-project/body/starter-items.md#see-your-work), offered unchecked in [SKILL.md](../../../concepts/bc-setup-project/body/SKILL.md) step 4); the scaffold's work-item reasons now say "your dashboard shows it (`work_index.py --json` carries it)" and name `work/README.md` where its table shows the thing ([MIGRATIONS](../../../concepts/bc-setup-project/body/MIGRATIONS.md#dashboard-reasons-that-point-somewhere)). Pressure test: Terra low, changed 3/3 vs master 0/3 ([results](../../../concepts/bc-setup-project/tests/pressure-see-your-work-results-2026-11-28.md)). Left alone (out of scope): "the owner's dashboard" reasons in `bc-plan-to-pipeline` and `bc-pipeline-to-done` bodies.

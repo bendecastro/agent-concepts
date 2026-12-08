@@ -44,7 +44,7 @@ def fixture(root):
         "work/2-active/025-dashboard-data/plan.md": ACTIVE,
         "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\nBuilt by: pi · anthropic/claude-opus-5-5:low\nPlanned by: antigravity · Gemini 4 Neon (High)\nReviewed by: codex · openai-codex/gpt-6.1-terra:high\n",
         "work/3-done/2026-11/001-base/plan.md": DONE,
-        "work/4-dropped/002-gone.md": "# Gone\n\nWhy: g.\n\n## Outcome\n\nNot needed.\n",
+        "work/4-dropped/2026-11/002-gone.md": "# Gone\n\nWhy: g.\n\n## Outcome\n\nNot needed.\n",
     }
     for path, text in files.items():
         (root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +107,7 @@ def test_json_writes_no_files(tmp_path):
     assert snapshot(tmp_path) == before
 
 
-def test_check_and_default_ignore_closed_items_as_before(tmp_path):
+def test_check_and_default_accept_valid_closed_items(tmp_path):
     fixture(tmp_path)
     assert run(tmp_path).returncode == 0
     assert "025-dashboard-data" in (tmp_path / "work/README.md").read_text()

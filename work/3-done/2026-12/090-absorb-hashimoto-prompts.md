@@ -18,7 +18,7 @@ Decisions settled in the grill (owner's answers, 2026-12-03):
   - Account for `bc-code-review` (its "Findings are not obligations" and guard-labelling clauses) so the pass does not remove what review requires, and for consumers of the ladder in `RELATIONSHIPS.md`, including `bc-pipeline-to-done` and `bc-subagent-driven-development` worker contracts that must name the pass.
 - **Commit series, in `bc-finishing-development-branch`.** Optional step, used only before a PR or push someone will review; never for local-only merges. Commits neither tiny nor one large commit, each shipping a reviewable piece of work. Each commit passes the fast checks (typecheck, lint, unit tests) on its own; the full suite runs only on the final tip. No work lost: before rewriting, record the original tip, and prove the restructured tip's tree equals the original tree (`git diff --quiet <orig> <new>`).
 - **Tone line, in `bc-handoff` only.** The handoff is written for a capable, trusted agent and skips defensive over-instruction; cite AGENTS.md § Spirit for the reason. Not applied to subagent task packets (they carry hard constraints on purpose).
-- **Source.** Mitchell Hashimoto’s four prompts are transcribed verbatim in [Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md); move it to `ingested/` when the concepts land, and record provenance in each `CONCEPT.md`.
+- **Source.** Mitchell Hashimoto’s four prompts are transcribed verbatim in [Goated Prompts](../../../docs/research/raw/ingested/hashimoto-goated-prompts.md); move it to `ingested/` when the concepts land, and record provenance in each `CONCEPT.md`.
 - **Wording.** Adapt blocks from `bc-prompting-agents`; each new rule states its why.
 - **Test seams.** Simplification pass: a scenario where a finished diff contains an overdefensive check, a one-time helper and a redundant test, plus a control diff with nothing to simplify (the agent must say so and change nothing). Commit series: a scenario with one large commit before a PR; graded on the git history (each commit passes fast checks, tree equal to the original) and a control with a local-only merge (no restructuring). Graded on artifacts, the baseline blind to the concept, on the model in the private pressure-test file.
 - **State model.** None: instruction text only.
@@ -43,3 +43,7 @@ Decisions settled in the grill (owner's answers, 2026-12-03):
   Review: re-review found one grading mismatch, fixed in bb91383 after owner accepted the narrowed control bar
   Rounds: 2
 - [x] **Deploy and record.** Blocked by: Pressure tests, Handoff tone line. Done when status frontmatter, `docs/status.md`, `index.md` and `.bc-agent/log.md` are updated, the source moved to `ingested/`, the gate passes and the change is committed. Out of scope: the release.
+
+## Outcome
+
+Landed on 2026-12-03 (`b40a0d36`). The source was ingested and the simplification pass, optional commit-series step, and trusted handoff tone were adopted in their respective concepts. The recorded gate passed (790 passed, 5 skipped); review verified the tightened pressure-test trigger and the owner accepted the narrowed control rubric. The closing commit records deployment.

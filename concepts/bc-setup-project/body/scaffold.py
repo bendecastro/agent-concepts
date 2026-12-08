@@ -1340,7 +1340,7 @@ _BASE_ROWS = (
     ("work-planned", "work/1-planned/", "agreed work that has not started"),
     ("work-active", "work/2-active/", "work in progress; several items may be active"),
     ("work-done", "work/3-done/", "finished work, always inside a `<year>-<month>/` folder such as `2026-03/`"),
-    ("work-dropped", "work/4-dropped/", "abandoned work and rejected requests, with the reason"),
+    ("work-dropped", "work/4-dropped/", "abandoned work and rejected requests by closing month, with the reason"),
     ("ideas", "work/0-ideas.md", "undecided ideas and observations, one line each"),
     ("decisions", "docs/decisions/", "one numbered decision record per file"),
     ("research", "docs/research/", "one `<date>-<slug>/` folder per investigation"),
@@ -1478,13 +1478,13 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 - **Finished items go into `work/3-done/<year>-<month>/`** (for example `work/3-done/2026-03/`);
   create the month folder when it is missing, and never put an item directly in `3-done/`.
   Why: one rule from the first item on means the folder never needs reorganizing.
-- **Dropped work and rejected requests go to `work/4-dropped/`**, with the reason under
+- **Dropped work and rejected requests go to `work/4-dropped/<year>-<month>/`**, using the closing month, with the reason under
   `## Outcome`. Why: a recorded "no, because" stops the same idea being re-argued.
   Asked to delete an item instead, move it anyway and write what you know, even if that is
   only "Dropped <date>; no reason given". Why: a deleted item frees its number for reuse, so
   older references to that number would point at a different item.
 - **Names are `<3-digit number>-<slug>`**, for example `012-search-ranking`. The next number
-  is the highest number in any status folder, including the month folders under `3-done/`,
+  is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
   plus one. Why: a short number is easy to cite and survives a rename of the slug.
 __WORKTREE_NUMBERING_RULE__
 - **A small item is one file; a large one is a folder** `NNN-slug/` holding `plan.md` (its
@@ -1495,7 +1495,7 @@ __WORKTREE_NUMBERING_RULE__
   stages listed in order on the `Stages:` line below. Run `python3 .bc-agent/scripts/work_index.py`
   after adding, moving or changing an item or `work/order.md`; it rebuilds the table in
   [work/README.md](../work/README.md) in the order described below, and `--check` fails while
-  it is stale.
+  it is stale or a closed item is outside its `YYYY-MM/` folder or has no filled `## Outcome`.
   On a merge conflict inside the work-index markers, take either side and re-run the script.
   Why: the order of the pipeline is visible on one page without a second list to keep in step.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
@@ -1676,7 +1676,7 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 | Resume an active item | Replace or add the `Held by:` line with your own in your first commit on it. |
 | Stop working on an item | Even with steps left: remove your `Held by:` line and commit. |
 | Finish a step | Check its box in the item, add its `Review:` and `Gate:` lines (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. |
-| Finish or drop an item | Only once the work is on the main branch and its full checks passed (until then the remaining review fixes and checks stay unticked steps; a worker in a worktree never moves an item). Fill `## Outcome`, ending a finished item's with the `Spent:` line `python3 .bc-agent/scripts/work_spent.py <item-name>` prints (see Work items), remove the `Held by:` line, then `git mv` it to its done month folder or to `4-dropped/`, then run `python3 .bc-agent/scripts/work_index.py`. |
+| Finish or drop an item | Only once the work is on the main branch and its full checks passed (until then the remaining review fixes and checks stay unticked steps; a worker in a worktree never moves an item). Fill `## Outcome`, ending a finished item's with the `Spent:` line `python3 .bc-agent/scripts/work_spent.py <item-name>` prints (see Work items), remove the `Held by:` line, then `git mv` it into the closing `YYYY-MM/` folder under `3-done/` or `4-dropped/`, then run `python3 .bc-agent/scripts/work_index.py`. |
 | Make an architectural or hard-to-reverse choice | Add a numbered record under `docs/decisions/` from [templates/adr.md](templates/adr.md). |
 | Investigate something at length | Write it up in a dated folder under `docs/research/`. |
 __OPS_KEEP_CURRENT__| Sharpen domain vocabulary | Update `glossary.md`. |
@@ -1807,7 +1807,7 @@ The pipeline of work items. The folder an item sits in is its status:
 - [`1-planned/`](1-planned/): decided, not started.
 - [`2-active/`](2-active/): in progress.
 - [`3-done/`](3-done/): finished, filed by month.
-- [`4-dropped/`](4-dropped/): dropped, with the reason.
+- [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
 line. The table below never puts an item before what it waits for, and has four tiers: active

@@ -445,3 +445,14 @@ def test_verify_classify_refuses_a_visible_layout(tmp_path):
                             capture_output=True, text=True, check=False)
     assert result.returncode == 1
     assert "not applicable" in result.stderr
+
+
+def test_dropped_items_require_calendar_month_folders(tmp_path):
+    root = scaffold(tmp_path / "p")
+    write(root / "work/4-dropped/002-loose.md")
+    write(root / "work/4-dropped/2026-00/003-impossible/plan.md")
+    write(root / "work/4-dropped/2026-12/004-valid.md")
+    code, report = lint(root)
+    assert code == 1
+    assert [entry["path"] for entry in findings(report, "done-month-folder")] == [
+        "work/4-dropped/002-loose.md", "work/4-dropped/2026-00"]

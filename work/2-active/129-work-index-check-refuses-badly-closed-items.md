@@ -29,7 +29,7 @@ Unrelated wiki lint rules, mandatory server enforcement, replacing hooks or bulk
 
 ## Steps
 
-- [ ] **Enforce closure and migrate the reference workspace.** Done when both index copies agree, clean/invalid fixtures behave correctly, local archives pass and affected links/rules agree. Out of scope: hookup and broad parser refactors.
+- [x] **Enforce closure and migrate the reference workspace.** Done when both index copies agree, clean/invalid fixtures behave correctly, local archives pass and affected links/rules agree. Out of scope: hookup and broad parser refactors.
 - [ ] **Refuse malformed closing commits in fresh and migrated projects.** Blocked by closure enforcement. Done when staged-file Git tests, existing-hook safety, migration instructions and applicable pressure evidence pass. Out of scope: central rollout into other live checkouts.
 
 ## Outcome

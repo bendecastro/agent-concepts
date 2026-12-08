@@ -12,7 +12,7 @@ Adaptively initialize project-local agent context.
 If `~/.config/agent-concepts/overlays/bc-setup-project.md` exists, read it for this machine's tool names.
 
 - **Code, ops and hybrid use the visible layout.** Work items live in `work/` (`0-ideas.md`, then
-  `1-planned/`, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/`), decisions and research in
+  `1-planned/`, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/<year>-<month>/`), decisions and research in
   `docs/decisions/` and `docs/research/`, the vocabulary in root `glossary.md`; `.bc-agent/` holds
   agent mechanics only (instructions, map, log, conventions, references, templates, scripts). Why: people
   browse the repository, not a hidden folder, so knowledge kept out of sight goes stale.
@@ -154,7 +154,7 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
            "/work/1-planned": "Work items agreed but not started; the folder is the status"
            "/work/2-active": "Work items in progress"
            "/work/3-done": "Finished work items by month, each with its Outcome"
-           "/work/4-dropped": "Dropped work and rejected requests with the reason — check before proposing similar work"
+           "/work/4-dropped": "Dropped work and rejected requests by month with the reason — check before proposing similar work"
      ```
 
      Afterwards the lint's `qmd registration:` line reads `registered` (or `unindexed` until the

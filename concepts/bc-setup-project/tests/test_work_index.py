@@ -728,3 +728,67 @@ def test_waiting_item_that_is_also_ready_is_an_error(tmp_path):
     assert result.returncode == 1
     assert "1-planned/004-both.md" in result.stderr
     assert "Waiting on owner" in result.stderr and "Ready for agent" in result.stderr
+
+
+def test_check_refuses_loose_dropped_folder_item_even_with_current_index(tmp_path):
+    path = "4-dropped/321-abandoned/plan.md"
+    fixture(tmp_path, {f"work/{path}": "# Stopped\n\n## Outcome\n\nSuperseded.\n"})
+    assert run(tmp_path).returncode == 0
+    before = readme(tmp_path)
+    result = run(tmp_path, "--check")
+    assert result.returncode == 1, result.stderr
+    assert path in result.stderr
+    assert "YYYY-MM" in result.stderr
+    assert "out of date" not in result.stderr
+    assert readme(tmp_path) == before
+
+
+def test_check_reports_all_closure_errors_with_stale_index_and_keeps_dashboard_data(tmp_path):
+    import json
+
+    fixture(tmp_path, {
+        "work/3-done/2026-03/001-complete.md": "## Outcome\n\nShipped.\n",
+        "work/4-dropped/2026-12/002-cancelled/plan.md": "## Outcome\n\nNo longer needed.\n",
+        "work/4-dropped/2026-12/002-cancelled/evidence.md": "## Outcome\n\n<placeholder>\n",
+        "work/4-dropped/2026-12/README.md": "Archive metadata.",
+        "work/3-done/.gitkeep": "",
+        "work/1-planned/003-followup.md": item("v1", "Next.", blocked_by="001-complete"),
+    })
+    assert run(tmp_path).returncode == 0
+    assert run(tmp_path, "--check").returncode == 0
+    data = json.loads(run(tmp_path, "--json").stdout)
+    archived = {entry["path"]: entry["outcome"] for entry in data["items"] if entry["outcome"]}
+    assert archived == {"3-done/2026-03/001-complete.md": "Shipped.",
+                        "4-dropped/2026-12/002-cancelled/plan.md": "No longer needed."}
+    (tmp_path / "work/3-done/2026-13").mkdir()
+    bad = tmp_path / "work/3-done/2026-13/004-wrong.md"
+    bad.write_text("## Outcome\n\n<!-- Hide me -->\n<placeholder>\n\n# Appendix\nNot the outcome.\n")
+    result = run(tmp_path, "--check")
+    assert result.returncode == 1
+    assert "3-done/2026-13/004-wrong.md: git mv" in result.stderr
+    assert "3-done/2026-13/004-wrong.md: write" in result.stderr
+    assert "out of date" in result.stderr
+
+
+def test_check_archive_month_and_outcome_property(tmp_path):
+    from itertools import count
+    from hypothesis import given, settings, strategies as st
+
+    cases = count()
+
+    @settings(deadline=None, derandomize=True, max_examples=30)
+    @given(st.integers(0, 15), st.sampled_from(("3-done", "4-dropped")), st.booleans(),
+           st.sampled_from(("", "  \n", "<!-- hidden -->\n", "<template>\n", "`illustration`\n",
+                            "```text\nLooks real inside code.\n```\n", "Finished with notes.\n")))
+    def check(month, archive, folder_item, body):
+        path = f"{archive}/2026-{month:02d}/" + ("012-complete/plan.md" if folder_item else "012-complete.md")
+        root = fixture(tmp_path / str(next(cases)), {f"work/{path}": f"# Work\n\n## Outcome\n\n{body}"})
+        assert run(root).returncode == 0
+        result = run(root, "--check")
+        valid_month = 1 <= month <= 12
+        valid_outcome = body == "Finished with notes.\n"
+        assert (f"{path}: git mv" in result.stderr) != valid_month
+        assert (f"{path}: write" in result.stderr) != valid_outcome
+        assert result.returncode == (0 if valid_month and valid_outcome else 1)
+
+    check()

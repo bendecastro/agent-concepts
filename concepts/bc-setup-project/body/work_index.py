@@ -85,9 +85,13 @@ DEPENDENCIES_REQUIRED_FROM = "2026-11-28"
 START = "<!-- work-index:start -->"
 END = "<!-- work-index:end -->"
 COMMAND = "python3 .bc-agent/scripts/work_index.py"
-ITEM_NAME = re.compile(r"^\d{3}-")
+ITEM_NAME = re.compile(r"^\d{3,}-")
 ORDER_LINE = re.compile(r"^[ \t]*[0-9]+\.[ \t]+([0-9]{3}-[^ \t]+)[ \t]*$")
 MONTH = re.compile(r"^\d{4}-\d{2}$")
+# Closure validation follows bc-wiki-maintain; the scaffolded checker runs standalone.
+MONTH_FOLDER_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+INLINE_CODE_RE = re.compile(r"(`+)([^`\n]*?)\1")
+FENCE_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
 LINK = re.compile(r"!?\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)")
 ABBREVIATION = re.compile(r"\b(?:e\.g|i\.e|vs|etc|Mr|Mrs|Ms|Dr)\.$", re.I)
 WHY_LIMIT = 160
@@ -226,7 +230,12 @@ def placement_key(item: dict, tier: int, stages: tuple[str, ...], kind_bands: tu
 
 def entries(work: Path, folder: str) -> list[str]:
     path = work / folder
-    return sorted(name.name for name in path.iterdir() if ITEM_NAME.match(name.name)) if path.is_dir() else []
+    return sorted(entry.name for entry in path.iterdir() if is_item(entry)) if path.is_dir() else []
+
+
+def is_item(entry: Path) -> bool:
+    return bool(ITEM_NAME.match(entry.name)) and (
+        (entry.is_dir() and not MONTH.fullmatch(entry.name)) or (entry.is_file() and entry.suffix == ".md"))
 
 
 def first_sentence(why: str) -> str:
@@ -293,6 +302,69 @@ def archive_folders(work: Path, top: str) -> list[str]:
     if (work / top).is_dir():
         folders += [f"{top}/{m.name}" for m in (work / top).iterdir() if m.is_dir() and MONTH.match(m.name)]
     return folders
+
+
+def without_code(value: str) -> str:
+    """Mask fenced blocks and inline code while preserving line structure."""
+    visible: list[str] = []
+    fence_char: str | None = None
+    fence_length = 0
+    for line in value.splitlines(keepends=True):
+        match = FENCE_RE.match(line)
+        if fence_char is not None:
+            if match and match.group(1)[0] == fence_char and len(match.group(1)) >= fence_length:
+                fence_char = None
+                fence_length = 0
+            visible.append("\n" if line.endswith("\n") else "")
+            continue
+        if match:
+            fence_char = match.group(1)[0]
+            fence_length = len(match.group(1))
+            visible.append("\n" if line.endswith("\n") else "")
+            continue
+        visible.append(INLINE_CODE_RE.sub(lambda match: "".join("\n" if char == "\n" else " " for char in match.group(0)), line))
+    return "".join(visible)
+
+
+def outcome_filled(content: str) -> bool:
+    """True when `## Outcome` has text other than comments or the template's `<...>` placeholder."""
+    match = re.search(r"^## Outcome[ \t]*$", content, re.M)
+    if not match:
+        return False
+    section = re.split(r"^#{1,2} ", content[match.end():], maxsplit=1, flags=re.M)[0]
+    section = re.sub(r"<!--.*?-->", "", section, flags=re.S)
+    return any(line.strip() and not re.fullmatch(r"<[^>]*>", line.strip()) for line in section.splitlines())
+
+
+def closed_item_errors(work: Path) -> list[str]:
+    errors = []
+    for status in ("3-done", "4-dropped"):
+        stage = work / status
+        if not stage.is_dir():
+            continue
+        for entry in sorted(stage.iterdir()):
+            if entry.name.startswith("."):
+                continue
+            if is_item(entry):
+                candidates = [entry]
+            elif entry.is_dir():
+                candidates = [entry / name for name in entries(work, f"{status}/{entry.name}")]
+            else:
+                continue
+            for item in candidates:
+                if item.is_dir():
+                    body = item / "plan.md"
+                elif item.is_file() and item.suffix == ".md":
+                    body = item
+                else:
+                    continue
+                path = body.relative_to(work).as_posix()
+                if item.parent == stage or not MONTH_FOLDER_RE.fullmatch(item.parent.name):
+                    errors.append(f"{path}: git mv {item.relative_to(work).as_posix()} into "
+                                  f"{status}/YYYY-MM/ using the item's closing month (01–12)")
+                if not body.is_file() or not outcome_filled(without_code(read_text(body))):
+                    errors.append(f"{path}: write what happened, or why it was dropped, under ## Outcome")
+    return errors
 
 
 def closed_names(work: Path) -> dict[str, str]:
@@ -893,11 +965,14 @@ def main(argv: list[str]) -> int:
     if "--ideas-reminder" in argv and not check and "--json" not in argv:
         print_ideas_reminder(work)
         return 0
+    closure_errors = []
     try:
         project = work.resolve().parent
         if "--json" in argv:
             print(json.dumps(work_data(work, read_stages(project)), ensure_ascii=False, indent=2))
             return 0
+        if check:
+            closure_errors = closed_item_errors(work)
         kind_bands = read_kind_order(project)
         block = build_block(work, read_stages(project), kind_bands)
         readme_path = work / "README.md"
@@ -919,7 +994,9 @@ def main(argv: list[str]) -> int:
         elif updated != readme:
             readme_path.write_bytes(updated.encode("utf-8"))
     except (WorkIndexError, OSError, UnicodeDecodeError) as error:
-        print(f"work-index: {error}", file=sys.stderr)
+        closure_errors.append(str(error))
+    if closure_errors:
+        print("work-index: " + "\n".join(closure_errors), file=sys.stderr)
         return 1
     return 0
 

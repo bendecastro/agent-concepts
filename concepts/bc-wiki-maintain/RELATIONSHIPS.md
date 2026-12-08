@@ -25,6 +25,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when checking closed work items.
+  The standalone work-index checker mirrors calendar-month and filled Outcome semantics, without the other wiki checks.
+  Source: [bc-setup-project/body/work_index.py](../bc-setup-project/body/work_index.py)
+
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated map links.
   Generated map links rely on bc-wiki-maintain's existing links parser and resolver to participate in the vault graph.
   Source: [bc-setup-project/CONCEPT.md](../bc-setup-project/CONCEPT.md#design-decisions)

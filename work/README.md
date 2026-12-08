@@ -6,7 +6,7 @@ The pipeline of work items. The folder an item sits in is its status:
 - [`1-planned/`](1-planned/): decided, not started.
 - [`2-active/`](2-active/): in progress.
 - [`3-done/`](3-done/): finished, filed by month.
-- [`4-dropped/`](4-dropped/): dropped, with the reason.
+- [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
 line. The table below never puts an item before what it waits for, and has four tiers: active
@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 4/5 |
-| 2 | [129-work-index-check-refuses-badly-closed-items](2-active/129-work-index-check-refuses-badly-closed-items.md) | active, ready for agent | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | 0/2 |
+| 2 | [129-work-index-check-refuses-badly-closed-items](2-active/129-work-index-check-refuses-badly-closed-items.md) | active, ready for agent | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | 1/2 |
 
 - [Ideas](0-ideas.md): 12, no review recorded
 - [Done](3-done/): 126

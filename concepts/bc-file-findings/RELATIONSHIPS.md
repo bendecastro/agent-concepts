@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
 
+- depends on `bc-setup-project`'s contract — required, when filing rejected findings in a project with work items.
+  Uses the generated work-item rules for archive placement of rejected items.
+  Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
+
 ## Incoming
 
 - incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): loads this concept — required, when filing chosen, rejected and remaining candidates.

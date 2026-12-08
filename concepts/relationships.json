@@ -87,6 +87,24 @@
       "to": "bc-wiki-maintain",
       "relation": "depends_on_contract",
       "required": true,
+      "when": "checking closed work items",
+      "source": "concepts/bc-setup-project/body/work_index.py",
+      "reason": "The standalone work-index checker mirrors calendar-month and filled Outcome semantics, without the other wiki checks."
+    },
+    {
+      "from": "bc-file-findings",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "filing rejected findings in a project with work items",
+      "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
+      "reason": "Uses the generated work-item rules for archive placement of rejected items."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "depends_on_contract",
+      "required": true,
       "when": "generated map links",
       "source": "concepts/bc-setup-project/CONCEPT.md#design-decisions",
       "reason": "Generated map links rely on bc-wiki-maintain's existing links parser and resolver to participate in the vault graph."

@@ -11,4 +11,4 @@ Recurring project commands, run from the repository root.
 | `python3 scripts/lint.py --write-relationships` | Regenerate each concept's `RELATIONSHIPS.md`. |
 | `python3 scripts/portability-check.py` | Prove a fresh clone works for someone who is not its author. |
 | `python3 scripts/deploy-local-skills.py` | Deploy concept skills through relative symlinks. |
-| `python3 .bc-agent/scripts/work_index.py` | Rebuild the work table in `work/README.md` (`--check` fails while stale). |
+| `python3 .bc-agent/scripts/work_index.py` | Rebuild the work table in `work/README.md` (`--check` fails for stale tables and malformed closures). |
