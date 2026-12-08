@@ -6,7 +6,7 @@ deployed: 2026-08-19
 ---
 # Concept: unslop
 
-Model-invoked discipline for removing the tells that make human-facing
+Model-invoked discipline for removing the tells that make human-facing English
 text read as machine-generated, and for putting specifics back where the
 tells were. Covers shipped prose (docs, READMEs, announcements, copy,
 research writeups) and shipped artifacts (commit messages, PR and issue

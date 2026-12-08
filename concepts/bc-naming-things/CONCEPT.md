@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # Case G 3/3 WITH pass (3/3 WITHOUT fail) + Case H positive control pass on Terra low (2026-12-07); Cases A–F not run
-tested: 2026-12-07
+test_status: pass # 2026-12-08: library style 2/2 both arms (not proven); dictated and fresh-name controls rerun (tests/pressure-library-style-results.md); prior: Case G 3/3 WITH pass (3/3 WITHOUT fail) + Case H positive control pass on Terra low (2026-12-07); Cases A–F not run
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: bc-naming-things
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked advisory criteria for clear domain and public code names, applied at first choice or during an explicit audit/rename. Local variables and one-line fixes are excluded.
 
 ## Design decisions
+
+- **Scope (2026-12-08, item 124).** The description makes project conventions and language idioms explicit; the blind library case already followed them, so the body rules are unchanged.
 
 - Own naming criteria, not vocabulary persistence, conflict reconciliation or ADR policy: those remain in [bc-domain-modeling](../bc-domain-modeling/body/SKILL.md). The reply lists choices without adding an approval gate; existing reconciliation still applies to conflicts.
 - Eight rules and a cold-read test keep the entry lean. Existing-project audit and safe compatibility migration live in `body/rename-recipe.md`, loaded only for that mode.

@@ -2869,3 +2869,5 @@ The unchanged driver body wrote both agent headers and both result lines in 3/3 
 Work item 117 adds evidence-backed idea verdicts to the existing approval plan, files approved promotions unplanned, and records the last review of the remaining ideas. Terra low: updated 3/3 vs blind 1/3, plus both regressions passed after one wording tune.
 ## [2026-12-08] implement | audit performance against agreed targets
 Measure locally before explaining slowness; scope lenses by project type, record audit gaps, and drop work when its largest baseline meets target. Align the council briefs and public guides. Terra low: 4/4 new, 4/4 legacy and 2/2 council dry runs passed.
+## [2026-12-08] implement | Scope seven skills to what their bodies support (124)
+Made review portable across spec and diff sources, worker packets project-runner-aware, labs interface-aware and handoffs explicit about cross-machine transfer. Scoped reflection to Pi, naming to host conventions and idioms, and unslop to English. Away-case evidence and incomplete home reruns are in the concept test results and item outcome.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict
-tested: 2026-11-19
+test_status: partial # 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: bc-self-improve
@@ -11,6 +11,8 @@ Renamed from `retro` on 2026-11-19 (owner choice; no alias). Tests below ran und
 Owner-invoked retrospective over one Pi session or a batch of them. It reads targeted slices of the session logs, child-run transcripts, swarm manifests and a session time report when the machine has one, then proposes environment changes — checks, review standards, concept/kernel clauses, Scripts tools, owner-stated memory — ordered by severity, each with a named home and a recurrence count. It changes nothing until the owner picks. Adapted from Matt Pocock's `retro` skill (MIT).
 
 ## Design decisions
+
+- **Scope (2026-12-08, item 124).** The description promises retrospective support for Pi sessions only; the blind other-harness consumer already asked for transcript evidence, so no behavior change was justified.
 
 - **Loads `bc-file-findings` when a pick becomes later project work (2026-11-28, item 056-file-findings-module).** A picked proposal not acted on now is filed through the module (`Source: self-improve`) and its decision line names the item.
 - **Renamed from `bc-agent-reflect` (2026-11-24, owner decision).** In `bc-setup-project` "agent" means the `.bc-agent/` folder; here it meant the AI agent, and this skill never touches that folder. Old name stays as a deploy alias; the report directory, `BC_AGENT_REFLECT_REPORT_DIR`, the weekly job and the reminder extension keep their names so stored reports and timers keep working.

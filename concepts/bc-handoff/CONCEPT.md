@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested
-tested: 2026-08-21
+test_status: partial # 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested
+tested: 2026-12-08
 deployed: 2026-08-21
 ---
 # Concept: handoff
@@ -15,6 +15,8 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+- **Scope (2026-12-08, item 124).** On a different machine, pickup needs the destination path after copying or syncing the ignored handoff, or the document itself from chat. Local capture and pickup are unchanged.
 
 - **One trigger rule, not a list of cases: the context has to survive
   something the live session cannot.** Pocock's docs enumerate four

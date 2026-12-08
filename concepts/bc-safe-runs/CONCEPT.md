@@ -1,14 +1,16 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
-tested: 2026-11-28
+test_status: partial # 2026-12-08: Rust worker 3/3 vs blind 1/3; packet-only 3/3; Python builder rerun timed out (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
+tested: 2026-12-08
 deployed: yes
 ---
 # Concept: safe-runs
 
-Model-invoked module that holds the storage-safe run rules (guarded test runner, no custom `--basetemp`, temp-file cleanup, `mktemp -d` scratch never under `/tmp`, targeted tests while working, storage health check before full suites, worktrees and fan-out), the packet line that carries them into worker and reviewer tasks, and the rule to prove a worktree's commits are in `HEAD` before removing it.
+Model-invoked module that holds the storage-safe run rules (project test runner, guarded pytest without custom `--basetemp`, temp-file cleanup, `mktemp -d` scratch never under `/tmp`, targeted tests while working, storage health check before full suites, worktrees and fan-out), the packet line that carries them into worker and reviewer tasks, and the rule to prove a worktree's commits are in `HEAD` before removing it.
 
 ## Design decisions
+
+- **Scope (2026-12-08, item 124).** The worker packet names the project runner. Pytest keeps its guard and fixture rules; other runners put temporary and build output in scratch. The kernel contract remains the common storage-safety floor, and inline fallbacks use the same runner-aware wording.
 
 - **One home instead of eleven restatements (2026-11-28, item 054-safe-runs-module).** Children and installed-alone skills do not load the agent kernel, so 11 skills restated its Storage safety rules in drifting wording and 6 restated the worktree-removal proof; `bc-find-bugs`, `bc-council-find-bugs` and `bc-prototype` ran code without them. Callers load this skill directly or pass it to a worker. The command-running instructions keep an identical inline fallback line under 40 words, so a skipped or missing load still leaves a safe default. Why under 40 words: the repeated-text lint ignores shorter paragraphs, so the fallback does not reintroduce the warnings this module removed.
 - **Derived from the kernel, not a replacement for it.** The rules derive from the `agent-kernel` Storage safety and Verification sections; the kernel keeps its copy because it is always loaded where installed. The `depends_on_contract` edge to `agent-kernel` marks that a kernel change must update this module and the fallbacks. The test-runner and scratch-folder passages are derived restatements, not identical copies, so they carry `repeated-text-allow: agent-kernel` markers instead of `copy-of`. The kernel is always-injected instruction text, not a skill body that can carry a `copy-of` contract across install targets.
