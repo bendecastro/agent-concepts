@@ -2946,3 +2946,6 @@ Terra low held the missing slowdown target and already-met baseline stops (3/3 w
 
 ## [2026-12-08] test | 0.10.0 release: pre-tag pressure tests and stranger end-to-end
 Stall-check and item 123 target branches held before tagging; stranger end-to-end on npm next passed every rubric check. Filed 127, 128 (private-vs-public), 129 (from another session), 130 (scaffold gate installs into system Python).
+
+## [2026-12-08] implement | file self-improve findings 131-133
+Owner picked all three proposals of the 0.10.0 release-session self-improve review: 131 (lint and pi_sandbox catch host paths in evidence; replaces the ideas line), 132 (publish check covers release tags and promotion), 133 (macOS fresh-install hang leaves a log). Each is planned and ready for agent.
