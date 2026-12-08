@@ -36,8 +36,8 @@ visible-layout files, leaves every existing file byte-identical (including a cus
 
 `scaffold.py --migrate` moves one project to the visible layout (work package W4 of
 the visible-layout plan (work item `018-bc-init-agent-visible-layout`)). The agent
-procedure, including the rule for each judgment class, is in the skill body under
-"Migrate an existing project"; this section records what the script does and does not do.
+procedure, including the rule for each judgment class, is in
+[Migrate an existing project](migrate-existing-project.md); this section records what the script does and does not do.
 
 - Without `--apply` it writes nothing and prints the plan. With `--apply` it performs the plan,
   stages it and does not commit.

@@ -2883,3 +2883,6 @@ Moved the recovery ladder and gate rules verbatim behind entry pointers (12,100 
 
 ## [2026-12-08] implement | load SEO playbooks by diagnosis
 Moved all 11 playbooks verbatim to topic references (26,126 → 13,417 bytes). Terra low loaded only the matching playbook in 11/11 cases; the strict existing regression passed 3/5 with two rationale omissions also reproduced on the original entry.
+
+## [2026-12-08] implement | load project setup reference by case
+Moved migration, scaffold-output and existing-project validation details out of the entry (33,413 → 24,829 bytes), retaining refusal and approval routes without changing scaffold code. Terra low passed all four moved-case checks, including the fresh-preview and ops gate fixtures.

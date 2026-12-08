@@ -47,7 +47,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-safe-runs](../concepts/bc-safe-runs/CONCEPT.md) | pressure | 2026-12-08 | yes |
 | [bc-self-improve](../concepts/bc-self-improve/CONCEPT.md) | pressure | 2026-12-08 | yes |
 | [bc-seo](../concepts/bc-seo/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-12 |
-| [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-11-28 | 2026-06-21 |
+| [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-11-25 | yes |
 | [bc-swarm](../concepts/bc-swarm/CONCEPT.md) | pressure | 2026-11-28 | 2026-11-28 |
 | [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-11-28 | yes |
