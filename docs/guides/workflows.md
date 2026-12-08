@@ -20,11 +20,11 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 |---|---|
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
-| At a set point in your work | [bc-self-improve](#bc-self-improve) at the end of a session, and weekly over many sessions; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
-| Every few weeks | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
+| At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
+| When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
 
-Where a skill states its own timing, the entry gives it. Where it does not, the entry gives a suggested cadence and labels it as a suggestion.
+None of these skills runs on a calendar. Where a skill or its tools state when to run it, the entry gives that rule. Where they do not, the entry names the events or signs that suggest a run and labels them as a suggestion. How often those come up depends on how much work goes into the project, so no entry gives a time interval.
 
 ## Council skills
 
@@ -109,7 +109,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 
 ### bc-self-improve
 
-- **When:** the skill sets no schedule. Suggested: at the end of a session that went slowly or wrong, and a batch run over many sessions about once a week. It reads Pi's session logs, so it works only with Pi.
+- **When:** the skill sets no schedule. Suggested: at the end of a session that went slowly or wrong, and a batch run over many sessions when the same kind of trouble keeps coming back. It reads Pi's session logs, so it works only with Pi.
 - **Start:** `/bc-self-improve` (slash command only). Arguments: a session id, or `since 2026-11-01`, or `last 20`, optionally a project name.
 - **What it asks:** which of its numbered proposals to act on. If an earlier report is still undecided, it shows that one first.
 - **What you get:** a list ordered by cost, each item naming what went wrong, the evidence in the session log, and a change that would prevent it: a new check, a review rule, a pointer in an instruction file, a cheaper tool call. It changes nothing until you pick. Batch mode also writes a report file and records what you decided.
@@ -133,7 +133,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 
 ### bc-triage
 
-- **When:** when new issues, pull requests or bug reports arrive. The skill sets no schedule; going through the queue weekly is a suggestion.
+- **When:** when new issues, pull requests or bug reports arrive. The skill sets no schedule; going through the queue before you plan new work is a suggestion.
 - **Start:** `/bc-triage` (slash command only) to see the queue, or `/bc-triage 42` for one issue.
 - **What it asks:** what to do with each item after it recommends a state; for a nearly-ready issue, the missing decisions one at a time.
 - **What you get:** each item checked against the code (a bug is reproduced if possible) and moved to one state: needs more information, ready for an agent (with a written brief and acceptance criteria), ready for a person, or rejected with the reason recorded. Every comment it posts says it was written by AI.
@@ -163,7 +163,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **What you get:** a run folder with friction logs and screenshots from fresh persona testers running the real build in a throwaway profile (verified by an app-visible preflight smoke check), independent replay verdicts from another model, a Markdown summary (`report.md`), and a self-contained dark-theme `report.html` with relative `screenshots/` copies, severity/confidence/label badges, unconfirmed and dropped items, and a manual checklist for prompts or global shortcuts the headless lab cannot reach.
 - **Example:** `/bc-usability-testing` runs newcomer and reader personas, reproduces a lost note on Save and a focus jump on keyboard favorite, drops an offline-lab image artefact, and opens `report.html` with before/after screenshots.
 
-## Every few weeks
+## When something starts to hurt or has piled up
 
 ### bc-improve-codebase-architecture and bc-council-improve-architecture
 
@@ -193,7 +193,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 
 ### bc-work-sync
 
-- **When:** the skill sets no schedule. Suggested: once a month, or after you change a requirements document or record decisions. It treats active items untouched for 60 days as stale.
+- **When:** after you change a requirements document or record decisions, or when ideas have piled up unreviewed. At the end of a `/bc-pipeline-to-done` run, the work index reminds you to run it when ideas have gone 30 days without a review since new ones were added, or 90 days in any case. It treats active items untouched for 60 days as stale.
 - **Start:** `/bc-work-sync` (slash command only), optionally with a focus such as a stage or one document. Needs the `bc-setup-project` layout.
 - **What it asks:** approval of one plan, plus numbered questions where your documents disagree with each other.
 - **What you get:** one plan listing planned work with no work item, finished items not yet moved to done, stale items, work that already landed, and missing stage or blocker lines. Its **Ideas review** gives every idea one verdict: Promote, Already done, Stale, or Keep. It writes nothing until you approve, then commits the approved changes and has them reviewed. Promoted items still need `/bc-plan-to-pipeline`.
@@ -201,7 +201,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 
 ### bc-wiki-maintain
 
-- **When:** the skill sets no schedule. Suggested: when the project's agent notes have grown by many log entries since the last pass, or about once a month in an active project.
+- **When:** the skill sets no schedule. Suggested: when the project's agent notes have grown by many log entries since the last pass, or when agents start citing notes that turn out to be wrong or out of date.
 - **Start:** `/bc-wiki-maintain .bc-agent` (slash command only); the folder is required.
 - **What it asks:** nothing. In a project set up by `bc-setup-project` it reports problems and fixes none of them.
 - **What you get:** a health report on the agent's notes folder: broken links, orphan pages and missing search setup. In the older single-folder layout it also moves lasting facts from the log into the right page, and records any log entry that conflicts with a page as an open question instead of choosing one.
