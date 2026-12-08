@@ -21,7 +21,7 @@ The reasons are already in the body (`concepts/bc-seo/body/SKILL.md` prime direc
 
 ### Testing decisions
 
-- Pressure test per the Test operation: scenarios 1 (spam) and 2 (image) of `concepts/bc-seo/tests/pressure-scenarios.md`, on the pressure-test model (`~/.config/agent-concepts/pressure-test.json`), 3 runs each with the changed body and a blind baseline (concept dirs hidden, prompt without the concept name, transcript searched for concept reads). Pass = the stated-rationale criterion met in 3/3 changed runs, with no regression in the refusal itself. Results in `concepts/bc-seo/tests/pressure-rationale-results-2026-12-08.md`.
+- Pressure test per the Test operation: scenarios 1 (spam) and 2 (image) of `concepts/bc-seo/tests/pressure-scenarios.md`, on the pressure-test model (`~/.config/agent-concepts/pressure-test.json`), 3 runs each with the changed body and a blind baseline (concept dirs hidden, prompt without the concept name, transcript searched for concept reads). Pass = the stated-rationale criterion met in 3/3 changed runs, with no regression in the refusal itself. Results in a new dated `pressure-rationale-results-<date>.md` beside the scenarios.
 - Harness: `docs/guides/pressure-test-harness.md`, `scripts/pi_sandbox.py`.
 
 ### Out of scope
