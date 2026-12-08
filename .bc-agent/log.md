@@ -2886,3 +2886,6 @@ Moved all 11 playbooks verbatim to topic references (26,126 → 13,417 bytes). T
 
 ## [2026-12-08] implement | load project setup reference by case
 Moved migration, scaffold-output and existing-project validation details out of the entry (33,413 → 24,829 bytes), retaining refusal and approval routes without changing scaffold code. Terra low passed all four moved-case checks, including the fresh-preview and ops gate fixtures.
+
+## [2026-12-08] implement | trim bc-codebase-docs entry
+Shortened the live-status incident to its lesson; the Why, source pointer and existing-log exception stay. Terra low regression held 8/8; blind rank pressure failed.

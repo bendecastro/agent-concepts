@@ -9,6 +9,7 @@ Source: owner request in chat, 2026-12-08 (skill usage recon)
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -53,3 +54,5 @@ Keep as they are unless a baseline says otherwise: the `bc-tdd` rationalizations
 
 ## Outcome
 
+
+- `bc-codebase-docs`: 7,715 → 7,601 B (−114 B). Shortened the live-status incident to its lesson; rule and exception unchanged. Terra low: 8/8 with, blind check 7 failed (0/1). See [trim regression](../../concepts/bc-codebase-docs/tests/pressure-trim-results-2026-12-08.md).

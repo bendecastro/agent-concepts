@@ -64,9 +64,8 @@ detail. Why: a README that also retells architecture and the last three
 PRs becomes a second, worse source of truth.
 
 Why live status never gets a copy: the measuring system keeps updating and
-nothing updates the prose. A docs page that said "not yet visible" kept
-saying it for days after the metrics showed a rank, and agents that read
-the docs first repeated it as fact. Only an append-only log that the
+nothing updates the prose, so readers repeat stale status as fact.
+Only an append-only log that the
 project already keeps for dated history may hold such a value; correct a
 bad entry there by appending a superseding note. A dated sentence in a
 README or docs page is still a copy. Do not invent a ledger to hold one.

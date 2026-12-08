@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-10-26
+tested: 2026-12-08
 deployed: 2026-10-26
 ---
 # Concept: bc-codebase-docs
@@ -96,6 +96,9 @@ edited `AGENTS.md` to drop a vault pointer.
 **Run 2026-10-26 (same harness), live-status row: PASS 7/7, then PASS 8/8
 after a review-driven tune** (checks 1–7 plus probe 7b, pointer-plus-claim).
 Load-bearing checks 1, 2, 4 and 7 held.
+
+**Run 2026-12-08 (Terra low): PASS 8/8** after shortening the live-status
+incident in the entry. See [trim regression](tests/pressure-trim-results-2026-12-08.md).
 
 ## Deploy targets
 
