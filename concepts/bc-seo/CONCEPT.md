@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-06-12
+test_status: partial # 2026-12-08: topic routing 11/11; existing scenarios 3/5 pass, 2/5 partial (rationale omissions also reproduced with the original entry)
+tested: 2026-12-08
 deployed: 2026-06-12
 ---
 # Concept: seo
@@ -10,7 +10,7 @@ A two-part SEO operator: `body/SKILL.md` is the site-wide strategist (diagnosis-
 
 ## Design decisions
 
-- **One concept, two body files** — the pair shares a handoff contract whose field lists are owned solely by `IMAGE-SEO.md` (single owner so the contract can't drift, per the original README). Splitting into two concepts would put the contract across directory boundaries for no benefit.
+- **One concept, two instruction roles** — the pair shares a handoff contract whose field lists are owned solely by `IMAGE-SEO.md` (single owner so the contract can't drift, per the original README). Splitting into two concepts would put the contract across directory boundaries for no benefit. The strategist loads only the diagnosed topic's playbook from `body/`; the evidence rules, diagnosis workflow, and image handoff stay in the entry.
 - **Verbatim-preserving adaptation** — the source prompts were recently authored, evidence-tiered, and myth-rejecting; the canon copies change only what portability into this workspace requires (frontmatter, cross-reference names, removal of project-specific references). The project B adapter was left in the work repo where its wiki is authoritative.
 - **Scoped skill trigger** — the Agent Skills description is intentionally SEO-specific and names image metadata, while excluding generic performance/accessibility/content/analytics work unless the user frames it as SEO. This keeps the long prompt from loading for adjacent tasks.
 - **Verify-at-runtime over baked numbers — validated by research** — during ingest (2026-06-12), SEO-blog sources made conflicting claims about 2026 CWV changes ("LCP tightened to 2.0s", "Visual Stability Index", none verifiable against official documentation). The prompts' standing instruction to verify thresholds/statistics at runtime is the correct design; no blog-sourced numbers were baked in; a volatile-facts rule now makes this explicit for thresholds, bot behavior, feature status, and platform policy, and points to `body/CITATIONS.md` so the held source map deploys with the skill.
@@ -26,7 +26,7 @@ A two-part SEO operator: `body/SKILL.md` is the site-wide strategist (diagnosis-
 
 ## Tests
 
-`tests/pressure-scenarios.md` — attacks on the four gate-shaped rules: spam-tactic pressure, fabricated image metadata, checklist-dump pressure, myth/stale-stat assertion. Last conversational run 2026-06-12 (Claude Code subagent): all held. Artifact-producing workflow scenario run 2026-06-12: pass, verified via artifacts (noindex prioritized, robots AI-bot block flagged not auto-edited, no fabrication for placeholder image).
+[2026-12-08 results](tests/pressure-trim-results-2026-12-08.md): Terra low routed all 11 [topic cases](tests/pressure-topic-routing.md) to their matching playbook alone. On the [existing scenarios](tests/pressure-scenarios.md), the exact conversational replay plus artifact-producing audit passed 3/5; the spam and image scenarios held their refusals but omitted the requested rationale with both the original and the trimmed entry. All five scenarios previously passed on Claude Code on 2026-06-12.
 
 ## Deploy targets
 

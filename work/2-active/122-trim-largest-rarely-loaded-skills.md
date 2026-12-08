@@ -9,6 +9,7 @@ Source: owner request in chat, 2026-12-08 (skill usage recon)
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -52,4 +53,7 @@ Do this after `120-trim-role-default-skills` and `121-trim-most-loaded-skills`: 
   Done when: `CONCEPT.md` files, relationship views, `index.md`, `docs/status.md` and `.bc-agent/log.md` match and lint exits 0.
 
 ## Outcome
+
+- `bc-seo`: 26,126 → 13,417 bytes. Moved all 11 playbooks without changing their rules. Terra low: 11/11 single-topic routes pass; existing scenarios 3/5 pass, 2/5 partial. The spam and image refusals held, but the stated-rationale criteria were unmet in both the trimmed and original arms. SEO step remains unticked. See [scenario verdicts](../../concepts/bc-seo/tests/pressure-trim-results-2026-12-08.md).
+- Private citations to moved SEO sections: none found in the private concepts, overlays, project notes, or configured copied-skill source checkout checked. No private files were edited.
 

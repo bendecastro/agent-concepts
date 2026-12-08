@@ -2880,3 +2880,6 @@ Moved the table-less inbox and ledger instructions verbatim. The entry is 8,285 
 
 ## [2026-12-08] implement | trim the durable-subagents entry (121)
 Moved the recovery ladder and gate rules verbatim behind entry pointers (12,100 bytes). Both recovery scenarios and the gate dry run passed on Terra low; the historical owner-overlay case was not rerun.
+
+## [2026-12-08] implement | load SEO playbooks by diagnosis
+Moved all 11 playbooks verbatim to topic references (26,126 → 13,417 bytes). Terra low loaded only the matching playbook in 11/11 cases; the strict existing regression passed 3/5 with two rationale omissions also reproduced on the original entry.
