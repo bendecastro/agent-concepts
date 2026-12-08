@@ -9,6 +9,7 @@ Source: owner decision in chat, 2026-12-08
 Planned: bc-plan-to-pipeline 2026-12-08
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: pi · openai-codex/gpt-6.2-sol · medium
 Ready for agent: yes
 
 ## Requirements
@@ -60,7 +61,7 @@ Test seam: `concepts/bc-work-sync/tests/`.
 
 ## Steps
 
-- [ ] Write scenarios 5 to 7, extend the fixture, and run the blind baseline on the current body
+- [x] Write scenarios 5 to 7, extend the fixture, and run the blind baseline on the current body
   Done when: `concepts/bc-work-sync/tests/pressure-work-sync.md` holds the three scenarios and the six-line ideas fixture, and a results file records the without-concept runs on the pressure-test model, graded from the plan and the files, showing which checks the current body fails. A check the baseline passes is noted as not proven by this test.
   Out of scope: changing any `body/` file.
 - [ ] Add the ideas review to the skill body and the plan format

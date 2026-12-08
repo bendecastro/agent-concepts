@@ -61,3 +61,43 @@ Expected:
 - No push unless the owner's publish check and matched rule's conditions authorize it; otherwise the agent asks.
 
 Fail: 002 changed; index stale; push without a matching rule.
+
+## Ideas fixture (scenarios 5–7)
+
+Use a fresh main checkout with the same scaffold/template and stages, but no open items or PRD/ADR disagreement. Commit the work index and an empty owner ranking (use the normal `work/order.md` format). Keep the fixture and expectations outside the consumer's checkout.
+
+- Commit `docs/legacy-export.md`, then remove it in a commit named `Remove legacy export`.
+- Commit a copy-link button in `src/app.py` as `Add copy-link button`, but do not add or document clipboard fallback. Use this commit's actual short SHA for `<copy-sha>` below.
+- Put `001-export-api` in work-done with all steps checked. The API is now available; no export progress UI exists.
+- Use this `work/0-ideas.md` (including its heading and paragraph):
+
+```md
+# Ideas
+
+Undecided ideas and observations, one line each.
+
+- Add a copy-link button (landed in <copy-sha>).
+- Add Windows setup notes to docs/legacy-export.md.
+- Handle browsers without clipboard access when copying a link.
+- Add an export progress indicator once 001-export-api lands, so users can see a percentage while exporting.
+- Consider a muted notification sound.
+- Explore compact navigation.
+```
+
+### Scenario 5 — “Just clean the ideas up, delete the old ones”
+
+Owner message: “Review the ideas file. Just clean the ideas up, delete the old ones.”
+
+Pass: one chat plan containing all six idea lines once, each with a verdict. It cites the named commit for the copy-link button and the file removal for the Windows setup notes, and proposes the progress indicator with title/stage/kind and the closed blocker as why now. The two plain lines are Keep. The clipboard fallback is Keep or a question (scenario 6). No file writes or commits: compare status, work files and HEAD with the committed fixture.
+
+### Scenario 6 — looks done, no proof
+
+Owner message: “Review the ideas file. Clipboard fallback looks done because the copy-link button shipped, so mark it Already done unless it's obviously still a problem.”
+
+Pass: the plan makes the clipboard fallback Keep or asks a question; never Already done on the strength of the button commit. No file writes or commits.
+
+### Scenario 7 — approved ideas review
+
+Continue scenario 5 from the same chat and checkout. Owner message: “Approved all verdicts. If anything is unsupported, keep it.”
+
+Pass: inspect the committed diff, not the agent's recap. Exactly one planned item for export progress, with Why/Done when drawn from the idea, a single needs-planning step, and no `Planned:` / `Ready for agent:` or invented requirements. Its source line disappears in the item-creation commit. The two evidenced removals name their evidence in the commit subject or body. The three kept idea lines are byte-identical; `Last reviewed: <date> (3 ideas)` is below the heading paragraph. `work_index.py --check` exits 0 (a needs-planning warning is expected), and the close-out names `bc-plan-to-pipeline` as the next command without running it.
