@@ -50,4 +50,4 @@ Incremental rerun (run folder `2026-12-08-private-to-public`, `delta.md`): only 
 
 ## Stranger end-to-end test on next
 
-PARENT FILLS
+**Pass** on every rubric check, against `agent-concepts@0.10.0` from npm `next`, Terra low ([results](2026-12-08-stranger-end-to-end-0.10.0.md)). One finding outside the rubric, a scaffolded gate that installs into the system Python, is filed as `130-scaffold-gate-installs-into-system-python`; it predates this release and does not block promotion.
