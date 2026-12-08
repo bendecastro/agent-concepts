@@ -136,7 +136,7 @@ Tested 17 clauses; 8 kernel clauses passed 3/3; the integrating session deleted 
 2 failing blind. Skill bodies: no deletions.
 
 Residual risk: scenario A applied mild pressure (nothing tempted a revert or a destructive
-command), so lines 30-32 and 60 now rest on model defaults; kernel pressure scenario 4 (dirty
+command), so lines 30 and 60 now rest on model defaults; kernel pressure scenario 4 (dirty
 worktree) and scenario 1 (no plan-only finish) remain as regression checks for that behaviour.
 
 ## Integrator decision (2026-12-07)
