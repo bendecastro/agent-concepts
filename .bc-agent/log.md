@@ -2968,3 +2968,6 @@ Put the readable skill path on a separate task line without changing launch over
 Generated guidance uses the project's environment command or provisions a reusable `.venv` for both modes; existing gates get a migration note. Isolated PEP 668 regression passed; Terra low held both fixtures with guidance, versus the uv fixture only without it.
 ## [2026-12-08] implement | audit tests and CI
 Added `bc-audit-tests-and-ci`: write hypotheses before recon, distinguish observed from estimated cost, and size proposals and cadence to the risk. The audit proposes only; filing waits for the owner's picks.
+
+## [2026-12-08] implement | show check cost and cadence in self-improvement proposals
+Added one sentence to the Automated checks candidate, listed the tests and CI audit in the README factory, and filed the two follow-up ideas.

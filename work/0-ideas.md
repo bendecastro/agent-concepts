@@ -12,3 +12,5 @@ someone decides to do becomes a numbered work item in `1-planned/`; delete its l
 - `work_index.py` placement (review of 115-work-index-placement-property-failure, 2026-12-07): the Tier 0/1 blocker moves are added after the Tier 2/3 split is chosen, so `[needs-plan N, active A]` with ready R waiting on A asks to move R and A where moving N alone would do; count those moves inside the split loop's `cand_key`. Output stays valid.
 - `bc-audit-performance` restates the agree-the-target rule and response-time limits instead of pointing to `concepts/bc-performance-guardrails/body/targets.md`; move the shared limits there and point the audit to them.
 - Reproduce the landing-header omission from `116-driver-skips-built-by-headers` on the failing model (Haiku 5.5 low) or in a full drain; the isolated Terra low reproduction did not fail.
+- Have the scaffolded gate keep a run record (stage durations, retries and tree identity) after the scaffold gate installation work lands.
+- After `bc-audit-tests-and-ci` holds on a second real project, consider sharing its expectations-versus-findings report block with the other audit skills.

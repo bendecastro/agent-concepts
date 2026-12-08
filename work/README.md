@@ -23,10 +23,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 1/5 |
+| 1 | [134-audit-a-projects-checks](2-active/134-audit-a-projects-checks.md) | active, ready for agent | — | — | the factory rhythm in the README has regular sweeps for architecture, performance, bugs, security and usability, and each can add checks; nothing asks what a c… | 2/5 |
 | 2 | [129-work-index-check-refuses-badly-closed-items](2-active/129-work-index-check-refuses-badly-closed-items.md) | active, ready for agent | — | — | in another project using this scaffold, 6 closing commits (2026-11-30 to 2026-12-07) left 7 done items loose in `work/3-done/` instead of a month folder, and 2… | 0/2 |
 
-- [Ideas](0-ideas.md): 10, no review recorded
+- [Ideas](0-ideas.md): 12, no review recorded
 - [Done](3-done/): 126
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->
