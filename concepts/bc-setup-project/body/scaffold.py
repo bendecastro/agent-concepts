@@ -1521,8 +1521,11 @@ __WORKTREE_NUMBERING_RULE__
   after adding, moving or changing an item or `work/order.md`; it rebuilds the table in
   [work/README.md](../work/README.md) in the order described below, and `--check` fails while
   it is stale or a closed item is outside its `YYYY-MM/` folder or has no filled `## Outcome`.
-  On a merge conflict inside the work-index markers, take either side and re-run the script.
-  Why: the order of the pipeline is visible on one page without a second list to keep in step.
+  After any merge touching `work/`, even without conflicts, regenerate from the merged item tree
+  with `python3 .bc-agent/scripts/work_index.py` and run it with `--check` before committing.
+  For conflicts inside the generated markers, take either side of that block before regenerating;
+  resolve hand-written prose outside the markers by hand and keep it.
+  Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.
   `work_index.py` rejects unknown names, dropped blockers, self-blocks and cycles, and never

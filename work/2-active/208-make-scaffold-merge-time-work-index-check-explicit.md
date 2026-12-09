@@ -16,8 +16,8 @@ Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Steps
 
-- [ ] Update the scaffold's generated work-item instructions against the current scaffold when this item starts.
-- [ ] Verify on a scaffolded project without a merge driver that a clean textual merge is covered, regeneration uses the merged work-item tree, the check passes, and hand-written prose is preserved. Cover conflict resolution inside the generated markers as well.
+- [x] Update the scaffold's generated work-item instructions against the current scaffold when this item starts.
+- [x] Verify on a scaffolded project without a merge driver that a clean textual merge is covered, regeneration uses the merged work-item tree, the check passes, and hand-written prose is preserved. Cover conflict resolution inside the generated markers as well.
 
 ## Outcome
 

@@ -88,10 +88,13 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   Once per clone, run `python3 scripts/work_index_merge_driver.py --install` (safe to repeat):
   `git merge` then regenerates `work/README.md` for the merged tree, and `.gitattributes`
   union-merges `.bc-agent/log.md`. Git never reads driver commands from a repository, so
-  without this setup the index still conflicts. `CHANGELOG.md` stays a normal merge: union
+  without this setup the index can still conflict. `CHANGELOG.md` stays a normal merge: union
   would file an `[Unreleased]` line under a release cut on the other side.
-  On a merge conflict inside the work-index markers, take either side and re-run the script.
-  Why: the order of the pipeline is visible on one page without a second list to keep in step.
+  After any merge touching `work/`, even without conflicts, regenerate from the merged item tree
+  with `python3 .bc-agent/scripts/work_index.py` and run it with `--check` before committing.
+  For conflicts inside the generated markers, take either side of that block before regenerating;
+  resolve hand-written prose outside the markers by hand and keep it.
+  Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.
   `work_index.py` rejects unknown names, dropped blockers, self-blocks and cycles, and never
