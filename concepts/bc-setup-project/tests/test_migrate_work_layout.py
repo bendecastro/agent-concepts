@@ -122,6 +122,22 @@ def test_work_layout_lists_local_function_checks_instead_of_overwriting(legacy):
         assert (legacy / script).read_text() == local
 
 
+def test_work_layout_updates_the_scaffolds_folder_list_and_ideas_sentence(legacy):
+    write(legacy, "work/README.md", "# Work\n\n- [`1-planned/`](1-planned/): decided, not started.\n"
+          "- [`2-active/`](2-active/): in progress.\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n")
+    write(legacy, "work/0-ideas.md", "# Ideas\n\nAn idea that\nsomeone decides to do becomes a numbered work item "
+          "in `1-planned/`; delete its line here.\n")
+    git(legacy, "add", "-A")
+    git(legacy, "-c", "user.name=Tester", "-c", "user.email=test@example.invalid", "commit", "-qm", "old prose")
+    result = migrate(legacy, "--apply")
+    assert result.returncode == 0, result.stdout + result.stderr
+    readme = (legacy / "work/README.md").read_text()
+    assert "1-planned" not in readme
+    assert "- [`1-drafts/`](1-drafts/): decided, not ready to start.\n" \
+           "- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.\n" in readme
+    assert "numbered work item in `1-drafts/`" in (legacy / "work/0-ideas.md").read_text()
+
+
 def test_work_layout_treats_helpers_nested_in_a_shipped_function_as_part_of_it(legacy):
     """An older scaffold copy defined helpers inside functions the new copy still has."""
     import re

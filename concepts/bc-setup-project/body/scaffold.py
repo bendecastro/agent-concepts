@@ -2965,6 +2965,12 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
             text = path_ref.sub(lambda match: paths.get(match[0], match[0]), text)
             if rel == ".bc-agent/AGENTS.md":
                 text = _split_work_roles(text)
+            if rel == "work/README.md":  # the scaffold's own folder list, word for word
+                text = text.replace("- [`1-planned/`](1-planned/): decided, not started.\n",
+                                    "- [`1-drafts/`](1-drafts/): decided, not ready to start.\n"
+                                    "- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.\n")
+            if rel == "work/0-ideas.md":
+                text = text.replace("numbered work item in `1-planned/`", "numbered work item in `1-drafts/`")
             if text != original:
                 edits[dest] = text
 

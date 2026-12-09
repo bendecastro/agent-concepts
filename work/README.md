@@ -3,7 +3,8 @@
 The pipeline of work items. The folder an item sits in is its status:
 
 - [`0-ideas.md`](0-ideas.md): undecided ideas, one line each.
-- [`1-planned/`](1-planned/): decided, not started.
+- [`1-drafts/`](1-drafts/): decided, not ready to start.
+- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.
 - [`2-active/`](2-active/): in progress.
 - [`3-done/`](3-done/): finished, filed by month.
 - [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.

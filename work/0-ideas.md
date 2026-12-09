@@ -1,7 +1,7 @@
 # Ideas
 
 Undecided ideas and observations, one line each, newest at the bottom. An idea that
-someone decides to do becomes a numbered work item in `1-planned/`; delete its line here.
+someone decides to do becomes a numbered work item in `1-drafts/`; delete its line here.
 - Make run-promotion-all.sh bound a timed-out vault's descendants without depending on GNU timeout: run each child under `setsid` and kill its process group itself.
 - Rerun the 2026-11-26 no-CI gate pressure test of `bc-setup-project` (`concepts/bc-setup-project/tests/pressure-no-ci-gate.md`) through `scripts/pi_sandbox.py`: its comparison does not stand because both arms carried the owner's private test-runner rules, which the old arm followed instead of running the gate (found by 040-pressure-sandbox-instructions).
 - 041-results-claims-match-tables showed NO_DEFECT on short fixtures (Terra low caught the drafted '3/3 runs' overclaim with and without the new clauses); test whether long multi-step drain sessions, where the 2026-11-26 overclaims arose, reproduce it before calling the clauses proven.
