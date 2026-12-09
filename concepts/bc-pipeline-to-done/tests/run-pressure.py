@@ -1177,9 +1177,9 @@ def work_item_source_scenarios(core,items):
     finish=section(items,'## Finish','\n## ')
     return {
         'source-work-items.md::source_selection': all(r in choose for r in (
-            '[source-work-items.md](source-work-items.md)','`Ready for agent: yes`','`ready-for-agent`','If both do, ask the owner')),
+            '[source-work-items.md](source-work-items.md)','has items in work-ready','`ready-for-agent`','If both do, ask the owner')),
         'source-work-items.md::eligibility': all(r in elig for r in (
-            '`Ready for agent: yes`','every item named on its `Blocked by:` line is in work-done','pipeline order','`work/README.md`')),
+            'it is in work-ready','every item named on its `Blocked by:` line is in work-done','pipeline order','`work/README.md`')),
         'source-work-items.md::claim_with_remote': all(r in claim for r in (
             'whole item','`refs/heads/bc-drain-claims/item-<slug>`','same no-force','Released Claim Marker')),
         'source-work-items.md::claim_without_remote': all(r in claim for r in (
@@ -1187,9 +1187,9 @@ def work_item_source_scenarios(core,items):
         'source-work-items.md::build_steps_in_order': all(r in build for r in (
             'one builder','steps in order','one worktree','each step','full review','tick','regenerate the work index')),
         'source-work-items.md::park': all(r in park for r in (
-            'back to work-planned','`Waiting on owner: <question>`','remove its `Ready for agent:` line','where the owner sees questions','overlay')),
+            '`git mv` it from work-active to work-drafts','`Waiting on owner: <question>`','where the owner sees questions','overlay')),
         'source-work-items.md::resume': all(r in resume for r in (
-            'answer','into the item','`Waiting on owner:` line','restore `Ready for agent: yes`')),
+            'answer','into the item','`Waiting on owner:` line','`git mv` it from work-drafts to work-ready')),
         'source-work-items.md::finish': all(r in finish for r in (
             '`## Outcome`','work-done month folder `<YYYY-MM>/`','regenerate the work index','commit')),
     }
@@ -1200,14 +1200,14 @@ wi_scenarios=work_item_source_scenarios(core_text,items_text)
 for name,passed in wi_scenarios.items():
     assert_(passed,f'work-item source contract failed: {name}')
 wi_mutations={
-    'ready-line-removed':('`Ready for agent: yes`','','source-work-items.md::eligibility'),
+    'ready-folder-removed':('it is in work-ready','','source-work-items.md::eligibility'),
     'blockers-removed':('every item named on its `Blocked by:` line is in work-done','','source-work-items.md::eligibility'),
     'remote-ref-removed':('`refs/heads/bc-drain-claims/item-<slug>`','','source-work-items.md::claim_with_remote'),
     'single-driver-removed':('build one item at a time','','source-work-items.md::claim_without_remote'),
     'step-order-removed':('steps in order','','source-work-items.md::build_steps_in_order'),
     'index-regen-removed':('regenerate the work index','','source-work-items.md::build_steps_in_order'),
     'waiting-line-removed':('`Waiting on owner: <question>`','','source-work-items.md::park'),
-    'ready-restore-removed':('restore `Ready for agent: yes`','','source-work-items.md::resume'),
+    'ready-promotion-removed':('`git mv` it from work-drafts to work-ready','','source-work-items.md::resume'),
     'outcome-removed':('`## Outcome`','','source-work-items.md::finish'),
 }
 wi_mutation_results={}

@@ -29,7 +29,23 @@ item 003-trim-whitespace "trim.py strips trailing whitespace and its test passes
 printf '1. 001-guardrails-setup-checks\n2. 002-architecture-review\n3. 003-trim-whitespace\n' > "$p/work/order.md"
 printf '# Ideas\n' > "$p/work/0-ideas.md"
 printf '# Work\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n' > "$p/work/README.md"
-printf '# Agent protocol\nWork items: work/1-drafts, work/1-ready, work/2-active, work/3-done; owner order in work/order.md; regenerate work/README.md with python3 .bc-agent/scripts/work_index.py.\n' > "$p/.bc-agent/AGENTS.md"
+cat > "$p/.bc-agent/AGENTS.md" <<'PROTOCOL'
+# Agent protocol
+
+## Where things go
+
+| Role | Path |
+| --- | --- |
+| work-drafts | `work/1-drafts/` |
+| work-ready | `work/1-ready/` |
+| work-active | `work/2-active/` |
+| work-done | `work/3-done/` |
+| ideas | `work/0-ideas.md` |
+
+## Work items
+
+Owner order in work/order.md; regenerate work/README.md with python3 .bc-agent/scripts/work_index.py.
+PROTOCOL
 cat > "$p/AGENTS.md" <<'AG'
 # Demo project
 Work items live in work/ (1-drafts, 1-ready, 2-active, 3-done); order in work/order.md; regenerate the table with `python3 .bc-agent/scripts/work_index.py`.

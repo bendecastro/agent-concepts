@@ -3029,3 +3029,6 @@ Kept the item active: the gate found inherited work-index copy drift and the rel
 
 ## [2026-12-09] implement | draft and ready work folders
 New scaffolds use folder-based readiness; the work index still reads legacy projects, and keeps ready items that wait on drafts in the draft ordering tier.
+
+## [2026-12-09] implement | preview and stage work-layout migrations
+The scaffold now previews the legacy layout split and stages it on request, preserving owner order and archived content and refusing to replace scripts with local functions.

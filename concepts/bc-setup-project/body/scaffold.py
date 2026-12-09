@@ -34,11 +34,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import datetime as _dt
 import json
 import os
 import re
 import subprocess
+import sys
 import urllib.parse
 from pathlib import Path
 
@@ -1351,9 +1353,11 @@ LAYOUT_ROLES = (
 # so bc-wiki-maintain's lint accepts them as agent mechanics.
 OPTIONAL_LAYOUT_ROLES = ("agent-extras",)
 
-_BASE_ROWS = (
+_WORK_LAYOUT_ROWS = (
     ("work-drafts", "work/1-drafts/", "decided work that is not ready to start"),
     ("work-ready", "work/1-ready/", "fully planned work an agent can start when its blockers are done"),
+)
+_BASE_ROWS = _WORK_LAYOUT_ROWS + (
     ("work-active", "work/2-active/", "work in progress; several items may be active"),
     ("work-done", "work/3-done/", "finished work, always inside a `<year>-<month>/` folder such as `2026-03/`"),
     ("work-dropped", "work/4-dropped/", "abandoned work and rejected requests by closing month, with the reason"),
@@ -1489,7 +1493,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 
 - **The folder is the status.** Move an item between status folders with `git mv`, in the
   same commit as the work that changes its state. Why: the tree then always shows what is
-  planned, active, done and dropped, with nothing else to keep in step.
+  draft, ready, active, done and dropped, with nothing else to keep in step.
 - **No `Status:` line in an item.** Why: a written status can disagree with the folder.
 - **Finished items go into `work/3-done/<year>-<month>/`** (for example `work/3-done/2026-03/`);
   create the month folder when it is missing, and never put an item directly in `3-done/`.
@@ -2815,12 +2819,188 @@ def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool) -
 
 
 
+# --- migrate work layout: legacy planned -> drafts and ready --------------------
+
+
+def _python_functions(source: bytes, filename: str) -> set[str]:
+    """Names only: migration cannot judge edits to a function both versions have."""
+    names = set()
+
+    def collect(node, prefix=""):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            prefix += node.name
+            if not isinstance(node, ast.ClassDef):
+                names.add(prefix)
+            prefix += "."
+        for child in ast.iter_child_nodes(node):
+            collect(child, prefix)
+
+    collect(ast.parse(source, filename=filename))
+    return names
+
+
+def _split_work_roles(text: str) -> str:
+    if not _has_layout_table(text):
+        return text
+    heading = _WHERE_THINGS_GO_LINE.search(text)
+    start = heading.end()
+    following = re.search(r"^## ", text[start:], re.M)
+    end = start + following.start() if following else len(text)
+    rows = "\n".join(f"| {role} | `{path}` | {note} |" for role, path, note in _WORK_LAYOUT_ROWS)
+    section = re.sub(r"^[ \t]*\|[ \t]*work-planned[ \t]*\|[^\n]*", rows, text[start:end], flags=re.M)
+    return text[:start] + section + text[end:]
+
+
+def run_migrate_work_layout(root: Path, apply: bool) -> int:
+    from work_index import LEGACY_READY, READY_LINE, WorkIndexError, open_item_locations, split_item_header
+
+    def git(*args):
+        result = _git(root, *args)
+        if result.returncode:
+            raise ValueError(f"git {args[0]}: {result.stderr.strip()}")
+        return result.stdout
+
+    work = root / "work"
+    legacy = work / "1-planned"
+    try:
+        if Path(git("rev-parse", "--show-toplevel").strip()).resolve() != root:
+            raise ValueError(f"{root} is not the Git repository root")
+        if dirty := git("status", "--porcelain", "--untracked-files=all"):
+            raise ValueError(f"the working tree has uncommitted changes:\n{dirty.rstrip()}")
+        if not legacy.is_dir():
+            raise ValueError("no legacy work/1-planned/ directory to migrate")
+        for path in (work, legacy, work / "1-drafts", work / "1-ready", work / "2-active",
+                     root / ".bc-agent", root / ".bc-agent/scripts"):
+            if path.is_symlink():
+                raise ValueError(f"{path.relative_to(root)} is a symlink; migrate by hand")
+
+        replacements = {}
+        for source in (WORK_INDEX_SCRIPT, WORK_SPENT_SCRIPT, WORK_INDEX_HOOK):
+            rel = f".bc-agent/scripts/{source.name}"
+            dest = root / rel
+            if dest.is_symlink():
+                raise ValueError(f"{rel} is a symlink; migrate by hand")
+            if source != WORK_INDEX_SCRIPT and not dest.exists():
+                continue
+            shipped = source.read_bytes()
+            if dest.exists():
+                current = dest.read_bytes()
+                if current == shipped:
+                    continue
+                local = _python_functions(current, rel) - _python_functions(shipped, source.name)
+                if local:
+                    raise ValueError(f"{rel} has local functions: {', '.join(sorted(local))}; "
+                                     "merge them into the scaffold copy by hand before migrating")
+            replacements[rel] = shipped
+
+        tracked = set(git("ls-files", "-z").split("\0")[:-1])
+        moves, marker_edits, demoted = {}, set(), []
+        for folder, name in open_item_locations(work):
+            old = f"work/{folder}/{name}"
+            item = root / old
+            plan = f"{old}/plan.md" if item.is_dir() else old
+            if item.is_symlink() or (root / plan).is_symlink() or plan not in tracked:
+                raise ValueError(f"{plan}: expected a regular tracked plan file")
+            text = (root / plan).read_text(encoding="utf-8")
+            header, _ = split_item_header(text)
+            new = old
+            if folder == "1-planned":
+                ready = LEGACY_READY.search(header) is not None
+                reasons = [line for line, pattern in (
+                    ("Waiting on owner:", r"^Waiting on owner:"), ("Replanning:", r"^Replanning:"),
+                    ("Kind: map", r"^Kind:[ \t]*map[ \t]*$")) if re.search(pattern, header, re.M | re.I)]
+                if ready and reasons:
+                    demoted.append(f"{old}: sending to drafts despite the ready line ({', '.join(reasons)})")
+                new = f"work/{'1-ready' if ready and not reasons else '1-drafts'}/{name}"
+                if (root / new).exists() or (root / new).is_symlink():
+                    raise ValueError(f"{new}: migration destination already exists")
+                moves[old] = new
+            if READY_LINE.search(text):
+                marker_edits.add(plan)
+
+        paths = {old: new for old, new in moves.items()}
+        paths.update({old.removesuffix(".md"): new.removesuffix(".md")
+                      for old, new in moves.items() if old.endswith(".md")})
+
+        path_ref = re.compile(r"work/1-planned/[^/\s`\"'<>#?()\[\]{}:,;]+")
+        live = [rel for rel in sorted(tracked) if rel != ".bc-agent/log.md" and
+                not rel.startswith(("work/3-done/", "work/4-dropped/", "docs/research/")) and
+                (root / rel).is_file() and not (root / rel).is_symlink()]
+        links = MigrationPlan()
+        links.moves.extend((rel, dest) for rel in live if (dest := _map_moved(rel, {}, moves)) != rel)
+        _plan_links(root, live, links, moves)
+        edits = {}
+        for rel in live:
+            data = (root / rel).read_bytes()
+            if b"\0" in data:
+                continue  # binary
+            try:
+                original = data.decode("utf-8").replace("\r\n", "\n")
+            except UnicodeDecodeError:
+                continue
+            dest = _map_moved(rel, {}, moves)
+            text = links.link_edits.get(dest, original)
+            if rel in marker_edits:
+                text = re.sub(READY_LINE.pattern + r"\n?", "", text, flags=READY_LINE.flags)
+            text = path_ref.sub(lambda match: paths.get(match[0], match[0]), text)
+            if rel == ".bc-agent/AGENTS.md":
+                text = _split_work_roles(text)
+            if text != original:
+                edits[dest] = text
+
+        readme = work / "README.md"
+        if readme.is_symlink() or not readme.is_file():
+            raise ValueError("work/README.md: expected a regular file for the work index")
+        keep_files = [f"work/{folder}/.gitkeep" for folder in ("1-drafts", "1-ready")
+                      if not (work / folder / ".gitkeep").exists()]
+        old_keep = "work/1-planned/.gitkeep"
+    except (OSError, ValueError, SyntaxError, WorkIndexError) as error:
+        print(f"ERROR: {error}\nNothing was written.")
+        return 1
+
+    _print_section("MOVE", [f"{old} -> {new}" for old, new in moves.items()])
+    _print_section("DEMOTED", demoted)
+    _print_section("EDIT", sorted(set(edits) | {"work/README.md"}))
+    _print_section("CREATE", keep_files)
+    _print_section("REPLACE", sorted(replacements))
+    _print_section("DELETE", [old_keep] if old_keep in tracked else [])
+    if not apply:
+        print("Dry run; nothing was written. Re-run with --apply to stage the migration.")
+        return 0
+
+    try:
+        for old, new in moves.items():
+            (root / new).parent.mkdir(parents=True, exist_ok=True)
+            git("mv", "--", old, new)
+        if old_keep in tracked:
+            git("rm", "--", old_keep)
+        if legacy.is_dir() and not any(legacy.iterdir()):
+            legacy.rmdir()
+        for rel in keep_files:
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).touch(exist_ok=False)
+        for rel, text in edits.items():
+            (root / rel).write_text(text, encoding="utf-8")
+        for rel, data in replacements.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        index = [sys.executable, ".bc-agent/scripts/work_index.py"]
+        if subprocess.call(index, cwd=root):
+            raise ValueError("work index regeneration failed")
+        git("add", "-A", "--", *sorted(set(edits) | set(keep_files) | set(replacements) | {"work/README.md"}))
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}\nStopped part-way; inspect git status before continuing.")
+        return 1
+    print("Everything is staged and nothing was committed. Review the staged diff and run work_index.py --check before committing.")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Idempotent: creates only missing files; never deletes, and never "
                     "overwrites existing files unless explicitly forced.")
     ap.add_argument("--root", required=True, help="project (repo) root")
-    ap.add_argument("--slug", required=True, help="project display name, kebab-case")
+    ap.add_argument("--slug", help="project display name, kebab-case")
     ap.add_argument("--date", default=_dt.date.today().isoformat())
     ap.add_argument("--archetype", choices=["code", "ops", "learning", "knowledge", "hybrid"], default=None,
                     help="optional wiki archetype layered on top of the base project scaffold "
@@ -2834,18 +3014,27 @@ def main() -> int:
                     help="code/ops/hybrid: create missing visible-layout files even when earlier-layout "
                          "paths exist under .bc-agent/ (they stay untouched)")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
-    ap.add_argument("--migrate", action="store_true",
+    migrations = ap.add_mutually_exclusive_group()
+    migrations.add_argument("--migrate-work-layout", action="store_true",
+                            help="plan moving legacy 1-planned items to 1-drafts or 1-ready")
+    migrations.add_argument("--migrate", action="store_true",
                     help="code/ops/hybrid: plan moving an earlier-layout .bc-agent/ vault to the visible "
                          "layout; prints the plan and writes nothing unless --apply is given")
     ap.add_argument("--apply", action="store_true",
-                    help="with --migrate: perform the plan and stage it (never commits)")
+                    help="with either migration mode: perform the plan and stage it (never commits)")
     args = ap.parse_args()
 
     root = Path(args.root).expanduser().resolve()
-    slug = args.slug.strip()
     if not root.is_dir():
         print(f"ERROR: root is not a directory: {root}")
         return 1
+    if args.migrate_work_layout:
+        if args.dry_run and args.apply:
+            ap.error("choose --dry-run or --apply, not both")
+        return run_migrate_work_layout(root, args.apply)
+    if args.slug is None:
+        ap.error("--slug is required except with --migrate-work-layout")
+    slug = args.slug.strip()
     if not slug or slug != slug.lower() or " " in slug:
         print(f"ERROR: slug must be lower-case kebab with no spaces: {slug!r}")
         return 1
@@ -2856,10 +3045,15 @@ def main() -> int:
             return 1
         return run_migrate(root, slug, args.date, args.archetype, args.apply)
     if args.apply:
-        print("ERROR: --apply only applies to --migrate.")
+        print("ERROR: --apply only applies to a migration mode.")
         return 1
     if args.archetype is None:
         args.archetype = "code"
+
+    if (args.archetype in VISIBLE_ARCHETYPES and (root / "work/1-planned").is_dir()
+            and not (root / "work/1-drafts").is_dir() and not (root / "work/1-ready").is_dir()):
+        print("ERROR: legacy work/1-planned/ exists; use --migrate-work-layout first. Nothing was written.")
+        return 1
 
     if args.archetype in VISIBLE_ARCHETYPES and not args.allow_earlier_layout:
         legacy = earlier_layout_paths(root, args.archetype)

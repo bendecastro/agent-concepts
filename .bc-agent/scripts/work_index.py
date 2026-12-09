@@ -287,6 +287,12 @@ def open_item_locations(work: Path):
             yield folder, name
 
 
+def split_item_header(text: str) -> tuple[str, str]:
+    section_start = re.search(r"^## ", text, re.M)
+    end = section_start.start() if section_start else len(text)
+    return text[:end], text[end:]
+
+
 def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> dict:
     rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
     if not (work / rel).is_file():
@@ -1121,7 +1127,7 @@ def main(argv: list[str]) -> int:
             place_owner_order(work, read_stages(project), read_kind_order(project))
             return 0
         if check:
-            if (work / "1-planned").is_dir():
+            if entries(work, "1-planned") or ((work / "1-planned").is_dir() and not uses_new_layout(work)):
                 print("work-index: legacy work/1-planned/ layout; migrate with scaffold.py --migrate-work-layout", file=sys.stderr)
             closure_errors = closed_item_errors(work)
         kind_bands = read_kind_order(project)
