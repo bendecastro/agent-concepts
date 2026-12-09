@@ -3032,3 +3032,11 @@ Terra low passed with the unchanged migration guide on an older inventory-checki
 
 ## [2026-12-09] test | Gate passes for the long-run test and gate lessons
 The integrated master passed the full GitHub gate and both fresh-install jobs. The minor release waits on the private-versus-public reports and kernel deletion audit.
+## [2026-12-09] implement | draft and ready work folders
+New scaffolds use folder-based readiness; the work index still reads legacy projects, and keeps ready items that wait on drafts in the draft ordering tier.
+
+## [2026-12-09] implement | preview and stage work-layout migrations
+The scaffold now previews the legacy layout split and stages it on request, preserving owner order and archived content and refusing to replace scripts with local functions.
+
+## [2026-12-09] implement | file loose archived work by its Git closing month
+The migration moves loose done and dropped items whole without rewriting their contents, using the same Git-derived month the work index reports.

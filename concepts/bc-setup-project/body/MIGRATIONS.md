@@ -11,6 +11,41 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Drafts and ready work folders
+
+Arrived in: unreleased
+
+Use this for a visible-layout project with `work/1-planned/`. Keep the tree clean and
+coordinate with anyone working in it before moving paths. Run the preview first:
+
+```sh
+python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/scaffold.py" --migrate-work-layout --root "$PWD"
+```
+
+A legacy item marked `Ready for agent: yes` moves to `work/1-ready/`; every other item moves to
+`work/1-drafts/`. A yes-marked item with `Waiting on owner:`, `Replanning:`, or `Kind: map` also
+moves to drafts; the plan lists why. A ready item blocked by a draft remains in ready, in the
+draft ordering tier. Folder items move with their supporting files. `2-active/` and the closed
+folders keep their paths. Loose closed items move whole into their archive month: the Git
+finish or drop month, or the month of the last recorded move when no close event is available.
+If Git cannot supply a month, the mode stops rather than guessing. The retired header is
+removed only from open items.
+
+When satisfied with the preview, re-run with `--apply`. The mode replaces the project's
+work-index script and any installed `work_spent.py` and `work_index_pre_commit.py` copies,
+changes the Where things go rows, rewrites tracked live links and paths, and regenerates the
+work index. It leaves archival contents, the journal, and `docs/research/` unchanged. The numbered
+ranking in `work/order.md` is not reordered. The command stages its changes without committing.
+
+If it lists local functions, stop and merge those custom checks by hand rather than deleting
+or overwriting them. Review diffs even when the mode can proceed: it cannot detect edits inside
+a function whose name exists in both copies. Update the project's prose and templates to match
+the Work items section of a fresh scaffold while preserving local rules. Refresh any external
+search registrations and review any remaining folder-level references. Run
+`python3 .bc-agent/scripts/work_index.py --check`; review any new tier conflicts with the owner
+if demotions affected their order. Stage these follow-ups with the migration, review the staged
+change, and commit once. This does not activate or reinstall a Git hook.
+
 ## Python gates that install into system Python
 
 If `scripts/gate` installs Python test dependencies with bare `pip` or `python3 -m pip`,
@@ -564,6 +599,9 @@ rules, so a project without these rules loses the details. Check: the project's
 
 ## Dependencies line
 
+For new-layout projects, the ready-marker instructions here are superseded by
+[Drafts and ready work folders](#drafts-and-ready-work-folders).
+
 Arrived in: 0.5.1
 
 Since 2026-11-28 the work-item template has a `Dependencies:` line, required on every item with
@@ -579,6 +617,9 @@ the project's `.bc-agent/templates/work-item.md` lacks a `Dependencies:` line. T
    older ready item.
 
 ## Replanning and Rounds lines
+
+For new-layout projects, the ready-marker instructions here are superseded by
+[Drafts and ready work folders](#drafts-and-ready-work-folders).
 
 Arrived in: 0.6.0
 
@@ -646,6 +687,9 @@ file the `see-your-work` item from `starter-items.md`.
 
 ## Ready/needs-plan tiers and Kind order ladder
 
+For new-layout projects, the ready-marker instructions here are superseded by
+[Drafts and ready work folders](#drafts-and-ready-work-folders).
+
 Arrived in: unreleased
 
 Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of active, `ready` planned items with `Ready for agent: yes` and no open needs-plan blocker, and `needs plan` planned items) and replaces the flat `Top kinds:` line with a `Kind order:` ladder (`security, bug, build, tests, architecture, performance, *, docs, chore, polish`; legacy `Top kinds:` still works as a two-band fallback). Placement inside each tier is soft (`Replanning:` first in `needs plan`, then `Kind order:`, then `Stages:`), and `--check` flags missing items and items on the wrong side of the ready/needs-plan boundary with exact placement instructions. Check: `grep -n "^Top kinds:" .bc-agent/AGENTS.md` prints a line, or `.bc-agent/scripts/work_index.py` lacks `read_kind_order`. To adopt it:
@@ -656,6 +700,9 @@ Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of activ
 4. Run `python3 .bc-agent/scripts/work_index.py --place`, then regenerate with `python3 .bc-agent/scripts/work_index.py`.
 
 ## Remove the old line when an item becomes ready
+
+For new-layout projects, the ready-marker instructions here are superseded by
+[Drafts and ready work folders](#drafts-and-ready-work-folders).
 
 Arrived in: unreleased
 

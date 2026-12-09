@@ -105,12 +105,12 @@ def test_learning_vault_keeps_vault_checks(tmp_path):
 
 def test_duplicate_number_across_stages_including_done_months_is_an_error(tmp_path):
     root = scaffold(tmp_path / "p")
-    write(root / "work/1-planned/007-search.md")
+    write(root / "work/1-ready/007-search.md")
     write(root / "work/3-done/2026-03/007-ranking.md")
     write(root / "work/2-active/008-other.md")
     code, report = lint(root)
     duplicates = findings(report, "duplicate-number")
-    assert [entry["path"] for entry in duplicates] == ["work/1-planned/007-search.md", "work/3-done/2026-03/007-ranking.md"]
+    assert [entry["path"] for entry in duplicates] == ["work/1-ready/007-search.md", "work/3-done/2026-03/007-ranking.md"]
     assert all(entry["severity"] == "error" and entry["fix"] for entry in duplicates)
     assert code == 1
     assert "work/3-done/2026-03/007-ranking.md" in lint_text(root)
@@ -119,7 +119,7 @@ def test_duplicate_number_across_stages_including_done_months_is_an_error(tmp_pa
 def test_duplicate_check_uses_the_table_path_not_a_hard_coded_work_folder(tmp_path):
     root = scaffold(tmp_path / "p")
     agents = root / ".bc-agent/AGENTS.md"
-    agents.write_text(agents.read_text().replace("`work/1-planned/`", "`plans/todo/`"), encoding="utf-8")
+    agents.write_text(agents.read_text().replace("`work/1-drafts/`", "`plans/todo/`"), encoding="utf-8")
     write(root / "plans/todo/007-a.md")
     write(root / "work/2-active/007-b.md")
     _code, report = lint(root)
@@ -143,11 +143,11 @@ def test_item_directly_in_done_or_misnamed_month_folder_is_an_error(tmp_path):
 def test_status_line_in_file_item_or_folder_plan_is_an_error(tmp_path):
     root = scaffold(tmp_path / "p")
     write(root / "work/2-active/001-file.md", "# File\n\nStatus: active\n")
-    write(root / "work/1-planned/002-folder/plan.md", "# Folder\n\n**Status:** planned\n")
-    write(root / "work/1-planned/003-quoted.md", "# Quoted\n\n```\nStatus: example only\n```\n")
+    write(root / "work/1-drafts/002-folder/plan.md", "# Folder\n\n**Status:** planned\n")
+    write(root / "work/1-drafts/003-quoted.md", "# Quoted\n\n```\nStatus: example only\n```\n")
     code, report = lint(root)
     assert [entry["path"] for entry in findings(report, "status-line")] == [
-        "work/1-planned/002-folder/plan.md", "work/2-active/001-file.md"]
+        "work/1-drafts/002-folder/plan.md", "work/2-active/001-file.md"]
     assert code == 1
 
 
@@ -167,14 +167,14 @@ def test_done_or_dropped_item_without_a_filled_outcome_is_an_error(tmp_path):
 
 def test_badly_named_item_and_folder_without_plan_are_warnings(tmp_path):
     root = scaffold(tmp_path / "p")
-    write(root / "work/1-planned/search-ranking.md")
-    write(root / "work/1-planned/12-short.md")
+    write(root / "work/1-drafts/search-ranking.md")
+    write(root / "work/1-drafts/12-short.md")
     write(root / "work/2-active/004-big/requirements.md", "# Req\n")
     write(root / "work/2-active/005-good/plan.md")
     commit_all(root)
     code, report = lint(root)
     assert [entry["path"] for entry in findings(report, "item-name")] == [
-        "work/1-planned/12-short.md", "work/1-planned/search-ranking.md"]
+        "work/1-drafts/12-short.md", "work/1-drafts/search-ranking.md"]
     assert [entry["path"] for entry in findings(report, "missing-plan")] == ["work/2-active/004-big"]
     assert {entry["severity"] for entry in findings(report, "item-name") + findings(report, "missing-plan")} == {"warning"}
     assert not [entry for entry in report["work_findings"] if entry["severity"] == "error"]
@@ -221,17 +221,17 @@ def test_where_things_go_heading_inside_a_code_fence_does_not_switch_a_vault_to_
 
 def test_status_line_in_any_markdown_file_of_a_folder_item_is_an_error(tmp_path):
     root = scaffold(tmp_path / "p")
-    write(root / "work/1-planned/002-folder/plan.md", "# Folder\n\nWhy: x\n")
-    write(root / "work/1-planned/002-folder/requirements.md", "# Req\n\nStatus: draft\n")
-    write(root / "work/1-planned/002-folder/evidence/run.md", "# Run\n\n- Status: green\n")
+    write(root / "work/1-drafts/002-folder/plan.md", "# Folder\n\nWhy: x\n")
+    write(root / "work/1-drafts/002-folder/requirements.md", "# Req\n\nStatus: draft\n")
+    write(root / "work/1-drafts/002-folder/evidence/run.md", "# Run\n\n- Status: green\n")
     _code, report = lint(root)
     assert [entry["path"] for entry in findings(report, "status-line")] == [
-        "work/1-planned/002-folder/evidence/run.md", "work/1-planned/002-folder/requirements.md"]
+        "work/1-drafts/002-folder/evidence/run.md", "work/1-drafts/002-folder/requirements.md"]
 
 
 def test_readme_is_folder_documentation_and_other_non_markdown_is_a_warning(tmp_path):
     root = scaffold(tmp_path / "p")
-    for folder in ("work/3-done", "work/3-done/2026-03", "work/4-dropped", "work/1-planned"):
+    for folder in ("work/3-done", "work/3-done/2026-03", "work/4-dropped", "work/1-drafts"):
         write(root / folder / "README.md", "# About this folder\n\nStatus: explains the stage\n")
     image = root / "work/4-dropped/diagram.png"
     image.write_bytes(b"\x89PNG\r\nStatus: binary\n")
@@ -245,23 +245,23 @@ def test_readme_is_folder_documentation_and_other_non_markdown_is_a_warning(tmp_
 
 def test_item_numbers_compare_as_integers_and_zero_is_not_a_number(tmp_path):
     root = scaffold(tmp_path / "p")
-    write(root / "work/1-planned/1000-big.md")
+    write(root / "work/1-drafts/1000-big.md")
     write(root / "work/3-done/2026-03/1000-also.md")
     write(root / "work/2-active/007-a.md")
     write(root / "work/2-active/0007-b.md")
-    write(root / "work/1-planned/000-zero.md")
+    write(root / "work/1-drafts/000-zero.md")
     _code, report = lint(root)
     assert [entry["path"] for entry in findings(report, "duplicate-number")] == [
         "work/2-active/0007-b.md", "work/2-active/007-a.md",
-        "work/1-planned/1000-big.md", "work/3-done/2026-03/1000-also.md"]
-    assert [entry["path"] for entry in findings(report, "item-name")] == ["work/1-planned/000-zero.md"]
+        "work/1-drafts/1000-big.md", "work/3-done/2026-03/1000-also.md"]
+    assert [entry["path"] for entry in findings(report, "item-name")] == ["work/1-drafts/000-zero.md"]
 
 
 def test_two_roles_with_the_same_path_do_not_count_items_twice(tmp_path):
     root = scaffold(tmp_path / "p")
     agents = root / ".bc-agent/AGENTS.md"
-    agents.write_text(agents.read_text().replace("`work/2-active/`", "`work/1-planned/`"), encoding="utf-8")
-    write(root / "work/1-planned/007-a.md")
+    agents.write_text(agents.read_text().replace("`work/2-active/`", "`work/1-drafts/`"), encoding="utf-8")
+    write(root / "work/1-drafts/007-a.md")
     _code, report = lint(root)
     assert findings(report, "duplicate-number") == []
 
@@ -332,7 +332,7 @@ def test_vault_layout_keeps_its_folders_without_agent_mechanics_findings(tmp_pat
 # --- search registration and promotion in the visible layout (owner, 2026-11-12) ---
 
 CODE_PATTERN = ("{glossary.md,docs/decisions/**/*.md,docs/research/**/*.md,docs/PRD.md,ARCHITECTURE.md,"
-                "work/0-ideas.md,work/1-planned/**/*.md,work/2-active/**/*.md,work/3-done/**/*.md,"
+                "work/0-ideas.md,work/1-drafts/**/*.md,work/1-ready/**/*.md,work/2-active/**/*.md,work/3-done/**/*.md,"
                 "work/4-dropped/**/*.md}")
 
 
@@ -456,3 +456,14 @@ def test_dropped_items_require_calendar_month_folders(tmp_path):
     assert code == 1
     assert [entry["path"] for entry in findings(report, "done-month-folder")] == [
         "work/4-dropped/002-loose.md", "work/4-dropped/2026-00"]
+
+
+def test_legacy_work_role_is_scanned_with_migration_warning(tmp_path):
+    root = scaffold(tmp_path / "p")
+    agents = root / ".bc-agent/AGENTS.md"
+    agents.write_text(agents.read_text().replace("| work-drafts | `work/1-drafts/`", "| work-planned | `work/1-planned/`"))
+    write(root / "work/1-planned/001-legacy.md", "# Legacy\n\nStatus: planned\n")
+    _code, report = lint(root)
+    warning, = findings(report, "legacy-work-layout")
+    assert warning["severity"] == "warning" and "--migrate-work-layout" in warning["fix"]
+    assert [entry["path"] for entry in findings(report, "status-line")] == ["work/1-planned/001-legacy.md"]

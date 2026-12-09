@@ -523,3 +523,39 @@ def test_place_reports_missing_order_file_without_creating_it(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "No work/order.md" in result.stdout
     assert not (tmp_path / "work/order.md").exists()
+
+
+def test_folder_readiness_keeps_blocked_ready_item_in_draft_order_tier(tmp_path):
+    fixture(tmp_path, {
+        "work/1-drafts/001-draft.md": item(),
+        "work/1-ready/002-blocked.md": item(blocked_by="001-draft").replace("\n\n## Steps", "\nDependencies: none new\n\n## Steps"),
+        "work/1-ready/003-ready.md": item().replace("\n\n## Steps", "\nDependencies: none new\n\n## Steps"),
+        "work/order.md": ORDER_HEADER + "1. 001-draft\n2. 002-blocked\n",
+    })
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    result = run(tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert names(tmp_path) == ["003-ready", "001-draft", "002-blocked"]
+    table = (tmp_path / "work/README.md").read_text()
+    assert "1-ready/002-blocked.md) | ready | [001-draft]" in table
+    assert "1-drafts/001-draft.md) | draft |" in table
+    result = run(tmp_path, "--check")
+    assert result.returncode == 0, result.stderr
+
+
+@given(data=open_pipeline())
+def test_property_folder_split_preserves_legacy_order_without_forced_demotions(tmp_path_factory, data):
+    mod = load_module()
+    items, listed = data
+    root = tmp_path_factory.mktemp("prop_layout")
+    legacy = write_pipeline(root / "legacy", items, listed)
+    files = {"work/order.md": (legacy / "order.md").read_text(), "work/1-drafts/.gitkeep": "", "work/1-ready/.gitkeep": ""}
+    for entry in items:
+        folder = "2-active" if entry["folder"] == "active" else "1-ready" if entry["ready"] else "1-drafts"
+        text = (legacy / entry["path"]).read_text().replace("Ready for agent: yes\n", "")
+        files[f"work/{folder}/{entry['name']}.md"] = text
+    modern = fixture(root / "modern", files, agents=(legacy.parent / ".bc-agent/AGENTS.md").read_text())
+    assert mod.main([str(legacy)]) == 0
+    assert mod.main([str(modern / "work")]) == 0
+    assert names(modern) == names(legacy.parent)

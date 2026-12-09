@@ -183,7 +183,7 @@ def historical_record(md: Path) -> bool:
     return False
 
 
-OPEN_WORK_FOLDERS = {("work", "1-planned"), ("work", "2-active")}
+OPEN_WORK_FOLDERS = {("work", folder) for folder in ("1-planned", "1-drafts", "1-ready", "2-active")}
 
 
 def split_outcome_section(text: str) -> tuple[str, str]:

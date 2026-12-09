@@ -38,6 +38,15 @@ every skill follows.
 
 ## Work items
 
+**Layout transition:** this checkout still uses the legacy `work-planned` role and the
+`Ready for agent:` header rules below until its explicit migration. New scaffolds use
+`work-drafts` (`work/1-drafts/`) for decided work and `work-ready` (`work/1-ready/`) for fully
+planned work. In the new layout, promote by moving the item to ready, move it back to drafts
+for replanning or an owner question, and keep an active item in `2-active/` while it is replanned.
+`Kind: map` items stay in drafts. A ready item waiting on a draft keeps its folder and shares
+the draft ordering tier until the blocker is no longer a draft. The header marker is retired
+for new-layout open items.
+
 A work item is one feature or plan. Template: [templates/work-item.md](templates/work-item.md).
 
 - **The folder is the status.** Move an item between status folders with `git mv`, in the

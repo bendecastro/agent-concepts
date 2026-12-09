@@ -44,7 +44,7 @@ from dateparse import parse_date
 def test_parse_basic():
     assert parse_date("2026-03-04") == dt.date(2026, 3, 4)
 EOF
-cat > work/1-planned/004-fix-date-parse.md <<'EOF'
+cat > work/1-drafts/004-fix-date-parse.md <<'EOF'
 # Fix ambiguous slash dates
 
 Why: `parse_date("03/04/2026")` raises; callers want slash dates.
@@ -67,7 +67,7 @@ Planned: bc-plan-to-pipeline 2026-11-20
 
 _To be filled when finished or dropped._
 EOF
-cat > work/1-planned/005-add-weekday-long-names.md <<'EOF'
+cat > work/1-drafts/005-add-weekday-long-names.md <<'EOF'
 # Long weekday names
 
 Why: reports want "Monday", not "Mon".

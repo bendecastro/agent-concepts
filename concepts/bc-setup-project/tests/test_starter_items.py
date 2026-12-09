@@ -27,10 +27,10 @@ def project(tmp_path):
 
 def published_starters():
     reference = (BODY / "starter-items.md").read_text(encoding="utf-8")
-    return dict(re.findall(
-        r"^## ([a-z-]+)\n\nApplies when: [^\n]+\n\n```markdown\n(.*?)^```$",
+    return {slug: (folder, text) for slug, folder, text in re.findall(
+        r"^## ([a-z-]+)\n\nApplies when: [^\n]+\n\nFile in: `(work-[a-z]+)`\.\n\n```markdown\n(.*?)^```$",
         reference, re.MULTILINE | re.DOTALL,
-    ))
+    )}
 
 
 def file_starters(project, expected):
@@ -39,25 +39,26 @@ def file_starters(project, expected):
     work = project / "work"
     items = []
     for number, (slug, (kind, owner_command)) in enumerate(expected.items(), 1):
-        item = starters[slug].replace("{{stage}}", "next").replace("{{date}}", "2026-01-02")
+        role, template = starters[slug]
+        assert role == ("work-drafts" if owner_command else "work-ready"), slug
+        item = template.replace("{{stage}}", "next").replace("{{date}}", "2026-01-02")
         header, steps_and_outcome = item.split("\n## Steps\n")
         steps, _ = steps_and_outcome.split("\n## Outcome\n")
         assert f"Kind: {kind}" in header.splitlines(), slug
         assert "Source: bc-setup-project" in header.splitlines(), slug
         assert "Planned: bc-setup-project 2026-01-02" in header.splitlines(), slug
+        assert "Ready for agent:" not in header, slug
         if owner_command:
             assert any(line.startswith("Needs owner: ") and owner_command in line
                        for line in header.splitlines()), slug
-            assert not any(line.startswith("Ready for agent:") for line in header.splitlines()), slug
         else:
-            assert "Ready for agent: yes" in header.splitlines(), slug
             step_blocks = re.split(r"(?m)^- \[ \] ", steps.strip())[1:]
             assert step_blocks, slug
             for step in step_blocks:
                 assert "Done when" in step and "Out of scope" in step, (slug, step)
         name = f"{number:03d}-{slug}"
         items.append(name)
-        (work / "1-planned" / f"{name}.md").write_text(item, encoding="utf-8")
+        (work / ("1-ready" if role == "work-ready" else "1-drafts") / f"{name}.md").write_text(item, encoding="utf-8")
 
     (work / "order.md").write_text(
         "# Work order\n\n" + "".join(f"{i}. {name}\n" for i, name in enumerate(items, 1)),
@@ -89,7 +90,7 @@ def test_new_project_starter_items_pass_work_index_check(project):
     }
     file_starters(project, expected)
     for slug in expected:
-        item = published_starters()[slug]
+        item = published_starters()[slug][1]
         # Each waits for code without blocking other work.
         assert "no code yet" in item.split("\n## Steps\n")[1], slug
         assert "Blocked by: nothing" in item.splitlines(), slug
@@ -112,7 +113,7 @@ def test_setup_offers_new_project_starter_items():
 
 def test_see_your_work_starter_item_passes_work_index_check(project):
     file_starters(project, {"see-your-work": ("docs", None)})
-    item = published_starters()["see-your-work"]
+    item = published_starters()["see-your-work"][1]
     header = item.split("\n## Steps\n")[0]
     # The person chooses the view; the item records the choice, it ships no view of its own.
     assert any(line.startswith("Needs owner: ") for line in header.splitlines())

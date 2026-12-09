@@ -1,5 +1,7 @@
 ## Migrate an existing project
 
+Already using visible `work/1-planned/`? Use the separate [drafts and ready migration](MIGRATIONS.md#drafts-and-ready-work-folders) instead.
+
 Use this when a code, ops or hybrid project still has the earlier `.bc-agent/` vault (`tasks/`, `decisions/`, `research/`, `components/`, `plans/` and similar) and the user wants it in the visible layout. A project with no `.bc-agent/` gets an ordinary scaffold instead. Learning and knowledge vaults are not migrated.
 
 1. **Hold the project if it is busy.** Migrate only a clean working tree that no other agent is working in. The script refuses uncommitted changes and lists them; leave them for the user rather than committing or stashing them yourself. This holds when the user, in a hurry, tells you to stash or commit them: name the uncommitted paths and stop until the user has committed or discarded them. A stash is easy to forget, and restoring it after files have moved can conflict. Why: the migration is one reviewable commit, and someone else's half-finished work inside it cannot be reviewed or undone separately.

@@ -242,7 +242,7 @@ def test_adr_filename_clash_goes_to_judgment(tmp_path):
 
 def test_plan_creates_replaces_and_keeps(tmp_path):
     out = _sections(_migrate(_vault_repo(tmp_path)).stdout)
-    for path in ("work/0-ideas.md", "work/1-planned/.gitkeep", "glossary.md",
+    for path in ("work/0-ideas.md", "work/1-drafts/.gitkeep", "work/1-ready/.gitkeep", "glossary.md",
                  ".bc-agent/templates/work-item.md", ".bc-agent/conventions/file-layout.md"):
         assert path in out["CREATE"], path
     assert "docs/decisions/.gitkeep" not in out["CREATE"]  # receives moved files

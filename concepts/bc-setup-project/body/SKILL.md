@@ -12,7 +12,7 @@ Adaptively initialize project-local agent context.
 If `~/.config/agent-concepts/overlays/bc-setup-project.md` exists, read it for this machine's tool names.
 
 - **Code, ops and hybrid use the visible layout.** Work items live in `work/` (`0-ideas.md`, then
-  `1-planned/`, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/<year>-<month>/`), decisions and research in
+  `1-drafts/` for decided work, `1-ready/` for work an agent can start, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/<year>-<month>/`), decisions and research in
   `docs/decisions/` and `docs/research/`, the vocabulary in root `glossary.md`; `.bc-agent/` holds
   agent mechanics only (instructions, map, log, conventions, references, templates, scripts). Why: people
   browse the repository, not a hidden folder, so knowledge kept out of sight goes stale.
@@ -95,7 +95,9 @@ Archetypes:
    Apply `bc-naming-things` when choosing domain or public code names: list them in the init plan and persist glossary entries only after plan approval.
    For code, ops and hybrid, ask whether the project has a product-level specification. Create `docs/PRD.md` only on yes; a feature's requirements belong in its work item, and `ARCHITECTURE.md` is created when the project first needs one. Why: an empty placeholder looks like knowledge and is not; the table already names both homes.
 
-5. **Safe to re-run / plug into an existing project.** The script is **additive and idempotent**: it creates only the files that are missing, leaves every existing file untouched (an existing root `AGENTS.md` is preserved verbatim and flagged for a manual pointer-merge), and **never deletes anything** (the one exception is the explicit migration below). Re-running changes nothing. Use `--dry-run` when previewing an existing or messy project. Existing files are overwritten only when explicitly forced (`--force` for files under `.bc-agent/`, `--force-root` for the root `AGENTS.md`) — don't use those unless the user asks. Nothing else is ever overwritten, not even with `--force`: root `glossary.md`, `work/` and `docs/` hold the project's own content.
+5. **Safe to re-run / plug into an existing project.** The script is **additive and idempotent**: it creates only the files that are missing, leaves every existing file untouched (an existing root `AGENTS.md` is preserved verbatim and flagged for a manual pointer-merge), and **never deletes anything** (the only exceptions are the explicit migrations below). Re-running changes nothing. Use `--dry-run` when previewing an existing or messy project. Existing files are overwritten only when explicitly forced (`--force` for files under `.bc-agent/`, `--force-root` for the root `AGENTS.md`) — don't use those unless the user asks. Nothing else is ever overwritten, not even with `--force`: root `glossary.md`, `work/` and `docs/` hold the project's own content.
+   A project still using `work/1-planned/` needs the explicit [drafts and ready migration](MIGRATIONS.md#drafts-and-ready-work-folders), not another scaffold run.
+
    For code, ops and hybrid, when earlier-layout paths exist under `.bc-agent/` (`tasks/`, `decisions/`, `research/`, `components/`, `plans/`, `conventions/planning-workflow.md` and similar), the script writes nothing, names the paths it found and exits non-zero. Why: two sets of homes for the same knowledge would both look current. Tell the user that moving the project to the visible layout is a separate, explicit migration (see **Migrate an existing project** below). Only if the user wants the new files beside the old ones anyway, re-run with `--allow-earlier-layout`: it creates the missing files, leaves every existing file untouched and repeats the note. The shipped [migration guide](MIGRATIONS.md) describes manual upgrade steps. If the script prints **Upgrade notes for existing files left untouched**, treat them as follow-up work for the current agent: inspect the named files and merge the smallest safe pointer by hand rather than assuming the scaffold alone upgraded old instructions.
 
 6. **Scaffold.** Run the bundled script (it lives next to this file):
@@ -104,7 +106,7 @@ Archetypes:
    ```
    When previewing the files an archetype creates, read [scaffold-output.md](scaffold-output.md).
 
-   **File accepted starter items after the scaffold.** Copy their text from [starter-items.md](starter-items.md) into the project's work-planned folder, filling the stage and date and taking the next item number under its work-item rules. Use an empty `work/order.md` for the first ranking if needed. Write the item files first; run `python3 .bc-agent/scripts/work_index.py --place` to place their names without reordering existing entries. Regenerate the index and check. File the items; do not start them or run any audit during setup, even if the owner says to hurry or asks for the fix now.
+   **File accepted starter items after the scaffold.** Copy their text from [starter-items.md](starter-items.md) into the named `work-drafts` or `work-ready` role, filling the stage and date and taking the next item number under its work-item rules. Use an empty `work/order.md` for the first ranking if needed. Write the item files first; run `python3 .bc-agent/scripts/work_index.py --place` to place their names without reordering existing entries. Regenerate the index and check. File the items; do not start them or run any audit during setup, even if the owner says to hurry or asks for the fix now.
 
 7. **Fill validation and layout from recon; apply upgrade notes.** For an existing code, ops or hybrid project, read [existing-project-validation.md](existing-project-validation.md). For any gate installation, including a gate-only request, read `GATE_SCRIPT` and the Full gate section of `VALIDATION` in [scaffold.py](scaffold.py) and adapt that template. In the summary, name the failed input or condition; a stage name, “check failed” or an exit status alone is not a reason. On a new project the stub stays red until the first real test or build command lands; never turn it green with a no-op.
 
@@ -145,13 +147,14 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
 
        demo-project:
          path: ~/Projects/demo
-         pattern: "{glossary.md,docs/decisions/**/*.md,docs/research/**/*.md,docs/PRD.md,ARCHITECTURE.md,work/0-ideas.md,work/1-planned/**/*.md,work/2-active/**/*.md,work/3-done/**/*.md,work/4-dropped/**/*.md}"
+         pattern: "{glossary.md,docs/decisions/**/*.md,docs/research/**/*.md,docs/PRD.md,ARCHITECTURE.md,work/0-ideas.md,work/1-drafts/**/*.md,work/1-ready/**/*.md,work/2-active/**/*.md,work/3-done/**/*.md,work/4-dropped/**/*.md}"
          ignore: []
          contexts:
            "/": "Project knowledge for demo: glossary, work items (the folder is the status), decisions, research"
            "/docs/decisions": "Decision records — binding unless superseded"
            "/docs/research": "Dated investigations and architecture reviews — evidence, not authoritative"
-           "/work/1-planned": "Work items agreed but not started; the folder is the status"
+           "/work/1-drafts": "Decided work items not ready to start"
+           "/work/1-ready": "Fully planned work items ready when blockers finish"
            "/work/2-active": "Work items in progress"
            "/work/3-done": "Finished work items by month, each with its Outcome"
            "/work/4-dropped": "Dropped work and rejected requests with the reason — check before proposing similar work"
@@ -191,6 +194,8 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
 11. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-triage` on existing issues or `/bc-plan-to-pipeline` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-pipeline-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
 
 ## Migrate an existing project
+
+For projects already using visible `work/1-planned/`, follow [Drafts and ready work folders](MIGRATIONS.md#drafts-and-ready-work-folders). The migration mode previews by default; `--apply` stages, never commits.
 
 For code, ops or hybrid projects moving from the earlier `.bc-agent/` vault to the visible layout, read [migrate-existing-project.md](migrate-existing-project.md) first.
 

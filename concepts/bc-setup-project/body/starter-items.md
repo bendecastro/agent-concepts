@@ -1,10 +1,12 @@
 # Starter items
 
-Setup offers these follow-up items in its init plan. The first four are for a project that already has source code; the next two are for a new or empty project, where the checks and design notes are cheapest to set up before the first code lands; the last, `see-your-work`, is for any project and is offered unchecked, since a person may not want a view beyond the item files. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; only the owner-led items lack `Ready for agent: yes`, because they wait on the owner's own command.
+Setup offers these follow-up items in its init plan. The first four are for a project that already has source code; the next two are for a new or empty project, where the checks and design notes are cheapest to set up before the first code lands; the last, `see-your-work`, is for any project and is offered unchecked, since a person may not want a view beyond the item files. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; file each in the role named below. Owner-led items go in `work-drafts` because they still need the owner's own command; fully planned items that an agent can start go in `work-ready`.
 
 ## design-inventory
 
 Applies when: the survey finds a user-facing UI or CLI, for example a front-end framework, UI templates or styles, or a CLI entry point with user-facing output.
+
+File in: `work-ready`.
 
 ```markdown
 # Inventory the existing design
@@ -16,7 +18,6 @@ Blocked by: nothing
 Kind: design
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
-Ready for agent: yes
 Dependencies: none new
 
 ## Steps
@@ -33,6 +34,8 @@ _To be filled when finished or dropped._
 
 Applies when: the survey finds project source code.
 
+File in: `work-ready`.
+
 ```markdown
 # Add guardrails setup checks
 
@@ -43,7 +46,6 @@ Blocked by: nothing
 Kind: performance
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
-Ready for agent: yes
 Dependencies: none new; ask the owner before adding a measuring tool
 
 ## Steps
@@ -59,6 +61,8 @@ _To be filled when finished or dropped._
 ## architecture-review
 
 Applies when: the survey finds project source code. The owner can leave this out when a review is not needed.
+
+File in: `work-drafts`.
 
 ```markdown
 # Review the codebase architecture
@@ -85,6 +89,8 @@ _To be filled when finished or dropped._
 
 Applies when: the survey confirms open GitHub issues with `gh issue list`. If `gh` is unavailable or the listing fails, do not infer that the project has open issues.
 
+File in: `work-drafts`.
+
 ```markdown
 # Triage the open GitHub issues
 
@@ -110,6 +116,8 @@ _To be filled when finished or dropped._
 
 Applies when: the survey finds no project source code yet (a new or empty project).
 
+File in: `work-ready`.
+
 ```markdown
 # Plan guardrails checks for the first code
 
@@ -120,7 +128,6 @@ Blocked by: nothing
 Kind: performance
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
-Ready for agent: yes
 Dependencies: none new; ask the owner before adding a measuring tool
 
 ## Steps
@@ -137,6 +144,8 @@ _To be filled when finished or dropped._
 
 Applies when: the survey finds no project source code yet and the owner plans a user-facing UI or CLI.
 
+File in: `work-ready`.
+
 ```markdown
 # Record the intended design before the first UI
 
@@ -147,7 +156,6 @@ Blocked by: nothing
 Kind: design
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
-Ready for agent: yes
 Dependencies: none new
 
 ## Steps
@@ -164,6 +172,8 @@ _To be filled when finished or dropped._
 
 Applies when: any first-time code, ops or hybrid setup. Offered unchecked: the owner ticks it only if they want a way to see their work beyond the item files.
 
+File in: `work-ready`.
+
 ```markdown
 # Choose how to see the project's work
 
@@ -175,7 +185,6 @@ Kind: docs
 Needs owner: Choose how you want to see the work before the first step starts.
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
-Ready for agent: yes
 Dependencies: none new; ask the owner before adding a tool
 
 ## Steps

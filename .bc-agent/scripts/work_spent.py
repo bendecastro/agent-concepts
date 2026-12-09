@@ -41,7 +41,7 @@ def when(stamp) -> datetime | None:
 
 
 def find_item(work: Path, name: str) -> Path:
-    folders = ["1-planned", "2-active"] + work_index.archive_folders(work, "3-done") + work_index.archive_folders(work, "4-dropped")
+    folders = list(work_index.OPEN_FOLDERS) + work_index.archive_folders(work, "3-done") + work_index.archive_folders(work, "4-dropped")
     for folder in folders:
         for entry in work_index.entries(work, folder):
             if entry.removesuffix(".md") == name:

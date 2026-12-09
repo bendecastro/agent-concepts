@@ -34,11 +34,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import datetime as _dt
 import json
 import os
 import re
 import subprocess
+import sys
 import urllib.parse
 from pathlib import Path
 
@@ -1334,7 +1336,7 @@ def render(text: str, slug: str, date: str) -> str:
 # archetypes keep the vault above unchanged.
 
 VISIBLE_ARCHETYPES = frozenset({"code", "ops", "hybrid"})
-WORK_STATUS_FOLDERS = ("1-planned", "2-active", "3-done", "4-dropped")
+WORK_STATUS_FOLDERS = ("1-drafts", "1-ready", "2-active", "3-done", "4-dropped")
 WORK_INDEX_SCRIPT = Path(__file__).resolve().with_name("work_index.py")
 WORK_INDEX_HOOK = WORK_INDEX_SCRIPT.with_name("work_index_pre_commit.py")
 WORK_SPENT_SCRIPT = Path(__file__).resolve().with_name("work_spent.py")
@@ -1342,7 +1344,7 @@ WHERE_THINGS_GO_HEADING = "## Where things go"
 # Stable role keys of the "Where things go" table. Other skills look a role up
 # with parse_where_things_go() instead of assuming a path.
 LAYOUT_ROLES = (
-    "work-planned", "work-active", "work-done", "work-dropped", "ideas",
+    "work-drafts", "work-ready", "work-active", "work-done", "work-dropped", "ideas",
     "decisions", "research", "glossary", "requirements", "architecture",
     "project-skills", "project-agents",
 )
@@ -1351,8 +1353,11 @@ LAYOUT_ROLES = (
 # so bc-wiki-maintain's lint accepts them as agent mechanics.
 OPTIONAL_LAYOUT_ROLES = ("agent-extras",)
 
-_BASE_ROWS = (
-    ("work-planned", "work/1-planned/", "agreed work that has not started"),
+_WORK_LAYOUT_ROWS = (
+    ("work-drafts", "work/1-drafts/", "decided work that is not ready to start"),
+    ("work-ready", "work/1-ready/", "fully planned work an agent can start when its blockers are done"),
+)
+_BASE_ROWS = _WORK_LAYOUT_ROWS + (
     ("work-active", "work/2-active/", "work in progress; several items may be active"),
     ("work-done", "work/3-done/", "finished work, always inside a `<year>-<month>/` folder such as `2026-03/`"),
     ("work-dropped", "work/4-dropped/", "abandoned work and rejected requests by closing month, with the reason"),
@@ -1488,7 +1493,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 
 - **The folder is the status.** Move an item between status folders with `git mv`, in the
   same commit as the work that changes its state. Why: the tree then always shows what is
-  planned, active, done and dropped, with nothing else to keep in step.
+  draft, ready, active, done and dropped, with nothing else to keep in step.
 - **No `Status:` line in an item.** Why: a written status can disagree with the folder.
 - **Finished items go into `work/3-done/<year>-<month>/`** (for example `work/3-done/2026-03/`);
   create the month folder when it is missing, and never put an item directly in `3-done/`.
@@ -1524,18 +1529,18 @@ __WORKTREE_NUMBERING_RULE__
   puts an item before what it waits for.
   Why: what each item waits for is written once, on the item, where it changes.
 - **The owner may rank open items in `work/order.md`**, a numbered list of item names, top
-  first (`1. 012-search-ranking`). The table has four tiers: active items, then planned items
-  an active item waits on, then ready planned items (`Ready for agent: yes` with no open
-  needs-plan blocker), then other planned items (`needs plan`). Within each tier listed items
+  first (`1. 012-search-ranking`). The table has four tiers: active items, then open blockers
+  of active work, then ready items without an open draft blocker, then drafts and ready items
+  waiting on drafts. A ready item stays in `1-ready/` while it waits on a draft. Within each tier listed items
   come first, in list order, unless an item waits on another; `work_index.py` rejects unknown
   and repeated names and skips done and dropped ones. Why: the owner's priority beats the
-  computed tiebreaks, but never what an item waits for or the ready/needs-plan split.
+  computed tiebreaks, but never what an item waits for or the ready/draft split.
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
-  build work: they are worked through `bc-plan-to-pipeline` (map mode) and never moved to
-  `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of build
+  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/`, and never move to
+  `work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain, even when ordered ahead of build
   items. Why: a map's steps are decisions and research, so building one would act on questions
   nobody has answered yet.
 - **`Needs owner: <what the owner must decide or do, and when>` flags owner work ahead.** Write
@@ -1548,19 +1553,19 @@ __WORKTREE_NUMBERING_RULE__
   otherwise, and keep it current when the plan changes. Why: your dashboard shows it
   (`work_index.py --json` carries it), so the owner can plan when to review UI work.
 - **Never reorder `work/order.md`; place what you add or promote.** When it exists, each new
-  item (or item whose `Ready for agent: yes` status just changed) goes inside its target tier
-  (`ready` above `needs plan`), ordered softly by `Replanning:` first in `needs plan`, then the
+  item (or item moved between drafts and ready) goes inside its target tier
+  (`ready` above the draft tier), ordered softly by `Replanning:` first in the draft tier, then the
   `Kind order:` ladder below (`*` for unlisted/missing kinds; `none` disables kind stacking;
   legacy `Top kinds:` falls back to a two-band ladder), then `Stages:` within the same kind band
   (several items in the same spot go oldest first). An item never goes above an item it waits on
   or below an item that waits on it. No other line moves. Create or update the item file first,
   then run `python3 .bc-agent/scripts/work_index.py --place`. Do not add the line by hand: once
-  listed, `--place` and `--check` cannot tell it jumped ahead. When adding `Ready for agent: yes`
-  to an item already listed in `work/order.md`, remove its old `needs plan` line first, then run
-  `--place`. Why: a line at the top of `needs plan` already sits on the ready side of the boundary,
+  listed, `--place` and `--check` cannot tell it jumped ahead. When promoting a listed draft to ready,
+  remove its old draft-tier line first, then run `--place`. Why: a line at the top of the draft tier
+  already sits on the ready side of the boundary,
   so `--place` would not re-place it in its `Kind order:` band. Before adding a `Blocked by:` line
   that names an item listed below this one, check with the owner. `work_index.py --check` fails
-  while the file leaves out an open item, lists an item on the wrong side of the ready/needs-plan
+  while the file leaves out an open item, lists an item on the wrong side of the ready/draft
   boundary, or lists an item above one it waits on, and says where the item goes. Why: the owner sets this
   order, in `order.md` or on a dashboard that writes it, and never puts a blocker below its
   dependant; an unplaced item or a new blocker silently pushed the owner's items to the bottom.
@@ -1572,37 +1577,28 @@ __WORKTREE_NUMBERING_RULE__
   lines the new item absorbs. Why: duplicated items drift apart and split one decision across two places.
 - **One item, one deliverable.** Split an item that holds several deliverables that could ship
   and be used separately. Why: a large item's later parts block nothing but still hide behind its first.
-- **Every planned item is planned before it starts.** `bc-plan-to-pipeline` writes a
-  `Planned: bc-plan-to-pipeline <date>` line under `Source:` once the item has its requirements
-  and sliced `## Steps`. Before an item without that line moves from `1-planned/` to
-  `2-active/`, by hand, on "carry on" or by a drain, run `bc-plan-to-pipeline` on it from a
-  settled source, in the same reply: it fills the item in place and asks only what is still open.
-  When the owner said they are away (or the run is a drain) and a question stays open, file it
-  where the owner sees questions (check the project's or machine's instructions), never in chat.
-  If none is named, or the named place cannot be used, park the item: write
-  `Waiting on owner: <question>` in its header, replacing any `Ready for agent:` line, and name it
-  in the run report. Leave it in `1-planned/`, then move the next eligible planned item to `2-active/`
-  and start it in the same run. Planning an item is part of carrying on, not a reason to stop:
-  never end a reply that only says an item needs planning, a question needs filing or an item
-  needs starting; do that work first. `work_index.py --check` warns about each planned item
-  without the line.
-  Why: an item filed without planning starts with unstated requirements and no slices, and the
-  work drifts from what the owner decided.
-- **`Ready for agent: yes` lets an agent build an item unattended.** `bc-plan-to-pipeline`
-  writes the line in the item header only when every step states its done-criteria and what is
-  out of scope; `bc-pipeline-to-done` builds only items that carry it. Why: being planned is not
-  consent to build without the owner; the line is.
-- **`Waiting on owner: <question>` parks an item.** It replaces the ready line: a parked item is
-  not ready until the owner's answer is recorded in the item, the waiting line is removed and the
-  ready line restored. `work_index.py` marks both lines in the table and rejects an item with both.
+- **Plan a draft before starting it.** Run `bc-plan-to-pipeline` on it from a settled source.
+  The planner writes `Planned: bc-plan-to-pipeline <date>` under `Source:` once it has requirements
+  and sliced `## Steps`. `work_index.py --check` warns about a ready item without that line.
+  When the owner is away or the run is a drain and a question stays open, file it where the owner
+  sees questions (check the project's or machine's instructions), never in chat. If no such place
+  is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
+  in drafts and start the next eligible ready item in the same run.
+- **Move a fully planned item from drafts to ready.** Use `git mv` from `work/1-drafts/` to
+  `work/1-ready/` when every step states its done-criteria and what is out of scope, the
+  dependency decision is recorded, and the item can be built unattended. `bc-pipeline-to-done`
+  picks up ready items only after their blockers finish. Readiness comes from the folder;
+  do not write a `Ready for agent:` line.
+- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
+  to `1-drafts/`. Record the owner's answer before removing the line and moving it to ready.
   Why: a question the owner has not answered must stop unattended work on it, visibly.
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
   Write it in the item header (in `plan.md` for a folder item) when a review loop stops, a
-  pressure test fails or the owner changes scope, and remove the `Ready for agent:` line in the
-  same commit. The item stays in its folder. `decides:` names who settles the new plan; when it
-  is the owner, ask where the owner sees questions, as for `Waiting on owner:`, which may stand
-  beside it for that question. `bc-plan-to-pipeline` removes the line once the item is replanned.
-  `work_index.py` marks it in the table and rejects it next to `Ready for agent:`.
+  pressure test fails or the owner changes scope. Move a ready item back to `1-drafts/` in
+  the same commit; an active item stays in `2-active/`. `decides:` names who settles the new
+  plan; when it is the owner, ask where the owner sees questions, as for `Waiting on owner:`,
+  which may stand beside it for that question. `bc-plan-to-pipeline` removes the line once the
+  item is replanned. `work_index.py` marks both lines in the table and rejects either in `1-ready/`.
   Why: an item being reworked otherwise looks like normal progress, and the real story sits in
   run folders nobody reads.
 - **Each replan gets an entry under `## Replan notes`,** newest last: the date; the trigger (which
@@ -1611,7 +1607,7 @@ __WORKTREE_NUMBERING_RULE__
   requirements and steps. Why: the next planner needs to know why the last plan failed.
 - **A replan never unticks a landed step.** A step whose result the replan invalidates gets an
   indented `Superseded <date>: <why>; replaced by <step title>` line. Scope cut from the item
-  becomes a new planned item without a `Planned:` line, or an ideas line; a slice that was its
+  becomes a new draft without a `Planned:` line, or an ideas line; a slice that was its
   own item and is dropped moves to dropped with its reason. Rewrite stale pending notes under
   the steps rather than leaving them. Why: ticks are the history your dashboard and `work/README.md` read, and an
   untick erases what landed.
@@ -1677,7 +1673,7 @@ __WORKTREE_NUMBERING_RULE__
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.
 - **Undecided ideas and observations** are one line each in `work/0-ideas.md`. An idea
-  becomes a numbered item in `work/1-planned/` once someone decides to do it.
+  becomes a numbered item in `work/1-drafts/` once someone decides to do it.
 - **Open questions live in work items.** An unanswered question that blocks a piece of work
   is a step in that work item. A standalone question that someone must investigate is a
   planned work item whose answer lands in `docs/research/`. One not worth an item yet is a
@@ -1691,7 +1687,7 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 | When you… | Do this |
 | --- | --- |
 | Start non-trivial work | Read the items in `work/2-active/`, then pick context with [map.md](map.md). |
-| Begin agreed work | Create the item from the template, or `git mv` it from `1-planned/` to `2-active/`, add your `Held by:` line in the same commit (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. A planned item without a `Planned:` line is planned first (see Work items). |
+| Begin agreed work | Create the item from the template, or `git mv` it from `1-ready/` to `2-active/`, add your `Held by:` line in the same commit (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. Plan drafts before starting them (see Work items). |
 | Resume an active item | Replace or add the `Held by:` line with your own in your first commit on it. |
 | Stop working on an item | Even with steps left: remove your `Held by:` line and commit. |
 | Finish a step | Check its box in the item, add its `Review:` and `Gate:` lines (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. |
@@ -1792,10 +1788,9 @@ Needs owner: <optional: what the owner must decide or do, and when; delete the l
 Changes UI: <optional: what the user will see change, e.g. new launcher box in the side panel; delete the line when the build changes nothing users see or operate>
 Source: <optional: the skill or review that produced this item, e.g. bc-plan-to-pipeline; delete the line when unknown>
 Planned: <written by bc-plan-to-pipeline once it has planned this item, e.g. bc-plan-to-pipeline 2026-11-24; delete the line until then>
-Ready for agent: <optional: yes when every step states its done-criteria and out of scope, so bc-pipeline-to-done may build it unattended; delete the line otherwise>
-Dependencies: <required with Ready for agent: yes: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
-Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it with Ready for agent>
-Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept with Ready for agent; delete the line when there is none>
+Dependencies: <required before moving to 1-ready/: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
+Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it in 1-ready/>
+Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept in 1-ready/; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
 Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
 Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
@@ -1813,7 +1808,7 @@ Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete
 IDEAS = """# Ideas
 
 Undecided ideas and observations, one line each, newest at the bottom. An idea that
-someone decides to do becomes a numbered work item in `1-planned/`; delete its line here.
+someone decides to do becomes a numbered work item in `1-drafts/`; delete its line here.
 
 Last reviewed: {date} (0 ideas)
 """
@@ -1823,22 +1818,23 @@ WORK_README = """# Work
 The pipeline of work items. The folder an item sits in is its status:
 
 - [`0-ideas.md`](0-ideas.md): undecided ideas, one line each.
-- [`1-planned/`](1-planned/): decided, not started.
+- [`1-drafts/`](1-drafts/): decided, not ready to start.
+- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.
 - [`2-active/`](2-active/): in progress.
 - [`3-done/`](3-done/): finished, filed by month.
 - [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
 line. The table below never puts an item before what it waits for, and has four tiers: active
-items, then planned items an active item waits on, then ready planned items (`Ready for agent:
-yes` with no open needs-plan blocker), then other planned items (`needs plan`); the owner's
+items, then open blockers of active work, then ready items with no open draft blocker, then
+drafts and ready items waiting on drafts; the owner's
 ranking in `order.md`, when present, orders each tier, before `Kind order:`, `Stages:` and the
 number (see [.bc-agent/AGENTS.md](../.bc-agent/AGENTS.md#work-items)).
 It is generated: run `python3 .bc-agent/scripts/work_index.py` after changing an item or
 `order.md`; `--check` fails while it is out of date.
-An item with a `Ready for agent: yes` line may be built unattended by `bc-pipeline-to-done`;
-one with a `Waiting on owner: <question>` line is parked until the owner answers, and one with
-a `Replanning:` line is having its plan redone. The Folder column marks all three.
+An item in `1-ready/` may be built unattended by `bc-pipeline-to-done` after its blockers finish.
+`Waiting on owner:` parks an item until the owner answers, and `Replanning:` marks a plan being
+redone. The Folder column marks both; neither belongs in `1-ready/`.
 Write project-specific notes outside the markers; the script keeps them.
 
 <!-- work-index:start -->
@@ -2823,12 +2819,203 @@ def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool) -
 
 
 
+# --- migrate work layout: legacy planned -> drafts and ready --------------------
+
+
+def _python_functions(source: bytes, filename: str) -> set[str]:
+    """Names only: migration cannot judge edits to a function both versions have."""
+    names = set()
+
+    def collect(node, prefix=""):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            prefix += node.name
+            if not isinstance(node, ast.ClassDef):
+                names.add(prefix)
+            prefix += "."
+        for child in ast.iter_child_nodes(node):
+            collect(child, prefix)
+
+    collect(ast.parse(source, filename=filename))
+    return names
+
+
+def _split_work_roles(text: str) -> str:
+    if not _has_layout_table(text):
+        return text
+    heading = _WHERE_THINGS_GO_LINE.search(text)
+    start = heading.end()
+    following = re.search(r"^## ", text[start:], re.M)
+    end = start + following.start() if following else len(text)
+    rows = "\n".join(f"| {role} | `{path}` | {note} |" for role, path, note in _WORK_LAYOUT_ROWS)
+    section = re.sub(r"^[ \t]*\|[ \t]*work-planned[ \t]*\|[^\n]*", rows, text[start:end], flags=re.M)
+    return text[:start] + section + text[end:]
+
+
+def run_migrate_work_layout(root: Path, apply: bool) -> int:
+    from work_index import (LEGACY_READY, READY_LINE, WorkIndexError, closed_item_month, entries,
+                            open_item_locations, split_item_header)
+
+    def git(*args):
+        result = _git(root, *args)
+        if result.returncode:
+            raise ValueError(f"git {args[0]}: {result.stderr.strip()}")
+        return result.stdout
+
+    work = root / "work"
+    legacy = work / "1-planned"
+    try:
+        if Path(git("rev-parse", "--show-toplevel").strip()).resolve() != root:
+            raise ValueError(f"{root} is not the Git repository root")
+        if dirty := git("status", "--porcelain", "--untracked-files=all"):
+            raise ValueError(f"the working tree has uncommitted changes:\n{dirty.rstrip()}")
+        if not legacy.is_dir():
+            raise ValueError("no legacy work/1-planned/ directory to migrate")
+        for path in (work, legacy, work / "1-drafts", work / "1-ready", work / "2-active",
+                     work / "3-done", work / "4-dropped", root / ".bc-agent", root / ".bc-agent/scripts"):
+            if path.is_symlink():
+                raise ValueError(f"{path.relative_to(root)} is a symlink; migrate by hand")
+
+        replacements = {}
+        for source in (WORK_INDEX_SCRIPT, WORK_SPENT_SCRIPT, WORK_INDEX_HOOK):
+            rel = f".bc-agent/scripts/{source.name}"
+            dest = root / rel
+            if dest.is_symlink():
+                raise ValueError(f"{rel} is a symlink; migrate by hand")
+            if source != WORK_INDEX_SCRIPT and not dest.exists():
+                continue
+            shipped = source.read_bytes()
+            if dest.exists():
+                current = dest.read_bytes()
+                if current == shipped:
+                    continue
+                local = _python_functions(current, rel) - _python_functions(shipped, source.name)
+                if local:
+                    raise ValueError(f"{rel} has local functions: {', '.join(sorted(local))}; "
+                                     "merge them into the scaffold copy by hand before migrating")
+            replacements[rel] = shipped
+
+        tracked = set(git("ls-files", "-z").split("\0")[:-1])
+        moves, marker_edits, demoted = {}, set(), []
+        for folder, name in open_item_locations(work):
+            old = f"work/{folder}/{name}"
+            item = root / old
+            plan = f"{old}/plan.md" if item.is_dir() else old
+            if item.is_symlink() or (root / plan).is_symlink() or plan not in tracked:
+                raise ValueError(f"{plan}: expected a regular tracked plan file")
+            text = (root / plan).read_text(encoding="utf-8")
+            header, _ = split_item_header(text)
+            new = old
+            if folder == "1-planned":
+                ready = LEGACY_READY.search(header) is not None
+                reasons = [line for line, pattern in (
+                    ("Waiting on owner:", r"^Waiting on owner:"), ("Replanning:", r"^Replanning:"),
+                    ("Kind: map", r"^Kind:[ \t]*map[ \t]*$")) if re.search(pattern, header, re.M | re.I)]
+                if ready and reasons:
+                    demoted.append(f"{old}: sending to drafts despite the ready line ({', '.join(reasons)})")
+                new = f"work/{'1-ready' if ready and not reasons else '1-drafts'}/{name}"
+                if (root / new).exists() or (root / new).is_symlink():
+                    raise ValueError(f"{new}: migration destination already exists")
+                moves[old] = new
+            if READY_LINE.search(text):
+                marker_edits.add(plan)
+
+        for folder in ("3-done", "4-dropped"):
+            for name in entries(work, folder):
+                item = work / folder / name
+                plan = item / "plan.md" if item.is_dir() else item
+                if item.is_symlink() or plan.is_symlink() or plan.relative_to(root).as_posix() not in tracked:
+                    raise ValueError(f"{plan.relative_to(root)}: expected a regular tracked plan file")
+                month = closed_item_month(plan, folder)
+                if month is None:
+                    raise ValueError(f"{item.relative_to(root)}: cannot determine closing month from Git; file it by hand first")
+                dest = work / folder / month / name
+                if dest.parent.is_symlink() or dest.exists() or dest.is_symlink():
+                    raise ValueError(f"{dest.relative_to(root)}: migration destination is occupied or unsafe")
+                moves[item.relative_to(root).as_posix()] = dest.relative_to(root).as_posix()
+
+        paths = {old: new for old, new in moves.items()}
+        paths.update({old.removesuffix(".md"): new.removesuffix(".md")
+                      for old, new in moves.items() if old.endswith(".md")})
+
+        path_ref = re.compile(r"work/(?:1-planned|3-done|4-dropped)/[^/\s`\"'<>#?()\[\]{}:,;]+")
+        live = [rel for rel in sorted(tracked) if rel != ".bc-agent/log.md" and
+                not rel.startswith(("work/3-done/", "work/4-dropped/", "docs/research/")) and
+                (root / rel).is_file() and not (root / rel).is_symlink()]
+        links = MigrationPlan()
+        links.moves.extend((rel, dest) for rel in live if (dest := _map_moved(rel, {}, moves)) != rel)
+        _plan_links(root, live, links, moves)
+        edits = {}
+        for rel in live:
+            data = (root / rel).read_bytes()
+            if b"\0" in data:
+                continue  # binary
+            try:
+                original = data.decode("utf-8").replace("\r\n", "\n")
+            except UnicodeDecodeError:
+                continue
+            dest = _map_moved(rel, {}, moves)
+            text = links.link_edits.get(dest, original)
+            if rel in marker_edits:
+                text = re.sub(READY_LINE.pattern + r"\n?", "", text, flags=READY_LINE.flags)
+            text = path_ref.sub(lambda match: paths.get(match[0], match[0]), text)
+            if rel == ".bc-agent/AGENTS.md":
+                text = _split_work_roles(text)
+            if text != original:
+                edits[dest] = text
+
+        readme = work / "README.md"
+        if readme.is_symlink() or not readme.is_file():
+            raise ValueError("work/README.md: expected a regular file for the work index")
+        keep_files = [f"work/{folder}/.gitkeep" for folder in ("1-drafts", "1-ready")
+                      if not (work / folder / ".gitkeep").exists()]
+        old_keep = "work/1-planned/.gitkeep"
+    except (OSError, ValueError, SyntaxError, WorkIndexError) as error:
+        print(f"ERROR: {error}\nNothing was written.")
+        return 1
+
+    _print_section("MOVE", [f"{old} -> {new}" for old, new in moves.items()])
+    _print_section("DEMOTED", demoted)
+    _print_section("EDIT", sorted(set(edits) | {"work/README.md"}))
+    _print_section("CREATE", keep_files)
+    _print_section("REPLACE", sorted(replacements))
+    _print_section("DELETE", [old_keep] if old_keep in tracked else [])
+    if not apply:
+        print("Dry run; nothing was written. Re-run with --apply to stage the migration.")
+        return 0
+
+    try:
+        for old, new in moves.items():
+            (root / new).parent.mkdir(parents=True, exist_ok=True)
+            git("mv", "--", old, new)
+        if old_keep in tracked:
+            git("rm", "--", old_keep)
+        if legacy.is_dir() and not any(legacy.iterdir()):
+            legacy.rmdir()
+        for rel in keep_files:
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).touch(exist_ok=False)
+        for rel, text in edits.items():
+            (root / rel).write_text(text, encoding="utf-8")
+        for rel, data in replacements.items():
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(data)
+        index = [sys.executable, ".bc-agent/scripts/work_index.py"]
+        if subprocess.call(index, cwd=root):
+            raise ValueError("work index regeneration failed")
+        git("add", "-A", "--", *sorted(set(edits) | set(keep_files) | set(replacements) | {"work/README.md"}))
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}\nStopped part-way; inspect git status before continuing.")
+        return 1
+    print("Everything is staged and nothing was committed. Review the staged diff and run work_index.py --check before committing.")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Idempotent: creates only missing files; never deletes, and never "
                     "overwrites existing files unless explicitly forced.")
     ap.add_argument("--root", required=True, help="project (repo) root")
-    ap.add_argument("--slug", required=True, help="project display name, kebab-case")
+    ap.add_argument("--slug", help="project display name, kebab-case")
     ap.add_argument("--date", default=_dt.date.today().isoformat())
     ap.add_argument("--archetype", choices=["code", "ops", "learning", "knowledge", "hybrid"], default=None,
                     help="optional wiki archetype layered on top of the base project scaffold "
@@ -2842,18 +3029,27 @@ def main() -> int:
                     help="code/ops/hybrid: create missing visible-layout files even when earlier-layout "
                          "paths exist under .bc-agent/ (they stay untouched)")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
-    ap.add_argument("--migrate", action="store_true",
+    migrations = ap.add_mutually_exclusive_group()
+    migrations.add_argument("--migrate-work-layout", action="store_true",
+                            help="plan moving legacy 1-planned items to 1-drafts or 1-ready")
+    migrations.add_argument("--migrate", action="store_true",
                     help="code/ops/hybrid: plan moving an earlier-layout .bc-agent/ vault to the visible "
                          "layout; prints the plan and writes nothing unless --apply is given")
     ap.add_argument("--apply", action="store_true",
-                    help="with --migrate: perform the plan and stage it (never commits)")
+                    help="with either migration mode: perform the plan and stage it (never commits)")
     args = ap.parse_args()
 
     root = Path(args.root).expanduser().resolve()
-    slug = args.slug.strip()
     if not root.is_dir():
         print(f"ERROR: root is not a directory: {root}")
         return 1
+    if args.migrate_work_layout:
+        if args.dry_run and args.apply:
+            ap.error("choose --dry-run or --apply, not both")
+        return run_migrate_work_layout(root, args.apply)
+    if args.slug is None:
+        ap.error("--slug is required except with --migrate-work-layout")
+    slug = args.slug.strip()
     if not slug or slug != slug.lower() or " " in slug:
         print(f"ERROR: slug must be lower-case kebab with no spaces: {slug!r}")
         return 1
@@ -2864,10 +3060,15 @@ def main() -> int:
             return 1
         return run_migrate(root, slug, args.date, args.archetype, args.apply)
     if args.apply:
-        print("ERROR: --apply only applies to --migrate.")
+        print("ERROR: --apply only applies to a migration mode.")
         return 1
     if args.archetype is None:
         args.archetype = "code"
+
+    if (args.archetype in VISIBLE_ARCHETYPES and (root / "work/1-planned").is_dir()
+            and not (root / "work/1-drafts").is_dir() and not (root / "work/1-ready").is_dir()):
+        print("ERROR: legacy work/1-planned/ exists; use --migrate-work-layout first. Nothing was written.")
+        return 1
 
     if args.archetype in VISIBLE_ARCHETYPES and not args.allow_earlier_layout:
         legacy = earlier_layout_paths(root, args.archetype)

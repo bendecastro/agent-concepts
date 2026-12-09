@@ -86,3 +86,48 @@ def test_no_git_repository_gives_empty_history(tmp_path):
     result = subprocess.run([sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")], capture_output=True, text=True, env=env)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["items"][0]["history"] == []
+
+
+def test_history_follows_draft_promotion_without_changing_active_dates(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q")
+    write(tmp_path, "work/1-drafts/001-thing.md", PLAN)
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "draft", date="2026-11-01T10:00:00+00:00")
+    for day, old, new in [(2, "1-drafts", "1-ready"), (3, "1-ready", "2-active"),
+                          (4, "2-active", "3-done/2026-11")]:
+        (tmp_path / "work" / new).mkdir(parents=True)
+        git(tmp_path, "mv", f"work/{old}/001-thing.md", f"work/{new}/001-thing.md")
+        git(tmp_path, "commit", "-qm", new, date=f"2026-11-0{day}T10:00:00+00:00")
+    assert strip(items(tmp_path)["001-thing"]["history"]) == [
+        {"event": "created", "folder": "draft", "date": "2026-11-01T10:00:00Z"},
+        {"event": "moved", "from": "draft", "to": "ready", "date": "2026-11-02T10:00:00Z"},
+        {"event": "moved", "from": "ready", "to": "active", "date": "2026-11-03T10:00:00Z"},
+        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z"},
+    ]
+
+
+def test_check_suggests_closing_month_for_loose_items_using_git_history(tmp_path):
+    project(tmp_path)
+    write(tmp_path, "work/README.md", "<!-- work-index:start -->\n<!-- work-index:end -->\n")
+    write(tmp_path, "work/0-ideas.md", "# Ideas\n")
+    git(tmp_path, "init", "-q")
+    closed = PLAN + "Finished work.\n"
+    write(tmp_path, "work/2-active/001-release.md", closed)
+    write(tmp_path, "work/4-dropped/002-created-here/plan.md", PLAN + "An imported abandoned experiment.\n")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "open release and import a dropped item", date="2026-09-01T10:00:00+00:00")
+    (tmp_path / "work/3-done").mkdir()
+    git(tmp_path, "mv", "work/2-active/001-release.md", "work/3-done/001-release.md")
+    git(tmp_path, "commit", "-qm", "finish the release", date="2026-10-02T10:00:00+00:00")
+    git(tmp_path, "mv", "work/3-done/001-release.md", "work/3-done/001-renamed.md")
+    git(tmp_path, "mv", "work/4-dropped/002-created-here", "work/4-dropped/002-renamed")
+    git(tmp_path, "commit", "-qm", "rename items in place", date="2026-11-03T10:00:00+00:00")
+    command = [sys.executable, str(SCRIPT), str(tmp_path / "work")]
+    subprocess.run(command, check=True, capture_output=True)
+    result = subprocess.run([*command, "--check"], capture_output=True, text=True)
+    assert result.returncode == 1
+    assert ("3-done/001-renamed.md: finished item not filed in a month folder "
+            "(move it to 3-done/2026-10/)") in result.stderr
+    assert ("4-dropped/002-renamed/plan.md: finished item not filed in a month folder "
+            "(move it to 4-dropped/2026-11/)") in result.stderr
