@@ -21,6 +21,7 @@ Ready for agent: yes
 ### Testing decisions
 
 - Tests next to the existing work-index tests in `concepts/bc-setup-project/tests/`: a missing item lands at the reported position; a wrong-tier item moves; other lines and notes keep their order; a non-consecutive file is not renumbered; an unknown name makes it exit nonzero with the file unchanged; `--check` is clean afterwards. Watch each fail first.
+- [Placement pointers reading check](../../concepts/bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md): each changed mechanical branch compared with the old wording; starter-items grading key synced without rerunning the pressure test.
 
 ### Out of scope
 
@@ -29,6 +30,7 @@ Ready for agent: yes
 ## Steps
 
 - [x] Add `--place` with its tests, sync the `.bc-agent/scripts/` copy, and update the pointers.
+- [x] Record the placement reading check, add the migration, and sync the placement rule in this repository.
 
 ## Outcome
 

@@ -112,15 +112,14 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   legacy `Top kinds:` falls back to a two-band ladder), then `Stages:` within the same kind band
   (several items in the same spot go oldest first). An item never goes above an item it waits on
   or below an item that waits on it. No other line moves. Create or update the item file first,
-  run `work_index.py --check` before touching `order.md`, and add or move the line exactly where
-  it says. Why: once a line is listed in its tier, `--check` can no longer tell that a new item
-  jumped ahead of one the owner placed. When adding `Ready for agent: yes` to an item already
-  listed in `work/order.md`, remove its old `needs plan` line first, then run `--check` and insert
-  the line where it says, moving no other line. Why: a line at the top of `needs plan` already sits
-  on the ready side of the boundary, so `--check` never re-places it in its `Kind order:` band. Before adding a `Blocked by:` line that names an item
-  listed below this one, check with the owner. `work_index.py --check` fails while the file
-  leaves out an open item, lists an item on the wrong side of the ready/needs-plan boundary, or
-  lists an item above one it waits on, and says where the item goes. Why: the owner sets this
+  then run `python3 .bc-agent/scripts/work_index.py --place`. Do not add the line by hand: once
+  listed, `--place` and `--check` cannot tell it jumped ahead. When adding `Ready for agent: yes`
+  to an item already listed in `work/order.md`, remove its old `needs plan` line first, then run
+  `--place`. Why: a line at the top of `needs plan` already sits on the ready side of the boundary,
+  so `--place` would not re-place it in its `Kind order:` band. Before adding a `Blocked by:` line
+  that names an item listed below this one, check with the owner. `work_index.py --check` fails
+  while the file leaves out an open item, lists an item on the wrong side of the ready/needs-plan
+  boundary, or lists an item above one it waits on, and says where the item goes. Why: the owner sets this
   order, in `order.md` or on a dashboard that writes it, and never puts a blocker below its
   dependant; an unplaced item or a new blocker silently pushed the owner's items to the bottom.
 - **A building block gets its own item.** When two items would wait on one step of a third,

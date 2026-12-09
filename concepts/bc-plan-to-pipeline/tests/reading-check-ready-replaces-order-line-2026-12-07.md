@@ -1,5 +1,7 @@
 # Reading check: remove the old line when an item becomes ready (2026-12-07)
 
+Superseded by the [2026-12-09 placement reading check](../../bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md). The historical record follows.
+
 Item: `114-plan-replaces-order-on-ready`. A one-sentence mechanical rule (one fixed action at a
 named moment), so a reading check replaces the pressure test (AGENTS.md § Test).
 

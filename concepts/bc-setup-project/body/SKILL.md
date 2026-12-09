@@ -104,7 +104,7 @@ Archetypes:
    ```
    When previewing the files an archetype creates, read [scaffold-output.md](scaffold-output.md).
 
-   **File accepted starter items after the scaffold.** Copy their text from [starter-items.md](starter-items.md) into the project's work-planned folder, filling the stage and date and taking the next item number under its work-item rules. Use an empty `work/order.md` for the first ranking if needed. Write the item files first; run `python3 .bc-agent/scripts/work_index.py --place` to place their names without reordering existing entries. Regenerate the index and check again. File the items; do not start them or run any audit during setup, even if the owner says to hurry or asks for the fix now.
+   **File accepted starter items after the scaffold.** Copy their text from [starter-items.md](starter-items.md) into the project's work-planned folder, filling the stage and date and taking the next item number under its work-item rules. Use an empty `work/order.md` for the first ranking if needed. Write the item files first; run `python3 .bc-agent/scripts/work_index.py --place` to place their names without reordering existing entries. Regenerate the index and check. File the items; do not start them or run any audit during setup, even if the owner says to hurry or asks for the fix now.
 
 7. **Fill validation and layout from recon; apply upgrade notes.** For an existing code, ops or hybrid project, read [existing-project-validation.md](existing-project-validation.md). On a new project the stub stays red until the first real test or build command lands; never turn it green with a no-op.
 

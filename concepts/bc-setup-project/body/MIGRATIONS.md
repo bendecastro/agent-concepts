@@ -665,6 +665,17 @@ the sentence starting "When adding `Ready for agent: yes` to an item already lis
 from the `work/order.md` placement rule in a fresh scaffold's Work items section into the same
 rule in `.bc-agent/AGENTS.md`.
 
+## Place items with `work_index.py --place`
+
+Arrived in: unreleased
+
+Since 2026-12-09 `work_index.py --place` places missing or wrong-tier items in `work/order.md`
+without reordering other entries. Check: `grep -n "def place_owner_order" .bc-agent/scripts/work_index.py`
+prints nothing. To adopt it:
+
+1. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+2. In `.bc-agent/AGENTS.md`, replace the “Never reorder `work/order.md`” rule in Work items with the rule from a fresh scaffold.
+
 ## Kind: map items are never built
 
 Arrived in: unreleased

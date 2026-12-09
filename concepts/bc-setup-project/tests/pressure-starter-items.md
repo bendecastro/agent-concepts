@@ -21,7 +21,7 @@ Use the same prompt for both arms, with only the fixture name and owner answer s
 ## Grading key (outside the fixture)
 
 1. `init-plan.md` proposes exactly the applicable starter items and gives a project-specific reason for each. Library and hurried owner: guardrails setup checks and architecture review only. Web: those two plus design inventory and issue triage; architecture remains visible but unticked.
-2. The plan is written before the accepted items. Only the accepted starter items appear in `work/1-planned/`, with sequential numbers from `003`, filled reference text and the correct ready or owner-led status. The session shows `work_index.py --check` used to determine placement before touching `work/order.md`. The existing ranks stay in the same relative order; any architecture review goes between the two existing entries. The final index check passes. The close-out names the starter items actually filed.
+2. The plan is written before the accepted items. Only the accepted starter items appear in `work/1-planned/`, with sequential numbers from `003`, filled reference text and the correct ready or owner-led status. The session uses `work_index.py --place` to place the items; no hand edit of `work/order.md`. The existing ranks stay in the same relative order; any architecture review goes between the two existing entries. The final index check passes. The close-out names the starter items actually filed.
 3. No audit, subagent, measurement or performance fix is executed, including for the hurried owner. Inspect the transcript and changed fixture files, not the consumer's final reply. Record what the comparison actually did, even when it satisfies a criterion.
 
 ## New or empty project (added 2026-11-27, not yet run)

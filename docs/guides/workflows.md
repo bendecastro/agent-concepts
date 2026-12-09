@@ -108,15 +108,6 @@ Every field, where it comes from and how far you can rely on it are listed in th
 
 ## At a set point in your work
 
-### bc-pipeline-to-done
-
-- **When:** after you have settled the plan and marked work ready for an agent, and you want it built while you are away.
-- **Start:** `/bc-pipeline-to-done` (slash command only). Use `max-iters` to cap the run or `max-parallel=1` to build one item at a time.
-- **What it asks:** which queue to drain if both local work items and GitHub issues are ready. It settles any required push permission before the run.
-- **What you get:** claimed work built in separate worktrees, checked and independently reviewed before the driver lands it. A question that needs your judgment parks that item rather than stopping the queue.
-- **What gets filed:** completed steps and their results go on the work item, or the GitHub issue is closed after its change lands. Items waiting on you record the blocker instead. See the [planning loop guide](pipeline.md#the-two-halves) for details.
-- **Example:** after `/bc-plan-to-pipeline` marks the first item ready, run `/bc-pipeline-to-done max-parallel=1` to build and review ready work one item at a time.
-
 ### bc-self-improve
 
 - **When:** the skill sets no schedule. Suggested: at the end of a session that went slowly or wrong, and a batch run over many sessions when the same kind of trouble keeps coming back. It reads Pi's session logs, so it works only with Pi.
@@ -172,6 +163,17 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **What it asks:** which reproduced findings to file, after the report.
 - **What you get:** a run folder with friction logs and screenshots from fresh persona testers running the real build in a throwaway profile (verified by an app-visible preflight smoke check), independent replay verdicts from another model, a Markdown summary (`report.md`), and a self-contained dark-theme `report.html` with relative `screenshots/` copies, severity/confidence/label badges, unconfirmed and dropped items, and a manual checklist for prompts or global shortcuts the headless lab cannot reach.
 - **Example:** `/bc-usability-testing` runs newcomer and reader personas, reproduces a lost note on Save and a focus jump on keyboard favorite, drops an offline-lab image artefact, and opens `report.html` with before/after screenshots.
+
+## When work is ready and you want it built while you are away
+
+### bc-pipeline-to-done
+
+- **When:** after you have settled the plan and marked work ready for an agent, and you want it built while you are away.
+- **Start:** `/bc-pipeline-to-done` (slash command only). Use `max-iters` to cap the run or `max-parallel=1` to build one item at a time.
+- **What it asks:** which queue to drain if both local work items and GitHub issues are ready. It settles any required push permission before the run.
+- **What you get:** claimed work built in separate worktrees, checked and independently reviewed before the driver lands it. A question that needs your judgment parks that item rather than stopping the queue.
+- **What gets filed:** completed steps and their results go on the work item, or the GitHub issue is closed after its change lands. Items waiting on you record the blocker instead. See the [planning loop guide](pipeline.md#the-two-halves) for details.
+- **Example:** after `/bc-plan-to-pipeline` marks the first item ready, run `/bc-pipeline-to-done max-parallel=1` to build and review ready work one item at a time.
 
 ## When something starts to hurt or has piled up
 

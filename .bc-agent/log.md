@@ -3002,3 +3002,6 @@ Pass on every rubric check against npm `next`, Terra low; the 0.10.0 system-Pyth
 Require a README skills-table row for each deployed skill and a workflows heading for each deployed slash-only skill. Filled the missing durable-subagents row and documented the unattended build workflow.
 ## [2026-12-09] implement | place work items using the work index
 `work_index.py --place` applies the check's missing and wrong-tier item placements without reordering other entries. Synced both copies and pointed filing instructions to the command.
+
+## [2026-12-09] implement | review fixes for work-index placement and workflow guidance
+Recorded the placement reading check, corrected the starter-items rubric, added the `--place` migration, and synced the local scaffold rule and script copies. Put the reviewer clause after its rationale and gave the unattended build workflow its own section.
