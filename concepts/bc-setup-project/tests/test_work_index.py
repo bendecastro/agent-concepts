@@ -1,5 +1,6 @@
 """work_index.py: the generated pipeline table in a visible-layout project's work/README.md."""
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -40,6 +41,42 @@ def rows(root):
 
 def names(root):
     return [row.split("[", 1)[1].split("]", 1)[0] for row in rows(root)]
+
+
+def test_check_requires_one_model_in_each_built_and_reviewed_by_header(tmp_path, capsys):
+    from hypothesis import example, given, strategies as st
+
+    main = runpy.run_path(str(SCRIPT))["main"]
+    work = str(tmp_path / "work")
+    model_ids = st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789/._-", min_size=1, max_size=30)
+
+    @given(st.sampled_from(("Built by", "Reviewed by")), st.sampled_from(("", "pi · ", "codex · ")),
+           model_ids, st.sampled_from(("", ":low", ":medium")),
+           st.sampled_from((None, " (rework: openai-codex/gpt-6.2-sol:low)", ",another-model", " another-model",
+                            "(rework)", "[review]", "{rework}", "<review>", ":", " · extra · model")),
+           st.booleans())
+    @example("Built by", "pi · ", "openai-codex/gpt-6.2-sol", ":medium",
+             " (rework: openai-codex/gpt-6.2-sol:low)", False)
+    def check(label, harness, model, effort, extra, invalid_is_active):
+        other_label = "Reviewed by" if label == "Built by" else "Built by"
+        closed_path = "3-done/2026-12/001-closed/plan.md"
+        active_path = "2-active/002-active.md"
+        value = f"{harness}{model}{effort}"
+        valid = f"{other_label}: {value}"
+        invalid = f"{label}: {value + extra if extra is not None else ''}"
+        active, closed = (invalid, valid) if invalid_is_active else (valid, invalid)
+        invalid_path, valid_path = (active_path, closed_path) if invalid_is_active else (closed_path, active_path)
+        fixture(tmp_path, {
+            f"work/{closed_path}": f"# Closed\n\n{closed}\n\n## Outcome\n\nShipped.\n",
+            f"work/{active_path}": item("v1", "Ship it.").replace("\n\n## Steps", f"\n{active}\n\n## Steps"),
+        })
+        assert main([work]) == 0
+        assert main(["--check", work]) == 1
+        error = capsys.readouterr().err
+        assert f"{invalid_path}: malformed {label}:" in error
+        assert valid_path not in error
+
+    check()
 
 
 def test_unblocked_items_are_ordered_active_then_by_stages_line_then_number(tmp_path):
