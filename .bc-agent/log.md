@@ -3038,3 +3038,6 @@ Blind Terra low trials supported a 113-line cap. Removed the clauses that held u
 
 ## [2026-12-09] implement | v0.12.0 kernel deletion audit review follow-up
 Preserved the grader excerpts that survived scratch cleanup, quoted the dirty-checkout and disputed-fact prompts, and documented the grading corrections and rule ownership without changing kernel instructions.
+
+## [2026-12-09] implement | Prepare the agent-concepts v0.12.0 release
+Bump the install versions and record the changed-rule evidence, minor-release private delta and kernel deletion audit.

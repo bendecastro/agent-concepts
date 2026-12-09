@@ -9,11 +9,21 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-09
+
+The project scaffold can place work items without hand-editing the priority list. Gates catch missing inputs earlier and leave enough evidence to diagnose failures without repeating the entire run.
+
+### Added
+
+- `work_index.py --place` puts missing and wrong-tier work items in `work/order.md` without rearranging other entries. Existing projects can [adopt the command](concepts/bc-setup-project/body/MIGRATIONS.md#place-items-with-work_indexpy---place).
+
 ### Changed
 
-- Verification uses the failed stage's reason to pick a targeted retry. The tests and CI audit looks for missing prerequisites, summaries without causes, evidence invalidated by bookkeeping, and wrappers that alter the run.
+- Verification records the supported cause before replaying a failed long run. The tests and CI audit looks for missing prerequisites, summaries without causes, evidence invalidated by bookkeeping, and wrappers that alter the run.
 - New project gates check required inputs up front and report why each independent stage failed. Gate invocation follows the project's documented offload boundary.
 - Performance comparisons pin an independent baseline before the gate and compare on the same host; flaky-test diagnosis distinguishes premature assertions from product races.
+- The pipeline closes completed work items covered by a passing gate before merging the next item and rechecks approvals affected by later merges. The work index flags malformed build and review attribution on open items.
+- The always-loaded kernel is four lines shorter after a blind audit; it retains the rules for recording the cause before a replay and summarizing independent failures.
 
 ## [0.11.0] - 2026-12-08
 
@@ -410,7 +420,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...v0.9.0
