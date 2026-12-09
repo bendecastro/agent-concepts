@@ -3041,3 +3041,6 @@ Preserved the grader excerpts that survived scratch cleanup, quoted the dirty-ch
 
 ## [2026-12-09] implement | Prepare the agent-concepts v0.12.0 release
 Bump the install versions and record the changed-rule evidence, minor-release private delta and kernel deletion audit.
+
+## [2026-12-09] test | v0.12.0 release waits for a GitHub macOS runner
+The candidate passed the full gate and Ubuntu fresh install. GitHub cancelled the macOS fresh install without assigning a hosted runner; no tag or npm promotion was attempted.
