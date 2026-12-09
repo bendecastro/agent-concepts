@@ -151,6 +151,7 @@ Later work packages and other skills read project paths through this contract, n
 
 - [Gate lesson pressure scenario](tests/pressure-scaffold-gate-preflight-and-summary.md) and [2026-12-09 results](tests/pressure-scaffold-gate-preflight-and-summary-results-2026-12-09.md). Terra low passed on the tuned scaffold; blind failed early preflight and reason-bearing summaries; prior unrelated pressure gaps remain.
 - Deterministic check: the gate template rejects a missing input before stages, emits independent failure reasons with exit status in both modes, and leaves dependent Python tests unrun on provisioning failure.
+- [Legacy Python gate migration pressure results](tests/pressure-legacy-python-gate-migration-results-2026-12-09.md): Terra low held with the unchanged guide on an older ops gate; blind ran stale tests after failed provisioning. The migrated gate preserved existing independent checks in both modes.
 
 2026-12-08 (closed-work migration): [ops scenario](tests/pressure-closed-work-migration.md) and [results](tests/pressure-closed-work-migration-results-2026-12-08.md). Terra low held 7/7 versus 3/7 blind; no recipe changes needed.
 

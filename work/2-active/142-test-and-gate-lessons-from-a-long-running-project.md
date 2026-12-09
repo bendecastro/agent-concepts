@@ -19,6 +19,7 @@ Source: owner request after a drain of a browser-extension project
 - [x] Run and grade all six away pressure scenarios with and without the changed concept, including the offload control. Record the results and refresh concept status.
 
 - [x] Apply the two review fixes and rerun the targeted scaffold tests (161 passed, 4 skipped).
+- [x] Pressure-test the legacy Python gate migration with and without the guide.
 - [ ] Verify the integrated tree with the full gate and fresh-install test.
 
 Review: approved by reviewer at b5386dcf..1ffaeaaa 2026-12-09
@@ -29,7 +30,7 @@ All six with-concept scenarios held on Terra low, including the offload control.
 
 The [GitHub gate](https://github.com/bendecastro/agent-concepts/actions/runs/48371742116) failed the byte-identity check for the repository and scaffold work-index scripts (898 passed, 5 skipped). Only the scaffold copy has the new attribution check; the differing blobs predate this item and are unchanged from its base. The offloaded gate stopped at lint because the execution host has dangling local skill symlinks. Keep this item active until the integrated checks pass.
 
-Release is also blocked by a missing held pressure test for the legacy Python gate branch of the [migration guide](../../concepts/bc-setup-project/body/MIGRATIONS.md#first-python-test-dependency). The new scaffold scenario tests filling a fresh gate, not adapting a gate with an older stage signature while preserving its existing checks. This migration requires choosing how to adapt the helpers, so a reading check is insufficient.
+The legacy Python gate branch of the [migration guide](../../concepts/bc-setup-project/body/MIGRATIONS.md#python-gates-that-install-into-system-python) held on Terra low without a wording change ([scenario, results and replay](../../concepts/bc-setup-project/tests/pressure-legacy-python-gate-migration-results-2026-12-09.md)). On a synthetic ops project with the older stage signature, both arms passed clean quick and full runs. Blind checked requirements late and ran stale unit tests after a failed install; with the guide, the gate preflighted the input, skipped dependent tests on install failure, and kept the independent schema and bundle checks and their failure reasons. This clears the migration pressure-test blocker; the integrated gate and fresh-install step is separate.
 
 ## Outcome
 

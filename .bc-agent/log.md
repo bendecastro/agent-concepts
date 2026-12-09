@@ -3026,3 +3026,6 @@ Point Python gate readers to the failing unit test names and put new test result
 
 ## [2026-12-09] test | Integrated gate result for the test and gate lessons
 Kept the item active: the gate found inherited work-index copy drift and the release audit found an untested legacy Python gate migration branch.
+
+## [2026-12-09] test | migrate a legacy Python gate without dropping existing checks
+Terra low passed with the unchanged migration guide on an older inventory-checking gate; blind ran stale tests after provisioning failed. Independent clean-checkout replay confirmed early preflight, dependent-test skipping and preservation of both existing independent checks.
