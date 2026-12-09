@@ -62,7 +62,9 @@ above the first item that waits on it; ties go oldest first.
 item in 1-planned/ that has no `Planned:` line: it has not been through
 bc-plan-to-pipeline, so it must be planned before it moves to 2-active/. It also warns
 about a malformed `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`
-line, and about any `Held by:` line in a done or dropped item. An item with
+line, and about any `Held by:` line in a done or dropped item. A `Built by:` or
+`Reviewed by:` line in an open item without one model in the form
+`[<harness> · ]<model>[:<effort>]` is an error (closed items are history and are not checked). An item with
 `Ready for agent: yes` and no `Dependencies:` line is an error when its `Planned:`
 date is on or after DEPENDENCIES_REQUIRED_FROM (the date this check shipped), and
 a warning otherwise. When one kind of warning applies to more than three items, `--check`
@@ -114,6 +116,8 @@ HEADER_LINES = {"why": "Why", "done_when": "Done when", "stage": "Stage", "block
 REPLANNING = re.compile(r"^(\S.*?)[ \t]+—[ \t]+decides:[ \t]*(owner|agent)$")
 ROUNDS = re.compile(r"^(\d+) blocking reviews?, (\d+) replans?$")
 HELD_BY = re.compile(r"^(\S+) (\S+) since (\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:UTC|[+-]\d{2}:\d{2}))$")
+AGENT_TOKEN = r"[^\s,:·()\[\]{}<>]+"
+AGENT_ATTRIBUTION = re.compile(rf"(?:{AGENT_TOKEN} · )?{AGENT_TOKEN}(?::{AGENT_TOKEN})?")
 STEP = re.compile(r"^- \[([ xX])\] ?(.*)$")
 REVIEW = re.compile(r"^(approved|changes requested) by (\S.*?) (\d{4}-\d{2}-\d{2})$")
 GATE = re.compile(r"^(pass|fail) (\S.*?) at ([0-9a-f]{7,40}) (\d{4}-\d{2}-\d{2})$")
@@ -939,6 +943,21 @@ def held_by_warnings(work: Path) -> list[Finding]:
     return warnings
 
 
+def agent_attribution_errors(work: Path) -> list[str]:
+    errors = []
+    for folder in ["1-planned", "2-active"]:
+        for name in entries(work, folder):
+            rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
+            if not (work / rel).is_file():
+                continue
+            for match in re.finditer(r"^(Built by|Reviewed by):[ \t]*(.*)$", read_text(work / rel), re.M):
+                label, value = match.groups()
+                if not AGENT_ATTRIBUTION.fullmatch(value.strip()):
+                    errors.append(f"{rel}: malformed {label}: line; write `{label}: [<harness> · ]<model>[:<effort>]` "
+                                  "with one model and no annotations")
+    return errors
+
+
 def item_data(work: Path, folder: str, name: str) -> dict:
     rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
     if not (work / rel).is_file():
@@ -1082,6 +1101,7 @@ def main(argv: list[str]) -> int:
             print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work)
                            + spent_warnings(work) + dependency_warnings, "--verbose" in argv)
             errors = owner_order_errors(work, read_stages(project), kind_bands) + dependency_errors
+            errors += agent_attribution_errors(work)
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
             if errors:
