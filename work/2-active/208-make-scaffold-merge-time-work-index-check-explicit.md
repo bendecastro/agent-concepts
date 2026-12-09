@@ -6,6 +6,8 @@ Stage: later
 Blocked by: nothing
 Kind: docs
 Source: private release audit 2026-12-09 (run folder outside the repo)
+Planned: drain session 2026-12-10 (Done when is the step contract)
+Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Requirements
 
