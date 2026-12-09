@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
 Built by: pi · anthropic/claude-opus-5-5
 Review: pass (part of the combined 139–141 review; no findings on this item; the moved-Why nit fixed in the first fix round).
-Gate: pass — `scripts/gate` (through the machine's offload wrapper) on tree GATETREE, 2026-12-09.
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (897 passed, 5 skipped, 69 subtests passed) on tree e84f2cce, 2026-12-09.
 Rounds: 0 blocking reviews
 Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
 

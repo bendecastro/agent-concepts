@@ -12,7 +12,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
 Built by: pi · openai-codex/gpt-6.2-sol:medium (fix rounds: same route; parent: one migration grep fix and the scope cut)
 Review: pass on the scope the first review approved (review: no findings on 139; re-reviews 1 and 2 blocked on HTML-comment handling, which was cut from scope by owner choice).
-Gate: pass — `scripts/gate` (through the machine's offload wrapper) on tree GATETREE, 2026-12-09.
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (897 passed, 5 skipped, 69 subtests passed) on tree e84f2cce, 2026-12-09.
 Rounds: 2 blocking reviews; stop rule fired; owner chose to cut scope
 Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
 
