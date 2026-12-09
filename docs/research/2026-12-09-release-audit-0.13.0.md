@@ -24,3 +24,8 @@ Reviewed `git diff v0.12.0..HEAD -- ':(glob)concepts/*/body/**'` following [the 
 
 - **Private-versus-public.** Incremental against the 0.12.0 comparison from earlier the same day: run folder `2026-12-09-private-to-public-0.13.0` (`delta.md`), covering the seven private-layer files changed since that run: 0 gaps, 1 partial, 6 private-right. The partial (a search index keeps a migrated project's old file mask) is fixed in this release by the MIGRATIONS sentence above; nothing to file.
 - **Kernel deletion.** `concepts/agent-kernel/body/` is unchanged since `v0.12.0`, whose [blind-baseline audit](2026-12-09-kernel-deletion-audit.md) ran on the same text the same day; rerunning it on identical text cannot find a different deletion.
+
+## Soak on `next`
+
+- **Release run.** The [release workflow](https://github.com/bendecastro/agent-concepts/actions/runs/48418965647) on tag `v0.13.0` (`66c90063`) passed the release check, installed the tag on Ubuntu and macOS, published 0.13.0 to `next` with provenance and created the GitHub release. The [gate](https://github.com/bendecastro/agent-concepts/actions/runs/48418238737) on `66c90063` and a local full gate (985 passed) were green before tagging.
+- **Stranger end-to-end.** [Passed on every rubric check](2026-12-09-stranger-end-to-end-0.13.0.md) on Terra low, the first stranger use of the drafts and ready folders.

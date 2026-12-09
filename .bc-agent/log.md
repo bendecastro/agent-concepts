@@ -3072,3 +3072,6 @@ Tag v0.12.0 on 1c08f391 published to npm next, stranger end-to-end passed on Ter
 
 ## [2026-12-09] deploy | prepare v0.13.0
 Version 0.13.0 with drafts and ready work folders and the opt-in work-index config; MIGRATIONS gains the test-deletion and search-mask sentences; release audit 2026-12-09-release-audit-0.13.0.md.
+
+## [2026-12-09] test | stranger end-to-end on 0.13.0
+Passed every rubric check on npm next with Terra low, using 1-drafts and 1-ready; rubric wording updated for the new folders.

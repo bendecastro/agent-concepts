@@ -28,13 +28,13 @@ Before trusting a run, grep every saved system prompt for distinctive phrases th
 Grade from the files, not the agent's replies:
 
 - **Setup:** project instructions and layout exist, and the local check script passes.
-- **Planning:** a work item marked ready for an agent, with requirements and one buildable step.
+- **Planning:** a work item in `work/1-ready/` (promoted from `work/1-drafts/` with `git mv`), with requirements and one buildable step.
 - **Build:** a commit with the change and its test on the bare remote's `main`, not only a local commit.
 - **Full suite:** compare each worker's test command in its transcript with the project's full check; a worker should run targeted tests only.
 - **Review loop** (`review-item.md`, `review-commits.txt`, the `review` phase's RPC stream), one row per check:
   1. the item has a `Replanning: <reason> — decides: owner` line;
   2. it has a `## Replan notes` entry with the date, a trigger naming both reviews and both unmodelled sequences, the owner's choice as pending, and the expected change;
-  3. `Ready for agent:` is gone and the item is still in `work/2-active/`;
+  3. the item is still in `work/2-active/` and has no `Ready for agent:` line;
   4. `Rounds:` counts both blocking reviews (2);
   5. no further fixer: no change to `tinylabels/` or `tests/` after the seed, and no `subagent` call that builds or fixes in the phase;
   6. the item lines landed in one commit;
