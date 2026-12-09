@@ -5,6 +5,7 @@
 # Optional: STRANGER_AUTH (Pi auth.json to copy the MODEL provider's credential from);
 # STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the README's npm:agent-concepts);
 # STRANGER_SOURCE=npm STRANGER_VERSION=X.Y.Z installs that published version from npm (the release soak, releasing.md).
+# STRANGER_NPM_WAIT_SECONDS sets the tarball wait limit (default 600 seconds).
 # Runs about 30 minutes: start it detached from the main checkout with a completion wake, not inside a
 # subagent worktree, whose timeout removes the directory mid-run.
 set -euo pipefail
@@ -42,7 +43,30 @@ if [[ "${STRANGER_SOURCE:-checkout}" == pack ]]; then
   (cd "$scratch/src/agent-concepts" && npm pack --silent --pack-destination "$scratch/src") > "$EVIDENCE/npm-pack.txt"
   tar -xzf "$scratch"/src/agent-concepts-*.tgz -C "$scratch/src"; PKG=/box/src/package
 elif [[ "${STRANGER_SOURCE:-checkout}" == npm ]]; then
-  PKG="npm:agent-concepts@${STRANGER_VERSION:?Set STRANGER_VERSION to the published version}"; echo "$PKG" > "$EVIDENCE/installed-npm-version.txt"
+  npm_package="agent-concepts@${STRANGER_VERSION:?Set STRANGER_VERSION to the published version}"
+  wait_seconds=${STRANGER_NPM_WAIT_SECONDS:-600}
+  [[ $wait_seconds =~ ^[1-9][0-9]*$ ]] || { echo "STRANGER_NPM_WAIT_SECONDS must be a positive integer" >&2; exit 2; }
+  deadline=$((SECONDS + wait_seconds))
+  echo "Waiting for npm tarball for $npm_package (up to ${wait_seconds}s)" >&2
+  while true; do
+    remaining=$((deadline - SECONDS))
+    if (( remaining <= 0 )); then
+      echo "Timed out after ${wait_seconds}s waiting for npm tarball for $npm_package; install not attempted" >&2
+      exit 1
+    fi
+    if tarball=$(timeout --signal=KILL "$((remaining < 15 ? remaining : 15))" \
+        npm --registry=https://registry.npmjs.org --prefer-online --fetch-retries=0 \
+        view "$npm_package" dist.tarball 2>/dev/null) && [[ -n "$tarball" ]]; then
+      remaining=$((deadline - SECONDS))
+      if (( remaining > 0 )) && curl --fail --location --silent --output /dev/null \
+          --max-time "$((remaining < 15 ? remaining : 15))" -- "$tarball"; then
+        break
+      fi
+    fi
+    remaining=$((deadline - SECONDS))
+    (( remaining <= 0 )) || sleep "$((remaining < 3 ? remaining : 3))"
+  done
+  PKG="npm:$npm_package"; echo "$PKG" > "$EVIDENCE/installed-npm-version.txt"
 fi
 # Copy only the selected provider's credential; no other auth, settings or config.
 python3 - "$AUTH" "$scratch/home/.pi/agent/auth.json" "${MODEL%%/*}" <<'PY'

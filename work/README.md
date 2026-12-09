@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [138-stranger-soak-waits-for-published-tarball](2-active/138-stranger-soak-waits-for-published-tarball.md) | active | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | 0/1 |
+| 1 | [138-stranger-soak-waits-for-published-tarball](2-active/138-stranger-soak-waits-for-published-tarball.md) | active | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | 1/1 |
 | 2 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 0/5 |
 | 3 | [136-size-preventive-processes-to-intent](1-drafts/136-size-preventive-processes-to-intent.md) | draft | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
 | 4 | [137-docs-state-run-timing-as-triggers](1-drafts/137-docs-state-run-timing-as-triggers.md) | draft | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
