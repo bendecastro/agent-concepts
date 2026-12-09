@@ -235,7 +235,8 @@ CODE_FILES = {
     'glossary.md',
     'work/0-ideas.md',
     'work/README.md',
-    'work/1-planned/.gitkeep',
+    'work/1-drafts/.gitkeep',
+    'work/1-ready/.gitkeep',
     'work/2-active/.gitkeep',
     'work/3-done/.gitkeep',
     'work/4-dropped/.gitkeep',
@@ -289,7 +290,8 @@ def test_vault_archetypes_output_is_byte_identical_to_base(tmp_path, archetype):
 
 
 CODE_ROLES = {
-    'work-planned': 'work/1-planned/',
+    'work-drafts': 'work/1-drafts/',
+    'work-ready': 'work/1-ready/',
     'work-active': 'work/2-active/',
     'work-done': 'work/3-done/',
     'work-dropped': 'work/4-dropped/',
@@ -796,16 +798,16 @@ def test_status_folders_are_not_called_stages(tmp_path, archetype):
 def test_work_readme_explains_folders_and_index_runs_on_fresh_scaffold(tmp_path, archetype):
     root = _scaffold(tmp_path, archetype)
     text = (root / 'work/README.md').read_text()
-    for name in ('0-ideas.md', '1-planned/', '2-active/', '3-done/', '4-dropped/', 'Stages',
+    for name in ('0-ideas.md', '1-drafts/', '1-ready/', '2-active/', '3-done/', '4-dropped/', 'Stages',
                  'python3 .bc-agent/scripts/work_index.py'):
         assert name in text, name
     script = root / '.bc-agent/scripts/work_index.py'
     subprocess.run([sys.executable, str(script), '--check'], check=True, cwd=root)
-    item = root / 'work/1-planned/001-first.md'
+    item = root / 'work/1-drafts/001-first.md'
     item.write_text('# First\n\nWhy: Start.\nDone when: x.\nStage: next\nBlocked by: nothing\n\n## Steps\n\n- [ ] a\n')
     subprocess.run([sys.executable, str(script)], check=True, cwd=root)
     subprocess.run([sys.executable, str(script), '--check'], check=True, cwd=root)
-    assert '| 1 | [001-first](1-planned/001-first.md) | planned | — | — | Start. | 0/1 |' in (root / 'work/README.md').read_text()
+    assert '| 1 | [001-first](1-drafts/001-first.md) | draft | — | — | Start. | 0/1 |' in (root / 'work/README.md').read_text()
 
 
 def test_force_keeps_the_projects_work_readme(tmp_path):
@@ -940,17 +942,18 @@ def test_root_agents_blocks_landing_on_red_trunk_ci(tmp_path):
 
 
 @pytest.mark.parametrize('archetype', VISIBLE)
-def test_scaffold_documents_ready_and_waiting_lines(tmp_path, archetype):
+def test_scaffold_documents_ready_folders_and_waiting_lines(tmp_path, archetype):
     root = _scaffold(tmp_path, archetype)
     agents = (root / '.bc-agent/AGENTS.md').read_text()
     work = ' '.join(agents.split('## Work items')[1].split('\n## ')[0].split())
     template = (root / '.bc-agent/templates/work-item.md').read_text()
     readme = ' '.join((root / 'work/README.md').read_text().split())
     for text in (work, readme):
-        assert 'Ready for agent: yes' in text
+        assert '1-drafts/' in text and '1-ready/' in text
     for text in (work, template, readme):
-        assert 'Ready for agent:' in text
+        assert 'Ready for agent: yes' not in text
         assert 'Waiting on owner:' in text
+    assert 'Ready for agent:' not in template
     assert 'bc-pipeline-to-done' in work
     assert 'bc-pipeline-to-done' in readme
 

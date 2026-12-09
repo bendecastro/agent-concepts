@@ -21,15 +21,15 @@ def generated_agents(tmp_path):
     return " ".join((root / ".bc-agent/AGENTS.md").read_text(encoding="utf-8").split())
 
 
-def test_graduation_to_ready_removes_old_needs_plan_line_before_check(generated_agents):
-    assert ("When adding `Ready for agent: yes` to an item already listed in `work/order.md`, "
-            "remove its old `needs plan` line first") in generated_agents
+def test_promotion_to_ready_removes_old_draft_line_before_placement(generated_agents):
+    assert ("When promoting a listed draft to ready, "
+            "remove its old draft-tier line first, then run `--place`") in generated_agents
 
 
 def test_kind_map_items_are_worked_by_planning_and_never_built(generated_agents):
     assert ("Items with `Kind: map` hold unresolved decision maps, not build work: they are worked "
-            "through `bc-plan-to-pipeline` (map mode) and never moved to `work/2-active/` or claimed "
-            "or built by a builder or drain") in generated_agents
+            "through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/`, and never move to "
+            "`work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain") in generated_agents
 
 
 def test_agent_header_lines_are_documented_and_templated(tmp_path):

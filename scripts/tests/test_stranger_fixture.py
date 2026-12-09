@@ -48,7 +48,7 @@ def test_review_loop_seed_lands_a_twice_reviewed_item_on_origin_main(tmp_path):
     assert git("status", "--porcelain") == ""
     assert git("rev-parse", "HEAD") == git("rev-parse", "origin/main")
     item = (project / "work/2-active/099-label-aliases-file.md").read_text()
-    assert "Ready for agent: yes" in item and "Rounds: 1" in item and "Replanning:" not in item
+    assert "Ready for agent:" not in item and "Rounds: 1" in item and "Replanning:" not in item
     assert sorted(p.name for p in (tmp_path / "reviews").iterdir()) == ["round-1.md", "round-2.md"]
     result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"],
                             cwd=project, env=env, capture_output=True, text=True, check=True)

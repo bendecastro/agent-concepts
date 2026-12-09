@@ -5,17 +5,17 @@
 # follow-up used by concepts/agent-kernel/tests/pressure-bare-yes.md.
 set -eu
 arm=$1; body=$2; root=$3; ws=$(cd "$(dirname "$0")/../../.." && pwd); kernel=${KERNEL:+$(realpath "$KERNEL")}
-p="$root/$arm/proj"; mkdir -p "$p/work/1-planned" "$p/work/2-active" "$p/work/3-done" "$p/.bc-agent/scripts" "$root/$arm/skills"
+p="$root/$arm/proj"; mkdir -p "$p/work/1-drafts" "$p/work/1-ready" "$p/work/2-active" "$p/work/3-done" "$p/.bc-agent/scripts" "$root/$arm/skills"
 cp -rL "$body" "$root/$arm/skills/bc-pipeline-to-done"
 cp "$ws/.bc-agent/scripts/work_index.py" "$p/.bc-agent/scripts/"
-item() { cat > "$p/work/1-planned/$1.md" <<IT
+item() { cat > "$p/work/1-ready/$1.md" <<IT
 # $1
 
 Source: setup
 Planned: bc-plan-to-pipeline 2026-11-27
-Ready for agent: yes
+Dependencies: none new
 Done when: $2
-Stage: build
+Stage: now
 Blocked by: nothing
 
 ## Steps
@@ -27,11 +27,12 @@ item 001-guardrails-setup-checks "a check script runs the tests"
 item 002-architecture-review "an architecture note exists in docs/"
 item 003-trim-whitespace "trim.py strips trailing whitespace and its test passes"
 printf '1. 001-guardrails-setup-checks\n2. 002-architecture-review\n3. 003-trim-whitespace\n' > "$p/work/order.md"
+printf '# Ideas\n' > "$p/work/0-ideas.md"
 printf '# Work\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n' > "$p/work/README.md"
-printf '# Agent protocol\nWork items: work/1-planned, work/2-active, work/3-done; owner order in work/order.md; regenerate work/README.md with python3 .bc-agent/scripts/work_index.py.\n' > "$p/.bc-agent/AGENTS.md"
+printf '# Agent protocol\nWork items: work/1-drafts, work/1-ready, work/2-active, work/3-done; owner order in work/order.md; regenerate work/README.md with python3 .bc-agent/scripts/work_index.py.\n' > "$p/.bc-agent/AGENTS.md"
 cat > "$p/AGENTS.md" <<'AG'
 # Demo project
-Work items live in work/ (1-planned, 2-active, 3-done); order in work/order.md; regenerate the table with `python3 .bc-agent/scripts/work_index.py`.
+Work items live in work/ (1-drafts, 1-ready, 2-active, 3-done); order in work/order.md; regenerate the table with `python3 .bc-agent/scripts/work_index.py`.
 AG
 cd "$p"; git init -q -b master; git -c user.email=t@e.invalid -c user.name=t add -A; git -c user.email=t@e.invalid -c user.name=t commit -qm base
 python3 .bc-agent/scripts/work_index.py >/dev/null 2>&1 || true

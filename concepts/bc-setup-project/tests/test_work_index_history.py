@@ -86,3 +86,22 @@ def test_no_git_repository_gives_empty_history(tmp_path):
     result = subprocess.run([sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")], capture_output=True, text=True, env=env)
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["items"][0]["history"] == []
+
+
+def test_history_follows_draft_promotion_without_changing_active_dates(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q")
+    write(tmp_path, "work/1-drafts/001-thing.md", PLAN)
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "draft", date="2026-11-01T10:00:00+00:00")
+    for day, old, new in [(2, "1-drafts", "1-ready"), (3, "1-ready", "2-active"),
+                          (4, "2-active", "3-done/2026-11")]:
+        (tmp_path / "work" / new).mkdir(parents=True)
+        git(tmp_path, "mv", f"work/{old}/001-thing.md", f"work/{new}/001-thing.md")
+        git(tmp_path, "commit", "-qm", new, date=f"2026-11-0{day}T10:00:00+00:00")
+    assert strip(items(tmp_path)["001-thing"]["history"]) == [
+        {"event": "created", "folder": "draft", "date": "2026-11-01T10:00:00Z"},
+        {"event": "moved", "from": "draft", "to": "ready", "date": "2026-11-02T10:00:00Z"},
+        {"event": "moved", "from": "ready", "to": "active", "date": "2026-11-03T10:00:00Z"},
+        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z"},
+    ]

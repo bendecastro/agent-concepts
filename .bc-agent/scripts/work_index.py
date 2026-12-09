@@ -3,7 +3,7 @@
 
 Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --place | --json | --ideas-reminder] [work-dir]
 
---json prints the work data of every item (all four folders) as one JSON object
+--json prints the work data of every item (all lifecycle folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
 --place applies --check's missing and wrong-tier item placements to work/order.md
 without reordering other entries. It reports each placement and refuses to write
@@ -11,16 +11,15 @@ if the order has an error it cannot fix. With no order file it reports a no-op.
 After placement, run without flags to regenerate work/README.md before --check.
 --ideas-reminder prints a due reminder at most once a week and never affects --check.
 
-Every item in 1-planned/ and 2-active/ needs a `Blocked by:` line naming full
-item names (`012-search-ranking`, comma-separated) or `nothing`. A `Stage:` line
-is optional; an unknown stage is an error. A `Kind:` line (security, bug, feature, ...)
-is optional and free text, as are `Needs owner:` and `Changes UI:` lines. An optional `Ready for agent: yes` line (bc-pipeline-to-done
-may build the item unattended) or `Waiting on owner: <question>` line (parked) is shown
-in the Folder column; an item with both is an error. A `Replanning: <reason> — decides: owner|agent`
-line (the item's plan is being redone; it stays in its folder) is shown there too, may stand
-next to `Waiting on owner:`, and is an error next to `Ready for agent:`. Unknown names, dropped blockers, self-blocks and cycles among open
-items are errors. A blocker in 3-done/ is satisfied; an item is ready when all
-its blockers are done.
+Every open item needs `Blocked by:` with full item names (`012-search-ranking`,
+comma-separated) or `nothing`. A `Stage:` line is optional; an unknown stage
+is an error. `Kind:`, `Needs owner:` and `Changes UI:` are optional free text.
+Readiness comes from `1-ready/`; `1-drafts/` is not ready. An item in `1-ready/`
+cannot be `Kind: map` or have `Waiting on owner:` or `Replanning:`. Remove
+any retired `Ready for agent:` line from new-layout open items. Legacy
+`1-planned/` is still read with header-based readiness and a migration warning.
+Unknown names, dropped blockers, self-blocks and cycles among open items
+are errors. A blocker in `3-done/` is satisfied.
 
 The optional work/order.md is the owner's ranking of open items, top first, as
 a numbered list (`1. 012-search-ranking`, ASCII digits); other lines are ignored.
@@ -33,11 +32,10 @@ only affects hand-written partial lists.
 
 The table is a topological order of the open items: an item never precedes an
 open item it is transitively blocked by. Among the items available at each
-point it picks by four hard tiers: active items, then planned items that an
-active item is (transitively) blocked by, then ready planned items (`Ready for
-agent: yes` with no open needs-plan transitive blocker), then other planned
-items (`needs plan`). Within each tier it picks owner order (listed before
-unlisted), then soft placement order (`Replanning:` first in `needs plan`, then
+point it picks by four hard tiers: active items, then items that an active item is (transitively)
+blocked by, then ready items without an open draft-tier transitive blocker,
+then drafts and ready items waiting on drafts. Within each tier it picks owner order (listed before
+unlisted), then soft placement order (`Replanning:` first in the draft tier, then
 the `Kind order:` ladder from `.bc-agent/AGENTS.md`, default: security, bug,
 build, tests, architecture, performance, *, docs, chore, polish; legacy
 `Top kinds:` falls back to a two-band ladder; `none` disables kind stacking),
@@ -47,25 +45,24 @@ next, later, unscheduled; an item without a `Stage:` line sorts after every
 stage), then the name. A valid owner order is a fixed point: ranking by it
 reproduces it. `--check` writes nothing and exits 1 while the table is out of
 date, and, when work/order.md exists, while it leaves out an open item, lists
-an item on the wrong side of the ready/needs-plan tier boundary, or lists an
+an item on the wrong side of the ready/draft tier boundary, or lists an
 item above an item it is Blocked by. A dashboard that writes order.md lists
-every open item, keeps ready items above needs-plan items, and never puts one
+every open item, keeps ready-tier items above draft-tier items, and never puts one
 above its blocker, so any fault comes from an agent.
 
 Where --check says to add a missing item or move an out-of-tier item: within
 its target tier, it scans from the top past items of equal or higher placement
-key (`Replanning:` in `needs plan`, then `Kind order:`, then `Stages:`), stops
+key (`Replanning:` in the draft tier, then `Kind order:`, then `Stages:`), stops
 before the first lower-ranked item, and clamps below every open blocker and
 above the first item that waits on it; ties go oldest first.
 
 `--check` also warns, on stderr and without changing the exit code, about each
-item in 1-planned/ that has no `Planned:` line: it has not been through
+item in 1-ready/ (or legacy 1-planned/) that has no `Planned:` line: it has not been through
 bc-plan-to-pipeline, so it must be planned before it moves to 2-active/. It also warns
 about a malformed `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`
 line, and about any `Held by:` line in a done or dropped item. A `Built by:` or
 `Reviewed by:` line in an open item without one model in the form
-`[<harness> · ]<model>[:<effort>]` is an error (closed items are history and are not checked). An item with
-`Ready for agent: yes` and no `Dependencies:` line is an error when its `Planned:`
+`[<harness> · ]<model>[:<effort>]` is an error (closed items are history and are not checked). A ready item with no `Dependencies:` line is an error when its `Planned:`
 date is on or after DEPENDENCIES_REQUIRED_FROM (the date this check shipped), and
 a warning otherwise. When one kind of warning applies to more than three items, `--check`
 prints one line for that kind instead: the count, what is wrong, the item names and the fix
@@ -85,6 +82,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
 
+OPEN_FOLDERS = ("1-planned", "1-drafts", "1-ready", "2-active")
+READY_LINE = re.compile(r"^Ready for agent:[^\n]*$", re.M | re.I)
+LEGACY_READY = re.compile(r"^Ready for agent:[ \t]*yes[ \t]*$", re.M | re.I)
 DEFAULT_STAGES = ("now", "next", "later", "unscheduled")
 DEFAULT_KIND_ORDER = ("security", "bug", "build", "tests", "architecture", "performance", "*", "docs", "chore", "polish")
 DEFAULT_TOP_KINDS = ("security", "bug", "build", "architecture")
@@ -102,7 +102,7 @@ FENCE_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
 LINK = re.compile(r"!?\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)")
 ABBREVIATION = re.compile(r"\b(?:e\.g|i\.e|vs|etc|Mr|Mrs|Ms|Dr)\.$", re.I)
 WHY_LIMIT = 160
-JSON_FORMAT_VERSION = 1
+JSON_FORMAT_VERSION = 2
 IDEAS_REVIEW_DAYS = 30
 IDEAS_REVIEW_MAX_DAYS = 90
 IDEAS_REMINDER_DAYS = 7
@@ -264,6 +264,29 @@ def first_sentence(why: str) -> str:
     return why.replace("|", "\\|")
 
 
+def folder_label(folder: str) -> str:
+    return "draft" if folder == "1-drafts" else folder.split("/")[0][2:]
+
+
+def uses_new_layout(work: Path) -> bool:
+    return (work / "1-drafts").is_dir() or (work / "1-ready").is_dir()
+
+
+def uses_legacy_readiness(work: Path, folder: str) -> bool:
+    return folder == "1-planned" or (folder == "2-active" and not uses_new_layout(work))
+
+
+def open_item_locations(work: Path):
+    seen = {}
+    for folder in OPEN_FOLDERS:
+        for name in entries(work, folder):
+            slug = name.removesuffix(".md")
+            if slug in seen:
+                raise WorkIndexError(f"{slug}: duplicate open item in {seen[slug]} and {folder}")
+            seen[slug] = folder
+            yield folder, name
+
+
 def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> dict:
     rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
     if not (work / rel).is_file():
@@ -285,22 +308,31 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
     if not blocked_match or not blocked_match.group(1).strip():
         raise StageError(f"{rel}: missing Blocked by line (item names such as 012-search-ranking, or nothing)")
     blocked = blocked_match.group(1).strip()
-    ready = re.search(r"^Ready for agent:[ \t]*yes[ \t]*$", text, re.M | re.I) is not None
-    waiting = re.search(r"^Waiting on owner:[ \t]*\S", text, re.M) is not None
-    if ready and waiting:
+    legacy = uses_legacy_readiness(work, folder)
+    marker_line = READY_LINE.search(text)
+    ready = folder == "1-ready" or (legacy and LEGACY_READY.search(text) is not None)
+    waiting_line = re.search(r"^Waiting on owner:[^\n]*$", text, re.M)
+    replanning_line = re.search(r"^Replanning:[^\n]*$", text, re.M)
+    waiting = bool(waiting_line and waiting_line.group().partition(":")[2].strip())
+    replanning = bool(replanning_line and replanning_line.group().partition(":")[2].strip())
+    if marker_line and not legacy:
+        raise StageError(f"{rel}: Ready for agent: is retired; remove the line")
+    if folder == "1-ready" and (waiting_line or replanning_line or kind == "map"):
+        reason = "Waiting on owner:" if waiting_line else "Replanning:" if replanning_line else "Kind: map"
+        raise StageError(f"{rel}: {reason} is not allowed in 1-ready/; move the item to 1-drafts/")
+    if legacy and ready and waiting:
         raise StageError(f"{rel}: has both Waiting on owner and Ready for agent: yes; "
                          "remove the ready line until the owner's answer is recorded")
-    replanning = re.search(r"^Replanning:[ \t]*\S", text, re.M) is not None
-    if replanning and re.search(r"^Ready for agent:", text, re.M | re.I):
+    if legacy and replanning and marker_line:
         raise StageError(f"{rel}: has both Replanning and Ready for agent; "
                          "remove the ready line until bc-plan-to-pipeline has replanned the item")
     marker = ((", replanning" if replanning else "") + (", waiting on owner" if waiting else "")
-              or (", ready for agent" if ready else ""))
+              or (", ready for agent" if legacy and ready else ""))
     blockers = [] if blocked == "nothing" else [b.strip() for b in blocked.split(",") if b.strip()]
     return {
         "blockers": blockers,
-        "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder[2:],
-        "status": folder[2:] + marker, "why": why, "steps": f"{done}/{total}" if total else "—",
+        "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder_label(folder),
+        "status": folder_label(folder) + marker, "why": why, "steps": f"{done}/{total}" if total else "—",
         "ready": ready, "replanning": replanning, "waiting": waiting,
     }
 
@@ -416,8 +448,7 @@ def parse_owner_order(text: str, open_items: dict | set, closed: dict[str, str])
 
 
 def item_tiers(open_items: dict[str, dict], waits: dict[str, list[str]]) -> dict[str, int]:
-    """Four hard tiers for open items: 0 active, 1 open transitive blocker of active, 2 ready for agents
-    (Ready for agent: yes with no open needs-plan transitive blocker), 3 needs plan (all other planned items)."""
+    """Four tiers: active, open blockers of active, ready, then drafts and ready items waiting on drafts."""
     feeds_active: set[str] = set()
     stack = [b for n, i in open_items.items() if i["folder"] == "active" for b in waits[n]]
     while stack:
@@ -431,20 +462,20 @@ def item_tiers(open_items: dict[str, dict], waits: dict[str, list[str]]) -> dict
         for b in blockers:
             dependents[b].append(n)
 
-    needs_plan: set[str] = {
+    draft_tier: set[str] = {
         n for n, i in open_items.items()
-        if i["folder"] == "planned" and n not in feeds_active and not i["ready"]
+        if i["folder"] != "active" and n not in feeds_active and not i["ready"]
     }
-    np_stack = list(needs_plan)
-    while np_stack:
-        cur = np_stack.pop()
+    draft_stack = list(draft_tier)
+    while draft_stack:
+        cur = draft_stack.pop()
         for dep in dependents[cur]:
-            if dep not in needs_plan and open_items[dep]["folder"] == "planned" and dep not in feeds_active:
-                needs_plan.add(dep)
-                np_stack.append(dep)
+            if dep not in draft_tier and open_items[dep]["folder"] != "active" and dep not in feeds_active:
+                draft_tier.add(dep)
+                draft_stack.append(dep)
 
     return {
-        n: (0 if i["folder"] == "active" else 1 if n in feeds_active else 3 if n in needs_plan else 2)
+        n: (0 if i["folder"] == "active" else 1 if n in feeds_active else 3 if n in draft_tier else 2)
         for n, i in open_items.items()
     }
 
@@ -540,14 +571,13 @@ def build_block(work: Path, stages: tuple[str, ...],
                 kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> str:
     items = []
     errors = []
-    for folder in ("2-active", "1-planned"):
-        for name in entries(work, folder):
-            try:
-                items.append(read_item(work, folder, name, stages))
-            except StageError as error:
-                errors.append(str(error))
+    for folder, name in open_item_locations(work):
+        try:
+            items.append(read_item(work, folder, name, stages))
+        except StageError as error:
+            errors.append(str(error))
     if errors:
-        open_names = {n.removesuffix(".md") for f in ("2-active", "1-planned") for n in entries(work, f)}
+        open_names = {n.removesuffix(".md") for f, n in open_item_locations(work)}
         errors += read_owner_order(work, open_names, closed_names(work))[1]
         raise WorkIndexError("\n".join(errors))
     items = order_items(work, items, stages, kind_bands)
@@ -577,8 +607,8 @@ def build_block(work: Path, stages: tuple[str, ...],
 def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str, int],
                       waits: dict[str, list[str]]) -> list[str]:
     """Return the items in `listed` that must move: the minimal set of Tier 2/3 items that separates ready (2) above
-    needs plan (3), plus each Tier 0/1 item listed below a needs-plan item that stays when a ready item waits on it.
-    Why the second part: that ready item has no slot both below its blocker and above the needs-plan item."""
+    the draft tier (3), plus each Tier 0/1 item listed below a draft-tier item that stays when a ready item waits on it.
+    Why: that ready item has no slot both below its blocker and above the draft-tier item."""
     planned = [m for m in listed if tiers[m] in (2, 3)]
     best_key = None
     best_moved: list[str] = []
@@ -596,8 +626,8 @@ def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str
         if b not in blocks_ready:
             blocks_ready.add(b)
             stack.extend(waits[b])
-    first_kept_needs_plan = next((i for i, m in enumerate(listed) if tiers[m] == 3 and m not in best_moved), len(listed))
-    return best_moved + [m for m in listed[first_kept_needs_plan:] if tiers[m] in (0, 1) and m in blocks_ready]
+    first_kept_draft = next((i for i, m in enumerate(listed) if tiers[m] == 3 and m not in best_moved), len(listed))
+    return best_moved + [m for m in listed[first_kept_draft:] if tiers[m] in (0, 1) and m in blocks_ready]
 
 
 class OrderPlacement(NamedTuple):
@@ -611,7 +641,7 @@ class OrderPlacement(NamedTuple):
 def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
                      kind_bands: tuple[frozenset[str], ...]) -> tuple[list[OrderPlacement], list[str]]:
     """Compute the placements and the errors that placement cannot fix."""
-    open_entries = [read_item(work, f, n, stages) for f in ("2-active", "1-planned") for n in entries(work, f)]
+    open_entries = [read_item(work, f, n, stages) for f, n in open_item_locations(work)]
     items = {i["name"]: i for i in open_entries}
     closed = closed_names(work)
     rank, errors = parse_owner_order(text, items, closed)
@@ -675,7 +705,7 @@ def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
         if n in missing:
             diagnostic = f"order.md does not list {n}; add it {where}, and move no other line (the owner sets this order)"
         else:
-            label = ("active", "an open blocker of active work", "ready for agents", "needs plan")[tiers[n]]
+            label = ("active", "an open blocker of active work", "ready", "draft tier")[tiers[n]]
             diagnostic = f"order.md lists {n} in the wrong tier (it is {label}); move it {where}, and move no other line"
         placements.append(OrderPlacement(n, anchor, before, where, diagnostic))
     for n in listed:
@@ -796,7 +826,7 @@ def step_records(notes: str | None) -> dict[str, list[dict]]:
 def step_record_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Review:` or `Gate:` line in any item's step Notes."""
     warnings = []
-    for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
+    for folder in list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
@@ -811,7 +841,7 @@ def step_record_warnings(work: Path) -> list[Finding]:
     return warnings
 
 
-LIFECYCLE = re.compile(r"(?:^|/)[1-4]-(planned|active|done|dropped)/")
+LIFECYCLE = re.compile(r"(?:^|/)(1-(?:planned|drafts|ready)|2-active|3-done|4-dropped)/")
 
 
 def step_key(line: str) -> str | None:
@@ -843,11 +873,12 @@ def item_history(path: Path) -> list[dict]:
         for line in lines[1:]:
             if line.startswith(":"):
                 found = LIFECYCLE.search(line.split("\t")[-1])
+                next_folder = folder_label(found.group(1)) if found else folder
                 if found and folder is None:
-                    history.append({"event": "created", "folder": found.group(1), **stamp})
-                elif found and found.group(1) != folder:
-                    history.append({"event": "moved", "from": folder, "to": found.group(1), **stamp})
-                folder = found.group(1) if found else folder
+                    history.append({"event": "created", "folder": next_folder, **stamp})
+                elif found and next_folder != folder:
+                    history.append({"event": "moved", "from": folder, "to": next_folder, **stamp})
+                folder = next_folder
             elif line.startswith("-") and not line.startswith("---") and (key := step_key(line[1:])) is not None:
                 if STEP.match(line[1:]).group(1) == " ":
                     unticked.add(key)
@@ -907,7 +938,7 @@ def spent_data(outcome: str | None) -> dict | None:
 def spent_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Spent:` line in any item's Outcome."""
     warnings = []
-    for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
+    for folder in list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
@@ -925,7 +956,7 @@ def spent_warnings(work: Path) -> list[Finding]:
 def held_by_warnings(work: Path) -> list[Finding]:
     """`--check` warnings: a malformed `Held by:` line, or one left in a done or dropped item."""
     warnings = []
-    for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
+    for folder in list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
@@ -966,12 +997,14 @@ def item_data(work: Path, folder: str, name: str) -> dict:
     title = re.search(r"^# (.+)$", text, re.M)
     header = {}
     for key, label in HEADER_LINES.items():
+        if key == "ready_for_agent" and uses_new_layout(work) and folder != "1-planned":
+            continue
         match = re.search(rf"^{label}:[ \t]*(.*)$", text, re.M)
         header[key] = match.group(1).strip() if match and match.group(1).strip() else None
     outcome = section(text, "Outcome")
     item = name.removesuffix(".md")
     return {
-        "number": item[:3], "slug": item[4:], "name": item, "folder": folder.split("/")[0][2:], "path": rel,
+        "number": item[:3], "slug": item[4:], "name": item, "folder": folder_label(folder), "path": rel,
         "title": title.group(1).strip() if title else None, "header": header, "steps": parse_steps(text),
         "outcome": outcome.strip() or None if outcome is not None else None,
         "history": item_history(work / rel), "held_by": held_by_data(work / rel, header["held_by"]),
@@ -1024,23 +1057,24 @@ def print_ideas_reminder(work: Path) -> None:
 
 
 def work_data(work: Path, stages: tuple[str, ...]) -> dict:
-    folders = ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
+    folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
     count, reviewed, reviewed_count = read_ideas(work)
     ideas = {"count": count, "last_reviewed": reviewed.isoformat() if reviewed else None,
              "review_due": ideas_review_due(count, reviewed, reviewed_count, date.today())}
-    return {"format_version": JSON_FORMAT_VERSION, "stages": list(stages), "items": items, "ideas": ideas}
+    return {"format_version": JSON_FORMAT_VERSION if uses_new_layout(work) else 1, "stages": list(stages), "items": items, "ideas": ideas}
 
 
 def unplanned_items(work: Path) -> list[Finding]:
-    """Items in 1-planned/ without a `Planned:` line (bc-plan-to-pipeline writes it)."""
+    """Ready and legacy planned items without a `Planned:` line."""
     missing = []
-    for name in entries(work, "1-planned"):
-        rel = f"1-planned/{name}/plan.md" if (work / "1-planned" / name).is_dir() else f"1-planned/{name}"
-        if (work / rel).is_file() and not re.search(r"^Planned:", read_text(work / rel), re.M):
-            missing.append(Finding(("items have no Planned: line", "run bc-plan-to-pipeline on each before it moves to 2-active/"),
-                                   item_name(rel),
-                                   f"{rel} has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
+    for folder in ("1-planned", "1-ready"):
+        for name in entries(work, folder):
+            rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
+            if (work / rel).is_file() and not re.search(r"^Planned:", read_text(work / rel), re.M):
+                missing.append(Finding(("items have no Planned: line", "run bc-plan-to-pipeline on each before it moves to 2-active/"),
+                                       item_name(rel),
+                                       f"{rel} has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
     return missing
 
 
@@ -1048,13 +1082,14 @@ def missing_dependencies(work: Path) -> tuple[list[str], list[Finding]]:
     """Ready items without a `Dependencies:` line: (errors for items planned on or after
     DEPENDENCIES_REQUIRED_FROM, warnings for older or undated ones)."""
     errors, warnings = [], []
-    for folder in ("1-planned", "2-active"):
+    for folder in OPEN_FOLDERS:
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
                 continue
             text = read_text(work / rel)
-            if not re.search(r"^Ready for agent:[ \t]*yes[ \t]*$", text, re.M | re.I) or re.search(r"^Dependencies:", text, re.M):
+            ready = folder == "1-ready" or (uses_legacy_readiness(work, folder) and LEGACY_READY.search(text))
+            if not ready or re.search(r"^Dependencies:", text, re.M):
                 continue
             planned = re.search(r"^Planned:.*?(\d{4}-\d{2}-\d{2})", text, re.M)
             fix = ("write `Dependencies: none new`, `Dependencies: may add <name> (<why>) (owner's answer, <date>)`, "
@@ -1086,6 +1121,8 @@ def main(argv: list[str]) -> int:
             place_owner_order(work, read_stages(project), read_kind_order(project))
             return 0
         if check:
+            if (work / "1-planned").is_dir():
+                print("work-index: legacy work/1-planned/ layout; migrate with scaffold.py --migrate-work-layout", file=sys.stderr)
             closure_errors = closed_item_errors(work)
         kind_bands = read_kind_order(project)
         block = build_block(work, read_stages(project), kind_bands)

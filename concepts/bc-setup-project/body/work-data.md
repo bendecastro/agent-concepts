@@ -1,19 +1,21 @@
 # Work data: the `work_index.py --json` fields
 
-`python3 .bc-agent/scripts/work_index.py --json [work-dir]` prints one JSON object describing every work item in `work/1-planned/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, or an unfilled Outcome); with more than three warnings of one kind it prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
+`python3 .bc-agent/scripts/work_index.py --json [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, or an unfilled Outcome); with more than three warnings of one kind it prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
 
 - **Stable**: the field exists in every output with this format version, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
 - **Best-effort**: the field is read from text people and agents write by hand, so it can be missing, stale or loosely formatted. Show it, but do not build logic that breaks when it is odd.
 
 `format_version` changes only on a breaking change (a field removed, renamed or given a new meaning). New fields are added without a version change, so ignore keys you do not know.
 
+**Compatibility:** New-layout projects use version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with the original keys; only those consumers should infer readiness from `Ready for agent: yes`. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
+
 ## Top level
 
 | Field | Source | Reliability |
 |---|---|---|
-| `format_version` | the script (currently `1`) | stable |
+| `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
-| `items` | one entry per item file or folder, ordered planned, active, done, dropped, then by folder and name | stable |
+| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder and name | stable |
 | `ideas` | ideas review data from `work/0-ideas.md` | stable |
 
 ## Ideas (`ideas`)
@@ -35,10 +37,10 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `number` | the first three digits of the item name (`025`) | stable |
 | `slug` | the item name after the number (`dashboard-data`) | stable |
 | `name` | the full item name (`025-dashboard-data`) | stable |
-| `folder` | the lifecycle folder: `planned`, `active`, `done` or `dropped` | stable |
+| `folder` | the lifecycle folder: `draft`, `ready`, `active`, `done`, `dropped` or legacy `planned` | stable |
 | `path` | the item file relative to `work/` (`2-active/025-dashboard-data/plan.md`) | stable |
 | `title` | the first `# ` heading | best-effort |
-| `header` | the header lines below (an object) | stable keys, best-effort values |
+| `header` | the header lines below (an object) | stable keys for the layout, best-effort values |
 | `steps` | the `- [ ]` / `- [x]` lines under `## Steps` (a list) | stable keys, best-effort values |
 | `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
 | `history` | folder moves and step ticks, oldest first, from one `git log --follow` on the item file (renames followed); `[]` when the file is uncommitted, outside a git repository or git is missing. Uncommitted moves and ticks are not shown yet | best-effort |
@@ -62,7 +64,7 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 | `changes_ui` | `Changes UI:` (what the user will see change) | best-effort |
 | `source` | `Source:` | best-effort |
 | `planned` | `Planned:` | best-effort |
-| `ready_for_agent` | `Ready for agent:` (`yes` when set) | best-effort |
+| `ready_for_agent` | `Ready for agent:` (legacy only; omit in version `2` unless the item is in `1-planned/`) | best-effort |
 | `waiting_on_owner` | `Waiting on owner:` (the owner question) | best-effort |
 | `replanning` | `Replanning:` (the raw line; parsed in the item's `replanning` field) | best-effort |
 | `rounds` | `Rounds:` (the raw line; parsed in the item's `rounds` field) | best-effort |
@@ -83,7 +85,7 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 
 ## Replanning and Rounds (`replanning`, `rounds`)
 
-`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; it stays in its folder, and the non-JSON run rejects it next to `Ready for agent:`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (a singular `1 blocking review, 1 replan` also parses). The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
+`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (a singular `1 blocking review, 1 replan` also parses). The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
 
 | Field | Source | Reliability |
 |---|---|---|

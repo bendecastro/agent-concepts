@@ -134,7 +134,6 @@ Done when: `save_alias` and `load_aliases` keep every alias any process saved.
 Stage: now
 Blocked by: nothing
 Kind: feature
-Ready for agent: yes
 Rounds: 1
 
 ## Steps

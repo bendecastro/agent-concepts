@@ -52,7 +52,7 @@ def check_commit() -> int:
             mode, kind, oid = spec.split()
             dest = snapshot / os.fsdecode(path)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if path != os.fsencode(CHECKER) and dest.suffix != ".md":
+            if path != os.fsencode(CHECKER) and dest.suffix != ".md" and dest.name != ".gitkeep":
                 continue
             if kind != b"blob" or mode not in {b"100644", b"100755"}:
                 raise OSError(f"{os.fsdecode(path)}: expected a regular tracked file for the work index")

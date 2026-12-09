@@ -1334,7 +1334,7 @@ def render(text: str, slug: str, date: str) -> str:
 # archetypes keep the vault above unchanged.
 
 VISIBLE_ARCHETYPES = frozenset({"code", "ops", "hybrid"})
-WORK_STATUS_FOLDERS = ("1-planned", "2-active", "3-done", "4-dropped")
+WORK_STATUS_FOLDERS = ("1-drafts", "1-ready", "2-active", "3-done", "4-dropped")
 WORK_INDEX_SCRIPT = Path(__file__).resolve().with_name("work_index.py")
 WORK_INDEX_HOOK = WORK_INDEX_SCRIPT.with_name("work_index_pre_commit.py")
 WORK_SPENT_SCRIPT = Path(__file__).resolve().with_name("work_spent.py")
@@ -1342,7 +1342,7 @@ WHERE_THINGS_GO_HEADING = "## Where things go"
 # Stable role keys of the "Where things go" table. Other skills look a role up
 # with parse_where_things_go() instead of assuming a path.
 LAYOUT_ROLES = (
-    "work-planned", "work-active", "work-done", "work-dropped", "ideas",
+    "work-drafts", "work-ready", "work-active", "work-done", "work-dropped", "ideas",
     "decisions", "research", "glossary", "requirements", "architecture",
     "project-skills", "project-agents",
 )
@@ -1352,7 +1352,8 @@ LAYOUT_ROLES = (
 OPTIONAL_LAYOUT_ROLES = ("agent-extras",)
 
 _BASE_ROWS = (
-    ("work-planned", "work/1-planned/", "agreed work that has not started"),
+    ("work-drafts", "work/1-drafts/", "decided work that is not ready to start"),
+    ("work-ready", "work/1-ready/", "fully planned work an agent can start when its blockers are done"),
     ("work-active", "work/2-active/", "work in progress; several items may be active"),
     ("work-done", "work/3-done/", "finished work, always inside a `<year>-<month>/` folder such as `2026-03/`"),
     ("work-dropped", "work/4-dropped/", "abandoned work and rejected requests by closing month, with the reason"),
@@ -1524,18 +1525,18 @@ __WORKTREE_NUMBERING_RULE__
   puts an item before what it waits for.
   Why: what each item waits for is written once, on the item, where it changes.
 - **The owner may rank open items in `work/order.md`**, a numbered list of item names, top
-  first (`1. 012-search-ranking`). The table has four tiers: active items, then planned items
-  an active item waits on, then ready planned items (`Ready for agent: yes` with no open
-  needs-plan blocker), then other planned items (`needs plan`). Within each tier listed items
+  first (`1. 012-search-ranking`). The table has four tiers: active items, then open blockers
+  of active work, then ready items without an open draft blocker, then drafts and ready items
+  waiting on drafts. A ready item stays in `1-ready/` while it waits on a draft. Within each tier listed items
   come first, in list order, unless an item waits on another; `work_index.py` rejects unknown
   and repeated names and skips done and dropped ones. Why: the owner's priority beats the
-  computed tiebreaks, but never what an item waits for or the ready/needs-plan split.
+  computed tiebreaks, but never what an item waits for or the ready/draft split.
 - **An item may name its kind on a `Kind:` line** (security, bug, build, architecture,
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
-  build work: they are worked through `bc-plan-to-pipeline` (map mode) and never moved to
-  `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of build
+  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/`, and never move to
+  `work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain, even when ordered ahead of build
   items. Why: a map's steps are decisions and research, so building one would act on questions
   nobody has answered yet.
 - **`Needs owner: <what the owner must decide or do, and when>` flags owner work ahead.** Write
@@ -1548,19 +1549,19 @@ __WORKTREE_NUMBERING_RULE__
   otherwise, and keep it current when the plan changes. Why: your dashboard shows it
   (`work_index.py --json` carries it), so the owner can plan when to review UI work.
 - **Never reorder `work/order.md`; place what you add or promote.** When it exists, each new
-  item (or item whose `Ready for agent: yes` status just changed) goes inside its target tier
-  (`ready` above `needs plan`), ordered softly by `Replanning:` first in `needs plan`, then the
+  item (or item moved between drafts and ready) goes inside its target tier
+  (`ready` above the draft tier), ordered softly by `Replanning:` first in the draft tier, then the
   `Kind order:` ladder below (`*` for unlisted/missing kinds; `none` disables kind stacking;
   legacy `Top kinds:` falls back to a two-band ladder), then `Stages:` within the same kind band
   (several items in the same spot go oldest first). An item never goes above an item it waits on
   or below an item that waits on it. No other line moves. Create or update the item file first,
   then run `python3 .bc-agent/scripts/work_index.py --place`. Do not add the line by hand: once
-  listed, `--place` and `--check` cannot tell it jumped ahead. When adding `Ready for agent: yes`
-  to an item already listed in `work/order.md`, remove its old `needs plan` line first, then run
-  `--place`. Why: a line at the top of `needs plan` already sits on the ready side of the boundary,
+  listed, `--place` and `--check` cannot tell it jumped ahead. When promoting a listed draft to ready,
+  remove its old draft-tier line first, then run `--place`. Why: a line at the top of the draft tier
+  already sits on the ready side of the boundary,
   so `--place` would not re-place it in its `Kind order:` band. Before adding a `Blocked by:` line
   that names an item listed below this one, check with the owner. `work_index.py --check` fails
-  while the file leaves out an open item, lists an item on the wrong side of the ready/needs-plan
+  while the file leaves out an open item, lists an item on the wrong side of the ready/draft
   boundary, or lists an item above one it waits on, and says where the item goes. Why: the owner sets this
   order, in `order.md` or on a dashboard that writes it, and never puts a blocker below its
   dependant; an unplaced item or a new blocker silently pushed the owner's items to the bottom.
@@ -1572,37 +1573,28 @@ __WORKTREE_NUMBERING_RULE__
   lines the new item absorbs. Why: duplicated items drift apart and split one decision across two places.
 - **One item, one deliverable.** Split an item that holds several deliverables that could ship
   and be used separately. Why: a large item's later parts block nothing but still hide behind its first.
-- **Every planned item is planned before it starts.** `bc-plan-to-pipeline` writes a
-  `Planned: bc-plan-to-pipeline <date>` line under `Source:` once the item has its requirements
-  and sliced `## Steps`. Before an item without that line moves from `1-planned/` to
-  `2-active/`, by hand, on "carry on" or by a drain, run `bc-plan-to-pipeline` on it from a
-  settled source, in the same reply: it fills the item in place and asks only what is still open.
-  When the owner said they are away (or the run is a drain) and a question stays open, file it
-  where the owner sees questions (check the project's or machine's instructions), never in chat.
-  If none is named, or the named place cannot be used, park the item: write
-  `Waiting on owner: <question>` in its header, replacing any `Ready for agent:` line, and name it
-  in the run report. Leave it in `1-planned/`, then move the next eligible planned item to `2-active/`
-  and start it in the same run. Planning an item is part of carrying on, not a reason to stop:
-  never end a reply that only says an item needs planning, a question needs filing or an item
-  needs starting; do that work first. `work_index.py --check` warns about each planned item
-  without the line.
-  Why: an item filed without planning starts with unstated requirements and no slices, and the
-  work drifts from what the owner decided.
-- **`Ready for agent: yes` lets an agent build an item unattended.** `bc-plan-to-pipeline`
-  writes the line in the item header only when every step states its done-criteria and what is
-  out of scope; `bc-pipeline-to-done` builds only items that carry it. Why: being planned is not
-  consent to build without the owner; the line is.
-- **`Waiting on owner: <question>` parks an item.** It replaces the ready line: a parked item is
-  not ready until the owner's answer is recorded in the item, the waiting line is removed and the
-  ready line restored. `work_index.py` marks both lines in the table and rejects an item with both.
+- **Plan a draft before starting it.** Run `bc-plan-to-pipeline` on it from a settled source.
+  The planner writes `Planned: bc-plan-to-pipeline <date>` under `Source:` once it has requirements
+  and sliced `## Steps`. `work_index.py --check` warns about a ready item without that line.
+  When the owner is away or the run is a drain and a question stays open, file it where the owner
+  sees questions (check the project's or machine's instructions), never in chat. If no such place
+  is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
+  in drafts and start the next eligible ready item in the same run.
+- **Move a fully planned item from drafts to ready.** Use `git mv` from `work/1-drafts/` to
+  `work/1-ready/` when every step states its done-criteria and what is out of scope, the
+  dependency decision is recorded, and the item can be built unattended. `bc-pipeline-to-done`
+  picks up ready items only after their blockers finish. Readiness comes from the folder;
+  do not write a `Ready for agent:` line.
+- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
+  to `1-drafts/`. Record the owner's answer before removing the line and moving it to ready.
   Why: a question the owner has not answered must stop unattended work on it, visibly.
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
   Write it in the item header (in `plan.md` for a folder item) when a review loop stops, a
-  pressure test fails or the owner changes scope, and remove the `Ready for agent:` line in the
-  same commit. The item stays in its folder. `decides:` names who settles the new plan; when it
-  is the owner, ask where the owner sees questions, as for `Waiting on owner:`, which may stand
-  beside it for that question. `bc-plan-to-pipeline` removes the line once the item is replanned.
-  `work_index.py` marks it in the table and rejects it next to `Ready for agent:`.
+  pressure test fails or the owner changes scope. Move a ready item back to `1-drafts/` in
+  the same commit; an active item stays in `2-active/`. `decides:` names who settles the new
+  plan; when it is the owner, ask where the owner sees questions, as for `Waiting on owner:`,
+  which may stand beside it for that question. `bc-plan-to-pipeline` removes the line once the
+  item is replanned. `work_index.py` marks both lines in the table and rejects either in `1-ready/`.
   Why: an item being reworked otherwise looks like normal progress, and the real story sits in
   run folders nobody reads.
 - **Each replan gets an entry under `## Replan notes`,** newest last: the date; the trigger (which
@@ -1611,7 +1603,7 @@ __WORKTREE_NUMBERING_RULE__
   requirements and steps. Why: the next planner needs to know why the last plan failed.
 - **A replan never unticks a landed step.** A step whose result the replan invalidates gets an
   indented `Superseded <date>: <why>; replaced by <step title>` line. Scope cut from the item
-  becomes a new planned item without a `Planned:` line, or an ideas line; a slice that was its
+  becomes a new draft without a `Planned:` line, or an ideas line; a slice that was its
   own item and is dropped moves to dropped with its reason. Rewrite stale pending notes under
   the steps rather than leaving them. Why: ticks are the history your dashboard and `work/README.md` read, and an
   untick erases what landed.
@@ -1677,7 +1669,7 @@ __WORKTREE_NUMBERING_RULE__
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.
 - **Undecided ideas and observations** are one line each in `work/0-ideas.md`. An idea
-  becomes a numbered item in `work/1-planned/` once someone decides to do it.
+  becomes a numbered item in `work/1-drafts/` once someone decides to do it.
 - **Open questions live in work items.** An unanswered question that blocks a piece of work
   is a step in that work item. A standalone question that someone must investigate is a
   planned work item whose answer lands in `docs/research/`. One not worth an item yet is a
@@ -1691,7 +1683,7 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 | When you… | Do this |
 | --- | --- |
 | Start non-trivial work | Read the items in `work/2-active/`, then pick context with [map.md](map.md). |
-| Begin agreed work | Create the item from the template, or `git mv` it from `1-planned/` to `2-active/`, add your `Held by:` line in the same commit (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. A planned item without a `Planned:` line is planned first (see Work items). |
+| Begin agreed work | Create the item from the template, or `git mv` it from `1-ready/` to `2-active/`, add your `Held by:` line in the same commit (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. Plan drafts before starting them (see Work items). |
 | Resume an active item | Replace or add the `Held by:` line with your own in your first commit on it. |
 | Stop working on an item | Even with steps left: remove your `Held by:` line and commit. |
 | Finish a step | Check its box in the item, add its `Review:` and `Gate:` lines (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. |
@@ -1792,10 +1784,9 @@ Needs owner: <optional: what the owner must decide or do, and when; delete the l
 Changes UI: <optional: what the user will see change, e.g. new launcher box in the side panel; delete the line when the build changes nothing users see or operate>
 Source: <optional: the skill or review that produced this item, e.g. bc-plan-to-pipeline; delete the line when unknown>
 Planned: <written by bc-plan-to-pipeline once it has planned this item, e.g. bc-plan-to-pipeline 2026-11-24; delete the line until then>
-Ready for agent: <optional: yes when every step states its done-criteria and out of scope, so bc-pipeline-to-done may build it unattended; delete the line otherwise>
-Dependencies: <required with Ready for agent: yes: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
-Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it with Ready for agent>
-Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept with Ready for agent; delete the line when there is none>
+Dependencies: <required before moving to 1-ready/: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
+Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it in 1-ready/>
+Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept in 1-ready/; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
 Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
 Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
@@ -1813,7 +1804,7 @@ Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete
 IDEAS = """# Ideas
 
 Undecided ideas and observations, one line each, newest at the bottom. An idea that
-someone decides to do becomes a numbered work item in `1-planned/`; delete its line here.
+someone decides to do becomes a numbered work item in `1-drafts/`; delete its line here.
 
 Last reviewed: {date} (0 ideas)
 """
@@ -1823,22 +1814,23 @@ WORK_README = """# Work
 The pipeline of work items. The folder an item sits in is its status:
 
 - [`0-ideas.md`](0-ideas.md): undecided ideas, one line each.
-- [`1-planned/`](1-planned/): decided, not started.
+- [`1-drafts/`](1-drafts/): decided, not ready to start.
+- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.
 - [`2-active/`](2-active/): in progress.
 - [`3-done/`](3-done/): finished, filed by month.
 - [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
 line. The table below never puts an item before what it waits for, and has four tiers: active
-items, then planned items an active item waits on, then ready planned items (`Ready for agent:
-yes` with no open needs-plan blocker), then other planned items (`needs plan`); the owner's
+items, then open blockers of active work, then ready items with no open draft blocker, then
+drafts and ready items waiting on drafts; the owner's
 ranking in `order.md`, when present, orders each tier, before `Kind order:`, `Stages:` and the
 number (see [.bc-agent/AGENTS.md](../.bc-agent/AGENTS.md#work-items)).
 It is generated: run `python3 .bc-agent/scripts/work_index.py` after changing an item or
 `order.md`; `--check` fails while it is out of date.
-An item with a `Ready for agent: yes` line may be built unattended by `bc-pipeline-to-done`;
-one with a `Waiting on owner: <question>` line is parked until the owner answers, and one with
-a `Replanning:` line is having its plan redone. The Folder column marks all three.
+An item in `1-ready/` may be built unattended by `bc-pipeline-to-done` after its blockers finish.
+`Waiting on owner:` parks an item until the owner answers, and `Replanning:` marks a plan being
+redone. The Folder column marks both; neither belongs in `1-ready/`.
 Write project-specific notes outside the markers; the script keeps them.
 
 <!-- work-index:start -->

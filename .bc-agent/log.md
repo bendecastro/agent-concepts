@@ -3026,3 +3026,6 @@ Point Python gate readers to the failing unit test names and put new test result
 
 ## [2026-12-09] test | Integrated gate result for the test and gate lessons
 Kept the item active: the gate found inherited work-index copy drift and the release audit found an untested legacy Python gate migration branch.
+
+## [2026-12-09] implement | draft and ready work folders
+New scaffolds use folder-based readiness; the work index still reads legacy projects, and keeps ready items that wait on drafts in the draft ordering tier.

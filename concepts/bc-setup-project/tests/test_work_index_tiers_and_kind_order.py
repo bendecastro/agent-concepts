@@ -523,3 +523,22 @@ def test_place_reports_missing_order_file_without_creating_it(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "No work/order.md" in result.stdout
     assert not (tmp_path / "work/order.md").exists()
+
+
+def test_folder_readiness_keeps_blocked_ready_item_in_draft_order_tier(tmp_path):
+    fixture(tmp_path, {
+        "work/1-drafts/001-draft.md": item(),
+        "work/1-ready/002-blocked.md": item(blocked_by="001-draft").replace("\n\n## Steps", "\nDependencies: none new\n\n## Steps"),
+        "work/1-ready/003-ready.md": item().replace("\n\n## Steps", "\nDependencies: none new\n\n## Steps"),
+        "work/order.md": ORDER_HEADER + "1. 001-draft\n2. 002-blocked\n",
+    })
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    result = run(tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert names(tmp_path) == ["003-ready", "001-draft", "002-blocked"]
+    table = (tmp_path / "work/README.md").read_text()
+    assert "1-ready/002-blocked.md) | ready | [001-draft]" in table
+    assert "1-drafts/001-draft.md) | draft |" in table
+    result = run(tmp_path, "--check")
+    assert result.returncode == 0, result.stderr

@@ -423,7 +423,7 @@ def layout_table(vault: Path) -> dict[str, str] | None:
         return None
 
 
-WORK_STAGE_ROLES = ("work-planned", "work-active", "work-done", "work-dropped")
+WORK_STAGE_ROLES = ("work-planned", "work-drafts", "work-ready", "work-active", "work-done", "work-dropped")
 # Roles whose paths the project's search collection indexes, in pattern order, with the
 # authority context a search hit carries for a folder role (None: a single file).
 SEARCH_ROLE_CONTEXTS = (
@@ -434,7 +434,9 @@ SEARCH_ROLE_CONTEXTS = (
     ("architecture", None),
     ("components", "Verified state of real systems, dated"),
     ("ideas", None),
-    ("work-planned", "Work items agreed but not started; the folder is the status"),
+    ("work-planned", "Legacy work items agreed but not started"),
+    ("work-drafts", "Decided work items not ready to start"),
+    ("work-ready", "Fully planned work items ready when blockers finish"),
     ("work-active", "Work items in progress"),
     ("work-done", "Finished work items by month, each with its Outcome"),
     ("work-dropped", "Dropped work and rejected requests with the reason — check before proposing similar work"),
@@ -560,6 +562,10 @@ def work_findings(project: Path, table: dict[str, str], agents_text: str) -> lis
     """Check the work folders named by the table; errors break the layout's rules."""
     found: list[dict] = []
     numbered: dict[int, list[Path]] = {}
+    if table.get("work-planned"):
+        found.append(finding("warning", "legacy-work-layout", project / table["work-planned"], project,
+                             "the work-planned role uses the legacy layout.",
+                             "run scaffold.py --migrate-work-layout"))
     seen_stages: set[Path] = set()
     for role in WORK_STAGE_ROLES:
         if not table.get(role):
