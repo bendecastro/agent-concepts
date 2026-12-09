@@ -11,4 +11,5 @@ Source: owner request 2026-12-09 (dashboard screenshot)
 
 - [ ] `bc-pipeline-to-done` source-work-items: spell out `Rounds: <n> blocking reviews, <m> replans` where the driver writes it; pressure test with and without.
 - [ ] `work_index.py` (scaffold and project copies): tolerant `Rounds:` parsing; `--check` covers attribution and `Rounds:` lines in items finished this month; tests first.
+- [ ] `--json` gains a top-level `warnings` list (path, message, severity) so the dashboard can read warnings instead of parsing them itself (moved here from `209-richer-work-data`).
 - [ ] Dashboard (separate item in its repository): the warning box shows open items only; closed-item parse problems stay in `--check` output.

@@ -3043,3 +3043,15 @@ The migration moves loose done and dropped items whole without rewriting their c
 
 ## [2026-12-09] test | drafts and ready folders (203)
 Pressure tests on Terra low, no tunes: promote by move 3/3 vs master 0/3; claim only from ready 3/3 vs 3/3 (NO_DEFECT); park to drafts 3/3 vs 0/3; replan of a ready item to drafts 3/3 vs 0/3, active control 3/3. Review round 1 fixes: attribution check covers draft and ready items.
+
+## [2026-12-09] test | v0.12.0 kernel deletion audit
+Blind Terra low trials supported a 113-line cap. Removed the clauses that held under temptation; kept the written diagnosis before replay and the consolidated failure summary after blind failures. The release report records each run.
+
+## [2026-12-09] implement | v0.12.0 kernel deletion audit review follow-up
+Preserved the grader excerpts that survived scratch cleanup, quoted the dirty-checkout and disputed-fact prompts, and documented the grading corrections and rule ownership without changing kernel instructions.
+
+## [2026-12-09] implement | Prepare the agent-concepts v0.12.0 release
+Bump the install versions and record the changed-rule evidence, minor-release private delta and kernel deletion audit.
+
+## [2026-12-09] test | v0.12.0 release waits for a GitHub macOS runner
+The candidate passed the full gate and Ubuntu fresh install. GitHub cancelled the macOS fresh install without assigning a hosted runner; no tag or npm promotion was attempted.
