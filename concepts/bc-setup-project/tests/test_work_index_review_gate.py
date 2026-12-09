@@ -78,3 +78,33 @@ def test_check_warns_on_malformed_review_and_gate_without_changing_exit(tmp_path
     assert any("003-done" in w for w in warnings)
     assert not any("002-good" in w for w in warnings)
     assert len(warnings) == 4, result.stderr
+
+
+def test_closeout_only_note_forms_require_closeout_config(tmp_path):
+    notes = """- [ ] Build.
+  Notes:
+  - Review: looks good
+  - Gate: passed
+  Base: main
+  Review: also looks good
+"""
+    project(tmp_path, **{"work/2-active/001-thing.md": plan(notes)})
+    assert run(tmp_path).returncode == 0
+    result = run(tmp_path, "--check")
+    assert result.returncode == 0
+    assert result.stderr.splitlines() == [
+        "work-index: warning: 2-active/001-thing.md step 1 has a malformed Review: line; "
+        "write `Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>`"
+    ]
+    step = json.loads(run(tmp_path, "--json").stdout)["items"][0]["steps"][0]
+    assert [record["text"] for record in step["review"]] == ["also looks good"]
+    assert step["gate"] == [] and "base" not in step
+
+    (tmp_path / ".bc-agent/work-index.toml").write_text('[closeout]\nfull_gate = "make verify"\n')
+    warnings = run(tmp_path, "--check").stderr
+    assert warnings.count("malformed Review:") == 2
+    assert "malformed Gate:" in warnings and "malformed Base:" in warnings
+    assert "at <base>..<commit>" in warnings
+    step = json.loads(run(tmp_path, "--json").stdout)["items"][0]["steps"][0]
+    assert [record["text"] for record in step["review"]] == ["looks good", "also looks good"]
+    assert step["gate"][0]["text"] == "passed" and step["base"][0]["text"] == "main"

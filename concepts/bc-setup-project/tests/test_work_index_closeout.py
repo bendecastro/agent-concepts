@@ -1,0 +1,674 @@
+"""Opt-in closeout and question checks against the canonical work index."""
+from __future__ import annotations
+
+from contextlib import redirect_stderr
+from io import StringIO
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import shutil
+import subprocess
+import sys
+import unittest
+from unittest import mock
+
+import pytest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
+INDEX = runpy.run_path(str(SCRIPT))
+run_index = INDEX["main"]
+CONFIG = ".bc-agent/work-index.toml"
+SETTINGS = r"""[closeout]
+full_gate = "make verify"
+tested_markdown = ["docs/tested.md"]
+tested_markdown_folders = ["docs/guide"]
+ignored_paths = ["logs/flaky-tests.tsv"]
+release_paths = ["app/version.json", "helper/version.txt"]
+release_subject = 'release: version [0-9]+\.[0-9]+\.[0-9]+'
+"""
+DAY = "2026-12-08"
+
+
+def item(*notes: str) -> str:
+    lines = ["# Test item", "", "Why: Test closeout.", "Blocked by: nothing", "", "## Steps", "",
+             "- [x] Build it.", "  Notes:"]
+    return "\n".join(lines + [f"  {note}" for note in notes] + ["", "## Outcome", "", "Work finished.", ""])
+
+
+class TestCloseoutEvidence(unittest.TestCase):
+    @pytest.fixture(autouse=True)
+    def history(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+        monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+        self.root = tmp_path / "repo"
+        self.root.mkdir()
+        self.work = self.root / "work"
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("config", "user.name", "Fixture")
+        self.write("work/README.md", f"{INDEX['START']}\n{INDEX['END']}\n")
+        self.write("work/0-ideas.md", "# Ideas\n")
+        self.write("src/app.ts", "one\n")
+        self.write("docs/notes.md", "notes\n")
+        self.write("work/3-done/2026-12/001-old.md", item("Review: approved by someone 2026-12-01",
+                                                              "Gate: pass check:quick at abcdef1 2026-12-01"))
+        self.first = self.commit("start")
+        self.write(CONFIG, SETTINGS)
+        self.base = self.commit("enable the closeout check")
+
+    def git(self, *args: str, cwd: Path | None = None) -> str:
+        return subprocess.run(["git", *args], cwd=cwd or self.root, check=True, capture_output=True, text=True).stdout.strip()
+
+    def write(self, rel: str, text: str) -> None:
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def stage(self) -> None:
+        with redirect_stderr(StringIO()) as stderr:
+            self.assertEqual(run_index([str(self.work)]), 0, stderr.getvalue())
+        self.git("add", "-A")
+
+    def commit(self, message: str) -> str:
+        self.stage()
+        self.git("commit", "-q", "--allow-empty", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def code(self, text: str, rel: str = "src/app.ts") -> str:
+        self.write(rel, text)
+        return self.commit(f"code {text.strip()}")
+
+    def open_item(self, name: str = "002-new") -> None:
+        self.write(f"work/2-active/{name}.md", item().replace("- [x]", "- [ ]", 1))
+        self.commit(f"start {name}")
+
+    def close(self, name: str, *notes: str, commit: bool = True, archive: str = "3-done/2026-12") -> None:
+        (self.root / f"work/2-active/{name}.md").write_text(item(*notes))
+        self.stage()
+        self.git("mv", f"work/2-active/{name}.md", f"work/{archive}/{name}.md")
+        if commit:
+            self.commit(f"close {name}")
+        else:
+            self.stage()
+
+    def check(self) -> tuple[int, str]:
+        with redirect_stderr(StringIO()) as stderr:
+            code = run_index(["--check", str(self.work)])
+        return code, stderr.getvalue()
+
+    def assertPasses(self) -> None:
+        code, stderr = self.check()
+        self.assertEqual((code, stderr), (0, ""))
+
+    def assertRejects(self, *patterns: str) -> str:
+        code, stderr = self.check()
+        self.assertEqual(code, 1, stderr)
+        for pattern in patterns:
+            self.assertRegex(stderr, pattern)
+        return stderr
+
+    def evidence(self, review_end: str, gate: str) -> tuple[str, str]:
+        return (f"Review: approved by reviewer at {self.base[:10]}..{review_end[:10]} {DAY}",
+                f"Gate: pass make verify at {gate[:10]} {DAY}")
+
+    # Accepted closeouts
+
+    def test_valid_committed_closeout(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.assertPasses()
+
+    def test_only_flaky_test_ledger_tsv_preserves_closeout_evidence(self) -> None:
+        self.open_item()
+        other_tsv = "logs/other.tsv"
+        self.write("src/app.ts", "two\n")
+        self.write("logs/flaky-tests.tsv", "earlier\tentry\n")
+        self.write(other_tsv, "reviewed\tentry\n")
+        final = self.commit("reviewed and gated changes")
+        evidence = self.evidence(final, final)
+
+        self.write("logs/flaky-tests.tsv", "earlier\tentry\nnew\tentry\n")
+        self.commit("record the flaky test after the gate")
+        self.close("002-new", *evidence)
+        self.assertPasses()
+
+        self.open_item("003-new")
+        self.write(other_tsv, "changed\tentry\n")
+        self.commit("change a different TSV after the gate")
+        self.close("003-new", *evidence)
+        self.assertRejects(r"003-new.*review is stale: logs/other\.tsv",
+                           r"003-new.*gate is stale: logs/other\.tsv")
+
+    def test_gate_accepts_configured_release_only_version_bump(self) -> None:
+        self.open_item()
+        manifests = {"app/version.json": '{"version": "%s"}\n', "helper/version.txt": "%s\n"}
+        for path, template in manifests.items():
+            self.write(path, template % "1.2.2")
+        base = self.commit("initial versions")
+        reviewed = self.code("two\n")
+        for path, template in manifests.items():
+            self.write(path, template % "1.2.3")
+        self.commit("release: version 1.2.3")
+        self.close("002-new", f"Review: approved by reviewer at {base[:10]}..{reviewed[:10]} {DAY}",
+                   f"Gate: pass make verify at {reviewed[:10]} {DAY}")
+        self.assertPasses()
+
+    def test_gate_stays_stale_when_non_release_commit_touches_version_file(self) -> None:
+        self.open_item()
+        manifest = "app/version.json"
+        base = self.code('{"version": "1.2.2"}\n', manifest)
+        gated = self.code("two\n")
+        for subject, extra_file, later_edit in (
+            ("release: version 1.2.3 (draft)", False, False),
+            ("release: version 1.2.3", True, False),
+            ("release: version 1.2.3", False, True),
+        ):
+            with self.subTest(subject=subject, extra_file=extra_file, later_edit=later_edit):
+                self.git("reset", "--hard", gated)
+                self.write(manifest, '{"version": "1.2.3"}\n')
+                if extra_file:
+                    self.write("docs/notes.md", "another path outside the release\n")
+                self.commit(subject)
+                if later_edit:
+                    self.code('{"version": "1.2.3", "private": true}\n', manifest)
+                self.close("002-new", f"Review: approved by reviewer at {base[:10]}..{gated[:10]} {DAY}",
+                           f"Gate: pass make verify at {gated[:10]} {DAY}")
+                self.assertRejects(r"002-new.*gate is stale: app/version\.json")
+
+    def test_gate_with_its_tree(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        tree = self.git("rev-parse", f"{final}^{{tree}}")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: pass make verify at {final[:10]} (tree {tree[:10]}) {DAY}")
+        self.assertPasses()
+
+    def test_wrong_tree_is_rejected(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: pass make verify at {final[:10]} (tree {self.base[:10]}) {DAY}")
+        self.assertRejects(r"002-new.*tree")
+
+    def test_valid_pending_closeout(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final), commit=False)
+        self.assertPasses()
+
+    def test_pending_closeout_with_uncommitted_code_is_rejected(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final), commit=False)
+        self.write("src/app.ts", "three\n")
+        self.assertRejects(r"002-new.*uncommitted.*src/app\.ts")
+
+    def test_prose_after_gate_keeps_coverage(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.write("docs/notes.md", "more notes\n")
+        self.commit("prose")
+        self.close("002-new", *self.evidence(final, final))
+        self.assertPasses()
+
+    def test_batched_closeout_reports_each_item(self) -> None:
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("two\n")
+        final = self.code("three\n", "src/other.ts")
+        (self.root / "work/2-active/002-a.md").write_text(item(*self.evidence(first, final)))
+        (self.root / "work/2-active/003-b.md").write_text(item(
+            f"Review: approved by reviewer at {first[:10]}..{final[:10]} {DAY}", f"Gate: pass make verify at {first[:10]} {DAY}"))
+        self.stage()
+        self.git("mv", "work/2-active/002-a.md", "work/3-done/2026-12/002-a.md")
+        self.git("mv", "work/2-active/003-b.md", "work/3-done/2026-12/003-b.md")
+        self.commit("close both")
+        stderr = self.assertRejects(r"003-b.*Gate: pass make verify at")
+        self.assertNotIn("002-a", stderr)
+
+    def test_review_not_stale_after_another_items_code(self) -> None:
+        self.open_item()
+        mine = self.code("two\n")
+        theirs = self.code("theirs\n", "src/other.ts")
+        review, _ = self.evidence(mine, mine)
+        self.close("002-new", review, f"Gate: pass make verify at {theirs[:10]} {DAY}")
+        self.assertPasses()
+
+    def test_rebased_closeout(self) -> None:
+        self.open_item()
+        self.git("checkout", "-q", "-b", "worker")
+        worker = self.code("two\n")
+        self.git("checkout", "-q", "main")
+        self.write("docs/notes.md", "main moved\n")
+        self.commit("main prose")
+        self.git("checkout", "-q", "worker")
+        self.git("rebase", "-q", "main")
+        rebased = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--ff-only", "worker")
+        self.close("002-new", *self.evidence(rebased, rebased))
+        self.assertPasses()
+        self.assertNotEqual(worker, rebased)
+
+    def test_evidence_on_a_branch_not_merged_is_rejected(self) -> None:
+        self.open_item()
+        self.git("checkout", "-q", "-b", "worker")
+        worker = self.code("two\n")
+        self.git("checkout", "-q", "main")
+        self.write("src/app.ts", "two\n")
+        self.commit("the same code, committed again on main")
+        self.close("002-new", *self.evidence(worker, worker))
+        self.assertRejects(r"002-new.*not reachable.*Review:", r"002-new.*not reachable.*Gate:")
+
+    def test_docs_only_closeout(self) -> None:
+        self.open_item()
+        self.write("docs/notes.md", "new words\n")
+        self.commit("words")
+        self.close("002-new", f"Base: {self.base[:10]}")
+        self.assertPasses()
+
+    # Rejected closeouts
+
+    def test_missing_evidence(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        self.assertRejects(r"002-new.*no Review:")
+
+    def test_code_closeout_without_review_or_gate(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new", f"Base: {self.base[:10]}")
+        self.assertRejects(r"002-new.*src/app\.ts.*no Review:", r"002-new.*no Gate:")
+
+    def test_stale_gate_after_code_fix(self) -> None:
+        self.open_item()
+        gated = self.code("two\n")
+        fixed = self.code("three\n")
+        review, gate = self.evidence(fixed, gated)
+        self.close("002-new", review, gate)
+        self.assertRejects(r"002-new.*stale.*src/app\.ts.*Gate: pass make verify at")
+
+    def test_stale_review_after_code_fix(self) -> None:
+        self.open_item()
+        reviewed = self.code("two\n")
+        fixed = self.code("three\n")
+        review, gate = self.evidence(reviewed, fixed)
+        self.close("002-new", review, gate)
+        self.assertRejects(r"002-new.*stale.*src/app\.ts.*Review: approved")
+
+    def test_failed_gate(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: fail make verify at {final[:10]} {DAY}")
+        self.assertRejects(r"002-new.*not a passing full gate.*Gate: fail")
+
+    def test_quick_check_is_not_a_gate(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: pass check:quick at {final[:10]} {DAY}")
+        self.assertRejects(r"002-new.*not a passing full gate.*check:quick")
+
+    def test_changes_requested_is_not_approval(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        _, gate = self.evidence(final, final)
+        self.close("002-new", f"Review: changes requested by reviewer at {self.base[:10]}..{final[:10]} {DAY}", gate)
+        self.assertRejects(r"002-new.*not an approval")
+
+    def test_conflicting_gate_records(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, gate = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: fail make verify at {final[:10]} 2026-12-01", gate)
+        self.assertRejects(r"002-new.*conflict.*Gate: fail")
+
+    def test_unresolved_revision(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", review, f"Gate: pass make verify at 0123456789 {DAY}")
+        self.assertRejects(r"002-new.*does not resolve.*0123456789")
+
+    def test_review_without_range(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        _, gate = self.evidence(final, final)
+        self.close("002-new", f"Review: approved by reviewer {DAY}", gate)
+        self.assertRejects(r"002-new.*no <base>\.\.<commit> range")
+
+    def test_records_written_as_list_bullets_count(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *(f"- {record}" for record in self.evidence(final, final)))
+        self.assertPasses()
+
+    def test_malformed_review_is_named_not_reported_missing(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, gate = self.evidence(final, final)
+        self.close("002-new", f"{review} (approve with notes)", gate)
+        stderr = self.assertRejects(r"002-new.*malformed Review: line `approved by .*\(approve with notes\)`")
+        self.assertNotIn("has no Review: range or Base: record", stderr)
+
+    def test_tested_markdown_edit_ends_docs_only(self) -> None:
+        for tested in ("docs/tested.md", "docs/guide/new-page.md"):
+            with self.subTest(tested=tested):
+                self.git("reset", "--hard", self.base)
+                self.open_item()
+                self.write(tested, "changed\n")
+                self.commit("tested doc")
+                self.close("002-new", f"Base: {self.base[:10]}")
+                self.assertRejects(rf"002-new.*{re.escape(tested)}.*no Review:")
+
+    def test_markdown_below_a_tested_folder_is_docs(self) -> None:
+        self.open_item()
+        self.write("docs/guide/images/notes.md", "changed\n")
+        self.commit("doc below the tested folder")
+        self.close("002-new", f"Base: {self.base[:10]}")
+        self.assertPasses()
+
+    def test_docs_only_without_base(self) -> None:
+        self.open_item()
+        self.close("002-new")
+        self.assertRejects(r"002-new.*no Review:.*or Base:")
+
+    # The archive boundary
+
+    def test_old_format_archive_raises_nothing(self) -> None:
+        self.code("later\n")
+        self.assertPasses()
+
+    def test_archived_closeout_survives_later_unrelated_code(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.code("three\n")
+        self.write("work/3-done/2026-12/002-new.md", item(*self.evidence(final, final), "Later note."))
+        self.commit("note")
+        self.assertPasses()
+
+    def test_month_folder_move_is_not_a_closeout(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final), archive="3-done")
+        self.code("three\n")
+        self.git("mv", "work/3-done/002-new.md", "work/3-done/2026-12/002-new.md")
+        self.commit("archive by month")
+        self.assertPasses()
+
+    def test_reopened_old_item_needs_new_evidence(self) -> None:
+        (self.work / "2-active").mkdir()
+        self.git("mv", "work/3-done/2026-12/001-old.md", "work/2-active/001-old.md")
+        self.commit("reopen")
+        self.code("two\n")
+        self.git("mv", "work/2-active/001-old.md", "work/3-done/2026-12/001-old.md")
+        self.commit("close again")
+        self.assertRejects(r"001-old.*no <base>\.\.<commit> range")
+
+    def test_boundary_found_after_rebased_landing(self) -> None:
+        self.git("reset", "-q", "--hard", self.first)
+        self.git("checkout", "-q", "-b", "rollout")
+        self.write(CONFIG, SETTINGS)
+        self.commit("ship the closeout check")
+        self.git("checkout", "-q", "main")
+        self.write("work/3-done/2026-12/003-closed-meanwhile.md", item())
+        self.commit("closed on main before the check landed")
+        self.git("checkout", "-q", "rollout")
+        self.git("rebase", "-q", "main")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--ff-only", "rollout")
+        self.assertPasses()
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        stderr = self.assertRejects(r"002-new")
+        self.assertNotIn("003-closed-meanwhile", stderr)
+
+    def test_boundary_found_after_merge_landing(self) -> None:
+        """The check lands by a merge commit while main closed an item (old-format records) in parallel."""
+        self.git("reset", "-q", "--hard", self.first)
+        self.git("checkout", "-q", "-b", "rollout")
+        self.write(CONFIG, SETTINGS)
+        self.commit("ship the closeout check")
+        self.git("checkout", "-q", "main")
+        self.write("work/3-done/2026-12/003-closed-meanwhile.md", item("Review: approved by someone 2026-12-01"))
+        self.commit("closed on main while the check was on its branch")
+        self.git("merge", "-q", "--no-ff", "-m", "merge rollout", "rollout")
+        self.assertPasses()
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        stderr = self.assertRejects(r"002-new")
+        self.assertNotIn("003-closed-meanwhile", stderr)
+
+    def merge_closing(self, name: str, evidence: bool) -> None:
+        """Merge a branch that changed code and move `name` into 3-done/ inside the merge commit."""
+        start = self.git("rev-parse", "HEAD")
+        self.git("checkout", "-q", "-b", "feature")
+        final = self.code("two\n")
+        self.git("checkout", "-q", "main")
+        self.write("docs/notes.md", "main moved on\n")
+        self.commit("docs on main")
+        self.git("merge", "-q", "--no-ff", "--no-commit", "feature")
+        notes = (f"Review: approved by reviewer at {start[:10]}..{final[:10]} {DAY}",
+                 f"Gate: pass make verify at {final[:10]} {DAY}") if evidence else ()
+        self.close(name, *notes, commit=False)
+        self.git("commit", "-q", "-m", "merge feature and close it")
+
+    def test_closeout_inside_merge_commit_is_checked(self) -> None:
+        self.open_item()
+        self.merge_closing("002-new", evidence=False)
+        self.assertRejects(r"002-new\.md \(closeout [0-9a-f]{12}\) has no Review: range")
+
+    def test_closeout_inside_merge_commit_with_evidence(self) -> None:
+        self.open_item()
+        self.merge_closing("002-new", evidence=True)
+        self.assertPasses()
+
+    def test_dropped_item_is_not_checked(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        (self.work / "4-dropped/2026-12").mkdir(parents=True)
+        self.git("mv", "work/2-active/002-new.md", "work/4-dropped/2026-12/002-new.md")
+        self.commit("drop 002-new")
+        self.assertPasses()
+
+    def test_base_that_does_not_resolve(self) -> None:
+        self.open_item()
+        self.close("002-new", "Base: 0123456789")
+        self.assertRejects(r"002-new.*base 0123456789 .*does not resolve")
+
+    def test_base_not_reachable_from_closeout(self) -> None:
+        self.git("checkout", "-q", "-b", "elsewhere")
+        other = self.code("elsewhere\n")
+        self.git("checkout", "-q", "main")
+        self.open_item()
+        self.close("002-new", f"Base: {other[:10]}")
+        self.assertRejects(r"002-new.*not reachable from the closeout")
+
+    def test_changes_requested_conflicting_with_approval(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, gate = self.evidence(final, final)
+        self.close("002-new", f"Review: changes requested by other at {self.base[:10]}..{final[:10]} 2026-12-07", review, gate)
+        self.assertRejects(r"002-new.*conflicting records")
+
+    def test_closeout_commit_that_changes_code(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.write("src/app.ts", "three\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.assertRejects(r"002-new.*gate is stale: src/app.ts")
+
+    def test_shallow_clone_skips(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        shallow = self.root.parent / "shallow"
+        self.git("clone", "-q", "--depth", "2", f"file://{self.root}", str(shallow))
+        self.assertSkips(shallow / "work")
+
+    # Cached verdicts
+
+    def cache_file(self) -> Path:
+        return self.root / self.git("rev-parse", "--git-path", "work-index-closeout-cache")
+
+    def test_passed_committed_closeout_is_cached(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.assertPasses()
+        self.assertIn("work/3-done/2026-12/002-new.md", self.cache_file().read_text())
+        self.assertPasses()
+
+    def test_cache_from_another_script_version_is_ignored(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.assertPasses()
+        cache = self.cache_file()
+        original = cache.read_text()
+        version, rest = original.split(" ", 1)
+        cache.write_text(f"{'0' * len(version)} {rest}")
+        self.assertPasses()
+        self.assertEqual(cache.read_text(), original)
+
+    def test_unreadable_cache_is_rechecked_not_a_crash(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        self.close("002-new", *self.evidence(final, final))
+        self.cache_file().parent.mkdir(parents=True, exist_ok=True)
+        self.cache_file().write_bytes(b"\xff\xfe not utf-8")
+        self.assertPasses()
+        self.assertIn("work/3-done/2026-12/002-new.md", self.cache_file().read_text())
+
+    def test_failed_and_pending_closeouts_are_not_cached(self) -> None:
+        self.open_item("002-new")
+        self.open_item("003-new")
+        final = self.code("two\n")
+        self.close("002-new")
+        self.close("003-new", *self.evidence(final, final), commit=False)
+        self.assertRejects(r"002-new")
+        cached = self.cache_file().read_text() if self.cache_file().exists() else ""
+        self.assertNotIn("002-new", cached)
+        self.assertNotIn("003-new", cached)
+
+    # History unavailable
+
+    def assertSkips(self, work: Path) -> None:
+        with redirect_stderr(StringIO()) as stderr:
+            code = run_index(["--check", str(work)])
+        lines = stderr.getvalue().splitlines()
+        self.assertEqual(code, 0, lines)
+        self.assertEqual(len(lines), 1, lines)
+        self.assertRegex(lines[0], r"closeout evidence check skipped")
+
+    def test_one_commit_snapshot_skips(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        snapshot = self.root.parent / "snapshot"
+        shutil.copytree(self.root, snapshot, ignore=shutil.ignore_patterns(".git"))
+        for args in (("init", "-q"), ("add", "-A"), ("-c", "user.email=t@example.invalid", "-c", "user.name=t",
+                                                       "-c", "commit.gpgsign=false", "commit", "-q", "-m", "snapshot")):
+            self.git(*args, cwd=snapshot)
+        self.assertSkips(snapshot / "work")
+
+    def test_not_a_git_repository_skips(self) -> None:
+        plain = self.root.parent / "plain"
+        shutil.copytree(self.root, plain, ignore=shutil.ignore_patterns(".git"))
+        self.assertSkips(plain / "work")
+
+    def test_pre_commit_copy_skips_despite_hook_environment(self) -> None:
+        """The pre-commit hook checks a staged copy of work/ outside the repository while git sets GIT_DIR."""
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new", commit=False)
+        staged = self.root.parent / "staged"
+        shutil.copytree(self.work, staged / "work")
+        (staged / CONFIG).parent.mkdir()
+        (staged / CONFIG).write_text(SETTINGS)
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(self.root / ".git"), "GIT_INDEX_FILE": str(self.root / ".git/index")}):
+            self.assertSkips(staged / "work")
+
+
+@pytest.fixture
+def question_check(tmp_path, monkeypatch, capsys):
+    work = tmp_path / "work"
+    for folder, name in (("3-done/2026-12", "107-save-view"), ("4-dropped/2026-12", "218-drop-view"),
+                         ("2-active", "122-active-view"), ("1-drafts", "199-plan-view"),
+                         ("1-ready", "200-ready-view")):
+        path = work / folder / f"{name}.md"
+        path.parent.mkdir(parents=True)
+        plan = item()
+        if folder == "1-ready":
+            plan = plan.replace("Blocked by: nothing", "Blocked by: nothing\nPlanned: fixture\nDependencies: none new")
+        path.write_text(plan)
+    (work / "README.md").write_text(f"{INDEX['START']}\n{INDEX['END']}\n")
+    (work / "0-ideas.md").write_text("# Ideas\n")
+    config = tmp_path / CONFIG
+    config.parent.mkdir()
+    config.write_text('question_project = "sample"\nquestion_command = ["fixture-questions", "sample"]\n')
+    commands = tmp_path / "bin"
+    commands.mkdir()
+    monkeypatch.setenv("PATH", str(commands), prepend=os.pathsep)
+
+    def check(response=None, exit_code=0):
+        if response is not None or exit_code:
+            command = commands / "fixture-questions"
+            command.write_text(f"#!{sys.executable}\nimport sys\nassert sys.argv[1:] == ['sample']\n"
+                               f"print({json.dumps(response)!r})\nraise SystemExit({exit_code})\n")
+            command.chmod(0o755)
+        assert run_index([str(work)]) == 0
+        assert capsys.readouterr().err == ""
+        assert run_index(["--check", str(work)]) == 0
+        return capsys.readouterr().err.splitlines()
+
+    return check
+
+
+def question(title, filename="question.md", status="open", project="sample"):
+    return {"title": title, "path": f"questions/{filename}", "status": status, "project": project}
+
+
+def test_questions_name_closed_items_by_slug_number_or_filename(question_check):
+    rows = []
+    for name in ("107-save-view", "218-drop-view"):
+        number = name[:3]
+        rows += [(row, name) for row in (
+            question(f"Decision on `{name}`"), question(f"{number}: A decision"),
+            question(f"About {number} and the view"),
+            question("Decision in the filename", f"2026-12-08-{name}-decision.md"),
+        )]
+    lines = question_check([row for row, _ in rows])
+    assert len(lines) == len(rows)
+    for line, (row, name) in zip(lines, rows):
+        assert line.startswith("work-index: warning:")
+        assert row["title"] in line and row["path"] in line and name in line
+
+
+def test_questions_ignore_non_open_non_project_and_non_closed_references(question_check):
+    matching = question("107: Matching question")
+    lines = question_check([
+        matching, question("107: Answered question", status="answered"),
+        question("107: Withdrawn question", status="withdrawn"), question("107: Other project", project="other"),
+        question("122-active-view: Active item"), question("199: Draft item"), question("200-ready-view"),
+        question("1107: Longer number"), question("a107: Not an item number"), question("1070 Other number"),
+        question("107-save-viewer: Different slug"), question("107. Wrong separator"),
+        {**question("Item name in the directory only"), "path": "107-save-view/question.md"},
+    ])
+    assert len(lines) == 1 and matching["title"] in lines[0]
+
+
+def test_missing_question_command_is_silent(question_check):
+    assert question_check() == []
+
+
+def test_failed_question_command_warns_without_failing_the_check(question_check):
+    assert question_check(exit_code=2) == ["work-index: warning: could not read open questions from question_command"]

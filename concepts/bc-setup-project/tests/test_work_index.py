@@ -1,5 +1,6 @@
 """work_index.py: the generated pipeline table in a visible-layout project's work/README.md."""
 from pathlib import Path
+import os
 import runpy
 import subprocess
 import sys
@@ -874,56 +875,33 @@ def test_check_requires_evidence_after_config_rollout(tmp_path):
     assert "001-old.md" not in result.stderr
 
 
-def test_check_warns_only_for_open_project_questions_naming_closed_items(tmp_path, monkeypatch):
-    import json
-    import os
-
-    root = fixture(tmp_path, {
-        ".bc-agent/work-index.toml": 'question_project = "sample"\n',
-        "work/3-done/2026-12/101-done.md": closed_plan(),
-        "work/4-dropped/2026-12/102-dropped.md": closed_plan(),
-        "work/1-drafts/103-draft.md": item(None, "Still a draft."),
-        "work/1-ready/104-ready.md": item(None, "Ready.") + "Dependencies: none new\n",
-    })
-    questions = [
-        ("sample", "open", "About 101-done", "one.md"),
-        ("sample", "open", "102: Decision", "two.md"),
-        ("sample", "open", "Filename match", "2026-12-01-102-dropped-decision.md"),
-        ("sample", "answered", "101: Answered", "three.md"),
-        ("other", "open", "101: Other project", "four.md"),
-        ("sample", "open", "103: Draft", "five.md"),
-        ("sample", "open", "104-ready", "six.md"),
-        ("sample", "open", "1101: Different number", "seven.md"),
-    ]
-    payload = json.dumps([dict(zip(("project", "status", "title", "path"), question)) for question in questions])
-    ask = root / "bc-ask"
-    ask.write_text(f"#!{sys.executable}\nimport sys\n"
-                   "assert sys.argv[1:] == ['list', '--json', '--project', 'sample']\n"
-                   f"print({payload!r})\n")
-    ask.chmod(0o755)
-    monkeypatch.setenv("PATH", f"{root}{os.pathsep}{os.environ['PATH']}")
-
-    assert run(root).returncode == 0
-    result = run(root, "--check")
-    assert result.returncode == 0, result.stderr
-    warnings = [line for line in result.stderr.splitlines() if "names closed item" in line]
-    assert len(warnings) == 3
-    for line, (_, _, title, path) in zip(warnings, questions):
-        assert title in line and path in line
-    assert "closeout evidence check skipped" not in result.stderr
-
-
-def test_check_without_closeout_config_ignores_cache_and_needs_no_evidence(tmp_path):
+def test_check_without_closeout_config_ignores_cache_and_needs_no_evidence(tmp_path, monkeypatch):
     root = closeout_repo(tmp_path)
     (root / "src.py").write_text("new\n")
     (root / "work/3-done/2026-12/002-new.md").write_text(closed_plan())
+    (root / "work/2-active").mkdir()
+    (root / "work/2-active/003-finished.md").write_text(closed_plan())
     closeout_commit(root, "close a code change without closeout evidence")
+    invoked = root / "questions-invoked"
+    command = root / "fixture-questions"
+    command.write_text(f"#!{sys.executable}\nfrom pathlib import Path\n"
+                       f"Path({str(invoked)!r}).touch()\nraise SystemExit(2)\n")
+    command.chmod(0o755)
+    monkeypatch.setenv("PATH", str(root), prepend=os.pathsep)
     cache = root / ".git/work-index-closeout-cache"
     cache.write_bytes(b"not a cache for this project\xff")
 
     result = run(root, "--check")
     assert (result.returncode, result.stderr) == (0, "")
     assert cache.read_bytes() == b"not a cache for this project\xff"
+    assert not invoked.exists()
+
+    # Positive control: this exact command would leave evidence if --check called it.
+    (root / ".bc-agent/work-index.toml").write_text(
+        'question_project = "sample"\nquestion_command = ["fixture-questions"]\n')
+    configured = run(root, "--check")
+    assert configured.returncode == 0 and "could not read open questions" in configured.stderr
+    assert invoked.exists()
 
 
 def test_check_uses_configured_historical_boundary_and_release_policy(tmp_path):
@@ -949,7 +927,7 @@ def test_check_uses_configured_historical_boundary_and_release_policy(tmp_path):
 full_gate = "make verify"
 boundary_commit = "{boundary}"
 ignored_paths = ["ledger.tsv"]
-tested_markdown_folders = ["guide"]
+tested_markdown_folders = ["guide/"]
 release_paths = ["version.json"]
 release_subject = 'release: [0-9]+'
 '''

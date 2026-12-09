@@ -20,9 +20,15 @@ coordinate with anyone working in it before moving paths. If your old `work_inde
 custom closeout or closed-item question checks, record their policy in `.bc-agent/work-index.toml`
 and commit it before previewing. Projects without those checks need no configuration.
 
-This opt-in file requires Python 3.11 or later. Set top-level `question_project` to the project
-slug passed to `bc-ask`; omit it to disable question warnings. Use `[closeout]` with `full_gate`
-(the exact command named in passing `Gate:` records) to enable closeout evidence checks. Set
+This opt-in file requires Python 3.11 or later. To enable question warnings, set top-level
+`question_command` to an argument array (executable first, no shell) and `question_project` to
+its project identifier. The command must write a JSON array to stdout; each object has string
+fields `project`, `status`, `title`, and `path`. Only `status: "open"` rows for the configured
+project count; the checker looks for closed item references in the title or the path's filename.
+Omit `question_command` to disable these warnings. Use only a command you trust to run locally.
+
+Use `[closeout]` with `full_gate` (the exact command named in passing `Gate:` records) to enable
+closeout evidence checks and a warning for active items with all steps ticked. Set
 `boundary_commit` to your original rollout commit so earlier archive entries remain exempt;
 without it, the first commit that added the config is the boundary. If the file first enabled
 only question warnings, set `boundary_commit` explicitly when opting into closeout evidence.
@@ -50,6 +56,7 @@ folders keep their paths. Loose closed items move whole into their archive month
 finish or drop month, or the month of the last recorded move when no close event is available.
 If Git cannot supply a month, the mode stops rather than guessing. The retired header is
 removed only from open items.
+If you skipped step 2 of [Closed work items and pre-commit](#closed-work-items-and-pre-commit), do it here.
 
 When satisfied with the preview, re-run with `--apply`. The mode replaces the project's
 work-index script and any installed `work_spent.py` and `work_index_pre_commit.py` copies,

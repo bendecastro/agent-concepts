@@ -12,7 +12,7 @@ Dependencies: none new
 
 ## Requirements
 
-Owner decisions (2026-11-28, bc-ask): 1a all three fixes; 2a error only for newly planned items; 3a reuse the existing scenario plus a stranger-like case. Recon: the dependency check is a sub-bullet at the end of `concepts/bc-plan-to-pipeline/body/SKILL.md` step 1, which also says "with none open, ask nothing" and "skip to step 2", and nothing downstream requires the line.
+Owner decisions (2026-11-28, private question inbox): 1a all three fixes; 2a error only for newly planned items; 3a reuse the existing scenario plus a stranger-like case. Recon: the dependency check is a sub-bullet at the end of `concepts/bc-plan-to-pipeline/body/SKILL.md` step 1, which also says "with none open, ask nothing" and "skip to step 2", and nothing downstream requires the line.
 
 - **Index check.** `work_index.py` (the shipped copy `concepts/bc-setup-project/body/work_index.py` and this repo's `.bc-agent/scripts/work_index.py`) reports an item with `Ready for agent: yes` and no `Dependencies:` line: an error when its `Planned:` date is on or after the date the check ships (a constant in the script), a warning otherwise. Items without `Ready for agent: yes` (including parked `Waiting on owner:` items) are not checked. Test first.
 - **Template.** The work-item template (this repo's `.bc-agent/templates/work-item.md` and the one `scaffold.py` writes) gains a `Dependencies:` line with its allowed forms (`none new`, `may add <name> (<why>) (owner's answer, <date>)`, or the owner's refusal). `MIGRATIONS.md` in bc-setup-project tells earlier projects to add the line to the template and to newly planned items.

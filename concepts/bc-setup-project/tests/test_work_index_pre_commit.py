@@ -114,3 +114,17 @@ def test_installed_hook_allows_commits_where_the_entry_point_is_absent(project):
     (project / "notes.md").write_text("unrelated\n")
     git(project, "add", "notes.md")
     git(project, "commit", "-qm", "Unrelated commit on that branch")
+
+
+def test_work_index_pre_commit_uses_staged_closeout_config(project):
+    run(project, sys.executable, HOOK, "--install")
+    config = project / ".bc-agent/work-index.toml"
+    config.write_text('[closeout]\nfull_gate = "make verify"\n')
+    (project / "work/2-active/001-task.md").write_text("# Task\n\nWhy: Test.\nBlocked by: nothing\n\n## Steps\n\n- [x] Finished.\n")
+    run(project, sys.executable, INDEX)
+    git(project, "add", "work", str(config))
+    config.unlink()
+
+    commit = git(project, "commit", "-qm", "Configure closeouts with a fully ticked active item")
+    assert "001-task.md has all steps ticked" in commit.stderr
+    assert "closeout evidence check skipped" in commit.stderr

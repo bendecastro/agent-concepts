@@ -33,6 +33,7 @@ Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, 
 - [x] Migrate agent-concepts with the new mode.
 - [ ] Migrate the owner's other projects listed in the private run notes; the project with its own `work_index.py` checks goes last, after asking its live sessions.
   All migrated except that project, which its own session migrates after merging its local checks into the scaffold copy.
+  Notes: The live migration of the project with local checks (identified in the private run notes) is the test of the new `MIGRATIONS.md` guidance. Grade its artifacts: the local policy and historical boundary in the committed config before preview, the staged migration and filled Outcomes, the adapted local tests, and the post-migration check output showing that the opt-in warnings and evidence checks still work.
 - [ ] Full gate, fresh-install test and release.
   Gate: passed 2026-12-09 on tree 0ea26c09 (commit 4edd3bad), 921 passed, 5 skipped; fresh-install test and release still open.
 

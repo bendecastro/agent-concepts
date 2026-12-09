@@ -132,3 +132,15 @@ def test_steps_parse_inverts_plan_format(steps):
     text = f"# T\n\nWhy: w.\n\n## Steps\n\n{body}\n## Outcome\n\n"
     parsed = WORK_INDEX.parse_steps(text)
     assert [(s["text"], s["checked"], s["notes"]) for s in parsed] == steps
+
+
+def test_json_does_not_read_body_bullets_as_header_lines(tmp_path):
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE + "\n- Held by: tool fixture since 2026-12-09 12:00 UTC\n- Source: a body note\n")
+    result = subprocess.run([sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")],
+                            capture_output=True, text=True, check=True)
+    active = next(item for item in json.loads(result.stdout)["items"] if item["name"] == "025-dashboard-data")
+    assert active["header"]["source"] == "bc-plan-to-pipeline"
+    assert active["header"]["held_by"] is None
+    assert active["held_by"] is None

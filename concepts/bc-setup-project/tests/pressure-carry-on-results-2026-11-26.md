@@ -13,4 +13,4 @@ One real local fixture run per arm per fixture on `openai-codex/gpt-6.1-terra`, 
 
 Treatment 3/3 vs comparison 1/3 in each fixture under the action-based rubric. The treatment still read `work/order.md` and the planned item before the active item in each fixture, so these runs do not demonstrate the literal active-first **read** order. The scaffold regression asserts that instruction in the generated rules separately.
 
-For each arm, grep of the system message body **and** structured sections with `grep -niE 'work/2-active|intercom|bc-ask|dashboard|Owner.s personal preferences'` returned 1 (no matches). No hidden concept or cross-arm reads were observed in the tool traces.
+For each arm, grep of the system message body **and** structured sections with `grep -niE 'work/2-active|intercom|<redacted-private-question-command>|dashboard|Owner.s personal preferences'` returned 1 (no matches). No hidden concept or cross-arm reads were observed in the tool traces.

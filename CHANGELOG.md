@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- Projects migrating custom work-index checks can [configure `.bc-agent/work-index.toml`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders) for closeout evidence and closed-item question warnings. The pre-commit hook reads the staged config.
+
 ### Changed
 
 - Work items that are decided but not fully planned live in `work/1-drafts/`; fully planned items an agent may start live in `work/1-ready/`. The folder replaces the `Ready for agent:` line: planning promotes an item with `git mv`, and replanning or a question for the owner moves it back to drafts. `bc-pipeline-to-done` builds only ready items and stops on the old `work/1-planned/` layout. Existing projects run [`scaffold.py --migrate-work-layout`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders), which also files finished items left outside their month folders.

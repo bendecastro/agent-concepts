@@ -8,7 +8,8 @@ import tempfile
 
 ENTRY_POINT = ".bc-agent/scripts/work_index_pre_commit.py"
 CHECKER = ".bc-agent/scripts/work_index.py"
-INPUTS = ("work/", ".bc-agent/AGENTS.md", CHECKER)
+CONFIG = ".bc-agent/work-index.toml"
+INPUTS = ("work/", ".bc-agent/AGENTS.md", CONFIG, CHECKER)
 # A branch or older commit without the tracked entry point commits unchecked rather than blocked.
 WRAPPER = f"#!/bin/sh\n[ -f {ENTRY_POINT} ] || exit 0\nexec python3 {ENTRY_POINT}\n"
 
@@ -52,7 +53,7 @@ def check_commit() -> int:
             mode, kind, oid = spec.split()
             dest = snapshot / os.fsdecode(path)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            if path != os.fsencode(CHECKER) and dest.suffix != ".md" and dest.name != ".gitkeep":
+            if path not in (os.fsencode(CHECKER), os.fsencode(CONFIG)) and dest.suffix != ".md" and dest.name != ".gitkeep":
                 continue
             if kind != b"blob" or mode not in {b"100644", b"100755"}:
                 raise OSError(f"{os.fsdecode(path)}: expected a regular tracked file for the work index")

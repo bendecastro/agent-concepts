@@ -91,7 +91,10 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 |---|---|---|
 | `replanning.reason`, `replanning.decider` | the text before ` — decides:` and `owner` or `agent`; both `null` when the line does not match the format | best-effort |
 | `rounds.blocking_reviews`, `rounds.replans` | the two counts as integers; both `null` when the line does not match the format | best-effort |
-| `text` (both) | the line after its label, trimmed | best-effort |
+| `review[].base`, `commit` | the endpoints of a Review range, present only when parsed | best-effort |
+| `gate[].tree` | the tree SHA, present only when parsed | best-effort |
+| `base[].commit` | the short or full SHA on a `Base:` line; `null` on a malformed line (`--check` warns) | best-effort |
+| `text` (all) | the line after its label, trimmed | best-effort |
 
 ## History events (`history[]`)
 
@@ -112,19 +115,27 @@ Every event has `event`, `date` (the commit's committer date, ISO 8601) and `com
 | `notes` | the text after `Notes:`, inline in the step or on an indented line below it; `null` when there is none | best-effort |
 | `review` | the `Review:` lines in the Notes, parsed (below); `[]` when there are none | stable keys, best-effort values |
 | `gate` | the `Gate:` lines in the Notes, parsed (below); `[]` when there are none | stable keys, best-effort values |
+| `base` | the `Base:` lines in the Notes, parsed (below); absent unless `[closeout]` is configured and at least one such line exists | best-effort |
 
-## Review and Gate (`steps[].review[]`, `steps[].gate[]`)
+## Review, Gate and Base (`steps[].review[]`, `steps[].gate[]`, `steps[].base[]`)
 
 Each result is one line in the step's Notes, starting its own line (an indented line under the step, or right after `Notes:`), oldest first; a later round adds a line rather than replacing one.
 
 - `Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>`: a review verdict and who gave it (a reviewer agent or role, or `owner`), for example `Review: approved by reviewer 2026-11-25`.
 - `Gate: <pass | fail> <command> at <commit> <YYYY-MM-DD>`: one run of the project's check command as run, and the short or full SHA the checked tree was built on, for example `Gate: pass make check at 3f2a9c1 2026-11-25`.
 
+A Review may include `at <base>..<commit>` before the date, and a Gate may include
+`(tree <tree>)` after its commit. With `[closeout]` in the [work index config](MIGRATIONS.md#drafts-and-ready-work-folders),
+`Base: <commit>` can record a docs-only closeout base, and all three labels may start with `- ` inside the Notes.
+
 | Field | Source | Reliability |
 |---|---|---|
 | `review[].result`, `reviewer`, `date` | the parts of a `Review:` line; all `null` when it does not match the format (`--check` warns) | best-effort |
 | `gate[].result`, `command`, `commit`, `date` | the parts of a `Gate:` line; all `null` when it does not match the format (`--check` warns) | best-effort |
-| `text` (both) | the line after its label, trimmed | best-effort |
+| `review[].base`, `commit` | the endpoints of a Review range, present only when parsed | best-effort |
+| `gate[].tree` | the tree SHA, present only when parsed | best-effort |
+| `base[].commit` | the short or full SHA on a `Base:` line; `null` on a malformed line (`--check` warns) | best-effort |
+| `text` (all) | the line after its label, trimmed | best-effort |
 
 ## Spent (`spent`)
 
