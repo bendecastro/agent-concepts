@@ -10,11 +10,11 @@ Planned: self-improve 2026-12-09
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
-Built by: pi · openai-codex/gpt-6.2-sol:medium (fix rounds: same route; parent: one migration grep fix and the scope cut)
+Built by: pi · openai-codex/gpt-6.2-sol:medium
 Review: pass after two fix rounds (review: 2 blocking — no recorded test for the pointer changes, no migration; re-review 1: 1 blocking — `--place` accepted an unknown blocker; re-review 2: resolved, 1 P2 migration grep fixed by the integrating session).
 Gate: pass — `scripts/gate` (through the machine's offload wrapper) (897 passed, 5 skipped, 69 subtests passed) on tree e84f2cce, 2026-12-09.
 Rounds: 2 blocking reviews
-Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
+Reviewed by: pi · openai-codex/gpt-6.2-sol:high
 
 ## Requirements
 
