@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [203-drafts-and-ready-work-folders](2-active/203-drafts-and-ready-work-folders.md) | active | — | 204-item-numbers-past-999, 205-rounds-line-and-parse-warnings | the folder `1-planned/` held both fully planned items and items the dashboard calls "needs plan", so the word "planned" meant two things and readiness was hidd… | 0/9 |
+| 1 | [203-drafts-and-ready-work-folders](2-active/203-drafts-and-ready-work-folders.md) | active | — | 204-item-numbers-past-999, 205-rounds-line-and-parse-warnings | the folder `1-planned/` held both fully planned items and items the dashboard calls "needs plan", so the word "planned" meant two things and readiness was hidd… | 3/9 |
 | 2 | [142-test-and-gate-lessons-from-a-long-running-project](2-active/142-test-and-gate-lessons-from-a-long-running-project.md) | active | — | — | a project with a mature full gate learned, by wasting long gate runs, lessons the public skills do not yet carry: a long run that discovers a missing input onl… | 10/10 |
 | 3 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
 | 4 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
