@@ -66,3 +66,12 @@ def test_check_accepts_legacy_readiness_with_a_migration_warning(tmp_path):
     result = run(tmp_path, "--check")
     assert result.returncode == 0, result.stderr
     assert "legacy work/1-planned/ layout" in result.stderr and "--migrate-work-layout" in result.stderr
+
+
+@pytest.mark.parametrize("folder", ["1-drafts", "1-ready"])
+def test_check_rejects_malformed_attribution_in_new_open_folders(tmp_path, folder):
+    project(tmp_path, {f"{folder}/001-item.md": PLAN + "Built by: model-a, model-b (notes)\n",
+                       "1-drafts/.gitkeep": "", "1-ready/.gitkeep": ""})
+    result = run(tmp_path, "--check")
+    assert result.returncode == 1
+    assert f"{folder}/001-item.md: malformed Built by: line" in result.stderr

@@ -1003,7 +1003,7 @@ def held_by_warnings(work: Path) -> list[Finding]:
 
 def agent_attribution_errors(work: Path) -> list[str]:
     errors = []
-    for folder in ["1-planned", "2-active"]:
+    for folder in OPEN_FOLDERS:
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
