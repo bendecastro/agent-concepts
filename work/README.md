@@ -24,17 +24,16 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [138-stranger-soak-waits-for-published-tarball](2-active/138-stranger-soak-waits-for-published-tarball.md) | active | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | 1/1 |
-| 2 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 0/5 |
-| 3 | [136-size-preventive-processes-to-intent](1-drafts/136-size-preventive-processes-to-intent.md) | draft | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
-| 4 | [137-docs-state-run-timing-as-triggers](1-drafts/137-docs-state-run-timing-as-triggers.md) | draft | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
-| 5 | [204-item-numbers-past-999](1-drafts/204-item-numbers-past-999.md) | draft | — | — | work item names must start with exactly three digits (`work_index.py`, the dashboard reader, and skill text that says `NNN`). | 0/5 |
-| 6 | [205-rounds-line-and-parse-warnings](1-drafts/205-rounds-line-and-parse-warnings.md) | draft | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 0/4 |
-| 7 | [206-budget-memory-before-launching-or-resuming-workers](1-drafts/206-budget-memory-before-launching-or-resuming-workers.md) | draft | — | — | Individually reasonable builds, browser tests, and typechecks can overlap across the parent and workers, exhaust available memory, and stop the agent host appl… | 0/2 |
-| 8 | [207-close-override-only-questions-when-work-ends](1-drafts/207-close-override-only-questions-when-work-ends.md) | draft | — | — | When an agent is allowed to proceed without waiting, an inbox question kept open only to let the user override its choice can remain actionable after the assoc… | 0/2 |
-| 9 | [210-offer-default-branch-rules](1-drafts/210-offer-default-branch-rules.md) | draft | — | — | GitHub warns about unprotected branches, and an agent's mistaken `git push --force` or branch deletion can wipe commits on the remote that other machines or pe… | 0/1 |
+| 1 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 0/5 |
+| 2 | [136-size-preventive-processes-to-intent](1-drafts/136-size-preventive-processes-to-intent.md) | draft | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
+| 3 | [137-docs-state-run-timing-as-triggers](1-drafts/137-docs-state-run-timing-as-triggers.md) | draft | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
+| 4 | [204-item-numbers-past-999](1-drafts/204-item-numbers-past-999.md) | draft | — | — | work item names must start with exactly three digits (`work_index.py`, the dashboard reader, and skill text that says `NNN`). | 0/5 |
+| 5 | [205-rounds-line-and-parse-warnings](1-drafts/205-rounds-line-and-parse-warnings.md) | draft | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 0/4 |
+| 6 | [206-budget-memory-before-launching-or-resuming-workers](1-drafts/206-budget-memory-before-launching-or-resuming-workers.md) | draft | — | — | Individually reasonable builds, browser tests, and typechecks can overlap across the parent and workers, exhaust available memory, and stop the agent host appl… | 0/2 |
+| 7 | [207-close-override-only-questions-when-work-ends](1-drafts/207-close-override-only-questions-when-work-ends.md) | draft | — | — | When an agent is allowed to proceed without waiting, an inbox question kept open only to let the user override its choice can remain actionable after the assoc… | 0/2 |
+| 8 | [210-offer-default-branch-rules](1-drafts/210-offer-default-branch-rules.md) | draft | — | — | GitHub warns about unprotected branches, and an agent's mistaken `git push --force` or branch deletion can wipe commits on the remote that other machines or pe… | 0/1 |
 
 - [Ideas](0-ideas.md): 12, no review recorded
-- [Done](3-done/): 136
+- [Done](3-done/): 137
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->

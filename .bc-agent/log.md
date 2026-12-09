@@ -3087,3 +3087,6 @@ Tagged release checks report unfinished migration markers in staged concept bodi
 
 ## [2026-12-10] implement | merge-time work-index check (208)
 Scaffold and project rules: regenerate and `--check` the work index after every merge touching `work/`, not only on conflicts.
+
+## [2026-12-10] implement | stranger soak waits for the npm tarball (138)
+`stranger_end_to_end.sh` waits, bounded, until the published tarball downloads before installing.

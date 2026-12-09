@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: bug
 Source: 0.11.0 stranger end-to-end soak, 2026-12-08
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Steps
 
@@ -15,4 +14,6 @@ Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+With `STRANGER_SOURCE=npm`, `scripts/stranger_end_to_end.sh` now looks up the version's tarball on the public registry and downloads it before installing, retrying every 3 s up to `STRANGER_NPM_WAIT_SECONDS` (default 600); on timeout it exits non-zero without installing (commit 16f193c6). `scripts/tests/test_stranger_end_to_end.py` covers the wait and the timeout offline with faked `npm` and `curl`: 2 passed after integration; both tests were seen failing first.
+
+Spent: 29m active, 6.1M tokens, $2.28 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
