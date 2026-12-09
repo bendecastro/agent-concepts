@@ -6,6 +6,8 @@ Stage: next
 Blocked by: 203-drafts-and-ready-work-folders
 Kind: feature
 Source: owner request 2026-12-09 (what work data would help strangers build a dashboard)
+Planned: owner decisions 2026-12-09 (recorded under Decisions)
+Held by: pi drain-209 since 2026-12-09 23:47 +00:00
 
 ## Decisions
 
