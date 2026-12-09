@@ -18,7 +18,13 @@ Source: owner request after a drain of a browser-extension project
 
 - [x] Run and grade all six away pressure scenarios with and without the changed concept, including the offload control. Record the results and refresh concept status.
 
-All six with-concept scenarios held on Terra low, including the offload control. Audit and offload also passed blind. The kernel and scaffold needed wording tunes; results and transcripts are linked from each concept. Independent review remains pending; the item stays active.
+- [x] Apply the two review fixes and rerun the targeted scaffold tests (161 passed, 4 skipped).
+- [ ] Verify the integrated tree with the full gate and fresh-install test.
+
+Review: approved by reviewer at b5386dcf..1ffaeaaa 2026-12-09
+Rounds: 0 blocking reviews
+
+All six with-concept scenarios held on Terra low, including the offload control. Audit and offload also passed blind. The kernel and scaffold needed wording tunes; results and transcripts are linked from each concept.
 
 ## Outcome
 

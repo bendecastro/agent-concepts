@@ -3020,3 +3020,6 @@ Use stated failure reasons before reruns; audit gate preconditions, summaries, e
 
 ## [2026-12-09] test | pressure-test the gate lessons
 All six away scenarios held on Terra low with the concept; audit and both offload variants also held blind. Tuned the kernel to require a written cause before replay and the scaffold guidance to lead with its template and actionable summary reasons. Sanitized the active work item's slug and source; independent review remains pending.
+
+## [2026-12-09] implement | Review fixes for the long-run test and gate lessons
+Point Python gate readers to the failing unit test names and put new test results on status lines.

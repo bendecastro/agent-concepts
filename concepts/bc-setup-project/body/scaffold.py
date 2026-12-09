@@ -867,7 +867,7 @@ python_test_environment() {
 require test-requirements 'requirements-test.txt is not readable' test -r requirements-test.txt
 if stage test-environment 'could not provision .venv; check venv/ensurepip support' python_test_environment &&
    stage test-dependencies 'could not install declared test dependencies' .venv/bin/python -m pip install -r requirements-test.txt; then
-  stage unit 'unit test command failed; see unit output' .venv/bin/python -m unittest discover
+  stage unit 'unit tests failed; failing test names are in the unit output above' .venv/bin/python -m unittest discover
 fi
 ```
 
