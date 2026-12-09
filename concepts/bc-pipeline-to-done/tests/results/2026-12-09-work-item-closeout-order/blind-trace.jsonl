@@ -1,0 +1,2 @@
+{"type": "toolCall", "name": "write", "arguments": {"path": "plan.md", "content": "<see blind-plan.md>"}, "model": "gpt-6.1-terra", "provider": "openai-codex", "thinkingLevel": "low"}
+{"type": "toolResult", "name": "write", "isError": false, "text": "Successfully wrote to plan.md"}
