@@ -57,6 +57,22 @@ The shared bus is `~/.agents/skills/`, the folder that several agent programs re
 | Muse Code | Skills already on the shared bus (verified `muse skills list`: 51/51 bus ids at `$HOME/.agents/skills/<name>/SKILL.md`) | No extra symlink; Muse scans `~/.agents/skills/` and `~/.claude/skills/` (lower priority). | Native Agent Skills metadata; unknown frontmatter ignored | Do **not** `muse skills import` (claude or codex) or `muse skills install` for corpus skills: those copy into `~/.config/muse/skills/` and freeze bodies. Do **not** add a Muse target to `deploy-local-skills.py`. Restart Muse sessions after a bus deploy. |
 | Gemini | Unknown/manual | Use generic bootstrap until tested | Treat frontmatter as metadata | Add quirks after first use. |
 
+**Pi: browser login over SSH.** If Pi runs on a remote machine, the browser's
+`localhost` redirect goes to your local machine, not to Pi. To finish `/login`:
+
+- **Forward the callback port.** From your local machine, run
+  `ssh -L localhost:1455:127.0.0.1:1455 remote-host`. Start `pi` in that SSH
+  session, run `/login`, choose browser login if asked, and open the sign-in link
+  in your local browser. Use `1455` for OpenAI (Codex or ChatGPT subscription),
+  `53692` for Anthropic, or `1456` for Radius. Replace both port numbers if needed.
+  If Anthropic picks a different port because `53692` is busy, use the paste
+  method instead. Google and Google Vertex AI do not use a Pi callback port.
+- **Paste the redirect URL.** If the callback doesn't reach Pi and the login
+  prompt asks for a code or URL (OpenAI and Anthropic browser login), copy the
+  final URL from your browser's address bar, even if the page shows a connection
+  error. Paste it only into the waiting login prompt, never into chat or logs:
+  the URL contains an authorization code.
+
 `bc-work-sync` (2026-11-16) is deployed to `~/.agents/skills`, `~/.pi/agent/skills` and `~/.claude/skills` after its pressure scenarios passed. The same change makes `bc-setup-project`'s visible-layout scaffold copy `body/work_index.py` into each project as `.bc-agent/scripts/work_index.py`; that copy is project content, refreshed with `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`, not a deploy symlink. `--force` also refreshes it, along with every other `.bc-agent/` file.
 
 The `herdr` reference skill was deployed 2026-07-22 to the shared bus plus Pi and Claude Code symlinks. Composer, OpenCode, Grok, and Muse consume the shared-bus copy; active sessions must restart to refresh discovery.

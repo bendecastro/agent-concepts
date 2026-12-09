@@ -11,7 +11,7 @@ Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Steps
 
-- [ ] Build what Done when says, with its tests or checks.
+- [x] Build what Done when says, with its tests or checks.
 
 ## Outcome
 
