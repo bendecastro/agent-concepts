@@ -9,6 +9,11 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Work items that are decided but not fully planned live in `work/1-drafts/`; fully planned items an agent may start live in `work/1-ready/`. The folder replaces the `Ready for agent:` line: planning promotes an item with `git mv`, and replanning or a question for the owner moves it back to drafts. `bc-pipeline-to-done` builds only ready items and stops on the old `work/1-planned/` layout. Existing projects run [`scaffold.py --migrate-work-layout`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders), which also files finished items left outside their month folders.
+- `work_index.py --check` reports malformed `Built by:` and `Reviewed by:` lines in draft and ready items too.
+
 ## [0.12.0] - 2026-12-09
 
 The project scaffold can place work items without hand-editing the priority list. Gates catch missing inputs earlier and leave enough evidence to diagnose failures without repeating the entire run.
