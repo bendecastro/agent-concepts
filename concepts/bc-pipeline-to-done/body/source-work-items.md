@@ -88,6 +88,8 @@ After the last step lands, finish the item in one commit: fill its `## Outcome` 
 
 The `Spent:` line comes from the spent script beside the work index script: run `python3 .bc-agent/scripts/work_spent.py <item-name>` in the main checkout and paste the line it prints, unchanged, as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. It estimates the item's active time, tokens and cost from the agent tools' session files; never write or adjust the figures yourself. A project without the script gets no `Spent:` line. Why: your dashboard shows what each item cost, and a guessed figure is worse than none.
 
+When the project gate passes, close every completed item it covers before merging the next item: record its passing `Gate:` line, move it to work-done as above, and pass the project's work index check. If a later item merge changed files covered by a still-open item's review, get an independent closeout integration review for that open item before merging again. Why: another merge can stale the recorded review or gate and force the driver to reopen and reclose the item.
+
 ## Report
 
 Report, per item: steps landed with commits, the item finished or parked (with its question and where it was filed), and any step deferred.
