@@ -13,7 +13,7 @@ version was unavailable, so check each section.
 
 ## Drafts and ready work folders
 
-Arrived in: unreleased
+Arrived in: 0.13.0
 
 Use this for a visible-layout project with `work/1-planned/`. Keep the tree clean and
 coordinate with anyone working in it before moving paths. If your old `work_index.py` has
@@ -39,8 +39,9 @@ paths, `tested_markdown_folders` adds Markdown files directly inside the listed 
 (the complete set of allowed paths). Closeouts after the boundary need a ranged `Review:` and
 passing `Gate:` that cover the final code, or a `Base:` commit for docs-only edits. Run these
 checks in a full Git checkout; successful committed verdicts are cached in Git's directory.
-Update any project-local tests that depend on the old script's hard-coded settings or rollout
-marker; the migration replaces scripts, not their tests.
+The migration replaces scripts, not their tests: delete project-local tests that only covered
+the replaced script (their cases are now upstream) rather than rewriting them, and update tests
+that check your own project's behaviour through it.
 
 Run the preview:
 
@@ -68,7 +69,9 @@ If it lists local functions, stop and merge those custom checks by hand rather t
 or overwriting them. Review diffs even when the mode can proceed: it cannot detect edits inside
 a function whose name exists in both copies, including helpers defined inside it. Update the project's prose and templates to match
 the Work items section of a fresh scaffold while preserving local rules. Refresh any external
-search registrations and review any remaining folder-level references. Run
+search registrations: an index that already registered the project keeps its old file mask
+until you change it, so check that the mask it actually uses names `1-drafts/` and `1-ready/`
+before reindexing. Review any remaining folder-level references. Run
 `python3 .bc-agent/scripts/work_index.py --check`; review any new tier conflicts with the owner
 if demotions affected their order. Stage these follow-ups with the migration, review the staged
 change, and commit once. This does not activate or reinstall a Git hook.
@@ -717,7 +720,7 @@ file the `see-your-work` item from `starter-items.md`.
 For new-layout projects, the ready-marker instructions here are superseded by
 [Drafts and ready work folders](#drafts-and-ready-work-folders).
 
-Arrived in: unreleased
+Arrived in: 0.8.0
 
 Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of active, `ready` planned items with `Ready for agent: yes` and no open needs-plan blocker, and `needs plan` planned items) and replaces the flat `Top kinds:` line with a `Kind order:` ladder (`security, bug, build, tests, architecture, performance, *, docs, chore, polish`; legacy `Top kinds:` still works as a two-band fallback). Placement inside each tier is soft (`Replanning:` first in `needs plan`, then `Kind order:`, then `Stages:`), and `--check` flags missing items and items on the wrong side of the ready/needs-plan boundary with exact placement instructions. Check: `grep -n "^Top kinds:" .bc-agent/AGENTS.md` prints a line, or `.bc-agent/scripts/work_index.py` lacks `read_kind_order`. To adopt it:
 
@@ -731,7 +734,7 @@ Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of activ
 For new-layout projects, the ready-marker instructions here are superseded by
 [Drafts and ready work folders](#drafts-and-ready-work-folders).
 
-Arrived in: unreleased
+Arrived in: 0.9.0
 
 Since 2026-12-07 the `work/order.md` placement rule in Work items says that when an item already
 listed in `work/order.md` gets `Ready for agent: yes`, you remove its old `needs plan` line first.
@@ -745,7 +748,7 @@ rule in `.bc-agent/AGENTS.md`.
 
 ## Place items with `work_index.py --place`
 
-Arrived in: unreleased
+Arrived in: 0.12.0
 
 Since 2026-12-09 `work_index.py --place` places missing or wrong-tier items in `work/order.md`
 without reordering other entries. Apply this migration if either check finds an older scaffold:
@@ -762,7 +765,7 @@ To adopt it:
 
 ## Kind: map items are never built
 
-Arrived in: unreleased
+Arrived in: 0.9.0
 
 Since 2026-12-07 the Work items rules in `.bc-agent/AGENTS.md` say that items with `Kind: map`
 hold unresolved decision maps, are worked through `bc-plan-to-pipeline` (map mode), and are never
@@ -774,7 +777,7 @@ build items. Only wording changes; `work_index.py` does not. Check:
 
 ## Built by, Planned by, and Reviewed by headers
 
-Arrived in: unreleased
+Arrived in: 0.9.0
 
 Since 2026-12-07 `work_index.py --json` exposes `built_by`, `planned_by`, and `reviewed_by`
 under `header`, and Work items rules + `work-item.md` document `Planned by:`, `Built by:`, and

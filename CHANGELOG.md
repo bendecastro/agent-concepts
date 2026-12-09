@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-09
+
 ### Added
 
 - Projects migrating custom work-index checks can [configure `.bc-agent/work-index.toml`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders) for closeout evidence and closed-item question warnings. The pre-commit hook reads the staged config.
@@ -17,6 +19,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - Work items that are decided but not fully planned live in `work/1-drafts/`; fully planned items an agent may start live in `work/1-ready/`. The folder replaces the `Ready for agent:` line: planning promotes an item with `git mv`, and replanning or a question for the owner moves it back to drafts. `bc-pipeline-to-done` builds only ready items and stops on the old `work/1-planned/` layout. Existing projects run [`scaffold.py --migrate-work-layout`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders), which also files finished items left outside their month folders.
 - `work_index.py --check` reports malformed `Built by:` and `Reviewed by:` lines in draft and ready items too.
+- The migration replaces a project's own work-index script with the shipped one. Delete project-local tests that only covered the replaced script; their cases are now upstream.
 
 ## [0.12.0] - 2026-12-09
 
@@ -429,7 +432,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...v0.10.0

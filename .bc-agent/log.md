@@ -3069,3 +3069,6 @@ Kept default work-index warnings and JSON headers unchanged; made the opt-in que
 
 ## [2026-12-09] deploy | v0.12.0 released
 Tag v0.12.0 on 1c08f391 published to npm next, stranger end-to-end passed on Terra low, latest promoted to 0.12.0. Item 142 closed.
+
+## [2026-12-09] deploy | prepare v0.13.0
+Version 0.13.0 with drafts and ready work folders and the opt-in work-index config; MIGRATIONS gains the test-deletion and search-mask sentences; release audit 2026-12-09-release-audit-0.13.0.md.
