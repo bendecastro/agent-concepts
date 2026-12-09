@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: docs
 Source: private release audit 2026-12-09 (run folder outside the repo)
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Requirements
 
@@ -21,4 +20,6 @@ Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+The scaffold's generated work-item rules (`concepts/bc-setup-project/body/scaffold.py`) and this project's `.bc-agent/AGENTS.md` now say: after any merge touching `work/`, even a clean one, regenerate the index from the merged tree and run `--check` before committing; inside the markers take either side and regenerate; resolve hand-written prose outside them by hand. Verified on a freshly scaffolded project without a merge driver: a clean merge left a stale index that `--check` caught, regeneration fixed it and kept the prose, and a conflict inside the markers resolved as written (evidence in the run folder, `w208.md`). One fixed action at a named moment, so a reading check stands in for a pressure test. Existing projects keep the old sentence until they refresh their scaffold text. Scaffold tests: 42 passed.
+
+Spent: 26m active, 5.3M tokens, $2.01 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

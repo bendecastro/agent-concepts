@@ -3084,3 +3084,6 @@ Tagged release checks report unfinished migration markers in staged concept bodi
 
 ## [2026-12-10] implement | Pi browser login over SSH (135)
 `docs/guides/harnesses.md` gains a Pi note on finishing `/login` on a remote machine: loopback port forward or paste the redirect URL; ports checked against Pi 1.8.0 source.
+
+## [2026-12-10] implement | merge-time work-index check (208)
+Scaffold and project rules: regenerate and `--check` the work index after every merge touching `work/`, not only on conflicts.
