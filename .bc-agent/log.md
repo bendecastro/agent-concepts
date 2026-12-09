@@ -3058,3 +3058,6 @@ The candidate passed the full gate and Ubuntu fresh install. GitHub cancelled th
 
 ## [2026-12-09] implement | migrate this project to drafts and ready (203)
 Ran `scaffold.py --migrate-work-layout --apply`: ten legacy items moved to `work/1-drafts/`; Work items rules replaced with the scaffold's, keeping the merge-driver paragraph. README, CONCEPT and CHANGELOG updated. Items 204 and 209 gained the owner's collaboration answers; filed 210 for opt-in default-branch rules.
+
+## [2026-12-09] implement | macOS install test only when install files change (211)
+The gate runs fresh-install on macOS only when a push changes install files; scarce macOS runners cancelled 14 of 25 red gate runs in a week. Release workflow keeps its macOS install; releasing step 1 updated.

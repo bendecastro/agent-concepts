@@ -18,15 +18,45 @@ jobs:
       - run: sudo apt-get install -y gnu-coreutils
       - run: pip install pytest hypothesis pyyaml
       - run: scripts/gate
+  # Decides whether this push or pull request changes what the install test installs.
+  # GitHub's free macOS runners are scarce, and the release workflow installs every tag on macOS
+  # before npm publishes, so macOS runs per push only when these files change.
+  install-files:
+    runs-on: ubuntu-latest
+    outputs:
+      os: ${{ steps.diff.outputs.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # The install test and everything it installs or reads.
+          paths=(scripts/fresh_install_test.py scripts/install_packs.py scripts/pi_package.py
+                 docs/guides/install-packs.md concepts/public-skills.json package.json packages
+                 skills .agents .claude-plugin .codex-plugin .github/workflows/gate.yml)
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            changed=true  # new branch, manual run or unknown range: test everything
+          elif git diff --quiet "$BASE" HEAD -- "${paths[@]}"; then
+            changed=false
+          else
+            changed=true
+          fi
+          if [ "$changed" = true ]; then os='["ubuntu-latest","macos-latest"]'; else os='["ubuntu-latest"]'; fi
+          echo "os=$os" >> "$GITHUB_OUTPUT"
+          echo "install files changed: $changed"
   # Installs this checkout through each install method in a fresh HOME (scripts/fresh_install_test.py).
   # macOS runs only this job: the gate needs Bash 4 (mapfile) and GNU tools.
   fresh-install:
+    needs: install-files
     # A normal run takes 30 to 70 seconds; a stuck step should fail the job, not hold it for hours.
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: ${{ fromJSON(needs.install-files.outputs.os) }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

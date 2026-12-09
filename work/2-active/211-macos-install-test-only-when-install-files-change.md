@@ -9,6 +9,6 @@ Source: owner decision 2026-12-09 (option 2: macOS at release, plus per push onl
 
 ## Steps
 
-- [ ] `gate.yml`: a cheap Ubuntu job decides from the diff whether install files changed (a new branch, an unknown range or a manual run counts as changed); the macOS fresh-install job needs it and runs only then.
-- [ ] `releasing.md` step 1: the pre-tag check needs the macOS job green only if it ran; the release workflow's macOS install still gates npm.
+- [x] `gate.yml`: a cheap Ubuntu job decides from the diff whether install files changed (a new branch, an unknown range or a manual run counts as changed); the macOS fresh-install job needs it and runs only then.
+- [x] `releasing.md` step 1: the pre-tag check needs the macOS job green only if it ran; the release workflow's macOS install still gates npm.
 - [ ] Watch one gate run that skips macOS and confirm the run is green.

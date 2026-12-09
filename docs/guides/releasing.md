@@ -29,7 +29,10 @@ removal version.
 ## Before you tag
 
 1. Pick the commit to release, normally the tip of `master`. Check that its `gate` workflow
-   run is green, including both `fresh-install` jobs (Ubuntu and macOS).
+   run is green, including `fresh-install` on Ubuntu, and on macOS if it ran. The gate runs
+   macOS only when a push changes install files (the list is in `gate.yml`), because GitHub's
+   free macOS runners are scarce; the `release` workflow installs every tag on macOS before
+   npm publishes it (step 9).
 2. Check that every changed rule held a pressure test. Run `git diff <last tag>..HEAD --
    concepts/*/body` and sort each discipline concept's changes since its `tested` date
    (see [status.md](../status.md)) into two kinds, recorded in a release audit under
