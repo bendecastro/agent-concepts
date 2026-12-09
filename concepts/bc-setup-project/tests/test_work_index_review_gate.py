@@ -108,3 +108,18 @@ def test_closeout_only_note_forms_require_closeout_config(tmp_path):
     step = json.loads(run(tmp_path, "--json").stdout)["items"][0]["steps"][0]
     assert [record["text"] for record in step["review"]] == ["looks good", "also looks good"]
     assert step["gate"][0]["text"] == "passed" and step["base"][0]["text"] == "main"
+
+
+def test_ranged_review_and_tree_gate_parse_without_closeout_config(tmp_path):
+    notes = """- [ ] Build.
+  Notes:
+  Review: approved by reviewer at 1111111..2222222 2026-12-09
+  Gate: pass make verify at 2222222 (tree 3333333) 2026-12-09
+"""
+    project(tmp_path, **{"work/2-active/001-thing.md": plan(notes)})
+    assert run(tmp_path).returncode == 0
+    assert "malformed" not in run(tmp_path, "--check").stderr
+    step = json.loads(run(tmp_path, "--json").stdout)["items"][0]["steps"][0]
+    review = step["review"][0]
+    assert (review["reviewer"], review["base"], review["commit"]) == ("reviewer", "1111111", "2222222")
+    assert step["gate"][0]["commit"] == "2222222"
