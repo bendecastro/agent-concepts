@@ -522,7 +522,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-triage/CONCEPT.md",
-      "reason": "Resolves glossary, decisions, work-dropped and ideas in the scaffolded table and records rejections as dropped work items under its work-item rules. Numbers items under its worktree numbering rule."
+      "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -531,7 +531,16 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
-      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
+      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-setup-project",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the project still uses the legacy work-planned layout",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#choose-the-source",
+      "reason": "Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -540,7 +549,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-plan-to-pipeline/CONCEPT.md",
-      "reason": "Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule. Replans an item with a `Replanning:` line in place, superseding steps and completing its Replan notes under the work-item rules."
+      "reason": "Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
     },
     {
       "from": "bc-improve-codebase-architecture",
@@ -549,7 +558,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md",
-      "reason": "Resolves research, ideas, work-planned and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule."
+      "reason": "Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule."
     },
     {
       "from": "bc-diagnosing-bugs",
@@ -979,7 +988,7 @@
       "required": true,
       "when": "after filing into a project work pipeline",
       "source": "concepts/bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers",
-      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5."
+      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -988,7 +997,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/body/source-issues.md#select",
-      "reason": "Skips an issue whose planned work item lacks the Planned: bc-plan-to-pipeline <date> line that bc-plan-to-pipeline writes, and reports it as needs planning instead of running the interactive planner."
+      "reason": "Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -997,7 +1006,7 @@
       "required": true,
       "when": "work-item source",
       "source": "concepts/bc-pipeline-to-done/body/source-work-items.md#eligibility",
-      "reason": "Selects only items carrying the `Ready for agent: yes` line, which bc-plan-to-pipeline writes when every step states its done-criteria and out of scope."
+      "reason": "Selects only items in work-ready, where bc-plan-to-pipeline promotes drafts when every step states its done-criteria and out of scope and no waiting or replan line remains."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -1418,7 +1427,7 @@
       "required": true,
       "when": "after the filing is committed",
       "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
-      "reason": "Runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call."
+      "reason": "Runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call."
     },
     {
       "from": "bc-wiki-maintain",
@@ -1463,7 +1472,7 @@
       "required": true,
       "when": "a review loop stops for replanning in a project with work items",
       "source": "concepts/bc-code-review/CONCEPT.md",
-      "reason": "Writes the `Replanning:`, `Rounds:` and superseded-step lines and the Replan notes entry in the formats of the scaffold's work-item rules."
+      "reason": "Returns a ready item to work-drafts on a replan stop, leaving an active item in place, and writes the `Replanning:`, `Rounds:` and superseded-step lines and Replan notes under the scaffold's work-item rules."
     },
     {
       "from": "bc-code-review",
@@ -1481,7 +1490,7 @@
       "required": true,
       "when": "the approved ideas review promoted work items",
       "source": "concepts/bc-work-sync/body/SKILL.md#after-the-owner-approves",
-      "reason": "Files promoted ideas as unplanned work items, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
+      "reason": "Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
     },
     {
       "from": "bc-dispatching-parallel-agents",

@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-plan-to-pipeline` — required, when the approved ideas review promoted work items.
-  Files promoted ideas as unplanned work items, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
   Source: [body/SKILL.md](body/SKILL.md#after-the-owner-approves)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.

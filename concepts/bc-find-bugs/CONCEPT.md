@@ -10,6 +10,7 @@ User-invoked bug hunt over a named area (or a small whole repo). It collects can
 
 ## Design decisions
 
+- **Drafts and ready folders (owner decision, 2026-12-09).** The fallback files selected bugs in work-drafts and hands them to the planner just as the shared filing module does.
 - **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** §5's filing rules moved to that module; §5 keeps what the hunt supplies (Kind, Source, branch, test, failing output, suspected → investigation items, security items) and a one-line fallback.
 All from the owner-approved [council bug hunt plan](../../work/3-done/2026-11/019-council-find-bugs.md); numbers below are that plan's decisions.
 
@@ -23,7 +24,7 @@ All from the owner-approved [council bug hunt plan](../../work/3-done/2026-11/01
 - **Limits (decision 11).** 12 reproductions by default, 10 minutes each, `--max-repro N` raises it; the rest stay suspected, "not attempted". The per-advisor candidate cap belongs to the chain.
 - **Filing mirrors bc-improve-codebase-architecture (decision 5).** Report first, owner decides, then: confirmed → `Kind: bug`, `Source: find-bugs` work items placed by the project's work-item rules and `work_index.py --check`; picked suspected → investigation items; rejected → dropped item with the reason; the rest → ideas-file lines; numbered items only from the main checkout. Without a work pipeline the skill files nothing and says so, as `bc-improve-codebase-architecture` does without its table.
 - **Report lives on the hunt branch.** A Markdown report at the hunt worktree root, committed with the tests, so items and the report travel together. Choice made here (the plan does not say where the report goes): the branch already holds the evidence and outlives the session, and a temp file would not.
-- **Filed items are planned (2026-11-24, owner decision).** After the §5 filing is committed, the skill runs `bc-plan-to-pipeline` from a settled source on each work-planned item it filed, passing the owner's filing answer and the report, a one-line bug included. `bc-council-find-bugs` inherits this through §5. Sequential handoff, not a nested call (reasoning in `bc-plan-to-pipeline`'s CONCEPT.md).
+- **Filed items are planned (2026-11-24, owner decision).** After the §5 filing is committed, the skill runs `bc-plan-to-pipeline` from a settled source on each draft it filed, passing the owner's filing answer and the report, a one-line bug included. `bc-council-find-bugs` inherits this through §5. Sequential handoff, not a nested call (reasoning in `bc-plan-to-pipeline`'s CONCEPT.md).
 
 ## Provenance
 
@@ -34,7 +35,7 @@ All from the owner-approved [council bug hunt plan](../../work/3-done/2026-11/01
 - [bc-tdd](../bc-tdd/body/SKILL.md) — a reproduction must be watched failing for the stated reason.
 - [bc-prompting-agents](../bc-prompting-agents/body/SKILL.md) — instruction phrasing (rule plus why).
 - [bc-setup-project](../bc-setup-project/CONCEPT.md) — `Kind:` placement by `work_index.py --check`.
-- Owner decision 2026-11-24: every item in work-planned gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
+- Owner decision 2026-11-24: every filed item gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule and `Planned:` provenance).
 
 ## Tests
 

@@ -102,7 +102,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a review loop stops for replanning in a project with work items.
-  Writes the `Replanning:`, `Rounds:` and superseded-step lines and the Replan notes entry in the formats of the scaffold's work-item rules.
+  Returns a ready item to work-drafts on a replan stop, leaving an active item in place, and writes the `Replanning:`, `Rounds:` and superseded-step lines and Replan notes under the scaffold's work-item rules.
   Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md)
 
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.
@@ -138,7 +138,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-handoff/CONCEPT.md](../bc-handoff/CONCEPT.md)
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves research, ideas, work-planned and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.
+  Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.
   Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md)
 
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): depends on this concept's contract — required, when project has no docs/guardrails/README.md.
@@ -146,11 +146,15 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-performance-guardrails/body/SKILL.md](../bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
+  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
   Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md)
 
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): hands off to this concept — required, when the project still uses the legacy work-planned layout.
+  Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness.
+  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#choose-the-source)
+
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule. Replans an item with a `Replanning:` line in place, superseding steps and completing its Replan notes under the work-item rules.
+  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [bc-plan-to-pipeline/CONCEPT.md](../bc-plan-to-pipeline/CONCEPT.md)
 
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
@@ -162,7 +166,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-teach/body/SKILL.md](../bc-teach/body/SKILL.md#hosted-bc-agent-adapter)
 
 - incoming from [bc-triage](../bc-triage/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves glossary, decisions, work-dropped and ideas in the scaffolded table and records rejections as dropped work items under its work-item rules. Numbers items under its worktree numbering rule.
+  Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule.
   Source: [bc-triage/CONCEPT.md](../bc-triage/CONCEPT.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

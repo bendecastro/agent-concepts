@@ -49,8 +49,9 @@ same meaning.
 - **slice** — one thin piece of a plan that works end to end on its own; it becomes a step of a work item, a ticket, or both.
 - **drain** — an unattended run that works through the eligible tickets (ready work items or issues) one by one until none are left or a stop condition fires.
 - **claim** — the marker an agent sets on a ticket before working on it, so no other agent takes it: a claim branch on the Git remote, or, with no remote, the committed move of the work item to the active folder.
-- **Ready for agent** — the line `Ready for agent: yes` in a work item: the owner's consent that an unattended drain may build it; written only when every step states its done-criteria and what is out of scope.
-- **Waiting on owner** — the line `Waiting on owner: <question>` in a parked work item: the decision a drain needs before it can continue; the item loses its ready line until the owner answers.
+- **draft** — a decided work item in `work/1-drafts/` that is not ready to start.
+- **ready item** — a fully planned item in `work/1-ready/`: every step states its done-criteria and what is out of scope, and the folder records the owner’s consent to unattended building. Dependencies may still block pickup.
+- **Waiting on owner** — the line `Waiting on owner: <question>` in a parked work item: the decision a drain needs before it can continue; a parked item stays in drafts until the owner answers and it can be promoted again.
 - **starter item** — a work item `bc-setup-project` proposes when setting up an existing codebase (design inventory, guardrails setup checks, architecture review, issue triage), filed only when the survey shows it applies and the owner accepts it.
 - **stranger test** — a sandboxed run of the whole loop (install, setup, plan, build) with none of the owner's private configuration or tools, to find what only works on the owner's machine.
 - **rework** — fixing the defects a gate or review sent back.

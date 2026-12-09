@@ -32,7 +32,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when project has a Where things go table.
-  Skips an issue whose planned work item lacks the Planned: bc-plan-to-pipeline <date> line that bc-plan-to-pipeline writes, and reports it as needs planning instead of running the interactive planner.
+  Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [body/source-issues.md](body/source-issues.md#select)
 
 - depends on `bc-plan-to-pipeline`'s contract — optional, when the unit needs a dependency the project lacks.
@@ -40,7 +40,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when work-item source.
-  Selects only items carrying the `Ready for agent: yes` line, which bc-plan-to-pipeline writes when every step states its done-criteria and out of scope.
+  Selects only items in work-ready, where bc-plan-to-pipeline promotes drafts when every step states its done-criteria and out of scope and no waiting or replan line remains.
   Source: [body/source-work-items.md](body/source-work-items.md#eligibility)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
@@ -48,8 +48,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source reads and writes the `Ready for agent:`, `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
+  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes the `Spent:` line its spent script prints when finishing an item, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
   Source: [CONCEPT.md](CONCEPT.md)
+
+- hands off to `bc-setup-project` — required, when the project still uses the legacy work-planned layout.
+  Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness.
+  Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
 
 - depends on `bc-tdd`'s contract — required, when deterministic pre-review gate.
   The gate fails a handoff whose tdd Test levels block is missing or has an empty L1, L2 or L3 line; the lines' truth is left to Spec review.

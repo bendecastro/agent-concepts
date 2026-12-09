@@ -10,6 +10,7 @@ Model-invoked review discipline for both sides of code review: independently ass
 
 ## Design decisions
 
+- **Drafts and ready folders (owner decision, 2026-12-09).** A replan stop moves a ready item to work-drafts; an active item stays in work-active with `Replanning:`. That removes stale plans from the ready queue without hiding work already under way.
 - **Load review-loop rules only in the loop (2026-12-08, item 120).** Moved the re-review scope, fixer limit and stop rule unchanged to [review-loops.md](body/review-loops.md). The two entry headings remain as pointers for existing callers. The storage fallback is needed without `bc-safe-runs`; the reviewer’s Test levels audit specifies findings rather than repeating the builder’s reporting rules. Both stay, as does the item 124 portable review scope.
 
 - **Scope (2026-12-08, item 124).** A review can use a named exported diff when no Git base is available. If there is no written spec, the verdict names the requester’s stated requirements as its Spec basis; pipeline packets still need a spec. The Test levels audit follows project instructions or the builder’s report; other Standards and formal checks still apply.

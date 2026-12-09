@@ -12,6 +12,7 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Design decisions
 
+- **Drafts and ready folders (owner decision, 2026-12-09).** Approved proposals for later start in work-drafts before the existing planning handoff.
 - **Check proposals state cost and cadence (2026-12-08, item 134).** One sentence under Automated checks; verified by reading check (one-sentence mechanical rule), no pressure run.
 - **Conditional batch instructions (2026-12-08, item 121).** `batch.md` contains sampling, headless carry-over and report writing. Shared report discovery lives in `report-history.md`; the interactive checkpoint stays in the entry.
 

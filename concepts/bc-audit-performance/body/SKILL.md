@@ -7,7 +7,7 @@ argument-hint: "[area/surface/workload]"
 
 # Audit Performance
 
-Find slowness and propose modular fixes. Do not edit production code. Use the project's glossary and decisions. Resolve roles (glossary, decisions, research, ideas, work-planned, work-dropped) from the “Where things go” table in `.bc-agent/AGENTS.md`; without it, use `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md` and a temp directory for the report.
+Find slowness and propose modular fixes. Do not edit production code. Use the project's glossary and decisions. Resolve roles (glossary, decisions, research, ideas, work-drafts, work-dropped) from the “Where things go” table in `.bc-agent/AGENTS.md`; without it, use `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md` and a temp directory for the report.
 
 ## Agree what matters first
 
@@ -75,7 +75,7 @@ Run `bc-grilling` on open constraints (scale, compatibility, store resets, trade
 
 ## 5. File every finding (projects with the table)
 
-Load `bc-file-findings` and follow it. Chosen findings become work-planned items with `Kind: performance` and `Source: audit-performance`, citing the report and carrying the grilling outcomes. Every filed item embeds all three stages:
+Load `bc-file-findings` and follow it. Chosen findings become items in work-drafts with `Kind: performance` and `Source: audit-performance`, citing the report and carrying the grilling outcomes. Every filed item embeds all three stages:
 
 1. **Benchmark first** — build a repeatable workload and record a baseline before changing production code. If the baseline already meets the journey's target at the largest size, stop, record the measurement, and move the item to work-dropped (archive placement per the project's work-item rules) with that measurement as the reason.
 2. **Implement** — sliced design steps for Structural refactor or an explicit `bc-optimize-code` measured loop for Hot-path tuning.

@@ -1,12 +1,12 @@
 # Map mode
 
-A **map** holds decisions, never build steps: `/bc-pipeline-to-done` never builds a map, and a map never carries `Ready for agent: yes`. The entry file's Map or plan check decides when to chart one.
+A **map** holds decisions, never build steps: `/bc-pipeline-to-done` never builds a map, and a map never moves to work-ready. The entry file's Map or plan check decides when to chart one.
 
 ## Where a map lives
 
 Maps live in project files (see [Where project files go](SKILL.md#where-project-files-go)); numbering, `Source:`, `Blocked by:`, `work/order.md` placement and the worktree rule are unchanged.
 
-- **With a "Where things go" table:** a work item in work-planned whose header line is `Kind: map`, never the work's own kind (feature, bug and so on go on the build items Slice creates). Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item> (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, so moving it to active follows the project's normal rule. No `Dependencies:` line; the slice step asks that question.
+- **With a "Where things go" table:** a work item in work-drafts whose header line is `Kind: map`, never the work's own kind (feature, bug and so on go on the build items Slice creates). Its `Done when:` names the destination reached and the slice step done. Under the header, write `Work this map with /bc-plan-to-pipeline <item> (map mode).` Write `Planned: bc-plan-to-pipeline <date>` once the map and its first steps are written, to record who planned it; work the map in drafts. No `Dependencies:` line; the slice step asks that question.
 - **Without a "Where things go" table:** `docs/changes/<slug>/map.md` (in a legacy `.bc-agent/` vault, its plans folder), holding the sections below and its steps.
 
 If asked to file the map itself in GitHub instead of in project files, record the idea and its unsettled question as one line in `work/0-ideas.md` (use the project's ideas role if it names one; without a table, note the request in `map.md` itself). Create no map issues.
@@ -29,7 +29,7 @@ A step exists only when its question can be stated sharply now, even if it is bl
 
 ## Chart the map
 
-- **From a new idea only**, chart a map when a question remains open. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; mark nothing ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
+- **From a new idea only**, chart a map when a question remains open. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; promote nothing to work-ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
 
 The absent-owner rule ([absent-owner.md](absent-owner.md)) takes precedence: with no one to answer, only a research or task question that needs no owner answer may still make a map.
 

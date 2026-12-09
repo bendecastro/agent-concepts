@@ -44,7 +44,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/map-mode.md](body/map-mode.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule. Replans an item with a `Replanning:` line in place, superseding steps and completing its Replan notes under the work-item rules.
+  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -74,11 +74,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
 - incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — required, when after the filing is committed.
-  Runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
+  Runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
 
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): hands off to this concept — required, when after filing into a project work pipeline.
-  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
+  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
   Source: [bc-find-bugs/body/SKILL.md](../bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers)
 
 - incoming from [bc-grilling](../bc-grilling/RELATIONSHIPS.md): hands off to this concept — optional, when the confirmed result is to become work and this grilling was not loaded by the planning skill.
@@ -90,7 +90,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding-projects-with-the-table)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Skips an issue whose planned work item lacks the Planned: bc-plan-to-pipeline <date> line that bc-plan-to-pipeline writes, and reports it as needs planning instead of running the interactive planner.
+  Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [bc-pipeline-to-done/body/source-issues.md](../bc-pipeline-to-done/body/source-issues.md#select)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — optional, when the unit needs a dependency the project lacks.
@@ -98,7 +98,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when work-item source.
-  Selects only items carrying the `Ready for agent: yes` line, which bc-plan-to-pipeline writes when every step states its done-criteria and out of scope.
+  Selects only items in work-ready, where bc-plan-to-pipeline promotes drafts when every step states its done-criteria and out of scope and no waiting or replan line remains.
   Source: [bc-pipeline-to-done/body/source-work-items.md](../bc-pipeline-to-done/body/source-work-items.md#eligibility)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
@@ -110,5 +110,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md#test-levels)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): hands off to this concept — required, when the approved ideas review promoted work items.
-  Files promoted ideas as unplanned work items, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
   Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md#after-the-owner-approves)

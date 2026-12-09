@@ -1,6 +1,6 @@
 ---
 name: bc-pipeline-to-done
-description: Autonomously build a repo's ready queue (planned work items marked ready for an agent, or ready-for-agent and rework-for-agent GitHub issues) with isolated worktrees, bounded rework, independent review, and driver-owned landing. Run after /bc-plan-to-pipeline.
+description: Autonomously build a repo's ready queue (work items in the ready folder, or ready-for-agent and rework-for-agent GitHub issues) with isolated worktrees, bounded rework, independent review, and driver-owned landing. Run after /bc-plan-to-pipeline.
 disable-model-invocation: true
 argument-hint: "[max-iters=20] [max-parallel=3] (optional caps; max-parallel 1 = sequential)"
 ---
@@ -11,9 +11,11 @@ Drain eligible units of work through isolated build, independent Spec and Standa
 
 ## Choose the source
 
+If the project still uses the legacy `work-planned` role or `work/1-planned/` folder, stop. Tell the owner to run `scaffold.py --migrate-work-layout` from `bc-setup-project` and follow its migration instructions. Why: the old folder mixes drafts and ready work; the drain does not guess or migrate state mid-run.
+
 A unit of work comes from one of two sources, and each source page owns choosing, claim key, contract, parking and finishing for its units:
 
-- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`) and at least one item carries the line `Ready for agent: yes`.
+- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`) and has items in work-ready.
 - **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote and its GitHub issues carry `ready-for-agent` or `rework-for-agent`. Without a GitHub remote there is no issue source: do not query it or ask about it.
 
 If only one source has ready units, use it. If both do, ask the owner which to drain before preflight; if neither does, report an empty queue and stop. Read only the chosen source page.
@@ -48,7 +50,7 @@ No auditor, worker, or worktree starts on a unit until the driver has claimed it
 
 ## Where project files go
 
-This skill names project files by role: the **work-planned**, **work-active** and **work-done** folders, which hold work items, and the **ideas** file. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`; that file says how. Without the table there are no work items; see [source-issues.md](source-issues.md#where-issues-and-work-items-meet).
+This skill names project files by role: the **work-drafts**, **work-ready**, **work-active** and **work-done** folders, which hold work items, and the **ideas** file. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`; that file says how. Without the table there are no work items; see [source-issues.md](source-issues.md#where-issues-and-work-items-meet).
 
 ## Preflight — before the loop
 
