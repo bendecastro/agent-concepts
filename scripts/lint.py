@@ -546,8 +546,8 @@ def lint_relationships(issues: list[Issue]) -> None:
     lint_moment_triggers(issues, edges)
 
 
-# Post-audit length of the always-loaded kernel body (work item 111); see agent-kernel CONCEPT.md.
-MAX_KERNEL_LINES = 117
+# Post-audit length of the always-loaded kernel body; see agent-kernel CONCEPT.md.
+MAX_KERNEL_LINES = 113
 
 
 def lint_kernel_budget(issues: list[Issue], root: Path | None = None) -> None:
