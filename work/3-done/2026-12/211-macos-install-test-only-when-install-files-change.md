@@ -11,4 +11,11 @@ Source: owner decision 2026-12-09 (option 2: macOS at release, plus per push onl
 
 - [x] `gate.yml`: a cheap Ubuntu job decides from the diff whether install files changed (a new branch, an unknown range or a manual run counts as changed); the macOS fresh-install job needs it and runs only then.
 - [x] `releasing.md` step 1: the pre-tag check needs the macOS job green only if it ran; the release workflow's macOS install still gates npm.
-- [ ] Watch one gate run that skips macOS and confirm the run is green.
+- [x] Watch one gate run that skips macOS and confirm the run is green.
+
+Gate: pass — gate and fresh-install (Ubuntu and macOS) at 4a90ac3e ([run](https://github.com/bendecastro/agent-concepts/actions/runs/48402629041)), 2026-12-09.
+Rounds: 0 blocking reviews, 0 replans
+
+## Outcome
+
+The gate's `install-files` job diffs the pushed range against the install-file list in `gate.yml` and sets the fresh-install matrix: Ubuntu always, macOS only when an install file changed or the range is unknown. The push that changed the workflow ran macOS (green); the next push, 4391a02b, skipped it and was green ([run](https://github.com/bendecastro/agent-concepts/actions/runs/48407811209)). Release step 1 needs macOS green only if it ran; the release workflow still installs every tag on macOS before npm. Not independently reviewed: a CI-only change checked by its own runs.
