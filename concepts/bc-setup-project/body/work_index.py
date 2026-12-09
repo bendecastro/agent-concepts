@@ -63,8 +63,8 @@ item in 1-planned/ that has no `Planned:` line: it has not been through
 bc-plan-to-pipeline, so it must be planned before it moves to 2-active/. It also warns
 about a malformed `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`
 line, and about any `Held by:` line in a done or dropped item. A `Built by:` or
-`Reviewed by:` line without one model in the form `[<harness> · ]<model>[:<effort>]`
-is an error. An item with
+`Reviewed by:` line in an open item without one model in the form
+`[<harness> · ]<model>[:<effort>]` is an error (closed items are history and are not checked). An item with
 `Ready for agent: yes` and no `Dependencies:` line is an error when its `Planned:`
 date is on or after DEPENDENCIES_REQUIRED_FROM (the date this check shipped), and
 a warning otherwise. When one kind of warning applies to more than three items, `--check`
@@ -945,7 +945,7 @@ def held_by_warnings(work: Path) -> list[Finding]:
 
 def agent_attribution_errors(work: Path) -> list[str]:
     errors = []
-    for folder in ["1-planned", "2-active"] + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
+    for folder in ["1-planned", "2-active"]:
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():

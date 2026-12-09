@@ -3011,3 +3011,6 @@ Reject invalid blockers before placement and ignore HTML comments in both skill-
 
 ## [2026-12-09] implement | close 139–141; 139 scope cut
 Owner chose to cut 139's lint back to the fence-only scan after two blocking reviews on HTML-comment handling (stop rule); commented-out rows are a stated limit. 140 and 141 closed after re-review.
+
+## [2026-12-09] implement | close-before-next-merge; single-model attribution check
+From a Manicule drain reflection (owner picked 1 and 3): bc-pipeline-to-done's work-item Finish closes every gate-covered item before the next merge and gets a closeout integration review first when a merge touched an open item's reviewed files (pressure: changed 3/3, blind 2/3). bc-setup-project's `work_index.py --check` rejects a malformed `Built by:`/`Reviewed by:` line in open items; closed items are history and exempt.

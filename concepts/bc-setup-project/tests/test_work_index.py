@@ -71,10 +71,12 @@ def test_check_requires_one_model_in_each_built_and_reviewed_by_header(tmp_path,
             f"work/{active_path}": item("v1", "Ship it.").replace("\n\n## Steps", f"\n{active}\n\n## Steps"),
         })
         assert main([work]) == 0
-        assert main(["--check", work]) == 1
+        capsys.readouterr()
+        # Closed items are history: only open items are held to the format.
+        assert main(["--check", work]) == (1 if invalid_is_active else 0)
         error = capsys.readouterr().err
-        assert f"{invalid_path}: malformed {label}:" in error
-        assert valid_path not in error
+        assert (f"{invalid_path}: malformed {label}:" in error) == invalid_is_active
+        assert f"{valid_path}: malformed" not in error
 
     check()
 
