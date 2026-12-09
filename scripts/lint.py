@@ -69,15 +69,8 @@ def read(path: Path) -> str:
         return path.read_text(errors="replace")
 
 
-FENCED_CODE_PATTERN = r"^```.*?^```"
-
-
 def strip_fenced_code(text: str) -> str:
-    return re.sub(FENCED_CODE_PATTERN, "", text, flags=re.M | re.S)
-
-
-def strip_hidden_markdown(text: str) -> str:
-    return re.sub(FENCED_CODE_PATTERN + r"|<!--.*?(?:-->|\Z)", "", text, flags=re.M | re.S)
+    return re.sub(r"^```.*?^```", "", text, flags=re.M | re.S)
 
 
 def strip_inline_code(text: str) -> str:
@@ -308,7 +301,7 @@ def lint_concepts(issues: list[Issue], index: str) -> None:
 
 def lint_skill_documentation(issues: list[Issue]) -> None:
     readme = ROOT / "README.md"
-    readme_text = strip_hidden_markdown(read(readme)) if readme.is_file() else ""
+    readme_text = strip_fenced_code(read(readme)) if readme.is_file() else ""
     skill_table = re.search(r"^### The skills, stage by stage[ \t]*\n(.*?)(?=^## |\Z)", readme_text, re.M | re.S)
     readme_links = {
         link.split("#", 1)[0].removeprefix("./")
@@ -318,7 +311,7 @@ def lint_skill_documentation(issues: list[Issue]) -> None:
     }
 
     workflows = ROOT / "docs/guides/workflows.md"
-    workflows_text = strip_hidden_markdown(read(workflows)) if workflows.is_file() else ""
+    workflows_text = strip_fenced_code(read(workflows)) if workflows.is_file() else ""
     workflow_heading_words = {
         word for heading in re.findall(r"^###[ \t]+(.+)$", workflows_text, re.M)
         for word in re.findall(r"[\w-]+", heading)

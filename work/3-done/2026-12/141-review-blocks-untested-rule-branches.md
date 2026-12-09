@@ -11,6 +11,11 @@ Planned: self-improve 2026-12-09 (owner chose option 1)
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · anthropic/claude-opus-5-5
+Review: pass (part of the combined 139–141 review; no findings on this item; the moved-Why nit fixed in the first fix round).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) on tree GATETREE, 2026-12-09.
+Rounds: 0 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
 
 ## Steps
 
@@ -18,4 +23,4 @@ Ready for agent: yes
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`AGENTS.md` Test operation now has reviewers of concept-body diffs list each new or changed rule branch with its planned or recorded test, and block a branch with neither. Its first use was this batch's own review, which blocked item 140 until the pointer changes had a recorded reading check.

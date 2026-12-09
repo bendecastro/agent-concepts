@@ -10,6 +10,11 @@ Planned: self-improve 2026-12-09
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium (fix rounds: same route; parent: one migration grep fix and the scope cut)
+Review: pass after two fix rounds (review: 2 blocking — no recorded test for the pointer changes, no migration; re-review 1: 1 blocking — `--place` accepted an unknown blocker; re-review 2: resolved, 1 P2 migration grep fixed by the integrating session).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) on tree GATETREE, 2026-12-09.
+Rounds: 2 blocking reviews
+Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
 
 ## Requirements
 
@@ -34,4 +39,4 @@ Ready for agent: yes
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`work_index.py --place` inserts every missing open item and moves every wrong-tier item in `work/order.md` to the position `--check` names, from the same placement computation, and changes no other line's order. It refuses unknown, repeated or inverted listings and invalid blockers with the file unchanged, and edits only `order.md` (regenerate the README separately). Ten skill bodies that told agents to place items by hand now point to it (reading check `reading-check-place-pointers-2026-12-09.md`; the starter-items pressure key was updated, not rerun). `MIGRATIONS.md` tells existing projects to copy the script and the new placement rule.

@@ -23,15 +23,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [139-lint-checks-readme-skill-coverage](2-active/139-lint-checks-readme-skill-coverage.md) | active, replanning | — | — | three deployed skills had no row in the README's "The skills, stage by stage" table (`bc-file-findings` and `bc-safe-runs` since 2026-11-28, `bc-audit-tests-an… | 1/1 |
-| 2 | [140-work-index-places-new-items](2-active/140-work-index-places-new-items.md) | active, ready for agent | — | — | `work_index.py --check` names where a new or wrong-tier item belongs in `work/order.md` ("add it directly below 136-…", "at the top") but leaves the edit to th… | 2/2 |
-| 3 | [141-review-blocks-untested-rule-branches](2-active/141-review-blocks-untested-rule-branches.md) | active, ready for agent | — | — | the 0.11.0 release audit found three changed rules with no held pressure test, all from items closed earlier the same day (129, 134), and two pressure-test wor… | 1/1 |
-| 4 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
-| 5 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
-| 6 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
-| 7 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
+| 1 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
+| 2 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
+| 3 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
+| 4 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
 
 - [Ideas](0-ideas.md): 12, no review recorded
-- [Done](3-done/): 128
+- [Done](3-done/): 131
 - [Dropped](4-dropped/): 6
 <!-- work-index:end -->

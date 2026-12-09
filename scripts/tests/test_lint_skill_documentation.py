@@ -62,36 +62,27 @@ def test_accepts_slash_only_skill_in_a_combined_workflows_heading(check):
 
 
 @settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
-@given(in_section=st.booleans(), section_title=st.text(alphabet=" abcdefghijklmnopqrstuvwxyz", min_size=1),
-       commented=st.booleans())
-@example(in_section=False, section_title="a", commented=False)
-@example(in_section=True, section_title="a", commented=True)
-def test_only_visible_readme_rows_in_the_skills_section_count(check, in_section, section_title, commented):
+@given(in_section=st.booleans(), section_title=st.text(alphabet=" abcdefghijklmnopqrstuvwxyz", min_size=1))
+@example(in_section=False, section_title="a")
+def test_readme_rows_count_only_in_the_skills_section(check, in_section, section_title):
     other_section = f"\n## Other {section_title}\n\n"
     table = SKILL_TABLE.removeprefix(f"{SKILLS_HEADING}\n\n")
-    if commented:
-        table = table.replace(SKILL_ROW, f"<!--\n{SKILL_ROW}\n-->")
     sections = table + other_section if in_section else other_section + table
     issues = check(readme=f"{SKILLS_HEADING}\n\n{sections}")
-    assert [issue.severity for issue in issues] == ([] if in_section and not commented else ["ERROR"])
+    assert [issue.severity for issue in issues] == ([] if in_section else ["ERROR"])
 
 
 @settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(
     neighbor=st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=1),
     placement=st.sampled_from(["separate", "prefix", "suffix"]),
-    commented=st.booleans(),
 )
-@example(neighbor="a", placement="prefix", commented=False)
-@example(neighbor="a", placement="separate", commented=True)
-def test_only_whole_skill_slugs_in_visible_workflows_headings_count(check, neighbor, placement, commented):
+@example(neighbor="a", placement="prefix")
+def test_only_whole_skill_slugs_in_workflows_headings_count(check, neighbor, placement):
     heading = {
         "separate": f"{NAME} and bc-{neighbor}",
         "prefix": f"bc-{neighbor}-{NAME}",
         "suffix": f"{NAME}-{neighbor}",
     }[placement]
-    workflows = f"### {heading}\n"
-    if commented:
-        workflows = f"<!--\n{workflows}-->\n"
-    issues = check(readme=SKILL_TABLE, workflows=workflows, skill_frontmatter=SLASH_ONLY)
-    assert [issue.severity for issue in issues] == ([] if placement == "separate" and not commented else ["ERROR"])
+    issues = check(readme=SKILL_TABLE, workflows=f"### {heading}\n", skill_frontmatter=SLASH_ONLY)
+    assert [issue.severity for issue in issues] == ([] if placement == "separate" else ["ERROR"])

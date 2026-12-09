@@ -3008,3 +3008,6 @@ Recorded the placement reading check, corrected the starter-items rubric, added 
 
 ## [2026-12-09] implement | re-review fixes for placement and skill documentation
 Reject invalid blockers before placement and ignore HTML comments in both skill-documentation scans. Require a passing final check before committing filed findings, and correct the placement migration and catalog.
+
+## [2026-12-09] implement | close 139–141; 139 scope cut
+Owner chose to cut 139's lint back to the fence-only scan after two blocking reviews on HTML-comment handling (stop rule); commented-out rows are a stated limit. 140 and 141 closed after re-review.

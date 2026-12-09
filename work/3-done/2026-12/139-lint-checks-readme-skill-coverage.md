@@ -9,8 +9,12 @@ Source: self-improve (report on the owner's machine, 2026-12-09 agent-concepts r
 Planned: self-improve 2026-12-09
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Replanning: two blocking reviews in a row on new comment-handling sequences — decides: owner
-Rounds: 2 blocking reviews (re-review 1: HTML-commented rows/headings counted; re-review 2: an inline-code `<!--` erases the rest of the file)
+Ready for agent: yes
+Built by: pi · openai-codex/gpt-6.2-sol:medium (fix rounds: same route; parent: one migration grep fix and the scope cut)
+Review: pass on the scope the first review approved (review: no findings on 139; re-reviews 1 and 2 blocked on HTML-comment handling, which was cut from scope by owner choice).
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) on tree GATETREE, 2026-12-09.
+Rounds: 2 blocking reviews; stop rule fired; owner chose to cut scope
+Reviewed by: pi · anthropic/claude-opus-5-5:medium (review); openai-codex/gpt-6.2-sol:high (re-reviews 1 and 2)
 
 ## Requirements
 
@@ -36,9 +40,9 @@ Rounds: 2 blocking reviews (re-review 1: HTML-commented rows/headings counted; r
 ### 2026-12-09
 
 - Trigger: re-review 1 found that a README row or workflows heading wrapped in an HTML comment still satisfied the check (hidden from readers). Fix round 2 strips HTML comments; re-review 2 found that an inline-code literal `<!--` with no later `-->` then deletes everything to the end of the file, so valid rows and headings are reported missing. Outcome needed: hidden documentation never counts, and visible documentation is never discarded.
-- Owner's choice: pending.
+- Owner's choice: 1, cut scope to the fence-only scan; HTML-commented docs are a stated limit.
 - Expected change: either cut scope back to the fence-only scan the first review approved (HTML-commented docs become a stated limit), or parse Markdown comments properly (inline code first) with tests for both sequences.
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`scripts/lint.py` fails when a deployed skill has no row in the README skills table, or a slash-command-only skill has no `###` heading in `docs/guides/workflows.md` (fenced code is ignored). On first run it found two more misses, `bc-pipeline-to-done` (no workflows section, now written) and `bc-durable-subagents` (no README row, now added). Known limit, by owner choice after the stop rule fired: a row or heading inside an HTML comment still counts. Stripping comments was tried and broke on an inline-code `<!--` (see Replan notes).
