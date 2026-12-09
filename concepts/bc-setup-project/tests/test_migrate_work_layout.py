@@ -1,4 +1,5 @@
 """The work-layout migration stages an auditable, non-destructive Git change."""
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -119,3 +120,39 @@ def test_work_layout_lists_local_function_checks_instead_of_overwriting(legacy):
         assert "Checker.closeout" in result.stdout and "ask_owner" in result.stdout
         assert not git(legacy, "status", "--porcelain")
         assert (legacy / script).read_text() == local
+
+
+def test_work_layout_lists_and_files_loose_archives_in_their_closing_months(legacy):
+    done = "work/2-active/010-finished.md"
+    dropped = "work/1-planned/011-cancelled/plan.md"
+    write(legacy, done, ARCHIVE + "Finished independently.\n")
+    write(legacy, dropped, ARCHIVE + "Dropped independently.\n")
+    write(legacy, "work/1-planned/011-cancelled/proof.txt", "Evidence.\n")
+    git(legacy, "add", "-A")
+    def commit(message, month):
+        date = f"2026-{month}-12T00:00:00Z"
+        subprocess.run(["git", "-c", "user.name=Tester", "-c", "user.email=test@example.invalid", "commit", "-qm", message],
+                       cwd=legacy, check=True, capture_output=True,
+                       env={**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date})
+
+    commit("file work", "06")
+    git(legacy, "mv", done, "work/3-done/010-finished.md")
+    commit("finish", "07")
+    git(legacy, "mv", "work/1-planned/011-cancelled", "work/4-dropped/011-cancelled")
+    commit("drop", "08")
+    dry = migrate(legacy)
+    assert dry.returncode == 0, dry.stdout + dry.stderr
+    assert "work/3-done/010-finished.md -> work/3-done/2026-07/010-finished.md" in dry.stdout
+    assert "work/4-dropped/011-cancelled -> work/4-dropped/2026-08/011-cancelled" in dry.stdout
+    assert not git(legacy, "status", "--porcelain")
+
+    applied = migrate(legacy, "--apply")
+    assert applied.returncode == 0, applied.stdout + applied.stderr
+    assert (legacy / "work/3-done/2026-07/010-finished.md").read_text() == ARCHIVE + "Finished independently.\n"
+    archive = legacy / "work/4-dropped/2026-08/011-cancelled"
+    assert (archive / "plan.md").read_text() == ARCHIVE + "Dropped independently.\n"
+    assert (archive / "proof.txt").read_text() == "Evidence.\n"
+    assert not git(legacy, "diff", "--name-only")
+    result = subprocess.run([sys.executable, ".bc-agent/scripts/work_index.py", "--check"],
+                            cwd=legacy, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr

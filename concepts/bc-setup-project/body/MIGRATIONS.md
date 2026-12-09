@@ -26,12 +26,15 @@ A legacy item marked `Ready for agent: yes` moves to `work/1-ready/`; every othe
 `work/1-drafts/`. A yes-marked item with `Waiting on owner:`, `Replanning:`, or `Kind: map` also
 moves to drafts; the plan lists why. A ready item blocked by a draft remains in ready, in the
 draft ordering tier. Folder items move with their supporting files. `2-active/` and the closed
-folders keep their paths; the retired header is removed only from open items.
+folders keep their paths. Loose closed items move whole into their archive month: the Git
+finish or drop month, or the month of the last recorded move when no close event is available.
+If Git cannot supply a month, the mode stops rather than guessing. The retired header is
+removed only from open items.
 
 When satisfied with the preview, re-run with `--apply`. The mode replaces the project's
 work-index script and any installed `work_spent.py` and `work_index_pre_commit.py` copies,
 changes the Where things go rows, rewrites tracked live links and paths, and regenerates the
-work index. It leaves the archives, journal, and `docs/research/` unchanged. The numbered
+work index. It leaves archival contents, the journal, and `docs/research/` unchanged. The numbered
 ranking in `work/order.md` is not reordered. The command stages its changes without committing.
 
 If it lists local functions, stop and merge those custom checks by hand rather than deleting

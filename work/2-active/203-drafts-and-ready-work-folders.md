@@ -10,13 +10,14 @@ Planned: owner grill and recon 2026-12-09
 
 ## Decisions (owner, 2026-12-09)
 
-- Layout: `0-ideas.md`, `1-drafts/` (decided, not fully planned), `1-ready/` (fully planned, an agent can start), `2-active/`, `3-done/`, `4-dropped/`. Drafts and ready share number 1 because neither has started; closed archives and active keep their names, so no archived item moves and git history needs no translation beyond `1-planned`.
+- Layout: `0-ideas.md`, `1-drafts/` (decided, not fully planned), `1-ready/` (fully planned, an agent can start), `2-active/`, `3-done/`, `4-dropped/`. Drafts and ready share number 1 because neither has started; closed archives and active keep their names, so items already filed by month do not move and git history needs no translation beyond `1-planned`.
 - `Ready for agent:` is retired; the folder carries readiness. Promotion is `git mv` from drafts to ready; sending a ready item back for replanning moves it to drafts. An active item being replanned stays in `2-active/` with its `Replanning:` line. An item with `Waiting on owner:` or `Replanning:` cannot sit in `1-ready/`.
 - A ready item that waits on a draft stays in `1-ready/`; it is shown "ready · waits on X" and keeps today's ordering penalty.
 - Dashboard labels: groups "Drafts" and "Ready", row labels "draft" and "ready" (separate item in the dashboard repository: `021-drafts-and-ready-folders`).
-- Projects with an older `work_index.py` are upgraded to the current scaffold copy while migrating; Manicule keeps its own extra checks merged in.
+- Projects with an older `work_index.py` are upgraded to the current scaffold copy while migrating; the project with custom closeout checks keeps those checks merged in.
 - `cv` is hidden in the dashboard and left on the old layout; run the migration there only if work resumes.
 - `Stage:` is unchanged.
+- On migration, file any loose archive items in their Git closing month; leave items already filed by month and archived contents unchanged.
 
 Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, `dashboard.md`, `projects.md`).
 
@@ -28,7 +29,7 @@ Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, 
 - [ ] Skill bodies and docs: `bc-setup-project` (SKILL, starter items, scaffold output, work-data JSON contract, MIGRATIONS successor section), `bc-plan-to-pipeline` (promote by move), `bc-pipeline-to-done` (claims only from `1-ready/`), `bc-file-findings` and the skills that file into it, `bc-code-review` review loops, `bc-triage`, `.bc-agent/AGENTS.md`, `AGENTS.md`, `glossary.md`, `docs/guides/pipeline.md`.
 - [ ] Pressure tests for the changed rule branches (planner promotes by moving to ready; drain claims only from ready; replan sends a ready item back to drafts), with and without the change, on the configured pressure-test model.
 - [ ] Migrate agent-concepts with the new mode.
-- [ ] Migrate homeflix, riprap, Scripts (and its qmd collection globs), `~/Sync/Music`, the dashboard's own `work/`, and image-maze; then Manicule last, after asking its live sessions.
+- [ ] Migrate the projects in the rollout recon, including any external search globs and the dashboard's own `work/`. Migrate the project with custom closeout checks last, after asking its live sessions.
 - [ ] Full gate, fresh-install test and release.
 
 ## Outcome

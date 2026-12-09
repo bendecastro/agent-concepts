@@ -3032,3 +3032,6 @@ New scaffolds use folder-based readiness; the work index still reads legacy proj
 
 ## [2026-12-09] implement | preview and stage work-layout migrations
 The scaffold now previews the legacy layout split and stages it on request, preserving owner order and archived content and refusing to replace scripts with local functions.
+
+## [2026-12-09] implement | file loose archived work by its Git closing month
+The migration moves loose done and dropped items whole without rewriting their contents, using the same Git-derived month the work index reports.

@@ -2852,7 +2852,8 @@ def _split_work_roles(text: str) -> str:
 
 
 def run_migrate_work_layout(root: Path, apply: bool) -> int:
-    from work_index import LEGACY_READY, READY_LINE, WorkIndexError, open_item_locations, split_item_header
+    from work_index import (LEGACY_READY, READY_LINE, WorkIndexError, closed_item_month, entries,
+                            open_item_locations, split_item_header)
 
     def git(*args):
         result = _git(root, *args)
@@ -2870,7 +2871,7 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
         if not legacy.is_dir():
             raise ValueError("no legacy work/1-planned/ directory to migrate")
         for path in (work, legacy, work / "1-drafts", work / "1-ready", work / "2-active",
-                     root / ".bc-agent", root / ".bc-agent/scripts"):
+                     work / "3-done", work / "4-dropped", root / ".bc-agent", root / ".bc-agent/scripts"):
             if path.is_symlink():
                 raise ValueError(f"{path.relative_to(root)} is a symlink; migrate by hand")
 
@@ -2918,11 +2919,25 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
             if READY_LINE.search(text):
                 marker_edits.add(plan)
 
+        for folder in ("3-done", "4-dropped"):
+            for name in entries(work, folder):
+                item = work / folder / name
+                plan = item / "plan.md" if item.is_dir() else item
+                if item.is_symlink() or plan.is_symlink() or plan.relative_to(root).as_posix() not in tracked:
+                    raise ValueError(f"{plan.relative_to(root)}: expected a regular tracked plan file")
+                month = closed_item_month(plan, folder)
+                if month is None:
+                    raise ValueError(f"{item.relative_to(root)}: cannot determine closing month from Git; file it by hand first")
+                dest = work / folder / month / name
+                if dest.parent.is_symlink() or dest.exists() or dest.is_symlink():
+                    raise ValueError(f"{dest.relative_to(root)}: migration destination is occupied or unsafe")
+                moves[item.relative_to(root).as_posix()] = dest.relative_to(root).as_posix()
+
         paths = {old: new for old, new in moves.items()}
         paths.update({old.removesuffix(".md"): new.removesuffix(".md")
                       for old, new in moves.items() if old.endswith(".md")})
 
-        path_ref = re.compile(r"work/1-planned/[^/\s`\"'<>#?()\[\]{}:,;]+")
+        path_ref = re.compile(r"work/(?:1-planned|3-done|4-dropped)/[^/\s`\"'<>#?()\[\]{}:,;]+")
         live = [rel for rel in sorted(tracked) if rel != ".bc-agent/log.md" and
                 not rel.startswith(("work/3-done/", "work/4-dropped/", "docs/research/")) and
                 (root / rel).is_file() and not (root / rel).is_symlink()]

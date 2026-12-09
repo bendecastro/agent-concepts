@@ -18,6 +18,7 @@ Readiness comes from `1-ready/`; `1-drafts/` is not ready. An item in `1-ready/`
 cannot be `Kind: map` or have `Waiting on owner:` or `Replanning:`. Remove
 any retired `Ready for agent:` line from new-layout open items. Legacy
 `1-planned/` is still read with header-based readiness and a migration warning.
+For a loose archived item, `--check` suggests the closing month from Git when available.
 Unknown names, dropped blockers, self-blocks and cycles among open items
 are errors. A blocker in `3-done/` is satisfied.
 
@@ -406,7 +407,11 @@ def closed_item_errors(work: Path) -> list[str]:
                 else:
                     continue
                 path = body.relative_to(work).as_posix()
-                if item.parent == stage or not MONTH_FOLDER_RE.fullmatch(item.parent.name):
+                if item.parent == stage:
+                    month = closed_item_month(body, status) or "YYYY-MM"
+                    errors.append(f"{path}: finished item not filed in a month folder "
+                                  f"(move it to {status}/{month}/)")
+                elif not MONTH_FOLDER_RE.fullmatch(item.parent.name):
                     errors.append(f"{path}: git mv {item.relative_to(work).as_posix()} into "
                                   f"{status}/YYYY-MM/ using the item's closing month (01–12)")
                 if not body.is_file() or not outcome_filled(without_code(read_text(body))):
@@ -893,6 +898,22 @@ def item_history(path: Path) -> list[dict]:
                     ticked.append(key)
         history += [{"event": "ticked", "step": key, **stamp} for key in ticked if key in unticked]
     return history
+
+
+def closed_item_month(path: Path, folder: str) -> str | None:
+    """Use the close event, not later edits or reshuffling within the archive."""
+    label = folder_label(folder)
+    for event in reversed(item_history(path)):
+        if event.get("to") == label:
+            return event["date"][:7]
+    try:
+        result = subprocess.run(
+            ["git", "log", "--follow", "-M", "--diff-filter=AR", "-1", "--format=%cI", "--", path.name],
+            cwd=path.parent, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    month = result.stdout.strip()[:7]
+    return month if result.returncode == 0 and MONTH_FOLDER_RE.fullmatch(month) else None
 
 
 def held_by_data(path: Path, text: str | None) -> dict | None:
