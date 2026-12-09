@@ -1,0 +1,34 @@
+# Drafts and ready work folders
+
+Why: the folder `1-planned/` held both fully planned items and items the dashboard calls "needs plan", so the word "planned" meant two things and readiness was hidden in a `Ready for agent:` line inside each file. The owner chose (2026-12-09) to split it into two folders, so the folder name alone says whether an agent can start.
+Done when: the scaffold, `work_index.py`, the skills that move or read items, their tests and docs use `work/1-drafts/` and `work/1-ready/` (keeping `2-active/`, `3-done/`, `4-dropped/` unchanged), readiness comes from the folder instead of a `Ready for agent:` line, a scaffold migration mode moves an old-layout project over in one reviewable commit, every listed project is migrated, and a release carries it.
+Stage: now
+Blocked by: nothing
+Kind: feature
+Source: owner request
+Planned: owner grill and recon 2026-12-09
+
+## Decisions (owner, 2026-12-09)
+
+- Layout: `0-ideas.md`, `1-drafts/` (decided, not fully planned), `1-ready/` (fully planned, an agent can start), `2-active/`, `3-done/`, `4-dropped/`. Drafts and ready share number 1 because neither has started; closed archives and active keep their names, so no archived item moves and git history needs no translation beyond `1-planned`.
+- `Ready for agent:` is retired; the folder carries readiness. Promotion is `git mv` from drafts to ready; sending a ready item back for replanning moves it to drafts. An active item being replanned stays in `2-active/` with its `Replanning:` line. An item with `Waiting on owner:` or `Replanning:` cannot sit in `1-ready/`.
+- A ready item that waits on a draft stays in `1-ready/`; it is shown "ready · waits on X" and keeps today's ordering penalty.
+- Dashboard labels: groups "Drafts" and "Ready", row labels "draft" and "ready" (separate item in the dashboard repository: `021-drafts-and-ready-folders`).
+- Projects with an older `work_index.py` are upgraded to the current scaffold copy while migrating; Manicule keeps its own extra checks merged in.
+- `cv` is hidden in the dashboard and left on the old layout; run the migration there only if work resumes.
+- `Stage:` is unchanged.
+
+Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, `dashboard.md`, `projects.md`).
+
+## Steps
+
+- [ ] Dashboard reads both layouts and shows split Drafts/Ready counts, chips and colours (dashboard item `021-drafts-and-ready-folders`); lands before any project migrates.
+- [ ] Scripts: `work_index.py` (scaffold and project copies), `work_spent.py`, `scaffold.py` layout and starter destination, `scripts/lint.py`, `scripts/stranger_fixture.py`, `bc-wiki-maintain` `wiki_lint.py`; history treats `1-planned` as legacy; unit tests updated and the new cases tested first.
+- [ ] Scaffold migration mode (`scaffold.py --migrate-work-layout [--apply]`): classifies each `1-planned` item by its `Ready for agent: yes` line, moves whole item folders with `git mv`, removes the retired line from open items, upgrades `work_index.py` to the scaffold copy, rewrites live links (never closed items or evidence), regenerates the index; dry run by default; tested on a fixture with a folder item, `order.md`, a ready item blocked by a draft and a waiting item.
+- [ ] Skill bodies and docs: `bc-setup-project` (SKILL, starter items, scaffold output, work-data JSON contract, MIGRATIONS successor section), `bc-plan-to-pipeline` (promote by move), `bc-pipeline-to-done` (claims only from `1-ready/`), `bc-file-findings` and the skills that file into it, `bc-code-review` review loops, `bc-triage`, `.bc-agent/AGENTS.md`, `AGENTS.md`, `glossary.md`, `docs/guides/pipeline.md`.
+- [ ] Pressure tests for the changed rule branches (planner promotes by moving to ready; drain claims only from ready; replan sends a ready item back to drafts), with and without the change, on the configured pressure-test model.
+- [ ] Migrate agent-concepts with the new mode.
+- [ ] Migrate homeflix, riprap, Scripts (and its qmd collection globs), `~/Sync/Music`, the dashboard's own `work/`, and image-maze; then Manicule last, after asking its live sessions.
+- [ ] Full gate, fresh-install test and release.
+
+## Outcome

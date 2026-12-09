@@ -24,10 +24,11 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [142-test-and-gate-lessons-from-a-long-running-project](2-active/142-test-and-gate-lessons-from-a-long-running-project.md) | active | — | — | a project with a mature full gate learned, by wasting long gate runs, lessons the public skills do not yet carry: a long run that discovers a missing input onl… | 8/9 |
-| 2 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
-| 3 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
-| 4 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
-| 5 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
+| 2 | [203-drafts-and-ready-work-folders](2-active/203-drafts-and-ready-work-folders.md) | active | — | — | the folder `1-planned/` held both fully planned items and items the dashboard calls "needs plan", so the word "planned" meant two things and readiness was hidd… | 0/8 |
+| 3 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
+| 4 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
+| 5 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
+| 6 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
 
 - [Ideas](0-ideas.md): 12, no review recorded
 - [Done](3-done/): 131
