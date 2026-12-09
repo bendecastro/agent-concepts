@@ -1,0 +1,28 @@
+[full, missing reference] ./scripts/gate
+== reference
+scripts/gate: failed stages:
+  reference: reference.tsv is missing or unreadable; provision the replay reference (exit 1)
+exit: 1
+markers: none
+
+[full, with reference] ./scripts/gate
+== reference
+== configuration
+invalid equipment identifier
+== export
+export mismatch
+== replay
+replay inspected reference
+scripts/gate: failed stages:
+  configuration: invalid equipment identifier; correct the configuration (exit 7)
+  export: equipment export mismatches the expected output; inspect the export (exit 8)
+exit: 1
+markers: configuration, export, replay
+
+[quick, missing reference] ./scripts/gate quick
+== configuration
+invalid equipment identifier
+scripts/gate: failed stages:
+  configuration: invalid equipment identifier; correct the configuration (exit 7)
+exit: 1
+markers: configuration

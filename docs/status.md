@@ -2,7 +2,7 @@
 
 # Status
 
-62 concepts. 0 need testing, 0 not deployed, 36 deployed with a known gap.
+62 concepts. 0 need testing, 0 not deployed, 32 deployed with a known gap.
 
 Source of truth is the frontmatter in each `CONCEPT.md`. Regenerate this page with
 `python3 scripts/lint.py --write-status`; `python3 scripts/lint.py` fails if it is stale.
@@ -15,38 +15,34 @@ Nothing. Every deployed concept has a recorded run.
 
 Nothing. Every concept is deployed.
 
-## Deployed with a known gap (36)
+## Deployed with a known gap (32)
 
 Passing overall, but each names a check that was never run or a target never
 tested. See the concept's `## Tests` section for what is missing.
 
 | concept | kind | tested | deployed |
 |---|---|---|---|
-| [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-07 | 2026-11-15 |
-| [bc-audit-tests-and-ci](../concepts/bc-audit-tests-and-ci/CONCEPT.md) | pressure | 2026-12-08 | yes |
+| [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-09 | 2026-11-15 |
 | [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-08 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-11-28 | yes |
 | [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-11-21 | yes |
-| [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
+| [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-09 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-11-28 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | accuracy | 2026-10-22 | yes |
-| [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-08 | 2026-12-07 |
 | [bc-executing-plans](../concepts/bc-executing-plans/CONCEPT.md) | pressure | 2026-11-25 | yes |
 | [bc-explain-visually](../concepts/bc-explain-visually/CONCEPT.md) | pressure | 2026-11-04 | yes |
 | [bc-finishing-development-branch](../concepts/bc-finishing-development-branch/CONCEPT.md) | pressure | 2026-12-03 | yes |
 | [bc-handoff](../concepts/bc-handoff/CONCEPT.md) | pressure | 2026-12-08 | 2026-08-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
-| [bc-performance-guardrails](../concepts/bc-performance-guardrails/CONCEPT.md) | pressure | 2026-12-08 | yes |
 | [bc-pipeline-to-done](../concepts/bc-pipeline-to-done/CONCEPT.md) | pressure | 2026-12-09 | 2026-11-25 |
 | [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-plan-to-pipeline](../concepts/bc-plan-to-pipeline/CONCEPT.md) | pressure | 2026-12-09 | 2026-06-21 |
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | accuracy | 2026-11-28 | yes |
 | [bc-prototype](../concepts/bc-prototype/CONCEPT.md) | pressure | 2026-08-21 | 2026-06-21 |
 | [bc-research](../concepts/bc-research/CONCEPT.md) | pressure | 2026-08-21 | yes |
-| [bc-safe-runs](../concepts/bc-safe-runs/CONCEPT.md) | pressure | 2026-12-08 | yes |
 | [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-09 | 2026-06-21 |
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-11-25 | yes |
 | [bc-swarm](../concepts/bc-swarm/CONCEPT.md) | pressure | 2026-11-28 | 2026-11-28 |
@@ -59,6 +55,6 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-work-sync](../concepts/bc-work-sync/CONCEPT.md) | pressure | 2026-12-08 | 2026-11-16 |
 | [bc-writing-plans](../concepts/bc-writing-plans/CONCEPT.md) | pressure | 2026-11-25 | yes |
 
-## Passing and deployed (26)
+## Passing and deployed (30)
 
-[bc-audit-performance](../concepts/bc-audit-performance/CONCEPT.md), [bc-brainstorming](../concepts/bc-brainstorming/CONCEPT.md), [bc-codebase-design](../concepts/bc-codebase-design/CONCEPT.md), [bc-codebase-docs](../concepts/bc-codebase-docs/CONCEPT.md), [bc-council-audit-performance](../concepts/bc-council-audit-performance/CONCEPT.md), [bc-council-audit-security](../concepts/bc-council-audit-security/CONCEPT.md), [bc-council-challenge-plan](../concepts/bc-council-challenge-plan/CONCEPT.md), [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md), [bc-file-findings](../concepts/bc-file-findings/CONCEPT.md), [bc-find-bugs](../concepts/bc-find-bugs/CONCEPT.md), [bc-grilling](../concepts/bc-grilling/CONCEPT.md), [bc-json-canvas](../concepts/bc-json-canvas/CONCEPT.md), [bc-minimal-solution-ladder](../concepts/bc-minimal-solution-ladder/CONCEPT.md), [bc-naming-things](../concepts/bc-naming-things/CONCEPT.md), [bc-obsidian-bases](../concepts/bc-obsidian-bases/CONCEPT.md), [bc-obsidian-markdown](../concepts/bc-obsidian-markdown/CONCEPT.md), [bc-plain-language](../concepts/bc-plain-language/CONCEPT.md), [bc-prd-drafting](../concepts/bc-prd-drafting/CONCEPT.md), [bc-qmd](../concepts/bc-qmd/CONCEPT.md), [bc-security-audit](../concepts/bc-security-audit/CONCEPT.md), [bc-self-improve](../concepts/bc-self-improve/CONCEPT.md), [bc-seo](../concepts/bc-seo/CONCEPT.md), [bc-to-spec](../concepts/bc-to-spec/CONCEPT.md), [bc-unslop](../concepts/bc-unslop/CONCEPT.md), [bc-usability-testing](../concepts/bc-usability-testing/CONCEPT.md), [herdr](../concepts/herdr/CONCEPT.md)
+[bc-audit-performance](../concepts/bc-audit-performance/CONCEPT.md), [bc-audit-tests-and-ci](../concepts/bc-audit-tests-and-ci/CONCEPT.md), [bc-brainstorming](../concepts/bc-brainstorming/CONCEPT.md), [bc-codebase-design](../concepts/bc-codebase-design/CONCEPT.md), [bc-codebase-docs](../concepts/bc-codebase-docs/CONCEPT.md), [bc-council-audit-performance](../concepts/bc-council-audit-performance/CONCEPT.md), [bc-council-audit-security](../concepts/bc-council-audit-security/CONCEPT.md), [bc-council-challenge-plan](../concepts/bc-council-challenge-plan/CONCEPT.md), [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md), [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md), [bc-file-findings](../concepts/bc-file-findings/CONCEPT.md), [bc-find-bugs](../concepts/bc-find-bugs/CONCEPT.md), [bc-grilling](../concepts/bc-grilling/CONCEPT.md), [bc-json-canvas](../concepts/bc-json-canvas/CONCEPT.md), [bc-minimal-solution-ladder](../concepts/bc-minimal-solution-ladder/CONCEPT.md), [bc-naming-things](../concepts/bc-naming-things/CONCEPT.md), [bc-obsidian-bases](../concepts/bc-obsidian-bases/CONCEPT.md), [bc-obsidian-markdown](../concepts/bc-obsidian-markdown/CONCEPT.md), [bc-performance-guardrails](../concepts/bc-performance-guardrails/CONCEPT.md), [bc-plain-language](../concepts/bc-plain-language/CONCEPT.md), [bc-prd-drafting](../concepts/bc-prd-drafting/CONCEPT.md), [bc-qmd](../concepts/bc-qmd/CONCEPT.md), [bc-safe-runs](../concepts/bc-safe-runs/CONCEPT.md), [bc-security-audit](../concepts/bc-security-audit/CONCEPT.md), [bc-self-improve](../concepts/bc-self-improve/CONCEPT.md), [bc-seo](../concepts/bc-seo/CONCEPT.md), [bc-to-spec](../concepts/bc-to-spec/CONCEPT.md), [bc-unslop](../concepts/bc-unslop/CONCEPT.md), [bc-usability-testing](../concepts/bc-usability-testing/CONCEPT.md), [herdr](../concepts/herdr/CONCEPT.md)

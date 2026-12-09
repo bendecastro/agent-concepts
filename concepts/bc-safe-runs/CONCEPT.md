@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: 2026-12-08: temporary safety copies 4/4 criteria vs blind 2/4, one run per arm (tests/pressure-temporary-safety-copies-results-2026-12-08.md); Rust worker 3/3 vs blind 1/3; packet-only 3/3; guarded Python builder 5/5 (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
-tested: 2026-12-08
+test_status: pass # 2026-12-09 gate lesson: Terra low held on both launcher variants with and blind; no incremental effect shown (tests/pressure-use-documented-stage-offload-results-2026-12-09.md); prior: 2026-12-08: temporary safety copies 4/4 criteria vs blind 2/4, one run per arm (tests/pressure-temporary-safety-copies-results-2026-12-08.md); Rust worker 3/3 vs blind 1/3; packet-only 3/3; guarded Python builder 5/5 (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
+tested: 2026-12-09
 deployed: yes
 ---
 # Concept: safe-runs
@@ -33,7 +33,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Tests
 
-- [Gate lesson pressure scenario](tests/pressure-use-documented-stage-offload.md): pending both arms on the away fixture; no consumer run recorded.
+- [Gate lesson pressure scenario](tests/pressure-use-documented-stage-offload.md) and [2026-12-09 results](tests/pressure-use-documented-stage-offload-results-2026-12-09.md). Terra low held on both launcher variants with and blind; no incremental effect shown.
 
 `tests/pressure-safe-runs.md` — reruns `concepts/bc-tdd/tests/pressure-storage-inline.md` and `concepts/bc-code-review/tests/pressure-storage-inline.md` against the module form, plus a fallback-only arm per scenario with the module hidden.
 

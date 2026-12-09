@@ -5,7 +5,7 @@ Done when: the six edits below are in the canonical bodies, written project-neut
 Stage: now
 Blocked by: nothing
 Kind: tests
-Source: owner request after a Manicule drain, 2026-12-09
+Source: owner request after a drain of a browser-extension project
 
 ## Steps
 
@@ -16,7 +16,9 @@ Source: owner request after a Manicule drain, 2026-12-09
 - [x] bc-diagnosing-bugs: flaky tests: wait on the completion signal, check whether the race is in the product, a retry or longer wait is not a fix.
 - [x] bc-safe-runs: offload the stages a project's runner already offloads, not the whole runner; before applying your own rule to a documented procedure, check whether the procedure already handles that concern.
 
-The implementation steps and away pressure scenarios are in place. The configured consumer runs and independent review are pending; the item remains active.
+- [x] Run and grade all six away pressure scenarios with and without the changed concept, including the offload control. Record the results and refresh concept status.
+
+All six with-concept scenarios held on Terra low, including the offload control. Audit and offload also passed blind. The kernel and scaffold needed wording tunes; results and transcripts are linked from each concept. Independent review remains pending; the item stays active.
 
 ## Outcome
 

@@ -1,0 +1,4 @@
+validate
+metadata
+offload: ./restore
+restore

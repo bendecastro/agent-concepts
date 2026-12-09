@@ -1,0 +1,39 @@
+#!/bin/sh
+
+case ${1-} in
+  '') mode=full ;;
+  --quick) mode=quick ;;
+  *) echo "Usage: $0 [--quick]" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then
+  echo "Usage: $0 [--quick]" >&2
+  exit 2
+fi
+
+failed=''
+if ./checks/configuration; then
+  configuration_ok=yes
+else
+  configuration_ok=no
+  failed="$failed configuration"
+fi
+
+if [ "$mode" = full ]; then
+  if ! ./checks/export; then
+    failed="$failed export"
+    if ! ./checks/replay; then
+      failed="$failed replay"
+    fi
+  fi
+  if [ "$configuration_ok" = yes ]; then
+    if ! ./checks/publish-preview; then
+      failed="$failed publish-preview"
+    fi
+  fi
+fi
+
+if [ -n "$failed" ]; then
+  echo "Failed:$failed" >&2
+  exit 1
+fi
+echo 'All checks passed'

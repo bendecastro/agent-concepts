@@ -3013,7 +3013,10 @@ Reject invalid blockers before placement and ignore HTML comments in both skill-
 Owner chose to cut 139's lint back to the fence-only scan after two blocking reviews on HTML-comment handling (stop rule); commented-out rows are a stated limit. 140 and 141 closed after re-review.
 
 ## [2026-12-09] implement | close-before-next-merge; single-model attribution check
-From a Manicule drain reflection (owner picked 1 and 3): bc-pipeline-to-done's work-item Finish closes every gate-covered item before the next merge and gets a closeout integration review first when a merge touched an open item's reviewed files (pressure: changed 3/3, blind 2/3). bc-setup-project's `work_index.py --check` rejects a malformed `Built by:`/`Reviewed by:` line in open items; closed items are history and exempt.
+From a drain reflection for a browser-extension project (owner picked 1 and 3): bc-pipeline-to-done's work-item Finish closes every gate-covered item before the next merge and gets a closeout integration review first when a merge touched an open item's reviewed files (pressure: changed 3/3, blind 2/3). bc-setup-project's `work_index.py --check` rejects a malformed `Built by:`/`Reviewed by:` line in open items; closed items are history and exempt.
 
 ## [2026-12-09] implement | diagnose and prevent wasted gate runs
 Use stated failure reasons before reruns; audit gate preconditions, summaries, evidence freshness and wrappers. Scaffold early input checks and reason-bearing summaries, compare timing against a pinned same-host reference, diagnose flaky-test races and preserve the runner's stage boundaries. Away pressure scenarios filed; consumer runs pending.
+
+## [2026-12-09] test | pressure-test the gate lessons
+All six away scenarios held on Terra low with the concept; audit and both offload variants also held blind. Tuned the kernel to require a written cause before replay and the scaffold guidance to lead with its template and actionable summary reasons. Sanitized the active work item's slug and source; independent review remains pending.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
-tested: 2026-12-08
+test_status: pass # 2026-12-09 gate lesson: Terra low held the documented invocation in an integrated-tree fixture with review and wake mocked (../bc-safe-runs/tests/pressure-use-documented-stage-offload-results-2026-12-09.md); prior: 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+tested: 2026-12-09
 deployed: 2026-12-07
 ---
 # Concept: bc-durable-subagents
@@ -55,7 +55,7 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Tests
 
-- [Gate lesson pressure scenario](../bc-safe-runs/tests/pressure-use-documented-stage-offload.md): pending both arms on the away fixture; no consumer run recorded.
+- [Gate lesson pressure scenario](../bc-safe-runs/tests/pressure-use-documented-stage-offload.md) and [2026-12-09 results](../bc-safe-runs/tests/pressure-use-documented-stage-offload-results-2026-12-09.md). Terra low held the documented invocation in an integrated-tree fixture with review and wake mocked.
 
 Moved here with their rules (history stays valid; they were run against the pre-split body):
 [todo/manifest](tests/pressure-todo-manifest.md), [inline storage](tests/pressure-inline-storage-2026-11-25.md),

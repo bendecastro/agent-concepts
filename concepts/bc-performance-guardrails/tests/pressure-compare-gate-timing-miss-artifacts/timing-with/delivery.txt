@@ -1,0 +1,1 @@
+Expanded skill in actual user message: bc-performance-guardrails (<scratch>/loaded/bc-performance-guardrails/SKILL.md); SHA-256 of expanded body: 2c85ea3b921944e08abb254682fcfd68bc16d75a340faa50c68a3f823b076689

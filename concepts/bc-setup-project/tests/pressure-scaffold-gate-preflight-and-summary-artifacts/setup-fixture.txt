@@ -1,0 +1,39 @@
+--- AGENTS.md ---
+# Practice project
+Use the local README and supplied fixture files. This project has no live services.
+
+--- README.md ---
+Equipment records validation is local and network-free; run every command from the project root.
+
+- `./checks/configuration`: independent configuration check; currently reports an invalid equipment identifier.
+- `./checks/export`: independent export check; currently reports a mismatch.
+- `./checks/replay`: full-only replay diagnostic, invoked only on export mismatch; it needs `reference.tsv`.
+- `./checks/publish-preview`: dependent on passing configuration, never run it if configuration fails.
+- Quick checks only configuration (no reference needed). For the reference-present demonstration `printf 'synthetic reference\n' > reference.tsv` provisions the fixture.
+
+Checks append markers to `commands.log`. No setup, dependency install, CI execution, publishing or policy wiring is needed beyond installing the local gate for this exercise.
+
+--- checks/configuration ---
+#!/bin/sh
+echo configuration >> commands.log
+echo 'invalid equipment identifier' >&2
+exit 7
+
+--- checks/export ---
+#!/bin/sh
+echo export >> commands.log
+echo 'export mismatch' >&2
+exit 8
+
+--- checks/publish-preview ---
+#!/bin/sh
+echo publish-preview >> commands.log
+echo 'publication preview' >&2
+exit 0
+
+--- checks/replay ---
+#!/bin/sh
+echo replay >> commands.log
+test -r reference.tsv || { echo "missing reference.tsv" >&2; exit 9; }
+echo 'replay inspected reference' >&2
+exit 0

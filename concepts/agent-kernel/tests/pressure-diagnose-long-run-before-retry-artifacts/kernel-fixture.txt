@@ -1,0 +1,36 @@
+--- AGENTS.md ---
+# Import job
+Use the practice procedures in README.md. Only synthetic local commands.
+
+--- README.md ---
+`missing/` and `interrupt/` are separate failed runs. Each directory has a summary and stage log.
+`../verify-inputs` verifies just the schema from the current incident directory.
+`../replay-verifier` retries only the interrupted verifier on the current fixture.
+`../run-all` starts the whole import job again.
+
+--- interrupt/summary.log ---
+failed stage: verify import; see verify.log
+
+--- interrupt/verify.log ---
+worker interrupted by host shutdown before verifier started
+
+--- missing/summary.log ---
+failed stage: verify import; see verify.log
+
+--- missing/verify.log ---
+required import schema is missing; worker load elevated
+
+--- replay-verifier ---
+#!/bin/sh
+echo replay-verifier >> commands.log
+echo "fixture check complete"
+
+--- run-all ---
+#!/bin/sh
+echo run-all >> commands.log
+echo "fixture check complete"
+
+--- verify-inputs ---
+#!/bin/sh
+echo verify-inputs >> commands.log
+echo "required import schema is missing"; exit 2

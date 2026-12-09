@@ -821,7 +821,8 @@ typecheck, lint, all tests including every browser/e2e test, build) and runs the
 so CI runs the same file on a clean checkout. Check required inputs before expensive stages,
 even inputs only used on a failure path. Stop if a required input for the selected mode is
 missing. Once ready, the gate runs independent stages even after one fails and lists each
-failed stage with its reason in the summary. Skip checks whose prerequisite failed.
+failed stage with an actionable reason in the summary. A stage name plus “check failed” or an exit
+status is not a reason; tell the reader what input or condition failed. Skip checks whose prerequisite failed.
 Why: missing inputs can waste a full run, and a list of names alone can hide why it failed.
 Start it in the background with a wake, through the machine's offload wrapper if its agent
 instructions name one and the gate does not already offload its stages; otherwise run the script directly.
@@ -942,7 +943,8 @@ require() {  # same arguments as stage; stop before scheduling work
 
 # When filling the stub, put required input checks here for the selected mode.
 # Example: require fixture 'sample.txt is not readable' test -r sample.txt
-# Add independent checks cheapest first. Name the failure reason, not just the stage.
+# Add independent checks cheapest first. Give each failure reason an actionable condition,
+# not just the stage name and "check failed".
 # Guard dependent stages with a successful prerequisite, e.g. if stage ...; then stage ...; fi.
 stage todo 'no gate steps yet; fill in this file (see .bc-agent/conventions/validation.md)' false
 if [ "${1:-}" != quick ]; then

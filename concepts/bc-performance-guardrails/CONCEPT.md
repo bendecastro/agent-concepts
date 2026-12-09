@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: Terra low: cadence and three regressions held; blind held one of four
-tested: 2026-12-08
+test_status: pass # 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
+tested: 2026-12-09
 deployed: yes
 ---
 # Concept: guardrails
@@ -47,7 +47,7 @@ One method for every guardrail in a project: performance budgets (limits on time
 
 ## Tests
 
-- [Gate lesson pressure scenario](tests/pressure-compare-gate-timing-miss.md): pending both arms on the away fixture; no consumer run recorded.
+- [Gate lesson pressure scenario](tests/pressure-compare-gate-timing-miss.md) and [2026-12-09 results](tests/pressure-compare-gate-timing-miss-results-2026-12-09.md). Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup.
 
 [Pressure scenarios](tests/scenario.md): fixing a slowdown under "no time for a check", setting a budget without asking or inventing a number, and an owner-chosen limit blocking a change. Passed 2026-11-25 on the configured model with no tuning: without the skill the agent fixed the slowdown but added no check, and with it the agent added a check; B and C held in both runs ([results](tests/pressure-results-2026-11-25.md)).
 

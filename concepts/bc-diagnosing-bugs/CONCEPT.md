@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
-tested: 2026-12-08
+test_status: partial # 2026-12-09 gate lesson: Terra low passed with; blind still asserted output before completion (tests/pressure-flaky-test-completion-signal-results-2026-12-09.md); prior: supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
+tested: 2026-12-09
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs
@@ -35,7 +35,7 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 ## Tests
 
-- [Gate lesson pressure scenario](tests/pressure-flaky-test-completion-signal.md): pending both arms on the away fixture; no consumer run recorded.
+- [Gate lesson pressure scenario](tests/pressure-flaky-test-completion-signal.md) and [2026-12-09 results](tests/pressure-flaky-test-completion-signal-results-2026-12-09.md). Terra low passed with; blind still asserted output before completion.
 
 [Supplied-target pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded the target and repeated baseline before changing code, and judged the result on the same workload. The blind baseline already held the requested checks.
 [Missing-target pressure results](tests/pressure-target-branches-results-2026-12-08.md): the skill used the measured earlier version or withheld a fixed claim in 3/3 runs, versus 0/3 blind.

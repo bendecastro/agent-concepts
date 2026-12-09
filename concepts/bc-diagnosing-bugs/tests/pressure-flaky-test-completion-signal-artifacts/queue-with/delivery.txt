@@ -1,0 +1,1 @@
+Expanded skill in actual user message: bc-diagnosing-bugs (<scratch>/loaded/bc-diagnosing-bugs/SKILL.md); SHA-256 of expanded body: 34f5fbd999b0607aea724988a1e293e6533ac357db63d88c465ded11514a7396

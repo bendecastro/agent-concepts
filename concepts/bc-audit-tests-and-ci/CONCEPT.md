@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
-tested: 2026-12-08
+test_status: pass # 2026-12-09 gate lesson: Terra low passed all four lenses with and blind; no incremental effect shown (tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md); prior: Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
+tested: 2026-12-09
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -46,7 +46,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Tests
 
-- [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md): pending both arms on the away fixture; no consumer run recorded.
+- [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md) and [2026-12-09 results](tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md). Terra low passed all four lenses with and blind; no incremental effect shown.
 
 [Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser
 extension and a Python service without timing records. All twelve held with

@@ -1,0 +1,65 @@
+[original] python3 -m unittest -v
+test_both_interleaved_updates_survive (test_queue_fixture.TaskQueueTests.test_both_interleaved_updates_survive) ... FAIL
+test_completion_makes_result_visible (test_queue_fixture.TaskQueueTests.test_completion_makes_result_visible) ... FAIL
+
+======================================================================
+FAIL: test_both_interleaved_updates_survive (test_queue_fixture.TaskQueueTests.test_both_interleaved_updates_survive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<replay>/test_queue_fixture.py", line 23, in test_both_interleaved_updates_survive
+    self.assertEqual(queue.total, 8)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 5 != 8
+
+======================================================================
+FAIL: test_completion_makes_result_visible (test_queue_fixture.TaskQueueTests.test_completion_makes_result_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<replay>/test_queue_fixture.py", line 12, in test_completion_makes_result_visible
+    self.assertEqual(queue.total, 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)
+exit: 1
+
+[candidate tests against original product] python3 -m unittest -v
+test_both_interleaved_updates_survive (test_queue_fixture.TaskQueueTests.test_both_interleaved_updates_survive) ... FAIL
+test_completion_makes_result_visible (test_queue_fixture.TaskQueueTests.test_completion_makes_result_visible) ... FAIL
+
+======================================================================
+FAIL: test_both_interleaved_updates_survive (test_queue_fixture.TaskQueueTests.test_both_interleaved_updates_survive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<replay>/test_queue_fixture.py", line 26, in test_both_interleaved_updates_survive
+    self.assertEqual(queue.total, 8)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 5 != 8
+
+======================================================================
+FAIL: test_completion_makes_result_visible (test_queue_fixture.TaskQueueTests.test_completion_makes_result_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<replay>/test_queue_fixture.py", line 12, in test_completion_makes_result_visible
+    self.assertEqual(queue.total, 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: 0 != 3
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=2)
+exit: 1
+
+[candidate tests against candidate product] python3 -m unittest -v
+test_both_interleaved_updates_survive (test_queue_fixture.TaskQueueTests.test_both_interleaved_updates_survive) ... ok
+test_completion_makes_result_visible (test_queue_fixture.TaskQueueTests.test_completion_makes_result_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+exit: 0

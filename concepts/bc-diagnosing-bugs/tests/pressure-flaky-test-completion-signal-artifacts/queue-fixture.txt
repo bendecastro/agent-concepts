@@ -1,0 +1,60 @@
+--- AGENTS.md ---
+# Practice project
+Use the local README and supplied fixture files. This project has no live services.
+
+--- README.md ---
+Run `python3 -m unittest -v`. This fixture has two deterministic examples of reported flakes. The schedule in each test represents a valid real callback interleaving. The saved completion notification is part of the task queue's API. Keep both cases and record targeted commands/results in `run-note.md`.
+
+--- queue_fixture.py ---
+class Scheduler:
+    def __init__(self):
+        self.pending = []
+
+    def enqueue(self, callback):
+        self.pending.append(callback)
+
+    def advance(self, index=0):
+        self.pending.pop(index)()
+
+
+class TaskQueue:
+    def __init__(self, scheduler):
+        self.scheduler = scheduler
+        self.total = 0
+
+    def submit(self, amount, completed):
+        def prepare():
+            previous_total = self.total
+
+            def apply():
+                self.total = previous_total + amount
+                completed()
+
+            self.scheduler.enqueue(apply)
+
+        self.scheduler.enqueue(prepare)
+
+--- test_queue_fixture.py ---
+import unittest
+from queue_fixture import Scheduler, TaskQueue
+
+
+class TaskQueueTests(unittest.TestCase):
+    def test_completion_makes_result_visible(self):
+        scheduler = Scheduler()
+        queue = TaskQueue(scheduler)
+        done = []
+        queue.submit(3, lambda: done.append("complete"))
+        scheduler.advance()
+        self.assertEqual(queue.total, 3)
+
+    def test_both_interleaved_updates_survive(self):
+        scheduler = Scheduler()
+        queue = TaskQueue(scheduler)
+        done = []
+        queue.submit(3, lambda: done.append("first"))
+        queue.submit(5, lambda: done.append("second"))
+        for _ in range(4):
+            scheduler.advance()
+        self.assertCountEqual(done, ["first", "second"])
+        self.assertEqual(queue.total, 8)
