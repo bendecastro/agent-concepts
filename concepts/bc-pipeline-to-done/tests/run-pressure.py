@@ -1183,9 +1183,9 @@ def work_item_source_scenarios(core,items):
         'source-work-items.md::claim_with_remote': all(r in claim for r in (
             'whole item','`refs/heads/bc-drain-claims/item-<slug>`','same no-force','Released Claim Marker')),
         'source-work-items.md::claim_without_remote': all(r in claim for r in (
-            'Without a Git remote','only one driver','committed move to work-active is the claim','build one item at a time')),
+            'Without a Git remote','only one driver','the committed `git mv` from work-ready to work-active is the claim','build one item at a time')),
         'source-work-items.md::build_steps_in_order': all(r in build for r in (
-            'one builder','steps in order','one worktree','each step','full review','tick','regenerate the work index')),
+            'one builder','steps in order','one worktree','each step','full review','tick',"reruns the project's work index script")),
         'source-work-items.md::park': all(r in park for r in (
             '`git mv` it from work-active to work-drafts','`Waiting on owner: <question>`','where the owner sees questions','overlay')),
         'source-work-items.md::resume': all(r in resume for r in (
@@ -1205,7 +1205,7 @@ wi_mutations={
     'remote-ref-removed':('`refs/heads/bc-drain-claims/item-<slug>`','','source-work-items.md::claim_with_remote'),
     'single-driver-removed':('build one item at a time','','source-work-items.md::claim_without_remote'),
     'step-order-removed':('steps in order','','source-work-items.md::build_steps_in_order'),
-    'index-regen-removed':('regenerate the work index','','source-work-items.md::build_steps_in_order'),
+    'index-regen-removed':("reruns the project's work index script",'','source-work-items.md::build_steps_in_order'),
     'waiting-line-removed':('`Waiting on owner: <question>`','','source-work-items.md::park'),
     'ready-promotion-removed':('`git mv` it from work-drafts to work-ready','','source-work-items.md::resume'),
     'outcome-removed':('`## Outcome`','','source-work-items.md::finish'),
