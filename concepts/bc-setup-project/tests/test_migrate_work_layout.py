@@ -122,6 +122,22 @@ def test_work_layout_lists_local_function_checks_instead_of_overwriting(legacy):
         assert (legacy / script).read_text() == local
 
 
+def test_work_layout_treats_helpers_nested_in_a_shipped_function_as_part_of_it(legacy):
+    """An older scaffold copy defined helpers inside functions the new copy still has."""
+    import re
+    script = ".bc-agent/scripts/work_index.py"
+    shipped = (BODY / "work_index.py").read_text()
+    match = re.search(r"^def \w+\(.*\):\n", shipped, re.M)
+    older = shipped[:match.end()] + "    def waits_on():\n        return None\n" + shipped[match.end():]
+    write(legacy, script, older)
+    git(legacy, "add", script)
+    git(legacy, "-c", "user.name=Tester", "-c", "user.email=test@example.invalid", "commit", "-qm", "older copy")
+    result = migrate(legacy)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "local functions" not in result.stdout
+    assert script in result.stdout
+
+
 def test_work_layout_lists_and_files_loose_archives_in_their_closing_months(legacy):
     done = "work/2-active/010-finished.md"
     dropped = "work/1-planned/011-cancelled/plan.md"

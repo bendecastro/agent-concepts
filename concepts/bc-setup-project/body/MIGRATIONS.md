@@ -39,7 +39,7 @@ ranking in `work/order.md` is not reordered. The command stages its changes with
 
 If it lists local functions, stop and merge those custom checks by hand rather than deleting
 or overwriting them. Review diffs even when the mode can proceed: it cannot detect edits inside
-a function whose name exists in both copies. Update the project's prose and templates to match
+a function whose name exists in both copies, including helpers defined inside it. Update the project's prose and templates to match
 the Work items section of a fresh scaffold while preserving local rules. Refresh any external
 search registrations and review any remaining folder-level references. Run
 `python3 .bc-agent/scripts/work_index.py --check`; review any new tier conflicts with the owner

@@ -2823,7 +2823,11 @@ def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool) -
 
 
 def _python_functions(source: bytes, filename: str) -> set[str]:
-    """Names only: migration cannot judge edits to a function both versions have."""
+    """Names only: migration cannot judge edits to a function both versions have.
+
+    A function defined inside another function is part of that function's body, so it is not
+    listed: older scaffold copies nested helpers in functions the current copy still has.
+    """
     names = set()
 
     def collect(node, prefix=""):
@@ -2831,6 +2835,7 @@ def _python_functions(source: bytes, filename: str) -> set[str]:
             prefix += node.name
             if not isinstance(node, ast.ClassDef):
                 names.add(prefix)
+                return
             prefix += "."
         for child in ast.iter_child_nodes(node):
             collect(child, prefix)
