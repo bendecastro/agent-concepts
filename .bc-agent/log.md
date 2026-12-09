@@ -3075,3 +3075,6 @@ Version 0.13.0 with drafts and ready work folders and the opt-in work-index conf
 
 ## [2026-12-09] test | stranger end-to-end on 0.13.0
 Passed every rubric check on npm next with Terra low, using 1-drafts and 1-ready; rubric wording updated for the new folders.
+
+## [2026-12-09] deploy | v0.13.0 promoted; close 203
+npm latest=next=0.13.0 after the stranger pass. Item 203 closed: every listed project migrated (the last lands after its own gate).
