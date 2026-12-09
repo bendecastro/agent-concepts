@@ -95,7 +95,8 @@ def test_refuses_malformed_or_duplicate_markers_without_writing(instructions, ma
 
 
 # Each generated example overwrites the same tmp_path-owned file before use.
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+# Each example loads the installer and writes a file; disk latency is not a defect.
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(original=st.binary(max_size=256).filter(lambda value: b"agent-kernel" not in value))
 @example(original=b"\x00")
 @example(original=b"\xef\xbb\xbf# My rules without a final newline")
