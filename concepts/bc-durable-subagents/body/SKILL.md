@@ -33,6 +33,8 @@ Without a session `todo` tool, the obligations go in one plain file in the run d
 
 **2. Multi-child fan-out runs async.** Two or more children means async. This is a gate, not a preference. Why: foreground children are bound to the parent's lifetime and the returned tool result is their only delivery channel, so a single crash takes N children and N results atomically. Async runs are retained and stay inspectable after the parent is gone. "It's simpler blocking" is precisely the trade that produced this rule.
 
+Async does not mean one batch. As a default, give each independent lane its own async run, and act on each one as soon as it finishes: its review, fixes or landing can then start while slower lanes keep going. Group children in one run when they really belong together, such as reviewers whose findings you merge, or several scouts feeding one decision. This is a nudge, not a gate; group differently when the work calls for it. Why: in one drain, three builders launched as one batch meant each item's next step waited on the parent noticing it, while one lane might take ten minutes and another hours.
+
 **3. Every child writes to its artifact, and checkpoints as it goes.** The artifact is the durable record of the deliverable; the returned text is a summary of it. For recon, the deliverable is the file. For a worktree worker, the deliverable is its commit plus the harness patch. Immediately after each commit, the worker appends these two start-of-line records to the artifact:
 
 ```text
