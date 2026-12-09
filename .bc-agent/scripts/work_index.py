@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Write the pipeline table in work/README.md from the open work items.
 
-Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --json | --ideas-reminder] [work-dir]
+Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --place | --json | --ideas-reminder] [work-dir]
 
 --json prints the work data of every item (all four folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
+--place applies --check's missing and wrong-tier item placements to work/order.md
+without reordering other entries. It reports each placement and refuses to write
+if the order has an error it cannot fix. With no order file it reports a no-op.
+After placement, run without flags to regenerate work/README.md before --check.
 --ideas-reminder prints a due reminder at most once a week and never affects --check.
 
 Every item in 1-planned/ and 2-active/ needs a `Blocked by:` line naming full
@@ -69,6 +73,7 @@ Python 3.9 or later, standard library only.
 """
 from __future__ import annotations
 
+import io
 import json
 import re
 import subprocess
@@ -86,7 +91,7 @@ START = "<!-- work-index:start -->"
 END = "<!-- work-index:end -->"
 COMMAND = "python3 .bc-agent/scripts/work_index.py"
 ITEM_NAME = re.compile(r"^\d{3}-")
-ORDER_LINE = re.compile(r"^[ \t]*[0-9]+\.[ \t]+([0-9]{3}-[^ \t]+)[ \t]*$")
+ORDER_LINE = re.compile(r"^[ \t]*(?P<number>[0-9]+)\.[ \t]+(?P<name>[0-9]{3}-[^ \t]+)[ \t]*$")
 MONTH = re.compile(r"^\d{4}-\d{2}$")
 # Closure validation follows bc-wiki-maintain; the scaffolded checker runs standalone.
 MONTH_FOLDER_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -381,14 +386,18 @@ def read_owner_order(work: Path, open_items: dict | set, closed: dict[str, str])
     path = work / "order.md"
     if not path.is_file():
         return {}, []
+    return parse_owner_order(read_text(path), open_items, closed)
+
+
+def parse_owner_order(text: str, open_items: dict | set, closed: dict[str, str]) -> tuple[dict[str, int], list[str]]:
     rank: dict[str, int] = {}
     seen: set[str] = set()
     errors = []
-    for line in re.split(r"\r\n|\r|\n", read_text(path)):
+    for line in re.split(r"\r\n|\r|\n", text):
         match = ORDER_LINE.match(line)
         if not match:
             continue
-        name = match.group(1)
+        name = match["name"]
         if name in closed and name not in open_items:
             continue
         if name in seen:
@@ -580,20 +589,23 @@ def out_of_tier_items(listed: list[str], items: dict[str, dict], tiers: dict[str
     return best_moved + [m for m in listed[first_kept_needs_plan:] if tiers[m] in (0, 1) and m in blocks_ready]
 
 
-def owner_order_errors(work: Path, stages: tuple[str, ...],
-                       kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[str]:
-    """What --check reports about work/order.md: open items it leaves out, items listed on the wrong side of
-    the ready/needs-plan tier boundary, and items listed above an item they wait on.
+class OrderPlacement(NamedTuple):
+    name: str
+    anchor: str | None
+    before: bool
+    where: str
+    diagnostic: str
 
-    A dashboard that writes order.md lists every open item, keeps ready items above needs-plan items, and refuses
-    to put one above its blocker, so any fault means an agent created an item, changed its readiness, or added a
-    Blocked by line without placing it; the message says where it goes.
-    """
-    if not (work / "order.md").is_file():
-        return []
+
+def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
+                     kind_bands: tuple[frozenset[str], ...]) -> tuple[list[OrderPlacement], list[str]]:
+    """Compute the placements and the errors that placement cannot fix."""
     items = {i["name"]: i for i in (read_item(work, f, n, stages) for f in ("2-active", "1-planned") for n in entries(work, f))}
-    rank, _ = read_owner_order(work, items, closed_names(work))
+    rank, errors = parse_owner_order(text, items, closed_names(work))
     waits = {n: [b for b in i["blockers"] if b in items] for n, i in items.items()}
+    cycle = find_cycle(waits)
+    if cycle:
+        return [], errors + [f"dependency cycle: {' -> '.join(cycle)}"]
     tiers = item_tiers(items, waits)
 
     def waits_on(n: str, target: str, seen: set[str]) -> bool:
@@ -618,7 +630,7 @@ def owner_order_errors(work: Path, stages: tuple[str, ...],
         ordered_to_place.append(nxt)
         remaining.remove(nxt)
 
-    where: dict[str, str] = {}
+    placements: list[OrderPlacement] = []
     for n in ordered_to_place:
         tier = tiers[n]
         p_key = placement_key(items[n], tier, stages, kind_bands)
@@ -634,28 +646,96 @@ def owner_order_errors(work: Path, stages: tuple[str, ...],
         clamped_by_waiter = first_waiter is not None and first_waiter < at
         if clamped_by_waiter:
             at = first_waiter
+        before = at == 0 or clamped_by_waiter
+        anchor = (placed[at] if before else placed[at - 1]) if placed else None
         if at == 0:
-            where[n] = "at the top"
+            where = "at the top"
         elif clamped_by_waiter:
-            where[n] = f"directly above {placed[at]}, the first listed item that waits on it"
+            where = f"directly above {anchor}, the first listed item that waits on it"
         elif at == len(placed):
-            where[n] = "at the bottom"
+            where = "at the bottom"
         else:
-            where[n] = f"directly below {placed[at - 1]}"
+            where = f"directly below {anchor}"
         placed.insert(at, n)
-
-    errors = []
-    for n in ordered_to_place:
         if n in missing:
-            errors.append(f"order.md does not list {n}; add it {where[n]}, and move no other line (the owner sets this order)")
+            diagnostic = f"order.md does not list {n}; add it {where}, and move no other line (the owner sets this order)"
         else:
             label = ("active", "an open blocker of active work", "ready for agents", "needs plan")[tiers[n]]
-            errors.append(f"order.md lists {n} in the wrong tier (it is {label}); move it {where[n]}, and move no other line")
+            diagnostic = f"order.md lists {n} in the wrong tier (it is {label}); move it {where}, and move no other line"
+        placements.append(OrderPlacement(n, anchor, before, where, diagnostic))
     for n in listed:
         for b in listed:
             if rank[b] > rank[n] and waits_on(n, b, set()):
                 errors.append(f"order.md lists {n} above {b}, which it waits on; check with the owner before changing the Blocked by line or the order")
-    return errors
+    return placements, errors
+
+
+def owner_order_errors(work: Path, stages: tuple[str, ...],
+                       kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[str]:
+    path = work / "order.md"
+    if not path.is_file():
+        return []
+    placements, errors = owner_order_plan(work, read_text(path), stages, kind_bands)
+    return [p.diagnostic for p in placements] + errors
+
+
+def place_owner_order(work: Path, stages: tuple[str, ...], kind_bands: tuple[frozenset[str], ...]) -> None:
+    path = work / "order.md"
+    if not path.is_file():
+        print("No work/order.md; nothing to place.")
+        return
+    text = path.read_bytes().decode("utf-8")
+    placements, errors = owner_order_plan(work, text, stages, kind_bands)
+    if errors:
+        raise WorkIndexError("\n".join(errors))
+    if not placements:
+        return
+
+    moved_names = {p.name for p in placements}
+    moved_lines = {}
+    kept = []
+    numbers = []
+    item_lines = {}
+    for line in io.StringIO(text, newline=""):
+        match = ORDER_LINE.match(line.rstrip("\r\n"))
+        if match:
+            name = match["name"]
+            numbers.append(match["number"])
+            if name in moved_names:
+                moved_lines[name] = line
+                continue
+            item_lines[name] = line
+        kept.append(line)
+
+    start = int(numbers[0]) if numbers else 1
+    consecutive = all(int(number) == start + i for i, number in enumerate(numbers))
+    ending = re.search(r"\r\n|\r|\n", text)
+    newline = ending[0] if ending else "\n"
+    for p in placements:
+        at = kept.index(item_lines[p.anchor]) + (not p.before) if p.anchor else len(kept)
+        line = moved_lines.get(p.name)
+        if line is None:
+            neighbour = ORDER_LINE.match(item_lines[p.anchor].rstrip("\r\n")) if p.anchor else None
+            number = neighbour["number"] if neighbour else (numbers[-1] if numbers else "1")
+            line = f"{number}. {p.name}{newline}"
+        kept.insert(at, line)
+        item_lines[p.name] = line
+
+    for i, line in enumerate(kept):
+        match = ORDER_LINE.match(line.rstrip("\r\n"))
+        if consecutive and match:
+            lo, hi = match.span("number")
+            number = match["number"]
+            replacement = str(start).zfill(len(number)) if number.startswith("0") else str(start)
+            line = line[:lo] + replacement + line[hi:]
+            start += 1
+        if i < len(kept) - 1 and not line.endswith(("\r", "\n")):
+            line += newline
+        kept[i] = line
+    path.write_bytes("".join(kept).encode("utf-8"))
+    for p in placements:
+        print(f"placed {p.name} {p.where}")
+    print(f"Run {COMMAND} to regenerate work/README.md.")
 
 
 def section(text: str, heading: str) -> str | None:
@@ -960,9 +1040,10 @@ def missing_dependencies(work: Path) -> tuple[list[str], list[Finding]]:
 
 def main(argv: list[str]) -> int:
     check = "--check" in argv
-    paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose", "--ideas-reminder")]
+    place = "--place" in argv and not check
+    paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose", "--ideas-reminder", "--place")]
     work = Path(paths[0]) if paths else Path(__file__).resolve().parents[2] / "work"
-    if "--ideas-reminder" in argv and not check and "--json" not in argv:
+    if "--ideas-reminder" in argv and not check and "--json" not in argv and not place:
         print_ideas_reminder(work)
         return 0
     closure_errors = []
@@ -970,6 +1051,9 @@ def main(argv: list[str]) -> int:
         project = work.resolve().parent
         if "--json" in argv:
             print(json.dumps(work_data(work, read_stages(project)), ensure_ascii=False, indent=2))
+            return 0
+        if place:
+            place_owner_order(work, read_stages(project), read_kind_order(project))
             return 0
         if check:
             closure_errors = closed_item_errors(work)

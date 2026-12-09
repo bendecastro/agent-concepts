@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 README = "# Work\n\nIntro.\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n"
 STAGES_AGENTS = "# demo\n\n## Work items\n\nStages: v1, v1.x, stage 1, stage 2, stage 3, stage 4, unscheduled\n"
@@ -406,5 +408,99 @@ def test_property_applying_check_placement_yields_passing_order(tmp_path_factory
         else:
             raise AssertionError(f"unrecognized loc: {loc}")
 
-    (work / "order.md").write_text(ORDER_HEADER + "".join(f"{i + 1}. {s}\n" for i, s in enumerate(cur)))
+    assert mod.main(["--place", str(work)]) == 0
+    assert (work / "order.md").read_text() == ORDER_HEADER + "".join(
+        f"{i + 1}. {name}\n" for i, name in enumerate(cur)
+    )
     assert mod.owner_order_errors(work, STAGES, mod.DEFAULT_KIND_BANDS) == []
+
+
+def test_place_inserts_missing_item_at_the_check_position(tmp_path):
+    fixture(tmp_path, {
+        "work/1-planned/001-bug.md": item(kind="bug"),
+        "work/1-planned/002-docs.md": item(kind="docs"),
+        "work/1-planned/003-feature.md": item(kind="feature"),
+        "work/order.md": "1. 001-bug\n2. 002-docs\n",
+    })
+    assert "add it directly below 001-bug" in run(tmp_path, "--check").stderr
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    assert "placed 003-feature directly below 001-bug" in result.stdout.splitlines()
+    assert (tmp_path / "work/order.md").read_text() == "1. 001-bug\n2. 003-feature\n3. 002-docs\n"
+
+
+def test_place_moves_wrong_tier_without_reordering_other_lines(tmp_path):
+    fixture(tmp_path, {
+        "work/1-planned/001-ready.md": item(ready=True),
+        "work/1-planned/002-needs-plan.md": item(),
+        "work/1-planned/003-other.md": item(),
+        "work/order.md": "# Ranking\n1. 002-needs-plan\n\nNote\n2. 003-other\n3. 001-ready\n\nFooter\n",
+    })
+    order = tmp_path / "work/order.md"
+    order.write_bytes(order.read_bytes().replace(b"\n", b"\r\n"))
+    assert "move it at the top" in run(tmp_path, "--check").stderr
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    assert "placed 001-ready at the top" in result.stdout.splitlines()
+    assert order.read_bytes() == b"# Ranking\r\n1. 001-ready\r\n2. 002-needs-plan\r\n\r\nNote\r\n3. 003-other\r\n\r\nFooter\r\n"
+
+
+def test_place_copies_neighbour_number_in_a_nonconsecutive_list(tmp_path):
+    fixture(tmp_path, {
+        "work/1-planned/001-bug.md": item(kind="bug"),
+        "work/1-planned/002-docs.md": item(kind="docs"),
+        "work/1-planned/003-feature.md": item(kind="feature"),
+        "work/order.md": "7. 001-bug\n42. 002-docs\n",
+    })
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    assert (tmp_path / "work/order.md").read_text() == "7. 001-bug\n7. 003-feature\n42. 002-docs\n"
+
+
+@pytest.mark.parametrize(("order", "error"), [
+    ("1. 009-unknown\n", "names unknown item 009-unknown"),
+    ("1. 001-waiter\n2. 001-waiter\n", "names 001-waiter more than once"),
+    ("1. 001-waiter\n2. 002-blocker\n", "lists 001-waiter above 002-blocker"),
+])
+def test_place_refuses_unfixable_order_without_writing(tmp_path, order, error):
+    fixture(tmp_path, {
+        "work/1-planned/001-waiter.md": item(blocked_by="002-blocker"),
+        "work/1-planned/002-blocker.md": item(),
+        "work/1-planned/003-missing.md": item(),
+        "work/order.md": order,
+    })
+    result = run(tmp_path, "--place")
+    assert result.returncode != 0
+    assert error in result.stderr
+    assert (tmp_path / "work/order.md").read_bytes() == order.encode()
+
+
+def test_place_then_regenerate_passes_check_and_place_is_now_silent(tmp_path):
+    fixture(tmp_path, {
+        "work/1-planned/001-bug.md": item(kind="bug"),
+        "work/1-planned/002-docs.md": item(kind="docs"),
+        "work/1-planned/003-feature.md": item(kind="feature"),
+        "work/order.md": "# Ranking\n1. 002-docs\n",
+    })
+    readme = tmp_path / "work/README.md"
+    before = readme.read_bytes()
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    assert readme.read_bytes() == before
+    result = run(tmp_path)
+    assert result.returncode == 0, result.stderr
+    result = run(tmp_path, "--check")
+    assert result.returncode == 0, result.stderr
+    order = tmp_path / "work/order.md"
+    before = order.read_bytes()
+    result = run(tmp_path, "--place")
+    assert (result.returncode, result.stdout, result.stderr) == (0, "", "")
+    assert order.read_bytes() == before
+
+
+def test_place_reports_missing_order_file_without_creating_it(tmp_path):
+    fixture(tmp_path, {"work/1-planned/001-item.md": item()})
+    result = run(tmp_path, "--place")
+    assert result.returncode == 0, result.stderr
+    assert "No work/order.md" in result.stdout
+    assert not (tmp_path / "work/order.md").exists()

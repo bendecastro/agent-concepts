@@ -3000,3 +3000,5 @@ Pass on every rubric check against npm `next`, Terra low; the 0.10.0 system-Pyth
 
 ## [2026-12-09] implement | lint skill coverage in the README and workflows guide
 Require a README skills-table row for each deployed skill and a workflows heading for each deployed slash-only skill. Filled the missing durable-subagents row and documented the unattended build workflow.
+## [2026-12-09] implement | place work items using the work index
+`work_index.py --place` applies the check's missing and wrong-tier item placements without reordering other entries. Synced both copies and pointed filing instructions to the command.

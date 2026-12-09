@@ -55,7 +55,7 @@ Rules for the plan:
 
 Only after approval of the plan:
 
-- **Promote:** follow the project's template and work-item rules to file in work-planned. Take `Why:` and `Done when:` from the idea. Write only one step, saying the item needs planning; no invented requirements, `Planned:` or `Ready for agent:`. Place the item in `work/order.md` where `work_index.py --check` says. Remove the idea line in the same commit that creates the item. Where numbering is not allowed, leave the idea in place.
+- **Promote:** follow the project's template and work-item rules to file in work-planned. Take `Why:` and `Done when:` from the idea. Write only one step, saying the item needs planning; no invented requirements, `Planned:` or `Ready for agent:`. Place it with the other new items using `work_index.py --place`. Remove the idea line in the same commit that creates the item. Where numbering is not allowed, leave the idea in place.
 - **Already done / Stale:** remove the line and name the evidence in the commit message. If the owner rejects an idea for a reason that should stop it returning, file it in work-dropped with the reason under the project's work-item rules.
 - **Keep:** leave the line byte-identical.
 

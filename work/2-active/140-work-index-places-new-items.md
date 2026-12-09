@@ -28,7 +28,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Add `--place` with its tests, sync the `.bc-agent/scripts/` copy, and update the pointers.
+- [x] Add `--place` with its tests, sync the `.bc-agent/scripts/` copy, and update the pointers.
 
 ## Outcome
 
