@@ -17,6 +17,7 @@ same meaning.
 - **deploy** — make a concept visible to agents, by linking its body where they look for skills.
 - **harness** — the program that runs an agent and decides which tools and files it can see (for example Pi, Claude Code, OpenCode). _Avoid_: agent, for the program.
 - **private concept** — a concept kept outside this repository because it cannot be published; it overrides a public concept of the same name.
+- **owner** — the person who decides for a project: answers questions, orders work and approves anything risky. When several people share a project, the owner of an item is whoever decides for it; the `Waiting on owner:` line keeps its name.
 - **overlay** — an optional private file that adds the owner's own tool names to a public skill; it adds no rules.
 - **public skill** — a skill people outside this repository can install: any concept not marked `deployed: no`, except kernels; its name starts with `bc-`.
 - **needed skills** — the other skills a skill refers to by name and that every install method installs with it.

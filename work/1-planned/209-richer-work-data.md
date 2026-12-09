@@ -9,15 +9,17 @@ Source: owner request 2026-12-09 (what work data would help strangers build a da
 
 ## Decisions
 
-- Per open item, `state` is one of `draft`, `ready`, `waits-on`, `waiting-on-human`, `replanning`, `held`, `active`; closed items are `done` or `dropped`. `waiting-on-human` is the owner's choice of name; it comes from the `Waiting on owner:` line.
+- Per open item, `state` is one of `draft`, `ready`, `waits-on`, `waiting-on-owner`, `replanning`, `held`, `active`; closed items are `done` or `dropped`. `waiting-on-owner` comes from the `Waiting on owner:` line (the owner chose the name, 2026-12-09).
 - Also added per item: `waits_on` (open blockers), `blockers` (all open items it waits on, transitively), `unblocks`, `order` (position in `order.md`, or `null`), `progress` (`{done, total}` for top-level steps), `created`, `started`, `finished` (dates taken from history), `changed` (last commit date). Top level: `generated_at`, `project` (folder name), `head` (commit), and `ideas.items` (the idea lines).
+- For projects with more than one person (owner's answer 2026-12-09): each history event gets `author` (the commit author's name, never the email); `held_by` gets `author`, from the commit that added the `Held by:` line; `header.issue` reports the `Issue:` line; `header.extra` holds every `Label: value` header line the format does not know, so a team can add lines such as `Assignee:` without changing the script; the top level gets `branch`, the branch the JSON was read from, beside `head`.
 - The JSON's `warnings` list (path, message, severity) belongs to `205-rounds-line-and-parse-warnings`, which needs it for the dashboard's warning box.
-- Left out on purpose: branch activity, step ticks on unmerged branches, leftover branches and worktrees, session data, cost totals across items, a JSON Schema file (the `work-data.md` tables do that job).
+- Left out on purpose: assignment rules, permissions, notifications, branch activity, step ticks on unmerged branches, leftover branches and worktrees, session data, cost totals across items, a JSON Schema file (the `work-data.md` tables do that job).
 
 ## Steps
 
 - [ ] Measure where `--json` spends its time; one `git log` for all history and a `--no-history` flag; record before and after times.
 - [ ] Derived fields and `state` in `work_index.py` (scaffold and project copies identical); tests first, including the property test against the claim rule.
+- [ ] Collaboration fields (`author`, `held_by.author`, `header.issue`, `header.extra`, `branch`); tests first, including an unknown header line passing through.
 - [ ] `work-data.md` documents each field and its reliability.
 - [ ] Dashboard reads the JSON instead of its own item parser (dashboard repository item), screens unchanged by before-and-after screenshots.
 

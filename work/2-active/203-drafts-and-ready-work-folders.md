@@ -23,7 +23,7 @@ Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, 
 
 ## Steps
 
-- [ ] Dashboard reads both layouts and shows split Drafts/Ready counts, chips and colours (dashboard item `021-drafts-and-ready-folders`); lands before any project migrates.
+- [x] Dashboard reads both layouts and shows split Drafts/Ready counts, chips and colours (dashboard item `021-drafts-and-ready-folders`); lands before any project migrates.
 - [x] Scripts: `work_index.py` (scaffold and project copies), `work_spent.py`, `scaffold.py` layout and starter destination, `scripts/lint.py`, `scripts/stranger_fixture.py`, `bc-wiki-maintain` `wiki_lint.py`; history treats `1-planned` as legacy; unit tests updated and the new cases tested first.
 - [x] Scaffold migration mode (`scaffold.py --migrate-work-layout [--apply]`): classifies each `1-planned` item by its `Ready for agent: yes` line, moves whole item folders with `git mv`, removes the retired line from open items, upgrades `work_index.py` to the scaffold copy, rewrites live links (never closed items or evidence), regenerates the index; dry run by default; tested on a fixture with a folder item, `order.md`, a ready item blocked by a draft and a waiting item.
 - [x] Finished items left loose in `3-done/` or `4-dropped/` instead of their month folder: `work_index.py --check` reports them, and the migration mode files them into their month (owner, 2026-12-09).

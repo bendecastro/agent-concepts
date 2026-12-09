@@ -82,7 +82,7 @@ flowchart LR
 Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-plan-to-pipeline`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
 
 > [!TIP]
-> **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items marked `Ready for agent: yes` (set by `/bc-plan-to-pipeline`) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
+> **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items in `work/1-ready/` (moved there by `/bc-plan-to-pipeline` once they are fully planned) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
 
 <br>
 
