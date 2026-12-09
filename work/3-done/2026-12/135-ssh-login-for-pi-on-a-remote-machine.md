@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: docs
 Source: 0.11.0 release audit, private-versus-public comparison (PUBLIC-GAP), 2026-12-08
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Steps
 
@@ -15,4 +14,6 @@ Held by: pi drain-209 since 2026-12-09 23:55 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`docs/guides/harnesses.md` now has a short Pi note on finishing browser `/login` over SSH: forward the callback port on loopback (1455 OpenAI, 53692 Anthropic, 1456 Radius; Google uses none), or paste the final redirect URL into the waiting prompt (OpenAI and Anthropic), with the warning that the URL holds an authorization code. Ports and paste support were checked against the installed Pi 1.8.0 / pi-ai 1.8.0 source (commit 01b562a4, cherry-picked). Lint passed in the worktree.
+
+Spent: 23m active, 4.3M tokens, $1.66 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

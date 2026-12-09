@@ -3081,3 +3081,6 @@ npm latest=next=0.13.0 after the stranger pass. Item 203 closed: every listed pr
 
 ## [2026-12-09] implement | release check rejects unreleased migration markers
 Tagged release checks report unfinished migration markers in staged concept bodies by file and line, with the version to use.
+
+## [2026-12-10] implement | Pi browser login over SSH (135)
+`docs/guides/harnesses.md` gains a Pi note on finishing `/login` on a remote machine: loopback port forward or paste the redirect URL; ports checked against Pi 1.8.0 source.
