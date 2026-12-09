@@ -9,7 +9,8 @@ Source: self-improve (report on the owner's machine, 2026-12-09 agent-concepts r
 Planned: self-improve 2026-12-09
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Ready for agent: yes
+Replanning: two blocking reviews in a row on new comment-handling sequences — decides: owner
+Rounds: 2 blocking reviews (re-review 1: HTML-commented rows/headings counted; re-review 2: an inline-code `<!--` erases the rest of the file)
 
 ## Requirements
 
@@ -29,6 +30,14 @@ Ready for agent: yes
 ## Steps
 
 - [x] Add the two lint checks with their tests, write the `bc-pipeline-to-done` workflows section, and confirm lint is clean on the tree.
+
+## Replan notes
+
+### 2026-12-09
+
+- Trigger: re-review 1 found that a README row or workflows heading wrapped in an HTML comment still satisfied the check (hidden from readers). Fix round 2 strips HTML comments; re-review 2 found that an inline-code literal `<!--` with no later `-->` then deletes everything to the end of the file, so valid rows and headings are reported missing. Outcome needed: hidden documentation never counts, and visible documentation is never discarded.
+- Owner's choice: pending.
+- Expected change: either cut scope back to the fence-only scan the first review approved (HTML-commented docs become a stated limit), or parse Markdown comments properly (inline code first) with tests for both sequences.
 
 ## Outcome
 
