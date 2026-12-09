@@ -3023,3 +3023,6 @@ All six away scenarios held on Terra low with the concept; audit and both offloa
 
 ## [2026-12-09] implement | Review fixes for the long-run test and gate lessons
 Point Python gate readers to the failing unit test names and put new test results on status lines.
+
+## [2026-12-09] test | Integrated gate result for the test and gate lessons
+Kept the item active: the gate found inherited work-index copy drift and the release audit found an untested legacy Python gate migration branch.

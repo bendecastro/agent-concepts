@@ -22,9 +22,14 @@ Source: owner request after a drain of a browser-extension project
 - [ ] Verify the integrated tree with the full gate and fresh-install test.
 
 Review: approved by reviewer at b5386dcf..1ffaeaaa 2026-12-09
-Rounds: 0 blocking reviews
+Gate: fail full gate at b44e23d81315ea4d9da0d55c7040a7a795fb78f3 2026-12-09
+Rounds: 0 blocking reviews, 0 replans
 
 All six with-concept scenarios held on Terra low, including the offload control. Audit and offload also passed blind. The kernel and scaffold needed wording tunes; results and transcripts are linked from each concept.
+
+The [GitHub gate](https://github.com/bendecastro/agent-concepts/actions/runs/48371742116) failed the byte-identity check for the repository and scaffold work-index scripts (898 passed, 5 skipped). Only the scaffold copy has the new attribution check; the differing blobs predate this item and are unchanged from its base. The offloaded gate stopped at lint because the execution host has dangling local skill symlinks. Keep this item active until the integrated checks pass.
+
+Release is also blocked by a missing held pressure test for the legacy Python gate branch of the [migration guide](../../concepts/bc-setup-project/body/MIGRATIONS.md#first-python-test-dependency). The new scaffold scenario tests filling a fresh gate, not adapting a gate with an older stage signature while preserving its existing checks. This migration requires choosing how to adapt the helpers, so a reading check is insufficient.
 
 ## Outcome
 
