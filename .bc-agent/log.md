@@ -2994,3 +2994,6 @@ Terra low held 7/7 on a synthetic pump-station ops repo, compared with 3/7 blind
 
 ## [2026-12-08] deploy | release 0.11.0 prepared
 Version 0.11.0, changelog, README install pins and plugin manifests; [release audit](docs/research/2026-12-08-release-audit-0.11.0.md) after pressure tests for the two uncovered rule branches.
+
+## [2026-12-08] test | stranger end-to-end on 0.11.0
+Pass on every rubric check against npm `next`, Terra low; the 0.10.0 system-Python gate finding is fixed. Filed 138 after the first attempt hit a tarball 404 just after publish.

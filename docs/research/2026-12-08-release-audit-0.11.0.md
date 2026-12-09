@@ -52,3 +52,7 @@ The first pass of this audit found three rule changes without a held test. Two w
 - everything else PRIVATE-RIGHT, including the maintainer's release authorization, which the example policy already shows.
 
 Neither finding is a regression in this release.
+
+## Stranger end-to-end test on next
+
+**Pass** on every rubric check, against `agent-concepts@0.11.0` from npm `next`, Terra low ([results](2026-12-08-stranger-end-to-end-0.11.0.md)). The scaffolded gate now installs test dependencies into a project `.venv`, so the 0.10.0 finding (`130-scaffold-gate-installs-into-system-python`) does not recur. The first attempt ended at install because the tarball was not yet downloadable, three minutes after the version appeared on `next`; that is filed as `138-stranger-soak-waits-for-published-tarball` and does not block promotion.
