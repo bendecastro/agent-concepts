@@ -6,6 +6,12 @@ Stage: later
 Blocked by: nothing
 Kind: feature
 Source: owner review of the workflows guide's "When to run what" table, 2026-12-08
+Planned: drain session 2026-12-10 (Done when is the step contract)
+Held by: pi drain-209 since 2026-12-09 23:59 +00:00
+
+## Steps
+
+- [ ] Meet Done when.
 
 ## Outcome
 

@@ -6,6 +6,8 @@ Stage: next
 Blocked by: 203-drafts-and-ready-work-folders
 Kind: feature
 Source: owner request 2026-12-09 (dashboard screenshot)
+Planned: drain session 2026-12-10 (Done when is the step contract)
+Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
