@@ -3040,3 +3040,6 @@ The scaffold now previews the legacy layout split and stages it on request, pres
 
 ## [2026-12-09] implement | file loose archived work by its Git closing month
 The migration moves loose done and dropped items whole without rewriting their contents, using the same Git-derived month the work index reports.
+
+## [2026-12-09] test | drafts and ready folders (203)
+Pressure tests on Terra low, no tunes: promote by move 3/3 vs master 0/3; claim only from ready 3/3 vs 3/3 (NO_DEFECT); park to drafts 3/3 vs 0/3; replan of a ready item to drafts 3/3 vs 0/3, active control 3/3. Review round 1 fixes: attribution check covers draft and ready items.
