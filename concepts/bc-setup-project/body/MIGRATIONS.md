@@ -673,9 +673,9 @@ Since 2026-12-09 `work_index.py --place` places missing or wrong-tier items in `
 without reordering other entries. Apply this migration if either check finds an older scaffold:
 
 - Script: `grep -nF -- '"--place"' .bc-agent/scripts/work_index.py` prints nothing.
-- Work items rule: `grep -n -A 18 -F 'Never reorder \`work/order.md\`' .bc-agent/AGENTS.md` shows
-  that the project still tells agents to add or move the line by hand instead of running `--place`.
-  If the project renamed the rule, read its placement instructions under Work items directly.
+- Work items rule: `grep -n -A 18 -F 'Never reorder' .bc-agent/AGENTS.md` shows that the project
+  still tells agents to add or move the line by hand instead of running `--place`. If it prints
+  nothing, read the placement instructions under Work items directly.
 
 To adopt it:
 
