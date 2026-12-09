@@ -16,7 +16,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - hands off to `bc-plan-to-pipeline` — required, when after filing into a project work pipeline.
-  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
+  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
   Source: [body/SKILL.md](body/SKILL.md#5-file-after-the-owner-answers)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.

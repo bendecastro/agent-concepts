@@ -36,7 +36,7 @@ A project without the table is not ready for this skill: say so and stop.
 
 ## Stages
 
-The project lists its stages in order on a `Stages:` line in `.bc-agent/AGENTS.md`; without one, the stages are `now, next, later, unscheduled`, and the plan proposes adding the line. Every open item (in work-planned or work-active) has a `Stage:` line directly under `Done when:` naming one of them. Every open item also has a `Blocked by:` line naming the items it waits for, or `nothing`. `python3 .bc-agent/scripts/work_index.py --check` reports a missing or unknown stage, a missing `Blocked by:` line, and blockers naming unknown, dropped or the item itself, or forming a cycle, and, in the owner's optional ranking `work/order.md`, unknown or repeated names, open items it leaves out or lists on the wrong side of the ready/needs-plan tier boundary (the message says where each goes) and items listed above one they wait on; run it while reading.
+The project lists its stages in order on a `Stages:` line in `.bc-agent/AGENTS.md`; without one, the stages are `now, next, later, unscheduled`, and the plan proposes adding the line. Every open item (in work-drafts, work-ready or work-active) has a `Stage:` line directly under `Done when:` naming one of them. Every open item also has a `Blocked by:` line naming the items it waits for, or `nothing`. `python3 .bc-agent/scripts/work_index.py --check` reports a missing or unknown stage, a missing `Blocked by:` line, and blockers naming unknown, dropped or the item itself, or forming a cycle, and, in the owner's optional ranking `work/order.md`, unknown or repeated names, open items it leaves out or lists on the wrong side of the ready/drafts tier boundary (the message says where each goes) and items listed above one they wait on; run it while reading.
 
 ## When docs and items disagree
 
@@ -52,7 +52,7 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 2. Items whose steps are all checked but which are not in work-done.
 3. Active items untouched by any commit for a long time (`git log -1 --format=%cs -- <item>`; say what "long" was, default 60 days).
    Also report stale `Held by:` lines: a line on an item no commit has touched for a day (say what "a day" was, from `git log -1 --format=%cI -- <item>`; `work_index.py --json` gives each line's own age as `held_by.age_seconds`), a line naming a session the session tool shows as ended (if none is available, report session status as unverified), a line `--check` calls malformed, and any line left in work-done or work-dropped. Propose removing each; never remove a line from a session that may still be live. Why: a line left behind by a crashed or finished agent shows your dashboard work that is not happening.
-4. Planned items whose work already landed in commits: name the commits.
+4. Draft or ready items whose work already landed in commits: name the commits.
 5. Ideas review: give every idea line one proposed verdict (Promote, Already done, Stale, Keep). Already done and Stale need named evidence; without it Keep, with a question if needed. The owner may change any verdict.
 6. Open items with no or an unknown `Stage:` line, and a missing `Stages:` line.
 7. Open items with no `Blocked by:` line, and `Blocked by:` names that are unknown, dropped (in work-dropped), the item itself or part of a cycle: propose the real blockers, or a changed plan for a dropped one. A project whose items have no `Blocked by:` lines at all needs the "Blocked by" note in bc-setup-project's `MIGRATIONS.md`; propose it.
@@ -64,7 +64,7 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and give the reviewer its own artifact.
 
 1. Write items from `.bc-agent/templates/work-item.md` under the project's work-item rules in `.bc-agent/AGENTS.md`. Number new items as those rules say. Link to the docs an item comes from instead of copying their content. Set a `Kind:` line when the doc makes the kind clear (a bug, a security fix, a feature, ...).
-   Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. File promoted items unplanned, removing each idea line in the same commit as its item; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
+   Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. File approved ideas in work-drafts, removing each idea line in the same commit as its item; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
 2. Run `python3 .bc-agent/scripts/work_index.py --place` for the new items, regenerate with `python3 .bc-agent/scripts/work_index.py`, then run `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.
 3. Commit only your own changes, with a subject naming the sync.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.

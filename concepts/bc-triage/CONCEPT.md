@@ -10,6 +10,7 @@ User-invoked intake gate for the bc loop. It moves issues/PRs through a small st
 
 ## Design decisions
 
+- **Drafts and ready folders (owner decision, 2026-12-09).** Reconsidering a dropped request returns it to work-drafts, not to the ready queue; the earlier rejection is replaced with the reconsideration note.
 - **Intake, not execution.** `bc-triage` produces better work for `bc-plan-to-pipeline` or `bc-pipeline-to-done`; it does not build the feature itself.
 - **Agent Brief as AFK contract.** A `ready-for-agent` label alone is too weak. The latest Agent Brief comment is the spec the drain subagent can rely on.
 - **Out-of-scope is project memory.** Rejections belong in the work-dropped folder only when they are durable enhancement decisions, not temporary deferrals or already-built features.

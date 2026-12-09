@@ -10,6 +10,7 @@ Runs a `bc-security-audit` full audit through the advisor council (`bc-council-c
 
 ## Design decisions
 
+- **Drafts and ready folders (owner decision, 2026-12-09).** Picked findings start in work-drafts; the security-specific restriction on filing unpicked findings is unchanged.
 - **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** Filing goes through the module and filed items are planned with `bc-plan-to-pipeline`, but decision 3 ("Nothing else is filed unless picked") stays: only picked findings are filed, and unpicked or reviewer-rejected candidates stay in the git-ignored run folder (no work-dropped item, no ideas line) unless the owner asks. The no-exploit rule covers every committed line. Why: review 2026-11-28 found the module's rejected/ideas homes would have put unconfirmed vulnerability locations into history.
 From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/020-council-later-chains.md), decisions 1–4.
 
@@ -20,7 +21,7 @@ From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/
 - **Candidate block carries the reviewer's inputs.** Claim, principal, resource, outcome, source trace with `file:line`, boundary, attack class, ledger units and strength, so the fresh reviewer gets what `bc-security-audit` step 3 gives it without the hunters' reasoning; strength, agreement, refinements and advisor names are withheld from the reviewer.
 - **Duplicate rule by root cause**, matching `bc-security-audit`'s consolidation by source-derived root cause.
 - **Verification count (decision 4).** At most 8 candidates per advisor; every candidate verified in queue order (share of N Strong, then any strength, then trace completeness). `--max-verify N` is the only cap; over-cap candidates are unverified and the run incomplete, as the parent requires. The dry run's first round showed consumers omitting the cap rule when no cap was set, so the body says to state whether a cap was set.
-- **Filing, pre-selected variant (decision 3).** Confirmed findings are pre-selected; `all` files each as a `Kind: security`, `Source: bc-council-audit-security` work item naming the area and fix, with no exploit steps, pointing at the git-ignored run folder. Why no exploit steps: the item is committed and the run folder is not. Filed items are ordinary planned items, so the project's work-item rules (including `bc-plan-to-pipeline` in settled-source mode) apply without a restated recommendation step.
+- **Filing, pre-selected variant (decision 3).** Confirmed findings are pre-selected; `all` files each as a `Kind: security`, `Source: bc-council-audit-security` work item naming the area and fix, with no exploit steps, pointing at the git-ignored run folder. Why no exploit steps: the item is committed and the run folder is not. Filed items are ordinary drafts, so the project's work-item rules (including `bc-plan-to-pipeline` in settled-source mode) apply without a restated recommendation step.
 - **Invoking the chain is the explicit full-audit request** `bc-security-audit` needs, so the chain does not fall back to guidance mode.
 
 ## Provenance

@@ -18,8 +18,8 @@ With a tracker: in dependency order (blockers first) so real `#NN` fill each "Bl
    ```
    gh issue create --title "<slice title>" --label ready-for-agent --body-file <path>
    ```
-   Then record the real numbers. With a table: write the final breakdown into the item's `## Steps` (a large item's `plan.md`), each unchecked step with slice title, its issue `#NN`, blocked-by references and user stories covered; a small item's single slice goes on its `Issue:` line. The folder the item sits in and its checked steps are its status, so add no status text. Without a table: write `docs/changes/<change-slug>/tasks.md` with the same entries. It's the map of the change, written once the real numbers exist — **not** a status board: completion state lives only in the tracker (duplicated state drifts; whoever wants status runs `gh issue list`).
+   Then record the real numbers. With a table: write the final breakdown into the item's `## Steps` (a large item's `plan.md`), each unchecked step with slice title, its issue `#NN`, blocked-by references, user stories covered, done-criteria and out-of-scope from the issue brief; a small item also records its slice issue on the `Issue:` line. The folder the item sits in and its checked steps are its status, so add no status text. Without a table: write `docs/changes/<change-slug>/tasks.md` with the same entries. It's the map of the change, written once the real numbers exist — **not** a status board: completion state lives only in the tracker (duplicated state drifts; whoever wants status runs `gh issue list`).
 
 ## Close-out
 
-Report the parent issue and the slice issue numbers. Then recommend the handoff: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."**
+If the item moved in step 8, update the parent’s `Planning artifacts:` pointer to the final path. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."** If the linked item stays in work-drafts, report what blocks promotion instead.

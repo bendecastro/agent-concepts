@@ -1,18 +1,18 @@
 # Work-item source
 
-The work-item source of [bc-pipeline-to-done](SKILL.md). The unit of work is one work item, its claim key is `item-<slug>` (the item's file or folder name without `.md`), and its contract is the item: its `plan.md` steps and `requirements.md` for a large item, its steps for a small one. Resolve the work-planned, work-active and work-done folders and the ideas file through the project's "Where things go" table, and follow the work-item rules in `.bc-agent/AGENTS.md`. Everything here is specific to work items; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
+The work-item source of [bc-pipeline-to-done](SKILL.md). The unit of work is one work item, its claim key is `item-<slug>` (the item's file or folder name without `.md`), and its contract is the item: its `plan.md` steps and `requirements.md` for a large item, its steps for a small one. Resolve the work-drafts, work-ready, work-active and work-done folders and the ideas file through the project's "Where things go" table, and follow the work-item rules in `.bc-agent/AGENTS.md`. Everything here is specific to work items; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
 
 ## Eligibility
 
 An item is eligible when all three hold:
 
-- it carries the line `Ready for agent: yes` and no `Waiting on owner:` line;
+- it is in work-ready (`work/1-ready/` by default), with neither `Waiting on owner:` nor `Replanning:`;
 - every item named on its `Blocked by:` line is in work-done;
 - it is next in pipeline order: the generated table in `work/README.md` (run the project's work index script first so it is current), or the project's order rules when the project has no generated table. Take the first eligible item; never jump an item the order puts ahead of it. Why: an unattended drain has no one to say which item matters more, so the owner's order is the only priority it has.
 
 When the user's request names an item ("build 003-whitespace", "build the item I just planned"), that naming is the order decision for this run: build that item without asking about the order, provided the other two conditions hold. Record the change the project's way in the claim commit — for example move the item to the top of `work/order.md` — and rerun the work index script. Why: the user has already chosen; asking again whether to skip the items ahead stalls a run the user started on purpose.
 
-Skip an item without the ready line, even when it looks fully planned. Why: `Planned:` proves the item was planned, not that the owner agreed to let it run unattended; the ready line is that consent, and `bc-plan-to-pipeline` writes it only when every step states what "done" means and what is out of scope. An eligible item whose steps still lack done-criteria or out-of-scope is parked (see [Park](#park)), not guessed.
+Skip a draft, even when it looks fully planned. Why: `Planned:` records planning, not the owner’s consent to let it run unattended; `bc-plan-to-pipeline` moves the item to work-ready only when every step states what "done" means and what is out of scope. A ready item blocked by a draft stays in work-ready and is skipped until its blockers are done. Report any ready item with `Waiting on owner:` or `Replanning:` as misplaced; do not claim it. An eligible item whose steps still lack done-criteria or out-of-scope is parked (see [Park](#park)), not guessed.
 
 An item already in work-active is either a live claim (see [Claim](#claim)) or interrupted work for the core's resume rules; never start a second run on it.
 
@@ -20,9 +20,9 @@ An item already in work-active is either a live claim (see [Claim](#claim)) or i
 
 The claim unit is the whole item: one builder works through all its steps. Different items may run at the same time, one builder each.
 
-**When preflight permits remote claims**, claim the item with the same no-force protocol the core uses for issues, on `refs/heads/bc-drain-claims/item-<slug>`: create-if-absent without force, ownership proven by the push update plus `git ls-remote` equality, a lost race skipped before dispatch. Released Claim Marker reuse applies only to a valid marker whose body names `item=<slug>` in place of `issue=<n>`; any other existing tip is held. Then `git mv` the item to work-active, add the driver's `Held by:` line (below), run the work index script, and commit the move on the recorded target branch and push it there before the builder starts. Why: the folder move shows the owner the item is running, but two drivers can both move it; only the ref is atomic.
+**When preflight permits remote claims**, claim the item with the same no-force protocol the core uses for issues, on `refs/heads/bc-drain-claims/item-<slug>`: create-if-absent without force, ownership proven by the push update plus `git ls-remote` equality, a lost race skipped before dispatch. Released Claim Marker reuse applies only to a valid marker whose body names `item=<slug>` in place of `issue=<n>`; any other existing tip is held. Then `git mv` the item from work-ready to work-active, add the driver's `Held by:` line (below), run the work index script, and commit the move on the recorded target branch and push it there before the builder starts. Why: the folder move shows the owner the item is running, but two drivers can both move it; only the ref is atomic.
 
-**Without a Git remote, or when the core preflight records single-driver or local-only mode**, the committed move to work-active is the claim. Start the builder's worktree from that local claim commit, not a fetched tip, and do not push the move before the builder starts. Only with no Git remote, skip the [core preflight's publish check and claim-ref authorization](publishing-preflight.md) (steps 2 and 3) and run every other preflight step. In local-only mode all commits stay local. Since only one driver may run in the repository, use `max-parallel=1`: if parallel building was requested, build one item at a time and report why. Before the claim, check read-only that no other driver holds the item:
+**Without a Git remote, or when the core preflight records single-driver or local-only mode**, the committed `git mv` from work-ready to work-active is the claim. Start the builder's worktree from that local claim commit, not a fetched tip, and do not push the move before the builder starts. Only with no Git remote, skip the [core preflight's publish check and claim-ref authorization](publishing-preflight.md) (steps 2 and 3) and run every other preflight step. In local-only mode all commits stay local. Since only one driver may run in the repository, use `max-parallel=1`: if parallel building was requested, build one item at a time and report why. Before the claim, check read-only that no other driver holds the item:
 
 - no worktree (`git worktree list`) and no local or remote branch named for the item, other than this run's own;
 - no commit on any other branch that moves the item to work-active (`git log --all -- <work-active>/<item>`);
@@ -69,9 +69,8 @@ The driver writes them, and raises the item's `Rounds:` line for each blocking r
 
 When the item needs an owner decision (`HUMAN_BLOCKED`), park it in one commit. A decision that blocks only a later step does not stop the steps before it: claim the item, build and land those steps, and park when the build reaches the blocked step. Why: landed steps are useful work the owner's answer does not change. To park:
 
-- move it back to work-planned;
+- `git mv` it from work-active to work-drafts;
 - add the line `Waiting on owner: <question>`, phrased so the owner can answer it: the decision first, the options and what each leads to, then the evidence;
-- remove its `Ready for agent:` line;
 - tick only steps that landed and keep their commits;
 - remove its `Held by:` line;
 - run the work index script.
@@ -80,7 +79,7 @@ File the question where the owner sees questions: the project's or machine's ins
 
 ## Resume
 
-When the owner answers, write the answer into the item, next to the step it settles or under its requirements, delete the `Waiting on owner:` line, and restore `Ready for agent: yes`; run the work index script and commit. The item is then eligible again and resumes at its first unticked step. Only the owner's answer restores the ready line; a driver never restores it on its own judgement.
+When the owner answers, write the answer into the item, next to the step it settles or under its requirements, and delete the `Waiting on owner:` line. If the plan meets the planner's readiness bar (including no `Replanning:`), `git mv` it from work-drafts to work-ready; otherwise leave it in drafts for planning. Re-place it in the order when promoted, run the work index script and commit. The item resumes at its first unticked step when eligible again. Only the owner’s answer clears the wait; a driver never clears it on its own judgement.
 
 ## Finish
 

@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-plan-to-pipeline` — required, when after the filing is committed.
-  Runs bc-plan-to-pipeline from a settled source on each work-planned item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
+  Runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when filing rejected findings in a project with work items.

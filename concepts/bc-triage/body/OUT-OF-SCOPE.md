@@ -48,4 +48,4 @@ Durable, substantive reason. Reference project scope, technical constraints, or 
 - Check the work-dropped folder during triage before recommending new work.
 - When a new request matches an existing record, add the issue to its prior requests instead of creating a second record. Why: one record per concept keeps the reason in one place.
 - Record only rejected enhancements, not bugs and not already-implemented features.
-- If the maintainer reconsiders, edit or remove the record and proceed through normal triage; with a table, `git mv` the item to the work-planned folder and replace the rejection under `## Outcome` with a note that it was reconsidered.
+- If the maintainer reconsiders, edit or remove the record and proceed through normal triage; with a table, `git mv` the item to the work-drafts folder and replace the rejection under `## Outcome` with a note that it was reconsidered.

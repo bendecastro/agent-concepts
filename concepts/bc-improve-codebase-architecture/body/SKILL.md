@@ -15,7 +15,7 @@ Use `bc-codebase-design` vocabulary exactly: **module**, **interface**, **depth*
 
 ## Find the project's paths
 
-This skill names roles — glossary, decisions, research, ideas, work-planned, work-dropped — not paths. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. When the project has no such table, use the earlier defaults: glossary `glossary.md` (or `.bc-agent/project/overview.md` in a `bc-setup-project` vault), decisions `docs/adr/` (or `.bc-agent/decisions/` in a vault), and the observation inbox and disposition ledger below. Those projects have no ideas, work-planned or work-dropped role, so step 4 does not apply to them.
+This skill names roles — glossary, decisions, research, ideas, work-drafts, work-dropped — not paths. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. When the project has no such table, use the earlier defaults: glossary `glossary.md` (or `.bc-agent/project/overview.md` in a `bc-setup-project` vault), decisions `docs/adr/` (or `.bc-agent/decisions/` in a vault), and the observation inbox and disposition ledger below. Those projects have no ideas, work-planned or work-dropped role, so step 4 does not apply to them.
 
 ## Projects without the table
 
@@ -61,7 +61,7 @@ If the owner rejects a candidate for a load-bearing reason, offer to record a de
 
 ## 4. Record every finding (projects with the table)
 
-Load `bc-file-findings` and file as it says. Else: wait for the owner's pick; chosen → numbered work-planned items, rejected → work-dropped (archive placement per project work-item rules) with the owner's reason, the rest → ideas lines, numbered only from the main checkout, then `work_index.py --place`, `work_index.py` to regenerate the table, and `work_index.py --check`; then plan each filed item with `bc-plan-to-pipeline` in the same reply.
+Load `bc-file-findings` and file as it says. Else: wait for the owner's pick; chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner's reason, the rest → ideas lines, numbered only from the main checkout, then `work_index.py --place`, `work_index.py` to regenerate the table, and `work_index.py --check`; then plan each filed item with `bc-plan-to-pipeline` in the same reply.
 
 What this review supplies to it:
 
@@ -75,7 +75,7 @@ Observations you make outside a review, in any later task, are also single lines
 
 - Before `/bc-plan-to-pipeline`: use this when the next feature needs an architectural runway before slicing.
 - After `bc-diagnosing-bugs`: use this when a bug fix reveals no correct regression-test seam.
-- A chosen finding becomes a planned work item that `/bc-plan-to-pipeline` then plans (or, without the table, a plan/decision record/issue set via `/bc-plan-to-pipeline`); this skill itself does not create GitHub issues or edit production code.
+- A chosen finding becomes a draft work item that `/bc-plan-to-pipeline` then plans (or, without the table, a plan/decision record/issue set via `/bc-plan-to-pipeline`); this skill itself does not create GitHub issues or edit production code.
 
 Inline how-it-works visuals outside this report → `bc-explain-visually`; this report keeps its own format.
 
