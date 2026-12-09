@@ -315,7 +315,7 @@
       "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
-      "when": "choosing domain or public code names",
+      "when": "choosing domain or public code names, or renaming or retiring a term",
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md",
       "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
     },
