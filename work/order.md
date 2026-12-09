@@ -114,3 +114,6 @@
 114. 142-test-and-gate-lessons-from-a-long-running-project
 115. 204-item-numbers-past-999
 116. 205-rounds-line-and-parse-warnings
+117. 206-budget-memory-before-launching-or-resuming-workers
+118. 207-close-override-only-questions-when-work-ends
+119. 208-make-scaffold-merge-time-work-index-check-explicit
