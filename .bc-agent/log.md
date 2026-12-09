@@ -3061,3 +3061,5 @@ Ran `scaffold.py --migrate-work-layout --apply`: ten legacy items moved to `work
 
 ## [2026-12-09] implement | macOS install test only when install files change (211)
 The gate runs fresh-install on macOS only when a push changes install files; scarce macOS runners cancelled 14 of 25 red gate runs in a week. Release workflow keeps its macOS install; releasing step 1 updated.
+## [2026-12-09] implement | preserve opt-in closeout checks during work layout migration
+The canonical work index accepts project-local gate, review and question settings, including a historical rollout commit and gate-only release exceptions. Projects without the configuration retain the scaffold's checks; ported tests cover the evidence, the legacy handoff and opting out.

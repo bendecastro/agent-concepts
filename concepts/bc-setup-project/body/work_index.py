@@ -44,7 +44,7 @@ then ready before waiting, more open items transitively unblocked first, then
 the stage order from the `Stages:` line in `.bc-agent/AGENTS.md` (default: now,
 next, later, unscheduled; an item without a `Stage:` line sorts after every
 stage), then the name. A valid owner order is a fixed point: ranking by it
-reproduces it. `--check` writes nothing and exits 1 while the table is out of
+reproduces it. `--check` does not write the table and exits 1 while it is out of
 date, and, when work/order.md exists, while it leaves out an open item, lists
 an item on the wrong side of the ready/draft tier boundary, or lists an
 item above an item it is Blocked by. A dashboard that writes order.md lists
@@ -69,12 +69,15 @@ a warning otherwise. When one kind of warning applies to more than three items, 
 prints one line for that kind instead: the count, what is wrong, the item names and the fix
 once. `--verbose` prints every warning on its own line. Errors are never collapsed: they
 print one per line, after the warnings, so they end the output.
-Python 3.9 or later, standard library only.
+Python 3.9 or later, standard library only. The optional work-index.toml
+configuration for closeout and question checks requires Python 3.11 or later.
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -120,14 +123,18 @@ HELD_BY = re.compile(r"^(\S+) (\S+) since (\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:UTC|
 AGENT_TOKEN = r"[^\s,:·()\[\]{}<>]+"
 AGENT_ATTRIBUTION = re.compile(rf"(?:{AGENT_TOKEN} · )?{AGENT_TOKEN}(?::{AGENT_TOKEN})?")
 STEP = re.compile(r"^- \[([ xX])\] ?(.*)$")
-REVIEW = re.compile(r"^(approved|changes requested) by (\S.*?) (\d{4}-\d{2}-\d{2})$")
-GATE = re.compile(r"^(pass|fail) (\S.*?) at ([0-9a-f]{7,40}) (\d{4}-\d{2}-\d{2})$")
+REVIEW = re.compile(r"^(approved|changes requested) by (\S.*?)(?: at ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}))? (\d{4}-\d{2}-\d{2})$")
+GATE = re.compile(r"^(pass|fail) (\S.*?) at ([0-9a-f]{7,40})(?: \(tree ([0-9a-f]{7,40})\))? (\d{4}-\d{2}-\d{2})$")
+BASE = re.compile(r"^([0-9a-f]{7,40})$")
 SPENT = re.compile(r"^(.+?) active, (.+?) tokens, (.+?) \(estimated; (.+)\)$")
 SPENT_FORM = "Spent: <active time> active, <tokens> tokens, <cost> (estimated; <sources>)"
-STEP_RECORDS = {"review": ("Review", REVIEW, ("result", "reviewer", "date"),
-                           "Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>"),
-                "gate": ("Gate", GATE, ("result", "command", "commit", "date"),
-                         "Gate: <pass | fail> <command> at <commit> <YYYY-MM-DD>")}
+STEP_RECORDS = {"review": ("Review", REVIEW, ("result", "reviewer", "base", "commit", "date"),
+                           "Review: <approved | changes requested> by <reviewer> at <base>..<commit> <YYYY-MM-DD>"),
+                "gate": ("Gate", GATE, ("result", "command", "commit", "tree", "date"),
+                         "Gate: <pass | fail> <command> at <commit> [(tree <tree>)] <YYYY-MM-DD>"),
+                "base": ("Base", BASE, ("commit",), "Base: <commit>")}
+WORK_INDEX_CONFIG = ".bc-agent/work-index.toml"
+CLOSEOUT_CACHE = "work-index-closeout-cache"
 
 
 class WorkIndexError(Exception):
@@ -341,6 +348,7 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
         "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder_label(folder),
         "status": folder_label(folder) + marker, "why": why, "steps": f"{done}/{total}" if total else "—",
         "ready": ready, "replanning": replanning, "waiting": waiting,
+        "all_steps_ticked": total > 0 and done == total,
     }
 
 
@@ -823,14 +831,20 @@ def parse_steps(text: str) -> list[dict]:
 
 
 def step_records(notes: str | None) -> dict[str, list[dict]]:
-    """`Review:` and `Gate:` lines in a step's Notes, each starting a line; fields `None` when the line is malformed."""
+    """Evidence lines in a step's Notes, with legacy Review and Gate record shapes preserved."""
     records = {}
     for key, (label, pattern, fields, _) in STEP_RECORDS.items():
         records[key] = []
-        for text in re.findall(rf"^{label}:[ \t]*(.*)$", notes or "", re.M):
+        for text in re.findall(rf"^(?:- )?{label}:[ \t]*(.*)$", notes or "", re.M):
             match = pattern.match(text.strip())
-            records[key].append({**dict(zip(fields, match.groups() if match else [None] * len(fields))),
-                                 "text": text.strip()})
+            record = dict(zip(fields, match.groups() if match else [None] * len(fields)))
+            optional = ("base", "commit") if key == "review" else ("tree",) if key == "gate" else ()
+            for field in optional:
+                if record[field] is None:
+                    del record[field]
+            records[key].append({**record, "text": text.strip()})
+    if not records["base"]:
+        del records["base"]
     return records
 
 
@@ -844,7 +858,7 @@ def step_record_warnings(work: Path) -> list[Finding]:
                 continue
             for number, step in enumerate(parse_steps(read_text(work / rel)), 1):
                 for key, (label, _, fields, form) in STEP_RECORDS.items():
-                    for record in step[key]:
+                    for record in step.get(key, []):
                         if record[fields[0]] is None:
                             warnings.append(Finding((f"steps have a malformed {label}: line in their Notes", f"write `{form}`"),
                                                     f"{item_name(rel)} step {number}",
@@ -1001,6 +1015,35 @@ def held_by_warnings(work: Path) -> list[Finding]:
     return warnings
 
 
+def closed_item_question_warnings(work: Path, project: str) -> list[str]:
+    """Report open questions naming a done or dropped item, without changing any question."""
+    try:
+        result = subprocess.run(["bc-ask", "list", "--json", "--project", project],
+                                check=True, capture_output=True, text=True)
+        questions = json.loads(result.stdout)
+        if not isinstance(questions, list) or not all(isinstance(row, dict) for row in questions):
+            raise ValueError("expected a list of questions")
+    except FileNotFoundError:
+        return []
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return ["could not read open questions from bc-ask"]
+
+    references = {name: re.compile(rf"\b(?:{re.escape(name)}\b|{name[:3]}[: ])")
+                  for name in closed_names(work)}
+    warnings = []
+    for question in questions:
+        if question.get("project") != project or question.get("status") != "open":
+            continue
+        title, path = question.get("title"), question.get("path")
+        if not isinstance(title, str) or not isinstance(path, str):
+            return ["could not read open questions from bc-ask"]
+        filename = Path(path).name
+        for name, reference in references.items():
+            if reference.search(title) or reference.search(filename):
+                warnings.append(f"open question {title!r} ({path}) names closed item {name}")
+    return warnings
+
+
 def agent_attribution_errors(work: Path) -> list[str]:
     errors = []
     for folder in OPEN_FOLDERS:
@@ -1026,7 +1069,7 @@ def item_data(work: Path, folder: str, name: str) -> dict:
     for key, label in HEADER_LINES.items():
         if key == "ready_for_agent" and uses_new_layout(work) and folder != "1-planned":
             continue
-        match = re.search(rf"^{label}:[ \t]*(.*)$", text, re.M)
+        match = re.search(rf"^(?:- )?{label}:[ \t]*(.*)$", text, re.M)
         header[key] = match.group(1).strip() if match and match.group(1).strip() else None
     outcome = section(text, "Outcome")
     item = name.removesuffix(".md")
@@ -1130,6 +1173,320 @@ def missing_dependencies(work: Path) -> tuple[list[str], list[Finding]]:
     return errors, warnings
 
 
+class CloseoutPolicy(NamedTuple):
+    full_gate: str
+    boundary_commit: str | None
+    tested_markdown: frozenset[str]
+    tested_markdown_folders: frozenset[str]
+    ignored_paths: frozenset[str]
+    release_paths: frozenset[str]
+    release_subject: re.Pattern | None
+
+
+def read_work_index_config(project: Path) -> tuple[CloseoutPolicy | None, str | None, bytes]:
+    path = project / WORK_INDEX_CONFIG
+    if not path.exists():
+        return None, None, b""
+    try:
+        import tomllib
+    except ImportError as error:
+        raise WorkIndexError(f"{WORK_INDEX_CONFIG}: reading this opt-in file requires Python 3.11 or later") from error
+    contents = path.read_bytes()
+    try:
+        config = tomllib.loads(contents.decode("utf-8"))
+        question_project = config.get("question_project")
+        if question_project is not None and (not isinstance(question_project, str) or not question_project.strip()):
+            raise ValueError("question_project must be a non-empty string")
+        settings = config.get("closeout")
+        if settings is None:
+            return None, question_project, contents
+        if not isinstance(settings, dict):
+            raise ValueError("closeout must be a table")
+
+        def paths(key: str) -> frozenset[str]:
+            values = settings.get(key, [])
+            if not isinstance(values, list) or not all(isinstance(value, str) and value for value in values):
+                raise ValueError(f"closeout.{key} must be a list of paths")
+            return frozenset(values)
+
+        full_gate = settings.get("full_gate")
+        if not isinstance(full_gate, str) or not full_gate.strip():
+            raise ValueError("closeout.full_gate must be a non-empty string")
+        boundary = settings.get("boundary_commit")
+        if boundary is not None and (not isinstance(boundary, str) or not BASE.fullmatch(boundary)):
+            raise ValueError("closeout.boundary_commit must be a Git commit SHA")
+        release_paths = paths("release_paths")
+        release_subject = settings.get("release_subject")
+        if release_subject is not None and (not isinstance(release_subject, str) or not release_subject):
+            raise ValueError("closeout.release_subject must be a non-empty regular expression")
+        if bool(release_paths) != bool(release_subject):
+            raise ValueError("closeout.release_paths and closeout.release_subject must be set together")
+        policy = CloseoutPolicy(full_gate, boundary, paths("tested_markdown"), paths("tested_markdown_folders"),
+                                paths("ignored_paths"), release_paths,
+                                re.compile(release_subject) if release_subject else None)
+        return policy, question_project, contents
+    except (ValueError, re.error) as error:
+        raise WorkIndexError(f"{WORK_INDEX_CONFIG}: {error}") from error
+
+
+class Git:
+    """git commands run in the repository that holds the work folder."""
+
+    def __init__(self, work: Path):
+        self.work = work
+
+    # Git hooks set these (GIT_DIR, GIT_INDEX_FILE, ...); without them git finds the repository from
+    # the work folder, so the pre-commit hook's staged copy outside the repository has no history.
+    LOCAL_ENV = ("GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT",
+                 "GIT_OBJECT_DIRECTORY", "GIT_DIR", "GIT_WORK_TREE", "GIT_IMPLICIT_WORK_TREE", "GIT_GRAFT_FILE",
+                 "GIT_INDEX_FILE", "GIT_NO_REPLACE_OBJECTS", "GIT_REPLACE_REF_BASE", "GIT_PREFIX", "GIT_SHALLOW_FILE",
+                 "GIT_COMMON_DIR")
+
+    def run(self, *args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
+        env = {key: value for key, value in os.environ.items() if key not in self.LOCAL_ENV}
+        return subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=cwd or self.work, env=env,
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    def out(self, *args: str) -> str | None:
+        try:
+            result = self.run(*args)
+        except OSError:
+            return None
+        return result.stdout if result.returncode == 0 else None
+
+    def commit(self, revision: str) -> str | None:
+        """The full SHA of the one commit `revision` names, or None (missing or ambiguous)."""
+        found = self.out("rev-parse", "--verify", "-q", f"{revision}^{{commit}}")
+        return found.strip() if found else None
+
+    def reaches(self, ancestor: str, commit: str) -> bool:
+        return self.run("merge-base", "--is-ancestor", ancestor, commit).returncode == 0
+
+    def changed(self, *revisions: str) -> set[str]:
+        return set(filter(None, (self.out("diff", "--no-renames", "--name-only", "-z", *revisions, "--") or "").split("\0")))
+
+
+def closeout_boundary(git: Git, configured: str | None) -> tuple[str, str] | None:
+    """Find the rollout in full history, not in an archive, hook snapshot or shallow clone."""
+    top, prefix = git.out("rev-parse", "--show-toplevel"), git.out("rev-parse", "--show-prefix")
+    if top is None or prefix is None or (git.out("rev-parse", "--is-shallow-repository") or "").strip() == "true":
+        return None
+    if configured:
+        boundary = git.commit(configured)
+        if boundary is None or not git.reaches(boundary, "HEAD"):
+            return None
+        return boundary, prefix.strip()
+    config = git.work.resolve().parent / WORK_INDEX_CONFIG
+    repo = Path(top.strip()).resolve()
+    if not config.is_relative_to(repo):
+        return None
+    # Find when the config reached the mainline, including when a merge introduced it.
+    found = git.out("log", "--first-parent", "--diff-merges=first-parent", "--diff-filter=A", "--format=%H %P", "--no-patch",
+                    "HEAD", "--", f":(top,literal){config.relative_to(repo).as_posix()}")
+    if not found:
+        return None
+    boundary, *parents = found.splitlines()[-1].split()
+    if not parents and boundary == git.commit("HEAD"):
+        return None  # A single-commit snapshot has no earlier closeout history.
+    return boundary, prefix.strip()
+
+
+def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[str, str | None]]:
+    """(item path from the repository root, closeout commit or None when pending) for each item now in
+    3-done/ whose latest move there came after the boundary or is not committed yet."""
+    item_file = re.compile(rf"^{re.escape(prefix)}3-done/(?:\d{{4}}-\d{{2}}/)?(\d{{3}}-[^/]+?)(?:\.md|/plan\.md)$")
+    now = {}
+    for folder in archive_folders(work, "3-done"):
+        for name in entries(work, folder):
+            rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
+            if (work / rel).is_file():
+                now[item_name(rel)] = prefix + rel
+    committed = {m.group(1) for path in (git.out("ls-tree", "-r", "--name-only", "--full-tree", "HEAD", "--",
+                                                  f"{prefix}3-done") or "").split("\n") if (m := item_file.match(path))}
+    found: dict[str, tuple[str, str | None]] = {name: (path, None) for name, path in now.items() if name not in committed}
+    # Merge commits list their changes against the first parent, so a move made inside a merge counts.
+    log = git.out("log", "--format=%x01%H", "--diff-merges=first-parent", "-M", "--name-status", "--diff-filter=ADR", f"{boundary}..HEAD", "--",
+                  f":(top){prefix}3-done") or ""
+    for chunk in log.split("\x01")[1:]:
+        lines = chunk.split("\n")
+        added, removed = {}, set()
+        for line in lines[1:]:
+            fields = line.split("\t")
+            if len(fields) < 2:
+                continue
+            if fields[0][:1] in "DR" and (m := item_file.match(fields[1])):
+                removed.add(m.group(1))
+            if fields[0][:1] in "AR" and (m := item_file.match(fields[-1])):
+                added[m.group(1)] = fields[-1]
+        for name, path in added.items():
+            if name not in removed and name in now and name in committed:
+                found.setdefault(name, (path, lines[0].strip()))
+    return sorted(found.values())
+
+
+def latest_record(records: list[dict]) -> dict | None:
+    """The latest-dated record (the later line on a tie); undated (malformed) records only when none is dated."""
+    ranked = sorted(enumerate(records), key=lambda pair: (pair[1].get("date") or "", pair[0]))
+    return ranked[-1][1] if ranked else None
+
+
+def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) -> set[str]:
+    changed = git.changed(gate, final)
+    candidates = changed & policy.release_paths
+    if not candidates or policy.release_subject is None:
+        return changed
+    history = git.out("log", "--format=%H%x00%P%x00%s", f"{gate}..{final}")
+    if not history:
+        return changed
+    # Keep a version path stale if any non-release commit also changed it.
+    release_paths = set()
+    for line in history.split("\n"):
+        if not line:
+            continue
+        commit, parents, subject = line.split("\0", 2)
+        parents = parents.split()
+        if not parents:
+            return changed
+        touched = git.changed(parents[0], commit)
+        if len(parents) == 1 and policy.release_subject.fullmatch(subject) and touched <= policy.release_paths:
+            release_paths |= touched
+        else:
+            candidates -= touched
+            if not candidates:
+                return changed
+    return changed - (candidates & release_paths)
+
+
+def closeout_errors(git: Git, path: str, closeout: str | None, prefix: str, policy: CloseoutPolicy) -> list[str]:
+    """Why one item's closeout lacks evidence covering its final code; empty when it is covered."""
+    where = f"closeout {closeout[:12]}" if closeout else "pending closeout"
+    label = f"{path} ({where})"
+    if closeout:
+        text = git.out("show", f"{closeout}:{path}") or ""
+        final = closeout
+    else:
+        top = Path((git.out("rev-parse", "--show-toplevel") or ".").strip())
+        text = read_text(top / path)
+        final = "HEAD"
+
+    def code(paths: set[str]) -> list[str]:
+        return sorted(p for p in paths if p not in policy.ignored_paths and (
+            p in policy.tested_markdown or not (p.startswith(prefix) or p.endswith(".md"))
+            or p.endswith(".md") and p.rpartition("/")[0] in policy.tested_markdown_folders))
+
+    if not closeout:
+        status = git.out("status", "--porcelain", "-z", "--untracked-files=all", "--no-renames") or ""
+        dirty = code({entry[3:] for entry in status.split("\0") if len(entry) > 3})
+        if dirty:
+            return [f"{label} has uncommitted changes on code paths ({', '.join(dirty)}); commit them and record evidence for that commit"]
+    records: dict[str, list[dict]] = {"review": [], "gate": [], "base": []}
+    for step in parse_steps(text):
+        for key in records:
+            records[key] += step.get(key, [])
+    review, gate, base_record = (latest_record(records[key]) for key in ("review", "gate", "base"))
+    review_form, gate_form = STEP_RECORDS["review"][3], STEP_RECORDS["gate"][3]
+    malformed = [f"{label}: malformed {name}: line `{record['text']}`; write `{form}`"
+                 for key, (name, _, fields, form) in STEP_RECORDS.items() for record in records[key] if record[fields[0]] is None]
+    if malformed:
+        return malformed
+    if review and not review.get("base"):
+        return [f"{label}: `Review: {review['text']}` has no <base>..<commit> range; write `{review_form}`"]
+    base_text = review["base"] if review else base_record["commit"] if base_record else None
+    if base_text is None:
+        return [f"{label} has no Review: range or Base: record to find its changes; write `{review_form}`, "
+                f"or `Base: <commit>` for a docs-only item"]
+    base = git.commit(base_text)
+    source = f"Review: {review['text']}" if review else f"Base: {base_record['text']}"
+    if base is None:
+        return [f"{label}: base {base_text} in `{source}` does not resolve to one commit"]
+    if not git.reaches(base, final):
+        return [f"{label}: base {base_text} in `{source}` is not reachable from the closeout"]
+    changed = code(git.changed(base, final))
+    if not changed:
+        return []
+    errors = []
+    shown = ", ".join(changed[:5]) + (", …" if len(changed) > 5 else "")
+    if review is None:
+        errors.append(f"{label} changes code paths ({shown}) but has no Review: line; write `{review_form}`")
+    if gate is None:
+        errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; write `{gate_form}`")
+    if review is not None:
+        line = f"`Review: {review['text']}`"
+        end = git.commit(review["commit"])
+        if review["result"] != "approved":
+            errors.append(f"{label}: latest Review: line is not an approval: {line}")
+        elif end is None:
+            errors.append(f"{label}: {review['commit']} does not resolve to one commit: {line}")
+        elif not git.reaches(end, final):
+            errors.append(f"{label}: {review['commit']} is not reachable from the closeout: {line}")
+        else:
+            conflicting = [r for r in records["review"] if r["result"] == "changes requested" and r.get("commit")
+                           and git.commit(r["commit"]) == end]
+            stale = sorted(set(code(git.changed(base, end))) & git.changed(end, final))
+            if conflicting:
+                errors.append(f"{label}: conflicting records name {review['commit']}: `Review: {conflicting[0]['text']}` against {line}")
+            elif stale:
+                errors.append(f"{label}: review is stale: {', '.join(stale)} changed after it: {line}")
+    if gate is not None:
+        line = f"`Gate: {gate['text']}`"
+        commit = git.commit(gate["commit"]) if gate["commit"] else None
+        if gate["result"] != "pass" or gate["command"] != policy.full_gate:
+            errors.append(f"{label}: latest Gate: line is not a passing full gate (`pass {policy.full_gate}`): {line}")
+        elif commit is None:
+            errors.append(f"{label}: {gate['commit']} does not resolve to one commit: {line}")
+        elif not git.reaches(commit, final):
+            errors.append(f"{label}: {gate['commit']} is not reachable from the closeout: {line}")
+        elif gate.get("tree") and not (git.out("rev-parse", f"{commit}^{{tree}}") or "").startswith(gate["tree"]):
+            errors.append(f"{label}: tree {gate['tree']} is not the tree of {gate['commit']}: {line}")
+        else:
+            conflicting = [r for r in records["gate"] if r["result"] == "fail" and r["commit"] and git.commit(r["commit"]) == commit]
+            stale = code(gate_changed_paths(git, commit, final, policy))
+            if conflicting:
+                errors.append(f"{label}: conflicting records name {gate['commit']}: `Gate: {conflicting[0]['text']}` against {line}")
+            elif stale:
+                errors.append(f"{label}: gate is stale: {', '.join(stale[:5])} changed after it: {line}")
+    return errors
+
+
+def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -> tuple[list[str], list[Finding]]:
+    """(errors for items closed after the rollout boundary without review and gate evidence covering
+    their final code, a warning when the history needed is not here)."""
+    git = Git(work)
+    found = closeout_boundary(git, policy.boundary_commit)
+    if found is None:
+        return [], [Finding(("closeout evidence check skipped", "run --check in a full clone"), "",
+                            "closeout evidence check skipped: no git history with the rollout boundary here "
+                            "(configured boundary not found, single-commit snapshot, shallow clone or not a git repository); run --check in a full clone")]
+    boundary, prefix = found
+    # A cached verdict depends on the code and project policy as well as the closeout commit.
+    script = Path(__file__).read_bytes()
+    cache_version = hashlib.sha256(script + b"\0" + config_bytes).hexdigest()
+    cache_path = (git.out("rev-parse", "--git-path", CLOSEOUT_CACHE) or "").strip()
+    cache = work / cache_path if cache_path else None
+    try:
+        cached = {line for line in cache.read_text(encoding="utf-8").splitlines()
+                  if line.startswith(cache_version + " ")} if cache else set()
+    except (OSError, ValueError):
+        cached = set()
+    passed = set()
+    errors = []
+    for path, closeout in closeouts(git, boundary, prefix, work):
+        key = f"{cache_version} {closeout} {path}"
+        if closeout and key in cached:
+            passed.add(key)
+            continue
+        found_errors = closeout_errors(git, path, closeout, prefix, policy)
+        errors += found_errors
+        if closeout and not found_errors:
+            passed.add(key)
+    if cache and passed != cached:
+        try:
+            cache.write_text("".join(f"{line}\n" for line in sorted(passed)), encoding="utf-8")
+        except OSError:
+            pass
+    return errors, []
+
+
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     place = "--place" in argv and not check
@@ -1159,13 +1516,23 @@ def main(argv: list[str]) -> int:
         if start < 0 or end < start:
             raise WorkIndexError(f"{readme_path}: missing {START} … {END} markers")
         updated = readme[:start] + block + readme[end + len(END):]
+        policy, question_project, config_bytes = read_work_index_config(project)
+        if policy:
+            stages = read_stages(project)
+            for name in entries(work, "2-active"):
+                item = read_item(work, "2-active", name, stages)
+                if item["all_steps_ticked"]:
+                    print(f"work-index: warning: {item['path']} has all steps ticked; move it to done", file=sys.stderr)
         if check:
-            project = work.resolve().parent
             dependency_errors, dependency_warnings = missing_dependencies(work)
+            evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy else ([], [])
             print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work)
-                           + spent_warnings(work) + dependency_warnings, "--verbose" in argv)
+                           + spent_warnings(work) + dependency_warnings + evidence_warnings, "--verbose" in argv)
+            if question_project:
+                for warning in closed_item_question_warnings(work, question_project):
+                    print(f"work-index: warning: {warning}", file=sys.stderr)
             errors = owner_order_errors(work, read_stages(project), kind_bands) + dependency_errors
-            errors += agent_attribution_errors(work)
+            errors += agent_attribution_errors(work) + evidence_errors
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
             if errors:

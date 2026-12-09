@@ -16,7 +16,27 @@ version was unavailable, so check each section.
 Arrived in: unreleased
 
 Use this for a visible-layout project with `work/1-planned/`. Keep the tree clean and
-coordinate with anyone working in it before moving paths. Run the preview first:
+coordinate with anyone working in it before moving paths. If your old `work_index.py` has
+custom closeout or closed-item question checks, record their policy in `.bc-agent/work-index.toml`
+and commit it before previewing. Projects without those checks need no configuration.
+
+This opt-in file requires Python 3.11 or later. Set top-level `question_project` to the project
+slug passed to `bc-ask`; omit it to disable question warnings. Use `[closeout]` with `full_gate`
+(the exact command named in passing `Gate:` records) to enable closeout evidence checks. Set
+`boundary_commit` to your original rollout commit so earlier archive entries remain exempt;
+without it, the first commit that added the config is the boundary. If the file first enabled
+only question warnings, set `boundary_commit` explicitly when opting into closeout evidence.
+The optional path lists are relative to the Git root: `tested_markdown` adds exact Markdown
+paths, `tested_markdown_folders` adds Markdown files directly inside the listed directories, and
+`ignored_paths` excludes exact paths. To exempt gate-only release changes, specify both
+`release_subject` (a regular expression matching the entire commit subject) and `release_paths`
+(the complete set of allowed paths). Closeouts after the boundary need a ranged `Review:` and
+passing `Gate:` that cover the final code, or a `Base:` commit for docs-only edits. Run these
+checks in a full Git checkout; successful committed verdicts are cached in Git's directory.
+Update any project-local tests that depend on the old script's hard-coded settings or rollout
+marker; the migration replaces scripts, not their tests.
+
+Run the preview:
 
 ```sh
 python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/scaffold.py" --migrate-work-layout --root "$PWD"

@@ -831,3 +831,193 @@ def test_check_archive_month_and_outcome_property(tmp_path):
         assert result.returncode == (0 if valid_month and valid_outcome else 1)
 
     check()
+
+
+def closeout_git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], check=True,
+                          capture_output=True, text=True).stdout.strip()
+
+
+def closeout_commit(root, subject):
+    assert run(root).returncode == 0
+    closeout_git(root, "add", "-A")
+    closeout_git(root, "-c", "user.name=Tester", "-c", "user.email=test@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", subject)
+    return closeout_git(root, "rev-parse", "HEAD")
+
+
+def closed_plan(*notes):
+    steps = "- [x] Build it.\n  Notes:\n" + "".join(f"  {note}\n" for note in notes)
+    return item(None, "Exercise closeout.", steps) + "\nFinished.\n"
+
+
+def closeout_repo(root):
+    fixture(root, {"src.py": "old\n", "work/3-done/2026-12/001-old.md": closed_plan()})
+    closeout_git(root, "init", "-q")
+    closeout_commit(root, "before opt-in")
+    return root
+
+
+def test_check_requires_evidence_after_config_rollout(tmp_path):
+    root = closeout_repo(tmp_path)
+    (root / ".bc-agent/work-index.toml").write_text('[closeout]\nfull_gate = "make verify"\n')
+    base = closeout_commit(root, "opt in")
+    (root / "src.py").write_text("new\n")
+    closeout_commit(root, "implementation")
+    (root / "work/3-done/2026-12/002-new.md").write_text(closed_plan(f"Base: {base}"))
+    closeout_commit(root, "close without evidence")
+
+    result = run(root, "--check")
+    assert result.returncode == 1, result.stderr
+    assert "002-new.md" in result.stderr and "no Review: line" in result.stderr
+    assert "no Gate: line" in result.stderr
+    assert "001-old.md" not in result.stderr
+
+
+def test_check_warns_only_for_open_project_questions_naming_closed_items(tmp_path, monkeypatch):
+    import json
+    import os
+
+    root = fixture(tmp_path, {
+        ".bc-agent/work-index.toml": 'question_project = "sample"\n',
+        "work/3-done/2026-12/101-done.md": closed_plan(),
+        "work/4-dropped/2026-12/102-dropped.md": closed_plan(),
+        "work/1-drafts/103-draft.md": item(None, "Still a draft."),
+        "work/1-ready/104-ready.md": item(None, "Ready.") + "Dependencies: none new\n",
+    })
+    questions = [
+        ("sample", "open", "About 101-done", "one.md"),
+        ("sample", "open", "102: Decision", "two.md"),
+        ("sample", "open", "Filename match", "2026-12-01-102-dropped-decision.md"),
+        ("sample", "answered", "101: Answered", "three.md"),
+        ("other", "open", "101: Other project", "four.md"),
+        ("sample", "open", "103: Draft", "five.md"),
+        ("sample", "open", "104-ready", "six.md"),
+        ("sample", "open", "1101: Different number", "seven.md"),
+    ]
+    payload = json.dumps([dict(zip(("project", "status", "title", "path"), question)) for question in questions])
+    ask = root / "bc-ask"
+    ask.write_text(f"#!{sys.executable}\nimport sys\n"
+                   "assert sys.argv[1:] == ['list', '--json', '--project', 'sample']\n"
+                   f"print({payload!r})\n")
+    ask.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{root}{os.pathsep}{os.environ['PATH']}")
+
+    assert run(root).returncode == 0
+    result = run(root, "--check")
+    assert result.returncode == 0, result.stderr
+    warnings = [line for line in result.stderr.splitlines() if "names closed item" in line]
+    assert len(warnings) == 3
+    for line, (_, _, title, path) in zip(warnings, questions):
+        assert title in line and path in line
+    assert "closeout evidence check skipped" not in result.stderr
+
+
+def test_check_without_closeout_config_ignores_cache_and_needs_no_evidence(tmp_path):
+    root = closeout_repo(tmp_path)
+    (root / "src.py").write_text("new\n")
+    (root / "work/3-done/2026-12/002-new.md").write_text(closed_plan())
+    closeout_commit(root, "close a code change without closeout evidence")
+    cache = root / ".git/work-index-closeout-cache"
+    cache.write_bytes(b"not a cache for this project\xff")
+
+    result = run(root, "--check")
+    assert (result.returncode, result.stderr) == (0, "")
+    assert cache.read_bytes() == b"not a cache for this project\xff"
+
+
+def test_check_uses_configured_historical_boundary_and_release_policy(tmp_path):
+    root = closeout_repo(tmp_path)
+    (root / "version.json").write_text("1\n")
+    (root / "guide").mkdir()
+    (root / "guide/readme.md").write_text("original\n")
+    boundary = closeout_commit(root, "historical rollout")
+    (root / "src.py").write_text("new\n")
+    gated = closeout_commit(root, "reviewed implementation")
+    tree = closeout_git(root, "rev-parse", f"{gated}^{{tree}}")
+    (root / "version.json").write_text("2\n")
+    closeout_commit(root, "release: 2")
+    (root / "ledger.tsv").write_text("note\n")
+    closeout_commit(root, "update the ledger")
+    evidence = ("Review: changes requested by reviewer 2026-12-08",
+                f"- Review: approved by reviewer at {boundary}..{gated} 2026-12-09",
+                f"- Gate: pass make verify at {gated} (tree {tree}) 2026-12-09")
+    (root / "work/3-done/2026-12/002-new.md").write_text(closed_plan(*evidence))
+    closeout_commit(root, "valid closeout")
+    config = root / ".bc-agent/work-index.toml"
+    settings = f'''[closeout]
+full_gate = "make verify"
+boundary_commit = "{boundary}"
+ignored_paths = ["ledger.tsv"]
+tested_markdown_folders = ["guide"]
+release_paths = ["version.json"]
+release_subject = 'release: [0-9]+'
+'''
+    config.write_text(settings)
+    closeout_commit(root, "configure the historical policy")
+
+    result = run(root, "--check")
+    assert (result.returncode, result.stderr) == (0, "")
+    cache = root / ".git/work-index-closeout-cache"
+    assert cache.read_text().split()[2] == "work/3-done/2026-12/002-new.md"
+
+    config.write_text(settings.replace('"make verify"', '"make different"'))
+    result = run(root, "--check")
+    assert result.returncode == 1 and "not a passing full gate" in result.stderr
+    config.write_text(settings)
+
+    (root / "guide/readme.md").write_text("now affects the gate\n")
+    (root / "version.json").write_text("3\n")
+    closeout_commit(root, "ordinary code change, not a release")
+    (root / "work/3-done/2026-12/003-stale.md").write_text(closed_plan(*evidence))
+    closeout_commit(root, "close with an old gate")
+    result = run(root, "--check")
+    assert result.returncode == 1
+    stale = next(line for line in result.stderr.splitlines() if "003-stale.md" in line and "gate is stale:" in line)
+    assert "guide/readme.md" in stale and "version.json" in stale
+    assert "002-new.md" not in result.stderr
+
+
+def test_check_rejects_pending_closeout_with_uncommitted_code(tmp_path):
+    root = closeout_repo(tmp_path)
+    (root / ".bc-agent/work-index.toml").write_text('[closeout]\nfull_gate = "make verify"\n')
+    closeout_commit(root, "opt in")
+    (root / "src.py").write_text("dirty\n")
+    (root / "work/3-done/2026-12/002-new.md").write_text(closed_plan())
+    assert run(root).returncode == 0
+
+    result = run(root, "--check")
+    assert result.returncode == 1
+    assert "002-new.md (pending closeout) has uncommitted changes on code paths (src.py)" in result.stderr
+    assert not (root / ".git/work-index-closeout-cache").exists()
+
+
+def test_latest_record_ranks_by_date_then_line():
+    from hypothesis import example, given, strategies as st
+
+    latest_record = runpy.run_path(str(SCRIPT))["latest_record"]
+
+    @example([None, None])
+    @given(st.lists(st.one_of(st.none(), st.dates().map(str))))
+    def property_(dates):
+        records = [{"date": date, "line": i} for i, date in enumerate(dates)]
+        if not dates:
+            assert latest_record(records) is None
+            return
+        newest = max((date for date in dates if date is not None), default=None)
+        last_line = len(dates) - 1 - dates[::-1].index(newest)
+        assert latest_record(records)["line"] == last_line
+
+    property_()
+
+
+def test_closeout_check_warns_when_an_active_item_has_all_steps_ticked(tmp_path):
+    root = closeout_repo(tmp_path)
+    (root / ".bc-agent/work-index.toml").write_text('[closeout]\nfull_gate = "make verify"\n')
+    (root / "work/2-active").mkdir()
+    (root / "work/2-active/002-finished.md").write_text(closed_plan())
+    closeout_commit(root, "opt in with an active item")
+
+    result = run(root, "--check")
+    assert result.returncode == 0
+    assert "2-active/002-finished.md has all steps ticked; move it to done" in result.stderr
