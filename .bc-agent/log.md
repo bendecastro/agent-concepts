@@ -3066,3 +3066,6 @@ The canonical work index accepts project-local gate, review and question setting
 
 ## [2026-12-09] implement | closeout migration review fixes
 Kept default work-index warnings and JSON headers unchanged; made the opt-in question command and staged config portable. Ported closeout and question tests and recorded the live migration test.
+
+## [2026-12-09] deploy | v0.12.0 released
+Tag v0.12.0 on 1c08f391 published to npm next, stranger end-to-end passed on Terra low, latest promoted to 0.12.0. Item 142 closed.
