@@ -2997,3 +2997,6 @@ Version 0.11.0, changelog, README install pins and plugin manifests; [release au
 
 ## [2026-12-08] test | stranger end-to-end on 0.11.0
 Pass on every rubric check against npm `next`, Terra low; the 0.10.0 system-Python gate finding is fixed. Filed 138 after the first attempt hit a tarball 404 just after publish.
+
+## [2026-12-09] implement | lint skill coverage in the README and workflows guide
+Require a README skills-table row for each deployed skill and a workflows heading for each deployed slash-only skill. Filled the missing durable-subagents row and documented the unattended build workflow.

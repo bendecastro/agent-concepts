@@ -180,7 +180,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-tdd](concepts/bc-tdd/body/SKILL.md) | Test-driven development: write the test first and watch it fail, then write the code. Logic with clear rules also gets tests that try many inputs automatically; formal proof only where you turn it on. | automatically |
 | [bc-executing-plans](concepts/bc-executing-plans/body/SKILL.md) | Works through a written plan step by step in the current session. | automatically |
 | [bc-subagent-driven-development](concepts/bc-subagent-driven-development/body/SKILL.md) | Works through a written plan by giving each step to a fresh helper agent, with a review after each one. | automatically |
-| [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | `/bc-pipeline-to-done` |
+| [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | [`/bc-pipeline-to-done`](docs/guides/workflows.md#bc-pipeline-to-done) |
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
@@ -259,6 +259,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 |---|---|---|
 | [bc-swarm](concepts/bc-swarm/body/SKILL.md) | Splits a big investigation across multiple helper agents working in parallel, and saves each result to a file so nothing is lost if a session dies. | [`/bc-swarm`](docs/guides/workflows.md#bc-swarm) |
 | [bc-dispatching-parallel-agents](concepts/bc-dispatching-parallel-agents/body/SKILL.md) | How to hand separate tasks to several agents at once: what each one needs to know and how to put their results together. | automatically |
+| [bc-durable-subagents](concepts/bc-durable-subagents/body/SKILL.md) | Keeps subagent work recoverable by recording where results and commits are saved, and checks for those records before restarting interrupted work. | automatically |
 
 **Council skills** (Pi only; need [`pi-subagents`](https://www.npmjs.com/package/pi-subagents)): put the same question to several models and have them cross-examine each other's answers. Each council skill wraps a parent skill through the advisor council.
 

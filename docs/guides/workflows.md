@@ -21,6 +21,7 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
 | At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
+| When work is ready and you want it built while you are away | [bc-pipeline-to-done](#bc-pipeline-to-done) |
 | When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
 
@@ -106,6 +107,15 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **Example:** `/bc-prototype Should the filter panel be a sidebar, a top bar or a popover?` gives three switchable versions on one page.
 
 ## At a set point in your work
+
+### bc-pipeline-to-done
+
+- **When:** after you have settled the plan and marked work ready for an agent, and you want it built while you are away.
+- **Start:** `/bc-pipeline-to-done` (slash command only). Use `max-iters` to cap the run or `max-parallel=1` to build one item at a time.
+- **What it asks:** which queue to drain if both local work items and GitHub issues are ready. It settles any required push permission before the run.
+- **What you get:** claimed work built in separate worktrees, checked and independently reviewed before the driver lands it. A question that needs your judgment parks that item rather than stopping the queue.
+- **What gets filed:** completed steps and their results go on the work item, or the GitHub issue is closed after its change lands. Items waiting on you record the blocker instead. See the [planning loop guide](pipeline.md#the-two-halves) for details.
+- **Example:** after `/bc-plan-to-pipeline` marks the first item ready, run `/bc-pipeline-to-done max-parallel=1` to build and review ready work one item at a time.
 
 ### bc-self-improve
 

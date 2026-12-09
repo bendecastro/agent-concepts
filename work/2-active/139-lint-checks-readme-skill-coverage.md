@@ -28,7 +28,7 @@ Ready for agent: yes
 
 ## Steps
 
-- [ ] Add the two lint checks with their tests, write the `bc-pipeline-to-done` workflows section, and confirm lint is clean on the tree.
+- [x] Add the two lint checks with their tests, write the `bc-pipeline-to-done` workflows section, and confirm lint is clean on the tree.
 
 ## Outcome
 

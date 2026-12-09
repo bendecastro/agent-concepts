@@ -299,6 +299,33 @@ def lint_concepts(issues: list[Issue], index: str) -> None:
             issues.append(Issue("WARN", f"{rel(cdir)} has no markdown tests"))
 
 
+def lint_skill_documentation(issues: list[Issue]) -> None:
+    readme = ROOT / "README.md"
+    readme_text = strip_fenced_code(read(readme)) if readme.is_file() else ""
+    skill_table = re.search(r"^### The skills, stage by stage[ \t]*\n(.*?)(?=^## |\Z)", readme_text, re.M | re.S)
+    readme_links = {
+        link.split("#", 1)[0].removeprefix("./")
+        for row in (skill_table[1].splitlines() if skill_table else [])
+        if re.match(r"^[ \t]*\|.*\|", row)
+        for link in markdown_links(row)
+    }
+
+    workflows = ROOT / "docs/guides/workflows.md"
+    workflows_text = strip_fenced_code(read(workflows)) if workflows.is_file() else ""
+    workflow_heading_words = {
+        word for heading in re.findall(r"^###[ \t]+(.+)$", workflows_text, re.M)
+        for word in re.findall(r"[\w-]+", heading)
+    }
+
+    for name in public_skills.public_skills(ROOT):
+        skill = f"concepts/{name}/body/SKILL.md"
+        if skill not in readme_links:
+            issues.append(Issue("ERROR", f"{name}: missing skill table row in README.md"))
+        fields = parse_frontmatter(read(ROOT / skill)) or {}
+        if fields.get("disable-model-invocation") == "true" and name not in workflow_heading_words:
+            issues.append(Issue("ERROR", f"{name}: missing ### heading in docs/guides/workflows.md"))
+
+
 def lint_status(issues: list[Issue]) -> None:
     concepts_dir = ROOT / "concepts"
     if not concepts_dir.exists():
@@ -1217,6 +1244,7 @@ def main() -> int:
     lint_cross_concept_links(issues)
     lint_repeated_text(issues, ROOT)
     lint_concepts(issues, index)
+    lint_skill_documentation(issues)
     lint_status(issues)
     lint_status_doc(issues)
     lint_relationships(issues)
