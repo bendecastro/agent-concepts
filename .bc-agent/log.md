@@ -3035,3 +3035,6 @@ The integrated master passed the full GitHub gate and both fresh-install jobs. T
 
 ## [2026-12-09] test | v0.12.0 kernel deletion audit
 Blind Terra low trials supported a 113-line cap. Removed the clauses that held under temptation; kept the written diagnosis before replay and the consolidated failure summary after blind failures. The release report records each run.
+
+## [2026-12-09] implement | v0.12.0 kernel deletion audit review follow-up
+Preserved the grader excerpts that survived scratch cleanup, quoted the dirty-checkout and disputed-fact prompts, and documented the grading corrections and rule ownership without changing kernel instructions.
