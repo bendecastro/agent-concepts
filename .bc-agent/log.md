@@ -3029,3 +3029,6 @@ Kept the item active: the gate found inherited work-index copy drift and the rel
 
 ## [2026-12-09] test | migrate a legacy Python gate without dropping existing checks
 Terra low passed with the unchanged migration guide on an older inventory-checking gate; blind ran stale tests after provisioning failed. Independent clean-checkout replay confirmed early preflight, dependent-test skipping and preservation of both existing independent checks.
+
+## [2026-12-09] test | Gate passes for the long-run test and gate lessons
+The integrated master passed the full GitHub gate and both fresh-install jobs. The minor release waits on the private-versus-public reports and kernel deletion audit.

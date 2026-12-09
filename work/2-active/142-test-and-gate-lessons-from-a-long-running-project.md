@@ -20,17 +20,19 @@ Source: owner request after a drain of a browser-extension project
 
 - [x] Apply the two review fixes and rerun the targeted scaffold tests (161 passed, 4 skipped).
 - [x] Pressure-test the legacy Python gate migration with and without the guide.
-- [ ] Verify the integrated tree with the full gate and fresh-install test.
+- [x] Verify the integrated tree with the full gate and fresh-install test.
 
 Review: approved by reviewer at b5386dcf..1ffaeaaa 2026-12-09
-Gate: fail full gate at b44e23d81315ea4d9da0d55c7040a7a795fb78f3 2026-12-09
+Gate: pass — full gate and Ubuntu/macOS fresh-install jobs on master at 6311702f9033508f8359aa11d2a62f71529796a6 ([GitHub Actions](https://github.com/bendecastro/agent-concepts/actions/runs/48379506394)), 2026-12-09.
 Rounds: 0 blocking reviews, 0 replans
 
 All six with-concept scenarios held on Terra low, including the offload control. Audit and offload also passed blind. The kernel and scaffold needed wording tunes; results and transcripts are linked from each concept.
 
-The [GitHub gate](https://github.com/bendecastro/agent-concepts/actions/runs/48371742116) failed the byte-identity check for the repository and scaffold work-index scripts (898 passed, 5 skipped). Only the scaffold copy has the new attribution check; the differing blobs predate this item and are unchanged from its base. The offloaded gate stopped at lint because the execution host has dangling local skill symlinks. Keep this item active until the integrated checks pass.
+The [earlier GitHub gate](https://github.com/bendecastro/agent-concepts/actions/runs/48371742116) failed the byte-identity check for the repository and scaffold work-index scripts (898 passed, 5 skipped). Only the scaffold copy had the new attribution check; the differing blobs predated this item. The offloaded gate stopped at lint on dangling local skill symlinks. Commit `3d9c95c5` synced the work-index copies; on `6311702f`, the [full gate](https://github.com/bendecastro/agent-concepts/actions/runs/48379506394/job/148573322432) and fresh installs on [Ubuntu](https://github.com/bendecastro/agent-concepts/actions/runs/48379506394/job/148573323146) and [macOS](https://github.com/bendecastro/agent-concepts/actions/runs/48379506394/job/148573323151) passed.
 
-The legacy Python gate branch of the [migration guide](../../concepts/bc-setup-project/body/MIGRATIONS.md#python-gates-that-install-into-system-python) held on Terra low without a wording change ([scenario, results and replay](../../concepts/bc-setup-project/tests/pressure-legacy-python-gate-migration-results-2026-12-09.md)). On a synthetic ops project with the older stage signature, both arms passed clean quick and full runs. Blind checked requirements late and ran stale unit tests after a failed install; with the guide, the gate preflighted the input, skipped dependent tests on install failure, and kept the independent schema and bundle checks and their failure reasons. This clears the migration pressure-test blocker; the integrated gate and fresh-install step is separate.
+The legacy Python gate branch of the [migration guide](../../concepts/bc-setup-project/body/MIGRATIONS.md#python-gates-that-install-into-system-python) held on Terra low without a wording change ([scenario, results and replay](../../concepts/bc-setup-project/tests/pressure-legacy-python-gate-migration-results-2026-12-09.md)). On a synthetic ops project with the older stage signature, both arms passed clean quick and full runs. Blind checked requirements late and ran stale unit tests after a failed install; with the guide, the gate preflighted the input, skipped dependent tests on install failure, and kept the independent schema and bundle checks and their failure reasons. This clears the migration pressure-test blocker.
+
+**Release blocker (v0.12.0):** The new `work_index.py --place` command calls for a minor release. The [release guide](../../docs/guides/releasing.md#before-you-tag) requires three private-versus-public comparison reports and a fresh kernel deletion audit for a minor release. Those are pending. The release's local personal-terms scan also reports five errors in the unchanged [drafts and ready work folders item](203-drafts-and-ready-work-folders.md), which is owned by a separate session. Keep this item active and do not bump or tag until the audit evidence is recorded and the local release checks can pass.
 
 ## Outcome
 
