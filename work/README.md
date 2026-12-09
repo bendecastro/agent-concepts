@@ -24,7 +24,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
-| 2 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
+| 2 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |
+| 3 | [135-ssh-login-for-pi-on-a-remote-machine](1-planned/135-ssh-login-for-pi-on-a-remote-machine.md) | planned | — | — | the 0.11.0 private-versus-public comparison found that the maintainer's private notes explain how to finish a browser-based CLI login when the CLI runs on a re… | — |
 
 - [Ideas](0-ideas.md): 12, no review recorded
 - [Done](3-done/): 128
