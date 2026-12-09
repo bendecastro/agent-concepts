@@ -670,8 +670,14 @@ rule in `.bc-agent/AGENTS.md`.
 Arrived in: unreleased
 
 Since 2026-12-09 `work_index.py --place` places missing or wrong-tier items in `work/order.md`
-without reordering other entries. Check: `grep -n "def place_owner_order" .bc-agent/scripts/work_index.py`
-prints nothing. To adopt it:
+without reordering other entries. Apply this migration if either check finds an older scaffold:
+
+- Script: `grep -nF -- '"--place"' .bc-agent/scripts/work_index.py` prints nothing.
+- Work items rule: `grep -n -A 18 -F 'Never reorder \`work/order.md\`' .bc-agent/AGENTS.md` shows
+  that the project still tells agents to add or move the line by hand instead of running `--place`.
+  If the project renamed the rule, read its placement instructions under Work items directly.
+
+To adopt it:
 
 1. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
 2. In `.bc-agent/AGENTS.md`, replace the “Never reorder `work/order.md`” rule in Work items with the rule from a fresh scaffold.

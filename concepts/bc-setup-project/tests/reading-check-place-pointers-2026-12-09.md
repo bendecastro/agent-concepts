@@ -5,8 +5,9 @@ Item: `140-work-index-places-new-items`. Compared the changed clauses against `6
 ## Filing and refusal (`bc-file-findings`, step 2)
 
 - Old: “Place each new item in `work/order.md` where the project's work-item rules say, and run `.bc-agent/scripts/work_index.py --check` until it passes.”
-- New: “Run `python3 .bc-agent/scripts/work_index.py --place`, regenerate the table with the same command without flags, then run it with `--check`. If `--place` refuses, stop and ask the owner, quoting its error.”
-- **PASS.** After filing, use the fixed command sequence instead of manual placement and repeated checks. Refusal has its own one-sentence rule at that command result: stop and ask with the error, not another attempt or a manual repair. The existing loaders still use the same filing and planning handoff; the stop prevents reaching it with an invalid order.
+- New: “Run `python3 .bc-agent/scripts/work_index.py --place`. If `--place` refuses, stop and ask the owner, quoting its error. Regenerate the table with the same command without flags, then run it with `--check`. Commit only after `--check` passes.”
+- **PASS — placement refusal.** If `--place` fails, stop and ask with the error; do not retry, repair by hand, or reach the commit step.
+- **PASS — final check gates the commit.** If placement succeeds but `--check` fails independently (for example, on an archived item with no Outcome), do not commit. If the check passes, proceed to the commit in step 3 and the existing planning handoff in step 4.
 
 ## Filing fallbacks (each skill's “Else:”)
 
@@ -42,6 +43,7 @@ Item: `140-work-index-places-new-items`. Compared the changed clauses against `6
 ## Reference wording (`bc-setup-project`)
 
 - `MIGRATIONS.md`, Ready/needs-plan tiers, step 4: old “Run `python3 .bc-agent/scripts/work_index.py --check`, move any out-of-tier line in `work/order.md` where it says, and rerun `python3 .bc-agent/scripts/work_index.py`.” New “Run `python3 .bc-agent/scripts/work_index.py --place`, then regenerate with `python3 .bc-agent/scripts/work_index.py`.”
-- `MIGRATIONS.md`, Remove the old line: old “then run `work_index.py --check` and insert the line where it says.” New “Then place it with `work_index.py --place` from the current scaffold.” The new `--place` migration names both the script copy and the rule copy for existing projects.
+- `MIGRATIONS.md`, Remove the old line: old “then run `work_index.py --check` and insert the line where it says.” New “Then place it with `work_index.py --place` from the current scaffold.” The `--place` migration applies if either check finds drift: a pre-placement script, or a Work items rule that still directs manual placement even with a current script. It names both copy steps for existing projects.
 - `scaffold-output.md`: old “`work_index.py --check` places a missing or out-of-tier item”; new “`work_index.py --place` places a missing or out-of-tier item”.
+- `index.md`, `bc-setup-project`: the catalog now says `--place` edits `work/order.md` and `--check` verifies it, matching the CLI's write and verification paths.
 - **N/A for the discipline test bar; reference text matches.** These passages describe the tool and adoption steps, not an additional filing decision.

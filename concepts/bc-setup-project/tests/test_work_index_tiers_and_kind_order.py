@@ -475,6 +475,25 @@ def test_place_refuses_unfixable_order_without_writing(tmp_path, order, error):
     assert (tmp_path / "work/order.md").read_bytes() == order.encode()
 
 
+@pytest.mark.parametrize(("blocker", "error"), [
+    ("999-typo", "names unknown item 999-typo"),
+    ("003-dropped", "names dropped item 003-dropped"),
+    ("002-new", "names the item itself"),
+])
+def test_place_refuses_invalid_blocker_without_writing(tmp_path, blocker, error):
+    order = b"1. 001-blocker\n"
+    fixture(tmp_path, {
+        "work/1-planned/001-blocker.md": item(kind="feature"),
+        "work/1-planned/002-new.md": item(kind="security", blocked_by=blocker),
+        "work/4-dropped/2026-12/003-dropped.md": "# Dropped\n\n## Outcome\n\nDropped by owner.\n",
+        "work/order.md": order.decode(),
+    })
+    result = run(tmp_path, "--place")
+    assert result.returncode == 1, result.stdout
+    assert f"1-planned/002-new.md: Blocked by {error}" in result.stderr
+    assert (tmp_path / "work/order.md").read_bytes() == order
+
+
 def test_place_then_regenerate_passes_check_and_place_is_now_silent(tmp_path):
     fixture(tmp_path, {
         "work/1-planned/001-bug.md": item(kind="bug"),

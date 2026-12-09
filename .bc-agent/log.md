@@ -3005,3 +3005,6 @@ Require a README skills-table row for each deployed skill and a workflows headin
 
 ## [2026-12-09] implement | review fixes for work-index placement and workflow guidance
 Recorded the placement reading check, corrected the starter-items rubric, added the `--place` migration, and synced the local scaffold rule and script copies. Put the reviewer clause after its rationale and gave the unattended build workflow its own section.
+
+## [2026-12-09] implement | re-review fixes for placement and skill documentation
+Reject invalid blockers before placement and ignore HTML comments in both skill-documentation scans. Require a passing final check before committing filed findings, and correct the placement migration and catalog.

@@ -445,21 +445,28 @@ def item_tiers(open_items: dict[str, dict], waits: dict[str, list[str]]) -> dict
     }
 
 
-def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
-                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[dict]:
-    open_items = {i["name"]: i for i in items}
-    closed = closed_names(work)
-    rank, errors = read_owner_order(work, open_items, closed)
+def blocker_name_errors(items: list[dict], closed: dict[str, str]) -> list[str]:
+    open_names = {i["name"] for i in items}
+    errors = []
     for i in items:
         for b in i["blockers"]:
             if b == i["name"]:
                 errors.append(f"{i['path']}: Blocked by names the item itself")
-            elif b in open_items:
+            elif b in open_names:
                 continue
             elif b not in closed:
                 errors.append(f"{i['path']}: Blocked by names unknown item {b}")
             elif closed[b] == "4-dropped":
                 errors.append(f"{i['path']}: Blocked by names dropped item {b}; change the plan")
+    return errors
+
+
+def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
+                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[dict]:
+    open_items = {i["name"]: i for i in items}
+    closed = closed_names(work)
+    rank, errors = read_owner_order(work, open_items, closed)
+    errors += blocker_name_errors(items, closed)
     if errors:
         raise WorkIndexError("\n".join(errors))
     waits = {n: [b for b in i["blockers"] if b in open_items] for n, i in open_items.items()}
@@ -600,8 +607,12 @@ class OrderPlacement(NamedTuple):
 def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
                      kind_bands: tuple[frozenset[str], ...]) -> tuple[list[OrderPlacement], list[str]]:
     """Compute the placements and the errors that placement cannot fix."""
-    items = {i["name"]: i for i in (read_item(work, f, n, stages) for f in ("2-active", "1-planned") for n in entries(work, f))}
-    rank, errors = parse_owner_order(text, items, closed_names(work))
+    open_entries = [read_item(work, f, n, stages) for f in ("2-active", "1-planned") for n in entries(work, f)]
+    items = {i["name"]: i for i in open_entries}
+    closed = closed_names(work)
+    rank, errors = parse_owner_order(text, items, closed)
+    if blocker_errors := blocker_name_errors(open_entries, closed):
+        return [], errors + blocker_errors
     waits = {n: [b for b in i["blockers"] if b in items] for n, i in items.items()}
     cycle = find_cycle(waits)
     if cycle:
