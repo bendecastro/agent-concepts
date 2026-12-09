@@ -1,0 +1,20 @@
+# Test and gate lessons from a long-running project
+
+Why: a project with a mature full gate learned, by wasting long gate runs, lessons the public skills do not yet carry: a long run that discovers a missing input only at its end, reruns started on a guess while the log stated the cause, a wrapper that changed the run's environment, freshness rules that counted bookkeeping commits as code, and flaky tests patched with waits. The owner asked to generalise them for any kind of project (2026-12-09).
+Done when: the six edits below are in the canonical bodies, written project-neutrally (no durations, tools or numbers from the source project), each changed discipline branch has a pressure scenario that held with the concept and an away fixture, and an independent review approved the batch.
+Stage: now
+Blocked by: nothing
+Kind: tests
+Source: owner request after a Manicule drain, 2026-12-09
+
+## Steps
+
+- [ ] agent-kernel Verification: after a failed long run, read the failing stage's stated reason and write the cause down before any rerun; rerun the cheapest check that tests that cause; "noise" only when the log shows it.
+- [ ] bc-audit-tests-and-ci: audit lenses for late-failing preconditions, failure summaries without causes, freshness rules that count bookkeeping as code, wrappers that change the run's environment.
+- [ ] bc-setup-project scaffold gate: check required inputs at start and fail fast; the summary names each failed stage's reason.
+- [ ] bc-performance-guardrails: a gate's timing miss is judged against a baseline pinned at start and measured on the same host, interleaved; no baseline means not comparable, detected at start.
+- [ ] bc-diagnosing-bugs: flaky tests: wait on the completion signal, check whether the race is in the product, a retry or longer wait is not a fix.
+- [ ] bc-safe-runs: offload the stages a project's runner already offloads, not the whole runner; before applying your own rule to a documented procedure, check whether the procedure already handles that concern.
+
+## Outcome
+

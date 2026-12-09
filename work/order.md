@@ -110,3 +110,4 @@
 110. 106-pipeline-review-only-step
 111. 129-work-index-check-refuses-badly-closed-items
 112. 135-ssh-login-for-pi-on-a-remote-machine
+113. 142-test-and-gate-lessons-from-manicule
