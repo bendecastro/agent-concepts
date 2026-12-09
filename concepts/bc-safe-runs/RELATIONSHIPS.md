@@ -42,7 +42,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
 - incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
-  Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
+  Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [bc-durable-subagents/body/SKILL.md](../bc-durable-subagents/body/SKILL.md)
 
 - incoming from [bc-executing-plans](../bc-executing-plans/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
@@ -68,6 +68,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#rules)
+
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): adapts this concept — required, when visible-layout scaffold writes its full gate invocation guidance.
+  The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages.
+  Source: [bc-setup-project/CONCEPT.md](../bc-setup-project/CONCEPT.md#design-decisions)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.

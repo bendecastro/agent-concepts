@@ -18,6 +18,12 @@ Limit = today's median + noise allowance. Use the spread you measured as the all
 
 This is a ratchet: it accepts what the project already is and stops it getting worse. When an improvement is verified (median clearly better than the limit, across fresh runs), lower the limit to the new median plus the allowance in the same commit.
 
+## Comparing a gate timing miss
+
+Judge a gate timing miss against an independent baseline pinned before the run starts. Check its availability then, even if comparison runs only on a miss. If the baseline is missing or unusable, report **not comparable** at startup; do not treat that as a pass or as evidence of noise.
+
+On a miss, measure the pinned baseline and the candidate on the same host with the same workload and comparable conditions, alternating their samples rather than running each in a separate block. Keep the samples and verdict. Why: a moving baseline or changing host load can make a real regression look like noise. This comparison judges timing, not correctness failures, and does not loosen an owner-chosen limit.
+
 ## Recording
 
 On the guardrails page, the source of a measured limit is the date, the run count, the median and the allowance, for example "agent's choice, measured 2026-11-25: 10 runs, median 412 ms, allowance 30 ms".

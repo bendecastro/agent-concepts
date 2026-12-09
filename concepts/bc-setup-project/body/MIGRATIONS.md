@@ -18,10 +18,14 @@ replace that install and the test invocation together. Keep the project's declar
 group or requirements file. Use its declared environment command if it has one; otherwise
 copy the **First Python test dependency** recipe from a newly scaffolded
 `.bc-agent/conventions/validation.md`, adapt it to the existing test command, and add `/.venv/`
-to the root `.gitignore`. Update the existing validation page to name those commands.
-Keep unrelated gate stages and ensure quick mode provisions the same dependencies if it runs
-those tests. Run `scripts/gate quick` and `scripts/gate` from a clean checkout without shell
-activation; the commands must not install into system Python.
+to the root `.gitignore`. If the existing gate does not have the recipe's `require` helper
+and reason-bearing `stage` signature, adapt the recipe to that gate or merge the helpers
+from a fresh scaffold and update its existing `stage` calls. Check required inputs before
+expensive work and keep provisioning failures separate from test failures. Update the
+existing validation page to name those commands. Keep unrelated gate stages and ensure quick
+mode provisions the same dependencies if it runs those tests. Run `scripts/gate quick` and
+`scripts/gate` from a clean checkout without shell activation; the commands must not install into
+system Python.
 
 ## Closed work items and pre-commit
 

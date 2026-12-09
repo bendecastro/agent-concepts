@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
+test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
 tested: 2026-12-08
 deployed: 2026-06-21
 ---
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 Model-invoked debugging discipline for hard bugs and performance regressions: build a tight red-capable feedback loop, reproduce/minimise, rank falsifiable hypotheses, instrument, fix with regression coverage, and clean up.
 
 ## Design decisions
+
+- **Gate lessons (2026-12-09).** Reproduce a flaky test long enough to distinguish a premature assertion from a product race. A completion signal makes the test honest; it cannot substitute for a product fix.
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
@@ -25,12 +27,15 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 ## Provenance
 
+- [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - [mattpocock/skills](https://github.com/mattpocock/skills) — upstream Matt Pocock `diagnosing-bugs/SKILL.md` captured 2026-06-21.
 - [obra/superpowers `skills/systematic-debugging/`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/systematic-debugging/) — root-cause-first iron law, four-phase debugging loop, tracing/defense-in-depth/condition-waiting support files, and pressure-test examples; absorbed as reinforcement rather than a duplicate concept.
 - `concepts/bc-tdd/` — related red-green mechanics once the regression seam exists.
 - `concepts/bc-improve-codebase-architecture/` — follow-up when a bug exposes a bad seam.
 
 ## Tests
+
+- [Gate lesson pressure scenario](tests/pressure-flaky-test-completion-signal.md): pending both arms on the away fixture; no consumer run recorded.
 
 [Supplied-target pressure results](tests/pressure-target-results-2026-12-08.md): Terra low recorded the target and repeated baseline before changing code, and judged the result on the same workload. The blind baseline already held the requested checks.
 [Missing-target pressure results](tests/pressure-target-branches-results-2026-12-08.md): the skill used the measured earlier version or withheld a fixed claim in 3/3 runs, versus 0/3 blind.

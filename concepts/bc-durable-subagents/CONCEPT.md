@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
 tested: 2026-12-08
 deployed: 2026-12-07
 ---
@@ -24,6 +24,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
 
+- **Gate lessons (2026-12-09).** The integrated-tree guide delegates gate invocation to safe runs; the wake, exact-tree evidence and parallel review rules do not change.
+
 - **Stall check reads log age, not the status line (2026-12-08).** `pi.md` failure modes: before you call a child healthy, check how old its `output-0.log`/`events.jsonl` are. Over about 10 minutes with no long command running means it is stalled. Why: pi-subagents status showed "last activity now" for a worker that had hung about 40 minutes on one model request, and the parent told the owner all was fine. Checking the timestamps is mechanical; deciding whether a command explains the silence and whether to interrupt and resume the same run is not. The [pressure scenario](tests/scenario-stall-log-age.md) and its [results](tests/pressure-stall-log-age-results-2026-12-08.md) cover both judgments.
 
 - **Load recovery and the full gate only when needed (2026-12-08, item 121).** The entry retains both headings as pointers. The recovery ladder and gate details move verbatim; Pi launch mechanics and the integration contract stay where they were.
@@ -43,6 +45,7 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Provenance
 
+- [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - [bc-swarm CONCEPT](../bc-swarm/CONCEPT.md) (formerly `bc-delegate-investigation`): every rule's origin, incidents and earlier pressure runs.
 - Work item `053-split-swarm-and-durable-subagents` (requirements for the split).
 - Private-to-public audit 2026-11-28 (run folder `2026-11-28-private-to-public`: `rules.md` item 2 and the gap "todo tool portability", `pi-ext.md` item 1) and work item `071-obligations-without-todo-tool`: the obligations-file fallback and the report-time re-check.
@@ -51,6 +54,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 - Launch `skill` list replaces the role's defaults (work item `075-launch-skill-replaces-defaults`; private-to-public audit 2026-11-28, run folder `2026-11-28-private-to-public`, `concepts.md` item 6): confirmed on stock `pi-subagents` 0.90.0 from npm (`npm pack pi-subagents`), whose runtime resolves a child's skills as `options.skills ?? agent.skills ?? []` (`bundle/chunk-AJWRYQPH.js:6729`, `src/runs/foreground/execution.js:1792`; async path `params.skills ?? agentConfig.skills ?? []`) and whose `docs/agents.md` calls a runtime `skill` an override. The stock built-in roles declare no `skills:`, so the defaults at stake are those a user configures in an agent file or `subagents.agentOverrides`.
 
 ## Tests
+
+- [Gate lesson pressure scenario](../bc-safe-runs/tests/pressure-use-documented-stage-offload.md): pending both arms on the away fixture; no consumer run recorded.
 
 Moved here with their rules (history stays valid; they were run against the pre-split body):
 [todo/manifest](tests/pressure-todo-manifest.md), [inline storage](tests/pressure-inline-storage-2026-11-25.md),

@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
-  Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
+  Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

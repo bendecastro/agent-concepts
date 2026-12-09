@@ -29,6 +29,8 @@ Why: a static check is fast and never flaps, so it can run on every change; a dy
 
 Run cheap static and artifact checks **every change**. For a dynamic check that takes minutes, run its short form every change when one exists, and the full form **before a release** or **on demand**. Choose by how often the risk occurs and what a late catch costs. If the owner says “never miss it” and asks for the slow form on every change, keep protection at the cadence the risk needs and explain the trade-off; do not turn urgency into an unconditional slow gate. Use a flag or mode in the same gate script for the slower form; a smoke check need not catch everything a full run catches. Name the full form's command among the project's release checks (the validation page's Release section, where it has one) in the same change, so a release runs it. Why: a check on a rare risk that runs on every change makes every change wait, and a full form nobody is told to run protects nothing.
 
+To judge a gate timing miss, follow [the baseline comparison method](measuring.md#comparing-a-gate-timing-miss).
+
 ## Set a limit without asking
 
 Do not ask the owner for a number. Choose it yourself, record it as the agent's choice the owner may change, and list it as one FYI line in your report. Why: the goal is that guardrails exist, not sign-off; one recorded number is one edit for the owner to change.

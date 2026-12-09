@@ -23,7 +23,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [142-test-and-gate-lessons-from-manicule](2-active/142-test-and-gate-lessons-from-manicule.md) | active | — | — | a project with a mature full gate learned, by wasting long gate runs, lessons the public skills do not yet carry: a long run that discovers a missing input onl… | 0/6 |
+| 1 | [142-test-and-gate-lessons-from-manicule](2-active/142-test-and-gate-lessons-from-manicule.md) | active | — | — | a project with a mature full gate learned, by wasting long gate runs, lessons the public skills do not yet carry: a long run that discovers a missing input onl… | 6/6 |
 | 2 | [138-stranger-soak-waits-for-published-tarball](1-planned/138-stranger-soak-waits-for-published-tarball.md) | planned | — | — | on the 0.11.0 soak the first stranger run started as soon as the registry listed 0.11.0 on `next`, but the tarball URL still returned 404 for about three more… | — |
 | 3 | [136-size-preventive-processes-to-intent](1-planned/136-size-preventive-processes-to-intent.md) | planned | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | — |
 | 4 | [137-docs-state-run-timing-as-triggers](1-planned/137-docs-state-run-timing-as-triggers.md) | planned | — | — | the workflows guide told readers to run skills "about once a week", "once a month" and "every few weeks" when no skill or tool set those intervals. | — |

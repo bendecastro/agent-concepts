@@ -107,7 +107,9 @@ class TestGateProbe(unittest.TestCase):
 
     (root / "requirements-test.txt").write_text("gate-probe==2.0\n")
     failed_install = run(gate, "quick")
-    assert failed_install.returncode != 0 and "failed stages: unit" in failed_install.stderr
+    assert failed_install.returncode != 0
+    assert 'test-dependencies: could not install declared test dependencies' in failed_install.stderr
+    assert '== unit' not in failed_install.stdout
     assert "ran isolated unit test" not in failed_install.stdout
 
     shutil.rmtree(root / ".venv")

@@ -818,9 +818,13 @@ when it passes. Why: a minute here saves a full gate run that a fast suite would
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
-so CI runs the same file on a clean checkout. It runs every stage even after one fails and
-ends with a list of the failed stages, so one run shows every failure. Start it in the background with a wake, through
-the machine's offload wrapper if its agent instructions name one; otherwise run the script directly.
+so CI runs the same file on a clean checkout. Check required inputs before expensive stages,
+even inputs only used on a failure path. Stop if a required input for the selected mode is
+missing. Once ready, the gate runs independent stages even after one fails and lists each
+failed stage with its reason in the summary. Skip checks whose prerequisite failed.
+Why: missing inputs can waste a full run, and a list of names alone can hide why it failed.
+Start it in the background with a wake, through the machine's offload wrapper if its agent
+instructions name one and the gate does not already offload its stages; otherwise run the script directly.
 Budget 300 s, measured, not enforced:
 pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
 an over-budget run must finish and count toward the two-in-a-row rule.
@@ -854,17 +858,16 @@ declared `requirements-test.txt` and unittest; substitute the project's test com
 `pyproject.toml` test extra, use `-m pip install '.[test]'` instead of `-m pip install -r requirements-test.txt`.
 
 ```sh
-python_unit() {
+python_test_environment() {
   if [[ ! -x .venv/bin/python ]] || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
-    python3 -m venv .venv || {
-      echo 'scripts/gate: cannot provision .venv; install venv/ensurepip support for python3, then retry.' >&2
-      return 1
-    }
+    python3 -m venv .venv
   fi
-  .venv/bin/python -m pip install -r requirements-test.txt &&
-    .venv/bin/python -m unittest discover
 }
-stage unit python_unit
+require test-requirements 'requirements-test.txt is not readable' test -r requirements-test.txt
+if stage test-environment 'could not provision .venv; check venv/ensurepip support' python_test_environment &&
+   stage test-dependencies 'could not install declared test dependencies' .venv/bin/python -m pip install -r requirements-test.txt; then
+  stage unit 'unit test command failed; see unit output' .venv/bin/python -m unittest discover
+fi
 ```
 
 Run any other checks that use these dependencies through the same interpreter, only after successful
@@ -912,34 +915,43 @@ The `bc-tdd` skill defines these levels.
 # with a test command fills it in.
 GATE_SCRIPT = """#!/usr/bin/env bash
 # Full gate: every check the integrated tree must pass, run directly (no offload wrapper here) so
-# CI runs this file unchanged. Agents run it through the machine's offload wrapper if its agent
-# instructions name one; otherwise run the script directly.
+# CI runs this file unchanged. For local invocation follow the project's validation page.
 # Stages and owners: .bc-agent/conventions/validation.md
 # Python test dependency setup: .bc-agent/conventions/validation.md#first-python-test-dependency
-# `scripts/gate quick` runs the fast stages only. Every stage runs even after one fails, and the
-# summary lists all failures, so one run shows every failure.
+# `scripts/gate quick` runs the fast stages only.
 set -uo pipefail
 
 failed=()
-stage() {  # stage <name> <command...>
+stage() {  # stage <name> <failure reason> <command...>
   echo "== $1"
-  if ! "${@:2}"; then failed+=("$1"); fi
+  if "${@:3}"; then
+    return 0
+  else
+    failed+=("$1: $2 (exit $?)")
+    return 1
+  fi
+}
+fail_gate() {
+  echo 'scripts/gate: failed stages:' >&2
+  printf '  %s\\n' "${failed[@]}" >&2
+  exit 1
+}
+require() {  # same arguments as stage; stop before scheduling work
+  stage "$@" || fail_gate
 }
 
-# TODO: replace the lines below with the real steps, cheapest first, for example:
-# stage install <install command>
-# stage typecheck <typecheck command>
-# stage lint <lint command>
-# stage unit <all unit tests>
-stage todo sh -c 'echo "scripts/gate: no gate steps yet; fill in this file (see .bc-agent/conventions/validation.md)" >&2; exit 1'
+# When filling the stub, put required input checks here for the selected mode.
+# Example: require fixture 'sample.txt is not readable' test -r sample.txt
+# Add independent checks cheapest first. Name the failure reason, not just the stage.
+# Guard dependent stages with a successful prerequisite, e.g. if stage ...; then stage ...; fi.
+stage todo 'no gate steps yet; fill in this file (see .bc-agent/conventions/validation.md)' false
 if [ "${1:-}" != quick ]; then
   : # stage e2e <all browser/e2e tests>
   : # stage build <build command>
 fi
 
 if [ ${#failed[@]} -gt 0 ]; then
-  echo "scripts/gate: failed stages: ${failed[*]}" >&2
-  exit 1
+  fail_gate
 fi
 echo "scripts/gate: all stages passed"
 """

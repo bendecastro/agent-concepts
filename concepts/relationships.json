@@ -749,6 +749,15 @@
     },
     {
       "from": "bc-setup-project",
+      "to": "bc-safe-runs",
+      "relation": "adapts",
+      "required": true,
+      "when": "visible-layout scaffold writes its full gate invocation guidance",
+      "source": "concepts/bc-setup-project/CONCEPT.md#design-decisions",
+      "reason": "The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages."
+    },
+    {
+      "from": "bc-setup-project",
       "to": "bc-design",
       "relation": "hands_off",
       "required": false,
@@ -1130,7 +1139,7 @@
       "required": true,
       "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
       "source": "concepts/bc-durable-subagents/body/SKILL.md",
-      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed."
     },
     {
       "from": "bc-code-review",

@@ -47,6 +47,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
+- adapts `bc-safe-runs` — required, when visible-layout scaffold writes its full gate invocation guidance.
+  The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages.
+  Source: [CONCEPT.md](CONCEPT.md#design-decisions)
+
 - depends on `bc-tdd`'s contract — required, when generated visible-layout validation page.
   The generated test-levels section defers level definitions and the Level 2 trigger to tdd, and its commented Level 3 on/declined lines copy formal.md’s formats.
   Source: [body/scaffold.py](body/scaffold.py)

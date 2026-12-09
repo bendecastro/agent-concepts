@@ -9,12 +9,14 @@ Source: owner request after a Manicule drain, 2026-12-09
 
 ## Steps
 
-- [ ] agent-kernel Verification: after a failed long run, read the failing stage's stated reason and write the cause down before any rerun; rerun the cheapest check that tests that cause; "noise" only when the log shows it.
-- [ ] bc-audit-tests-and-ci: audit lenses for late-failing preconditions, failure summaries without causes, freshness rules that count bookkeeping as code, wrappers that change the run's environment.
-- [ ] bc-setup-project scaffold gate: check required inputs at start and fail fast; the summary names each failed stage's reason.
-- [ ] bc-performance-guardrails: a gate's timing miss is judged against a baseline pinned at start and measured on the same host, interleaved; no baseline means not comparable, detected at start.
-- [ ] bc-diagnosing-bugs: flaky tests: wait on the completion signal, check whether the race is in the product, a retry or longer wait is not a fix.
-- [ ] bc-safe-runs: offload the stages a project's runner already offloads, not the whole runner; before applying your own rule to a documented procedure, check whether the procedure already handles that concern.
+- [x] agent-kernel Verification: after a failed long run, read the failing stage's stated reason and write the cause down before any rerun; rerun the cheapest check that tests that cause; "noise" only when the log shows it.
+- [x] bc-audit-tests-and-ci: audit lenses for late-failing preconditions, failure summaries without causes, freshness rules that count bookkeeping as code, wrappers that change the run's environment.
+- [x] bc-setup-project scaffold gate: check required inputs at start and fail fast; the summary names each failed stage's reason.
+- [x] bc-performance-guardrails: a gate's timing miss is judged against a baseline pinned at start and measured on the same host, interleaved; no baseline means not comparable, detected at start.
+- [x] bc-diagnosing-bugs: flaky tests: wait on the completion signal, check whether the race is in the product, a retry or longer wait is not a fix.
+- [x] bc-safe-runs: offload the stages a project's runner already offloads, not the whole runner; before applying your own rule to a documented procedure, check whether the procedure already handles that concern.
+
+The implementation steps and away pressure scenarios are in place. The configured consumer runs and independent review are pending; the item remains active.
 
 ## Outcome
 

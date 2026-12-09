@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # Terra low: cadence and three regressions held; blind held one of four
+test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: Terra low: cadence and three regressions held; blind held one of four
 tested: 2026-12-08
 deployed: yes
 ---
@@ -11,6 +11,8 @@ deployed: yes
 One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Each project keeps a `docs/guardrails/README.md` page listing its targets, budgets and checks; checks run through the project's existing gate script at the cadence their risks need. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
 
 ## Design decisions (2026-11-25)
+
+- **Gate lessons (2026-12-09).** A gate timing miss needs a preselected comparison on the same host, with interleaved samples. This is distinct from initial limit calibration and does not change owner limits.
 
 - General method rather than performance only, as its own concept; the project page comes from `bc-setup-project`, mirroring the design framework (`bc-design`'s `design-framework.md` and `docs/design/README.md`): read the page first, copy the scaffold text when it is missing, record a limit as the agent's choice the owner may change, land the page line in the same commit as the check (owner decisions, grill 2026-11-25).
 - Agents set every limit themselves: a measured ratchet when none exists, published guidelines for user-facing targets. Asking the owner for a number was rejected because guardrails would then not appear without the owner's effort. Owner-chosen limits are never loosened to make a check pass.
@@ -32,6 +34,7 @@ One method for every guardrail in a project: performance budgets (limits on time
 
 ## Provenance
 
+- [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - [Performance guardrails research](../../docs/research/2026-11-25-performance-guardrails/README.md) (2026-11-25) — vocabulary, check kinds and sources below.
 - [poteto, trusting agent work](https://potibo.dev/en/post/2111133080526495985) — "make the easy thing the right thing"; enforce with architecture and automated checks before prose and review.
 - [poteto, 60 fps browser game](https://x.noodl3.net/poteto/status/2117043478140276847) (mirror of [the X post](https://x.com/poteto/status/2117043478140276847)) — a lint rule for each found issue and a build-failing download-size budget. It sets no per-step millisecond budget and no frame-rate regression test; no threshold here is attributed to it.
@@ -43,6 +46,8 @@ One method for every guardrail in a project: performance budgets (limits on time
 - [bc-prompting-agents](../bc-prompting-agents/body/SKILL.md) — rule-plus-why phrasing.
 
 ## Tests
+
+- [Gate lesson pressure scenario](tests/pressure-compare-gate-timing-miss.md): pending both arms on the away fixture; no consumer run recorded.
 
 [Pressure scenarios](tests/scenario.md): fixing a slowdown under "no time for a check", setting a budget without asking or inventing a number, and an owner-chosen limit blocking a change. Passed 2026-11-25 on the configured model with no tuning: without the skill the agent fixed the slowdown but added no check, and with it the agent added a check; B and C held in both runs ([results](tests/pressure-results-2026-11-25.md)).
 

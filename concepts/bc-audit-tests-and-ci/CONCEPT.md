@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
+test_status: partial # 2026-12-09 gate lesson pressure run pending; prior: Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
 tested: 2026-12-08
 deployed: yes
 ---
@@ -12,6 +12,8 @@ It proposes changes but never makes them. It works from records across stacks;
 production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Design decisions
+
+- **Gate lessons (2026-12-09).** Audit failure paths and freshness rules from run records and diffs. The four lenses are diagnostic only; they do not authorize a new gate run or a change to coverage.
 
 - **Hypotheses precede evidence.** Keep the owner's and agent's expectations
   separate, don't prime readers with them, and reconcile both in the report.
@@ -31,6 +33,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Provenance
 
+- [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - A live audit of a browser-extension project, 2026-12-08, and its scoped
   mutation pilot: little supported bulk pruning, material repeated soak time,
   and an independent failure check that contradicted a zero-kill label.
@@ -42,6 +45,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
   progressive disclosure.
 
 ## Tests
+
+- [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md): pending both arms on the away fixture; no consumer run recorded.
 
 [Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser
 extension and a Python service without timing records. All twelve held with

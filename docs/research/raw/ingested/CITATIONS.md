@@ -26,6 +26,7 @@ license permits it. The upstream link remains the authority. Every snapshot dire
 | `iso-24495-iplf` | [IPLF ISO standard](https://www.iplfederation.org/iso-standard/) + [ISO 24495-1 catalog](https://www.iso.org/standard/78907.html) | Citation only; no ISO text. Ingested → plain-language (2026-08-18). |
 | `kepano-obsidian-skills` | [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) | MIT; immutable snapshot at commit `a1dc48e68138490d522c04cbf5822214c6eb1202`; only `obsidian-markdown`, `obsidian-bases`, and `json-canvas` were adapted/deployed; `obsidian-cli` and `defuddle` remain evidence-only. |
 | `karpathy-llm-wiki.md` | [karpathy-llm-wiki.md](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) |  |
+| `long-run-test-and-gate-lessons.md` | Internal validation records from a browser-extension project | Sanitized summary of failure and recovery observations, 2026-12-09; ingested into the kernel and gate-related concepts. |
 | `mattpocockai-engineer-workshop-2026-project.md` | [mattpocockai-engineer-workshop-2026-project.md](https://github.com/mattpocock/ai-engineer-workshop-2026-project/tree/main) |  |
 | `mattpocockskills Skills for Real Engineers. Straight from my .claude directory..md` | [mattpocockskills Skills for Real Engineers. Straight from my .claude directory..md](https://github.com/mattpocock/skills) |  |
 | `obra-superpowers` | [obra/superpowers](https://github.com/obra/superpowers) | MIT (Jesse Vincent). Snapshot was at commit 6fd4507. |

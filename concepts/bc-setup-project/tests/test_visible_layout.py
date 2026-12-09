@@ -863,7 +863,8 @@ def test_validation_page_has_owned_stages_with_budgets(tmp_path, archetype):
     assert 'one full gate at a time' in full.lower()
     assert 'only the failing tests' in full
     assert 'known-flaky list' in full
-    assert 'every stage even after one fails' in full
+    assert 'Check required inputs before expensive stages' in full
+    assert 'runs independent stages even after one fails' in full
     quick = text.split('## Quick gate')[1].split('## Full gate')[0]
     assert 'scripts/gate quick' in quick and 'only\nwhen it passes' in quick
     assert 'two over-budget runs in a row' in full.lower()
@@ -887,15 +888,38 @@ def test_gate_template_reports_every_failed_stage_and_has_quick_mode(tmp_path):
     gate = root / 'scripts/gate'
     text = gate.read_text()
     todo = next(line for line in text.splitlines() if line.startswith('stage todo '))
-    text = text.replace(todo, 'stage first false\nstage second false')
-    text = text.replace('  : # stage e2e <all browser/e2e tests>', '  stage slow false')
+    text = text.replace(todo, "stage first 'schema is invalid' false\nstage second 'checks disagree' false")
+    text = text.replace('  : # stage e2e <all browser/e2e tests>', "  stage slow 'output differs' sh -c 'exit 9'")
     gate.write_text(text)
     full = subprocess.run([str(gate)], cwd=root, capture_output=True, text=True)
     assert full.returncode != 0
-    assert 'failed stages: first second slow' in full.stderr
+    assert 'first: schema is invalid (exit 1)' in full.stderr
+    assert 'second: checks disagree (exit 1)' in full.stderr
+    assert 'slow: output differs (exit 9)' in full.stderr
     quick = subprocess.run([str(gate), 'quick'], cwd=root, capture_output=True, text=True)
     assert quick.returncode != 0
-    assert 'failed stages: first second\n' in quick.stderr
+    assert 'first: schema is invalid (exit 1)' in quick.stderr
+    assert 'second: checks disagree (exit 1)' in quick.stderr
+    assert 'slow' not in quick.stderr
+
+
+def test_gate_template_rejects_missing_required_inputs_before_stages(tmp_path):
+    root = _scaffold(tmp_path, 'code')
+    gate = root / 'scripts/gate'
+    text = gate.read_text()
+    todo = next(line for line in text.splitlines() if line.startswith('stage todo '))
+    gate.write_text(text.replace(todo, """require fixture 'missing sample input' test -r sample.txt
+stage process 'could not process sample' cat sample.txt"""))
+
+    missing = subprocess.run([str(gate)], cwd=root, capture_output=True, text=True)
+    assert missing.returncode != 0
+    assert 'fixture: missing sample input (exit 1)' in missing.stderr
+    assert '== process' not in missing.stdout
+
+    (root / 'sample.txt').write_text('sample\n')
+    ready = subprocess.run([str(gate)], cwd=root, capture_output=True, text=True)
+    assert ready.returncode == 0
+    assert '== process\nsample\n' in ready.stdout
 
 
 def test_ci_workflow_runs_gate_on_clean_checkout(tmp_path):

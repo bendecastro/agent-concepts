@@ -9,6 +9,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Verification uses the failed stage's reason to pick a targeted retry. The tests and CI audit looks for missing prerequisites, summaries without causes, evidence invalidated by bookkeeping, and wrappers that alter the run.
+- New project gates check required inputs up front and report why each independent stage failed. Gate invocation follows the project's documented offload boundary.
+- Performance comparisons pin an independent baseline before the gate and compare on the same host; flaky-test diagnosis distinguishes premature assertions from product races.
+
 ## [0.11.0] - 2026-12-08
 
 A new skill, `bc-audit-tests-and-ci`, audits what a project's tests and CI cost and catch. The work index now refuses badly closed work items. Scaffolded Python gates install their test dependencies into a project `.venv` instead of the system Python. `scripts/publish-check.py` can now check release tag pushes and promotions.

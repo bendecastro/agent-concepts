@@ -34,6 +34,8 @@ Try, in roughly this order:
 
 Tighten the loop: faster, sharper, more deterministic. For flaky bugs, raise reproduction rate with repetition, stress, seeds, and narrowed timing windows.
 
+For a flaky test, check whether the race is in the test or in the product. If the test asserts before the behavior has completed, synchronize on its actual completion signal. If the behavior is wrong even under valid ordering, fix the product and keep a regression check. Why: a retry or a longer wait can hide the race; neither is a fix.
+
 **Gate:** name one command you have already run that is red-capable, deterministic/high-repro, fast enough, and agent-runnable. No command, no hypothesis phase.
 
 **Pressure refusal (speculation).** User: "it's probably the cache, just fix that" (or any guessed root cause) **before** a red-capable loop exists → refuse to edit production code for that guess. Name/build the loop first; only then rank hypotheses. A plausible story is not evidence.
