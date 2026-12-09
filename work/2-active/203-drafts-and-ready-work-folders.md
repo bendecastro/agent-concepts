@@ -32,6 +32,8 @@ Recon: `~/.local/state/bc-swarm/2026-12-09-work-folder-drafts/` (`concepts.md`, 
   Notes: Terra low, no tunes. Promote by move: changed 3/3, master 0/3 (`concepts/bc-plan-to-pipeline/tests/pressure-promote-by-move-results-2026-12-09.md`). Claim only from ready: changed 3/3, master 3/3 NO_DEFECT (legacy readiness line did the same job); park to drafts: changed 3/3, master 0/3 (`concepts/bc-pipeline-to-done/tests/pressure-drafts-ready-results-2026-12-09.md`). Replan sends ready to drafts: changed 3/3, master 0/3; active control 3/3 (`concepts/bc-code-review/tests/pressure-replan-ready-to-drafts-results-2026-12-09.md`). Reading checks for the three one-sentence branches: confirmed by the independent re-review 2026-12-09.
 - [x] Migrate agent-concepts with the new mode.
 - [ ] Migrate the owner's other projects listed in the private run notes; the project with its own `work_index.py` checks goes last, after asking its live sessions.
+  All migrated except that project, which its own session migrates after merging its local checks into the scaffold copy.
 - [ ] Full gate, fresh-install test and release.
+  Gate: passed 2026-12-09 on tree 0ea26c09 (commit 4edd3bad), 921 passed, 5 skipped; fresh-install test and release still open.
 
 ## Outcome
