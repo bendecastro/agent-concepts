@@ -3078,3 +3078,6 @@ Passed every rubric check on npm next with Terra low, using 1-drafts and 1-ready
 
 ## [2026-12-09] deploy | v0.13.0 promoted; close 203
 npm latest=next=0.13.0 after the stranger pass. Item 203 closed: every listed project migrated (the last lands after its own gate).
+
+## [2026-12-09] implement | release check rejects unreleased migration markers
+Tagged release checks report unfinished migration markers in staged concept bodies by file and line, with the version to use.

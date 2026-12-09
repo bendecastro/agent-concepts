@@ -7,8 +7,9 @@ Codex plugin manifests and the Claude Code marketplace copy it when regenerated
 `python3 scripts/release_check.py vMAJOR.MINOR.PATCH`, which also requires the tag to name the
 same version, CHANGELOG.md to have an entry for it, and the README's Install section to name
 that tag and no other, to show the unpinned Pi install from npm (`pi install npm:agent-concepts`,
-which `pi update --extensions` moves to each release promoted to `latest`) and to pin npm only to this version. Exit 1 on any
-problem.
+which `pi update --extensions` moves to each release promoted to `latest`), and to pin npm only to
+this version. A release also rejects unreleased migration markers in staged concept bodies.
+Exit 1 on any problem.
 """
 
 from __future__ import annotations
@@ -134,6 +135,19 @@ def previous_release_problems(root: Path, tag: str) -> list[str]:
     return removed_skill_problems(old, current, match.group(1) if match else "")
 
 
+def unreleased_migration_problems(root: Path, tag: str) -> list[str]:
+    marker = "Arrived in: unreleased"
+    result = subprocess.run(
+        ["git", "grep", "--cached", "--no-color", "--no-column", "-anEz", "-e", f"^{marker}\r?$",
+         "--", ":(top,glob)concepts/*/body/**"],
+        cwd=root, text=True, errors="replace", capture_output=True,
+    )
+    if result.returncode not in (0, 1):  # git grep exits 1 when no lines match.
+        return [f"cannot scan staged concept bodies for migration markers: {result.stderr.strip()}"]
+    return [f"{path}:{line}: replace `{marker}` with `Arrived in: {tag[1:]}`"
+            for path, line in re.findall(r"([^\0]+)\0(\d+)\0[^\n]*\n", result.stdout)]
+
+
 def classify_scan(issues) -> tuple[list[str], list[str]]:
     """Split personal-terms scan issues: only warning-severity term matches are nonblocking."""
     warnings, problems = [], []
@@ -164,6 +178,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         problems.extend(scan_problems)
     if tag and TAG_PATTERN.fullmatch(tag) and (root / ".git").exists():
         problems.extend(previous_release_problems(root, tag))
+        problems.extend(unreleased_migration_problems(root, tag))
     for problem in problems:
         print(f"release check: {problem}")
     if not problems:

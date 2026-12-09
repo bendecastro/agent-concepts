@@ -101,6 +101,32 @@ class ReleaseCheckTests(unittest.TestCase):
         self.assertEqual((len(problems), len(warnings)),
                          (sum(outcome != "warning-hit" for outcome in outcomes), outcomes.count("warning-hit")))
 
+    @given(st.integers(min_value=0, max_value=8), st.sampled_from(("\n", "\r\n")))
+    @example(leading_lines=1, newline="\n")
+    def test_tagged_release_rejects_each_unreleased_migration_marker_in_the_index(self, leading_lines, newline):
+        paths = ("concepts/example/body/MIGRATIONS.md", "concepts/other/body/reference/migrations.txt")
+        for path in (*paths, "concepts/example/tests/migrations.md", "concepts/example/nested/body/migrations.md"):
+            file = self.root / path
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(newline.join(["# Migration"] * leading_lines + [
+                "Arrived in: unreleased", "Arrived in: 1.2.3", "Example: Arrived in: unreleased", "",
+            ]).encode())
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "concepts"], cwd=self.root, check=True)
+        for path in paths:
+            (self.root / path).write_text("Arrived in: 1.2.3\n", encoding="utf-8")
+
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(release_check.main(["--no-personal-terms", "v1.2.3"], self.root), 1)
+        self.assertEqual(output.getvalue().splitlines(), [
+            f"release check: {path}:{leading_lines + 1}: replace `Arrived in: unreleased` with `Arrived in: 1.2.3`"
+            for path in paths
+        ])
+        subprocess.run(["git", "add", "--", *paths], cwd=self.root, check=True)
+        (self.root / paths[0]).write_text("Arrived in: unreleased\n", encoding="utf-8")
+        self.assertEqual(release_check.main(["--no-personal-terms", "v1.2.3"], self.root), 0)
+
     def test_release_fails_when_git_cannot_list_the_snapshot(self):
         config = self.root / "denylist"
         config.write_text("uniquefixturesecret\n")

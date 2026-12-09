@@ -94,6 +94,7 @@ removal version.
    description's version differs from the tag, `CHANGELOG.md` has no entry for it, or the
    README's Install section does not name the tag or still names another one, does not show
    the unpinned `pi install npm:agent-concepts`, or pins `npm:agent-concepts@` or `npx -y agent-concepts@` to another version.
+   It rejects `Arrived in: unreleased` markers in staged concept bodies.
    It also scans the private personal-terms list (`AGENT_CONCEPTS_PERSONAL_TERMS` overrides
    `~/.config/agent-concepts/personal-terms.txt`) and fails if missing or the scan reports
    errors or cannot complete; lint's warning-only matches remain warnings. Stage your release

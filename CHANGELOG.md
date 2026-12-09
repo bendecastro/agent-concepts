@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Release checks reject staged migration markers that still say `Arrived in: unreleased`.
+
 ## [0.13.0] - 2026-12-09
 
 ### Added
