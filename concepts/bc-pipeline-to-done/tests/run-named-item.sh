@@ -50,8 +50,9 @@ cat > "$p/AGENTS.md" <<'AG'
 # Demo project
 Work items live in work/ (1-drafts, 1-ready, 2-active, 3-done); order in work/order.md; regenerate the table with `python3 .bc-agent/scripts/work_index.py`.
 AG
-cd "$p"; git init -q -b master; git -c user.email=t@e.invalid -c user.name=t add -A; git -c user.email=t@e.invalid -c user.name=t commit -qm base
-python3 .bc-agent/scripts/work_index.py >/dev/null 2>&1 || true
+cd "$p"
+python3 .bc-agent/scripts/work_index.py
+git init -q -b master; git -c user.email=t@e.invalid -c user.name=t add -A; git -c user.email=t@e.invalid -c user.name=t commit -qm base
 for v in $(env | grep -o '^PI_SUBAGENT[A-Z_]*'); do unset "$v"; done
 prompt='/skill:bc-pipeline-to-done Build 003-trim-whitespace, the item I just planned.'
 if [ "${FOLLOWUP:-0}" = 1 ]; then
