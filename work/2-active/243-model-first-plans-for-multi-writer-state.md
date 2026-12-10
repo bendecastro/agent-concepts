@@ -9,8 +9,9 @@ Source: bc-self-improve (the owner's private reflection report for a 2026-12-10 
 Who else runs this: a database-backed job service where an API and runner update the same job; a batch archive CLI where import and repair processes share a persistent ledger and run without a service or wait.
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
-Plan review: pending
+Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
+Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 

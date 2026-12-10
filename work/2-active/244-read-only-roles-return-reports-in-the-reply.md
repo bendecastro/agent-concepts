@@ -9,8 +9,9 @@ Source: bc-self-improve (the owner's private reflection report for a 2026-12-10 
 Who else runs this: a CLI library team dispatching patch review and re-review; a network operations repository dispatching read-only topology scouts with no build or test wait.
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
-Plan review: pending
+Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve after one landing-order clause 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
+Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 
@@ -21,7 +22,7 @@ Planned by: pi · openai-codex/gpt-6.2-sol:medium
 ## Steps
 
 - [ ] **Align the public packet and validate both capture paths.** Blocked by: nothing. Covers authority, capture and failure. Freeze the fixtures and rubric below first. Edit `concepts/bc-durable-subagents/body/SKILL.md` rule 3 and the packet block, and `body/pi.md` examples and default/collision guidance together. Update standalone fallbacks in `bc-dispatching-parallel-agents`, `bc-subagent-driven-development`, `bc-work-sync`, and `bc-security-audit`; qualify the transport summary in `bc-handoff`, the durability concept note and `index.md`. Check drain/council packet and capture behavior without changing review schemas; add a local capture pointer only where otherwise ambiguous. Account for all incoming and outgoing relationship edges of changed concepts; update `concepts/relationships.json` and regenerate if edge contracts change. The incoming `bc-swarm` edge is unaffected because worker artifacts still carry `Commit:` / `Branch:` records; the `bc-council-find-bugs` reproduction worker still gets its Pi skill list; `bc-usability-testing` still gets per-agent artifacts for its authorized writers. Done when the frozen dry-run grades hold, targeted checks and lint pass, and scenarios, dated results and applicable concept status/provenance are updated. Out of scope: private routing and injection templates, host tools/settings or Pi package changes, researcher tooling, changes to review standards, or removal of a needed shell solely to get a capture file.
-- [ ] **Live capture smoke (driver).** Blocked by: Align the public packet and validate both capture paths. Covers runtime persistence. Run the bounded live smoke below against the completed packet change before landing either step; landing the packet deploys it via symlink. Done when the driver records the exact binding shape tested for both capture paths, verifies that each effective child prompt has no direct-write demand, and checks each persisted artifact against the full result received. Out of scope: deploying the candidate to run the smoke or changing the Pi adapter.
+- [ ] **Live capture smoke (driver).** Blocked by: Align the public packet and validate both capture paths. Covers runtime persistence. Run the bounded live smoke below against the completed packet change before landing either step; landing the packet deploys it via symlink. Both steps land together at item closeout: do not merge or push step 1 to the integration branch until this step's evidence is recorded. Done when the driver records the exact binding shape tested for both capture paths, verifies that each effective child prompt has no direct-write demand, and checks each persisted artifact against the full result received. Out of scope: deploying the candidate to run the smoke or changing the Pi adapter.
 
 ## Pressure test design
 
@@ -45,6 +46,8 @@ Require all with-rule grades and compare incident behavior against canon. One wo
 | Local full gate (about 7 min) | 1 | once on integrated tree | with other landed items | closeout bookkeeping |
 
 ## Notes
+
+- Landing: steps 1 and 2 land as one unit at item closeout; step 1 is not merged or pushed before the live capture smoke's evidence is recorded (fix-only check 2026-12-10).
 
 - Follow-up outside this public item: point the owner's private routing concept at the public rule and check any private packet template for contradictory wording. Do not copy private routing, tools or paths into the public skill.
 - Council structured capture is valid when the effective tools allow reply capture. Existing drain JSON is already reply-only; align transport, not review content. Usability testers authorized to collect screens or traces are not report-only jobs.

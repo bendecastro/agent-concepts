@@ -9,14 +9,15 @@ Source: bc-self-improve (the owner's private reflection report for a 2026-12-10 
 Who else runs this: a network service with checked Markdown API decision records and a Git gate; an ops/configuration repository with lint-gated policy runbooks and no application build.
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
-Plan review: pending
+Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
+Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 
 - **Record vs endpoint.** For a committed closeout, read the currently committed archived item's Notes (same slug, current committed archive path); use the original closeout SHA as the proof endpoint for diff, reachability and staleness. A correction can add, replace or remove records without reopening, reclosing or editing order. Uncommitted corrections do not redefine a committed verdict. Do not combine old and new records separately or use HEAD as the proof endpoint. Approval and full-gate evidence for code-classified changes must still pass existing range, reachability, staleness, conflict and tree checks. A later Review/Gate endpoint is not proof of the earlier close; reject a Base or ranged-review base equal to that original closeout for committed items. A cited ancestor must still be the genuine baseline; Git cannot infer that intent from every reachable SHA.
 - **Preserve boundaries.** Key archived passing verdicts to the evidence blob as well as policy/script and closeout identity, so correction or removal cannot reuse stale success; unrelated later code leaves valid archived proof intact. Keep pending working-text/HEAD/dirty checks (including a pending `Base:` naming the current HEAD commit), rollout boundaries, reopens, archive-month moves, release-path exception and no-history structural checks. Decision logs configured as tested Markdown still count as code for actual in-range changes. Do not change drain replay's requirement to record evidence in its own closeout.
-- **Record the baseline at Slice.** For a work-item map under opt-in closeout evidence policy, the session that lands the Slice rebases it onto the integration tip immediately before landing, records that commit as `Base:` in Slice's `Notes:`, and lands fast-forward. Do not use the branch's fork point, an old map decision or the closeout itself. If the correct Base cannot be recorded at landing, the landing session commits a correction afterward. Obtain the required Review/Gate evidence if the policy classifies in-range changes as code. A standalone change-folder map and a work-item map without the policy need no new record. An unresolved Slice stays open as today.
+- **Record the baseline at Slice.** For a work-item map under opt-in closeout evidence policy, the session that lands the Slice rebases it (only a Slice branch not yet shared or pushed; otherwise use the correction-commit fallback) onto the integration tip immediately before landing, records that commit as `Base:` in Slice's `Notes:`, and lands fast-forward. Do not use the branch's fork point, an old map decision or the closeout itself. If the correct Base cannot be recorded at landing, the landing session commits a correction afterward. Obtain the required Review/Gate evidence if the policy classifies in-range changes as code. A standalone change-folder map and a work-item map without the policy need no new record. An unresolved Slice stays open as today.
 
 ## Steps
 
