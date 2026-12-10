@@ -3099,3 +3099,6 @@ Kernel: before reporting work complete, withdraw only that work's override-only 
 
 ## [2026-12-10] implement | worker memory budget (206)
 `bc-safe-runs` owns a memory budget before launching or resuming workers; dispatch applies it. Pressure-tested blind vs with rule, incl. an away fixture.
+
+## [2026-12-10] implement | setup offers default-branch ruleset (210)
+`bc-setup-project` checks for, then offers opt-in, a no-bypass ruleset blocking force pushes and deletion; silent without GitHub. Pressure-tested with a fake `gh`, incl. an away fixture.

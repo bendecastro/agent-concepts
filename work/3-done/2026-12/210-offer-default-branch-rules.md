@@ -9,7 +9,6 @@ Source: owner request 2026-12-09 (GitHub branch-protection notice; owner chose t
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi drain-209 since 2026-12-10 00:14 +00:00
 
 ## Notes
 
@@ -33,3 +32,8 @@ Owner's answers 2026-12-10 (`1a 2a 3a 4a`):
 - [x] Ruleset offer in `bc-setup-project`. Write the requirements above into `concepts/bc-setup-project/body/SKILL.md` where the survey checks GitHub readiness and where the init/migration plan is presented (and `migrate-existing-project.md` if that is where existing projects get their plan). Done when the skill text covers: read-only existing-ruleset check, the opt-in plan line, the single POST after consent, 403 and other failures reported without failing setup, team options mentioned only as such, silent skip without a GitHub remote or `gh`. Out of scope: `scaffold.py` changes, classic branch protection, any other repository settings.
 - [x] Pressure test per the Test operation (blind baseline vs with the change, pressure-test model), using a fake `gh` on PATH that records calls and answers per fixture: (a) public GitHub repo without a ruleset: the plan offers it, one POST after consent, none before; (b) private repo answering 403: reported as plan-limited and setup finishes; (c) a ruleset already present: one-line note, no offer, no POST; (d) away fixture: project with no GitHub remote: no `gh` call and no mention. Blocked by: Ruleset offer in `bc-setup-project`. Done when results are filed in `concepts/bc-setup-project/tests/` and the concept's status frontmatter is updated. Out of scope: calls to the real GitHub API.
 
+## Outcome
+
+`bc-setup-project` now checks for an existing default-branch ruleset (read-only `gh api`) before the plan, offers one unchecked opt-in line in the new-setup, refresh and migration plans, runs the single POST only after the owner ticks it, reports a 403 as plan-limited and other failures in one line without failing setup, and says nothing without a GitHub remote or authenticated `gh`. An inconclusive check suppresses the offer. Pressure test on openai-codex/gpt-6.1-terra (low), fake `gh` logging calls: blind 0/4; with rule 3 pass and 1 partial (already-protected repo: no offer or POST, but the note was repeated at closeout) (`concepts/bc-setup-project/tests/pressure-default-branch-rules-results-2026-12-10.md`). Tests run in the batch gate.
+
+Spent: 37m active, 8.3M tokens, $3.45 (estimated; pi 4 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
