@@ -10,6 +10,8 @@ A reference library of proven instruction blocks for authoring agent instruction
 
 ## Design decisions
 
+- **Tool and plan blocks follow the house shape (2026-12-10).** Batch known reads, not guessed dependencies; recap where context may be lost, not after every write. Plans coordinate work at its actual size: executing requires working output, while a requested plan or approval boundary can rightly end execution. The irreversible-action, verification and independent-review guidance stays unchanged.
+
 - **No links into other concepts (2026-11-25).** Installers copy each skill alone, so the loading-is-not-authorization example names the `bc-security-audit` skill and section instead of linking into its folder; it stays an optional example, so no `loads` edge.
 
 - **Cloudflare adaptation (2026-11-02).** Loading is not authorization separates broad automatic discovery from explicit authorization for costly workflows, using bc-security-audit as the in-workspace example. The new authoring check is not yet run; historical accuracy results do not certify it.

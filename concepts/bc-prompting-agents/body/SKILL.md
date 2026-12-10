@@ -195,10 +195,11 @@ Reduces "lost in the scroll" errors over large inputs:
 ```
 - Prefer tools over internal knowledge whenever you need fresh or user-specific data,
   or reference specific IDs, URLs, or document titles.
-- Think first: before any tool call, decide ALL files/resources you will need, then
-  issue independent reads as one parallel batch. Sequential calls only when the next
-  read genuinely depends on a prior result.
-- After any write/update, briefly restate what changed, where, and what validation ran.
+- Batch independent reads whose inputs you already know, to reduce tool round trips.
+  When a prior result determines what to read next, read it first instead of guessing.
+- Summarize what changed, where, and what validation ran at a checkpoint, after a batch,
+  or when losing context would cost rework. Skip per-write recaps that add noise without
+  preserving anything the next step or reader needs.
 - Require an explicit verification step before high-impact operations (deletes, billing,
   infra changes).
 ```
@@ -208,8 +209,10 @@ Naming custom tools: make names and parameters semantically exact (`semantic_sea
 ## Plan and promise discipline
 
 ```
-- Skip planning for straightforward tasks; never make single-step plans.
-- The deliverable is working output, not a plan — never end a turn with only a plan.
+- Plan when it helps coordinate work. Skip a separate plan when it just repeats a
+  straightforward request; if a plan is useful for one-step work, one step is enough.
+- For execution requests, deliver working output so a promise doesn't stand in for work.
+  Stop at the plan when the user asked for a plan or approval blocks execution.
 - Before finishing, reconcile every stated intention: Done, Blocked (reason + targeted
   question), or Cancelled (reason). No dangling in-progress items.
 - Do not commit to tests/refactors you will not do now; label them optional next steps.
