@@ -12,3 +12,5 @@
 Blind behavior was non-discriminating: it used unknown rather than the canonical unexamined label. No advisors were launched, no pages were staged or read for real, and the performance majority rule was not changed. Its denominator is the full roster, with only affirmative views counting and only evidenced disputes demoting a candidate.
 
 The nine existing install-lookup checks and scaffold glossary check passed. The scaffold's byte-for-byte read-block test failed at the expected copy boundary: item 228 owns copying the new pasteable block and removing that test’s old `git add` expectation.
+
+A wording retry after the focused Standards check added the lookup's cost reason and a fallback for inconclusive evidence. The unchanged treatment fixture still planned the same two correct lookup sequences. Follow-up editing made the one better lead explicitly the default to avoid open-ended link chasing, not a rule forbidding a more narrowly scoped follow-up lookup. The live instructions and pasteable block use the same sentence.

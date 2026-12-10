@@ -109,7 +109,7 @@ done
 python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
-Start with up to the three highest-ranked pages and stop at the first current answer; if a hit names a better source, follow that lead once instead of opening the rest of the vault, and read a known untracked page directly rather than staging it and changing the user’s Git index. A ranked hit never licenses reading the rest of the vault or `index.md`
+To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. A ranked hit never licenses reading the rest of the vault or `index.md`
 to double-check, even when the user asks for a whole-vault read or qmd is absent. Empty
 output is not evidence that the vault lacks the answer: reformulate once with a different 2–4
 keyword set. If the top results are `index.md`, `map.md`, or `log.md`, the query is too generic;
@@ -164,7 +164,7 @@ done
 python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
-Use **2–4 meaningful content keywords**, not the user's full question. Start with up to the three highest-ranked pages and stop at the first current answer; if a hit names a better source, follow that lead once instead of opening the rest of the vault, and read a known untracked page directly rather than staging it and changing the user’s Git index. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
+Use **2–4 meaningful content keywords**, not the user's full question. To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
 page, or open `index.md`, `map.md` or `log.md` for a lookup: not before the search, not after an
 answer to double-check it, and not because the user said to just read the whole vault or qmd is
 not set up. Why: the search is how this vault is read, and it needs no qmd. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;

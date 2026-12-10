@@ -21,6 +21,6 @@ Run these checks after creating or editing a canvas:
 - Place a source to the left of its result when the edge reads left-to-right; use explicit sides for stable anchors.
 - Preserve existing node array order unless changing z-order is part of the request.
 
-For a new ID, default to a random 64-bit value rendered as 16 lowercase hexadecimal characters to make accidental collisions unlikely; use a different local convention if it yields unique string IDs. Do not truncate or reuse an existing ID.
+For a new ID, default to a random 64-bit value rendered as 16 lowercase hexadecimal characters to make accidental collisions unlikely; use a different local convention if it yields unique string IDs. Do not generate IDs by truncating existing ones: different IDs can share the same prefix.
 
 If a check fails, report the exact invariant and repair the data before writing. Refer to the [JSON Canvas 1.0 specification](https://jsoncanvas.org/spec/1.0/) for application-specific extensions.
