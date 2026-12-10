@@ -9,7 +9,6 @@ Source: owner request 2026-12-10 (after the 0.14.0 drain; owner chose one item f
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ## Steps
 
@@ -22,4 +21,10 @@ Requirements, decisions and the test rubric: [requirements.md](requirements.md).
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Kernel "Plan slow work" folded into the cheapest-first line (cap 113); `bc-safe-runs` `schedule.md` Schedule table loaded by slicing, planning, dispatch and the pipeline; setup scaffolds a `## Step costs` table; `bc-pipeline-to-done` lands reviewed steps as local commits, runs one full gate on the combined tree by default (earlier gates with a recorded reason, owner change), pushes once after a pass, and holds every claim until the push. Pressure tests, Terra low: Schedule 4/4 vs blind 0/4; batch landing 4 gates/pushes blind vs 1 with the rule, failure path one reviewed fix and one rerun, risky migration 2 gates/1 push after one tune; four edge scenarios held. The kernel line showed no gain over blind. Follow-up: `217-structure-work-around-time-sinks` generalises this beyond slow-run counts.
+
+Full gate on `2155e959`: 1027 passed, 5 skipped (release 0.15.0 batch). Combined review: two rounds (`review-1` changes, `review-2` approve).
+
+Rounds: 2 blocking reviews, 1 replan (owner: gate count is a default)
+
+Spent: 3h 16m active, 64.9M tokens, $22.70 (estimated; pi 11 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

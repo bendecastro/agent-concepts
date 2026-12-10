@@ -9,7 +9,6 @@ Source: private-versus-public comparison for 0.14.0 (run folder `2026-12-10-priv
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ## Requirements
 
@@ -36,4 +35,10 @@ Hosts can sync or apply in either order or at the same time; each only advances 
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-qmd` "Verify an authorized rollout per host": confirm the target revision per host, run the health check before setup, verify the live registry with `qmd collection list`, `qmd collection show` and `qmd context list`, and report one Applied, Failed or Unchecked outcome per intended host from its last direct observation. `bc-setup-project` step 9 closes out registration through it; an opted-out project gets no rollout or report. Pressure test, Terra low: blind rollout ran setup on stale hosts and before the health check and named an out-of-scope host; blind scaffold omitted the qmd-absent outcome; with the rule both held (`concepts/bc-qmd/tests/multi-host-rollout/results-2026-12-10.md`). Not exercised: a live rollout and the content-hash path.
+
+Full gate on `2155e959`: 1027 passed, 5 skipped (release 0.15.0 batch). Combined review: two rounds (`review-1` changes, `review-2` approve).
+
+Rounds: 3 blocking reviews (state model: two rounds, then the combined review)
+
+Spent: 3h 16m active, 64.9M tokens, $22.70 (estimated; pi 11 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

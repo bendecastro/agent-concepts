@@ -9,7 +9,6 @@ Source: private-versus-public comparison for 0.14.0 (run folder `2026-12-10-priv
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ## Steps
 
@@ -17,4 +16,10 @@ Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-qmd` setup and refresh share a `qmd status` gate: unattended callers report a failure and skip refresh without repair; attended native-module repair needs existing authority and a green recheck. `bc-pipeline-to-done` preflight skips the refresh on a failed check or lookup, names the stale index and continues (review fix). Pressure test, Terra low: both blind callers changed the index without a green status; with the rule 10/10 cases, and the `unattended` and `lookup-fails` cases reran after the fix (`concepts/bc-qmd/tests/runtime-health/results-2026-12-10.md`).
+
+Full gate on `2155e959`: 1027 passed, 5 skipped (release 0.15.0 batch). Combined review: two rounds (`review-1` changes, `review-2` approve).
+
+Rounds: 1 blocking review
+
+Spent: 3h 16m active, 64.9M tokens, $22.70 (estimated; pi 11 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

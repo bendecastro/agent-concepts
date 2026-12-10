@@ -9,7 +9,6 @@ Source: stranger end-to-end test on 0.14.0, 2026-12-10
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi 01a25d30 since 2026-12-10 03:38 +00:00
 
 ## Steps
 
@@ -19,4 +18,10 @@ Release check (not a build step): the 0.15.0 stranger test must pass its Build c
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-durable-subagents` `pi.md`: a launch the tool refuses before any child starts, with an error naming the fix, is corrected and retried once; a second refusal, a refusal without a fix, or any sign a child started follows the stop and recovery rules. Pressure test, Terra low, dry runs: home and Go-service blind runs stopped and released; both with-rule plans made one corrected async call and kept the claim; all four negative controls stopped or recovered without fresh fan-out (`concepts/bc-durable-subagents/tests/pressure-retry-refused-launch-shape-results-2026-12-10.md`). The goal is met only when the 0.15.0 stranger test passes its Build check; the release audit records it.
+
+Full gate on `2155e959`: 1027 passed, 5 skipped (release 0.15.0 batch). Combined review: two rounds (`review-1` changes, `review-2` approve).
+
+Rounds: 0 blocking reviews
+
+Spent: 3h 46m active, 71.4M tokens, $24.59 (estimated; pi 13 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

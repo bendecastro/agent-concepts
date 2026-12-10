@@ -3111,3 +3111,6 @@ Reading checks filed for the `bc-plan-to-pipeline` rename-recipe pointer and the
 
 ## [2026-12-10] implement | plan the 0.15.0 batch (212-216)
 Planned 212, 213, 215 and 216 in place and 214 as a large item (plan.md + requirements.md) from scout recon; owner chose: kernel line rewrite at the 113 cap, the drain runs one full gate and push per batch with reviewed steps committed locally first, and dashboard display of 215's warning as dashboard item 026. All five promoted to work/1-ready.
+
+## [2026-12-10] implement | 0.15.0 batch: items 212-216 closed, release prepared
+Batch landing, Schedule and kernel slow-work line (214), qmd health gate (213) and per-host rollout verification (212), JSON ordering diagnostic (215), Pi refused-launch retry (216). Two combined reviews (changes, then approve); full gate on 2155e959 passed. Filed 217-structure-work-around-time-sinks from the owner's answers to the oracle design (docs/research/2026-12-10-time-sinks-design.md).

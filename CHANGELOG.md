@@ -9,6 +9,22 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-10
+
+Drains spend less time on slow steps, a refused subagent launch no longer stops a drain, and qmd setup is checked on every machine it targets. Existing projects: copy the new `work_index.py` (see the [0.15.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-data-json-ordering-errors)).
+
+### Added
+
+- The agent kernel and a new Schedule block in `bc-safe-runs` ask agents to name the slow steps before multi-step work, batch what can share them, start them as soon as their inputs hold, and use the wait. Planning, slicing, dispatch and the pipeline write the Schedule; `bc-setup-project` scaffolds a `## Step costs` table to fill with observed times.
+- `bc-qmd` checks `qmd status` before setup or refresh. An unattended run reports a failure and skips the refresh instead of repairing; a repair needs existing authority and a green recheck.
+- `bc-qmd` verifies a rollout on each intended machine (target revision, live collections and contexts) and reports Applied, Failed or Unchecked for each. `bc-setup-project` closes out search registration through it; an opted-out project gets no rollout.
+- `work_index.py --json` reports an error diagnostic when open work cannot be ranked, naming the cause and the file.
+
+### Changed
+
+- `bc-pipeline-to-done` lands reviewed steps as local commits, runs one full gate on the combined tree by default (an earlier gate is allowed with a recorded reason), and pushes once after it passes. Claims, including parked and deferred units, are held until that push. A failed qmd health check in preflight now skips the refresh and continues.
+- `bc-durable-subagents` (Pi): a launch the tool refuses before any child starts, with an error naming the fix, is corrected and retried once.
+
 ## [0.14.0] - 2026-12-10
 
 Work data for dashboards, item numbers past 999, stricter checks on this month's closed items, and opt-in protection for a project's default branch. Existing projects: see the [0.14.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-item-numbers-merge-checks-and-dashboard-data).
@@ -454,7 +470,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...v0.12.0

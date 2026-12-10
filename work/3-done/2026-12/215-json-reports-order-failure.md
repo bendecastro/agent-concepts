@@ -9,7 +9,6 @@ Source: review of dashboard item 022, 2026-12-10
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi 01a25d30 since 2026-12-10 03:38 +00:00
 
 ## Steps
 
@@ -17,4 +16,10 @@ Held by: pi 01a25d30 since 2026-12-10 03:38 +00:00
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`work_index.py --json` (both copies byte-identical) adds one `severity: error` diagnostic when open work gets no ranks, naming the cause and the work-relative file, also with `--no-history`; ranking, `--check` and `format_version` unchanged. Unit tests in `test_work_index_json.py` (red before, green after). Dashboard display is dashboard item 026.
+
+Full gate on `2155e959`: 1027 passed, 5 skipped (release 0.15.0 batch). Combined review: two rounds (`review-1` changes, `review-2` approve).
+
+Rounds: 0 blocking reviews
+
+Spent: 3h 46m active, 71.4M tokens, $24.59 (estimated; pi 13 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
