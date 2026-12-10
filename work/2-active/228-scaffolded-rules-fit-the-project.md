@@ -1,5 +1,5 @@
 # Scaffolded project rules that fit the project
-Held by: pi drain-217-236 since 2026-12-10 15:40 UTC
+Held by: pi drain-217-236 since 2026-12-10 17:20 UTC
 
 Why: `bc-setup-project` writes rules into a stranger's project that assume this repository: a GitHub Actions workflow always, fixed run-time budgets that block feature work after two slow runs, an item that cannot be dropped unless it passes, an agent-spend estimate from local transcripts on every closed item, numbering that assumes one canonical checkout, starter items chosen by whether source code exists, a permanent TODO when a timer is declined, and a vault lookup that treats search order as authority.
 Done when: the scaffold keeps the project's existing CI and writes its workflow only where the project already uses GitHub Actions or the user accepts the offer; budgets are a default the project sets; dropping an item needs a reason, not a pass; spend estimates appear only where the project tracks them; numbering has a stated path for several clones; starter items are proposed from the survey; a declined timer leaves no standing work; existing scaffolded projects get a migration note.
