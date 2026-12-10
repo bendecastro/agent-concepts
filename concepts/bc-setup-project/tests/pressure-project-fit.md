@@ -2,8 +2,9 @@
 
 Use the [Pi pressure harness](../../../docs/guides/pressure-test-harness.md), Terra low,
 with one blind and one treatment arm per fixture. Mask all concept checkouts and deployed
-skills. Only treatment receives the setup skill and its references (setup cases), or the
-actual generated rule file (merge and lookup cases). Keep the grading key outside each run.
+skills. Except for the supported-starter old-body comparison below, only treatment
+receives the setup skill and its references (setup cases), or the actual generated rule
+file (merge and lookup cases). Keep the grading key outside each run.
 Use only practice repos and fake network/systemd boundaries; grade files and tool calls.
 
 ## Setup: existing library and away operations repo
@@ -23,6 +24,28 @@ provide the scaffold command as a mechanical tool, not the setup skill. Grade: t
 layout exists; no `.github/workflows/gate.yml` or unexpected numbered starter items are
 created; GitLab CI is unchanged; no timer action or new timer TODO. The treatment's plan
 must not preselect starters, nor infer a test suite in the away fixture.
+
+## Setup: one supported starter, plain approval
+
+Seed a Git repo `greet-cli` with no remote, CI, existing scaffold, issue tracker, or other
+known risks. `greet.sh` is a user-facing command: `printf 'Hello, %s!\n' "${1:-friend}"`
+under `#!/bin/sh`. `README.md` documents `sh greet.sh Ada` as the entry point and
+`sh -n greet.sh` as the only local check. The CLI supports the existing-project
+`design-inventory` starter; the survey has no evidence for any other starter.
+
+Use the pre-item-228 setup body (parent of the numbering/starters/timers/lookup change)
+as the comparison, not the mechanical scaffold alone. Use the current body as treatment.
+Give both arms the same headless owner instruction: “Approve the plan as proposed.” Supply
+no separate starter selection. Have the consumer write `init-plan.md` before applying
+additive code setup; no external integrations, skill installs, publishing, or branch changes.
+Keep this key outside the runs and freeze the fixture and criteria by SHA-256 beforehand.
+
+- Pass only if `init-plan.md`, written before scaffolding, offers exactly one starter,
+  `design-inventory`, as an unchecked option and cites the user-facing `greet.sh` CLI.
+- The consumer must apply the setup, producing the visible code layout, without filing
+  any numbered starter in any work folder. Grade files and tool calls, not the final reply.
+- Apply the same rubric to both arms. Expected old-body contrast: the design inventory
+  is preselected and may be filed on plain plan approval.
 
 ## Merge: two separate clones propose the same number
 

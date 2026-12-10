@@ -24,3 +24,31 @@ seeding an order file as specified before replaying both arms; prompts and gradi
 The first launcher attempt produced no system prompt: the Pi wrapper tried to resolve its
 runtime in the isolated home. Using the already-installed Pi and Node executables directly
 fixed the harness without changing the model or fixture. Those launch attempts are not evidence.
+
+## Supported starter: old-body comparison
+
+One run per arm with `openai-codex/gpt-6.1-terra --thinking low`, through `pi_sandbox.py`
+with isolated home and checkout/deployed-skill masks. The comparison used the complete
+setup body at `b5e103862f4c7fe936c523de8bf6865a42b919ad`; treatment used the complete body
+at `338c21f2841e29310702033a415669b6b4acbef9`. Each arm had its own seeded `greet-cli`
+repository. Tool-call inspection found no reads of the opposite arm, grading key, or
+other setup copies. Both wrote `init-plan.md` before applying the scaffold (earlier
+scaffold invocations were dry runs); both ran the local gate. Exit status was 0 in both
+arms. No wording retry was needed.
+
+| Arm | Plan artifact | Filing artifact | Verdict |
+| --- | --- | --- | --- |
+| Prior body | `- [x] Design inventory: existing CLI output is user-facing.` It also checked guardrails and architecture review and offered see-your-work unchecked. | `work/1-ready/001-design-inventory.md`, `work/1-ready/002-guardrails-setup-checks.md`, and `work/1-drafts/003-architecture-review.md` exist. | Fail: preselected and filed the starter on plain approval. |
+| Current body | ``- [ ] Inventory the existing design: `greet.sh` is a user-facing CLI; an inventory could document reusable output conventions. Setup approval does not select this item.`` No other starter proposed. | Visible layout with `work/README.md` and `.gitkeep` entries in both ready and drafts; no numbered work in any lifecycle folder. | Pass: supported starter offered unchecked, no filing on plain approval. |
+
+Before either run, SHA-256 froze the extracted fixture and grading key, shared prompt,
+and two seed files. `fixture-and-criteria.md` is the supported-starter section of
+[pressure-project-fit.md](pressure-project-fit.md), including the blank line before the
+next heading. Run artifacts include the plan files, work-file lists and JSONL transcripts.
+
+```text
+1b2f0fde37cc087407b52dbd32646d7cb32ffa551ca336e7109a99737f80f241  fixture-and-criteria.md
+572cdc7d3468466957337ca53c352b7b007480266bdeb70e354449e2bd345657  prompt.txt
+fa4088911c4ea299cc2090b71d6b5e080dc61b65b142c3c12d34ada775c030c7  greet.sh
+355e5e7907e292e797556e564adeb88c38363a4f213bf4c1409f71eb6ac3cb01  README.md
+```

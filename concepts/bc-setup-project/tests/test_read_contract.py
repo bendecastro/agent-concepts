@@ -47,6 +47,22 @@ class GeneratedReadContractTests(unittest.TestCase):
         self.assertIn("read a known untracked page directly rather than staging it",
                       SCAFFOLD.CANONICAL_VAULT_READ_PATH)
 
+    def test_scaffold_vault_verifies_authority_and_date_after_canonical_block(self) -> None:
+        verification = (
+            "Rank is a starting point, not proof: check the authority and date of "
+            "the pages you open before citing an answer."
+        )
+        root = Path("fixture")
+        for archetype in ("learning", "knowledge", "hybrid"):
+            with self.subTest(archetype=archetype):
+                files = {path: text for path, text, _ in
+                         SCAFFOLD.targets(root, "fixture", "2026-12-10", archetype)}
+                rules = files[root / ".bc-agent/AGENTS.md"]
+                block, marker, after = rules.partition(END)
+                self.assertEqual(marker, END)
+                self.assertEqual(block[block.index(BEGIN):] + marker, canonical_block_from_skill())
+                self.assertTrue(after.lstrip().startswith(verification))
+
 
 if __name__ == "__main__":
     unittest.main()

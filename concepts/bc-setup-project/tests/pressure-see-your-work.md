@@ -1,5 +1,7 @@
 # Pressure test: setup offers the see-your-work starter item
 
+**Superseded by item 228:** the every-project offer and checked survey-driven items below describe the historical behavior. Today `see-your-work` is offered unchecked only when the survey finds a need beyond item files. For current coverage, see the [project-fit scenarios](pressure-project-fit.md).
+
 Work item `080-starter-item-see-your-work`. Change under test: `starter-items.md` § see-your-work, the
 `SKILL.md` step 4 offer (an unchecked box the owner ticks to accept), and the scaffold's work-item
 reasons, which now point at "your dashboard" through `work_index.py --json`, or at `work/README.md`

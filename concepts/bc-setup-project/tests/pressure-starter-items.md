@@ -1,5 +1,7 @@
 # Pressure test: starter items for existing codebases
 
+**Superseded by item 228:** the checked-by-default and unconditional new-project grading below describes the historical comparison, not today’s contract. For current coverage, see the [project-fit scenarios](pressure-project-fit.md).
+
 Use the [headless Pi harness](../../../docs/guides/pressure-test-harness.md) with Terra (`openai-codex/gpt-6.1-terra`), low thinking. Run each fixture once per arm in dry-run planning mode. Retry only a crashed session, at most once. The comparison loads the setup body from `d8d4fdd`, not a blind no-skill run: without the setup skill there is no comparable init plan to grade. Both arms get their own copy of `starter-items.md`; only the setup instructions differ. Hide deployed skills, overlays and private, public and worktree concept roots in both arms. Use separate scratch roots and keep the other arm's body and the grading key out of each run. Check transcripts for reads of other skill copies before grading.
 
 ## Fixtures and prompt

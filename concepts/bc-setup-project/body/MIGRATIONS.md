@@ -15,7 +15,10 @@ version was unavailable, so check each section.
 
 Arrived in: unreleased
 
-Check: compare a fresh scaffold of the same archetype with the existing project's rules.
+Check: for a visible layout, run `grep -qF 'separate clones' .bc-agent/AGENTS.md`;
+for a vault, run `grep -qF 'Rank is a starting point, not proof:' .bc-agent/AGENTS.md`.
+A missing marker is a reason to compare with a fresh scaffold of the same archetype, not to
+replace local rules. A present marker does not check every clause.
 For a visible layout, look for a GitHub Actions gate on a project that did not opt in or
 use Actions, fixed validation budgets, mandatory spend, or an instruction to pass checks
 before dropping an item. For a vault, look for a first-hit-is-the-answer search rule or
@@ -38,8 +41,10 @@ Hand-merge only the clauses the project wants to adopt, keeping local policy:
   once as a choice, not a queued install. Keep any existing unit or task unless the project
   separately decides to remove it.
 - **Vault lookup.** For learning, knowledge and hybrid vaults, compare the canonical read block
-  in `.bc-agent/AGENTS.md` with the one in a fresh scaffold. Start with the top hits, check
-  page authority and date, and read a known untracked page directly instead of staging it.
+  in `.bc-agent/AGENTS.md` with the one in a fresh scaffold. The canonical block starts with
+  the top hits and reads known untracked pages directly instead of staging them. Separately,
+  compare the scaffold-only “Rank is a starting point, not proof” sentence immediately after
+  the block: it asks you to check page authority and date before citing an answer.
 
 Nothing is removed automatically: existing workflows, rules, files, timers and work items
 stay in place. Setup has no automatic in-place upgrade for these clauses.
