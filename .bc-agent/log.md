@@ -3174,3 +3174,6 @@ Owner instructions quoted verbatim in the manifest with one pointer obligation, 
 
 ## [2026-12-10] test | 237 and 238 safe-runs packet trials (dropped)
 237: both sub-minute full-suite exceptions let a worker run the suite after a narrower check sufficed; hard wording kept. 238: footprint-report wordings fixed Cargo but not per-path Node reporting, and removing the clause regressed Node helper cleanup; packet unchanged. Evidence in agent-kernel and bc-safe-runs tests.
+
+## [2026-12-10] test | stranger end-to-end of 0.16.1: build stalled, not promoted
+The driver passed the skill's turn and tool bounds as `maxTurns`/numeric `toolBudget`; pi-subagents rejected both and the build stopped before review. Recorded in the 0.16.1 audit; filed and started `247-pipeline-reviewer-bounds-use-valid-options`. `latest` stays 0.16.0.
