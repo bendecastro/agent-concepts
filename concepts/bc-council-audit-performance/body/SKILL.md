@@ -56,6 +56,6 @@ Rank candidates by verified code evidence, not vote count alone:
 
 ## Report, grilling, and filing
 
-Produce the HTML report `bc-audit-performance` specifies, adding per card an agreement line (for example `3 of 3 Strong`) and any open dispute, plus the roster section from `bc-council-chain`. Hand over to `bc-audit-performance`'s grilling and filing steps unchanged, setting `Kind: performance` and `Source: bc-council-audit-performance` on filed work items.
+Produce the report `bc-audit-performance` specifies (standalone HTML by default), adding per card an agreement line (for example `3 of 3 Strong`) and any open dispute, plus the roster section from `bc-council-chain`. Hand over to `bc-audit-performance`'s grilling and filing steps unchanged, setting `Kind: performance` and `Source: bc-council-audit-performance` on filed work items.
 
 Finish with `bc-council-chain`'s cleanup.

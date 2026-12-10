@@ -33,14 +33,18 @@ Then explore organically for the friction signals in `bc-codebase-design` § Fri
 
 ## 2. Present candidates as a visual report
 
-Use the existing project or legacy report surface:
+The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, if any.
 
-- **With the table**, save a self-contained `report.html` in a new folder `<YYYY-MM-DD>-architecture-review/` under the research role, and commit it with a subject containing `architecture review` (for example `docs: architecture review of the report pipeline`). Why: the review is durable evidence that later work items point at, and the project's architecture-runway convention finds the last review by that commit subject.
-- **Without the table but with a legacy observation file**, write a self-contained HTML report to a temp directory, never the repo: resolve `$TMPDIR`, then `/tmp`, then `%TEMP%` on Windows, and name it `architecture-review-<timestamp>.html`.
+Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
+
+For HTML, use the existing project or legacy report surface:
+
+- **With the table**, save `report.html` in a new folder `<YYYY-MM-DD>-architecture-review/` under the research role, and commit it with a subject containing `architecture review` (for example `docs: architecture review of the report pipeline`). Why: the review is durable evidence that later work items point at, and the project's architecture-runway convention finds the last review by that commit subject.
+- **Without the table but with a legacy observation file**, write HTML to a temp directory, never the repo: resolve `$TMPDIR`, then `/tmp`, then `%TEMP%` on Windows, and name it `architecture-review-<timestamp>.html`.
 - **With neither**, present the candidates in chat; no temp report is required.
 - For a file report, open it (`xdg-open`, `open`, or `start`) when possible and report the path.
 
-The report is for a busy owner choosing a candidate, not an architecture paper. Lead each card with the problem and the recommended direction; keep **module / interface / depth / seam** — those are this reader's words. One topic per card. Do not load `bc-plain-language`.
+Lead each card with the problem and the recommended direction; keep **module / interface / depth / seam** — those are this reader's words. One topic per card. Do not load `bc-plain-language`.
 
 Each candidate card includes:
 

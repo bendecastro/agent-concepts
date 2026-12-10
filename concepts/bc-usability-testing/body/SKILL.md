@@ -77,13 +77,18 @@ Drop tool artefacts, misreadings and claims with no observed evidence. A finding
 - **Label**: bug, quality of life, or feature request.
 - Persona agreement only orders findings. Never present persona counts, votes, agent timings or satisfaction scores as user evidence.
 
-Write two outputs from the sorted results:
+The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, otherwise use dark theme (no emoji).
 
-1. **Markdown summary** (`report.md`) in the run folder (and the raw tester/replayer logs alongside it).
-2. **Self-contained dark-theme HTML report** (`report.html`, no emoji):
-   - In a project whose `.bc-agent/AGENTS.md` has a "Where things go" table, save `report.html` under `<research>/<YYYY-MM-DD>-usability-review/report.html` and copy the referenced tester and replayer screenshots into a relative `screenshots/` subfolder beside it (so every `<img>` renders cleanly without broken absolute or scratch-folder paths). Keep a copy in the run folder too. Without that table, write `report.html` and its `screenshots/` copy in the run folder.
-   - Include: method name and its limits (the opening of this skill), build, host, fixture and personas summary; confirmed findings ordered by severity with **severity, confidence and label badges**, exact steps, replay verdict, and **inline tester/replayer screenshots** (`<img>`); unconfirmed and dropped items with their reason; the manual check list (including inaccessible browser permission prompts and browser-wide keys) and what a human should still try; and the blind recall/precision table when `--score` ran.
-   - For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here. Open `report.html` when possible and report its path. If `~/.config/agent-concepts/overlays/bc-usability-testing.md` exists, read it for any extra report copy location.
+Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
+
+Keep the Markdown summary (`report.md`) in the run folder, with the raw tester/replayer logs. For HTML:
+
+- In a project whose `.bc-agent/AGENTS.md` has a "Where things go" table, save `report.html` under `<research>/<YYYY-MM-DD>-usability-review/report.html` and copy the referenced tester and replayer screenshots into a relative `screenshots/` subfolder beside it (so every `<img>` renders cleanly without broken absolute or scratch-folder paths). Keep a copy in the run folder too. Without that table, write `report.html` and its `screenshots/` copy in the run folder.
+- Open `report.html` when possible and report its path. If `~/.config/agent-concepts/overlays/bc-usability-testing.md` exists, read it for any extra report copy location.
+
+In the brief, include: method name and its limits (the opening of this skill), build, host, fixture and personas summary; confirmed findings ordered by severity with **severity, confidence and label**, exact steps, replay verdict, and tester/replayer screenshot evidence (badges and inline `<img>` in HTML); unconfirmed and dropped items with their reason; the manual check list (including inaccessible browser permission prompts and browser-wide keys) and what a human should still try; and the blind recall/precision table when `--score` ran.
+
+For a visual or wording finding, judge it with `bc-design`'s principles rather than inventing criteria here.
 
 Confirmed deterministic bugs become regression tests in the project's test framework, written when the bug is fixed or filed with the bug.
 

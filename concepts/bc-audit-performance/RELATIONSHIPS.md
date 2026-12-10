@@ -34,5 +34,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-council-audit-performance](../bc-council-audit-performance/RELATIONSHIPS.md): loads this concept — required, when every council performance audit.
-  Journey targets, local measurement, categories and type lenses, evidence tiers, HTML report, grilling and filing live in bc-audit-performance.
+  Journey targets, local measurement, categories and type lenses, evidence tiers, report format default and exceptions, grilling and filing live in bc-audit-performance.
   Source: [bc-council-audit-performance/body/SKILL.md](../bc-council-audit-performance/body/SKILL.md)

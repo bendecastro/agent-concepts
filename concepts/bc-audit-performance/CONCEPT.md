@@ -1,14 +1,16 @@
 ---
 test_kind: pressure
-test_status: pass # Terra low: 4/4 new scenarios and 4/4 regressions pass after three tunes; 0/4 blind controls meet all checks
-tested: 2026-12-08
+test_status: pass # 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-audit-performance
 
-User-invoked performance audit for any project type. It agrees the journeys, workloads and targets with the owner, measures first when the project can run locally, and uses type-specific patterns to explain the measurements and find unreached risks. The HTML report distinguishes Measured from Structural evidence and lists what was not assessed. The audit grills chosen candidates and files them via `bc-file-findings`, with handoffs to `bc-plan-to-pipeline`, `bc-optimize-code` and `bc-performance-guardrails`.
+User-invoked performance audit for any project type. It agrees the journeys, workloads and targets with the owner, measures first when the project can run locally, and uses type-specific patterns to explain the measurements and find unreached risks. The ranked report distinguishes Measured from Structural evidence and lists what was not assessed. The audit grills chosen candidates and files them via `bc-file-findings`, with handoffs to `bc-plan-to-pipeline`, `bc-optimize-code` and `bc-performance-guardrails`.
 
 ## Design decisions
+
+- **Standalone HTML is the decision-brief default (2026-12-10).** Keep the ranking, evidence tiers and coverage gaps in reader-requested, accessible or short alternatives; disclose the reason in one line. The payments-service [pressure results](tests/pressure-report-format-results-2026-12-10.md) cover both outcomes. The council inherits the same format choice and adds agreement and disputes without changing grading or filing.
 
 - **Enforcement uses the existing guardrail home (item 222).** The picked-fix handoff follows `bc-performance-guardrails` to the project’s existing limit record, not a second page; the scaffold page is the default.
 - **Drafts and ready folders (owner decision, 2026-12-09).** File picked performance findings in work-drafts; `bc-file-findings` keeps ownership of placement and the planning handoff.

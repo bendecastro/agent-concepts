@@ -1698,7 +1698,7 @@
       "required": true,
       "when": "every council performance audit",
       "source": "concepts/bc-council-audit-performance/body/SKILL.md",
-      "reason": "Journey targets, local measurement, categories and type lenses, evidence tiers, HTML report, grilling and filing live in bc-audit-performance."
+      "reason": "Journey targets, local measurement, categories and type lenses, evidence tiers, report format default and exceptions, grilling and filing live in bc-audit-performance."
     },
     {
       "from": "bc-council-audit-performance",

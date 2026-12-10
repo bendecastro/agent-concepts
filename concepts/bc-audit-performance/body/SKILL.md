@@ -53,7 +53,11 @@ Classify the execution path:
 
 ## 3. Present candidates as a visual report
 
-Write self-contained dark-theme HTML (no emoji). With the table, save `<research>/<YYYY-MM-DD>-performance-review/report.html` and commit with `performance review` in the subject for runway checks. Without the table, use `performance-review-<timestamp>.html` in `$TMPDIR` (or `/tmp` / `%TEMP%`); never commit speculative HTML. Report the path and open it if supported.
+The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, otherwise use dark theme (no emoji).
+
+Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
+
+For HTML with the table, save `<research>/<YYYY-MM-DD>-performance-review/report.html` and commit with `performance review` in the subject for runway checks. Without the table, use `performance-review-<timestamp>.html` in `$TMPDIR` (or `/tmp` / `%TEMP%`); never commit speculative HTML. Report the path and open it if supported.
 
 Record the project type(s), journeys, both workloads and per-journey targets (confirmed or `assumed`), and what ran or why it couldn't. Lead each card with the user-visible cost and modular direction:
 

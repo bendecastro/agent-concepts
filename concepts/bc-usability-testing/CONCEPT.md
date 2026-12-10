@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
+test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -29,7 +29,9 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 - **Models live in harness config.** The body names roles and a calibration procedure ([calibration.md](body/calibration.md)); no model ids, since models change and differ per harness.
 - **User-invoked** (`disable-model-invocation: true`): a pass launches several agents and builds, so loading must not authorize it (bc-prompting-agents, "Loading is not authorization").
 - Module links instead of restating: `bc-durable-subagents` (run folder, per-agent artifacts), `bc-safe-runs` (scratch and cleanup), `bc-design` (judging visual and wording findings), `bc-file-findings` (filing).
-- **App-visible preflight, explicit task numbers, manual boundary, and dark HTML report (2026-12-07, item 094).** `lab.md` and `SKILL.md` require preflight smoke assertions through the running app at each persona's intended surface (not raw fixture presence), recording product gaps instead of faking them; tester briefs separate run labels from assigned task numbers; browser permission prompts and browser-wide shortcuts stay on the manual checklist (never automated or counted as passed); and step 5 outputs a self-contained dark-theme `report.html` (no emoji) with relative `screenshots/` copies alongside `report.md` (under `<research>/<YYYY-MM-DD>-usability-review/report.html` when `.bc-agent/AGENTS.md` has a "Where things go" table, plus a copy in the run folder).
+- **App-visible preflight, explicit task numbers, manual boundary, and dark HTML report (2026-12-07, item 094).** `lab.md` and `SKILL.md` require preflight smoke assertions through the running app at each persona's intended surface (not raw fixture presence), recording product gaps instead of faking them; tester briefs separate run labels from assigned task numbers; browser permission prompts and browser-wide shortcuts stay on the manual checklist (never automated or counted as passed); and step 5 defaults to a self-contained `report.html` (dark if no reader preference; no emoji) with relative `screenshots/` copies alongside `report.md` (under `<research>/<YYYY-MM-DD>-usability-review/report.html` when `.bc-agent/AGENTS.md` has a "Where things go" table, plus a copy in the run folder).
+
+- **Report format follows the decision reader (2026-12-10).** Keep the Markdown run summary and default decision brief; a non-reader’s request to skip the brief is not a format exception. Accessibility, a reader request or a genuinely short result can change the brief’s format, not its evidence or coverage. [Revised H results](tests/pressure-report-format-results-2026-12-10.md).
 
 ## Provenance
 

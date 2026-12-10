@@ -35,7 +35,11 @@ Propose a new tool only as a **time-boxed pilot** on a small named surface. Stat
 
 ## 3. Present candidates as a visual report
 
-Write self-contained dark-theme HTML (no emoji). With the table, save `<research>/<YYYY-MM-DD>-tests-and-ci-review/report.html` and commit with `tests and ci review` in the subject. Without the table, save `tests-and-ci-review-<timestamp>.html` in the system temp directory; don't commit it. Tell the owner the path and open it if supported.
+The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, otherwise use dark theme (no emoji).
+
+Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
+
+For HTML with the table, save `<research>/<YYYY-MM-DD>-tests-and-ci-review/report.html` and commit with `tests and ci review` in the subject. Without the table, save `tests-and-ci-review-<timestamp>.html` in the system temp directory; don't commit it. Tell the owner the path and open it if supported.
 
 Include the inventory, timing and retry evidence, caught defects and escapes, test sample, and what was not assessed. Rank candidates and make a top recommendation. For each, include the user-visible cost or gap, citation and evidence tier, plain proposal, cadence and rationale, and any lost or delayed detection. End the report with the **Expected / Found / Evidence** table, comparing each original hypothesis with the result, including contradictions and unknowns.
 

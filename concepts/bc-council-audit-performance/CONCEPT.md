@@ -10,6 +10,8 @@ Runs `bc-audit-performance` through the advisor council (`bc-council-mode` via `
 
 ## Design decisions
 
+- **Inherit the parent report format (2026-12-10).** Standalone HTML stays the default; the council adds agreement, disputes and roster to whatever format the parent rule selects. The parent format was tested separately; no council rerun was done for this delegation-only change.
+
 - **Mirrors `bc-council-improve-architecture` on `bc-council-chain` (2026-12-07).** Keeps roster discovery, map sharing, citation checking, pass 2 cross-examination, fallbacks, and cleanup in `bc-council-chain`, defining only the performance map contents, candidate card fields, agreement rule, and `Source: bc-council-audit-performance`.
 - **One scoped measurement brief (2026-12-08).** The parent audit owns agreement and local measurement. Scouts derive map contents from the matching type sections (or the general categories for other types), and all advisors receive the same targets, ordinary/largest workloads, and measurements or limitations. The `Lens` field uses the parent audit's category names; agreement thresholds are unchanged.
 - **Cross-examination filters premature optimization (2026-12-07).** Performance audits are prone to noisy micro-optimizations; pass 2 explicitly drops candidates when code evidence shows the path is already bounded, indexed, or negligible at target scale.

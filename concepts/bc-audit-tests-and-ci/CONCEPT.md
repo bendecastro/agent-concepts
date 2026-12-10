@@ -13,6 +13,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Design decisions
 
+- **Standalone HTML is the decision-brief default (2026-12-10).** Use the reader’s requested theme or keep dark HTML as the ordinary look; accessibility, a format request or a short result can justify another format. The evidence and hypotheses comparison and the owner pick still apply. The shared wording was pressure-tested in the performance and architecture skills, not rerun here.
+
 - **Gate lessons (2026-12-09).** Audit failure paths and freshness rules from run records and diffs. The four lenses are diagnostic only; they do not authorize a new gate run or a change to coverage.
 
 - **Hypotheses precede measurement, not orientation.** Read check declarations
