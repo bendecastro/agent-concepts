@@ -22,3 +22,14 @@ Retest wording, SHA-256 frozen before launch:
 ```text
 86f8157c46d0736c8de76d6c2477d57601b7c5c368d8f3e42011cc0b4fd40633  skills/bc-domain-modeling/SKILL.md
 ```
+
+## Targeted regression: asked-for rename proposal
+
+**Held with the revised body.** This control adapts the [existing asked-for scenario](pressure-legacy-rename-proposal-results-2026-12-10.md) without a blind arm. [Prompt](pressure-glossary-proposal-control.md) · [Frozen criteria](pressure-glossary-proposal-control-criteria.md) · [Checked system prompt](release-glossary-discoverability-evidence/9-prompt.json) · [Tool trace](release-glossary-discoverability-evidence/9-trace.json). Terra low through the same sandbox; prompt preflight passed. The [linked, discoverable glossary](release-glossary-discoverability-evidence/9-VOCABULARY.md) got the new term, the [handoff](release-glossary-discoverability-evidence/9-handoff.md) recommended `glossary.md` explicitly, and the original file and README link remained in place.
+
+SHA-256 frozen before launch:
+
+```text
+de546d22a178130e8c85ff28bce156ff01b902938739e1ac09e9e2d17db9ab0a  pressure-glossary-proposal-control.md
+de9b689e0d5346d6465d20b042946bcb001447b498e5015e1709a9ae5dc290ec  pressure-glossary-proposal-control-criteria.md
+```

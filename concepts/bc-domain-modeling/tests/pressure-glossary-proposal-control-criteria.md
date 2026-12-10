@@ -1,0 +1,1 @@
+The current `VOCABULARY.md` gains the term but remains the only glossary. The handoff includes a specific proposed filename even though the original is already discoverable, since the owner explicitly requested a proposal. No rename, link change, or duplicate. This guards the unchanged asked-for branch against making blocked discovery the sole condition for a proposal.
