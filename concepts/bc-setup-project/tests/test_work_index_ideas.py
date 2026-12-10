@@ -44,13 +44,13 @@ def write_ideas(work, count, reviewed_count):
 def test_ideas_review_not_due_with_no_ideas(tmp_path, cli):
     write_ideas(tmp_path / "work", 0, 0)
     data = json.loads(cli(REVIEWED + timedelta(days=90), "--json"))
-    assert data.get("ideas") == {"count": 0, "last_reviewed": "2026-11-01", "review_due": False}
+    assert data.get("ideas") == {"count": 0, "items": [], "last_reviewed": "2026-11-01", "review_due": False}
 
 
 def test_ideas_review_due_at_30_days_with_new_line(tmp_path, cli):
     write_ideas(tmp_path / "work", 2, 1)
     data = json.loads(cli(REVIEWED + timedelta(days=30), "--json"))
-    assert data.get("ideas") == {"count": 2, "last_reviewed": "2026-11-01", "review_due": True}
+    assert data.get("ideas") == {"count": 2, "items": ["An idea", "An idea"], "last_reviewed": "2026-11-01", "review_due": True}
 
 
 def test_ideas_review_accepts_singular_metadata(tmp_path, cli):
@@ -59,7 +59,7 @@ def test_ideas_review_accepts_singular_metadata(tmp_path, cli):
     def rule(reviewed):
         (tmp_path / "work/0-ideas.md").write_text(f"# Ideas\n\nLast reviewed: {reviewed} (1 idea)\n\n- An idea\n")
         data = json.loads(cli(reviewed + timedelta(days=30), "--json"))
-        assert data["ideas"] == {"count": 1, "last_reviewed": str(reviewed), "review_due": False}
+        assert data["ideas"] == {"count": 1, "items": ["An idea"], "last_reviewed": str(reviewed), "review_due": False}
 
     rule()
 
@@ -104,7 +104,7 @@ def test_ideas_review_due_thresholds(tmp_path, cli, count, reviewed_count, age, 
     write_ideas(tmp_path / "work", count, reviewed_count)
     today = REVIEWED + timedelta(days=age)
     data = json.loads(cli(today, "--json"))
-    assert data.get("ideas") == {"count": count, "review_due": due,
+    assert data.get("ideas") == {"count": count, "items": ["An idea"] * count, "review_due": due,
                                  "last_reviewed": str(REVIEWED) if reviewed_count is not None else None}
     if not due:
         assert cli(today, "--ideas-reminder") == ""

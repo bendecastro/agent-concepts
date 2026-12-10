@@ -78,6 +78,7 @@ import hashlib
 import io
 import json
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -301,6 +302,10 @@ def split_item_header(text: str) -> tuple[str, str]:
     return text[:end], text[end:]
 
 
+def blocker_names(blocked: str | None) -> list[str]:
+    return [] if not blocked or blocked == "nothing" else [b.strip() for b in blocked.split(",") if b.strip()]
+
+
 def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> dict:
     rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
     if not (work / rel).is_file():
@@ -314,10 +319,8 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
     kind = kind_match.group(1).strip().lower() if kind_match else None
     why_match = re.search(r"^Why: (.+)$", text, re.M)
     why = first_sentence(why_match.group(1) if why_match else "")
-    parts = re.split(r"^## Steps$", text, maxsplit=1, flags=re.M)
-    steps = re.split(r"^## ", parts[1], maxsplit=1, flags=re.M)[0] if len(parts) > 1 else ""
-    done = len(re.findall(r"^- \[x\]", steps, re.M | re.I))
-    total = len(re.findall(r"^- \[[ x]\]", steps, re.M | re.I))
+    checks = [match[1] for line in (section(text, "Steps") or "").split("\n") if (match := STEP.match(line))]
+    total, done = len(checks), sum(check != " " for check in checks)
     blocked_match = re.search(r"^Blocked by:[ \t]*(.*)$", text, re.M)
     if not blocked_match or not blocked_match.group(1).strip():
         raise StageError(f"{rel}: missing Blocked by line (item names such as 012-search-ranking, or nothing)")
@@ -342,7 +345,7 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
                          "remove the ready line until bc-plan-to-pipeline has replanned the item")
     marker = ((", replanning" if replanning else "") + (", waiting on owner" if waiting else "")
               or (", ready for agent" if legacy and ready else ""))
-    blockers = [] if blocked == "nothing" else [b.strip() for b in blocked.split(",") if b.strip()]
+    blockers = blocker_names(blocked)
     return {
         "blockers": blockers,
         "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder_label(folder),
@@ -515,6 +518,26 @@ def blocker_name_errors(items: list[dict], closed: dict[str, str]) -> list[str]:
     return errors
 
 
+def dependency_maps(outgoing: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    waits = {name: [b for b in names if b in outgoing] for name, names in outgoing.items()}
+    dependents: dict[str, list[str]] = {name: [] for name in outgoing}
+    for name in sorted(waits):
+        for blocker in waits[name]:
+            dependents[blocker].append(name)
+    return waits, dependents
+
+
+def reachable(edges: dict[str, list[str]], start: str) -> set[str]:
+    visited = {start}
+    remaining = list(edges[start])
+    while remaining:
+        name = remaining.pop()
+        if name not in visited:
+            visited.add(name)
+            remaining.extend(edges[name])
+    return visited - {start}
+
+
 def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
                 kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> list[dict]:
     open_items = {i["name"]: i for i in items}
@@ -523,21 +546,10 @@ def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
     errors += blocker_name_errors(items, closed)
     if errors:
         raise WorkIndexError("\n".join(errors))
-    waits = {n: [b for b in i["blockers"] if b in open_items] for n, i in open_items.items()}
-    dependents: dict[str, list[str]] = {n: [] for n in open_items}
-    for n in sorted(open_items):
-        for b in waits[n]:
-            dependents[b].append(n)
+    waits, dependents = dependency_maps({name: item["blockers"] for name, item in open_items.items()})
     cycle = find_cycle(waits)
     if cycle:
         raise WorkIndexError(f"dependency cycle: {' -> '.join(cycle)}")
-
-    def reach(n: str, seen: set[str]) -> set[str]:
-        for d in dependents[n]:
-            if d not in seen:
-                seen.add(d)
-                reach(d, seen)
-        return seen
 
     tiers = item_tiers(open_items, waits)
 
@@ -545,7 +557,7 @@ def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
         i = open_items[n]
         tier = tiers[n]
         replan_rank, k_rank, s_rank = placement_key(i, tier, stages, kind_bands)
-        return (tier, rank.get(n, float("inf")), replan_rank, k_rank, bool(waits[n]), -len(reach(n, set())), s_rank, n)
+        return (tier, rank.get(n, float("inf")), replan_rank, k_rank, bool(waits[n]), -len(reachable(dependents, n)), s_rank, n)
 
     for n, i in open_items.items():
         i["waits"] = ", ".join(f"[{b}]({open_items[b]['path']})" for b in waits[n]) or "—"
@@ -586,8 +598,7 @@ def find_cycle(waits: dict[str, list[str]]) -> list[str] | None:
     return None
 
 
-def build_block(work: Path, stages: tuple[str, ...],
-                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> str:
+def table_order(work: Path, stages: tuple[str, ...], kind_bands: tuple[frozenset[str], ...]) -> list[dict]:
     items = []
     errors = []
     for folder, name in open_item_locations(work):
@@ -599,13 +610,19 @@ def build_block(work: Path, stages: tuple[str, ...],
         open_names = {n.removesuffix(".md") for f, n in open_item_locations(work)}
         errors += read_owner_order(work, open_names, closed_names(work))[1]
         raise WorkIndexError("\n".join(errors))
-    items = order_items(work, items, stages, kind_bands)
+    return order_items(work, items, stages, kind_bands)
+
+
+def build_block(work: Path, stages: tuple[str, ...],
+                kind_bands: tuple[frozenset[str], ...] = DEFAULT_KIND_BANDS) -> str:
+    items = table_order(work, stages, kind_bands)
     done = sum(len(entries(work, f)) for f in archive_folders(work, "3-done"))
     dropped = sum(len(entries(work, f)) for f in archive_folders(work, "4-dropped"))
     ideas_path = work / "0-ideas.md"
     if not ideas_path.is_file():
         raise WorkIndexError("0-ideas.md: missing")
-    count, reviewed, _ = read_ideas(work)
+    ideas, reviewed, _ = read_ideas(work)
+    count = len(ideas)
     review_fact = f"last reviewed {reviewed.isoformat()}" if reviewed else "no review recorded"
     return "\n".join([
         START,
@@ -962,6 +979,15 @@ def work_history(work: Path, items: list[dict]) -> None:
     tracked = {item["path"]: item for item in items}
     holds = {item["path"]: item["header"]["held_by"] for item in items if item["held_by"] is not None}
     for stamp, files, patches in history_diffs(output):
+        for _, old, new in files:
+            for path in {old, new}:
+                plan = tracked.get(path)
+                parent = posixpath.dirname(path)
+                while plan is None and parent:
+                    plan = tracked.get(f"{parent}/plan.md")
+                    parent = posixpath.dirname(parent)
+                if plan is not None and plan["changed"] is None:
+                    plan["changed"] = stamp["date"]
         older_paths = {}
         for (status, old, new), patch in zip(files, patches):
             item = tracked.get(new)
@@ -998,6 +1024,10 @@ def work_history(work: Path, items: list[dict]) -> None:
             folder, stamp = oldest[path]
             history.insert(0, {"event": "created", "folder": folder, **stamp})
         item["history"] = history
+        if history:
+            item["created"] = history[0]["date"]
+        item["started"] = next((e["date"] for e in history if e.get("to") == "active"), None)
+        item["finished"] = next((e["date"] for e in reversed(history) if e.get("to") in ("done", "dropped")), None)
 
 
 def closed_item_month(path: Path, folder: str) -> str | None:
@@ -1136,6 +1166,21 @@ def agent_attribution_errors(work: Path) -> list[str]:
     return errors
 
 
+def local_state(folder: str, text: str, header: dict) -> str:
+    label = folder_label(folder)
+    if label in ("done", "dropped"):
+        return label
+    if header["waiting_on_owner"] is not None:
+        return "waiting-on-owner"
+    if re.search(r"^Replanning:", text, re.M):
+        return "replanning"
+    if label == "active":
+        return "held" if re.search(r"^Held by:", text, re.M) else "active"
+    if label == "ready" or (label == "planned" and LEGACY_READY.search(text)):
+        return "ready"
+    return "draft"
+
+
 def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
     rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
     if not (work / rel).is_file():
@@ -1150,9 +1195,13 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
         header[key] = match.group(1).strip() if match and match.group(1).strip() else None
     outcome = section(text, "Outcome")
     item = name.removesuffix(".md")
+    steps = parse_steps(text, closeout)
     return {
         "number": item[:3], "slug": item[4:], "name": item, "folder": folder_label(folder), "path": rel,
-        "title": title.group(1).strip() if title else None, "header": header, "steps": parse_steps(text, closeout),
+        "title": title.group(1).strip() if title else None, "header": header, "steps": steps,
+        "state": local_state(folder, text, header), "progress": {"done": sum(step["checked"] for step in steps), "total": len(steps)},
+        "waits_on": [], "blockers": [], "unblocks": [], "order": None, "rank": None,
+        "created": None, "started": None, "finished": None, "changed": None,
         "outcome": outcome.strip() or None if outcome is not None else None,
         "history": [], "held_by": held_by_data(header["held_by"]),
         "replanning": replanning_data(header["replanning"]), "rounds": rounds_data(header["rounds"]),
@@ -1160,17 +1209,17 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
     }
 
 
-def read_ideas(work: Path) -> tuple[int, date | None, int]:
+def read_ideas(work: Path) -> tuple[list[str], date | None, int]:
     path = work / "0-ideas.md"
     text = read_text(path) if path.is_file() else ""
-    count = len(re.findall(r"^- ", text, re.M))
+    ideas = [line.strip() for line in re.findall(r"^- (.*)$", text, re.M)]
     match = re.search(r"^Last reviewed: (\d{4}-\d{2}-\d{2}) \(([0-9]+) ideas?\)[ \t]*$", text, re.M)
     if match:
         try:
-            return count, date.fromisoformat(match[1]), int(match[2])
+            return ideas, date.fromisoformat(match[1]), int(match[2])
         except ValueError:
             pass
-    return count, None, 0
+    return ideas, None, 0
 
 
 def ideas_review_due(count: int, reviewed: date | None, reviewed_count: int, today: date) -> bool:
@@ -1186,7 +1235,8 @@ def print_ideas_reminder(work: Path) -> None:
     today = date.today()
     try:
         record = work.resolve().parent / IDEAS_REMINDER_RECORD
-        count, reviewed, reviewed_count = read_ideas(work)
+        ideas, reviewed, reviewed_count = read_ideas(work)
+        count = len(ideas)
         if not ideas_review_due(count, reviewed, reviewed_count, today):
             return
         try:
@@ -1203,15 +1253,53 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
+def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> None:
+    open_items = [item for item in items if item["folder"] not in ("done", "dropped")]
+    open_names = {item["name"] for item in open_items}
+    closed = closed_names(work)
+    done_names = {name for name, folder in closed.items() if folder == "3-done"} - open_names
+    try:
+        order, _ = read_owner_order(work, open_names, closed)
+    except (OSError, UnicodeDecodeError):
+        order = {}
+    ranks = {}
+    if (work / "0-ideas.md").is_file():
+        try:
+            rows = table_order(work, stages, read_kind_order(work.resolve().parent))
+            ranks = {item["name"]: rank for rank, item in enumerate(rows, 1)}
+        except (WorkIndexError, OSError, UnicodeDecodeError, RecursionError):
+            pass  # The JSON graph remains readable when the Markdown table cannot be ordered.
+    for item in open_items:
+        raw = item["header"]["blocked_by"]
+        names = blocker_names(raw)
+        item["waits_on"] = list(dict.fromkeys(name for name in names if name not in done_names))
+        if item["state"] in ("ready", "draft") and (item["waits_on"] or (not names and raw != "nothing")):
+            item["state"] = "waits-on"
+    waits, dependents = dependency_maps({item["name"]: item["waits_on"] for item in open_items})
+    for item in open_items:
+        name = item["name"]
+        item["blockers"] = sorted(reachable(waits, name))
+        item["unblocks"] = [dependent for dependent in dependents[name] if dependent != name]
+        item["order"] = order[name] + 1 if name in order else None
+        item["rank"] = ranks.get(name)
+
+
 def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history: bool = False) -> dict:
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
+    open_work_data(work, items, stages)
+    head = None
     if not no_history:
         work_history(work, items)
-    count, reviewed, reviewed_count = read_ideas(work)
-    ideas = {"count": count, "last_reviewed": reviewed.isoformat() if reviewed else None,
-             "review_due": ideas_review_due(count, reviewed, reviewed_count, date.today())}
-    return {"format_version": JSON_FORMAT_VERSION if uses_new_layout(work) else 1, "stages": list(stages), "items": items, "ideas": ideas}
+        head = git_output(work, "rev-parse", "--verify", "HEAD").strip() or None
+    ideas, reviewed, reviewed_count = read_ideas(work)
+    return {
+        "format_version": JSON_FORMAT_VERSION if uses_new_layout(work) else 1,
+        "stages": list(stages), "items": items,
+        "ideas": {"count": len(ideas), "items": ideas, "last_reviewed": reviewed.isoformat() if reviewed else None,
+                  "review_due": ideas_review_due(len(ideas), reviewed, reviewed_count, date.today())},
+        "generated_at": datetime.now(timezone.utc).isoformat(), "project": work.resolve().parent.name, "head": head,
+    }
 
 
 def unplanned_items(work: Path) -> list[Finding]:

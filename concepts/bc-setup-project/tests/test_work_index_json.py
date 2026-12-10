@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from hypothesis import given, strategies as st
+from hypothesis import HealthCheck, example, given, settings, strategies as st
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 README = "# Work\n\nIntro.\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n"
@@ -87,6 +87,8 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
         ],
         "outcome": "<Filled when the item is finished or dropped.>",
         "history": [], "held_by": None, "replanning": None, "rounds": None, "spent": None,
+        "state": "active", "waits_on": [], "blockers": [], "unblocks": [], "order": None, "rank": 1,
+        "progress": {"done": 2, "total": 3}, "created": None, "started": None, "finished": None, "changed": None,
     }
     done, dropped = data["items"][2], data["items"][3]
     assert done["path"] == "3-done/2026-11/001-base/plan.md"
@@ -187,3 +189,98 @@ def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
     held = data["items"][1]["held_by"]
     assert held["session"] == "worker"
     assert held["committed"] is None and held["age_seconds"] is None
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.sampled_from(["1-drafts", "1-ready", "2-active", "3-done", "4-dropped"]),
+       st.booleans(), st.booleans(),
+       st.one_of(st.none(), st.lists(st.sampled_from(["002-done", "003-draft", "004-ready", "005-active",
+                                                     "006-dropped", "007-unknown"]), max_size=8)))
+@example(folder="1-drafts", waiting=False, replanning=False, blockers=None)
+@example(folder="1-ready", waiting=False, replanning=False, blockers=["002-done"])
+@example(folder="1-ready", waiting=False, replanning=False, blockers=["007-unknown"])
+def test_json_ready_state_matches_drain_candidacy(tmp_path, folder, waiting, replanning, blockers):
+    work = tmp_path / "work"
+    for bucket, name in [("3-done", "002-done"), ("1-drafts", "003-draft"), ("1-ready", "004-ready"),
+                         ("2-active", "005-active"), ("4-dropped", "006-dropped")]:
+        path = work / bucket / f"{name}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Blocker\n\nBlocked by: nothing\n")
+    path = work / folder / "001-candidate.md"
+    text = "# Candidate\n\n"
+    if waiting:
+        text += "Waiting on owner: choose an option\n"
+    if replanning:
+        text += "Replanning: yes\n"
+    if blockers is not None:
+        text += "Blocked by: " + (", ".join(blockers) or "nothing") + "\n"
+    path.write_text(text)
+    try:
+        data = WORK_INDEX.work_data(work, ("now",), False, no_history=True)
+    finally:
+        path.unlink()
+    item = next(item for item in data["items"] if item["name"] == "001-candidate")
+    candidate = (folder == "1-ready" and not waiting and not replanning and blockers is not None
+                 and all((work / "3-done" / f"{name}.md").is_file() for name in blockers))
+    assert (item["state"] == "ready") == candidate
+
+
+def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_path):
+    work = fixture(tmp_path) / "work"
+    plans = {
+        "1-ready/101-first.md": "Blocked by: 103-third, 002-gone, 001-base, 102-second, 009-unknown, 103-third",
+        "1-drafts/102-second.md": "Blocked by: 103-third",
+        "1-drafts/103-third.md": "Blocked by: 101-first",
+        "1-ready/104-missing.md": "",
+        "1-planned/105-legacy.md": "Ready for agent: YES\nBlocked by: 001-base",
+        "1-planned/106-legacy-draft.md": "Ready for agent: no\nBlocked by: nothing",
+        "2-active/107-held.md": "Held by:\nBlocked by: 009-unknown",
+        "2-active/108-replanning.md": "Held by: pi holder\nReplanning:\nBlocked by: nothing",
+        "2-active/109-waiting.md": "Waiting on owner: approve\nReplanning: yes\nHeld by: pi holder\nBlocked by: nothing",
+        "1-drafts/110-waiting-blank.md": "Waiting on owner: \nBlocked by: nothing",
+        "4-dropped/111-dropped.md": "Waiting on owner: approve\nBlocked by: 103-third",
+    }
+    for rel, header in plans.items():
+        path = work / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"# Item\n\n{header}\n")
+    (work / "order.md").write_text("1. 009-unknown\n3. 001-base\n4. 103-third\n9. 101-first\n10. 103-third\n")
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    items = {item["number"]: item for item in json.loads(result.stdout)["items"]}
+    assert items["101"]["waits_on"] == ["103-third", "002-gone", "102-second", "009-unknown"]
+    assert items["101"]["blockers"] == ["102-second", "103-third"]
+    assert items["103"]["unblocks"] == ["101-first", "102-second"]
+    assert items["111"]["waits_on"] == items["111"]["blockers"] == items["111"]["unblocks"] == []
+    assert {number: items[number]["state"] for number in ["101", "102", "104", "105", "106", "107", "108", "109", "110", "111"]} == {
+        "101": "waits-on", "102": "waits-on", "104": "waits-on", "105": "ready", "106": "draft", "107": "held",
+        "108": "replanning", "109": "waiting-on-owner", "110": "draft", "111": "dropped",
+    }
+    assert [items[num]["order"] for num in ("103", "101", "102", "001")] == [1, 2, None, None]
+    assert all(item["rank"] is None for item in items.values())
+
+
+def test_json_rank_matches_generated_rows_and_ideas_preserve_line_text(tmp_path):
+    from datetime import datetime, timezone
+
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("10. 030-waiting\n20. 025-dashboard-data\n")
+    (work / "0-ideas.md").write_text("# Ideas\n\n- first\n  Not an idea\n-  second  \n- first\n")
+    plan = work / "2-active/025-dashboard-data/plan.md"
+    plan.write_text(ACTIVE.replace("  spans two lines.", "  - [x] Nested step."))
+    assert run(tmp_path).returncode == 0
+    before = datetime.now(timezone.utc)
+    result = run(tmp_path, "--json", "--no-history")
+    after = datetime.now(timezone.utc)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    rows = [line.split(" | ")[1].split("](")[0][1:] for line in (work / "README.md").read_text().splitlines() if line.startswith(("| 1 |", "| 2 |"))]
+    assert rows == ["025-dashboard-data", "030-waiting"]
+    assert {item["name"]: item["rank"] for item in data["items"] if item["rank"] is not None} == dict(zip(rows, [1, 2]))
+    active = next(item for item in data["items"] if item["name"] == rows[0])
+    assert active["order"] == 2
+    assert active["progress"] == {"done": 2, "total": 3}
+    assert all(item[key] is None for item in data["items"] for key in ("created", "started", "finished", "changed"))
+    assert data["project"] == tmp_path.name and data["head"] is None
+    assert before <= datetime.fromisoformat(data["generated_at"]) <= after
+    assert data["ideas"]["count"] == 3 and data["ideas"]["items"] == ["first", "second", "first"]

@@ -146,3 +146,31 @@ def test_history_pairs_ticks_only_within_the_same_item(tmp_path):
     write(tmp_path, second, PLAN.replace("- [ ] First step.", "- [x] First step."))
     git(tmp_path, "commit", "-qam", "remove a step here and add it checked there")
     assert [[event["event"] for event in item["history"]] for item in items(tmp_path).values()] == [["created"], ["created"]]
+
+
+def test_json_dates_distinguish_last_file_change_from_the_last_history_event(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q")
+    ready = "work/1-ready/001-thing"
+    active = "work/2-active/001-thing"
+    done = "work/3-done/2026-11/001-thing"
+    write(tmp_path, f"{ready}/plan.md", PLAN)
+    write(tmp_path, f"{ready}/requirements.md", "Before.\n")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "create", date="2026-11-01T10:00:00+00:00")
+    (tmp_path / active).parent.mkdir(parents=True)
+    git(tmp_path, "mv", ready, active)
+    git(tmp_path, "commit", "-qm", "start", date="2026-11-02T10:00:00+00:00")
+    (tmp_path / done).parent.mkdir(parents=True)
+    git(tmp_path, "mv", active, done)
+    git(tmp_path, "commit", "-qm", "finish", date="2026-11-03T10:00:00+00:00")
+    write(tmp_path, f"{done}/requirements.md", "After.\n")
+    git(tmp_path, "commit", "-qam", "touch sidecar", date="2026-11-04T10:00:00+00:00")
+    git(tmp_path, "commit", "--allow-empty", "-qm", "unrelated", date="2026-11-05T10:00:00+00:00")
+    result = subprocess.run([sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")], capture_output=True, text=True, check=True)
+    data = json.loads(result.stdout)
+    assert data["head"] == git(tmp_path, "rev-parse", "HEAD")
+    assert {key: data["items"][0][key] for key in ["created", "started", "finished", "changed"]} == {
+        "created": "2026-11-01T10:00:00Z", "started": "2026-11-02T10:00:00Z",
+        "finished": "2026-11-03T10:00:00Z", "changed": "2026-11-04T10:00:00Z",
+    }
