@@ -9,6 +9,19 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-10
+
+The pipeline's reviewer launches work again under `pi-subagents`, and read-only subagents are no longer asked to write their reports to files.
+
+### Fixed
+
+- `bc-pipeline-to-done` no longer tells the driver to limit read-only auditors and reviewers to "four assistant turns and 12 tool calls". A driver could pass that as `maxTurns` and a numeric `toolBudget`, which `pi-subagents` rejects, so the build stopped before review. The shipped `bc-drain-auditor` and `bc-drain-reviewer` profiles now set `toolBudget` themselves (warning at 10 calls, hard stop after 12), and the driver passes no budget option.
+- `bc-setup-project`'s `work_index.py --check` reads a closed item's evidence from the committed file at `HEAD` while still proving it against the original closeout commit, so a committed correction (such as a fixed `Base:`) counts without reopening the item. Uncommitted edits and a `Base:` equal to the closeout are rejected. Projects without a `[closeout]` policy see no change; see MIGRATIONS.md.
+
+### Changed
+
+- `bc-durable-subagents` chooses how a report is captured by the child's authority. Read-only children return the complete report in their final reply and are never asked to write or append it; the harness (Pi: when the child's tools are all read-only) or the parent saves it. Children allowed to write keep checkpointing to their artifact and their `Commit:`/`Branch:` records. `pi.md` documents `output: false` with a parent save; the dispatching, council, pipeline review, security-audit, work-sync, subagent-driven-development and handoff fallbacks follow.
+
 ## [0.16.1] - 2026-12-10
 
 Run-wide instructions you give at the start of a long agent run now survive context compaction.
@@ -509,7 +522,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...HEAD
+[0.16.2]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...v0.16.2
 [0.16.1]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...v0.15.0
