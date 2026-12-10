@@ -9,8 +9,22 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- `work_index.py --json` carries what a dashboard needs without its own parser: each item's state, rank, step progress, change dates, open blockers and parse `warnings`, documented in [`work-data.md`](concepts/bc-setup-project/body/work-data.md). `--no-history` skips Git entirely, and history now comes from one `git log` over `work/` instead of one per item.
+- `bc-setup-project` offers to protect the default branch on GitHub (block force pushes and deletion) as an opt-in line in the setup plan, for new and existing projects. A repository that already has a ruleset gets a one-line note instead.
+- Safe Runs has a worker memory budget: check free memory before launching or resuming workers, and put the host-wide limit in every worker task. Dispatching parallel agents applies it.
+- The Pi harness notes explain logging in to Pi over SSH.
+
 ### Changed
 
+- Work item numbers may have three or more digits; ordering and new numbers work past 999. `work_index.py --check` rejects two items with the same number, and the scaffolded rules say to renumber the later one after a merge and to regenerate and check the index after any merge touching `work/`.
+- `work_index.py --check` also checks `Rounds:`, `Built by:` and `Reviewed by:` lines in items closed this month. `Rounds:` lines may end with a full stop or a note in brackets, and a missing replans count reads as 0. The drain and review-loop rules show the exact format where they say to write it.
+- The agent kernel's inbox rule: when work ends, close only that work's questions that were left open to override a choice already made; real blockers stay open.
+- `bc-codebase-docs`: docs say when to run something as an event or a number the code sets, never as an interval the writer chose.
+- `bc-durable-subagents` defaults to one async run per independent lane, so each lane's next step starts when it finishes.
+- `bc-plan-to-pipeline` plans the rename recipe, including the scan for the old term, when a plan retires a term.
+- The stranger end-to-end test waits for the npm tarball to download before installing.
 - Release checks reject staged migration markers that still say `Arrived in: unreleased`.
 
 ## [0.13.0] - 2026-12-09
