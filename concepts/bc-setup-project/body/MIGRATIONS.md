@@ -11,6 +11,38 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Work item numbers, merge checks, and dashboard data
+
+Arrived in: 0.14.0
+
+Check: refresh if either `grep -qF 'After any merge touching' .bc-agent/AGENTS.md` or
+`grep -qF 'def duplicate_item_number_errors(' .bc-agent/scripts/work_index.py` fails.
+For an existing visible-layout project:
+
+1. Compare the local script with this release's [work_index.py](work_index.py). If the local
+   copy has no project-specific changes, run
+   `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+   Otherwise merge the changes into the local copy without losing its project-specific checks.
+2. Update the Work items section of `.bc-agent/AGENTS.md` from a fresh scaffold, preserving
+   local rules. Item numbers now have three or more digits (`012-…`, `1000-…`); existing
+   numbers do not need to change. `--check` rejects duplicate numbers across all open and
+   closed folders. If a merge introduces a duplicate, use `git mv` to give the later item the
+   next free number and fix its `work/order.md` entry and links. After any merge touching
+   `work/`, even a clean merge, regenerate the index from the merged tree and run `--check`
+   before committing. If the generated block conflicts, take either side before regenerating
+   and resolve hand-written prose outside the block separately.
+3. Run `python3 .bc-agent/scripts/work_index.py` and then
+   `python3 .bc-agent/scripts/work_index.py --check`. Fix malformed `Built by:` and
+   `Reviewed by:` lines (errors) and `Rounds:` lines (warnings) in open items and this month's
+   `3-done/YYYY-MM/` and `4-dropped/YYYY-MM/` folders. Older archives are exempt from these
+   three line checks. Stage the refresh, rule changes, fixes and generated README together.
+4. If you consume [work data](work-data.md), `--json` adds item state, dependency and ordering
+   fields, progress and lifecycle dates, project and branch metadata, idea text, and attribution
+   and custom headers without a `format_version` change. `--no-history` skips Git reads. The
+   top-level `warnings` array contains uncollapsed parse diagnostics (`path`, `message`,
+   `severity`), including these line checks even with `--no-history`; it is not a full
+   `--check` report. Item `number` is still a string, now also allowing four or more digits.
+
 ## Drafts and ready work folders
 
 Arrived in: 0.13.0
