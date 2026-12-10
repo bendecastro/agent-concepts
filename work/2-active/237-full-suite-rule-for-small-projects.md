@@ -11,6 +11,7 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes re-reviewed (gpt-6.2-sol) and verified (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
+Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 
 ## Requirements
 
