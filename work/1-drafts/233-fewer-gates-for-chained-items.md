@@ -6,13 +6,14 @@ Stage: unscheduled
 Blocked by: 231-driver-decides-the-run-shape
 Kind: improvement
 Source: plan reviews of item 231, run folder of the 2026-12-10 rigidity audit (`review4/plans.md`, `review4/recheck.md`)
-Replanning: the first design failed two plan reviews; whether the saving is worth a change to the drain's state tracking is unknown until item 231 has run — decides: agent
 Who else runs this: a team whose gate takes an hour; a solo developer whose gate takes seconds (for whom this buys nothing).
 
 ## Notes
 
 - States the reviews say a design must give an outcome for. Blockers met in the same run: resume (count only evidence still valid on the tip, not a recorded yes); a dependent's landing makes the blocker's review stale (suspend direct and transitive dependents until it is valid again); the batch gate fails and names the blocker after dependents were built; the blocker is parked or deferred after a dependent landed (and what happens to the dependent's claim); parallel builders; finish order at closeout. Early checkpoint: a run is closed only after a successful closeout, never after a failed gate, failed or ambiguous push, or unfinished claim; a product change that later items build on is a reason for an extra non-publishing gate, not for a checkpoint (`concepts/bc-pipeline-to-done/tests/scenario-batch-landing.md`, the risky-migration variant); only a change to the drain, its roles or the gate command is a reason to end a run early.
 - Hard and unchanged: never publish an ungated tree; no push without authorization for that destination; no per-item publication inside a run.
+
+- Not replanning (2026-12-10): there is nothing to plan until item 231 has run on a real queue and its run records show what the extra gates cost. The planning agent decides then; no owner decision is open.
 
 ## Steps
 
