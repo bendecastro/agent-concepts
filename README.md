@@ -230,7 +230,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-file-findings](concepts/bc-file-findings/body/SKILL.md) | Turns the findings you picked from a review, bug hunt or audit into planned work items; the audit skills use it, you do not run it directly. | automatically |
 | [bc-work-sync](concepts/bc-work-sync/body/SKILL.md) | Reviews ideas and checks planned work against the project docs. Proposes idea verdicts and fixes before changing anything. | [`/bc-work-sync`](docs/guides/workflows.md#bc-work-sync) |
 
-**Dashboard.** Each project's work items are machine-readable. `python3 .bc-agent/scripts/work_index.py --json` prints every item as JSON (stage, steps, blockers, holding agent, review and gate results, time and cost), and `python3 .bc-agent/scripts/work_spent.py <item>` estimates one item's time and cost from session files. See the [work-data reference](concepts/bc-setup-project/body/work-data.md) for fields and [workflows.md § Building your own dashboard](docs/guides/workflows.md#building-your-own-dashboard) to build a dashboard on them.
+**Dashboard.** Each project's work items are machine-readable. `python3 .bc-agent/scripts/work_index.py --json` prints every item as JSON (stage, steps, blockers, holding agent, review and gate results, time and cost), and the optional `python3 .bc-agent/scripts/work_spent.py <item>` estimates one item's time and cost from session files. See the [work-data reference](concepts/bc-setup-project/body/work-data.md) for fields and [workflows.md § Building your own dashboard](docs/guides/workflows.md#building-your-own-dashboard) to build a dashboard on them.
 
 </details>
 

@@ -819,7 +819,7 @@ def test_agents_lists_stages_and_the_stage_rule(tmp_path, archetype):
     assert 'Every open item has a `Stage:` line' in flat
     assert 'python3 .bc-agent/scripts/work_index.py' in flat
     keep = text.split('## Keep it current')[1].split('\n## ')[0]
-    for row in ('| Begin agreed work |', '| Finish a step |', '| Finish or drop an item |'):
+    for row in ('| Begin agreed work |', '| Finish a step |', '| Finish an item |', '| Drop an item |'):
         line = next(line for line in keep.splitlines() if line.startswith(row))
         assert 'python3 .bc-agent/scripts/work_index.py' in line, row
 
@@ -895,11 +895,12 @@ def test_validation_page_has_owned_stages_with_budgets(tmp_path, archetype):
     text = (_scaffold(tmp_path, archetype) / '.bc-agent/conventions/validation.md').read_text()
     working = text.split('## While working')[1].split('## Full gate')[0]
     full = text.split('## Full gate')[1].split('## Release')[0]
-    assert 'Workers' in working and 'reviewers' in working and '60 s' in working
+    assert 'Workers' in working and 'reviewers' in working
+    assert 'from observed run times' in working and '60 s' not in working
     assert 'no browser' in working and 'not the full gate' in working
     assert 'scripts/gate' in full and "machine's offload wrapper" in full
     assert 'otherwise run the script directly' in full
-    assert '300 s, measured, not enforced' in full
+    assert 'observed run times' in full and '300 s' not in full
     assert 'Never wrap the gate in `timeout`' in full
     assert 'integrat' in full and 'git rev-parse HEAD^{tree}' in full
     assert 'reviewer reports the gate as pending' in full
@@ -911,7 +912,8 @@ def test_validation_page_has_owned_stages_with_budgets(tmp_path, archetype):
     assert 'runs independent stages even after one fails' in full
     quick = text.split('## Quick gate')[1].split('## Full gate')[0]
     assert 'scripts/gate quick' in quick and 'only\nwhen it passes' in quick
-    assert 'two over-budget runs in a row' in full.lower()
+    assert 'investigate repeated overruns' in full.lower()
+    assert 'does not block feature work' in ' '.join(full.split())
     assert '## Release' in text
 
 
@@ -1042,10 +1044,22 @@ def test_work_item_rules_write_and_remove_held_by_line(tmp_path, archetype):
     assert 'Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>' in rule
     keep = text.split('## Keep it current')[1].split('\n## ')[0]
     rows = {row: next(line for line in keep.splitlines() if line.startswith(row))
-            for row in ('| Begin agreed work |', '| Stop working on an item |', '| Finish or drop an item |')}
+            for row in ('| Begin agreed work |', '| Stop working on an item |',
+                        '| Finish an item |', '| Drop an item |')}
     assert 'add your `Held by:` line' in rows['| Begin agreed work |']
     assert 'remove your `Held by:` line' in rows['| Stop working on an item |']
-    assert 'remove the `Held by:` line' in rows['| Finish or drop an item |']
+    assert 'remove the `Held by:` line' in rows['| Finish an item |']
+    assert 'remove the `Held by:` line' in rows['| Drop an item |']
+
+
+@pytest.mark.parametrize('archetype', VISIBLE)
+def test_work_item_rules_drop_without_passing_and_finish_only_after_landing(tmp_path, archetype):
+    text = (_scaffold(tmp_path, archetype) / '.bc-agent/AGENTS.md').read_text()
+    finish = next(line for line in text.splitlines() if line.startswith('| Finish an item |'))
+    drop = next(line for line in text.splitlines() if line.startswith('| Drop an item |'))
+    assert 'main branch' in finish and 'full checks passed' in finish and '3-done/' in finish
+    assert 'why it was dropped and what remains' in drop and '4-dropped/' in drop
+    assert 'Passing checks are not required' in drop
 
 
 @pytest.mark.parametrize('archetype', VISIBLE)
@@ -1069,8 +1083,21 @@ def test_work_item_rules_paste_the_spent_line_when_finishing(tmp_path, archetype
     rule = ' '.join(text[text.index('## Work items'):text.index('## Keep it current')].split())
     assert 'python3 .bc-agent/scripts/work_spent.py <item-name>' in rule and 'last line of `## Outcome`' in rule
     keep = text.split('## Keep it current')[1].split('\n## ')[0]
-    row = next(line for line in keep.splitlines() if line.startswith('| Finish or drop an item |'))
-    assert '`Spent:` line' in row and 'work_spent.py' in row
+    row = next(line for line in keep.splitlines() if line.startswith('| Finish an item |'))
+    assert 'record spend as described under Work items' in row
+    assert 'when the script is present' in rule
+    assert 'If it prints `Spent: not measured` or the script is absent, omit the line' in rule
+    assert 'never guess' in rule
+
+
+@pytest.mark.parametrize('archetype', VISIBLE)
+@pytest.mark.parametrize('extra', [(), ('--force',)], ids=('normal', 'force'))
+def test_scaffold_rerun_does_not_restore_removed_work_spent_script(tmp_path, archetype, extra):
+    root = _scaffold(tmp_path, archetype)
+    script = root / '.bc-agent/scripts/work_spent.py'
+    script.unlink()
+    _run(root, archetype, *extra)
+    assert not script.exists()
 
 
 @pytest.mark.parametrize('archetype', VISIBLE)

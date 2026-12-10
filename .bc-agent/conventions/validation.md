@@ -6,7 +6,7 @@ Each stage has one owner.
 ## While working
 
 Owner: the worker, job or reviewer. Run targeted checks only: typecheck, lint, and the unit
-tests affected by the change (name the test files or IDs). Budget: 60 s. Workers, jobs and
+tests affected by the change (name the test files or IDs). The current target here is 60 s. Workers, jobs and
 reviewers run no browser or e2e tests and not the full gate.
 Why: each full run costs minutes and parallel workers multiply it; the full gate runs once on
 the integrated tree.
@@ -21,9 +21,9 @@ python3 -m pytest -q <the affected test files>   # or the machine's guarded pyte
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
 so CI runs the same file on a clean checkout. Start it in the background with a wake, through
-the machine's offload wrapper if its agent instructions name one. Budget 300 s, measured, not enforced:
+the machine's offload wrapper if its agent instructions name one. This project's target is 300 s:
 pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
-an over-budget run must finish and count toward the two-in-a-row rule.
+an over-budget run must finish so you can see which stages were slow.
 
 ```sh
 scripts/gate
@@ -36,9 +36,9 @@ scripts/gate
 - Run one full gate at a time on a host; queue the others (an offload wrapper may do this).
   Why: two gates on one host slow each other and the owner's machine.
 - For a flaky failure, rerun only the failing tests, never the whole gate in a loop.
-- Budget: 5 minutes on the host that runs it. After two over-budget runs in a row, open a work item
-  to make the gate fast again before more feature work.
-  Why: an unmeasured gate only grows, and every later change pays for it.
+- Investigate repeated overruns against the observed run times in `.bc-agent/AGENTS.md` under
+  Step costs. File a follow-up when the slowdown is worth fixing. An overrun alone does not
+  block feature work; the integrated gate still has to pass.
 
 ## Release
 

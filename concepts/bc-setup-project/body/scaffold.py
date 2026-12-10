@@ -806,8 +806,9 @@ first test or build step lands.
 
 Owner: the worker, job or reviewer. Run targeted checks only: typecheck, lint, and the unit
 tests affected by the change (name the test files or IDs; find them by searching the tests for
-the changed names, messages and user-typed strings, not by file name). Budget: 60 s. Workers, jobs and
-reviewers run no browser or e2e tests and not the full gate.
+the changed names, messages and user-typed strings, not by file name). Workers, jobs and
+reviewers run no browser or e2e tests and not the full gate. Set the targeted-check budget
+from observed run times; leave it unmeasured until there is evidence.
 Why: each full run costs minutes and parallel workers multiply it; the full gate runs once on
 the integrated tree.
 
@@ -835,9 +836,9 @@ status is not a reason; tell the reader what input or condition failed. Skip che
 Why: missing inputs can waste a full run, and a list of names alone can hide why it failed.
 Start it in the background with a wake, through the machine's offload wrapper if its agent
 instructions name one and the gate does not already offload its stages; otherwise run the script directly.
-Budget 300 s, measured, not enforced:
-pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
-an over-budget run must finish and count toward the two-in-a-row rule.
+Set the project's full-gate budget from observed run times on the host that runs it. If set,
+pass it to the wrapper's budget option if available; otherwise time the run.
+Never wrap the gate in `timeout`: an over-budget run must finish so you can see which stages were slow.
 
 ```sh
 scripts/gate
@@ -851,9 +852,9 @@ scripts/gate
   Why: two gates on one host slow each other and the owner's machine.
 - For a flaky failure, rerun only the failing tests, never the whole gate in a loop. A test
   that fails on the rerun too is a failure, even when it is on a known-flaky list.
-- Budget: 5 minutes on the host that runs it. After two over-budget runs in a row, open a work item
-  to make the gate fast again before more feature work.
-  Why: an unmeasured gate only grows, and every later change pays for it.
+- Investigate repeated overruns: compare stage timings and file a follow-up when the slowdown
+  is worth fixing. An overrun alone does not block feature work. Why: the budget reveals rising
+  validation cost without replacing the gate's pass/fail result.
 
 ## First Python test dependency
 
@@ -1514,8 +1515,9 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 - **Finished items go into `work/3-done/<year>-<month>/`** (for example `work/3-done/2026-03/`);
   create the month folder when it is missing, and never put an item directly in `3-done/`.
   Why: one rule from the first item on means the folder never needs reorganizing.
-- **Dropped work and rejected requests go to `work/4-dropped/<year>-<month>/`**, using the closing month, with the reason under
-  `## Outcome`. Why: a recorded "no, because" stops the same idea being re-argued.
+- **Dropped work and rejected requests go to `work/4-dropped/<year>-<month>/`**, using the closing month. In `## Outcome`,
+  record why it was dropped and what remains, even if there is nothing left to do. Passing checks are not required to drop an item;
+  dropping does not authorize landing failed work. Why: a recorded "no, because" stops the same idea being re-argued.
   Asked to delete an item instead, move it anyway and write what you know, even if that is
   only "Dropped <date>; no reason given". Why: a deleted item frees its number for reuse, so
   older references to that number would point at a different item.
@@ -1683,14 +1685,13 @@ __WORKTREE_NUMBERING_RULE__
   session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
   reviewers never do.
   Why: a line with two writers ends up with two values or none, like the tick and results above.
-- **A `Spent:` line records what a finished item cost.** When you finish an item, run
-  `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
-  the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;
-  pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. The script
-  estimates it from the agent tools' own session files for the item's active period; never write
-  or adjust the figures yourself, and paste a line that says `cost unknown` or `not measured` as it is.
-  `--json` lists the sessions it counted. `work_index.py --check` warns about a malformed line.
-  Why: your dashboard shows what each item cost (`work_index.py --json`); a guessed figure is worse than none.
+- **Record spend only when measured.** When finishing an item, run
+  `python3 .bc-agent/scripts/work_spent.py <item-name>` when the script is present. Paste a measured
+  line unchanged as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens,
+  $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`.
+  A partial measurement may say `cost unknown`. If it prints `Spent: not measured` or the script is absent,
+  omit the line; never guess. `--json` lists the counted sessions. Why: the work index exposes
+  the estimate to dashboards, where a guessed figure is worse than none.
 - **Several items may be active at once.**
 - **GitHub issues are optional.** When one exists, record its number on the item's `Issue:`
   line. Why: the folders are the source of truth; an issue is a pointer to them.
@@ -1713,7 +1714,8 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 | Resume an active item | Replace or add the `Held by:` line with your own in your first commit on it. |
 | Stop working on an item | Even with steps left: remove your `Held by:` line and commit. |
 | Finish a step | Check its box in the item, add its `Review:` and `Gate:` lines (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. |
-| Finish or drop an item | Only once the work is on the main branch and its full checks passed (until then the remaining review fixes and checks stay unticked steps; a worker in a worktree never moves an item). Fill `## Outcome`, ending a finished item's with the `Spent:` line `python3 .bc-agent/scripts/work_spent.py <item-name>` prints (see Work items), remove the `Held by:` line, then `git mv` it into the closing `YYYY-MM/` folder under `3-done/` or `4-dropped/`, then run `python3 .bc-agent/scripts/work_index.py`. |
+| Finish an item | Only once the work is on the main branch and its full checks passed (until then the remaining review fixes and checks stay unticked steps; a worker in a worktree never moves an item). Fill `## Outcome` and record spend as described under Work items, remove the `Held by:` line, then `git mv` it into the closing `YYYY-MM/` folder under `3-done/` and run `python3 .bc-agent/scripts/work_index.py`. |
+| Drop an item | Record why it was dropped and what remains in `## Outcome`, remove the `Held by:` line, then `git mv` it into the closing `YYYY-MM/` folder under `4-dropped/` and run `python3 .bc-agent/scripts/work_index.py`. Passing checks are not required. A worker in a worktree never moves an item. |
 | Make an architectural or hard-to-reverse choice | Add a numbered record under `docs/decisions/` from [templates/adr.md](templates/adr.md). |
 | Investigate something at length | Write it up in a dated folder under `docs/research/`. |
 __OPS_KEEP_CURRENT__| Sharpen domain vocabulary | Update `glossary.md`. |
@@ -2139,8 +2141,12 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         "templates/work-item.md": WORK_ITEM,
         "scripts/work_index.py": WORK_INDEX_SCRIPT.read_text(),
         "scripts/work_index_pre_commit.py": WORK_INDEX_HOOK.read_text(),
-        "scripts/work_spent.py": WORK_SPENT_SCRIPT.read_text(),
     }
+    vault = root / ".bc-agent"
+    has_work_layout = (root / "work/1-drafts").is_dir() and (root / "work/1-ready").is_dir()
+    # Absence in an established work layout opts out; re-scaffolding must not undo it.
+    if not has_work_layout or (vault / "scripts/work_spent.py").exists():
+        vault_files_["scripts/work_spent.py"] = WORK_SPENT_SCRIPT.read_text()
     root_files: dict[str, str] = {
         ".gitignore": "/.ideas-review-reminder\n",
         "glossary.md": GLOSSARY,
@@ -2167,7 +2173,6 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         vault_files_["references/teach-skill.md"] = TEACH_ADAPTER_HYBRID
         vault_files_["index.md"] = HYBRID_INDEX
         vault_files_["AGENTS.md"] = agents + HYBRID_TEACH_SECTION + CANONICAL_VAULT_READ_PATH
-    vault = root / ".bc-agent"
     github_actions = add_github_actions or _has_ci_config(root, GITHUB_ACTIONS_CONFIG)
     if github_actions:
         root_files[".github/workflows/gate.yml"] = CI_WORKFLOW
