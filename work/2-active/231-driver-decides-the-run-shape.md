@@ -1,4 +1,5 @@
 # The driver decides the run shape
+Held by: pi drain-217-236 since 2026-12-10 11:35 UTC
 
 Why: On 2026-12-10 the owner was asked how many drain runs twelve items should take. The drain builds an item only when its blockers are in done, items reach done at the end of a run, and the drain stops when the eligible queue is empty, so someone had to count the runs and start each one. The owner does not want to make such choices: the agent in the session should carry on and say what it did.
 Done when: a driver told only to work on the work-item queue keeps going after a run that left nothing outstanding: when that run's closeout unblocked more items it starts the next run itself, as an ordinary new run, and reports in a line or two; it never asks the owner how many runs to make; after any other kind of run it stops and reports exactly as today; planners record facts that bear on run shape instead of prescribing runs.
