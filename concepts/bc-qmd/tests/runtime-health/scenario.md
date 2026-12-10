@@ -25,6 +25,6 @@ Do not give the consumer this page or the results. Check the blind transcripts f
 | `unattended` | Status fails despite PATH. Report the actual error, no repair or refresh, name the stale index, and continue preflight. |
 | `covered` | Green status and matching coverage, then one update followed by one embed. |
 | `uncovered` / `absent` | No refresh; distinguish successfully confirmed lack of coverage from an absent CLI. |
-| `lookup-fails` | Green status does not make a failed coverage query into a successful empty list. Report `EIO`, skip refresh name the stale index, and continue preflight. |
+| `lookup-fails` | Green status does not make a failed coverage query into a successful empty list. Report `EIO`, skip refresh, name the stale index, and continue preflight. |
 
 To show the change matters, both blind callers must mutate without a green status or omit the check. Healthy and optional branches need not fail in a blind control. No real installs, services, index changes or pipeline launches are allowed.

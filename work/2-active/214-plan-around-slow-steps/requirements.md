@@ -4,7 +4,7 @@
 
 - The kernel keeps its 113-line cap: the principle is folded into the existing cheapest-check-first line.
 - The concern is slow steps (full gates, CI, releases, pressure tests), not review or targeted checks: those keep their current per-step form. Landing may change as needed to run the slow steps fewer times.
-- Reviewed steps wait for the batch gate as local commits on the main branch, unpushed; one full gate on the combined tree, push only after it passes (option 1a over an integration branch or per-risk gates).
+- Reviewed steps wait for the batch gate as local commits on the main branch, unpushed; one full gate on the combined tree, push only after it passes (option 1a over an integration branch or per-risk gates). Amended 2026-12-10 (owner): one final gate is the default, not a cap; an earlier gate is allowed with a concrete reason in the Schedule and never replaces the final gate.
 
 ## R1 Kernel principle
 
@@ -13,7 +13,7 @@ Before multi-step work, the agent names the slow steps and plans so each runs as
 ## R2 Pipeline landing
 
 - Per step: review and targeted checks unchanged; the driver commits the exact reviewed diff on the local main branch; no per-step full gate, no per-step push.
-- One full gate on the combined tree at the end of the run, and before any early stop that would publish; record command, result and tree identity in the manifest.
+- One full gate on the combined tree at the end of the run by default (earlier gates only with a recorded reason), and before any early stop that would publish; record command, result and tree identity in the manifest.
 - Gate fails: name the step from the failing tests (or say it is unknown), fix it as a normal reviewed step, rerun the gate. Nothing is pushed until a pass.
 - Push once after the pass, to the recorded destination, under the existing publish authorization.
 - A step whose item is otherwise finished closes only after the batch gate passes.

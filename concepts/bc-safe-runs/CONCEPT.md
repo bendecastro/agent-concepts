@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Schedule gate-count cases: ordinary batch default and one justified early migration gate held (bc-pipeline-to-done/tests/pressure-batch-landing-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
+test_status: pass # 2026-12-10 Schedule gate-count cases: ordinary batch default and one justified early migration gate held after one tune (bc-pipeline-to-done/tests/pressure-batch-landing-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
 tested: 2026-12-10
 deployed: yes
 ---

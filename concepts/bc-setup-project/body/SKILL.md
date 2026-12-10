@@ -167,7 +167,7 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
      replace the `<slug>-project` pattern with the new `--qmd-entry` output.
    - **Learning and knowledge:** one collection for `.bc-agent/` (collection name = the slug; copy an existing entry's shape, contexts stating each directory's *authority level*).
    - **Close out registration:** Load `bc-qmd` and follow its per-host rollout procedure.
-     On each intended host, apply the confirmed target revision with the authorized setup
+     On each intended host, apply the confirmed target revision (for a definitions append not yet committed, the file's content hash) with the authorized setup
      command and verify the live global registry there. Report each intended host as Applied,
      Failed, or Unchecked using that procedure, including **Unchecked — qmd absent** (no
      install or setup there). Neither synced definitions nor the lint's `qmd registration:`
