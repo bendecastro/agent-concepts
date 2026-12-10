@@ -11,6 +11,39 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Project-specific scaffold rules
+
+Arrived in: unreleased
+
+Check: compare a fresh scaffold of the same archetype with the existing project's rules.
+For a visible layout, look for a GitHub Actions gate on a project that did not opt in or
+use Actions, fixed validation budgets, mandatory spend, or an instruction to pass checks
+before dropping an item. For a vault, look for a first-hit-is-the-answer search rule or
+instructions to stage a page for lookup.
+
+Hand-merge only the clauses the project wants to adopt, keeping local policy:
+
+- **CI and validation.** Keep the project's CI and local gate. Fresh scaffolds write the
+  GitHub Actions gate only for existing Actions or an accepted offer. The red-trunk
+  landing rule applies only with CI and refers to the project's provider. Set validation
+  time budgets from observed runs; investigate repeated overruns without freezing feature work.
+- **Work items.** Finishing still requires landed work and passing checks. Dropping requires
+  a reason and a record of what remains, not green checks. A project can keep measured spend
+  or stop collecting it by removing `.bc-agent/scripts/work_spent.py`; setup will not restore
+  it on an existing work layout. The new rules omit `Spent:` when nothing was measured. Keep
+  main-checkout numbering; in separate clones, treat local numbers as provisional and use the
+  merge rule to renumber the later item on collision, fixing its order entry and links.
+- **Setup choices.** New starter items are unchecked, survey-backed proposals; approving the
+  scaffold does not select them. For classic vaults, record a declined or unavailable timer
+  once as a choice, not a queued install. Keep any existing unit or task unless the project
+  separately decides to remove it.
+- **Vault lookup.** For learning, knowledge and hybrid vaults, compare the canonical read block
+  in `.bc-agent/AGENTS.md` with the one in a fresh scaffold. Start with the top hits, check
+  page authority and date, and read a known untracked page directly instead of staging it.
+
+Nothing is removed automatically: existing workflows, rules, files, timers and work items
+stay in place. Setup has no automatic in-place upgrade for these clauses.
+
 ## Close-now warning for gate-covered items
 
 Arrived in: 0.16.0 (unreleased)
