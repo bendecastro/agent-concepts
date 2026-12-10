@@ -150,4 +150,8 @@
 150. 238-safe-runs-footprint-report
 151. 240-size-review-packets-to-the-tool-budget
 152. 241-release-0-16-0-pressure-gaps
-153. 233-fewer-gates-for-chained-items
+153. 243-model-first-plans-for-multi-writer-state
+154. 244-read-only-roles-return-reports-in-the-reply
+155. 245-map-closeout-evidence-after-closeout
+156. 246-slice-places-new-items-in-order
+157. 233-fewer-gates-for-chained-items
