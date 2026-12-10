@@ -3108,3 +3108,6 @@ Reading checks filed for the `bc-plan-to-pipeline` rename-recipe pointer and the
 
 ## [2026-12-10] lint | Release audit for 0.14.0
 `docs/research/2026-12-10-release-audit-0.14.0.md`: every rule change since v0.13.0 has a held test or a reading check; private-versus-public delta filed two `bc-qmd` partials as items 212 and 213; kernel deletion audit incremental (only the item 207 paragraph changed; its blind baseline failed).
+
+## [2026-12-10] implement | plan the 0.15.0 batch (212-216)
+Planned 212, 213, 215 and 216 in place and 214 as a large item (plan.md + requirements.md) from scout recon; owner chose: kernel line rewrite at the 113 cap, the drain runs one full gate and push per batch with reviewed steps committed locally first, and dashboard display of 215's warning as dashboard item 026. All five promoted to work/1-ready.

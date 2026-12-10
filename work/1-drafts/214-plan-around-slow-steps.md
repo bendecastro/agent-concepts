@@ -1,8 +1,0 @@
-# Plan work around slow steps
-
-Why: in the 2026-12-10 drain the owner asked once to stack work around slow steps, and the session ran one full gate, one review and one release for ten items, filling waits with independent work. The skills hold only fragments of that (the repository's "Batch small items" rule, the kernel's cheapest-check-first, a private preference about working during waits), and no skill asks an agent what each step costs, so agents plan blind unless told. The owner's observation: the model planning well yields more than any single rule.
-Done when: (1) the agent kernel carries one general principle: before multi-step work, name the slow steps (full gates, CI, releases, review rounds, pressure tests) and plan so each runs as few times as possible (stack the changes that would each trigger it, start it early, do independent work while it runs, cheap checks first), fitted under the kernel line cap by displacing a line or raising the cap with a reason; (2) `bc-setup-project` scaffolds a short step-cost table in `.bc-agent/AGENTS.md`, filled from real run times; (3) `bc-pipeline-to-done`, `bc-plan-slicing` and `bc-dispatching-parallel-agents` write a short Schedule block (slow steps, how many runs each, what is batched, what runs during each wait) into the plan or run manifest before starting; pressure-tested with several small items sharing one slow gate plus a release (count gate runs and releases, blind against with rule), with an away scenario in a project that has no release step.
-Stage: later
-Blocked by: nothing
-Kind: improvement
-Source: owner request 2026-12-10 (after the 0.14.0 drain; owner chose one item for all three parts)
