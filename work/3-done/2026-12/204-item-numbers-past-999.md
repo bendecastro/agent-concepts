@@ -8,12 +8,18 @@ Kind: feature
 Source: owner request 2026-12-09; duplicate numbers and merge rules added by the owner's answer 2026-12-09 (several people filing items on their own branches)
 Planned: drain session 2026-12-10 (Done when is the step contract)
 Dependencies: none new
-Held by: pi drain-209 since 2026-12-10 00:39 +00:00
 
 ## Steps
 
 - [x] `work_index.py` and the scripts that read item names accept `\d{3,}-`; numeric (not text) ordering where names are sorted; tested first with a `1000-` item.
-- [ ] Dashboard reader (`server/pipeline.ts` item, order and finish-tree patterns) accepts the same; separate item in the dashboard repository.
+- [x] Dashboard reader (`server/pipeline.ts` item, order and finish-tree patterns) accepts the same; separate item in the dashboard repository.
 - [x] Skill bodies, glossary and docs say "three or more digits" where they say `NNN`.
 - [x] `--check` reports a duplicate item number across all work folders as an error naming both files; tested first with two `010-` items on different slugs.
 - [x] The Work items rules say: when a merge brings two items with the same number, the item that landed later takes the next free number (`git mv`, then fix its `order.md` line and links); when `work/README.md` has a merge conflict, rerun `python3 .bc-agent/scripts/work_index.py` instead of resolving it by hand.
+
+## Outcome
+
+Item names take three or more digits everywhere the scaffold reads them, sorted numerically; `--check` errors on a duplicate number across folders, and the Work items rules say which item renumbers after a merge. Released in 0.14.0 (full gate on the integrated tree, then CI gate run 48448548406). Dashboard side landed as bc-agent-dashboard item `022-read-work-data-json` (local repository, closed 2026-12-10; two blocking dashboard reviews, then parent fixes under the stop rule). The dashboard reader takes names from `work_index.py --json`, so it accepts the same names.
+
+Rounds: 1 blocking reviews, 0 replans
+

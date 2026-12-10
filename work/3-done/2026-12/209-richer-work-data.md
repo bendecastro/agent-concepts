@@ -7,7 +7,6 @@ Blocked by: 203-drafts-and-ready-work-folders
 Kind: feature
 Source: owner request 2026-12-09 (what work data would help strangers build a dashboard)
 Planned: owner decisions 2026-12-09 (recorded under Decisions)
-Held by: pi drain-209 since 2026-12-09 23:47 +00:00
 
 ## Decisions
 
@@ -24,6 +23,11 @@ Held by: pi drain-209 since 2026-12-09 23:47 +00:00
 - [x] Derived fields and `state` in `work_index.py` (scaffold and project copies identical); tests first, including the property test against the claim rule.
 - [x] Collaboration fields (`author`, `held_by.author`, `header.issue`, `header.extra`, `branch`); tests first, including an unknown header line passing through.
 - [x] `work-data.md` documents each field and its reliability.
-- [ ] Dashboard reads the JSON instead of its own item parser (dashboard repository item), screens unchanged by before-and-after screenshots.
+- [x] Dashboard reads the JSON instead of its own item parser (dashboard repository item), screens unchanged by before-and-after screenshots.
 
 ## Outcome
+
+`--json` gained derived fields, `state`, collaboration fields and one `git log` for all history, with `--no-history` making no git calls; `work-data.md` documents each field and its reliability; scaffold and project copies are byte-identical. Released in 0.14.0 (CI gate run 48448548406). Dashboard side landed as bc-agent-dashboard item `022-read-work-data-json` (local repository, closed 2026-12-10; two blocking dashboard reviews, then parent fixes under the stop rule). Before-and-after screenshots are in the owner's notes for the dashboard (topic `work-data-json`).
+
+Rounds: 1 blocking reviews, 0 replans
+

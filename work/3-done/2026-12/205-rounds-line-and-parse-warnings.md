@@ -7,11 +7,17 @@ Blocked by: 203-drafts-and-ready-work-folders
 Kind: feature
 Source: owner request 2026-12-09 (dashboard screenshot)
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
 - [x] `bc-pipeline-to-done` source-work-items: spell out `Rounds: <n> blocking reviews, <m> replans` where the driver writes it; pressure test with and without.
 - [x] `work_index.py` (scaffold and project copies): tolerant `Rounds:` parsing; `--check` covers attribution and `Rounds:` lines in items finished this month; tests first.
 - [x] `--json` gains a top-level `warnings` list (path, message, severity) so the dashboard can read warnings instead of parsing them itself (moved here from `209-richer-work-data`).
-- [ ] Dashboard (separate item in its repository): the warning box shows open items only; closed-item parse problems stay in `--check` output.
+- [x] Dashboard (separate item in its repository): the warning box shows open items only; closed-item parse problems stay in `--check` output.
+
+## Outcome
+
+The drain writes `Rounds: <n> blocking reviews, <m> replans`; `work_index.py` parses `Rounds:` tolerantly and `--check` covers attribution and `Rounds:` lines on items finished this month; `--json` carries a top-level `warnings` list. Released in 0.14.0 (CI gate run 48448548406). Dashboard side landed as bc-agent-dashboard item `022-read-work-data-json` (local repository, closed 2026-12-10; two blocking dashboard reviews, then parent fixes under the stop rule). Its warning box now shows open-item warnings only.
+
+Rounds: 0 blocking reviews, 0 replans
+

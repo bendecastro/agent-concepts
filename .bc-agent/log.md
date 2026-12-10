@@ -3132,3 +3132,6 @@ Owner asked that agents decide gates, checkpoints and releases themselves, and t
 
 ## [2026-12-10] lint | inline paths with a line suffix resolve the file
 `scripts/lint.py` strips a trailing `:N` or `:N-M` before checking an inline path, so `file:12` pointers to existing files pass; missing files and brace sets still fail. From the 2026-12-10 self-improve report (proposal 1): the false error cost a rewrite in three sessions.
+
+## [2026-12-10] implement | close 204, 205, 209 after dashboard 022
+Dashboard steps landed in bc-agent-dashboard item 022 (reads `work_index.py --json`, open-item warnings only); before/after screenshots in the owner's notes. Items moved to done.
