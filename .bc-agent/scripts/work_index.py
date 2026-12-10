@@ -410,7 +410,7 @@ def outcome_filled(content: str) -> bool:
     return any(line.strip() and not re.fullmatch(r"<[^>]*>", line.strip()) for line in section.splitlines())
 
 
-def closed_item_errors(work: Path) -> list[str]:
+def closed_item_errors(work: Path, *, no_history: bool = False) -> list[str]:
     errors = []
     for status in ("3-done", "4-dropped"):
         stage = work / status
@@ -434,7 +434,7 @@ def closed_item_errors(work: Path) -> list[str]:
                     continue
                 path = body.relative_to(work).as_posix()
                 if item.parent == stage:
-                    month = closed_item_month(body, status) or "YYYY-MM"
+                    month = (None if no_history else closed_item_month(body, status)) or "YYYY-MM"
                     errors.append(f"{path}: finished item not filed in a month folder "
                                   f"(move it to {status}/{month}/)")
                 elif not MONTH_FOLDER_RE.fullmatch(item.parent.name):
@@ -898,23 +898,29 @@ def step_records(notes: str | None, closeout: bool) -> dict[str, list[dict]]:
     return records
 
 
-def step_record_warnings(work: Path, closeout: bool) -> list[Finding]:
-    """`--check` warnings: a malformed `Review:` or `Gate:` line in any item's step Notes."""
-    warnings = []
+def work_item_steps(work: Path, closeout: bool) -> dict[str, list[dict]]:
+    steps_by_path = {}
     for folder in list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped"):
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
-            if not (work / rel).is_file():
-                continue
-            for number, step in enumerate(parse_steps(read_text(work / rel), closeout), 1):
-                for key, (label, _, fields, form) in STEP_RECORDS.items():
-                    if not closeout:
-                        form = form.replace(" at <base>..<commit>", "").replace(" [(tree <tree>)]", "")
-                    for record in step.get(key, []):
-                        if record[fields[0]] is None:
-                            warnings.append(Finding((f"steps have a malformed {label}: line in their Notes", f"write `{form}`"),
-                                                    f"{item_name(rel)} step {number}", rel,
-                                                    f"step {number} has a malformed {label}: line; write `{form}`"))
+            if (work / rel).is_file():
+                steps_by_path[rel] = parse_steps(read_text(work / rel), closeout)
+    return steps_by_path
+
+
+def step_record_warnings(steps_by_path: dict[str, list[dict]], closeout: bool) -> list[Finding]:
+    """`--check` warnings: a malformed `Review:` or `Gate:` line in any item's step Notes."""
+    warnings = []
+    for rel, steps in steps_by_path.items():
+        for number, step in enumerate(steps, 1):
+            for key, (label, _, fields, form) in STEP_RECORDS.items():
+                if not closeout:
+                    form = form.replace(" at <base>..<commit>", "").replace(" [(tree <tree>)]", "")
+                for record in step.get(key, []):
+                    if record[fields[0]] is None:
+                        warnings.append(Finding((f"steps have a malformed {label}: line in their Notes", f"write `{form}`"),
+                                                f"{item_name(rel)} step {number}", rel,
+                                                f"step {number} has a malformed {label}: line; write `{form}`"))
     return warnings
 
 
@@ -1348,7 +1354,8 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> tu
     return ordering_error
 
 
-def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history: bool = False) -> dict:
+def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None, *, no_history: bool = False) -> dict:
+    closeout = policy is not None
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
     ordering_error = open_work_data(work, items, stages)
@@ -1361,7 +1368,10 @@ def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history
     warnings, errors = item_header_findings(work)
     if ordering_error is not None:
         errors.append(ordering_error)
-    warnings += held_by_warnings(work) + step_record_warnings(work, closeout) + spent_warnings(work)
+    steps_by_path = {item["path"]: item["steps"] for item in items}
+    warnings += held_by_warnings(work) + step_record_warnings(steps_by_path, closeout) + spent_warnings(work)
+    if policy and not no_history:
+        warnings += close_now_warnings(work, policy, steps_by_path)
     return {
         "warnings": ([{"path": w.path, "message": w.message, "severity": "warning"} for w in warnings]
                      + [{"path": path, "message": message, "severity": "error"} for path, message in errors]),
@@ -1579,6 +1589,30 @@ def latest_record(records: list[dict]) -> dict | None:
     return ranked[-1][1] if ranked else None
 
 
+def passed_full_gate(record: dict, policy: CloseoutPolicy) -> bool:
+    return record["result"] == "pass" and record["command"] == policy.full_gate
+
+
+def close_now_warnings(work: Path, policy: CloseoutPolicy, steps_by_path: dict[str, list[dict]]) -> list[Finding]:
+    reviews = {}
+    for path, steps in steps_by_path.items():
+        if path.startswith("2-active/") and steps and all(step["checked"] for step in steps):
+            review = latest_record([record for step in steps for record in step["review"]])
+            if review and review.get("commit"):
+                reviews[path] = review["commit"]
+    if not reviews:
+        return []
+
+    git = Git(work)
+    gate_refs = {gate["commit"] for steps in steps_by_path.values() for step in steps for gate in step["gate"]
+                 if passed_full_gate(gate, policy)}
+    gates = {commit for ref in sorted(gate_refs) if (commit := git.commit(ref))}
+    message = "close it now: later merges will make its review stale"
+    return [Finding(("active items are covered by a passing full gate", message), item_name(path), path, message)
+            for path, ref in reviews.items()
+            if gates and (end := git.commit(ref)) and any(git.reaches(end, gate) for gate in gates)]
+
+
 def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) -> set[str]:
     changed = git.changed(gate, final)
     candidates = changed & policy.release_paths
@@ -1679,7 +1713,7 @@ def closeout_errors(git: Git, path: str, closeout: str | None, prefix: str, poli
     if gate is not None:
         line = f"`Gate: {gate['text']}`"
         commit = git.commit(gate["commit"]) if gate["commit"] else None
-        if gate["result"] != "pass" or gate["command"] != policy.full_gate:
+        if not passed_full_gate(gate, policy):
             errors.append(f"{label}: latest Gate: line is not a passing full gate (`pass {policy.full_gate}`): {line}")
         elif commit is None:
             errors.append(f"{label}: {gate['commit']} does not resolve to one commit: {line}")
@@ -1738,6 +1772,7 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
 
 def main(argv: list[str]) -> int:
     check = "--check" in argv
+    no_history = "--no-history" in argv
     place = "--place" in argv and not check
     paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose", "--ideas-reminder", "--place", "--no-history")]
     work = Path(paths[0]) if paths else Path(__file__).resolve().parents[2] / "work"
@@ -1749,8 +1784,8 @@ def main(argv: list[str]) -> int:
         project = work.resolve().parent
         if "--json" in argv:
             policy, _, _ = read_work_index_config(project)
-            print(json.dumps(work_data(work, read_stages(project), policy is not None,
-                                       no_history="--no-history" in argv), ensure_ascii=False, indent=2))
+            print(json.dumps(work_data(work, read_stages(project), policy, no_history=no_history),
+                             ensure_ascii=False, indent=2))
             return 0
         if place:
             place_owner_order(work, read_stages(project), read_kind_order(project))
@@ -1758,7 +1793,7 @@ def main(argv: list[str]) -> int:
         if check:
             if entries(work, "1-planned") or ((work / "1-planned").is_dir() and not uses_new_layout(work)):
                 print("work-index: legacy work/1-planned/ layout; migrate with scaffold.py --migrate-work-layout", file=sys.stderr)
-            closure_errors = closed_item_errors(work) + duplicate_item_number_errors(work)
+            closure_errors = closed_item_errors(work, no_history=no_history) + duplicate_item_number_errors(work)
         kind_bands = read_kind_order(project)
         block = build_block(work, read_stages(project), kind_bands)
         readme_path = work / "README.md"
@@ -1768,17 +1803,21 @@ def main(argv: list[str]) -> int:
             raise WorkIndexError(f"{readme_path}: missing {START} … {END} markers")
         updated = readme[:start] + block + readme[end + len(END):]
         policy, questions, config_bytes = read_work_index_config(project)
+        steps_by_path = work_item_steps(work, policy is not None) if check else {}
+        close_now = close_now_warnings(work, policy, steps_by_path) if check and policy and not no_history else []
+        print_warnings(close_now, verbose=True)
         if policy:
+            covered_paths = {warning.path for warning in close_now}
             stages = read_stages(project)
             for name in entries(work, "2-active"):
                 item = read_item(work, "2-active", name, stages)
-                if item["all_steps_ticked"]:
+                if item["all_steps_ticked"] and item["path"] not in covered_paths:
                     print(f"work-index: warning: {item['path']} has all steps ticked; move it to done", file=sys.stderr)
         if check:
             dependency_errors, dependency_warnings = missing_dependencies(work)
-            evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy else ([], [])
+            evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy and not no_history else ([], [])
             header_warnings, header_errors = item_header_findings(work)
-            print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work, policy is not None)
+            print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(steps_by_path, policy is not None)
                            + spent_warnings(work) + header_warnings + dependency_warnings + evidence_warnings, "--verbose" in argv)
             if questions:
                 for warning in closed_item_question_warnings(work, *questions):

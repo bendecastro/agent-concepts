@@ -1,7 +1,7 @@
 """Opt-in closeout and question checks against the canonical work index."""
 from __future__ import annotations
 
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 import os
@@ -14,6 +14,7 @@ import sys
 import unittest
 from unittest import mock
 
+from hypothesis import example, given, settings, strategies as st
 import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
@@ -29,6 +30,8 @@ release_paths = ["app/version.json", "helper/version.txt"]
 release_subject = 'release: version [0-9]+\.[0-9]+\.[0-9]+'
 """
 DAY = "2026-12-08"
+CLOSE_NOW = "close it now: later merges will make its review stale"
+ACTIVE = "2-active/002-new.md"
 
 
 def item(*notes: str) -> str:
@@ -93,10 +96,22 @@ class TestCloseoutEvidence(unittest.TestCase):
         else:
             self.stage()
 
-    def check(self) -> tuple[int, str]:
+    def check(self, *flags: str) -> tuple[int, str]:
         with redirect_stderr(StringIO()) as stderr:
-            code = run_index(["--check", str(self.work)])
+            code = run_index(["--check", *flags, str(self.work)])
         return code, stderr.getvalue()
+
+    def json_warnings(self, *flags: str) -> list[dict]:
+        with redirect_stdout(StringIO()) as stdout:
+            self.assertEqual(run_index(["--json", *flags, str(self.work)]), 0)
+        return json.loads(stdout.getvalue())["warnings"]
+
+    def assertCloseNow(self, expected: bool, *flags: str) -> None:
+        code, stderr = self.check(*flags)
+        self.assertEqual(code, 0, stderr)
+        self.assertEqual(stderr.splitlines().count(f"work-index: warning: {ACTIVE} {CLOSE_NOW}"), int(expected), stderr)
+        self.assertEqual([w for w in self.json_warnings(*flags) if w["message"] == CLOSE_NOW],
+                         [{"path": ACTIVE, "message": CLOSE_NOW, "severity": "warning"}] if expected else [])
 
     def assertPasses(self) -> None:
         code, stderr = self.check()
@@ -112,6 +127,44 @@ class TestCloseoutEvidence(unittest.TestCase):
     def evidence(self, review_end: str, gate: str) -> tuple[str, str]:
         return (f"Review: approved by reviewer at {self.base[:10]}..{review_end[:10]} {DAY}",
                 f"Gate: pass make verify at {gate[:10]} {DAY}")
+
+    def test_gate_covered_active_item_warns_in_check_and_json(self) -> None:
+        reviewed = self.code("two\n")
+        gated = self.code("three\n")
+        review, gate = self.evidence(reviewed, gated)
+        self.write(f"work/{ACTIVE}", item(review))
+        self.write("work/4-dropped/2026-12/003-gate.md", item(gate))
+        self.stage()
+        self.assertCloseNow(True)
+
+    @settings(deadline=None, max_examples=24)
+    @given(checked=st.lists(st.booleans(), max_size=4), gate_kind=st.sampled_from(["full", "quick", "failed", "older"]))
+    @example(checked=[], gate_kind="full")
+    @example(checked=[False], gate_kind="full")
+    @example(checked=[], gate_kind="older")
+    def test_close_now_requires_all_steps_and_full_gate_covering_latest_review(self, checked, gate_kind) -> None:
+        latest, gate = self.evidence(self.base, self.base)
+        earlier = f"Review: approved by reviewer at {self.first[:10]}..{self.first[:10]} 2026-12-07"
+        gate = {"full": gate, "quick": gate.replace("make verify", "make quick"),
+                "failed": gate.replace("pass", "fail"), "older": gate.replace(self.base[:10], self.first[:10])}[gate_kind]
+        extra = "".join(f"- [{'x' if tick else ' '}] Additional step {i}.\n" for i, tick in enumerate(checked))
+        self.write(f"work/{ACTIVE}", item(latest, earlier, gate).replace("## Outcome", extra + "\n## Outcome"))
+        self.stage()
+        self.assertCloseNow(all(checked) and gate_kind == "full")
+
+    def test_close_now_requires_closeout_policy(self) -> None:
+        review, gate = self.evidence(self.base, self.base)
+        self.write(f"work/{ACTIVE}", item(review, gate))
+        (self.root / CONFIG).unlink()
+        self.stage()
+        self.assertCloseNow(False)
+
+    def test_no_history_disables_close_now_without_calling_git(self) -> None:
+        review, gate = self.evidence(self.base, self.base)
+        self.write(f"work/{ACTIVE}", item(review, gate))
+        self.stage()
+        with mock.patch.object(subprocess, "run", side_effect=AssertionError("--no-history launched a subprocess")):
+            self.assertCloseNow(False, "--no-history")
 
     # Accepted closeouts
 

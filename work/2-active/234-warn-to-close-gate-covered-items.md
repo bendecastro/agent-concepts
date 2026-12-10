@@ -20,7 +20,7 @@ Who else runs this: any project with a closeout policy that drains several items
 
 ## Steps
 
-- [ ] **Close-now warning.** Blocked by: nothing. Tests first in `concepts/bc-setup-project/tests/` (fixture git repo with a policy: covered item warns in `--check` and `--json`; uncovered, unticked, no-policy and `--no-history` cases do not), watch them fail, then implement; refresh this project's copy `.bc-agent/scripts/work_index.py` byte-identical; update `work-data.md`, `MIGRATIONS.md` and the concept's `CONCEPT.md` (decision and source); run the targeted test files and lint.
+- [x] **Close-now warning.** Blocked by: nothing. Tests first in `concepts/bc-setup-project/tests/` (fixture git repo with a policy: covered item warns in `--check` and `--json`; uncovered, unticked, no-policy and `--no-history` cases do not), watch them fail, then implement; refresh this project's copy `.bc-agent/scripts/work_index.py` byte-identical; update `work-data.md`, `MIGRATIONS.md` and the concept's `CONCEPT.md` (decision and source); run the targeted test files and lint.
 
 ## Outcome
 

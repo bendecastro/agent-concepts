@@ -227,7 +227,7 @@ def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder,
     if has_ideas:
         ideas.write_text("# Ideas\n")
     try:
-        data = WORK_INDEX.work_data(work, ("now",), False, no_history=True)
+        data = WORK_INDEX.work_data(work, ("now",), None, no_history=True)
     finally:
         path.unlink()
         ideas.unlink(missing_ok=True)

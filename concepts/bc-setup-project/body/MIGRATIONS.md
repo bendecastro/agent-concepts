@@ -11,6 +11,16 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Close-now warning for gate-covered items
+
+Arrived in: 0.16.0 (unreleased)
+
+Check: refresh if `grep -qF 'def close_now_warnings(' .bc-agent/scripts/work_index.py` fails.
+Compare the local script with this release's [work_index.py](work_index.py). If it has no
+project-specific changes, run
+`cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+Otherwise merge the changes into the local copy. No other files or settings need to change.
+
 ## Work data JSON ordering errors
 
 Arrived in: 0.15.0

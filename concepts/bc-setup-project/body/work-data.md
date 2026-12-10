@@ -1,6 +1,6 @@
 # Work data: the `work_index.py --json` fields
 
-`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, an unfilled Outcome, or a duplicate item number across any open or closed folders); with more than three warnings of one kind it prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
+`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, an unfilled Outcome, or a duplicate item number across any open or closed folders); with more than three warnings of one kind it usually prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
 
 - **Stable**: the field is provided by a script implementing this reference, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
 - **Best-effort**: the field is read from text people and agents write by hand, so it can be missing, stale or loosely formatted. Show it, but do not build logic that breaks when it is odd.
@@ -18,7 +18,7 @@
 | `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder, numeric item number and name | stable |
-| `warnings` | uncollapsed item parse diagnostics and any ranking failure (below); `[]` when none | stable |
+| `warnings` | uncollapsed item diagnostics and any ranking failure (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
 | `project` | the name of the folder containing `work/` | stable |
@@ -27,7 +27,9 @@
 
 Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
 
-When open items exist but all their `rank` values are `null`, `warnings` includes one ordering error. Its `path` is `README.md` for a table-ordering failure or `0-ideas.md` if the ideas file is missing. The `message` names the reason (for example, an unknown name in `order.md` or a dependency cycle). This diagnostic is available with or without `--no-history`; JSON still prints and exits 0. This is not a full `--check` report: it does not include table drift, order checks that do not prevent ranking, closure checks, or history-based checks.
+With a `[closeout]` policy, each active item with all steps ticked gets the warning `close it now: later merges will make its review stale` if its latest `Review:` end commit is an ancestor of or equal to a commit recorded as `Gate: pass <policy.full_gate>` in any item's step Notes. `--check` prints this warning once per covered item without collapsing it. `--no-history` skips it.
+
+When open items exist but all their `rank` values are `null`, `warnings` includes one ordering error. Its `path` is `README.md` for a table-ordering failure or `0-ideas.md` if the ideas file is missing. The `message` names the reason (for example, an unknown name in `order.md` or a dependency cycle). This diagnostic is available with or without `--no-history`; JSON still prints and exits 0. This is not a full `--check` report: it does not include table drift, order checks that do not prevent ranking, or closure checks.
 
 ## Ideas (`ideas`)
 
