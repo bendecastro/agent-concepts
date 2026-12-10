@@ -116,6 +116,7 @@
       "bc-safe-runs"
     ],
     "bc-plan-to-pipeline": [
+      "bc-code-review",
       "bc-domain-modeling",
       "bc-grilling",
       "bc-naming-things",

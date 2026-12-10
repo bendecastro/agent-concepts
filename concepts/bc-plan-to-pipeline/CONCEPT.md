@@ -10,6 +10,8 @@ User-invoked planning orchestrator that runs the whole interactive planning fron
 
 ## Design decisions
 
+- **Review clearance before unattended handoff (item 232).** Load `bc-code-review` once on the final slices and use its outcome for both ready promotion and the tracker label. The 2026-12-10 rigidity audit found costly plan errors after the author judged the plans ready. Queue readers still use the same ready stage and label; map mode, the earlier user checkpoint, and build-time state-model review keep their existing jobs.
+
 - **Ask about a library only when the evidence needs it (item 227).** The Dependencies step consumes `bc-tdd`’s equivalence rule: a discriminating exhaustive table or runner-native generator satisfies Level 2 without a new dependency. Only an owner-marked answer can waive a required level. [Reading check](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
 
 - **Living requirements stay in the project’s existing or confirmed home (item 222, rigidity and narrowness audit group D).** With a table, the requirements role must point to a file that exists, unless the user confirms the need; the mapping alone is not enough. Without a home or confirmation the PRD or work item holds the requirements; the legacy per-change folder is planning-only, and close-out points to its next task rather than suggesting an unsupported drain. [Pressure results](tests/pressure-requirements-home-2026-12-10.md).

@@ -14,7 +14,7 @@ Tag each new or changed requirement `(pending #<parent>)` (the single slice's is
 
 ## Slices
 
-With a tracker: in dependency order (blockers first) so real `#NN` fill each "Blocked by", each with `--label ready-for-agent` and `## Parent #<parent>`. These are the only newly-created issues that enter the drain queue. Each slice body must include an `## Agent Brief`-equivalent contract (desired behavior, key interfaces/domain concepts, acceptance criteria, out-of-scope, blockers) so `/bc-pipeline-to-done` can run AFK without prior conversation:
+Apply step 7’s plan review before handing off tracker slices. Create slices in dependency order (blockers first) so real `#NN` fill each "Blocked by"; put `## Parent #<parent>` (when there is a parent) and the `Plan review:` line in each slice body. Add `--label ready-for-agent` only when the review clears handoff; otherwise create issues without the label or defer creating them. Each slice body must include an `## Agent Brief`-equivalent contract (desired behavior, key interfaces/domain concepts, acceptance criteria, out-of-scope, blockers) so `/bc-pipeline-to-done` can run AFK without prior conversation:
    ```
    gh issue create --title "<slice title>" --label ready-for-agent --body-file <path>
    ```
@@ -22,4 +22,4 @@ With a tracker: in dependency order (blockers first) so real `#NN` fill each "Bl
 
 ## Close-out
 
-If the item moved in step 8, update the parent’s `Planning artifacts:` pointer to the final path. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."** If the linked item stays in work-drafts, report what blocks promotion instead.
+If the item moved in step 8, update the parent’s `Planning artifacts:` pointer to the final path. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff only for slice issues that actually have the `ready-for-agent` label: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."** Otherwise report what blocks handoff.

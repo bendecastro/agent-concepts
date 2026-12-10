@@ -45,6 +45,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The re-review scope and fixer limit contracts and the rework stop rule, including the drain's three-cycle cap, have one home in bc-code-review; the drain keeps tier, axes, standing-approval invalidation and deferral mechanics, and its rework packet carries the fixer limit.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
 
+- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
+  Step 7 applies the independent-check rule and records its outcome before a work-ready move or ready-for-agent label.
+  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
+
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): adapts this concept — required.
   Adapts fresh-context reviewer isolation and findings-are-not-obligations calibration, not the two-axis diff workflow.
   Source: [bc-security-audit/CONCEPT.md](../bc-security-audit/CONCEPT.md#design-decisions)

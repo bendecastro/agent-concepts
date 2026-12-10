@@ -810,6 +810,14 @@ def test_work_item_template_has_stage_directly_under_done_when(tmp_path, archety
     assert 'Status:' not in '\n'.join(lines)
 
 
+def test_scaffold_records_plan_review_in_work_item_header(tmp_path):
+    root = _scaffold(tmp_path, 'code')
+    rules = (root / '.bc-agent/AGENTS.md').read_text()
+    work_rules = rules.split('## Work items')[1].split('\n## ')[0]
+    for value in ('<who, verdict>', 'none: <reason>', 'pending'):
+        assert f'`Plan review: {value}`' in work_rules
+
+
 @pytest.mark.parametrize('archetype', VISIBLE)
 def test_agents_lists_stages_and_the_stage_rule(tmp_path, archetype):
     text = (_scaffold(tmp_path, archetype) / '.bc-agent/AGENTS.md').read_text()

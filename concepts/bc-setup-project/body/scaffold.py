@@ -1685,6 +1685,9 @@ __WORKTREE_NUMBERING_RULE__
   session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
   reviewers never do.
   Why: a line with two writers ends up with two values or none, like the tick and results above.
+- **`Plan review:` records whether the plan cleared review before unattended handoff.** The planner
+  writes `Plan review: <who, verdict>`, `Plan review: none: <reason>`, or `Plan review: pending`
+  in the item header. Pending does not clear promotion.
 - **Record spend only when measured.** When finishing an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` when the script is present. Paste a measured
   line unchanged as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens,

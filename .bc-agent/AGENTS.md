@@ -249,6 +249,9 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
   reviewers never do.
   Why: a line with two writers ends up with two values or none, like the tick and results above.
+- **`Plan review:` records whether the plan cleared review before unattended handoff.** The planner
+  writes `Plan review: <who, verdict>`, `Plan review: none: <reason>`, or `Plan review: pending`
+  in the item header. Pending does not clear promotion.
 - **A `Spent:` line records what a finished item cost.** When you finish an item, run
   `python3 .bc-agent/scripts/work_spent.py <item-name>` and paste the line it prints, unchanged, as
   the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated;

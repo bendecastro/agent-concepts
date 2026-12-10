@@ -233,6 +233,15 @@
     },
     {
       "from": "bc-plan-to-pipeline",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": true,
+      "when": "before handing a final plan to the unattended queue",
+      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "reason": "Step 7 applies the independent-check rule and records its outcome before a work-ready move or ready-for-agent label."
+    },
+    {
+      "from": "bc-plan-to-pipeline",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
@@ -595,7 +604,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-plan-to-pipeline/CONCEPT.md",
-      "reason": "Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
+      "reason": "Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, promotes complete drafts with cleared review to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
     },
     {
       "from": "bc-improve-codebase-architecture",

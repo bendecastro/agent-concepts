@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
+  Step 7 applies the independent-check rule and records its outcome before a work-ready move or ready-for-agent label.
+  Source: [body/SKILL.md](body/SKILL.md#pipeline)
+
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it.
   Source: [body/SKILL.md](body/SKILL.md)
@@ -48,7 +52,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, promotes complete drafts with cleared review to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
