@@ -100,6 +100,11 @@ A reader at HEAD, with no session or PR, must be able to resolve every
 reference and verify every claim. If they cannot, restate the surviving
 fact from the repository's vantage and delete the transcript.
 
+When documenting when to run something, name the triggering event or
+observable sign, or give the interval and name the code or skill that sets
+it; never invent an interval. Why: the writer cannot know how fast a given
+project changes.
+
 Do not hand-edit a file that says it is generated. Edit the owner, then
 regenerate if you know the command; otherwise leave it and say so.
 

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-12-08
+tested: 2026-12-10
 deployed: 2026-10-26
 ---
 # Concept: bc-codebase-docs
@@ -60,6 +60,10 @@ delta over this workspace.
   days after the metrics recorded a rank, and agents repeated it as fact.
   Scoped to this skill only; the owner chose not to add a kernel-wide
   read/write rule for memory, handoffs or digests.
+- **Run timing reports behavior, not policy.** This skill documents when
+  something runs or needs running; it does not choose a cadence for a check.
+  Cadence design remains with `bc-audit-tests-and-ci` and
+  `bc-performance-guardrails`.
 
 ## Provenance
 
@@ -76,6 +80,9 @@ delta over this workspace.
   — citation record; no skill bodies vendored.
 - `concepts/bc-prompting-agents/body/SKILL.md` — altitude, explain-the-why,
   gates only for rationalization.
+- Owner review of [“When to run what”](../../docs/guides/workflows.md#when-to-run-what),
+  2026-12-08: the table inherited calendar intervals that no skill or tool
+  set. The guide replaced those intervals with triggers in `f56a34fc`.
 - Local overlaps that were *not* duplicated: `bc-setup-project` (wiki
   placement), `bc-domain-modeling` (ADR bar), `bc-plain-language`
   (human-facing prose).
@@ -99,6 +106,9 @@ Load-bearing checks 1, 2, 4 and 7 held.
 
 **Run 2026-12-08 (Terra low): PASS 8/8** after shortening the live-status
 incident in the entry. See [trim regression](tests/pressure-trim-results-2026-12-08.md).
+
+**Run 2026-12-10 (Terra low), run timing: both fixtures failed blind and
+passed with the rule** (1/4 → 4/4 checks on each). See [run-timing results](tests/pressure-run-timing-results-2026-12-10.md).
 
 ## Deploy targets
 
