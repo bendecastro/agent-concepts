@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), approve with notes, notes folded in 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 
 ## Requirements
 
@@ -38,4 +37,4 @@ Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Dropped 2026-12-10; the existing packet clause stays unchanged. Terra low: the control missed the footprint report on Node and Cargo; candidates A and the one retry B fixed Cargo (`0 → 0`, no crate or target left) but gave one combined Node line instead of one per path. The drop path (remove the report clause, keep cleanup) failed its cleanup regression: without the clause the Node helper's profile teardown went unfixed (replay 3 → 5 → 7 entries), so the clause was not removed. Results: `concepts/bc-safe-runs/tests/pressure-footprint-packet-results-2026-12-10.md`. To reopen: plan explicit per-path reporting or helper-cleanup wording on fresh evidence. DECISION: close unproven with the packet intact — neither report wording nor the removal held (owner's delegation, quoted in manifest § Owner instructions, 2026-12-10).

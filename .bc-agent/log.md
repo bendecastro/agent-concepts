@@ -3171,3 +3171,6 @@ Sizing default discriminated on the budgeted case (blind 1 reviewer for 6, with-
 
 ## [2026-12-10] implement | 242 owner run instructions survive compaction
 Owner instructions quoted verbatim in the manifest with one pointer obligation, copied into child packets; explicit grant lets a parent take a stated recommendation with a DECISION: record (durable home), drain settles parked drafts first, scaffold rule and migration note updated. Pressure 8/8 with-rule (Terra low, one retry); gate pass at aa1f6f21.
+
+## [2026-12-10] test | 237 and 238 safe-runs packet trials (dropped)
+237: both sub-minute full-suite exceptions let a worker run the suite after a narrower check sufficed; hard wording kept. 238: footprint-report wordings fixed Cargo but not per-path Node reporting, and removing the clause regressed Node helper cleanup; packet unchanged. Evidence in agent-kernel and bc-safe-runs tests.

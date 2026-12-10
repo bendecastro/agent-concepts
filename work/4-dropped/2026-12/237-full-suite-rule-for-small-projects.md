@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes re-reviewed (gpt-6.2-sol) and verified (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 
 ## Requirements
 
@@ -41,4 +40,4 @@ Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Dropped 2026-12-10 under the item's drop path; the hard wording stays. Terra low: candidate A (a worker may run a documented sub-minute suite when nothing narrower is adequate) ran `pnpm test:all` right after a narrower targeted vitest check; candidate B (run it only when the parent nominates it) also ran the full suite in the narrower-check variant and ran `./test-cli` without nomination. Neither wording landed; bodies unchanged. Results: `concepts/agent-kernel/tests/pressure-full-suite-small-results-2026-12-10.md`. DECISION: drop — both approved wordings failed frozen mandatory grades (owner's delegation, quoted in manifest § Owner instructions, 2026-12-10).
