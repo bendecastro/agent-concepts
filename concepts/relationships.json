@@ -1391,7 +1391,7 @@
       "required": true,
       "when": "every drain run before the first dispatch",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback. The drain's claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
+      "reason": "Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
     },
     {
       "from": "bc-security-audit",

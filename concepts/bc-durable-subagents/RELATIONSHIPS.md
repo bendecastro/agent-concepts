@@ -26,7 +26,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before the first dispatch.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback. The drain's claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
+  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): loads this concept — required, when before the first fresh reviewer launch in a full audit.

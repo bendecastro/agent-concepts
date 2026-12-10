@@ -204,3 +204,17 @@ List-API estimate: $0.44
 ```
 
 Price by summing the harness per-call `cost.total` when present, otherwise the provider's published input/cached/output rates. Write `$unavailable` rather than inventing a price. These are list equivalents, not subscription debits. Never report a single turn's `totalTokens` as the run. The driver session is not a child row. Child-token totals are not a run-control or report metric.
+
+### Continue after a clean work-item run
+
+Start another ordinary run in this session without asking for a run count only if **all** of these hold:
+
+1. The owner asked for an open-ended drain, not named items, one run, or local-only work. Keep any owner limits, including a session-wide cap. Local-only *authorization fallback* is a publishing mode, not a limit the owner requested.
+2. The finished run used work items and [Choose the source](#choose-the-source) would still pick work items without a question. If issues have become ready too, stop and report the open source choice; never switch sources on your own.
+3. The run stopped because the eligible queue drained, not because it hit `max-iters` or failures recurred.
+4. Closeout is complete. At least one item landed, the final batch gate passed, every claimed item is in work-done with its claim released, nothing was parked or deferred, and nothing was left in work-active by the run. The authorized push is verified or local closeout is complete, and any required release finished. Check the manifest, the closing report including its inventory (a worktree kept after failed removal is outstanding), and the session obligation list (an owner answer still awaited is outstanding). Missing or unclear evidence means stop.
+5. After refreshing the work index, at least one ready item is eligible in the usual order **because** the run's closeout commit moved an item named on its `Blocked by:` line to work-done.
+
+For a work-item closeout, once the existing operations have settled, record one entry in the existing manifest pointing to the done commit, the applicable claim-release evidence, the verified push or local closeout, and the release result or why none applies. Do not write it when the done commit is first made. For a local claim, the committed move to work-done with `Held by:` removed is the release evidence; local-only mode and projects without a remote do not need a remote write to prove local closeout.
+
+Say in one line why you continued or which condition stopped you. The next run uses the same source, a new run ID, manifest, Schedule and `max-iters` count; reread the skill files and repeat every applicable preflight check, including the base, publishing authorization and whether another driver is active. Never reuse consent from the previous run. Apply the existing authorization rules, including local-only fallback when there is no policy and the owner cannot answer.
