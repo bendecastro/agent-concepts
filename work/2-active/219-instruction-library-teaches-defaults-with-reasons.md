@@ -1,4 +1,5 @@
 # Teach defaults with reasons in the instruction-writing skill
+Held by: pi drain-217-236 since 2026-12-10 11:20 UTC
 
 Why: `bc-prompting-agents` is the library every skill copies rule wording from, and its reusable blocks are rigid with no reason and no way out ("decide ALL files", "After any write/update", "never make single-step plans", "never end a turn with only a plan"). New rules inherit that shape. The owner wants skills that nudge capable models rather than constrict them.
 Done when: the skill teaches one house shape for a rule (purpose, default, when to deviate (the agent names the concrete cost of following the default and says so in one line)), names the two kinds of rule that stay hard (irreversible harm; rules agents talk themselves out of) and says hard wording elsewhere needs a recorded weak-model failure; its own blocks follow that shape; the repository's `AGENTS.md` says the same, and lets a private overlay hold the owner's stricter choice among a skill's defaults.
