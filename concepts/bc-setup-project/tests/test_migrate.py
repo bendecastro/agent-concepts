@@ -535,6 +535,9 @@ def test_migrate_opts_in_to_github_actions(tmp_path, archetype):
     assert preview.returncode == 0, preview.stdout + preview.stderr
     assert workflow in _sections(preview.stdout)["CREATE"]
     assert not (root / workflow).exists()
+    apply_line = [l for l in preview.stdout.splitlines() if "Apply with:" in l]
+    assert apply_line and apply_line[0].endswith("--migrate --apply --add-github-actions")
+    assert "--add-github-actions" not in [l for l in default.stdout.splitlines() if "Apply with:" in l][0]
 
     applied = _migrate(root, archetype, "--add-github-actions", "--apply")
     assert applied.returncode == 0, applied.stdout + applied.stderr
@@ -553,4 +556,17 @@ def test_github_actions_flag_rejects_vault_only_archetypes(tmp_path, archetype, 
     assert result.returncode == 1
     assert (result.stdout + result.stderr).splitlines() == [
         "ERROR: --add-github-actions requires a code, ops or hybrid archetype."]
+    assert _tree(root) == before
+
+
+def test_github_actions_flag_rejects_work_layout_migration(tmp_path):
+    root = _vault_repo(tmp_path)
+    before = _tree(root)
+    result = subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--root", str(root), "--migrate-work-layout",
+         "--add-github-actions"],
+        capture_output=True, text=True)
+    assert result.returncode == 1
+    assert (result.stdout + result.stderr).splitlines() == [
+        "ERROR: --add-github-actions does not apply to --migrate-work-layout."]
     assert _tree(root) == before

@@ -2836,6 +2836,8 @@ def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool, *
     if not apply:
         command = (f"python3 {Path(__file__).resolve()} --root {root} --slug {slug} --date {date} "
                    f"--archetype {archetype} --migrate --apply")
+        if add_github_actions:
+            command += " --add-github-actions"
         print(f"Dry run; nothing was written. Apply with: {command}")
         return 0
 
@@ -3101,6 +3103,9 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true",
                     help="with either migration mode: perform the plan and stage it (never commits)")
     args = ap.parse_args()
+    if args.add_github_actions and args.migrate_work_layout:
+        print("ERROR: --add-github-actions does not apply to --migrate-work-layout.")
+        return 1
     if args.add_github_actions and args.archetype in {"learning", "knowledge"}:
         print("ERROR: --add-github-actions requires a code, ops or hybrid archetype.")
         return 1
