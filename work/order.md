@@ -120,6 +120,7 @@
 120. 210-offer-default-branch-rules
 121. 208-make-scaffold-merge-time-work-index-check-explicit
 122. 209-richer-work-data
+122. 229-patch-landed-worktrees-left-behind
 126. 216-retry-refused-launch-shape
 127. 215-json-reports-order-failure
 128. 212-qmd-setup-verifies-each-host
