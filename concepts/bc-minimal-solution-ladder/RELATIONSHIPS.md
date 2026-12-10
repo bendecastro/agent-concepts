@@ -7,7 +7,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-None.
+- depends on `bc-codebase-design`'s contract — required, when judging whether one implementation warrants an interface.
+  The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
 

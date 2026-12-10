@@ -15,6 +15,9 @@ Who else runs this: an embedded project whose tests share one device (splitting 
 
 ## Notes
 
+- Review checks: shipped vault wording unchanged; both bounded lead outcomes passed on Terra low. The planned-adapter case passed with both design and ladder loaded. The scaffold parity check awaits the separate item 228 copy.
+- Parallel-build follow-ups deferred: treating the generated index as outside the disjoint write scopes requires an explicit reviewed-diff and landing contract (not a prose-only exemption). The run-level preflight wording still errs on serial execution for overlap; remote-claim mode has not been tested under this cap. Preserve the running driver’s contract in this fix.
+
 - Policy for every step: rules against irreversible harm and rules agents talk themselves out of stay hard; everything else is a default with its reason and a way out. Hard wording elsewhere only when the stranger model fails the ordinary fixture with the nudge; record that result in the concept's `CONCEPT.md` so it can be loosened later.
 - Tests grade outcomes: an ordinary fixture where the default must still happen, and a judgment fixture where following it to the letter is wrong. The stranger model is the one named in the private pressure-test config; run blind and with the rule.
 - If a pressure test shows a nudge fails where this item expected it to hold (the ordinary fixture fails with the new wording), restore the old hard wording for that rule, record the evidence in `CONCEPT.md`, and go on; that is a result, not a blocker, and the step is then done with that rule recorded as kept hard. A judgment or away fixture that still fails with the new wording means the branch is untested: where the step's done-criteria name that fixture, fix the wording once and rerun; if it still fails, report `HUMAN_BLOCKED` with the evidence instead of ticking the step. Never change a fixture after seeing its results, except to repair one that did not run.

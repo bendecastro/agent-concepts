@@ -20,6 +20,15 @@
       "reason": "Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions."
     },
     {
+      "from": "bc-minimal-solution-ladder",
+      "to": "bc-codebase-design",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "judging whether one implementation warrants an interface",
+      "source": "concepts/bc-minimal-solution-ladder/body/SKILL.md",
+      "reason": "The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam."
+    },
+    {
       "from": "bc-pipeline-to-done",
       "to": "bc-minimal-solution-ladder",
       "relation": "depends_on_contract",

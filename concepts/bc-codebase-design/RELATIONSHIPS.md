@@ -14,3 +14,7 @@ None.
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when organic exploration.
   The friction-signal list and deletion test have one home in bc-codebase-design, so builder roles that load it get the same signals the review uses.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#1-explore)
+
+- incoming from [bc-minimal-solution-ladder](../bc-minimal-solution-ladder/RELATIONSHIPS.md): depends on this concept's contract — required, when judging whether one implementation warrants an interface.
+  The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam.
+  Source: [bc-minimal-solution-ladder/body/SKILL.md](../bc-minimal-solution-ladder/body/SKILL.md)

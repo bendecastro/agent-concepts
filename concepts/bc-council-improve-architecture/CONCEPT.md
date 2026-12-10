@@ -14,7 +14,7 @@ Runs `bc-improve-codebase-architecture` through the advisor council (`bc-council
 - **One shared map (owner, 2026-11-22).** A single scout maps the codebase once; advisors judge the map rather than each scanning the tree. Why: separate scans make disagreements come from what each advisor happened to read, not from judgment.
 - **Agreement by evidence, not vote (owner, 2026-11-22).** Disputes the code cannot settle go to the user; unanimity is not required, and single-advisor finds are kept as Speculative.
 - **Roster discovered at run time, thresholds as shares of N.** The council's membership changes; a rule written for three advisors breaks when a fourth joins.
-- **The map scout runs on a strong model with high effort (owner, 2026-11-22, after the first live run).** Every advisor judges from the map, so its depth caps the review.
+- **The map scout runs on a strong model with high effort (owner, 2026-11-22, after the first live run).** Every advisor judges from the map, so its depth caps the review. Item 226 narrowed this default: the shared council chain permits a cheaper route for a small map.
 - **Citations checked before merging (owner, 2026-11-22, from a session reflection).** In the first live run an advisor cited a test file that does not exist.
 - **Sandboxed advisors get a copy of the map inside the repo.** In the first live run an Antigravity advisor's sandbox refused the run directory twice; the copy goes under `.git/` and step 7 deletes it.
 - **Composes the two parent skills by reference; it restates neither.**

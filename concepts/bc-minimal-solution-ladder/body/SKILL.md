@@ -44,7 +44,7 @@ leaves every sibling caller still broken.
 
 ## Rules
 
-- No unrequested abstractions: no interface with one implementation, no factory for one product, no config for a value that never changes.
+- No unrequested abstractions: no speculative interface with one implementation (a concrete variation and the complexity it keeps out of callers justify a seam), no factory for one product, no config for a value that never changes.
 - No scaffolding "for later". Later can scaffold for itself.
 - Deletion over addition. Boring over clever — clever is what someone decodes at 3am.
 - Two options of the same size? Take the one that is correct on edge cases. Minimal means writing less code, not picking the flimsier algorithm.

@@ -1,6 +1,6 @@
 # Accuracy check: bc-codebase-design
 
-Reference vocabulary — no runtime gate, so an accuracy check suffices (per AGENTS.md). Verify `body/SKILL.md` against the verbatim capture in [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design/SKILL.md`:
+Historical upstream accuracy check of the reference vocabulary. The local adapter criterion (checkbox 4) is a later adaptation checked by pressure tests, not by the upstream comparison below. Verify `body/SKILL.md` against the verbatim capture in [mattpocock/skills](https://github.com/mattpocock/skills) `skills/engineering/codebase-design/SKILL.md`:
 
 - [x] Glossary defines all eight terms faithfully: Module, Interface, Implementation, Depth, Seam, Adapter, Leverage, Locality.
 - [x] Each term keeps its "Avoid" guidance (unit/component/service; API/signature; boundary).
