@@ -8,7 +8,7 @@ Kind: feature
 Source: owner request 2026-12-09 (GitHub branch-protection notice; owner chose to protect their own repositories and file this item)
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
-Planned by: pi · anthropic/claude-opus-5-5
+Planned by: pi · anthropic/claude-opus-5-5:medium
 Held by: pi drain-209 since 2026-12-10 00:14 +00:00
 
 ## Notes
