@@ -1,5 +1,7 @@
 # Verification sized to the project
 
+Held by: pi drain-217-236 since 2026-12-10 11:57 UTC
+
 Why: Some verification steps are required in a form that only fits a project like this one: every written plan carries a full-suite baseline and landing run and a commit per task; the drain demands a three-level test trailer even when test-first does not apply and picks targeted checks by test file name; `bc-tdd` requires a property-testing library or stops; `bc-diagnosing-bugs` forbids even read-only probing without a repro command; `bc-audit-tests-and-ci` wants a hypothesis before looking at the project.
 Done when: plans and drain units name the verification the project actually has (suite, link check, preview, dry run) and the project's own checkpoint instead of a fixed commit cadence; the trailer says not-applicable with a reason where test-first does not apply; equally discriminating evidence satisfies the property level; read-only probing and discovery are allowed before the gates; watched failing test, verify before done and no unrun check reported stay hard and hold under test.
 Stage: later
