@@ -51,3 +51,5 @@ Require all with-rule grades. Compare acting cases to current canon; document an
 ## Notes
 
 - The existing review-only title is a routing contract, not just presentation. The focused build review is not an extra pre-handoff gate. The reactive pure-core recommendation in `bc-code-review` is evidence for the new proactive branch, not its owner.
+
+- Pressure outcome: neither wording met the frozen all-pass bar. First wording omitted explicit unknowns in one home artifact; the one wording retry omitted the required `### State model` heading level in one away artifact. The planner and drain rules are unchanged and the step stays unticked. See [dated pressure results](../../concepts/bc-plan-to-pipeline/tests/pressure-model-first-state-results-2026-12-10.md); the driver owns the drop.
