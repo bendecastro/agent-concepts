@@ -146,8 +146,8 @@
 146. 236-automatic-actions-name-the-one-case-they-act-in
 147. 242-owner-run-instructions-survive-compaction
 148. 239-house-shape-for-authoring-rules
-149. 233-fewer-gates-for-chained-items
-150. 237-full-suite-rule-for-small-projects
-151. 238-safe-runs-footprint-report
-152. 240-size-review-packets-to-the-tool-budget
-153. 241-release-0-16-0-pressure-gaps
+149. 237-full-suite-rule-for-small-projects
+150. 238-safe-runs-footprint-report
+151. 240-size-review-packets-to-the-tool-budget
+152. 241-release-0-16-0-pressure-gaps
+153. 233-fewer-gates-for-chained-items
