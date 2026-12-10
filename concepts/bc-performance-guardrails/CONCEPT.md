@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: existing guardrail home and single-commit seed dry run PASS (tests/pressure-existing-guardrail-home-2026-12-10.md; tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
+test_status: pass # 2026-12-10: existing guardrail home and single-commit seed dry run PASS (tests/pressure-existing-guardrail-home-2026-12-10.md; tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four; 2026-12-10 release audit: existing-CI cap ratchet held on Terra low and native check rejected the 9-row mutation (tests/pressure-existing-ci-cap-results-2026-12-10.md).
 tested: 2026-12-10
 deployed: yes
 ---

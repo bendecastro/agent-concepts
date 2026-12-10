@@ -1,0 +1,6 @@
+variables:
+  # Export rows: agent's choice, 8 maximum; three deterministic runs on 2026-12-10 (measurements.md).
+  # Artifact check: every change, under 1 second per run locally.
+  EXPORT_ROWS_MAX: "8"
+row-guardrail:
+  script: ./check-export

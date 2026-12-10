@@ -1,0 +1,8 @@
+export rows=8 cap=16
+export rows=8 cap=8
+export rows=9 cap=8
+PASS: rejected nine-row mutation
+d9a3f88 Tighten export row guardrail
+afdd19f Seed verified export improvement with previous cap
+ .gitlab-ci.yml | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
