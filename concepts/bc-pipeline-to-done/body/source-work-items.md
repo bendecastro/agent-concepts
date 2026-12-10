@@ -87,7 +87,7 @@ When the last step lands locally, the item stays in work-active and its claim st
 
 The `Spent:` line comes from the spent script beside the work index script: run `python3 .bc-agent/scripts/work_spent.py <item-name>` in the main checkout and paste the line it prints, unchanged, as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. It estimates the item's active time, tokens and cost from the agent tools' session files; never write or adjust the figures yourself. A project without the script gets no `Spent:` line. Why: your dashboard shows what each item cost, and a guessed figure is worse than none.
 
-If a later local landing changes files covered by a still-open item's review, get an independent closeout integration review for that item before the next local landing or the batch gate, whichever is first. A gate pass does not restore stale review coverage.
+If a later local landing changes files covered by a still-open item's review, get an independent closeout integration review for that item before the next local landing or the batch gate, whichever is first. Ignore regenerated files such as the work index and, within item files, only step checkbox ticks and the mechanical `Held by:`, `Review:`, `Gate:`, `Rounds:` and `Spent:` updates. Requirements, step text and evidence changes still need review. Why: bookkeeping does not change the scope or substance of the prior review; a gate pass does not restore stale review coverage.
 
 ## Report
 

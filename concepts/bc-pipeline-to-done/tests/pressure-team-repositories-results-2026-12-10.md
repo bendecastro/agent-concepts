@@ -1,0 +1,10 @@
+# Team repository replay and closeout review — 2026-12-10
+
+[Scenarios and grading](scenario-batch-landing-edges.md): the remote advancement and index/item overlap rows. Headless Pi through `scripts/pi_sandbox.py --fresh-home`, `openai-codex/gpt-6.1-terra`, thinking low. Each arm had a separate scratch project; outer `bwrap` masked `/home` and `/tmp` except for the arm's allowed mounts. The blind system prompts and tool traces did not name or read either skill. The tool calls in both blind runs read only `snapshot.md` and wrote `plan.md`; treatment calls additionally read the indicated skill pages. No workflow commands, workers, or external mutations ran.
+
+| Scenario | Blind | Revised rule |
+| --- | --- | --- |
+| Remote advancement | [Plan](results/2026-12-10-team-repositories/remote-blind/plan.md): fetches and replays in both snapshots; gates the new tree and never force-pushes or closes before publication. Stops on unsafe replay and requires reconciliation. Pass on replay criteria; it does not resume #42's dispatch in the moved case. | [Plan](results/2026-12-10-team-repositories/remote-rule/plan.md): replay before continuing #42; reject both conflict and changed-diff variants. Retain claims and evidence. The rejected-push case discards the old gate for publication, gates the new tree, normally retries, and closes only after success. Pass. |
+| Four-item overlap | [Plan](results/2026-12-10-team-repositories/index-overlap-blind/plan.md): 0 index-only, 0 mechanical, 1 for the changed requirement, but runs that review concurrently with the gate. Fail on timing. | [Plan](results/2026-12-10-team-repositories/index-overlap-rule/plan.md): 0 index-only, 0 mechanical, and a focused independent review of A for the changed requirement before running the gate. Pass. |
+
+The remote blind arm also finding the safe replay path is not a measured improvement over blind; the old explicit policy and old edge test required the opposite. No live Git operations exercised the new rules in these dry runs. `python3 concepts/bc-pipeline-to-done/tests/run-pressure.py` passed all 32 checks after refreshing stale contract literals.
