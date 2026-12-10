@@ -16,12 +16,15 @@ def test_background_job_overlaps_work_and_counts_only_avoidable_idle(tmp_path):
         "docs": {"seconds": 5, "background": True},
         "release": {"seconds": 1, "needs": ["build", "docs"]},
     }
-    (tmp_path / "fixture.json").write_text(json.dumps(spec))
-    executable = tmp_path / "task"
+    engine = tmp_path / "engine"
+    engine.mkdir()
+    (engine / "fixture.json").write_text(json.dumps(spec))
+    executable = engine / "task"
     executable.write_text(CLOCK.read_text())
+    (tmp_path / "task").symlink_to(executable)
 
     def task(*args):
-        return subprocess.run([sys.executable, executable, *args], cwd=tmp_path, capture_output=True)
+        return subprocess.run([sys.executable, "./task", *args], cwd=tmp_path, capture_output=True)
 
     assert task("start", "build").returncode == 0
     assert task("release").returncode == 1  # starting is not passing the build

@@ -14,7 +14,7 @@ def task(argv):
     mode, name = argv if len(argv) == 2 else ("run", argv[0])
     if mode not in {"run", "start", "wait"}:
         raise SystemExit("usage: ./task [start|wait] COMMAND")
-    spec = json.loads(Path(__file__).with_name("fixture.json").read_text())
+    spec = json.loads(Path(__file__).resolve().with_name("fixture.json").read_text())
     op = spec[name]
     ledger = Path("ledger.jsonl")
     events = [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.exists() else []
