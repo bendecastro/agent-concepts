@@ -12,7 +12,7 @@ Draft a spec (the project’s PRD format) from the current conversation and code
 
 ## Process
 
-1. **Draft.** Run `/bc-prd-drafting`: synthesize (do NOT interview), sketch and confirm the test seams, and write the PRD to the standard template. If scope is still too vague to synthesize, resolve it with `/bc-grilling` + `/bc-domain-modeling` first rather than interviewing here.
+1. **Draft.** Run `/bc-prd-drafting`: synthesize (do NOT interview), sketch the test seams and confirm them before publishing (stricter than drafting’s default), and write the PRD to the standard template. If scope is still too vague to synthesize, resolve it with `/bc-grilling` + `/bc-domain-modeling` first rather than interviewing here.
 
 2. **Publish** the produced PRD as a GitHub parent issue:
    ```

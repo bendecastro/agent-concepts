@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
+test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -15,6 +15,8 @@ User-invoked **agent-assisted exploratory usability review** (a friction pass). 
 Agents that build a product rarely use it the way its owner does, so everyday friction (wrong-looking labels, extra steps, actions that fail on some rows, undo that names nothing) reaches the owner first. 2024–2026 research shows agents driving the real interface with goals, a friction log and a separate verification pass find a useful share of that friction, with many false alarms unless findings are replayed.
 
 ## Design decisions (owner-accepted design, 2026-12-03)
+
+- Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
 
 - **Scope (2026-12-08, item 124).** Fit the lab to the product interface (e.g. terminal, device or client) without giving up the real build, synthetic fixtures, tester-visible interface or separate replay.
 

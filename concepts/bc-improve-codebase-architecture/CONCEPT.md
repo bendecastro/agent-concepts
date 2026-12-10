@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md)
+test_status: partial # 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md)
 tested: 2026-12-10
 deployed: 2026-06-21
 ---
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 User-invoked architecture review for the bc loop. It scans for deep-module opportunities, presents before/after candidates in the project’s review surface, then grills one chosen candidate into durable planning context.
 
 ## Design decisions
+
+- Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
 
 - **Standalone HTML is the decision-brief default (2026-12-10).** Keep the cited, ranked decision brief and owner pick in reader-requested, accessible or short alternatives; disclose the reason in one line. The bare-project chat fallback and HTML locations are unchanged. The Go approvals [pressure results](tests/pressure-report-format-results-2026-12-10.md) cover both outcomes. The architecture council already calls for the report this skill describes, so it inherits the format without changing its additions.
 

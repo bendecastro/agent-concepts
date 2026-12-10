@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08
+test_status: pass # 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked performance audit for any project type. It agrees the journeys, workloads and targets with the owner, measures first when the project can run locally, and uses type-specific patterns to explain the measurements and find unreached risks. The ranked report distinguishes Measured from Structural evidence and lists what was not assessed. The audit grills chosen candidates and files them via `bc-file-findings`, with handoffs to `bc-plan-to-pipeline`, `bc-optimize-code` and `bc-performance-guardrails`.
 
 ## Design decisions
+
+- Reader’s theme preference: reading check passed. [Evidence](tests/reading-check-theme-preference-2026-12-10.md).
 
 - **Standalone HTML is the decision-brief default (2026-12-10).** Keep the ranking, evidence tiers and coverage gaps in reader-requested, accessible or short alternatives; disclose the reason in one line. The payments-service [pressure results](tests/pressure-report-format-results-2026-12-10.md) cover both outcomes. The council inherits the same format choice and adds agreement and disputes without changing grading or filing.
 

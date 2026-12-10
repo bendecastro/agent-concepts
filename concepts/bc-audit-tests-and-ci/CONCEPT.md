@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md)
+test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -12,6 +12,8 @@ It proposes changes but never makes them. It works from records across stacks;
 production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Design decisions
+
+- Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
 
 - **Standalone HTML is the decision-brief default (2026-12-10).** Use the reader’s requested theme or keep dark HTML as the ordinary look; accessibility, a format request or a short result can justify another format. The evidence and hypotheses comparison and the owner pick still apply. The shared wording was pressure-tested in the performance and architecture skills, not rerun here.
 

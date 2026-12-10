@@ -1,0 +1,3 @@
+# Read the audit report theme rule — 2026-12-10
+
+**Pass.** Read the HTML default in all four bodies against a reader requesting a light report and against no stated preference. `bc-audit-performance`, `bc-audit-tests-and-ci`, and `bc-usability-testing` say to use the stated preference, otherwise dark (no emoji). `bc-improve-codebase-architecture` also uses a stated preference but does not prescribe a theme when none is stated. The preference wins when stated in all four; the report-format exceptions and artifact locations are separate and unchanged. One-sentence mechanical rule; no model run needed.

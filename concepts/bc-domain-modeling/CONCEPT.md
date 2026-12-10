@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests)
+test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline for actively building and sharpening a project's domain model: challenge vague/conflicting terms into canonical names, stress-test with edge cases, cross-check claims against code, and persist the result into `glossary.md` (a pure glossary) and — at a high bar — ADRs. Pair it with `bc-grilling` for an interview that captures decisions as they resolve; the former stateful `grill-me` wrapper was removed 2026-09-27.
 
 ## Design decisions
+
+- Terra low passed the asked-for rename proposal with another established glossary. [Evidence](tests/pressure-legacy-rename-proposal-results-2026-12-10.md).
 
 - **Keep the glossary people already use (2026-12-10).** When there is no mapped role, an established `CONTEXT.md` or other glossary stays in place. Propose a rename only if requested or if discovery is blocked; performing a rename still requires explicit agreement. Legacy callers already delegate discovery. The shared hybrid glossary and ADR rules are unchanged.
 

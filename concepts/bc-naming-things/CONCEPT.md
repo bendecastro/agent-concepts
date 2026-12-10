@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low: persisted domain term and helper-name fixtures pass (see Tests)
+test_status: pass # 2026-12-10 Terra low: persisted domain term and helper-name fixtures pass (see Tests); Terra low passed persisted technical handoff and ordinary public declaration (tests/pressure-record-destination-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked advisory criteria for clear domain and public code names, applied at first choice or during an explicit audit/rename. Local variables and one-line fixes are excluded.
 
 ## Design decisions
+
+- Terra low passed persisted technical handoff and ordinary public declaration. [Evidence](tests/pressure-record-destination-results-2026-12-10.md).
 
 - **Document domain vocabulary, not every symbol (2026-12-10).** People need the meaning of domain terms they encounter; an ordinary public symbol is discoverable in its declaration. A hard-to-change persisted name gets a conceptual `Saved in:` note with the choice even when it is not a glossary term. The dictated-name stop before costly persisted writes is unchanged.
 
