@@ -5,7 +5,8 @@ Done when: a driver told only to work keeps going after a run finishes cleanly: 
 Stage: next
 Blocked by: 218-fix-narrow-rules-and-plan-for-strangers
 Kind: improvement
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 1 replans
+Replanning: two reviews of the smaller design again found unmodelled states (partial closeout, a run that landed nothing, deferral across a source switch); asked the owner whether to continue only after a run that left nothing outstanding — decides: owner
 Planned: owner, 2026-12-10 (asked for it in chat; left the design to the agent)
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
