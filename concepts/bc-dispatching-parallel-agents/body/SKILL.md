@@ -22,7 +22,7 @@ Put the `bc-safe-runs` packet line in every worker or reviewer task. Before remo
 - Each task can be understood with a focused context packet.
 - Agents can work without conflicting file edits or shared external state.
 
-Do **not** use when failures are likely related, the whole system must be understood together, or the agents would touch overlapping files/resources.
+Do **not** use when failures are likely related, the whole system must be understood together, or the agents would touch overlapping files/resources. A file a command regenerates from independent source changes is not overlap: workers in separate worktrees still regenerate and commit it with their change; the integrator runs the command on the combined sources. Why: the generated diff is replaceable, so serializing the source work buys nothing.
 
 ## Pattern
 
@@ -68,4 +68,4 @@ Parallel agents do not make the combined result true. The parent must:
 - “These might share a cause, but parallelism is faster.” Investigate together first.
 - “The agents said done.” Verify diffs and commands yourself.
 - “One agent can handle the broad problem.” Then do not split.
-- “They may edit the same files.” Use sequencing or worktrees instead. Shared mutable state fails within minutes at scale, not eventually — in Bun’s Rust-rewrite fleet, parallel agents ran `git stash`/`git reset` over each other’s work almost immediately. If full isolation is genuinely impractical (e.g. worktree disk cost), the fallback is restricting every worker to atomic, file-scoped, non-destructive commands — commit one file at a time; never `stash`, `reset`, or slow repo-wide scans — not hoping the agents coordinate.
+- “They may edit the same source files or write the same mutable state.” Use sequencing or worktrees instead. Shared mutable state fails within minutes at scale, not eventually — in Bun’s Rust-rewrite fleet, parallel agents ran `git stash`/`git reset` over each other’s work almost immediately. If full isolation is genuinely impractical (e.g. worktree disk cost), the fallback is restricting every worker to atomic, file-scoped, non-destructive commands — commit one file at a time; never `stash`, `reset`, or slow repo-wide scans — not hoping the agents coordinate.

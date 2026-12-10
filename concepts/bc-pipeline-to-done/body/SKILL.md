@@ -80,7 +80,7 @@ When inspecting existing claim tips, use the Released Claim Marker definition in
 
 Select the next eligible unit as the chosen source page says, skipping live claims (not valid marker refs) and in-flight units. Prioritize units with a valid local recovery bundle. Vague or decision-incomplete work becomes `HUMAN_BLOCKED`, not guessed work.
 
-Classify risk cheaply in the driver before claim: **high-risk** means compatibility replacement/retirement, migration/cutover, systemd or external-service semantics, or a broad public acceptance surface. Classification may choose effort and packet shape, but no auditor/worker is dispatched before ownership is acquired.
+Classify risk cheaply in the driver before claim: **high-risk** means compatibility replacement/retirement, migration/cutover, systemd or external-service semantics, or a broad public acceptance surface. Also classify a unit as high-risk if it changes how work lands, or changes a contract that another unit in this run consumes or that has an incoming `depends_on_contract` edge in `relationships.json` where the project has one. Why: settling those contracts before building avoids redoing a landing or work that relies on it; ordinary edits do not need an audit. Classification may choose effort and packet shape, but no auditor/worker is dispatched before ownership is acquired.
 
 Record a **review tier** with its classification reason at the same time. High-risk slices are tier 2 (two independent axes). Ordinary slices start at tier 1 (one combined reviewer) and escalate permanently on a pre-review gate rejection or any Critical finding; see [review-contract.md](review-contract.md). Tier is recorded before dispatch and reported per issue so the cheap path stays auditable; it never lowers mid-issue.
 
