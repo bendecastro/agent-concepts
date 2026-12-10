@@ -162,12 +162,10 @@ def list_problems(expected: set[str], listed: set[str]) -> list[str]:
 def pack_command(pack: str, drop: str | None = None, source: str = str(ROOT)) -> list[str]:
     """The documented `npx skills add` command for a pack (or `all`), read from the guide."""
     text = (ROOT / DOC_PATH).read_text(encoding="utf-8")
-    commands = re.findall(r"^npx skills add .*$", text, re.MULTILINE)
-    if pack == "all":
-        line = commands[0]
-    else:
-        heading = text.index(f"### {pack}\n")
-        line = re.search(r"^npx skills add .*$", text[heading:], re.MULTILINE).group(0)
+    heading = "## All public skills" if pack == "all" else f"### {pack}"
+    section = text.split(f"\n{heading}\n", 1)[1]
+    section = re.split(r"^#{2,3} ", section, maxsplit=1, flags=re.MULTILINE)[0]
+    line = re.search(r"^npx skills add .*$", section, re.MULTILINE).group(0)
     words = line.split()
     if drop is not None:
         if drop not in words:
