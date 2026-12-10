@@ -6,7 +6,7 @@ Held by: pi 01a25d30 since 2026-12-10 07:35 UTC
 Stage: now
 Blocked by: nothing
 Kind: improvement
-Source: self-improve, ~/Sync/Automation-reports/agent-reflect/2026-12-10-manicule-drain-session.md (proposal 1)
+Source: self-improve, the owner's 2026-12-10 reflection report on another project's drain session (proposal 1)
 Planned: owner, 2026-12-10 (picked proposal 1 of the report)
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium

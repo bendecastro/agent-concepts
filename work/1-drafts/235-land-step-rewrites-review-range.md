@@ -5,7 +5,7 @@ Done when: `bc-pipeline-to-done`'s landing says: when a `Review:` line carries a
 Stage: next
 Blocked by: 218-fix-narrow-rules-and-plan-for-strangers
 Kind: improvement
-Source: self-improve, ~/Sync/Automation-reports/agent-reflect/2026-12-10-manicule-drain-session.md (proposal 2)
+Source: self-improve, the owner's 2026-12-10 reflection report on another project's drain session (proposal 2)
 Planned: not yet
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
