@@ -9,6 +9,19 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- Planning asks "Who else runs this?" for a change to public instructions: the work item names two unlike kinds of project and what the rule does in each. Lint warns when a ready or active item lacks the line, and `bc-code-review` flags a narrow rule that assumes its home project with no fallback.
+- At Finish, `bc-pipeline-to-done` carries an approved review range over to commits a replay rebuilt when their patch IDs match, with a `Review note:` naming the original range.
+- The wiki search matches accented, Cyrillic and Chinese/Japanese terms (NFKC and casefold; within-word matching for CJK only).
+
+### Changed
+
+- The pipeline removes a builder's landed worktree as soon as its last step lands, after a snapshot proves the landed copy, without `--force`. Gate-command output is not protected unless the packet names it.
+- The README and guides offer a light path first, say the pipeline opens no pull requests, and separate consumer steps from contributor steps.
+- The kernel's inbox sentence applies only when an inbox is configured; GitHub 403 errors are reported as a plan limit only when GitHub says so; search registration skips cleanly when qmd is absent.
+- `bc-seo` ranks findings by the outcome agreed for the project and never invents a figure; `bc-self-improve` no longer blocks a new review on unrelated open reports.
+
 ## [0.15.0] - 2026-12-10
 
 Drains spend less time on slow steps, a refused subagent launch no longer stops a drain, and qmd setup is checked on every machine it targets. Existing projects: copy the new `work_index.py` (see the [0.15.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-data-json-ordering-errors)).

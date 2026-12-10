@@ -12,7 +12,10 @@ Planned by: pi · anthropic/claude-opus-5-5:medium
 Design: [narrowness audit](../../docs/research/2026-12-10-narrowness-audit-0.14-0.15.md)
 Who else runs this: a team web app where others push to main all day; a docs or research project with no qmd, no heavy jobs and no inbox.
 Rounds: 2 blocking reviews, 1 replans
-Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at cdcb81f9..ca0696f2 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 703f3c6b, 2026-12-10.
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -45,4 +48,6 @@ Trigger: the first plan review found the reversed edge scenario unnamed; the rec
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Four steps: conditional kernel inbox sentence, conditional GitHub 403 wording, optional search registration, the team-repository replay paragraph, and planning for other projects (`Who else runs this:` line in the planner and templates, a lint warning, and the review flag for narrow home-only rules). The planning retry proved one unlike project kind but not two; recorded in `bc-plan-to-pipeline/CONCEPT.md`. The remote-tip replay arm showed no lift over blind (dry-run evidence).
+
+Spent: 4h 33m active, 103M tokens, $28.12 (estimated; pi 20 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

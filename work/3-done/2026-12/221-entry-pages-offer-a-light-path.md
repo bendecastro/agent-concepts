@@ -11,7 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a person maintaining a small documentation site; a protected-branch team whose changes must enter through approved pull requests.
-Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at cdcb81f9..ca0696f2 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 703f3c6b, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -28,7 +32,7 @@ Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 - [x] **Light path and overclaims.** Blocked by: nothing. `README.md`: a short section above the workflow for small or non-code work (pick one skill, use it in a normal session; one docs or research example); label the scaffold, plan and pipeline loop as the opt-in path for sustained queued work; suggest the session retrospective after friction and say it is Pi only. Reword the three sentences at `README.md:35` (test-first), `:47` (review) and `:59` (guardrails), the skill-table row at `README.md:151` ("an automatic check on every change") and the test-level sentences at `docs/guides/workflows.md` (lines 38 to 46) to what `bc-tdd`, `bc-code-review` and `bc-performance-guardrails` actually require. Done when the README names the light path before the loop and the three sentences match the skills' own wording of when they apply. Out of scope: changing any skill; adding or removing README skill-table rows (lint checks that each skill has one).
 - [x] **Packs and pipeline limits.** Blocked by: nothing. Packs: `docs/guides/install-packs.md` is generated; change its intro sentence in `scripts/install_packs.py` (around line 69) to say a pack is a bundle for one workflow and single skills work alone, regenerate with `python3 scripts/lint.py --write-install-packs`, and say the same in the README. `docs/guides/workflows.md`: list what setup writes per archetype as `concepts/bc-setup-project/body/scaffold-output.md` states it (code, ops and hybrid get a gate stub and a CI workflow; learning and knowledge keep the existing vault). `docs/guides/pipeline.md`: at the top, what the pipeline requires and that it lands on the target branch and opens no pull requests; point PR-first teams at standalone planning and review. Done when each page states these facts in its first screen, they match the scaffold and pipeline bodies as they are today, and lint finds `install-packs.md` current. Out of scope: making the pipeline open pull requests; changing packs; hand-editing `install-packs.md`.
 - [x] **Consumer and contributor steps.** Blocked by: nothing. `docs/guides/bootstrap.md`, `docs/guides/harnesses.md`: consumer prompts carry no canon-editing or deploy-recording duties; move those under a contributor heading. Done when a consumer following either page is never told to edit canon, `index.md` or the log. Out of scope: adding harnesses or changing deploy mechanics.
-- [ ] **Reading check.** Blocked by: Light path and overclaims, Packs and pipeline limits, Consumer and contributor steps. Apply `bc-plain-language` and `bc-unslop` to the changed text, and ask in the handoff for this review criterion: the driver's reviewer, given only the changed pages and two personas (a small docs site maintainer; a team that requires approved pull requests), must be able to say from the pages' first screens what to install and what does not apply. The driver records the verdict. Done when the reviewer answers correctly for both personas and lint (links, README coverage) passes. Out of scope: a pressure test: these pages enforce no discipline.
+- [x] **Reading check.** Blocked by: Light path and overclaims, Packs and pipeline limits, Consumer and contributor steps. Apply `bc-plain-language` and `bc-unslop` to the changed text, and ask in the handoff for this review criterion: the driver's reviewer, given only the changed pages and two personas (a small docs site maintainer; a team that requires approved pull requests), must be able to say from the pages' first screens what to install and what does not apply. The driver records the verdict. Done when the reviewer answers correctly for both personas and lint (links, README coverage) passes. Out of scope: a pressure test: these pages enforce no discipline.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
@@ -40,4 +44,6 @@ Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+README, `pipeline.md`, `workflows.md`, `bootstrap.md` and `harnesses.md` now offer a light path first, name the pipeline's limits (no pull requests) and split consumer steps from contributor steps. One review round fixed overclaims; the reading check (r221) passed.
+
+Spent: 4h 33m active, 103M tokens, $28.12 (estimated; pi 20 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

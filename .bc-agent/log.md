@@ -3144,3 +3144,6 @@ Item 232 (say why when skipping an independent check) and item 231 (driver conti
 
 ## [2026-12-10] implement | items 229, 230, 235 and 236 planned and ready
 Planned the four remaining drafts, each as one acting case with every other case left as today; one plan review each, corrections applied and not rechecked (owner limit). Item 230 drops the earlier push. Item 233 stays a draft until item 231 has run.
+
+## [2026-12-10] implement | drain 217-236 round 1 closed: 217, 218, 221, 223, 229, 235
+Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 223-before-219 order recorded) plus follow-up review (OK with notes; CJK-only wiki fallback), gate pass 1041 on 703f3c6b. 217's concept was dropped by the owner; Schedule back in bc-safe-runs.

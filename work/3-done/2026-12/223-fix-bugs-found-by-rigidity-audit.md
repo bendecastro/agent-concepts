@@ -1,5 +1,4 @@
 # Fix the plain bugs the rigidity audit found
-Held by: pi drain-217-236 since 2026-12-10 10:40 UTC
 
 Why: The audit met defects that are neither rigid nor narrow wording: the wiki search tokenizer keeps only ASCII letters, `bc-seo` ranks by revenue for sites with no commercial goal, an open `bc-self-improve` report about one project blocks a review of another, and two stale or contradictory lines.
 Done when: the wiki search matches accented, Cyrillic and Japanese queries; `bc-seo` ranks against the site's agreed outcome; `bc-self-improve` surfaces open decisions and proceeds on unrelated scope; `index.md` (herdr) and `bc-plan-to-pipeline` (slicing approval) no longer contradict their sources.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a Japanese or Russian project wiki (queries return nothing today); a public library or government site using the SEO skill.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at cdcb81f9..ca0696f2 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 703f3c6b, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -40,4 +44,6 @@ Who else runs this: a Japanese or Russian project wiki (queries return nothing t
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Wiki search matches accented, Cyrillic and Japanese terms (NFKC + casefold; substring fallback only for CJK after review), SEO ranks by the agreed outcome and refuses invented figures, self-improve no longer blocks unrelated reviews on open reports, and stale Herdr/slicing index lines were fixed. Built before 219 under the drain's replan latitude (recorded in Notes).
+
+Spent: 2h 16m active, 58.7M tokens, $16.99 (estimated; pi 11 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
