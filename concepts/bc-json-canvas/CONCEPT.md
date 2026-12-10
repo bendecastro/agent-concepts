@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-08-17
+test_status: pass # 2026-12-10 Terra low rejected valid non-hex IDs with the old body, then accepted and preserved them with new and blind (tests/pressure-existing-ids-results-2026-12-10.md)
+tested: 2026-12-10
 deployed: 2026-08-17
 ---
 # Concept: bc-json-canvas
@@ -9,6 +9,8 @@ deployed: 2026-08-17
 Harness-neutral reference skill for JSON Canvas 1.0 `.canvas` files: nodes, edges, groups, links, IDs, layout, and deterministic validation.
 
 ## Design decisions
+
+- **Validate the format, not a generation convention (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found an ID generation convention used as a validity rule. JSON Canvas requires unique string IDs and resolving edge endpoints; 16 lowercase hex is a collision-resistant generation default, not a requirement for an existing ID. Keep valid IDs and retain mutation authority boundaries. No relationship edges name this concept. [Pressure results](tests/pressure-existing-ids-results-2026-12-10.md).
 
 - **Format guidance, not mutation authority.** The body teaches the open file format and validation invariants. Targeted mutation still requires explicit user intent and an existing safe Obsidian/vault authority; the skill does not grant permission to write a vault.
 - **No generic CLI or eval path.** The upstream `obsidian-cli` skill was deliberately excluded because its broad write and live-app evaluation path overlaps the safer `pi-obsidian-vault` boundary. This concept never suggests generic CLI commands or JavaScript evaluation.

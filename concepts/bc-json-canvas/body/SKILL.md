@@ -14,7 +14,7 @@ For an existing vault, use the available safe Obsidian/vault authority for retri
 ## Workflow
 
 1. Identify the exact `.canvas` target and inspect its current nodes, edges, coordinate system, and local layout conventions.
-2. Create or edit the smallest valid JSON structure. Generate unique lowercase 16-character hexadecimal IDs and never reuse an ID across nodes or edges.
+2. Create or edit the smallest valid JSON structure. Keep existing IDs; require unique string IDs across nodes and edges. For new IDs, default to 16 lowercase hexadecimal characters.
 3. Give every node its required `id`, `type`, `x`, `y`, `width`, and `height`; add type-specific fields and only valid optional fields.
 4. Add edges only when both endpoint IDs exist. Use explicit sides/end markers when they make the relationship clearer.
 5. Choose deterministic positions: align to a grid, leave readable spacing, and keep children inside group bounds. Preserve unrelated node order because array order controls z-order.

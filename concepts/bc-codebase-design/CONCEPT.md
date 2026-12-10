@@ -1,7 +1,7 @@
 ---
-test_kind: accuracy
-test_status: pass
-tested: 2026-08-21
+test_kind: pressure
+test_status: pass # 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-codebase-design
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked **reference vocabulary** for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Shared language the other engineering skills (`bc-tdd`, `bc-to-spec`) reach for so terminology stays consistent across the suite.
 
 ## Design decisions
+
+- **Judge a seam on real variation and hidden complexity (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found an adapter count used as a precondition. A named approved second variation can justify a small seam with one adapter today, provided it keeps real complexity out of callers. Existing deletion-test and architecture-exploration consumers retain those invariants. [Pressure results](../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md).
 
 - **Vocabulary discipline, not a process.** The value is everyone using the same words — Module, Interface, Implementation, Depth, Seam, Adapter, Leverage, Locality — and *not* substituting "component/service/API/boundary". The "Rejected framings" section is load-bearing: it pins down what the terms deliberately do NOT mean (esp. depth-as-leverage vs Ousterhout's line-ratio, and "seam" not "boundary").
 - **Reference concept → accuracy check, not pressure test.** Per AGENTS.md, concepts with no runtime gate need only an accuracy check, not a scripted pressure scenario.

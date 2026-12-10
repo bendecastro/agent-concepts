@@ -144,8 +144,7 @@ The current list's blind spot, and where accumulation is easiest to see.
 
 ## Artifacts
 
-Mechanical, no judgment, and they never rot. Run this over changed files
-before shipping:
+Scan changed files for mechanical artifacts and typography candidates before shipping:
 
 ```sh
 rg -n --no-heading \
@@ -157,10 +156,7 @@ rg -n --no-heading \
   -- <paths>
 ```
 
-That covers pasted citation junk from four vendors, tracking parameters
-carried in on copied URLs, unfilled Mad-Libs placeholders, and curly
-quotes. Everything it finds is a defect; none of it needs a judgment
-call.
+Pasted vendor citation junk, tracking parameters carried in on copied URLs, and unresolved placeholders are mechanical findings. Curly quotes and other typography hits are candidates: check them against the text’s own style before changing them, so the scan does not erase intentional typography.
 
 Two more that need eyes:
 

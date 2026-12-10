@@ -5,7 +5,7 @@ Reference vocabulary — no runtime gate, so an accuracy check suffices (per AGE
 - [x] Glossary defines all eight terms faithfully: Module, Interface, Implementation, Depth, Seam, Adapter, Leverage, Locality.
 - [x] Each term keeps its "Avoid" guidance (unit/component/service; API/signature; boundary).
 - [x] Deep-vs-shallow: deep = small interface + lots of implementation; shallow = large interface + thin implementation (avoid).
-- [x] Four principles present: depth-is-a-property-of-the-interface; the deletion test; the interface-is-the-test-surface; one-adapter-hypothetical / two-adapters-real.
+- [x] Four principles present: depth-is-a-property-of-the-interface; the deletion test; the interface-is-the-test-surface; adapter variation as evidence for a seam (item 226 adapts the upstream rule: a second adapter is strong evidence, not a precondition).
 - [x] Three testability rules: accept-don't-create dependencies; return-results-not-side-effects; small surface area.
 - [x] Rejected framings present: depth-as-line-ratio (Ousterhout); "interface" as the TS keyword; "boundary" as DDD bounded context.
 - [x] Friction signals section lists the five signs from the upstream `bc-improve-codebase-architecture` Explore step and ties them to the deletion test; CONCEPT.md records it as a local addition (checked 2026-11-01 against the removed lines in the architecture skill).

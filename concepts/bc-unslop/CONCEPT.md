@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-08-19
+test_status: pass # 2026-12-10 Terra low passed ordinary and away prose treatment (tests/pressure-style-and-judgment-results-2026-12-10.md)
+tested: 2026-12-10
 deployed: 2026-08-19
 ---
 # Concept: unslop
@@ -15,6 +15,8 @@ primary field guide it descends from and corrected where 2026 evidence
 contradicts it.
 
 ## Design decisions
+
+- **Separate typography style from artifact defects (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a scan conflating typography with mechanical junk. Keep detection of curly quotes and the zero-dash refusal, but compare typography with house style. Pasted vendor junk, URL tracking and unresolved placeholders remain mechanical findings; the visual-explanation consumer still edits only wrapping prose. [Pressure results](tests/pressure-style-and-judgment-results-2026-12-10.md).
 
 - **Provenance tells only; reader outcomes belong to `bc-plain-language`.**
   Six of Cursor's 31 rules (filler phrases, hedging, dense sentences,

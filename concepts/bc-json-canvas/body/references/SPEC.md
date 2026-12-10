@@ -11,7 +11,7 @@ A canvas is a JSON object with optional `nodes` and `edges` arrays:
 
 ## Nodes
 
-Every node has a unique 16-character hexadecimal `id`, a `type`, integer `x`, `y`, `width`, and `height`. Types are `text`, `file`, `link`, and `group`.
+Every node has a string `id` unique among nodes and edges, a `type`, integer `x`, `y`, `width`, and `height`. Types are `text`, `file`, `link`, and `group`.
 
 | Type | Required content | Notes |
 |---|---|---|
@@ -36,7 +36,7 @@ The optional `color` is a preset string (`"1"` through `"6"`) or a hexadecimal c
 
 ## Edges
 
-An edge has a unique `id`, `fromNode`, and `toNode`, both referring to existing node IDs. Optional `fromSide` and `toSide` are `top`, `right`, `bottom`, or `left`; `fromEnd` and `toEnd` are `none` or `arrow`; `label` and `color` are optional.
+An edge has a string `id` unique among nodes and edges, plus `fromNode` and `toNode`, both referring to existing node IDs. Optional `fromSide` and `toSide` are `top`, `right`, `bottom`, or `left`; `fromEnd` and `toEnd` are `none` or `arrow`; `label` and `color` are optional.
 
 ```json
 {

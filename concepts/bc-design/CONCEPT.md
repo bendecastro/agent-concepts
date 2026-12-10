@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
+test_status: partial # 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
@@ -14,12 +14,14 @@ A cross-surface UI design skill for any visible change, from a single control to
 
 ## Design decisions (2026-11-11)
 
+- **Stop critique on evidence rather than a round count (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed round count that can buy redundant captures. Stop when critique locates no material defect; keep baseline for redesigns and post-change capture even for a small change, or explicitly leave the visual claim unverified. Design-home scaffolding, performance’s page-model reuse, usability principles and explanation-diagram routing are unchanged. [Pressure results](../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md).
+
 - **Private overlay (2026-12-10).** The workspace overlay convention lets an owner choose among stated defaults without changing mandatory skill or project rules. The design-page scaffold, UI routing, critique loading and page model shared with performance guardrails are unchanged.
 
 - Replace the previous web-focused concept without an alias. Trigger on any visible user-interface change, not pure explanation diagrams or invisible changes; effort scales with scope.
 - Keep one principles-first skill with progressive disclosure. Separate evidence-backed standards from conventions; apply platform metrics only to their domain.
 - New work gets a subject-grounded thesis, tokens and anti-attractor critique; landing pages are one case, not the default. Existing applications conform to their theme, components and container behavior, including structured data and states.
-- A capture and written per-image checklist critique gate every visible change; small changes need one post-change capture, redesigns and “looks bad” complaints need baseline plus two rounds. Preserve rounds, inspect originals and 1:1 crops, and report unavailable capture as visually unverified.
+- A capture and written per-image checklist critique gate every visible change; small changes need a post-change capture, and redesigns and “looks bad” complaints start from a baseline and iterate until a round finds nothing material. Preserve rounds, inspect originals and 1:1 crops, and report unavailable capture as visually unverified.
 - Capture in the actual host when it controls sizing. Screenshots cannot prove behavior, keyboard, focus or semantics; check those separately. Model scores are not acceptance criteria.
 - Capture recipes are tool-agnostic, not dependent on unavailable skills. Modern Web Guidance is a web-only lookup: a pinned CLI search with telemetry off, used on demand, not its installed skill, whose trigger fires first on every HTML/CSS/JS task (decided 2026-11-21 by the owner); Material Design is an optional system, not a universal default. Stack and harness remain neutral.
 - A dedicated designer may work presentation-only, report behavioral bugs, and hand captures to the orchestrator; redesign review is independent and blind to designer reasoning, with located defects rather than scores.
