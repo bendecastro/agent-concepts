@@ -1,0 +1,13 @@
+# Schedule for slow steps
+
+Write one block for the whole plan or run before starting the work, including any baseline run or first launch. Use the heading and column names as written:
+
+```markdown
+## Schedule
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+```
+
+- List only slow steps that apply to this run. In the **Slow step** cell, give the duration from `## Step costs` in the project's `.bc-agent/AGENTS.md`. Write `unknown` if the table or row is missing or its time is `not measured`. Do not guess or run a benchmark to fill the table.
+- Count the planned runs, including any required baseline, and say why that count is enough. Stack compatible changes that can share the slow step; name what shares it. Keep required checks, reviews and publication permissions. A Schedule is a plan, not permission to skip checks or publish.
+- Start each slow step as soon as its prerequisites hold. Run cheap checks first on the same tree. Name the independent work that can happen during each wait without changing the run's inputs or depending on its result. Write `none` if there is no such work.

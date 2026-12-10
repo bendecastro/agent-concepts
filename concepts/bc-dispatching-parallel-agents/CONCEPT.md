@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 memory handoff passed (2/2 scenarios vs blind 0/2); 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+test_status: partial # 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 memory handoff passed (2/2 scenarios vs blind 0/2); 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked coordination pattern for splitting independent investigations or reviews across fresh, isolated agents while the parent remains responsible for integration.
 
 ## Design decisions
+
+- **Schedule before dispatch (2026-12-10, item 214).** The run manifest holds the Safe Runs Schedule before any launch. It is distinct from execution events and obligations, and does not change memory, isolation or review rules. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
 - **Worker memory handoff (2026-12-10, item 206).** Fresh dispatch and automatic resume both apply Safe Runs' budget; dispatch carries the resulting heavy-job limit into each worker brief. If Safe Runs cannot load, defer worker launches and resumes rather than copy its budget rules. The storage fallback, durability handoff, removal proof and amendment contract are unchanged.
 - **Removal check and amendments are pointers (2026-11-28, item 070-integration-amendments-and-removals).** A packet that removes or renames a user-visible name copies the removal check from `bc-pipeline-to-done`'s builder contract, and an integration that changes a planned decision records it as the scaffold's work-item rules say (`Amended` line). Both rules have their home elsewhere, so this skill names the moment and the home only.

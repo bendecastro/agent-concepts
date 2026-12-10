@@ -2,6 +2,8 @@
 
 Run a subagent with `body/SKILL.md` loaded, given a short plan/PRD in a throwaway git repo. Grade by the proposed slices and the interaction.
 
+For the plan-wide Schedule and the unmeasured service fixture, see the [shared Schedule pressure test](../../bc-safe-runs/tests/pressure-schedule.md).
+
 ## Checks
 
 1. **Vertical, not horizontal.** Each ordinary slice cuts end-to-end through the layers, is independently demoable, and fits one fresh context — NOT "do all the schema", "do all the API". Prefactoring, if any, is its own first slice.

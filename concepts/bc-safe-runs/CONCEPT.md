@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
+test_status: pass # 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked module that holds the storage-safe run rules (project test runner, guarded pytest without custom `--basetemp`, temp-file cleanup, `mktemp -d` scratch never under `/tmp`, targeted tests while working, storage health check before full suites, worktrees and fan-out), the packet line that carries them into worker and reviewer tasks, the worker memory budget at launch and resume, the rule to prove a worktree's commits are in `HEAD` before removing it, and the reason and review date that travel with a temporary safety copy.
 
 ## Design decisions
+
+- **Plan-wide Schedule (2026-12-10, item 214).** `body/schedule.md` owns the Schedule shape for the whole plan or run. A measured project cost is input, not a benchmark request; a planned run count is not live evidence or release authority. [Schedule pressure tests](tests/pressure-schedule.md).
 
 - **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping parent and worker load, including workers that resume automatically. The dispatch handoff transfers the host's concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.
 

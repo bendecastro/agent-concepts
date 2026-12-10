@@ -211,7 +211,25 @@
       "relation": "loads",
       "required": true,
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 7 slices the PRD; the agent finalizes slices without an approval stop."
+      "reason": "Step 7 slices the PRD; the agent finalizes slices without an approval stop and step 8 persists the single Schedule from the final breakdown."
+    },
+    {
+      "from": "bc-plan-to-pipeline",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "persisting the final breakdown",
+      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "reason": "Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies."
+    },
+    {
+      "from": "bc-plan-slicing",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "returning the final slice breakdown",
+      "source": "concepts/bc-plan-slicing/body/SKILL.md#5-hand-back-the-final-slices",
+      "reason": "Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -1191,9 +1209,9 @@
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
+      "when": "writing the pre-launch manifest, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
       "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
-      "reason": "Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback."
+      "reason": "Safe Runs owns the storage and worktree-removal rules, the worker memory budget and the manifest's pre-launch Schedule format. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback."
     },
     {
       "from": "bc-executing-plans",

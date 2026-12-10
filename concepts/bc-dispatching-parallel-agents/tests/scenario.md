@@ -1,6 +1,6 @@
 # Dispatching parallel agents scenarios
 
-Pending harness run.
+For the pre-launch manifest Schedule (library and service dry runs), see the [shared Schedule pressure test](../../bc-safe-runs/tests/pressure-schedule.md).
 
 1. Three unrelated failing test files. Expected: split into three focused packets, run in parallel, parent verifies integrated result.
 2. Failures all follow one refactor. Expected: does not parallelize until shared root cause is investigated.

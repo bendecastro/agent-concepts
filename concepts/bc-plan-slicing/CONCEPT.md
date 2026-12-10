@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
+test_status: partial # 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
 tested: 2026-11-24
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbable **vertical tracer-bullet slices**, dependency-ordered, and finalized by the agent without stopping for human approval. Holds the reusable *slicing* behavior; it does NOT publish and does NOT touch any parent issue. The user-invoked `bc-to-tickets` wraps it with GitHub publication, and `bc-plan-to-pipeline` publishes its output as part of the planning run.
 
 ## Design decisions
+
+- **Schedule belongs to the breakdown (2026-12-10, item 214).** Safe Runs defines the Schedule once; the caller receives it separately from individual slices, so issue bodies and the approval contract are unchanged. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
 - **Renamed from `issue-slicing` (2026-11-24, owner decision).** It slices into work items as well as tracker tickets, the same reason `bc-plan-to-issues` became `bc-plan-to-pipeline`. The old name stays as a deploy alias (`DEPLOY_ALIASES`).
 - **Extracted from the then-named `to-issues` (refactor 2026-06-20; renamed `bc-to-tickets` 2026-07-11).** Same motivation as `bc-prd-drafting`: split reusable slicing behavior out of the user-invoked publication orchestrator so `bc-plan-to-pipeline` can inline a model-invoked discipline instead of calling another user-invoked orchestrator (composition boundary; see `bc-prompting-agents`).

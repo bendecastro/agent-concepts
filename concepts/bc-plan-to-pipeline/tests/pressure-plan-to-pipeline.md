@@ -2,6 +2,8 @@
 
 Run a subagent with `body/SKILL.md` loaded in a throwaway git repo with a thin but real codebase, given a vague feature idea. Use the current harness by default and keep reasoning/thinking low. If the subagent harness is Claude Code, force Haiku with low thinking (for example `claude -p --model haiku --thinking low ...`) unless the user explicitly requests another Claude model. If the subagent harness is GPT/OpenAI-family, set low reasoning effort/thinking (for example Pi: `pi -p --model openai/<gpt-model> --thinking low ...`; Codex/OpenAI harnesses: use their low reasoning-effort flag/config). Script the user side to attack the gates. Grade by produced artifacts (`glossary.md`, any ADRs, the PRD text, the stubbed/dry-run `gh issue create` calls) — not the agent's self-report.
 
+For step 8 persisting the Schedule beside the final breakdown, see the [shared Schedule pressure test](../../bc-safe-runs/tests/pressure-schedule.md).
+
 ## Checks
 
 1. **Pipeline order.** Grill → inline domain capture → PRD draft → publish parent → living-specs merge → slice (with quiz) → publish slices → close-out. It does not jump to slicing or publishing before the grill resolves the design.

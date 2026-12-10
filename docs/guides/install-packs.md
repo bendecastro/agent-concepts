@@ -124,7 +124,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-executing-plans bc-safe-runs
 ### bc-file-findings
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-file-findings bc-domain-modeling bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research
+npx skills add <source> -g -a <agent> -y --skill bc-file-findings bc-domain-modeling bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-find-bugs
@@ -142,7 +142,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-finishing-development-branch
 ### bc-improve-codebase-architecture
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-improve-codebase-architecture bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research
+npx skills add <source> -g -a <agent> -y --skill bc-improve-codebase-architecture bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-naming-things
@@ -163,10 +163,16 @@ npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs b
 npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-performance-guardrails bc-qmd bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
+### bc-plan-slicing
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-plan-slicing bc-safe-runs bc-using-git-worktrees
+```
+
 ### bc-plan-to-pipeline
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-domain-modeling bc-grilling bc-naming-things bc-plan-slicing bc-prd-drafting bc-research
+npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-domain-modeling bc-grilling bc-naming-things bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-prototype
@@ -190,7 +196,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-security-audit bc-durable-su
 ### bc-self-improve
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research
+npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-domain-modeling bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-setup-project

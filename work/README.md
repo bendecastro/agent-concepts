@@ -31,7 +31,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [215-json-reports-order-failure](2-active/215-json-reports-order-failure.md) | active | — | — | when `work_index.py` cannot order the open items (an unknown or repeated name in `order.md`, a dependency cycle), `--json` gives every item `rank: null` and sa… | 1/1 |
 | 6 | [212-qmd-setup-verifies-each-host](2-active/212-qmd-setup-verifies-each-host.md) | active | — | — | the 0.14.0 private-versus-public comparison found the owner's preferences now require running per-machine qmd setup on every machine in scope and reporting whe… | 0/2 |
 | 7 | [213-qmd-checks-runtime-health-first](2-active/213-qmd-checks-runtime-health-first.md) | active | — | — | the 0.14.0 private-versus-public comparison found the owner's qmd setup helper now refuses to run unless `qmd status` succeeds, because after a Node upgrade `q… | 1/1 |
-| 8 | [214-plan-around-slow-steps](2-active/214-plan-around-slow-steps/plan.md) | active | — | — | in the 2026-12-10 drain the owner asked once to stack work around slow steps, and the session ran one full gate, one review and one release for ten items, fill… | 0/4 |
+| 8 | [214-plan-around-slow-steps](2-active/214-plan-around-slow-steps/plan.md) | active | — | — | in the 2026-12-10 drain the owner asked once to stack work around slow steps, and the session ran one full gate, one review and one release for ten items, fill… | 1/4 |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 141

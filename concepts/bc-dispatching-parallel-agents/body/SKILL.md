@@ -11,6 +11,8 @@ Load `bc-safe-runs`. Apply its **Worker memory budget** before launching or resu
 
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.
 
+Before the first launch, write one `## Schedule` in the run manifest using `schedule.md` from `bc-safe-runs`.
+
 Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: parallel checks multiply disk use.
 
 ## Use when

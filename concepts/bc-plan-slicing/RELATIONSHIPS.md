@@ -11,8 +11,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-safe-runs` — required, when returning the final slice breakdown.
+  Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
+  Source: [body/SKILL.md](body/SKILL.md#5-hand-back-the-final-slices)
+
 ## Incoming
 
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required.
-  Step 7 slices the PRD; the agent finalizes slices without an approval stop.
+  Step 7 slices the PRD; the agent finalizes slices without an approval stop and step 8 persists the single Schedule from the final breakdown.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
