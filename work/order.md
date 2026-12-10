@@ -141,7 +141,7 @@
 141. 226-counts-and-thresholds-become-defaults
 142. 228-scaffolded-rules-fit-the-project
 143. 229-patch-landed-worktrees-left-behind
-144. 230-push-timing-and-publish-target-for-the-drain
-145. 236-automatic-actions-name-the-one-case-they-act-in
-146. 233-fewer-gates-for-chained-items
-147. 235-land-step-rewrites-review-range
+144. 235-land-step-rewrites-review-range
+145. 230-push-timing-and-publish-target-for-the-drain
+146. 236-automatic-actions-name-the-one-case-they-act-in
+147. 233-fewer-gates-for-chained-items

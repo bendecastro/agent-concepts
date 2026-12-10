@@ -3141,3 +3141,6 @@ Item 232 (say why when skipping an independent check) and item 231 (driver conti
 
 ## [2026-12-10] implement | 234 close-now warning for gate-covered active items
 `work_index.py` warns (with a closeout policy) when a passing full gate covers a fully ticked active item's latest approved review; `--check --no-history` now reports the skipped evidence check. From a self-improve report on another project's drain.
+
+## [2026-12-10] implement | items 229, 230, 235 and 236 planned and ready
+Planned the four remaining drafts, each as one acting case with every other case left as today; one plan review each, corrections applied and not rechecked (owner limit). Item 230 drops the earlier push. Item 233 stays a draft until item 231 has run.
