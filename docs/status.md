@@ -28,7 +28,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-11-28 | yes |
 | [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-10 | yes |
-| [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-09 | 2026-06-21 |
+| [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | accuracy | 2026-10-22 | yes |
 | [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-10 | 2026-12-07 |

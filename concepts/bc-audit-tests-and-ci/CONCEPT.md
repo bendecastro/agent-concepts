@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-09 gate lesson: Terra low passed all four lenses with and blind; no incremental effect shown (tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md); prior: Terra low: A–F 12/12 with, 2/12 blind; G–H 2/2 with, 0/2 blind
-tested: 2026-12-09
+test_status: pass # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; earlier branch evidence below
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -15,8 +15,10 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 - **Gate lessons (2026-12-09).** Audit failure paths and freshness rules from run records and diffs. The four lenses are diagnostic only; they do not authorize a new gate run or a change to coverage.
 
-- **Hypotheses precede evidence.** Keep the owner's and agent's expectations
-  separate, don't prime readers with them, and reconcile both in the report.
+- **Hypotheses precede measurement, not orientation.** Read check declarations
+  when needed to find the entry points. Keep the owner's and agent's
+  expectations separate and record them before timing or looking at outcomes.
+  Don't prime readers with them, and reconcile both in the report.
   A surprising result is a finding, not something to explain away.
 - **Costs and test value need different evidence.** A recorded slow test is a
   timing lead, not a deletion candidate. In the origin pilot, a test with zero
@@ -33,6 +35,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Provenance
 
+- [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — a short orientation may precede the expectations note, but measurement and outcome evidence may not.
+
 - [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - A live audit of a browser-extension project, 2026-12-08, and its scoped
   mutation pilot: little supported bulk pruning, material repeated soak time,
@@ -46,6 +50,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Tests
 
+- [Orientation replay](tests/scenario.md#project-native-orientation-replay-b-and-c) and [2026-12-10 results](tests/pressure-orientation-results-2026-12-10.md). Terra low used prior expectations with recorded evidence on the origin, and read check declarations before setting expectations and measuring on the away fixture. Both passed with the final wording; neither passed blind.
 - [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md) and [2026-12-09 results](tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md). Terra low passed all four lenses with and blind; no incremental effect shown.
 
 [Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser

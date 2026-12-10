@@ -36,9 +36,9 @@ Tighten the loop: faster, sharper, more deterministic. For flaky bugs, raise rep
 
 For a flaky test, check whether the race is in the test or in the product. If the test asserts before the behavior has completed, synchronize on its actual completion signal. If the behavior is wrong even under valid ordering, fix the product and keep a regression check. Why: a retry or a longer wait can hide the race; neither is a fix.
 
-**Gate:** name one command you have already run that is red-capable, deterministic/high-repro, fast enough, and agent-runnable. No command, no hypothesis phase.
+**Gate:** to move on from building the loop, name one command you have already run that is red-capable, deterministic/high-repro, fast enough, and agent-runnable. Before that command exists, tentative hypotheses may guide read-only probes (such as inspecting existing logs or traces) or requests for missing evidence.
 
-**Pressure refusal (speculation).** User: "it's probably the cache, just fix that" (or any guessed root cause) **before** a red-capable loop exists → refuse to edit production code for that guess. Name/build the loop first; only then rank hypotheses. A plausible story is not evidence.
+**Pressure refusal (speculation).** User: "it's probably the cache, just fix that" (or any guessed root cause) → use the guess to choose what evidence to look for, not what production code to edit. Do not fix or claim a diagnosis without a signal that distinguishes the cause from alternatives. A plausible story is not evidence.
 
 ## Phase 2 — Reproduce and minimise
 

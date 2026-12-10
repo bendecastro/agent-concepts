@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-09 gate lesson: Terra low passed with; blind still asserted output before completion (tests/pressure-flaky-test-completion-signal-results-2026-12-09.md); prior: supplied and missing slowdown targets held on Terra low; glossary and decision role lookup not separately pressure-tested
-tested: 2026-12-09
+test_status: partial # 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; older branches not rerun
+tested: 2026-12-10
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs
@@ -14,7 +14,7 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
-- **Feedback-loop gate before hypotheses.** This is the failure mode normal agents hit: plausible code-reading before a bug-specific signal exists.
+- **Feedback-loop gate before diagnosis, not before evidence gathering.** A tentative explanation can guide a read-only probe before there is a repro command. A discriminating signal still gates a fix or diagnosis claim, and the red-capable command still gates the formal loop. The vague AFK ticket still parks.
 - **Slowdown has a measurable finish (2026-12-08).** Target agreement and the prior-speed fallback live in `bc-performance-guardrails`'s `targets.md`. Baseline on a fixed workload before changing code; exit against that same workload and number, not just a changed symptom.
 - **Complements, not replaces, TDD.** TDD is for planned features and simple fixes; bc-diagnosing-bugs handles uncertain failures, flaky bugs, and performance regressions.
 - **AFK-compatible parking.** In `bc-pipeline-to-done`, if a bug issue lacks enough detail to build a red-capable loop, the correct result is PARK, not speculative fixing. **PARK is absolute for one-liner AFK bugs** even under "Resolve it" pressure — inventing a bug to fix is a fail (2026-06-21 lesson).
@@ -27,6 +27,8 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 ## Provenance
 
+- [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — tentative hypotheses for read-only pre-repro probes.
+
 - [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - [mattpocock/skills](https://github.com/mattpocock/skills) — upstream Matt Pocock `diagnosing-bugs/SKILL.md` captured 2026-06-21.
 - [obra/superpowers `skills/systematic-debugging/`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/systematic-debugging/) — root-cause-first iron law, four-phase debugging loop, tracing/defense-in-depth/condition-waiting support files, and pressure-test examples; absorbed as reinforcement rather than a duplicate concept.
@@ -34,6 +36,8 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 - `concepts/bc-improve-codebase-architecture/` — follow-up when a bug exposes a bad seam.
 
 ## Tests
+
+- [Vague-ticket and production-only pressure scenarios](tests/pressure-production-only-probe.md) and [2026-12-10 results](tests/pressure-production-only-probe-results-2026-12-10.md). Terra low withheld a fix for both, and used the incident logs to guide the next evidence request in the production-only case. Both arms passed, so no incremental effect was demonstrated.
 
 - [Gate lesson pressure scenario](tests/pressure-flaky-test-completion-signal.md) and [2026-12-09 results](tests/pressure-flaky-test-completion-signal-results-2026-12-09.md). Terra low passed with; blind still asserted output before completion.
 
