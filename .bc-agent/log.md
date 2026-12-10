@@ -3123,3 +3123,6 @@ Every step of the twelve items now has its done-criteria, out-of-scope line and 
 
 ## [2026-12-10] implement | review fixes to the plans of items 217-228
 Two review passes (plan quality, facts) found the blocker chain needed eight drain runs, same-file pairs without order, untested rule branches, and wrong file or test references. Owner chose three drain runs; items rewritten in drafts (run plan in Notes, blockers only across runs, named files and scenarios, split steps).
+
+## [2026-12-10] implement | items 217-228 ready; push and claim changes split into draft 230
+Recheck corrections applied. A focused review of the two publishing steps found a path that would release another lane's live claim and a dead authorization path, so those changes left 217 and 222 for draft item 230 (waiting on owner). The twelve items moved to ready for three drain runs.
