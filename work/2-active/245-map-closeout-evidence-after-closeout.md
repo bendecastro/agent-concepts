@@ -52,3 +52,4 @@ Require all with-rule grades. Compare to current canon and record any nondiscrim
 ## Notes
 
 - Closeout commits and evidence commits answer different questions: **which tree is being proved?** and **what proof does the archived record now cite?** The staged snapshot without history still supplies structural checks, not historical proof. The checker does not attest that an author chose the correct baseline; Slice records it at the moment it can be identified.
+- The planner wording did not pass the [frozen pressure trial](../../concepts/bc-plan-to-pipeline/tests/pressure-map-slice-closeout-results-2026-12-10.md) after the allowed retry: an ops Slice put the correct Base below a blank line, so the checker found no attached Notes or Base for the step. The checker change stands on its focused tests; the planner change was not retained and its step remains open.
