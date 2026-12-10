@@ -78,7 +78,7 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
             "blocked_by": "001-base", "kind": "feature", "needs_owner": None, "changes_ui": None, "source": "bc-plan-to-pipeline",
             "planned": "bc-plan-to-pipeline 2026-11-25", "ready_for_agent": "yes", "waiting_on_owner": None,
             "replanning": None, "rounds": None, "held_by": None,
-            "built_by": None, "planned_by": None, "reviewed_by": None,
+            "built_by": None, "planned_by": None, "reviewed_by": None, "issue": None, "extra": {},
         },
         "steps": [
             {"text": "First step: does a thing.", "checked": True, "notes": "done 2026-11-25; see the test.", "review": [], "gate": []},
@@ -284,3 +284,18 @@ def test_json_rank_matches_generated_rows_and_ideas_preserve_line_text(tmp_path)
     assert data["project"] == tmp_path.name and data["head"] is None
     assert before <= datetime.fromisoformat(data["generated_at"]) <= after
     assert data["ideas"]["count"] == 3 and data["ideas"]["items"] == ["first", "second", "first"]
+
+
+def test_json_includes_issue_and_unknown_header_lines_but_not_known_labels_or_body(tmp_path):
+    fixture(tmp_path)
+    plan = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    labels = "Issue:  #123  \nAssignee:  Dev One  \nRelease date:  later: maybe\nDependencies: none new\n"
+    plan.write_text("Assignee: before title\n" + ACTIVE.replace("## Steps", f"{labels}\n## Steps")
+                    + "\nAssignee: body\nCustom detail: body only\n")
+    (tmp_path / "work/1-planned/030-waiting.md").write_text("# Waiting\n\nBlocked by: nothing\n\n## Outcome\n\nIssue: #456\n")
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    waiting, active, *_ = json.loads(result.stdout)["items"]
+    assert active["header"]["issue"] == "#123"
+    assert active["header"]["extra"] == {"Assignee": "Dev One", "Release date": "later: maybe"}
+    assert waiting["header"]["issue"] is None and waiting["header"]["extra"] == {}

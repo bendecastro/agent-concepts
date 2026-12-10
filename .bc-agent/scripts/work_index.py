@@ -960,7 +960,8 @@ def history_diffs(output: str):
             status = meta.split()[-1][0]
             new_path = next(fields) if status == "R" else path
             files.append((status, path, new_path))
-        yield {"date": date, "commit": commit}, files, patches
+        author_name = author.encode("utf-8", "surrogateescape").decode("utf-8", "replace") or None
+        yield {"date": date, "commit": commit, "author": author_name}, files, patches
 
 
 def tick_events(lines: list[str], stamp: dict) -> list[dict]:
@@ -1002,7 +1003,7 @@ def work_history(work: Path, items: list[dict]) -> None:
                 if added != removed:
                     del holds[item_path]
                     if added > removed:
-                        item["held_by"] = held_by_data(value, stamp["date"])
+                        item["held_by"] = held_by_data(value, stamp["date"], stamp["author"])
             old_folder = folder_label(old.split("/")[0])
             new_folder = folder_label(new.split("/")[0])
             events = []
@@ -1046,14 +1047,14 @@ def closed_item_month(path: Path, folder: str) -> str | None:
     return month if result.returncode == 0 and MONTH_FOLDER_RE.fullmatch(month) else None
 
 
-def held_by_data(text: str | None, committed: str | None = None) -> dict | None:
+def held_by_data(text: str | None, committed: str | None = None, author: str | None = None) -> dict | None:
     """The parsed `Held by:` line and the age of its addition in Git, when known."""
     if text is None:
         return None
     match = HELD_BY.match(text)
     age = int((datetime.now(timezone.utc) - datetime.fromisoformat(committed)).total_seconds()) if committed else None
     tool, session, since = match.groups() if match else (None, None, None)
-    return {"tool": tool, "session": session, "since": since, "committed": committed, "age_seconds": age}
+    return {"tool": tool, "session": session, "since": since, "committed": committed, "author": author, "age_seconds": age}
 
 
 def replanning_data(text: str | None) -> dict | None:
@@ -1193,6 +1194,14 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
             continue
         match = re.search(rf"^{label}:[ \t]*(.*)$", text, re.M)
         header[key] = match.group(1).strip() if match and match.group(1).strip() else None
+    header_block, _ = split_item_header(text)
+    custom = {}
+    if title:
+        for label, value in re.findall(r"^([^\s:#>*-][^:\n]*):([^\n]*)$", header_block[title.end():], re.M):
+            custom.setdefault(label, value.strip())
+    header["issue"] = custom.get("Issue") or None
+    known_labels = set(HEADER_LINES.values()) | {"Issue", "Dependencies"}
+    header["extra"] = {label: value for label, value in custom.items() if label not in known_labels}
     outcome = section(text, "Outcome")
     item = name.removesuffix(".md")
     steps = parse_steps(text, closeout)
@@ -1288,17 +1297,18 @@ def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
     open_work_data(work, items, stages)
-    head = None
+    head = branch = None
     if not no_history:
         work_history(work, items)
         head = git_output(work, "rev-parse", "--verify", "HEAD").strip() or None
+        branch = git_output(work, "symbolic-ref", "--quiet", "--short", "HEAD").strip() or None
     ideas, reviewed, reviewed_count = read_ideas(work)
     return {
         "format_version": JSON_FORMAT_VERSION if uses_new_layout(work) else 1,
         "stages": list(stages), "items": items,
         "ideas": {"count": len(ideas), "items": ideas, "last_reviewed": reviewed.isoformat() if reviewed else None,
                   "review_due": ideas_review_due(len(ideas), reviewed, reviewed_count, date.today())},
-        "generated_at": datetime.now(timezone.utc).isoformat(), "project": work.resolve().parent.name, "head": head,
+        "generated_at": datetime.now(timezone.utc).isoformat(), "project": work.resolve().parent.name, "head": head, "branch": branch,
     }
 
 

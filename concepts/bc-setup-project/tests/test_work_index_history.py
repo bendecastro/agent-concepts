@@ -58,11 +58,11 @@ def test_history_records_moves_and_ticks_following_renames(tmp_path):
 
     history = items(tmp_path)["001-thing"]["history"]
     assert strip(history) == [
-        {"event": "created", "folder": "planned", "date": "2026-11-01T10:00:00Z"},
-        {"event": "moved", "from": "planned", "to": "active", "date": "2026-11-02T10:00:00Z"},
-        {"event": "ticked", "step": "First step.", "date": "2026-11-03T10:00:00Z"},
-        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z"},
-        {"event": "ticked", "step": "Second step.", "date": "2026-11-04T10:00:00Z"},
+        {"event": "created", "folder": "planned", "date": "2026-11-01T10:00:00Z", "author": "t"},
+        {"event": "moved", "from": "planned", "to": "active", "date": "2026-11-02T10:00:00Z", "author": "t"},
+        {"event": "ticked", "step": "First step.", "date": "2026-11-03T10:00:00Z", "author": "t"},
+        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z", "author": "t"},
+        {"event": "ticked", "step": "Second step.", "date": "2026-11-04T10:00:00Z", "author": "t"},
     ]
     assert all(len(e["commit"]) == 40 for e in history)
 
@@ -100,10 +100,10 @@ def test_history_follows_draft_promotion_without_changing_active_dates(tmp_path)
         git(tmp_path, "mv", f"work/{old}/001-thing.md", f"work/{new}/001-thing.md")
         git(tmp_path, "commit", "-qm", new, date=f"2026-11-0{day}T10:00:00+00:00")
     assert strip(items(tmp_path)["001-thing"]["history"]) == [
-        {"event": "created", "folder": "draft", "date": "2026-11-01T10:00:00Z"},
-        {"event": "moved", "from": "draft", "to": "ready", "date": "2026-11-02T10:00:00Z"},
-        {"event": "moved", "from": "ready", "to": "active", "date": "2026-11-03T10:00:00Z"},
-        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z"},
+        {"event": "created", "folder": "draft", "date": "2026-11-01T10:00:00Z", "author": "t"},
+        {"event": "moved", "from": "draft", "to": "ready", "date": "2026-11-02T10:00:00Z", "author": "t"},
+        {"event": "moved", "from": "ready", "to": "active", "date": "2026-11-03T10:00:00Z", "author": "t"},
+        {"event": "moved", "from": "active", "to": "done", "date": "2026-11-04T10:00:00Z", "author": "t"},
     ]
 
 
@@ -174,3 +174,38 @@ def test_json_dates_distinguish_last_file_change_from_the_last_history_event(tmp
         "created": "2026-11-01T10:00:00Z", "started": "2026-11-02T10:00:00Z",
         "finished": "2026-11-03T10:00:00Z", "changed": "2026-11-04T10:00:00Z",
     }
+
+
+def test_json_author_comes_from_the_event_and_hold_addition_not_committer_or_latest_edit(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q", "-b", "work-data")
+    ready = "work/1-ready/001-thing.md"
+    active = "work/2-active/001-thing.md"
+    write(tmp_path, ready, PLAN)
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "create", "--author=Plan Author <planner@example.com>")
+    (tmp_path / active).parent.mkdir()
+    git(tmp_path, "mv", ready, active)
+    git(tmp_path, "commit", "-qm", "start", "--author=Start Author <starter@example.com>")
+    held = "Held by: pi worker since 2026-11-02 10:00 UTC"
+    write(tmp_path, active, PLAN.replace("## Steps", f"{held}\n\n## Steps"))
+    git(tmp_path, "commit", "-qam", "claim", "--author=Hold Author <holder@example.com>", date="2026-11-02T10:00:00+00:00")
+    path = tmp_path / active
+    path.write_text(path.read_text().replace("- [ ] First step.", "- [x] First step."))
+    git(tmp_path, "commit", "-qam", "tick", "--author=Tick Author <ticker@example.com>", date="2026-11-03T10:00:00+00:00")
+    command = [sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    data = json.loads(result.stdout)
+    item = data["items"][0]
+    assert [event["author"] for event in item["history"]] == ["Plan Author", "Start Author", "Tick Author"]
+    assert item["held_by"]["author"] == "Hold Author"
+    assert item["held_by"]["committed"] == "2026-11-02T10:00:00Z"
+    assert "@example.com" not in result.stdout
+    assert data["branch"] == "work-data"
+
+    git(tmp_path, "switch", "--detach")
+    detached = json.loads(subprocess.run(command, capture_output=True, text=True, check=True).stdout)
+    assert detached["branch"] is None and detached["head"] == data["head"]
+    skipped = json.loads(subprocess.run([*command, "--no-history"], capture_output=True, text=True, check=True).stdout)
+    assert skipped["branch"] is None and skipped["head"] is None
+    assert skipped["items"][0]["held_by"]["author"] is None
