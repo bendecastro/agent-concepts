@@ -1,13 +1,15 @@
 # Work data: the `work_index.py --json` fields
 
-`python3 .bc-agent/scripts/work_index.py --json [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, or an unfilled Outcome); with more than three warnings of one kind it prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
+`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, or an unfilled Outcome); with more than three warnings of one kind it prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
 
-- **Stable**: the field exists in every output with this format version, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
+- **Stable**: the field is provided by a script implementing this reference, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
 - **Best-effort**: the field is read from text people and agents write by hand, so it can be missing, stale or loosely formatted. Show it, but do not build logic that breaks when it is odd.
 
-`format_version` changes only on a breaking change (a field removed, renamed or given a new meaning). New fields are added without a version change, so ignore keys you do not know.
+`format_version` changes only on a breaking change (a field removed, renamed or given a new meaning). New fields are added without a version change. Ignore keys you do not know, and allow for older scripts with the same version to omit newer keys.
 
-**Compatibility:** New-layout projects use version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with the original keys; Infer readiness from `Ready for agent: yes` only for legacy `1-planned/` items. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
+**Compatibility:** New-layout projects use version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with legacy folder values; `state` uses `Ready for agent: yes` for `1-planned/` items only. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
+
+`--no-history` makes no Git calls. Every `history` is `[]`; `head`, `branch`, `created`, `started`, `finished` and `changed` are `null`. If `held_by` is present, its `committed`, `author` and `age_seconds` are `null`. There are no history events, and thus no history authors, in this mode. The rest of the payload comes from the working tree.
 
 ## Top level
 
@@ -16,13 +18,18 @@
 | `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder and name | stable |
-| `ideas` | ideas review data from `work/0-ideas.md` | stable |
+| `ideas` | idea text and review data from `work/0-ideas.md` | stable |
+| `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
+| `project` | the name of the folder containing `work/` | stable |
+| `head` | full SHA of the checked-out Git commit, or `null` when unavailable or skipped; working-tree fields can include uncommitted changes | best-effort |
+| `branch` | current Git branch name, or `null` on a detached HEAD, outside Git, or with `--no-history` | best-effort |
 
 ## Ideas (`ideas`)
 
 | Field | Source | Reliability |
 |---|---|---|
-| `count` | lines starting with `- ` | stable |
+| `count` | number of lines starting with `- ` | stable |
+| `items` | text after each `- `, trimmed, in file order; preserves duplicates | stable |
 | `last_reviewed` | date from `bc-work-sync`'s `Last reviewed: YYYY-MM-DD (N ideas)` line, or `null` if absent or invalid | stable |
 | `review_due` | false with no ideas; otherwise true with no recorded review, after 30 days with a higher count, or after 90 days regardless of count change | stable |
 
@@ -43,15 +50,36 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `header` | the header lines below (an object) | stable keys for the layout, best-effort values |
 | `steps` | the `- [ ]` / `- [x]` lines under `## Steps` (a list) | stable keys, best-effort values |
 | `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
-| `history` | folder moves and step ticks, oldest first, from one `git log --follow` on the item file (renames followed); `[]` when the file is uncommitted, outside a git repository or git is missing. Uncommitted moves and ticks are not shown yet | best-effort |
+| `history` | creation, lifecycle moves and step ticks, oldest first; Git source and limits below | best-effort |
+| `state` | current disposition, using the precedence below; unlike `folder`, it includes markers and unresolved blockers | stable |
+| `waits_on` | direct `Blocked by:` names that are not done, including unknown and dropped names, deduplicated in header order | best-effort |
+| `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
+| `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
+| `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted or closed; not the literal list numeral | best-effort |
+| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for closed items, or for all items when the table cannot be calculated | best-effort |
+| `progress` | object with `done` (checked) and `total` (all) top-level checkboxes under `## Steps`, as in the table; both `0` with no steps | stable |
+| `created` | committer date of the first history event, or `null` when unknown or skipped | best-effort |
+| `started` | committer date of the first move into active, or `null` if not recorded or skipped | best-effort |
+| `finished` | committer date of the last move into done or dropped, or `null` if not recorded or skipped | best-effort |
+| `changed` | committer date of the most recent commit touching the item's files (including files alongside `plan.md` for a folder item), even without a history event; `null` when unknown or skipped | best-effort |
 | `held_by` | the `Held by:` line parsed (below); `null` when the item has none | best-effort |
 | `replanning` | the `Replanning:` line parsed (below); `null` when the item has none | best-effort |
 | `rounds` | the `Rounds:` line parsed (below); `null` when the item has none | best-effort |
 | `spent` | the `Spent:` line in the Outcome, parsed (below); `null` when the Outcome has none | best-effort |
 
+For `state`, closed items are `done` or `dropped`. For open items the first match wins:
+
+1. A nonempty `Waiting on owner:` line → `waiting-on-owner`.
+2. A `Replanning:` line → `replanning`.
+3. An active item → `held` if it has a `Held by:` line, otherwise `active`.
+4. A ready or draft item with any unresolved blocker (including a missing or empty `Blocked by:` line) → `waits-on`.
+5. A ready item → `ready`; otherwise → `draft`.
+
+The graph fields are empty for closed items. A missing `Blocked by:` line supplies no names for `waits_on`, even though it prevents an item from being ready. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
+
 ## Header lines (`header`)
 
-Each value is the text after the label on its line, trimmed, or `null` when the line is absent or empty. The values are the raw text, not validated; the non-JSON run of the script and `--check` validate open items.
+Except for `extra`, each value is the text after the label on its line, trimmed, or `null` when the line is absent or empty. The values are the raw text, not validated; the non-JSON run of the script and `--check` validate open items.
 
 | Field | Line | Reliability |
 |---|---|---|
@@ -72,6 +100,8 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 | `built_by` | `Built by:` (`<harness> · <model>:<effort>`) | best-effort |
 | `planned_by` | `Planned by:` (`<harness> · <model>:<effort>`) | best-effort |
 | `reviewed_by` | `Reviewed by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `issue` | `Issue:` in the header block, as written (for example `#123`) | best-effort |
+| `extra` | object of unrecognized `Label: value` lines between the title and first `## ` heading; labels as written, first trimmed value per label, `{}` if none; excludes known header labels such as `Issue:` and `Dependencies:` | best-effort |
 
 ## Held by (`held_by`)
 
@@ -80,7 +110,8 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 | Field | Source | Reliability |
 |---|---|---|
 | `tool`, `session`, `since` | the parts of the line; all `null` when the line does not match the format (`--check` warns) | best-effort |
-| `committed` | committer date (ISO 8601) of the last commit that added or removed this exact line, from `git log -S`; `null` when the line is uncommitted or there is no git | best-effort |
+| `committed` | committer date (ISO 8601) of the commit that added the current `Held by:` line; `null` when the addition is unknown or skipped | best-effort |
+| `author` | author name (not email) from that same commit, or `null` if unavailable or skipped | best-effort |
 | `age_seconds` | seconds from `committed` to now; `null` with it | best-effort |
 
 ## Replanning and Rounds (`replanning`, `rounds`)
@@ -98,11 +129,18 @@ Each value is the text after the label on its line, trimmed, or `null` when the 
 
 ## History events (`history[]`)
 
-Every event has `event`, `date` (the commit's committer date, ISO 8601) and `commit` (the full SHA). Read from git, so a squashed or rewritten history shows fewer events, and a commit that splits a file below git's rename similarity breaks the trail.
+One Git log over `work/` supplies the item events, dates and holder attribution. It follows renames within that directory and pairs ticks within each item's own file changes. Uncommitted changes do not appear in history. Squashes, shallow or rewritten history, and edits below Git's rename similarity threshold can shorten the trail. Without usable Git history the list is empty.
+
+| Common field | Source | Reliability |
+|---|---|---|
+| `event` | event kind, listed below | stable |
+| `date` | committer date (ISO 8601) | best-effort |
+| `commit` | full Git commit SHA | stable |
+| `author` | Git commit author name (not email), or `null` if unavailable | best-effort |
 
 | `event` | Extra fields | Meaning |
 |---|---|---|
-| `created` | `folder` | the commit that first added the item file |
+| `created` | `folder` | the first recorded commit in the item file’s trail |
 | `moved` | `from`, `to` (lifecycle folders) | a commit that moved the item to another lifecycle folder (a move between month folders is not an event) |
 | `ticked` | `step` (the first line of the step, without inline Notes) | a commit that turned `- [ ]` into `- [x]` for that step; ticks already present when the file was added are not events |
 

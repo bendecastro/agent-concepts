@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Write the pipeline table in work/README.md from the open work items.
 
-Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --place | --json | --ideas-reminder] [work-dir]
+Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --place | --json [--no-history] | --ideas-reminder] [work-dir]
 
 --json prints the work data of every item (all lifecycle folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
+--json --no-history reads only the working tree and makes no Git calls.
 --place applies --check's missing and wrong-tier item placements to work/order.md
 without reordering other entries. It reports each placement and refuses to write
 if the order has an error it cannot fix. With no order file it reports a no-op.
@@ -934,7 +935,6 @@ def item_history(path: Path) -> list[dict]:
                     ticked.append(key)
         history += [{"event": "ticked", "step": key, **stamp} for key in ticked if key in unticked]
     return history
-
 
 
 def git_output(cwd: Path, *args: str) -> str:
