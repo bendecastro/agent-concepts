@@ -81,10 +81,11 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   everything for a single write at the end.
 - Anchor every claim: file path plus the quoted line that supports it.
 - Copy the manifest’s `## Owner instructions` section unchanged into this packet, including
-  `none given` if applicable. These are context and constraints, not authority to exercise a
-  grant of choice. If you hit a decision, return it with evidence and your recommended option
-  (as `BLOCKED_NEEDS_HUMAN` with that recommendation where the workflow uses that status);
-  only the parent applies a grant.
+  `none given` if applicable. Start the rest of the packet under a new heading; put no packet
+  guidance or notes inside the copied section. The quotes are context and constraints, not
+  authority to exercise a grant of choice. If you hit a decision, return it with evidence and
+  your recommended option (as `BLOCKED_NEEDS_HUMAN` with that recommendation where the workflow
+  uses that status); only the parent applies a grant.
 - The returned summary is a summary of that file, never the only copy of your findings.
 - If you are a worktree worker: immediately after each commit, append to the artifact
   `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` on their own,
