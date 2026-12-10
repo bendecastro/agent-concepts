@@ -35,15 +35,13 @@ They need Pi with the [pi-subagents](https://github.com/nicobailon/pi-subagents)
 
 ## How the skills test code
 
-When an agent changes code with these skills, the `bc-tdd` skill decides how it is tested. There are three levels, each catching more than the one before:
+Use [`bc-tdd`](../../concepts/bc-tdd/body/SKILL.md) when adding a test or changing what an assertion checks. Reading, running or mechanically editing tests (such as renaming an import) needs no watched failure or new test plan.
 
-- **Level 1: example tests.** Tests that check chosen inputs give the expected result. Every change gets them.
-- **Level 2: property-based tests.** A test states a rule that must always hold, such as "sorting never loses an item", and a tool tries many generated inputs to break it. Required when the change touches logic with a rule you can state, such as calculations, parsers or filters.
-- **Level 3: formal verification.** A machine-checked proof that the code meets its rule for every possible input. Off unless you, the project owner, turn it on for a particular part of the project. When a change touches risky code such as money, permissions or stored data, the agent suggests it instead.
+- **Level 1: example tests.** The default. Pick an input and check that it gives the expected result. Watch a new test fail for the right reason before making it pass.
+- **Level 2: property-based tests.** Required for logic with a rule you can state, such as "sorting never loses an item". A tool tries many generated inputs. These tests are optional for glue, UI, I/O wiring and configuration.
+- **Level 3: formal verification.** A machine-checked proof that a rule holds for every input. Only the project owner can turn it on for a component. When a change touches a component that handles money, permissions, stored data, concurrency or a core calculation, the agent proposes a proof if the owner hasn't enabled or already declined one.
 
-Why: examples cover the inputs someone thought of, a property searches for the ones nobody thought of, and a proof covers them all.
-
-Every change report shows a **Test levels** block with one line per level, saying what was added or why it was not needed. A `bc-code-review` review checks those lines against the change and reports a missing block, so a level cannot be skipped quietly. Only the project owner can waive a required level. The full rules are in the `bc-tdd` skill.
+When test levels apply, the change report includes a **Test levels** block with one line per level. [`bc-code-review`](../../concepts/bc-code-review/body/SKILL.md) checks that record against the diff when the project's instructions or the builder's report use test levels. Only the project owner can waive a required level.
 
 ## One-time setup
 
