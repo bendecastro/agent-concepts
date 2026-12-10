@@ -7,6 +7,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import pytest
+
 from hypothesis import HealthCheck, example, given, settings, strategies as st
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
@@ -41,26 +43,27 @@ def strip(history):
     return [{k: v for k, v in e.items() if k != "commit"} for e in history]
 
 
-def test_history_records_moves_and_ticks_following_renames(tmp_path):
+@pytest.mark.parametrize("name", ["001-thing", "1000-thing"])
+def test_history_records_moves_and_ticks_following_renames(tmp_path, name):
     project(tmp_path)
     git(tmp_path, "init", "-q")
-    write(tmp_path, "work/1-planned/001-thing.md", PLAN)
+    write(tmp_path, f"work/1-planned/{name}.md", PLAN)
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-qm", "plan", date="2026-11-01T10:00:00+00:00")
     # Single-file item becomes a folder item while moving to active: a rename.
-    (tmp_path / "work/2-active/001-thing").mkdir(parents=True)
-    git(tmp_path, "mv", "work/1-planned/001-thing.md", "work/2-active/001-thing/plan.md")
+    (tmp_path / f"work/2-active/{name}").mkdir(parents=True)
+    git(tmp_path, "mv", f"work/1-planned/{name}.md", f"work/2-active/{name}/plan.md")
     git(tmp_path, "commit", "-qm", "start", date="2026-11-02T10:00:00+00:00")
-    plan = tmp_path / "work/2-active/001-thing/plan.md"
+    plan = tmp_path / f"work/2-active/{name}/plan.md"
     plan.write_text(plan.read_text().replace("- [ ] First step.", "- [x] First step.\n  Notes: done."))
     git(tmp_path, "commit", "-qam", "tick", date="2026-11-03T10:00:00+00:00")
     (tmp_path / "work/3-done/2026-11").mkdir(parents=True)
-    git(tmp_path, "mv", "work/2-active/001-thing", "work/3-done/2026-11/001-thing")
-    plan = tmp_path / "work/3-done/2026-11/001-thing/plan.md"
+    git(tmp_path, "mv", f"work/2-active/{name}", f"work/3-done/2026-11/{name}")
+    plan = tmp_path / f"work/3-done/2026-11/{name}/plan.md"
     plan.write_text(plan.read_text().replace("- [ ] Second step. Notes: later.", "- [x] Second step. Notes: done too."))
     git(tmp_path, "commit", "-qam", "close", date="2026-11-04T10:00:00+00:00")
 
-    history = items(tmp_path)["001-thing"]["history"]
+    history = items(tmp_path)[name]["history"]
     assert strip(history) == [
         {"event": "created", "folder": "planned", "date": "2026-11-01T10:00:00Z", "author": "t"},
         {"event": "moved", "from": "planned", "to": "active", "date": "2026-11-02T10:00:00Z", "author": "t"},

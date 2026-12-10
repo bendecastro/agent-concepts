@@ -17,7 +17,7 @@
 |---|---|---|
 | `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
-| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder and name | stable |
+| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder, numeric item number and name | stable |
 | `warnings` | uncollapsed item parse diagnostics (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
@@ -44,7 +44,7 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 
 | Field | Source | Reliability |
 |---|---|---|
-| `number` | the first three digits of the item name (`025`) | stable |
+| `number` | the numeric prefix of the item name as written (`025`, `1000`), always three or more digits | stable |
 | `slug` | the item name after the number (`dashboard-data`) | stable |
 | `name` | the full item name (`025-dashboard-data`) | stable |
 | `folder` | the lifecycle folder: `draft`, `ready`, `active`, `done`, `dropped` or legacy `planned` | stable |

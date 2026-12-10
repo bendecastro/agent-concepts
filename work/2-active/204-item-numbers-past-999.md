@@ -12,7 +12,7 @@ Held by: pi drain-209 since 2026-12-10 00:39 +00:00
 
 ## Steps
 
-- [ ] `work_index.py` and the scripts that read item names accept `\d{3,}-`; numeric (not text) ordering where names are sorted; tested first with a `1000-` item.
+- [x] `work_index.py` and the scripts that read item names accept `\d{3,}-`; numeric (not text) ordering where names are sorted; tested first with a `1000-` item.
 - [ ] Dashboard reader (`server/pipeline.ts` item, order and finish-tree patterns) accepts the same; separate item in the dashboard repository.
 - [ ] Skill bodies, glossary and docs say "three or more digits" where they say `NNN`.
 - [ ] `--check` reports a duplicate item number across all work folders as an error naming both files; tested first with two `010-` items on different slugs.

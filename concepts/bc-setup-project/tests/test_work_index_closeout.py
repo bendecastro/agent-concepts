@@ -284,6 +284,12 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.close("002-new", f"Base: {self.base[:10]}")
         self.assertRejects(r"002-new.*src/app\.ts.*no Review:", r"002-new.*no Gate:")
 
+    def test_code_closeout_without_evidence_for_four_digit_item(self) -> None:
+        self.open_item("1000-new")
+        self.code("two\n")
+        self.close("1000-new", f"Base: {self.base[:10]}")
+        self.assertRejects(r"1000-new.*src/app\.ts.*no Review:", r"1000-new.*no Gate:")
+
     def test_stale_gate_after_code_fix(self) -> None:
         self.open_item()
         gated = self.code("two\n")
@@ -602,10 +608,11 @@ class TestCloseoutEvidence(unittest.TestCase):
 def question_check(tmp_path, monkeypatch, capsys):
     work = tmp_path / "work"
     for folder, name in (("3-done/2026-12", "107-save-view"), ("4-dropped/2026-12", "218-drop-view"),
+                         ("3-done/2026-12", "1000-find-view"),
                          ("2-active", "122-active-view"), ("1-drafts", "199-plan-view"),
                          ("1-ready", "200-ready-view")):
         path = work / folder / f"{name}.md"
-        path.parent.mkdir(parents=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         plan = item()
         if folder == "1-ready":
             plan = plan.replace("Blocked by: nothing", "Blocked by: nothing\nPlanned: fixture\nDependencies: none new")
@@ -639,8 +646,8 @@ def question(title, filename="question.md", status="open", project="sample"):
 
 def test_questions_name_closed_items_by_slug_number_or_filename(question_check):
     rows = []
-    for name in ("107-save-view", "218-drop-view"):
-        number = name[:3]
+    for name in ("107-save-view", "218-drop-view", "1000-find-view"):
+        number = name.split("-", 1)[0]
         rows += [(row, name) for row in (
             question(f"Decision on `{name}`"), question(f"{number}: A decision"),
             question(f"About {number} and the view"),

@@ -75,3 +75,37 @@ def test_check_rejects_malformed_attribution_in_new_open_folders(tmp_path, folde
     result = run(tmp_path, "--check")
     assert result.returncode == 1
     assert f"{folder}/001-item.md: malformed Built by: line" in result.stderr
+
+
+@pytest.mark.parametrize("folder, label", [
+    ("1-drafts", "draft"), ("1-ready", "ready"), ("1-planned", "planned"),
+    ("2-active", "active"), ("3-done/2026-11", "done"), ("4-dropped/2026-11", "dropped"),
+])
+def test_work_index_reads_four_digit_items_and_orders_them_numerically(tmp_path, folder, label):
+    plan = PLAN + "Planned: 2026-12-01\nDependencies: none new\n\n## Outcome\n\nRecorded.\n"
+    project(tmp_path, {f"{folder}/999-previous.md": plan, f"{folder}/1000-next/plan.md": plan})
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    assert [(i["number"], i["slug"], i["folder"]) for i in json.loads(result.stdout)["items"]] == [
+        ("999", "previous", label), ("1000", "next", label),
+    ]
+    if label in {"draft", "ready", "planned", "active"}:
+        assert run(tmp_path).returncode == 0
+        readme = (tmp_path / "README.md").read_text()
+        assert readme.index("999-previous") < readme.index("1000-next")
+        (tmp_path / "order.md").write_text("1. 1000-next\n2. 999-previous\n")
+        assert run(tmp_path).returncode == 0
+        readme = (tmp_path / "README.md").read_text()
+        assert readme.index("1000-next") < readme.index("999-previous")
+    else:
+        assert run(tmp_path).returncode == 0
+    result = run(tmp_path, "--check")
+    assert result.returncode == 0, result.stderr
+
+
+def test_month_shaped_item_name_is_recognized_in_open_and_month_folders(tmp_path):
+    project(tmp_path, {"1-drafts/1000-01/plan.md": PLAN,
+                       "3-done/2026-11/1001-02/plan.md": PLAN + "\n## Outcome\n\nRecorded.\n"})
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    assert [i["name"] for i in json.loads(result.stdout)["items"]] == ["1000-01", "1001-02"]

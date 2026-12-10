@@ -44,7 +44,7 @@ build, tests, architecture, performance, *, docs, chore, polish; legacy
 then ready before waiting, more open items transitively unblocked first, then
 the stage order from the `Stages:` line in `.bc-agent/AGENTS.md` (default: now,
 next, later, unscheduled; an item without a `Stage:` line sorts after every
-stage), then the name. A valid owner order is a fixed point: ranking by it
+stage), then the item number and name. A valid owner order is a fixed point: ranking by it
 reproduces it. `--check` does not write the table and exits 1 while it is out of
 date, and, when work/order.md exists, while it leaves out an open item, lists
 an item on the wrong side of the ready/draft tier boundary, or lists an
@@ -98,8 +98,9 @@ DEPENDENCIES_REQUIRED_FROM = "2026-11-28"
 START = "<!-- work-index:start -->"
 END = "<!-- work-index:end -->"
 COMMAND = "python3 .bc-agent/scripts/work_index.py"
-ITEM_NAME = re.compile(r"^\d{3}-")
-ORDER_LINE = re.compile(r"^[ \t]*(?P<number>[0-9]+)\.[ \t]+(?P<name>[0-9]{3}-[^ \t]+)[ \t]*$")
+ITEM_PREFIX = r"[0-9]{3,}-"
+ITEM_NAME = re.compile(rf"^{ITEM_PREFIX}")
+ORDER_LINE = re.compile(rf"^[ \t]*(?P<number>[0-9]+)\.[ \t]+(?P<name>{ITEM_PREFIX}[^ \t]+)[ \t]*$")
 MONTH = re.compile(r"^\d{4}-\d{2}$")
 # Closure validation follows bc-wiki-maintain; the scaffolded checker runs standalone.
 MONTH_FOLDER_RE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -250,14 +251,24 @@ def placement_key(item: dict, tier: int, stages: tuple[str, ...], kind_bands: tu
     return (replan_rank, k_rank, s_rank)
 
 
+def item_sort_key(name: str) -> tuple[int, str]:
+    return int(name.split("-", 1)[0]), name
+
+
 def entries(work: Path, folder: str) -> list[str]:
     path = work / folder
-    return sorted(entry.name for entry in path.iterdir() if is_item(entry)) if path.is_dir() else []
+    if not path.is_dir():
+        return []
+    return sorted((entry.name for entry in path.iterdir() if is_item(entry)
+                   and not (folder in ("3-done", "4-dropped") and is_month_folder(entry))), key=item_sort_key)
 
 
 def is_item(entry: Path) -> bool:
-    return bool(ITEM_NAME.match(entry.name)) and (
-        (entry.is_dir() and not MONTH.fullmatch(entry.name)) or (entry.is_file() and entry.suffix == ".md"))
+    return bool(ITEM_NAME.match(entry.name)) and (entry.is_dir() or (entry.is_file() and entry.suffix == ".md"))
+
+
+def is_month_folder(entry: Path) -> bool:
+    return entry.is_dir() and bool(MONTH.fullmatch(entry.name))
 
 
 def first_sentence(why: str) -> str:
@@ -363,7 +374,7 @@ def archive_folders(work: Path, top: str) -> list[str]:
     """A status folder plus its month folders."""
     folders = [top]
     if (work / top).is_dir():
-        folders += [f"{top}/{m.name}" for m in (work / top).iterdir() if m.is_dir() and MONTH.match(m.name)]
+        folders += [f"{top}/{m.name}" for m in (work / top).iterdir() if is_month_folder(m)]
     return folders
 
 
@@ -405,10 +416,10 @@ def closed_item_errors(work: Path) -> list[str]:
         stage = work / status
         if not stage.is_dir():
             continue
-        for entry in sorted(stage.iterdir()):
+        for entry in sorted(stage.iterdir(), key=lambda p: item_sort_key(p.name) if ITEM_NAME.match(p.name) else (-1, p.name)):
             if entry.name.startswith("."):
                 continue
-            if is_item(entry):
+            if is_item(entry) and not is_month_folder(entry):
                 candidates = [entry]
             elif entry.is_dir():
                 candidates = [entry / name for name in entries(work, f"{status}/{entry.name}")]
@@ -525,7 +536,7 @@ def blocker_name_errors(items: list[dict], closed: dict[str, str]) -> list[str]:
 def dependency_maps(outgoing: dict[str, list[str]]) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     waits = {name: [b for b in names if b in outgoing] for name, names in outgoing.items()}
     dependents: dict[str, list[str]] = {name: [] for name in outgoing}
-    for name in sorted(waits):
+    for name in sorted(waits, key=item_sort_key):
         for blocker in waits[name]:
             dependents[blocker].append(name)
     return waits, dependents
@@ -561,7 +572,7 @@ def order_items(work: Path, items: list[dict], stages: tuple[str, ...],
         i = open_items[n]
         tier = tiers[n]
         replan_rank, k_rank, s_rank = placement_key(i, tier, stages, kind_bands)
-        return (tier, rank.get(n, float("inf")), replan_rank, k_rank, bool(waits[n]), -len(reachable(dependents, n)), s_rank, n)
+        return (tier, rank.get(n, float("inf")), replan_rank, k_rank, bool(waits[n]), -len(reachable(dependents, n)), s_rank, item_sort_key(n))
 
     for n, i in open_items.items():
         i["waits"] = ", ".join(f"[{b}]({open_items[b]['path']})" for b in waits[n]) or "—"
@@ -594,7 +605,7 @@ def find_cycle(waits: dict[str, list[str]]) -> list[str] | None:
         state[n] = 2
         return None
 
-    for n in sorted(waits):
+    for n in sorted(waits, key=item_sort_key):
         if n not in state:
             found = visit(n)
             if found:
@@ -705,13 +716,13 @@ def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
     placed = [m for m in listed if m not in wrong_tier]
     to_place = missing | wrong_tier
 
-    # Place items in topological order (blockers first), breaking ties by (tier, placement_key, name).
+    # Place items in topological order (blockers first), breaking ties by tier, placement key, then item number and name.
     ordered_to_place: list[str] = []
     remaining = set(to_place)
     while remaining:
         avail = [n for n in remaining if all(b not in remaining for b in waits[n])]
         pool = avail or list(remaining)
-        nxt = min(pool, key=lambda n: (tiers[n], placement_key(items[n], tiers[n], stages, kind_bands), n))
+        nxt = min(pool, key=lambda n: (tiers[n], placement_key(items[n], tiers[n], stages, kind_bands), item_sort_key(n)))
         ordered_to_place.append(nxt)
         remaining.remove(nxt)
 
@@ -1148,7 +1159,7 @@ def closed_item_question_warnings(work: Path, command: list[str], project: str) 
     except (OSError, subprocess.CalledProcessError, ValueError):
         return ["could not read open questions from question_command"]
 
-    references = {name: re.compile(rf"\b(?:{re.escape(name)}\b|{name[:3]}[: ])")
+    references = {name: re.compile(rf"\b(?:{re.escape(name)}\b|{name.split("-", 1)[0]}[: ])")
                   for name in closed_names(work)}
     warnings = []
     for question in questions:
@@ -1224,9 +1235,10 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
     header["extra"] = {label: value for label, value in custom.items() if label not in known_labels}
     outcome = section(text, "Outcome")
     item = name.removesuffix(".md")
+    number, _, slug = item.partition("-")
     steps = parse_steps(text, closeout)
     return {
-        "number": item[:3], "slug": item[4:], "name": item, "folder": folder_label(folder), "path": rel,
+        "number": number, "slug": slug, "name": item, "folder": folder_label(folder), "path": rel,
         "title": title.group(1).strip() if title else None, "header": header, "steps": steps,
         "state": local_state(folder, text), "progress": {"done": sum(step["checked"] for step in steps), "total": len(steps)},
         "waits_on": [], "blockers": [], "unblocks": [], "order": None, "rank": None,
@@ -1310,7 +1322,7 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> No
     for item in open_items:
         name = item["name"]
         item["waits_on"] = waits[name]
-        item["blockers"] = sorted(reachable(waits, name))
+        item["blockers"] = sorted(reachable(waits, name), key=item_sort_key)
         item["unblocks"] = [dependent for dependent in dependents[name] if dependent != name]
         item["order"] = order[name] + 1 if name in order else None
         item["rank"] = ranks.get(name)
@@ -1509,7 +1521,7 @@ def closeout_boundary(git: Git, configured: str | None) -> tuple[str, str] | Non
 def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[str, str | None]]:
     """(item path from the repository root, closeout commit or None when pending) for each item now in
     3-done/ whose latest move there came after the boundary or is not committed yet."""
-    item_file = re.compile(rf"^{re.escape(prefix)}3-done/(?:\d{{4}}-\d{{2}}/)?(\d{{3}}-[^/]+?)(?:\.md|/plan\.md)$")
+    item_file = re.compile(rf"^{re.escape(prefix)}3-done/(?:\d{{4}}-\d{{2}}/)?({ITEM_PREFIX}[^/]+?)(?:\.md|/plan\.md)$")
     now = {}
     for folder in archive_folders(work, "3-done"):
         for name in entries(work, folder):
@@ -1536,7 +1548,7 @@ def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[st
         for name, path in added.items():
             if name not in removed and name in now and name in committed:
                 found.setdefault(name, (path, lines[0].strip()))
-    return sorted(found.values())
+    return sorted(found.values(), key=lambda pair: item_sort_key(item_name(pair[0])))
 
 
 def latest_record(records: list[dict]) -> dict | None:
