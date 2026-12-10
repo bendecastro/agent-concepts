@@ -103,9 +103,9 @@ Use before merging, after a major task, after a complex bug fix, or when stuck a
 
 ### Independent check before plan handoff
 
-Default to a reader who did not write the final plan before making it available for unattended execution. A fresh reader catches what the author cannot see; the more work builds on the plan or the more costly it is to be wrong, the more the check is worth. Try a reviewer subagent first, a fresh session if subagents are unavailable, then the user. A build step that reviews the state model is not this check.
+Apply this section only when making a final plan available for unattended execution. Default to a reader who did not write that plan. A fresh reader catches what the author cannot see; the more work builds on the plan or the more costly it is to be wrong, the more the check is worth. Try a reviewer subagent first, a fresh session if subagents are unavailable, then the user. A build step that reviews the state model is not this check.
 
-For a discretionary check, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and the drain's approval on the exact diff).
+If the plan check is discretionary, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and the drain's approval on the exact diff).
 
 Record `Plan review: <who, verdict>` for an approving verdict on the plan as it stands, `Plan review: none: <reason>` for a valid skip, or `Plan review: pending` otherwise. Only approval or a valid skip clears the handoff. A review merely requested, unavailable or asking for changes leaves the plan pending: keep it out of the unattended queue, report the outcome and end the turn rather than waiting on the user.
 
