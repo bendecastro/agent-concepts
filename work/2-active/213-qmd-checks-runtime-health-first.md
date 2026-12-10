@@ -9,6 +9,7 @@ Source: private-versus-public comparison for 0.14.0 (run folder `2026-12-10-priv
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
+Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ## Steps
 
