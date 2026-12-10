@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (qmd absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
+test_status: partial # 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (qmd absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
 tested: 2026-12-10
 deployed: 2026-08-23
 ---
@@ -13,6 +13,8 @@ open questions. A systemd user timer may invoke the same pass headlessly, but au
 weakens its three write-safety gates. The `bc-` prefix is the user's personal namespace.
 
 ## Design decisions
+
+- **Skipped installation is not queued (item 228).** The [per-vault installer](body/INSTALL-TIMER.md) still owns the confirmation and commands; the setup caller records an unavailable or declined timer once in its journal, not as pending work. The [setup pressure results](../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md) cover both skip paths; the notifier and runner contracts are unchanged.
 
 - **Bound lookup without staging (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a first-hit rule that could return superseded text or mutate the index to read a known path. Keep small ranked read scope, follow one better source and separate reading from staging. The tokenizer, link parser, work-index checks, timer and teach boundary stay unchanged. Item 228 updates the scaffold copy of the pasteable contract; the drift test is expected to fail until that copy lands. [Pressure results](../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md).
 

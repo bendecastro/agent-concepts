@@ -21,8 +21,8 @@ and commands you showed. Never write the
 unsuffixed `bc-wiki-maintain.service` — that name may already bind another
 vault. Never vendor runner scripts into the project.
 
-If `systemctl --user` is unavailable, skip install and append a
-TODO in the vault parking lot pointing at `$wiki_skill_dir/runner/README.md`.
+If `systemctl --user` is unavailable or the user declines, skip installation. The setup caller
+records the outcome; do not create a follow-up task.
 
 On confirm, copy — do not symlink — the failure notifier template `bc-wiki-notify@.service`
 under its own name and the runner templates to slug-suffixed names. The notifier is required:
@@ -58,4 +58,3 @@ runner README use the same notifier; install it once with this step.
 
 Resolve `PI_BIN` with `command -v pi` falling back to `$HOME/.local/bin/pi`.
 If a matching slug-suffixed unit already exists for this `VAULT_ROOT`, report it and skip.
-On decline, append the same TODO as the no-systemd case.

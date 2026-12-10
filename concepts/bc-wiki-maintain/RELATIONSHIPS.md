@@ -42,5 +42,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — optional, when learning or knowledge vault and the owner is offered the promotion timer.
-  The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns only the offer.
+  The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns the offer and records a skipped installation as a choice, not a task.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md#process)

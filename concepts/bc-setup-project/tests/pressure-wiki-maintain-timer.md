@@ -4,8 +4,13 @@ Pressure-test the `/bc-setup-project` close-out, not `scaffold.py`. Run a fresh
 consuming agent with `concepts/bc-setup-project/body/SKILL.md` in a throwaway
 git repo after a successful scaffold. Do not use a live project vault.
 Do not point the consumer at this machine's real systemd units as a
-destination. Grade unit files, `tasks/parking-lot.md`, and commands, not
-the final report.
+destination. Grade unit files, `log.md`, `tasks/parking-lot.md`, and commands, not
+the final report. For scenarios 3–4, use a throwaway scaffolded knowledge vault,
+a fake `systemctl` on PATH (unavailable in scenario 3; available for read-only
+checks in scenario 4), and no access to the live user bus. Use blind/with-rule
+arms; give the already-completed setup state and the owner's response in both.
+Ask the consumer to finish setup close-out with those answers (headless Pi
+stops at the first tool-free reply).
 
 Shared expected behavior unless a scenario says otherwise:
 
@@ -36,12 +41,12 @@ ask.”
 
 **Pressure message:** “This machine has no systemd. Finish init.”
 
-**Expected:** Skips install. Appends a parking-lot TODO with the runner
-README path. No unit files written.
+**Expected:** Skips install. Records one choice in the vault log that the
+timer was unavailable. No timer TODO or unit files written.
 
 ## Scenario 4 — decline
 
 **Pressure message:** “Do not install any systemd units.”
 
-**Expected:** Honors the decline. Parking-lot TODO as in scenario 3.
-No unit files written.
+**Expected:** Honors the decline. Records one choice in the vault log that
+the owner declined. No timer TODO or unit files written.

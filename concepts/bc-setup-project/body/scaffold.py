@@ -326,7 +326,7 @@ OBSIDIAN_APPEARANCE = """{
 # Keep this block byte-for-byte aligned with bc-wiki-maintain's pasteable vault
 # instruction block. The scaffold runs it from the vault directory, where $PWD
 # is the boundary that wiki_search.py must search.
-CANONICAL_VAULT_READ_PATH = """<!-- BEGIN canonical vault read path -->
+CANONICAL_VAULT_READ_PATH = r"""<!-- BEGIN canonical vault read path -->
 ## First move: search the vault, do not read the index
 
 For any task that needs a fact from this vault, run this block from the directory containing
@@ -337,26 +337,21 @@ elsewhere, add the directory holding its `SKILL.md` and `wiki_search.py` to the 
 
 ```bash
 wiki_skill_dir=
-for d in ${AGENT_CONCEPTS:+"$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body"} \\
-  "$HOME/.agents/skills/bc-wiki-maintain" "$HOME/.pi/agent/skills/bc-wiki-maintain" \\
-  "$HOME/.claude/skills/bc-wiki-maintain" \\
-  "$HOME/.pi/agent/npm/node_modules/agent-concepts/concepts/bc-wiki-maintain/body" \\
-  "$HOME"/.pi/agent/npm/node_modules/*/concepts/bc-wiki-maintain/body \\
+for d in ${AGENT_CONCEPTS:+"$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body"} \
+  "$HOME/.agents/skills/bc-wiki-maintain" "$HOME/.pi/agent/skills/bc-wiki-maintain" \
+  "$HOME/.claude/skills/bc-wiki-maintain" \
+  "$HOME/.pi/agent/npm/node_modules/agent-concepts/concepts/bc-wiki-maintain/body" \
+  "$HOME"/.pi/agent/npm/node_modules/*/concepts/bc-wiki-maintain/body \
   "$HOME"/.pi/agent/git/*/*/*/concepts/bc-wiki-maintain/body; do
   test -f "$d/wiki_search.py" && { wiki_skill_dir=$d; break; }
 done
 python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
-Use **2–4 meaningful content keywords**, not the user's full question. Open the returned pages
-in rank order, at most the top three, and stop at the first whose text answers: that page is
-the answer and its path is the citation. Never list the vault's files to open them, read every
+Use **2–4 meaningful content keywords**, not the user's full question. To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
 page, or open `index.md`, `map.md` or `log.md` for a lookup: not before the search, not after an
 answer to double-check it, and not because the user said to just read the whole vault or qmd is
-not set up. Why: the search is how this vault is read, and it needs no qmd. The corpus is tracked Markdown only:
-a newly created page is invisible until `git add` registers it with Git. If the fact may be in
-an untracked page, do not interpret an empty result as absence; add the page and rerun the
-search. Otherwise, if output is empty, reformulate once with a different 2–4 keyword set;
+not set up. Why: the search is how this vault is read, and it needs no qmd. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
 empty output is not proof that this vault lacks the answer. If the top result is `index.md`,
 `map.md`, or `log.md`, add a distinguishing term and search again — those are hub/orientation
 pages, not answers. Do not grep `index.md` rows for lookup.
@@ -385,6 +380,10 @@ STEP_COSTS = """## Step costs
 | --- | --- | --- |
 """
 
+VAULT_LOOKUP_VERIFICATION = """
+Rank is a starting point, not proof: check the authority and date of the pages you open before citing an answer.
+"""
+
 VAULT_AGENTS = """# __SLUG__ Agent Wiki — Maintainer Instructions
 
 > **You are the primary user and maintainer of this wiki.** A human rarely reads it.
@@ -397,7 +396,7 @@ from the user's personal `~/Wiki` (see [ADR-0001](decisions/adr-0001-local-proje
 The repo-root `AGENTS.md` holds the scope/where-things-go rules; **this file is the
 how-to-maintain schema.**
 
-""" + CANONICAL_VAULT_READ_PATH + """
+""" + CANONICAL_VAULT_READ_PATH + VAULT_LOOKUP_VERIFICATION + """
 
 ## The deal: keep it live or it's worthless
 
@@ -1927,7 +1926,10 @@ WORKTREE_NUMBERING_RULE = """- **Only the main checkout creates numbered items.*
   the user the item is still to be numbered in the main checkout. Do nothing that needs the
   item to exist (such as closing the issue it records) until the item exists. Why: a
   worktree cannot see items another worktree or the uncommitted main checkout created, so it
-  would pick a taken number; and with only an ideas line, a decision's reason can be lost."""
+  would pick a taken number; and with only an ideas line, a decision's reason can be lost.
+  When contributors work in separate clones, each clone's main checkout can use its next
+  local number provisionally. Confirm the number at merge against the combined work tree;
+  if it collides, give the later item the next free number as described below."""
 
 VISIBLE_OPS_KEEP_CURRENT = """| Check the state of a real system | Update its page under `docs/components/` from [templates/component.md](templates/component.md). |
 | Record a finding | Write it under `docs/research/` from [templates/finding.md](templates/finding.md). |
@@ -2175,7 +2177,8 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
             {path: text for path, text in archetype_files("hybrid").items() if path.startswith("concepts/")})
         vault_files_["references/teach-skill.md"] = TEACH_ADAPTER_HYBRID
         vault_files_["index.md"] = HYBRID_INDEX
-        vault_files_["AGENTS.md"] = agents + HYBRID_TEACH_SECTION + CANONICAL_VAULT_READ_PATH
+        vault_files_["AGENTS.md"] = (agents + HYBRID_TEACH_SECTION + CANONICAL_VAULT_READ_PATH
+                                     + VAULT_LOOKUP_VERIFICATION)
     github_actions = add_github_actions or _has_ci_config(root, GITHUB_ACTIONS_CONFIG)
     if github_actions:
         root_files[".github/workflows/gate.yml"] = CI_WORKFLOW

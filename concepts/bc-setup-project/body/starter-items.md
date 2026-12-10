@@ -1,6 +1,6 @@
 # Starter items
 
-Setup offers these follow-up items in its init plan. The first four are for a project that already has source code; the next two are for a new or empty project, where the checks and design notes are cheapest to set up before the first code lands; the last, `see-your-work`, is for any project and is offered unchecked, since a person may not want a view beyond the item files. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; file each in the role named below. Owner-led items go in `work-drafts` because they still need the owner's own command; fully planned items that an agent can start go in `work-ready`.
+Use the survey to decide which of these follow-up items to propose in the init plan. The signals below are reasons to consider an item, not defaults to select. Explain the finding and the benefit for each unchecked option; file only the owner's picks, which can be none. Each section heading is the item's filename slug; copy only the fenced text into the work item. Replace `{{stage}}` with a stage from the project's `Stages:` line and `{{date}}` with the setup date (`YYYY-MM-DD`). Every item here is already planned by this reference, so `work_index.py --check` does not ask for `bc-plan-to-pipeline`; file each in the role named below. Owner-led items go in `work-drafts` because they still need the owner's own command; fully planned items that an agent can start go in `work-ready`.
 
 ## design-inventory
 
@@ -32,7 +32,7 @@ _To be filled when finished or dropped._
 
 ## guardrails-setup-checks
 
-Applies when: the survey finds project source code.
+Applies when: the survey identifies a known risk in the existing stack that a gate check could catch.
 
 File in: `work-ready`.
 
@@ -60,7 +60,7 @@ _To be filled when finished or dropped._
 
 ## architecture-review
 
-Applies when: the survey finds project source code. The owner can leave this out when a review is not needed.
+Applies when: the survey finds structural friction an architecture review could help resolve.
 
 File in: `work-drafts`.
 
@@ -114,7 +114,7 @@ _To be filled when finished or dropped._
 
 ## guardrails-for-new-project
 
-Applies when: the survey finds no project source code yet (a new or empty project).
+Applies when: the project plans its first code and the survey identifies a known stack risk worth checking from the first commit.
 
 File in: `work-ready`.
 
@@ -142,7 +142,7 @@ _To be filled when finished or dropped._
 
 ## design-for-new-project
 
-Applies when: the survey finds no project source code yet and the owner plans a user-facing UI or CLI.
+Applies when: the owner plans a first UI or CLI and the survey identifies design choices worth recording before implementing it.
 
 File in: `work-ready`.
 
@@ -170,7 +170,7 @@ _To be filled when finished or dropped._
 
 ## see-your-work
 
-Applies when: any first-time code, ops or hybrid setup. Offered unchecked: the owner ticks it only if they want a way to see their work beyond the item files.
+Applies when: the survey shows the owner wants a way to see their work beyond the item files.
 
 File in: `work-ready`.
 

@@ -92,7 +92,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-wiki-maintain` — optional, when learning or knowledge vault and the owner is offered the promotion timer.
-  The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns only the offer.
+  The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns the offer and records a skipped installation as a choice, not a task.
   Source: [body/SKILL.md](body/SKILL.md#process)
 
 - depends on `bc-work-sync`'s contract — required, when the work index reads an ideas review.

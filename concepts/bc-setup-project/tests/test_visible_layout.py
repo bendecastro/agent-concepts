@@ -1122,5 +1122,5 @@ def test_agents_states_role_lookup_and_worktree_numbering_once(tmp_path, archety
     assert 'Working in a git worktree, add a line' not in flat
     for meaning in ('main checkout', '--git-common-dir', 'even when the owner names',
                     'one line to `work/0-ideas.md`', "owner's choice and its reason",
-                    'still to be numbered', 'until the item exists', 'Why:'):
+                    'still to be numbered', 'until the item exists', 'Why:', 'separate clones', 'at merge'):
         assert meaning in numbering, meaning

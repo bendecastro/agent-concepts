@@ -104,11 +104,13 @@ def test_published_starter_items_are_all_covered():
     }
 
 
-def test_setup_offers_new_project_starter_items():
+def test_setup_requires_survey_evidence_and_opt_in_for_starter_items():
     skill = (BODY / "SKILL.md").read_text(encoding="utf-8")
-    assert "Skip starter items for new or empty projects" not in skill
-    assert "guardrails-for-new-project" in skill
-    assert "design-for-new-project" in skill
+    offer = next(line for line in skill.splitlines() if "see-your-work" in line)
+    assert "survey finding" in offer
+    assert "unchecked" in offer
+    assert "Choosing none is valid" in offer
+    assert "as checked boxes" not in offer
 
 
 def test_see_your_work_starter_item_passes_work_index_check(project):

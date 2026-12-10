@@ -44,7 +44,8 @@ class GeneratedReadContractTests(unittest.TestCase):
         self.assertEqual(SCAFFOLD.CANONICAL_VAULT_READ_PATH.rstrip("\n"), canonical_block_from_skill())
         self.assertIn(SCAFFOLD.CANONICAL_VAULT_READ_PATH, SCAFFOLD.VAULT_AGENTS)
         self.assertIn("tracked Markdown only", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
-        self.assertIn("git add", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
+        self.assertIn("read a known untracked page directly rather than staging it",
+                      SCAFFOLD.CANONICAL_VAULT_READ_PATH)
 
 
 if __name__ == "__main__":
