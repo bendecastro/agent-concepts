@@ -196,7 +196,9 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
 
 ## Optional GitHub default-branch protection
 
-For new setup, refresh and migration alike, skip this option silently if there is no GitHub remote or no authenticated `gh`. Otherwise, use the GitHub remote's `<owner>/<repo>` and check `gh api repos/<owner>/<repo>/rulesets` before the plan. Fetch `gh api repos/<owner>/<repo>/rulesets/<id>` as needed to verify that an active branch ruleset covers the default branch (including exclusions), has no bypass actors, and includes both `non_fast_forward` and `deletion`. If it does, note in one line that the default branch is already protected; make no offer. If the check fails or the result is inconclusive, report that in one line and do not offer a write.
+For new setup, refresh and migration alike, an absent GitHub remote or unavailable authenticated `gh` means **no branch-protection text**. Leave it out of the survey, plan and closeout, including any list of skipped or inapplicable actions.
+
+Otherwise, use the GitHub remote's `<owner>/<repo>` and check `gh api repos/<owner>/<repo>/rulesets` before the plan. Fetch `gh api repos/<owner>/<repo>/rulesets/<id>` as needed to verify that an active branch ruleset covers the default branch (including exclusions), has no bypass actors, and includes both `non_fast_forward` and `deletion`. If it does, put “The default branch is already protected against force pushes and deletion, with no bypass.” in the survey findings and end this step. Make no offer and omit the resolved option from the rest of the plan and closeout. If the check fails or the result is inconclusive, report that in one line and do not offer a write.
 
 If no such ruleset exists, include one **unchecked** opt-in line in the plan: “Protect the GitHub default branch from force pushes and deletion, with no bypass; direct pushes still work (teams can separately choose required pull requests or status checks).” Do not ask a separate question after scaffolding. Approving the overall plan or asking to initialize now is not consent to this action: only apply it if the owner ticks or explicitly accepts that line.
 
