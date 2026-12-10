@@ -9,7 +9,7 @@ Source: owner, 2026-12-10, after the 0.15.0 batch; oracle design
 Planned: owner answers 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
-Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
+Waiting on owner: The time-sink concept missed its fake-clock bar (0 of 3 unfamiliar fixtures gained time or rework; it tied or ran 20 s slower). (a) Drop it: move the Schedule format back to bc-safe-runs, where it was tested 4/4 against 0/4 for the blind arm, and keep the parts that passed on their own (review flags unexplained rules, pipeline audits contract risk early) plus the kernel sentence; recommended, because the blind model already plans slow steps well. (b) Replan it: keep it undeployed and design a new outcome and test. Evidence: concepts/bc-plan-around-time-sinks/tests/pressure-fake-clock-results-2026-12-10.md. Release blocker until answered: four landed loaders point at the undeployed concept.
 
 ## Decisions (owner, 2026-12-10)
 
