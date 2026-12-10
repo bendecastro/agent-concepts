@@ -10,7 +10,9 @@ A controller executes a plan by giving each task to a fresh implementer agent, t
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
 <!-- copy-of: bc-dispatching-parallel-agents#dispatching-parallel-agents -->
-Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
+Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and reserve a distinct artifact per child; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
+
+In the fallback, reviewers and re-reviewers return the full review in their existing format. Save it yourself on receipt; disable any binding that would tell them to write. Implementers authorized to write keep their checkpoints and worktree workers keep own-line `Commit:` / `Branch:` records after each commit (both `none` on no commit).
 
 At completion, prove each worker's commits are in `HEAD` (ancestor or patch-equivalent) and record that proof before removing worktrees or branches. Put the `bc-safe-runs` packet line in every worker or reviewer task. Workers run targeted tests only and reuse the plan's shared landing-check evidence. Why: fresh agents cannot infer shared storage ownership.
 

@@ -61,7 +61,7 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 
 ## After the owner approves
 
-Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and give the reviewer its own artifact; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
+Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and reserve a distinct report path for the reviewer; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions. Request the complete final review in the existing format. The parent saves it on receipt; disable any binding that would direct the reviewer to write.
 
 The fallback does not change the owner-approval gate.
 

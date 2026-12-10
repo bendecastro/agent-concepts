@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)
 
 - loads `bc-durable-subagents` — required, when before the first fresh reviewer launch in a full audit.
-  Fresh reviewer launches use the shared durability contract and fallback within the audit's own Output gate.
+  Fresh reviewer launches use shared reply-only capture and the parent-save fallback within the audit's own Output gate; the coordinator still owns the audit records.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - adapts `bc-prompting-agents` — required.

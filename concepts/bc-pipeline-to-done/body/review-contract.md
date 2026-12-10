@@ -76,6 +76,8 @@ A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and
 
 A named check the axis could not run is recorded, not omitted: put the word `untested` and the reason in that finding's `evidence`. Same word as `bc-code-review`. Why: silent omission reads as coverage.
 
+Reserve a distinct result path per reviewer and apply the `bc-durable-subagents` read-only capture rule; the driver saves the full JSON on receipt if the harness cannot capture it without asking the reviewer to write.
+
 ## Record in the work item
 
 On the work-item source the driver records each verdict as a `Review:` line in the step's Notes, `approved` or `changes requested` by the reviewer (the format is in [source-work-items.md](source-work-items.md#review-and-gate-lines)). The reviewer returns only the JSON above and never writes it. Why: the verdict JSON lives in the run's artifacts, which cleanup removes; the dashboard reads the item.

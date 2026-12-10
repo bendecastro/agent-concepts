@@ -105,7 +105,7 @@ See [validation and reporting](VALIDATION-AND-REPORTING.md) for evidence handlin
    confirmed findings, blocked hypotheses, rejections, hardening and coverage gaps.
    Validation checks consistency, not truth or independent verification.
 
-Before the first reviewer launch, load `bc-durable-subagents`; its manifest and reviewer artifacts go in the audit run folder approved by the Output gate below. Else: before launching, verify the approved run folder survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and give each reviewer its own artifact; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
+Before the first reviewer launch, load `bc-durable-subagents`; its manifest and reviewer artifacts go in the audit run folder approved by the Output gate below. Else: before launching, verify the approved run folder survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and reserve a distinct report path for each reviewer; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions. Require each reviewer’s complete existing-format record in the final reply; the audit coordinator saves it on receipt. Never use a binding that tells the reviewer to write the record.
 
 The fallback does not change the Output gate.
 

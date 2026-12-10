@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [243-model-first-plans-for-multi-writer-state](2-active/243-model-first-plans-for-multi-writer-state.md) | active | — | — | Three sync-planning sessions in one product found unmodelled sequences in repeated whole-plan reviews. | 0/1 |
-| 2 | [244-read-only-roles-return-reports-in-the-reply](2-active/244-read-only-roles-return-reports-in-the-reply.md) | active | — | — | Three independent reviewers received packets asking them to write report files despite read-only authority; they returned the text instead and the parent saved… | 0/2 |
+| 2 | [244-read-only-roles-return-reports-in-the-reply](2-active/244-read-only-roles-return-reports-in-the-reply.md) | active | — | — | Three independent reviewers received packets asking them to write report files despite read-only authority; they returned the text instead and the parent saved… | 1/2 |
 | 3 | [245-map-closeout-evidence-after-closeout](2-active/245-map-closeout-evidence-after-closeout.md) | active | — | — | One map's `Base:` reached back to decision-log changes made before Slice, so the checker asked for code evidence even though the Slice itself changed only work… | 0/2 |
 | 4 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
 

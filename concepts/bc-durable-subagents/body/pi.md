@@ -8,11 +8,13 @@ Concrete syntax for the `subagent` tool from the `pi-subagents` extension. The c
 ${XDG_STATE_HOME:-$HOME/.local/state}/bc-swarm/<YYYY-MM-DD>-<slug>/
 ```
 
-`mkdir -p` it **before** dispatch. A child cannot write to a directory that does not exist, and it discovers this at the end of its run, which is the worst possible moment. The manifest goes at `manifest.md` in that root. Why not `/tmp`: a reboot clears it mid-run, taking the manifest, logs and worktree with it; the state directory survives reboots and stays on this machine. Old run folders are removed automatically after 7 days (where the machine runs a cleanup job; check its agent instructions), so do not clean them by hand, and promote anything needed longer out of the run folder.
+`mkdir -p` it **before** dispatch. The parent, harness, or authorized writer needs the destination ready before it can save a result. The manifest goes at `manifest.md` in that root. Why not `/tmp`: a reboot clears it mid-run, taking the manifest, logs and worktree with it; the state directory survives reboots and stays on this machine. Old run folders are removed automatically after 7 days (where the machine runs a cleanup job; check its agent instructions), so do not clean them by hand, and promote anything needed longer out of the run folder.
 
 ## Fan-out
 
 Run the project's or machine's storage health check, if one exists (check the project's and machine's agent instructions and docs), before multi-worker launch or managed worktree creation; stop/report on critical or unknown health, or if an existing check cannot run. If no storage health check is configured, skip it and note that in one line in the report. Why: harness-managed isolation still allocates storage.
+
+Example: the inspection-only `reviewer` is allowlisted for reply capture; the inspection-only `scout` needs shell. Reserve both paths in the manifest.
 
 ```js
 subagent({
@@ -20,8 +22,8 @@ subagent({
   options: { script: `
     const OUT = "<run dir, absolute>/";  // e.g. the expanded ~/.local/state/bc-swarm/2026-08-18-dsh-recon/
     return await runs.all([
-      { key: "notes", agent: "scout", output: OUT + "notes.md", task: "..." },
-      { key: "docs",  agent: "scout", output: OUT + "docs.md",  task: "..." },
+      { key: "review", agent: "reviewer", output: OUT + "review.md", task: "Return the complete review in the required format." },
+      { key: "notes", agent: "scout", output: false, task: "Return the complete findings with evidence anchors." },
     ]);
   ` },
 })
@@ -30,8 +32,6 @@ subagent({
 The script goes in `options.script`; do not also pass `workflow: true` (the tool rejects the pair: "options.script replaces workflow"). `workflow: true` on its own is the other form: it runs one fenced `js workflow` block written in the same reply. There is no top-level `workflowScript` parameter.
 
 **Correct a refused call once.** If `subagent` rejects the call's shape before any child starts and the error names the fix, correct that one call and retry the same launch once. For example, if `workflow: true` has no `js workflow` block, pass the script in `options.script` instead. Keep the claim (if any), roles, packets, outputs and async mode unchanged. A second refusal, no named fix, or a started or possibly started child is a launch failure: stop and report, and use [recovery](recovery.md) if work may have started. Do not retry capacity, auth, runtime or setup failures or switch to a CLI. Why: a refused call created no child to recover; retrying work that may have started risks duplicates.
-
-`output` is per child and must be distinct. The path is injected into the child as an authoritative override, so the child does not need to be told the path twice in its task text — but it does need to be told to *append as it goes*.
 
 Pick roles by authority, not convenience: `scout` for bounded recon, `researcher` for external facts, `reviewer` for independent critique, `oracle` for hard judgment. Fan-out of `scout` children is the common shape. To give read-only roles a default tool-call budget (soft nudge, then a hard stop on reads), set `subagents.agentOverrides` in Pi's `settings.json`; [examples/pi-settings-snippet.json](examples/pi-settings-snippet.json) shows the values this skill was tuned with (scout 100/110, reviewer 45/50).
 
@@ -46,7 +46,7 @@ Before sending a `reviewer` to check a worktree worker's commit, write `git diff
 For ordinary dispatch, omit both `model` and child `thinking` when the selected role's configured route is correct. Child `thinking` is not a routing control: current child execution ignores it. If an explicit override is needed, preserve the full effective model value, including its thinking suffix, for example:
 
 ```js
-{ key: "notes", agent: "scout", model: "openai-codex/gpt-5.6-luna:max", output: OUT + "notes.md", task: "..." }
+{ key: "notes", agent: "scout", model: "openai-codex/gpt-5.6-luna:max", output: false, task: "Return the complete findings with evidence anchors." }
 ```
 
 Never copy or pass the bare `openai-codex/gpt-5.6-luna` registry id when the configured route is `:max`: the 2026-08-25 matrix showed that shape running at scout frontmatter low. Every probe in that matrix used `scout`; worker and reviewer fallback behavior was not tested. The nickname `model: "luna"` is not a registry id and fails closed (`Unknown subagent model 'luna'`). Chat and the manifest keep the routing name (`Luna max`) as effective-route metadata; they do not require those fields in the child object.
@@ -55,13 +55,21 @@ A child `thinking` field or a bare model belongs only in a deliberate reproducti
 
 Children do not inherit the swarm kernel, so the swarm-mode parent must copy the own-line `Commit:`/`Branch:` requirement into every worktree worker task. Keep the scoped worker bullet from `SKILL.md` in that packet; recon tasks do not need it.
 
-## Failure modes observed on this machine
+## Output capture
 
-**Children silently share one default output path.** Omitting `output` makes every child resolve to the same configured default (`<cwd>/context.md`), and the workflow aborts with `Workflow children 'notes' and 'docs' resolve output to the same path`. Always set `output` explicitly per child. This one fails cheaply — under 100ms — but it aborts the entire fan-out before any child runs.
+Before constructing `task` or `output`, check assigned write authority and the **effective** tool list, including launch overrides and direct MCP (not the role name or `acceptanceRole`). In pi-subagents 0.90.0, an explicitly allowlisted tool set (e.g. `read`, `grep`, `find`, `ls`, `structured_output`), with no direct MCP, permits a path binding that asks for a full reply, not a write. Shell, undefined or unrecognized tools, and direct MCP can select a direct-write footer. Check the installed adapter when the effective launch or its behavior is unclear; if you cannot verify safe capture, use parent-save.
+
+- **Reply capture:** set `output: "<distinct absolute path>"` to capture a read-only child's complete result. Do not duplicate the path as a task instruction. Preserve an existing `outputSchema` and the structured result, not a rendered summary.
+- **Parent-save:** when a binding would direct a read-only child to write, set boolean `output: false` on that `runs.all` / `runs.run` child object, or on the top-level single launch (`subagent({ agent, task, output: false })`). Set `outputMode: "inline"` if the launch otherwise inherits `"file-only"`. The parent saves the full reply immediately to the manifest path (e.g. `notes.md` above); if the receipt is incomplete, retrieve the full retained result first. Keep needed shell tools in place. Do not turn off `outputSchema` to turn off path capture.
+- **Authorized checkpointing:** give the writer a distinct absolute `output` path and tell it to append as it goes. The binding already tells it the path; do not repeat it in the task.
+
+**Children can silently select a shared default path.** Omission is not opt-out: a configured default such as `<cwd>/context.md` can be selected for each child, aborting a workflow with a same-path collision before any child runs. Set each `output` explicitly to its distinct path or `false`.
+
+## Failure modes observed on this machine
 
 **A blocking fan-out loses everything at once.** 2026-08-18: five `scout` children launched with `async:false`. The Herdr pane hosting the session died and had to be reopened; the parent and all five foreground children went with it. `coredumpctl` showed no dump and `systemd-oomd` logged no kill — no segfault, no memory exhaustion, the host container simply vanished. Afterwards `children.list` retained nothing, no artifact had been written, and the tool result returned `[no tool result recorded]`. Total recoverable output: zero, from five children. This is the evidence behind rule 2.
 
-**A broad scout dies at context compaction.** 2026-09-26: three `scout` children (Luna max, default 100/110 tool budget) were each asked to evaluate a whole external repository, one of them 292 skills. All three failed with `This operation was aborted` at a context peak of 174–176k tokens, each with one `compaction_start` event in `events.jsonl` and no later progress; resuming one failed at once with `Cannot submit a prompt while compaction is in progress`. The tool budget never fired — 75–82 calls. What survived was whatever each child had already appended to its artifact: one empty template and two partial reports holding two usable candidates each. Four narrower replacements (one surface each, `toolBudget` 30–50, told to skim with `head`/`rg` rather than read whole files) all finished. Size a scout's scope to fit well under one context window, because the tool budget does not bound tokens; do not resume a child that died at compaction — relaunch the missing part narrowly and keep the partial artifact.
+**A broad scout dies at context compaction.** 2026-09-26: three `scout` children (Luna max, default 100/110 tool budget) were each asked to evaluate a whole external repository, one of them 292 skills. All three failed with `This operation was aborted` at a context peak of 174–176k tokens, each with one `compaction_start` event in `events.jsonl` and no later progress; resuming one failed at once with `Cannot submit a prompt while compaction is in progress`. The tool budget never fired — 75–82 calls. Under the old child-write packet, what survived was whatever each child had already appended to its artifact: one empty template and two partial reports holding two usable candidates each. Four narrower replacements (one surface each, `toolBudget` 30–50, told to skim with `head`/`rg` rather than read whole files) all finished. Size a scout's scope to fit well under one context window, because the tool budget does not bound tokens; do not resume a child that died at compaction. Reply capture has no partial-report checkpoint; check retained evidence first, then relaunch only the missing part, narrowly.
 
 **Worktree isolation refuses a dirty checkout, including someone else's dirt.** `worktree: true` fails before any child runs with `worktree isolation requires a clean git working tree` when the child's `cwd` has any uncommitted or untracked file — also one left by another live session in the same repository. Do not commit, stash or delete that session's files to make the launch pass. Instead create a base worktree for the track (`git worktree add -b <int-branch> <run-dir>/wt-<key> <base>`) and give it as the child's `cwd`; the managed worktree is then cut from that clean checkout, and the parent integrates the child's commits into the integration branch, then onto the main branch. Remove the base worktree and branch after integration proof. Seen twice in one session (2026-11-21, 2026-11-22).
 

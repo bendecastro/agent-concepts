@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-durable-subagents` — required, when every parallel dispatch.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
+  Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-pipeline-to-done`'s contract — required, when a packet removes or renames a user-visible name.

@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#per-task-loop)
 
 - loads `bc-durable-subagents` — required, when dispatching implementers and reviewers.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
+  Dispatch uses shared durability, including writer checkpoints and complete read-only replies for review and re-review. The body keeps a standalone fallback; review ordering and formats stay local.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-minimal-solution-ladder`'s contract — required, when before worker handoff.

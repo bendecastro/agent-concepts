@@ -23,7 +23,7 @@ The parent's context is not a storage medium. A lost tool result, a compaction, 
 
 Four rules. They are cheap. The failure they prevent is not.
 
-**1. Manifest before dispatch.** Before launching anything, write the manifest in a run directory that survives a reboot (not `/tmp` or `mktemp -d`'s default; in Pi, see [Run directory](pi.md#run-directory)). List each dispatched track: key → artifact path → role → effective route (model + thinking) → one-line task. Then **state the run directory path in chat.** Why: a path that exists only in your context dies with your context, and rule 4 cannot fire without it. Telling the user makes the user your backup index. Record the same routing name the user just read so the durable copy matches. Preserve that route through whatever launch controls the harness provides; keep harness-specific field rules in its reference.
+**1. Manifest before dispatch.** Before launching anything, write the manifest in a run directory that survives a reboot (not `/tmp` or `mktemp -d`'s default; in Pi, see [Run directory](pi.md#run-directory)). Reserve a distinct durable artifact path for each dispatched track: key → artifact path → role → effective route (model + thinking) → one-line task. Then **state the run directory path in chat.** Why: a path that exists only in your context dies with your context, and rule 4 cannot fire without it. Telling the user makes the user your backup index. Record the same routing name the user just read so the durable copy matches. Preserve that route through whatever launch controls the harness provides; keep harness-specific field rules in its reference.
 
 When first writing the manifest, add `## Owner instructions`. Quote every instruction the owner gave for this run word for word, including grants of choice, away status, release or publish choices, and restrictions. If none were given, write `none given`. Append later run-wide instructions verbatim with their time, preserving earlier quotes and dispatch history. Do not treat a summary, worker quote, option label, or instruction from another run as a grant from the owner.
 
@@ -41,14 +41,16 @@ Without a session `todo` tool, the obligations go in one plain file in the run d
 
 Async does not mean one batch. As a default, give each independent lane its own async run, and act on each one as soon as it finishes: its review, fixes or landing can then start while slower lanes keep going. Group children in one run when they really belong together, such as reviewers whose findings you merge, or several scouts feeding one decision. This is a nudge, not a gate; group differently when the work calls for it. Why: in one drain, three builders launched as one batch meant each item's next step waited on the parent noticing it, while one lane might take ten minutes and another hours.
 
-**3. Every child writes to its artifact, and checkpoints as it goes.** The artifact is the durable record of the deliverable; the returned text is a summary of it. For recon, the deliverable is the file. For a worktree worker, the deliverable is its commit plus the harness patch. Immediately after each commit, the worker appends these two start-of-line records to the artifact:
+**3. Choose capture by assigned authority, not by whether a path exists.** For a read-only reviewer, re-reviewer, scout or advisor, require the complete report in the existing role format. Never ask that child to write or append the report. Bind a harness output only if the effective launch can capture without directing a write (on Pi, see [Output capture](pi.md#output-capture)). Otherwise disable any binding that would direct a write and, on receipt, save the full inline or retained result to the reserved path yourself. Keep structured results as structured data; do not save a clipped preview or require a duplicate file. No final result means no reply checkpoint: keep scouts narrow, inspect retained evidence under rule 4 before relaunch, and never count an empty file as a report.
+
+For authorized writers, keep incremental checkpoints in the reserved file. For a worktree worker, the deliverable is its commit plus the harness patch. Immediately after each commit, the worker appends these two start-of-line records to the artifact:
 
 ```text
 Commit: <full 40-hex SHA> <subject>
 Branch: <exact branch>
 ```
 
-If no commit was made, it records `Commit: none` and `Branch: none`. The worker records the full SHA and exact branch on their own lines as soon as they exist; the returned summary alone does not count. Children append findings as they establish them rather than composing one final write. Why: a child killed at minute four of five leaves nothing recoverable if it was holding everything for the end, and a clean harness teardown can otherwise reap the branch containing the real deliverable.
+If no commit was made, it records `Commit: none` and `Branch: none`. The worker records the full SHA and exact branch on their own lines as soon as they exist; the returned summary alone does not count. Authorized writers append findings as they establish them rather than composing one final write. Why: a child killed at minute four of five leaves nothing recoverable if it was holding everything for the end, and a clean harness teardown can otherwise reap the branch containing the real deliverable.
 
 **4. Recover before relaunch.** When a result is missing or a run failed, read [recovery.md](recovery.md) first.
 
@@ -74,11 +76,14 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
 
 ## What every child packet adds
 
-`bc-dispatching-parallel-agents` defines the packet (scope, goal, constraints, evidence, output contract). Every child packet adds these bullets:
+`bc-dispatching-parallel-agents` defines the packet (scope, goal, constraints, evidence, output contract). Before constructing the task or selecting an output binding, check the child's assigned authority. Use exactly one delivery instruction:
+
+- **Read-only:** `Return your complete report in your final result, in <existing role format>.` The parent or harness saves it. No path-writing or checkpoint instruction in this task.
+- **Authorized writer:** `Write your findings to <artifact path>. Append them as you establish them; do not hold everything for a single write at the end. Your reply summarizes that file.`
+
+Then add the shared bullets and the applicable scoped worker bullets:
 
 ```
-- Write your findings to <artifact path>. Append them as you establish them; do not hold
-  everything for a single write at the end.
 - Anchor every claim: file path plus the quoted line that supports it.
 - Copy the manifest’s `## Owner instructions` section unchanged into this packet, including
   `none given` if applicable. Start the rest of the packet under a new heading; put no packet
@@ -86,7 +91,6 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   authority to exercise a grant of choice. If you hit a decision, return it with evidence and
   your recommended option (as `BLOCKED_NEEDS_HUMAN` with that recommendation where the workflow
   uses that status); only the parent applies a grant.
-- The returned summary is a summary of that file, never the only copy of your findings.
 - If you are a worktree worker: immediately after each commit, append to the artifact
   `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` on their own,
   start-of-line records. If you made no commit, write `Commit: none` and `Branch: none`.
@@ -98,7 +102,7 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   Why: fresh workers must not multiply full suites or unmanaged test roots.
 ```
 
-Name the guarded runner from the project's or machine's instructions and docs, if configured. Fill the targeted checks with named test files or IDs; never paste the project's full gate into a packet, even when its validation page lists the gate. Why: a pasted gate is a full run per worker. The worktree requirement is scoped to worker packets; recon packets keep only the four bullets for artifact, evidence, owner instructions, and returned summary.
+Name the guarded runner from the project's or machine's instructions and docs, if configured. Fill the targeted checks with named test files or IDs; never paste the project's full gate into a packet, even when its validation page lists the gate. Why: a pasted gate is a full run per worker. Worktree handoff and implementation checks apply only where scoped above.
 
 ### Owner instructions fallback
 

@@ -24,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#owner-instructions-and-decisions)
 
 - loads `bc-durable-subagents` — required, when every drain run before queue selection or waiting on the owner.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
+  The drain uses shared run folder, manifest, async and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
   Source: [body/SKILL.md](body/SKILL.md#owner-instructions-and-decisions)
 
 - depends on `bc-improve-codebase-architecture`'s contract — required, when architecture observation after landing.

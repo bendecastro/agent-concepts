@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-durable-subagents` — required, when before launching the fresh reviewer after owner approval.
-  The single reviewer launch uses the shared durability contract and fallback; owner review launches nothing.
+  The single read-only reviewer returns its full review for shared harness capture or parent save in the fallback; owner review launches nothing.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-plan-to-pipeline` — required, when the approved ideas review promoted work items.

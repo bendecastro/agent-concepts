@@ -126,7 +126,7 @@ const pass2OutputSchema = {
 };
 ```
 
-Use stable resume keys such as `cross-oracle`, `phase: "Council pass 2"`, concise labels, and a distinct `output` path in the run folder per advisor. The aggregate Pass 2 receipt uses the Pass 1 row shape with the new `runId` and `structuredOutput ?? output`. Pass 3 resumes those latest ids with new stable keys.
+Use stable resume keys such as `cross-oracle`, `phase: "Council pass 2"`, concise labels, and a distinct report path in the run folder per advisor; use the Protocol’s output capture choice for each resume. The aggregate Pass 2 receipt uses the Pass 1 row shape with the new `runId` and `structuredOutput ?? output`. Pass 3 resumes those latest ids with new stable keys.
 
 ## Advisor profiles
 

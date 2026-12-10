@@ -18,11 +18,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-council-find-bugs/body/SKILL.md](../bc-council-find-bugs/body/SKILL.md#reproduction)
 
 - incoming from [bc-council-mode](../bc-council-mode/RELATIONSHIPS.md): loads this concept — required, when every council launch and every advisor pass.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
+  The council uses shared manifest, async, recovery and read-only capture rules on each launch and resume. Council schemas and relays stay local; the fallback saves full advisor results without a child write demand.
   Source: [bc-council-mode/body/SKILL.md](../bc-council-mode/body/SKILL.md)
 
 - incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — required, when every parallel dispatch.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
+  Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when checking whether a pending decision can be taken without waiting on the owner.
@@ -30,15 +30,15 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before queue selection or waiting on the owner.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
+  The drain uses shared run folder, manifest, async and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): loads this concept — required, when before the first fresh reviewer launch in a full audit.
-  Fresh reviewer launches use the shared durability contract and fallback within the audit's own Output gate.
+  Fresh reviewer launches use shared reply-only capture and the parent-save fallback within the audit's own Output gate; the coordinator still owns the audit records.
   Source: [bc-security-audit/body/SKILL.md](../bc-security-audit/body/SKILL.md)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when dispatching implementers and reviewers.
-  Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback so a skipped load still leaves a run folder and manifest.
+  Dispatch uses shared durability, including writer checkpoints and complete read-only replies for review and re-review. The body keeps a standalone fallback; review ordering and formats stay local.
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md)
 
 - incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): loads this concept — required, when every launch and every recovery of a prior run.
@@ -50,5 +50,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#roles)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): loads this concept — required, when before launching the fresh reviewer after owner approval.
-  The single reviewer launch uses the shared durability contract and fallback; owner review launches nothing.
+  The single read-only reviewer returns its full review for shared harness capture or parent save in the fallback; owner review launches nothing.
   Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md)
