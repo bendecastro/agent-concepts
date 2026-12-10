@@ -112,14 +112,17 @@
       "bc-tdd"
     ],
     "bc-plain-language": [],
-    "bc-plan-slicing": [],
+    "bc-plan-slicing": [
+      "bc-safe-runs"
+    ],
     "bc-plan-to-pipeline": [
       "bc-domain-modeling",
       "bc-grilling",
       "bc-naming-things",
       "bc-plan-slicing",
       "bc-prd-drafting",
-      "bc-research"
+      "bc-research",
+      "bc-safe-runs"
     ],
     "bc-prd-drafting": [],
     "bc-prompting-agents": [],

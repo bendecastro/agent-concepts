@@ -7,8 +7,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- hands off to `bc-plan-around-time-sinks` — optional, when multi-step work with a time sink.
-  The kernel states the principle in place and points to Plan Around Time Sinks for the model and scheduling details.
+- hands off to `bc-safe-runs` — optional, when multi-step work with a time sink.
+  The reworded kernel principle stands alone and points to Safe Runs for the optional Schedule format.
   Source: [body/AGENT-KERNEL.md](body/AGENT-KERNEL.md)
 
 - loads `bc-tdd` — required, when new tests or behaviour-changing assertions.

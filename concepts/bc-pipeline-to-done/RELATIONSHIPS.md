@@ -31,10 +31,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
-- loads `bc-plan-around-time-sinks` — required, when writing the pre-baseline manifest.
-  The Schedule format and cost sourcing belong to Plan Around Time Sinks.
-  Source: [body/SKILL.md](body/SKILL.md)
-
 - depends on `bc-plan-to-pipeline`'s contract — required, when project has a Where things go table.
   Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [body/source-issues.md](body/source-issues.md#select)
@@ -51,8 +47,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
-  Safe Runs owns storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
+- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.

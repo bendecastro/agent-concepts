@@ -27,10 +27,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Close-out recommends draining the published queue; the user decides.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
-- loads `bc-plan-around-time-sinks` — required, when persisting the final breakdown.
-  Step 8 uses Plan Around Time Sinks’ schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
-  Source: [body/SKILL.md](body/SKILL.md#pipeline)
-
 - loads `bc-plan-slicing` — required.
   Step 7 slices the PRD; the agent finalizes slices without an approval stop and step 8 persists the single Schedule from the final breakdown.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
@@ -46,6 +42,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-research` — required, when a map has research steps.
   A map's research steps are resolved with bc-research, several in parallel as subagents.
   Source: [body/map-mode.md](body/map-mode.md)
+
+- loads `bc-safe-runs` — required, when persisting the final breakdown.
+  Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
+  Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:` and `Planned by:` lines. Numbers items under its worktree numbering rule, promotes complete drafts to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.

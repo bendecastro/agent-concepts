@@ -11,8 +11,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-plan-around-time-sinks` — required, when returning the final slice breakdown.
-  Plan Around Time Sinks’ schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
+- loads `bc-safe-runs` — required, when returning the final slice breakdown.
+  Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
   Source: [body/SKILL.md](body/SKILL.md#5-hand-back-the-final-slices)
 
 ## Incoming

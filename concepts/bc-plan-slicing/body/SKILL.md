@@ -36,7 +36,7 @@ Exception: when the user asked in this request to review the slices before they 
 ### 5. Hand back the final slices
 **Wide-refactor exception.** When one mechanical change has a codebase-wide blast radius and no vertical slice can stay green, use expand–contract instead: first add the new form beside the old; then migrate callers in green batches sized by blast radius; finally remove the old form only after every batch lands. Each migration batch is blocked by the expand step, and the contract step is blocked by all batches. Do not disguise a wide refactor as a fake vertical slice.
 
-Return the final breakdown in **dependency order** (blockers first), each slice in the template below, so the caller can publish them and fill real "Blocked by" references. Load `bc-plan-around-time-sinks` and use its `schedule.md` to return one `## Schedule` for the whole breakdown, outside the individual tickets. Do not publish; do not create, close, or modify any parent ticket.
+Return the final breakdown in **dependency order** (blockers first), each slice in the template below, so the caller can publish them and fill real "Blocked by" references. Load `bc-safe-runs` and use its `schedule.md` to return one `## Schedule` for the whole breakdown, outside the individual tickets. Do not publish; do not create, close, or modify any parent ticket.
 
 <ticket-template>
 ## Parent

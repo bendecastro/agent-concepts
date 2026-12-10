@@ -2,7 +2,7 @@
 
 # Status
 
-63 concepts. 0 need testing, 1 not deployed, 33 deployed with a known gap.
+62 concepts. 0 need testing, 0 not deployed, 33 deployed with a known gap.
 
 Source of truth is the frontmatter in each `CONCEPT.md`. Regenerate this page with
 `python3 scripts/lint.py --write-status`; `python3 scripts/lint.py` fails if it is stale.
@@ -11,11 +11,9 @@ Source of truth is the frontmatter in each `CONCEPT.md`. Regenerate this page wi
 
 Nothing. Every deployed concept has a recorded run.
 
-## Not deployed (1)
+## Not deployed (0)
 
-| concept | kind | test status | tested |
-|---|---|---|---|
-| [bc-plan-around-time-sinks](../concepts/bc-plan-around-time-sinks/CONCEPT.md) | pressure | fail | 2026-12-10 |
+Nothing. Every concept is deployed.
 
 ## Deployed with a known gap (33)
 

@@ -10,7 +10,7 @@ Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbabl
 
 ## Design decisions
 
-- **Schedule belongs to the breakdown (2026-12-10, item 214).** [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md) defines the Schedule once; the caller receives it separately from individual slices, so issue bodies and the approval contract are unchanged. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
+- **Schedule belongs to the breakdown (2026-12-10, item 214).** [Safe Runs](../bc-safe-runs/CONCEPT.md) defines the Schedule once; the caller receives it separately from individual slices, so issue bodies and the approval contract are unchanged. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
 - **Renamed from `issue-slicing` (2026-11-24, owner decision).** It slices into work items as well as tracker tickets, the same reason `bc-plan-to-issues` became `bc-plan-to-pipeline`. The old name stays as a deploy alias (`DEPLOY_ALIASES`).
 - **Extracted from the then-named `to-issues` (refactor 2026-06-20; renamed `bc-to-tickets` 2026-07-11).** Same motivation as `bc-prd-drafting`: split reusable slicing behavior out of the user-invoked publication orchestrator so `bc-plan-to-pipeline` can inline a model-invoked discipline instead of calling another user-invoked orchestrator (composition boundary; see `bc-prompting-agents`).

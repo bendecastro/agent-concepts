@@ -57,7 +57,7 @@ The shared bus is `~/.agents/skills/`, the folder that several agent programs re
 | Muse Code | Skills already on the shared bus (verified `muse skills list`: 51/51 bus ids at `$HOME/.agents/skills/<name>/SKILL.md`) | No extra symlink; Muse scans `~/.agents/skills/` and `~/.claude/skills/` (lower priority). | Native Agent Skills metadata; unknown frontmatter ignored | Do **not** `muse skills import` (claude or codex) or `muse skills install` for corpus skills: those copy into `~/.config/muse/skills/` and freeze bodies. Do **not** add a Muse target to `deploy-local-skills.py`. Restart Muse sessions after a bus deploy. |
 | Gemini | Manual | Use the [one-skill prompt](bootstrap.md#prompts-for-using-skills). | Treat frontmatter as metadata | |
 
-[bc-plan-around-time-sinks](../../concepts/bc-plan-around-time-sinks/CONCEPT.md) is not deployed: its fake-clock pressure test missed the timing or rework improvement bar.
+[bc-safe-runs](../../concepts/bc-safe-runs/CONCEPT.md) provides the [Schedule format](../../concepts/bc-safe-runs/body/schedule.md) for plans and run manifests.
 
 **Pi: browser login over SSH.** If Pi runs on a remote machine, the browser's
 `localhost` redirect goes to your local machine, not to Pi. To finish `/login`:
