@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Schedule gate-count cases: ordinary batch default and one justified early migration gate held after one tune (bc-pipeline-to-done/tests/pressure-batch-landing-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
+test_status: pass # 2026-12-10 local/no-local heavy-job budget held 3/3 on Terra low (tests/pressure-local-heavy-jobs-results-2026-12-10.md); 2026-12-10 Schedule gate-count cases: ordinary batch default and one justified early migration gate held after one tune (bc-pipeline-to-done/tests/pressure-batch-landing-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
 tested: 2026-12-10
 deployed: yes
 ---
@@ -12,7 +12,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 - **Plan-wide Schedule (items 214 and 217).** The format moved to [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md). The storage and memory rules keep their existing loaders; the four Schedule loaders moved to the new owner. [Original Schedule pressure tests](tests/pressure-schedule.md).
 
-- **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping parent and worker load, including workers that resume automatically. The dispatch handoff transfers the host's concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.
+- **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping local heavy jobs, including jobs already active after an automatic resume. The [narrowness audit](../../docs/research/2026-12-10-narrowness-audit-0.14-0.15.md) identified docs work and hosted jobs as cases with nothing local to budget. The dispatch handoff transfers any concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.
 
 - **Gate lessons (2026-12-09).** The documented runner owns the offload boundary. The outer launcher is still appropriate where the documented procedure calls for it, but a self-dispatching runner is invoked without an extra offload wrapper.
 

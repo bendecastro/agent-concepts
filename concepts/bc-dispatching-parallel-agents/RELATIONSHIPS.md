@@ -20,7 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
-  Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
+  Safe Runs owns the storage and worktree-removal rules and the local heavy-job budget. Dispatch carries any applicable limit into worker briefs; without the skill it retains the storage fallback and checks headroom for one shared local heavy-job slot.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when integration changes or reverts a planned or recorded decision.

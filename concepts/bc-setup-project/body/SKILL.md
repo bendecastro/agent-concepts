@@ -128,7 +128,7 @@ use `find`):
 Report the wiki tools unavailable only when both fail.
 Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkout override.
 
-9. **Register the project for global search (all archetypes; default yes, opt-out).** Ask only if the user wants this project **excluded** ("should this one stay unindexed?") — e.g. for throwaway or sensitive repos — and then record a line containing "excluded from the global qmd index" and the reason in `.bc-agent/AGENTS.md` (learning/knowledge: `project/overview.md`), which `bc-wiki-maintain`'s lint reads. For a recorded exclusion, do not add a definition, start a rollout, or write a host report. Otherwise append to the versioned qmd collections file, even when qmd is not installed. Never `qmd init` inside the repo — project-local indexes shadow the global collections.
+9. **Register the project for global search (all archetypes; default yes where configured, opt-out).** If qmd is absent and there is no collections file, skip registration and report the skip in one line; do not install or configure search. Otherwise ask only if the user wants this project **excluded** ("should this one stay unindexed?") — e.g. for throwaway or sensitive repos — and then record a line containing "excluded from the global qmd index" and the reason in `.bc-agent/AGENTS.md` (learning/knowledge: `project/overview.md`), which `bc-wiki-maintain`'s lint reads. For a recorded exclusion, do not add a definition, start a rollout, or write a host report. Otherwise append to the versioned qmd collections file, even when qmd is not installed. Never `qmd init` inside the repo — project-local indexes shadow the global collections.
    - **Code, ops and hybrid:** two collections, printed from the project's own table by
      `python3 "$wiki_skill_dir/wiki_lint.py" "<repo-root>/.bc-agent" --qmd-entry <slug>`.
      Append its output under `collections:` unchanged. `<slug>` is rooted at `.bc-agent/` (agent
@@ -166,12 +166,7 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
      If the table changes a searchable role's path later, the lint reports the pattern as stale;
      replace the `<slug>-project` pattern with the new `--qmd-entry` output.
    - **Learning and knowledge:** one collection for `.bc-agent/` (collection name = the slug; copy an existing entry's shape, contexts stating each directory's *authority level*).
-   - **Close out registration:** Load `bc-qmd` and follow its per-host rollout procedure.
-     On each intended host, apply the confirmed target revision (for a definitions append not yet committed, the file's content hash) with the authorized setup
-     command and verify the live global registry there. Report each intended host as Applied,
-     Failed, or Unchecked using that procedure, including **Unchecked — qmd absent** (no
-     install or setup there). Neither synced definitions nor the lint's `qmd registration:`
-     summary proves application. Do not extend a local setup to other hosts without authorization.
+   - **Close out registration:** Load `bc-qmd`. For one intended host, run its runtime health check, apply the definitions with the authorized local setup command, and verify each expected entry in the live global registry with `qmd collection show <name>`. If qmd is absent, report that the definitions were recorded but not applied; do not install it. Only when more than one host is intended, follow `bc-qmd`'s per-host rollout and reporting procedure. Neither synced definitions nor the lint's `qmd registration:` summary proves application. Do not extend a local setup to other hosts without authorization.
 
 10. **Run wiki lint (all archetypes); offer rolling promotion (learning and knowledge only).**
     Run `python3 "$wiki_skill_dir/wiki_lint.py" "<repo-root>/.bc-agent"` for code, ops, hybrid,

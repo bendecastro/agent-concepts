@@ -15,6 +15,6 @@ None.
   bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md)
 
-- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when closing out global search registration for a project that is not excluded.
-  Setup owns default-on canon registration and opt-out; bc-qmd owns per-host application, live registry verification and outcome reporting.
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when closing out a global search registration when qmd or a collections file is present and the project is not excluded.
+  Setup owns opt-out and single-host verification; bc-qmd owns the runtime health check and the rollout and reporting procedure for multiple intended hosts.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md#process)
