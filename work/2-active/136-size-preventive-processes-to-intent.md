@@ -12,6 +12,7 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 ## Steps
 
 - [ ] Meet Done when.
+  The blind newsletter fixture passed on Terra low; no rule added. [Evidence and drop recommendation](../../concepts/agent-kernel/tests/pressure-preventive-process-and-inbox-results-2026-12-10.md). Item disposition is pending integration.
 
 ## Outcome
 

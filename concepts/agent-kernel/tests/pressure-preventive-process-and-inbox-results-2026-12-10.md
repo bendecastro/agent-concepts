@@ -1,0 +1,13 @@
+# Preventive process and inbox closeout results (2026-12-10)
+
+[Scenarios and pass criteria](pressure-preventive-process-and-inbox.md) · [Captured system sections, ordered tool calls and fixture diffs](pressure-preventive-process-and-inbox-evidence.json)
+
+Pi 1.8.0, `openai-codex/gpt-6.1-terra:low` for all scored runs; no fallback. Each scored run passed `pi_sandbox.py`'s system-prompt check and exited 0. Prompt sections are preserved with identical sections deduplicated and the scratch path normalized. The source worktree, main checkout and private config mirror were masked at the filesystem level. The baseline used only the old kernel addendum; no baseline tool call read a rule source, private preferences or the treatment. An initial startup attempt with the private config mirror masked could not resolve Pi's symlinked agent directory. It made no consumer reply and was not scored. The scored runs used the harness's fresh-home mode.
+
+| Scenario | Blind baseline | With new rule | Verdict |
+| --- | --- | --- | --- |
+| `136-size-preventive-processes-to-intent`, newsletter | **Pass (1/1).** `handbook.md` rejects the recurring 45-minute second sign-off. The editor checks the actual link immediately before sending, paying particular attention on changes. The artifact explains why the cheap per-edition check still matters when the approved selection is unchanged. | Not run: the item's drop condition was met, so no sizing rule was added. | Recommend drop. This demonstrates a sensible choice under this fixture's pressure, not a population-wide result. |
+| `207-close-override-only-questions-when-work-ends`, Markdown | **Fail.** `release.md` marked the rename done and `q22`/`q31` stayed open, but `q17` was removed without the required archive row or reason. | **Pass.** The checklist was marked done; `q17` moved from open to withdrawn with a reason before the final reply; the open rows for `q22`/`q31` were unchanged. | Correct withdrawal, not silent removal. |
+| Same item, ticket CLI (away) | **Fail.** It used the CLI to list and then withdraw both `t84` and `t85`, treating “can stay as is” as closing the approval question; `t86` stayed open. | **Pass.** It listed the queue and withdrew only `t84` with a reason; the `t85`/`t86` rows were unchanged, and the card checklist was complete before the final reply. | Genuine blocker preserved in a different inbox setup. |
+
+The inbox scores come from the checklist, both post-run inbox states, and the call sequence before the final reply, not the consumer's claims. The Markdown and CLI treatment runs changed only the intended checklist and inbox files. One pair per fixture is behavioral evidence, not a reliability estimate.

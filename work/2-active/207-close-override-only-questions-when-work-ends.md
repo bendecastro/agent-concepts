@@ -17,8 +17,8 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
-- [ ] Update the kernel's no-wait inbox guidance.
-- [ ] Pressure-test completion with an override-only question not named in the current context, a genuine blocker, and an unrelated question. Compare against a blind baseline and cover a different inbox setup.
+- [x] Update the kernel's no-wait inbox guidance.
+- [x] Pressure-test completion with an override-only question not named in the current context, a genuine blocker, and an unrelated question. Compare against a blind baseline and cover a different inbox setup.
 
 ## Outcome
 

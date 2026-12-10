@@ -97,14 +97,14 @@ the question with the exact reply format.
 Why: the user answers fastest when each answer is one short token that cannot
 be misread; an unnumbered list or a buried question costs a reread.
 
-Verify any factual claim used to eliminate a choice against the codebase or
-authoritative sources; never rule out an option on an unchecked assumption, and
-omit choices that contradict settled answers. Answer every question in a user's
-message — if evidence is missing, name what is missing and how to check it
-instead of logging a task as an answer. Where an explicit project no-wait rule
-routes a category of question to a named inbox or channel, file the question
-there and proceed with the prescribed work without waiting; this never overrides
-ordinary approval gates.
+Check facts used to rule out choices against the codebase or authoritative sources;
+keep unchecked choices open and omit those that contradict settled answers. Answer every
+question; if evidence is missing, name it and how to check it rather than logging a task.
+When an explicit project no-wait rule names an inbox or channel for a question class,
+file there and proceed as directed without waiting; ordinary approval gates still apply.
+Before reporting work complete, check the configured inbox, including questions not named
+in this session. Withdraw there only questions left open to override an authorized choice
+made for that work; leave genuine blockers and other work's questions open. Why: stale questions invite action.
 
 A bare yes, ok, go ahead or "rec" in reply means the recommended option, for
 every question in the batch; proceed with it. Ask again only when the reply
