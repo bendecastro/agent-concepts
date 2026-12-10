@@ -42,7 +42,7 @@ Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no cust
 
 Load `bc-durable-subagents` for the generic launch rules (manifest before dispatch, async fan-out, child artifacts with `Commit:`/`Branch:` records, recover before relaunch); the drain's claims, run artifact root and recovery root below are its own run state; where they differ, the drain's resume and landing rules below win. Else: before the first dispatch, write the run manifest in a run folder that survives a reboot (use the drain's run artifact root) and state the folder path in chat.
 
-Put the `bc-safe-runs` packet line in every worker or reviewer task. Before releasing an integrated worktree or branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that landing proof in the run manifest. Why: unattended loops multiply storage leaks.
+Put the `bc-safe-runs` packet line in every worker or reviewer task. Before releasing an integrated worktree or branch, record landing proof in the run manifest: either its commits are in `HEAD` (ancestor or patch-equivalent) or it passes the [exact landed copy](#release-an-exact-landed-copy) proof below. Why: unattended loops multiply storage leaks.
 
 ## Claim before work
 
@@ -161,7 +161,18 @@ For `HUMAN_BLOCKED`, park the unit as the source page says: the owner sees the d
 
 Local release remains the no-force deletion of an accounted-for claim after the terminal-state checks below. A valid marker ref may also be deleted as optional cleanup with `--force-with-lease=refs/heads/bc-drain-claims/issue-<n>:<marker sha>`. A moved tip rejects cleanup; leave it alone. Markers left in place are harmless. Why: cleanup must not delete a claim acquired since inspection.
 
-Release terminal worktrees and branches only with landing proof, a blocked unit with no useful local work, or a validated recovery bundle. Release a terminal claim only after the batch push (or local-only closeout) and its applicable source closeout, and only with the same terminal-state evidence. If publishing stops before a successful push, keep all claims taken this run. Never reset/clean the main checkout or another unit's worktree.
+Release terminal worktrees and branches only with landing proof (including the [exact landed copy proof](#release-an-exact-landed-copy)), a blocked unit with no useful local work, or a validated recovery bundle. Release a terminal claim only after the batch push (or local-only closeout) and its applicable source closeout, and only with the same terminal-state evidence. If publishing stops before a successful push, keep all claims taken this run. Never reset/clean the main checkout or another unit's worktree.
+
+### Release an exact landed copy
+
+After recording a step's landing and once no agent is running in its builder worktree, account for the builder's uncommitted copy before the next step or terminal cleanup. The driver, not the builder, takes the snapshot. Use this proof only when every check succeeds:
+
+1. Match the SHA-256 of the packet's external `diff.patch` to the reviewed diff hash in the manifest's landing row. Verify the recorded landed commit is an ancestor of the local target tip (`git merge-base --is-ancestor`). Verify the builder branch tip is the packet's base commit and nothing is staged.
+2. Compare two Git tree IDs **before changing the worktree or its real index**. In the builder, with `GIT_INDEX_FILE` set to a fresh temporary index, run `git read-tree HEAD`, `git add -A`, then `git write-tree`. In a separate temporary index, run `git read-tree <packet-base>`, `git apply --cached <absolute-path-to-diff.patch>`, then `git write-tree`. Different IDs mean the builder holds other work: stop without changing it. Check and count ignored files; if the builder handoff or packet names an ignored path as evidence or output, keep the worktree.
+3. Only on equality, use the real index in the builder: `git add -A`, then commit with `--no-verify` and a message naming the landed commit. This snapshot records the reviewed content; it is not a landing. Verify its tree equals the two computed trees. If not, keep it and report why.
+4. Before branch movement or removal, record the worktree path, branch, base, snapshot commit, both tree IDs, landed commit, and ignored-file count in the manifest. If another step needs the worktree, move its clean builder branch to the landed commit with `git switch -C <branch> <landed-commit>` before starting that step. For a terminal unit or a landed gate fix, run `git worktree remove <path>` (no `--force`), then `git branch -D <branch>`; the recorded snapshot proof permits `-D` even though the snapshot is not an ancestor of the target. Record both actions. Only ignored files not named as evidence or output may be discarded.
+
+In all other cases, keep the worktree and name it and the reason in the closing inventory. Never clean, hard-reset or stash the builder's files to make this proof pass. This does not move the claim-release boundary.
 
 ## Recurring-defect tune
 

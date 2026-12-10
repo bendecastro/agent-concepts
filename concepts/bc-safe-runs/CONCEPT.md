@@ -10,6 +10,8 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Design decisions
 
+- **Exact landed copy (2026-12-10).** A lander of an uncommitted reviewed diff may provide its own exact landed copy proof. The storage floor, packet line, and existing cleanup and fallback proofs for all other callers are unchanged; the removal recipe remains in Git Worktrees.
+
 - **Plan-wide Schedule (items 214 and 217).** The format moved to [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md). The storage and memory rules keep their existing loaders; the four Schedule loaders moved to the new owner. [Original Schedule pressure tests](tests/pressure-schedule.md).
 
 - **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping local heavy jobs, including jobs already active after an automatic resume. The [narrowness audit](../../docs/research/2026-12-10-narrowness-audit-0.14-0.15.md) identified docs work and hosted jobs as cases with nothing local to budget. The dispatch handoff transfers any concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.

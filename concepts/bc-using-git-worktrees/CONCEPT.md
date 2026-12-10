@@ -10,6 +10,8 @@ Model-invoked workspace-isolation discipline for feature work, plan execution, a
 
 ## Design decisions
 
+- **Exact landed copy (2026-12-10).** A lander of an uncommitted reviewed diff may use its recorded exact landed copy proof for no-force removal and snapshot branch deletion. Safe Runs still supplies the storage floor and generic proof; callers that do not land reviewed uncommitted diffs get no new deletion authority.
+
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
 - **Harness-first.** The upstream skill warns against fighting native worktree tools; this port preserves that and names Pi subagent/worktree isolation as a possible native mechanism.
