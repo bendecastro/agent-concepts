@@ -5,7 +5,7 @@ Done when: `bc-durable-subagents` has the parent copy the owner's run-wide instr
 Stage: next
 Blocked by: nothing
 Kind: improvement
-Source: bc-self-improve (`~/Sync/Automation-reports/agent-reflect/2026-12-10-agent-concepts-drain-217-236-session.md`, proposal 1)
+Source: bc-self-improve (the owner's private reflection report for the 2026-12-10 drain, proposal 1)
 Who else runs this: a stranger's one-hour subagent fan-out where the owner gave only a restriction ("don't touch the migrations folder") — the restriction is copied into the manifest and packets and still holds after compaction; a decision whose recommended option breaks it keeps waiting. A team's drain on CI where nobody gave run-wide instructions — the manifest section says `none given`, and decision-incomplete work stays HUMAN_BLOCKED as today.
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
