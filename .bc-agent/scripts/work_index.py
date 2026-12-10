@@ -150,11 +150,12 @@ class StageError(WorkIndexError):
 
 class Finding(NamedTuple):
     """A `--check` warning. `kind` is (what is wrong for a group of items, the fix once); findings
-    of one kind collapse to one line when there are more than three. `text` is the full line
-    --verbose prints, as before; `item` is the name a collapsed line lists."""
+    of one kind collapse to one line when there are more than three. `item` is the name
+    a collapsed line lists, and `path` is relative to work/ when the finding names an item."""
     kind: tuple[str, str]
     item: str
-    text: str
+    path: str | None
+    message: str
 
 
 def item_name(rel: str) -> str:
@@ -167,7 +168,8 @@ def print_warnings(findings: list[Finding], verbose: bool) -> None:
     collapsed = set()
     for finding in findings:
         if verbose or counts[finding.kind] <= 3:
-            print(f"work-index: warning: {finding.text}", file=sys.stderr)
+            location = f"{finding.path} " if finding.path else ""
+            print(f"work-index: warning: {location}{finding.message}", file=sys.stderr)
         elif finding.kind not in collapsed:
             collapsed.add(finding.kind)
             names = [other.item for other in findings if other.kind == finding.kind]
@@ -885,8 +887,8 @@ def step_record_warnings(work: Path, closeout: bool) -> list[Finding]:
                     for record in step.get(key, []):
                         if record[fields[0]] is None:
                             warnings.append(Finding((f"steps have a malformed {label}: line in their Notes", f"write `{form}`"),
-                                                    f"{item_name(rel)} step {number}",
-                                                    f"{rel} step {number} has a malformed {label}: line; write `{form}`"))
+                                                    f"{item_name(rel)} step {number}", rel,
+                                                    f"step {number} has a malformed {label}: line; write `{form}`"))
     return warnings
 
 
@@ -1107,8 +1109,8 @@ def spent_warnings(work: Path) -> list[Finding]:
             if data and data["active"] is None and not data["text"].startswith("not measured"):
                 warnings.append(Finding(("items have a malformed Spent: line",
                                          f"write `{SPENT_FORM}` (python3 .bc-agent/scripts/work_spent.py <item> prints it)"),
-                                        item_name(rel),
-                                        f"{rel} has a malformed Spent: line; write `{SPENT_FORM}` "
+                                        item_name(rel), rel,
+                                        f"has a malformed Spent: line; write `{SPENT_FORM}` "
                                         f"(python3 .bc-agent/scripts/work_spent.py <item> prints it)"))
     return warnings
 
@@ -1125,12 +1127,12 @@ def held_by_warnings(work: Path) -> list[Finding]:
             if not match:
                 continue
             if folder[0] in "34":
-                warnings.append(Finding(("items have a Held by: line but are closed", "remove the lines"), item_name(rel),
-                                        f"{rel} has a Held by: line but is closed; remove it"))
+                warnings.append(Finding(("items have a Held by: line but are closed", "remove the lines"), item_name(rel), rel,
+                                        "has a Held by: line but is closed; remove it"))
             elif not HELD_BY.match(match.group(1).strip()):
                 form = "write `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`"
-                warnings.append(Finding(("items have a malformed Held by: line", form), item_name(rel),
-                                        f"{rel} has a malformed Held by: line; {form}"))
+                warnings.append(Finding(("items have a malformed Held by: line", form), item_name(rel), rel,
+                                        f"has a malformed Held by: line; {form}"))
     return warnings
 
 
@@ -1162,7 +1164,7 @@ def closed_item_question_warnings(work: Path, command: list[str], project: str) 
     return warnings
 
 
-def item_header_findings(work: Path) -> tuple[list[Finding], list[str]]:
+def item_header_findings(work: Path) -> tuple[list[Finding], list[tuple[str, str]]]:
     warnings, errors = [], []
     month = date.today().strftime("%Y-%m")
     for folder in (*OPEN_FOLDERS, f"3-done/{month}", f"4-dropped/{month}"):
@@ -1177,11 +1179,11 @@ def item_header_findings(work: Path) -> tuple[list[Finding], list[str]]:
                 if label == "Rounds":
                     if not ROUNDS.fullmatch(value):
                         form = "write `Rounds: <n> blocking reviews, <m> replans`"
-                        warnings.append(Finding(("items have a malformed Rounds: line", form), item_name(rel),
-                                                f"{rel} has a malformed Rounds: line; {form}"))
+                        warnings.append(Finding(("items have a malformed Rounds: line", form), item_name(rel), rel,
+                                                f"has a malformed Rounds: line; {form}"))
                 elif not AGENT_ATTRIBUTION.fullmatch(value):
-                    errors.append(f"{rel}: malformed {label}: line; write `{label}: [<harness> · ]<model>[:<effort>]` "
-                                  "with one model and no annotations")
+                    errors.append((rel, f"malformed {label}: line; write `{label}: [<harness> · ]<model>[:<effort>]` "
+                                        "with one model and no annotations"))
     return warnings, errors
 
 
@@ -1324,7 +1326,11 @@ def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history
         head = git_output(work, "rev-parse", "--verify", "HEAD").strip() or None
         branch = git_output(work, "symbolic-ref", "--quiet", "--short", "HEAD").strip() or None
     ideas, reviewed, reviewed_count = read_ideas(work)
+    warnings, errors = item_header_findings(work)
+    warnings += held_by_warnings(work) + step_record_warnings(work, closeout) + spent_warnings(work)
     return {
+        "warnings": ([{"path": w.path, "message": w.message, "severity": "warning"} for w in warnings]
+                     + [{"path": path, "message": message, "severity": "error"} for path, message in errors]),
         "format_version": JSON_FORMAT_VERSION if uses_new_layout(work) else 1,
         "stages": list(stages), "items": items,
         "ideas": {"count": len(ideas), "items": ideas, "last_reviewed": reviewed.isoformat() if reviewed else None,
@@ -1341,8 +1347,8 @@ def unplanned_items(work: Path) -> list[Finding]:
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if (work / rel).is_file() and not re.search(r"^Planned:", read_text(work / rel), re.M):
                 missing.append(Finding(("items have no Planned: line", "run bc-plan-to-pipeline on each before it moves to 2-active/"),
-                                       item_name(rel),
-                                       f"{rel} has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
+                                       item_name(rel), rel,
+                                       "has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
     return missing
 
 
@@ -1362,12 +1368,12 @@ def missing_dependencies(work: Path) -> tuple[list[str], list[Finding]]:
             planned = re.search(r"^Planned:.*?(\d{4}-\d{2}-\d{2})", text, re.M)
             fix = ("write `Dependencies: none new`, `Dependencies: may add <name> (<why>) (owner's answer, <date>)`, "
                    "or the owner's refusal")
-            message = f"{rel} is ready for an agent but has no Dependencies: line; {fix}"
+            message = f"is ready for an agent but has no Dependencies: line; {fix}"
             if planned and planned.group(1) >= DEPENDENCIES_REQUIRED_FROM:
-                errors.append(message)
+                errors.append(f"{rel} {message}")
             else:
                 warnings.append(Finding(("items are ready for an agent but have no Dependencies: line", fix),
-                                        item_name(rel), message))
+                                        item_name(rel), rel, message))
     return errors, warnings
 
 
@@ -1663,7 +1669,7 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
     git = Git(work)
     found = closeout_boundary(git, policy.boundary_commit)
     if found is None:
-        return [], [Finding(("closeout evidence check skipped", "run --check in a full clone"), "",
+        return [], [Finding(("closeout evidence check skipped", "run --check in a full clone"), "", None,
                             "closeout evidence check skipped: no git history with the rollout boundary here "
                             "(configured boundary not found, single-commit snapshot, shallow clone or not a git repository); run --check in a full clone")]
     boundary, prefix = found
@@ -1744,7 +1750,7 @@ def main(argv: list[str]) -> int:
                 for warning in closed_item_question_warnings(work, *questions):
                     print(f"work-index: warning: {warning}", file=sys.stderr)
             errors = owner_order_errors(work, read_stages(project), kind_bands) + dependency_errors
-            errors += header_errors + evidence_errors
+            errors += [f"{path}: {message}" for path, message in header_errors] + evidence_errors
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
             if errors:

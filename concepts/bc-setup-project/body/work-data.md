@@ -18,11 +18,14 @@
 | `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder and name | stable |
+| `warnings` | uncollapsed item parse diagnostics (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
 | `project` | the name of the folder containing `work/` | stable |
 | `head` | full SHA of the checked-out Git commit, or `null` when unavailable or skipped; working-tree fields can include uncommitted changes | best-effort |
 | `branch` | current Git branch name, or `null` on a detached HEAD, outside Git, or with `--no-history` | best-effort |
+
+Each `warnings` entry has `path` (relative to `work/`, matching an item's `path`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Entries cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well. This is not a full `--check` report: table drift, order, closure, and history-based checks are not included. `--no-history` still includes these diagnostics.
 
 ## Ideas (`ideas`)
 

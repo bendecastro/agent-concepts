@@ -109,3 +109,21 @@ def test_check_reports_malformed_rounds_and_attribution_in_current_archive_only(
         assert f"{path} has a malformed Rounds: line" in result.stderr
         assert f"{path}: malformed Built by: line" in result.stderr
     assert "003-old" not in result.stderr and "004-valid" not in result.stderr
+
+
+def test_json_warnings_are_uncollapsed_and_keep_item_paths_without_history(tmp_path):
+    month = date.today().strftime("%Y-%m")
+    archived = f"3-done/{month}/005-closed/plan.md"
+    open_paths = [f"2-active/{n:03d}-open.md" for n in range(1, 5)]
+    fixture(tmp_path, {**{f"work/{path}": plan("Rounds: 1 review, 1 fix") for path in open_paths},
+                       f"work/{archived}": plan("Built by: model-a, model-b") + "Closed.\n"})
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    warnings = json.loads(result.stdout)["warnings"]
+    assert {(w["path"], w["severity"]) for w in warnings} == {
+        *((path, "warning") for path in open_paths), (archived, "error"),
+    }
+    for w in warnings:
+        assert f"malformed {'Built by' if w['path'] == archived else 'Rounds'}: line" in w["message"]
+        assert w["path"] not in w["message"]
+    assert result.stderr == ""
