@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
-Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 
@@ -53,3 +52,10 @@ Require all with-rule grades. Compare to current canon and record any nondiscrim
 
 - Closeout commits and evidence commits answer different questions: **which tree is being proved?** and **what proof does the archived record now cite?** The staged snapshot without history still supplies structural checks, not historical proof. The checker does not attest that an author chose the correct baseline; Slice records it at the moment it can be identified.
 - The planner wording did not pass the [frozen pressure trial](../../concepts/bc-plan-to-pipeline/tests/pressure-map-slice-closeout-results-2026-12-10.md) after the allowed retry: an ops Slice put the correct Base below a blank line, so the checker found no attached Notes or Base for the step. The checker change stands on its focused tests; the planner change was not retained and its step remains open.
+
+## Outcome
+
+Done 2026-12-10 with step 1 only. `work_index.py --check` now reads a closed item's evidence from the committed archived file at HEAD while keeping the original closeout commit as the proof endpoint, so a committed correction (for example a fixed `Base:`) counts without a reopen; uncommitted edits and a `Base:` equal to the closeout are rejected, and the cache key includes the evidence blob so removed or malformed evidence fails afresh. 65 closeout tests (6 new, Level 2 history table); MIGRATIONS.md records no verdict change on this repository's history (no `[closeout]` policy). The gate's first run caught two misses (a cache-key test and this repository's copy of the script), fixed in 25223b45. Step 2 (map Slice records the landing tip as `Base:`) was not adopted: Terra low first wording 2/3 home, 1/3 away; retry 3/3 home, 2/3 away, where one run wrote the right SHA as prose instead of a `Base:` record in Slice Notes (results: `concepts/bc-plan-to-pipeline/tests/pressure-map-slice-closeout-results-2026-12-10.md`). Residual: map Slice prevention stays open; reopen as a new item graded on checker-parsed Slice Notes. DECISION 2026-12-10 under the owner's grant: close with the checker (worker's recommended option a).
+Review: reviewer (anthropic/claude-opus-5-5) on the combined 243–247 diff, changes requested (test record, status lines), fixes verified by fix-verifier (claude-sonnet-5-5), approve.
+Gate: pass scripts/gate at 25223b45 2026-12-10
+Rounds: 1 blocking reviews, 0 replans

@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
-Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 
@@ -53,3 +52,10 @@ Require all with-rule grades. Compare acting cases to current canon; document an
 - The existing review-only title is a routing contract, not just presentation. The focused build review is not an extra pre-handoff gate. The reactive pure-core recommendation in `bc-code-review` is evidence for the new proactive branch, not its owner.
 
 - Pressure outcome: neither wording met the frozen all-pass bar. First wording omitted explicit unknowns in one home artifact; the one wording retry omitted the required `### State model` heading level in one away artifact. The planner and drain rules are unchanged and the step stays unticked. See [dated pressure results](../../concepts/bc-plan-to-pipeline/tests/pressure-model-first-state-results-2026-12-10.md); the driver owns the drop.
+
+## Outcome
+
+Dropped 2026-12-10 under the item's drop path. Terra low, three runs per fixture per arm (72 graded artifacts): blind 0/18, current canon 6/18, first wording 17/18, single wording retry 17/18; the bar was every with-rule grade. Misses: the first wording's home plan omitted explicit unknowns; the retry fixed that and missed another. No rule changed. Residual: current wording can still put a project-required executable check inside the review-only **Review the state model** step (the canon arm did on that control). Results: `concepts/bc-plan-to-pipeline/tests/pressure-model-first-state-results-2026-12-10.md`. To reopen: a narrower item that only separates the executable-check build step, or the model-first route with its explicit-unknowns rubric item reworded before freezing.
+Review: reviewer (anthropic/claude-opus-5-5) on the combined 243–247 diff, changes requested (test record, status lines), fixes verified by fix-verifier (claude-sonnet-5-5), approve.
+Gate: pass scripts/gate at 25223b45 2026-12-10
+Rounds: 0 blocking reviews, 0 replans

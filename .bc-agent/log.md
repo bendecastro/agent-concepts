@@ -3177,3 +3177,6 @@ Owner instructions quoted verbatim in the manifest with one pointer obligation, 
 
 ## [2026-12-10] test | stranger end-to-end of 0.16.1: build stalled, not promoted
 The driver passed the skill's turn and tool bounds as `maxTurns`/numeric `toolBudget`; pi-subagents rejected both and the build stopped before review. Recorded in the 0.16.1 audit; filed and started `247-pipeline-reviewer-bounds-use-valid-options`. `latest` stays 0.16.0.
+
+## [2026-12-10] implement | 244 read-only report capture, 247 pipeline reviewer bounds, 245 closeout evidence checker; 243 dropped
+244: read-only children return full reports in the reply; harness or parent saves them (Terra low 6/6, live Pi smoke passed). 247: drain auditor/reviewer tool budgets live in their Pi profiles; no turn limit (fixes the 0.16.1 stranger stall). 245: `--check` reads committed archived evidence against the original closeout; Slice wording not adopted. 243: model-first routing 17/18, dropped. Gate pass at 25223b45.

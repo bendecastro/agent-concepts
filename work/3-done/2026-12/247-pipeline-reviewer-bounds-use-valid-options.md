@@ -11,7 +11,6 @@ Planned: driver 2026-12-10
 Dependencies: none new
 Plan review: none: one mechanical sentence and profile frontmatter; release blocker found by the stranger test
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 22:50 UTC
 
 ## Requirements
 
@@ -30,4 +29,7 @@ Held by: pi 01a26185 since 2026-12-10 22:50 UTC
 
 ## Outcome
 
-To be filled when complete.
+Done 2026-12-10. The shipped `bc-drain-auditor` and `bc-drain-reviewer` profiles set `toolBudget: {"soft":10,"hard":12,"block":"*"}`, which installed `pi-subagents` 0.90.0 loads and enforces; `SKILL.md` says to use the configured tool-call bounds and names no turn limit, and `roles.md` says to launch both without a per-launch budget option. `run-pressure.py` asserts the profile budgets and the new sentence. Reading and headless profile-load checks: `concepts/bc-pipeline-to-done/tests/reading-check-reviewer-bounds-2026-12-10.md`. Live check: the next release's stranger end-to-end build must launch the reviewer without an options error.
+Review: reviewer (anthropic/claude-opus-5-5) on the combined 243–247 diff, changes requested (test record, status lines), fixes verified by fix-verifier (claude-sonnet-5-5), approve.
+Gate: pass scripts/gate at 25223b45 2026-12-10
+Rounds: 1 blocking reviews, 0 replans

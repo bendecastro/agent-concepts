@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve after one landing-order clause 2026-12-10
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
-Held by: pi 01a26185 since 2026-12-10 22:14 UTC
 
 ## Requirements
 
@@ -56,3 +55,10 @@ Require all with-rule grades and compare incident behavior against canon. One wo
 
 - Follow-up outside this public item: point the owner's private routing concept at the public rule and check any private packet template for contradictory wording. Do not copy private routing, tools or paths into the public skill.
 - Council structured capture is valid when the effective tools allow reply capture. Existing drain JSON is already reply-only; align transport, not review content. Usability testers authorized to collect screens or traces are not report-only jobs.
+
+## Outcome
+
+Done 2026-12-10. `bc-durable-subagents` now chooses report capture by assigned authority: read-only children return the complete report in their final reply and are never asked to write or append it; the harness binding (Pi: allowlisted tools) or the parent saves it at its reserved path; authorized writers keep append-as-you-go and `Commit:`/`Branch:` records. `pi.md` covers allowlisted binding, `output: false` with parent save, and `outputMode: "inline"`; the dispatching, council, pipeline review, security-audit, work-sync, SDD and handoff fallbacks follow. Pressure (Terra low, dry plans): candidate 6/6, current canon 3/6, blind 1/6. Driver live capture smoke passed (Notes). Results: `concepts/bc-durable-subagents/tests/pressure-read-only-report-capture-results-2026-12-10.md`.
+Review: reviewer (anthropic/claude-opus-5-5) on the combined 243–247 diff, changes requested (test record, status lines), fixes verified by fix-verifier (claude-sonnet-5-5), approve.
+Gate: pass scripts/gate at 25223b45 2026-12-10
+Rounds: 1 blocking reviews, 0 replans
