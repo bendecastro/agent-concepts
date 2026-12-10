@@ -32,7 +32,7 @@ Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no cust
 
 Preserve the driver's baseline cache. Run targeted tests/checks while editing and record commands, outcomes, failing IDs, and concise baseline deltas. Do not run the full project suite; final landing validation belongs to the driver.
 
-Targeted means only the test file, module or test ID that exercises the step's changed code, named on the command line: `python3 -m unittest tests.<test_module>` or `pytest path/to/test_file.py`. Never run directory-wide discovery during step verification (`python3 -m unittest discover`, bare `pytest`, or `scripts/gate`), even when the suite is small; the only wider run is the removal search below, which still runs just the files it matches. Why: in the 0.8.0 stranger run a worker ran `python3 -m unittest discover -s tests`, which repeated the gate's unit stage instead of the one module its step changed.
+Follow the `agent-kernel` verification rule: choose focused checks for what the change affects. Search test contents for changed names, labels, output shapes or user inputs, not for matching test filenames; report what you searched. Run the matching cases or the project’s focused check for that surface (such as a link or config check). Never run directory-wide discovery during step verification (`python3 -m unittest discover`, bare `pytest`, or `scripts/gate`), even when the suite is small; the only wider run is the removal search below, which still runs just the files it matches. Why: in the 0.8.0 stranger run a worker ran `python3 -m unittest discover -s tests`, which repeated the gate's unit stage instead of the one module its step changed.
 
 When the unit removes or renames a user-visible name (a UI label, component, command, flag or key), search the project's test folders for each old name, run every test file that matches, and update the tests that still use the old name before returning `READY_FOR_REVIEW`; report the search and the runs. Why: targeted tests miss old tests that name the removed thing; in another project's integration the full suite failed twice on a removed editor and a renamed label that no worker's tests had touched.
 
@@ -50,14 +50,14 @@ Before handoff:
 - inspect `git status`, changed files, and `git diff <base-sha>` for scope;
 - ensure no file is staged and no unrelated artifact is present;
 - write requested validation evidence outside the project worktree.
-- fill in the Test levels block from the `bc-tdd` skill (section Test levels) (L1, L2, L3, one choice per line); the driver's gate rejects a handoff without it.
+- include the Test levels record from the `bc-tdd` skill (section Test levels): non-empty L1, L2 and L3 lines when test-first applies, or `Test levels: not applicable: <reason>` otherwise. A full block remains valid. The short form does not replace targeted validation.
 - write any status line or log entry that summarizes test results (for example a concept's `test_status` or a `.bc-agent/log.md` line) last, copying each count from the results table and naming its unit ("2 of 3 runs", "5 of 5 checks in one run"), even when the packet supplies a draft. Why: summaries written ahead of their table claimed more than it showed in 4 of 10 items of one drain.
 
 Return:
 
 `READY_FOR_REVIEW #<n> <base-sha> <targeted-validation-summary>`
 
-Include the Test levels block, a compact changed-file list, criterion-to-evidence mapping, commands/results, baseline delta, any fixable concern, and any one-line follow-ups. Do not include a long implementation narrative.
+Include the Test levels record, a compact changed-file list, criterion-to-evidence mapping, commands/results, baseline delta, any fixable concern, and any one-line follow-ups. Do not include a long implementation narrative.
 
 ## Rework assignment
 

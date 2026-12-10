@@ -122,10 +122,10 @@ When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must det
 
 - every acceptance-matrix row has evidence—on a rework round, carried-forward plus newly re-evidenced rows together, with the matrix→file map proving every row the fix touched was actually re-evidenced;
 - status, changed-file list, and diff are in scope;
-- targeted validation passed and the baseline delta is explicit;
+- targeted validation passed and the baseline delta is explicit; match claimed commands and results to execution evidence and reject an unrun check reported as run;
 - no files are staged and no unrelated files are present;
 - validation evidence and raw logs are outside the worktree.
-- the handoff contains the Test levels block from the `bc-tdd` skill (section Test levels) with a non-empty L1, L2 and L3 line; a missing or empty block fails the gate. Whether each line is true is the Spec reviewer's audit, not the gate's.
+- the handoff contains the Test levels record from the `bc-tdd` skill (section Test levels): accept a block with non-empty L1, L2 and L3 lines, or a `Test levels: not applicable: <reason>` line with a non-empty reason when test-first does not apply. Reject a missing or empty record. The short form does not waive applicable checks; the truth of the level or applicability claims is the Spec reviewer's audit.
 
 A passed gate materializes the round's review packet once, outside every worktree: `packet.json` (base SHA, worktree, issue ref, round, `diff_sha256`, axis scope, acceptance-matrix→file map), `diff.patch`, `changed-files.txt`, `acceptance-matrix.json`, `validation.json`, and on re-review `findings-prior.json`. Reviewers consume these paths instead of re-deriving status and diff, and `diff_sha256` is the identity that standing approvals bind to. A gate rejection escalates the issue to tier 2 permanently.
 

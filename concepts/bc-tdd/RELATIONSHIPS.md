@@ -54,7 +54,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-find-bugs/body/SKILL.md](../bc-find-bugs/body/SKILL.md#3-reproduce)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when deterministic pre-review gate.
-  The gate fails a handoff whose tdd Test levels block is missing or has an empty L1, L2 or L3 line; the lines' truth is left to Spec review.
+  The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when feature/enhancement work.

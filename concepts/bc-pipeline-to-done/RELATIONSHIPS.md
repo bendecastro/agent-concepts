@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — required, when selecting focused builder verification.
+  Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
+  Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
+
 - loads `bc-code-review` — required, when a review round blocks, rework is considered, or a re-review is dispatched.
   The re-review scope and fixer limit contracts and the rework stop rule, including the drain's three-cycle cap, have one home in bc-code-review; the drain keeps tier, axes, standing-approval invalidation and deferral mechanics, and its rework packet carries the fixer limit.
   Source: [body/SKILL.md](body/SKILL.md#independent-lean-review-and-bounded-rework)
@@ -64,7 +68,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
 
 - depends on `bc-tdd`'s contract — required, when deterministic pre-review gate.
-  The gate fails a handoff whose tdd Test levels block is missing or has an empty L1, L2 or L3 line; the lines' truth is left to Spec review.
+  The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims.
   Source: [body/SKILL.md](body/SKILL.md#build-and-deterministic-pre-review-gate)
 
 - loads `bc-tdd` — required, when feature/enhancement work.

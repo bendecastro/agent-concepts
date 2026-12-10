@@ -71,7 +71,16 @@
       "required": true,
       "when": "deterministic pre-review gate",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate",
-      "reason": "The gate fails a handoff whose tdd Test levels block is missing or has an empty L1, L2 or L3 line; the lines' truth is left to Spec review."
+      "reason": "The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": true,
+      "when": "selecting focused builder verification",
+      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
+      "reason": "Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded."
     },
     {
       "from": "bc-setup-project",

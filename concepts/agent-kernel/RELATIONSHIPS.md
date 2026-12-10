@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Informational questions do not authorize edits; final-response rules remain kernel-owned.
   Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
 
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): adapts this concept — required, when selecting focused builder verification.
+  Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
+  Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
+
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — required, when any invocation.
   The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line.
   Source: [bc-safe-runs/body/SKILL.md](../bc-safe-runs/body/SKILL.md)

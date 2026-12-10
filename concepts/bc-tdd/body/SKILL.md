@@ -21,7 +21,7 @@ These rules apply to new tests and behaviour-changing assertions, including regr
 
 Why: examples cover the inputs you thought of; a property searches for the ones you did not; a proof covers them all.
 
-Every change report includes this block, one choice per line:
+When this skill applies, the change report includes this block, one choice per line:
 
 ```
 Test levels:
@@ -29,6 +29,8 @@ Test levels:
 - L2: <properties added> | not required: glue/UI/config | skipped: <the rule that couldn't be stated>
 - L3: on, proof ran | candidate suggested: <line> | declined on <date> | no risk class touched
 ```
+
+Where test-first does not apply (for example, prose and navigation config with no new or changed assertions), a handoff that asks for this record can use `Test levels: not applicable: <reason>` instead. A full L1–L3 block is still valid. This is not a waiver: run and report the applicable checks, such as a link or config check. Never claim a check ran if it did not.
 
 The reviewer audits each line against the diff. Why: a level you must name is a level you cannot silently skip.
 

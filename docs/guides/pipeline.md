@@ -113,7 +113,7 @@ The skills name a few machine tools a project may have configured. None is requi
 - **Trunk-based, not PR-per-slice** — so dependency-ordered slices see prior work, and it matches what `publish.yaml` authorizes.
 - **Parallel-safe claiming** — when authorized, drain runners claim through a remote `bc-drain-claims/issue-<n>` or `bc-drain-claims/item-<slug>` branch before working a unit; concurrent runners skip units they fail to claim. Local-only runs use one driver and no remote writes.
 - **Bounded outcome handling** — fixable material findings use same-worktree rework/re-review for up to three cycles and then `REWORK_DEFERRED`; `HUMAN_BLOCKED` and `SYSTEMIC_FAILURE` remain distinct classifications.
-- **Completion gate reads the project's own validation conventions**, not a hardcoded test command.
+- **Completion gate reads the project's own validation conventions**, not a hardcoded test command. Builders run focused checks for the affected surface. They hand off the full Test levels block when test-first applies, or a reasoned `Test levels: not applicable: …` line otherwise; either way they report only checks they ran.
 - **Tiered review gates landings** — the deterministic gate runs first; tier 1 uses one combined reviewer, while tier 2 uses two independent axes (Spec + Standards), with one-way escalation on gate rejection or a Critical finding.
 - **Optional bounded improvement** — after a slice is GREEN, the per-issue agent runs `bc-optimize-code` *only when* the issue targets a measurable metric; a change is kept only if correctness still holds and the metric provably improves, else reverted. No metric ⇒ skipped (never optimize blind).
 
