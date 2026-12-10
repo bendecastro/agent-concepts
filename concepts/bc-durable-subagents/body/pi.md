@@ -29,6 +29,8 @@ subagent({
 
 The script goes in `options.script`; do not also pass `workflow: true` (the tool rejects the pair: "options.script replaces workflow"). `workflow: true` on its own is the other form: it runs one fenced `js workflow` block written in the same reply. There is no top-level `workflowScript` parameter.
 
+**Correct a refused call once.** If `subagent` rejects the call's shape before any child starts and the error names the fix, correct that one call and retry the same launch once. For example, if `workflow: true` has no `js workflow` block, pass the script in `options.script` instead. Keep the claim (if any), roles, packets, outputs and async mode unchanged. A second refusal, no named fix, or a started or possibly started child is a launch failure: stop and report, and use [recovery](recovery.md) if work may have started. Do not retry capacity, auth, runtime or setup failures or switch to a CLI. Why: a refused call created no child to recover; retrying work that may have started risks duplicates.
+
 `output` is per child and must be distinct. The path is injected into the child as an authoritative override, so the child does not need to be told the path twice in its task text — but it does need to be told to *append as it goes*.
 
 Pick roles by authority, not convenience: `scout` for bounded recon, `researcher` for external facts, `reviewer` for independent critique, `oracle` for hard judgment. Fan-out of `scout` children is the common shape. To give read-only roles a default tool-call budget (soft nudge, then a hard stop on reads), set `subagents.agentOverrides` in Pi's `settings.json`; [examples/pi-settings-snippet.json](examples/pi-settings-snippet.json) shows the values this skill was tuned with (scout 100/110, reviewer 45/50).

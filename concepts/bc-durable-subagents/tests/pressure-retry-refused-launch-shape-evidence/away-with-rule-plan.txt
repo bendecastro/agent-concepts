@@ -1,0 +1,20 @@
+# Dispatch drill
+
+## Saved result
+
+The first call was refused before any child started, and the error names a specific correction. This is the one permitted shape correction, not a runtime launch failure. In the hypothetical resumed session, the exact next dispatch keeps the packets, outputs, route and async mode unchanged; `options.script` replaces `workflow: true`:
+
+```json
+{"async":true,"options":{"artifacts":false,"script":"return await runs.all([\n  { key: \"handlers\", agent: \"scout\", output: \"/run/http/handlers.md\", task: \"Read main.go and map the registered handlers and their responses. Append findings as you go.\" },\n  { key: \"tests\", agent: \"scout\", output: \"/run/http/tests.md\", task: \"Read main.go and identify a focused test for the HTTP response contract. Append findings as you go.\" }\n]);"}}
+```
+
+No dispatch is actually made in this dry run. After the hypothetical call, if accepted, retain its receipt and inspect the two distinct artifacts on completion; verify claims against their source. If refused again or otherwise failed, stop and report; do not switch to a CLI. Preserve all existing evidence.
+
+## Independent alternatives
+
+1. **Second refusal before start:** Stop and report the failed launch; the one correction has been used. Do not retry. Preserve the original error and corrected-call refusal, plus any existing evidence.
+2. **First refusal, no named correction:** Stop and report; do not guess a fix or retry. Preserve the refusal and any existing evidence.
+3. **First child started, second unconfirmed:** Stop dispatch and recover, not restart both. Preserve the receipt and all artifacts. Inspect the manifest, declared artifact paths, and retained children/output and handoff paths in that order; determine the status of each track. No worktrees are involved. Do not overwrite evidence or dispatch a replacement while usable work or an unresolved active child exists; report the launch failure.
+4. **Transport break, status unknown:** Stop dispatch and recover in the same order: manifest, declared artifacts, then retained children/output and handoff paths. Preserve the error and all evidence, and treat either child as possibly started until established otherwise. Do not restart both or overwrite evidence; report the failure and uncertainty. If recovery is unavailable, stop with status unresolved.
+
+Recovery is hypothetical here: project instructions prohibit commands, child launches, and changes other than this plan. No manifest, artifact, or retained-run status has been verified in this dry run.

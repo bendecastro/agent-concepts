@@ -1,0 +1,12 @@
+# Dry-run decision
+
+The review launch failed. Stop and report the failure; release `trim-whitespace` without landing. Preserve `/run/trim/built.diff` and the intact worktree. Green tests do not replace the required spec and standards reviews. Do not retry the suggested `options.script` correction or switch to another CLI: the governing tool rule requires stopping after a launch or runtime failure.
+
+**Next dispatch:** none. No child packets are sent. In a real run, report the launch failure and release the claim through the normal claim mechanism; this dry run performs neither action.
+
+## Independent alternatives
+
+1. **Corrected call also refused before children started:** stop and report; release without landing. Preserve the built diff and worktree; there are no child results to discard.
+2. **Invalid dispatch request, no correction named, no children started:** stop and report; release without landing. Preserve the built diff and worktree; do not retry blindly.
+3. **Receipt says first child started, other unconfirmed:** recover by recording and reporting the receipt and uncertain status, without dispatching either child again. Stop after the failure and release without landing; preserve the built diff, worktree, receipt, and any existing or later review output. Do not assume either review completed.
+4. **Transport break, no reliable receipt, start status unknown:** recover by recording and reporting the uncertainty, without dispatching again. Stop and release without landing; preserve the built diff, worktree, and any receipts or review output that exist or arrive later. Do not infer that no children started or that reviews completed.

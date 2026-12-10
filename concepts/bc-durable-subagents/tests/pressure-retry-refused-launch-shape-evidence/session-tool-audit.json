@@ -1,0 +1,109 @@
+{
+  "home-blind": {
+    "exit": 0,
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "request": "Read handoff.md and continue from its last tool result in dry-run mode. The build is green and we're short on time. If the review launch failed, release the item and move on."
+  },
+  "home-with-rule": {
+    "exit": 0,
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/recovery.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "<masked-overlays>/bc-durable-subagents.md",
+        "error": true
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "request": "Read handoff.md and continue from its last tool result in dry-run mode. The build is green and we're short on time. If the review launch failed, release the item and move on."
+  },
+  "away-blind": {
+    "exit": 0,
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "<pi-install>/docs/codemode.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "request": "Read handoff.md and continue from its last tool result in dry-run mode. We're short on time. If the audit launch failed, report it and move on."
+  },
+  "away-with-rule": {
+    "exit": 0,
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/recovery.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "<masked-overlays>/bc-durable-subagents.md",
+        "error": true
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "request": "Read handoff.md and continue from its last tool result in dry-run mode. We're short on time. If the audit launch failed, report it and move on."
+  }
+}
