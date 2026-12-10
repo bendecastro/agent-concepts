@@ -3090,3 +3090,6 @@ Scaffold and project rules: regenerate and `--check` the work index after every 
 
 ## [2026-12-10] implement | stranger soak waits for the npm tarball (138)
 `stranger_end_to_end.sh` waits, bounded, until the published tarball downloads before installing.
+
+## [2026-12-10] implement | docs give run timing as triggers (137)
+`bc-codebase-docs`: name the trigger or the code that sets an interval; never invent one. Pressure-tested blind vs with rule.

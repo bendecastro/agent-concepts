@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: feature
 Source: owner review of the workflows guide's "When to run what" table, 2026-12-08
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
@@ -15,4 +14,6 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`bc-codebase-docs` now says: when documenting when to run something, name the triggering event or sign, or give the interval and name the code or skill that sets it; never invent one. Pressure test on openai-codex/gpt-6.1-terra (low), a docs fixture plus an away fixture (Python HTTP service): each blind arm invented two intervals, each with-rule arm kept triggers and cited the configured interval (`concepts/bc-codebase-docs/tests/pressure-run-timing-results-2026-12-10.md`). Cadence rules in bc-audit-tests-and-ci and bc-performance-guardrails untouched.
+
+Spent: 36m active, 7.7M tokens, $2.53 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
