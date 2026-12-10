@@ -20,7 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#report-and-filing)
 
 - loads `bc-security-audit` — required, when every council security audit.
-  Recon, Output gate, execution boundary, fresh verification, JSON records, validator and report have one home in bc-security-audit.
+  Recon, Output gate (including the approved run folder), execution boundary, fresh verification, JSON records, validator and report have one home in bc-security-audit.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when filing into a work pipeline.

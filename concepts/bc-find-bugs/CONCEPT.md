@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2 with-skill runs each confirmed 9/10 planted bugs, no decoy; blind baseline also confirmed 10/10 but kept no report, tiers or worktree; filing step and plan-every-item handoff 2026-11-24 PASS 3/3 on Terra low in round 3 (filed and planned in place, nothing started; baseline did not plan) (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md)
-tested: 2026-11-24
+test_status: pass # 2026-12-10: Git and sandbox patch paths PASS (tests/pressure-sandbox-reproduction-2026-12-10.md); 2 with-skill runs each confirmed 9/10 planted bugs, no decoy; blind baseline also confirmed 10/10 but kept no report, tiers or worktree; filing step and plan-every-item handoff 2026-11-24 PASS 3/3 on Terra low in round 3 (filed and planned in place, nothing started; baseline did not plan) (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-find-bugs
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked bug hunt over a named area (or a small whole repo). It collects candidates with quoted evidence, reproduces the strongest as failing tests on a hunt branch in a separate worktree, and reports two tiers: **Confirmed** (a reproduction watched failing for the stated reason) and **Suspected** (ranked by evidence, each with why it is not confirmed). After the owner answers, confirmed bugs become `Kind: bug` work items linked to their tests.
 
 ## Design decisions
+
+- **Reproductions without Git (item 222, rigidity and narrowness audit group D).** A sandbox and an applicable patch preserve the same failing test and untouched owner copy as the Git worktree default. The branch or patch is the reproduction pointer, not a change to the report sections or verification criterion. [Pressure results](tests/pressure-sandbox-reproduction-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** The fallback files selected bugs in work-drafts and hands them to the planner just as the shared filing module does.
 - **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** §5's filing rules moved to that module; §5 keeps what the hunt supplies (Kind, Source, branch, test, failing output, suspected → investigation items, security items) and a one-line fallback.

@@ -1,12 +1,14 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-11-27
+test_status: pass # 2026-12-10: private audit store PASS (tests/pressure-private-audit-store-2026-12-10.md)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-security-audit
 
 ## What and why
+
+- **Audit output outside Git (item 222, rigidity and narrowness audit group D).** The ignored Git run directory remains the default. When unavailable or declined, accept only an approved private root outside published trees and check both symlinks and containment. A new numbered run preserves earlier evidence; no audit artifacts are committed. [Pressure results](tests/pressure-private-audit-store-2026-12-10.md).
 
 Evidence-calibrated security guidance and an explicitly requested, source-focused
 repository audit. The medium port keeps Cloudflare's boundary/invariant method,

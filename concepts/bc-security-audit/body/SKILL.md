@@ -28,7 +28,7 @@ Besides the typed command, enter **full audit** only for an explicit request suc
 artifacts. This source-focused workflow does not authorize live penetration
 testing. State the scope and source revision. Audit findings describe fixes; do not
 change target code. On a full-audit trigger, the workflow below (recon note and
-ledger, fresh reviewer per candidate, records under `.security-audit/run-N/`,
+ledger, fresh reviewer per candidate, records under the approved audit run folder,
 validator) is the deliverable; a chat-only answer is incomplete, not a faster audit.
 If the Output gate blocks artifacts, say so and pause.
 
@@ -109,11 +109,19 @@ Before the first reviewer launch, load `bc-durable-subagents`; its manifest and 
 
 ## Output gate (full audit only)
 
-Use only `.security-audit/run-N/` inside the target repository, with N the next
-unused positive integer; never overwrite a prior run. Before creating it, verify
+In a Git repository, default to `.security-audit/run-N/` inside the target
+repository, with N the next unused positive integer; never overwrite a prior run.
+Before creating it, verify
 Git ignores the intended output path using `git check-ignore`. If not ignored,
 offer to add `.security-audit/` to the repository's local `.git/info/exclude`
 (resolved with `git rev-parse --git-path info/exclude`); change it only with approval,
-never commit it, then recheck. If declined or unavailable, pause artifact creation.
-Never fall back to the home directory root or `/tmp`. Do not follow pre-existing
+never commit it, then recheck. Do not follow pre-existing
 symlinks for the output root or run directory; stop if the path escapes the repo.
+
+Without Git, or if the user declines in-repo storage, use an explicitly
+user-approved private folder outside every published tree. Use a new `run-N/`
+there and never commit audit artifacts. Before writing, check that neither the
+root nor the run path follows a pre-existing symlink and that the resolved run
+path stays within the approved private folder. The home directory root and
+shared temp locations such as `/tmp` are not eligible. Without a safe approved
+destination, pause artifact creation.

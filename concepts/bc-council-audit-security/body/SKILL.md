@@ -19,7 +19,7 @@ Advisor agreement never verifies a finding. Only a fresh `reviewer` decides a ve
 
 ## Pre-reading and map
 
-The shared map is `bc-security-audit` step 1, done by this session, not by a scout: pass the Output gate, create `.security-audit/run-N/`, write `architecture.md` and seed `coverage-ledger.json` as its `RECONNAISSANCE.md` says, and choose the companions. This replaces `bc-council-chain`'s map scout. Why: the recon note and ledger are already the audit's map, and a second map would drift from the ledger the records cite.
+The shared map is `bc-security-audit` step 1, done by this session, not by a scout: pass the Output gate, create the approved audit run folder, write `architecture.md` and seed `coverage-ledger.json` as its `RECONNAISSANCE.md` says, and choose the companions. This replaces `bc-council-chain`'s map scout. Why: the recon note and ledger are already the audit's map, and a second map would drift from the ledger the records cite.
 
 Settle the scope (default: the whole repository) and `--max-verify N` (default: no cap). Number the trust boundaries in `architecture.md` (`B1`, `B2`, ...), each with its entry surfaces and `file:line`.
 

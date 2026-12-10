@@ -10,6 +10,8 @@ Runs a `bc-security-audit` full audit through the advisor council (`bc-council-c
 
 ## Design decisions
 
+- **Audit run folder (item 222).** The council creates the audit run folder approved by the base skill’s Output gate rather than fixing a second path. Verification and report contracts are unchanged. [Reading check](../bc-security-audit/tests/pressure-private-audit-store-2026-12-10.md).
+
 - **Drafts and ready folders (owner decision, 2026-12-09).** Picked findings start in work-drafts; the security-specific restriction on filing unpicked findings is unchanged.
 - **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** Filing goes through the module and filed items are planned with `bc-plan-to-pipeline`, but decision 3 ("Nothing else is filed unless picked") stays: only picked findings are filed, and unpicked or reviewer-rejected candidates stay in the git-ignored run folder (no work-dropped item, no ideas line) unless the owner asks. The no-exploit rule covers every committed line. Why: review 2026-11-28 found the module's rejected/ideas homes would have put unconfirmed vulnerability locations into history.
 From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/020-council-later-chains.md), decisions 1–4.
