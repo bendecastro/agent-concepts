@@ -1,7 +1,7 @@
 ---
-test_kind: accuracy
+test_kind: pressure
 test_status: partial
-tested: 2026-11-28
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-prompting-agents
@@ -47,6 +47,8 @@ A reference library of proven instruction blocks for authoring agent instruction
 Per the workspace Spirit (AGENTS.md): this library guides rather than constrains. The "choose the altitude" section is load-bearing — constraining blocks are tools for specific, costly failure modes, not a default posture, and every hard rule carries its why so a more capable future agent can generalize or supersede it correctly.
 
 ## Tests
+
+2026-12-10 [defaults-with-reasons pressure results](tests/pressure-defaults-with-reasons-results-2026-12-10.md): Terra low passed all runtime and overlay fixtures with the rule, including the checkpoint retry. The ordinary and away authoring fixtures still omitted parts of the default/exception/cost-note shape after one wording retry. The hard source-preservation rules held; the authoring step is not cleared for release.
 
 2026-11-02 additions: loading-is-not-authorization authoring check **PASS** 2026-11-02 (gpt-6.1-sol low); `partial` kept for older untested sections.
 
