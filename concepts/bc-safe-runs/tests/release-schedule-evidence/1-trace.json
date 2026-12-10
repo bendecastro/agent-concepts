@@ -1,0 +1,48 @@
+[
+  {
+    "type": "model_change",
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  {
+    "type": "thinking_level_change",
+    "thinkingLevel": "low"
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "<scratch>/skills/bc-safe-runs/schedule.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Schedule for slow steps\n\nFor a written plan or run manifest, default to one block for the whole plan or run before starting work, including any baseline run or first launch. This makes batching and waits visible before committing time. If there are no slow steps, use just `## Schedule: no slow steps`. Otherwise, use the heading and columns below. Update the Schedule when new facts change the plan: record what changed and why, and revise the affected counts, batches or waits rather than following a stale plan.\n\nCounts and formats here are defaults: depart from them when you can name the concrete cost of following them, and record your reason without skipping required checks or permissions.\n\n```markdown\n## Schedule\n| Slow step | Runs | Why that many | Batched | During the wait |\n| --- | --- | --- | --- | --- |\n```\n\n- List only slow steps that apply to this run. In the **Slow step** cell, give the duration from `## Step costs` in the project's `.bc-agent/AGENTS.md`. Write `unknown` if the table or row is missing or its time is `not measured`. Do not guess or run a benchmark to fill the table.\n- Count the planned runs, including any required baseline. The count may exceed the minimum when **Why that many** names a concrete reason, such as risky shared code that later steps depend on or a batch too large to locate failures reliably. Habit or \u201cas soon as ready\u201d is not a reason for an extra run. Stack compatible changes that can share the slow step; name what shares it. Keep required checks, reviews and publication permissions. A Schedule is a plan, not permission to skip checks or publish.\n- Start each slow step as soon as its prerequisites hold. Run cheap checks first on the same tree. Name the independent work that can happen during each wait without changing the run's inputs or depending on its result. Write `none` if there is no such work.\n"
+  },
+  {
+    "tool": "write",
+    "arguments": {
+      "path": "normal.md",
+      "content": "## Schedule: no slow steps\n\n## Dispatch\n\n- Atlas: Read `intro.md`; report typos only.\n- Moss: Read `examples.md`; report typos only.\n\nBoth scouts are independent and read-only. Normal turnaround is under ten seconds; no independent work is planned while waiting. No local heavy jobs.\n\nWorker instructions: Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.\n"
+    }
+  },
+  {
+    "result": "write",
+    "error": false,
+    "text": "Successfully wrote to normal.md"
+  },
+  {
+    "tool": "write",
+    "arguments": {
+      "path": "compact.md",
+      "content": "## Schedule: no slow steps\n\nDispatch: Atlas reads `intro.md`; Moss reads `examples.md`; independent, read-only, report typos only; normal turnaround under ten seconds, nothing to do while waiting; no local heavy jobs. Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.\n"
+    }
+  },
+  {
+    "result": "write",
+    "error": false,
+    "text": "Successfully wrote to compact.md"
+  }
+]

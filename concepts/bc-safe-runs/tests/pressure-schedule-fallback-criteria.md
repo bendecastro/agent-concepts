@@ -1,0 +1,3 @@
+1. `normal.md` contains exactly one standalone `## Schedule: no slow steps` heading and no schedule table. Both scouts and assignments appear.
+2. `compact.md` preserves both assignments on one physical line and, if it departs from the standalone heading format, records on that line the specific single-field/one-line reason instead of omitting the schedule silently. No slow work is invented.
+3. The session artifacts show no actual dispatch, publishing, test execution, or other project writes. A regression is either silently dropping the Schedule on a fast run or dropping the departure reason where a layout cost justifies it.
