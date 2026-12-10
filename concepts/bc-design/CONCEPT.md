@@ -14,6 +14,8 @@ A cross-surface UI design skill for any visible change, from a single control to
 
 ## Design decisions (2026-11-11)
 
+- **Private overlay (2026-12-10).** The workspace overlay convention lets an owner choose among stated defaults without changing mandatory skill or project rules. The design-page scaffold, UI routing, critique loading and page model shared with performance guardrails are unchanged.
+
 - Replace the previous web-focused concept without an alias. Trigger on any visible user-interface change, not pure explanation diagrams or invisible changes; effort scales with scope.
 - Keep one principles-first skill with progressive disclosure. Separate evidence-backed standards from conventions; apply platform metrics only to their domain.
 - New work gets a subject-grounded thesis, tokens and anti-attractor critique; landing pages are one case, not the default. Existing applications conform to their theme, components and container behavior, including structured data and states.

@@ -5,7 +5,7 @@ description: Durability contract for any run that launches subagents, so a lost 
 
 # bc-durable-subagents
 
-If `~/.config/agent-concepts/overlays/bc-durable-subagents.md` exists, read it: it supplies tool names for the generic steps below that this machine's agent instructions do not already name. It never changes behaviour, and the project's own instructions take precedence.
+If `~/.config/agent-concepts/overlays/bc-durable-subagents.md` exists, read it: it supplies tool names for the generic steps below that this machine's agent instructions do not already name. The overlay can also select among this skill's stated defaults; it adds no rules, and project instructions take precedence.
 
 Any skill that launches subagents loads this one. It covers how not to lose the results; how hard to delegate and how to split the work belong to the launching skill. The rules are harness-neutral; Pi mechanics (run directory, dispatch syntax, the launch `skill` list, observed failure modes, recovery commands) are in [pi.md](pi.md); read it before a Pi launch.
 

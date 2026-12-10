@@ -12,6 +12,8 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Design decisions
 
+- **Private overlay (2026-12-10).** The workspace overlay convention lets an owner choose among stated defaults without changing mandatory skill or project rules. Review, filing and prompt-authoring handoffs are unchanged; this does not change public report or filing rules.
+
 - **Drafts and ready folders (owner decision, 2026-12-09).** Approved proposals for later start in work-drafts before the existing planning handoff.
 - **Check proposals state cost and cadence (2026-12-08, item 134).** One sentence under Automated checks; verified by reading check (one-sentence mechanical rule), no pressure run.
 - **Conditional batch instructions (2026-12-08, item 121).** `batch.md` contains sampling, headless carry-over and report writing. Shared report discovery lives in `report-history.md`; the interactive checkpoint stays in the entry.
