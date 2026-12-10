@@ -946,6 +946,10 @@ def git_output(cwd: Path, *args: str) -> str:
     return result.stdout if result.returncode == 0 else ""
 
 
+def replace_invalid_git_utf8(text: str) -> str:
+    return text.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+
+
 def history_diffs(output: str):
     """Pair Git's NUL-delimited raw paths with its patches, emitted in the same order."""
     for chunk in output.split("\0\x01")[1:]:
@@ -963,14 +967,14 @@ def history_diffs(output: str):
             if status == "T":  # Git shows a type change as separate deletion and addition patches.
                 file_patch += "\n" + next(patches, "")
             files.append((status, path, new_path, file_patch))
-        author_name = author.encode("utf-8", "surrogateescape").decode("utf-8", "replace") or None
+        author_name = replace_invalid_git_utf8(author) or None
         yield {"date": date, "commit": commit, "author": author_name}, files
 
 
 def tick_events(lines: list[str], stamp: dict) -> list[dict]:
     unticked = {step_key(line[1:]) for line in lines if line.startswith("-- [ ]")}
-    return [{"event": "ticked", "step": key, **stamp} for line in lines
-            if line.startswith(("+- [x]", "+- [X]")) and (key := step_key(line[1:])) in unticked]
+    return [{"event": "ticked", "step": replace_invalid_git_utf8(key), **stamp} for line in lines
+            if line.startswith(("+- [x]", "+- [X]")) and (key := step_key(line[1:])) is not None and key in unticked]
 
 
 def work_history(work: Path, items: list[dict]) -> None:
@@ -983,6 +987,7 @@ def work_history(work: Path, items: list[dict]) -> None:
     tracked = {item["path"]: item for item in items}
     holds = {item["path"]: item["header"]["held_by"] for item in items if item["held_by"] is not None}
     for stamp, files in history_diffs(output):
+        commit_date = datetime.fromisoformat(stamp["date"])
         for _, old, new, _ in files:
             for path in {old, new}:
                 plan = tracked.get(path)
@@ -990,7 +995,8 @@ def work_history(work: Path, items: list[dict]) -> None:
                 while plan is None and parent:
                     plan = tracked.get(f"{parent}/plan.md")
                     parent = posixpath.dirname(parent)
-                if plan is not None and plan["changed"] is None:
+                if plan is not None and (plan["changed"] is None
+                                         or commit_date > datetime.fromisoformat(plan["changed"])):
                     plan["changed"] = stamp["date"]
         older_paths = {}
         for status, old, new, patch in files:
@@ -1170,11 +1176,11 @@ def agent_attribution_errors(work: Path) -> list[str]:
     return errors
 
 
-def local_state(folder: str, text: str, header: dict) -> str:
+def local_state(folder: str, text: str) -> str:
     label = folder_label(folder)
     if label in ("done", "dropped"):
         return label
-    if header["waiting_on_owner"] is not None:
+    if re.search(r"^Waiting on owner:", text, re.M):
         return "waiting-on-owner"
     if re.search(r"^Replanning:", text, re.M):
         return "replanning"
@@ -1211,7 +1217,7 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
     return {
         "number": item[:3], "slug": item[4:], "name": item, "folder": folder_label(folder), "path": rel,
         "title": title.group(1).strip() if title else None, "header": header, "steps": steps,
-        "state": local_state(folder, text, header), "progress": {"done": sum(step["checked"] for step in steps), "total": len(steps)},
+        "state": local_state(folder, text), "progress": {"done": sum(step["checked"] for step in steps), "total": len(steps)},
         "waits_on": [], "blockers": [], "unblocks": [], "order": None, "rank": None,
         "created": None, "started": None, "finished": None, "changed": None,
         "outcome": outcome.strip() or None if outcome is not None else None,
@@ -1281,15 +1287,18 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> No
             ranks = {item["name"]: rank for rank, item in enumerate(rows, 1)}
         except (WorkIndexError, OSError, UnicodeDecodeError, RecursionError):
             pass  # The JSON graph remains readable when the Markdown table cannot be ordered.
+    outgoing = {}
     for item in open_items:
         raw = item["header"]["blocked_by"]
-        names = blocker_names(raw)
-        item["waits_on"] = list(dict.fromkeys(name for name in names if name not in done_names))
-        if item["state"] in ("ready", "draft") and (item["waits_on"] or (not names and raw != "nothing")):
+        names = list(dict.fromkeys(blocker_names(raw)))
+        outgoing[item["name"]] = names
+        unresolved = raw != "nothing" and (not names or any(name not in done_names for name in names))
+        if item["state"] in ("ready", "draft") and unresolved:
             item["state"] = "waits-on"
-    waits, dependents = dependency_maps({item["name"]: item["waits_on"] for item in open_items})
+    waits, dependents = dependency_maps(outgoing)
     for item in open_items:
         name = item["name"]
+        item["waits_on"] = waits[name]
         item["blockers"] = sorted(reachable(waits, name))
         item["unblocks"] = [dependent for dependent in dependents[name] if dependent != name]
         item["order"] = order[name] + 1 if name in order else None

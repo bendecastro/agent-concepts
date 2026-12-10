@@ -52,7 +52,7 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
 | `history` | creation, lifecycle moves and step ticks, oldest first; Git source and limits below | best-effort |
 | `state` | current disposition, using the precedence below; unlike `folder`, it includes markers and unresolved blockers | stable |
-| `waits_on` | direct `Blocked by:` names that are not done, including unknown and dropped names, deduplicated in header order | best-effort |
+| `waits_on` | direct `Blocked by:` names of open items, deduplicated in header order | best-effort |
 | `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
 | `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
 | `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted or closed; not the literal list numeral | best-effort |
@@ -69,13 +69,13 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 
 For `state`, closed items are `done` or `dropped`. For open items the first match wins:
 
-1. A nonempty `Waiting on owner:` line → `waiting-on-owner`.
-2. A `Replanning:` line → `replanning`.
+1. A `Waiting on owner:` line, even with no value → `waiting-on-owner`.
+2. A `Replanning:` line, even with no value → `replanning`.
 3. An active item → `held` if it has a `Held by:` line, otherwise `active`.
 4. A ready or draft item with any unresolved blocker (including a missing or empty `Blocked by:` line) → `waits-on`.
 5. A ready item → `ready`; otherwise → `draft`.
 
-The graph fields are empty for closed items. A missing `Blocked by:` line supplies no names for `waits_on`, even though it prevents an item from being ready. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
+The graph fields are empty for closed items. `state: "waits-on"` can occur with an empty `waits_on`: dropped and unknown names are visible in `header.blocked_by` but not in the graph, and a missing or empty `Blocked by:` line gives `header.blocked_by: null`. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
 
 ## Header lines (`header`)
 

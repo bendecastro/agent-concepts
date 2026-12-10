@@ -193,13 +193,17 @@ def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
 
 @settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(st.sampled_from(["1-drafts", "1-ready", "2-active", "3-done", "4-dropped"]),
-       st.booleans(), st.booleans(),
+       st.sampled_from([None, "", "choose an option"]), st.sampled_from([None, "", "yes"]),
        st.one_of(st.none(), st.lists(st.sampled_from(["002-done", "003-draft", "004-ready", "005-active",
                                                      "006-dropped", "007-unknown"]), max_size=8)))
-@example(folder="1-drafts", waiting=False, replanning=False, blockers=None)
-@example(folder="1-ready", waiting=False, replanning=False, blockers=["002-done"])
-@example(folder="1-ready", waiting=False, replanning=False, blockers=["007-unknown"])
-def test_json_ready_state_matches_drain_candidacy(tmp_path, folder, waiting, replanning, blockers):
+@example(folder="1-drafts", waiting=None, replanning=None, blockers=None)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"])
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["007-unknown"])
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["006-dropped"])
+@example(folder="1-ready", waiting=None, replanning=None, blockers=None)
+@example(folder="1-ready", waiting="", replanning=None, blockers=[])
+@example(folder="1-ready", waiting=None, replanning="", blockers=[])
+def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder, waiting, replanning, blockers):
     work = tmp_path / "work"
     for bucket, name in [("3-done", "002-done"), ("1-drafts", "003-draft"), ("1-ready", "004-ready"),
                          ("2-active", "005-active"), ("4-dropped", "006-dropped")]:
@@ -208,10 +212,10 @@ def test_json_ready_state_matches_drain_candidacy(tmp_path, folder, waiting, rep
         path.write_text("# Blocker\n\nBlocked by: nothing\n")
     path = work / folder / "001-candidate.md"
     text = "# Candidate\n\n"
-    if waiting:
-        text += "Waiting on owner: choose an option\n"
-    if replanning:
-        text += "Replanning: yes\n"
+    if waiting is not None:
+        text += f"Waiting on owner: {waiting}\n"
+    if replanning is not None:
+        text += f"Replanning: {replanning}\n"
     if blockers is not None:
         text += "Blocked by: " + (", ".join(blockers) or "nothing") + "\n"
     path.write_text(text)
@@ -220,9 +224,19 @@ def test_json_ready_state_matches_drain_candidacy(tmp_path, folder, waiting, rep
     finally:
         path.unlink()
     item = next(item for item in data["items"] if item["name"] == "001-candidate")
-    candidate = (folder == "1-ready" and not waiting and not replanning and blockers is not None
+    candidate = (folder == "1-ready" and waiting is None and replanning is None and blockers is not None
                  and all((work / "3-done" / f"{name}.md").is_file() for name in blockers))
+    if folder not in ("3-done", "4-dropped"):
+        if waiting is not None:
+            assert item["state"] == "waiting-on-owner"
+        elif replanning is not None:
+            assert item["state"] == "replanning"
     assert (item["state"] == "ready") == candidate
+    if folder == "1-ready" and waiting is None and replanning is None and not candidate:
+        assert item["state"] == "waits-on"
+    open_blockers = [name for name in dict.fromkeys(blockers or [])
+                     if name in {"003-draft", "004-ready", "005-active"}]
+    assert item["waits_on"] == ([] if folder in ("3-done", "4-dropped") else open_blockers)
 
 
 def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_path):
@@ -248,13 +262,14 @@ def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_p
     result = run(tmp_path, "--json", "--no-history")
     assert result.returncode == 0, result.stderr
     items = {item["number"]: item for item in json.loads(result.stdout)["items"]}
-    assert items["101"]["waits_on"] == ["103-third", "002-gone", "102-second", "009-unknown"]
+    assert items["101"]["waits_on"] == ["103-third", "102-second"]
+    assert items["101"]["header"]["blocked_by"] == plans["1-ready/101-first.md"].removeprefix("Blocked by: ")
     assert items["101"]["blockers"] == ["102-second", "103-third"]
     assert items["103"]["unblocks"] == ["101-first", "102-second"]
     assert items["111"]["waits_on"] == items["111"]["blockers"] == items["111"]["unblocks"] == []
     assert {number: items[number]["state"] for number in ["101", "102", "104", "105", "106", "107", "108", "109", "110", "111"]} == {
         "101": "waits-on", "102": "waits-on", "104": "waits-on", "105": "ready", "106": "draft", "107": "held",
-        "108": "replanning", "109": "waiting-on-owner", "110": "draft", "111": "dropped",
+        "108": "replanning", "109": "waiting-on-owner", "110": "waiting-on-owner", "111": "dropped",
     }
     assert [items[num]["order"] for num in ("103", "101", "102", "001")] == [1, 2, None, None]
     assert all(item["rank"] is None for item in items.values())

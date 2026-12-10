@@ -1,9 +1,13 @@
 """work_index.py --json `history`: folder moves and step ticks read from git, following renames."""
+from datetime import datetime
 import json
 from pathlib import Path
 import os
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
+
+from hypothesis import HealthCheck, example, given, settings, strategies as st
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 AGENTS = "# demo\n\nStages: now, next, later\n"
@@ -148,6 +152,28 @@ def test_history_pairs_ticks_only_within_the_same_item(tmp_path):
     assert [[event["event"] for event in item["history"]] for item in items(tmp_path).values()] == [["created"], ["created"]]
 
 
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.sampled_from([b"\xff", b"\x80", b"\xe2\x82", b"\xc3\xa9", b"\xc3\xa9\xff"]))
+@example(old_bytes=b"\xff")
+def test_json_history_replaces_invalid_utf8_in_ticked_steps(tmp_path, old_bytes):
+    with TemporaryDirectory(dir=tmp_path) as directory:
+        root = project(Path(directory))
+        git(root, "init", "-q")
+        path = root / "work/1-ready/001-thing.md"
+        path.parent.mkdir(parents=True)
+        step = b"First step " + old_bytes + b"."
+        old_plan = PLAN.encode().replace(b"First step.", step)
+        path.write_bytes(old_plan)
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "create")
+        path.write_bytes(old_plan.replace(b"- [ ] " + step, b"- [x] " + step))
+        git(root, "commit", "-qam", "tick")
+        path.write_text(PLAN.replace("- [ ] First step.", "- [x] First step."))
+        git(root, "commit", "-qam", "fix encoding")
+        history = items(root)["001-thing"]["history"]
+    assert [event["step"] for event in history if event["event"] == "ticked"] == [step.decode("utf-8", "replace")]
+
+
 def test_json_dates_distinguish_last_file_change_from_the_last_history_event(tmp_path):
     project(tmp_path)
     git(tmp_path, "init", "-q")
@@ -174,6 +200,32 @@ def test_json_dates_distinguish_last_file_change_from_the_last_history_event(tmp
         "created": "2026-11-01T10:00:00Z", "started": "2026-11-02T10:00:00Z",
         "finished": "2026-11-03T10:00:00Z", "changed": "2026-11-04T10:00:00Z",
     }
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.integers(min_value=8, max_value=12), st.sampled_from(["-04:00", "+02:00"]))
+@example(main_hour=8, offset="-04:00")
+def test_json_changed_uses_latest_committer_date_across_merged_branches(tmp_path, main_hour, offset):
+    main_date = f"2026-11-04T{main_hour:02}:00:00{offset}"
+    side_date = "2026-11-04T11:00:00+00:00"
+    with TemporaryDirectory(dir=tmp_path) as directory:
+        root = project(Path(directory))
+        git(root, "init", "-q", "-b", "main")
+        item = "work/1-ready/001-thing"
+        write(root, f"{item}/plan.md", PLAN)
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "create")
+        git(root, "branch", "side")
+        write(root, f"{item}/requirements.md", "Main branch edit.\n")
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "main edit", date=main_date)
+        git(root, "checkout", "-q", "side")
+        write(root, f"{item}/plan.md", PLAN.replace("Why: w.", "Why: side branch edit."))
+        git(root, "commit", "-qam", "side edit", date=side_date)
+        git(root, "checkout", "-q", "main")
+        git(root, "merge", "-qm", "merge side", "side", date="2026-11-06T12:00:00+00:00")
+        changed = items(root)["001-thing"]["changed"]
+    assert datetime.fromisoformat(changed) == max(map(datetime.fromisoformat, (main_date, side_date)))
 
 
 def test_json_author_comes_from_the_event_and_hold_addition_not_committer_or_latest_edit(tmp_path):
