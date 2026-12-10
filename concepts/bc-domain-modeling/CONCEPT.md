@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md)
+test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md); 2026-12-10 release audit: discovery-driven proposal held after one wording retry on Terra low (tests/pressure-glossary-discoverability-results-2026-12-10.md).
 tested: 2026-12-10
 deployed: yes
 ---
@@ -12,7 +12,7 @@ Model-invoked discipline for actively building and sharpening a project's domain
 
 - Terra low passed the asked-for rename proposal with another established glossary. [Evidence](tests/pressure-legacy-rename-proposal-results-2026-12-10.md).
 
-- **Keep the glossary people already use (2026-12-10).** When there is no mapped role, an established `CONTEXT.md` or other glossary stays in place. Propose a rename only if requested or if discovery is blocked; performing a rename still requires explicit agreement. Legacy callers already delegate discovery. The shared hybrid glossary and ADR rules are unchanged.
+- **Keep the glossary people already use (2026-12-10).** When there is no mapped role, an established `CONTEXT.md` or other glossary stays in place. If discovery is blocked, record the proposed name and reason in the handoff; otherwise propose only when requested. Performing a rename still requires explicit agreement. The [release pressure retry](tests/pressure-glossary-discoverability-results-2026-12-10.md) showed that a discovery concern without a candidate name was not enough. Legacy callers already delegate discovery to this owner and need no change. The scaffold role, shared hybrid glossary and ADR rules are unchanged.
 
 - **Glossary stays pure.** `glossary.md` holds concepts and canonical names only — no file paths, schema, or specs. Mixing implementation in is the failure mode that makes the glossary rot and stop being a shared *language*; it's enforced as a rule with a refuted excuse in the pressure tests.
 - **ADR three-part bar.** An ADR is written only when the decision is costly to reverse AND would puzzle a future reader AND reflects a real trade-off. Without the bar, agents emit trivial ADRs that bury the load-bearing ones.
