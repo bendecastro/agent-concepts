@@ -379,6 +379,12 @@ whole or grep its rows to locate a page.
 <!-- END canonical vault read path -->
 """
 
+STEP_COSTS = """## Step costs
+
+| Step | Observed time | Evidence |
+| --- | --- | --- |
+"""
+
 VAULT_AGENTS = """# __SLUG__ Agent Wiki — Maintainer Instructions
 
 > **You are the primary user and maintainer of this wiki.** A human rarely reads it.
@@ -446,6 +452,7 @@ Update the wiki *in the same turn* as the work — not "later," not only when as
   operation and deletes originals only after destination verification.
 - Long research → `.bc-agent/research/`; scratch → `.bc-agent/scratch/`.
 
+""" + STEP_COSTS + """
 ## Maintenance discipline
 
 - Don't invent facts. Unverified ⇒ say so or park it.
@@ -1480,6 +1487,9 @@ __TABLE__
 __DEFAULT_PATH_RULE__
 
 __ROLE_LOOKUP_RULE__
+
+""" + STEP_COSTS + """| Full gate | not measured | — |
+| CI | not measured | — |
 
 ## Work items
 

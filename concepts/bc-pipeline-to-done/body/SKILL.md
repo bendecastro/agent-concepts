@@ -18,7 +18,7 @@ A unit of work comes from one of two sources, and each source page owns choosing
 - **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`) and has items in work-ready.
 - **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote and its GitHub issues carry `ready-for-agent` or `rework-for-agent`. Without a GitHub remote there is no issue source: do not query it or ask about it.
 
-If only one source has ready units, use it. If both do, ask the owner which to drain before preflight; if neither does, report an empty queue and stop. Read only the chosen source page.
+On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight; if neither does, report an empty queue and stop. Read only the chosen source page.
 
 The rules below and the shared contracts are written for one unit of work. Where they say "issue", `#<n>` or `issue-<n>`, read the chosen source's unit and claim key (`issue-<n>` for an issue, `item-<slug>` for a work item); where they name a label, comment or close, do what the source page says instead.
 
@@ -67,13 +67,13 @@ For preflight steps 1–3 (target, publish and claim authorization), read [publi
 8. Verify worktree support and a root outside the checkout, default `${BC_DRAIN_WT_ROOT:-${TMPDIR:-/tmp}/bc-drain-worktrees/$(basename "$PWD")}`. Never build in the main checkout. Fixed-port tooling may require `max-parallel=1`.
 9. Choose persistent recovery root `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/recovery/<repo-key>/` and verify it can be written safely.
 10. If `qmd` is on PATH, load `bc-qmd` and follow its runtime health check for unattended refresh. After a green check, look for a global collection covering the repo and refresh once if covered. An unsuccessful collection lookup is a failed check, not proof that nothing covers the repo: report its diagnostic and skip refresh. If a required check fails, stop preflight as above. Missing `qmd` or no covering collection needs no refresh. Workers search it but never re-index.
-11. Cache full project baseline validation once per base SHA: command, exit status, failing test IDs, concise summary, raw-log path outside the worktree, and content hash. This separates known failures from regressions without paying for a full suite every round.
+11. Before baseline validation or the first launch, recover an interrupted run as below. Then record the chosen source and write the `## Schedule` table itself in the run manifest using `schedule.md` from `bc-safe-runs`. Count the baseline if needed, one final full gate for the batch, one target-branch push if authorized, and one release only if the project's rules call for one. The Schedule names the compatible steps and independent work during the waits; it does not grant publish or release authority. Then cache full project baseline validation once on the recorded starting base SHA: command, exit status, failing test IDs, concise summary, raw-log path outside the worktree, and content hash. Do not run a new baseline for each local landing.
 
 State the run artifact root and the recovery root in the run's opening report, as `bc-durable-subagents` states a run folder before launch.
 
 ## Resuming an interrupted run
 
-If a run was interrupted, read [resume.md](resume.md) after preflight and before the loop.
+If a run was interrupted, read [resume.md](resume.md) at preflight step 11, before deciding whether a baseline or more launches are needed.
 
 ## Select, classify, and claim
 When inspecting existing claim tips, use the Released Claim Marker definition in [resume.md](resume.md).
@@ -93,7 +93,7 @@ Otherwise, atomically claim from the main checkout's tree on the recorded target
 
 Only a push reporting an update of this exact ref to the new claim SHA **and** `git ls-remote` equality with that SHA proves ownership; a successful but up-to-date push is not ownership proof. A lease rejection is a lost race: skip without spending child tokens, as on a failed no-force creation. Without both proofs, do not dispatch. Then apply the source's authorized claim marks.
 
-Once claimed, fetch the recorded target branch from the recorded remote when present and create `bc-drain-work/issue-<n>` in the external worktree root from the fetched tip (or the local target tip for a no-remote run).
+Once claimed, fetch the recorded target branch from the recorded remote when present. If its tip has advanced independently since the recorded base, stop new launches and preserve local work; do not fold in an unreviewed change or force-push. Create `bc-drain-work/issue-<n>` in the external worktree root from the current local target tip, including earlier local landings.
 
 For recovered work, follow [recovery-bundle.md](recovery-bundle.md) only after the claim succeeds. A matching base may restore directly; a changed base requires full diff inspection, validation, and full fresh review.
 
@@ -144,17 +144,14 @@ On deferral, use [recovery-bundle.md](recovery-bundle.md), then record the defer
 
 ## Driver-owned landing
 
-Only after verifying that **every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff**, the driver:
+**Per step.** Keep the deterministic pre-review gate, targeted checks and independent review. Only after verifying that **every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff**, inspect status and commit only that diff on the recorded local target branch, plus the source's progress update (the tick and driver review and targeted-check records for a work item; the linked-item update in [source-issues.md](source-issues.md#landing) for an issue). Record the unit, step, reviewed diff hash and landed commit in the manifest immediately. No full gate or target-branch push here. Hold completed units' claims until batch closeout; coordination refs remain separate under the existing claim authorization. A rebase that changes the reviewed diff invalidates standing approval: validate the new diff and obtain fresh focused approval on both axes before landing it.
 
-1. inspects status and the exact reviewed diff;
-2. runs final relevant/full project validation once (the only full run after the cached baseline);
-3. commits only unit-authored changes using project conventions, plus the source's progress update (for a work item, the builder's tick in the reviewed diff and the driver's `Review:` and `Gate:` lines; for an issue, the work-item update in [source-issues.md](source-issues.md#landing));
-4. verifies authorization for the exact recorded destination; for a no-policy yes, use the current run's manifest without re-asking or extending its scope. A changed destination is not authorized. In local-only mode, skip the publish check and all remote writes;
-5. pushes with `git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values; skips the push in local-only mode;
-6. finishes the unit as the source page says (closes the issue, or finishes the item once its last step has landed);
-7. releases worktree, local branch, and claim only where authorized; preserve any local-only commit on a named branch and report it.
+**Per batch.** When the run ends (including an early stop that would publish), let active children reach a safe boundary. If the batch has local landings, run the full project gate once on the combined clean local target tree, after the last change and before any target-branch push. For every attempt, record the exact command, result and checked commit and tree SHA together in the manifest. If stopping without a passing gate, preserve the unpushed commits and manifest for resume; do not finish the units or push them.
 
-A rebase that changes the reviewed diff changes its hash, so no standing approval covers it: update the base, validate, and obtain fresh focused approval on both axes before push. The driver owns commit/push/close so implementation and rework workers cannot bypass the independent gate.
+- **On failure:** name the step implicated by the failing test IDs, or record that it is unknown. Route a fix through normal targeted validation, independent review and local landing, then rerun the batch gate on the corrected tree. If a fix cannot safely land, stop with the batch unpushed. A cached baseline is not a pass.
+- **On pass:** finish completed work items, including linked items, as the source page says. After the gate, allow only those closeout records and generated index updates, and check them with the project work-index check. Record the publication tip separately if these records advance it; any other tree change needs a new batch gate. Recheck authorization for the exact recorded destination; a no-policy yes applies only to the same run and destination. Push once with `git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values. Record the result. If the push fails, retain the local work and claims; do not close remote issues. In local-only mode, skip the publish check and all remote writes, and report the named local branch. After a successful push, close authorized remote issues and release their claims as the source page says. Follow the project's own release rules once per batch where applicable; a passing gate does not grant release authority.
+
+Release worktrees and local branches only with landing proof, and release claims only when their source closeout is complete or another terminal-state rule below permits it. The driver owns commit/push/close so implementation and rework workers cannot bypass independent review or the batch gate.
 
 For `HUMAN_BLOCKED`, park the unit as the source page says: the owner sees the decision or missing access first, the options and what happens if they pick each, then the exact evidence. Leave SHAs, paths, and commands untouched. Do not load `bc-plain-language`. For `SYSTEMIC_FAILURE`, stop new launches, let active children reach a safe boundary, preserve/classify each unit, and report stale resources rather than guessing or destructive cleanup.
 
@@ -172,7 +169,7 @@ After landing, read [architecture-observation.md](architecture-observation.md) w
 
 ## Stop and report
 
-Stop when the eligible queue drains, `max-iters` is reached, or systemic base/tool/environment failures recur. Let active children return to safe boundaries.
+Stop when the eligible queue drains, `max-iters` is reached, or systemic base/tool/environment failures recur. Let active children return to safe boundaries and apply [batch landing](#driver-owned-landing) before publishing anything.
 
 Write the full report to the run log (a `report.md` in the run artifact root) and give the user a short chat report drawn from it. The run log records: LANDED commits; HUMAN_BLOCKED reasons; REWORK_DEFERRED units and bundle/brief status; SYSTEMIC_FAILURE classifications; blocked/claimed units; recurring-defect packet patches; stop reason; each dispatched child as `role — launched model + thinking — list-API $` plus the child-run total (or `$unavailable` on a row or the total); review/rework rounds; repeated-finding circuit events; baseline/final full-validation counts; per-issue review tier with its reason and any escalation trigger; axes dispatched per round and re-reviews skipped by standing approval; any stale worktrees/claims; and what resume recovered: claims adopted, bundles restored, claims released as untouched, and claims left in place as unaccountable. Add the source page's report lines. Confirm the main checkout is clean.
 

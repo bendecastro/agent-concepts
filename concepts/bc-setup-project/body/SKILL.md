@@ -107,6 +107,8 @@ Archetypes:
    ```
    When previewing the files an archetype creates, read [scaffold-output.md](scaffold-output.md).
 
+   Fill `## Step costs` in `.bc-agent/AGENTS.md` with only slow steps the project has (such as a full gate, CI, a release, or pressure tests). Record elapsed time and its run evidence from existing records or from checks already required for this setup; use `not measured` when no such run was timed. Never start a benchmark just to fill the table. Preserve existing measured rows unless newer evidence supersedes them.
+
    **File accepted starter items after the scaffold.** Copy their text from [starter-items.md](starter-items.md) into the named `work-drafts` or `work-ready` role, filling the stage and date and taking the next item number under its work-item rules. Use an empty `work/order.md` for the first ranking if needed. Write the item files first; run `python3 .bc-agent/scripts/work_index.py --place` to place their names without reordering existing entries. Regenerate the index and check. File the items; do not start them or run any audit during setup, even if the owner says to hurry or asks for the fix now.
 
 7. **Fill validation and layout from recon; apply upgrade notes.** For an existing code, ops or hybrid project, read [existing-project-validation.md](existing-project-validation.md). For any gate installation, including a gate-only request, read `GATE_SCRIPT` and the Full gate section of `VALIDATION` in [scaffold.py](scaffold.py) and adapt that template. In the summary, name the failed input or condition; a stage name, “check failed” or an exit status alone is not a reason. On a new project the stub stays red until the first real test or build command lands; never turn it green with a no-op.

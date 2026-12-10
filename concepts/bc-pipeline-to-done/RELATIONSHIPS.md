@@ -47,8 +47,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
-  Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update. The builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
+- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.

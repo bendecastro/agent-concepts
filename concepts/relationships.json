@@ -1196,13 +1196,22 @@
       "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
     },
     {
+      "from": "bc-safe-runs",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "a project has a Step costs table",
+      "source": "concepts/bc-safe-runs/CONCEPT.md#design-decisions",
+      "reason": "Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table."
+    },
+    {
       "from": "bc-pipeline-to-done",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet",
+      "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update. The builder gets the skill explicitly, and worker and reviewer tasks get its packet line."
+      "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line."
     },
     {
       "from": "bc-dispatching-parallel-agents",

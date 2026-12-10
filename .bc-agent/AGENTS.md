@@ -37,6 +37,15 @@ with `—` as its path, has no home in this project yet: use the skill's own def
 project has one table, so a project that keeps something elsewhere changes one place and
 every skill follows.
 
+## Step costs
+
+| Step | Observed time | Evidence |
+| --- | --- | --- |
+| Local full gate | about 7 min | 0.14.0 drain, `2d2c6e09`: gate log opened 01:10:20 UTC, completion recorded 01:17:48 UTC; this run failed. |
+| CI | 2 min 31 s | [0.14.0 CI run](https://github.com/bendecastro/agent-concepts/actions/runs/48448548406), queued to completed. |
+| Release workflow | 1 min 52 s | [0.14.0 tag workflow](https://github.com/bendecastro/agent-concepts/actions/runs/48455901409), queued to completed, excluding the stranger soak. |
+| Pressure tests | under 3 min 23 s for five dry runs | 0.14.0 [release-audit fixtures](../docs/research/2026-12-10-release-audit-0.14.0.md#rule-changes): masked lane/memory rerun batch launched at 01:04:08 UTC and was complete by 01:07:30 UTC. |
+
 ## Work items
 
 - **Carry on with active work first.** When told to carry on without a named item, read every item

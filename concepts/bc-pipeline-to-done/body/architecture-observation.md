@@ -6,4 +6,6 @@ After successful landing, the driver may include at most one optional structural
 
 **Without the table**, resolve the scaffolded-project inbox at `.bc-agent/research/architecture-observations.md`, or an explicitly declared equivalent path in project instructions. In that inbox the driver writes each new entry by prepending it in the consumer's current newest-first order, so bounded reads cannot hide new observations below older history. This remains a separate driver-owned context-only update after landing, outside the review packet and implementation diff. Report the inbox path and context commit, or report `not persisted` with the reason when the sink is missing or unwritable. Worker follow-ups go in the final report.
 
+If persisting an observation or follow-up, commit it before the batch gate so its tree includes the context update. Do not add it between a passing gate and the batch push.
+
 In both cases, pass the assembled report, review packet, seeded review/rework dispatches, approval, tier, landing, labels, issue state, and observation through an explicit handoff; return report/context copies carrying only the observation while leaving those authority inputs unchanged. This handoff does not dispatch a child and cannot affect review, rework, tier, approval, landing, labels, or issue state.

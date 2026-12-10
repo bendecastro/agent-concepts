@@ -98,7 +98,7 @@ After each rework round the driver computes the new reviewed diff and evaluates 
 
 The axis that raised the findings always re-reviews. An axis holding a standing approval re-reviews only when a trigger fires. The last row is the fail-safe: ambiguity costs one review, never an assumption. A tier-1 approval covers both axes and is invalidated by either axis's trigger.
 
-Before landing, the driver verifies that every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff. Any mismatch—including one caused by a rebase—forces a focused re-review of that axis before push. This is what keeps "both axes approved the landed diff" literally true while removing repeated review of untouched scope.
+Before landing, the driver verifies that every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff. Any mismatch—including one caused by a rebase—forces a focused re-review of that axis before the driver commits the step. This is what keeps "both axes approved the landed diff" literally true while removing repeated review of untouched scope.
 
 ## Focused re-review
 

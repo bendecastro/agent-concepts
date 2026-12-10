@@ -161,6 +161,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolves research, decisions and requirements in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-prototype/CONCEPT.md](../bc-prototype/CONCEPT.md)
 
+- incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — optional, when a project has a Step costs table.
+  Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table.
+  Source: [bc-safe-runs/CONCEPT.md](../bc-safe-runs/CONCEPT.md#design-decisions)
+
 - incoming from [bc-teach](../bc-teach/RELATIONSHIPS.md): depends on this concept's contract — required, when valid teach-host-adapter marker.
   Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default.
   Source: [bc-teach/body/SKILL.md](../bc-teach/body/SKILL.md#hosted-bc-agent-adapter)

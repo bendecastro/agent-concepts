@@ -5,6 +5,8 @@ import re
 import subprocess
 import sys
 
+import pytest
+
 SCAFFOLD = Path(__file__).resolve().parents[1] / "body/scaffold.py"
 
 
@@ -12,6 +14,28 @@ def test_fresh_scaffold_records_package_version(tmp_path):
     subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--slug', 'demo'], check=True)
     version = json.loads((SCAFFOLD.parents[3] / 'package.json').read_text())['version']
     assert (tmp_path / '.bc-agent/.scaffold-version').read_text() == f'agent-concepts {version}\n'
+
+
+@pytest.mark.parametrize(('archetype', 'next_section', 'seed_rows'), [
+    ('code', 'Work items', ['| Full gate | not measured | — |', '| CI | not measured | — |']),
+    ('knowledge', 'Maintenance discipline', []),
+])
+def test_step_cost_table_is_seeded_by_layout_and_preserves_observations(
+    tmp_path, archetype, next_section, seed_rows,
+):
+    command = [sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--slug', 'demo',
+               '--archetype', archetype]
+    subprocess.run(command, check=True)
+    agents = tmp_path / '.bc-agent/AGENTS.md'
+    original = agents.read_text()
+    table = original.partition('## Step costs\n')[2].partition(f'## {next_section}\n')[0]
+    measured = original
+    if table:
+        measured = original.replace(table, table.rstrip() + '\n| Review | 38 s | test-run log |\n\n', 1)
+    agents.write_text(measured)
+    subprocess.run(command, check=True)
+    assert ([line for line in table.splitlines() if line.startswith('|')], agents.read_text()) == (
+        ['| Step | Observed time | Evidence |', '| --- | --- | --- |', *seed_rows], measured)
 
 
 def test_fresh_scaffold_records_ideas_review_and_ignores_reminder(tmp_path):
