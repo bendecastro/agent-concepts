@@ -3120,3 +3120,6 @@ Seven read-only scouts audited all 64 concept bodies, README and guides for rigi
 
 ## [2026-12-10] implement | items 217 to 228 planned and moved to ready
 Every step of the twelve items now has its done-criteria, out-of-scope line and blockers, each item a Schedule; blockers serialise items that edit the same files (kernel, pipeline, durable subagents, setup). Nothing built.
+
+## [2026-12-10] implement | review fixes to the plans of items 217-228
+Two review passes (plan quality, facts) found the blocker chain needed eight drain runs, same-file pairs without order, untested rule branches, and wrong file or test references. Owner chose three drain runs; items rewritten in drafts (run plan in Notes, blockers only across runs, named files and scenarios, split steps).
