@@ -374,7 +374,7 @@ def test_generated_markdown_links_resolve(tmp_path, archetype):
 def test_work_item_template_has_lifecycle_fields_and_no_plan_template(tmp_path, archetype):
     root = _scaffold(tmp_path, archetype)
     text = (root / '.bc-agent/templates/work-item.md').read_text()
-    for field in ('Why:', 'Done when:', 'Stage:', 'Issue:', 'Source:', '## Steps', '## Outcome'):
+    for field in ('Why:', 'Done when:', 'Stage:', 'Issue:', 'Source:', 'Who else runs this:', '## Steps', '## Outcome'):
         assert field in text
     assert 'Status:' not in text
     assert not (root / '.bc-agent/templates/plan.md').exists()

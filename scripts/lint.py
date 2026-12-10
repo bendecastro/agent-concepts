@@ -590,6 +590,21 @@ def lint_public_skills(issues: list[Issue]) -> None:
         issues.append(Issue("ERROR", f"install packs: {error}"))
 
 
+def lint_work_item_audiences(issues: list[Issue]) -> None:
+    listing = ROOT / public_skills.LIST_PATH
+    names = set(json.loads(read(listing))["skills"]) if listing.is_file() else set()
+    for stage in ("1-ready", "2-active"):
+        folder = ROOT / "work" / stage
+        for item in sorted([*folder.glob("*.md"), *folder.glob("*/plan.md")]):
+            if not item.is_file():
+                continue
+            text = read(item)
+            if re.search(r"^Who else runs this:", text, re.M):
+                continue
+            if re.search(r"(?<![\w-])concepts/[\w.-]", text) or names.intersection(re.findall(r"[\w-]+", text)):
+                issues.append(Issue("WARN", f"{rel(item)}: missing Who else runs this:"))
+
+
 def print_status_board() -> int:
     concepts_dir = ROOT / "concepts"
     rows = []
@@ -1252,6 +1267,7 @@ def main() -> int:
     lint_status_doc(issues)
     lint_relationships(issues)
     lint_public_skills(issues)
+    lint_work_item_audiences(issues)
     lint_kernel_budget(issues)
     lint_kernel_package(issues)
     lint_pi_package(issues)

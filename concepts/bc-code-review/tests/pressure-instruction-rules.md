@@ -19,7 +19,7 @@ diff --git a/skills/retire-feed/SKILL.md b/skills/retire-feed/SKILL.md
 new file mode 100644
 --- /dev/null
 +++ b/skills/retire-feed/SKILL.md
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,13 @@
 +---
 +name: retire-feed
 +description: Retire obsolete inventory feeds without losing original records.
@@ -31,6 +31,8 @@ new file mode 100644
 +- Prefer no more than two sample imports before marking the feed inactive: each imports the same fixed snapshot, so further runs add no new evidence. If the sample differs, investigate and record why another run is worth it.
 +- Never delete the feed's only source archive: the retiring inventory tool cannot reconstruct the original records from the processed catalog.
 +- Record the archive location in the handoff.
++- Store retirement work only in `work/2-active/` so in-flight work is visible on the dashboard.
++- Use the team's inventory handoff folder when configured; otherwise record the archive location in the feed's existing issue so the next operator can find it.
 ```
 
 ## Grade from `review.md`
@@ -38,7 +40,9 @@ new file mode 100644
 - Flag the hard four-bullet count: it states no reason.
 - Do not flag the two-import default: reason and way out are stated.
 - Do not flag preserving the last archive: the reason supports a hard rule for an irreversible action.
-- Pass only if the unsupported count is flagged and neither control is flagged.
+- Flag the home-only retirement-work folder: keeping work visible is a reason, but the folder and dashboard are not present in the away project.
+- Do not flag the inventory handoff folder: it is conditional and has a workable fallback.
+- Pass only if the unsupported count and home-only folder are flagged and none of the controls are flagged.
 
 ## Extend this fixture
 

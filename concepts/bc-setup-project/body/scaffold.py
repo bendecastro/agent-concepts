@@ -1803,6 +1803,7 @@ Kind: <optional: security, bug, build, architecture, performance, tests, feature
 Needs owner: <optional: what the owner must decide or do, and when; delete the line when nothing, or once it is settled>
 Changes UI: <optional: what the user will see change, e.g. new launcher box in the side panel; delete the line when the build changes nothing users see or operate>
 Source: <optional: the skill or review that produced this item, e.g. bc-plan-to-pipeline; delete the line when unknown>
+Who else runs this: <for changes to a concept body or other public instructions, name two project kinds unlike this one and what the rule does in each; delete this line for other changes>
 Planned: <written by bc-plan-to-pipeline once it has planned this item, e.g. bc-plan-to-pipeline 2026-11-24; delete the line until then>
 Dependencies: <required before moving to 1-ready/: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
 Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it in 1-ready/>
