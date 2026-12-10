@@ -37,6 +37,7 @@ Skills fit projects unlike this one: rules state what their numbers and formats 
 - Counts and thresholds (test-file size, reviewer count, hypothesis lists, simplification size, slicing, council relays, vault lookup) state what they protect and are defaults; the pipeline may build disjoint units in parallel.
 - Planned work becomes drainable only after an independent plan check approves it or a fact-based skip is recorded in a `Plan review:` header.
 - `bc-setup-project` allocates item numbers provisionally across clones, offers starter items unchecked only where the survey supports them, records a declined timer once, and copies the canonical vault-lookup block.
+- When a glossary file's name stops people from finding it, `bc-domain-modeling` records a specific proposed name and the reason in the handoff.
 
 ## [0.15.0] - 2026-12-10
 

@@ -3156,3 +3156,6 @@ Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 
 
 ## [2026-12-10] implement | drain 217-236 round 4 closed: 219, 224, 225, 226, 228, 232, 236
 219 (defaults-with-reasons blocks; house shape split to 239), 224 (document formats are defaults), 225 (closing report counts foreign entries; mechanical rule failed its frozen test), 226 (counts become defaults), 228 (scaffold fits the project, steps 3-4), 232 (plan review before handoff), 236 (single-acting-case trial failed; guidance kept) done after one blocking review round each and fix-only re-reviews; gate 1075 passed on a6224e1b.
+
+## [2026-12-10] test | 0.16.0 release audit gaps closed (241)
+Eight rule branches without held results got with-rule pressure tests on Terra low; seven held as shipped, the glossary proposal branch held after one retry and review removed an untestable clause. Audit Blockers: None. Gate 1076 passed on 4598f3bf.
