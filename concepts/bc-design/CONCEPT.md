@@ -1,12 +1,14 @@
 ---
 test_kind: pressure
-test_status: partial
-tested: 2026-11-21
+test_status: partial # 2026-12-10: existing design home PASS (tests/pressure-existing-design-home-2026-12-10.md)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-design
 
 ## What it is
+
+- **Prefer the project’s design home (item 222, rigidity and narrowness audit group D).** Seed the scaffold design README only when no home exists; a separate template commit makes setup distinguishable but is not required. The GitLab CLI fixture reused its design conventions. [Pressure results](tests/pressure-existing-design-home-2026-12-10.md).
 
 A cross-surface UI design skill for any visible change, from a single control to a redesign. It starts with task and input needs, established systems and ranked principles, then scales visual critique and capture to the work. Its lean entry points to principles, new work, existing apps and surface-specific capture recipes.
 

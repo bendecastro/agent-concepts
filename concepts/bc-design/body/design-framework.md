@@ -4,7 +4,7 @@ Use this when adding or restyling a control, or recording a design decision, in 
 
 ## Start from the project's design README
 
-Read the project's `docs/design/README.md` first; it lists the project's design pages and checks. If it is missing, copy the `DESIGN_README` text from `bc-setup-project`'s `body/scaffold.py` into `docs/design/README.md` in its own commit; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Current truth vs decision log, Where a rule lives, Before adding or restyling a control, Pages, and Checks. Each project grows its own pages; there is no fixed page list.
+Read and use the project's existing source of truth for design decisions and checks. Only when there is none, default to `docs/design/README.md`: copy `DESIGN_README` from `bc-setup-project`'s `body/scaffold.py`; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Current truth vs decision log, Where a rule lives, Before adding or restyling a control, Pages, and Checks. By default give the initial template its own commit so it is distinguishable from specific decisions; follow the project's commit practice instead when it differs. Each project grows its own pages; there is no fixed page list.
 
 ## Name the part you reuse
 

@@ -7,8 +7,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- depends on `bc-performance-guardrails`'s contract — optional, when baselining a metric; keeping a change in a project with docs/guardrails/README.md.
-  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.
+- depends on `bc-performance-guardrails`'s contract — optional, when baselining a metric; keeping a change in a project with a guardrail for that metric.
+  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home.
   Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)
 
 - depends on `bc-performance-guardrails`'s contract — required, when setting a stop value before the first iteration.

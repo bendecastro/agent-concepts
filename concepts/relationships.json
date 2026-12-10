@@ -780,9 +780,9 @@
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "project has no docs/design/README.md",
+      "when": "using the default because the project has no design home",
       "source": "concepts/bc-design/body/design-framework.md#start-from-the-projects-design-readme",
-      "reason": "A missing design README is created from the template the scaffold writes; the companion does not keep its own copy."
+      "reason": "Only the default design README uses the scaffold template; the project’s established home takes precedence."
     },
     {
       "from": "bc-setup-project",
@@ -1085,9 +1085,9 @@
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "project has no docs/guardrails/README.md",
+      "when": "using the default because the project has no guardrail home",
       "source": "concepts/bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page",
-      "reason": "A missing guardrails page is copied from the GUARDRAILS_README text the scaffold writes; the skill does not keep its own copy."
+      "reason": "Only the default guardrails page uses the scaffold template; the project’s established home takes precedence."
     },
     {
       "from": "bc-setup-project",
@@ -1121,9 +1121,9 @@
       "to": "bc-performance-guardrails",
       "relation": "depends_on_contract",
       "required": false,
-      "when": "baselining a metric; keeping a change in a project with docs/guardrails/README.md",
+      "when": "baselining a metric; keeping a change in a project with a guardrail for that metric",
       "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
-      "reason": "Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page."
+      "reason": "Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home."
     },
     {
       "from": "bc-performance-guardrails",

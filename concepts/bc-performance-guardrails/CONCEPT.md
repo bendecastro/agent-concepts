@@ -1,20 +1,22 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
-tested: 2026-12-09
+test_status: pass # 2026-12-10: existing guardrail home PASS (tests/pressure-existing-guardrail-home-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: guardrails
 
 ## What it is
 
-One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Each project keeps a `docs/guardrails/README.md` page listing its targets, budgets and checks; checks run through the project's existing gate script at the cadence their risks need. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
+- **Use the project’s homes and validation first (item 222, rigidity and narrowness audit group D).** The scaffold page is a fallback, not an additional source of truth. A separate seed commit is a default so readers can distinguish the template from the first limits/checks; the limit and its enforcement still land together. The GitLab fixture used its CI budget and existing make target. [Pressure results](tests/pressure-existing-guardrail-home-2026-12-10.md).
+
+One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Use the project’s existing home for targets, budgets and checks (default: `docs/guardrails/README.md`); checks run through the project’s existing validation entry point at the cadence their risks need. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
 
 ## Design decisions (2026-11-25)
 
 - **Gate lessons (2026-12-09).** A gate timing miss needs a preselected comparison on the same host, with interleaved samples. This is distinct from initial limit calibration and does not change owner limits.
 
-- General method rather than performance only, as its own concept; the project page comes from `bc-setup-project`, mirroring the design framework (`bc-design`'s `design-framework.md` and `docs/design/README.md`): read the page first, copy the scaffold text when it is missing, record a limit as the agent's choice the owner may change, land the page line in the same commit as the check (owner decisions, grill 2026-11-25).
+- General method rather than performance only, as its own concept; the default project page comes from `bc-setup-project`, mirroring the design framework (`bc-design`'s `design-framework.md` and `docs/design/README.md`): read the existing home first, copy the scaffold text only when no home exists, record a limit as the agent's choice the owner may change, land the page line in the same commit as the check (owner decisions, grill 2026-11-25).
 - Agents set every limit themselves: a measured ratchet when none exists, published guidelines for user-facing targets. Asking the owner for a number was rejected because guardrails would then not appear without the owner's effort. Owner-chosen limits are never loosened to make a check pass.
 - Three check kinds (static, artifact, dynamic), cheapest reliable kind first; the kinds and their split follow the research synthesis, and the glossary already defines them.
 - A fixed regression gets its check in the same change even under time pressure; at setup, checks only for stack problems with a named source or past bug, each ratcheted so existing shortfalls do not fail the gate. Why: poteto's practice of turning each found issue into a lint rule, bounded so unsourced checks are not added.

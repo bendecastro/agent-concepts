@@ -11,8 +11,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Explanation diagrams belong to bc-explain-visually, not product UI design.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- depends on `bc-setup-project`'s contract — required, when project has no docs/design/README.md.
-  A missing design README is created from the template the scaffold writes; the companion does not keep its own copy.
+- depends on `bc-setup-project`'s contract — required, when using the default because the project has no design home.
+  Only the default design README uses the scaffold template; the project’s established home takes precedence.
   Source: [body/design-framework.md](body/design-framework.md#start-from-the-projects-design-readme)
 
 ## Incoming

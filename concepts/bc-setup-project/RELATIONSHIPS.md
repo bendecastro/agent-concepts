@@ -113,8 +113,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md)
 
-- incoming from [bc-design](../bc-design/RELATIONSHIPS.md): depends on this concept's contract — required, when project has no docs/design/README.md.
-  A missing design README is created from the template the scaffold writes; the companion does not keep its own copy.
+- incoming from [bc-design](../bc-design/RELATIONSHIPS.md): depends on this concept's contract — required, when using the default because the project has no design home.
+  Only the default design README uses the scaffold template; the project’s established home takes precedence.
   Source: [bc-design/body/design-framework.md](../bc-design/body/design-framework.md#start-from-the-projects-design-readme)
 
 - incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
@@ -145,8 +145,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.
   Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md)
 
-- incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): depends on this concept's contract — required, when project has no docs/guardrails/README.md.
-  A missing guardrails page is copied from the GUARDRAILS_README text the scaffold writes; the skill does not keep its own copy.
+- incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): depends on this concept's contract — required, when using the default because the project has no guardrail home.
+  Only the default guardrails page uses the scaffold template; the project’s established home takes precedence.
   Source: [bc-performance-guardrails/body/SKILL.md](../bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

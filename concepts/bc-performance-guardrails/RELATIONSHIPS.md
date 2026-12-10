@@ -15,8 +15,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   measuring.md names bc-optimize-code as the improvement loop that uses the same method; a verified improvement tightens the limit.
   Source: [body/measuring.md](body/measuring.md)
 
-- depends on `bc-setup-project`'s contract — required, when project has no docs/guardrails/README.md.
-  A missing guardrails page is copied from the GUARDRAILS_README text the scaffold writes; the skill does not keep its own copy.
+- depends on `bc-setup-project`'s contract — required, when using the default because the project has no guardrail home.
+  Only the default guardrails page uses the scaffold template; the project’s established home takes precedence.
   Source: [body/SKILL.md](body/SKILL.md#start-from-the-projects-guardrails-page)
 
 ## Incoming
@@ -29,8 +29,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Target agreement and the pre-regression speed fallback live in targets.md.
   Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md#phase-1-—-build-a-feedback-loop)
 
-- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with docs/guardrails/README.md.
-  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit on the guardrails page.
+- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with a guardrail for that metric.
+  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)
 
 - incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — required, when setting a stop value before the first iteration.

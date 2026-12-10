@@ -29,7 +29,7 @@ If the baseline already meets the stop value, report it and stop.
 4. **Re-measure the metric.** If it didn't beat the baseline by your threshold → **revert**.
 5. **Keep only if BOTH passed.** Record baseline → current → delta and the *kind* of win.
 6. **Re-baseline** against the kept change and repeat while the stop value is unmet and budget remains.
-7. **Tighten the guardrail.** If the project's `docs/guardrails/README.md` has a limit on this metric, tighten it to the new value plus its noise allowance in the same commit as the kept change (never one the page marks as the owner's choice; mention that one in the report instead).
+7. **Tighten the guardrail.** If the project's existing guardrail home has a limit on this metric, tighten it there to the new value plus its noise allowance in the same commit as the kept change (never a limit marked as the owner's choice; mention that one in the report instead).
 
 ## Guards — the failure modes this exists to prevent
 

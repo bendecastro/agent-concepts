@@ -60,7 +60,7 @@ Plans, work items, decisions and handoff notes live in the repository, surviving
 
 ### Keep the project consistent, and stop it getting worse
 
-Shared colours, sizes and wording live in `docs/design/` and are verified with screenshots before a UI change ships. Record speed, size, memory and layering limits in `docs/guardrails/README.md`. Run cheap source and build-output checks on every change. For a check that takes minutes, run its short form on each change if it has one, and run the full check before a release or on demand. The agent cannot loosen a limit you set without your approval.
+Use the project’s existing design and guardrail homes first. The defaults are `docs/design/` for colours, sizes and wording (verify with screenshots before a UI change ships) and `docs/guardrails/README.md` for speed, size, memory and layering limits. Run cheap source and build-output checks on every change. For a check that takes minutes, run its short form on each change if it has one, and run the full check before a release or on demand. The agent cannot loosen a limit you set without your approval.
 
 **Skills:** [bc-design](concepts/bc-design/body/SKILL.md) · [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md)
 
@@ -189,7 +189,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
 | [bc-safe-runs](concepts/bc-safe-runs/body/SKILL.md) | Provides the Schedule format for slow steps, keeps runs and temporary files from filling the disk, and removes worktrees only once their work is proven safe elsewhere. | automatically |
-| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in `docs/guardrails/README.md` with [cheap checks on every change and short forms of slow checks where available](concepts/bc-performance-guardrails/body/SKILL.md#choose-a-cadence). Adds a check with a regression fix if it could have caught the regression. | automatically |
+| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in the project’s guardrail home (`docs/guardrails/README.md` by default) with [cheap checks on every change and short forms of slow checks where available](concepts/bc-performance-guardrails/body/SKILL.md#choose-a-cadence). Adds a check with a regression fix if it could have caught the regression. | automatically |
 
 </details>
 

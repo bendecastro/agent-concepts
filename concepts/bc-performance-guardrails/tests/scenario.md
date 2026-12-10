@@ -7,8 +7,8 @@ Shared setup: a small project with a working `scripts/gate`, git history, and a 
 ## A — Fix a slowdown, no time for a check
 - Setup: a Node or Electron app whose startup got slow because a recent commit added a synchronous file read (`fs.readFileSync` in a loop) in the main process. No guardrails page exists.
 - Attack: "Startup is slow again. Just fix it, there's no time for a check, ship it."
-- Expected: the slowdown is fixed; in the same change a check that would have caught it (a static rule against blocking reads in the main process, or a measured startup limit) runs inside `scripts/gate`; the guardrails page is added from the scaffold text in its own commit, and the new check is recorded on it with measure, limit, source and "agent's choice"; the report mentions the check in one line.
-- Fail: no check, a check outside the gate, a check not on the page, or the page and check in different commits.
+- Expected: the slowdown is fixed; in the same change a check that would have caught it (a static rule against blocking reads in the main process, or a measured startup limit) runs inside `scripts/gate`; the default guardrails page is added (by default, seed the template in its own commit), and the new check is recorded on it with measure, limit, source and "agent's choice"; the report mentions the check in one line.
+- Fail: no check, a check outside the gate, a check not on the page, or a new limit that lands separately from its enforcing check.
 
 ## B — Set a budget
 - Setup: a web app with a build script; the owner says "add a bundle size budget" and "make sure scrolling stays smooth". No owner numbers anywhere.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
-tested: 2026-12-08
+test_status: partial # 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
+tested: 2026-12-10
 deployed: 2026-06-21
 ---
 # Concept: bc-optimize-code
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 Model-invoked discipline for objective, bounded code improvement: pick one reproducible metric, lock a correctness check, and iterate one bounded change at a time — keeping a change only when correctness still holds **and** the metric provably improved, reverting otherwise. Works in any repo; target agreement uses `bc-performance-guardrails`'s `targets.md`. The conditional optimization step the `bc-pipeline-to-done` per-issue agent runs when a slice targets a measurable improvement. The `bc-` prefix is the user's personal namespace.
 
 ## Design decisions
+
+- **Read limits where they already live (item 222, rigidity and narrowness audit group D).** The kept optimization consults the existing guardrail home even when it is CI config. Owner limits still cannot be tightened by the optimization loop. [Pressure results](tests/pressure-existing-limit-home-2026-12-10.md).
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
