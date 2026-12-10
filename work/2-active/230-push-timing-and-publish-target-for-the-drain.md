@@ -1,4 +1,5 @@
 # Push timing and publish target for the drain
+Held by: pi drain-217-236 since 2026-12-10 12:22 UTC
 
 Why: Three changes to when and where `bc-pipeline-to-done` pushes, and to which claims it leaves alone, were planned inside items 217 and 222. Two reviews in a row found push and claim states the plans had not modelled, so they were taken out of those items (2026-12-10). They govern an action that cannot be undone and need their own design.
 Done when: a repository whose only remote is not named `origin` can be drained and published under the same authorization rules as today; the drain's report names fresh issues it skipped only because of the `automated` label; the publish checker gives the missing-policy answer when there is no policy even if PyYAML is absent, and still refuses when a policy exists and PyYAML is absent. The earlier push is not built.
