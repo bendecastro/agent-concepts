@@ -1,4 +1,5 @@
 # Durable subagents: keep the core hard, loosen what rides along
+Held by: pi drain-217-236 since 2026-12-10 11:07 UTC
 
 Why: `bc-durable-subagents` protects against losing work, and its core is right, but three rules reach further than that purpose: a finished result must be integrated "before any other dispatch" (which blocks sending a reviewer first), the closing inventory lists every worktree in the repository including other people's, and gate and review must overlap even when they are not independent.
 Done when: a finished result is secured at once (patch or commit recorded and verified) while landing may wait for review; the closing inventory covers this run's worktrees and branches and only counts others; gate and review overlap is a default; manifest before dispatch, async fan-out, per-child artifacts and recover-before-relaunch are unchanged and still hold under their pressure tests.

@@ -1,4 +1,5 @@
 # Skills work without this repository's layout and tools
+Held by: pi drain-217-236 since 2026-12-10 11:07 UTC
 
 Why: About fifteen skills stop, stall or report "empty" when the project lacks something this repository has: the scaffolded `work/` table, Git worktrees, GitHub, `docs/guardrails/README.md`, `scripts/gate`, subagents, a second model vendor, Pi's handoff fields. Strangers' projects keep these things elsewhere or not at all.
 Done when: each skill below uses the project's existing home or tool first, offers the scaffold's as a default when none exists, and without it continues in one line instead of stopping; each step has an away scenario on a project unlike this one; no skill reports an unsupported setup as "empty" or "nothing to do".
