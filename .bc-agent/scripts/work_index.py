@@ -1551,9 +1551,17 @@ def closeout_boundary(git: Git, configured: str | None) -> tuple[str, str] | Non
     return boundary, prefix.strip()
 
 
-def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[str, str | None]]:
-    """(item path from the repository root, closeout commit or None when pending) for each item now in
-    3-done/ whose latest move there came after the boundary or is not committed yet."""
+class Closeout(NamedTuple):
+    path: str
+    commit: str | None
+    evidence_blob: str | None
+
+
+def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[Closeout]:
+    """Find the latest transition into done after rollout and the archived evidence now in HEAD.
+
+    Pending closeouts have neither a closeout commit nor a committed evidence blob.
+    """
     item_file = re.compile(rf"^{re.escape(prefix)}3-done/(?:\d{{4}}-\d{{2}}/)?({ITEM_PREFIX}[^/]+?)(?:\.md|/plan\.md)$")
     now = {}
     for folder in archive_folders(work, "3-done"):
@@ -1561,15 +1569,19 @@ def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[st
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if (work / rel).is_file():
                 now[item_name(rel)] = prefix + rel
-    committed = {m.group(1) for path in (git.out("ls-tree", "-r", "--name-only", "--full-tree", "HEAD", "--",
-                                                  f"{prefix}3-done") or "").split("\n") if (m := item_file.match(path))}
-    found: dict[str, tuple[str, str | None]] = {name: (path, None) for name, path in now.items() if name not in committed}
+    committed = {}
+    tree = git.out("ls-tree", "-rz", "--full-tree", "HEAD", "--", f"{prefix}3-done") or ""
+    for entry in tree.split("\0"):
+        metadata, _, path = entry.partition("\t")
+        if m := item_file.match(path):
+            committed[m.group(1)] = (path, metadata.split()[-1])
+    found = {name: Closeout(path, None, None) for name, path in now.items() if name not in committed}
     # Merge commits list their changes against the first parent, so a move made inside a merge counts.
     log = git.out("log", "--format=%x01%H", "--diff-merges=first-parent", "-M", "--name-status", "--diff-filter=ADR", f"{boundary}..HEAD", "--",
                   f":(top){prefix}3-done") or ""
     for chunk in log.split("\x01")[1:]:
         lines = chunk.split("\n")
-        added, removed = {}, set()
+        added, removed = set(), set()
         for line in lines[1:]:
             fields = line.split("\t")
             if len(fields) < 2:
@@ -1577,11 +1589,11 @@ def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[tuple[st
             if fields[0][:1] in "DR" and (m := item_file.match(fields[1])):
                 removed.add(m.group(1))
             if fields[0][:1] in "AR" and (m := item_file.match(fields[-1])):
-                added[m.group(1)] = fields[-1]
-        for name, path in added.items():
-            if name not in removed and name in now and name in committed:
-                found.setdefault(name, (path, lines[0].strip()))
-    return sorted(found.values(), key=lambda pair: item_sort_key(item_name(pair[0])))
+                added.add(m.group(1))
+        for name in (added - removed) & now.keys() & committed.keys():
+            path, blob = committed[name]
+            found.setdefault(name, Closeout(path, lines[0].strip(), blob))
+    return sorted(found.values(), key=lambda closeout: item_sort_key(item_name(closeout.path)))
 
 
 def latest_record(records: list[dict]) -> dict | None:
@@ -1641,24 +1653,24 @@ def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) 
     return changed - (candidates & release_paths)
 
 
-def closeout_errors(git: Git, path: str, closeout: str | None, prefix: str, policy: CloseoutPolicy) -> list[str]:
+def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutPolicy) -> list[str]:
     """Why one item's closeout lacks evidence covering its final code; empty when it is covered."""
-    where = f"closeout {closeout[:12]}" if closeout else "pending closeout"
+    path, closeout_commit, evidence_blob = closeout
+    where = f"closeout {closeout_commit[:12]}" if closeout_commit else "pending closeout"
     label = f"{path} ({where})"
-    if closeout:
-        text = git.out("show", f"{closeout}:{path}") or ""
-        final = closeout
+    final = closeout_commit or "HEAD"
+    if evidence_blob is not None:
+        text = git.out("cat-file", "blob", evidence_blob) or ""
     else:
         top = Path((git.out("rev-parse", "--show-toplevel") or ".").strip())
         text = read_text(top / path)
-        final = "HEAD"
 
     def code(paths: set[str]) -> list[str]:
         return sorted(p for p in paths if p not in policy.ignored_paths and (
             p in policy.tested_markdown or not (p.startswith(prefix) or p.endswith(".md"))
             or p.endswith(".md") and p.rpartition("/")[0] in policy.tested_markdown_folders))
 
-    if not closeout:
+    if not closeout_commit:
         status = git.out("status", "--porcelain", "-z", "--untracked-files=all", "--no-renames") or ""
         dirty = code({entry[3:] for entry in status.split("\0") if len(entry) > 3})
         if dirty:
@@ -1683,6 +1695,8 @@ def closeout_errors(git: Git, path: str, closeout: str | None, prefix: str, poli
     source = f"Review: {review['text']}" if review else f"Base: {base_record['text']}"
     if base is None:
         return [f"{label}: base {base_text} in `{source}` does not resolve to one commit"]
+    if base == closeout_commit:
+        return [f"{label}: base {base_text} in `{source}` must precede the closeout"]
     if not git.reaches(base, final):
         return [f"{label}: base {base_text} in `{source}` is not reachable from the closeout"]
     changed = code(git.changed(base, final))
@@ -1742,7 +1756,7 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
                             "closeout evidence check skipped: no git history with the rollout boundary here "
                             "(configured boundary not found, single-commit snapshot, shallow clone or not a git repository); run --check in a full clone")]
     boundary, prefix = found
-    # A cached verdict depends on the code and project policy as well as the closeout commit.
+    # Unrelated later commits don't change either the proof endpoint or the archived evidence blob.
     script = Path(__file__).read_bytes()
     cache_version = hashlib.sha256(script + b"\0" + config_bytes).hexdigest()
     cache_path = (git.out("rev-parse", "--git-path", CLOSEOUT_CACHE) or "").strip()
@@ -1754,14 +1768,14 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
         cached = set()
     passed = set()
     errors = []
-    for path, closeout in closeouts(git, boundary, prefix, work):
-        key = f"{cache_version} {closeout} {path}"
-        if closeout and key in cached:
+    for closeout in closeouts(git, boundary, prefix, work):
+        key = f"{cache_version} {closeout.commit} {closeout.evidence_blob} {closeout.path}"
+        if closeout.commit and key in cached:
             passed.add(key)
             continue
-        found_errors = closeout_errors(git, path, closeout, prefix, policy)
+        found_errors = closeout_errors(git, closeout, prefix, policy)
         errors += found_errors
-        if closeout and not found_errors:
+        if closeout.commit and not found_errors:
             passed.add(key)
     if cache and passed != cached:
         try:

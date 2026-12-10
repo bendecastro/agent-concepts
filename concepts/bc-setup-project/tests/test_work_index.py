@@ -937,7 +937,7 @@ release_subject = 'release: [0-9]+'
     result = run(root, "--check")
     assert (result.returncode, result.stderr) == (0, "")
     cache = root / ".git/work-index-closeout-cache"
-    assert cache.read_text().split()[2] == "work/3-done/2026-12/002-new.md"
+    assert cache.read_text().split()[3] == "work/3-done/2026-12/002-new.md"
 
     config.write_text(settings.replace('"make verify"', '"make different"'))
     result = run(root, "--check")
