@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), approve with notes, notes folded in 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 20:03 UTC
 
 ## Requirements
 
@@ -61,4 +60,8 @@ Held by: pi 01a26185 since 2026-12-10 20:03 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Done 2026-12-10. The run manifest now keeps the owner's run-wide instructions word for word under `## Owner instructions`, with one open todo pointing to it, and every child packet copies it. A parent may take an already-stated recommendation only under an explicit quoted grant, recording a `DECISION:` line and answering the open inbox entry (single home: `bc-durable-subagents`); destroying data, publishing beyond policy, quoted restrictions and decisions without a recommendation still wait. The drain checks parked drafts before claiming ready work; the scaffold's `Waiting on owner:` rule and MIGRATIONS.md were updated; seven callers' fallbacks carry one clause.
+Review: bc-drain-reviewer (anthropic/claude-opus-5-5) block, then fix round 1 verified by fix-verifier (claude-sonnet-5-5), approve.
+Gate: pass scripts/gate at aa1f6f21 2026-12-10
+Rounds: 1
+Pressure: Terra low, 8/8 with-rule after one wording retry (packet heading boundary); blind phase B did not discriminate (documented). Results: `concepts/bc-durable-subagents/tests/pressure-owner-instructions-results-2026-12-10.md`.

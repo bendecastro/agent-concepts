@@ -3168,3 +3168,6 @@ Contrastive worked example tested on both authoring fixtures (Terra low): blind 
 
 ## [2026-12-10] test | 240 size review packets to the tool budget (dropped)
 Sizing default discriminated on the budgeted case (blind 1 reviewer for 6, with-rule pairs) but failed the frozen away grade twice (plan named the inapplicable default). Candidate removed; evidence in bc-dispatching-parallel-agents tests; item dropped with a reopen note.
+
+## [2026-12-10] implement | 242 owner run instructions survive compaction
+Owner instructions quoted verbatim in the manifest with one pointer obligation, copied into child packets; explicit grant lets a parent take a stated recommendation with a DECISION: record (durable home), drain settles parked drafts first, scaffold rule and migration note updated. Pressure 8/8 with-rule (Terra low, one retry); gate pass at aa1f6f21.
