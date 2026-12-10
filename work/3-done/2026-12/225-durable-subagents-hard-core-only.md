@@ -1,5 +1,4 @@
 # Durable subagents: keep the core hard, loosen what rides along
-Held by: pi drain-217-236 since 2026-12-10 11:07 UTC
 
 Why: `bc-durable-subagents` protects against losing work, and its core is right, but three rules reach further than that purpose: a finished result must be integrated "before any other dispatch" (which blocks sending a reviewer first), the closing inventory lists every worktree in the repository including other people's, and gate and review must overlap even when they are not independent.
 Done when: a finished result is secured at once (patch or commit recorded and verified) while landing may wait for review; the closing inventory covers this run's worktrees and branches and only counts others; gate and review overlap is a default; manifest before dispatch, async fan-out, per-child artifacts and recover-before-relaunch are unchanged and still hold under their pressure tests.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a team controller that must have independent review before anything touches the integration tree; a shared repository where colleagues keep their own worktrees.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 1 blocking reviews, 1 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -37,4 +41,6 @@ Who else runs this: a team controller that must have independent review before a
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Durable subagents keep the hard core (a finished result is secured at once) and loosen what rides along. The closing inventory's foreign-entry clause failed its frozen test with the owner's preferred mechanical dirty-or-base rule, so the recorded fallback shipped: the closing report counts every worktree and branch outside the run and names none of them. The superseded fixture is marked historical and the release hold is removed.
+
+Spent: 9h 55m active, 192.6M tokens, $70.87 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

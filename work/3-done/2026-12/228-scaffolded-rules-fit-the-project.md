@@ -1,5 +1,4 @@
 # Scaffolded project rules that fit the project
-Held by: pi drain-217-236 since 2026-12-10 17:20 UTC
 
 Why: `bc-setup-project` writes rules into a stranger's project that assume this repository: a GitHub Actions workflow always, fixed run-time budgets that block feature work after two slow runs, an item that cannot be dropped unless it passes, an agent-spend estimate from local transcripts on every closed item, numbering that assumes one canonical checkout, starter items chosen by whether source code exists, a permanent TODO when a timer is declined, and a vault lookup that treats search order as authority.
 Done when: the scaffold keeps the project's existing CI and writes its workflow only where the project already uses GitHub Actions or the user accepts the offer; budgets are a default the project sets; dropping an item needs a reason, not a pass; spend estimates appear only where the project tracks them; numbering has a stated path for several clones; starter items are proposed from the survey; a declined timer leaves no standing work; existing scaffolded projects get a migration note.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a GitLab or self-hosted operations repository with its own CI; a team of five numbering items from several clones.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 2 blocking reviews, 1 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -40,4 +44,6 @@ Who else runs this: a GitLab or self-hosted operations repository with its own C
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Scaffolded project rules now fit the project: CI is an adapter (a workflow only where GitHub Actions is used or the user accepts it), budgets are defaults, dropping needs a reason and what remains rather than a pass, the spend line is written only when measured, clones allocate numbers provisionally with a merge-time check, starter items are offered unchecked only where the survey supports them, a declined timer is recorded once, and the vault lookup copies the canonical `bc-wiki-maintain` block byte for byte. `MIGRATIONS.md` tells earlier projects what changed; nothing is removed from them automatically.
+
+Spent: 1h 56m active, 39M tokens, $15.22 (estimated; pi 12 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

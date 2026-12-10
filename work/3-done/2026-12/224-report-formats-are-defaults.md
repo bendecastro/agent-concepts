@@ -1,5 +1,4 @@
 # Reports and documents are defaults, not requirements
-Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Several skills require a document whatever the size of the result: a standalone dark-theme HTML report in four audit skills, an HTML recap after every `bc-teach` lesson, a glossary entry for every new public name, a test-seam sign-off before a PRD draft, a rename proposal on every `bc-domain-modeling` run. The owner likes HTML reports and wants them kept as the default, not forced.
 Done when: each of these states who the document is for, keeps the current format as the default, and lets the agent use another form when the reader cannot open it, asked for something else, or the result fits in a few lines, saying which in one line; ordinary runs still produce the HTML report.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a learner taking five-minute lessons over SSH or voice (cannot open HTML); a team whose audit result is three lines for a chat thread.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -41,4 +45,6 @@ Who else runs this: a learner taking five-minute lessons over SSH or voice (cann
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Audit, architecture, usability and lesson documents keep their standalone HTML as the default and say who it is for; a chat summary is allowed when the reader cannot open the file or asked for something shorter, with the reason stated. Domain terms and PRD assumptions are recorded only where they help. Ordinary runs still wrote the HTML report in every fixture; the reader's theme preference has a reading check and the naming and domain recording branches have their own fixtures. Deferred with reasons in Notes: a runway boundary for non-HTML audits and two comparisons that showed no arm difference.
+
+Spent: 3h 7m active, 65.4M tokens, $23.59 (estimated; pi 14 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

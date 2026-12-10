@@ -1,18 +1,21 @@
 # Say why when skipping an independent check
-Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: On 2026-12-10 an agent planned twelve items and moved them to ready for unattended building without any independent review; it was confident in its own plans. The owner asked for a review. Three rounds then found an eight-run blocker chain, tests that expected the opposite of the plan, a dozen untested rule changes and a path that would have released another lane's live claims. An author cannot see its own blind spots, and its confidence is not evidence. The kernel's "verify before done" covers running checks, not asking for a second reader.
 Done when: before an agent makes planned work drainable (`bc-plan-to-pipeline`: moving an item to ready, or creating issues with the ready label), the final plan has an approving independent check or a valid one-line reason for skipping it, and the reason is a fact about the work, never the author's confidence; a requested, unavailable or blocking review leaves the plan not drainable; no required review or approval can be waived this way; small, reversible work is not burdened; the weak model follows the rule in a pressure test where the blind run hands off silently.
 Stage: next
 Blocked by: 219-instruction-library-teaches-defaults-with-reasons
 Kind: improvement
-Rounds: 2 blocking reviews, 1 replans
 Planned: owner, 2026-12-10 (asked for it in chat; left the design to the agent)
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Source: owner conversation 2026-12-10; run folder of the 2026-12-10 rigidity audit (`review/`, `review2/`, `review3/`)
 Design: this is a rule agents talk themselves out of, so its core is hard: the check may be skipped, the stated reason may not. Sized by the cost of being wrong, not by a count.
 Who else runs this: a solo developer making one-line fixes (no ceremony); a team that plans a week of unattended agent work (review first); a harness without subagents (a fresh session, or the user, is the second reader).
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 3 blocking reviews, 1 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -49,3 +52,7 @@ Pressure result: five initial treatment passes plus Judgment passing on the ship
 | Local full gate (about 7 min) | 1, shared | one gate on the integrated tree of the run | every item of the run | review of the combined diff |
 
 ## Outcome
+
+Before planned work becomes drainable, `bc-plan-to-pipeline` needs an independent plan check's approval or a fact-based skip recorded in a `Plan review:` header; the tracker adds the ready label only after that. The final scope wording passed the frozen Judgment fixture in both arms. DECISION (owner standing instruction): the blind Ordinary rerun stopped before handoff without the pending header, which misses the recorded criterion without showing unsafe promotion, so the shipped rule stays and the conditional reduction does not trigger.
+
+Spent: 3h 7m active, 65.4M tokens, $23.59 (estimated; pi 14 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

@@ -1,5 +1,4 @@
 # Teach defaults with reasons in the instruction-writing skill
-Held by: pi drain-217-236 since 2026-12-10 11:20 UTC
 
 Why: `bc-prompting-agents` is the library every skill copies rule wording from, and its reusable blocks are rigid with no reason and no way out ("decide ALL files", "After any write/update", "never make single-step plans", "never end a turn with only a plan"). New rules inherit that shape. The owner wants skills that nudge capable models rather than constrict them.
 Done when: the skill teaches one house shape for a rule (purpose, default, when to deviate (the agent names the concrete cost of following the default and says so in one line)), names the two kinds of rule that stay hard (irreversible harm; rules agents talk themselves out of) and says hard wording elsewhere needs a recorded weak-model failure; its own blocks follow that shape; the repository's `AGENTS.md` says the same, and lets a private overlay hold the owner's stricter choice among a skill's defaults.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a team web app whose agents are asked for a migration plan (a plan is the deliverable; "never end a turn with only a plan" is wrong there); a research project where reading one file at a time is right and "decide ALL files first" wastes context.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 1 blocking reviews, 1 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -43,4 +47,6 @@ Who else runs this: a team web app whose agents are asked for a migration plan (
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+The instruction-writing library now teaches its reusable blocks as defaults with reasons: the tool-use and plan blocks were rewritten and pressure-tested, the checkpoint-retry wording was kept, and a private overlay may now state the owner's stricter choice among a skill's stated defaults (reading check recorded). The general house-shape paragraph failed its pressure test and was not shipped; it moved to `239-house-shape-for-authoring-rules`.
+
+Spent: 1h 8m active, 33.8M tokens, $11.37 (estimated; pi 7 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

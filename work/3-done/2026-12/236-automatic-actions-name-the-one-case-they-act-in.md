@@ -1,5 +1,4 @@
 # Plans for automatic actions name the one case they act in
-Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Three times in one planning session (2026-12-10) a plan that added an automatic action to the drain was written as a list of the states it could meet, and each independent review found a state the list had missed: nine blocking reviews in all, on a two-step item and two single steps. Each loop ended only when the plan was rewritten as "act in the one case with nothing left over; in every other case do what happens today". The planner has no default that says to try that shape first.
 Done when: `bc-plan-to-pipeline`'s state-model guidance says to try the single-acting-case shape first for an automatic action, with its reason and when to leave it; a blind planner on the pressure-test model lists cases and the same planner with the rule names one acting condition; a change whose value lies in the leftover cases still gets a full state model.
@@ -13,6 +12,11 @@ Planned by: pi · anthropic/claude-fable-5-2
 Design: a default with its reason and a way out, not a hard rule. It lives beside the state model because that is where a planner already is when a change touches a process with many end states.
 Plan review: reviewer (anthropic/claude-opus-5-5), 2026-12-10: design sound, not ready as written; every finding was a wording or fixture correction and all were applied as the reviewer worded them. Not rechecked: the owner limited these plans to one review (2026-12-10).
 Who else runs this: a team adding auto-merge to a release script; an operations team adding an automatic restart to a runbook; a solo developer adding auto-save. None of them has this repository's drain.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -37,4 +41,6 @@ Pressure result: Judgment passed and Away passed on the allowed wording retry. O
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+The single-acting-case shape was tried for automatic actions in `bc-plan-to-pipeline`'s state-model guidance. The ordinary treatment fixture missed the acting-condition bar, so under the owner's standing instruction the existing guidance was kept and the trial recorded (`tests/pressure-single-acting-case-results-2026-12-10.md`).
+
+Spent: 3h 7m active, 65.4M tokens, $23.59 (estimated; pi 14 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

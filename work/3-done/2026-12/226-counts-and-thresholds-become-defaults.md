@@ -1,5 +1,4 @@
 # Counts and thresholds become defaults with reasons
-Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Many skills state a number or fixed arrangement as a rule: about 25 tests or 60 s per file as a review finding, a simplification pass unless fewer than 10 changed lines, 3 to 5 hypotheses, a reviewer's two-command cap, top three search hits, five relay items, the strongest model for a map, every prefactor as its own first slice, two parallel reviewers for every review, one worker whenever there is one driver, fixed critique rounds, 16-hex canvas IDs, every typography hit a defect. The numbers stand in for a purpose the agent could apply directly.
 Done when: each listed rule states what the number protects and keeps the number as an example or default with a way out; `bc-json-canvas` accepts any ID the format allows; the `bc-code-review` check added by `217-structure-work-around-time-sinks` finds none of these when run over the changed bodies; pressure tests show the purposes still hold on ordinary fixtures.
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: an embedded project whose tests share one device (splitting files and parallel runners add churn); a documentation project with one operator and two unrelated units (serialised for no reason).
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at ec09cc41..a6224e1b 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1075 passed, 5 skipped, 77 subtests passed) on tree a6224e1b, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -44,4 +48,6 @@ Who else runs this: an embedded project whose tests share one device (splitting 
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Test-file size, reviewer count, simplification size, hypothesis lists, slicing, council relays, validation style and the vault lookup now state what their number protects and keep it as a default with a stated way out; the pipeline may build disjoint units in parallel and review is bounded by evidence. The vault-lookup sentence passed its bounded-lead and inconclusive branches unchanged, and the codebase-design versus minimal-solution conflict is resolved. Deferred with reasons in Notes: disjoint write sets for work-item builders and the preflight cap in remote-claim mode.
+
+Spent: 3h 7m active, 65.4M tokens, $23.59 (estimated; pi 14 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

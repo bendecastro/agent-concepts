@@ -3153,3 +3153,6 @@ Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 
 
 ## [2026-12-10] implement | drain 217-236 round 3 closed: 227, 230; 228 parked
 227 (verification sized to the project) and 230 (sole non-origin publish remote, fail-closed policy read) done; 228 steps 1-2 landed (CI adapter, budgets/drop/spend), parked for steps 3-4 behind 226; review fixes re-reviewed OK, gate 1073 passed on 9ca62fa4
+
+## [2026-12-10] implement | drain 217-236 round 4 closed: 219, 224, 225, 226, 228, 232, 236
+219 (defaults-with-reasons blocks; house shape split to 239), 224 (document formats are defaults), 225 (closing report counts foreign entries; mechanical rule failed its frozen test), 226 (counts become defaults), 228 (scaffold fits the project, steps 3-4), 232 (plan review before handoff), 236 (single-acting-case trial failed; guidance kept) done after one blocking review round each and fix-only re-reviews; gate 1075 passed on a6224e1b.

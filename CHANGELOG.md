@@ -27,6 +27,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - The README and guides offer a light path first, say the pipeline opens no pull requests, and separate consumer steps from contributor steps.
 - The kernel's inbox sentence applies only when an inbox is configured; GitHub 403 errors are reported as a plan limit only when GitHub says so; search registration skips cleanly when qmd is absent.
 - `bc-seo` ranks findings by the outcome agreed for the project and never invents a figure; `bc-self-improve` no longer blocks a new review on unrelated open reports.
+- Reusable instruction blocks in `bc-prompting-agents` are defaults with reasons; a private overlay may state the owner's stricter choice among a skill's stated defaults.
+- Audit, architecture, usability and lesson documents keep standalone HTML as the default and name their reader; a chat summary is allowed when the reader cannot open the file or asks for less. Domain terms and PRD assumptions are recorded only where useful.
+- The durable-subagents closing report counts worktrees and branches outside the run instead of naming them.
+- Counts and thresholds (test-file size, reviewer count, hypothesis lists, simplification size, slicing, council relays, vault lookup) state what they protect and are defaults; the pipeline may build disjoint units in parallel.
+- Planned work becomes drainable only after an independent plan check approves it or a fact-based skip is recorded in a `Plan review:` header.
+- `bc-setup-project` allocates item numbers provisionally across clones, offers starter items unchecked only where the survey supports them, records a declined timer once, and copies the canonical vault-lookup block.
 
 ## [0.15.0] - 2026-12-10
 
