@@ -5,7 +5,7 @@ description: Storage-safe test runs, scratch folders, temporary safety copies, w
 
 # Safe runs
 
-Rules for working without exhausting disk or memory or losing recovery material. The test-run and scratch rules derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
+Rules for working without exhausting disk or memory or losing recovery material. The kernel's Storage safety and Verification sections set the floor; this skill owns the runner and platform defaults. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
 
 For a written plan or run manifest, see [the Schedule format](schedule.md).
 
@@ -13,14 +13,13 @@ For a written plan or run manifest, see [the Schedule format](schedule.md).
 
 <!-- repeated-text-allow: agent-kernel — this module restates the kernel's Verification rule for agents that run without the kernel -->
 - Before adding a wrapper or applying a general run rule, read the project’s documented procedure and check whether it already handles the concern. If the runner offloads its own stages, invoke it as documented and let it offload those stages; do not wrap the whole runner in another offload. Otherwise use the documented wrapper where one applies. Why: moving the whole run can change the environment the checks need.
-- Use the project’s test runner. For pytest, use the guarded runner the project or machine names (otherwise plain `pytest`), with the selected interpreter for uv/venv projects. Never supply a custom `--basetemp`, including through `PYTEST_ADDOPTS` or project addopts. Why: the guarded runner owns temporary storage and its retention; a custom `--basetemp` bypasses it.
-- Tests and test helpers you write or change delete every temporary file and folder they create (temp dirs, browser profiles, fixtures in the OS temp dir), including on failure. Use pytest’s `tmp_path` for fixtures; for other runners point temp and build output at scratch and clean it up. After the run, compare the project's temp-dir footprint before and after (count or size of its prefix) and fix any leak. Why: in one project tests left about 14,000 folders (2.5 GB) in a 7.7 GB RAM-backed `/tmp`, filling it and crashing two agent runs mid-task.
+- Use the project’s test runner. For pytest, use the guarded runner the project or machine names (otherwise plain `pytest`), with the selected interpreter for uv/venv projects. Leave `--basetemp` unset by default, including in `PYTEST_ADDOPTS` and project addopts. Do not override a guarded runner's temp root: the runner owns temporary storage and retention.
+- Tests and test helpers you write or change delete every temporary file and folder they create, including on failure. Prefer pytest's `tmp_path` for fixtures; for other runners point temp and build output at scratch. When cleanup is uncertain or runs are large or concurrent, measure the project's temp footprint before and after (prefix count or size) and fix any leak. Why: one project leaked about 14,000 folders (2.5 GB), filling a shared temp disk and crashing two agent runs.
 - Run targeted tests while working. Workers and reviewers never run the full suite or full gate, even when a project page says to: the session that integrates runs it once per integrated tree (and once per base where a workflow needs a baseline) and records the command, result and exact tree identity; everyone else reuses that record, and reviewers repro findings with targeted tests. Why: each full run costs minutes, and parallel agents multiply the cost without adding evidence.
 
 ## Scratch folders
 
-<!-- repeated-text-allow: agent-kernel — this module restates the kernel's Storage safety rule for agents that run without the kernel -->
-Make scratch folders (prototypes, throwaway projects, build output, logs; not durable run folders) with `mktemp -d` and no path argument, which uses `$TMPDIR`, or in a git-ignored folder inside your worktree. Never type `/tmp/` into a command, a `CARGO_TARGET_DIR` or a worker's task unless the user named that exact path. Delete the scratch folder before you finish. Why: `/tmp` may be a small RAM-backed disk that also holds agent runner state; one Rust build there took 5.7 GB of 7.7 GB and three agent runs died without a log line.
+Use an isolated scratch folder for prototypes, throwaway builds and logs, not for durable run records. On Unix, default to `mktemp -d` with no path argument when `$TMPDIR` is suitable, or a git-ignored directory inside the worktree; avoid hardcoding `/tmp/` in commands, environment variables or worker tasks. On other platforms use the runner or platform's equivalent for isolated scratch. Never build on a small shared temp disk; delete disposable scratch before finishing. Why: a build can fill the same disk that holds other workloads and the agent's own run state.
 
 ## Temporary safety copies
 
@@ -44,7 +43,7 @@ Put the concrete heavy-job concurrency limit in every worker task, including how
 
 Children do not load this skill on their own. Copy this line into every worker or reviewer task:
 
-> Use the project’s test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.
+> Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.
 
 ## Removing a worktree or branch
 

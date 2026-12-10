@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - depends on `agent-kernel`'s contract — required, when any invocation.
-  The module derives from the kernel's Storage safety and Verification sections (targeted tests, shared full-suite evidence); a kernel change to those rules must update the module and its callers' one-line fallbacks.
+  The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — optional, when a project has a Step costs table.

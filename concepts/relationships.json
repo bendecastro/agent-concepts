@@ -1337,7 +1337,7 @@
       "required": true,
       "when": "any invocation",
       "source": "concepts/bc-safe-runs/body/SKILL.md",
-      "reason": "The module derives from the kernel's Storage safety and Verification sections (targeted tests, shared full-suite evidence); a kernel change to those rules must update the module and its callers' one-line fallbacks."
+      "reason": "The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line."
     },
     {
       "from": "bc-safe-runs",
