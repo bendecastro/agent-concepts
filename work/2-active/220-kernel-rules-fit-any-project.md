@@ -1,4 +1,5 @@
 # Kernel rules that fit any project
+Held by: pi drain-217-236 since 2026-12-10 10:40 UTC
 
 Why: The kernel is injected into every session of every user, and three of its rules are sized for this repository: workers and reviewers "never run the full suite or full gate, even when a project page says to"; storage safety names pytest `--basetemp`, `mktemp -d`, `/tmp/` and a footprint scan after every test run; and it tells the agent to "proactively ask whether to push" after local-only work.
 Done when: the three rules are reworded within the kernel's 113-line cap so that a small project's full suite may be the targeted check and a project's own assignment wins, scratch safety is stated as an outcome with the pytest and Unix specifics in `bc-safe-runs`, and the push question is asked only when publishing is part of the request; the same full-suite wording is aligned in `bc-safe-runs` and the `bc-durable-subagents` worker packet; the packaged kernel copies are regenerated; pressure tests hold the hard cores (no duplicated expensive runs, no publishing without consent, cleaned scratch).

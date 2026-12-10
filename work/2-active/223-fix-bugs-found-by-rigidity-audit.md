@@ -1,4 +1,5 @@
 # Fix the plain bugs the rigidity audit found
+Held by: pi drain-217-236 since 2026-12-10 10:40 UTC
 
 Why: The audit met defects that are neither rigid nor narrow wording: the wiki search tokenizer keeps only ASCII letters, `bc-seo` ranks by revenue for sites with no commercial goal, an open `bc-self-improve` report about one project blocks a review of another, and two stale or contradictory lines.
 Done when: the wiki search matches accented, Cyrillic and Japanese queries; `bc-seo` ranks against the site's agreed outcome; `bc-self-improve` surfaces open decisions and proceeds on unrelated scope; `index.md` (herdr) and `bc-plan-to-pipeline` (slicing approval) no longer contradict their sources.
