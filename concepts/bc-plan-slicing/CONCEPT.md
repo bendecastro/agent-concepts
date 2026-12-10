@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-plan-to-pipeline/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
+test_status: partial # 2026-12-10 Terra low passed both prefactor treatments (../bc-pipeline-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-plan-to-pipeline/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbable **vertical tracer-bullet slices**, dependency-ordered, and finalized by the agent without stopping for human approval. Holds the reusable *slicing* behavior; it does NOT publish and does NOT touch any parent issue. The user-invoked `bc-to-tickets` wraps it with GitHub publication, and `bc-plan-to-pipeline` publishes its output as part of the planning run.
 
 ## Design decisions
+
+- **Slice only meaningful enabling work separately (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed prefactor-first split. A shared or independently verifiable prefactor merits the extra handoff; one that only enables one slice belongs with that slice. The planning pipeline still consumes the same slice and Schedule formats. [Pressure results](../bc-pipeline-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md).
 
 - **Slicing returns execution facts, not drain runs (owner decision, 2026-12-10, item 231).** Call out an item that changes its own gate, shared-file overlap, and slow steps in Notes; only true ordering goes in `Blocked by:`. The driver decides drain-run count. Safe Runs still owns the Schedule of operations. [Pressure results](../bc-plan-to-pipeline/tests/pressure-planner-records-run-facts-results-2026-12-10.md).
 

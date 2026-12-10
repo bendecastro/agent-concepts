@@ -50,7 +50,7 @@ A tier-1 reviewer applies both scopes in one pass and must not silently drop eit
 
 ## Reproduction budget
 
-Run reproduction commands only **after** forming a specific candidate Critical or Important finding, and only to prove or refute that named finding—at most two commands per finding. Exploratory command runs before a hypothesis exists are the main way review cost escapes its bound. Never run the full project suite; the driver owns cached baseline and final full validation. Drop refuted hypotheses silently rather than reporting them.
+Run reproduction commands only **after** forming a specific candidate Critical or Important finding, and only to prove or refute that named finding. Run at most two commands per finding by default: exploratory runs are how review cost escapes its bound. If exactly one named evidence gap remains and one more command can settle it, name both the gap and the extra command in the evidence and run it. If more is needed, stop running commands; the verdict is `changes_requested`, not `approved`. In the standard JSON use an Important evidence-gap finding whose `evidence` says `untested: review incomplete` and names the unresolved checks, without asserting the suspected defect is real. Never run the full project suite; the driver owns cached baseline and final full validation. Drop refuted hypotheses silently rather than reporting them.
 
 ## Output
 

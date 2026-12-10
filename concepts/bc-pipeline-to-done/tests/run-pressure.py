@@ -572,7 +572,7 @@ assert_(set(tier1_out)=={'verdict','findings','axes_covered'} and all(set(f)>={'
 assert_(review_tier(False,{},False,any(f['severity']=='critical' for f in tier1_reject['findings']),current=1)==2,'tier-1 critical did not escalate')
 dump('20/review-tiers.json',{'cases':{k:{'tier':v[0]} for k,v in tier_cases.items()},'one_way':True,'recorded_before_dispatch':True,'tier1_approval_covers_both_axes':True,'tier1_output':tier1_out,'tier1_escalating_output':tier1_reject,'reported_per_issue':True})
 
-# Reproduction budget: no command before a named finding, at most two per finding, never the full suite.
+# Ordinary reproduction budget: no command before a named finding, at most two per finding, never the full suite.
 repro_log=[{'phase':'read','cmd':'cat diff.patch','finding':None,'reproduction':False},
  {'phase':'read','cmd':'sed -n 1,40p tool.sh','finding':None,'reproduction':False},
  {'phase':'hypothesis','cmd':None,'finding':'F1 important: restart semantics','reproduction':False},
@@ -1189,7 +1189,7 @@ def work_item_source_scenarios(core,items):
         'source-work-items.md::claim_with_remote': all(r in claim for r in (
             'whole item','`refs/heads/bc-drain-claims/item-<slug>`','same no-force','Released Claim Marker')),
         'source-work-items.md::claim_without_remote': all(r in claim for r in (
-            'Without a Git remote','only one driver','the committed `git mv` from work-ready to work-active is the claim','build one item at a time')),
+            'Without a Git remote','the committed `git mv` from work-ready to work-active is the claim','core single-driver scheduling rule','claim each item before dispatch','parallelize only disjoint builds','land one step at a time')),
         'source-work-items.md::build_steps_in_order': all(r in build for r in (
             'one builder','steps in order','one worktree','each step','full review','tick',"reruns the project's work index script")),
         'source-work-items.md::park': all(r in park for r in (
@@ -1209,7 +1209,7 @@ wi_mutations={
     'ready-folder-removed':('it is in work-ready','','source-work-items.md::eligibility'),
     'blockers-removed':('every item named on its `Blocked by:` line is in work-done','','source-work-items.md::eligibility'),
     'remote-ref-removed':('`refs/heads/bc-drain-claims/item-<slug>`','','source-work-items.md::claim_with_remote'),
-    'single-driver-removed':('build one item at a time','','source-work-items.md::claim_without_remote'),
+    'serial-landing-removed':('land one step at a time','','source-work-items.md::claim_without_remote'),
     'step-order-removed':('steps in order','','source-work-items.md::build_steps_in_order'),
     'index-regen-removed':("reruns the project's work index script",'','source-work-items.md::build_steps_in_order'),
     'waiting-line-removed':('`Waiting on owner: <question>`','','source-work-items.md::park'),

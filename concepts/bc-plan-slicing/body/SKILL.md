@@ -23,7 +23,7 @@ Break the plan into tracer-bullet slices. Each slice is a thin vertical slice th
 - A completed slice is demoable or verifiable on its own.
 - An ordinary slice fits one fresh agent context window; split it before it needs a handoff.
 - Size for the executor's whole ticket lifecycle, not implementation alone: consider audit + build + independent review + likely rework and explain fit in qualitative scope/risk terms. When risk or interaction breadth makes an end-to-end slice implausible to verify and rework safely, split at independently verifiable behavior boundaries; never hand back work you judge unsafe to verify and rework as one slice as agent-ready. This is a sizing judgment, not a numeric drain-readiness gate: child-token totals and former token thresholds do not determine whether work is drain-ready. Do not invent per-slice token estimates; classify fit qualitatively from scope, compatibility surface, external semantics, migration risk, and likely rework.
-- Any prefactoring is its own first slice.
+- Put prefactoring in its own first slice when several slices need it or it has meaningful verification of its own. Otherwise fold it into the slice that uses it so a small enabling edit does not need a separate handoff.
 </vertical-slice-rules>
 
 ### 4. Check the breakdown yourself, then finalize
