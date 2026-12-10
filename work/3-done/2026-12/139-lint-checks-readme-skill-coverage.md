@@ -13,7 +13,7 @@ Ready for agent: yes
 Built by: pi · openai-codex/gpt-6.2-sol:medium
 Review: pass on the scope the first review approved (review: no findings on 139; re-reviews 1 and 2 blocked on HTML-comment handling, which was cut from scope by owner choice).
 Gate: pass — `scripts/gate` (through the machine's offload wrapper) (897 passed, 5 skipped, 69 subtests passed) on tree e84f2cce, 2026-12-09.
-Rounds: 2 blocking reviews; stop rule fired; owner chose to cut scope
+Rounds: 2 blocking reviews, 0 replans (stop rule fired; owner chose to cut scope)
 Reviewed by: pi · openai-codex/gpt-6.2-sol:high
 
 ## Requirements

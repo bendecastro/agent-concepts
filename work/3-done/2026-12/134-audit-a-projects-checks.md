@@ -12,7 +12,7 @@ Planned by: pi · anthropic/claude-fable-5-2
 Ready for agent: yes
 Review: pass (independent reviewer: merge after must-fixes; 1 must-fix and 3 should-fix, all fixed by the integrating session in 2d950b66; picks on master 04609c56..2d950b66).
 Gate: pass — `scripts/gate` (through the machine's offload wrapper) (880 passed, 5 skipped) on tree 4069075c, 2026-12-08.
-Rounds: 1 review, fixes not re-reviewed (wording and record changes only)
+Rounds: 1 blocking review, 0 replans (fixes not re-reviewed: wording and record changes only)
 
 ## Requirements
 
