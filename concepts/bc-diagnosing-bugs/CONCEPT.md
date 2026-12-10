@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun
+test_status: partial # 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun
 tested: 2026-12-10
 deployed: 2026-06-21
 ---
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 Model-invoked debugging discipline for hard bugs and performance regressions: build a tight red-capable feedback loop, reproduce/minimise, rank falsifiable hypotheses, instrument, fix with regression coverage, and clean up.
 
 ## Design decisions
+
+- **Rank hypotheses to match the evidence (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed range that can encourage padding. Several ranked probes prevent anchoring when evidence is ambiguous; one suffices where the cause is already indicated. The repro gate, performance targets, seam handoff and TDD regression handoff are unchanged. [Pressure results](../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md).
 
 - **Gate lessons (2026-12-09).** Reproduce a flaky test long enough to distinguish a premature assertion from a product race. A completion signal makes the test honest; it cannot substitute for a product fix.
 

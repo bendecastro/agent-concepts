@@ -46,7 +46,7 @@ Run the loop and watch it go red. Confirm it matches the user's symptom, then sh
 
 ## Phase 3 — Hypothesise
 
-Generate 3–5 ranked falsifiable hypotheses before testing any. Format each as:
+When the cause is ambiguous, rank several falsifiable hypotheses before testing any so the first plausible story does not become the diagnosis. If the evidence already points to one cause, state and test that one hypothesis rather than padding the list. Format each as:
 
 > If `<cause>` is true, then `<probe/change>` will make `<prediction>` happen.
 

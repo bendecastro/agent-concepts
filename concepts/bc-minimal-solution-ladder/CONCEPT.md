@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-12-08
+test_status: pass # 2026-12-10 sizing: Terra low passed ordinary and away treatment (pressure-simplification-and-hypotheses-results-2026-12-10.md)
+tested: 2026-12-10
 deployed: 2026-08-17
 ---
 # Concept: bc-minimal-solution-ladder
@@ -9,6 +9,8 @@ deployed: 2026-08-17
 Model-invoked discipline for deciding **how much to build** before writing code: an ordered ladder (need it at all → already in this codebase → stdlib → native platform feature → installed dependency → one line → minimum that works), stopped at the first rung that holds, with an absolute never-simplify list and a marker convention for deliberate corner-cuts. Adapted from DietrichGebert/ponytail.
 
 ## Design decisions
+
+- **Size the finished-diff pass by complexity (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a line count masking new abstractions. Keep the pass for broad changes or meaningful new structure; skip only mechanical edits that do not warrant a separate look. The worker/integrator division for the drain and subagent-driven development is unchanged. [Pressure results](tests/pressure-simplification-and-hypotheses-results-2026-12-10.md).
 
 - **Adapted, not vendored — because the conflicts had to be arbitrated locally.** Precedent split: `herdr` and `notebooklm` keep upstream bodies verbatim (they are references to someone else's tool), while `obra-superpowers` and the Pocock skills were rewritten into local canon (they are disciplines that must interoperate with the rest of this workspace). This is the second kind: three of its rules pull against existing concepts, and a verbatim copy would leave an agent holding two instructions and no precedence.
 - **Renamed from `ponytail`.** The upstream name is a persona joke, opaque cold. Local convention is descriptive dash-case. The user's trigger phrases (`"ponytail"`, `"be lazy"`, `"yagni"`, `"simplest solution"`) are preserved in the skill `description` so the words people actually say still fire it. `lazy-ladder` was the user's first choice, rejected as still under-descriptive; `solution-sizing` rejected because "sizing" reads as estimation.

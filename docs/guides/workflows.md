@@ -71,7 +71,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **When:** each time something is broken, throws, fails or got slower and the cause is not obvious.
 - **Start:** `/bc-diagnosing-bugs`, or say "diagnose" or "debug" and describe the symptom.
 - **What it asks:** steps to reproduce, only if it cannot build them itself. It shows its ranked guesses at the cause so you can redirect it.
-- **What you get:** first a command that fails on this exact bug. The agent will not change code on a guessed cause until that command exists. Then three to five testable hypotheses, a fix, a regression test written before the fix where the code allows one, and removal of temporary debug logging. If no good place for the test exists, it recommends an architecture review of that spot.
+- **What you get:** first a command that fails on this exact bug. The agent will not change code on a guessed cause until that command exists. Then one testable hypothesis if the evidence points to a cause, or several ranked hypotheses if it does not, followed by a fix, a regression test written before the fix where the code allows one, and removal of temporary debug logging. If no good place for the test exists, it recommends an architecture review of that spot.
 - **Example:** "Diagnose: exporting a report with an empty date range crashes." The agent writes a test that reproduces the crash, ranks causes, checks them one at a time, fixes the bug and keeps the test.
 
 ### bc-code-review
