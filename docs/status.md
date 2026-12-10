@@ -25,9 +25,9 @@ tested. See the concept's `## Tests` section for what is missing.
 | [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-10 | 2026-11-15 |
 | [bc-audit-tests-and-ci](../concepts/bc-audit-tests-and-ci/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-10 | yes |
-| [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-11-24 | yes |
+| [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-11-24 | yes |
-| [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-11-28 | yes |
+| [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-10 | yes |
@@ -54,7 +54,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-to-tickets](../concepts/bc-to-tickets/CONCEPT.md) | pressure | 2026-07-16 | yes |
 | [bc-triage](../concepts/bc-triage/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-21 |
 | [bc-using-git-worktrees](../concepts/bc-using-git-worktrees/CONCEPT.md) | pressure | 2026-12-10 | yes |
-| [bc-wiki-maintain](../concepts/bc-wiki-maintain/CONCEPT.md) | pressure | 2026-11-28 | 2026-08-23 |
+| [bc-wiki-maintain](../concepts/bc-wiki-maintain/CONCEPT.md) | pressure | 2026-12-10 | 2026-08-23 |
 | [bc-work-sync](../concepts/bc-work-sync/CONCEPT.md) | pressure | 2026-12-08 | 2026-11-16 |
 | [bc-writing-plans](../concepts/bc-writing-plans/CONCEPT.md) | pressure | 2026-12-10 | yes |
 

@@ -161,7 +161,7 @@
       "required": true,
       "when": "generating the canonical vault read block for learning, knowledge and hybrid",
       "source": "concepts/bc-setup-project/body/scaffold.py",
-      "reason": "The generated read block mirrors the maintenance skill's installed wiki_search.py invocation and tracked-only read rules; a drift test compares the blocks byte for byte."
+      "reason": "The generated read block must mirror the maintenance skill’s installed wiki_search.py invocation and bounded lookup rules, including directly reading a known untracked page without staging it; a drift test compares the blocks byte for byte."
     },
     {
       "from": "bc-setup-project",
@@ -1689,7 +1689,7 @@
       "required": true,
       "when": "every council performance audit",
       "source": "concepts/bc-council-audit-performance/body/SKILL.md",
-      "reason": "Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain."
+      "reason": "Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain. Unexamined advisor views contribute neither confirmation nor dispute; the performance audit keeps its full-roster denominator."
     },
     {
       "from": "bc-council-audit-performance",

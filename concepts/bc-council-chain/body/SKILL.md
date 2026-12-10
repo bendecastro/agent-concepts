@@ -36,7 +36,7 @@ If an advisor's sandbox cannot read the run directory (some external harnesses c
 
 Do the chain's pre-reading yourself. Then launch one `scout` to map the code into a file in the run directory, recording what the chain's map contents name. Every claim needs a `file:line`.
 
-Run every map scout (one, or several splitting a large codebase) on a strong model with high reasoning effort: the overlay's model if it names one, otherwise the strongest model you can run, rather than the scout role's default route. Why: every advisor judges from this map, so its depth sets the ceiling for the whole review. If that model is unavailable, use the next best, and say so in chat and in the report's roster section.
+Default to the strongest available model with high reasoning effort for a broad or uncertain map: every advisor judges from it, so missing context compounds. Use the overlay’s model if named; otherwise a cheaper route is enough for a small, straightforward map when it can meet the same citation and coverage bar. Record why you chose the cheaper route or fell back from an unavailable model in chat and in the report’s roster section.
 
 Advisors receive the map plus read access to the tree. They judge the map; they verify against the code only what they cite. Why: when each advisor scans on its own, disagreements come from what each happened to read rather than from judgment.
 
@@ -48,11 +48,11 @@ Give every advisor the same brief: the map path, the chain's brief extras, its f
 
 First check every `file:line` in the advisors' candidates: the file exists and has that line. Mark a claim whose citation does not resolve as unverified and do not count it as evidence; if it was the candidate's only evidence, ask that advisor for the right citation in pass 2. Why: in the first live run an advisor cited a test file that does not exist, and nothing caught it.
 
-Deduplicate by the chain's duplicate rule. When two candidates target the same thing but differ in what they claim or recommend, keep both: that is a disagreement, not a duplicate. Build a matrix: one row per candidate, one column per advisor, holding that advisor's strength or "not proposed".
+Deduplicate by the chain's duplicate rule. When two candidates target the same thing but differ in what they claim or recommend, keep both: that is a disagreement, not a duplicate. Build a matrix: one row per candidate, one column per advisor, holding that advisor’s strength or “not proposed” until pass 2.
 
 ## 5. Pass 2: cross-examination
 
-Resume each advisor with the candidates it did not propose (curated per `bc-council-mode`, at most five relayed claims per advisor). For each, it must answer one of:
+Resume each advisor with selected candidates it did not propose, curated per `bc-council-mode`: usually up to five to bound reading, with named reasons if more can change the outcome. After pass 2, change each “not proposed” cell for a candidate that advisor never received to **unexamined**; it is neither a confirmation nor a dispute. For each relayed candidate, the advisor must answer one of:
 
 - **Confirm** with a strength of its own, and a refinement wherever it has one: a corrected premise, a narrower or safer direction, or a sharper reproduction, each with `file:line` evidence.
 - **Dispute** with code evidence (`file:line`) showing the problem is absent or the direction is wrong.

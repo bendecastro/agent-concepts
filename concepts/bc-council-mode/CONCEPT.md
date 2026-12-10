@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
-tested: 2026-11-28
+test_status: partial # 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-council-mode
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked protocol for a bounded, parent-supervised advisor council on a decision with real tradeoffs: 2–4 read-only `council-*` advisors write independent structured reports, the parent relays curated disputed claims for one cross-examination round (a third only on request), and the parent alone writes the decision memo. Ships with a `/council` prompt for Pi and example advisor profiles.
 
 ## Design decisions
+
+- **Limit relay by decision value, not just count (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a rigid count that can drop decisive evidence. Five normally bounds reading; a concise additional relay is justified by what it can change. Mark omitted views unexamined, not disputed. The chain reads this same relay rule; durable launch and the chains’ orchestration and ranking rules remain in their owners. [Pressure results](../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md).
 
 - **Adopted from the `pi-subagents` package (2026-11-24, owner decision).** The owner is making the council a central part of the workflow. Left in the package, it changed with every unpinned `pi-subagents` update and could not be edited; the owner's private skills also depend on its roster cap, fallback and relay rules. Changes from upstream are listed below; everything else is verbatim.
 - **Pi-specific mechanics stay.** The steps rely on `pi-subagents` workflow scripts (`runs.all`), resumable runs and `outputSchema`. When upstream changes those, compare against the version recorded under Provenance and update this copy.

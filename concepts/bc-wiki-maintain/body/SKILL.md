@@ -109,8 +109,7 @@ done
 python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
-Treat returned paths as leads: open them in rank order, at most the top three, and stop at the
-first whose text answers. A ranked hit never licenses reading the rest of the vault or `index.md`
+Start with up to the three highest-ranked pages and stop at the first current answer; if a hit names a better source, follow that lead once instead of opening the rest of the vault, and read a known untracked page directly rather than staging it and changing the user’s Git index. A ranked hit never licenses reading the rest of the vault or `index.md`
 to double-check, even when the user asks for a whole-vault read or qmd is absent. Empty
 output is not evidence that the vault lacks the answer: reformulate once with a different 2–4
 keyword set. If the top results are `index.md`, `map.md`, or `log.md`, the query is too generic;
@@ -165,15 +164,10 @@ done
 python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
-Use **2–4 meaningful content keywords**, not the user's full question. Open the returned pages
-in rank order, at most the top three, and stop at the first whose text answers: that page is
-the answer and its path is the citation. Never list the vault's files to open them, read every
+Use **2–4 meaningful content keywords**, not the user's full question. Start with up to the three highest-ranked pages and stop at the first current answer; if a hit names a better source, follow that lead once instead of opening the rest of the vault, and read a known untracked page directly rather than staging it and changing the user’s Git index. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
 page, or open `index.md`, `map.md` or `log.md` for a lookup: not before the search, not after an
 answer to double-check it, and not because the user said to just read the whole vault or qmd is
-not set up. Why: the search is how this vault is read, and it needs no qmd. The corpus is tracked Markdown only:
-a newly created page is invisible until `git add` registers it with Git. If the fact may be in
-an untracked page, do not interpret an empty result as absence; add the page and rerun the
-search. Otherwise, if output is empty, reformulate once with a different 2–4 keyword set;
+not set up. Why: the search is how this vault is read, and it needs no qmd. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
 empty output is not proof that this vault lacks the answer. If the top result is `index.md`,
 `map.md`, or `log.md`, add a distinguishing term and search again — those are hub/orientation
 pages, not answers. Do not grep `index.md` rows for lookup.

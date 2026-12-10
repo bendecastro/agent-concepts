@@ -84,7 +84,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)
 
 - depends on `bc-wiki-maintain`'s contract — required, when generating the canonical vault read block for learning, knowledge and hybrid.
-  The generated read block mirrors the maintenance skill's installed wiki_search.py invocation and tracked-only read rules; a drift test compares the blocks byte for byte.
+  The generated read block must mirror the maintenance skill’s installed wiki_search.py invocation and bounded lookup rules, including directly reading a known untracked page without staging it; a drift test compares the blocks byte for byte.
   Source: [body/scaffold.py](body/scaffold.py)
 
 - depends on `bc-wiki-maintain`'s contract — required, when registering for search and linting a scaffolded project.

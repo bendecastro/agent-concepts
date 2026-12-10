@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-council-chain` — required, when every council performance audit.
-  Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain.
+  Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain. Unexamined advisor views contribute neither confirmation nor dispute; the performance audit keeps its full-roster denominator.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-council-mode` — required, when every council performance audit.

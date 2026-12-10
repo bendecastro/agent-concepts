@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
-tested: 2026-11-24
+test_status: partial # 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-council-chain
@@ -9,6 +9,8 @@ deployed: yes
 The shared recipe every `bc-council-<job>` skill loads to run a parent skill through the advisor council: roster from whoever is on the council today, one shared map, pass 1 independent candidates, citation-checked merge, pass 2 cross-examination, advisor fallbacks and sandbox-copy cleanup. Each chain supplies only its job-specific parts, listed in the body's "What a chain must define". Not run directly.
 
 ## Design decisions
+
+- **Size the shared map and retain unexamined views (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed scout route and relay cap. A broad map warrants strong reasoning because every advisor inherits its coverage; a small obvious map can meet the same bar cheaply. Missing relay is not a recorded view. Performance retains the full roster denominator, counts only affirmatives and demotes only for actual evidence-backed disputes: two Strong views out of three can still be Strong when the third is unexamined and target-scale evidence holds. Other chain-specific ranking, launch/resume, roster and pass caps stay unchanged. [Pressure results](tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md).
 
 - **Extracted at the second chain (owner plan `work/3-done/2026-11/019-council-find-bugs.md`, decision 6, 2026-11-24).** `bc-council-find-bugs` would have been the second copy of these steps; the second copy is the moment to extract. The steps were moved from `bc-council-improve-architecture` without behaviour change; only the job-specific parts (map contents, candidate format, duplicate rule, agreement rule, report, filing) stayed in that chain. The rationale for each moved step (shared map, shares-of-N thresholds, strong map scout, citation check, sandbox copy) is recorded in [bc-council-improve-architecture](../bc-council-improve-architecture/CONCEPT.md), where those decisions were made.
 - **Explicit chain interface.** The body lists what a chain must define, so a new chain is written against a checklist rather than by copying an existing chain.
