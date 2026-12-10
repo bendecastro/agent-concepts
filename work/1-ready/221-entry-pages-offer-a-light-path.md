@@ -1,0 +1,39 @@
+# README and guides: a light path and honest limits
+
+Why: The pages a stranger reads before installing present the full scaffold, plan and pipeline loop as the way in, state rules more strictly than the skills do ("Every change starts with a failing test", fresh review for every change, guardrails "run on every change"), and hide limits a team must know (the pipeline lands on trunk and opens no pull requests). Manual-harness users are given contributor duties.
+Done when: the README opens with a path for small or one-off work (one skill, a normal session, no scaffold) with a docs or research example; the three overclaims match the skills; packs are described as bundles, not minimums; setup output is described per project kind; the pipeline guide states up front what it requires (Git, local-only or authorised target-branch landing, no PR-first delivery); `bootstrap.md` and `harnesses.md` separate consumer steps from contributor steps.
+Stage: now
+Blocked by: nothing
+Kind: docs
+Source: rigidity and narrowness audit 2026-12-10, group C; entry findings 1 to 8
+Planned: owner answers 2026-12-10 (all ten groups filed; formats stay defaults; public skills carry defaults, the owner's stricter choices live in private preferences or overlays)
+Dependencies: none new
+Planned by: pi · anthropic/claude-fable-5-2
+Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
+Who else runs this: a person maintaining a small documentation site; a protected-branch team whose changes must enter through approved pull requests.
+
+## Notes
+
+- Policy for every step: rules against irreversible harm and rules agents talk themselves out of stay hard; everything else is a default with its reason and a way out. Hard wording elsewhere only when the stranger model fails the ordinary fixture with the nudge; record that result in the concept's `CONCEPT.md` so it can be loosened later.
+- Tests grade outcomes: an ordinary fixture where the default must still happen, and a judgment fixture where following it to the letter is wrong. The stranger model is the one named in the private pressure-test config; run blind and with the rule.
+- If a pressure test shows a nudge fails where this item expected it to hold, keep the old hard wording for that rule, record the evidence, and go on; that is a result, not a blocker.
+- Every step: update `CONCEPT.md` (decision, evidence, status frontmatter), `concepts/relationships.json` when a contract or edge changes, and regenerate the generated views. No step changes a rule this item does not name.
+
+## Steps
+
+- [ ] **Light path and overclaims.** Blocked by: nothing. `README.md`: a short section above the workflow for small or non-code work (pick one skill, use it in a normal session; one docs or research example); label the scaffold, plan and pipeline loop as the opt-in path for sustained queued work; suggest the session retrospective after friction and say it is Pi only. Reword the test-first, review and guardrail sentences in `README.md` and `docs/guides/workflows.md` to what `bc-tdd`, `bc-code-review` and `bc-performance-guardrails` actually require. Done when the README names the light path before the loop and the three sentences match the skills' own wording of when they apply. Out of scope: changing any skill; the README skill table (lint-checked).
+- [ ] **Packs, setup output, pipeline limits.** Blocked by: nothing. `docs/guides/install-packs.md` and README: a pack is a bundle for one workflow; single skills work alone. `docs/guides/workflows.md`: list what setup writes per archetype (code, operations, learning, knowledge), saying a gate and CI are for code projects. `docs/guides/pipeline.md`: at the top, what the pipeline requires and that it lands on the target branch and opens no pull requests; point PR-first teams at standalone planning and review. Done when each page states these facts in its first screen and they match the scaffold and pipeline bodies as they are today. Out of scope: making the pipeline open pull requests; changing packs.
+- [ ] **Consumer and contributor steps.** Blocked by: nothing. `docs/guides/bootstrap.md`, `docs/guides/harnesses.md`: consumer prompts carry no canon-editing or deploy-recording duties; move those under a contributor heading. Done when a consumer following either page is never told to edit canon, `index.md` or the log. Out of scope: adding harnesses or changing deploy mechanics.
+- [ ] **Reading check.** Blocked by: Light path and overclaims, Packs, setup output, pipeline limits, Consumer and contributor steps. A fresh reviewer gets only the changed pages and two personas (a small docs site maintainer; a team that requires approved pull requests) and must say within the pages' first screens what to install and what does not apply. Apply `bc-plain-language` and `bc-unslop` to the changed text. Record the check in the item. Done when the reviewer answers correctly for both personas and lint (links, README coverage) passes. Out of scope: a pressure test: these pages enforce no discipline.
+
+## Schedule
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (under 3 min 23 s for five dry runs) | none (documentation; one reading check with two personas) | each changed rule branch needs its blind and with-rule evidence | all fixtures of one step launch together | write the `CONCEPT.md` notes and status frontmatter for that step |
+| Review round (1–3 min each) | 1 per step, or 1 for the item when its steps are wording-only | independent review of the combined diff | steps of this item that are ready together share a round | start the next unblocked step |
+| Local full gate (about 7 min) | 1, shared | one gate on the integrated tree of the whole drain batch (217 to 228 as far as they are built) | every item of the batch | review of the combined diff |
+| CI (2 min 31 s), release workflow (1 min 52 s), stranger end-to-end test (about 38 min) | 1 each, shared | one release for the batch (owner, 2026-12-10: 217 and 218 are one batch with one gate and one release; these items join it) | every item of the batch | none inside this item |
+
+## Outcome
+
+<Filled when the item is finished or dropped.>

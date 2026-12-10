@@ -3117,3 +3117,6 @@ Batch landing, Schedule and kernel slow-work line (214), qmd health gate (213) a
 
 ## [2026-12-10] lint | rigidity and narrowness audit of all concepts and entry pages
 Seven read-only scouts audited all 64 concept bodies, README and guides for rigid and narrow rules; 74 findings grouped into ten items (219-228), report and evidence in docs/research/2026-12-10-rigidity-narrowness-audit/. Owner: all ten filed; formats stay defaults; H and R rules stay hard.
+
+## [2026-12-10] implement | items 217 to 228 planned and moved to ready
+Every step of the twelve items now has its done-criteria, out-of-scope line and blockers, each item a Schedule; blockers serialise items that edit the same files (kernel, pipeline, durable subagents, setup). Nothing built.

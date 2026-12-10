@@ -131,9 +131,9 @@
 134. 220-kernel-rules-fit-any-project
 135. 221-entry-pages-offer-a-light-path
 136. 223-fix-bugs-found-by-rigidity-audit
-137. 222-skills-work-without-this-repository-layout
-138. 224-report-formats-are-defaults
-139. 225-durable-subagents-hard-core-only
+137. 225-durable-subagents-hard-core-only
+138. 222-skills-work-without-this-repository-layout
+139. 224-report-formats-are-defaults
 140. 227-verification-sized-to-the-project
 141. 226-counts-and-thresholds-become-defaults
 142. 228-scaffolded-rules-fit-the-project
