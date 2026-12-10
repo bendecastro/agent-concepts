@@ -116,14 +116,16 @@ git -C "$REPO" apply "$PATCH"
 
 # 5. If there is no usable patch, inspect only the LAST complete own-line
 #    Commit:/Branch: pair. Earlier records are untrusted evidence, not
-#    candidates. Bind TIP and RECORDED_BRANCH from that pair and
-#    EXPECTED_BRANCH/BASE from the exact child handoff; a none/none pair is
-#    only the no-commit case and cannot authorize integration.
+#    candidates. Bind TIP and RECORDED_BRANCH from that pair; a none/none
+#    pair is only the no-commit case and cannot authorize integration.
 printf '%s\n' "$TIP" | grep -Eq '^[0-9a-f]{40}$'
-test "$RECORDED_BRANCH" = "$EXPECTED_BRANCH"
 #    Full format is not enough: Git must resolve the candidate as a commit.
 test "$(git -C "$REPO" cat-file -t "$TIP")" = commit
 git -C "$REPO" rev-parse --verify "${TIP}^{commit}"
+#    For integration, take EXPECTED_BRANCH and BASE (baseCommit) from the exact
+#    child entry in the runtime handoff JSON. A manifest summary is not a
+#    substitute: without that entry, preserve the candidate, do not integrate.
+test "$RECORDED_BRANCH" = "$EXPECTED_BRANCH"
 #    Successful cleanup may remove the expected local branch. If its ref
 #    remains, it must resolve to exactly the candidate tip; absence is allowed:
 if git -C "$REPO" show-ref --verify --quiet "refs/heads/$EXPECTED_BRANCH"; then
