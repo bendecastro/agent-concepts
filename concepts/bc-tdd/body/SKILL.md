@@ -44,7 +44,7 @@ These keep the suite fast as it grows; check them on every new test file.
 
 - Write a browser, e2e or integration test only for behaviour a fake cannot show (real rendering, a real browser API, the wiring between processes). Everything else is a unit test against a fake boundary. Why: a browser test costs seconds where a unit test costs milliseconds, and the full gate pays for every one.
 - Each test file builds its own state: no fixture, database or temp folder shared across files, and no mutable module-level state shared between tests. Why: shared state forces serial runs and makes one file's failure show up in another.
-- Keep a file under about 25 tests or 60 s; split it by behaviour when it grows past that. Why: the file is the unit a parallel runner schedules, so one large file sets the floor for the whole run.
+- Split a file by behaviour when it holds up a file-scheduled run or when a split improves test isolation. About 25 tests or 60 s is a signal to check, not a cap: keep the file together when splitting cannot improve scheduling or would make isolation worse, as with tests sharing one exclusive device.
 - Configure the parallel runner (pytest-xdist, the vitest/Playwright workers setting) and a `slow` marker in the project's first test commit. Why: retrofitting both into a grown suite means first finding every test that shares state.
 
 ## Philosophy

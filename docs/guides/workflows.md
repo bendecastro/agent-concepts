@@ -79,7 +79,7 @@ Every field, where it comes from and how far you can rely on it are listed in th
 - **When:** the skill names its moments: before merging, after a major task, after a complex bug fix, or when you are stuck. Also when you receive review comments and must decide which to act on.
 - **Start:** `/bc-code-review`, or ask for a review of a branch or pull request.
 - **What it asks:** the base commit or branch to compare against, if you did not give one.
-- **What you get:** two separate reports. **Spec** says whether the change does what the issue or plan asked, with nothing missing and nothing extra. **Standards** says whether it follows the project's conventions and avoids quality, test, security and documentation problems. Each finding is Critical, Important or Minor with the file and lines; Critical and Important block merging. The reviewers see the diff and the requirements, never the author's explanation.
+- **What you get:** two separate reports. **Spec** says whether the change does what the issue or plan asked, with nothing missing and nothing extra. **Standards** says whether it follows the project's conventions and avoids quality, test, security and documentation problems. Each finding is Critical, Important or Minor with the file and lines; Critical and Important block merging. Two independent reviewers are the default; for a small, low-risk change one can cover both axes, with that choice disclosed and the reports still separate. Reviewers see the diff and the requirements, never the author's explanation.
 - **Example:** "Review this branch against main for issue 42." You get the Spec and Standards findings and a line saying whether a mistake would be easy to undo.
 
 ### bc-swarm

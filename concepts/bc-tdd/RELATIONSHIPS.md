@@ -38,7 +38,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Standards review of new or changed tests.
-  Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and checks new test files against tdd’s Test layout norms.
+  Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and flags test-file splitting only where tdd’s Test layout purpose (scheduling or isolation) calls for it.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate or says the states must be modelled first.
