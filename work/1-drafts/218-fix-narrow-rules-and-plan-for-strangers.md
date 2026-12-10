@@ -11,6 +11,8 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
 Design: [narrowness audit](../../docs/research/2026-12-10-narrowness-audit-0.14-0.15.md)
 Who else runs this: a team web app where others push to main all day; a docs or research project with no qmd, no heavy jobs and no inbox.
+Rounds: 2 blocking reviews, 1 replans
+Replanning: two plan reviews in a row found paths the plan had not modelled — decides: owner
 
 ## Notes
 
@@ -34,6 +36,12 @@ Who else runs this: a team web app where others push to main all day; a docs or 
 | Review round (1–3 min each) | 1 per step | independent review of the combined diff | steps ready together share a round | start the next unblocked step |
 | Local full gate (about 7 min) | 1, shared | one gate on the integrated tree of drain run 1 | every item of run 1 | review of the combined diff |
 | CI (2 min 31 s), release workflow (1 min 52 s), stranger end-to-end test (about 38 min) | 1 each, shared | one release per drain run (owner, 2026-12-10: three runs) | every item of run 1 | none inside this item |
+
+## Replan notes
+
+### 2026-12-10
+
+Trigger: the first plan review found the reversed edge scenario unnamed; the recheck found a path nobody had modelled: the closeout-review exclusion ("the items' own files") also covers edits to an open item's requirements, which must still be reviewed. Reviews: run folder `review/`, `review2/`, `review3/recheck.md` of the 2026-12-10 rigidity audit. Owner's choice: pending. Expected change: the named corrections to the step text; the check moves from the plan to the built diff.
 
 ## Outcome
 

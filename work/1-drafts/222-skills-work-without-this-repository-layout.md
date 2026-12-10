@@ -11,6 +11,8 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a GitLab team with its own issue queue and CI; a docs or research project with no Git remote, no work table and a harness without subagents.
+Rounds: 2 blocking reviews, 1 replans
+Replanning: two plan reviews in a row found paths the plan had not modelled — decides: owner
 
 ## Notes
 
@@ -40,6 +42,12 @@ Who else runs this: a GitLab team with its own issue queue and CI; a docs or res
 | Review round (1–3 min each) | 1 per step (eight steps) | independent review of the combined diff | steps of this item that are ready together share a round | start the next unblocked step |
 | Local full gate (about 7 min) | 1, shared | one gate on the integrated tree of drain run 2 | every item of run 2 | review of the combined diff |
 | CI (2 min 31 s), release workflow (1 min 52 s), stranger end-to-end test (about 38 min) | 1 each, shared | one release per drain run (owner, 2026-12-10: three runs) | every item of run 2 | none inside this item |
+
+## Replan notes
+
+### 2026-12-10
+
+Trigger: the first fact review found unnamed tests and a wrong file for the recovery ladder; the recheck found two unmodelled states: a repository with neither a supported queue nor recognisable work elsewhere (must report "no supported source", not "empty"), and a publish target whose tracking remote is not configured (must name which branch supplies the remote, and what happens with neither it nor `origin`). Reviews: run folder `review/`, `review2/`, `review3/recheck.md` of the 2026-12-10 rigidity audit. Owner's choice: pending. Expected change: the named corrections to the step text; the check moves from the plan to the built diff.
 
 ## Outcome
 
