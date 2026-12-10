@@ -1,4 +1,5 @@
 # Counts and thresholds become defaults with reasons
+Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Many skills state a number or fixed arrangement as a rule: about 25 tests or 60 s per file as a review finding, a simplification pass unless fewer than 10 changed lines, 3 to 5 hypotheses, a reviewer's two-command cap, top three search hits, five relay items, the strongest model for a map, every prefactor as its own first slice, two parallel reviewers for every review, one worker whenever there is one driver, fixed critique rounds, 16-hex canvas IDs, every typography hit a defect. The numbers stand in for a purpose the agent could apply directly.
 Done when: each listed rule states what the number protects and keeps the number as an example or default with a way out; `bc-json-canvas` accepts any ID the format allows; the `bc-code-review` check added by `217-structure-work-around-time-sinks` finds none of these when run over the changed bodies; pressure tests show the purposes still hold on ordinary fixtures.

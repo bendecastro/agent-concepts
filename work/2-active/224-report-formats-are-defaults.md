@@ -1,4 +1,5 @@
 # Reports and documents are defaults, not requirements
+Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Several skills require a document whatever the size of the result: a standalone dark-theme HTML report in four audit skills, an HTML recap after every `bc-teach` lesson, a glossary entry for every new public name, a test-seam sign-off before a PRD draft, a rename proposal on every `bc-domain-modeling` run. The owner likes HTML reports and wants them kept as the default, not forced.
 Done when: each of these states who the document is for, keeps the current format as the default, and lets the agent use another form when the reader cannot open it, asked for something else, or the result fits in a few lines, saying which in one line; ordinary runs still produce the HTML report.

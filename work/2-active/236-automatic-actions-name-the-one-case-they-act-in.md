@@ -1,4 +1,5 @@
 # Plans for automatic actions name the one case they act in
+Held by: pi drain-217-236 since 2026-12-10 14:40 UTC
 
 Why: Three times in one planning session (2026-12-10) a plan that added an automatic action to the drain was written as a list of the states it could meet, and each independent review found a state the list had missed: nine blocking reviews in all, on a two-step item and two single steps. Each loop ended only when the plan was rewritten as "act in the one case with nothing left over; in every other case do what happens today". The planner has no default that says to try that shape first.
 Done when: `bc-plan-to-pipeline`'s state-model guidance says to try the single-acting-case shape first for an automatic action, with its reason and when to leave it; a blind planner on the pressure-test model lists cases and the same planner with the rule names one acting condition; a change whose value lies in the leftover cases still gets a full state model.
