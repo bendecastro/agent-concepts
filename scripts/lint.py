@@ -225,6 +225,7 @@ def lint_links(issues: list[Issue]) -> None:
 # repo-relative. These specific workspace subtrees are unambiguous.
 INLINE_PATH_PREFIXES = ("concepts/", "scripts/", "policies/", "docs/guides/", "docs/examples/", "docs/research/raw/")
 INLINE_CODE = re.compile(r"`([^`\n]+)`")
+LINE_SUFFIX = re.compile(r":\d+(?:-\d+)?$")
 
 
 def lint_inline_paths(issues: list[Issue]) -> None:
@@ -238,7 +239,9 @@ def lint_inline_paths(issues: list[Issue]) -> None:
                 continue
             if "*" in ref or "<" in ref:  # globs and placeholders are not literal paths
                 continue
-            if not (ROOT / ref.split("#")[0]).exists():
+            # `file:12` and `file:12-14` point at lines of a file; resolve the file.
+            target = LINE_SUFFIX.sub("", ref.split("#")[0])
+            if not (ROOT / target).exists():
                 issues.append(Issue("ERROR", f"broken inline path in {rel(md)}: {ref}"))
 
 

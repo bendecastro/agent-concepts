@@ -3129,3 +3129,6 @@ Recheck corrections applied. A focused review of the two publishing steps found 
 
 ## [2026-12-10] implement | draft items 231 (driver decides the run shape) and 232 (say why when skipping an independent check)
 Owner asked that agents decide gates, checkpoints and releases themselves, and that a skipped review needs a stated reason. Both filed as drafts pending one plan review; item 230 re-marked for the agent to decide.
+
+## [2026-12-10] lint | inline paths with a line suffix resolve the file
+`scripts/lint.py` strips a trailing `:N` or `:N-M` before checking an inline path, so `file:12` pointers to existing files pass; missing files and brace sets still fail. From the 2026-12-10 self-improve report (proposal 1): the false error cost a rewrite in three sessions.
