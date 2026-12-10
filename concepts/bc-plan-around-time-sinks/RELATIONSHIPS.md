@@ -13,6 +13,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [agent-kernel](../agent-kernel/RELATIONSHIPS.md): hands off to this concept — optional, when multi-step work with a time sink.
+  The kernel states the principle in place and points to Plan Around Time Sinks for the model and scheduling details.
+  Source: [agent-kernel/body/AGENT-KERNEL.md](../agent-kernel/body/AGENT-KERNEL.md)
+
 - incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — required, when writing the pre-launch manifest.
   The Schedule format and cost sourcing belong to Plan Around Time Sinks.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)

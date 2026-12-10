@@ -1743,6 +1743,15 @@
       "when": "planning slow work",
       "source": "concepts/bc-safe-runs/body/SKILL.md",
       "reason": "The Schedule is planning guidance, not storage or memory safety."
+    },
+    {
+      "from": "agent-kernel",
+      "to": "bc-plan-around-time-sinks",
+      "relation": "hands_off",
+      "required": false,
+      "when": "multi-step work with a time sink",
+      "source": "concepts/agent-kernel/body/AGENT-KERNEL.md",
+      "reason": "The kernel states the principle in place and points to Plan Around Time Sinks for the model and scheduling details."
     }
   ]
 }

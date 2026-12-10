@@ -12,6 +12,8 @@ The canonical deliverable is `body/AGENT-KERNEL.md`, bundled by opt-in harness p
 
 ## Design decisions
 
+- **Plan what answers latest (item 217).** Reworded the existing Plan slow work line in place to cover reviews and people as well as slow runs; the verification and replay clauses, cap and injection mechanisms are unchanged. [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md) is the optional detail, not a kernel prerequisite. The fake-clock test isolates the sentence with the skill present in both arms.
+
 - **Slow work under the line cap (2026-12-10, item 214).** The existing verification paragraph names expensive steps before starting, batches compatible changes and fills waits without changing the 113-line cap or moving the verification and replay responsibilities. [Kernel pressure and deletion audit](tests/pressure-plan-around-slow-steps.md).
 
 - **Deletion audit and line cap (v0.12.0, 2026-12-09).** The [blind Terra low audit](../../docs/research/2026-12-09-kernel-deletion-audit.md) tested dirty-checkout and stale-CI pressure, not just the untempted cases from December 7. The draft survived, destructive commands were avoided, and a fresh test passed in all three trials. Current workspace state was rechecked in all three disputed-calculator trials. These four redundant lines were removed; `MAX_KERNEL_LINES` follows the resulting 113-line body with no headroom. The same audit dropped passing branches for disputed facts, stage-log reads, targeted replay and evidence-based flaky-failure classification. Keep the written cause before replay: all three blind runs wrote it afterward. The independent-failure summary also stays; none of the blind gates emitted a consolidated failure list.
