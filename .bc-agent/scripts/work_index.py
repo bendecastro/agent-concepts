@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Write the pipeline table in work/README.md from the open work items.
 
-Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] | --place | --json [--no-history] | --ideas-reminder] [work-dir]
+Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] [--no-history] | --place | --json [--no-history] | --ideas-reminder] [work-dir]
 
 --json prints the work data of every item (all lifecycle folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
---json --no-history reads only the working tree and makes no Git calls.
+--json --no-history reads only the working tree and makes no Git calls; --check --no-history
+does the same and reports the closeout evidence check (which needs history) as skipped.
 --place applies --check's missing and wrong-tier item placements to work/order.md
 without reordering other entries. It reports each placement and refuses to write
 if the order has an error it cannot fix. With no order file it reports a no-op.
@@ -1598,7 +1599,7 @@ def close_now_warnings(work: Path, policy: CloseoutPolicy, steps_by_path: dict[s
     for path, steps in steps_by_path.items():
         if path.startswith("2-active/") and steps and all(step["checked"] for step in steps):
             review = latest_record([record for step in steps for record in step["review"]])
-            if review and review.get("commit"):
+            if review and review["result"] == "approved" and review.get("commit"):
                 reviews[path] = review["commit"]
     if not reviews:
         return []
@@ -1815,7 +1816,12 @@ def main(argv: list[str]) -> int:
                     print(f"work-index: warning: {item['path']} has all steps ticked; move it to done", file=sys.stderr)
         if check:
             dependency_errors, dependency_warnings = missing_dependencies(work)
-            evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy and not no_history else ([], [])
+            if policy and no_history:
+                evidence_errors, evidence_warnings = [], [Finding(
+                    ("closeout evidence check skipped", "run --check without --no-history"), "", None,
+                    "closeout evidence check skipped: --no-history makes no git calls; run --check without it")]
+            else:
+                evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy else ([], [])
             header_warnings, header_errors = item_header_findings(work)
             print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(steps_by_path, policy is not None)
                            + spent_warnings(work) + header_warnings + dependency_warnings + evidence_warnings, "--verbose" in argv)

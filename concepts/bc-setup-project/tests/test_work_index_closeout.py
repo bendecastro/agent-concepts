@@ -138,15 +138,22 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.assertCloseNow(True)
 
     @settings(deadline=None, max_examples=24)
-    @given(checked=st.lists(st.booleans(), max_size=4), gate_kind=st.sampled_from(["full", "quick", "failed", "older"]))
+    @given(checked=st.lists(st.booleans(), max_size=4), gate_kind=st.sampled_from(["full", "quick", "failed", "older", "changes", "plain"]))
     @example(checked=[], gate_kind="full")
     @example(checked=[False], gate_kind="full")
     @example(checked=[], gate_kind="older")
+    @example(checked=[], gate_kind="changes")
+    @example(checked=[], gate_kind="plain")
     def test_close_now_requires_all_steps_and_full_gate_covering_latest_review(self, checked, gate_kind) -> None:
         latest, gate = self.evidence(self.base, self.base)
         earlier = f"Review: approved by reviewer at {self.first[:10]}..{self.first[:10]} 2026-12-07"
         gate = {"full": gate, "quick": gate.replace("make verify", "make quick"),
-                "failed": gate.replace("pass", "fail"), "older": gate.replace(self.base[:10], self.first[:10])}[gate_kind]
+                "failed": gate.replace("pass", "fail"), "older": gate.replace(self.base[:10], self.first[:10]),
+                "changes": gate, "plain": gate}[gate_kind]
+        if gate_kind == "changes":
+            latest = latest.replace("approved", "changes requested")
+        if gate_kind == "plain":
+            latest = re.sub(r" at [0-9a-f]+\.\.[0-9a-f]+", "", latest)
         extra = "".join(f"- [{'x' if tick else ' '}] Additional step {i}.\n" for i, tick in enumerate(checked))
         self.write(f"work/{ACTIVE}", item(latest, earlier, gate).replace("## Outcome", extra + "\n## Outcome"))
         self.stage()
@@ -165,6 +172,7 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.stage()
         with mock.patch.object(subprocess, "run", side_effect=AssertionError("--no-history launched a subprocess")):
             self.assertCloseNow(False, "--no-history")
+            self.assertIn("closeout evidence check skipped", self.check("--no-history")[1])
 
     # Accepted closeouts
 
