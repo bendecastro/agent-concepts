@@ -104,6 +104,10 @@ same meaning.
 - **design page** — a page in the project's `docs/design/` stating the current design choice on one topic, and whether the owner or an agent made it.
 - **capture rule** — the hard rule that a visible change is not done until screenshots of every surface it reaches are taken and critiqued against the screenshot checklist.
 
+## Planning
+
+- **Plan around time sinks** — arrange multi-step work around what takes longest or answers latest, reducing elapsed time and rework. **Saved in:** skill name. **Expensive to change.**
+
 ## Performance guardrails
 
 - **guardrail** — an automated check that stops a quality, such as speed, from getting worse.

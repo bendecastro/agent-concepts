@@ -15,8 +15,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
   Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
 
-- loads `bc-safe-runs` — required, when writing the pre-launch manifest, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
-  Safe Runs owns the storage and worktree-removal rules, the worker memory budget and the manifest's pre-launch Schedule format. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
+- loads `bc-plan-around-time-sinks` — required, when writing the pre-launch manifest.
+  The Schedule format and cost sourcing belong to Plan Around Time Sinks.
+  Source: [body/SKILL.md](body/SKILL.md)
+
+- loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
+  Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when integration changes or reverts a planned or recorded decision.

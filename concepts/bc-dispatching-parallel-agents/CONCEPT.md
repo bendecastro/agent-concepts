@@ -10,7 +10,7 @@ Model-invoked coordination pattern for splitting independent investigations or r
 
 ## Design decisions
 
-- **Schedule before dispatch (2026-12-10, item 214).** The run manifest holds the Safe Runs Schedule before any launch. It is distinct from execution events and obligations, and does not change memory, isolation or review rules. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
+- **Schedule before dispatch (2026-12-10, item 214).** The run manifest holds the [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md) Schedule before any launch. It is distinct from execution events and obligations, and does not change memory, isolation or review rules. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
 - **Worker memory handoff (2026-12-10, item 206).** Fresh dispatch and automatic resume both apply Safe Runs' budget; dispatch carries the resulting heavy-job limit into each worker brief. If Safe Runs cannot load, defer worker launches and resumes rather than copy its budget rules. The storage fallback, durability handoff, removal proof and amendment contract are unchanged.
 - **Removal check and amendments are pointers (2026-11-28, item 070-integration-amendments-and-removals).** A packet that removes or renames a user-visible name copies the removal check from `bc-pipeline-to-done`'s builder contract, and an integration that changes a planned decision records it as the scaffold's work-item rules say (`Amended` line). Both rules have their home elsewhere, so this skill names the moment and the home only.

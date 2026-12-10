@@ -224,21 +224,21 @@
     },
     {
       "from": "bc-plan-to-pipeline",
-      "to": "bc-safe-runs",
+      "to": "bc-plan-around-time-sinks",
       "relation": "loads",
       "required": true,
       "when": "persisting the final breakdown",
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies."
+      "reason": "Step 8 uses Plan Around Time Sinks’ schedule.md to keep the Schedule with the final breakdown, outside ticket bodies."
     },
     {
       "from": "bc-plan-slicing",
-      "to": "bc-safe-runs",
+      "to": "bc-plan-around-time-sinks",
       "relation": "loads",
       "required": true,
       "when": "returning the final slice breakdown",
       "source": "concepts/bc-plan-slicing/body/SKILL.md#5-hand-back-the-final-slices",
-      "reason": "Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown."
+      "reason": "Plan Around Time Sinks’ schedule.md owns the Schedule format and cost sourcing for the whole breakdown."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -1205,31 +1205,31 @@
       "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
     },
     {
-      "from": "bc-safe-runs",
+      "from": "bc-plan-around-time-sinks",
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": false,
       "when": "a project has a Step costs table",
-      "source": "concepts/bc-safe-runs/CONCEPT.md#design-decisions",
-      "reason": "Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table."
+      "source": "concepts/bc-plan-around-time-sinks/body/schedule.md",
+      "reason": "Setup scaffolds the Step costs table; the Schedule can use observed costs from it or labelled estimates when costs are unmeasured."
     },
     {
       "from": "bc-pipeline-to-done",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet",
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line."
+      "reason": "Safe Runs owns storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line."
     },
     {
       "from": "bc-dispatching-parallel-agents",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "writing the pre-launch manifest, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
+      "when": "running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
       "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
-      "reason": "Safe Runs owns the storage and worktree-removal rules, the worker memory budget and the manifest's pre-launch Schedule format. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback."
+      "reason": "Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback."
     },
     {
       "from": "bc-executing-plans",
@@ -1716,6 +1716,33 @@
       "when": "many linked decisions need sequencing",
       "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
       "reason": "Linked choices are mapped in map mode instead of filing disconnected work."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-plan-around-time-sinks",
+      "relation": "loads",
+      "required": true,
+      "when": "writing the pre-baseline manifest",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
+      "reason": "The Schedule format and cost sourcing belong to Plan Around Time Sinks."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-plan-around-time-sinks",
+      "relation": "loads",
+      "required": true,
+      "when": "writing the pre-launch manifest",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
+      "reason": "The Schedule format and cost sourcing belong to Plan Around Time Sinks."
+    },
+    {
+      "from": "bc-safe-runs",
+      "to": "bc-plan-around-time-sinks",
+      "relation": "hands_off",
+      "required": false,
+      "when": "planning slow work",
+      "source": "concepts/bc-safe-runs/body/SKILL.md",
+      "reason": "The Schedule is planning guidance, not storage or memory safety."
     }
   ]
 }

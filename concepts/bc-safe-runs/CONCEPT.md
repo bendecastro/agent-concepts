@@ -10,7 +10,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Design decisions
 
-- **Plan-wide Schedule (2026-12-10, item 214).** `body/schedule.md` owns the Schedule shape for the whole plan or run. Its optional cost input is the `## Step costs` table scaffolded by `bc-setup-project`. A measured project cost is input, not a benchmark request; a planned run count is not live evidence or release authority. The count may exceed the minimum with a concrete reason in the Schedule. Plan/dispatch consumers already use the same table; no new trigger or column is needed. [Schedule pressure tests](tests/pressure-schedule.md).
+- **Plan-wide Schedule (items 214 and 217).** The format moved to [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md). The storage and memory rules keep their existing loaders; the four Schedule loaders moved to the new owner. [Original Schedule pressure tests](tests/pressure-schedule.md).
 
 - **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping parent and worker load, including workers that resume automatically. The dispatch handoff transfers the host's concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.
 

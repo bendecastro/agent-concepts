@@ -11,9 +11,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The module derives from the kernel's Storage safety and Verification sections (targeted tests, shared full-suite evidence); a kernel change to those rules must update the module and its callers' one-line fallbacks.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- depends on `bc-setup-project`'s contract — optional, when a project has a Step costs table.
-  Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table.
-  Source: [CONCEPT.md](CONCEPT.md#design-decisions)
+- hands off to `bc-plan-around-time-sinks` — optional, when planning slow work.
+  The Schedule is planning guidance, not storage or memory safety.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-using-git-worktrees` — optional, when removing a worktree or deleting its branch.
   The full removal recipe (resolved conflict picks, branch deletion) stays in bc-using-git-worktrees section Cleanup; the module states the proof rule and names that section.
@@ -41,8 +41,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
 
-- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — required, when writing the pre-launch manifest, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
-  Safe Runs owns the storage and worktree-removal rules, the worker memory budget and the manifest's pre-launch Schedule format. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
+  Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
 - incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
@@ -65,17 +65,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
-  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
+  Safe Runs owns storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md)
-
-- incoming from [bc-plan-slicing](../bc-plan-slicing/RELATIONSHIPS.md): loads this concept — required, when returning the final slice breakdown.
-  Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
-  Source: [bc-plan-slicing/body/SKILL.md](../bc-plan-slicing/body/SKILL.md#5-hand-back-the-final-slices)
-
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when persisting the final breakdown.
-  Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.

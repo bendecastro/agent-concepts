@@ -188,6 +188,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
+| [bc-plan-around-time-sinks](concepts/bc-plan-around-time-sinks/body/SKILL.md) | Plans around slow jobs, late reviews and decisions, so they start on settled inputs and don’t cause avoidable rework. | Not deployed yet |
 | [bc-safe-runs](concepts/bc-safe-runs/body/SKILL.md) | Keeps test runs, scratch folders and temporary safety copies from filling the disk, and removes a finished copy of the project only once its work is proven safe elsewhere. | automatically |
 | [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in `docs/guardrails/README.md` with automatic checks on every change; adds a guardrail after fixing any regression. | automatically |
 

@@ -7,6 +7,8 @@ description: Storage-safe test runs, scratch folders, temporary safety copies, w
 
 Rules for working without exhausting disk or memory or losing recovery material. The test-run and scratch rules derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
 
+For planning slow work, see `bc-plan-around-time-sinks` and its `schedule.md`.
+
 ## Test runs
 
 <!-- repeated-text-allow: agent-kernel — this module restates the kernel's Verification rule for agents that run without the kernel -->

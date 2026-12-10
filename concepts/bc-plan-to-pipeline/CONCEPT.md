@@ -10,7 +10,7 @@ User-invoked planning orchestrator that runs the whole interactive planning fron
 
 ## Design decisions
 
-- **Schedule stays beside the steps (2026-12-10, item 214).** Step 8 persists slicing’s one Schedule in the local plan in either publication mode, neither duplicating it on the tracker nor making it a new approval gate. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
+- **Schedule stays beside the steps (2026-12-10, item 214).** Step 8 uses [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md) to persist slicing’s one Schedule in the local plan in either publication mode, neither duplicating it on the tracker nor making it a new approval gate. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
 - **Plan the rename recipe when a term changes (owner-directed commit `7834ab10`, 2026-12-09).** When the plan renames or retires a term, step 3 puts the `bc-naming-things` rename recipe into the plan, including a scan of scripts, docs and skill text. The planner records the sweep so the build does not stop at code identifiers; it does not execute the rename while planning. The recipe stays owned by `bc-naming-things`. [Reading check](tests/reading-check-rename-recipe-2026-12-10.md).
 

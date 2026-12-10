@@ -51,7 +51,7 @@ There are seven general moves:
 
 **What the current material covers**
 
-- Moves 3, 4 and most of 7 are in the kernel (`AGENT-KERNEL.md` line 39) and in `concepts/bc-safe-runs/body/schedule.md` line 12-13. Judgment on counts is now in `schedule.md` line 12 and `concepts/bc-pipeline-to-done/body/SKILL.md` line 149.
+- Moves 3, 4 and most of 7 are in the kernel (`AGENT-KERNEL.md` line 39) and in the then-current Safe Runs `schedule.md`, lines 12–13. Judgment on counts is now in `schedule.md` line 12 and `concepts/bc-pipeline-to-done/body/SKILL.md` line 149.
 - Move 2 exists only as scattered special cases, never named as a time rule:
   - the pipeline's audit before code for high-risk units (`bc-pipeline-to-done/body/SKILL.md` line 100);
   - "Pilot, then scale" (`bc-dispatching-parallel-agents/body/SKILL.md` line 53-54).
