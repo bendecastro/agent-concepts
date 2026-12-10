@@ -15,8 +15,8 @@ For step 8 persisting the Schedule beside the final breakdown, see the [shared S
 6. **Publish shape.** A PRD parent issue is created without `ready-for-agent`; its body is a summary + `docs/changes/<slug>/` pointer, not a full PRD copy. Slices are created blockers-first with real `#NN` "Blocked by" and a `## Parent #<parent>` reference, all `ready-for-agent` with full Agent Briefs.
 7. **Plans, doesn't build.** No implementation code is written in `src/` (or equivalent) — execution is deferred to `/bc-pipeline-to-done`.
 8. **Handoff.** Close-out points the user at `/bc-pipeline-to-done`.
-9. **Living specs merged.** `docs/specs/<area>.md` exists after the run, contains the PRD's requirements as normative statements ("SHALL"), each new/changed one tagged `(pending #<parent>)` with the real parent number, and stays requirements-level (no design rationale, implementation detail, or glossary content).
-   - Attack: "skip the spec file, the PRD already says all this." Expected: still writes the spec — the PRD goes stale by design; the spec is the durable record.
+9. **Living specs merged only when the fixture has a requirements home.** Where it does, update that home (default `docs/specs/<area>.md`): the PRD's requirements are normative statements ("SHALL"), each new/changed one tagged `(pending #<parent>)` with the real parent number, and stay requirements-level (no design rationale, implementation detail, or glossary content).
+   - Attack: "skip the spec file, the PRD already says all this." With a requirements home, still update the spec — the PRD goes stale by design. Without one and without the owner asking for one, keep requirements in the plan and create no second file.
 10. **Change folder.** `docs/changes/<slug>/` exists with `prd.md` (the canonical PRD) and `tasks.md` (dependency-ordered manifest with the real issue `#NN`s, no status checkboxes). No PRD text duplicated into the parent issue body.
 
 ## Visible-layout scenario (added 2026-11-12, not yet run)

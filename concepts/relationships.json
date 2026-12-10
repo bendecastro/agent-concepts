@@ -254,7 +254,8 @@
       "relation": "hands_off",
       "required": false,
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Close-out recommends draining the published queue; the user decides."
+      "when": "close-out published a supported drain queue",
+      "reason": "Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only."
     },
     {
       "from": "bc-triage",

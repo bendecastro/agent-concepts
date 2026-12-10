@@ -77,8 +77,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet)
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): hands off to this concept — optional.
-  Close-out recommends draining the published queue; the user decides.
+- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): hands off to this concept — optional, when close-out published a supported drain queue.
+  Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated execution guidance for vault archetypes.

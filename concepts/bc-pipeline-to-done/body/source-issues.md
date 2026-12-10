@@ -4,7 +4,7 @@ The GitHub issue source of [bc-pipeline-to-done](SKILL.md). The unit of work is 
 
 ## Where issues and work items meet
 
-When the project has no "Where things go" table, there are no work items: the issue tracker alone carries status and the project keeps its existing bookkeeping. Ideas and observations then go to `.bc-agent/research/architecture-observations.md` or the path the project instructions declare (see [Optional architecture observation](architecture-observation.md)).
+When the project has no "Where things go" table, the supported GitHub issue queue alone carries drain status and the project keeps its existing bookkeeping. A planner fallback change folder is planning-only, not a drain queue; without either supported source, follow [Choose the source](SKILL.md#choose-the-source). Ideas and observations then go to `.bc-agent/research/architecture-observations.md` or the path the project instructions declare (see [Optional architecture observation](architecture-observation.md)).
 
 With a table, work items are the source of truth and GitHub issues are optional pointers to them: an item records its issue on its `Issue:` line, and a large item's `plan.md` names each slice's issue in its step. The drain still selects work from issues; an item without an issue is not drained. Find an issue's item by searching the work stage folders for `#<n>` on an `Issue:` line or in a step.
 

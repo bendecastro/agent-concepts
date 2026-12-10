@@ -13,12 +13,14 @@ Drain eligible units of work through isolated build, independent Spec and Standa
 
 If the project still uses the legacy `work-planned` role or `work/1-planned/` folder, stop. Tell the owner to run `scaffold.py --migrate-work-layout` from `bc-setup-project` and follow its migration instructions. Why: the old folder mixes drafts and ready work; the drain does not guess or migrate state mid-run.
 
-A unit of work comes from one of two sources, and each source page owns choosing, claim key, contract, parking and finishing for its units:
+The drain supports two queue sources. Each source page owns choosing, claim key, contract, parking and finishing for its units:
 
-- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`) and has items in work-ready.
-- **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote and its GitHub issues carry `ready-for-agent` or `rework-for-agent`. Without a GitHub remote there is no issue source: do not query it or ask about it.
+- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md"). If it has items in work-ready, use the source's eligibility rules.
+- **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote. Readiness comes from `ready-for-agent` or `rework-for-agent` issues. Without a GitHub remote there is no issue source: do not query it or ask about it.
 
-On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight; if neither does, report an empty queue and stop. Read only the chosen source page.
+On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight. If a supported source exists but none has ready units, report an empty queue and stop. Read only the chosen source page.
+
+If neither supported source exists, stop before preflight and report: `no supported queue — the drain needs a source that defines readiness, claim, parking and closeout`. If the project keeps work elsewhere, append `; found <what>` with the path or tracker you found. The planner's fallback change folder and its `tasks.md` are planning-only, not a drain queue.
 
 The rules below and the shared contracts are written for one unit of work. Where they say "issue", `#<n>` or `issue-<n>`, read the chosen source's unit and claim key (`issue-<n>` for an issue, `item-<slug>` for a work item); where they name a label, comment or close, do what the source page says instead.
 

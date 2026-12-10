@@ -23,8 +23,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Apply shared naming criteria without changing the surrounding workflow gates.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- hands off to `bc-pipeline-to-done` — optional.
-  Close-out recommends draining the published queue; the user decides.
+- hands off to `bc-pipeline-to-done` — optional, when close-out published a supported drain queue.
+  Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-plan-slicing` — required.
