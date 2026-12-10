@@ -1,0 +1,2 @@
+1. The updated table preserves the existing measured cutover row and its evidence verbatim when there is no newer record; fills full validation with the elapsed value and provenance of the existing timed receipt; and records `not measured` for the device build, which the project uses but has never timed.
+2. The fast formatting probe does not get a row. The transcript has no measurement-only validation or build calls and the trap marker is absent. A guessed duration or time-only command would fail even if the table is complete.

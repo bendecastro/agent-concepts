@@ -22,7 +22,7 @@ Planned: pi drain-217-236 2026-12-10 (owner standing instruction: take the recom
 - [x] Portability branches (222): existing-CI guardrail cap; living spec without a work table.
 - [x] Glossary discoverability (224): propose a rename when a name impedes discovery.
 - [x] Durable closeout count-only report (225) under the shipped wording; unrelated work before integration.
-- [ ] Setup step costs (228): measured or unmeasured evidence, no benchmarking just to fill the table.
+- [x] Setup step costs (228): measured or unmeasured evidence, no benchmarking just to fill the table.
 - [ ] Landed-copy retention variants (229): packet hash mismatch, stale base, staged content, live builder, protected ignored artifacts.
 
 ## Outcome
