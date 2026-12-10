@@ -28,6 +28,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 2 | [205-rounds-line-and-parse-warnings](2-active/205-rounds-line-and-parse-warnings.md) | active | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 3/4 |
 | 3 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 4/5 |
 | 4 | [217-structure-work-around-time-sinks](1-drafts/217-structure-work-around-time-sinks.md) | draft | — | — | the owner wants every user of the public skills, in any kind of project and harness, to get agents that know where time goes and arrange their work around it. | 0/4 |
+| 5 | [218-fix-narrow-rules-and-plan-for-strangers](1-drafts/218-fix-narrow-rules-and-plan-for-strangers.md) | draft | — | — | the skills are for strangers in any kind of project, but the 0.14.0 and 0.15.0 items were planned from this repository's own friction (one writer, a slow gate,… | 0/4 |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 146

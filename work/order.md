@@ -126,3 +126,4 @@
 126. 213-qmd-checks-runtime-health-first
 127. 214-plan-around-slow-steps
 128. 217-structure-work-around-time-sinks
+129. 218-fix-narrow-rules-and-plan-for-strangers
