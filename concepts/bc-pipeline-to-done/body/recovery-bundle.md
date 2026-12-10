@@ -1,6 +1,6 @@
 # Deferred rework recovery bundle
 
-Before releasing an agent-fixable deferred issue, the driver captures a machine-local bundle at:
+Before releasing an agent-fixable deferred issue’s worktree, the driver captures a machine-local bundle at:
 
 ```text
 ${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/recovery/<repo-key>/issue-<n>/

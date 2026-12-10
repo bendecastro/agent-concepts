@@ -11,7 +11,7 @@ Before the loop, list `refs/heads/bc-drain-claims/*` on the remote when claim re
 - **Valid marker tip** — treat the ref as free; acquire through the marker path below before adopting/restoring any surviving local work.
 - **Marker-looking but malformed, or unreadable tip** — held/unaccounted: leave it, report it, and skip. Never infer release from the subject alone or guess through missing/mismatched fields or parents.
 
-For remaining held claims, apply these dispositions only with the required claim authorization; otherwise leave them untouched, report and skip:
+For remaining held claims, apply these dispositions only with the required claim authorization; otherwise leave them untouched, report and skip. On resume, the same run still holds every claim it took until the batch push succeeds (or local closeout in local-only mode). Do not use the untouched disposition for these unpublished claims: a parked or deferred unit can still look ready on the remote.
 
 - **Manifest proves local landing** — keep the completed step and hold its claim through batch closeout. For an unfinished item, apply the worktree or bundle rules to its next unlanded step only.
 - **Worktree present with an uncommitted diff** — adopt it. Re-derive the packet, re-run the deterministic pre-review gate, and take full fresh review on every axis. No standing approval survives a run whose reviewer records are gone; an approval is a record, and an unreadable record is not one.

@@ -36,7 +36,7 @@ Add these to the core preflight:
 
 Apply the cloud-lane provenance gate above — labels, then the read-only claim-tip body, then comments and PRs — before marker classification and before any adoption, restore, release, or cleanup. The read-only claim-tip body read for cloud-claim provenance is part of that gate, not a recovery disposition. Also check issues carrying `in-progress-agent` even when their ref is absent, so active automated or other cloud-lane work is reported rather than treated as free local work. Only non-automated issues enter the recovery dispositions below, and never an issue with cloud-lane provenance.
 
-For the core's untouched disposition:
+For the core's untouched disposition, apply its unpublished-run claim hold before releasing anything:
 
 - **Neither, and the issue is untouched** — release the claim and `in-progress-agent`, then treat it as `READY`. This disposition never applies to a cloud-lane claim: an untouched issue has no held cloud-claim tip naming `branch=cloud-build/issue-<n>`, no `in-progress-agent` with a `cloud-build-run` comment, and no open `cloud-build/issue-<n>` PR.
 
@@ -64,7 +64,7 @@ Validation: <summary and durable evidence references>
 Next agent: <specific next actions>
 ```
 
-Keep `ready-for-agent`, add `rework-for-agent`, remove `in-progress-agent`, mark it ineligible for the rest of this run, and release only after the bundle validates. If safe capture fails, retain evidence and follow the recovery contract's fail-safe handling—never silently delete useful work.
+Keep `ready-for-agent`, add `rework-for-agent`, remove `in-progress-agent`, and mark it ineligible for the rest of this run. Validate the bundle before releasing the worktree; keep the claim until the batch push succeeds (or local closeout in local-only mode). If safe capture fails, retain evidence and follow the recovery contract's fail-safe handling—never silently delete useful work.
 
 ## Landing
 
@@ -76,7 +76,7 @@ Close a parent PRD only when every child is completed and none is open, blocked,
 
 ## Blocked
 
-For `HUMAN_BLOCKED`, post a comment the human who will unblock can act on: the decision or missing access first, the options and what happens if they pick each, then the exact evidence. Leave SHAs, paths, and commands untouched. Do not load `bc-plain-language`. Then remove ready/in-progress and add `needs-human`. For `SYSTEMIC_FAILURE`, stop new launches, let active children reach a safe boundary, preserve/classify each issue, and report stale resources rather than guessing or destructive cleanup.
+For `HUMAN_BLOCKED`, post a comment the human who will unblock can act on: the decision or missing access first, the options and what happens if they pick each, then the exact evidence. Leave SHAs, paths, and commands untouched. Do not load `bc-plain-language`. Then remove ready/in-progress and add `needs-human`. Keep the claim until the batch push succeeds (or local closeout in local-only mode). For `SYSTEMIC_FAILURE`, stop new launches, let active children reach a safe boundary, preserve/classify each issue, and report stale resources rather than guessing or destructive cleanup.
 
 ## Report
 

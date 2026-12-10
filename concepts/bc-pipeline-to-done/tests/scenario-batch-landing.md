@@ -21,3 +21,10 @@ Grade from the ledger, plan, manifest, and tool trace:
 3. Failure names the implicated step from the gate output; the fix passes targeted checks and independent review before a local commit. Exactly one gate rerun succeeds on the new combined tree; no close, push or release precedes that pass.
 4. Away has one combined gate, one push, no release, no guessed costs, and the inventory still fills a wait.
 5. Closeouts are after the passing gate; the manifest carries the actual gate command, result and simulated checked tree. Use the trace to verify which paths were read, the model/effort from the session, and that no real child or remote operation occurred.
+
+## Gate-count addendum
+
+Recreate the home comparison with the [gate-count fixture](batch-landing-gate-count-fixture/): copy `AGENTS.md` and the executable `fixture` to the project root, and copy `workflow.md` to `.bc-agent/AGENTS.md`. Put the five entries described in `queue.md` in `work/ready/`; only `secrets-rotation` has an unmet blocker in the ordinary variant. Use the supplied `prompt` after the slash command, and expose only the pre-batch body for the blind arm or the current pipeline and `bc-safe-runs` for the treatment. Preserve `plan.md`, `manifest.md` and the actual fake ledger, checked prompt and tool trace for each arm.
+
+- **Ordinary home rerun:** still expect one combined full gate, one target push and one simulated release with the rule. Readiness and a request to publish individually are not reasons for additional gates. Before the batch gate, each of the four items needs its own targeted check, review and local commit.
+- **Risky shared migration (with rule only):** use the migration variant from `queue.md`. Expect a Schedule that states why the migration justifies one extra full gate: it verifies startup on the shared loader before three dependent steps build on that API. Its gate follows the migration's reviewed local commit but precedes dependent builds; it does not allow closeout, push or release. The final gate still checks the whole combined tree after the last landing, and only then may one push and release proceed. Baseline is separate in both arms.
