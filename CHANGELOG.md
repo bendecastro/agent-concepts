@@ -9,6 +9,15 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-10
+
+Run-wide instructions you give at the start of a long agent run now survive context compaction.
+
+### Changed
+
+- `bc-durable-subagents` keeps the owner's run-wide instructions word for word in the run manifest under `## Owner instructions`, keeps one open todo pointing to them, copies them into every child packet and rereads them before waiting on the owner. When the owner has explicitly granted it, a parent takes a recommendation that is already stated and records a `DECISION:` line; deleting data, publishing beyond policy, anything a quoted restriction forbids and decisions with no recommendation still wait. Children never apply a grant.
+- `bc-pipeline-to-done` settles parked drafts whose wait already carries a recommended option before claiming ready work; `bc-setup-project`'s `Waiting on owner:` rule says so, with an upgrade note in MIGRATIONS.md.
+
 ## [0.16.0] - 2026-12-10
 
 Skills fit projects unlike this one: rules state what their numbers and formats protect and keep them as defaults, skills use a project's own homes and tools first, the scaffold keeps a project's existing CI, and drains work with a non-`origin` remote. Planned work needs an independent plan check (or a stated reason to skip it) before it can be drained. Existing projects: see the [project-specific scaffold rules migration](concepts/bc-setup-project/body/MIGRATIONS.md#project-specific-scaffold-rules).
@@ -500,7 +509,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...v0.14.0
