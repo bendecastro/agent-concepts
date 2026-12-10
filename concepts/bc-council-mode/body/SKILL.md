@@ -11,10 +11,7 @@ The parent selects the roster, relays only curated claims, decides validity, and
 
 Before launch, read [references/pass-contracts.md](references/pass-contracts.md).
 
-Load `bc-durable-subagents` before the first launch. Else: before any launch, create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → advisor → model + thinking → task) and state its path in chat.
-
-<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
-If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+Load `bc-durable-subagents` before the first launch. Else: before any launch, create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → advisor → model + thinking → task) and state its path in chat; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
 
 ## Roster
 

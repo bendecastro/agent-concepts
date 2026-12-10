@@ -11,14 +11,9 @@ Drain eligible units of work through isolated build, independent Spec and Standa
 
 ## Owner instructions and decisions
 
-Load `bc-durable-subagents` for the generic launch rules (manifest before dispatch, async fan-out, child artifacts with `Commit:`/`Branch:` records, recover before relaunch). The drain's claims, run artifact root and recovery root below are its own run state; where they differ, the drain's resume and landing rules below win. On a new run, choose the durable run artifact root and initialize its manifest before asking a decision question. On resume, use the existing manifest and follow recovery before creating any replacement. If the skill is unavailable, write the manifest in that reboot-safe root and state the path before dispatch.
+Load `bc-durable-subagents` for the generic launch rules (manifest before dispatch, async fan-out, child artifacts with `Commit:`/`Branch:` records, recover before relaunch). The drain's claims, run artifact root and recovery root below are its own run state; where they differ, the drain's resume and landing rules below win. On a new run, choose the durable run artifact root and initialize its manifest before asking a decision question. On resume, use the existing manifest and follow recovery before creating any replacement. If the skill is unavailable, write the manifest in that reboot-safe root and state the path before dispatch; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
 
-<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
-If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
-
-**Reread and apply.** The driver rereads that section before filing a decision question, parking work, or reporting that an owner decision stops progress. Only an explicit grant of choice lets it take a recommendation already stated for that exact decision; being away or setting a restriction is not a grant. Never use a grant to destroy data, publish beyond policy, break a quoted restriction, waive required preflight, or substitute for missing access or human-only repair. Without both a grant and a recommendation, the decision still waits. Neither a grant nor a reviewer recommendation changes the blocking-review and replanning rules.
-
-When taking an eligible recommendation, write `DECISION: <choice> — <reason> (owner's delegation, quoted in manifest § Owner instructions, <date>)` in the manifest and in the item, if there is one. Answer the open inbox question with that same choice if the project has one; do not file a new copy. Then continue. For a wait already recorded on a work item, follow [Resume](source-work-items.md#resume).
+**Reread and apply.** Follow `bc-durable-subagents`, rule 1 (“Reread before waiting on the owner”). Record the decision in the work item as well; for an already-recorded wait, follow [Resume](source-work-items.md#resume). A grant cannot waive required preflight or substitute for missing access or human-only repair. Blocking-review and replanning rules are unchanged.
 
 ## Choose the source
 
@@ -65,7 +60,7 @@ This skill names project files by role: the **work-drafts**, **work-ready**, **w
 
 ## Preflight — before the loop
 
-Stop and report if a required check fails. AFK work must not invent mid-run decisions: [reread and apply](#owner-instructions-and-decisions) only an eligible recommendation already stated on the pending decision. A grant does not change preflight or publish authority.
+Stop and report if a required check fails. For mid-run decisions, see [Reread and apply](#owner-instructions-and-decisions).
 
 Before any claims, worktrees or baseline validation, verify that the harness can launch fresh subagents and that executable roles are available for all three jobs above. In Pi, check the `subagent` tool and its role list. If the tool is missing, ask once whether to run `pi install npm:pi-subagents`; if the user agrees, run it, then stop and tell them to restart Pi and start the pipeline again; otherwise stop. If a role is missing or does not meet the job's limits, stop, name the job and point to [roles.md](roles.md). In other harnesses, name the missing capability or job and ask the user to configure it. Do not substitute the driver for a required job.
 

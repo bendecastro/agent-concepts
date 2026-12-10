@@ -49,6 +49,16 @@ Hand-merge only the clauses the project wants to adopt, keeping local policy:
 Nothing is removed automatically: existing workflows, rules, files, timers and work items
 stay in place. Setup has no automatic in-place upgrade for these clauses.
 
+## Waiting on owner under an explicit grant
+
+Arrived in: unreleased (after 0.16.0)
+
+Check: `grep -qF 'explicit grant of choice quoted in the run manifest' .bc-agent/AGENTS.md`.
+If the check fails in a project already using drafts and ready folders, hand-merge the
+`Waiting on owner:` bullet from the Work items section of a fresh scaffold. Keep local
+policy and existing waits. Do not rerun `--migrate-work-layout`: this is a prose update,
+not a layout change.
+
 ## Close-now warning for gate-covered items
 
 Arrived in: 0.16.0 (unreleased)

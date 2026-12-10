@@ -24,7 +24,7 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
 
-- **Owner instructions survive compaction (work item `242-owner-run-instructions-survive-compaction`).** The manifest holds the owner’s verbatim run-wide instructions; one open obligation points to the section, and each child gets the exact section as constraints only. The parent rereads the manifest before waiting rather than inferring a grant from the summary, away status, or a recommendation.
+- **Owner instructions survive compaction (work item `242-owner-run-instructions-survive-compaction`).** The manifest holds the owner’s verbatim run-wide instructions; one open obligation points to the section, and each child gets the exact section as constraints only. The parent rereads the manifest before waiting rather than inferring a grant from the summary, away status, or a recommendation. The durable rule owns the decision record and answers the existing inbox entry rather than opening a duplicate. Callers keep a short fallback for capture, packets, and reread; the full fallback lives here.
 
   Incoming `loads` edge dispositions:
 
