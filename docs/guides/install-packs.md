@@ -202,7 +202,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-domain-model
 ### bc-setup-project
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-modeling bc-naming-things bc-teach bc-wiki-maintain
+npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-modeling bc-naming-things bc-qmd bc-teach bc-wiki-maintain
 ```
 
 ### bc-subagent-driven-development

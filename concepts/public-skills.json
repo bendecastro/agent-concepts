@@ -144,6 +144,7 @@
     "bc-seo": [],
     "bc-setup-project": [
       "bc-naming-things",
+      "bc-qmd",
       "bc-teach",
       "bc-wiki-maintain"
     ],

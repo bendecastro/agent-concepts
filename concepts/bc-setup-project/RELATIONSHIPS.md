@@ -47,6 +47,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
+- loads `bc-qmd` — required, when closing out global search registration for a project that is not excluded.
+  Setup owns default-on canon registration and opt-out; bc-qmd owns per-host application, live registry verification and outcome reporting.
+  Source: [body/SKILL.md](body/SKILL.md#process)
+
 - adapts `bc-safe-runs` — required, when visible-layout scaffold writes its full gate invocation guidance.
   The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages.
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)

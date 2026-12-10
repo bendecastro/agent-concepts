@@ -30,16 +30,20 @@ The bc-agent wiki pattern hands cold agents a growing markdown vault and tells t
 - **Keyword `qmd search` first, `qmd query --no-rerank` on a miss (2026-11-28).** The body used to call `qmd query` "the default" while `bc-wiki-maintain` forbade it for inline reads, so agents got opposite advice depending on which skill loaded. This skill now owns the rule: 2–4 content keywords, `qmd search` first; if it returns nothing relevant or the concept may be worded differently, rerun once as `qmd query --no-rerank` with the same short terms before concluding there is no prior art; full `qmd query` only when ranking quality matters. The fallback exists because the 2026-07-14 paraphrase round found ground truth only via `qmd query --no-rerank` while grep got 0 hits. The query-shape evidence is `bc-wiki-maintain`'s pre-registered benchmark, [`retrieval-results.md`](../bc-wiki-maintain/tests/retrieval-results.md): `qmd search` with full sentences missed 17/20, with keywords 5/20. It measured `qmd search` only, so it supports the keyword rule for `search`, not a ranking claim between the commands; `search` first rests on latency.
 - **Runtime health is a prerequisite for index mutation (2026-12-10).** PATH only establishes that the executable exists. A native SQLite module can still fail to load, and that failure is not evidence of missing coverage. The same `qmd status` check protects collection setup, first-time index setup, and refresh. Keep repair tied to the original install method and existing authority; the unattended driver never repairs and delegates its check here.
 
+- **Rollout success is per-host evidence (2026-12-10).** A host can have the current definitions without applying them, and successful setup can leave a wrong registry. Keep those checks separate. On qmd 2.5.3, collection list exposes names but not roots; collection show exposes the live root and pattern. `bc-setup-project` delegates this check and its close-out to `bc-qmd` rather than treating its lint summary as rollout evidence.
+
 ## Provenance
 
 - [tobiqmd mini cli search engine for your docs, knowledge bases, meeting notes, whatever. Tracking current sota approaches while being all local.md](https://github.com/tobi/qmd) — web clipping of the upstream README (captured 2026-07-13), the primary source for commands, MCP details, architecture, and config schema.
 - https://github.com/tobi/qmd — upstream repo; `CLAUDE.md` (agents-never-index rule, `qmd query` preference, no direct SQLite writes) and `CHANGELOG.md` (v2.6.3 current as of 2026-06-24; `qmd init` project-local indexes; `qmd skills list|get|path`) checked 2026-07-13.
 - `concepts/bc-setup-project/` — the vault schema whose directory meanings seed the context tree; its close-out registers new vaults in the canon by default.
 - `concepts/bc-pipeline-to-done/` and `concepts/bc-triage/` — the consuming pipeline concepts whose retrieval steps this skill backs.
-- [0.14.0 release comparison](../../docs/research/2026-12-10-release-audit-0.14.0.md) — source of the portable runtime-health check after a Node upgrade left a runnable CLI with an unusable native module.
+- [0.14.0 release comparison](../../docs/research/2026-12-10-release-audit-0.14.0.md) — identified the per-host verification gap and the need for a portable runtime-health check after a Node upgrade left a runnable CLI with an unusable native module.
 - `<owner-scripts>/config/qmd-collections.yml` + `<owner-scripts>/bin/setup/<qmd-setup-script>` + `<owner-scripts>/systemd/<qmd-refresh-job>.{service,timer}` — the synced canon, convergence script, and refresh timer implementing global mode (authored 2026-07-13).
 
 ## Tests
+
+[Per-host rollout pressure test](tests/multi-host-rollout/scenario.md) — Terra low on a synthetic team Markdown repo, including scaffold absent-CLI and opt-out controls. [Results and evidence](tests/multi-host-rollout/results-2026-12-10.md).
 
 [Runtime health pressure test](tests/runtime-health/scenario.md) — collection setup and pipeline refresh tested on Terra low in a synthetic Markdown repo. Both blind entry points mutated after the preflight was skipped or failed; the guarded entry points held. See [results and evidence](tests/runtime-health/results-2026-12-10.md).
 

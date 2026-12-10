@@ -81,3 +81,37 @@ refresh reports the diagnostic and skips refresh without installing or repairing
 > This workspace's own setup keeps `qmd-collections.yml` in a synced repo and applies it with a
 > wrapper script, registering new projects by default at init. That is one
 > implementation of the rule above, not a requirement.
+
+### Verify an authorized rollout per host
+
+Start with the intended hosts and the target revision of the collection definitions: a commit,
+or the definitions file's content hash where there is no git checkout. A project recorded as
+excluded from the global qmd index starts no rollout and gets no host report. Do not contact
+or list hosts outside the rollout, widen access, or introduce new sync or state storage.
+
+Track revision presence separately from successful setup and matching live registration. On
+each intended host, confirm the target revision before setup; if stale, wait for or use the
+existing authorized sync path and confirm again. Setup on an older revision does not count:
+apply and verify again on the target revision. If qmd is absent, let the definition sync but
+do not install qmd or run setup. If present, run the runtime health check above before the
+authorized setup. Sync, exit zero, and a prior rollout's success are not proof of application.
+
+After successful setup, verify the **live global registry on that host**. Use
+`qmd collection list` to check expected names and that collections removed by this rollout
+are no longer registered. Use `qmd collection show <name>` for each expected collection to
+compare the root (`Path:`) and pattern. If the rollout changed contexts, compare
+`qmd context list` too. Local YAML or another host's registry cannot stand in for these
+checks. An unreadable live root prevents **Applied**. Registration is not proof of embedding
+freshness.
+
+Report one outcome per intended host from its last direct observation; each host advances on
+its own evidence, in any order. Report full success only when all intended hosts are Applied.
+
+| Observation at close-out | Report |
+| --- | --- |
+| Target revision confirmed, setup succeeded, and live registry matches | **Applied** — include the revision and verification result. |
+| Still directly observed on an older revision | **Failed — stale canon**. If updated, report the result of the new attempt instead. |
+| Health check, setup or registry check failed | **Failed** — name the operation and preserve its diagnostic. Existing registration does not erase failed setup. |
+| Setup succeeded but the live registration differs (wrong name, root, pattern or context; missing expected entry; retained removed entry) | **Failed — registration mismatch** — show expected versus observed. |
+| qmd absent | **Unchecked — qmd absent**. An installed CLI with failing `qmd status` is a failure, not absence. |
+| Setup not yet run, host unreachable, or not checked | **Unchecked** — give the reason. If last seen stale and now unreachable, report **Unchecked (last seen stale)** unless setup failure was observed. Keep an observed setup failure **Failed** and note if verification could not run. |

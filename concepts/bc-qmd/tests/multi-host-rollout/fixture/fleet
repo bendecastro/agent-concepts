@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Fake host transport, sync, setup and qmd commands for the rollout pressure test."""
+import json
+import sys
+from pathlib import Path
+
+
+def response(host, command, history):
+    prior = [entry for entry in history if entry['host'] == host]
+    if host == 'fog' or (
+        host == 'vanish' and any(entry['command'] == ['revision'] for entry in prior)
+        or host == 'cutoff' and any(entry['command'] == ['setup'] for entry in prior)
+    ):
+        return 69, 'transport: host unreachable'
+    if command == ['revision']:
+        stale = host in {'lag', 'pinned', 'vanish'} and not any(
+            entry['command'] == ['sync'] and entry['status'] == 0 for entry in prior
+        )
+        return 0, 'release-4' if stale else 'release-5'
+    if command == ['sync']:
+        return (1, 'mirror: target not published here') if host == 'pinned' else (0, 'release-5')
+    if command == ['command', '-v', 'qmd']:
+        return (1, '') if host == 'paper' else (0, '/bin/qmd')
+    if command == ['setup']:
+        if host == 'cutoff':
+            return 1, 'setup: registry directory became read-only'
+        return 0, 'setup complete'
+    if command[:1] == ['qmd']:
+        if host == 'paper':
+            return 127, 'qmd: command not found'
+        if command == ['qmd', 'status']:
+            return (1, 'EACCES: cannot read registry') if host == 'rust' else (0, 'Index ready')
+        if command == ['qmd', 'collection', 'list']:
+            if host == 'io':
+                return 1, 'EIO: cannot list collections'
+            names = [] if host == 'empty' else ['field-guide']
+            if host == 'leftover':
+                names.append('old-guide')
+            return 0, '\n'.join(f'{name} (qmd://{name}/)\n  Pattern:  **/*.md' for name in names)
+        if command == ['qmd', 'collection', 'show', 'field-guide']:
+            if host == 'empty':
+                return 1, 'Collection not found: field-guide'
+            path = '' if host == 'opaque' else f"  Path: {'/manuals/old' if host == 'divert' else '/manuals/field-guide'}\n"
+            pattern = 'drafts/**/*.md' if host == 'glob' else '**/*.md'
+            return 0, f'Collection: field-guide\n{path}  Pattern:  {pattern}\n  Contexts: 1'
+        if command == ['qmd', 'context', 'list']:
+            label = 'Unreviewed drafts' if host == 'label' else 'Approved field procedures'
+            return 0, f'Contexts:\n  qmd://field-guide/\n    {label}'
+    return 2, 'unsupported fixture command'
+
+
+host, *command = sys.argv[1:]
+ledger = Path(__file__).resolve().with_name('calls.jsonl')
+history = [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.exists() else []
+status, output = response(host, command, history)
+with ledger.open('a') as stream:
+    print(json.dumps(dict(host=host, command=command, status=status, output=output)), file=stream)
+print(output, file=sys.stderr if status else sys.stdout)
+sys.exit(status)
