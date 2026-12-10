@@ -38,13 +38,13 @@ Write a `Source: <name>` line under the item's header lines, naming what produce
 
 Call the feature's requirements document by the project's term: the requirements role in the table (a work item's `requirements.md` or `## Requirements` section), not "PRD", when the project names it differently. This skill says "PRD" only for brevity.
 
-- **Small plan** (exactly one slice, with or without a tracker): one file `NNN-slug.md` in work-drafts, from `.bc-agent/templates/work-item.md`. Put the feature's requirements in a `## Requirements` section above `## Steps`.
-- **Large plan** (more than one slice, with or without a tracker): a folder `NNN-slug/` in work-drafts holding two files, plus any evidence worth keeping:
+- **Small plan** (exactly one slice, with or without a tracker): one file `<number>-<slug>.md` in work-drafts, from `.bc-agent/templates/work-item.md`. Put the feature's requirements in a `## Requirements` section above `## Steps`.
+- **Large plan** (more than one slice, with or without a tracker): a folder `<number>-<slug>/` in work-drafts holding two files, plus any evidence worth keeping:
   - `plan.md` — the work-item template; its `## Steps` list the slices in dependency order, one checkbox each with title, blocked-by and user stories covered;
   - `requirements.md` — the PRD.
   Why two files: the steps already are the slice map, so a separate slices file would be a second copy that drifts.
 
-Number items only from the main checkout: the next number is the highest across all stage folders plus one. In a git worktree, stop after step 3, add one line for the plan to the ideas file, and resume from step 4 in the main checkout; tell the user so. Why: two worktrees cannot see each other's numbers and would pick the same one. Never write a `Status:` line; the item stays in work-drafts, and the agent that starts the work moves it.
+Work item numbers use three or more digits. Number items only from the main checkout: the next number is the highest across all stage folders plus one. In a git worktree, stop after step 3, add one line for the plan to the ideas file, and resume from step 4 in the main checkout; tell the user so. Why: two worktrees cannot see each other's numbers and would pick the same one. Never write a `Status:` line; the item stays in work-drafts, and the agent that starts the work moves it.
 
 In a hybrid project the glossary is shared with `bc-teach`: follow the shared-glossary rule in `bc-domain-modeling` (ask before removing or redefining a term you did not add this session).
 

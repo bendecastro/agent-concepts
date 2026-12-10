@@ -510,7 +510,9 @@ def test_agents_redirects_skill_default_paths_to_table(tmp_path, archetype):
 @pytest.mark.parametrize('archetype', VISIBLE)
 def test_next_number_counts_month_folders(tmp_path, archetype):
     text = (_scaffold(tmp_path, archetype) / '.bc-agent/AGENTS.md').read_text()
-    assert 'including the month folders under `3-done/` and `4-dropped/`, plus one' in ' '.join(text.split())
+    flat = ' '.join(text.split())
+    assert 'including the month folders under `3-done/` and `4-dropped/`, plus one' in flat
+    assert 'three or more digits' in flat and '`1000-' in flat
 
 
 @pytest.mark.parametrize('archetype', ['code', 'ops'])

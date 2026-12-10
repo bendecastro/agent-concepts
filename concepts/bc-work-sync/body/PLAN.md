@@ -14,16 +14,16 @@ Stages: <the Stages: line, or "none; propose adding `Stages: now, next, later, u
 | new | <title> | <stage> | <item names, or nothing> | <doc and section, or issue #N> |
 
 ### Moves
-- work item <NNN>: <from> → <to> — <why: all steps checked / work landed in <short SHA> "<subject>">
+- work item <item-number>: <from> → <to> — <why: all steps checked / work landed in <short SHA> "<subject>">
 
 ### Fixes to existing items
-- work item <NNN>: <what changes> — <doc that says so>
+- work item <item-number>: <what changes> — <doc that says so>
 
 ### Stale active items
-- work item <NNN>: last commit <date> (<N> days) — <proposal>
+- work item <item-number>: last commit <date> (<N> days) — <proposal>
 
 ### Stale Held by lines
-- work item <NNN>: `Held by: <line>` — <why stale: no commit for <N> hours / session ended / malformed / item closed> — remove the line
+- work item <item-number>: `Held by: <line>` — <why stale: no commit for <N> hours / session ended / malformed / item closed> — remove the line
 
 ### Ideas review
 | Idea line | Proposed verdict | Evidence or proposal |
@@ -34,7 +34,7 @@ Stages: <the Stages: line, or "none; propose adding `Stages: now, next, later, u
 | `<idea line>` | Keep | <blank, or a reference to a question> |
 
 ### Links by path
-- <file:line>: `<path link>` → "work item <NNN>"
+- <file:line>: `<path link>` → "work item <item-number>"
 
 ### Questions
 1. <question, with both sources and their dates>
@@ -47,7 +47,7 @@ Reply with approvals or changes (for example "all, but 2.2") and answer the ques
 Rules for the plan:
 
 - Every proposed item, move and fix names the doc, issue or commit it comes from. Why: the owner checks a claim against its source, not against your summary.
-- Numbers in "New items" stay `new` in the plan; real numbers are assigned when writing, as the project's work-item rules say.
+- Use the full item number (three or more digits) for existing items. Numbers in "New items" stay `new` in the plan; real numbers are assigned when writing, as the project's work-item rules say.
 - A disagreement between two docs goes under Questions, never under Fixes.
 - Include each idea line once, in file order, with exactly one verdict; the heading, its paragraph and `Last reviewed:` are not ideas. Verify the evidence before proposing a removal: a commit subject alone does not show what landed, and an absent path alone does not show what made the idea obsolete. Without proof, use Keep. If you suspect the idea is done but cannot prove it, you can also ask under Questions, referring to its row. The owner can change any verdict. A Promote proposal belongs here, not in New items.
 

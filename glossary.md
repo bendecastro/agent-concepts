@@ -45,7 +45,7 @@ same meaning.
 ## Tickets and work
 
 - **ticket** — one unit of work in any tracker. Use it in text that does not depend on which tracker.
-- **work item** — a ticket in the project's own `work/` folders; its folder is its status.
+- **work item** — a ticket in the project's own `work/` folders; its folder is its status. Its name starts with an item number of three or more digits, then a hyphen and slug.
 - **issue** — a ticket on GitHub. _Avoid_: issue, in text that works with any tracker (say ticket).
 - **slice** — one thin piece of a plan that works end to end on its own; it becomes a step of a work item, a ticket, or both.
 - **drain** — an unattended run that works through the eligible tickets (ready work items or issues) one by one until none are left or a stop condition fires.

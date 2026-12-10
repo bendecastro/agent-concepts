@@ -1508,11 +1508,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   Do not disable or bypass the hook. Fix and stage the closure and regenerated index, or leave
   the item open if the requested fix is not authorized. Continue with any independent valid closure.
   Why: one malformed archive entry blocks later work commits, not just its own.
-- **Names are `<3-digit number>-<slug>`**, for example `012-search-ranking`. The next number
-  is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
+- **Names are `<number>-<slug>`**, with three or more digits (for example `012-search-ranking`
+  and `1000-save-ranking`). Pad shorter numbers with leading zeroes. The next number is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
   plus one. Why: a short number is easy to cite and survives a rename of the slug.
 __WORKTREE_NUMBERING_RULE__
-- **A small item is one file; a large one is a folder** `NNN-slug/` holding `plan.md` (its
+- **A small item is one file; a large one is a folder** `<number>-<slug>/` holding `plan.md` (its
   `## Steps` are the slices) and `requirements.md`, plus any evidence worth keeping. The folder
   moves as a whole. Why: everything about a feature stays in one place through its whole
   life, and the steps already are the slice map, so separate slice files would drift.

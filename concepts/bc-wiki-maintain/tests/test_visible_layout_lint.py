@@ -254,7 +254,9 @@ def test_item_numbers_compare_as_integers_and_zero_is_not_a_number(tmp_path):
     assert [entry["path"] for entry in findings(report, "duplicate-number")] == [
         "work/2-active/0007-b.md", "work/2-active/007-a.md",
         "work/1-drafts/1000-big.md", "work/3-done/2026-03/1000-also.md"]
-    assert [entry["path"] for entry in findings(report, "item-name")] == ["work/1-drafts/000-zero.md"]
+    [bad_name] = findings(report, "item-name")
+    assert bad_name["path"] == "work/1-drafts/000-zero.md"
+    assert "`<number>-<slug>.md`" in bad_name["fix"]
 
 
 def test_two_roles_with_the_same_path_do_not_count_items_twice(tmp_path):

@@ -581,7 +581,7 @@ def work_findings(project: Path, table: dict[str, str], agents_text: str) -> lis
             if number is None:
                 found.append(finding("warning", "item-name", item, project,
                                      "item name is not <number of three or more digits, from 001>-<slug>.",
-                                     "git mv it to NNN-slug.md (or NNN-slug/) using the next free number"))
+                                     "git mv it to `<number>-<slug>.md` (or `<number>-<slug>/`) using the next free number"))
             body = item / "plan.md" if item.is_dir() else item
             if item.is_dir() and not body.is_file():
                 found.append(finding("warning", "missing-plan", item, project,
