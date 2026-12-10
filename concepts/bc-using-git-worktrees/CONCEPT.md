@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run
-tested: 2026-11-25
+test_status: partial # 2026-12-10 exact-copy proof delegation exercised in the pipeline fixtures; Exact and Resume removed without force using recorded snapshots (bc-pipeline-to-done/tests/pressure-landed-copy-release-results-2026-12-10.md); 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-using-git-worktrees
