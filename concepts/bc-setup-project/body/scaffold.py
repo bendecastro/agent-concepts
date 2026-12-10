@@ -2624,7 +2624,8 @@ def _plan_other_references(root: Path, plan: MigrationPlan, sources: list[str]) 
         plan.other_refs.append(f"{location}:{number}: {text.strip()[:100]}")
 
 
-def plan_migration(root: Path, slug: str, date: str, archetype: str) -> MigrationPlan:
+def plan_migration(root: Path, slug: str, date: str, archetype: str, *,
+                   add_github_actions: bool = False) -> MigrationPlan:
     """Plan the move of an earlier-layout vault to the visible layout. Writes nothing."""
     plan = MigrationPlan()
     tracked = _git(root, "ls-files", "-z").stdout.split("\0")
@@ -2633,7 +2634,7 @@ def plan_migration(root: Path, slug: str, date: str, archetype: str) -> Migratio
     movers = dict(_MIGRATE_MOVERS)
     if archetype in {"ops", "hybrid"}:
         movers.update(_MIGRATE_OPS_MOVERS)
-    generated = visible_targets(root, slug, date, archetype)
+    generated = visible_targets(root, slug, date, archetype, add_github_actions=add_github_actions)
     keep_tops = {dest.relative_to(root / ".bc-agent").parts[0]
                  for dest, _c, _r in generated if (root / ".bc-agent") in dest.parents}
 
@@ -2787,13 +2788,14 @@ def _print_section(title: str, items: list[str]) -> None:
         print(f"  {item}")
 
 
-def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool) -> int:
+def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool, *,
+                add_github_actions: bool = False) -> int:
     refusal = _migrate_refusal(root, archetype)
     if refusal:
         print(f"ERROR: {refusal}")
         print("Nothing was written.")
         return 1
-    plan = plan_migration(root, slug, date, archetype)
+    plan = plan_migration(root, slug, date, archetype, add_github_actions=add_github_actions)
     if plan.refusals:
         for message in plan.refusals:
             print(f"ERROR: {message}")
@@ -3099,6 +3101,9 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true",
                     help="with either migration mode: perform the plan and stage it (never commits)")
     args = ap.parse_args()
+    if args.add_github_actions and args.archetype in {"learning", "knowledge"}:
+        print("ERROR: --add-github-actions requires a code, ops or hybrid archetype.")
+        return 1
 
     root = Path(args.root).expanduser().resolve()
     if not root.is_dir():
@@ -3119,7 +3124,8 @@ def main() -> int:
             print("ERROR: --migrate needs an explicit --archetype (code, ops or hybrid); "
                   "nothing in the earlier vault records it reliably.")
             return 1
-        return run_migrate(root, slug, args.date, args.archetype, args.apply)
+        return run_migrate(root, slug, args.date, args.archetype, args.apply,
+                           add_github_actions=args.add_github_actions)
     if args.apply:
         print("ERROR: --apply only applies to a migration mode.")
         return 1

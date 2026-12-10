@@ -521,3 +521,36 @@ def test_wikilink_dry_run_counts(tmp_path):
     assert "wikilinks naming a moved file" not in out
     totals = next(line for line in out.splitlines() if line.startswith("Totals:"))
     assert totals.endswith("link rewrites, 13 wikilink rewrites")
+
+
+@pytest.mark.parametrize("archetype", ["code", "ops", "hybrid"])
+def test_migrate_opts_in_to_github_actions(tmp_path, archetype):
+    root = _vault_repo(tmp_path, archetype)
+    workflow = ".github/workflows/gate.yml"
+    default = _migrate(root, archetype)
+    assert default.returncode == 0, default.stdout + default.stderr
+    assert workflow not in _sections(default.stdout)["CREATE"]
+
+    preview = _migrate(root, archetype, "--add-github-actions")
+    assert preview.returncode == 0, preview.stdout + preview.stderr
+    assert workflow in _sections(preview.stdout)["CREATE"]
+    assert not (root / workflow).exists()
+
+    applied = _migrate(root, archetype, "--add-github-actions", "--apply")
+    assert applied.returncode == 0, applied.stdout + applied.stderr
+    assert workflow in _git(root, "diff", "--cached", "--name-only").splitlines()
+
+
+@pytest.mark.parametrize("archetype", ["learning", "knowledge"])
+@pytest.mark.parametrize("mode", [(), ("--migrate",)], ids=["scaffold", "migrate"])
+def test_github_actions_flag_rejects_vault_only_archetypes(tmp_path, archetype, mode):
+    root = _vault_repo(tmp_path)
+    before = _tree(root)
+    result = subprocess.run(
+        [sys.executable, str(SCAFFOLD), "--root", str(root), "--slug", "demo",
+         "--archetype", archetype, "--add-github-actions", *mode],
+        capture_output=True, text=True)
+    assert result.returncode == 1
+    assert (result.stdout + result.stderr).splitlines() == [
+        "ERROR: --add-github-actions requires a code, ops or hybrid archetype."]
+    assert _tree(root) == before

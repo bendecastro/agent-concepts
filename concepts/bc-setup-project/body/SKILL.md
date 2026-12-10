@@ -224,7 +224,7 @@ Include the [default-branch protection](#optional-github-default-branch-protecti
 
 For projects already using visible `work/1-planned/`, follow [Drafts and ready work folders](MIGRATIONS.md#drafts-and-ready-work-folders). The migration mode previews by default; `--apply` stages, never commits.
 
-For code, ops or hybrid projects moving from the earlier `.bc-agent/` vault to the visible layout, read [migrate-existing-project.md](migrate-existing-project.md) first.
+For code, ops or hybrid projects moving from the earlier `.bc-agent/` vault to the visible layout, read [migrate-existing-project.md](migrate-existing-project.md) first. Migration no longer adds a GitHub Actions workflow unless the project already has Actions configured or you pass `--add-github-actions` for an accepted offer.
 
 ## Notes
 - The project workspace is separate from the personal `~/Wiki`.

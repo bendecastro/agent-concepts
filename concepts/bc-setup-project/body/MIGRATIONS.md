@@ -592,8 +592,8 @@ lines: `Held by:` while an agent works on an item, `Review:` and `Gate:` in a st
 `Spent:` at the end of a finished item's Outcome. To adopt it in an existing project:
 
 1. Copy both scripts: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/{work_index,work_spent}.py .bc-agent/scripts/`.
-   A scaffold re-run (`--dry-run` first) creates `work_spent.py` when missing but leaves an existing
-   `work_index.py` alone; `--force` refreshes both, along with every other `.bc-agent/` file.
+   A scaffold re-run (`--dry-run` first) creates a missing `work_spent.py` only before the work layout exists; otherwise copy it as shown above. The re-run leaves an existing
+   `work_index.py` alone; `--force` refreshes existing copies of both scripts, along with the other scaffolded `.bc-agent/` files.
 2. In `.bc-agent/AGENTS.md`, copy the `Held by:`, `Review:`/`Gate:` and `Spent:` rules from the
    Work items section of a fresh scaffold, and its "Begin agreed work", "Finish a step" and
    "Finish or drop an item" rows. Without them agents keep working as before and the lines are
