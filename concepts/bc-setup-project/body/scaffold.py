@@ -26,7 +26,7 @@ not commit. Everything else is listed for judgment and left untouched.
 Usage:
   scaffold.py --root <repo-root> --slug <project-name> [--date YYYY-MM-DD]
               [--archetype code|ops|learning|knowledge|hybrid]
-              [--force] [--force-root] [--allow-earlier-layout] [--dry-run]
+              [--add-github-actions] [--force] [--force-root] [--allow-earlier-layout] [--dry-run]
   scaffold.py --root <repo-root> --slug <project-name> --archetype code|ops|hybrid
               --migrate [--apply]
 """
@@ -827,7 +827,7 @@ when it passes. Why: a minute here saves a full gate run that a fast suite would
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
-so CI runs the same file on a clean checkout. Check required inputs before expensive stages,
+so local runs and any CI use the same file. Check required inputs before expensive stages,
 even inputs only used on a failure path. Stop if a required input for the selected mode is
 missing. Once ready, the gate runs independent stages even after one fails and lists each
 failed stage with an actionable reason in the summary. A stage name plus “check failed” or an exit
@@ -926,8 +926,9 @@ The `bc-tdd` skill defines these levels.
 # for a project whose checks were never written, and red blocks landing until the first agent
 # with a test command fills it in.
 GATE_SCRIPT = """#!/usr/bin/env bash
-# Full gate: every check the integrated tree must pass, run directly (no offload wrapper here) so
-# CI runs this file unchanged. For local invocation follow the project's validation page.
+# Full gate: every check the integrated tree must pass. Run checks directly (no offload
+# wrapper here) so any CI can use the same file. For local invocation follow the project's
+# validation page.
 # Stages and owners: .bc-agent/conventions/validation.md
 # Python test dependency setup: .bc-agent/conventions/validation.md#first-python-test-dependency
 # `scripts/gate quick` runs the fast stages only.
@@ -1470,7 +1471,10 @@ architectural runway, check `.bc-agent/conventions/architecture-runway.md` and o
 
 Push commits or close issues only when a rule in the user-owned publish policy
 (`~/.config/agent-concepts/publish.yaml`) authorizes it. No matching rule: ask.
-Before landing, check the latest trunk CI run; red blocks landing anything except the change that makes it green.
+__CI_LANDING_RULE__"""
+
+CI_LANDING_RULE = """Before landing, check the latest trunk run in the project's CI:
+red blocks landing anything except the change that makes it green.
 Why: a red trunk nobody looked at hides every later regression behind the first one.
 """
 
@@ -2094,7 +2098,22 @@ def _visible_runway() -> str:
     return _guarded(ARCHITECTURE_RUNWAY, replacements, "architecture runway")
 
 
-def visible_targets(root: Path, slug: str, date: str, archetype: str) -> list[tuple[Path, str, bool]]:
+GITHUB_ACTIONS_CONFIG = (".github/workflows/*.yml", ".github/workflows/*.yaml")
+OTHER_CI_CONFIG = (
+    ".gitlab-ci.yml", ".circleci/config.yml", "azure-pipelines.yml", "Jenkinsfile",
+    ".travis.yml", "appveyor.yml", ".appveyor.yml", "bitbucket-pipelines.yml", "cloudbuild.yaml",
+    ".buildkite/*.yml", ".buildkite/*.yaml", ".drone.yml", ".woodpecker.yml",
+    ".woodpecker/*.yml", ".woodpecker/*.yaml", ".gitea/workflows/*.yml",
+    ".gitea/workflows/*.yaml", ".forgejo/workflows/*.yml", ".forgejo/workflows/*.yaml",
+)
+
+
+def _has_ci_config(root: Path, patterns: tuple[str, ...]) -> bool:
+    return any(path.is_file() for pattern in patterns for path in root.glob(pattern))
+
+
+def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
+                    add_github_actions: bool = False) -> list[tuple[Path, str, bool]]:
     """Scaffold targets for archetypes that use the visible layout."""
     has_ops = archetype in {"ops", "hybrid"}
     agents = (VISIBLE_AGENTS.replace("__TABLE__", where_things_go_table(archetype))
@@ -2133,7 +2152,6 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str) -> list[tu
         "docs/design/README.md": DESIGN_README,
         "docs/guardrails/README.md": GUARDRAILS_README,
         "scripts/gate": GATE_SCRIPT,
-        ".github/workflows/gate.yml": CI_WORKFLOW,
     }
     if has_ops:
         ops = archetype_files("ops")
@@ -2150,16 +2168,22 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str) -> list[tu
         vault_files_["index.md"] = HYBRID_INDEX
         vault_files_["AGENTS.md"] = agents + HYBRID_TEACH_SECTION + CANONICAL_VAULT_READ_PATH
     vault = root / ".bc-agent"
-    result = [(root / "AGENTS.md", render(VISIBLE_ROOT, slug, date), True)]
+    github_actions = add_github_actions or _has_ci_config(root, GITHUB_ACTIONS_CONFIG)
+    if github_actions:
+        root_files[".github/workflows/gate.yml"] = CI_WORKFLOW
+    has_ci = github_actions or _has_ci_config(root, OTHER_CI_CONFIG)
+    root_agents = VISIBLE_ROOT.replace("__CI_LANDING_RULE__", CI_LANDING_RULE if has_ci else "")
+    result = [(root / "AGENTS.md", render(root_agents, slug, date), True)]
     result += [(vault / path, render(text, slug, date), False) for path, text in vault_files_.items()]
     result += [(root / path, render(text, slug, date), False) for path, text in root_files.items()]
     return result
 
 
-def targets(root: Path, slug: str, date: str, archetype: str = "code") -> list[tuple[Path, str, bool]]:
+def targets(root: Path, slug: str, date: str, archetype: str = "code", *,
+            add_github_actions: bool = False) -> list[tuple[Path, str, bool]]:
     """Every file the scaffold owns: (destination, rendered content, is_root_AGENTS)."""
     if archetype in VISIBLE_ARCHETYPES:
-        return visible_targets(root, slug, date, archetype)
+        return visible_targets(root, slug, date, archetype, add_github_actions=add_github_actions)
     vault = root / ".bc-agent"
     out: list[tuple[Path, str, bool]] = [(root / "AGENTS.md", render(ROOT_AGENTS, slug, date), True)]
     for relpath, text in vault_files(archetype).items():
@@ -3058,6 +3082,8 @@ def main() -> int:
     ap.add_argument("--allow-earlier-layout", action="store_true",
                     help="code/ops/hybrid: create missing visible-layout files even when earlier-layout "
                          "paths exist under .bc-agent/ (they stay untouched)")
+    ap.add_argument("--add-github-actions", action="store_true",
+                    help="code/ops/hybrid: add the GitHub Actions gate workflow even without an existing one")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
     migrations = ap.add_mutually_exclusive_group()
     migrations.add_argument("--migrate-work-layout", action="store_true",
@@ -3114,7 +3140,7 @@ def main() -> int:
     created: list[Path] = []
     overwritten: list[Path] = []
     skipped: list[Path] = []  # existed, left untouched
-    planned = targets(root, slug, args.date, args.archetype)
+    planned = targets(root, slug, args.date, args.archetype, add_github_actions=args.add_github_actions)
     # The marker is created only with a new vault and is never a forced target.
     if not vault.exists() and not (args.force or args.allow_earlier_layout):
         try:

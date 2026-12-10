@@ -269,7 +269,6 @@ CODE_FILES = {
     'docs/design/README.md',
     'docs/guardrails/README.md',
     'scripts/gate',
-    '.github/workflows/gate.yml',
 }
 OPS_FILES = CODE_FILES | {
     '.bc-agent/templates/component.md',
@@ -968,7 +967,13 @@ stage process 'could not process sample' cat sample.txt"""))
 
 
 def test_ci_workflow_runs_gate_on_clean_checkout(tmp_path):
-    text = (_scaffold(tmp_path, 'code') / '.github/workflows/gate.yml').read_text()
+    existing = tmp_path / '.github/workflows/checks.yaml'
+    existing.parent.mkdir(parents=True)
+    existing.write_text('name: existing')
+    _run(tmp_path, 'code')
+    assert existing.read_text() == 'name: existing'
+    assert "the project's CI" in (tmp_path / 'AGENTS.md').read_text()
+    text = (tmp_path / '.github/workflows/gate.yml').read_text()
     assert 'push' in text and 'pull_request' in text
     assert 'actions/checkout' in text
     assert 'run: scripts/gate' in text
@@ -978,10 +983,38 @@ def test_ci_workflow_runs_gate_on_clean_checkout(tmp_path):
     ) in text
 
 
-def test_root_agents_blocks_landing_on_red_trunk_ci(tmp_path):
-    text = (_scaffold(tmp_path, 'code') / 'AGENTS.md').read_text()
-    assert 'latest trunk CI run' in text
-    assert 'red blocks landing anything except the change that makes it green' in text
+def test_github_hosting_without_ci_needs_explicit_workflow_opt_in(tmp_path):
+    for name in ('local-only', 'accepted'):
+        root = tmp_path / name
+        root.mkdir()
+        subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+        subprocess.run(['git', 'remote', 'add', 'origin', 'https://github.com/example/demo.git'],
+                       cwd=root, check=True)
+        options = ('--add-github-actions',) if name == 'accepted' else ()
+        _run(root, 'code', *options)
+        assert (root / '.github/workflows/gate.yml').is_file() == bool(options)
+        assert ("the project's CI" in (root / 'AGENTS.md').read_text()) == bool(options)
+
+
+@pytest.mark.parametrize(('marker', 'has_ci'), [
+    (None, False),
+    ('.github/workflows/README.md', False),
+    ('.gitlab-ci.yml', True),
+    ('.circleci/config.yml', True),
+    ('Jenkinsfile', True),
+])
+def test_root_agents_blocks_landing_on_red_trunk_ci(tmp_path, marker, has_ci):
+    if marker:
+        config = tmp_path / marker
+        config.parent.mkdir(parents=True, exist_ok=True)
+        config.write_text('# Project-owned CI configuration\n')
+    _run(tmp_path, 'ops')
+    assert not (tmp_path / '.github/workflows/gate.yml').exists()
+    if marker:
+        assert config.read_text() == '# Project-owned CI configuration\n'
+    text = (tmp_path / 'AGENTS.md').read_text()
+    assert ("the project's CI" in text) is has_ci
+    assert ('red blocks landing anything except the change that makes it green' in text) is has_ci
 
 
 @pytest.mark.parametrize('archetype', VISIBLE)

@@ -152,7 +152,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 
 | Skill | What it does | How it starts |
 |---|---|---|
-| [bc-setup-project](concepts/bc-setup-project/body/SKILL.md) | Prepares a project for agents. For code, operations and hybrid projects it adds folders for work and docs, a gate stub you fill in, and CI that runs the gate. Learning and knowledge projects keep their existing vault. Setup only overwrites files if you ask (`--force`, `--force-root`). | [`/bc-setup-project`](docs/guides/workflows.md#bc-setup-project) |
+| [bc-setup-project](concepts/bc-setup-project/body/SKILL.md) | Prepares a project for agents. For code, operations and hybrid projects it adds folders for work and docs, and a gate stub you fill in. It preserves existing CI and adds a GitHub Actions gate workflow only if Actions is already configured or you opt in. Learning and knowledge projects keep their existing vault. Setup only overwrites files if you ask (`--force`, `--force-root`). | [`/bc-setup-project`](docs/guides/workflows.md#bc-setup-project) |
 | [bc-using-git-worktrees](concepts/bc-using-git-worktrees/body/SKILL.md) | Gives a piece of work its own separate copy of the project so unfinished changes never collide with what you are working on, then tidies the copy away afterwards. | automatically |
 
 </details>

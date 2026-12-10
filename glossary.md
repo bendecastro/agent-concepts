@@ -34,6 +34,7 @@ same meaning.
 ## Gates, checks and rules
 
 - **gate** — an automated command that must pass before work counts as done, such as the project's full gate. _Avoid_: gate, for a rule an agent must follow (say hard rule).
+- **add GitHub Actions** — opt into a GitHub Actions workflow for the project’s gate when setup would not add one by default. **Saved in:** CLI option; invocation docs. **Expensive to change.**
 - **check** — one automated test of a single property; a gate runs many checks.
 - **hard rule** — a rule with a higher bar for change because breaking it is most tempting exactly when it blocks you (canon, provenance, test, immutability, capture and recovery rules). _Avoid_: gate.
 - **static check** — a check that inspects source or settings without running the program.

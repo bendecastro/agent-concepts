@@ -12,7 +12,7 @@ Some skills also start when you ask for them by name or describe the job ("diagn
 
 You can use most skills without project setup. They report what they find but don't create work items. `bc-work-sync` needs setup and stops without it.
 
-If you run [`/bc-setup-project`](#bc-setup-project), code, operations and hybrid projects get `work/` and `docs/` folders, a gate stub you fill in, and a CI workflow that runs it. Learning and knowledge projects keep their existing vault, including Obsidian metadata.
+If you run [`/bc-setup-project`](#bc-setup-project), code, operations and hybrid projects get `work/` and `docs/` folders, and a gate stub you fill in. Existing CI is kept. A GitHub Actions gate workflow is added only where Actions is already configured or you opt in. Learning and knowledge projects keep their existing vault, including Obsidian metadata.
 
 Words with a set meaning here, such as gate, worktree and seam, are defined in the [glossary](../../glossary.md).
 
@@ -52,7 +52,7 @@ When test levels apply, record them in a **Test levels** block with one line per
 - **When:** once per project, before you plan work in it. Running it again is safe: it only adds missing files.
 - **Start:** `/bc-setup-project` (slash command only). Optional argument: the project's short name.
 - **What it asks:** what it could not work out from the repository, such as the kind of project (code, operations, learning, knowledge or a mix). It shows a plan before writing anything.
-- **What you get:** In code, operations and hybrid projects, `work/` holds work items, `docs/` has space for decisions, research, design and guardrails, and `.bc-agent/` holds project procedures. Setup adds a root `glossary.md` and `AGENTS.md`. The `scripts/gate` stub fails until you fill in the project's checks; `.github/workflows/gate.yml` runs it on a clean checkout. Hybrid projects also retain the hosted teaching setup and its mapped paths. Learning and knowledge projects keep the existing vault. See the [scaffold output reference](../../concepts/bc-setup-project/body/scaffold-output.md) for the file list. Existing files are kept unless you pass `--force` (files in `.bc-agent/`) or `--force-root` (the root `AGENTS.md`).
+- **What you get:** In code, operations and hybrid projects, `work/` holds work items, `docs/` has space for decisions, research, design and guardrails, and `.bc-agent/` holds project procedures. Setup adds a root `glossary.md` and `AGENTS.md`. The `scripts/gate` stub fails until you fill in the project's checks. With existing GitHub Actions or an accepted offer to add it, `.github/workflows/gate.yml` runs the gate on a clean checkout. Hybrid projects also retain the hosted teaching setup and its mapped paths. Learning and knowledge projects keep the existing vault. See the [scaffold output reference](../../concepts/bc-setup-project/body/scaffold-output.md) for the file list. Existing files are kept unless you pass `--force` (files in `.bc-agent/`) or `--force-root` (the root `AGENTS.md`).
 - **Example:** in a new repository, run `/bc-setup-project`, answer that it is a code project, approve the plan, then fill in `scripts/gate` with your test command.
 
 ### Building your own dashboard
