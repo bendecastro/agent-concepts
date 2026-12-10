@@ -324,6 +324,97 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.close("002-new", *self.evidence(worker, worker))
         self.assertRejects(r"002-new.*not reachable.*Review:", r"002-new.*not reachable.*Gate:")
 
+    def test_archived_base_correction_uses_committed_notes_at_original_closeout(self) -> None:
+        pre_slice = self.code("decision before Slice\n", "docs/tested.md")
+        self.open_item()
+        self.close("002-new", f"Base: {self.base}")
+        closeout = self.git("rev-parse", "HEAD")
+        self.assertRejects(r"002-new.*docs/tested\.md.*no Review:", r"002-new.*no Gate:")
+
+        self.write("work/3-done/2026-12/002-new.md", item(f"Base: {pre_slice}"))
+        self.assertRejects(r"002-new.*docs/tested\.md.*no Review:")
+        self.commit("correct only the archived record")
+        self.assertEqual(self.git("diff", "--name-only", closeout, "HEAD"), "work/3-done/2026-12/002-new.md")
+        self.assertPasses()
+
+    def test_late_base_after_archive_month_move_is_not_a_reclose(self) -> None:
+        pre_slice = self.code("decision before Slice\n", "docs/tested.md")
+        self.open_item()
+        self.close("002-new")
+        self.assertRejects(r"002-new.*no Review: range or Base:")
+
+        old = "work/3-done/2026-12/002-new.md"
+        new = "work/3-done/2027-01/002-new.md"
+        (self.root / new).parent.mkdir()
+        self.git("mv", old, new)
+        self.write(new, item(f"Base: {pre_slice}"))
+        self.commit("move archive month and add evidence in one commit")
+        self.code("unrelated tested Markdown after closeout\n", "docs/tested.md")
+        self.assertPasses()
+
+    def test_archived_evidence_history_table(self) -> None:
+        self.open_item()
+        pre_closeout = self.code("reviewed policy\n", "docs/tested.md")
+        self.write("src/app.ts", "code edited at closeout\n")
+        self.close("002-new", f"Base: {self.base}")
+        closeout = self.git("rev-parse", "HEAD")
+        self.assertRejects(r"002-new.*docs/tested\.md.*no Review:", r"002-new.*no Gate:")
+        path = "work/3-done/2026-12/002-new.md"
+        later = self.code("unrelated code after closeout\n", "src/unrelated.ts")
+        review, gate = self.evidence(closeout, closeout)
+        # The source record can change without moving the proof endpoint.
+        cases = (
+            ("late valid proof names closeout", (review, gate), ()),
+            ("review points after closeout", (self.evidence(later, closeout)[0], gate), (r"not reachable.*Review:",)),
+            ("gate points after closeout", (review, self.evidence(closeout, later)[1]), (r"not reachable.*Gate:",)),
+            ("gate before closeout misses code", (review, self.evidence(closeout, pre_closeout)[1]), (r"gate is stale: src/app\.ts",)),
+            ("gate cites wrong tree", (review, gate.replace(f" {DAY}", f" (tree {later[:10]}) {DAY}")), (r"tree .* is not the tree",)),
+            ("contradictory reviews", (review.replace("approved", "changes requested"), review, gate), (r"conflicting records.*Review:",)),
+            ("contradictory gates", (review, gate.replace("pass", "fail"), gate), (r"conflicting records.*Gate:",)),
+        )
+        for case, notes, errors in cases:
+            with self.subTest(case=case):
+                self.write(path, item(*notes))
+                self.commit(case)
+                if errors:
+                    self.assertRejects(*errors)
+                else:
+                    self.assertPasses()
+
+    def test_cached_archived_verdict_changes_when_committed_evidence_is_removed_or_malformed(self) -> None:
+        self.open_item()
+        final = self.code("tested policy\n", "docs/tested.md")
+        valid = self.evidence(final, final)
+        self.close("002-new", *valid)
+        path = "work/3-done/2026-12/002-new.md"
+        for correction, error in (((), r"no Review: range or Base:"), (("Base: unknown",), r"malformed Base:")):
+            with self.subTest(correction=correction):
+                self.assertPasses()  # Warm the committed verdict before editing the record.
+                self.write(path, item(*correction))
+                self.commit("replace the archived evidence with unusable Notes")
+                self.assertRejects(error)
+                self.write(path, item(*valid))
+                self.commit("restore the valid evidence")
+        self.code("new unrelated code after closeout\n", "src/unrelated.ts")
+        self.assertPasses()
+
+    def test_archived_self_base_cannot_hide_code_in_closeout(self) -> None:
+        self.open_item()
+        self.write("docs/tested.md", "tested edit made in closeout\n")
+        self.close("002-new", f"Base: {self.base}")
+        closeout = self.git("rev-parse", "HEAD")
+        self.assertRejects(r"002-new.*docs/tested\.md.*no Review:")
+        for record in (f"Base: {closeout}", f"Review: approved by reviewer at {closeout}..{closeout} {DAY}"):
+            with self.subTest(record=record):
+                self.write("work/3-done/2026-12/002-new.md", item(record))
+                self.commit("try using the closeout as its own baseline")
+                self.assertRejects(r"002-new.*base .*must precede the closeout")
+
+    def test_pending_docs_only_base_can_name_head(self) -> None:
+        self.open_item()
+        self.close("002-new", f"Base: {self.git('rev-parse', 'HEAD')}", commit=False)
+        self.assertPasses()
+
     def test_docs_only_closeout(self) -> None:
         self.open_item()
         self.write("docs/notes.md", "new words\n")

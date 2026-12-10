@@ -143,7 +143,15 @@ paths, `tested_markdown_folders` adds Markdown files directly inside the listed 
 `release_subject` (a regular expression matching the entire commit subject) and `release_paths`
 (the complete set of allowed paths). Closeouts after the boundary need a ranged `Review:` and
 passing `Gate:` that cover the final code, or a `Base:` commit for docs-only edits. Run these
-checks in a full Git checkout; successful committed verdicts are cached in Git's directory.
+checks in a full Git checkout. In a committed archive, `--check` reads the current committed
+Notes but keeps the original closeout commit as the proof endpoint, including after an archive
+month move. Commit any correction in the archived item; no reopen, reclose, or order edit is
+needed. A later review or gate endpoint cannot prove an earlier closeout, and a committed
+closeout cannot name itself as its base. Successful verdicts are cached in Git's directory by
+checker, policy, closeout and evidence blob; removing or corrupting the record is checked again.
+
+The updated checker produced no verdict changes on this repository's history: it has no
+`[closeout]` policy. Opt-in behavior is exercised on temporary repositories with real Git history.
 The migration replaces scripts, not their tests: delete project-local tests that only covered
 the replaced script (their cases are now upstream) rather than rewriting them, and update tests
 that check your own project's behaviour through it.
