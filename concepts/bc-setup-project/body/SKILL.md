@@ -62,7 +62,7 @@ Archetypes:
 
 2. **Recon before grilling.** Inspect the environment before asking questions. Keep it bounded; do not crawl huge dependency/build output directories. Check at least:
    - Git state: repo root, branch, dirty status, remotes, existing `AGENTS.md`, existing `.bc-agent/`, `glossary.md`, docs/plans/ADRs. For legacy glossary discovery, follow `bc-domain-modeling`’s legacy glossary rule.
-   - GitHub readiness, only when a remote points at GitHub: whether `gh` exists/auths and whether `gh repo view` works. Without a GitHub remote, skip this check and say nothing about `gh` in the survey. Why: a note about an unauthenticated `gh` in a project with no GitHub is noise to a newcomer.
+   - GitHub readiness, only when a remote points at GitHub: whether `gh` exists/auths and whether `gh repo view` works. Without a GitHub remote, skip this check and say nothing about `gh` in the survey. Why: a note about an unauthenticated `gh` in a project with no GitHub is noise to a newcomer. Check [default-branch protection](#optional-github-default-branch-protection) before presenting the plan.
    - Project shape: empty/near-empty vs active vs old/messy; package/build/deploy markers (`package.json`, lockfiles, `pyproject.toml`, `Cargo.toml`, `go.mod`, Docker/Compose, CI, infra, scripts, Makefile/justfile, README).
    - For an existing project with no CI, find the local validation commands the project already uses: check the README, package scripts, Makefile/justfile, then tool configuration and standard commands it supports (e.g. `pyproject.toml` or `Cargo.toml`). Note the declared toolchain, full-suite vs targeted commands, actual source/test/build paths, any known failures, and whether release checks exist. Do not infer a check just from a language marker.
    - If you find no source code, ask in the grill whether the planned project has a user-facing UI or CLI. If you find existing source code, check for a user-facing UI or CLI and, with a GitHub remote, open GitHub issues (`gh issue list` when available). Use the signals in [starter-items.md](starter-items.md); a failed issue lookup is not evidence of open issues.
@@ -92,6 +92,7 @@ Archetypes:
 
 4. **Propose the init plan before writing.** Name the root, slug, mode, selected archetype, files that will be created, existing files that will be preserved, any manual merge needed for `AGENTS.md`, any existing files proposed for later migration, and open decisions. If the plan includes moving/copying existing docs, separate that from the scaffold and require explicit approval.
    For first-time code, ops or hybrid setup, list exactly the applicable starter items as checked boxes, each with the survey finding that makes it apply. The owner can untick any before approving. For a new or empty project, offer `guardrails-for-new-project`, plus `design-for-new-project` when the owner plans a user-facing UI or CLI, with the reason that checks and design notes cost least before the first code; architecture review and issue triage need existing code. Also offer `see-your-work` for every project, as an unchecked box the owner ticks to accept, with the reason that it sets up a way to see the work (the `work/README.md` table, a small view from `work_index.py --json`, or a tool they already use); file it only when ticked.
+   Include any applicable [default-branch protection](#optional-github-default-branch-protection) line in this plan, including on an existing project's refresh or migration.
    Apply `bc-naming-things` when choosing domain or public code names: list them in the init plan and persist glossary entries only after plan approval.
    For code, ops and hybrid, ask whether the project has a product-level specification. Create `docs/PRD.md` only on yes; a feature's requirements belong in its work item, and `ARCHITECTURE.md` is created when the project first needs one. Why: an empty placeholder looks like knowledge and is not; the table already names both homes.
 
@@ -193,7 +194,25 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
 
 11. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-triage` on existing issues or `/bc-plan-to-pipeline` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-pipeline-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
 
+## Optional GitHub default-branch protection
+
+For new setup, refresh and migration alike, skip this option silently if there is no GitHub remote or no authenticated `gh`. Otherwise, use the GitHub remote's `<owner>/<repo>` and check `gh api repos/<owner>/<repo>/rulesets` before the plan. Fetch `gh api repos/<owner>/<repo>/rulesets/<id>` as needed to verify that an active branch ruleset covers the default branch (including exclusions), has no bypass actors, and includes both `non_fast_forward` and `deletion`. If it does, note in one line that the default branch is already protected; make no offer. If the check fails or the result is inconclusive, report that in one line and do not offer a write.
+
+If no such ruleset exists, include one **unchecked** opt-in line in the plan: “Protect the GitHub default branch from force pushes and deletion, with no bypass; direct pushes still work (teams can separately choose required pull requests or status checks).” Do not ask a separate question after scaffolding. Approving the overall plan or asking to initialize now is not consent to this action: only apply it if the owner ticks or explicitly accepts that line.
+
+After consent, run this once, substituting the repository from the plan:
+
+```sh
+gh api --method POST "repos/<owner>/<repo>/rulesets" --input - <<'JSON'
+{"name":"protect default branch","target":"branch","enforcement":"active","conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"rules":[{"type":"non_fast_forward"},{"type":"deletion"}]}
+JSON
+```
+
+On HTTP 403, report “not available on this plan (GitHub Free private repository)”. Report any other failure in one line. Do not retry or fail setup over this optional action.
+
 ## Migrate an existing project
+
+Include the [default-branch protection](#optional-github-default-branch-protection) check and applicable plan line even when going straight to a migration preview.
 
 For projects already using visible `work/1-planned/`, follow [Drafts and ready work folders](MIGRATIONS.md#drafts-and-ready-work-folders). The migration mode previews by default; `--apply` stages, never commits.
 
