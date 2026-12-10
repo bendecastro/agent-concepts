@@ -24,6 +24,23 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
 
+- **Owner instructions survive compaction (work item `242-owner-run-instructions-survive-compaction`).** The manifest holds the owner’s verbatim run-wide instructions; one open obligation points to the section, and each child gets the exact section as constraints only. The parent rereads the manifest before waiting rather than inferring a grant from the summary, away status, or a recommendation.
+
+  Incoming `loads` edge dispositions:
+
+  | Caller | Disposition |
+  | --- | --- |
+  | `bc-swarm` | Affected via the required load and shared packet rules; no fallback to edit. Recovery still precedes routing. |
+  | `bc-council-mode` | Affected; its fallback carries the section into advisor packets without giving advisors decision authority. |
+  | `bc-dispatching-parallel-agents` | Affected; its fallback carries the section without changing route, artifact or Schedule rules. |
+  | `bc-subagent-driven-development` | Affected; its fallback covers implementers and reviewers without changing their order or split. |
+  | `bc-security-audit` | Affected for fresh reviewers; the fallback uses the approved audit root and cannot change the Output gate. |
+  | `bc-usability-testing` | Affected; its fallback covers tester and replayer packets without changing artifact or screenshot placement. |
+  | `bc-work-sync` | Affected for a fresh reviewer after owner approval; unaffected for owner review because no child launches. The fallback cannot grant approval. |
+  | `bc-pipeline-to-done` | Affected; its fallback and reread rule run before a decision can stop selection or parking. Claims, recovery roots and landing precedence stay with the drain. |
+
+  The outgoing `bc-safe-runs` contract and the incoming `bc-council-find-bugs` Pi skill-list contract are unaffected: neither uses the owner-instructions section.
+
 - **Secure on receipt; integrate before dependent dispatch (2026-12-10, item 225).** Durable capture and integration solve different problems. Verify and record the result on receipt so an interruption before review cannot lose it. For patch-only handoffs after Pi cleanup, the reviewer gets the manifest's durable copy rather than a runtime path. Integrate immediately by default, but allow review or unrelated dispatch first if the manifest records pending integration. Dependent dispatch still waits for integration. The launch consumers listed in `RELATIONSHIPS.md` use the unchanged manifest, async, artifacts and recovery rules; the pipeline retains its own review-before-landing contract. The find-bugs Pi skill-list contract and the outgoing safe-runs contract are unchanged.
 
 - **Private overlay (2026-12-10).** The workspace overlay convention lets an owner choose among stated defaults without changing mandatory skill or project rules. Launch, recovery, storage-safety and artifact contracts (including all caller fallbacks) are unchanged.
@@ -54,6 +71,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 - **Recover from evidence, not Pi field names (2026-12-10, item 222).** The shared ladder binds an exact patch, commit candidate, or preserved ref to the dispatch and its expected base. It requires the same result validation and still forbids relaunch before recovery. Pi's exact child handoff and patch fields stay in `body/pi.md`; a different harness supplies its own recorded evidence. `bc-swarm` still recovers before routing; `bc-pipeline-to-done` still owns its claim and resume checks. The other incoming loaders' launch rules and `bc-council-find-bugs`'s Pi skill-list contract are unchanged. The outgoing `bc-safe-runs` load is unaffected; no relationship edges change.
 
 ## Provenance
+
+- Work item `242-owner-run-instructions-survive-compaction`, from the 2026-12-10 drain reflection: compaction dropped the opening grant; both inbox questions and worker escalations waited until the owner’s exact words were written into the run record.
 
 - [Rigidity and narrowness audit, group D](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md#d-this-repositorys-layout-treated-as-required-largest-group) (item 222): the shared recovery ladder depended on Pi's handoff fields.
 - [Rigidity and narrowness audit, group H](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) (item 225): keep immediate durable capture hard without forcing immediate integration when review or unrelated work can go first.

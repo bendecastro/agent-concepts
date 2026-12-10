@@ -21,6 +21,9 @@ Which model fills which role is set in the harness configuration from a calibrat
 
 Load `bc-durable-subagents` before the first launch: one run folder for the whole pass, one artifact folder per tester and for the replayer, screenshots saved there, manifest before dispatch. Else: before launching, create a run folder that survives a reboot, write `manifest.md` (key → artifact path → role → model → task), state its path, and have each agent write into its own subfolder.
 
+<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+
 ## 1. Set up a disposable world
 
 - Drive the **real product build** in its real host (the actual window, panel, popup or terminal at its real size), not an imitation page.

@@ -11,6 +11,9 @@ Load `bc-safe-runs` when available. Apply its **Worker memory budget** before la
 
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.
 
+<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+
 Before the first launch, default to one `## Schedule` in the run manifest using `schedule.md` from `bc-safe-runs`, so dispatch and integration waits are visible early. For a short dispatch (such as two quick scouts), omit the Schedule if writing it would cost more than the waits it could save; record why in the manifest.
 
 Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: parallel checks multiply disk use.

@@ -107,6 +107,11 @@ See [validation and reporting](VALIDATION-AND-REPORTING.md) for evidence handlin
 
 Before the first reviewer launch, load `bc-durable-subagents`; its manifest and reviewer artifacts go in the audit run folder approved by the Output gate below. Else: before launching, verify the approved run folder survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and give each reviewer its own artifact.
 
+<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+
+The fallback does not change the Output gate.
+
 ## Output gate (full audit only)
 
 In a Git repository, default to `.security-audit/run-N/` inside the target

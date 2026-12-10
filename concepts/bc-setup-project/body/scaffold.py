@@ -1478,6 +1478,17 @@ red blocks landing anything except the change that makes it green.
 Why: a red trunk nobody looked at hides every later regression behind the first one.
 """
 
+_OLD_WAITING_RULE = """- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
+  to `1-drafts/`. Record the owner's answer before removing the line and moving it to ready.
+  Why: a question the owner has not answered must stop unattended work on it, visibly."""
+_WAITING_RULE = """- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
+  to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
+  decision, an explicit grant of choice quoted in the run manifest counts as the owner's answer
+  only for an already-stated recommendation that `bc-pipeline-to-done` can take under its
+  reread-and-apply rule. Record the `DECISION:` before clearing the wait. Move to ready only
+  when the planner's readiness bar is met and no `Replanning:` marker remains.
+  Why: a question the owner has not answered must stop unattended work on it, visibly."""
+
 VISIBLE_AGENTS = """# __SLUG__ — agent session protocol
 
 Read this file before non-trivial work. Project knowledge lives in ordinary folders at the
@@ -1612,9 +1623,7 @@ __WORKTREE_NUMBERING_RULE__
   dependency decision is recorded, and the item can be built unattended. `bc-pipeline-to-done`
   picks up ready items only after their blockers finish. Readiness comes from the folder;
   do not write a `Ready for agent:` line.
-- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
-  to `1-drafts/`. Record the owner's answer before removing the line and moving it to ready.
-  Why: a question the owner has not answered must stop unattended work on it, visibly.
+""" + _WAITING_RULE + """
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
   Write it in the item header (in `plan.md` for a folder item) when a review loop stops, a
   pressure test fails or the owner changes scope. Move a ready item back to `1-drafts/` in
@@ -1840,6 +1849,11 @@ someone decides to do becomes a numbered work item in `1-drafts/`; delete its li
 Last reviewed: {date} (0 ideas)
 """
 
+_OLD_WAITING_INTRO = """`Waiting on owner:` parks an item until the owner answers, and `Replanning:` marks a plan being
+redone. The Folder column marks both; neither belongs in `1-ready/`."""
+_WAITING_INTRO = """`Waiting on owner:` parks an item until the owner's answer is recorded, including an eligible recorded delegation.
+`Replanning:` marks a plan being redone. The Folder column marks both; neither belongs in `1-ready/`."""
+
 WORK_README = """# Work
 
 The pipeline of work items. The folder an item sits in is its status:
@@ -1860,8 +1874,7 @@ number (see [.bc-agent/AGENTS.md](../.bc-agent/AGENTS.md#work-items)).
 It is generated: run `python3 .bc-agent/scripts/work_index.py` after changing an item or
 `order.md`; `--check` fails while it is out of date.
 An item in `1-ready/` may be built unattended by `bc-pipeline-to-done` after its blockers finish.
-`Waiting on owner:` parks an item until the owner answers, and `Replanning:` marks a plan being
-redone. The Folder column marks both; neither belongs in `1-ready/`.
+""" + _WAITING_INTRO + """
 Write project-specific notes outside the markers; the script keeps them.
 
 <!-- work-index:start -->
@@ -2914,6 +2927,22 @@ def _split_work_roles(text: str) -> str:
     return text[:start] + section + text[end:]
 
 
+def _migrate_waiting_rule(text: str) -> str:
+    """Refresh the shipped rule or introduce it without overwriting local rules."""
+    heading = re.search(r"^## Work items\n", text, re.M)
+    if not heading:
+        return text
+    rest = text[heading.end():]
+    following = re.search(r"^## ", rest, re.M)
+    end = following.start() if following else len(rest)
+    work = rest[:end]
+    if _OLD_WAITING_RULE in work:
+        work = work.replace(_OLD_WAITING_RULE, _WAITING_RULE)
+    elif not re.search(r"^- .*`Waiting on owner:", work, re.M):
+        work = "\n" + _WAITING_RULE + "\n\n" + work.removeprefix("\n")
+    return text[:heading.end()] + work + rest[end:]
+
+
 def run_migrate_work_layout(root: Path, apply: bool) -> int:
     from work_index import (LEGACY_READY, READY_LINE, WorkIndexError, closed_item_month, entries,
                             open_item_locations, split_item_header)
@@ -3022,8 +3051,9 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
                 text = re.sub(READY_LINE.pattern + r"\n?", "", text, flags=READY_LINE.flags)
             text = path_ref.sub(lambda match: paths.get(match[0], match[0]), text)
             if rel == ".bc-agent/AGENTS.md":
-                text = _split_work_roles(text)
-            if rel == "work/README.md":  # the scaffold's own folder list, word for word
+                text = _migrate_waiting_rule(_split_work_roles(text))
+            if rel == "work/README.md":  # the scaffold's own prose, word for word
+                text = text.replace(_OLD_WAITING_INTRO, _WAITING_INTRO)
                 text = text.replace("- [`1-planned/`](1-planned/): decided, not started.\n",
                                     "- [`1-drafts/`](1-drafts/): decided, not ready to start.\n"
                                     "- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.\n")

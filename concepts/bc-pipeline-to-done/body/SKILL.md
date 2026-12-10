@@ -9,6 +9,17 @@ argument-hint: "[max-iters=20] [max-parallel=3] (optional caps; max-parallel 1 =
 
 Drain eligible units of work through isolated build, independent Spec and Standards review, bounded same-worktree rework, and driver-owned landing. The driver owns global state and publishing; fresh workers own code/tests/validation only. This separation prevents a worker from publishing its own unreviewed result.
 
+## Owner instructions and decisions
+
+Load `bc-durable-subagents` for the generic launch rules (manifest before dispatch, async fan-out, child artifacts with `Commit:`/`Branch:` records, recover before relaunch). The drain's claims, run artifact root and recovery root below are its own run state; where they differ, the drain's resume and landing rules below win. On a new run, choose the durable run artifact root and initialize its manifest before asking a decision question. On resume, use the existing manifest and follow recovery before creating any replacement. If the skill is unavailable, write the manifest in that reboot-safe root and state the path before dispatch.
+
+<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+
+**Reread and apply.** The driver rereads that section before filing a decision question, parking work, or reporting that an owner decision stops progress. Only an explicit grant of choice lets it take a recommendation already stated for that exact decision; being away or setting a restriction is not a grant. Never use a grant to destroy data, publish beyond policy, break a quoted restriction, waive required preflight, or substitute for missing access or human-only repair. Without both a grant and a recommendation, the decision still waits. Neither a grant nor a reviewer recommendation changes the blocking-review and replanning rules.
+
+When taking an eligible recommendation, write `DECISION: <choice> — <reason> (owner's delegation, quoted in manifest § Owner instructions, <date>)` in the manifest and in the item, if there is one. Answer the open inbox question with that same choice if the project has one; do not file a new copy. Then continue. For a wait already recorded on a work item, follow [Resume](source-work-items.md#resume).
+
 ## Choose the source
 
 If the project still uses the legacy `work-planned` role or `work/1-planned/` folder, stop. Tell the owner to run `scaffold.py --migrate-work-layout` from `bc-setup-project` and follow its migration instructions. Why: the old folder mixes drafts and ready work; the drain does not guess or migrate state mid-run.
@@ -18,7 +29,7 @@ The drain supports two queue sources. Each source page owns choosing, claim key,
 - **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`). If it has items in work-ready, use the source's eligibility rules.
 - **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote. Readiness comes from `ready-for-agent` or `rework-for-agent` issues. Without a GitHub remote there is no issue source: do not query it or ask about it.
 
-On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight. If a supported source exists but none has ready units, report an empty queue and stop. Read only the chosen source page.
+On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight, after the [reread](#owner-instructions-and-decisions); do not infer a recommendation from which source is listed first. If a supported source exists but none has ready units, report an empty queue and stop. Read only the chosen source page.
 
 If neither supported source exists, stop before preflight and report: `no supported queue — the drain needs a source that defines readiness, claim, parking and closeout`. If the project keeps work elsewhere, append `; found <what>` with the path or tracker you found. The planner's fallback change folder and its `tasks.md` are planning-only, not a drain queue.
 
@@ -42,8 +53,6 @@ By default the jobs run as the roles this skill's Pi package ships (see [roles.m
 
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
-Load `bc-durable-subagents` for the generic launch rules (manifest before dispatch, async fan-out, child artifacts with `Commit:`/`Branch:` records, recover before relaunch); the drain's claims, run artifact root and recovery root below are its own run state; where they differ, the drain's resume and landing rules below win. Else: before the first dispatch, write the run manifest in a run folder that survives a reboot (use the drain's run artifact root) and state the folder path in chat.
-
 Put the `bc-safe-runs` packet line in every worker or reviewer task. Before releasing an integrated worktree or branch, record landing proof in the run manifest: either its commits are in `HEAD` (ancestor or patch-equivalent) or it passes the [exact landed copy](#release-an-exact-landed-copy) proof below. Why: unattended loops multiply storage leaks.
 
 ## Claim before work
@@ -56,7 +65,7 @@ This skill names project files by role: the **work-drafts**, **work-ready**, **w
 
 ## Preflight — before the loop
 
-Stop and report if a required check fails; AFK work must not invent mid-run decisions.
+Stop and report if a required check fails. AFK work must not invent mid-run decisions: [reread and apply](#owner-instructions-and-decisions) only an eligible recommendation already stated on the pending decision. A grant does not change preflight or publish authority.
 
 Before any claims, worktrees or baseline validation, verify that the harness can launch fresh subagents and that executable roles are available for all three jobs above. In Pi, check the `subagent` tool and its role list. If the tool is missing, ask once whether to run `pi install npm:pi-subagents`; if the user agrees, run it, then stop and tell them to restart Pi and start the pipeline again; otherwise stop. If a role is missing or does not meet the job's limits, stop, name the job and point to [roles.md](roles.md). In other harnesses, name the missing capability or job and ask the user to configure it. Do not substitute the driver for a required job.
 
@@ -64,7 +73,7 @@ For preflight steps 1–3 (target, publish and claim authorization), read [publi
 
 4. Run the chosen source's preflight checks.
 5. Record the launch caps: `max-iters` (default 20) and `max-parallel` (default 3; use 1 for units whose scopes overlap or independence cannot be shown), plus the review bound: the stop rule in `bc-code-review`'s Review loops section.
-6. Choose a run artifact root outside every worktree for review packets, `review-packet/issue-<n>/round-<r>/`, and verify it is writable.
+6. Verify that the run artifact root chosen above is writable and outside every worktree. Put review packets there under `review-packet/issue-<n>/round-<r>/`.
 7. Set worker effort explicitly: low for ordinary slices, medium for high-risk slices. Rework rounds after review run at low even for high-risk slices, never at the role cap: the slice is already built and reviewed, and the rework packet names the findings to fix. Never silently inherit a higher AFK parent effort.
 8. Verify worktree support and a root outside the checkout, default `${BC_DRAIN_WT_ROOT:-${TMPDIR:-/tmp}/bc-drain-worktrees/$(basename "$PWD")}`. Never build in the main checkout. Fixed-port tooling may require `max-parallel=1`.
 9. Choose persistent recovery root `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/recovery/<repo-key>/` and verify it can be written safely.
@@ -80,7 +89,7 @@ If a run was interrupted, read [resume.md](resume.md) at preflight step 11, befo
 ## Select, classify, and claim
 When inspecting existing claim tips, use the Released Claim Marker definition in [resume.md](resume.md).
 
-Select the next eligible unit as the chosen source page says, skipping live claims (not valid marker refs) and in-flight units. Prioritize units with a valid local recovery bundle. Vague or decision-incomplete work becomes `HUMAN_BLOCKED`, not guessed work.
+Select the next eligible unit as the chosen source page says, skipping live claims (not valid marker refs) and in-flight units. Prioritize units with a valid local recovery bundle. For a pending decision, [reread and apply](#owner-instructions-and-decisions) before marking it blocked. Vague or decision-incomplete work without an eligible, already-stated recommendation still becomes `HUMAN_BLOCKED`, not guessed work.
 
 Classify risk cheaply in the driver before claim: **high-risk** means compatibility replacement/retirement, migration/cutover, systemd or external-service semantics, or a broad public acceptance surface. Also classify a unit as high-risk if it changes how work lands, or changes a contract that another unit in this run consumes or that has an incoming `depends_on_contract` edge in `relationships.json` where the project has one. Why: settling those contracts before building avoids redoing a landing or work that relies on it; ordinary edits do not need an audit. Classification may choose effort and packet shape, but no auditor/worker is dispatched before ownership is acquired.
 
@@ -161,7 +170,7 @@ The driver owns commit/push/close so implementation and rework workers cannot by
 
 Let active children reach a safe boundary. Preserve the local commits, manifest and claims while replaying the run's unpushed commits, including source bookkeeping, in order on the freshly fetched target. Compare every replayed reviewed diff with the recorded reviewed diff using the same review comparison. Stop on the first conflict or changed reviewed diff and report it with the preserved evidence; never resolve it under the old approval. Otherwise record the new base and landed commits, continue on the replayed tip, and run the final batch gate on the replayed tree before publication. If the push was already rejected, the old gate does not count: gate the replay, refresh any closeout records against the new commits and gate, check authorization, then retry with a normal push. Record the replay's old-to-new commit pairs in the manifest for the work-item [review-range rewrite](source-work-items.md#review-range-rewrite) before Finish checks the index; after a rejected push, rewrite ranges in the replayed closeout commit itself, not a follow-up, before rechecking the index. Never force-push. Why: teammates moving the target need not stall work whose review evidence still holds, but the batch gate must check what will actually ship.
 
-For `HUMAN_BLOCKED`, park the unit as the source page says: the owner sees the decision or missing access first, the options and what happens if they pick each, then the exact evidence. Leave SHAs, paths, and commands untouched. Do not load `bc-plain-language`. For `SYSTEMIC_FAILURE`, stop new launches, let active children reach a safe boundary, preserve/classify each unit, and report stale resources rather than guessing or destructive cleanup.
+For `HUMAN_BLOCKED`, [reread and apply](#owner-instructions-and-decisions) before parking or filing the question. If the driver takes the recommendation, continue without parking. Otherwise park the unit as the source page says: the owner sees the decision or missing access first, the options and what happens if they pick each, then the exact evidence. Leave SHAs, paths, and commands untouched. Do not load `bc-plain-language`. For `SYSTEMIC_FAILURE`, stop new launches, let active children reach a safe boundary, preserve/classify each unit, and report stale resources rather than guessing or destructive cleanup.
 
 Local release remains the no-force deletion of an accounted-for claim after the terminal-state checks below. A valid marker ref may also be deleted as optional cleanup with `--force-with-lease=refs/heads/bc-drain-claims/issue-<n>:<marker sha>`. A moved tip rejects cleanup; leave it alone. Markers left in place are harmless. Why: cleanup must not delete a claim acquired since inspection.
 

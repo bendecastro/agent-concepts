@@ -12,7 +12,7 @@ An item is eligible when all three hold:
 
 When the user's request names an item ("build 003-whitespace", "build the item I just planned"), that naming is the order decision for this run: build that item without asking about the order, provided the other two conditions hold. Record the change the project's way in the claim commit — for example move the item to the top of `work/order.md` — and rerun the work index script. Why: the user has already chosen; asking again whether to skip the items ahead stalls a run the user started on purpose.
 
-Skip a draft, even when it looks fully planned. Why: `Planned:` records planning, not the owner’s consent to let it run unattended; `bc-plan-to-pipeline` moves the item to work-ready only when every step states what "done" means and what is out of scope. A ready item blocked by a draft stays in work-ready and is skipped until its blockers are done. Report any ready item with `Waiting on owner:` or `Replanning:` as misplaced; do not claim it. An eligible item whose steps still lack done-criteria or out-of-scope is parked (see [Park](#park)), not guessed.
+Skip a draft, even when it looks fully planned, unless a quoted grant settles its `Waiting on owner:` decision and it is promoted under [Resume](#resume). Before taking the first eligible ready item, check parked drafts and settle eligible decisions under Resume, even if a draft cannot be promoted. Then apply the usual eligibility and order rules. Why: `Planned:` records planning, not the owner’s consent to let it run unattended. A qualifying quoted grant counts as the owner’s answer and consent to unattended work, not as planning approval; the draft still needs to meet the `bc-plan-to-pipeline` readiness bar. A ready item blocked by a draft stays in work-ready and is skipped until its blockers are done. Report any ready item with `Waiting on owner:` or `Replanning:` as misplaced; do not claim it. An eligible item whose steps still lack done-criteria or out-of-scope is parked (see [Park](#park)), not guessed.
 
 An item already in work-active is either a live claim (see [Claim](#claim)) or interrupted work for the core's resume rules; never start a second run on it.
 
@@ -73,7 +73,7 @@ Replace only the range on that line, add an indented `Review note: reviewed as <
 
 ## Park
 
-When the item needs an owner decision (`HUMAN_BLOCKED`), park it in one commit. A decision that blocks only a later step does not stop the steps before it: claim the item, build and land those steps, and park when the build reaches the blocked step. Why: landed steps are useful work the owner's answer does not change. To park:
+Before parking a decision (`HUMAN_BLOCKED`), follow [Reread and apply](SKILL.md#owner-instructions-and-decisions). If the recommendation can be taken, record it and continue without writing `Waiting on owner:` or parking the item. If the item still needs an owner decision, park it in one commit. A decision that blocks only a later step does not stop the steps before it: claim the item, build and land those steps, and park when the build reaches the blocked step. Why: landed steps are useful work the owner's answer does not change. To park:
 
 - `git mv` it from work-active to work-drafts;
 - add the line `Waiting on owner: <question>`, phrased so the owner can answer it: the decision first, the options and what each leads to, then the evidence;
@@ -85,7 +85,9 @@ File the question where the owner sees questions: the project's or machine's ins
 
 ## Resume
 
-When the owner answers, write the answer into the item, next to the step it settles or under its requirements, and delete the `Waiting on owner:` line. If the plan meets the planner's readiness bar (including no `Replanning:`), `git mv` it from work-drafts to work-ready; otherwise leave it in drafts for planning. Re-place it in the order when promoted, run the work index script and commit. The item resumes at its first unticked step when eligible again. Only the owner’s answer clears the wait; a driver never clears it on its own judgement.
+When the owner answers, write the answer into the item, next to the step it settles or under its requirements, and delete the `Waiting on owner:` line. For an already-parked decision with a recommendation, the quoted grant counts as the owner’s answer only when [Reread and apply](SKILL.md#owner-instructions-and-decisions) permits it. Write its `DECISION:` records and answer any open inbox entry before clearing that wait; a parked question with no recommendation still needs the owner’s answer.
+
+If the plan meets the planner's readiness bar (including no `Replanning:`), `git mv` it from work-drafts to work-ready; otherwise leave it in drafts for planning. Clearing an independently delegated decision does not remove `Replanning:` or authorize replanning. Re-place it in the order when promoted, run the work index script and commit. The item resumes at its first unticked step when eligible again.
 
 ## Finish
 

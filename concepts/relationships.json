@@ -595,7 +595,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
-      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
+      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -1444,9 +1444,18 @@
       "to": "bc-durable-subagents",
       "relation": "loads",
       "required": true,
-      "when": "every drain run before the first dispatch",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a one-line fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
+      "when": "every drain run before queue selection or waiting on the owner",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "reason": "Run folder, manifest, async fan-out, child artifacts with Commit/Branch records and recover-before-relaunch have one home in bc-durable-subagents; the body keeps a fallback. The drain checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-durable-subagents",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "checking whether a pending decision can be taken without waiting on the owner",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "reason": "The driver rereads the verbatim Owner instructions section via its standing obligation and applies only explicit owner delegation to an eligible, already-stated recommendation; children do not apply grants."
     },
     {
       "from": "bc-security-audit",

@@ -178,7 +178,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   picks up ready items only after their blockers finish. Readiness comes from the folder;
   do not write a `Ready for agent:` line.
 - **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
-  to `1-drafts/`. Record the owner's answer before removing the line and moving it to ready.
+  to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
+  decision, an explicit grant of choice quoted in the run manifest counts as the owner's answer
+  only for an already-stated recommendation that `bc-pipeline-to-done` can take under its
+  reread-and-apply rule. Record the `DECISION:` before clearing the wait. Move to ready only
+  when the planner's readiness bar is met and no `Replanning:` marker remains.
   Why: a question the owner has not answered must stop unattended work on it, visibly.
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
   Write it in the item header (in `plan.md` for a folder item) when a review loop stops, a

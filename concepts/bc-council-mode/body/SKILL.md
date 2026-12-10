@@ -13,6 +13,9 @@ Before launch, read [references/pass-contracts.md](references/pass-contracts.md)
 
 Load `bc-durable-subagents` before the first launch. Else: before any launch, create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → advisor → model + thinking → task) and state its path in chat.
 
+<!-- copy-of: bc-durable-subagents#owner-instructions-fallback -->
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.
+
 ## Roster
 
 If the `subagent` tool is missing, stop and tell the user to install `pi-subagents` and restart Pi. Otherwise run `subagent({ action: "list" })`, then choose 2-3 executable advisor names that start with `council-`. The prefix is convention only. Never use more than four advisors. If the user has no `council-*` profiles, point them to [examples/agents/](examples/agents/README.md): ready profiles with distinct stances and a placeholder model.

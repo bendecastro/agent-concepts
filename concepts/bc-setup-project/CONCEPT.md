@@ -10,6 +10,8 @@ User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible lay
 
 ## Design decisions
 
+- **Recorded delegation counts as the owner's answer (work item `242-owner-run-instructions-survive-compaction`).** Fresh visible layouts and work-layout migration document the narrow `Waiting on owner:` exception for a quoted grant and existing eligible recommendation. The drain applies it, not scaffold or migration. Keep the readiness bar and preserve local wait rules when migrating.
+
 - **Survey-backed starters, clone numbers, timer choices, and current vault answers (2026-12-10, item 228).** The [rigidity audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found defaults that overfit one setup. Starter items are proposed unchecked only when the survey supports them; no runtime selector or new item state is needed. With a surveyed CLI, the current body offered the design inventory unchecked and filed nothing after plain setup approval; the prior body preselected and filed it. A clone's main checkout can allocate provisionally; the existing merge collision rule resolves conflicts without changing linked-worktree behavior or work-index contracts. The classic timer offer and explicit confirmation stay; setup records a skip in the journal once rather than queuing an install. Generated vaults copy `bc-wiki-maintain`'s canonical read block verbatim and add a scaffold-only sentence just after it asking readers to verify page authority and date; the tracked search corpus does not change. The existing handoffs and role consumers need no format changes: they use the same paths, item templates, and work-index checks. See the [pressure results](tests/pressure-project-fit-results-2026-12-10.md) and [manual migration notes](body/MIGRATIONS.md#project-specific-scaffold-rules); earlier scaffolds are not rewritten.
 
 - **Plan review header (item 232).** The generated work-item rules name the outcome the planner writes before unattended handoff; `bc-code-review` owns the decision. The 2026-12-10 rigidity audit exposed silent skips at plan handoff. No new parser field or mandatory retrofit for existing items or setup consumers.
@@ -169,6 +171,8 @@ Later work packages and other skills read project paths through this contract, n
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
+
+- The [visible-layout regression](tests/test_visible_layout.py) and [work-layout migration regression](tests/test_migrate_work_layout.py) cover the recorded-delegation wording and preserve parked items, the template marker, and local rules.
 
 - [Work close-out defaults](tests/pressure-project-closeout-defaults-results-2026-12-10.md): failed-work drop and budget-overrun judgment fixtures; scaffold regressions cover the measured-only spend rule and preserving opt-out.
 

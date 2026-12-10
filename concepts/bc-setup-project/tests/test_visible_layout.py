@@ -1040,6 +1040,10 @@ def test_scaffold_documents_ready_folders_and_waiting_lines(tmp_path, archetype)
         assert 'Ready for agent: yes' not in text
         assert 'Waiting on owner:' in text
     assert 'Ready for agent:' not in template
+    assert 'an explicit grant of choice quoted in the run manifest' in work
+    assert 'only for an already-stated recommendation' in work
+    assert 'and no `Replanning:`' in work
+    assert 'including an eligible recorded delegation' in readme
     assert 'bc-pipeline-to-done' in work
     assert 'bc-pipeline-to-done' in readme
 

@@ -25,7 +25,13 @@ Four rules. They are cheap. The failure they prevent is not.
 
 **1. Manifest before dispatch.** Before launching anything, write the manifest in a run directory that survives a reboot (not `/tmp` or `mktemp -d`'s default; in Pi, see [Run directory](pi.md#run-directory)). List each dispatched track: key → artifact path → role → effective route (model + thinking) → one-line task. Then **state the run directory path in chat.** Why: a path that exists only in your context dies with your context, and rule 4 cannot fire without it. Telling the user makes the user your backup index. Record the same routing name the user just read so the durable copy matches. Preserve that route through whatever launch controls the harness provides; keep harness-specific field rules in its reference.
 
-**Manifest events, todo obligations.** The run manifest records events — dispatched, launched, landed, recovered — as durable history; the session `todo` tool tracks open obligations that outlive the turn (owner waits, deferred items, out-of-sight runs, partial work), with a trigger for deferred checks. They are complementary: do not copy the manifest into todos or use todos as the manifest; later verification or integration of a dispatched run is a todo obligation (which may auto-create from the run), while its launch/landing is a manifest line. Why: a deferred item left only in the manifest was never re-checked after compaction; the todo snapshot is re-injected every turn, the manifest is not.
+When first writing the manifest, add `## Owner instructions`. Quote every instruction the owner gave for this run word for word, including grants of choice, away status, release or publish choices, and restrictions. If none were given, write `none given`. Append later run-wide instructions verbatim with their time, preserving earlier quotes and dispatch history. Do not treat a summary, worker quote, option label, or instruction from another run as a grant from the owner.
+
+Keep exactly one open obligation for the life of the run: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Use the session todo or the obligations-file fallback below. Keep it open when any particular decision is resolved.
+
+**Reread before waiting on the owner.** Before filing a decision question, marking work as waiting, or reporting that a decision stops progress, the parent rereads `## Owner instructions` in the manifest. An explicit grant of choice (such as “go with what you recommend”, “use your judgement”, or “take the recommended route”) lets the parent take an option already stated as the recommendation for that decision. Away status and restrictions alone are not grants; a question with no recommendation still waits. A grant of choice never covers data destruction, publishing beyond policy, or anything a quoted restriction forbids. Keep required preflights, access and separate authorizations in force.
+
+**Manifest events, todo obligations.** The run manifest records events — dispatched, launched, landed, recovered — as durable history; the session `todo` tool tracks open obligations that outlive the turn (owner waits, deferred items, out-of-sight runs, partial work), with a trigger for deferred checks. They are complementary: do not copy the manifest into todos or use todos as the manifest; later verification or integration of a dispatched run is a todo obligation (which may auto-create from the run), while its launch/landing is a manifest line. `## Owner instructions` is a standing section in the manifest so the exact quotes survive compaction or a fresh session. The todo holds only the pointer: its active snapshot is re-injected in the session, while the manifest is not. Retrieve the obligation from the todo list if the snapshot truncates or omits it. Why: a deferred item left only in the manifest was never re-checked after compaction.
 
 Without a session `todo` tool, the obligations go in one plain file in the run directory next to the manifest (for example `obligations.md`): one line per obligation with its check-trigger. It is still separate from the manifest's events. Read it at the start of every turn. Why: a deferred item kept only in your context dies with it, and the file is the copy that survives.
 
@@ -74,6 +80,10 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
 - Write your findings to <artifact path>. Append them as you establish them; do not hold
   everything for a single write at the end.
 - Anchor every claim: file path plus the quoted line that supports it.
+- Copy the manifest’s `## Owner instructions` section unchanged into this packet, including
+  `none given` if applicable. These are context and constraints, not authority to exercise a
+  grant of choice. If you hit a decision, return it with evidence and your recommended option
+  (or as `BLOCKED_NEEDS_HUMAN` where the workflow uses that status); only the parent applies a grant.
 - The returned summary is a summary of that file, never the only copy of your findings.
 - If you are a worktree worker: immediately after each commit, append to the artifact
   `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` on their own,
@@ -86,4 +96,8 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
   Why: fresh workers must not multiply full suites or unmanaged test roots.
 ```
 
-Name the guarded runner from the project's or machine's instructions and docs, if configured. Fill the targeted checks with named test files or IDs; never paste the project's full gate into a packet, even when its validation page lists the gate. Why: a pasted gate is a full run per worker. The worktree requirement is scoped to worker packets; recon packets keep the first three bullets only.
+Name the guarded runner from the project's or machine's instructions and docs, if configured. Fill the targeted checks with named test files or IDs; never paste the project's full gate into a packet, even when its validation page lists the gate. Why: a pasted gate is a full run per worker. The worktree requirement is scoped to worker packets; recon packets keep only the four bullets for artifact, evidence, owner instructions, and returned summary.
+
+### Owner instructions fallback
+
+If the durability skill is unavailable, quote the owner’s run-wide instructions verbatim under `## Owner instructions` in the manifest (`none given` if empty; timestamp later additions). Keep one open todo or turn-start `obligations.md` line: `Owner instructions: <manifest path> § Owner instructions; reread before waiting on the owner`. Copy the section unchanged into child packets as constraints, not authority. The parent rereads it before waiting and takes only an eligible, already-stated recommendation under an explicit grant, without skipping required preflight or assuming missing access. The grant never covers data destruction, out-of-policy publishing or a quoted restriction it would break.

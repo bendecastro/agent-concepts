@@ -1,6 +1,7 @@
 """The work-layout migration stages an auditable, non-destructive Git change."""
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -35,7 +36,10 @@ def legacy(tmp_path):
           "| work-active | `work/2-active/` | in progress |\n\n## Work items\n\nKeep this local rule.\n")
     for name in ("work_index.py", "work_spent.py", "work_index_pre_commit.py"):
         write(tmp_path, f".bc-agent/scripts/{name}", "# old script\n")
-    write(tmp_path, "work/README.md", "# Work\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n")
+    write(tmp_path, "work/README.md", "# Work\n\n"
+          "`Waiting on owner:` parks an item until the owner answers, and `Replanning:` marks a plan being\n"
+          "redone. The Folder column marks both; neither belongs in `1-ready/`.\n\n"
+          "<!-- work-index:start -->\n<!-- work-index:end -->\n")
     write(tmp_path, "work/0-ideas.md", "# Ideas\n")
     write(tmp_path, "work/1-planned/.gitkeep", "")
     write(tmp_path, "work/1-planned/001-file.md", HEADER + READY + "Blocked by: nothing\n")
@@ -43,7 +47,8 @@ def legacy(tmp_path):
           "[Draft](../003-draft.md) and [proof](proof.txt).\n")
     write(tmp_path, "work/1-planned/002-folder/proof.txt", "Evidence stays with the item.\n")
     write(tmp_path, "work/1-planned/003-draft.md", HEADER + "Blocked by: nothing\nReady for agent: later\n")
-    for n, line in enumerate(("Waiting on owner: Pick an API", "Kind: map", "Replanning: New scope — decides: owner"), 4):
+    for n, line in enumerate(("Waiting on owner: Pick an API. Recommend A because it is simpler.",
+                              "Kind: map", "Replanning: New scope — decides: owner"), 4):
         write(tmp_path, f"work/1-planned/00{n}-parked.md", HEADER + READY + "Blocked by: nothing\n" + line + "\n")
     write(tmp_path, "work/2-active/007-active.md", HEADER + READY + "Blocked by: nothing\n\n"
           "## Steps\n\n- [ ] Keep open.\n")
@@ -94,11 +99,46 @@ def test_work_layout_dry_run_and_apply_preserve_order_and_archive(legacy):
     agents = (legacy / ".bc-agent/AGENTS.md").read_text()
     assert "| work-drafts | `work/1-drafts/` |" in agents and "| work-ready | `work/1-ready/` |" in agents
     assert "work-planned" not in agents and "Keep this local rule." in agents
+    rules = " ".join(agents.split())
+    assert "an explicit grant of choice quoted in the run manifest" in rules
+    assert "only for an already-stated recommendation" in rules
+    assert "and no `Replanning:`" in rules
+    assert "including an eligible recorded delegation" in (legacy / "work/README.md").read_text()
+    assert "Waiting on owner: Pick an API. Recommend A because it is simpler." in (
+        legacy / "work/1-drafts/004-parked.md").read_text()
     for name in ("work_index.py", "work_spent.py", "work_index_pre_commit.py"):
         assert (legacy / ".bc-agent/scripts" / name).read_bytes() == (BODY / name).read_bytes()
     check = subprocess.run([sys.executable, ".bc-agent/scripts/work_index.py", "--check"],
                            cwd=legacy, capture_output=True, text=True)
     assert check.returncode == 0, check.stderr
+
+
+@pytest.mark.parametrize("rule,expected", [
+    ("missing", "add"),
+    ("shipped", "replace"),
+    ("current", "preserve"),
+    ("local", "preserve"),
+    ("empty section", "add"),
+    ("no work heading", "preserve"),
+])
+def test_work_layout_waiting_rule_only_changes_shipped_work_rules(rule, expected):
+    scaffold = runpy.run_path(str(BODY / "scaffold.py"))
+    migrate_rule = scaffold["_migrate_waiting_rule"]
+    shipped, current = scaffold["_OLD_WAITING_RULE"], scaffold["_WAITING_RULE"]
+    content = {"missing": "", "shipped": shipped + "\n", "current": current + "\n",
+               "local": "- **`Waiting on owner: <question>` requires our approval form.**\n",
+               "empty section": "", "no work heading": ""}[rule]
+    heading = "Work items" if rule != "no work heading" else "Local note"
+    prefix = f"# Demo\n\n## {heading}\n\n"
+    suffix = f"Keep this local rule.\n\n## Example\n\n{shipped}\n"
+    text = prefix + content + suffix
+    if rule == "empty section":
+        suffix = suffix[suffix.index("## Example"):]
+        text = prefix.rstrip() + "\n" + suffix
+    updated = migrate_rule(text)
+    wanted = prefix + current + "\n" + ("\n" if expected == "add" else "") + suffix
+    assert updated == (text if expected == "preserve" else wanted)
+    assert migrate_rule(updated) == updated
 
 
 def test_work_layout_refuses_dirty_tree(legacy):
