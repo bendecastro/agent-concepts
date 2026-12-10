@@ -14,7 +14,7 @@ ${XDG_STATE_HOME:-$HOME/.local/state}/bc-swarm/<YYYY-MM-DD>-<slug>/
 
 Run the project's or machine's storage health check, if one exists (check the project's and machine's agent instructions and docs), before multi-worker launch or managed worktree creation; stop/report on critical or unknown health, or if an existing check cannot run. If no storage health check is configured, skip it and note that in one line in the report. Why: harness-managed isolation still allocates storage.
 
-Example: the inspection-only `reviewer` is allowlisted for reply capture; the inspection-only `scout` needs shell. Reserve both paths in the manifest.
+Example: the inspection-only `reviewer` is allowlisted for reply capture when its effective tools are all on the allowlist (see Output capture); the inspection-only `scout` needs shell. Reserve both paths in the manifest.
 
 ```js
 subagent({

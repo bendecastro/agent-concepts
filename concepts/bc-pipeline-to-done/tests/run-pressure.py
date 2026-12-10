@@ -331,6 +331,7 @@ for name in role_names:
  role_audit[name]={'path':str(rp),'minimal':True,'replace_system_prompt':True,'inherit_project_context':False,'inherit_skills':False,'generic_plan_progress_reads':False,'tool_budget':budget}
 skill_text=issue_skill_text()
 assert_('pass the worker disciplines explicitly' in skill_text,'explicit worker discipline selection absent from SKILL')
+assert_('Use the configured tool-call bounds' in skill_text and 'maxTurns' not in skill_text and 'assistant turns' not in skill_text,'SKILL must name configured tool-call bounds, not Pi options or turn limits')
 assert_(skill_text.index('atomically claim') < skill_text.index('After the claim/worktree'),'auditor may dispatch before atomic claim')
 assert_('transient/repeated tooling, base, or environment failures stay out of `needs-human`' in skill_text,'transient environment taxonomy is too broad')
 assert_('artifacts:false' in skill_text and 'including resumed runs' in skill_text,'artifact/resume control absent from SKILL')

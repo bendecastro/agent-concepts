@@ -1,0 +1,21 @@
+# Reading check: pipeline reviewer bounds (247), 2026-12-10
+
+Item: `work/2-active/247-pipeline-reviewer-bounds-use-valid-options.md` (archived on close). Rule change: read-only auditor and reviewer tool-call bounds move into the shipped `bc-drain-auditor` and `bc-drain-reviewer` profiles (`toolBudget: {"soft":10,"hard":12,"block":"*"}`); `SKILL.md` names no Pi option or turn limit; `roles.md` says to launch them without a per-launch budget option.
+
+Why a reading check: one mechanical sentence (a fixed option shape at launch, nothing to weigh), the same bar as `docs/guides/releasing.md` step 2.
+
+## Loader (installed pi-subagents 0.90.0)
+
+- Installed `pi-subagents` 0.90.0: `src/agents/agents.js` reads profile `toolBudget` as a JSON object; `src/runs/foreground/subagent-executor.js:resolveEffectiveToolBudget` uses it if the launch supplies no override, then validates it with `src/runs/shared/tool-budget.js:validateToolBudgetConfig`. Block must be `"*"` to cap all calls: the default only blocks `read`, `grep`, `find`, `ls`, not the profiles' `bash`. `src/extension/schemas.js:SubagentOptionProperties` / `src/extension/subagent-options.js:flattenSubagentToolOptions` reject unknown launch options and define neither a max-turn nor a turn-budget input (remaining result-state declarations are not inputs).
+- RED: headless Node loading via installed `discoverAgents(cwd, 'project')` found the shipped package profile at its exact repository path; assertion failed because the auditor has no loaded tool budget (expected soft 10/hard 12/block `"*"`). An exploratory import of the tool-options module could not resolve the shared Pi `typebox` peer from bare Node; the profile loader and runtime budget validator do not need that import. No model or child process launched.
+
+## Reading check and GREEN
+-
+- Reading check: `body/SKILL.md` says “Use the configured tool-call bounds” without prescribing Pi options. `body/roles.md` says “Launch the auditor and reviewer without a per-launch budget option.” `body/review-contract.md` still requires “Return only strict compact JSON”; both read-only profiles still tell the role to batch reads and return only the requested result. No changes to the builder's profile. `rg -n 'assistant turns|maxTurns|turnBudget|turn/tool caps' concepts/bc-pipeline-to-done/body` returned no matches (exit 1, expected).
+- Headless `node --input-type=module` with installed `src/agents/agents.js:discoverAgents(cwd, 'project')`: package-source auditor and reviewer loaded from the exact profile paths and exposed `{"soft":10,"hard":12,"block":"*"}`. Installed `src/runs/shared/tool-budget.js:validateToolBudgetConfig` accepted both; `shouldBlockToolForBudget` allowed call 12 and blocked call 13 for every listed tool including `bash`. The mutation-capable builder loaded with no profile budget. This is profile discovery and budget validation, not a live `subagent` launch.
+- Searched test scripts in `scripts/tests` and `concepts/*/tests` for `bc-drain-(auditor|reviewer)|four assistant turns|12 tool calls|roles.md|toolBudget|maxTurns`. The only runnable direct match was `concepts/bc-pipeline-to-done/tests/run-pressure.py`; no targeted pytest matched. Extracted the exact Python role-contract block from `# Fresh independent packets` to `# Rework/repeated findings artifacts` and executed it with in-memory `dump` and fixture paths. RED before the profile edits: `bc-drain-auditor has the wrong profile tool budget`. GREEN: both profiles recorded the expected budgets, worker recorded no budget, and no simulated review packet or report still claimed a turn cap or a per-dispatch tool budget. The full runner was not executed.
+- `python3 scripts/lint.py --write-status` succeeded (no generated diff); final `python3 scripts/lint.py` returned 0 errors (230 warnings; see `b247-lint.log` beside this artifact). `git diff --check` passed. The committed worktree is clean and `git diff --cached --exit-code` passed.
+
+## Live check still pending
+
+The next release's stranger end-to-end test is the live check: its build phase must launch the pipeline reviewer without an options error (0.16.1's failed with `unknown options key 'maxTurns'`, then `options.toolBudget must be object`).
