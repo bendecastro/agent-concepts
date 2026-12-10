@@ -10,6 +10,8 @@ A reference library of proven instruction blocks for authoring agent instruction
 
 ## Design decisions
 
+- **Contrastive default-authoring example not adopted (2026-12-10).** The facilities example plus per-rule readback produced both defeasible rules in the code fixture on retry, but the research-vault citation rule still lacked a cost note and its source-count rule did not specify a one-line note. Pressure status remains partial; the earlier tool, plan and overlay results stand. See the [contrastive authoring results](tests/pressure-defaults-with-reasons-results-2026-12-10.md#contrastive-authoring-example-outcomes).
+
 - **Tool and plan blocks follow the house shape (2026-12-10).** Batch known reads, not guessed dependencies; recap where context may be lost, not after every write. Plans coordinate work at its actual size: executing requires working output, while a requested plan or approval boundary can rightly end execution. The irreversible-action, verification and independent-review guidance stays unchanged.
 
 - **No links into other concepts (2026-11-25).** Installers copy each skill alone, so the loading-is-not-authorization example names the `bc-security-audit` skill and section instead of linking into its folder; it stays an optional example, so no `loads` edge.
