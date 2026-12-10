@@ -41,8 +41,9 @@ context, and the section already tells them where the doubt is.
 
 ## Select
 
-Scan `<base>/active/`, reading each file's frontmatter plus the first
-line of its Goal.
+Scan the eligible handoffs from Resolve the store, reading each file’s
+frontmatter plus the first line of its Goal. Use the selected file’s own
+store as `<base>` when claiming it below.
 
 - **One active handoff** → take it.
 - **Several** → list them (created, focus, goal line) and let the user

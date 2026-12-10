@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested
-tested: 2026-12-08
+test_status: partial # 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested
+tested: 2026-12-10
 deployed: 2026-08-21
 ---
 # Concept: handoff
@@ -15,6 +15,8 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+- **Non-Git store identity (item 222).** A basename alone collides; a full hash of the resolved absolute path keeps names readable without merging unrelated folders. An old waiting handoff is eligible only with an explicit matching project path. [Pressure results](tests/pressure-non-git-store-2026-12-10.md).
 
 - **Scope (2026-12-08, item 124).** On a different machine, pickup needs the destination path after copying or syncing the ignored handoff, or the document itself from chat. Local capture and pickup are unchanged.
 
@@ -49,7 +51,11 @@ user's word.
   reboot. Temp cannot serve the overnight or cross-machine case at all,
   which the trigger rule puts in scope. Resolution is
   `dirname $(git rev-parse --path-format=absolute --git-common-dir)`,
-  falling back to `~/.agent-handoffs/<cwd basename>/` outside a repo.
+  falling back to `~/.agent-handoffs/<basename>-<SHA-256>/` outside a
+  repo, using the symlink-resolved absolute path for both parts. This
+  prevents same-name folders from sharing a store. A waiting handoff
+  under the older basename-only key is eligible only if it explicitly
+  identifies the same resolved folder (item 222).
   The *common* git dir is what makes a linked worktree resolve to the
   main checkout — worktrees are discarded by
   `bc-finishing-development-branch` and by drain runs, so a store inside one

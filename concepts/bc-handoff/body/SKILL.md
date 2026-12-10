@@ -74,8 +74,17 @@ git rev-parse --path-format=absolute --git-common-dir 2>/dev/null
   checkout — which is the point: worktrees get discarded by
   `bc-finishing-development-branch` and by drain runs, and a handoff stored
   inside a disposable directory is lost exactly when it was needed.
-- **Fails** (not a repo) → `<base>` is
-  `~/.agent-handoffs/<basename of cwd>/`.
+- **Fails** (not a repo) → resolve the current folder’s absolute path with
+  symlinks followed. `<base>` is `~/.agent-handoffs/<basename>-<SHA-256>/`,
+  with the basename taken from the resolved folder and the full lowercase hex
+  digest computed from the resolved path bytes (no trailing newline). Use the
+  runtime’s actual home directory, not a path guessed from the username.
+  New handoffs always go here. Also check the old basename-only key for
+  waiting handoffs. Include an old-key file in pickup only if it explicitly
+  records this project folder’s path and that path resolves to the same
+  folder. Otherwise list its filename as possibly from another folder; do not
+  use its contents or move it. Claim a matching legacy file in its own
+  store’s `consumed/`, not the new store.
 
 Two subdirectories: `<base>/active/` (waiting) and `<base>/consumed/`
 (picked up). **Location encodes state** — there is no status field, and
@@ -86,7 +95,7 @@ pickup is a `mv`.
 Write for a capable, trusted agent: pass on real constraints and evidence, not defensive instructions for every choice. Why: the workspace’s `AGENTS.md` § Spirit treats agents as capable of applying judgment.
 
 1. **Apply the gate above.** If nothing is travelling, route and stop.
-2. Resolve `<base>`. List `<base>/active/`.
+2. Resolve `<base>`. List `<base>/active/` and eligible legacy handoffs, if outside Git.
 3. **An argument was given** → write, scoped to that focus.
    Load `writing.md`.
 4. **No argument:**
