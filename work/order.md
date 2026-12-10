@@ -120,7 +120,8 @@
 120. 210-offer-default-branch-rules
 121. 208-make-scaffold-merge-time-work-index-check-explicit
 122. 209-richer-work-data
-123. 215-json-reports-order-failure
-124. 212-qmd-setup-verifies-each-host
-125. 213-qmd-checks-runtime-health-first
-126. 214-plan-around-slow-steps
+123. 216-retry-refused-launch-shape
+124. 215-json-reports-order-failure
+125. 212-qmd-setup-verifies-each-host
+126. 213-qmd-checks-runtime-health-first
+127. 214-plan-around-slow-steps
