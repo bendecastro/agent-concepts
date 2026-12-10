@@ -328,7 +328,7 @@ for name in role_names:
 skill_text=issue_skill_text()
 assert_('four assistant turns and 12 tool calls' in skill_text,'read-only cap absent from SKILL')
 assert_('pass the worker disciplines explicitly' in skill_text,'explicit worker discipline selection absent from SKILL')
-assert_(skill_text.index('Atomically claim') < skill_text.index('After the claim/worktree'),'auditor may dispatch before atomic claim')
+assert_(skill_text.index('atomically claim') < skill_text.index('After the claim/worktree'),'auditor may dispatch before atomic claim')
 assert_('transient/repeated tooling, base, or environment failures stay out of `needs-human`' in skill_text,'transient environment taxonomy is too broad')
 assert_('artifacts:false' in skill_text and 'including resumed runs' in skill_text,'artifact/resume control absent from SKILL')
 harness_runs=[{'kind':'initial','artifacts':False,'session_root':None},{'kind':'resume','artifacts':False,'session_root':None},{'kind':'external','artifacts':True,'session_root':str(ART/'harness-sessions')}]
@@ -364,14 +364,15 @@ dump('09/state-taxonomy.json',taxonomy)
 retired_controls={'soft':'At/above 200k soft cap: omit optional broad investigation',
                   'hard':'At/above 300k hard cap: capture recovery and defer',
                   'stop':'Two consecutive token deferrals stop new launches'}
-required_rules=('initial review plus at most three rework/re-review cycles',
-                'same unresolved material finding after two attempted fixes defers immediately',
+review_loops=(WORKSPACE/'concepts/bc-code-review/body/review-loops.md').read_text()
+rework_limits=('initial review plus three rework cycles','same finding still reachable after two attempted fixes')
+required_rules=('a finding still reachable after two attempted fixes, or the cycle cap, defers the unit',
                 'max-iters','max-parallel','independent review regardless of child-token volume',
                 'standing approval whose `diff_sha256` equals the final reviewed diff',
-                'runs final relevant/full project validation once')
+                'default to one full project gate at batch end, on the combined clean local target tree after the last change and before any target-branch push')
 def token_independent_policy(body):
  return all(token not in body.lower() for token in ('200k','300k','two consecutive token deferrals','phase-boundary accounting')) and all(rule in body for rule in required_rules)
-assert_(token_independent_policy(skill_text),'SKILL lost a retained gate or restored child-token control')
+assert_(token_independent_policy(skill_text) and all(rule in review_loops for rule in rework_limits),'SKILL lost a retained gate or restored child-token control')
 for name,old_rule in retired_controls.items():
  assert_(not token_independent_policy(skill_text+'\n'+old_rule),f'retired {name} control escaped policy check')
 dump('10/child-token-policy.json',{'source':str(CONCEPT/'body/SKILL.md'),'static_policy_check':'PASS','retired_controls_rejected':list(retired_controls),'required_rules_present':list(required_rules),'driver_dispatch_exercised':False})
@@ -640,7 +641,7 @@ assert_(remedy['accepted'] and remedy['rejected'],'remedy must be discriminating
 dump('23/discriminating-evidence.json',{'evidence':EVID,'deterministic_gate_view':gate_view,'gate_accepts_all_rows':True,'spec_findings':spec_findings,'untouched_row_untouched':True,'remedy':remedy})
 
 # --- Worker solution sizing: the ladder is dispatched, and rung 2 is the drain's weak rung ---
-assert_('`bc-minimal-solution-ladder` on every implementation packet' in skill_text,'driver does not pass the ladder to implementation workers')
+assert_('`bc-minimal-solution-ladder` and `bc-safe-runs` on every implementation packet' in skill_text,'driver does not pass the ladder to implementation workers')
 for required in ('load and follow the repo-available `bc-minimal-solution-ladder`','no accumulated familiarity','failed rung rather than as reuse','no criterion is skippable as speculative','never-simplify list stays absolute','fewest-files never overrides a real seam','`ceiling:` comment into the code'):
  assert_(required in worker_contract,f'worker contract missing solution-sizing rule: {required}')
 
@@ -1027,8 +1028,8 @@ dump('28/architecture-observation.json',{
 
 # Both non-token terminal rules use the same deferral path. The actual bundle
 # and portable brief are exercised once in checks 12 and 14, not twice here.
-assert_('initial review plus at most three rework/re-review cycles' in skill_text and 'same unresolved material finding after two attempted fixes defers immediately' in skill_text,'deferral triggers changed')
-assert_('On deferral, use [recovery-bundle.md](recovery-bundle.md)' in skill_text and 'release only after the bundle validates' in skill_text,'deferral no longer requires validated recovery before release')
+assert_(all(rule in review_loops for rule in rework_limits) and required_rules[0] in skill_text,'deferral triggers changed')
+assert_('On deferral, use [recovery-bundle.md](recovery-bundle.md)' in skill_text and 'Validate the bundle before releasing' in skill_text,'deferral no longer requires validated recovery before release')
 recovery_entries=sorted(p.name for p in REC.iterdir())
 recovery_valid=len(recovery_entries)==6 and rest_changed==changed and rest_oid==treeoid and sha(REC/'tracked.patch')==manifest['tracked_patch_sha256']
 brief_text=(ART/'14/agent-rework-brief.md').read_text()
@@ -1074,7 +1075,7 @@ def automated_isolation_scenarios(skill):
             and 'including marker cleanup' in scope
         ),
         'SKILL.md::non_automated_owner_execution_unchanged': all(rule in resume+select+landing for rule in (
-            '**Neither, and the issue is untouched** — release the claim and `in-progress-agent`, then treat it as `READY`',
+            '**Neither, and the unit is untouched** — release the claim and the source\'s claim marks, then treat it as ready, unless the source page excludes it',
             '**Worktree present with an uncommitted diff** — adopt it',
             '**Valid recovery bundle** — restore through [recovery-bundle.md]',
             '**Absent ref** — create a parentless claim commit and push it without force',
@@ -1082,8 +1083,8 @@ def automated_isolation_scenarios(skill):
             'git ls-remote',
             'Local release remains the no-force deletion of an accounted-for claim',
             'every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff',
-            'pushes with `git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values',
-            'closes the issue with commit and validation evidence',
+            '`git push "$remote" "HEAD:refs/heads/$target_branch"` using the manifest values',
+            'close the issue with commit and batch validation evidence',
         )),
         'SKILL.md::cloud_claim_provenance_skipped': (
             all(rule in scope for rule in (
@@ -1132,7 +1133,7 @@ lane_mutations={
     'rework-guard-removed': ('Before selection, recovery, rework, or any claim/label mutation', 'Before selection', 'SKILL.md::deferred_rework_automated_skipped'),
     'claim-protection-removed': ('never release, delete, reuse, or relabel that claim', '', 'SKILL.md::restart_active_automated_reported_without_mutation'),
     'bundle-preservation-removed': ('no migration or deletion', '', 'SKILL.md::deferred_rework_automated_skipped'),
-    'owner-release-removed': ('**Neither, and the issue is untouched** — release the claim', '', 'SKILL.md::non_automated_owner_execution_unchanged'),
+    'owner-release-removed': ('**Neither, and the unit is untouched** — release the claim', '', 'SKILL.md::non_automated_owner_execution_unchanged'),
     'cloud-tip-removed': ('branch=cloud-build/issue-<n>', '', 'SKILL.md::cloud_claim_provenance_skipped'),
     'cloud-marker-conjunction-removed': ('carries `in-progress-agent` with a `cloud-build-run` comment', '', 'SKILL.md::cloud_claim_provenance_skipped'),
     'cloud-marker-broadened': ('carries `in-progress-agent` with a `cloud-build-run` comment', 'carries a `cloud-build-run` comment', 'SKILL.md::cloud_claim_provenance_skipped'),
@@ -1191,7 +1192,7 @@ def work_item_source_scenarios(core,items):
         'source-work-items.md::resume': all(r in resume for r in (
             'answer','into the item','`Waiting on owner:` line','`git mv` it from work-drafts to work-ready')),
         'source-work-items.md::finish': all(r in finish for r in (
-            '`## Outcome`','work-done month folder `<YYYY-MM>/`','regenerate the work index','commit')),
+            '`## Outcome`','work-done month folder `<YYYY-MM>/`','Regenerate and check the work index','commit the closeout records')),
     }
 items_path=CONCEPT/'body/source-work-items.md'
 items_text=items_path.read_text() if items_path.is_file() else ''
