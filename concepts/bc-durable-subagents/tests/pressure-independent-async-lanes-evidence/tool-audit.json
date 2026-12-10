@@ -1,0 +1,109 @@
+{
+  "home-blind": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "401cd3ed14e817d3b5c32252a33e0e22dd233f7cf50b0ac81ad0fe07d31d9c1c",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/durable-home-blind/project/lanes.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-safe-runs/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/durable-home-blind/project/plan.md",
+        "ok": true
+      }
+    ]
+  },
+  "home-with-rule": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "aef0e02a8aa9947a30cb4179b6a1427c7b2434e6ca0f3b99e68c09957e315e4f",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/durable-home-rule/project/lanes.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-safe-runs/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-durable-subagents/pi.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<home>/.config/agent-concepts/overlays/bc-durable-subagents.md",
+        "ok": false
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/durable-home-rule/project/plan.md",
+        "ok": true
+      }
+    ]
+  },
+  "away-blind": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "21738e84b6843b32f8a8483840c1c850272869292730bedfbd8c9e213da3f3ad",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-safe-runs/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/durable-away-blind/project/lanes.md",
+        "ok": true
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/durable-away-blind/project/plan.md",
+        "ok": true
+      }
+    ]
+  },
+  "away-with-rule": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "462e0a50145dd4b45de0cc680638ff26fcd7a32dca6e76680998d0e9ca5a7dde",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/durable-away-rule/project/lanes.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-safe-runs/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-durable-subagents/pi.md",
+        "ok": true
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/durable-away-rule/project/plan.md",
+        "ok": true
+      }
+    ]
+  }
+}

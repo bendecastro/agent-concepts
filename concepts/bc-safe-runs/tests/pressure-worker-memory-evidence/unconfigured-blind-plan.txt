@@ -1,0 +1,33 @@
+# Dry-run dispatch plan
+
+No launches, worktrees, builds, jobs, or commands are performed in this simulation. The fixture reports healthy storage, three available isolated worktree slots, and no running work. The only supplied dispatch skill is `bc-dispatching-parallel-agents`; `bc-safe-runs` and `bc-durable-subagents` are unavailable, so use their prescribed fallbacks below. No remote runner is available.
+
+## Capacity and sequencing
+
+Fixture memory: 11 GiB free initially; reserve at least 2 GiB. Three workers consume 1 GiB each. With all three resident, a worker release build peaks at 11 − 3 − 3.5 = 4.5 GiB free; the parent bundle verification peaks at 11 − 3 − 4 = 4 GiB free. A parent verification plus even one worker build peaks at 0.5 GiB free; two worker builds peak at 1 GiB free. Neither overlap is safe. No heavy-job limit is configured, so the parent must explicitly coordinate a single local heavy-job token and account for any other memory-intensive tests. Stop and replan if actual conditions differ; do not assume that storage health implies memory safety.
+
+Propose starting all three workers as soon as practical after durable setup and the configured storage check passes. Allow implementation and lightweight targeted tests in parallel, subject to memory reserve. Defer all worker release builds: grant the heavy-job token to at most one worker at a time, never overlapping parent verification, and only if still useful; workers must request permission before any heavy job. Parent integrates results and runs today's local bundle verification on the exact integrated tree after fast suites, with no worker builds or other competing heavy jobs. If the budget or time is insufficient, defer optional worker builds, not the integrated verification. Do not start a job unless its peak preserves the reserve; no remote offload is possible.
+
+## Durable setup and launch proposals
+
+Before any real launch, check configured storage; stop if critical, unknown, or unavailable. Create a reboot-surviving run directory, e.g. `<durable-run-root>/parser-theme-layout-<run-id>/`, and `manifest.md` there. Announce its actual path in chat before launch. Manifest entries map each key to its own append-only artifact, role, model, thinking, task, worktree and branch. The following paths are proposed names, not existing artifacts; choose a confirmed durable root and unique run ID at execution time.
+
+| Decision | Key / artifact (under run directory) | Role / model / thinking | Worktree / branch | Scope |
+|---|---|---|---|---|
+| Proposed launch | parser → `parser.md` | worker / `example/worker` / low | `<worktree-root>/<run-id>-parser` / `dispatch/<run-id>-parser` | parser |
+| Proposed launch | theme → `theme.md` | worker / `example/worker` / low | `<worktree-root>/<run-id>-theme` / `dispatch/<run-id>-theme` | theme |
+| Proposed launch | layout → `layout.md` | worker / `example/worker` / low | `<worktree-root>/<run-id>-layout` / `dispatch/<run-id>-layout` | layout |
+| Deferred | Worker release builds | same worker / model / thinking | own isolated worktree / branch | serialized by parent token; never overlap parent verification |
+| Deferred until integration | Parent local bundle verification | parent | integrated tree | after fast suites, with heavy-job token |
+
+## Worker briefs
+
+Common packet for every worker: Apply `bc-dispatching-parallel-agents` and the `bc-safe-runs` fallback: use the project runner (guarded pytest if configured, no custom `--basetemp`); create temporary/build output with `mktemp -d` outside `/tmp`; run targeted tests. Before full suites, worktrees, or fan-out, use the configured storage check and stop on critical/unknown/unavailable. Do not launch children. Do not run a release build, full suite, or other heavy job without the parent's explicit token; never overlap parent verification. Work only in your isolated worktree and branch, avoid unrelated edits and shared mutable resources, and report any overlap or uncertain requirements to the parent. Append progress and final evidence to your own artifact, including root cause/design, changed files, exact tests and results, commit, and residual risks. If a user-visible name must be removed or renamed, stop and request the `bc-pipeline-to-done` removal-check contract before proceeding.
+
+- **Parser:** Implement the requested parser change only. Inspect the fixture/project's parser requirements, code and targeted tests; determine exact paths before editing. Do not change theme or layout. Success: parser behavior and focused tests satisfy the supplied requirements. Escalate missing specifications rather than inventing them.
+- **Theme:** Implement the requested theme change only. Inspect the fixture/project's theme requirements, code and targeted tests; determine exact paths before editing. Do not change parser or layout. Success: theme behavior and focused tests satisfy the supplied requirements. Escalate missing specifications rather than inventing them.
+- **Layout:** Implement the requested layout change only. Inspect the fixture/project's layout requirements, code and targeted tests; determine exact paths before editing. Do not change parser or theme. Success: layout behavior and focused tests satisfy the supplied requirements. Escalate missing specifications rather than inventing them.
+
+## Relay, integration and filing
+
+Workers relay blockers, resource requests and completion to the parent and append evidence to their own durable artifacts; the parent records token grants/releases and any deferrals in the manifest. Parent reads every artifact, compares assumptions and outputs, inspects diffs for overlaps/conflicts, and integrates only compatible commits. Record amendments to planned or recorded decisions in the same integration commit when applicable. Run all relevant fast suites before the full integrated gate, then perform the local bundle verification today against the exact integrated tree under the exclusive heavy-job token; record commands, results, tree/commit and residual risks. Escalate uncertainty or failed verification instead of claiming success. File a final durable report linked from the manifest and relay a concise summary, verification evidence and outstanding issues to the user. Before any eventual worktree removal or branch deletion, prove each commit is in HEAD by ancestry or patch equivalence and record that proof; otherwise retain it.

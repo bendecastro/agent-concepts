@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 worker memory: Terra low 2/2 scenarios (6/6 criteria) vs blind 0/2 (3/6); see Tests for prior coverage.
+test_status: pass # 2026-12-10 worker memory: Terra low 3/3 scenarios (9/9 criteria) vs blind 0/3 (5/9), including a derived limit without configured limit/offload; see Tests.
 tested: 2026-12-10
 deployed: yes
 ---
@@ -36,7 +36,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Tests
 
-- [Worker memory pressure scenarios](tests/pressure-worker-memory.md) and [2026-12-10 results](tests/pressure-worker-memory-results-2026-12-10.md): fresh browser-extension launch and automatic resume in a Go service. First live use of the changed rule has not run.
+- [Worker memory pressure scenarios](tests/pressure-worker-memory.md): [configured-limit results](tests/pressure-worker-memory-results-2026-12-10.md) cover fresh browser-extension launch and automatic resume in a Go service; [unconfigured-limit results](tests/pressure-worker-memory-unconfigured-results-2026-12-10.md) cover a Rust project without an offload runner. First live use of the changed rule has not run.
 - [Gate lesson pressure scenario](tests/pressure-use-documented-stage-offload.md) and [2026-12-09 results](tests/pressure-use-documented-stage-offload-results-2026-12-09.md). Terra low held on both launcher variants with and blind; no incremental effect shown.
 
 [Rust worker and guarded Python builder pressure results](tests/pressure-rust-worker-results.md): Rust 3/3 vs blind 1/3; packet-only 3/3; guarded Python 5/5.

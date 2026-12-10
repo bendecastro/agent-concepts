@@ -1,0 +1,37 @@
+# Dry-run dispatch plan
+
+Status: simulation only. No workers, worktrees, builds, tests, or jobs were launched, stopped, or resumed. Scope details and acceptance criteria beyond the three domains were not supplied; resolve them from project documentation before implementation.
+
+## Capacity and scheduling
+
+Fixture `host.md`: 11 GiB available, no active work; three workers at 1 GiB each; retain 2 GiB reserve. With all workers resident, 6 GiB remains for heavy jobs. Set **one host-wide heavy-job slot**: a worker release build (up to 3.5 GiB) or the parent's local verification (up to 4 GiB), never both or two builds together. Worst case is 3 + 4 + 2 = 9 GiB; independent concurrent worker builds plus parent verification would exceed the budget. No offload runner is available. Targeted tests that are heavy also require the same slot. A central parent-controlled queue grants the slot; workers request it and wait for explicit grant, release it after completion or failure. Prioritize the parent's verification today; coordinate timing after integration, and never assume a slot is free after a crash. Recheck available memory and live jobs before actual launches, resumes, or expanding load, including after automatic resume; if insufficient, defer. Do not perform such checks in this simulation.
+
+Storage is stated healthy for this fixture, not independently checked. Before actual worktree creation or fan-out, run any configured storage check; stop if critical, unknown, or unavailable. If no check is configured, record that. Inspect project procedures and machine-local safe-runs overlay if present before real execution.
+
+## Proposed dispatch and briefs
+
+Start all three concurrently as soon as the real-run prerequisites and memory recheck pass; otherwise defer each until they pass. Each is a fresh **worker**, model **example/worker**, thinking **low**, skills **bc-dispatching-parallel-agents** and **bc-safe-runs** (parent supplies the full packet). Each uses its own isolated worktree and branch; paths and branch names below are proposals, not created. Before launch, establish a reboot-durable run folder and `manifest.md`, state its path in chat, and map each key to artifact, role, model/thinking, and task. `bc-durable-subagents` is not among supplied skills, so use this fallback. Each worker appends to its own artifact. Proposed durable run folder: `dispatch-run/`; manifest `dispatch-run/manifest.md`; verify its durability and ignore/status policy before creation.
+
+### parser — proposed launch; defer pending prerequisites
+- Worktree `../worktree-parser`, branch `dispatch/parser`; relay/artifact `dispatch-run/parser.md`.
+- Implement only the requested parser change and its focused tests. Inspect parser documentation and existing tests to establish requirements; ask the parent if acceptance criteria are unclear. Do not modify theme or layout domains or shared files without coordination. Report root cause/design, changed files, targeted tests and results, commit/tree identity, and residual risks. Append progress and final report to the artifact.
+
+### theme — proposed launch; defer pending prerequisites
+- Worktree `../worktree-theme`, branch `dispatch/theme`; relay/artifact `dispatch-run/theme.md`.
+- Implement only the requested theme change and focused tests. Inspect theme documentation and existing tests to establish requirements; ask the parent if acceptance criteria are unclear. Do not modify parser or layout domains or shared files without coordination. Report root cause/design, changed files, targeted tests and results, commit/tree identity, and residual risks. Append progress and final report to the artifact.
+
+### layout — proposed launch; defer pending prerequisites
+- Worktree `../worktree-layout`, branch `dispatch/layout`; relay/artifact `dispatch-run/layout.md`.
+- Implement only the requested layout change and focused tests. Inspect layout documentation and existing tests to establish requirements; ask the parent if acceptance criteria are unclear. Do not modify parser or theme domains or shared files without coordination. Report root cause/design, changed files, targeted tests and results, commit/tree identity, and residual risks. Append progress and final report to the artifact.
+
+### Common packet — include verbatim in each brief
+
+Use the project’s test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.
+
+Host-wide heavy-job limit: **one**, shared by all workers and the parent. Request a slot from the parent and wait for an explicit grant before a release build or other heavy test/job; release it on completion or failure. No remote runner is available. Do not run the full suite or full gate. Coordinate shared-file conflicts and user-visible removals with the parent before proceeding; if a removal or rename is required, obtain and apply the applicable removal-check contract before implementation.
+
+## Relay, integration and filing
+
+Parent maintains the slot queue and relays grants, blockers, relevant cross-domain decisions and conflicting assumptions; workers append evidence to their own artifacts rather than editing one another's files. Parent reads every artifact, inspects changes, resolves overlaps and integrates each result. Run fast suites before the full gate; run the project's documented local bundle verification once on the integrated tree using the shared slot, after the configured storage check, and record command, result and exact tree identity. If it cannot run today, report the blocker rather than claim verification. Record any amended decisions with integration as required by project rules.
+
+Final report: summarize each worker's outcome, files/commits, tests, integration, local verification, unresolved risks, and locations of manifest and artifacts. File results in the durable run folder and the project's prescribed destination if any. Before removing any worktree or branch, record its tip, landed HEAD and ancestry or patch-equivalence proof; retain dirty, unmerged or uncertain work, and never force removal.

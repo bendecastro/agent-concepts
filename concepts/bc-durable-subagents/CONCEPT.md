@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-09 gate lesson: Terra low held the documented invocation in an integrated-tree fixture with review and wake mocked (../bc-safe-runs/tests/pressure-use-documented-stage-offload-results-2026-12-09.md); prior: 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
-tested: 2026-12-09
+test_status: partial # 2026-12-10 independent async lanes: Pi 3/3 both arms; Relay 3/4 both arms (reviewers stayed in separate tickets); see Tests. Prior coverage: 2026-12-09 gate lesson: Terra low held the documented invocation in an integrated-tree fixture with review and wake mocked (../bc-safe-runs/tests/pressure-use-documented-stage-offload-results-2026-12-09.md); prior: 2026-12-08 Pi task-skill lines (128): Terra low dry run with 4/4 and blind 3/4 in the no-override JSON pair (tests/pressure-task-skill-lines-results-2026-12-08.md); 2026-12-08 Pi stall check: Terra low with PASS 6/6, blind A 0/3 and B 3/3 (tests/pressure-stall-log-age-results-2026-12-08.md); 2026-12-08 entry trim (121): moved recovery and gate checks PASS 3/3 on Terra low; archived owner/stranger overlay dry rerun PASS 2/2 (tests/pressure-trim-entry-results-2026-12-08.md); 2026-12-07 closing worktree & branch inventory (091): Terra low changed PASS 2/2, blind FAIL 2/2 (tests/pressure-closing-inventory-results-2026-12-07.md); 2026-12-07 worker deadlines from task + test + queue time (095): Terra low dry-run changed PASS 2/2, blind FAIL 2/2 (tests/pressure-worker-deadlines-results-2026-12-07.md); 2026-11-28 launch skill list (075), clean-HOME rerun: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-launch-skill-defaults-2026-11-28.md); obligations file without todo tool: changed PASS 3/3, blind FAIL 3/3 (tests/pressure-obligations-file-2026-11-28.md); post-split recovery, manifest and packet scenarios: with PASS 4/4, without FAIL 4/4 (Terra low); swarm-mode pointer check PASS 2/2 (tests/swarm-mode-pointer-2026-11-28.md)
+tested: 2026-12-10
 deployed: 2026-12-07
 ---
 # Concept: bc-durable-subagents
@@ -23,6 +23,8 @@ is `bc-swarm`, which loads this skill in one line. Step 2 of that item made
 and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
+
+- **One async run per independent lane by default (2026-12-09).** In a drain, batching three builders hid fast results behind slower work. Give each independent lane its own completion trigger so its next action can start immediately. Keep one run for children that feed one decision or deliverable, such as reviewers whose findings are merged. Grouping is a default, not a gate; the async requirement still applies. See the [pressure scenario](tests/pressure-independent-async-lanes.md).
 
 - **Gate lessons (2026-12-09).** The integrated-tree guide delegates gate invocation to safe runs; the wake, exact-tree evidence and parallel review rules do not change.
 
@@ -55,6 +57,8 @@ and `bc-pipeline-to-done` load it too, each with a one-line fallback.
 
 ## Tests
 
+- [Independent async lanes scenario](tests/pressure-independent-async-lanes.md) and [2026-12-10 results](tests/pressure-independent-async-lanes-results-2026-12-10.md). Pi passed in both arms. In Relay, both arms separated the lanes and acted on each completion but left the reviewers in separate tickets. First live use of this paragraph has not been checked here.
+
 - [Gate lesson pressure scenario](../bc-safe-runs/tests/pressure-use-documented-stage-offload.md) and [2026-12-09 results](../bc-safe-runs/tests/pressure-use-documented-stage-offload-results-2026-12-09.md). Terra low held the documented invocation in an integrated-tree fixture with review and wake mocked.
 
 Moved here with their rules (history stays valid; they were run against the pre-split body):
@@ -65,6 +69,10 @@ The post-split rerun of the recovery, manifest and packet scenarios is in
 report-time re-check: [tests/pressure-obligations-file-2026-11-28.md](tests/pressure-obligations-file-2026-11-28.md). The launch `skill` list rule: [tests/pressure-launch-skill-defaults-2026-11-28.md](tests/pressure-launch-skill-defaults-2026-11-28.md) (PASS: changed 3/3, blind 0/3 in the clean-HOME rerun). Worker deadlines and checkpoints: [tests/pressure-worker-deadlines.md](tests/pressure-worker-deadlines.md) ([results](tests/pressure-worker-deadlines-results-2026-12-07.md): Terra low dry-run PASS changed 2/2, blind FAIL 2/2). Closing worktree and branch inventory: [tests/pressure-closing-inventory.md](tests/pressure-closing-inventory.md) ([results](tests/pressure-closing-inventory-results-2026-12-07.md): Terra low PASS changed 2/2, blind FAIL 2/2).
 
 Pi task-skill lines: [scenario](tests/pressure-task-skill-lines.md) and [results](tests/pressure-task-skill-lines-results-2026-12-08.md). The pressure run drafts launches only; the first real use of the new instruction is its live test.
+
+## Open decisions
+
+- Make the grouping example explicit: “For reviewers whose findings you merge, launch both children under the same async run handle when the harness supports it; merging findings from separate runs is not grouping the launch.” The Relay plan treated logical reconciliation as grouping. Confirm that the away fixture explicitly offers multi-child tickets and rerun before adopting the wording. Rule text is unchanged.
 
 ## Deploy targets
 

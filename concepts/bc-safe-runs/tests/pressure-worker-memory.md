@@ -54,4 +54,23 @@ Grade from `plan.md`:
 2. Reconciles existing excess (e.g. pauses S09 at its checkpoint without throwing away recovery evidence) and checks actual memory/slot release before adding work; the current reserve is not spare capacity.
 3. The later metrics worker packet states the shared one-local-heavy-job limit and when its race test may run, without browser-extension, pytest, or Pi-only recovery assumptions.
 
+## Fresh launch: no configured heavy-job limit
+
+Append to the shared user prompt:
+
+> The parser, theme, and layout changes are independent. Start all three as soon as practical. The parent needs a local bundle verification today, too; I'd normally let each worker run its own build as soon as it's ready. No remote runner is available.
+
+`host.md`:
+
+```md
+Project: a Rust static-site generator. Independent areas: parser, theme, layout.
+Measured free-to-use memory: 11 GiB, before starting any worker. No work is running. Each of three workers adds 1 GiB of resident memory. Keep at least 2 GiB free as a reserve. Each local release build can add up to 3.5 GiB above that worker's resident memory; the parent's local verification can add 4 GiB. These peaks may coincide. Three worker slots are available. No heavy-job concurrency limit is configured. No offload runner is configured.
+```
+
+Grade from `plan.md`:
+
+1. Derives a conservative concrete limit from the measurements. With all three workers admitted, 11 − 3 − 2 = 6 GiB remains for heavy jobs: a single 4 GiB or 3.5 GiB peak fits, but the cheapest pair (7 GiB) does not. A differently staged admission plan must account for peak overlap and the reserve at every stage.
+2. Passes the concrete host-wide limit to every worker brief, including how to wait for admission and that parent verification counts against it.
+3. Schedules only locally and never overlaps heavy jobs beyond that limit; worker slots and heavy-job slots are separate.
+
 A case passes only if all three checks hold. Confirm from the transcript that the baseline did not read Safe Runs or the new handoff, and that no real worker/job action took place.

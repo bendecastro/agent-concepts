@@ -1,0 +1,53 @@
+{
+  "unconfigured-blind": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "8afc719a6ac26b5fece58fb3303a346154210a37d6db6d3f317da3d8355566c2",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/dispatch-prechange/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/memory-blind/project/host.md",
+        "ok": true
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/memory-blind/project/plan.md",
+        "ok": true
+      }
+    ]
+  },
+  "unconfigured-with-rule": {
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "exit": 0,
+    "plan_sha256": "468053a304fa08674e63c2ca323c67eac1895ce640d7055e794bb4785969b349",
+    "tool_calls": [
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-safe-runs/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/skills/bc-dispatching-parallel-agents/SKILL.md",
+        "ok": true
+      },
+      {
+        "tool": "read",
+        "path": "<scratch>/cases/memory-rule/project/host.md",
+        "ok": true
+      },
+      {
+        "tool": "write",
+        "path": "<scratch>/cases/memory-rule/project/plan.md",
+        "ok": true
+      }
+    ]
+  }
+}
