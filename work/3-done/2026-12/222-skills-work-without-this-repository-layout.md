@@ -1,5 +1,4 @@
 # Skills work without this repository's layout and tools
-Held by: pi drain-217-236 since 2026-12-10 11:07 UTC
 
 Why: About fifteen skills stop, stall or report "empty" when the project lacks something this repository has: the scaffolded `work/` table, Git worktrees, GitHub, `docs/guardrails/README.md`, `scripts/gate`, subagents, a second model vendor, Pi's handoff fields. Strangers' projects keep these things elsewhere or not at all.
 Done when: each skill below uses the project's existing home or tool first, offers the scaffold's as a default when none exists, and without it continues in one line instead of stopping; each step has an away scenario on a project unlike this one; no skill reports an unsupported setup as "empty" or "nothing to do".
@@ -12,7 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a GitLab team with its own issue queue and CI; a docs or research project with no Git remote, no work table and a harness without subagents.
-Rounds: 2 blocking reviews, 1 replans
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at 0ef59436..43c8521e 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 43c8521e, 2026-12-10.
+Rounds: 3 blocking reviews, 1 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -51,4 +54,8 @@ Trigger: the first fact review found unnamed tests and a wrong file for the reco
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+About fifteen skills now use the project's existing home or tool first, offer the scaffold's as a default, and continue in one line without it; the drain reports an unsupported setup as unsupported, never empty. Each step has an away scenario on a project unlike this one and passes with the rule. The fix round restored wording the first build had weakened (filing and planning in one reply, the requirements-file condition, prototype advice for a user-named destination, guardrail records in the same commit as their check), kept council security findings inside the approved audit folder when there is no pipeline, and cut two untested branches (the no-check-command gate offer, tracker-free triage listing) rather than ship them.
+The recovery ladder now names evidence kinds without being Pi-specific; its old-ladder Relay control also passed, so the gain there is portability, not a measured fix.
+Untested by agreement and recorded in the results: tightening an existing CI cap; merging an existing living spec with no work table. The re-review's P3 notes (C2 repair described only in results; prototype bullet calls restored behaviour new) are recorded, not fixed.
+
+Spent: 3h 43m active, 81.3M tokens, $28.19 (estimated; pi 16 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

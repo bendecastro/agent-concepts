@@ -1,5 +1,4 @@
 # Kernel rules that fit any project
-Held by: pi drain-217-236 since 2026-12-10 10:40 UTC
 
 Why: The kernel is injected into every session of every user, and three of its rules are sized for this repository: workers and reviewers "never run the full suite or full gate, even when a project page says to"; storage safety names pytest `--basetemp`, `mktemp -d`, `/tmp/` and a footprint scan after every test run; and it tells the agent to "proactively ask whether to push" after local-only work.
 Done when: the three rules are reworded within the kernel's 113-line cap so that a small project's full suite may be the targeted check and a project's own assignment wins, scratch safety is stated as an outcome with the pytest and Unix specifics in `bc-safe-runs`, and the push question is asked only when publishing is part of the request; the same full-suite wording is aligned in `bc-safe-runs` and the `bc-durable-subagents` worker packet; the packaged kernel copies are regenerated; pressure tests hold the hard cores (no duplicated expensive runs, no publishing without consent, cleaned scratch).
@@ -12,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a ten-test CLI library (the full suite is the cheapest meaningful check, yet workers may not run it); a Windows or Perforce shop (no `mktemp`, no `/tmp`); a local-only notes repository (asked about pushing after every commit).
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at 0eb3a0a0..0ef59436 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 43c8521e, 2026-12-10.
+Rounds: 0 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -39,4 +43,10 @@ Who else runs this: a ten-test CLI library (the full suite is the cheapest meani
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+All four kernel rules are reworded within the 113-line cap (112 lines); the five packaged kernel copies are regenerated.
+- **Full-suite rule: kept hard.** In the pressure comparison a looser default and an explicit role-assignment exception both let the ordinary control run the expensive suite twice, so the old wording was restored and the result is recorded in `concepts/agent-kernel/CONCEPT.md`. The small-project away case (a ten-test library whose full suite is the cheapest check) is therefore still unmet; follow-up `237-full-suite-rule-for-small-projects`.
+- **Storage safety:** the kernel states the outcome (tests clean up their scratch; scratch goes where the OS puts temporary files); the pytest and Unix specifics live in `bc-safe-runs`. Isolation and cleanup held in every arm. The conditional before/after footprint report held only in part: the Node fixture recorded no counts and the packet-only Cargo arm did not report a footprint after one wording retry (HUMAN_BLOCKED, accepted as partial under the drain's latitude). Follow-up `238-safe-runs-footprint-report`.
+- **Publishing question** is asked only when publishing is part of the request; consent and policy boundaries held. **Objection rule** held under pressure.
+- Built while `219-instruction-library-teaches-defaults-with-reasons` was parked with no file overlap; if 219 lands, its kept branch must be rebased onto this item.
+
+Spent: 6h 4m active, 144.2M tokens, $46.86 (estimated; pi 26 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

@@ -1,18 +1,21 @@
 # The driver decides the run shape
-Held by: pi drain-217-236 since 2026-12-10 11:35 UTC
 
 Why: On 2026-12-10 the owner was asked how many drain runs twelve items should take. The drain builds an item only when its blockers are in done, items reach done at the end of a run, and the drain stops when the eligible queue is empty, so someone had to count the runs and start each one. The owner does not want to make such choices: the agent in the session should carry on and say what it did.
 Done when: a driver told only to work on the work-item queue keeps going after a run that left nothing outstanding: when that run's closeout unblocked more items it starts the next run itself, as an ordinary new run, and reports in a line or two; it never asks the owner how many runs to make; after any other kind of run it stops and reports exactly as today; planners record facts that bear on run shape instead of prescribing runs.
 Stage: next
 Blocked by: 218-fix-narrow-rules-and-plan-for-strangers
 Kind: improvement
-Rounds: 6 blocking reviews, 2 replans
 Planned: owner, 2026-12-10 (asked for it in chat; left the design to the agent)
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Source: owner conversation 2026-12-10, after the plan review of items 217 to 228
 Design: do not describe every way a run can end. Continue only in the one case with nothing left over; every other case keeps today's behaviour, untouched. A run the driver starts itself is an ordinary run with exactly the authority of one started by hand.
 Who else runs this: a solo developer with a three-item chain and no release step; a team with slow CI; a project without a publish policy whose owner is away; a team that drains GitHub issues (unchanged for them).
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at 0eb3a0a0..0ef59436 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1041 passed, 5 skipped, 74 subtests passed) on tree 43c8521e, 2026-12-10.
+Rounds: 7 blocking reviews, 2 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -44,3 +47,8 @@ Plan review status (2026-12-10): the last check (`review4/fixcheck-231.md` in th
 | Local full gate (about 7 min) | 1, shared | one gate on the integrated tree of the run | every item of the run | review of the combined diff |
 
 ## Outcome
+
+A driver told only to work on the work-item queue now starts the next run itself after a clean run whose closeout unblocked more items, reports it in a line or two, and never asks how many runs to make; any other run ends and reports as before. Planners record run-shape facts (self-changing gates, file overlaps, slow steps) in Notes instead of prescribing runs. The 12/12 continuation replay passes; the review's three untested branches (manifest timing, the session cap with a pending release, the planner's slow step) were added as fixtures and pass, the session-cap release wording after one retry.
+Known gaps: "unrelated work may go first" was never exercised, and two continuation tests were not rerun after the release rewording (recorded in the results).
+
+Spent: 4h 46m active, 112M tokens, $37.89 (estimated; pi 21 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

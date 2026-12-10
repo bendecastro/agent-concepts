@@ -3147,3 +3147,6 @@ Planned the four remaining drafts, each as one acting case with every other case
 
 ## [2026-12-10] implement | drain 217-236 round 1 closed: 217, 218, 221, 223, 229, 235
 Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 223-before-219 order recorded) plus follow-up review (OK with notes; CJK-only wiki fallback), gate pass 1041 on 703f3c6b. 217's concept was dropped by the owner; Schedule back in bc-safe-runs.
+
+## [2026-12-10] implement | drain 217-236 round 2 closed: 220, 231, 222
+220 (kernel rules fit any project; full-suite rule kept hard), 231 (driver starts the next run after a clean run), 222 (skills work without this repository's layout) done; gate 1041 passed on 43c8521e. 225 landed but waits on an owner answer about the closing-inventory exception; 219 parked. Follow-ups 237 and 238 filed as drafts.

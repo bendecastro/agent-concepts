@@ -17,6 +17,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- When a work-item drain run ends clean and its closeout unblocked more items, the driver starts the next run itself instead of asking how many runs to make; planners record run-shape facts instead of prescribing runs.
+- About fifteen skills use the project's own homes and tools first (work list, guardrails, design decisions, audit storage, handoff store) and continue in one line when the scaffold is missing; the drain says "unsupported" instead of "empty".
+- The kernel's storage-safety rule states the outcome and leaves pytest and Unix specifics to `bc-safe-runs`; the push question is asked only when publishing is part of the request.
 - The pipeline removes a builder's landed worktree as soon as its last step lands, after a snapshot proves the landed copy, without `--force`. Gate-command output is not protected unless the packet names it.
 - The README and guides offer a light path first, say the pipeline opens no pull requests, and separate consumer steps from contributor steps.
 - The kernel's inbox sentence applies only when an inbox is configured; GitHub 403 errors are reported as a plan limit only when GitHub says so; search registration skips cleanly when qmd is absent.
