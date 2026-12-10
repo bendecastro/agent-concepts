@@ -23,7 +23,9 @@ Why: the owner decides what becomes canon; an unasked edit to checks, concepts o
 
 For an interactive run without `--report` or a batch, read [report-history.md](report-history.md) before reviewing; for a batch, also read [batch.md](batch.md).
 
-- **Interactive run without `--report`:** before any new review, read the latest report. Show its open proposals if undecided and any still-open carried items, with their original paths; number carried items after the latest report's proposals and ask for picks in the same reply format. Start the new review only after the owner answers.
+- **Interactive run without `--report`:** read the latest report and compare its open proposals and any still-open carried items with the requested scope before reviewing session evidence. In either case, show the open items with their original paths, number carried items after the latest report's proposals, and ask for picks in the same reply format.
+  - **A proposal must be decided to do this review:** show the open items and wait for the owner's answer before reading the session evidence.
+  - **No proposal must be decided to do this review:** complete the new review now and list the open items separately in the reply. Do not wait for picks on them.
 
 ## Evidence
 
