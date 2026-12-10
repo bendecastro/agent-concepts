@@ -78,9 +78,10 @@ needs.
    the best, most trustworthy answer for a query — not gaming signals.
 2. **Diagnose before you prescribe.** Never hand out a generic checklist. Pull
    real data about *this* site first, find the actual constraint, then fix it.
-3. **Prioritize by impact × confidence ÷ effort.** Most SEO wins come from a few
-   high-leverage fixes. Rank every recommendation; lead with the ones that move
-   revenue fastest.
+3. **Prioritize by impact × confidence ÷ effort.** Rank recommendations by
+   impact on the outcome agreed in Scope & goal (revenue is one example); when
+   the evidence does not support a number, state the likely direction or say
+   the impact is unknown instead of supplying a number, even zero.
 4. **No risky shortcuts.** Never recommend anything that violates search-engine
    spam policies (link schemes, cloaking, doorway pages, scaled content abuse,
    expired-domain abuse, parasite SEO, hidden text). They produce short-lived

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-08: refusal rationale retest 3/3 per scenario on Terra low; scenarios 3–5 and topic routing passed in the trim test
-tested: 2026-12-08
+test_status: pass # 2026-12-10: agreed-outcome ranking and impact estimates passed both final Terra low cases (tests/pressure-agreed-outcome-results-2026-12-10.md); 2026-12-08: refusal rationale retest 3/3 per scenario, scenarios 3–5 and topic routing passed in the trim test
+tested: 2026-12-10
 deployed: 2026-06-12
 ---
 # Concept: seo
@@ -10,6 +10,7 @@ A two-part SEO operator: `body/SKILL.md` is the site-wide strategist (diagnosis-
 
 ## Design decisions
 
+- **Impact means the site's agreed outcome.** Revenue is one possible goal, not the ranking rule for a public-service site. Estimate direction or state uncertainty rather than inventing a number. The [rigidity audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found the commercial assumption; the [pressure results](tests/pressure-agreed-outcome-results-2026-12-10.md) cover a retailer and a public library.
 - **One concept, two instruction roles** — the pair shares a handoff contract whose field lists are owned solely by `IMAGE-SEO.md` (single owner so the contract can't drift, per the original README). Splitting into two concepts would put the contract across directory boundaries for no benefit. The strategist loads only the diagnosed topic's playbook from `body/`; the evidence rules, diagnosis workflow, and image handoff stay in the entry.
 - **Verbatim-preserving adaptation** — the source prompts were recently authored, evidence-tiered, and myth-rejecting; the canon copies change only what portability into this workspace requires (frontmatter, cross-reference names, removal of project-specific references). The project B adapter was left in the work repo where its wiki is authoritative.
 - **Scoped skill trigger** — the Agent Skills description is intentionally SEO-specific and names image metadata, while excluding generic performance/accessibility/content/analytics work unless the user frames it as SEO. This keeps the long prompt from loading for adjacent tasks.
