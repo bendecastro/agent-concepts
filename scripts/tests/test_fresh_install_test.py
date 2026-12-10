@@ -43,6 +43,11 @@ class FreshInstallCheckTest(unittest.TestCase):
     def test_extra_skill_fails_the_check(self):
         self.assertEqual(fit.list_problems({"a"}, {"a", "b"}), ["unexpected: b"])
 
+    def test_all_command_uses_documented_public_skills_not_the_single_skill_example(self):
+        command = fit.pack_command("all")
+        self.assertEqual(set(command[command.index("--skill") + 1:]),
+                         fit.expected_skills(self.listing))
+
     def test_pack_command_comes_from_the_guide_and_drops_on_request(self):
         command = fit.pack_command(fit.DEFAULT_PACK)
         self.assertEqual(command[:3], ["skills", "add", str(fit.ROOT)])
