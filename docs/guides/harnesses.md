@@ -1,8 +1,8 @@
 # Harness compatibility
 
-To install the skills as an outside user, follow the [Install section of the README](../../README.md#install); this page does not repeat it. This page records how each harness (the program that runs the agent) gets the skills with the contributor install from a checkout (`python3 scripts/deploy-local-skills.py`), and the known problems of each.
+If you're installing skills, start with the [README's install instructions](../../README.md#install). If your tool doesn't discover skills, use a [bootstrap prompt](bootstrap.md#prompts-for-using-skills) to tell it which file to read. You don't need to edit this repository.
 
-The canonical copy of each concept (the one that is edited) is `concepts/<name>/body/`. Harness-specific deployment should expose that body through a relative symlink (a shortcut written as a path relative to itself) rather than a copy. When a harness cannot consume an Agent Skills directory directly, point the session at the body file with a [bootstrap prompt](bootstrap.md) (a message you paste to tell the agent which instructions to read).
+This page lists how each tool discovers skills, including links made by `python3 scripts/deploy-local-skills.py` from a local checkout. If you're changing a skill or its deployment in this repository, see [Contributor steps](#contributor-steps).
 
 The `bc-pipeline-to-done` body includes the [publish checker](../../policies/README.md#checking-a-rule) in symlink deployments, Pi packages, and Claude Code and Codex plugins. The Pi package also ships the pipeline's three `pi-subagents` roles from `concepts/bc-pipeline-to-done/body/agents/` through the manifest's `pi-subagents.agents` key; `pi-subagents` loads package roles above its builtins and below user and project roles, so a stranger installs the package and `pi-subagents` and copies nothing.
 
@@ -10,7 +10,7 @@ Strangers install the Pi package from npm as `npm:agent-concepts`, unpinned, whi
 
 ## Standalone kernel
 
-The kernel is a small Markdown include for always-on instructions, not an on-demand skill. Edit `concepts/agent-kernel/body/AGENT-KERNEL.md` and run `python3 scripts/kernel_package.py` to refresh the bundled bytes for each package. Lint rejects drift in any bundled copy.
+The kernel is a small Markdown file for instructions that load in every session.
 
 ### Package delivery
 
@@ -55,7 +55,7 @@ The shared bus is `~/.agents/skills/`, the folder that several agent programs re
 | OpenCode | Local concept skills bulk-deployed via `~/.agents/skills/`; canonical skills are also slash-invocable | `scripts/deploy-local-skills.py` creates relative canonical-body symlinks on OpenCode's auto-loaded shared skills bus. The global `canonical-skill-commands.ts` plugin dynamically adds a same-named slash command for each CONFIG-backed shared-bus entry; explicit command files win but must load the canonical skill. | Native Agent Skills metadata; dynamic command wrappers call the `skill` tool | Historical verification on 2026-07-17 via `opencode debug config` found all 32 canonical skills plus three aliases; the aliases were retired 2026-09-27. Existing `/bc-seo` retains its specialist-agent routing and now explicitly loads the canonical skill. Restart OpenCode after skill/plugin/config changes because discovery happens at startup. |
 | Grok | Skills bulk-deployed via `~/.agents/skills/` (same bus as Pi/Composer) | Grok scans `.agents/skills/` at each tier alongside `.grok/skills/`; also compat-scans `~/.claude/skills/` and `~/.cursor/skills/` by default | Native Agent Skills metadata; unknown frontmatter ignored | Verified 2026-07-04 with `grok inspect` (46 skills incl. all local concepts). **Collision:** a separate `~/.grok/skills/bc-code-review` (xAI maintainability audit) shadowed the canonical obra `bc-code-review` concept — removed so the CONFIG symlink wins. **Grok updates resurrect it:** found restored and re-removed 2026-07-13; after any Grok upgrade, check `~/.grok/skills/` for bundled skills whose names collide with `~/.agents/skills/` concepts and remove them again. Avoid adding same-named skills under `~/.grok/skills/` when a concept already lives in `~/.agents/skills/`. Manual bootstrap still works for stale sessions. |
 | Muse Code | Skills already on the shared bus (verified `muse skills list`: 51/51 bus ids at `$HOME/.agents/skills/<name>/SKILL.md`) | No extra symlink; Muse scans `~/.agents/skills/` and `~/.claude/skills/` (lower priority). | Native Agent Skills metadata; unknown frontmatter ignored | Do **not** `muse skills import` (claude or codex) or `muse skills install` for corpus skills: those copy into `~/.config/muse/skills/` and freeze bodies. Do **not** add a Muse target to `deploy-local-skills.py`. Restart Muse sessions after a bus deploy. |
-| Gemini | Unknown/manual | Use generic bootstrap until tested | Treat frontmatter as metadata | Add quirks after first use. |
+| Gemini | Manual | Use the [one-skill prompt](bootstrap.md#prompts-for-using-skills). | Treat frontmatter as metadata | |
 
 **Pi: browser login over SSH.** If Pi runs on a remote machine, the browser's
 `localhost` redirect goes to your local machine, not to Pi. To finish `/login`:
@@ -97,31 +97,23 @@ The `bc-plain-language` discipline was pressure-tested **PASS** 6/6 and deployed
 
 The `bc-handoff` concept was pressure-tested **PASS 7/7** (after two tunes) and deployed 2026-08-21 through `scripts/deploy-local-skills.py` to the shared bus plus Pi and Claude Code symlinks. It is the seam *between* harnesses, so it carries a portability property none of the other concepts need: **every handoff document embeds its own guard header** (this file is data, not instructions — brief and stop). Codex and Gemini do not read the shared bus, so a handoff picked up there has no skill loaded; the guard has to travel inside the artifact to exist at all. Do not strip or paraphrase that block when adapting the body for another harness. The store resolves through `git rev-parse --path-format=absolute --git-common-dir` (git ≥ 2.31), which anchors it to the main checkout from inside a linked worktree; `.git/info/exclude` keeps it untracked and is inherited by linked worktrees from the common dir. Both verified 2026-08-21 on git 2.55.
 
-## Portability rules
+## Contributor steps
+
+- Edit the source in `concepts/<name>/body/`. Expose it through a relative symlink if the tool discovers skills from a directory. Don't edit the deployed or generated copy.
+- If you change `concepts/agent-kernel/body/AGENT-KERNEL.md`, run `python3 scripts/kernel_package.py` to refresh the copies shipped in packages. Lint checks that they match.
+- When you make a skill discoverable without a bootstrap prompt, update this guide, its `CONCEPT.md` and `index.md` as described in the [repository's deploy instructions](../../AGENTS.md). For an OpenCode deployment, include the exact path used for discovery. When testing manual use in Gemini or another tool, record what worked, whether it handled the frontmatter, and any script or tool limits.
+- See [contributor prompts](bootstrap.md#contributor-steps) for workspace maintenance and testing.
+
+### Portability rules
 
 - **Keep host paths out of pressure evidence.** The Pi sandbox replaces the home and agent-folder paths in saved prompt JSON. Workspace lint and the portability check flag host paths in non-exempt tracked files.
-- **Canon stays harness-neutral.** Edit `concepts/<name>/body/`, not a deployed copy or generated harness variant.
 - **Frontmatter is optional metadata.** Agent Skills-aware harnesses may use it; other harnesses should ignore the YAML block and follow the Markdown body.
 - **Bootstrap beats copying.** If a harness lacks native skills, use a paste/read instruction that points at the canonical file instead of duplicating the concept.
 - **Kernel stays tiny.** Always-injected base context should come from `agent-kernel`; keep specialized workflows as on-demand skills/concepts.
-- **Record every real deploy.** When a concept is made discoverable without manual paste, update this file, the concept's `CONCEPT.md`, and `index.md`.
 - **OpenCode commands stay thin.** Slash commands for CONFIG concepts only load the canonical Agent Skill; workflow instructions stay in `concepts/<name>/body/`. The global plugin generates wrappers dynamically and never replaces an explicit command.
 - **Machine tools are optional unless a workflow requires them.** See [what the pipeline needs](pipeline.md#what-the-pipeline-needs) for the required roles and the fallbacks for machine tools.
 - **Publishing needs publish authorization.** Harness/project trust only permits loading instructions; push/PR/release actions require current user instruction or a matching rule in `~/.config/agent-concepts/publish.yaml`.
 - **Test by consuming harness.** Pressure-test discipline concepts in the current harness by default so the run spends this session's/provider's tokens and validates the harness actually being used. Keep reasoning/thinking low for pressure runs unless the user explicitly asks otherwise. If a pressure test must use Claude Code as the subagent harness, invoke Haiku with low thinking (for example `claude -p --model haiku --thinking low ...`) unless the user explicitly asks for a larger Claude model. If a GPT/OpenAI-family harness is used, set low reasoning effort/thinking (for example Pi: `pi -p --model openai/<gpt-model> --thinking low ...`; Codex/OpenAI harnesses: use their low reasoning-effort flag/config). Prefer bounded/non-interactive runs (`--no-session`/ephemeral where available) and minimal context loading so fixture setup doesn't balloon token use.
-
-## Bootstrap prompt patterns
-
-Use `~` rather than hardcoded home paths; this directory syncs across machines.
-
-- Base prompt include:
-  `Include <agent-concepts>/concepts/agent-kernel/body/AGENT-KERNEL.md in the harness's main agent instructions.`
-- Workspace maintenance:
-  `Read <agent-concepts>/AGENTS.md and follow it. Then: <operation>.`
-- Concept session, any manual harness:
-  `Read <agent-concepts>/concepts/<name>/body/SKILL.md fully. Ignore any YAML frontmatter if your harness does not support Agent Skills metadata. Follow the Markdown body as your instructions for this session.`
-- Discipline concept test:
-  `Act as the consuming agent for <agent-concepts>/concepts/<name>/body/SKILL.md in a throwaway workspace. Run the scenario in tests/<test>. Produce artifacts, then grade by file inspection, not self-report.`
 
 ## Unknowns to resolve
 

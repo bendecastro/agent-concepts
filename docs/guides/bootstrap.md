@@ -1,19 +1,15 @@
 # Bootstrap lines per agent
 
-To install the skills for Claude Code, Codex, Pi or another agent, use the [Install section of the README](../../README.md#install). This page is for two other cases: contributors who work from a local copy of this repository (a checkout), and agents that cannot load skills on their own.
+For regular installation, use the [README's install instructions](../../README.md#install). If your tool cannot load skills on its own, paste a prompt that tells it which file to read. You don't need to edit this repository. If you're here to maintain or test skills, see [Contributor steps](#contributor-steps).
 
-A bootstrap prompt is a message you paste to tell an agent which instructions to read. Use one when a harness (the program that runs the agent) does not automatically discover a concept from `concepts/<name>/body/`. See [harnesses.md](harnesses.md) for the compatibility matrix and deploy status. In the prompts below, replace `<agent-concepts>` with the path of your checkout.
+## Prompts for using skills
 
-## Generic prompts
+In the prompts below, replace `<agent-concepts>` with the path of your local copy of this repository. See [harness compatibility](harnesses.md) for which tools discover skills on their own.
 
 - **Always-on base include:**
   `Include <agent-concepts>/concepts/agent-kernel/body/AGENT-KERNEL.md in the harness's main agent instructions.`
-- **Workspace maintenance (any agent):**
-  `Read <agent-concepts>/AGENTS.md and follow it. Then: <operation>, e.g. "ingest docs/research/raw/foo.md", "lint the workspace", or "implement the teach concept update".`
-- **Concept session (manual harness):**
-  `Read <agent-concepts>/concepts/<name>/body/SKILL.md fully. Ignore any YAML frontmatter (the block of settings between `---` lines at the top of the file) if your harness does not support Agent Skills metadata. Follow the Markdown body as your instructions for this session.`
-- **Concept test (manual harness):**
-  `Act as the consuming agent for <agent-concepts>/concepts/<name>/body/SKILL.md in a throwaway workspace. Run the scenario in <agent-concepts>/concepts/<name>/tests/<test>. Produce artifacts, then grade by file inspection, not self-report.`
+- **Use one skill in this session:**
+  `Read <agent-concepts>/concepts/<name>/body/SKILL.md fully. Ignore any YAML frontmatter (the settings between --- lines at the top of the file) if your tool does not support Agent Skills metadata. Follow the Markdown body as your instructions for this session.`
 
 ## Harness-specific entry points
 
@@ -29,13 +25,7 @@ Current deploys are recorded in each concept's `CONCEPT.md` and summarized in [i
 
 Pi discovers global skills from `~/.pi/agent/skills/`. The contributor install links each deployed concept there as a relative symlink to its body, so sessions can load a skill when a request matches it (for example `bc-teach` when the user asks to learn something); type `/skill:<name>` to load one directly.
 
-For concepts not yet deployed to Pi, use the generic concept-session bootstrap:
-
-`Read <agent-concepts>/concepts/<name>/body/SKILL.md fully. Ignore any YAML frontmatter if unsupported. Follow the Markdown body as your instructions for this session.`
-
-For workspace maintenance:
-
-`Read <agent-concepts>/AGENTS.md and follow it. Then: <operation>.`
+If Pi doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Codex
 
@@ -46,13 +36,13 @@ Example task frame:
 ```text
 Goal: Use the <name> concept for this session.
 Context: The canonical instructions are at <agent-concepts>/concepts/<name>/body/SKILL.md.
-Constraints: Read that file fully; ignore YAML frontmatter if unsupported; follow the Markdown body; do not copy or edit deployed outputs.
-Done when: The requested session/task is complete and any canonical changes are made in <agent-concepts>/.
+Constraints: Read that file fully; ignore YAML frontmatter if unsupported; follow the Markdown body for this session.
+Done when: The requested task is complete.
 ```
 
 ### OpenCode
 
-OpenCode has the `agent-kernel` delta in `~/.config/opencode/AGENTS.md`. If native Agent Skills support is configured for a specialized concept, expose `concepts/<name>/body/` through OpenCode's skills directory and record the exact path in `harnesses.md` and the concept `CONCEPT.md`. Until then, use the generic concept-session bootstrap for specialized concepts.
+OpenCode has the `agent-kernel` delta in `~/.config/opencode/AGENTS.md`. For a skill that OpenCode doesn't discover, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Composer (Cursor)
 
@@ -60,15 +50,13 @@ Composer discovers deployed concepts automatically from the shared bus (the `~/.
 
 `~/.agents/skills/<name>` → `<relative path to>/concepts/<name>/body`
 
-Populate that bus with `python3 scripts/deploy-local-skills.py` from this workspace (same command as Pi). Restart Composer sessions after deploy if the skill list is stale. For concepts not yet deployed, use the generic concept-session bootstrap.
+Populate that bus with `python3 scripts/deploy-local-skills.py` from this workspace (same command as Pi). Restart Composer sessions after deploy if the skill list is stale. If Composer doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Grok
 
 Grok discovers the same `~/.agents/skills/<name>` symlinks (verified 2026-07-04 via `grok inspect`). Run `python3 scripts/deploy-local-skills.py` to refresh them. Avoid placing same-named skills in `~/.grok/skills/` — that directory outranks the shared bus and will shadow canonical concepts (e.g. the bundled `bc-code-review` maintainability skill vs the obra concept).
 
-For stale sessions or one-off use, the generic concept-session bootstrap still works:
-
-`Read <agent-concepts>/concepts/<name>/body/SKILL.md fully. Ignore any YAML frontmatter if unsupported. Follow the Markdown body as your instructions for this session.`
+For a session that hasn't picked up the skill or for one-off use, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Muse Code
 
@@ -78,7 +66,7 @@ Always-on kernel is a **delta**, not the full `AGENT-KERNEL.md` (Muse bundled `g
 
 ### Gemini / other agents
 
-Use the generic concept-session bootstrap. After first real use, update `harnesses.md` with what worked, what frontmatter was ignored, and any script/tool limitations.
+Use the [one-skill prompt](#prompts-for-using-skills).
 
 ## Per-agent quirks
 
@@ -87,3 +75,14 @@ Use the generic concept-session bootstrap. After first real use, update `harness
 - The model is specifically trained to adhere to AGENTS.md content — durable rules belong there, not in the task prompt.
 - Do NOT add instructions asking pre-5.3 Codex models for upfront plans, preambles, or mid-task status updates — this causes it to stop before the task is complete. (gpt-5.3-codex and later handle promptable updates fine.)
 - Task prompts: OpenAI's recommended frame is Goal / Context / Constraints / Done-when.
+
+## Contributor steps
+
+Use these prompts only when working on this repository's skills or testing a deployment:
+
+- **Workspace maintenance:**
+  `Read <agent-concepts>/AGENTS.md and follow it. Then: <operation>.`
+- **Test a skill:**
+  `Act as the consuming agent for <agent-concepts>/concepts/<name>/body/SKILL.md in a throwaway workspace. Run the scenario in <agent-concepts>/concepts/<name>/tests/<test>. Produce artifacts, then grade by file inspection, not self-report.`
+
+See [deployment records for contributors](harnesses.md#contributor-steps) for what to update when you make a skill discoverable.
