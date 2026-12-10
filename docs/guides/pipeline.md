@@ -2,7 +2,7 @@
 
 Use `/bc-plan-to-pipeline` to turn an idea into ready work. Build it in a normal session or use `/bc-pipeline-to-done` to build the queue while you're away.
 
-**Before you run the build pipeline:** You need a Git repository with worktrees, ready work items or GitHub issues, and a tool that can launch [separate agents to build and review](#what-the-pipeline-needs). The pipeline lands changes on the target branch. It can keep commits local or push directly to that branch if authorized. It does not open pull requests.
+**Before you run the build pipeline:** You need a Git repository with worktrees, ready work items or GitHub issues, and a tool that can launch [fresh agents in auditor, builder and reviewer roles](#what-the-pipeline-needs). The pipeline lands changes on the target branch. It can keep commits local or push directly to that branch if authorized. It does not open pull requests.
 
 If your team requires approved pull requests, skip `/bc-pipeline-to-done`. Run [planning](../../concepts/bc-plan-to-pipeline/body/SKILL.md) and [review](workflows.md#bc-code-review) separately, and use your team's usual pull request process. The [install packs](install-packs.md) list the skills each of those workflows needs.
 
@@ -62,7 +62,7 @@ Setup can also offer a `publish.yaml` push-authorization rule if the project wil
 
 ### What the pipeline needs
 
-`/bc-pipeline-to-done` needs separate agents to build and review changes. If the harness cannot launch them, the pipeline stops before claiming work. Other agents need equivalent roles and isolation. To work from GitHub issues, also install and sign in to the [GitHub CLI](https://cli.github.com/) (`gh`); `/bc-setup-project` checks it when the project has a GitHub remote, and local work items do not need it.
+`/bc-pipeline-to-done` checks that your harness can launch fresh subagents and has executable roles for the auditor, builder and reviewer. If the harness cannot launch them or any role is missing or does not meet the job's limits, the pipeline stops before claiming work. To work from GitHub issues, also install and sign in to the [GitHub CLI](https://cli.github.com/) (`gh`); `/bc-setup-project` checks it when the project has a GitHub remote, and local work items do not need it.
 
 In Pi, the [Pi install](../../README.md#pi) brings `pi-subagents` and the pipeline's auditor, builder and reviewer [roles](../../concepts/bc-pipeline-to-done/body/roles.md), with nothing to copy. If `pi-subagents` is missing, the pipeline offers to install it, then asks you to restart Pi.
 

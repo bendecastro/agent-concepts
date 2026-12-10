@@ -50,17 +50,25 @@ Composer discovers deployed concepts automatically from the shared bus (the `~/.
 
 `~/.agents/skills/<name>` → `<relative path to>/concepts/<name>/body`
 
-Populate that bus with `python3 scripts/deploy-local-skills.py` from this workspace (same command as Pi). Restart Composer sessions after deploy if the skill list is stale. If Composer doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skills).
+**For contributor checkouts:** Populate that bus with `python3 scripts/deploy-local-skills.py` from this workspace (same command as Pi). Restart Composer sessions after deploy if the skill list is stale.
+
+If Composer doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Grok
 
-Grok discovers the same `~/.agents/skills/<name>` symlinks (verified 2026-07-04 via `grok inspect`). Run `python3 scripts/deploy-local-skills.py` to refresh them. Avoid placing same-named skills in `~/.grok/skills/` — that directory outranks the shared bus and will shadow canonical concepts (e.g. the bundled `bc-code-review` maintainability skill vs the obra concept).
+Grok discovers the same `~/.agents/skills/<name>` symlinks (verified 2026-07-04 via `grok inspect`).
+
+**For contributor checkouts:** Run `python3 scripts/deploy-local-skills.py` to refresh them. Avoid placing same-named skills in `~/.grok/skills/` — that directory outranks the shared bus and will shadow canonical concepts (e.g. the bundled `bc-code-review` maintainability skill vs the obra concept).
 
 For a session that hasn't picked up the skill or for one-off use, use the [one-skill prompt](#prompts-for-using-skills).
 
 ### Muse Code
 
-Muse discovers corpus skills from the shared bus (`~/.agents/skills/`). Run `python3 scripts/deploy-local-skills.py` — do not add a Muse-specific symlink, and do not `muse skills import` or `muse skills install` those skills (that copies into `~/.config/muse/skills/`). Restart Muse after deploy.
+Muse discovers corpus skills from the shared bus (`~/.agents/skills/`).
+
+**For contributor checkouts:** Run `python3 scripts/deploy-local-skills.py` — do not add a Muse-specific symlink, and do not `muse skills import` or `muse skills install` those skills (that copies into `~/.config/muse/skills/`). Restart Muse after deploy.
+
+If Muse doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skills).
 
 Always-on kernel is a **delta**, not the full `AGENT-KERNEL.md` (Muse bundled `git` forbids unsolicited commits). Canon: a machine-local kernel source you keep. Runtime: regular file `~/.config/muse/AGENTS.md`, copied from that source by your own setup step. Never dir-link `~/.config/muse` (auth lives there). Muse rejects a symlink as the user-rules path. `/rules import` copies Claude/Codex rules; do not use it for this kernel.
 

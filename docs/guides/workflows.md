@@ -43,7 +43,7 @@ Use [`bc-tdd`](../../concepts/bc-tdd/body/SKILL.md) when adding a test or changi
 - **Level 2: property-based tests.** Required for logic with a rule you can state, such as "sorting never loses an item". A tool tries many generated inputs. These tests are optional for glue, UI, I/O wiring and configuration.
 - **Level 3: formal verification.** A machine-checked proof that a rule holds for every input. Only the project owner can turn it on for a component. When a change touches a component that handles money, permissions, stored data, concurrency or a core calculation, the agent proposes a proof if the owner hasn't enabled or already declined one.
 
-When test levels apply, the change report includes a **Test levels** block with one line per level. [`bc-code-review`](../../concepts/bc-code-review/body/SKILL.md) checks that record against the diff when the project's instructions or the builder's report use test levels. Only the project owner can waive a required level.
+When test levels apply, record them in a **Test levels** block with one line per level in the change report or in a `Test-levels:` commit trailer if the project requires one. [`bc-code-review`](../../concepts/bc-code-review/body/SKILL.md) checks that record against the diff when the project's instructions or the builder's report use test levels. Only the project owner can waive a required level.
 
 ## One-time setup
 

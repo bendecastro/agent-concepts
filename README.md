@@ -48,7 +48,7 @@ Before writing new code, the agent climbs a ladder: does this need to exist, doe
 
 ### Independent checking
 
-Ask for independent review before merging, after a major task or complex bug fix, or when you're stuck and need fresh eyes. Reviewers check what the change delivers against the requirements and how it's built against the project's standards. On high-stakes plans, bugs, security or performance audits, several AI models cross-examine each other's findings.
+Ask for independent review before merging, after a major task or complex bug fix, or when you're stuck and need fresh eyes. Reviewers check what the change delivers against the requirements and how it's built against the project's standards. For high-stakes work, you can run a Pi council for additional review.
 
 **Skills:** [bc-code-review](concepts/bc-code-review/body/SKILL.md) · [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) · the [council skills](#running-several-agents)
 
@@ -190,7 +190,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
 | [bc-plan-around-time-sinks](concepts/bc-plan-around-time-sinks/body/SKILL.md) | Plans around slow jobs, late reviews and decisions, so they start on settled inputs and don’t cause avoidable rework. | Not deployed yet |
 | [bc-safe-runs](concepts/bc-safe-runs/body/SKILL.md) | Keeps test runs, scratch folders and temporary safety copies from filling the disk, and removes a finished copy of the project only once its work is proven safe elsewhere. | automatically |
-| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in `docs/guardrails/README.md` with automatic checks on every change; adds a guardrail after fixing any regression. | automatically |
+| [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in `docs/guardrails/README.md` with [cheap checks on every change and short forms of slow checks where available](concepts/bc-performance-guardrails/body/SKILL.md#choose-a-cadence). Adds a check with a regression fix if it could have caught the regression. | automatically |
 
 </details>
 
