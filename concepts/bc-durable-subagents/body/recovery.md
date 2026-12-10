@@ -2,7 +2,7 @@
 
 **4. Recover before relaunch.** When a result is missing or a run failed, check in this order. Use the interrupted run's harness evidence; a different format does not skip a check. For a Pi run, use [Pi recovery mechanics](pi.md#recovery-in-order).
 
-1. the manifest, for the dispatch identity and, for worktree work, the expected branch and base;
+1. the manifest, for the dispatch identity and, for worktree work, the expected branch and base where recorded;
 2. the artifact paths on disk;
 3. the harness's retained runs, for output, artifact paths, and handoff paths only — a retained run cannot reopen a worktree that cleanup already removed;
 4. for a worktree worker, the exact recorded patch for that dispatch. Match the patch's child, branch, and base to the dispatch record; require that base to resolve as a commit. Require a nonempty patch captured with changes and no capture error. Inspect it and require `git apply --check` before any mutation. Empty, error, mismatched, or wrong-base patches are not recovery;
