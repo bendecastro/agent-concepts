@@ -21,6 +21,7 @@ Who else runs this: a team web app whose agents are asked for a migration plan (
 - Run plan (owner, 2026-12-10): three drain runs, each started with `max-parallel=1` and each ending with its own gate and release. Run 1: 217, 218, 221. Run 2: 219, 220, 223, 225, 222. Run 3: 227, 224, 226, 228. `Blocked by:` names only items of earlier runs; inside a run `work/order.md` sets the order and each builder starts from the tip that holds the earlier landings. This item is in run 2 and builds first in run 2. Before starting a run, check that every item of the run before reached done and its release finished, and tell the drain to use the work-item source.
 - Pressure tests are headless runs of the consuming agent as `docs/guides/pressure-test-harness.md` describes; they are part of the build, not subagents of the builder.
 - Every step: update `CONCEPT.md` (decision, evidence, status frontmatter), `concepts/relationships.json` when a contract or edge changes, and regenerate the generated views. No step changes a rule this item does not name.
+- Drain note (2026-12-10, drain 217-236): 223 landed first under the drain's replan latitude (one drain, one release, owner answer 1a). Its `bc-self-improve` wording is on the tip; this item's overlay sentence applies on top of it. 217's concept was dropped (owner answer a), so only its surviving rules are in scope here.
 
 ## Steps
 
