@@ -14,3 +14,4 @@ someone decides to do becomes a numbered work item in `1-drafts/`; delete its li
 - Reproduce the landing-header omission from `116-driver-skips-built-by-headers` on the failing model (Haiku 5.5 low) or in a full drain; the isolated Terra low reproduction did not fail.
 - Have the scaffolded gate keep a run record (stage durations, retries and tree identity) after the scaffold gate installation work lands.
 - After `bc-audit-tests-and-ci` holds on a second real project, consider sharing its expectations-versus-findings report block with the other audit skills.
+- `bc-durable-subagents` rule 2 lane nudge: blind Terra low already split lanes on Pi, and the with-rule away run (Relay) kept two merged reviewers in separate tickets. Decide whether to make the grouping example explicit (wording in its CONCEPT.md Open decisions) and retest on a fixture with multi-child tickets, or drop the paragraph as unneeded.

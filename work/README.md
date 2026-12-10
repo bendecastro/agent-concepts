@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 4 | [212-qmd-setup-verifies-each-host](1-drafts/212-qmd-setup-verifies-each-host.md) | draft | — | — | the 0.14.0 private-versus-public comparison found the owner's preferences now require running per-machine qmd setup on every machine in scope and reporting whe… | — |
 | 5 | [213-qmd-checks-runtime-health-first](1-drafts/213-qmd-checks-runtime-health-first.md) | draft | — | — | the 0.14.0 private-versus-public comparison found the owner's qmd setup helper now refuses to run unless `qmd status` succeeds, because after a Node upgrade `q… | — |
 
-- [Ideas](0-ideas.md): 12, no review recorded
+- [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 141
 - [Dropped](4-dropped/): 7
 <!-- work-index:end -->
