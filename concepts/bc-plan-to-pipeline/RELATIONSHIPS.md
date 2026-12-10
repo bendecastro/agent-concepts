@@ -28,7 +28,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-plan-slicing` — required.
-  Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 persists the single Schedule from the final breakdown.
+  Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-prd-drafting` — required.

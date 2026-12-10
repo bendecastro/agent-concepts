@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
-tested: 2026-11-24
+test_status: partial # 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count (../bc-plan-to-pipeline/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-plan-slicing
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbable **vertical tracer-bullet slices**, dependency-ordered, and finalized by the agent without stopping for human approval. Holds the reusable *slicing* behavior; it does NOT publish and does NOT touch any parent issue. The user-invoked `bc-to-tickets` wraps it with GitHub publication, and `bc-plan-to-pipeline` publishes its output as part of the planning run.
 
 ## Design decisions
+
+- **Slicing returns execution facts, not drain runs (owner decision, 2026-12-10, item 231).** Call out an item that changes its own gate, shared-file overlap, and slow steps in Notes; only true ordering goes in `Blocked by:`. The driver decides drain-run count. Safe Runs still owns the Schedule of operations. [Pressure results](../bc-plan-to-pipeline/tests/pressure-planner-records-run-facts-results-2026-12-10.md).
 
 - **Schedule belongs to the breakdown (2026-12-10, item 214).** [Safe Runs](../bc-safe-runs/CONCEPT.md) defines the Schedule once; the caller receives it separately from individual slices, so issue bodies and the approval contract are unchanged. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
 
