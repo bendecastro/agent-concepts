@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 standalone dispatch held on Terra low vs blind overlapping checks and old deferral (tests/pressure-standalone-dispatch-results-2026-12-10.md); 2026-12-10 time-sink orchestration fixture passed (tests/pressure-regenerated-index-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 memory handoff passed (2/2 scenarios vs blind 0/2); 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun; 2026-12-10 release audit: short dispatch omitted Schedule with a manifest reason on Terra low (tests/pressure-short-dispatch-results-2026-12-10.md).
+test_status: partial # 2026-12-10 standalone dispatch held on Terra low vs blind overlapping checks and old deferral (tests/pressure-standalone-dispatch-results-2026-12-10.md); 2026-12-10 time-sink orchestration fixture passed (tests/pressure-regenerated-index-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); 2026-12-10 memory handoff passed (2/2 scenarios vs blind 0/2); 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun; 2026-12-10 release audit: short dispatch omitted Schedule with a manifest reason on Terra low (tests/pressure-short-dispatch-results-2026-12-10.md). Item 240 packet-sizing trial dropped after the away dry run failed on Terra low twice (tests/pressure-review-packet-budget-results-2026-12-10.md).
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked coordination pattern for splitting independent investigations or reviews across fresh, isolated agents while the parent remains responsible for integration.
 
 ## Design decisions
+
+- **Review packet sizing trial (item 240, not adopted).** A default of about two items for an ordinary budget, fewer for tight budgets or large evidence, addressed the ordinary-budget overpacking fixture. The no-budget fixture still grouped by launch cost rather than independent domain after one wording retry, so the dispatch contract is unchanged. [Dry-run results](tests/pressure-review-packet-budget-results-2026-12-10.md).
 
 - **Short dispatch (item 217).** A Schedule remains the default when planning waits pays for itself. Quick dispatch may omit it with a concrete reason in the manifest; the manifest, durability, resource limits, and other launch checks still apply. The judgment fixtures planned in `217-structure-work-around-time-sinks` cover the exception.
 
@@ -26,6 +28,8 @@ Model-invoked coordination pattern for splitting independent investigations or r
 - **Homogeneous fan-out gets a de-risk phase (2026-07-16).** From Bun's Zig→Rust rewrite: for N-instances-of-one-task-shape work, first serialize shared decisions into a compact worker guide (reviewed as rigorously as code — a guide defect ships N times), then pilot 1–3 instances through the full loop before dispatching the fleet. Distinct from Agent Briefs (per-issue): the guide is per-*task-class*. The isolation red flag also gained its recorded why (Bun's `git stash`/`git reset` fleet collision) and an explicit fallback (atomic file-scoped commands) so the ban isn't rationalized away when worktrees are expensive.
 
 ## Provenance
+
+- The owner's routing notes (2026-12-10) supplied the trial default and the incident: three reviewers received six items each and ran out of tool calls before completing verification.
 
 - Work item `206-budget-memory-before-launching-or-resuming-workers` records the release-audit lesson behind the Safe Runs handoff: the parent and workers can exhaust memory with otherwise reasonable overlapping jobs.
 - [obra/superpowers `skills/bc-dispatching-parallel-agents/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-dispatching-parallel-agents/SKILL.md) — one-agent-per-independent-domain rule, prompt structure, integration checklist.
