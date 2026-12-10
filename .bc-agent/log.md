@@ -3150,3 +3150,6 @@ Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 
 
 ## [2026-12-10] implement | drain 217-236 round 2 closed: 220, 231, 222
 220 (kernel rules fit any project; full-suite rule kept hard), 231 (driver starts the next run after a clean run), 222 (skills work without this repository's layout) done; gate 1041 passed on 43c8521e. 225 landed but waits on an owner answer about the closing-inventory exception; 219 parked. Follow-ups 237 and 238 filed as drafts.
+
+## [2026-12-10] implement | drain 217-236 round 3 closed: 227, 230; 228 parked
+227 (verification sized to the project) and 230 (sole non-origin publish remote, fail-closed policy read) done; 228 steps 1-2 landed (CI adapter, budgets/drop/spend), parked for steps 3-4 behind 226; review fixes re-reviewed OK, gate 1073 passed on 9ca62fa4

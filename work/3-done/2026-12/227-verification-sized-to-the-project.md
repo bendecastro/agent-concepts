@@ -1,7 +1,5 @@
 # Verification sized to the project
 
-Held by: pi drain-217-236 since 2026-12-10 11:57 UTC
-
 Why: Some verification steps are required in a form that only fits a project like this one: every written plan carries a full-suite baseline and landing run and a commit per task; the drain demands a three-level test trailer even when test-first does not apply and picks targeted checks by test file name; `bc-tdd` requires a property-testing library or stops; `bc-diagnosing-bugs` forbids even read-only probing without a repro command; `bc-audit-tests-and-ci` wants a hypothesis before looking at the project.
 Done when: plans and drain units name the verification the project actually has (suite, link check, preview, dry run) and the project's own checkpoint instead of a fixed commit cadence; the trailer says not-applicable with a reason where test-first does not apply; equally discriminating evidence satisfies the property level; read-only probing and discovery are allowed before the gates; watched failing test, verify before done and no unrun check reported stay hard and hold under test.
 Stage: later
@@ -13,6 +11,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: an infrastructure repository verified by plan and dry run, with no test suite; a static documentation site checked by a link checker and a rendered preview.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at 3b92819a..0251a809 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1073 passed, 5 skipped, 74 subtests passed) on tree 9ca62fa4, 2026-12-10.
+Rounds: 1 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -41,4 +44,7 @@ Who else runs this: an infrastructure repository verified by plan and dry run, w
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Plans and drain units now name the verification the project actually has (suite, link check, preview, dry run) and the project's own checkpoint; the drain trailer takes `Test levels: not applicable: <reason>` where test-first does not apply, never as a waiver; targeted checks are chosen by what a change affects. An exhaustive table or the runner's own generator satisfies Level 2 when the invariant and gap are named, and Level 2 stays required (the fix round restored "required" in `docs/guides/workflows.md` and the scaffolded validation page). Read-only probing is allowed before a repro exists; the guessed-fix refusal held its rerun attack-1 fixture (with rule: failing test first; blind: edited production first). `bc-code-review` now audits the short form, pressure-tested: flags it on a parser, accepts it on a docs diff (docs case non-discriminating).
+Recorded, not fixed: the old property-first ordering sentence is restored verbatim, but both wordings missed the property-first ordering check; the pass criteria of two earlier runs were not hash-frozen, so their freezing cannot be proven from Git; the re-review's P3 about a rewritten dated `index.md` note.
+
+Spent: 3h 2m active, 67M tokens, $24.67 (estimated; pi 16 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

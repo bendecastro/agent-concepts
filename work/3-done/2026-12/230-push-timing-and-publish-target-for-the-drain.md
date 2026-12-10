@@ -1,5 +1,4 @@
 # Push timing and publish target for the drain
-Held by: pi drain-217-236 since 2026-12-10 12:22 UTC
 
 Why: Three changes to when and where `bc-pipeline-to-done` pushes, and to which claims it leaves alone, were planned inside items 217 and 222. Two reviews in a row found push and claim states the plans had not modelled, so they were taken out of those items (2026-12-10). They govern an action that cannot be undone and need their own design.
 Done when: a repository whose only remote is not named `origin` can be drained and published under the same authorization rules as today; the drain's report names fresh issues it skipped only because of the `automated` label; the publish checker gives the missing-policy answer when there is no policy even if PyYAML is absent, and still refuses when a policy exists and PyYAML is absent. The earlier push is not built.
@@ -13,6 +12,11 @@ Planned by: pi · anthropic/claude-fable-5-2
 Design: each change is cut to one acting case with everything else left as it is today, because three reviews found unmodelled states in the wider versions and a push cannot be undone.
 Plan review: reviewer (anthropic/claude-opus-5-5), 2026-12-10: design sound, not ready as written; every finding was a wording or fixture correction and all were applied as the reviewer worded them. Not rechecked: the owner limited these plans to one review (2026-12-10).
 Who else runs this: a team whose remote is not named `origin`; a team that wants claimed items visible before the batch lands; a project with no cloud build lane.
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Review: approved by reviewer at 436fe243..9ca62fa4 2026-12-10
+Gate: pass — `scripts/gate` (through the machine's offload wrapper) (1073 passed, 5 skipped, 74 subtests passed) on tree 9ca62fa4, 2026-12-10.
+Rounds: 0 blocking reviews, 0 replans
+Reviewed by: pi · anthropic/claude-opus-5-5
 
 ## Notes
 
@@ -47,4 +51,7 @@ Who else runs this: a team whose remote is not named `origin`; a team that wants
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+A repository whose only remote is not named `origin` can now be drained: preflight selects it, records its single push URL in the manifest, checks that URL against the publish policy, and rechecks it on resume and landing (a changed URL stops the run). A remote with several push URLs stops at preflight, `origin` included; with no remote the current branch is used as before. The drain reports by number the `ready-for-agent` issues it skipped only for the `automated` label. `publish-check.py` treats only a missing file as no policy: a policy that exists but cannot be read (permissions, a directory, other read errors) now refuses (test-first, both entry points). Pressure tests ran on a frozen fixture after two approved setup repairs (local file-only Git transport behind a GitHub-looking URL; the same `pi-subagents` extension in both arms), prompts and rubric byte-identical; the first batch is kept and marked void.
+Known limits, recorded: a dangling symlink at the policy path still counts as no policy.
+
+Spent: 1h 53m active, 38M tokens, $14.54 (estimated; pi 12 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

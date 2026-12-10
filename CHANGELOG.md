@@ -17,6 +17,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- Verification fits the project: plans name the checks the project actually has and its own checkpoint; the drain trailer takes `Test levels: not applicable: <reason>` where test-first does not apply; an exhaustive table or the runner's generator satisfies the property level; read-only probing is allowed before a repro exists.
+- `bc-pipeline-to-done` drains a repository whose only remote is not named `origin`, records and rechecks its single push URL, and reports issues skipped for the `automated` label; `publish-check.py` refuses when a policy exists but cannot be read.
+- `bc-setup-project` writes a GitHub Actions workflow only where the project already uses Actions or setup passes `--add-github-actions` (also with `--migrate`); other CI providers are left alone. Validation budgets are defaults set from measured times, an item can be dropped with a reason without passing, and the spend line is omitted when nothing was measured.
 - When a work-item drain run ends clean and its closeout unblocked more items, the driver starts the next run itself instead of asking how many runs to make; planners record run-shape facts instead of prescribing runs.
 - About fifteen skills use the project's own homes and tools first (work list, guardrails, design decisions, audit storage, handoff store) and continue in one line when the scaffold is missing; the drain says "unsupported" instead of "empty".
 - The kernel's storage-safety rule states the outcome and leaves pytest and Unix specifics to `bc-safe-runs`; the push question is asked only when publishing is part of the request.
