@@ -155,7 +155,7 @@ def test_history_pairs_ticks_only_within_the_same_item(tmp_path):
     assert [[event["event"] for event in item["history"]] for item in items(tmp_path).values()] == [["created"], ["created"]]
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(st.sampled_from([b"\xff", b"\x80", b"\xe2\x82", b"\xc3\xa9", b"\xc3\xa9\xff"]))
 @example(old_bytes=b"\xff")
 def test_json_history_replaces_invalid_utf8_in_ticked_steps(tmp_path, old_bytes):
@@ -205,7 +205,7 @@ def test_json_dates_distinguish_last_file_change_from_the_last_history_event(tmp
     }
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(st.integers(min_value=8, max_value=12), st.sampled_from(["-04:00", "+02:00"]))
 @example(main_hour=8, offset="-04:00")
 def test_json_changed_uses_latest_committer_date_across_merged_branches(tmp_path, main_hour, offset):

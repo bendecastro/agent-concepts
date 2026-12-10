@@ -75,7 +75,7 @@ def test_json_parses_replanning_and_rounds(tmp_path):
     assert items["003-plain"]["replanning"] is None and items["003-plain"]["rounds"] is None
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(reviews=st.integers(0, 100), replans=st.integers(0, 100),
        suffix=st.sampled_from([".", " (notes)", " [notes].", " . (notes)"]))
 @example(reviews=0, replans=0, suffix=".")

@@ -60,7 +60,7 @@ def test_check_requires_one_model_in_each_built_and_reviewed_by_header(tmp_path,
              " (rework: openai-codex/gpt-6.2-sol:low)", False)
     def check(label, harness, model, effort, extra, invalid_is_active):
         other_label = "Reviewed by" if label == "Built by" else "Built by"
-        closed_path = "3-done/2026-12/001-closed/plan.md"
+        closed_path = "3-done/2000-01/001-closed/plan.md"
         active_path = "2-active/002-active.md"
         value = f"{harness}{model}{effort}"
         valid = f"{other_label}: {value}"
@@ -73,7 +73,7 @@ def test_check_requires_one_model_in_each_built_and_reviewed_by_header(tmp_path,
         })
         assert main([work]) == 0
         capsys.readouterr()
-        # Closed items are history: only open items are held to the format.
+        # Older closed months are history: only open items and the current month are held to the format.
         assert main(["--check", work]) == (1 if invalid_is_active else 0)
         error = capsys.readouterr().err
         assert (f"{invalid_path}: malformed {label}:" in error) == invalid_is_active
