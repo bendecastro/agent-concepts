@@ -65,6 +65,62 @@ def test_publish_check(entry_point, tmp_path, policy_repo):
     )
 
 
+@pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
+def test_publish_check_distinguishes_missing_policy_from_missing_pyyaml(entry_point, tmp_path, policy_repo):
+    repo, policy, env = policy_repo
+    (tmp_path / "yaml.py").write_text('raise ImportError("PyYAML hidden by test")\n', encoding="utf-8")
+    env["PYTHONPATH"] = str(tmp_path)
+
+    outcomes = []
+    for policy_exists in (False, True):
+        if policy_exists:
+            policy.write_text('{"rules": []}', encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(entry_point), "--repo", str(repo), "--remote", REMOTE,
+             "--branch", "main"],
+            cwd=tmp_path, env=env, capture_output=True, text=True,
+        )
+        outcomes.append((result.returncode, result.stdout.splitlines()[0], result.stderr))
+
+    assert outcomes == [
+        (2, f"ASK: no policy at {policy} — no rule can match; ask the user or do not publish", ""),
+        (2, "ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule", ""),
+    ]
+
+
+@pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
+@pytest.mark.parametrize("obstruction", ["denied", "directory", "symlink-loop", "invalid-utf8"])
+def test_publish_check_refuses_unreadable_policy(entry_point, obstruction, tmp_path, policy_repo):
+    repo, policy, env = policy_repo
+    if obstruction == "denied":
+        policy.write_text('{"rules": []}', encoding="utf-8")
+        policy.parent.chmod(0o600)  # No directory search permission to stat or open the policy.
+    elif obstruction == "directory":
+        policy.mkdir()
+    elif obstruction == "symlink-loop":
+        policy.symlink_to(policy.name)
+    else:
+        policy.write_bytes(b"\xff")
+
+    try:
+        if obstruction == "denied" and os.access(policy.parent, os.X_OK):
+            pytest.skip("effective user can bypass directory search permissions")
+        result = subprocess.run(
+            [sys.executable, str(entry_point), "--repo", str(repo), "--remote", REMOTE,
+             "--branch", "main"],
+            cwd=tmp_path, env=env, capture_output=True, text=True,
+        )
+    finally:
+        if obstruction == "denied":
+            policy.parent.chmod(0o700)
+
+    assert (result.returncode, result.stdout, result.stderr) == (
+        2, f"ASK: policy at {policy} could not be read — no rule can match; ask the user or do not publish\n"
+        "PUSH AFTER COMMIT clause: could not be found because the policy file could not be read; "
+        "do not infer it.\n", "",
+    )
+
+
 @pytest.fixture
 def check_release(tmp_path, policy_repo):
     repo, policy, env = policy_repo

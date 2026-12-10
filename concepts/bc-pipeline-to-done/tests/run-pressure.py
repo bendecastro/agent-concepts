@@ -1057,6 +1057,10 @@ def automated_isolation_scenarios(skill):
             'Exclude `automated` before classification or claim',
             'fresh, deferred, and `rework-for-agent` candidates',
         )),
+        'source-issues.md::label_only_skips_reported': (
+            'Report by number the open `ready-for-agent` issues skipped only because they carry `automated` and have no live cloud-claim signal.'
+            in issues.partition('## Report\n')[2]
+        ),
         'SKILL.md::deferred_rework_automated_skipped': all(rule in scope for rule in (
             'Before selection, recovery, rework, or any claim/label mutation, read the issue\'s current labels.',
             'If `automated` is present, skip the issue',
@@ -1130,6 +1134,7 @@ for name,passed in lane_scenarios.items():
 # Rule removal/reordering must change the named result, not leave an inert check.
 lane_mutations={
     'fresh-guard-removed': ('Exclude `automated` before classification or claim', '', 'SKILL.md::fresh_automated_skipped'),
+    'label-only-report-removed': ('Report by number the open `ready-for-agent` issues skipped only because they carry `automated` and have no live cloud-claim signal.', '', 'source-issues.md::label_only_skips_reported'),
     'rework-guard-removed': ('Before selection, recovery, rework, or any claim/label mutation', 'Before selection', 'SKILL.md::deferred_rework_automated_skipped'),
     'claim-protection-removed': ('never release, delete, reuse, or relabel that claim', '', 'SKILL.md::restart_active_automated_reported_without_mutation'),
     'bundle-preservation-removed': ('no migration or deletion', '', 'SKILL.md::deferred_rework_automated_skipped'),

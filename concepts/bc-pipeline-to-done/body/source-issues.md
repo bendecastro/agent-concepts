@@ -80,4 +80,4 @@ For `HUMAN_BLOCKED`, post a comment the human who will unblock can act on: the d
 
 ## Report
 
-Also report parent PRDs closed/open. Report active automated claims separately as cloud-lane work left untouched, including `in-progress-agent` without a held ref. In local-only mode, name the review branch and do not close issues.
+Also report parent PRDs closed/open. Report active automated claims separately as cloud-lane work left untouched, including `in-progress-agent` without a held ref. Report by number the open `ready-for-agent` issues skipped only because they carry `automated` and have no live cloud-claim signal. In local-only mode, name the review branch and do not close issues.

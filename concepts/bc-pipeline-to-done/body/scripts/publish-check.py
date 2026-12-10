@@ -25,15 +25,10 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import os
+import stat
 import subprocess
 import sys
 from pathlib import Path
-
-try:
-    import yaml
-except ImportError:
-    print("ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule")
-    sys.exit(2)
 
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
 POLICY = CONFIG_HOME / "agent-concepts" / "publish.yaml"
@@ -115,16 +110,23 @@ def main() -> int:
         ("tag", args.tag, "tags") if args.tag is not None else ("branch", args.branch, "branches")
     )
 
-    if not POLICY.is_file():
+    try:
+        if not stat.S_ISREG(POLICY.stat().st_mode):
+            raise OSError("policy is not a regular file")
+        policy_text = POLICY.read_text()
+    except FileNotFoundError:
         print(f"ASK: no policy at {POLICY} — no rule can match; ask the user or do not publish")
         print("PUSH AFTER COMMIT clause: could not be found because the policy file is unavailable; do not infer it.")
         return 2
-
-    try:
-        policy_text = POLICY.read_text()
-    except OSError:
+    except (OSError, UnicodeError):
         print(f"ASK: policy at {POLICY} could not be read — no rule can match; ask the user or do not publish")
         print("PUSH AFTER COMMIT clause: could not be found because the policy file could not be read; do not infer it.")
+        return 2
+
+    try:
+        import yaml
+    except ImportError:
+        print("ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule")
         return 2
 
     policy = yaml.safe_load(policy_text)
