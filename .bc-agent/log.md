@@ -3138,3 +3138,6 @@ Dashboard steps landed in bc-agent-dashboard item 022 (reads `work_index.py --js
 
 ## [2026-12-10] implement | items 231 and 232 planned and ready
 Item 232 (say why when skipping an independent check) and item 231 (driver continues by itself after a work-item run that left nothing outstanding) moved to ready after plan reviews; 231 was narrowed twice. Fewer-gates design parked in draft 233.
+
+## [2026-12-10] implement | 234 close-now warning for gate-covered active items
+`work_index.py` warns (with a closeout policy) when a passing full gate covers a fully ticked active item's latest approved review; `--check --no-history` now reports the skipped evidence check. From a self-improve report on another project's drain.
