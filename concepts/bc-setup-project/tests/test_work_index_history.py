@@ -131,3 +131,18 @@ def test_check_suggests_closing_month_for_loose_items_using_git_history(tmp_path
             "(move it to 3-done/2026-10/)") in result.stderr
     assert ("4-dropped/002-renamed/plan.md: finished item not filed in a month folder "
             "(move it to 4-dropped/2026-11/)") in result.stderr
+
+
+def test_history_pairs_ticks_only_within_the_same_item(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q")
+    first = "work/1-ready/001-first.md"
+    second = "work/1-ready/002-second.md"
+    write(tmp_path, first, PLAN)
+    write(tmp_path, second, PLAN.replace("- [ ] First step.\n", ""))
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "create both")
+    write(tmp_path, first, PLAN.replace("- [ ] First step.\n", ""))
+    write(tmp_path, second, PLAN.replace("- [ ] First step.", "- [x] First step."))
+    git(tmp_path, "commit", "-qam", "remove a step here and add it checked there")
+    assert [[event["event"] for event in item["history"]] for item in items(tmp_path).values()] == [["created"], ["created"]]

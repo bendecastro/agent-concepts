@@ -19,7 +19,8 @@ Held by: pi drain-209 since 2026-12-09 23:47 +00:00
 
 ## Steps
 
-- [ ] Measure where `--json` spends its time; one `git log` for all history and a `--no-history` flag; record before and after times.
+- [x] Measure where `--json` spends its time; one `git log` for all history and a `--no-history` flag; record before and after times.
+  Notes: Baseline `--json`: 61.165 s wall in this checkout; recon found 155 Git processes and ~97% of profiled time in per-item history. Bulk `--json`: 3.122 s; `--json --no-history`: 0.635 s (wall, stdout discarded).
 - [ ] Derived fields and `state` in `work_index.py` (scaffold and project copies identical); tests first, including the property test against the claim rule.
 - [ ] Collaboration fields (`author`, `held_by.author`, `header.issue`, `header.extra`, `branch`); tests first, including an unknown header line passing through.
 - [ ] `work-data.md` documents each field and its reliability.

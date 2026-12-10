@@ -919,6 +919,87 @@ def item_history(path: Path) -> list[dict]:
     return history
 
 
+
+def git_output(cwd: Path, *args: str) -> str:
+    try:
+        result = subprocess.run(["git", *args], cwd=cwd, capture_output=True,
+                                encoding="utf-8", errors="surrogateescape")
+    except OSError:
+        return ""
+    return result.stdout if result.returncode == 0 else ""
+
+
+def history_diffs(output: str):
+    """Git emits NUL-delimited raw paths, then one patch block per raw entry in the same order."""
+    for chunk in output.split("\0\x01")[1:]:
+        commit, date, author, payload = chunk.split("\0", 3)
+        raw, _, patch = payload.lstrip("\0\n").partition("\0\0")
+        if not raw:
+            continue
+        patches = re.split(r"^diff --git ", patch, flags=re.M)[1:]
+        fields = iter(raw.split("\0"))
+        files = []
+        for meta, path in zip(fields, fields):
+            status = meta.split()[-1][0]
+            new_path = next(fields) if status == "R" else path
+            files.append((status, path, new_path))
+        yield {"date": date, "commit": commit}, files, patches
+
+
+def tick_events(lines: list[str], stamp: dict) -> list[dict]:
+    unticked = {step_key(line[1:]) for line in lines if line.startswith("-- [ ]")}
+    return [{"event": "ticked", "step": key, **stamp} for line in lines
+            if line.startswith(("+- [x]", "+- [X]")) and (key := step_key(line[1:])) in unticked]
+
+
+def work_history(work: Path, items: list[dict]) -> None:
+    """Follow each current plan backwards through one log restricted to the work directory."""
+    output = git_output(work, "log", "--relative", "--topo-order", "-M", "--raw", "-z", "-p", "--unified=0",
+                        "--no-color", "--no-ext-diff", "--no-textconv", "--submodule=short",
+                        "--format=%x00%x01%H%x00%cI%x00%an%x00", "--", ".")
+    events_by_path = {item["path"]: [] for item in items}
+    oldest = {}
+    tracked = {item["path"]: item for item in items}
+    holds = {item["path"]: item["header"]["held_by"] for item in items if item["held_by"] is not None}
+    for stamp, files, patches in history_diffs(output):
+        older_paths = {}
+        for (status, old, new), patch in zip(files, patches):
+            item = tracked.get(new)
+            if item is None or status == "D":
+                continue
+            lines = patch.split("\n")
+            item_path = item["path"]
+            if item_path in holds:
+                value = holds[item_path]
+                added = sum(line[1:].partition(":")[2].strip() == value for line in lines if line.startswith("+Held by:"))
+                removed = sum(line[1:].partition(":")[2].strip() == value for line in lines if line.startswith("-Held by:"))
+                if added != removed:
+                    del holds[item_path]
+                    if added > removed:
+                        item["held_by"] = held_by_data(value, stamp["date"])
+            old_folder = folder_label(old.split("/")[0])
+            new_folder = folder_label(new.split("/")[0])
+            events = []
+            if status == "A" or (status == "R" and not LIFECYCLE.match(old)):
+                events.append({"event": "created", "folder": new_folder, **stamp})
+            elif old_folder != new_folder:
+                events.append({"event": "moved", "from": old_folder, "to": new_folder, **stamp})
+            oldest[item_path] = (old_folder, stamp)
+            events_by_path[item_path].append(events + tick_events(lines, stamp))
+            if status in ("R", "A"):
+                del tracked[new]
+            if status == "R" and LIFECYCLE.match(old):
+                older_paths[old] = item
+        tracked.update(older_paths)
+    for item in items:
+        path = item["path"]
+        history = [event for events in reversed(events_by_path[path]) for event in events]
+        if path in oldest and (not history or history[0]["event"] != "created"):
+            folder, stamp = oldest[path]
+            history.insert(0, {"event": "created", "folder": folder, **stamp})
+        item["history"] = history
+
+
 def closed_item_month(path: Path, folder: str) -> str | None:
     """Use the close event, not later edits or reshuffling within the archive."""
     label = folder_label(folder)
@@ -935,20 +1016,12 @@ def closed_item_month(path: Path, folder: str) -> str | None:
     return month if result.returncode == 0 and MONTH_FOLDER_RE.fullmatch(month) else None
 
 
-def held_by_data(path: Path, text: str | None) -> dict | None:
-    """The parsed `Held by:` line plus its age: seconds since the last commit that added the line (None when uncommitted)."""
+def held_by_data(text: str | None, committed: str | None = None) -> dict | None:
+    """The parsed `Held by:` line and the age of its addition in Git, when known."""
     if text is None:
         return None
     match = HELD_BY.match(text)
-    committed = age = None
-    try:
-        result = subprocess.run(["git", "log", "-1", "--format=%cI", "-S", f"Held by: {text}", "--", path.name],
-                                cwd=path.parent, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        committed = result.stdout.strip() or None if result.returncode == 0 else None
-    except OSError:
-        pass
-    if committed:
-        age = int((datetime.now(timezone.utc) - datetime.fromisoformat(committed)).total_seconds())
+    age = int((datetime.now(timezone.utc) - datetime.fromisoformat(committed)).total_seconds()) if committed else None
     tool, session, since = match.groups() if match else (None, None, None)
     return {"tool": tool, "session": session, "since": since, "committed": committed, "age_seconds": age}
 
@@ -1081,7 +1154,7 @@ def item_data(work: Path, folder: str, name: str, closeout: bool) -> dict:
         "number": item[:3], "slug": item[4:], "name": item, "folder": folder_label(folder), "path": rel,
         "title": title.group(1).strip() if title else None, "header": header, "steps": parse_steps(text, closeout),
         "outcome": outcome.strip() or None if outcome is not None else None,
-        "history": item_history(work / rel), "held_by": held_by_data(work / rel, header["held_by"]),
+        "history": [], "held_by": held_by_data(header["held_by"]),
         "replanning": replanning_data(header["replanning"]), "rounds": rounds_data(header["rounds"]),
         "spent": spent_data(outcome),
     }
@@ -1130,9 +1203,11 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
-def work_data(work: Path, stages: tuple[str, ...], closeout: bool) -> dict:
+def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history: bool = False) -> dict:
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
+    if not no_history:
+        work_history(work, items)
     count, reviewed, reviewed_count = read_ideas(work)
     ideas = {"count": count, "last_reviewed": reviewed.isoformat() if reviewed else None,
              "review_due": ideas_review_due(count, reviewed, reviewed_count, date.today())}
@@ -1505,7 +1580,7 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
 def main(argv: list[str]) -> int:
     check = "--check" in argv
     place = "--place" in argv and not check
-    paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose", "--ideas-reminder", "--place")]
+    paths = [arg for arg in argv if arg not in ("--check", "--json", "--verbose", "--ideas-reminder", "--place", "--no-history")]
     work = Path(paths[0]) if paths else Path(__file__).resolve().parents[2] / "work"
     if "--ideas-reminder" in argv and not check and "--json" not in argv and not place:
         print_ideas_reminder(work)
@@ -1515,7 +1590,8 @@ def main(argv: list[str]) -> int:
         project = work.resolve().parent
         if "--json" in argv:
             policy, _, _ = read_work_index_config(project)
-            print(json.dumps(work_data(work, read_stages(project), policy is not None), ensure_ascii=False, indent=2))
+            print(json.dumps(work_data(work, read_stages(project), policy is not None,
+                                       no_history="--no-history" in argv), ensure_ascii=False, indent=2))
             return 0
         if place:
             place_owner_order(work, read_stages(project), read_kind_order(project))

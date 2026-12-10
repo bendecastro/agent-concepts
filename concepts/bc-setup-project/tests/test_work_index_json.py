@@ -144,3 +144,46 @@ def test_json_does_not_read_body_bullets_as_header_lines(tmp_path):
     assert active["header"]["source"] == "bc-plan-to-pipeline"
     assert active["header"]["held_by"] is None
     assert active["held_by"] is None
+
+
+def test_json_uses_one_history_log_even_with_multiple_items_and_a_hold(tmp_path, monkeypatch, capsys):
+    from test_work_index_history import git
+
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE.replace("## Steps", "Held by: pi worker since 2026-11-01 10:00 UTC\n\n## Steps"))
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "initial")
+    commands = []
+    run_command = subprocess.run
+
+    def record(command, *args, **kwargs):
+        if command[0] == "git" and "log" in command:
+            commands.append(command)
+        return run_command(command, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", record)
+    assert WORK_INDEX.main(["--json", str(tmp_path / "work")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(commands) == 1, commands
+    assert all(item["history"] for item in data["items"])
+    assert data["items"][1]["held_by"]["committed"] == "2026-11-01T10:00:00Z"
+
+
+def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE.replace("## Steps", "Held by: pi worker since 2026-11-01 10:00 UTC\n\n## Steps"))
+
+    def reject(command, *args, **kwargs):
+        raise AssertionError(f"Unexpected subprocess: {command}")
+
+    monkeypatch.setattr(subprocess, "run", reject)
+    assert WORK_INDEX.main(["--json", "--no-history", str(tmp_path / "work")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(data["items"]) == 4
+    assert all(item["history"] == [] for item in data["items"])
+    held = data["items"][1]["held_by"]
+    assert held["session"] == "worker"
+    assert held["committed"] is None and held["age_seconds"] is None
