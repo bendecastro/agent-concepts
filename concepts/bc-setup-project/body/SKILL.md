@@ -211,7 +211,7 @@ gh api --method POST "repos/<owner>/<repo>/rulesets" --input - <<'JSON'
 JSON
 ```
 
-On HTTP 403, report “not available on this plan (GitHub Free private repository)”. Report any other failure in one line. Do not retry or fail setup over this optional action.
+On HTTP 403, report GitHub's message in one line: call it a plan limit only if the message says so (such as “Upgrade to GitHub Pro”); otherwise report missing admin rights. Report any other failure in one line. Do not retry or fail setup over this optional action.
 
 ## Migrate an existing project
 

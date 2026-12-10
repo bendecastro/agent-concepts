@@ -102,8 +102,8 @@ keep unchecked choices open and omit those that contradict settled answers. Answ
 question; if evidence is missing, name it and how to check it rather than logging a task.
 When an explicit project no-wait rule names an inbox or channel for a question class,
 file there and proceed as directed without waiting; ordinary approval gates still apply.
-Before reporting work complete, check the configured inbox, including questions not named
-in this session. Withdraw there only questions left open to override an authorized choice
+When an inbox is configured, check it before reporting work complete, including questions
+not named in this session. Withdraw there only questions left open to override an authorized choice
 made for that work; leave genuine blockers and other work's questions open. Why: stale questions invite action.
 
 A bare yes, ok, go ahead or "rec" in reply means the recommended option, for
