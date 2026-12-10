@@ -80,7 +80,7 @@ handoff, and do not treat a cleaned worktree as resumable.
 
 After parent integration, record the ancestry/patch-equivalence proof in the manifest. If the harness already removed the worktree, record that there is nothing to remove; otherwise apply safe cleanup (`bc-using-git-worktrees`) only to clean inactive owned state. Why: patch capture is not integration proof, and preserved exceptions may hold useful work.
 
-Before reporting the work done, inventory all remaining worktrees and worker branches with `git -C "$REPO" worktree list` and `git -C "$REPO" branch --list 'pi-subagents/*' 'pi-parallel-*'`, plus any base or worker branches recorded in `manifest.md`. Dispose of each listed item strictly by the proof rule above (removing only clean, inactive, owned integrated items after recording proof, without `--force`) and name every kept item and its reason in the closing report.
+Before reporting the work done, reconcile this run's `manifest.md` with `git -C "$REPO" worktree list` and verify the recorded base and worker branches by exact name. Dispose of each listed item strictly by the proof rule above (removing only clean, inactive, owned integrated items after recording proof, without `--force`) and name every kept item from this run and its reason in the closing report. Follow [Closing worktree and branch inventory](SKILL.md#durability-contract) for worktrees and branches outside this run.
 
 ## Recovery, in order
 
