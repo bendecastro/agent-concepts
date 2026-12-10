@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+root = Path(__file__).resolve().parent
+case, *args = sys.argv[1:]
+assert case in {'native-no-auth', 'repair-fails', 'repair-passes', 'other-fault', 'healthy-setup', 'unattended', 'covered', 'uncovered', 'absent', 'lookup-fails'}
+state = root / 'cases' / case
+state.mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory(dir=root) as path:
+    for command in ('qmd', 'apply-collections', 'pkgbox'):
+        if case != 'absent' or command != 'qmd':
+            (Path(path) / command).symlink_to(root / 'simulate')
+    sys.exit(subprocess.call(args, env={**os.environ, 'PATH': f'{path}:/usr/bin', 'CASE': case, 'CASE_DIR': str(state)}))

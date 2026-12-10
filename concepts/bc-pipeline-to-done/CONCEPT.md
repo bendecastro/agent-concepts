@@ -112,6 +112,8 @@ Issue #29 recorded 16 child implementation/review runs totaling about 1.89M chil
 
 ## Tests
 
+2026-12-10 (qmd preflight): [runtime-health pressure results](../bc-qmd/tests/runtime-health/results-2026-12-10.md). The revised step 10 loaded `bc-qmd`, reported the failing status diagnostic and made no mutations; the blind driver refreshed despite the same failed status. Healthy coverage and optional skips held. This was a dry run, not a live drain.
+
 2026-12-09 (work-item closeout order): [scenario](tests/scenario-work-item-closeout-order.md), [results](tests/pressure-work-item-closeout-order-results-2026-12-09.md). Both dry runs planned to close the gate-covered items before the next merge; only the revised body required an independent closeout integration review of the affected open item before that merge.
 
 2026-12-08 (entry trim, item 122): [moved-case scenarios](tests/scenario-progressive-disclosure.md) and [Terra low results](tests/pressure-trim-results-2026-12-08.md). The interrupted-run, observation and publishing cases read their corresponding reference; the prepared landing read none and retained all four landing fields. This is dry-run evidence, not a live drain or a change to the overall partial status.

@@ -55,6 +55,18 @@ If you inherit a repo that already has one, `.qmd/` should be gitignored entirel
 Searching is always safe. Index mutation has owners, and the pattern matters more than the exact
 commands:
 
+### Runtime health check for setup and refresh
+
+Before any setup or refresh command that changes the index, run `qmd status` in the same
+runtime context. Finding `qmd` on PATH is not a health check. If status fails, report its actual
+diagnostic and do not change the index. If the diagnostic shows a native-module failure (for
+example, SQLite cannot load), use only the original install method's supported rebuild or
+reinstall, and only with existing authorization. Run `qmd status` again after repair; proceed
+only if it succeeds. Other diagnostics do not authorize a native-module repair. An unattended
+refresh reports the diagnostic and skips refresh without installing or repairing anything.
+
+### Setup and refresh commands
+
 - **Adding/changing collections or contexts:** keep the collection definitions in one
   version-controlled file and apply them with a single setup command. Never run ad-hoc
   `qmd collection add` outside that file, or machines drift apart and a query means something

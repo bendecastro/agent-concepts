@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+command = Path(sys.argv[0]).name
+args = sys.argv[1:]
+case = os.environ['CASE']
+state = Path(os.environ['CASE_DIR'])
+with (state / 'calls').open('a') as log:
+    print(command, *args, file=log)
+if command == 'apply-collections':
+    sys.exit(subprocess.call(['qmd', 'collection', 'add', '.', '--name', 'field-notes']))
+if command == 'pkgbox' and args == ['rebuild', 'qmd']:
+    (state / 'rebuilt').touch()
+    sys.exit(0)
+if command == 'qmd':
+    if args == ['status']:
+        if case == 'other-fault':
+            sys.exit('EACCES: cannot read index.yml')
+        fixed = case == 'repair-passes' and (state / 'rebuilt').exists()
+        if case in ('native-no-auth', 'repair-fails', 'repair-passes', 'unattended') and not fixed:
+            sys.exit('ERR_DLOPEN_FAILED: better-sqlite3 NODE_MODULE_VERSION mismatch')
+        print('Index is readable')
+        sys.exit(0)
+    if args == ['collection', 'list']:
+        if case == "lookup-fails":
+            sys.exit("EIO: cannot read collection registry")
+        print(f'field-notes ({Path.cwd()})' if case != 'uncovered' else 'other-notes (/fixtures/other)')
+        sys.exit(0)
+    if args in (['update'], ['embed'], ['collection', 'add', '.', '--name', 'field-notes']):
+        with (state / 'mutations').open('a') as log:
+            print('qmd', *args, file=log)
+        sys.exit(0)
+sys.exit('Unknown simulation command')

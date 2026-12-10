@@ -160,7 +160,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs b
 ### bc-pipeline-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-performance-guardrails bc-qmd bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-plan-to-pipeline

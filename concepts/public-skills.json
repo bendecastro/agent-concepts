@@ -107,6 +107,7 @@
       "bc-codebase-docs",
       "bc-durable-subagents",
       "bc-performance-guardrails",
+      "bc-qmd",
       "bc-safe-runs",
       "bc-tdd"
     ],

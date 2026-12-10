@@ -3,6 +3,15 @@
   "edges": [
     {
       "from": "bc-pipeline-to-done",
+      "to": "bc-qmd",
+      "relation": "loads",
+      "required": true,
+      "when": "qmd is on PATH at preflight step 10",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
+      "reason": "bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh."
+    },
+    {
+      "from": "bc-pipeline-to-done",
       "to": "bc-minimal-solution-ladder",
       "relation": "depends_on_contract",
       "required": true,

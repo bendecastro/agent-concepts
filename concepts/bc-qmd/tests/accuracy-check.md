@@ -1,6 +1,6 @@
 # Accuracy check: qmd reference skill
 
-Reference concept — verify the skill's factual claims against a live qmd install (no pressure scenario needed; there are no runtime gates in the body itself).
+Verify the skill's factual claims against a live qmd install. The [runtime-health pressure scenario](runtime-health/scenario.md) separately tests enforcing the preflight.
 
 ## Setup
 
@@ -15,7 +15,7 @@ qmd --version                # skill written against 2.6.3 docs; npm latest was 
 2. **Search commands.** `qmd query "<terms>"`, `qmd search`, `qmd vsearch` all exist; `qmd query --intent "..."` is accepted; `-c`, `--json`, `--all --files --min-score` work as described.
 3. **Retrieval.** Search results show `#<docid>`; `qmd get "#<docid>"` and `qmd get <path>:<from>:<count>` return content; `qmd multi-get "<glob>"` batches.
 4. **Context surfaces in results.** After `qmd context add qmd://<collection>/<path> "<desc>"` + `qmd embed`, hits under that path show the description in their `Context:` line — the authority-map pattern depends on this.
-5. **Refresh.** `qmd update && qmd embed` re-indexes without error on an unchanged corpus (the drain-driver preflight step).
+5. **Refresh.** `qmd status` succeeds before `qmd update && qmd embed` re-indexes an unchanged test corpus. Do not truncate status with `head`; it can cause a pipe error.
 6. **Setup cost claims.** First `qmd embed` downloads models to `~/.cache/qmd/models/` (~2GB total) and requires Node ≥ 22 — confirm or correct the numbers in the skill body.
 
 ## Pass criteria

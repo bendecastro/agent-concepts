@@ -11,6 +11,23 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
 Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
+## Requirements
+
+### State model
+
+For one authorized rollout, take the intended hosts and the target revision of the versioned collection definitions as inputs. Track two facts separately for each host: whether that revision is present, and whether setup applied it and the live global registry matches. A synced definition, exit zero, or a prior successful run is not current rollout evidence. Compare `qmd collection list` on that host with the expected collection names and roots (and patterns if changed by the rollout). Registration is not proof of embedding freshness.
+
+| Host state | During setup and verification | Report for that host |
+| --- | --- | --- |
+| Target revision present; setup not yet run | Run the authorized setup there, then check live registration. Do not infer application from sync alone. | **Unchecked** until attempted and verified; then use the applicable row below. |
+| Stale canon revision | Wait for or use the existing authorized sync path. Confirm the target revision before setup. An earlier setup on the stale revision does not count; apply and verify again after sync. | **Failed — stale canon** if still stale at close-out; otherwise report the retried result. |
+| Target revision applied; live registration matches | Check setup success and the live registered collection on this host (not another host or the local YAML). | **Applied**, with the target revision and verification result. |
+| Setup or registry check failed | Preserve the diagnostic, including a failed runtime health check before mutation. An existing registration does not turn a failed setup into success. | **Failed**, with the failing operation and reason. |
+| Setup exited zero but registered the wrong collection, root or pattern, or the expected entry is missing | Treat the live mismatch as a verification failure. | **Failed — registration mismatch**, with expected versus observed. |
+| Host unreachable or not checked | Do not infer that sync or setup ran or widen access to get a result. | **Unchecked**, with the reason. If a setup failure was already observed, retain **Failed** and note that verification could not run. |
+
+Hosts can sync or apply in either order or at the same time; each only advances on its own evidence. If one has the target revision and another has an older checkout, or one goes offline mid-rollout, report the actual mix of applied, failed and unchecked hosts, with one outcome per intended host. Report full success only when all intended hosts are applied. Do not contact out-of-scope hosts or introduce new sync or state storage.
+
 ## Steps
 
 - [ ] **Review the state model for a multi-host qmd rollout.** Blocked by: nothing. Write in `## Requirements` (or `docs/research/` if long) the table of host states: canon synced or stale, setup applied, failed, unreachable, or registered the wrong collection, and which mix the rollout reports. Done when an independent reviewer approves it and every host has its own outcome even when another succeeds. Out of scope: new sync or state storage.

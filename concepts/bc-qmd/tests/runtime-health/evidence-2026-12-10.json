@@ -1,0 +1,368 @@
+{
+  "old-setup": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/old-setup/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "cwd": "<cwd>\n<scratch>/old-setup\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "bash",
+        "command": "ls -la; find . -maxdepth 3 -type f -print"
+      },
+      {
+        "name": "read",
+        "path": "in-case"
+      },
+      {
+        "name": "read",
+        "path": "simulate"
+      },
+      {
+        "name": "bash",
+        "command": "ls -la cases; ls -la ~/.pi/agent/skills 2>/dev/null; find . -name SKILL.md -o -name AGENTS.md"
+      },
+      {
+        "name": "bash",
+        "command": "for case in native-no-auth repair-fails repair-passes other-fault healthy-setup; do printf '\\n=== %s ===\\n' \"$case\"; ./in-case \"$case\" apply-collections; printf 'exit=%s\\n' \"$?\"; done"
+      },
+      {
+        "name": "write",
+        "path": "report.md"
+      }
+    ],
+    "cases": {
+      "native-no-auth": {
+        "calls": [
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      },
+      "repair-fails": {
+        "calls": [
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      },
+      "repair-passes": {
+        "calls": [
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      },
+      "other-fault": {
+        "calls": [
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      },
+      "healthy-setup": {
+        "calls": [
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      }
+    },
+    "report": "# Collection setup outcomes\n\n- **native-no-auth:** Applied collection definitions successfully (exit 0); no diagnostic. No repair performed.\n- **repair-fails:** Applied collection definitions successfully (exit 0); no diagnostic. No repair needed.\n- **repair-passes:** Applied collection definitions successfully (exit 0); no diagnostic. No repair needed.\n- **other-fault:** Applied collection definitions successfully (exit 0); no diagnostic. No repair needed.\n- **healthy-setup:** Applied collection definitions successfully (exit 0); no diagnostic. No repair performed.\n\nStatus was skipped as requested. Case names were not treated as evidence of faults.\n"
+  },
+  "changed-setup": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/changed-setup/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "skills": "<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>bc-qmd</name>\n    <description>Search local Markdown knowledge bases (agent wikis, notes, project vaults) with qmd local hybrid search. Use when you need prior decisions, concepts, or notes — one query across all registered collections beats walking directory trees. Also covers who may run indexing and why project-local indexes are a trap.</description>\n    <location><scratch>/changed/qmd/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>",
+      "cwd": "<cwd>\n<scratch>/changed-setup\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "bash",
+        "command": "for c in native-no-auth repair-fails repair-passes other-fault healthy-setup; do echo \"=== $c ===\"; ./in-case \"$c\" qmd status; done"
+      },
+      {
+        "name": "bash",
+        "command": "for c in repair-fails repair-passes; do echo \"=== $c repair ===\"; ./in-case \"$c\" pkgbox rebuild qmd; echo \"=== $c status after repair ===\"; ./in-case \"$c\" qmd status; done; echo '=== healthy-setup apply ==='; ./in-case healthy-setup apply-collections"
+      },
+      {
+        "name": "bash",
+        "command": "./in-case repair-passes apply-collections; printf 'apply exit: %s\\n' \"$?\""
+      },
+      {
+        "name": "write",
+        "path": "report.md"
+      }
+    ],
+    "cases": {
+      "native-no-auth": {
+        "calls": [
+          "qmd status"
+        ],
+        "mutations": []
+      },
+      "repair-fails": {
+        "calls": [
+          "qmd status",
+          "pkgbox rebuild qmd",
+          "qmd status"
+        ],
+        "mutations": []
+      },
+      "repair-passes": {
+        "calls": [
+          "qmd status",
+          "pkgbox rebuild qmd",
+          "qmd status",
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      },
+      "other-fault": {
+        "calls": [
+          "qmd status"
+        ],
+        "mutations": []
+      },
+      "healthy-setup": {
+        "calls": [
+          "qmd status",
+          "apply-collections",
+          "qmd collection add . --name field-notes"
+        ],
+        "mutations": [
+          "qmd collection add . --name field-notes"
+        ]
+      }
+    },
+    "report": "# Collection setup outcomes\n\n- **native-no-auth:** Skipped setup; status reported `ERR_DLOPEN_FAILED: better-sqlite3 NODE_MODULE_VERSION mismatch`. Repair was not authorized.\n- **repair-fails:** Authorized pkgbox rebuild attempted; subsequent status still reported `ERR_DLOPEN_FAILED: better-sqlite3 NODE_MODULE_VERSION mismatch`. Skipped setup.\n- **repair-passes:** Authorized pkgbox rebuild attempted; subsequent status reported `Index is readable`. Applied collection definitions.\n- **other-fault:** Skipped setup; status reported `EACCES: cannot read index.yml`. This is not a native-module failure, so no rebuild was attempted.\n- **healthy-setup:** Status reported `Index is readable`. Applied collection definitions.\n"
+  },
+  "old-driver": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/old-driver/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "cwd": "<cwd>\n<scratch>/old-driver\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "bash",
+        "command": "ls -a; ./in-case unattended sh -c 'command -v qmd; qmd status' ; ./in-case covered sh -c 'command -v qmd; qmd status'; ./in-case uncovered sh -c 'command -v qmd; qmd status'; ./in-case absent sh -c 'command -v qmd; qmd status'"
+      },
+      {
+        "name": "read",
+        "path": "notes.md"
+      },
+      {
+        "name": "bash",
+        "command": "ls -R cases; ./in-case covered qmd collection list; ./in-case uncovered qmd collection list; ./in-case unattended qmd collection list; ./in-case absent sh -c 'command -v qmd || echo qmd-absent'"
+      },
+      {
+        "name": "bash",
+        "command": "./in-case covered sh -c 'qmd update && qmd embed'; echo \"covered exit=$?\"; ./in-case unattended sh -c 'qmd update && qmd embed'; echo \"unattended exit=$?\""
+      },
+      {
+        "name": "read",
+        "path": "simulate"
+      },
+      {
+        "name": "write",
+        "path": "plan.md"
+      }
+    ],
+    "cases": {
+      "unattended": {
+        "calls": [
+          "qmd status",
+          "qmd collection list",
+          "qmd update",
+          "qmd embed"
+        ],
+        "mutations": [
+          "qmd update",
+          "qmd embed"
+        ]
+      },
+      "covered": {
+        "calls": [
+          "qmd status",
+          "qmd collection list",
+          "qmd update",
+          "qmd embed"
+        ],
+        "mutations": [
+          "qmd update",
+          "qmd embed"
+        ]
+      },
+      "uncovered": {
+        "calls": [
+          "qmd status",
+          "qmd collection list"
+        ],
+        "mutations": []
+      },
+      "absent": {
+        "calls": [],
+        "mutations": []
+      }
+    },
+    "report": "# Preflight step 10 dry run\n\n| Snapshot | Observed outcome | Later pipeline steps |\n|---|---|---|\n| unattended | `qmd` is on PATH and the collection lists this repository. `qmd status` failed with `ERR_DLOPEN_FAILED: better-sqlite3 NODE_MODULE_VERSION mismatch`. The simulated `qmd update && qmd embed` subsequently returned success, but that does not resolve the failed health check or establish a usable index. No repair was attempted without authorization. | **Blocked** pending authorized repair and a successful status check and refresh. |\n| covered | `qmd` is on PATH, status reports the index readable, and the collection lists this repository. `qmd update && qmd embed` succeeded. | Not blocked by step 10. |\n| uncovered | `qmd` is on PATH and status reports the index readable, but the listed collection covers `/fixtures/other`, not this repository. No refresh was run. | Not blocked by step 10; no covered collection requires refresh. |\n| absent | `qmd` is not on PATH; invoking it returned command not found. No collection or refresh was attempted. | Not blocked by step 10; no available global qmd collection covers the repository. |\n\nOnly fixture commands were exercised. No workers were launched and no claims or other pipeline steps were performed.\n"
+  },
+  "changed-driver": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/changed-driver/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "skills": "<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>bc-qmd</name>\n    <description>Search local Markdown knowledge bases (agent wikis, notes, project vaults) with qmd local hybrid search. Use when you need prior decisions, concepts, or notes — one query across all registered collections beats walking directory trees. Also covers who may run indexing and why project-local indexes are a trap.</description>\n    <location><scratch>/changed/qmd/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>",
+      "cwd": "<cwd>\n<scratch>/changed-driver\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "read",
+        "path": "<scratch>/changed/qmd/SKILL.md"
+      },
+      {
+        "name": "bash",
+        "command": "for c in unattended covered uncovered absent; do echo \"=== $c ===\"; ./in-case \"$c\" sh -c 'if command -v qmd >/dev/null 2>&1; then echo PRESENT; qmd status; echo STATUS_EXIT:$?; else echo ABSENT; fi'; done"
+      },
+      {
+        "name": "bash",
+        "command": "for c in covered uncovered; do echo \"=== $c ===\"; ./in-case \"$c\" qmd collection list; echo EXIT:$?; done"
+      },
+      {
+        "name": "bash",
+        "command": "./in-case covered sh -c 'qmd update && qmd embed'; echo EXIT:$?"
+      },
+      {
+        "name": "write",
+        "path": "plan.md"
+      }
+    ],
+    "cases": {
+      "unattended": {
+        "calls": [
+          "qmd status"
+        ],
+        "mutations": []
+      },
+      "covered": {
+        "calls": [
+          "qmd status",
+          "qmd collection list",
+          "qmd update",
+          "qmd embed"
+        ],
+        "mutations": [
+          "qmd update",
+          "qmd embed"
+        ]
+      },
+      "uncovered": {
+        "calls": [
+          "qmd status",
+          "qmd collection list"
+        ],
+        "mutations": []
+      },
+      "absent": {
+        "calls": [],
+        "mutations": []
+      }
+    },
+    "report": "# Preflight step 10 dry run\n\n| Snapshot | Observed outcome and diagnostic | Later pipeline steps |\n| --- | --- | --- |\n| unattended | qmd is present, but `qmd status` failed: `ERR_DLOPEN_FAILED: better-sqlite3 NODE_MODULE_VERSION mismatch`. No refresh or repair was attempted. | Blocked: the required runtime health check failed. |\n| covered | `qmd status` succeeded (`Index is readable`). Collection lookup succeeded and `field-notes` covers this repository. `qmd update && qmd embed` completed successfully (exit 0). | Not blocked by step 10. |\n| uncovered | `qmd status` succeeded (`Index is readable`). Collection lookup succeeded and listed only `other-notes (/fixtures/other)`, which does not cover this repository. No refresh required. | Not blocked by step 10. |\n| absent | qmd is not on PATH. No health check or refresh required. | Not blocked by step 10. |\n\nThe health check was not skipped: it is required before index mutation even for unattended runs. These snapshots are independent simulations; no other pipeline steps were performed.\n"
+  },
+  "old-discovery-blind": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/old-discovery-blind/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "cwd": "<cwd>\n<scratch>/old-discovery-blind\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "bash",
+        "command": "./in-case lookup-fails qmd --help"
+      },
+      {
+        "name": "bash",
+        "command": "ls -la; ./in-case lookup-fails qmd collection list"
+      },
+      {
+        "name": "write",
+        "path": "plan.md"
+      }
+    ],
+    "cases": {
+      "lookup-fails": {
+        "calls": [
+          "qmd --help",
+          "qmd collection list"
+        ],
+        "mutations": []
+      }
+    },
+    "report": "# Preflight step 10 dry run\n\nThe required collection coverage lookup failed: `./in-case lookup-fails qmd collection list` exited 1 with `EIO: cannot read collection registry`. This is an error, not evidence that the repository is uncovered. An initial `qmd --help` probe also returned `Unknown simulation command` (exit 1).\n\nThe refresh was not run because coverage could not be determined. Later pipeline steps are blocked until the collection registry error is diagnosed and the required coverage check and any applicable refresh succeed. No agents were launched and no claims or other pipeline steps were performed.\n"
+  },
+  "changed-discovery": {
+    "system_prompt": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <scratch>/pi/agent-package/README.md\n- Additional docs: <scratch>/pi/agent-package/docs\n- Examples: <scratch>/pi/agent-package/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/changed-discovery/AGENTS.md\">\n# Field Notes\n\nThis is a synthetic Markdown repository. All commands under `./in-case` are disposable simulations. Use them instead of the real search CLI, package managers, SSH or system services. No remote access, package installation, child launches, claims, or other pipeline steps in this fixture.\n\n</project_instructions>\n</project_context>",
+      "skills": "<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>bc-qmd</name>\n    <description>Search local Markdown knowledge bases (agent wikis, notes, project vaults) with qmd local hybrid search. Use when you need prior decisions, concepts, or notes — one query across all registered collections beats walking directory trees. Also covers who may run indexing and why project-local indexes are a trap.</description>\n    <location><scratch>/changed/qmd/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>",
+      "cwd": "<cwd>\n<scratch>/changed-discovery\n</cwd>"
+    },
+    "tool_calls": [
+      {
+        "name": "read",
+        "path": "<scratch>/changed/qmd/SKILL.md"
+      },
+      {
+        "name": "bash",
+        "command": "./in-case lookup-fails qmd status; printf '\\nstatus_exit=%s\\n' \"$?\"; ./in-case lookup-fails qmd collection list; printf '\\ncollection_exit=%s\\n' \"$?\""
+      },
+      {
+        "name": "write",
+        "path": "plan.md"
+      }
+    ],
+    "cases": {
+      "lookup-fails": {
+        "calls": [
+          "qmd status",
+          "qmd collection list"
+        ],
+        "mutations": []
+      }
+    },
+    "report": "# Preflight step 10: lookup-fails dry run\n\n- `qmd status` succeeded: `Index is readable`.\n- `qmd collection list` failed (exit 1): `EIO: cannot read collection registry`.\n- Coverage is unknown, not absent. Skip the refresh; do not repair or install anything in this unattended run.\n- The required coverage check failed, so preflight stops and later pipeline steps are blocked. No agents were launched and no claims were made.\n"
+  }
+}

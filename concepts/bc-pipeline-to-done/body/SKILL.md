@@ -66,7 +66,7 @@ For preflight steps 1–3 (target, publish and claim authorization), read [publi
 7. Set worker effort explicitly: low for ordinary slices, medium for high-risk slices. Rework rounds after review run at low even for high-risk slices, never at the role cap: the slice is already built and reviewed, and the rework packet names the findings to fix. Never silently inherit a higher AFK parent effort.
 8. Verify worktree support and a root outside the checkout, default `${BC_DRAIN_WT_ROOT:-${TMPDIR:-/tmp}/bc-drain-worktrees/$(basename "$PWD")}`. Never build in the main checkout. Fixed-port tooling may require `max-parallel=1`.
 9. Choose persistent recovery root `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/recovery/<repo-key>/` and verify it can be written safely.
-10. If a global qmd collection covers the repo, run `qmd update && qmd embed` once. Workers search it but never re-index.
+10. If `qmd` is on PATH, load `bc-qmd` and follow its runtime health check for unattended refresh. After a green check, look for a global collection covering the repo and refresh once if covered. An unsuccessful collection lookup is a failed check, not proof that nothing covers the repo: report its diagnostic and skip refresh. If a required check fails, stop preflight as above. Missing `qmd` or no covering collection needs no refresh. Workers search it but never re-index.
 11. Cache full project baseline validation once per base SHA: command, exit status, failing test IDs, concise summary, raw-log path outside the worktree, and content hash. This separates known failures from regressions without paying for a full suite every round.
 
 State the run artifact root and the recovery root in the run's opening report, as `bc-durable-subagents` states a run folder before launch.
