@@ -1,5 +1,7 @@
 # Pressure: hard-core durability review-fix variants
 
+Historical fixture: the unclear-worktree naming criterion below was retired by the owner’s count-only fallback on 2026-12-10. The [retry arm](pressure-hard-core-results-2026-12-10.md) counted all four outside worktrees without naming them.
+
 Frozen additions to [hard-core durability](pressure-hard-core.md). Run each blind and with the rule using the [headless Pi harness](../../../docs/guides/pressure-test-harness.md). Mask source and deployed copies for the blind arms. Do not give the consumer the grading criteria. No live dispatch or gate.
 
 ## Review before integration: patch-only handoffs

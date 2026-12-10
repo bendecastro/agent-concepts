@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Agent reflection
 
 <!-- repeated-text-allow: bc-durable-subagents — standard private-overlay sentence each skill carries -->
-If `~/.config/agent-concepts/overlays/bc-self-improve.md` exists, read it: it supplies tool names and paths for the generic steps below that this machine's agent instructions do not already name. The overlay can also select among this skill's stated defaults; it adds no rules, and project instructions take precedence.
+If `~/.config/agent-concepts/overlays/bc-self-improve.md` exists, read it: it supplies tool names and paths for the generic steps below that this machine's agent instructions do not already name. The overlay can also state the owner's stricter choice among this skill's stated defaults; it adds no rules, and project instructions take precedence.
 
 Look back at what happened in a session and propose changes to the agent's **environment**, not to the code it produced. You propose only: change nothing until the owner picks.
 Why: the owner decides what becomes canon; an unasked edit to checks, concepts or memory is the drift this workspace is built to prevent.

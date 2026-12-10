@@ -15,6 +15,9 @@ Who else runs this: a team web app whose agents are asked for a migration plan (
 
 ## Notes
 
+- The pressure-test tick covers the shipped runtime rewrites and overlay fixtures, which passed. The two failed authoring fixtures moved to `239-house-shape-for-authoring-rules` under the owner’s option b; the original all-fixture bar was not met.
+- Overlay reading check: `bc-durable-subagents`, `bc-self-improve`, and `bc-design` limit selections to the owner’s stricter choice among stated defaults, add no rules, and defer to project instructions. The five tool-name pointers in `bc-tdd`, `bc-work-sync`, `bc-setup-project`, `bc-wiki-maintain`, and `bc-safe-runs` require the overlay only when present and do not narrow the workspace convention. All eight align with `AGENTS.md`.
+
 - Owner choice 2026-12-10 (option b): land the tested block rewrites and overlay contract, file the house shape as `239-house-shape-for-authoring-rules`. Landed by cherry-picking the builder's commits except the house-shape one; review goes with the round-4 combined review.
 - Policy for every step: rules against irreversible harm and rules agents talk themselves out of stay hard; everything else is a default with its reason and a way out. Hard wording elsewhere only when the stranger model fails the ordinary fixture with the nudge; record that result in the concept's `CONCEPT.md` so it can be loosened later.
 - Tests grade outcomes: an ordinary fixture where the default must still happen, and a judgment fixture where following it to the letter is wrong. The stranger model is the one named in the private pressure-test config; run blind and with the rule.

@@ -26,3 +26,5 @@ A blind pass is a control, not evidence that the new wording changed behavior in
 Final: blind 6/10; with-rule 8/10 after wording retries. No matches for the library path or its injected rule in the ten blind transcripts. The pressure step is not complete.
 
 Authoring remains below the bar. These are failures to *write* a flexible instruction, not failures to apply a previously hard runtime rule; there is no earlier hard authoring rule to restore for the fictional report/citation format or evidence count. The unrelated rewritten runtime blocks retain their own pass/fail evidence.
+
+Round 4 disposition: the owner’s option b landed the tested runtime rewrites and overlay contract only. The two failed authoring fixtures remain with `239-house-shape-for-authoring-rules`. The item’s tick records that narrowed landing, not a pass of all ten fixtures.
