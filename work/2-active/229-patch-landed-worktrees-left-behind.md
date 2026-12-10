@@ -12,6 +12,7 @@ Planned by: pi · anthropic/claude-fable-5-2
 Design: one acting case. The driver cleans up only when a tree comparison shows the worktree is an exact copy of what the manifest records as landed; anything else keeps today's behaviour (keep and report). The comparison runs first and changes nothing; only on a match does the driver commit the worktree's content on the builder branch, so removal needs no force and the content stays reachable by a recorded commit.
 Plan review: reviewer (anthropic/claude-opus-5-5), 2026-12-10: design sound, not ready as written; every finding was a wording or fixture correction and all were applied as the reviewer worded them. Not rechecked: the owner limited these plans to one review (2026-12-10).
 Who else runs this: any project drained by `bc-pipeline-to-done` with worktree builders, in any harness; a long drain on a small disk hits it first.
+Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 
 ## Notes
 

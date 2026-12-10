@@ -11,6 +11,7 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
 Design: [audit report](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md); scout findings with quoted lines in [evidence](../../docs/research/2026-12-10-rigidity-narrowness-audit/evidence/)
 Who else runs this: a person maintaining a small documentation site; a protected-branch team whose changes must enter through approved pull requests.
+Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 
 ## Notes
 

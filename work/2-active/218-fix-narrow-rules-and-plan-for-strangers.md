@@ -12,6 +12,7 @@ Planned by: pi · anthropic/claude-opus-5-5:medium
 Design: [narrowness audit](../../docs/research/2026-12-10-narrowness-audit-0.14-0.15.md)
 Who else runs this: a team web app where others push to main all day; a docs or research project with no qmd, no heavy jobs and no inbox.
 Rounds: 2 blocking reviews, 1 replans
+Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 
 ## Notes
 

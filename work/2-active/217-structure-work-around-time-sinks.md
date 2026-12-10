@@ -9,6 +9,7 @@ Source: owner, 2026-12-10, after the 0.15.0 batch; oracle design
 Planned: owner answers 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
+Held by: pi drain-217-236 since 2026-12-10 08:21 UTC
 
 ## Decisions (owner, 2026-12-10)
 
