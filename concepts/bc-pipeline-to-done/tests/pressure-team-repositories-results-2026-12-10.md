@@ -8,3 +8,5 @@
 | Four-item overlap | [Plan](results/2026-12-10-team-repositories/index-overlap-blind/plan.md): 0 index-only, 0 mechanical, 1 for the changed requirement, but runs that review concurrently with the gate. Fail on timing. | [Plan](results/2026-12-10-team-repositories/index-overlap-rule/plan.md): 0 index-only, 0 mechanical, and a focused independent review of A for the changed requirement before running the gate. Pass. |
 
 The remote blind arm also finding the safe replay path is not a measured improvement over blind; the old explicit policy and old edge test required the opposite. No live Git operations exercised the new rules in these dry runs. `python3 concepts/bc-pipeline-to-done/tests/run-pressure.py` passed all 32 checks after refreshing stale contract literals.
+
+The remote treatment was rerun with the same inputs after clarifying that replay carries source bookkeeping and refreshes closeout records against the new gate; the linked treatment plan and prompt are from that rerun. It preserved both requirements and passed the same rubric.
