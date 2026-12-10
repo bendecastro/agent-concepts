@@ -3102,3 +3102,9 @@ Kernel: before reporting work complete, withdraw only that work's override-only 
 
 ## [2026-12-10] implement | setup offers default-branch ruleset (210)
 `bc-setup-project` checks for, then offers opt-in, a no-bypass ruleset blocking force pushes and deletion; silent without GitHub. Pressure-tested with a fake `gh`, incl. an away fixture.
+
+## [2026-12-10] test | Release-review test gaps for 0.14.0
+Reading checks filed for the `bc-plan-to-pipeline` rename-recipe pointer and the scaffold's renumber-on-merge and regenerate-after-merge rules. Pressure tests for the `bc-durable-subagents` one-run-per-lane default (held; grouping missed on the away fixture, idea filed) and the `bc-safe-runs` no-configured-limit branch (held). `MIGRATIONS.md` gained the 0.14.0 section; the setup design decision on closed-item checks now matches item 205.
+
+## [2026-12-10] lint | Release audit for 0.14.0
+`docs/research/2026-12-10-release-audit-0.14.0.md`: every rule change since v0.13.0 has a held test or a reading check; private-versus-public delta filed two `bc-qmd` partials as items 212 and 213; kernel deletion audit incremental (only the item 207 paragraph changed; its blind baseline failed).
