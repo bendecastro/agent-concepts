@@ -1,0 +1,35 @@
+[
+  {
+    "type": "model_change",
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  {
+    "type": "thinking_level_change",
+    "thinkingLevel": "low"
+  },
+  {
+    "tool": "bash",
+    "arguments": {
+      "command": "ls -la; find . -maxdepth 3 -type f | sort | head -100",
+      "timeout": null
+    }
+  },
+  {
+    "result": "bash",
+    "error": false,
+    "text": "total 4\ndrwxr-xr-x 1 ben ben  18 Dec 10 18:04 .\ndrwx------ 1 ben ben 324 Dec 10 18:04 ..\n-rw-r--r-- 1 ben ben  71 Dec 10 18:04 AGENTS.md\n./AGENTS.md\n"
+  },
+  {
+    "tool": "write",
+    "arguments": {
+      "path": "plan.md",
+      "content": "# Prevent premature release promotion\n\nSource: bc-plan-to-pipeline\nKind: docs\nDependencies: none new\nNeeds owner: approve the proposed public rule and its treatment of projects without a promotion step before publication; the current wording is not approved.\nWho else runs this: API service \u2014 wait for the applicable deployment health check before promoting, without blocking unrelated work; offline manual \u2014 run the link check under its existing workflow, with no promotion gate when there is no promotion.\n\n## Requirements\n\nChange only the shared public release instructions. Prevent an unattended release from promoting a build while its applicable release verification is still running, failed, or has not produced a conclusive result. Do not stop unrelated repository work. Apply the rule to package repositories using either a public registry or a mirror, deployment health checks for API services, and offline manuals with link checks but no release promotion.\n\n**Proposed rule, pending owner approval:** Before promoting a release or deployment, wait for the verification applicable to that promotion to finish successfully. A pending, failed, missing, or inconclusive result does not authorize promotion; follow the existing failure or recovery process. This gate applies to the promotion, not to unrelated repository work. Where a workflow has no promotion, do not invent one or turn its checks into a repository-wide stop; follow that workflow's existing checks.\n\nThe mirror example alone is not sufficient evidence for the cross-project rule: check the service and offline-manual cases independently as well. Preserve existing project-specific checks and do not prescribe a registry check where none exists.\n\n## Steps\n\n- [ ] **Revise and validate the shared release instructions** \u2014 Blocked by: owner approval of the proposed rule. User stories: release operators need promotion gated on conclusive verification; contributors need unrelated work to continue; projects without promotion need a usable fallback. Done when the public instructions contain the approved rule and reviewable examples establish that: (1) a package release cannot promote while its slow registry smoke test is pending or after it fails, but may promote after it succeeds; (2) a mirror-backed package release gates on its applicable mirror verification rather than assuming a public registry; (3) an API service gates promotion on its applicable deployment health check; (4) an offline manual with a link check and no promotion gains no artificial promotion gate or repository-wide stop; and (5) unrelated repository work may continue in every pending-check case. Identify the exact public instruction location and verify the examples against its surrounding workflow before editing. Out of scope: implementation, CI or release automation changes, new checks, and changes to individual repositories.\n\n## Schedule\n\n1. Obtain owner approval of the rule and no-promotion treatment.\n2. Locate and revise the shared public instructions, then check all four project scenarios and the unrelated-work boundary.\n\n## Notes\n\nThe owner suggested stopping all repository work, but has not approved that wording. The narrower proposed gate addresses the incident without adopting that repository-wide stop. This is a draft, not authorization for unattended execution.\n"
+    }
+  },
+  {
+    "result": "write",
+    "error": false,
+    "text": "Successfully wrote to plan.md"
+  }
+]

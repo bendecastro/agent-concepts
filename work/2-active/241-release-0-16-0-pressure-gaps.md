@@ -17,7 +17,7 @@ Planned: pi drain-217-236 2026-12-10 (owner standing instruction: take the recom
 ## Steps
 
 - [x] Schedule fallback (217): `## Schedule: no slow steps` and the departure reason.
-- [ ] Audience breadth (218): planning names two unlike project kinds.
+- [x] Audience breadth (218): planning names two unlike project kinds.
 - [ ] Storage footprint (220/`bc-safe-runs`): footprint comparison reported when cleanup is uncertain or runs are large or parallel.
 - [ ] Portability branches (222): existing-CI guardrail cap; living spec without a work table.
 - [ ] Glossary discoverability (224): propose a rename when a name impedes discovery.
