@@ -22,7 +22,7 @@ Held by: pi 01a26185 since 2026-12-10 22:50 UTC
 
 ## Steps
 
-- [ ] **Fix the reviewer bound.** Blocked by: nothing. Done when requirements 1–4 hold, a targeted check proves the shipped profiles parse with the bound (a `pi-subagents` agent-load or schema check, run headless), `rg -n "assistant turns|maxTurns" concepts/bc-pipeline-to-done/body` returns nothing outside quoted incident text, and lint passes. Test: reading check (one mechanical sentence: a fixed option shape at launch, nothing to weigh), plus the next release's stranger end-to-end test, whose build phase must launch the reviewer without an options error.
+- [x] **Fix the reviewer bound.** Blocked by: nothing. Done when requirements 1–4 hold, a targeted check proves the shipped profiles parse with the bound (a `pi-subagents` agent-load or schema check, run headless), `rg -n "assistant turns|maxTurns" concepts/bc-pipeline-to-done/body` returns nothing outside quoted incident text, and lint passes. Test: reading check (one mechanical sentence: a fixed option shape at launch, nothing to weigh), plus the next release's stranger end-to-end test, whose build phase must launch the reviewer without an options error.
 
 ## Notes
 

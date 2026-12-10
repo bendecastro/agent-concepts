@@ -18,7 +18,7 @@ review-packet/issue-<n>/round-<r>/
 
 Each reviewer receives only these paths, its assigned scope, and—on re-review—prior findings and dispositions. Do not include worker reasoning, an accumulating implementation transcript, the parent transcript, or another reviewer's report.
 
-Read the packet; **do not re-derive it**. The driver has already computed status, the diff, and the changed-file set deterministically at the pre-review gate, so `git status`, `git diff`, and changed-file enumeration are wasted duplication. Reading repository files for context remains unrestricted within your turn/tool caps. The packet is authoritative and complete: do not request generic `plan.md`, `progress.md`, or similarly conventional artifacts unless the driver explicitly supplied them; their absence is not a review blocker.
+Read the packet; **do not re-derive it**. The driver has already computed status, the diff, and the changed-file set deterministically at the pre-review gate, so `git status`, `git diff`, and changed-file enumeration are wasted duplication. Reading repository files for context remains unrestricted within your tool-call budget. The packet is authoritative and complete: do not request generic `plan.md`, `progress.md`, or similarly conventional artifacts unless the driver explicitly supplied them; their absence is not a review blocker.
 
 ## Review tiers
 

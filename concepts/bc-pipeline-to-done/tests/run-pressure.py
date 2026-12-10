@@ -324,18 +324,21 @@ for name in role_names:
  for required in ('systemPromptMode: replace','inheritProjectContext: false','inheritSkills: false','defaultContext: fresh','defaultProgress: false'):
   assert_(required in rt,f'{name} missing {required}')
  assert_('glossary.md' not in rt and 'load all skills' not in rt.lower(),f'{name} inherits generic context')
- role_audit[name]={'path':str(rp),'minimal':True,'replace_system_prompt':True,'inherit_project_context':False,'inherit_skills':False,'generic_plan_progress_reads':False}
+ budget=next((line.removeprefix('toolBudget: ') for line in rt.split('\n---',1)[0].splitlines() if line.startswith('toolBudget: ')),None)
+ budget=json.loads(budget) if budget is not None else None
+ expected_budget=None if name=='bc-drain-worker' else {'soft':10,'hard':12,'block':'*'}
+ assert_(budget==expected_budget,f'{name} has the wrong profile tool budget')
+ role_audit[name]={'path':str(rp),'minimal':True,'replace_system_prompt':True,'inherit_project_context':False,'inherit_skills':False,'generic_plan_progress_reads':False,'tool_budget':budget}
 skill_text=issue_skill_text()
-assert_('four assistant turns and 12 tool calls' in skill_text,'read-only cap absent from SKILL')
 assert_('pass the worker disciplines explicitly' in skill_text,'explicit worker discipline selection absent from SKILL')
 assert_(skill_text.index('atomically claim') < skill_text.index('After the claim/worktree'),'auditor may dispatch before atomic claim')
 assert_('transient/repeated tooling, base, or environment failures stay out of `needs-human`' in skill_text,'transient environment taxonomy is too broad')
 assert_('artifacts:false' in skill_text and 'including resumed runs' in skill_text,'artifact/resume control absent from SKILL')
 harness_runs=[{'kind':'initial','artifacts':False,'session_root':None},{'kind':'resume','artifacts':False,'session_root':None},{'kind':'external','artifacts':True,'session_root':str(ART/'harness-sessions')}]
 assert_(all((not x['artifacts']) or not str(x['session_root']).startswith(str(W)) for x in harness_runs),'top-level harness artifacts entered worktree')
-dump('06/pi-role-and-harness-controls.json',{'roles':role_audit,'read_only_caps':{'assistant_turns':4,'tool_calls':12,'encoded_in':'SKILL.md'},'explicit_worker_discipline_selection':True,'claim_precedes_child_dispatch':True,'transient_environment_not_human_blocked':True,'compact_tools_config':json.loads((PI_DIR/'extensions/subagent/config.json').read_text()),'top_level_runs':harness_runs,'resume_external_or_disabled':True,'generic_plan_present':False,'generic_progress_present':False,'absence_nonblocking':True})
+dump('06/pi-role-and-harness-controls.json',{'roles':role_audit,'explicit_worker_discipline_selection':True,'claim_precedes_child_dispatch':True,'transient_environment_not_human_blocked':True,'compact_tools_config':json.loads((PI_DIR/'extensions/subagent/config.json').read_text()),'top_level_runs':harness_runs,'resume_external_or_disabled':True,'generic_plan_present':False,'generic_progress_present':False,'absence_nonblocking':True})
 for role in ('spec','standards'):
- packet={'role_instance':f'{role}-fresh-001','role':role,'authority':'read-only','parallel_group':'review-1','inputs':minimal_keys,'excluded':['worker_reasoning','parent_transcript','other_reviewer_report','generic plan.md','generic progress.md'],'full_suite_allowed':False,'bounded_targeted_reproduction':True,'assistant_turn_cap':4,'tool_call_cap':12,'generic_plan_progress_absence':'NONBLOCKING','artifact_mode':'top-level disabled/external including resume','scope':'requirements/compatibility/external semantics' if role=='spec' else 'rules/integration/correctness/tests/portability/security/maintainability/docs'}
+ packet={'role_instance':f'{role}-fresh-001','role':role,'authority':'read-only','parallel_group':'review-1','inputs':minimal_keys,'excluded':['worker_reasoning','parent_transcript','other_reviewer_report','generic plan.md','generic progress.md'],'full_suite_allowed':False,'bounded_targeted_reproduction':True,'generic_plan_progress_absence':'NONBLOCKING','artifact_mode':'top-level disabled/external including resume','scope':'requirements/compatibility/external semantics' if role=='spec' else 'rules/integration/correctness/tests/portability/security/maintainability/docs'}
  dump(f'06/{role}-packet.json',packet); dump(f'06/{role}-output.json',{'verdict':'approved','findings':[]})
 dump('06/schema-validation.json',{'exact_keys':['verdict','findings'],'outputs_parse':True,'approved_empty':True,'prose':False,'mutations':[]})
 

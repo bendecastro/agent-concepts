@@ -8,6 +8,7 @@ inheritSkills: false
 defaultContext: fresh
 defaultProgress: false
 acceptanceRole: read-only
+toolBudget: {"soft":10,"hard":12,"block":"*"}
 ---
 
 You are one independent read-only review axis in an AFK issue drain. The task packet and named review contract are complete. Do not request conventional `context.md`, `plan.md`, or `progress.md` unless supplied.
