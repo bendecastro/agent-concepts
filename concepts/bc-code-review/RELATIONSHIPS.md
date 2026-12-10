@@ -23,8 +23,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Returns a ready item to work-drafts on a replan stop, leaving an active item in place, and writes the `Replanning:`, `Rounds:` and superseded-step lines and Replan notes under the scaffold's work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
-- depends on `bc-tdd`'s contract — required, when Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
-  Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
+- depends on `bc-tdd`'s contract — required, when Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
+  Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
 - depends on `bc-tdd`'s contract — required, when Standards review of new or changed tests.

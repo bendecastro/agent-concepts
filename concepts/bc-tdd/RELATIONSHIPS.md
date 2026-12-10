@@ -15,12 +15,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- depends on `bc-pipeline-to-done`'s contract — required, when recording property fail-first evidence inside a drain.
+- depends on `bc-pipeline-to-done`'s contract — required, when recording Level 2 fail-first evidence inside a drain.
   Mutation evidence goes in the drain’s existing validation.json, not a new evidence file.
   Source: [body/properties.md](body/properties.md#fail-first-for-properties)
 
-- depends on `bc-plan-to-pipeline`'s contract — optional, when a work item's Dependencies line says to manage without the property library.
-  A `Dependencies:` line marked as the owner's answer, the form bc-plan-to-pipeline writes when the owner answered, counts as quoting the owner for skipping the property library; an unmarked line does not.
+- depends on `bc-plan-to-pipeline`'s contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
+  A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver.
   Source: [body/SKILL.md](body/SKILL.md#test-levels)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
@@ -33,8 +33,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Test evidence requires a watched behavioural fail; mechanical test edits are excluded.
   Source: [agent-kernel/body/AGENT-KERNEL.md](../agent-kernel/body/AGENT-KERNEL.md#verification)
 
-- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
-  Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
+  Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when Standards review of new or changed tests.
@@ -62,15 +62,15 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required.
-  Step 2 reads its test levels to find required test libraries; a builder may skip a level only on the owner's words.
+  Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated visible-layout validation page.
-  The generated test-levels section defers level definitions and the Level 2 trigger to tdd, and its commented Level 3 on/declined lines copy formal.md’s formats.
+  The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
 
 - incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): depends on this concept's contract — required, when worker and review packets for code changes, and parent commits.
-  Packets may not waive a tdd level or the property library without quoting the owner; review packets carry the Test levels block or Test-levels trailers for the reviewer to audit.
+  Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit.
   Source: [bc-swarm/body/SKILL.md](../bc-swarm/body/SKILL.md#what-bc-swarm-packets-add)
 
 - incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): loads this concept — required, when worker and review packets for code changes.

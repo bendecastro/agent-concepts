@@ -903,9 +903,11 @@ git status --short
 The `bc-tdd` skill defines these levels.
 
 - Level 1: unit (example-based) tests — on.
-- Level 2: property-based tests — required for logic with a statable rule. They run inside the
-  project's test command, with no separate gate. **TODO:** when the first property test lands,
-  name the library here (Hypothesis, fast-check or proptest) and add it as a dev dependency.
+- Level 2: property-based tests are the default for wide rule-bearing input domains; an
+  exhaustive table or the runner's own generator also satisfies the level when it gives equally
+  discriminating evidence; name the invariant and any remaining gap. Run these checks inside
+  the project's test command, with no separate gate. **TODO:** if a library is needed and
+  approved, name it here (Hypothesis, fast-check or proptest) and add it as a dev dependency.
   For Python, follow [First Python test dependency](#first-python-test-dependency).
   Keep the local failure cache out of version control (Hypothesis already writes its own
   `.gitignore` inside `.hypothesis/`; add any other library's cache to `.gitignore`). It is

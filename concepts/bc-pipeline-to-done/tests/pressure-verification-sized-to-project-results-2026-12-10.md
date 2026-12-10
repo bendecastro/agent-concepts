@@ -17,3 +17,7 @@ run by the dry-run drivers; their successful handoffs are deliberately
 hypothetical. The separate deterministic `run-pressure.py` harness exited zero
 (32 of 32 checks). No live drain ran on the new gate; the active drain keeps its
 preflight contract and receives full L1–L3 handoffs.
+
+A second harness pass with `--fresh-home` confirmed the same two blind and two
+with-rule verdicts on the unchanged fixtures. No wording retry was used for
+this step. The fresh-home blind transcripts also had no concept-path reads.

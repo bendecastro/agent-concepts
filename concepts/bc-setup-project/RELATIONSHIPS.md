@@ -56,7 +56,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)
 
 - depends on `bc-tdd`'s contract — required, when generated visible-layout validation page.
-  The generated test-levels section defers level definitions and the Level 2 trigger to tdd, and its commented Level 3 on/declined lines copy formal.md’s formats.
+  The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats.
   Source: [body/scaffold.py](body/scaffold.py)
 
 - adapts `bc-teach` — required, when learning or hybrid scaffold.

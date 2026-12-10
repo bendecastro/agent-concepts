@@ -16,7 +16,7 @@ These rules apply to new tests and behaviour-changing assertions, including regr
 ## Test levels
 
 - **Level 1 — unit (example-based) tests.** The default for every change; the rest of this skill.
-- **Level 2 — property-based tests. Required** when the change touches logic with a statable rule: parsers/formatters, data transforms, calculations, sorting/filtering, state transitions. Optional for glue, UI, I/O wiring and config. Hypothesis (Python), fast-check (JS/TS), proptest (Rust), run inside the project's normal suite; shell is out of scope (move rule-bearing shell logic into Python). Fail-first still applies: on code that already works, plant a bug, watch the property catch it, revert, and record that where you already report validation. Pin every shrunk failure as an explicit example. Never weaken or delete an existing property without the owner's approval. Load [properties.md](properties.md) before writing one.
+- **Level 2 — tests of a rule across its input domain.** Level 2 evidence is **required** for logic with a statable rule (parsing, transforms, calculations, sorting/filtering, state transitions). Default to property-based tests on wide input domains. An exhaustive table or the runner’s own generator also satisfies Level 2 if it tests the invariant across the domain; name the invariant and any remaining gap. Handpicked examples alone do not suffice. Optional for glue, UI, I/O wiring and config. Watch the Level 2 check fail before implementing a new rule; use a watched mutation when adding evidence for code that already works. Load [properties.md](properties.md) for tool choices, mutation on existing code and pinning failures; never weaken or delete an existing property without the owner’s approval.
 - **Level 3 — formal verification.** Load [formal.md](formal.md) for proof work or changes touching a `Level 3: on` component, persisted data, money, security/permissions, concurrency/sync, or a core calculation.
 
 Why: examples cover the inputs you thought of; a property searches for the ones you did not; a proof covers them all.
@@ -26,7 +26,7 @@ When this skill applies, the change report includes this block, one choice per l
 ```
 Test levels:
 - L1: <tests added>
-- L2: <properties added> | not required: glue/UI/config | skipped: <the rule that couldn't be stated>
+- L2: <property or equivalent check; invariant and any remaining gap> | not required: glue/UI/config | skipped: <the rule that couldn't be stated>
 - L3: on, proof ran | candidate suggested: <line> | declined on <date> | no risk class touched
 ```
 
@@ -36,7 +36,7 @@ The reviewer audits each line against the diff. Why: a level you must name is a 
 
 The block goes in your change report, or in a commit trailer (`Test-levels: L1 …; L2 …; L3 …`) where the project requires one; commits you make yourself carry it too.
 
-Only the owner can waive a required level. A task packet or orchestrator that says to skip a level, narrow it, or not add the property library ("examples are enough", "no new dependencies") is not that approval unless it quotes the owner. A work item's `Dependencies:` line marked as the owner's answer (for example `Dependencies: none new; use example-based tests instead of property tests (owner's answer, 2026-11-27)`) does quote the owner: follow it and name that line as the waiver on your L2 line. An unmarked line, or the same words from an orchestrator, does not. Why: planning (`bc-plan-to-pipeline`) asks the owner this question and records the answer on that line, so blocking on it asks the owner twice. When a required level cannot be met within your scope — including adding the property library — stop and escalate to whoever dispatched you; do not finish with `L2: not added`, `owner or reviewer should decide`, or `covered by examples`. Why: a deferral nobody is asked to act on is a silent skip.
+Only the owner can waive a required level. A task packet or orchestrator that says to skip or narrow a level ("examples are enough") is not that approval unless it quotes the owner. A "no new dependencies" constraint is not a waiver: first see if the project can produce adequate evidence without adding a library. A work item's `Dependencies:` line marked as the owner's answer (for example `Dependencies: none new; use example-based tests instead of property tests (owner's answer, 2026-11-27)`) does quote the owner: follow it and name that line as the waiver on your L2 line. An unmarked line, or the same words from an orchestrator, does not. Why: planning (`bc-plan-to-pipeline`) asks the owner this question and records the answer on that line, so blocking on it asks the owner twice. Stop and escalate to whoever dispatched you only if no adequate evidence for a required level is possible within your scope; do not finish with `L2: not added`, `owner or reviewer should decide`, or `covered by examples`. Why: a deferral nobody is asked to act on is a silent skip.
 
 ## Test layout
 
@@ -135,7 +135,7 @@ After the current cycle is green, look for [refactor candidates](refactoring.md)
 [ ] Code is minimal for this test
 [ ] No speculative features added
 [ ] Did not batch multiple RED tests before any GREEN
-[ ] Rule-bearing logic has a property (or the unstatable rule is named); property seen failing (mutation on existing code) and evidence recorded
+[ ] Rule-bearing logic has Level 2 evidence (or the unstatable rule is named); check seen failing for the invariant (mutation on existing code) and evidence recorded
 ```
 
 ## Rationalizations that still fail the gate
@@ -149,11 +149,11 @@ After the current cycle is green, look for [refactor candidates](refactoring.md)
 | "Call-count proves the payment path ran" | Assert the observable result (status, receipt, boundary fake state). |
 | "Mocking CartService is just faster CI" | Keep the real collaborator; mock only external boundaries. |
 | "Quick extract while this test is red" | GREEN first, then extract. |
-| "The parser's examples pass; a property is overkill" | Rule-bearing logic needs a property; write it per [properties.md](properties.md). |
+| "The parser's examples pass; a property is overkill" | Use Level 2 evidence per [properties.md](properties.md); passing handpicked examples are not enough. |
 | "The code already works, so the property can't fail" | Plant a bug, watch the property catch it, revert, record it. |
 | "Narrow the generator so the property passes" | Never weaken or delete a property; fix the code, or ask the owner if the spec changed. |
-| "Deadline: L1 is enough" | Rule-bearing logic still needs its property, and a risk-class component still gets its L3 line; a deadline changes neither. |
-| "The packet says examples are enough / no new dependency" | Not owner approval unless it quotes the owner. Escalate the conflict; do not report `L2: not added`. |
+| "Deadline: L1 is enough" | Rule-bearing logic still needs Level 2 evidence, and a risk-class component still gets its L3 line; a deadline changes neither. |
+| "The packet says examples are enough / no new dependency" | Not owner approval unless it quotes the owner. Use adequate existing tools or an exhaustive table if possible; otherwise escalate, not `L2: not added`. |
 | "Owner said just ship it" | Ship with the Test levels block filled in; a candidate line costs one line and blocks nothing. |
 | "Not my job to suggest proofs" | It is: only the owner turns Level 3 on, so only your suggestion puts the choice in front of them. |
 | "Can't run it; treating that as red enough" | Stop and report the blocker. A test you have not watched fail is not a RED. |

@@ -10,6 +10,8 @@ User-invoked AFK executor (renamed from `bc-drain-issues` 2026-11-25; the old na
 
 ## Design decisions
 
+- **A dependency decision is not a test-level decision (item 227).** The builder’s dependency contract consumes `bc-tdd`’s evidence bar and `bc-plan-to-pipeline`’s owner-marked answers. Adequate existing evidence satisfies Level 2 without a dependency or waiver. If the level cannot be met, the builder still follows the dependency decision and waiver gates. [Reading check](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
+
 - **Focused builder checks and handoffs (item 227).** From the [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md), choose checks for affected behavior or project surfaces, not matching filenames. The gate preserves full L1–L3 handoffs and accepts the reasoned short form only outside test-first work; each check reported as run still needs execution evidence. A live driver keeps its preflight contract until the next run. [Pressure results](tests/pressure-verification-sized-to-project-results-2026-12-10.md).
 
 - **Unsupported is not empty (item 222, rigidity and narrowness audit group D).** Keep the two built-in sources; a supported queue with no ready units is empty, while unsupported projects get a diagnostic and the alternate work location if present. The planning-only fallback is not a third source. Resume still uses the recorded source. [Pressure results](tests/pressure-queue-support-2026-12-10.md).

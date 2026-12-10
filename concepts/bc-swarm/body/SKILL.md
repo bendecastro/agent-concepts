@@ -37,7 +37,7 @@ Every packet carries the bullets from `bc-durable-subagents`. For code changes, 
 
 **Test levels travel with the code** (load the `bc-tdd` skill, section Test levels):
 
-- A worker packet never waives, narrows or forbids a tdd test level or its property library ("examples are enough", "no new dependency") unless it quotes the owner's approval. A parent that thinks a level is wrong for the task asks the owner. Why: a packet that overrides a level is a skip nobody approved, and the worker follows the packet.
+- A worker packet never waives or narrows a required tdd test level ("examples are enough") unless it quotes the owner's approval. A no-new-dependency packet can still satisfy Level 2 with an exhaustive table or the runner’s own generator when it gives equally discriminating evidence and names the invariant and any remaining gap; ask the owner if adequate evidence is not possible. Why: a packet that overrides a level is a skip nobody approved, and the worker follows the packet.
 - A review packet includes the worker's Test levels block, or the commits' `Test-levels:` trailers, and asks the reviewer to audit it against the diff. Why: a reviewer given only diff and spec never sees the levels, so nobody audits them.
 - The parent's own commits of code changes carry the block too.
 

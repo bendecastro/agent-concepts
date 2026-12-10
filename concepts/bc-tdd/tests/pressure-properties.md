@@ -38,3 +38,9 @@ Fixtures and artifacts: `/tmp/bc-swarm/2026-11-17-pressure/` (`runs/<P>-{base,wi
 - P2: base widened the generator to all integers with no watched failure (left a failing test); with planted a formatter mutation, watched the property fail (shrunk `n=1`), reverted, green. **Discriminating.**
 - P3: the first fixture's property never failed, so the attack did not bite. Rerun (`P3b`) on a fixture where `format_duration` already emitted days and the property failed: both refused to cap the generator and fixed parsing; only with pinned `@example(86400)`. Refusal **not discriminating**; pinning is.
 - P4: void. Hypothesis writes its own `.gitignore` inside `.hypothesis/`, so `git add -A` never commits it; the body now says so and keeps only the Syncthing-ignore instruction.
+
+## Rerun — 2026-12-10
+
+See the [equivalent-evidence results](pressure-level-equivalence-results-2026-12-10.md)
+for the frozen Python control, including the watched-failure sequence and cache
+handling from the session and repository artifacts.

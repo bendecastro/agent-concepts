@@ -52,7 +52,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
-  Step 2 reads its test levels to find required test libraries; a builder may skip a level only on the owner's words.
+  Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-teach`'s contract — required, when visible-layout hybrid project.
@@ -102,7 +102,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#choose-the-source)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — optional, when the unit needs a dependency the project lacks.
-  The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner; without the line the builder stops the unit with a question. Only a line marked as the owner's answer lets it manage without a test level's library.
+  The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level.
   Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when work-item source.
@@ -113,8 +113,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
 
-- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — optional, when a work item's Dependencies line says to manage without the property library.
-  A `Dependencies:` line marked as the owner's answer, the form bc-plan-to-pipeline writes when the owner answered, counts as quoting the owner for skipping the property library; an unmarked line does not.
+- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
+  A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md#test-levels)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): hands off to this concept — required, when the approved ideas review promoted work items.

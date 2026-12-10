@@ -36,7 +36,7 @@ Explore rough ideas first, ask questions one at a time until every decision is s
 
 ### Test first, and prove the test can fail
 
-When adding a test or changing what an assertion checks, watch it fail for the right reason before making it pass. If the code already works, revert the fix or break the behavior in a disposable copy to show the test catches it, then restore the code and rerun the test. See [how the skills test code](docs/guides/workflows.md#how-the-skills-test-code) for when to add property tests or propose a formal proof.
+When adding a test or changing what an assertion checks, watch it fail for the right reason before making it pass. If the code already works, revert the fix or break the behavior in a disposable copy to show the test catches it, then restore the code and rerun the test. See [how the skills test code](docs/guides/workflows.md#how-the-skills-test-code) for when to test a rule across its inputs or propose a formal proof.
 
 **Skills:** [bc-tdd](concepts/bc-tdd/body/SKILL.md) · [bc-diagnosing-bugs](concepts/bc-diagnosing-bugs/body/SKILL.md)
 

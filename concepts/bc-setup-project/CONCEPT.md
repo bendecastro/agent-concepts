@@ -10,6 +10,8 @@ User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible lay
 
 ## Design decisions
 
+- **The generated validation page follows the Level 2 evidence contract (item 227).** The scaffold consumes `bc-tdd`’s wide-domain property-test default and names what can satisfy the level without a library. The visible-layout test checks this in code, ops and hybrid; Level 3 on and declined formats are unchanged. [Evidence](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
+
 - **Prompt for an audience when changing public instructions (2026-12-10, item 218).** The generated work-item template prompts for two unlike project kinds and what the rule does in each. For unrelated changes the prompt is omitted from the filled item. No work-index schema or pickup rule changes: planning fills the field and the concept workspace checks it with a warning. Covered by the generated-template lifecycle test in [test_visible_layout.py](tests/test_visible_layout.py).
 
 - **Step-cost table (2026-12-10, item 214-plan-around-slow-steps).** Both layouts provide a `## Step costs` table in `.bc-agent/AGENTS.md`. The setup examples include reviews, people, device builds and data jobs so the table fits projects beyond this repository. The visible layout seeds its scaffolded gate and CI as `not measured`; classic vaults have no seeded rows. Setup fills applicable rows from existing records or checks already required, never from a new benchmark. Scaffold reruns leave the project's observations untouched.

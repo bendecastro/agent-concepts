@@ -107,7 +107,7 @@
       "required": true,
       "when": "generated visible-layout validation page",
       "source": "concepts/bc-setup-project/body/scaffold.py",
-      "reason": "The generated test-levels section defers level definitions and the Level 2 trigger to tdd, and its commented Level 3 on/declined lines copy formal.md’s formats."
+      "reason": "The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats."
     },
     {
       "from": "bc-setup-project",
@@ -255,7 +255,7 @@
       "relation": "depends_on_contract",
       "required": true,
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 2 reads its test levels to find required test libraries; a builder may skip a level only on the owner's words."
+      "reason": "Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -521,9 +521,9 @@
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "Spec review of property-based tests, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels",
+      "when": "Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels",
       "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
-      "reason": "Spec checks properties against tdd’s Level 2 rules (weakening or deleting one without owner approval is Critical), audits the Test levels block against the diff, and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical."
+      "reason": "Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical."
     },
     {
       "from": "bc-code-review",
@@ -539,7 +539,7 @@
       "to": "bc-pipeline-to-done",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "recording property fail-first evidence inside a drain",
+      "when": "recording Level 2 fail-first evidence inside a drain",
       "source": "concepts/bc-tdd/body/properties.md#fail-first-for-properties",
       "reason": "Mutation evidence goes in the drain’s existing validation.json, not a new evidence file."
     },
@@ -766,7 +766,7 @@
       "required": true,
       "when": "worker and review packets for code changes, and parent commits",
       "source": "concepts/bc-swarm/body/SKILL.md#what-bc-swarm-packets-add",
-      "reason": "Packets may not waive a tdd level or the property library without quoting the owner; review packets carry the Test levels block or Test-levels trailers for the reviewer to audit."
+      "reason": "Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit."
     },
     {
       "from": "bc-self-improve",
@@ -1070,16 +1070,16 @@
       "required": false,
       "when": "the unit needs a dependency the project lacks",
       "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
-      "reason": "The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner; without the line the builder stops the unit with a question. Only a line marked as the owner's answer lets it manage without a test level's library."
+      "reason": "The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level."
     },
     {
       "from": "bc-tdd",
       "to": "bc-plan-to-pipeline",
       "relation": "depends_on_contract",
       "required": false,
-      "when": "a work item's Dependencies line says to manage without the property library",
+      "when": "a work item's Dependencies line records an explicit Level 2 waiver",
       "source": "concepts/bc-tdd/body/SKILL.md#test-levels",
-      "reason": "A `Dependencies:` line marked as the owner's answer, the form bc-plan-to-pipeline writes when the owner answered, counts as quoting the owner for skipping the property library; an unmarked line does not."
+      "reason": "A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver."
     },
     {
       "from": "bc-setup-project",

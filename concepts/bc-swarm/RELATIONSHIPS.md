@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-tdd`'s contract — required, when worker and review packets for code changes, and parent commits.
-  Packets may not waive a tdd level or the property library without quoting the owner; review packets carry the Test levels block or Test-levels trailers for the reviewer to audit.
+  Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit.
   Source: [body/SKILL.md](body/SKILL.md#what-bc-swarm-packets-add)
 
 - loads `bc-tdd` — required, when worker and review packets for code changes.

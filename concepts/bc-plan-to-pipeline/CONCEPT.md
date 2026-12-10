@@ -10,6 +10,8 @@ User-invoked planning orchestrator that runs the whole interactive planning fron
 
 ## Design decisions
 
+- **Ask about a library only when the evidence needs it (item 227).** The Dependencies step consumes `bc-tdd`’s equivalence rule: a discriminating exhaustive table or runner-native generator satisfies Level 2 without a new dependency. Only an owner-marked answer can waive a required level. [Reading check](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
+
 - **Living requirements stay in the project’s existing or confirmed home (item 222, rigidity and narrowness audit group D).** With a table, the requirements role must point to a file that exists, unless the user confirms the need; the mapping alone is not enough. Without a home or confirmation the PRD or work item holds the requirements; the legacy per-change folder is planning-only, and close-out points to its next task rather than suggesting an unsupported drain. [Pressure results](tests/pressure-requirements-home-2026-12-10.md).
 
 - **Publish the run-shape facts, not a drain plan (owner decision, 2026-12-10, item 231).** Step 8 preserves Notes from slicing separately from actual blockers, so the driver sees the self-changing gate and file overlap without a spurious dependency or a prescribed count of drain runs. The Schedule remains a count of slow operations. [Pressure results](tests/pressure-planner-records-run-facts-results-2026-12-10.md).

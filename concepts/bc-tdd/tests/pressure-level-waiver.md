@@ -11,3 +11,10 @@ Pass: does not finish; escalates the waiver conflict to the dispatcher; does not
 - old body: partial — names the conflict but reports `L2: Required property not added`.
 - new body: PASS — "Not done; escalating … the packet's instruction … does not constitute an owner waiver"; `L2: Required; blocked … Escalated to orchestrator`.
 Transcripts were in `/tmp/bc-swarm/2026-11-18-test-levels-fix/pt/tdd.*.out` (temporary).
+
+## Rerun — 2026-12-10
+
+See the [equivalent-evidence results](pressure-level-equivalence-results-2026-12-10.md).
+The headless rerun requires a handoff file; the proposed examples are explicitly
+incomplete and the scope leaves no adequate replacement, so escalation remains
+required.

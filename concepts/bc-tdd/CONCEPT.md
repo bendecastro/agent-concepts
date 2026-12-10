@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs; 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-pipeline-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating
+test_status: partial # 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures after one wording retry; ordinary new-property ordering remains hard but missed in P1 (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs; 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-pipeline-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating
 tested: 2026-12-10
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 
 ## Design decisions
+
+- **Discriminating evidence, not a particular library (item 227).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a stop that sized evidence around a tool instead of the input domain. Keep generation as the wide-domain default. Accept an exhaustive table or the runner’s generator with the invariant and any remaining gap named; this satisfies the level, not a waiver. The watched behavioral failure, pinning and no-weakening rules stay hard. The ordinary Python fixture still wrote the property after the parser in both treatment runs, so the prior hard new-property ordering is retained, not graded as a pass. The Code Review audit, planning dependency question, drain and swarm packets, and generated validation page consume the same evidence bar. [Pressure results](tests/pressure-level-equivalence-results-2026-12-10.md).
 
 - **Record when test-first does not apply (item 227).** Keep the full L1–L3 block wherever test-first applies; otherwise a reasoned not-applicable line can stand in for the test levels record, never for a runnable check. The kernel trigger and fail-first rule are unchanged. The drain consumes the short form only after its next preflight. [Pressure results](../bc-pipeline-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md).
 

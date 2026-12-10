@@ -44,7 +44,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
 
 - depends on `bc-plan-to-pipeline`'s contract — optional, when the unit needs a dependency the project lacks.
-  The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner; without the line the builder stops the unit with a question. Only a line marked as the owner's answer lets it manage without a test level's library.
+  The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when work-item source.
@@ -93,6 +93,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
 
-- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when recording property fail-first evidence inside a drain.
+- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when recording Level 2 fail-first evidence inside a drain.
   Mutation evidence goes in the drain’s existing validation.json, not a new evidence file.
   Source: [bc-tdd/body/properties.md](../bc-tdd/body/properties.md#fail-first-for-properties)

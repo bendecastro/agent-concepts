@@ -2,9 +2,9 @@
 
 Load this when a change touches logic with a statable rule. The RED/GREEN rules in [SKILL.md](SKILL.md) still apply; this page adds what is specific to properties.
 
-## When a property is required
+## When Level 2 is required
 
-**Required** when the change touches logic whose correct behaviour can be stated as a rule over many inputs:
+Level 2 applies when the change touches logic whose correct behaviour can be stated as a rule across its input domain:
 
 - parsers and formatters (round-trip: `parse(format(x)) == x`);
 - data transforms (invariants preserved: count, set of keys, total);
@@ -14,7 +14,7 @@ Load this when a change touches logic with a statable rule. The RED/GREEN rules 
 
 **Optional** for glue, UI, I/O wiring and configuration. Example-based tests (Level 1) cover those.
 
-If you skip a property on rule-bearing logic, name the rule you could not state. "The examples already pass" is not a reason. Why: examples cover the inputs you thought of; a property searches for the ones you did not.
+Default to property-based tests on wide domains. Why: handpicked examples cover the inputs you thought of; generation searches for the ones you did not. Use an exhaustive table for a bounded domain or the runner’s own generator when it gives equally discriminating evidence. State the invariant and any remaining gap in the L2 line, including whether there is no gap within the supported domain. If a rule cannot be stated, name it. If the level applies and no adequate evidence is possible within scope, escalate; do not silently substitute handpicked examples.
 
 ## Libraries
 
@@ -24,7 +24,7 @@ If you skip a property on rule-bearing logic, name the rule you could not state.
 | JS/TS | fast-check | the project's test command (for example `pnpm test`) |
 | Rust | proptest | `cargo test` |
 
-Properties live in the project's normal suite and run under its existing command; there is no separate gate. Add the library as a dev dependency the first time a project needs it, and add a property-test line to that project's `validation.md` in the same change.
+Level 2 checks run under the project's existing test command; there is no separate gate. When a library is needed and the project authorizes adding it, add it as a dev dependency and record the property-test command in the project's validation conventions.
 
 **Shell is out of scope.** If shell code carries a statable rule, move that logic into Python and test it there.
 
@@ -38,11 +38,11 @@ Use the library's default example count. Do not raise it to look thorough or low
 
 ## Fail-first for properties
 
-A property must be seen failing for the rule it states.
+Every Level 2 check must be seen failing for the rule it states, including an exhaustive table or a runner-native generator.
 
-- **New logic:** write the property first and watch it fail, as with any RED.
-- **Code that already works:** plant a bug that breaks the stated rule (a mutation, for example dropping the last element or flipping a comparison), watch the property catch it, then revert. Use a disposable copy, as for other tests written after the code.
-- **Record the evidence** where you already report validation: the mutation, the failing property and its shrunk counterexample, and the green run after revert. Under `bc-pipeline-to-done` that is `validation.json`; otherwise your report. Do not create a new evidence file.
+- **New logic:** write the property first and watch it fail, as with any RED. If using equivalent evidence, write and watch that check fail first instead.
+- **Code that already works:** plant a bug that breaks the stated rule (a mutation, for example dropping the last element or flipping a comparison), watch the check catch it, then revert. Use a disposable copy, as for other tests written after the code.
+- **Record the evidence** where you already report validation: the mutation, the failing check and input (shrunk when applicable), and the green run after revert. Under `bc-pipeline-to-done` that is `validation.json`; otherwise your report. Do not create a new evidence file.
 
 ## Pin every failure you find
 
