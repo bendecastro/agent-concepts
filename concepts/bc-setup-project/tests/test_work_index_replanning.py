@@ -1,8 +1,11 @@
 """work_index.py `Replanning:` and `Rounds:` lines: Folder column state, the ready-line error, and --json fields."""
+from datetime import date
 import json
 from pathlib import Path
 import subprocess
 import sys
+
+from hypothesis import HealthCheck, example, given, settings, strategies as st
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 AGENTS = "# demo\n\nStages: now, next, later\n"
@@ -70,3 +73,39 @@ def test_json_parses_replanning_and_rounds(tmp_path):
     assert malformed["replanning"] == {"reason": None, "decider": None, "text": "no decider given"}
     assert malformed["rounds"] == {"blocking_reviews": None, "replans": None, "text": "lots"}
     assert items["003-plain"]["replanning"] is None and items["003-plain"]["rounds"] is None
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(reviews=st.integers(0, 100), replans=st.integers(0, 100),
+       suffix=st.sampled_from([".", " (notes)", " [notes].", " . (notes)"]))
+@example(reviews=0, replans=0, suffix=".")
+def test_rounds_accepts_missing_replans_and_trailing_notes(tmp_path, reviews, replans, suffix):
+    short = f"{reviews} blocking reviews{suffix}"
+    full = f"{reviews} blocking reviews, {replans} replans{suffix}"
+    fixture(tmp_path, {"work/2-active/001-short.md": plan(f"Rounds: {short}"),
+                   "work/2-active/002-full.md": plan(f"Rounds: {full}")})
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    assert [item["rounds"] for item in json.loads(result.stdout)["items"]] == [
+        {"blocking_reviews": reviews, "replans": 0, "text": short},
+        {"blocking_reviews": reviews, "replans": replans, "text": full},
+    ]
+
+
+def test_check_reports_malformed_rounds_and_attribution_in_current_archive_only(tmp_path):
+    today = date.today()
+    current = today.strftime("%Y-%m")
+    old = f"{today.year - 1}-{today.month:02d}"
+    bad = plan("Rounds: 1 review, 1 fix", "Built by: model-a, model-b") + "Closed.\n"
+    good = plan("Rounds: 0 blocking reviews (no blocking findings).", "Built by: pi · model:low") + "Closed.\n"
+    fixture(tmp_path, {f"work/3-done/{current}/001-current.md": bad,
+                       f"work/4-dropped/{current}/002-dropped/plan.md": bad,
+                       f"work/3-done/{old}/003-old.md": bad,
+                       f"work/3-done/{current}/004-valid.md": good})
+    assert run(tmp_path).returncode == 0
+    result = run(tmp_path, "--check")
+    assert result.returncode == 1, result.stderr
+    for path in [f"3-done/{current}/001-current.md", f"4-dropped/{current}/002-dropped/plan.md"]:
+        assert f"{path} has a malformed Rounds: line" in result.stderr
+        assert f"{path}: malformed Built by: line" in result.stderr
+    assert "003-old" not in result.stderr and "004-valid" not in result.stderr

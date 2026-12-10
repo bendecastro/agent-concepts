@@ -120,7 +120,8 @@ HEADER_LINES = {"why": "Why", "done_when": "Done when", "stage": "Stage", "block
                 "held_by": "Held by", "built_by": "Built by", "planned_by": "Planned by",
                 "reviewed_by": "Reviewed by"}
 REPLANNING = re.compile(r"^(\S.*?)[ \t]+—[ \t]+decides:[ \t]*(owner|agent)$")
-ROUNDS = re.compile(r"^(\d+) blocking reviews?, (\d+) replans?$")
+ROUNDS = re.compile(r"^(\d+) blocking reviews?(?:, (\d+) replans?)?"
+                    r"(?:\s*\.)?(?:\s*(?:\([^)]*\)|\[[^\]]*\])\.?)?$")
 HELD_BY = re.compile(r"^(\S+) (\S+) since (\d{4}-\d{2}-\d{2} \d{2}:\d{2} (?:UTC|[+-]\d{2}:\d{2}))$")
 AGENT_TOKEN = r"[^\s,:·()\[\]{}<>]+"
 AGENT_ATTRIBUTION = re.compile(rf"(?:{AGENT_TOKEN} · )?{AGENT_TOKEN}(?::{AGENT_TOKEN})?")
@@ -1080,7 +1081,7 @@ def rounds_data(text: str | None) -> dict | None:
     if text is None:
         return None
     match = ROUNDS.match(text)
-    reviews, replans = (int(n) for n in match.groups()) if match else (None, None)
+    reviews, replans = (int(match[1]), int(match[2] or 0)) if match else (None, None)
     return {"blocking_reviews": reviews, "replans": replans, "text": text}
 
 
@@ -1161,19 +1162,27 @@ def closed_item_question_warnings(work: Path, command: list[str], project: str) 
     return warnings
 
 
-def agent_attribution_errors(work: Path) -> list[str]:
-    errors = []
-    for folder in OPEN_FOLDERS:
+def item_header_findings(work: Path) -> tuple[list[Finding], list[str]]:
+    warnings, errors = [], []
+    month = date.today().strftime("%Y-%m")
+    for folder in (*OPEN_FOLDERS, f"3-done/{month}", f"4-dropped/{month}"):
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if not (work / rel).is_file():
                 continue
-            for match in re.finditer(r"^(Built by|Reviewed by):[ \t]*(.*)$", read_text(work / rel), re.M):
+            text = read_text(work / rel)
+            for match in re.finditer(r"^(Built by|Reviewed by|Rounds):[ \t]*(.*)$", text, re.M):
                 label, value = match.groups()
-                if not AGENT_ATTRIBUTION.fullmatch(value.strip()):
+                value = value.strip()
+                if label == "Rounds":
+                    if not ROUNDS.fullmatch(value):
+                        form = "write `Rounds: <n> blocking reviews, <m> replans`"
+                        warnings.append(Finding(("items have a malformed Rounds: line", form), item_name(rel),
+                                                f"{rel} has a malformed Rounds: line; {form}"))
+                elif not AGENT_ATTRIBUTION.fullmatch(value):
                     errors.append(f"{rel}: malformed {label}: line; write `{label}: [<harness> · ]<model>[:<effort>]` "
                                   "with one model and no annotations")
-    return errors
+    return warnings, errors
 
 
 def local_state(folder: str, text: str) -> str:
@@ -1728,13 +1737,14 @@ def main(argv: list[str]) -> int:
         if check:
             dependency_errors, dependency_warnings = missing_dependencies(work)
             evidence_errors, evidence_warnings = closeout_evidence(work, policy, config_bytes) if policy else ([], [])
+            header_warnings, header_errors = item_header_findings(work)
             print_warnings(unplanned_items(work) + held_by_warnings(work) + step_record_warnings(work, policy is not None)
-                           + spent_warnings(work) + dependency_warnings + evidence_warnings, "--verbose" in argv)
+                           + spent_warnings(work) + header_warnings + dependency_warnings + evidence_warnings, "--verbose" in argv)
             if questions:
                 for warning in closed_item_question_warnings(work, *questions):
                     print(f"work-index: warning: {warning}", file=sys.stderr)
             errors = owner_order_errors(work, read_stages(project), kind_bands) + dependency_errors
-            errors += agent_attribution_errors(work) + evidence_errors
+            errors += header_errors + evidence_errors
             if updated != readme:
                 errors.insert(0, f"work/README.md is out of date; run {COMMAND}")
             if errors:

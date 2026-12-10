@@ -116,7 +116,7 @@ Except for `extra`, each value is the text after the label on its line, trimmed,
 
 ## Replanning and Rounds (`replanning`, `rounds`)
 
-`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (a singular `1 blocking review, 1 replan` also parses). The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
+`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (singular counts also parse; an omitted replan count means zero, and a trailing period or note in parentheses or square brackets is accepted). `--check` checks `Rounds:`, `Built by:`, and `Reviewed by:` in open items and both archives for the current month. The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
 
 | Field | Source | Reliability |
 |---|---|---|

@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [204-item-numbers-past-999](2-active/204-item-numbers-past-999.md) | active | — | — | work item names must start with exactly three digits (`work_index.py`, the dashboard reader, and skill text that says `NNN`). | 0/5 |
-| 2 | [205-rounds-line-and-parse-warnings](2-active/205-rounds-line-and-parse-warnings.md) | active | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 1/4 |
+| 2 | [205-rounds-line-and-parse-warnings](2-active/205-rounds-line-and-parse-warnings.md) | active | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 2/4 |
 | 3 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 4/5 |
 
 - [Ideas](0-ideas.md): 12, no review recorded
