@@ -147,3 +147,4 @@
 147. 233-fewer-gates-for-chained-items
 148. 237-full-suite-rule-for-small-projects
 149. 238-safe-runs-footprint-report
+150. 239-house-shape-for-authoring-rules
