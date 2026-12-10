@@ -7,8 +7,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- loads `bc-plan-to-pipeline` — optional, when after a scaffolded filing commits the durable drafts.
-  By default runs bc-plan-to-pipeline from a settled source on each draft, passing the owner's pick and caller's evidence as settled. Leave drafts unplanned if explicitly requested.
+- loads `bc-plan-to-pipeline` — required, when after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning.
+  Runs bc-plan-to-pipeline in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled.
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when filing rejected findings in a project with work items.
@@ -25,8 +25,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence.
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
 
-- incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): loads this concept — required, when after the owner picks which findings to file.
-  Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder.
+- incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): loads this concept — required, when with a work pipeline after the owner picks which findings to file.
+  Uses the shared pick, numbering, index and planning rules. Only picked findings are filed; unpicked and reviewer-rejected candidates stay in the audit run folder. Without a pipeline, nothing is filed outside that folder.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md#report-and-filing)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): loads this concept — optional, when the owner accepts an objection but wants it handled outside the plan.

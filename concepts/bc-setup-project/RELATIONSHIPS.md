@@ -162,7 +162,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-plan-to-pipeline/CONCEPT.md](../bc-plan-to-pipeline/CONCEPT.md)
 
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves research, decisions and requirements in the scaffolded table, with its earlier paths as fallback.
+  Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped.
   Source: [bc-prototype/CONCEPT.md](../bc-prototype/CONCEPT.md)
 
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — optional, when a project has a Step costs table.

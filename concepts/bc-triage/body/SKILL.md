@@ -41,7 +41,7 @@ Category labels: `bug` or `enhancement` when available. A triaged item should ha
 
 ## Show what needs attention
 
-When invoked without a specific request, read the project’s intake source and show oldest-first buckets using its equivalent states:
+When invoked without a specific issue, query the issue tracker and show oldest-first buckets:
 
 1. Unlabeled.
 2. `needs-triage`.

@@ -118,9 +118,10 @@ offer to add `.security-audit/` to the repository's local `.git/info/exclude`
 never commit it, then recheck. Do not follow pre-existing
 symlinks for the output root or run directory; stop if the path escapes the repo.
 
-Without Git, or if the user declines in-repo storage, use an explicitly
-user-approved private folder outside every published tree. Use a new `run-N/`
-there and never commit audit artifacts. Before writing, check that neither the
+Without Git, or if the user declines in-repo storage (including a necessary
+local exclude edit), skip the Git destination. Use an explicitly user-approved
+private folder outside every published tree, with `run-N/` for the next unused
+positive integer; never commit audit artifacts. Before writing, check that neither the
 root nor the run path follows a pre-existing symlink and that the resolved run
 path stays within the approved private folder. The home directory root and
 shared temp locations such as `/tmp` are not eligible. Without a safe approved

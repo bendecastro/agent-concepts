@@ -15,8 +15,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-file-findings` — required, when after the owner picks which findings to file.
-  Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder.
+- loads `bc-file-findings` — required, when with a work pipeline after the owner picks which findings to file.
+  Uses the shared pick, numbering, index and planning rules. Only picked findings are filed; unpicked and reviewer-rejected candidates stay in the audit run folder. Without a pipeline, nothing is filed outside that folder.
   Source: [body/SKILL.md](body/SKILL.md#report-and-filing)
 
 - loads `bc-security-audit` — required, when every council security audit.

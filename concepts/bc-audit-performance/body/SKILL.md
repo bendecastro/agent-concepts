@@ -79,7 +79,7 @@ Load `bc-file-findings` and follow it. Chosen findings become items in work-draf
 
 1. **Benchmark first** — build a repeatable workload and record a baseline before changing production code. If the baseline already meets the journey's target at the largest size, stop, record the measurement, and move the item to work-dropped (archive placement per the project's work-item rules) with that measurement as the reason.
 2. **Implement** — sliced design steps for Structural refactor or an explicit `bc-optimize-code` measured loop for Hot-path tuning.
-3. **Lock with `bc-performance-guardrails`** — add the static, artifact or dynamic check from the card and record or tighten the limit in `docs/guardrails/README.md` in the same change.
+3. **Lock with `bc-performance-guardrails`** — add the static, artifact or dynamic check from the card and record or tighten the limit in the project’s guardrail home (default: `docs/guardrails/README.md`) in the same change.
 
 **Never drop stage 1 or stage 3 from a filed performance item**, even for an obvious fix or a request to skip them. Why: the obvious fix can miss the bottleneck or regress silently. Keep all three at filing; any later waiver after the owner sees the risk needs a durable decision record.
 

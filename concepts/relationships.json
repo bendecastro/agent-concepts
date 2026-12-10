@@ -613,7 +613,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-prototype/CONCEPT.md",
-      "reason": "Resolves research, decisions and requirements in the scaffolded table, with its earlier paths as fallback."
+      "reason": "Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped."
     },
     {
       "from": "bc-handoff",
@@ -1032,6 +1032,15 @@
       "to": "bc-plan-to-pipeline",
       "relation": "depends_on_contract",
       "required": true,
+      "when": "selecting a queue when the planner's fallback tasks.md exists",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#choose-the-source",
+      "reason": "The planner's fallback tasks.md is planning-only, not a drain queue; report it as alternate work when neither supported source exists."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-plan-to-pipeline",
+      "relation": "depends_on_contract",
+      "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/body/source-issues.md#select",
       "reason": "Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
@@ -1435,9 +1444,9 @@
       "to": "bc-file-findings",
       "relation": "loads",
       "required": true,
-      "when": "after the owner picks which findings to file",
+      "when": "with a work pipeline after the owner picks which findings to file",
       "source": "concepts/bc-council-audit-security/body/SKILL.md#report-and-filing",
-      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder."
+      "reason": "Uses the shared pick, numbering, index and planning rules. Only picked findings are filed; unpicked and reviewer-rejected candidates stay in the audit run folder. Without a pipeline, nothing is filed outside that folder."
     },
     {
       "from": "bc-self-improve",
@@ -1470,10 +1479,10 @@
       "from": "bc-file-findings",
       "to": "bc-plan-to-pipeline",
       "relation": "loads",
-      "required": false,
-      "when": "after a scaffolded filing commits the durable drafts",
+      "required": true,
+      "when": "after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning",
       "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
-      "reason": "By default runs bc-plan-to-pipeline from a settled source on each draft, passing the owner's pick and caller's evidence as settled. Leave drafts unplanned if explicitly requested."
+      "reason": "Runs bc-plan-to-pipeline in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled."
     },
     {
       "from": "bc-wiki-maintain",
@@ -1635,7 +1644,7 @@
       "required": true,
       "when": "naming the check per card and closing every filed performance item",
       "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
-      "reason": "Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails."
+      "reason": "Guardrail classification and ratcheting in the project's existing guardrail home (or the default page) have one home in bc-performance-guardrails."
     },
     {
       "from": "bc-audit-performance",

@@ -20,7 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
 - hands off to `bc-performance-guardrails` — required, when naming the check per card and closing every filed performance item.
-  Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails.
+  Guardrail classification and ratcheting in the project's existing guardrail home (or the default page) have one home in bc-performance-guardrails.
   Source: [body/SKILL.md](body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
 - hands off to `bc-plan-to-pipeline` — required, when planning filed Structural refactor items.

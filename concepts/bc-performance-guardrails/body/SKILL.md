@@ -11,7 +11,7 @@ A guardrail is a limit on how fast, small, lean or well-structured a project mus
 
 Read the project's existing home for targets, budgets and checks first, whether that is documentation, CI config or a benchmark config. Only when no home exists, default to `docs/guardrails/README.md`: copy `GUARDRAILS_README` from `bc-setup-project`'s `body/scaffold.py`; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Who chooses a limit, Where a rule lives, How to measure, Targets, Budgets and Checks. By default give the initial template its own commit so it is distinguishable from the limits and checks added next; follow the project's commit practice instead when it differs. Then add the setup checks in [Setup checks](#setup-checks).
 
-Run checks through the project's existing validation entry point (CI job, make target, benchmark command or gate script); add no separate runner. If there is no entry point, offer `scripts/gate` as a default and give the exact check command if it is not adopted. Keep design-consistency rules in the project's design home (default: `docs/design/README.md`); link there rather than copying them.
+Run checks through the project's existing validation entry point (CI job, make target, benchmark command or gate script); add no separate runner. Keep design-consistency rules in the project's design home (default: `docs/design/README.md`); link there rather than copying them.
 
 ## Where a rule lives
 
@@ -42,7 +42,7 @@ Do not ask the owner for a number. Choose it yourself, record it as the agent's 
 
 ## Write path
 
-Record every limit and check in that guardrail home: the measure, the limit, its source (a measurement with its date and run count, a guideline link, or a past bug) and who chose it (agent or owner). For each check, record its cadence and cost per run, separately for short and full forms. The limit record lands in the same change as the check that enforces it. Why: a line without a check is a wish, and a check without a line is a number nobody can find or change.
+Record every limit and check in that guardrail home: the measure, the limit, its source (a measurement with its date and run count, a guideline link, or a past bug) and who chose it (agent or owner). For each check, record its cadence and cost per run, separately for short and full forms. The limit record lands in the same commit as the check that enforces it. Why: a line without a check is a wish, and a check without a line is a number nobody can find or change.
 
 Pages state current values only: one fact per line, no history. Link the decision log for why an owner limit is what it is.
 

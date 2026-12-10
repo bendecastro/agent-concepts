@@ -22,7 +22,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): hands off to this concept — required, when naming the check per card and closing every filed performance item.
-  Guardrail classification and docs/guardrails/README.md ratcheting have one home in bc-performance-guardrails.
+  Guardrail classification and ratcheting in the project's existing guardrail home (or the default page) have one home in bc-performance-guardrails.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table)
 
 - incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when diagnosing a slowdown before changing code.

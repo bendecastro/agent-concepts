@@ -15,7 +15,7 @@ If the project still uses the legacy `work-planned` role or `work/1-planned/` fo
 
 The drain supports two queue sources. Each source page owns choosing, claim key, contract, parking and finishing for its units:
 
-- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md"). If it has items in work-ready, use the source's eligibility rules.
+- **Work items** — [source-work-items.md](source-work-items.md): the project keeps a `work/` pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`). If it has items in work-ready, use the source's eligibility rules.
 - **Issues** — [source-issues.md](source-issues.md): the project has a GitHub remote. Readiness comes from `ready-for-agent` or `rework-for-agent` issues. Without a GitHub remote there is no issue source: do not query it or ask about it.
 
 On resume, use the source recorded in the existing run manifest even if no units are still ready. Otherwise, if only one source has ready units, use it. If both do, ask the owner which to drain before preflight. If a supported source exists but none has ready units, report an empty queue and stop. Read only the chosen source page.

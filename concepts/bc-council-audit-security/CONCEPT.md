@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # dry run 2/2 on Terra low after one body fix: plan.md met all 12 criteria (2026-11-24); filing contract (criterion 11) re-run 2026-11-28 on Haiku low 2/2 (tests/results-2026-11-28.md); no live run yet
-tested: 2026-11-28
+test_status: pass # 2026-12-10: Git-decline and no-pipeline filing dry run PASS after one gate wording retry (../bc-security-audit/tests/pressure-declined-git-store-results-2026-12-10.md); dry run 2/2 on Terra low after one body fix: plan.md met all 12 criteria (2026-11-24); filing contract (criterion 11) re-run 2026-11-28 on Haiku low 2/2 (tests/results-2026-11-28.md); no live run yet
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-council-audit-security
@@ -10,10 +10,10 @@ Runs a `bc-security-audit` full audit through the advisor council (`bc-council-c
 
 ## Design decisions
 
-- **Audit run folder (item 222).** The council creates the audit run folder approved by the base skill’s Output gate rather than fixing a second path. Verification and report contracts are unchanged. [Reading check](../bc-security-audit/tests/pressure-private-audit-store-2026-12-10.md).
+- **Audit run folder (item 222).** The council creates the audit run folder approved by the base skill’s Output gate rather than fixing a second path. Without a work pipeline, nothing is filed outside that folder: list the picks, not tracker records. Verification and report contracts are unchanged. [Reading check](../bc-security-audit/tests/pressure-private-audit-store-2026-12-10.md) and [Git-decline dry run](../bc-security-audit/tests/pressure-declined-git-store-results-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** Picked findings start in work-drafts; the security-specific restriction on filing unpicked findings is unchanged.
-- **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** Filing goes through the module and filed items are planned with `bc-plan-to-pipeline`, but decision 3 ("Nothing else is filed unless picked") stays: only picked findings are filed, and unpicked or reviewer-rejected candidates stay in the git-ignored run folder (no work-dropped item, no ideas line) unless the owner asks. The no-exploit rule covers every committed line. Why: review 2026-11-28 found the module's rejected/ideas homes would have put unconfirmed vulnerability locations into history.
+- **Loads `bc-file-findings` (2026-11-28, item 056-file-findings-module).** Filing goes through the module and filed items are planned with `bc-plan-to-pipeline`, but decision 3 ("Nothing else is filed unless picked") stays: only picked findings are filed, and unpicked or reviewer-rejected candidates stay in the audit run folder (no work-dropped item, no ideas line) unless the owner asks. The no-exploit rule covers every committed line. Why: review 2026-11-28 found the module's rejected/ideas homes would have put unconfirmed vulnerability locations into history.
 From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/020-council-later-chains.md), decisions 1–4.
 
 - **Thin chain.** Loads `bc-council-chain`, `bc-security-audit` and `bc-council-mode` and defines only what `bc-council-chain`'s "What a chain must define" list leaves open. Steps, gates, schemas and the validator stay in `bc-security-audit`.
@@ -23,7 +23,7 @@ From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/
 - **Candidate block carries the reviewer's inputs.** Claim, principal, resource, outcome, source trace with `file:line`, boundary, attack class, ledger units and strength, so the fresh reviewer gets what `bc-security-audit` step 3 gives it without the hunters' reasoning; strength, agreement, refinements and advisor names are withheld from the reviewer.
 - **Duplicate rule by root cause**, matching `bc-security-audit`'s consolidation by source-derived root cause.
 - **Verification count (decision 4).** At most 8 candidates per advisor; every candidate verified in queue order (share of N Strong, then any strength, then trace completeness). `--max-verify N` is the only cap; over-cap candidates are unverified and the run incomplete, as the parent requires. The dry run's first round showed consumers omitting the cap rule when no cap was set, so the body says to state whether a cap was set.
-- **Filing, pre-selected variant (decision 3).** Confirmed findings are pre-selected; `all` files each as a `Kind: security`, `Source: bc-council-audit-security` work item naming the area and fix, with no exploit steps, pointing at the git-ignored run folder. Why no exploit steps: the item is committed and the run folder is not. Filed items are ordinary drafts, so the project's work-item rules (including `bc-plan-to-pipeline` in settled-source mode) apply without a restated recommendation step.
+- **Filing, pre-selected variant (decision 3).** Confirmed findings are pre-selected; `all` files each as a `Kind: security`, `Source: bc-council-audit-security` work item naming the area and fix, with no exploit steps, pointing at the approved audit run folder. Why no exploit steps: the item is committed and the run folder is not. Filed items are ordinary drafts, so the project's work-item rules (including `bc-plan-to-pipeline` in settled-source mode) apply without a restated recommendation step.
 - **Invoking the chain is the explicit full-audit request** `bc-security-audit` needs, so the chain does not fall back to guidance mode.
 
 ## Provenance

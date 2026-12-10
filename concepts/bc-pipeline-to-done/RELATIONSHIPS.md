@@ -35,6 +35,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [body/source-issues.md](body/source-issues.md#select)
 
+- depends on `bc-plan-to-pipeline`'s contract — required, when selecting a queue when the planner's fallback tasks.md exists.
+  The planner's fallback tasks.md is planning-only, not a drain queue; report it as alternate work when neither supported source exists.
+  Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
+
 - depends on `bc-plan-to-pipeline`'s contract — optional, when the unit needs a dependency the project lacks.
   The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner; without the line the builder stops the unit with a question. Only a line marked as the owner's answer lets it manage without a test level's library.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)

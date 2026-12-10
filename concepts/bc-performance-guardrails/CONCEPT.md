@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: existing guardrail home PASS (tests/pressure-existing-guardrail-home-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
+test_status: pass # 2026-12-10: existing guardrail home and single-commit seed dry run PASS (tests/pressure-existing-guardrail-home-2026-12-10.md; tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four
 tested: 2026-12-10
 deployed: yes
 ---
@@ -8,7 +8,7 @@ deployed: yes
 
 ## What it is
 
-- **Use the project’s homes and validation first (item 222, rigidity and narrowness audit group D).** The scaffold page is a fallback, not an additional source of truth. A separate seed commit is a default so readers can distinguish the template from the first limits/checks; the limit and its enforcement still land together. The GitLab fixture used its CI budget and existing make target. [Pressure results](tests/pressure-existing-guardrail-home-2026-12-10.md).
+- **Use the project’s homes and validation first (item 222, rigidity and narrowness audit group D).** The scaffold page is a fallback, not an additional source of truth. A separate seed commit is a default so readers can distinguish the template from the first limits/checks; the limit and its enforcement still land in the same commit. Prefer an existing validation entry point; this rule adds no setup branch for projects without one. The GitLab fixture used its CI budget and existing make target. [Pressure results](tests/pressure-existing-guardrail-home-2026-12-10.md).
 
 One method for every guardrail in a project: performance budgets (limits on time, bytes or memory), fitness functions (checks for a structural property) and the ratchet that keeps both from getting worse. Use the project’s existing home for targets, budgets and checks (default: `docs/guardrails/README.md`); checks run through the project’s existing validation entry point at the cadence their risks need. Performance is the first and most detailed part. The lean entry links [measuring.md](body/measuring.md) (runs, noise, ratchet) and [targets.md](body/targets.md) (published user-facing defaults).
 

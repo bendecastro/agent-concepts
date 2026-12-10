@@ -10,6 +10,7 @@ User-invoked throwaway exploration step for design uncertainty: build a small ru
 
 ## Design decisions
 
+- **A user-named verdict destination overrides the default (item 222 review).** With a scaffold table, report where later work looks (the research role) and offer to move the writeup.
 - **Verdict follows the project’s record home (item 222).** The dated research folder is the scaffold default. Keep the verdict in the project’s own research or decision record otherwise; the scratch prototype is not a requirements source. [Pressure results](tests/pressure-existing-verdict-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** File a picked prototype follow-up in work-drafts before planning it; the verdict itself does not make an item ready.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: private audit store PASS (tests/pressure-private-audit-store-2026-12-10.md)
+test_status: pass # 2026-12-10: private audit store and Git-decline retry PASS (tests/pressure-private-audit-store-2026-12-10.md; tests/pressure-declined-git-store-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---

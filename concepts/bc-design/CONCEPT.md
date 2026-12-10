@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: existing design home PASS (tests/pressure-existing-design-home-2026-12-10.md)
+test_status: partial # 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---

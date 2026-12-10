@@ -77,8 +77,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Slicing runs in bc-plan-to-pipeline's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
-- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — optional, when after a scaffolded filing commits the durable drafts.
-  By default runs bc-plan-to-pipeline from a settled source on each draft, passing the owner's pick and caller's evidence as settled. Leave drafts unplanned if explicitly requested.
+- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — required, when after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning.
+  Runs bc-plan-to-pipeline in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
 
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): hands off to this concept — required, when after filing into a project work pipeline.
@@ -96,6 +96,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [bc-pipeline-to-done/body/source-issues.md](../bc-pipeline-to-done/body/source-issues.md#select)
+
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when selecting a queue when the planner's fallback tasks.md exists.
+  The planner's fallback tasks.md is planning-only, not a drain queue; report it as alternate work when neither supported source exists.
+  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#choose-the-source)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — optional, when the unit needs a dependency the project lacks.
   The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner; without the line the builder stops the unit with a question. Only a line marked as the owner's answer lets it manage without a test level's library.
