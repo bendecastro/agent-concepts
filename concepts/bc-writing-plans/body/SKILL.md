@@ -9,7 +9,9 @@ Write plans for a capable engineer or fresh agent with little project context. T
 
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
-Plans must be storage-safe: every command follows `bc-safe-runs`, worktree cleanup comes only after proving the work's commits are in `HEAD`, and the plan has targeted task checks plus one shared baseline and one landing run of the full suite. Why: unsafe commands in plans become unsafe execution.
+Plans must be storage-safe: every command follows `bc-safe-runs`, and worktree cleanup comes only after proving the work's commits are in `HEAD`. Why: unsafe commands in plans become unsafe execution.
+
+Name the project's own targeted check for each task and one whole-result check for landing: a suite, link check, dry run, preview, or the project's equivalent. If it produces a preview or dry-run output, name what to inspect in that output. If the result needs a before/after comparison, name what to capture before changes; otherwise omit the baseline. Why: task checks catch local mistakes quickly; one shared landing check catches interactions without making every task repeat it.
 
 ## Scope gate
 
@@ -27,7 +29,7 @@ Use the project’s stated plan location. If none exists, suggest `docs/plans/YY
 **Goal:** <one sentence>
 **Architecture:** <2–3 sentences about the approach and boundaries>
 **Tech stack:** <relevant project tools/libraries>
-**Execution note:** Work task-by-task. Use TDD where behavior changes. Verify and commit each task independently.
+**Execution note:** Work task-by-task. Use TDD where behavior changes. Verify each task and use the project's checkpoint.
 
 ---
 ```
@@ -46,7 +48,7 @@ Prefer well-bounded files with clear interfaces. Follow existing project pattern
 
 ## Task shape
 
-Each task should be small enough to implement, verify, and commit independently. Use checkbox steps.
+Each task should be small enough to implement and verify independently. Use checkbox steps. Include a task commit command with explicit paths only if the project commits per task; otherwise name its checkpoint (for example, review the combined diff before a squash).
 
 For code changes, include:
 
@@ -54,7 +56,6 @@ For code changes, include:
 - Command to run and expected failure.
 - Minimal implementation shape or exact code when known.
 - Command to verify green.
-- Commit command with explicit paths.
 
 Never write placeholders: `TBD`, `TODO`, “add appropriate error handling”, “write tests for this”, “similar to above”, or references to functions/types not defined by earlier tasks.
 

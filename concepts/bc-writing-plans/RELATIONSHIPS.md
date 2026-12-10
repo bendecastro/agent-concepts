@@ -17,4 +17,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-None.
+- incoming from [bc-executing-plans](../bc-executing-plans/RELATIONSHIPS.md): depends on this concept's contract — required, when running the plan's verification and checkpoints.
+  The plan names each targeted check, one shared whole-result check, any baseline needed for comparison, and the project's checkpoint. The executor uses these without imposing a test runner or commit cadence.
+  Source: [bc-executing-plans/CONCEPT.md](../bc-executing-plans/CONCEPT.md#design-decisions)

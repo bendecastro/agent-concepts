@@ -1251,6 +1251,15 @@
       "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
     },
     {
+      "from": "bc-executing-plans",
+      "to": "bc-writing-plans",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "running the plan's verification and checkpoints",
+      "source": "concepts/bc-executing-plans/CONCEPT.md#design-decisions",
+      "reason": "The plan names each targeted check, one shared whole-result check, any baseline needed for comparison, and the project's checkpoint. The executor uses these without imposing a test runner or commit cadence."
+    },
+    {
       "from": "bc-writing-plans",
       "to": "bc-safe-runs",
       "relation": "loads",

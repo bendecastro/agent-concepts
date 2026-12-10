@@ -9,7 +9,7 @@ Execute written plans deliberately: review the plan, verify preconditions, compl
 
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
-Run targeted checks per task and one shared landing run of the full suite. Why: task-by-task execution must not duplicate full suites.
+Run the plan's targeted checks per task and its one shared whole-result check at landing, using the project's own checks. Inspect the landing output; generating a preview or dry run is not the same as checking its result. Capture the before-change baseline only if the plan needs a comparison. Why: verify the combined result without repeating that check for every task.
 
 ## Preflight
 
@@ -26,8 +26,8 @@ For each task:
 1. Mark the task in progress.
 2. Follow the plan steps in order.
 3. If behavior changes, keep the red-green-refactor order unless the plan explicitly justifies another verified path.
-4. Run the specified verification and read the output.
-5. Commit only the files authored for that task when the repo’s instructions require commits.
+4. Run the task's targeted check and read the output.
+5. If the project commits per task, commit only the files authored for that task; otherwise follow the project's checkpoint without making per-task commits.
 6. Mark complete only after evidence supports it.
 
 ## Stop and ask when

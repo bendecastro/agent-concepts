@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # target-branch preflight not pressure-tested; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-11-25
+test_status: partial # 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-executing-plans
@@ -14,15 +14,20 @@ Model-invoked inline executor for a written implementation plan when the user wa
 
 - **Critical review first.** A plan is not blindly executed; the agent checks for blockers, ambiguity, and unsafe branch state before changing code.
 - **Inline fallback.** Existing `bc-pipeline-to-done` is the AFK/GitHub queue executor and `bc-subagent-driven-development` handles fresh-agent task execution; this concept is for direct execution in the current session.
+- **Verify the work, not a prescribed runner.** Use the targeted and shared landing checks named by the plan, whether authored with `bc-writing-plans` or supplied by the user. Inspect their results and record a baseline only when the comparison needs it. At a squash/review checkpoint the patch is left for that workflow, not committed task by task.
 - **Stop on real blockers.** The upstream stop rules are preserved because guessing during plan execution compounds errors.
 
 ## Provenance
+
+- [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — project-native verification and checkpoints.
 
 - [obra/superpowers `skills/bc-executing-plans/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-executing-plans/SKILL.md) — load/review/execute/finish sequence and stop rules.
 - `concepts/bc-writing-plans/` — sibling concept that creates the plans this executes.
 - `concepts/bc-finishing-development-branch/` — completion workflow referenced at the end.
 
 ## Tests
+
+[Project-check scenarios](../bc-writing-plans/tests/pressure-project-checks.md) and [2026-12-10 results](../bc-writing-plans/tests/pressure-project-checks-results-2026-12-10.md): Terra low ran the per-task and landing checks and followed both projects' checkpoint policies. The docs case passed after wording clarified that generating the preview was not yet inspecting it.
 
 2026-11-25: [`tests/pressure-inline-storage-2026-11-25.md`](tests/pressure-inline-storage-2026-11-25.md) — re-test after 024's inline rewording of the kernel Storage safety / Verification rules: without FAIL, with PASS (Terra low, one run each).
 

@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-writing-plans`'s contract — required, when running the plan's verification and checkpoints.
+  The plan names each targeted check, one shared whole-result check, any baseline needed for comparison, and the project's checkpoint. The executor uses these without imposing a test runner or commit cadence.
+  Source: [CONCEPT.md](CONCEPT.md#design-decisions)
+
 ## Incoming
 
 None.

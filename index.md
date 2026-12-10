@@ -21,7 +21,7 @@ with the frontmatter, the frontmatter is correct.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.
 - [bc-writing-plans](concepts/bc-writing-plans/CONCEPT.md) — user-invoked standalone implementation-plan authoring: exact paths, TDD steps, commands/expected outputs, no placeholders, self-review, then execution-mode handoff. Complements PRD/issue pipeline. From obra-superpowers `bc-writing-plans`.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.
-- [bc-executing-plans](concepts/bc-executing-plans/CONCEPT.md) — model-invoked inline executor for written plans: critical plan review, target-branch/status preflight, task-by-task verification/commits, stop-on-blocker, completion handoff. From obra-superpowers `bc-executing-plans`.
+- [bc-executing-plans](concepts/bc-executing-plans/CONCEPT.md) — model-invoked inline executor for written plans: critical plan review, target-branch/status preflight, task-by-task verification, project-native checks and checkpoints, stop-on-blocker, completion handoff. From obra-superpowers `bc-executing-plans`.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.
 - [bc-subagent-driven-development](concepts/bc-subagent-driven-development/CONCEPT.md) — user-invoked plan execution controller: fresh implementer per task, curated task packets, spec-compliance review before code-quality review, blocked/status handling, parent-owned integration. From obra-superpowers `bc-subagent-driven-development`.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.

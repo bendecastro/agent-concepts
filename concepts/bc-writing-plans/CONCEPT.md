@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-25 inline storage-safe plan rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run
-tested: 2026-11-25
+test_status: partial # 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-writing-plans
@@ -14,15 +14,20 @@ User-invoked implementation-plan authoring skill for turning an approved spec or
 
 - **Plain plan, not PRD/issue publishing.** Existing `bc-prd-drafting` and `bc-plan-slicing` cover the GitHub pipeline; this concept covers standalone local implementation plans.
 - **Agent-ready detail.** The body preserves upstream insistence on exact paths, commands, expected outputs, and code snippets because plans are often executed by fresh agents with no context.
+- **Verification follows the project.** Name a targeted check per task and one check for the combined result. Capture a baseline only for a comparison; name what to inspect if a check produces a preview or dry run. The project's checkpoint determines whether a task contains a commit command.
 - **No placeholder plans.** Placeholder bans are retained as a gate: a vague plan is worse than no handoff.
 
 ## Provenance
+
+- [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — project-native verification and checkpoints.
 
 - [obra/superpowers `skills/bc-writing-plans/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-writing-plans/SKILL.md) — plan structure, task granularity, no-placeholder rule, self-review checklist.
 - [obra/superpowers `skills/bc-writing-plans/plan-document-reviewer-prompt.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-writing-plans/plan-document-reviewer-prompt.md) — reviewer mindset referenced but not copied into body.
 - `concepts/bc-plan-slicing/` and `concepts/bc-prd-drafting/` — local GitHub-oriented sibling concepts.
 
 ## Tests
+
+[Project-check scenarios](tests/pressure-project-checks.md) and [2026-12-10 results](tests/pressure-project-checks-results-2026-12-10.md): Terra low named and ran the code baseline, targeted checks and task commits, and used a link/preview and squash checkpoint on a docs site. Both passed with the final wording, neither blind.
 
 2026-11-25: the inline storage/verification wording from work item 024 (it replaced links to the kernel) re-tested on Terra low, storage scenario 1 plus /tmp scratch: without FAIL, with PASS, no body fix — `tests/pressure-024-rewording-2026-11-25.md`.
 
