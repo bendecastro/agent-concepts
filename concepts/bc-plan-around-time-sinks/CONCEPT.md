@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: not-run
-tested: never
+test_status: fail
+tested: 2026-12-10
 deployed: no
 ---
 # Concept: bc-plan-around-time-sinks
@@ -23,4 +23,4 @@ Model-invoked planning for elapsed time and rework, including when no orchestrat
 
 ## Tests and deployment
 
-Fake-clock pressure tests are planned in the work item. Not deployed until their bar is met; then use the common skill install paths.
+The [fake-clock pressure test](tests/pressure-fake-clock-results-2026-12-10.md) missed the two-of-three timing or rework bar. The concept remains undeployed pending the owner's decision to drop or replan it.

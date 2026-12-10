@@ -15,7 +15,7 @@ Nothing. Every deployed concept has a recorded run.
 
 | concept | kind | test status | tested |
 |---|---|---|---|
-| [bc-plan-around-time-sinks](../concepts/bc-plan-around-time-sinks/CONCEPT.md) | pressure | not-run | never |
+| [bc-plan-around-time-sinks](../concepts/bc-plan-around-time-sinks/CONCEPT.md) | pressure | fail | 2026-12-10 |
 
 ## Deployed with a known gap (33)
 
