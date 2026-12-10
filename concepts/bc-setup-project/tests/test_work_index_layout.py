@@ -109,3 +109,18 @@ def test_month_shaped_item_name_is_recognized_in_open_and_month_folders(tmp_path
     result = run(tmp_path, "--json", "--no-history")
     assert result.returncode == 0, result.stderr
     assert [i["name"] for i in json.loads(result.stdout)["items"]] == ["1000-01", "1001-02"]
+
+
+@pytest.mark.parametrize("first, second", [
+    ("1-drafts/010-first.md", "2-active/010-second/plan.md"),
+    ("1-ready/010-first.md", "3-done/2026-11/010-second/plan.md"),
+    ("3-done/2026-11/010-first.md", "4-dropped/2026-11/0010-second/plan.md"),
+])
+def test_check_rejects_duplicate_item_numbers_even_with_different_slugs(tmp_path, first, second):
+    plan = PLAN + "Planned: 2026-11-01\nDependencies: none new\n\n## Outcome\n\nRecorded.\n"
+    project(tmp_path, {first: plan, second: plan})
+    assert run(tmp_path).returncode == 0
+    result = run(tmp_path, "--check")
+    assert result.returncode == 1, result.stderr
+    assert any("duplicate item number 010" in line and first in line and second in line
+               for line in result.stderr.splitlines()), result.stderr

@@ -445,6 +445,21 @@ def closed_item_errors(work: Path) -> list[str]:
     return errors
 
 
+def duplicate_item_number_errors(work: Path) -> list[str]:
+    seen: dict[int, str] = {}
+    errors = []
+    folders = [*OPEN_FOLDERS, *archive_folders(work, "3-done"), *archive_folders(work, "4-dropped")]
+    for folder in folders:
+        for name in entries(work, folder):
+            number, _ = item_sort_key(name)
+            rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
+            if number in seen:
+                errors.append(f"duplicate item number {number:03d}: {seen[number]} and {rel}")
+            else:
+                seen[number] = rel
+    return errors
+
+
 def closed_names(work: Path) -> dict[str, str]:
     """Map each done or dropped item name to its status folder."""
     names = {}
@@ -1736,7 +1751,7 @@ def main(argv: list[str]) -> int:
         if check:
             if entries(work, "1-planned") or ((work / "1-planned").is_dir() and not uses_new_layout(work)):
                 print("work-index: legacy work/1-planned/ layout; migrate with scaffold.py --migrate-work-layout", file=sys.stderr)
-            closure_errors = closed_item_errors(work)
+            closure_errors = closed_item_errors(work) + duplicate_item_number_errors(work)
         kind_bands = read_kind_order(project)
         block = build_block(work, read_stages(project), kind_bands)
         readme_path = work / "README.md"
