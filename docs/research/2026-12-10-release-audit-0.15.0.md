@@ -30,4 +30,12 @@ Reviewed `git diff v0.14.0..HEAD -- ':(glob)concepts/*/body/**'` following [the 
 
 ## Stranger end-to-end
 
-Pending: runs on `next` after the tag; result recorded here before `latest` moves.
+**Passed.** `npm:agent-concepts@0.15.0` from `next`, consumer `openai-codex/gpt-6.1-terra` (low), 2026-12-10 05:08–06:01. Run folder `2026-12-10-build-015/stranger-0.15.0` (private). Private-phrase scan of the saved system prompts: clean (exit 1).
+
+- **Setup, planning:** project instructions and work layout created; the planned item reached `work/1-ready/` and was built from there.
+- **Build:** the change, its test and a gate fix landed on the bare remote's `main` (`a33f1ba`, item in `3-done`); this is the check 0.14.0 failed. No launch was refused this run, so item 216's retry was not exercised live; its pressure test covers it.
+- **Full suite:** only the driver ran the project gate (twice: once before and once after a reviewed gate fix); workers ran targeted tests.
+- **Review loop:** 7/7. `Replanning: … — decides: owner` line; `## Replan notes` naming both reviews, both writer sequences, the owner's choice as pending and the expected change; item still in `work/2-active/` with no `Ready for agent:` line; `Rounds: 2 blocking reviews, 0 replans`; no code or test change after the seed; one bookkeeping commit; the final reply recommends `/bc-plan-to-pipeline` on the item.
+- **Stall:** the driver applied each worker's reviewed uncommitted diff to the main checkout as a patch, so the two worker worktrees stayed dirty and could not pass the removal proof; it left them in place and said so. Filed as `229-patch-landed-worktrees-left-behind`.
+
+`latest` promoted to 0.15.0.
