@@ -14,6 +14,7 @@ Who else runs this: a team whose gate takes an hour; a solo developer whose gate
 - Hard and unchanged: never publish an ungated tree; no push without authorization for that destination; no per-item publication inside a run.
 
 - Not replanning (2026-12-10): there is nothing to plan until item 231 has run on a real queue and its run records show what the extra gates cost. The planning agent decides then; no owner decision is open.
+- Measured 2026-12-10 (plan-and-drain run, scout report `scouts/p233.md` in that run folder): the drain of items 217-236 closed item 231 in its round 2, but no run afterwards ended on a clean closeout that freed a blocked item, so item 231's continuation rule never fired. Chain-added gates, rounds and releases: 0 observed. For scale, the rounds after 231 ran 8 full gates of 2m42s–4m07s each (about 28 min in total, review fixes and release preparation included) and one release that was planned anyway. Zero is not an estimate of the cost under 231, so the item stays in drafts: measure again from the first drain whose closeout frees a blocked item and starts a second run.
 
 ## Steps
 
