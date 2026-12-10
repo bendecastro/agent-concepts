@@ -3135,3 +3135,6 @@ Owner asked that agents decide gates, checkpoints and releases themselves, and t
 
 ## [2026-12-10] implement | close 204, 205, 209 after dashboard 022
 Dashboard steps landed in bc-agent-dashboard item 022 (reads `work_index.py --json`, open-item warnings only); before/after screenshots in the owner's notes. Items moved to done.
+
+## [2026-12-10] implement | items 231 and 232 planned and ready
+Item 232 (say why when skipping an independent check) and item 231 (driver continues by itself after a work-item run that left nothing outstanding) moved to ready after plan reviews; 231 was narrowed twice. Fewer-gates design parked in draft 233.
