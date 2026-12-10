@@ -1,12 +1,12 @@
 # Push timing and publish target for the drain
 
 Why: Three changes to when and where `bc-pipeline-to-done` pushes, and to which claims it leaves alone, were planned inside items 217 and 222. Two reviews in a row found push and claim states the plans had not modelled, so they were taken out of those items (2026-12-10). They govern an action that cannot be undone and need their own design.
-Done when: the owner has decided which of the three changes to build; each one built has a state list reviewed before any text changes.
+Done when: the planning agent has decided which of the three changes to build, after `231-driver-decides-the-run-shape` lands (it may make the earlier push unnecessary); each one built has a state list reviewed before any text changes.
 Stage: unscheduled
 Blocked by: 222-skills-work-without-this-repository-layout
 Kind: improvement
 Source: rigidity and narrowness audit 2026-12-10 (group D, pipeline findings); time-sinks design, rigid spot 3; review `publishing.md` of 2026-12-10
-Waiting on owner: which of the three changes below are worth building (any, all or none)?
+Replanning: two reviews found unmodelled push and claim states; the owner left the choice of which changes to build to the agent (2026-12-10) — decides: agent
 Who else runs this: a team whose remote is not named `origin`; a team that wants claimed items visible before the batch lands; a project with no cloud build lane.
 
 ## Notes
@@ -19,6 +19,6 @@ Who else runs this: a team whose remote is not named `origin`; a team that wants
 
 ## Steps
 
-- [ ] **Decide and plan.** Blocked by: nothing. After the owner's answer, list for each chosen change the states and the outcome each must reach, have that list reviewed once, then write build steps. Done when this item has build steps with done-criteria, or is dropped with the owner's reason. Out of scope: building.
+- [ ] **Decide and plan.** Blocked by: nothing. List for each chosen change the states and the outcome each must reach, have that list reviewed once, then write build steps. Done when this item has build steps with done-criteria, or is dropped with the reason recorded. Out of scope: building.
 
 ## Outcome

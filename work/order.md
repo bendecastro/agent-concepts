@@ -139,3 +139,5 @@
 139. 228-scaffolded-rules-fit-the-project
 140. 229-patch-landed-worktrees-left-behind
 141. 230-push-timing-and-publish-target-for-the-drain
+142. 231-driver-decides-the-run-shape
+143. 232-say-why-when-skipping-an-independent-check
