@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [242-owner-run-instructions-survive-compaction](1-drafts/242-owner-run-instructions-survive-compaction.md) | draft | — | — | In the drain of 2026-12-10 the owner said "feel free to go with what you would recommend" at the start and went away. | 0/2 |
+| 1 | [242-owner-run-instructions-survive-compaction](1-ready/242-owner-run-instructions-survive-compaction.md) | ready | — | — | In the drain of 2026-12-10 the owner said "feel free to go with what you would recommend" at the start and went away. | 0/2 |
 | 2 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
 | 3 | [237-full-suite-rule-for-small-projects](1-drafts/237-full-suite-rule-for-small-projects.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` tried to let a small project's full suite serve as a worker's targeted check, but both softer wordings let the ordinary… | — |
 | 4 | [238-safe-runs-footprint-report](1-drafts/238-safe-runs-footprint-report.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` moved the pytest and Unix specifics into `bc-safe-runs` and the worker packet. | — |
