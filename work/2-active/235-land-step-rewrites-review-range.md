@@ -1,4 +1,5 @@
 # Land step rewrites a rebased Review range to the landed commits
+Held by: pi drain-217-236 since 2026-12-10 11:05 UTC
 
 Why: in one project's drain five items' `Review:` lines named the worktree commits the reviewer saw (`at <base>..<commit>`); the commits landed on main rebased, so `--check` said "not reachable from the closeout" and each range had to be mapped by hand by subject and patch-id. It recurs whenever a reviewed branch is rebased before landing in a project that records review ranges.
 Done when: `bc-pipeline-to-done` says: when a step's latest approving `Review:` line carries a range that the target branch does not contain, and the driver can show a range on the target branch with the same changes, it rewrites the line to that range and notes the old one; in every other case nothing is rewritten and the project's check fails as today. Shown by a pressure test in which the project's own index check passes after the rewrite and a changed diff is not rewritten.
