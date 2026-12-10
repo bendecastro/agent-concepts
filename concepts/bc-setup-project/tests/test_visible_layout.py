@@ -515,6 +515,18 @@ def test_next_number_counts_month_folders(tmp_path, archetype):
     assert 'three or more digits' in flat and '`1000-' in flat
 
 
+@pytest.mark.parametrize('archetype', VISIBLE)
+def test_work_items_rules_cover_number_and_index_merge_conflicts(tmp_path, archetype):
+    text = (_scaffold(tmp_path, archetype) / '.bc-agent/AGENTS.md').read_text()
+    work = text.split('## Work items')[1].split('\n## ')[0]
+    flat = ' '.join(work.split())
+    assert ('When a merge brings two items with the same number, use `git mv` to give '
+            'the item that landed later the next free number') in flat
+    assert 'then fix its `work/order.md` entry and links to it' in flat
+    assert ('If `work/README.md` conflicts inside the generated markers, take either side '
+            'of that block and rerun `python3 .bc-agent/scripts/work_index.py` instead of editing it by hand') in flat
+
+
 @pytest.mark.parametrize('archetype', ['code', 'ops'])
 def test_code_and_ops_skill_map_has_no_vault_wording(tmp_path, archetype):
     text = (_scaffold(tmp_path, archetype) / '.bc-agent/references/agent-skills.md').read_text()

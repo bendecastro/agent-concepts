@@ -1512,6 +1512,8 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   and `1000-save-ranking`). Pad shorter numbers with leading zeroes. The next number is the highest number in any status folder, including the month folders under `3-done/` and `4-dropped/`,
   plus one. Why: a short number is easy to cite and survives a rename of the slug.
 __WORKTREE_NUMBERING_RULE__
+- When a merge brings two items with the same number, use `git mv` to give the item that
+  landed later the next free number, then fix its `work/order.md` entry and links to it.
 - **A small item is one file; a large one is a folder** `<number>-<slug>/` holding `plan.md` (its
   `## Steps` are the slices) and `requirements.md`, plus any evidence worth keeping. The folder
   moves as a whole. Why: everything about a feature stays in one place through its whole
@@ -1523,8 +1525,9 @@ __WORKTREE_NUMBERING_RULE__
   it is stale or a closed item is outside its `YYYY-MM/` folder or has no filled `## Outcome`.
   After any merge touching `work/`, even without conflicts, regenerate from the merged item tree
   with `python3 .bc-agent/scripts/work_index.py` and run it with `--check` before committing.
-  For conflicts inside the generated markers, take either side of that block before regenerating;
-  resolve hand-written prose outside the markers by hand and keep it.
+  If `work/README.md` conflicts inside the generated markers, take either side of that block and
+  rerun `python3 .bc-agent/scripts/work_index.py` instead of editing it by hand.
+  Resolve hand-written prose outside the markers by hand and keep it.
   Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.

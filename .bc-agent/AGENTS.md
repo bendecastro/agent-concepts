@@ -76,6 +76,8 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   item to exist (such as closing the issue it records) until the item exists. Why: a
   worktree cannot see items another worktree or the uncommitted main checkout created, so it
   would pick a taken number; and with only an ideas line, a decision's reason can be lost.
+- When a merge brings two items with the same number, use `git mv` to give the item that
+  landed later the next free number, then fix its `work/order.md` entry and links to it.
 - **A small item is one file; a large one is a folder** `<number>-<slug>/` holding `plan.md` (its
   `## Steps` are the slices) and `requirements.md`, plus any evidence worth keeping. The folder
   moves as a whole. Why: everything about a feature stays in one place through its whole
@@ -92,8 +94,9 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   would file an `[Unreleased]` line under a release cut on the other side.
   After any merge touching `work/`, even without conflicts, regenerate from the merged item tree
   with `python3 .bc-agent/scripts/work_index.py` and run it with `--check` before committing.
-  For conflicts inside the generated markers, take either side of that block before regenerating;
-  resolve hand-written prose outside the markers by hand and keep it.
+  If `work/README.md` conflicts inside the generated markers, take either side of that block and
+  rerun `python3 .bc-agent/scripts/work_index.py` instead of editing it by hand.
+  Resolve hand-written prose outside the markers by hand and keep it.
   Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.

@@ -16,4 +16,4 @@ Held by: pi drain-209 since 2026-12-10 00:39 +00:00
 - [ ] Dashboard reader (`server/pipeline.ts` item, order and finish-tree patterns) accepts the same; separate item in the dashboard repository.
 - [x] Skill bodies, glossary and docs say "three or more digits" where they say `NNN`.
 - [x] `--check` reports a duplicate item number across all work folders as an error naming both files; tested first with two `010-` items on different slugs.
-- [ ] The Work items rules say: when a merge brings two items with the same number, the item that landed later takes the next free number (`git mv`, then fix its `order.md` line and links); when `work/README.md` has a merge conflict, rerun `python3 .bc-agent/scripts/work_index.py` instead of resolving it by hand.
+- [x] The Work items rules say: when a merge brings two items with the same number, the item that landed later takes the next free number (`git mv`, then fix its `order.md` line and links); when `work/README.md` has a merge conflict, rerun `python3 .bc-agent/scripts/work_index.py` instead of resolving it by hand.
