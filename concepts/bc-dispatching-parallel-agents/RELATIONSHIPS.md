@@ -15,8 +15,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
   Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
 
-- loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
-  Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
+- loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
+  Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when integration changes or reverts a planned or recorded decision.

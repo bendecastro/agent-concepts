@@ -1182,9 +1182,9 @@
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "when": "running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
       "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
-      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Safe Runs owns the storage and worktree-removal rules and the worker memory budget. Dispatch applies the budget and carries the host's heavy-job limit into each worker task; without the skill it defers worker launches and resumes, retaining only the inline storage fallback."
     },
     {
       "from": "bc-executing-plans",

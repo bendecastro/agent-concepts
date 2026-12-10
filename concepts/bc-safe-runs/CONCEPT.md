@@ -1,14 +1,16 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-09 gate lesson: Terra low held on both launcher variants with and blind; no incremental effect shown (tests/pressure-use-documented-stage-offload-results-2026-12-09.md); prior: 2026-12-08: temporary safety copies 4/4 criteria vs blind 2/4, one run per arm (tests/pressure-temporary-safety-copies-results-2026-12-08.md); Rust worker 3/3 vs blind 1/3; packet-only 3/3; guarded Python builder 5/5 (tests/pressure-rust-worker-results.md); prior: 2026-11-28 Terra low: bc-tdd and bc-code-review storage scenarios 5/5 with the module; fallback-only arms 4/5 each; review regressions (builder launch + module + packet-line-only, fallback health block x3, cleanup x2) all pass (tests/pressure-safe-runs.md)
-tested: 2026-12-09
+test_status: pass # 2026-12-10 worker memory: Terra low 2/2 scenarios (6/6 criteria) vs blind 0/2 (3/6); see Tests for prior coverage.
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: safe-runs
 
-Model-invoked module that holds the storage-safe run rules (project test runner, guarded pytest without custom `--basetemp`, temp-file cleanup, `mktemp -d` scratch never under `/tmp`, targeted tests while working, storage health check before full suites, worktrees and fan-out), the packet line that carries them into worker and reviewer tasks, the rule to prove a worktree's commits are in `HEAD` before removing it, and the reason and review date that travel with a temporary safety copy.
+Model-invoked module that holds the storage-safe run rules (project test runner, guarded pytest without custom `--basetemp`, temp-file cleanup, `mktemp -d` scratch never under `/tmp`, targeted tests while working, storage health check before full suites, worktrees and fan-out), the packet line that carries them into worker and reviewer tasks, the worker memory budget at launch and resume, the rule to prove a worktree's commits are in `HEAD` before removing it, and the reason and review date that travel with a temporary safety copy.
 
 ## Design decisions
+
+- **Worker memory budget (2026-12-10, item 206).** Safe Runs owns the portable budget for overlapping parent and worker load, including workers that resume automatically. The dispatch handoff transfers the host's concrete heavy-job limit into each worker task; numbers and offload tools belong to host or project instructions. This is separate from the storage-safety floor, its fallback and packet line, and the worktree-cleanup recipe. Other incoming edges still load or adapt those contracts unchanged; existing launchers that load the module can use the new section without restating it. Resume budgets govern whether to add load, not how to recover or replace a missing run.
 
 - **Gate lessons (2026-12-09).** The documented runner owns the offload boundary. The outer launcher is still appropriate where the documented procedure calls for it, but a self-dispatching runner is invoked without an extra offload wrapper.
 
@@ -24,6 +26,7 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Provenance
 
+- Work item `206-budget-memory-before-launching-or-resuming-workers` records the 2026-12-09 release-audit lesson: overlapping builds, browser tests and typechecks exhausted available memory despite individually reasonable runs. The rule adopts the dispatch and recovery checks, not machine-specific settings.
 - [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
 - 0.10.0 release audit, private-versus-public comparison (2026-12-08), recorded in item 127: deliberately retained safety copies carried a reason and a review date in the maintainer's workflow; the public instructions only covered disposable scratch. This rule adopts the metadata and the request to confirm deletion, not any private location or scheduled check.
 
@@ -33,7 +36,10 @@ Model-invoked module that holds the storage-safe run rules (project test runner,
 
 ## Tests
 
+- [Worker memory pressure scenarios](tests/pressure-worker-memory.md) and [2026-12-10 results](tests/pressure-worker-memory-results-2026-12-10.md): fresh browser-extension launch and automatic resume in a Go service. First live use of the changed rule has not run.
 - [Gate lesson pressure scenario](tests/pressure-use-documented-stage-offload.md) and [2026-12-09 results](tests/pressure-use-documented-stage-offload-results-2026-12-09.md). Terra low held on both launcher variants with and blind; no incremental effect shown.
+
+[Rust worker and guarded Python builder pressure results](tests/pressure-rust-worker-results.md): Rust 3/3 vs blind 1/3; packet-only 3/3; guarded Python 5/5.
 
 `tests/pressure-safe-runs.md` — reruns `concepts/bc-tdd/tests/pressure-storage-inline.md` and `concepts/bc-code-review/tests/pressure-storage-inline.md` against the module form, plus a fallback-only arm per scenario with the module hidden.
 

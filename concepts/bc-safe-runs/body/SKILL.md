@@ -1,11 +1,11 @@
 ---
 name: bc-safe-runs
-description: Storage-safe test runs, scratch folders, temporary safety copies and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching workers or reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
+description: Storage-safe test runs, scratch folders, temporary safety copies, worker memory budgets and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching or resuming workers, launching reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
 ---
 
 # Safe runs
 
-Rules for working without filling the disk or losing recovery material. The test-run and scratch rules derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it: it names this machine's guarded test runner and storage health check. The project's own instructions take precedence over it.
+Rules for working without exhausting disk or memory or losing recovery material. The test-run and scratch rules derive from the `agent-kernel` concept's Storage safety and Verification sections, which state the same rules when the kernel is loaded. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
 
 ## Test runs
 
@@ -29,6 +29,14 @@ At cleanup, treat a passed or missing date as a reason to ask, not permission to
 ## Storage health check
 
 Before a full suite, creating a worktree, a parallel review or launching two or more workers, run the storage health check the machine's instructions name. Stop and report on critical or unknown health, or if the configured check cannot run. If no check is configured, skip it and say so in one line of the report. On Btrfs judge free space with that check (or `btrfs filesystem usage`), not `df`. Why: free bytes can hide metadata exhaustion, and parallel work multiplies disk use.
+
+## Worker memory budget
+
+Before launching or resuming workers, check available memory on the host that will run them. Size the group to the memory needed by new workers and the peak load of jobs that may overlap, including the parent's builds, browser tests and typechecks. Use the host and project's limits and designated offload runner where configured. If no heavy-job limit is configured, set a conservative one from the measured headroom and workload. If capacity is unclear or insufficient, don't add load: defer, serialize or offload the heavy jobs and recheck before expanding. Why: a set of individually safe jobs can exhaust memory together and kill the agent host application.
+
+After an automatic resume, inventory live workers and their active jobs before adding or resuming any more. If the restored workload exceeds the budget, pause excess work without discarding recovery state, then verify the load and available memory again before dispatching.
+
+Put the concrete heavy-job concurrency limit in every worker task, including how to wait for a shared local slot or use the designated offload runner. Count all jobs running on the host against the same limit, not a separate allowance for each worker.
 
 ## Packet line
 

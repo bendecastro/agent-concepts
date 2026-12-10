@@ -17,8 +17,8 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
-- [ ] Add the rule to Safe Runs and update the dispatch handoff and relationship metadata as needed.
-- [ ] Pressure-test fresh launch under competing load and automatic resume before adding workers; compare against a blind baseline and include a different project or harness fixture.
+- [x] Add the rule to Safe Runs and update the dispatch handoff and relationship metadata as needed.
+- [x] Pressure-test fresh launch under competing load and automatic resume before adding workers; compare against a blind baseline and include a different project or harness fixture.
 
 ## Outcome
 

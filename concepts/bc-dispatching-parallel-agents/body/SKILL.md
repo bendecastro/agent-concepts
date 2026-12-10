@@ -7,7 +7,7 @@ description: Use when there are two or more independent investigations, reviews,
 
 Dispatch one fresh agent per independent problem domain. Parallelism is useful only when the domains do not depend on each other and agents will not edit or rely on the same mutable state.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+Load `bc-safe-runs`. Apply its **Worker memory budget** before launching or resuming workers, including after an automatic resume, and carry the resulting host limit into their task briefs. If the skill is unavailable, defer worker launches and resumes. Storage fallback: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.
 
@@ -27,7 +27,7 @@ Do **not** use when failures are likely related, the whole system must be unders
 1. Group work by independent domain.
 2. Write one focused task per domain.
 3. Provide self-contained context: files, errors, constraints, and expected output.
-4. Run agents concurrently only if the harness supports safe isolation.
+4. Run agents concurrently only if the harness supports safe isolation and the worker memory budget permits it.
 5. Read every result, inspect diffs if any, check conflicts, then run the combined verification yourself.
 
 ## Prompt packet

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-11-28
+test_status: partial # 2026-12-10 memory handoff passed (2/2 scenarios vs blind 0/2); 2026-11-28 amendment pointer passed with the scaffold rule, changed 3/3 vs master 0/3 (bc-setup-project/tests/pressure-integration-amendments-results-2026-11-28.md); packet removal pointer not run; 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-dispatching-parallel-agents
@@ -10,6 +10,7 @@ Model-invoked coordination pattern for splitting independent investigations or r
 
 ## Design decisions
 
+- **Worker memory handoff (2026-12-10, item 206).** Fresh dispatch and automatic resume both apply Safe Runs' budget; dispatch carries the resulting heavy-job limit into each worker brief. If Safe Runs cannot load, defer worker launches and resumes rather than copy its budget rules. The storage fallback, durability handoff, removal proof and amendment contract are unchanged.
 - **Removal check and amendments are pointers (2026-11-28, item 070-integration-amendments-and-removals).** A packet that removes or renames a user-visible name copies the removal check from `bc-pipeline-to-done`'s builder contract, and an integration that changes a planned decision records it as the scaffold's work-item rules say (`Amended` line). Both rules have their home elsewhere, so this skill names the moment and the home only.
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
@@ -20,11 +21,14 @@ Model-invoked coordination pattern for splitting independent investigations or r
 
 ## Provenance
 
+- Work item `206-budget-memory-before-launching-or-resuming-workers` records the release-audit lesson behind the Safe Runs handoff: the parent and workers can exhaust memory with otherwise reasonable overlapping jobs.
 - [obra/superpowers `skills/bc-dispatching-parallel-agents/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-dispatching-parallel-agents/SKILL.md) — one-agent-per-independent-domain rule, prompt structure, integration checklist.
 - `concepts/bc-pipeline-to-done/` — local AFK executor uses a stricter issue-queue variant; this concept covers ad hoc parallel diagnosis/review.
 - [bun-in-rust-zig-port-writeup.md](https://bun.com/blog/bun-in-rust) — Bun's Zig→Rust rewrite (Jarred Sumner, 2026-07-08): pilot-then-scale trial run (3 of 1,448 files), task-class guides (`PORTING.md`/`LIFETIMES.tsv`, adversarially reviewed before use), and the shared-git-state fleet collision + atomic-command fallback. (ingested 2026-07-16)
 
 ## Tests
+
+2026-12-10: [Safe Runs worker memory pressure results](../bc-safe-runs/tests/pressure-worker-memory-results-2026-12-10.md) — dispatch handoff passed in fresh launch and automatic resume dry runs on Terra low; no live dispatch run for this change.
 
 2026-11-25: [`tests/pressure-inline-storage-2026-11-25.md`](tests/pressure-inline-storage-2026-11-25.md) — re-test after 024's inline rewording of the kernel Storage safety / Verification rules: without FAIL, with PASS (Terra low, one run each).
 
