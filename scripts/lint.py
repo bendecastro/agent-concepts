@@ -550,7 +550,7 @@ def lint_relationships(issues: list[Issue]) -> None:
 
 
 # Post-audit length of the always-loaded kernel body; see agent-kernel CONCEPT.md.
-MAX_KERNEL_LINES = 113
+MAX_KERNEL_LINES = 112
 
 
 def lint_kernel_budget(issues: list[Issue], root: Path | None = None) -> None:

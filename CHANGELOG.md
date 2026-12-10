@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-10
+
+Skills fit projects unlike this one: rules state what their numbers and formats protect and keep them as defaults, skills use a project's own homes and tools first, the scaffold keeps a project's existing CI, and drains work with a non-`origin` remote. Planned work needs an independent plan check (or a stated reason to skip it) before it can be drained. Existing projects: see the [project-specific scaffold rules migration](concepts/bc-setup-project/body/MIGRATIONS.md#project-specific-scaffold-rules).
+
 ### Added
 
 - Planning asks "Who else runs this?" for a change to public instructions: the work item names two unlike kinds of project and what the rule does in each. Lint warns when a ready or active item lacks the line, and `bc-code-review` flags a narrow rule that assumes its home project with no fallback.
@@ -495,7 +499,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...v0.13.0

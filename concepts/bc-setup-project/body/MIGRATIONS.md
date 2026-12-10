@@ -13,7 +13,7 @@ version was unavailable, so check each section.
 
 ## Project-specific scaffold rules
 
-Arrived in: unreleased
+Arrived in: 0.16.0
 
 Check: for a visible layout, run `grep -qF 'separate clones' .bc-agent/AGENTS.md`;
 for a vault, run `grep -qF 'Rank is a starting point, not proof:' .bc-agent/AGENTS.md`.
