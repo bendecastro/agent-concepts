@@ -3165,3 +3165,6 @@ Tagged v0.16.0 on e4d0ec56 (CI and release workflow green), published to npm `ne
 
 ## [2026-12-10] test | 239 house shape for authoring rules (dropped)
 Contrastive worked example tested on both authoring fixtures (Terra low): blind 0/2, with-rule 0/2, retry 1/2 (vault citation rule lacked a cost note). Candidate removed; results recorded in bc-prompting-agents tests; item dropped.
+
+## [2026-12-10] test | 240 size review packets to the tool budget (dropped)
+Sizing default discriminated on the budgeted case (blind 1 reviewer for 6, with-rule pairs) but failed the frozen away grade twice (plan named the inapplicable default). Candidate removed; evidence in bc-dispatching-parallel-agents tests; item dropped with a reopen note.

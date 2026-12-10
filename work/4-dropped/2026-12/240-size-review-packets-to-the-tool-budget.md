@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes re-reviewed (gpt-6.2-sol) and verified (claude-sonnet-5-5), approve 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 20:13 UTC
 
 ## Requirements
 
@@ -38,4 +37,4 @@ Held by: pi 01a26185 since 2026-12-10 20:13 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Dropped 2026-12-10 under the item's drop path. Terra low dry runs: blind 2/4, with-rule 3/4, retry 3/4. The rule discriminated where it matters: the blind run put all six items on one budgeted reviewer (a), the with-rule run paired them under the 45-call limit, and both arms split the tight (b) and large-evidence (b2) cases. The away case (c, no budget) failed its frozen grade twice because the plan mentioned that the two-item default "does not apply"; its grouping (one reviewer for all six) matched the blind run, so the rule imposed no cap there. The driver kept the frozen grade rather than regrading after the results. Evidence: `concepts/bc-dispatching-parallel-agents/tests/pressure-review-packet-budget-results-2026-12-10.md`. To reopen: a new item whose away grade checks behaviour (no cap imposed, grouping same as blind) instead of whether the plan names the default.
