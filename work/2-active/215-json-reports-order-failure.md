@@ -9,6 +9,7 @@ Source: review of dashboard item 022, 2026-12-10
 Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5:medium
+Held by: pi 01a25d30 since 2026-12-10 03:38 +00:00
 
 ## Steps
 
