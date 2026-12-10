@@ -947,21 +947,24 @@ def git_output(cwd: Path, *args: str) -> str:
 
 
 def history_diffs(output: str):
-    """Git emits NUL-delimited raw paths, then one patch block per raw entry in the same order."""
+    """Pair Git's NUL-delimited raw paths with its patches, emitted in the same order."""
     for chunk in output.split("\0\x01")[1:]:
         commit, date, author, payload = chunk.split("\0", 3)
         raw, _, patch = payload.lstrip("\0\n").partition("\0\0")
         if not raw:
             continue
-        patches = re.split(r"^diff --git ", patch, flags=re.M)[1:]
+        patches = iter(re.split(r"^diff --git ", patch, flags=re.M)[1:])
         fields = iter(raw.split("\0"))
         files = []
         for meta, path in zip(fields, fields):
             status = meta.split()[-1][0]
             new_path = next(fields) if status == "R" else path
-            files.append((status, path, new_path))
+            file_patch = next(patches, "")
+            if status == "T":  # Git shows a type change as separate deletion and addition patches.
+                file_patch += "\n" + next(patches, "")
+            files.append((status, path, new_path, file_patch))
         author_name = author.encode("utf-8", "surrogateescape").decode("utf-8", "replace") or None
-        yield {"date": date, "commit": commit, "author": author_name}, files, patches
+        yield {"date": date, "commit": commit, "author": author_name}, files
 
 
 def tick_events(lines: list[str], stamp: dict) -> list[dict]:
@@ -979,8 +982,8 @@ def work_history(work: Path, items: list[dict]) -> None:
     oldest = {}
     tracked = {item["path"]: item for item in items}
     holds = {item["path"]: item["header"]["held_by"] for item in items if item["held_by"] is not None}
-    for stamp, files, patches in history_diffs(output):
-        for _, old, new in files:
+    for stamp, files in history_diffs(output):
+        for _, old, new, _ in files:
             for path in {old, new}:
                 plan = tracked.get(path)
                 parent = posixpath.dirname(path)
@@ -990,7 +993,7 @@ def work_history(work: Path, items: list[dict]) -> None:
                 if plan is not None and plan["changed"] is None:
                     plan["changed"] = stamp["date"]
         older_paths = {}
-        for (status, old, new), patch in zip(files, patches):
+        for status, old, new, patch in files:
             item = tracked.get(new)
             if item is None or status == "D":
                 continue

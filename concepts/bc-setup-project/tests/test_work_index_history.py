@@ -209,3 +209,19 @@ def test_json_author_comes_from_the_event_and_hold_addition_not_committer_or_lat
     skipped = json.loads(subprocess.run([*command, "--no-history"], capture_output=True, text=True, check=True).stdout)
     assert skipped["branch"] is None and skipped["head"] is None
     assert skipped["items"][0]["held_by"]["author"] is None
+
+
+def test_history_keeps_patch_paths_aligned_after_a_file_type_change(tmp_path):
+    project(tmp_path)
+    git(tmp_path, "init", "-q")
+    write(tmp_path, "work/0-sidecar", "an ordinary file\n")
+    write(tmp_path, "work/1-ready/001-thing.md", PLAN)
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "create")
+    sidecar = tmp_path / "work/0-sidecar"
+    sidecar.unlink()
+    sidecar.symlink_to("README.md")
+    write(tmp_path, "work/1-ready/001-thing.md", PLAN.replace("- [ ] First step.", "- [x] First step."))
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "replace the sidecar with a symlink and tick the item")
+    assert [event["event"] for event in items(tmp_path)["001-thing"]["history"]] == ["created", "ticked"]
