@@ -33,6 +33,7 @@ Held by: pi 01a26185 since 2026-12-10 20:49 UTC
 ## Notes
 
 - Try a measurable threshold (for example "under a minute, as recorded in the project's docs") rather than a judgment word; the failed wordings asked the model to judge "expensive".
+- Drop recommendation (2026-12-10): A and B both ran the documented 30-second suite even after targeted Vitest. B also compared the reviewer’s commit ID with the manifest tree ID and missed the exact-tree match. Keep the existing wording; see [pressure results](../../concepts/agent-kernel/tests/pressure-full-suite-small-results-2026-12-10.md).
 
 ## Steps
 
