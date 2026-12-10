@@ -9,6 +9,13 @@ or a local checkout path, and `<agent>` with your agent's id from the CLI's
 `-g` installs for your user rather than the current project; `-y` skips prompts.
 Each command names its skills, so concepts not published as skills are never installed.
 
+A pack bundles the skills for one workflow. If your skill has no dependencies, you can install it on its own.
+Replace `<skill>` with its name, for example `bc-plain-language`:
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill <skill>
+```
+
 ## All public skills
 
 ```bash

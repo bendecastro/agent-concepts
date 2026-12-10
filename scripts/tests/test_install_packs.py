@@ -64,6 +64,14 @@ class InstallPacksTests(unittest.TestCase):
         self.assertIn("stale", install_packs.check_doc(self.root)[0])
 
 
+def test_document_shows_single_skill_command_before_full_install(tmp_path):
+    write_listing(tmp_path, {"bc-a": [], "bc-b": []})
+
+    intro = install_packs.render_doc(tmp_path).split("## All public skills", 1)[0]
+
+    assert "npx skills add <source> -g -a <agent> -y --skill <skill>" in intro
+
+
 names = st.sampled_from([f"bc-{n}" for n in "abcdefgh"])
 
 

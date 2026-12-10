@@ -1,6 +1,12 @@
 # The plan→execute loop
 
-How the workshop-pipeline skills compose into one end-to-end loop: from a raw idea to shipped code. Two user-invoked orchestrators (skills that run a sequence of other skills) bracket the loop (building can also be done attended, without the second); model-invoked disciplines (reusable instructions the agent applies to one kind of work) hold the reusable behavior underneath. Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../../glossary.md).
+Use `/bc-plan-to-pipeline` to turn an idea into ready work. Build it in a normal session or use `/bc-pipeline-to-done` to build the queue while you're away.
+
+**Before you run the build pipeline:** You need a Git repository with worktrees, ready work items or GitHub issues, and a tool that can launch [separate agents to build and review](#what-the-pipeline-needs). The pipeline lands changes on the target branch. It can keep commits local or push directly to that branch if authorized. It does not open pull requests.
+
+If your team requires approved pull requests, skip `/bc-pipeline-to-done`. Run [planning](../../concepts/bc-plan-to-pipeline/body/SKILL.md) and [review](workflows.md#bc-code-review) separately, and use your team's usual pull request process. The [install packs](install-packs.md) list the skills each of those workflows needs.
+
+Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../../glossary.md).
 
 ```
   idea / issue / bug report

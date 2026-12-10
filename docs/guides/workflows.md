@@ -10,7 +10,9 @@ Type a slash command with the skill's name, for example `/bc-find-bugs src/billi
 
 Some skills also start when you ask for them by name or describe the job ("diagnose this crash", "swarm this"). Others start only from the slash command, because they write reports or files you should ask for on purpose. The entries below say which.
 
-Most of these skills use the folders that `/bc-setup-project` creates: work items in `work/`, decisions and research in `docs/`, and a "Where things go" table in `.bc-agent/AGENTS.md`. Without that setup most of them still run and report what they found, but they do not create work items. `bc-work-sync` needs the setup and stops without it.
+You can use most skills without project setup. They report what they find but don't create work items. `bc-work-sync` needs setup and stops without it.
+
+If you run [`/bc-setup-project`](#bc-setup-project), code, operations and hybrid projects get `work/` and `docs/` folders, a gate stub you fill in, and a CI workflow that runs it. Learning and knowledge projects keep their existing vault, including Obsidian metadata.
 
 Words with a set meaning here, such as gate, worktree and seam, are defined in the [glossary](../../glossary.md).
 
@@ -50,7 +52,7 @@ When test levels apply, the change report includes a **Test levels** block with 
 - **When:** once per project, before you plan work in it. Running it again is safe: it only adds missing files.
 - **Start:** `/bc-setup-project` (slash command only). Optional argument: the project's short name.
 - **What it asks:** what it could not work out from the repository, such as the kind of project (code, operations, learning, knowledge or a mix). It shows a plan before writing anything.
-- **What you get:** `work/` for work items, `docs/` for decisions and research, a root `glossary.md` and `AGENTS.md`, a `scripts/gate` check script that fails until you fill in your project's checks, a CI workflow that runs it, and agent rules in `.bc-agent/`. Existing files are kept unless you pass `--force` (files in `.bc-agent/`) or `--force-root` (the root `AGENTS.md`).
+- **What you get:** In code, operations and hybrid projects, `work/` holds work items, `docs/` has space for decisions, research, design and guardrails, and `.bc-agent/` holds project procedures. Setup adds a root `glossary.md` and `AGENTS.md`. The `scripts/gate` stub fails until you fill in the project's checks; `.github/workflows/gate.yml` runs it on a clean checkout. Hybrid projects also retain the hosted teaching setup and its mapped paths. Learning and knowledge projects keep the existing vault. See the [scaffold output reference](../../concepts/bc-setup-project/body/scaffold-output.md) for the file list. Existing files are kept unless you pass `--force` (files in `.bc-agent/`) or `--force-root` (the root `AGENTS.md`).
 - **Example:** in a new repository, run `/bc-setup-project`, answer that it is a code project, approve the plan, then fill in `scripts/gate` with your test command.
 
 ### Building your own dashboard

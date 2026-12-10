@@ -16,7 +16,7 @@
 
 ## Start with one skill
 
-For a small or one-off task, pick one skill and use it in a normal agent session. You don't need to set up project folders or run the pipeline. For example, to make a docs site's setup page easier to follow, [install just `bc-plain-language`](#other-agents-npx-skills) and ask your agent to use it to rewrite the page.
+For a small or one-off task, pick one skill and use it in a normal agent session. You don't need to set up project folders or run the pipeline. For example, to make a docs site's setup page easier to follow, [install just `bc-plain-language`](docs/guides/install-packs.md) and ask your agent to use it to rewrite the page.
 
 Use the [setup, planning and build loop](#the-workflow) if you want to keep a queue of work across sessions. If a session got bogged down, try the [session retrospective](docs/guides/workflows.md#bc-self-improve) in Pi. It reads Pi's session logs and does not run in other agents.
 
@@ -416,7 +416,7 @@ codex plugin remove agent-concepts@agent-concepts && \
 
 Use the [`skills` command-line tool](https://github.com/vercel-labs/skills) through `npx`, which comes with [Node.js](https://nodejs.org) and downloads and runs a tool in one step. `-g` installs for you in every project; `-y` skips the prompts. Skills land in `~/.agents/skills/`, which Codex and Pi also read, so they show up there too, and removing them for one agent leaves them in place for the others.
 
-For a smaller install (one skill plus the skills it needs), see [docs/guides/install-packs.md](docs/guides/install-packs.md).
+You can install a single skill if it has no dependencies. A pack bundles the skills for one workflow. See [the install commands for single skills and packs](docs/guides/install-packs.md).
 
 Pick your `<agent>` id (or look up another id in [the `skills` agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)) and kernel instructions path:
 
