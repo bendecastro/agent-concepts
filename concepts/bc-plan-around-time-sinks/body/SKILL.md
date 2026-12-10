@@ -30,4 +30,6 @@ A time sink is not just a long command. Look for five ways work loses time:
 - For an unmeasured step, give a labelled estimate and its basis (for example, “about 45 min, estimated from the CI timeout”). Note the start and end of slow steps you run anyway; never run one just to time it.
 - Record observed elapsed time and evidence in the project's `## Step costs` section in `.bc-agent/AGENTS.md` when present, otherwise in its existing `AGENTS.md`, or in a small dedicated file if neither exists. Keep it discoverable for the next agent.
 
+Counts and formats here are defaults: depart from them when you can name the concrete cost of following them, and record your reason without skipping required checks or permissions.
+
 For work with a manifest or written plan, use [the Schedule format](schedule.md). Otherwise, use two sentences: what takes longest or answers latest, and how you'll order or overlap the work. Skip the plan for trivial work.

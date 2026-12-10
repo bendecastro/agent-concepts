@@ -1,6 +1,6 @@
 # Schedule for slow steps
 
-Write one block for the whole plan or run before starting the work, including any baseline run or first launch. Use the heading and column names as written:
+For a written plan or run manifest, default to one block for the whole plan or run before starting work, including any baseline run or first launch. This makes batching and waits visible before committing time. If there are no slow steps, use just `## Schedule: no slow steps`. Otherwise, use the heading and columns below. Update the Schedule when new facts change the plan: record what changed and why, and revise the affected counts, batches or waits rather than following a stale plan.
 
 ```markdown
 ## Schedule

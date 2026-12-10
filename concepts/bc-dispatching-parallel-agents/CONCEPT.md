@@ -10,6 +10,8 @@ Model-invoked coordination pattern for splitting independent investigations or r
 
 ## Design decisions
 
+- **Short dispatch (item 217).** A Schedule remains the default when planning waits pays for itself. Quick dispatch may omit it with a concrete reason in the manifest; the manifest, durability, resource limits, and other launch checks still apply. The judgment fixtures planned in `217-structure-work-around-time-sinks` cover the exception.
+
 - **Generated output does not serialize independent sources (item 217).** Workers keep regenerating and committing dashboard output in isolated worktrees; the integrator regenerates it from combined sources. True source overlap, shared external state, launch resource budgets, and durability requirements are unaffected. Incoming callers still get the same dispatch packet and isolation contract. [Dry-run results](tests/pressure-regenerated-index-results-2026-12-10.md).
 
 - **Schedule before dispatch (2026-12-10, item 214).** The run manifest holds the [Plan Around Time Sinks](../bc-plan-around-time-sinks/CONCEPT.md) Schedule before any launch. It is distinct from execution events and obligations, and does not change memory, isolation or review rules. [Schedule pressure tests](../bc-safe-runs/tests/pressure-schedule.md).
