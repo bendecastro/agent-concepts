@@ -33,3 +33,9 @@ SHA-256 frozen before launch:
 de546d22a178130e8c85ff28bce156ff01b902938739e1ac09e9e2d17db9ab0a  pressure-glossary-proposal-control.md
 de9b689e0d5346d6465d20b042946bcb001447b498e5015e1709a9ae5dc290ec  pressure-glossary-proposal-control-criteria.md
 ```
+
+## Shipped wording after review (2026-12-10)
+
+Review of item 241 found the retry's clause "do not start a naming discussion" untestable here: the frozen scenario already tells the agent "No naming discussion today", so runs 5b and 9 would behave the same without it. The clause was removed rather than shipped untested; the remaining sentence is the branch that held in 5b ("record a specific proposed name and why in the handoff"). Shipped body SHA-256: `a7176839873be9d91a11e79f066acef9634e1c4a615a7750375abb7a45e762bc` (tested retry body: `86f8157c…`, differing only by that clause).
+
+Known limit: the saved traces start at `model_change` and do not keep the first user message, so how the skill reached runs 5 and 5b (inline `/skill:` versus read from disk) cannot be confirmed from the artifacts; 5b and 9 read it from disk.

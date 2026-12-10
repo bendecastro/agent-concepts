@@ -25,7 +25,7 @@ In a hybrid project with the table, the glossary is the shared root `glossary.md
 - **The glossary** (default `glossary.md` at the repo root) is a **pure glossary**: canonical terms and their meanings, stripped of implementation detail, file paths, or specs. Update it the moment a term crystallizes, not at the end.
 - **Multi-context systems:** put a `glossary-map.md` at the root pointing to a `glossary.md` inside each bounded context (e.g. `src/ordering/glossary.md`).
 
-- **Legacy glossary:** use the project’s existing glossary as it is, including `CONTEXT.md` or another established glossary file when there is no mapped role. Add terms there. If the filename blocks people from finding the glossary, record a specific proposed name and why in the handoff; do not start a naming discussion. Otherwise propose a rename only when asked. Do not rename until the user explicitly agrees; saying the standard file is `glossary.md` is not agreement. Never create a second glossary: one vocabulary needs one authoritative home.
+- **Legacy glossary:** use the project’s existing glossary as it is, including `CONTEXT.md` or another established glossary file when there is no mapped role. Add terms there. If the filename blocks people from finding the glossary, record a specific proposed name and why in the handoff. Otherwise propose a rename only when asked. Do not rename until the user explicitly agrees; saying the standard file is `glossary.md` is not agreement. Never create a second glossary: one vocabulary needs one authoritative home.
 
 ## ADRs — a deliberately high bar
 Write an Architecture Decision Record in the decisions role only when **all three** hold:
