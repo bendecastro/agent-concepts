@@ -16,7 +16,7 @@ Tag each new or changed requirement `(pending #<parent>)` (the single slice's is
 
 Apply step 7’s plan review before handing off tracker slices. Create slices in dependency order (blockers first) so real `#NN` fill each "Blocked by"; put `## Parent #<parent>` (when there is a parent) and the `Plan review:` line in each slice body. Add `--label ready-for-agent` only when the review clears handoff; otherwise create issues without the label or defer creating them. Each slice body must include an `## Agent Brief`-equivalent contract (desired behavior, key interfaces/domain concepts, acceptance criteria, out-of-scope, blockers) so `/bc-pipeline-to-done` can run AFK without prior conversation:
    ```
-   gh issue create --title "<slice title>" --label ready-for-agent --body-file <path>
+   gh issue create --title "<slice title>" --body-file <path>  # add --label ready-for-agent only when Plan review clears
    ```
    Then record the real numbers. With a table: write the final breakdown into the item's `## Steps` (a large item's `plan.md`), each unchecked step with slice title, its issue `#NN`, blocked-by references, user stories covered, done-criteria and out-of-scope from the issue brief; a small item also records its slice issue on the `Issue:` line. The folder the item sits in and its checked steps are its status, so add no status text. Without a table: write `docs/changes/<change-slug>/tasks.md` with the same entries. It's the map of the change, written once the real numbers exist — **not** a status board: completion state lives only in the tracker (duplicated state drifts; whoever wants status runs `gh issue list`).
 
