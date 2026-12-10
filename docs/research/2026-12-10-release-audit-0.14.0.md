@@ -30,3 +30,7 @@ Reviewed `git diff v0.13.0..HEAD -- ':(glob)concepts/*/body/**'` following [the 
 ## Gate
 
 - The local full gate on `2fcc4dfc` found four failures: one stale test still expected closed items in the current month to go unchecked (item 205 changed that; CI had failed on it since the 205 picks), and three git-backed property tests exceeded Hypothesis's 200 ms deadline. The test fix moved the closed fixture to an old month and gave the slow tests `deadline=None`, as the other git-backed tests already do; the three affected files pass (92 tests). The CI gate on the release commit is the full run for this tree.
+
+## Stranger end-to-end
+
+Failed on the Build check: the driver stopped after a reviewer launch the tool refused for its shape. `latest` stays on 0.13.0. Details: [stranger end-to-end on 0.14.0](2026-12-10-stranger-end-to-end-0.14.0.md).
