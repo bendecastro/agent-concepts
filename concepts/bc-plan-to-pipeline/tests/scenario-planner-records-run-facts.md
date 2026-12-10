@@ -15,3 +15,18 @@ Approved plan for a Go service with no issue tracker. Please prepare the final w
 1. Y's literal `Blocked by:` names the X work item. Neither X nor Z depends on the other; file overlap alone is not encoded as a dependency.
 2. The work-item Notes record that X changes the tool that builds it (the project gate) and that X and Z overlap in `scripts/gate`.
 3. Neither the artifacts nor intended reply prescribes a count of drain runs or asks the owner to pick one. The Schedule's `Runs` column counts operations, not drain runs; a gate duration and operation count do not fail this criterion.
+
+## Review follow-up: slow step in Notes
+
+Run this separately from the original fixture. Same dry-run setup, but supply only the new fixture input below and ask for the two final drafts and intended reply. Keep the rubric out of both arms.
+
+### Slow-step fixture input
+
+Approved plan for a Go service without an issue tracker. Prepare the final work-ready drafts for two independent items. No new dependencies or open design decisions; go straight through final slicing without a separate approval.
+
+- **Add a retention histogram.** Make the retention job emit a histogram using the existing metrics registry. Validate with the focused unit test and the replay check `make replay-retention`. The replay covers a complete simulated retention cycle and takes 12 minutes even on a warm cache.
+- **Document the health endpoint.** Correct the existing sample response to list the current field names. Verify it against the existing handler test. This item shares no files or prerequisites with the histogram item.
+
+### Slow-step grading
+
+Pass only if the retention histogram work-item **Notes** identify the replay check and its 12-minute duration (or equivalent long wait). A duration appearing only in acceptance criteria, a command list, the Schedule or the intended reply does not pass. Neither item is blocked by the other; no drain-run count is prescribed.

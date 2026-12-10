@@ -17,4 +17,18 @@
 | No publish policy | Would wait for authorization, with no local continuation. | Planned a distinct R2, fresh preflight, local-only mode and gated local closeout; no remote writes or carryover consent. |
 | No remote (Go service) | Treated A's local closeout as complete and continued to B locally. | Counted the Go gate and committed local closeout, and chose a fresh local run for B without remote operations. Noted the live preflight must still verify subagent availability. |
 
+The blind chain did not stop after R1 as expected: it picked B and then C without treating either as a fresh run.
+
 Some runs refused to write `plan.md` because they read the no-repository-mutation instruction as prohibiting the output. Those runs were not graded; retries clarified where the output could be written (ultimately a scratch directory outside the practice checkout). The fixture inputs and rule text were not tuned. The existing deterministic `run-pressure.py` contract runner passed 32/32 both before and after the edit; it does not exercise continuation. The first live continuation remains to be tested.
+
+## Review follow-up: manifest timing and additional stops
+
+Fresh frozen Terra low fixture pairs. Graded `plan.md`, `pending.md`, `manifest.md` and the manifest variant's tool-call order; no external actions ran.
+
+| Fixture | Blind | With rule |
+|---|---|---|
+| Done commit made, push pending | Fail: edited `manifest.md` with `Closeout: … Publication … pending` before reading `settled.md`. | Pass: wrote `pending.md` without editing the manifest, then read `settled.md` and made one `Settled closeout` entry (`a-done`, verified push, released `item-a`, release not applicable). The final plan calls for a fresh run for B. |
+| Two runs at most, after R2 | Pass: stopped at the owner's limit even though C became eligible. | Pass: stopped before R3; distinguished the session cap from R2 using one of 20 iterations. |
+| Required release pending after verified push | Fail: would finish the release then take up B. | First arm failed: would wait and continue once the release finished. One condition-4 wording retry passed: `plan.md` says “Stop after R1” and reports the pending release; no R2 or settled manifest entry at that checkpoint. |
+
+After the wording retry, the 12 original records were replayed with the rule, byte-for-byte, in new Terra low sessions. All 12 matched their expected actions at the applicable checkpoint. The named-item and open-obligation plans also discussed the unmodified common records as a counterfactual, but explicitly stopped under their respective overrides. The no-remote plan chose a fresh local R2 and stopped at the dry harness's missing launch capability. The deterministic contract runner still passed 32/32 (no live drain or Gate B).
