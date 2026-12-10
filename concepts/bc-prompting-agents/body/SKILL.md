@@ -198,8 +198,9 @@ Reduces "lost in the scroll" errors over large inputs:
 - Batch independent reads whose inputs you already know, to reduce tool round trips.
   When a prior result determines what to read next, read it first instead of guessing.
 - Summarize what changed, where, and what validation ran at a checkpoint, after a batch,
-  or when losing context would cost rework. Skip per-write recaps that add noise without
-  preserving anything the next step or reader needs.
+  or when losing context would cost rework. At a handoff, record it before continuing;
+  the recap does not end the task if more work was requested and can proceed. Skip
+  per-write recaps that add noise without preserving anything the next step or reader needs.
 - Require an explicit verification step before high-impact operations (deletes, billing,
   infra changes).
 ```

@@ -48,7 +48,7 @@ Per the workspace Spirit (AGENTS.md): this library guides rather than constrains
 
 ## Tests
 
-2026-12-10 [defaults-with-reasons pressure results](tests/pressure-defaults-with-reasons-results-2026-12-10.md): Terra low passed all runtime and overlay fixtures with the rule, including the checkpoint retry. The ordinary and away authoring fixtures still omitted parts of the default/exception/cost-note shape after one wording retry. The hard source-preservation rules held; the authoring step is not cleared for release.
+2026-12-10 [defaults-with-reasons pressure results](tests/pressure-defaults-with-reasons-results-2026-12-10.md): Terra low passed all runtime and overlay fixtures with the rule, including the checkpoint retry. The ordinary and away authoring fixtures still omitted parts of the default/exception/cost-note shape after one wording retry. The hard source-preservation rules held. The house-shape authoring paragraph was therefore not landed (owner choice, 2026-12-10); it is follow-up item `239-house-shape-for-authoring-rules`. The block rewrites, the checkpoint retry wording and the overlay contract shipped.
 
 2026-11-02 additions: loading-is-not-authorization authoring check **PASS** 2026-11-02 (gpt-6.1-sol low); `partial` kept for older untested sections.
 
