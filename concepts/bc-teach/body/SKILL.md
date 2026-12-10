@@ -191,10 +191,12 @@ The primary unit of teaching is an **in-conversation lesson**, not a generated f
 4. For physical/real-world skills (yoga, cooking, lifting), walk the user through the steps and have them self-report against concrete checkpoints.
 5. Names one primary source — the single best resource to read or watch next.
 
-**Afterwards**, write the lesson artifact to the resolved lesson/session directory as a clean,
+**Afterwards**, give the learner a recap to revisit what they learned. Default to a clean,
 readable HTML page (think Tufte) summarizing what was taught, linking to the relevant knowledge
-pages and the primary source. Use `./lessons/` standalone and the existing `sessions/` directory
-hosted; never create `learning/sessions/`. If the artifact contains any interactive element,
+pages and the primary source. If the learner cannot open HTML or says plain notes serve, use
+plain notes instead or leave their existing notes in place. Say why in one line.
+Write any new recap to `./lessons/` standalone or the existing `sessions/` directory hosted;
+never create `learning/sessions/`. If the artifact contains any interactive element,
 **verify it works before delivering it** — open it and test the interaction, or keep it static.
 To open files for the user, detect the platform: `open` (macOS), `xdg-open` (Linux).
 

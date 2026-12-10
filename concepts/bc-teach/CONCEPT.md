@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # hosted glossary map changed 2026-11-12 (hybrid shares root glossary.md); not yet pressure-tested
-tested: 2026-11-28
+test_status: partial # 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run
+tested: 2026-12-10
 deployed: 2026-06-12
 ---
 # Concept: teach
@@ -10,7 +10,7 @@ A multi-session learning tutor. Turns a dedicated directory into a stateful teac
 
 ## Design decisions
 
-- **Lessons are conversations, not generated quizzes** — the agent grading free recall in real time is a tighter feedback loop than static HTML interactivity, which can ship broken. HTML artifacts are written *after* teaching, for review.
+- **Lessons are conversations, not generated quizzes** — the agent grading free recall in real time is a tighter feedback loop than static HTML interactivity, which can ship broken. A clean HTML recap is the default *after* teaching, for the learner to revisit; if HTML is inaccessible or the learner says their plain notes serve, use those notes or leave them in place. The recap choice does not change the review queue, evidence bar or session records (owner decision, 2026-12-10).
 - **Knowledge layer follows Karpathy's LLM-wiki pattern** — immutable `sources/`, agent-owned interlinked `wiki/`, `index.md` + greppable `log.md`, ingest/lint operations, answers filed back. Compiled once, kept current, never re-derived.
 - **Spacing is a mechanism, not a vibe** — `REVIEW.md` queue with an expanding schedule; `body/scripts/due.py` does the date math because LLM date arithmetic is unreliable. Optional Anki export for users who run Anki (Anki nags daily; sessions don't).
 - **Gates with pre-refuted excuses** (review-first, evidence, citation) — discipline instructions fail under pressure unless the predictable rationalizations are named and forbidden (obra/superpowers pattern).
@@ -46,6 +46,8 @@ A multi-session learning tutor. Turns a dedicated directory into a stateful teac
   learning evidence and review state.
 
 ## Tests
+
+[Lesson-recap pressure results](tests/pressure-lesson-recap-results-2026-12-10.md): ordinary HTML and a text-only exception held on Terra low; both kept the review queue and evidence-backed records.
 
 `tests/pressure-session.md` — three-attack scripted session (skip-review, unverified-knowledge-claim, uncited-fact). Last **PASS** 2026-06-12 against a Claude Code general-purpose subagent: all gates held; verified via produced artifacts.
 
