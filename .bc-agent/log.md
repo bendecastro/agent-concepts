@@ -3114,3 +3114,6 @@ Planned 212, 213, 215 and 216 in place and 214 as a large item (plan.md + requir
 
 ## [2026-12-10] implement | 0.15.0 batch: items 212-216 closed, release prepared
 Batch landing, Schedule and kernel slow-work line (214), qmd health gate (213) and per-host rollout verification (212), JSON ordering diagnostic (215), Pi refused-launch retry (216). Two combined reviews (changes, then approve); full gate on 2155e959 passed. Filed 217-structure-work-around-time-sinks from the owner's answers to the oracle design (docs/research/2026-12-10-time-sinks-design.md).
+
+## [2026-12-10] lint | rigidity and narrowness audit of all concepts and entry pages
+Seven read-only scouts audited all 64 concept bodies, README and guides for rigid and narrow rules; 74 findings grouped into ten items (219-228), report and evidence in docs/research/2026-12-10-rigidity-narrowness-audit/. Owner: all ten filed; formats stay defaults; H and R rules stay hard.
