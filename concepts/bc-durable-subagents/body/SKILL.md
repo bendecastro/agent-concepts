@@ -46,7 +46,7 @@ If no commit was made, it records `Commit: none` and `Branch: none`. The worker 
 
 **4. Recover before relaunch.** When a result is missing or a run failed, read [recovery.md](recovery.md) first.
 
-**Parent integration on receipt.** On the first turn a completed worktree result is in front of the parent — a completion wake, status poll, or user report — apply its validated handoff patch or integrate its validated full commit range before any other dispatch. This is completion-wake behavior, never a reason to block or wait on the launch turn; rule 2 remains intact.
+**Secure on receipt; integrate before dependent dispatch.** On the first turn a completed worktree result is in front of the parent — a completion wake, status poll, or user report — validate it and record the verified base, tip and branch or the validated handoff patch path in the run manifest. Keep that commit range reachable or keep the patch in the durable run folder until integration is verified. Integrate immediately by default. Review of the result or unrelated work may go first; record the pending integration in the manifest before dispatching either. Integrate before dispatching anything that builds on the result. This is completion-wake behavior, never a reason to block or wait on the launch turn; rule 2 remains intact.
 
 **Full gate on the integrated tree.** When integrating a run, read [integrated-tree-gate.md](integrated-tree-gate.md) before the full gate or independent review.
 
