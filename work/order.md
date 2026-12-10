@@ -154,4 +154,5 @@
 154. 244-read-only-roles-return-reports-in-the-reply
 155. 245-map-closeout-evidence-after-closeout
 156. 246-slice-places-new-items-in-order
-157. 233-fewer-gates-for-chained-items
+157. 247-pipeline-reviewer-bounds-use-valid-options
+158. 233-fewer-gates-for-chained-items
