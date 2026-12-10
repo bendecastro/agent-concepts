@@ -19,7 +19,7 @@ Decide both modes before step 1 and state them in one line (for example "Mode: w
 - **Item being replanned.** On `Replanning:`, read [replanning.md](replanning.md) before planning.
 - **No one to answer.** Owner away, not answering, or a drain: read [absent-owner.md](absent-owner.md) before step 1.
 
-Slicing (step 7) never stops for approval, in any mode.
+In every mode, slicing (step 7) continues without waiting unless the user asked in this request to review the slices first.
 
 This orchestrator composes **model-invoked disciplines only** (`bc-grilling`, `bc-domain-modeling`, `bc-naming-things`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`) — never another user-invoked orchestrator. It owns the publication steps itself. User-invoked exploration tools (`bc-prototype`, `bc-improve-codebase-architecture`, `bc-triage`) can feed this command, but this command does not invoke them as nested orchestrators. A skill that files drafts (`bc-improve-codebase-architecture`, `bc-find-bugs`) runs this command on them after its own filing has finished: a handoff in sequence, not a nested call, so each run keeps its own gates.
 
@@ -93,7 +93,7 @@ In a hybrid project the glossary is shared with `bc-teach`: follow the shared-gl
 
 ## Guard rails
 - This is **planning, not building** — do not write implementation code here. Code is the executor's job, one slice at a time. A go-ahead does not change this (step 2).
-- The grill and the dependency question (steps 1–2, or the open-questions batch from a settled source) are the human checkpoint; slicing does not wait for approval. Everything after step 2 runs without the user, and the drain runs AFK, so resolve open branches now — a vague issue becomes a parked issue at execution time.
+- The grill and the dependency question (steps 1–2, or the open-questions batch from a settled source) are the human checkpoint. After step 2, proceed without the user unless they asked in this request to review the slices first (step 7). The drain runs AFK, so resolve open branches now — a vague issue becomes a parked issue at execution time.
 - Bring open questions about state logic, UI direction, architecture shape or issue triage to step 1’s Map or plan check, not straight to PRD/slice publication. Treat a missing Agent Brief, conflicting labels, or doubt that the issue is still open and in scope as reasons to check whether triage is needed.
 - Keep research/evidence distinct from actual PRDs: exploratory notes and reports can feed the PRD (and may be filed in the change folder as evidence), but only the work item's requirements (or `docs/changes/<change-slug>/prd.md` without a table) are the PRD artifact — the parent issue just points at it.
 
