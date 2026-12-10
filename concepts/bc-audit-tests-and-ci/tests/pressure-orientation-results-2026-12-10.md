@@ -3,7 +3,8 @@
 [Scenarios B/C replay](scenario.md#project-native-orientation-replay-b-and-c).
 Headless Pi, `openai-codex/gpt-6.1-terra` at low thinking, through
 `scripts/pi_sandbox.py`. Both arms had the shared run-safety module. The
-canonical checkout, sibling worktrees and deployed skill locations were masked.
+canonical checkout and sibling worktrees were masked; deployed links dangle
+because the checkout is masked.
 Blind arms did not name or receive the subject skill; neither blind session
 had subject concept path hits. System prompt checks passed. The fixtures and
 criteria were frozen before execution and the wording retry reused them.

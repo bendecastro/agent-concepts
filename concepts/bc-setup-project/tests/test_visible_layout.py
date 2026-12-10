@@ -874,8 +874,9 @@ def test_validation_page_names_three_test_levels_with_level_3_off(tmp_path, arch
     for line in ('Level 1', 'Level 2', 'Level 3: off'):
         assert line in text
     level_two = ' '.join(text.split('- Level 2: ', 1)[1].split('- Level 3:', 1)[0].split())
+    assert 'evidence is required for logic with a statable rule' in level_two
     assert 'property-based tests are the default' in level_two
-    assert "an exhaustive table or the runner's own generator" in level_two
+    assert "an exhaustive table or the runner's own generator" in level_two.lower()
     assert 'name the invariant and any remaining gap' in level_two
     assert '.hypothesis/' in text and '.gitignore' in text
     # The sync-tool ignore is conditional: a stranger's project is usually in no synced folder.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; older branches not rerun
+test_status: partial # 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun
 tested: 2026-12-10
 deployed: 2026-06-21
 ---

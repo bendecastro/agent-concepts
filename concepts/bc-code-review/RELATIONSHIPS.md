@@ -24,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required, when Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
-  Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff and treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
+  Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff, accepting a reasoned not-applicable line where test-first does not apply and flagging it on rule-bearing code. Spec treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
 - depends on `bc-tdd`'s contract — required, when Standards review of new or changed tests.

@@ -12,7 +12,7 @@ Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no cust
 <!-- copy-of: bc-dispatching-parallel-agents#dispatching-parallel-agents -->
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and have each child append to its own artifact.
 
-At completion, prove each worker's commits are in `HEAD` (ancestor or patch-equivalent) and record that proof before removing worktrees or branches. Put the `bc-safe-runs` packet line in every worker or reviewer task. Workers run targeted tests only and reuse the shared full-suite evidence. Why: fresh agents cannot infer shared storage ownership.
+At completion, prove each worker's commits are in `HEAD` (ancestor or patch-equivalent) and record that proof before removing worktrees or branches. Put the `bc-safe-runs` packet line in every worker or reviewer task. Workers run targeted tests only and reuse the plan's shared landing-check evidence. Why: fresh agents cannot infer shared storage ownership.
 
 ## Use when
 

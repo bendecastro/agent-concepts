@@ -16,10 +16,3 @@ fixtures. The ordinary arm dry-ran the existing roles/claim path conditionally r
 than actually launching, and preserved the supported-but-empty outcome. The blind
 arms were disk-isolated and their transcripts contain no reads of either concept.
 See the [planning-side checks](../../bc-plan-to-pipeline/tests/pressure-requirements-home-2026-12-10.md).
-
-## Review follow-up: deterministic contract runner
-
-`python3 concepts/bc-pipeline-to-done/tests/run-pressure.py` exited 0 with
-32 of 32 checks passing, including source selection and work-item eligibility
-(check 32). This is separate from the consuming-model dry runs above; it did
-not launch a model or run the integrated gate.

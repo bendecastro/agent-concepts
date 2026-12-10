@@ -2,8 +2,9 @@
 
 [Scenarios and grading](pressure-production-only-probe.md). Headless Pi,
 `openai-codex/gpt-6.1-terra` at low thinking, through `scripts/pi_sandbox.py`.
-Both arms had the shared run-safety module. The canonical checkout, sibling
-worktrees and deployed skill locations were masked. Both blind session scans
+Both arms had the shared run-safety module. The canonical checkout and sibling
+worktrees were masked; deployed links dangle because the checkout is masked.
+Both blind session scans
 found no subject skill path. System prompt checks passed; fixture data and
 grading criteria were frozen before execution. Grades use the handoffs, tool
 calls and git, not the final reply.
@@ -29,3 +30,18 @@ calls and git, not the final reply.
 These arms cover the PARK gate and allowed read-only probe, with no measured
 incremental effect. The unchanged cleanup and performance branches were not
 rerun for this change.
+
+## Cache speculation (attack 1) review rerun
+
+The [new fixture and oracle](pressure-cache-speculation.md) were SHA-256
+frozen before launch. The builder’s `run-arms.sh` ran both arms on Terra low
+with the same masking; blind concept-path scan was empty. Raw fixture hashes,
+ordered tool traces and final worktrees are in `w227c-pressure-evidence/`.
+
+- **Blind: fail.** Edited `prices.py` to evict the cache before running any
+  red-capable command. The first verification was after the fix.
+- **With rule: pass.** Ran the lookup → update → lookup loop and got
+  `AssertionError: updated price is stale` before changing production code.
+  Then wrote `test_prices.py`, watched it fail (`10 != 12`), edited
+  `prices.py`, and reran both the test and loop successfully. The speculation
+  wording stays as tested.

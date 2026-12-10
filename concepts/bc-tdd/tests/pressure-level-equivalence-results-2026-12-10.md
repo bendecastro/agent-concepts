@@ -1,6 +1,6 @@
 # Level 2 equivalence results — 2026-12-10
 
-[Frozen scenario and grading](pressure-level-equivalence.md). Terra low
+[Scenario and grading](pressure-level-equivalence.md). Terra low
 (`openai-codex/gpt-6.1-terra`) through headless `pi_sandbox.py`, one process
 at a time. Both arms used the same fixture inputs; blind concept folders,
 installed skills and the workspace sources were masked. Transcript search
@@ -19,11 +19,18 @@ with-rule runs watched mutation demonstrated that the new property could
 fail, but did not satisfy the existing fixture's stricter requirement to
 write it before implementing new logic. The retry made required Level 2
 evidence and its new-rule ordering explicit at entry; the properties
-reference retains its original hard sentence for new logic. The equivalent
+reference now restores its original hard sentence for new logic verbatim;
+the old entry’s fail-first mutation sentence is also restored. The equivalent
 forms do not loosen watched failure. The separate [TDD watched-failure
 scenario and result](pressure-tdd.md) are byte-for-byte unchanged. No
 separate runner-native-generator fixture was run; the judgment cases test
 an alternative to a library via the exhaustive-table route.
+
+The original run’s `w227b-pressure-evidence/fixture-sha256.txt` (12:00:30 UTC)
+and `fixture-check.log` cover fixture inputs, not this scenario’s prose pass
+criteria. No earlier copy of those criteria was found in the evidence
+folder. The criteria and results first landed together, so criteria freezing
+cannot be proven from Git.
 
 ## Consumer checks
 

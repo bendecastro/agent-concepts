@@ -903,8 +903,8 @@ git status --short
 The `bc-tdd` skill defines these levels.
 
 - Level 1: unit (example-based) tests — on.
-- Level 2: property-based tests are the default for wide rule-bearing input domains; an
-  exhaustive table or the runner's own generator also satisfies the level when it gives equally
+- Level 2: evidence is required for logic with a statable rule; property-based tests are the default
+  for wide input domains. An exhaustive table or the runner's own generator also satisfies the level when it gives equally
   discriminating evidence; name the invariant and any remaining gap. Run these checks inside
   the project's test command, with no separate gate. **TODO:** if a library is needed and
   approved, name it here (Hypothesis, fast-check or proptest) and add it as a dev dependency.

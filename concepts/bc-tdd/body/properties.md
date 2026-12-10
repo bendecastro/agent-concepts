@@ -40,7 +40,8 @@ Use the library's default example count. Do not raise it to look thorough or low
 
 Every Level 2 check must be seen failing for the rule it states, including an exhaustive table or a runner-native generator.
 
-- **New logic:** write the property first and watch it fail, as with any RED. If using equivalent evidence, write and watch that check fail first instead.
+- **New logic:** write the property first and watch it fail, as with any RED.
+  For equivalent evidence, write and watch that check fail first instead.
 - **Code that already works:** plant a bug that breaks the stated rule (a mutation, for example dropping the last element or flipping a comparison), watch the check catch it, then revert. Use a disposable copy, as for other tests written after the code.
 - **Record the evidence** where you already report validation: the mutation, the failing check and input (shrunk when applicable), and the green run after revert. Under `bc-pipeline-to-done` that is `validation.json`; otherwise your report. Do not create a new evidence file.
 

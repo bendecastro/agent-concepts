@@ -2,8 +2,9 @@
 
 [Scenarios and grading](pressure-project-checks.md). Headless Pi,
 `openai-codex/gpt-6.1-terra` at low thinking, through `scripts/pi_sandbox.py`
-with explicit skills and a checked system prompt. The canonical checkout,
-sibling worktrees and deployed skill locations were masked. Both arms had the
+with explicit skills and a checked system prompt. The canonical checkout and
+sibling worktrees were masked; deployed links dangle because the checkout is masked.
+Both arms had the
 shared run-safety module; the blind arms had neither plan skill and their
 session logs had no subject concept path hits. Fixtures and criteria were
 hashed before the first run; the single wording retry used the same fixture.

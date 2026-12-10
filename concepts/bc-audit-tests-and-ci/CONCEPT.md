@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; earlier branch evidence below
+test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md)
 tested: 2026-12-10
 deployed: yes
 ---
