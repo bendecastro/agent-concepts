@@ -1,14 +1,16 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md)
-tested: 2026-12-08
+test_status: partial # 2026-12-10: legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md)
+tested: 2026-12-10
 deployed: 2026-06-21
 ---
 # Concept: bc-improve-codebase-architecture
 
-User-invoked architecture review for the bc loop. It scans for deep-module opportunities, presents visual before/after candidates in a temp HTML report, then grills one chosen candidate into durable planning context.
+User-invoked architecture review for the bc loop. It scans for deep-module opportunities, presents before/after candidates in the project’s review surface, then grills one chosen candidate into durable planning context.
 
 ## Design decisions
+
+- **Legacy findings are opt-in by presence (item 222).** Load the legacy workflow only when an inbox or disposition file exists. Preserve its provenance and temporary report there; with no legacy files or table, report candidates in chat and use project-owned filing after the pick. [Pressure results](tests/pressure-legacy-report-surface-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** Chosen findings go to work-drafts before the existing settled-source planning handoff; report, rejection and ideas destinations stay unchanged.
 - **Scenario C1 after the filing split (2026-12-08).** The `bc-file-findings` handoff preserved the owner’s settled answers and produced a ready plan, but the consumer combined filing and planning into one commit rather than committing the filing first. See the [planning regression results](../bc-plan-to-pipeline/tests/pressure-trim-entry-results-2026-12-08.md#archived-scenario-reruns).

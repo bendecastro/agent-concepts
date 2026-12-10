@@ -67,10 +67,11 @@ refresh reports the diagnostic and skips refresh without installing or repairing
 
 ### Setup and refresh commands
 
-- **Adding/changing collections or contexts:** keep the collection definitions in one
-  version-controlled file and apply them with a single setup command. Never run ad-hoc
-  `qmd collection add` outside that file, or machines drift apart and a query means something
-  different depending on where you run it.
+- **Adding/changing collections or contexts:** for a shared registry or multiple hosts,
+  keep collection definitions in one version-controlled file and apply them with its
+  setup command. Do not bypass the rollout with ad-hoc registration: hosts drift.
+  For a collection local to one host with no shared registry, use `qmd collection add`
+  directly after the health check and verify its name, root and a sample query on that host.
 - **Freshness:** run `qmd update && qmd embed` on a schedule (a daily user timer works well). In
   an AFK pipeline, only the **driver** refreshes, once at preflight; workers are search-only.
   Concurrent re-embeds race for zero benefit, and a worker silently rebuilding the index can mask

@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#every-proposal-names-its-home)
 
 - loads `bc-file-findings` — optional, when a picked proposal becomes later work in a project with a work pipeline.
-  Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
+  Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
   Source: [body/SKILL.md](body/SKILL.md#decisions-record)
 
 - hands off to `bc-prompting-agents` — optional.

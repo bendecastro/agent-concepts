@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
-tested: 2026-12-08
+test_status: pass # 2026-12-10: two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-usability-testing
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked **agent-assisted exploratory usability review** (a friction pass). Fresh tester agents, one per persona, drive the real product build in a throwaway profile with synthetic fixtures and log friction with evidence; a separate replayer agent replays every finding in a clean run; the orchestrating session dedupes, ranks (blocking / major / minor / polish, confidence kept separate) and labels (bug / quality of life / feature request), then files through `bc-file-findings`. A scoring mode measures recall and precision against a human friction list; a calibration procedure picks models for the tester and replayer roles.
 
 ## Why
+
+- **Replay in a one-model harness (item 222).** A separate fresh session keeps the replay distinct even when a second vendor is unavailable. Disclose same-model replay; no replay evidence still means unconfirmed. [Dry runs](tests/pressure-same-model-replay-2026-12-10.md).
 
 Agents that build a product rarely use it the way its owner does, so everyday friction (wrong-looking labels, extra steps, actions that fail on some rows, undo that names nothing) reaches the owner first. 2024–2026 research shows agents driving the real interface with goals, a friction log and a separate verification pass find a useful share of that friction, with many false alarms unless findings are replayed.
 
@@ -20,7 +22,7 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 - **Discovery sees only the UI.** No source, hints or ground-truth list for testers; goals and success conditions, not directions; bounded steps and retries. Evidence: GUITester separates exploration from verification because goal-seeking agents work around problems.
 - **Throwaway world, real build.** Real host at real sizes, synthetic fixture with edge data, never the owner's data or live writes; hidden/headless where possible.
 - **Default personas to adapt**, including an *upgrader* (catches data that vanishes on upgrade) and a *constrained run* that is explicitly not a disability proxy.
-- **Replay is mandatory.** A separate fresh agent, preferably a different model, replays every finding and may use source and diagnostics. Evidence: WebProber's 85% false positives without verification.
+- **Replay is mandatory.** A separate fresh agent or session, preferably with another vendor’s model, replays every finding and may use source and diagnostics. Evidence: WebProber's 85% false positives without verification.
 - **Severity separate from confidence; persona agreement only orders.** From the research brief's §6 step 4. The "agreement only orders" phrasing mirrors `bc-council-find-bugs`.
 - **Filing and regression tests.** Filing goes through `bc-file-findings`; if it is unavailable, the owner picks from the sorted report, not from raw findings. Confirmed deterministic bugs become regression tests.
 - **Scoring mode** runs blind first and reports recall and precision before the output drives decisions (the owner's pick: draft, run blind, score, revise).

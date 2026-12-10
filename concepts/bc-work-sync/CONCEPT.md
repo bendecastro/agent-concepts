@@ -10,6 +10,8 @@ Owner-started skill (`disable-model-invocation: true`) that brings a visible-lay
 
 ## Design decisions
 
+- **Scaffold-only scope (item 222).** The description names the scaffolded work index; without the roles table the existing stop remains. [Reading check](../bc-file-findings/tests/pressure-existing-findings-home-2026-12-10.md).
+
 - **Drafts and ready folders (owner decision, 2026-12-09).** An approved idea is filed in work-drafts for separate interactive planning. Sync reads both queues without promoting a draft to ready.
 - **`Kind:` when the doc makes it clear (owner decision 2026-11-24).** Items created from docs get a `Kind:` line only when the source makes the kind clear, and are placed where `work_index.py --check` says: placement by kind, not by skill, below the existing top group so new items cannot flood ahead of the owner's.
 All agreed with the owner on 2026-11-16.

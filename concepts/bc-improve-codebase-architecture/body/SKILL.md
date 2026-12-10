@@ -7,7 +7,7 @@ argument-hint: "[area/folder/problem]"
 
 # Improve Codebase Architecture
 
-**First tool call: read `.bc-agent/AGENTS.md` on its own.** Wait for the result to choose the layout; do not batch this check with other reads.
+**First tool call: check `.bc-agent/AGENTS.md` on its own.** Wait for the result to choose the layout; an absent file is not a stop.
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deeper, more testable, more agent-navigable modules. This is a planning/review tool, not an implementation sprint.
 
@@ -15,11 +15,11 @@ Use `bc-codebase-design` vocabulary exactly: **module**, **interface**, **depth*
 
 ## Find the project's paths
 
-This skill names roles — glossary, decisions, research, ideas, work-drafts, work-dropped — not paths. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. When the project has no such table, use the earlier defaults: glossary `glossary.md` (or `.bc-agent/project/overview.md` in a `bc-setup-project` vault), decisions `docs/adr/` (or `.bc-agent/decisions/` in a vault), and the observation inbox and disposition ledger below. Those projects have no ideas, work-planned or work-dropped role, so step 4 does not apply to them.
+This skill names roles — glossary, decisions, research, ideas, work-drafts, work-dropped — not paths. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. When the project has no table, use its existing glossary, decisions and findings homes, including legacy paths where present. Do not invent scaffold roles. Check for the legacy observation files below before choosing the report surface.
 
 ## Projects without the table
 
-Only if the first check found no "Where things go" table (or no file), read `without-the-table.md` from this skill's folder. In that case, before inspecting source, use a shell filter to return only the eligible inbox entries up to the bound (default 10); never read the whole inbox and filter afterward.
+Without a table, check for an existing legacy observation inbox or disposition ledger (`.bc-agent/research/architecture-observations.md`, `.bc-agent/research/architecture-review-dispositions.md`, or explicitly declared equivalents). Only when one is found, read `without-the-table.md`. If an inbox exists, before inspecting source use a shell filter to return only eligible entries up to the bound (default 10); never read the whole inbox and filter afterward.
 
 ## 1. Explore
 
@@ -33,11 +33,12 @@ Then explore organically for the friction signals in `bc-codebase-design` § Fri
 
 ## 2. Present candidates as a visual report
 
-Write a self-contained HTML report:
+Use the existing project or legacy report surface:
 
-- **With the table**, save it as `report.html` in a new folder `<YYYY-MM-DD>-architecture-review/` under the research role, and commit it with a subject containing `architecture review` (for example `docs: architecture review of the report pipeline`). Why: the review is durable evidence that later work items point at, and the project's architecture-runway convention finds the last review by that commit subject.
-- **Without the table**, write it to a temp directory, never the repo: resolve `$TMPDIR`, then `/tmp`, then `%TEMP%` on Windows, and name it `architecture-review-<timestamp>.html`.
-- Open it (`xdg-open`, `open`, or `start`) when possible and report the path.
+- **With the table**, save a self-contained `report.html` in a new folder `<YYYY-MM-DD>-architecture-review/` under the research role, and commit it with a subject containing `architecture review` (for example `docs: architecture review of the report pipeline`). Why: the review is durable evidence that later work items point at, and the project's architecture-runway convention finds the last review by that commit subject.
+- **Without the table but with a legacy observation file**, write a self-contained HTML report to a temp directory, never the repo: resolve `$TMPDIR`, then `/tmp`, then `%TEMP%` on Windows, and name it `architecture-review-<timestamp>.html`.
+- **With neither**, present the candidates in chat; no temp report is required.
+- For a file report, open it (`xdg-open`, `open`, or `start`) when possible and report the path.
 
 The report is for a busy owner choosing a candidate, not an architecture paper. Lead each card with the problem and the recommended direction; keep **module / interface / depth / seam** — those are this reader's words. One topic per card. Do not load `bc-plain-language`.
 
@@ -59,23 +60,23 @@ When the owner picks one, run `bc-grilling` one question at a time to resolve co
 
 If the owner rejects a candidate for a load-bearing reason, offer to record a decision record in the decisions role so future architecture reviews don't re-suggest it. Skip it for temporary "not now" reasons.
 
-## 4. Record every finding (projects with the table)
+## 4. Record every finding
 
-Load `bc-file-findings` and file as it says. Else: wait for the owner's pick; chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner's reason, the rest → ideas lines, numbered only from the main checkout, then `work_index.py --place`, `work_index.py` to regenerate the table, and `work_index.py --check`; then plan each filed item with `bc-plan-to-pipeline` in the same reply.
+Load `bc-file-findings` and file as it says. If unavailable, wait for the owner’s pick and use the project’s existing findings home; without one, report the next action in chat. With the table, the fallback stays chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner’s reason, the rest → ideas lines. Number only from the main checkout; run `work_index.py --place`, `work_index.py` and `work_index.py --check`, then plan each filed item with `bc-plan-to-pipeline` in the same reply.
 
 What this review supplies to it:
 
-- **Chosen** findings get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report folder, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-plan-to-pipeline` so the owner is not asked them again.
-- Ideas lines (everything else, including discarded observations still worth watching) point at the report folder.
-- Delete each ideas line that seeded a chosen or rejected finding, in the same commit as its item; replace a line that seeded an "everything else" finding instead of adding a second line. Why: the ideas file lists only what is undecided, and a decided line left there would seed the next review again.
+- **Chosen** findings get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report when there is one, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-plan-to-pipeline` so the owner is not asked them again.
+- With an ideas file, undecided findings (including discarded observations still worth watching) point at the report when there is one.
+- When the review used an ideas file, delete each ideas line that seeded a chosen or rejected finding, in the same commit as its item; replace a line that seeded an "everything else" finding instead of adding a second line. Why: the ideas file lists only what is undecided, and a decided line left there would seed the next review again.
 
-Observations you make outside a review, in any later task, are also single lines in the ideas file, naming the module, the seam and the evidence. Why: the next review reads them there, and the ideas file is the one place that shows what is undecided.
+If the project has an ideas file, observations you make outside a review, in any later task, are also single lines there, naming the module, the seam and the evidence. Why: the next review reads them there, and the ideas file is the one place that shows what is undecided.
 
 ## Integration with bc skills
 
 - Before `/bc-plan-to-pipeline`: use this when the next feature needs an architectural runway before slicing.
 - After `bc-diagnosing-bugs`: use this when a bug fix reveals no correct regression-test seam.
-- A chosen finding becomes a draft work item that `/bc-plan-to-pipeline` then plans (or, without the table, a plan/decision record/issue set via `/bc-plan-to-pipeline`); this skill itself does not create GitHub issues or edit production code.
+- A chosen finding becomes a draft with a next action in the project’s work home. Use `/bc-plan-to-pipeline` for the default scaffolded planning handoff; do not edit production code.
 
 Inline how-it-works visuals outside this report → `bc-explain-visually`; this report keeps its own format.
 

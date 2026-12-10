@@ -40,7 +40,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/map-mode.md](body/map-mode.md)
 
 - loads `bc-research` — required, when a map has research steps.
-  A map's research steps are resolved with bc-research, several in parallel as subagents.
+  A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline.
   Source: [body/map-mode.md](body/map-mode.md)
 
 - loads `bc-safe-runs` — required, when persisting the final breakdown.
@@ -77,8 +77,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Slicing runs in bc-plan-to-pipeline's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
-- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — required, when after the filing is committed.
-  Runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call.
+- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — optional, when after a scaffolded filing commits the durable drafts.
+  By default runs bc-plan-to-pipeline from a settled source on each draft, passing the owner's pick and caller's evidence as settled. Leave drafts unplanned if explicitly requested.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
 
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): hands off to this concept — required, when after filing into a project work pipeline.
@@ -89,9 +89,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill.
   Source: [bc-grilling/body/SKILL.md](../bc-grilling/body/SKILL.md)
 
-- incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — required, when after filing chosen findings in a project with a Where things go table.
-  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each chosen item, passing the grilling's settled answers; a sequential handoff, not a nested call. bc-council-improve-architecture inherits this through its filing step.
-  Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding-projects-with-the-table)
+- incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing when planning follows.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+  Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.

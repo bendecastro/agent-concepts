@@ -48,7 +48,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/scaffold.py](body/scaffold.py)
 
 - loads `bc-qmd` — required, when closing out a global search registration when qmd or a collections file is present and the project is not excluded.
-  Setup owns opt-out and single-host verification; bc-qmd owns the runtime health check and the rollout and reporting procedure for multiple intended hosts.
+  Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions.
   Source: [body/SKILL.md](body/SKILL.md#process)
 
 - adapts `bc-safe-runs` — required, when visible-layout scaffold writes its full gate invocation guidance.

@@ -10,7 +10,7 @@ Investigate a focused question using sources that own the relevant claims: offic
 ## Choose the execution shape
 
 - **Narrow lookup:** research inline when one or two sources answer the question quickly.
-- **Substantial investigation:** launch a background research agent so the main session can continue. Give it the question, desired decision/output, source-quality rule, and this output contract.
+- **Substantial investigation:** delegate to a background research agent when one is available and the handoff is worthwhile. Give it the question, desired decision/output, source-quality rule and output contract. Otherwise investigate inline under the same citation rules.
 
 ## Research contract
 

@@ -1,17 +1,19 @@
 ---
 test_kind: pressure
-test_status: partial
-tested: 2026-08-21
+test_status: partial # 2026-12-10: inline and delegated citation dry runs PASS (tests/pressure-inline-research-2026-12-10.md)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: research
 
-Model-invoked evidence discipline for technical questions that need more than a quick lookup. It uses primary sources, keeps substantial reading in a background agent, and returns cited findings. Repository notes are deliberate artifacts, not an automatic side effect of asking a question.
+Model-invoked evidence discipline for technical questions that need more than a quick lookup. It uses primary sources, delegates substantial reading when possible and worthwhile, and returns cited findings. Repository notes are deliberate artifacts, not an automatic side effect of asking a question.
 
 ## Design decisions
 
+- **Substantial investigation without background agents (item 222).** Do the investigation inline when delegation is unavailable or not worth the handoff. The citation contract is independent of where the work runs. [Dry runs](tests/pressure-inline-research-2026-12-10.md).
+
 - **Primary-source first.** Official documentation, specifications, source code, first-party APIs, and maintainer statements own technical claims; secondary write-ups may guide discovery but do not establish facts when a primary source exists.
-- **Background only when it earns its cost.** Multi-source investigation runs independently so the foreground session can proceed; narrow factual checks stay inline.
+- **Background only when it earns its cost.** Multi-source investigation can run independently so the foreground session can proceed; otherwise the same citation contract applies inline. Narrow factual checks stay inline.
 - **Durability is opt-in.** A one-off answer stays in chat. A cited note is written only at the user's request, when a project rule requires it, or when the result directly supports a durable decision/PRD/plan.
 - **Evidence stays distinct from planning.** Research can inform a PRD or ADR but is neither by itself; the resulting decision is captured through the appropriate planning/domain workflow.
 

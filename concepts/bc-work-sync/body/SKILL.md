@@ -1,6 +1,6 @@
 ---
 name: bc-work-sync
-description: Bring a project's work/ folder in line with its own docs — review ideas, find planned work with no item, finished or stale items, missing stages and links by path, show one plan, and write only after the owner answers it.
+description: Maintain the scaffolded work index by bringing a project's work/ folder in line with its own docs — review ideas, find planned work with no item, finished or stale items, missing stages and links by path, show one plan, and write only after the owner answers it.
 disable-model-invocation: true
 argument-hint: "[optional focus, e.g. a stage or a doc]"
 ---

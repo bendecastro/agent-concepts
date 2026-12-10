@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # project paths looked up by role 2026-11-12 (visible layout); not yet pressure-tested
-tested: 2026-08-21
+test_status: partial # 2026-12-10: scaffold and shared-task-list triage PASS (tests/pressure-existing-intake-home-2026-12-10.md); project paths looked up by role 2026-11-12 (visible layout); not yet pressure-tested
+tested: 2026-12-10
 deployed: 2026-06-21
 ---
 # Concept: triage
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 User-invoked intake gate for the bc loop. It moves issues/PRs through a small state machine, verifies claims, grills when needed, writes drain-ready Agent Briefs, and records rejected enhancement concepts with their reason in the project's work-dropped folder (`.bc-agent/out-of-scope/` in projects without a "Where things go" table).
 
 ## Design decisions
+
+- **Triage records follow intake (item 222).** An existing task or decision record carries the same reason and next action as an issue tracker; the scaffold’s work-dropped shape applies only if that role is present. [Pressure results](tests/pressure-existing-intake-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** Reconsidering a dropped request returns it to work-drafts, not to the ready queue; the earlier rejection is replaced with the reconsideration note.
 - **Intake, not execution.** `bc-triage` produces better work for `bc-plan-to-pipeline` or `bc-pipeline-to-done`; it does not build the feature itself.

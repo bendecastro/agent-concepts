@@ -16,5 +16,5 @@ None.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when closing out a global search registration when qmd or a collections file is present and the project is not excluded.
-  Setup owns opt-out and single-host verification; bc-qmd owns the runtime health check and the rollout and reporting procedure for multiple intended hosts.
+  Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md#process)

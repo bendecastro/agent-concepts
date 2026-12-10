@@ -13,8 +13,8 @@ What it catches: broken flows, extra steps, unclear status, actions that fail on
 
 ## Roles
 
-- **Testers**: one fresh agent per persona. They see only the running product.
-- **Replayer**: a separate fresh agent, on another vendor's model than the testers. It replays every finding.
+- **Testers**: one fresh agent or session per persona. They see only the running product.
+- **Replayer**: a separate fresh agent or session. Prefer another vendor’s model; a fresh session on the tester’s model is allowed when another vendor is unavailable. Disclose same-model replay in the report. Replay every finding.
 - **Sorter**: the session running this skill. It dedupes, ranks, labels and reports.
 
 Which model fills which role is set in the harness configuration from a calibration run ([calibration.md](calibration.md)), not in this skill. With no recorded choice, run calibration first or say in the report that roles were assigned without it.
@@ -59,7 +59,7 @@ Each tester writes a friction log in the format in [friction-log.md](friction-lo
 
 ## 4. Replay every finding (replayer)
 
-Every finding goes to a replayer before it counts. Launch one replayer per persona (or per small batch of findings), on another vendor's model than the tester, with a step limit. Why: one replayer for a whole pass left nearly a quarter of the findings not fully replayed. The replayer starts a clean run from the same build and fixture, follows the logged steps, and may use source, the accessibility tree, logs and diagnostics to explain what it sees. For each finding it records one verdict with its own screenshot or trace:
+Every finding goes to a replayer before it counts. Use one fresh replayer per persona (or small batch of findings), following the model preference above, with a step limit. Why: one replayer for a whole pass left nearly a quarter of the findings not fully replayed. The replayer starts a clean run from the same build and fixture, follows the logged steps, and may use source, the accessibility tree, logs and diagnostics to explain what it sees. For each finding it records one verdict with its own screenshot or trace:
 
 - **reproduced**, or **reproduced with differences** (say which);
 - **not reproduced**;

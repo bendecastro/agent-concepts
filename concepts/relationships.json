@@ -17,7 +17,7 @@
       "required": true,
       "when": "closing out a global search registration when qmd or a collections file is present and the project is not excluded",
       "source": "concepts/bc-setup-project/body/SKILL.md#process",
-      "reason": "Setup owns opt-out and single-host verification; bc-qmd owns the runtime health check and the rollout and reporting procedure for multiple intended hosts."
+      "reason": "Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -703,7 +703,7 @@
       "required": true,
       "when": "a map has research steps",
       "source": "concepts/bc-plan-to-pipeline/body/map-mode.md",
-      "reason": "A map's research steps are resolved with bc-research, several in parallel as subagents."
+      "reason": "A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -1013,10 +1013,10 @@
       "from": "bc-improve-codebase-architecture",
       "to": "bc-plan-to-pipeline",
       "relation": "hands_off",
-      "required": true,
-      "when": "after filing chosen findings in a project with a Where things go table",
-      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding-projects-with-the-table",
-      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each chosen item, passing the grilling's settled answers; a sequential handoff, not a nested call. bc-council-improve-architecture inherits this through its filing step."
+      "required": false,
+      "when": "after scaffolded filing when planning follows",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
+      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
     },
     {
       "from": "bc-find-bugs",
@@ -1419,16 +1419,16 @@
       "required": true,
       "when": "after the owner answers the filing question",
       "source": "concepts/bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
     },
     {
       "from": "bc-improve-codebase-architecture",
       "to": "bc-file-findings",
       "relation": "loads",
       "required": true,
-      "when": "after the owner picks findings in a project with a Where things go table",
-      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding-projects-with-the-table",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "when": "after the owner picks findings",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
+      "reason": "Uses the shared filing rules and the project's existing findings home; the fallback applies the same pick gate and retains scaffold numbering and checks when mapped."
     },
     {
       "from": "bc-council-audit-security",
@@ -1437,7 +1437,7 @@
       "required": true,
       "when": "after the owner picks which findings to file",
       "source": "concepts/bc-council-audit-security/body/SKILL.md#report-and-filing",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder."
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements. It narrows the module: only picked findings are filed; unpicked and reviewer-rejected candidates stay in the git-ignored run folder."
     },
     {
       "from": "bc-self-improve",
@@ -1446,7 +1446,7 @@
       "required": false,
       "when": "a picked proposal becomes later work in a project with a work pipeline",
       "source": "concepts/bc-self-improve/body/SKILL.md#decisions-record",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
     },
     {
       "from": "bc-prototype",
@@ -1455,7 +1455,7 @@
       "required": false,
       "when": "the verdict becomes project work",
       "source": "concepts/bc-prototype/body/SKILL.md#handoff-to-the-bc-loop",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
     },
     {
       "from": "bc-council-challenge-plan",
@@ -1464,16 +1464,16 @@
       "required": false,
       "when": "the owner accepts an objection but wants it handled outside the plan",
       "source": "concepts/bc-council-challenge-plan/body/SKILL.md#grill-and-plan-edits",
-      "reason": "Filing rules (wait for the owner's pick, chosen/rejected/rest homes, main-checkout numbering, order placement and index check, plan each filed item) have one home in bc-file-findings; the caller supplies Kind, Source and item contents and keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
     },
     {
       "from": "bc-file-findings",
       "to": "bc-plan-to-pipeline",
       "relation": "loads",
-      "required": true,
-      "when": "after the filing is committed",
+      "required": false,
+      "when": "after a scaffolded filing commits the durable drafts",
       "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
-      "reason": "Runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's answer and the caller's evidence as settled; a sequential handoff, not a nested call."
+      "reason": "By default runs bc-plan-to-pipeline from a settled source on each draft, passing the owner's pick and caller's evidence as settled. Leave drafts unplanned if explicitly requested."
     },
     {
       "from": "bc-wiki-maintain",

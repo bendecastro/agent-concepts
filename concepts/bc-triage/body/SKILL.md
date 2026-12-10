@@ -17,12 +17,11 @@ Every tracker comment you post during triage starts with:
 
 ## Where project files go
 
-This skill names project files by role: the **glossary**, the **decisions** folder, the **work-drafts** and **work-dropped** folders and the **ideas** file. Resolve each role from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. When the project has no such table, use these paths instead:
+This skill names project files by role: the **glossary**, the **decisions** folder, the **work-drafts** and **work-dropped** folders and the **ideas** file. Use the project’s existing intake and decision records first (issue tracker, shared task list or notes). Use the scaffolded roles only when the project’s "Where things go" table in `.bc-agent/AGENTS.md` defines them. Without a table, look for existing legacy records, but do not create a new home for a triage decision:
 
 - glossary: the Glossary section of `.bc-agent/project/overview.md` when it exists, otherwise `glossary.md`;
 - decisions: `.bc-agent/decisions/` when it exists, otherwise `docs/adr/`;
-- work-dropped: `.bc-agent/out-of-scope/`, one file per rejected concept;
-- ideas: none; report the observation to the maintainer instead.
+- past rejections: `.bc-agent/out-of-scope/` only if the project still keeps it. If there is no durable intake or decision record, give the maintainer the outcome and reason in one line.
 
 When the table exists, the work-item rules in the same `.bc-agent/AGENTS.md` govern how an item is named, numbered and moved. A project with the table has no `.bc-agent/out-of-scope/`; writing there would recreate a folder the project retired, so a rejection goes to work-dropped.
 
@@ -42,7 +41,7 @@ Category labels: `bug` or `enhancement` when available. A triaged item should ha
 
 ## Show what needs attention
 
-When invoked without a specific issue, query the issue tracker and show oldest-first buckets:
+When invoked without a specific request, read the project’s intake source and show oldest-first buckets using its equivalent states:
 
 1. Unlabeled.
 2. `needs-triage`.
@@ -52,17 +51,17 @@ Include external PRs only if the repo says PRs are a request surface. Let the us
 
 ## Triage one issue or PR
 
-1. **Gather context.** Read the full issue/PR body, comments, labels, author, dates, and PR diff if applicable. Read the glossary, relevant records in the decisions folder, and prior triage notes.
+1. **Gather context.** Read the full request and whatever evidence its source carries (comments, labels, author, dates or PR diff when applicable). Read the glossary, relevant records in the decisions folder, and prior triage notes.
 2. **Check redundancy and prior rejection.** Search the codebase by domain concept for an existing implementation. Read the items in the work-dropped folder if present; surface any similar rejected request or dropped work. If qmd is installed and a global collection covers this repo's project knowledge (`qmd collection list`), `qmd query` the issue's domain terms too — it surfaces prior ADRs and rejections that exact-name greps miss.
 3. **Verify the claim.** For a bug, reproduce or fail honestly. For a PR, check whether the diff does what it claims and run the relevant validation if bounded. A confirmed claim makes a stronger agent brief.
 4. **Recommend.** Tell the maintainer: category, state, what you verified, and why. Wait for direction unless the user explicitly asked for autonomous triage.
 5. **Grill if needed.** If the issue is close but underspecified, run `bc-grilling` + `bc-domain-modeling` to resolve missing decisions one question at a time. If it is broad enough to need a PRD/slices, send it to `/bc-plan-to-pipeline` instead of pretending one issue is enough.
-6. **Apply outcome.**
+6. **Apply outcome.** Record the state, reason and next action on the project’s intake surface; without an issue tracker, write the same decision to its existing task or decision record instead of trying to comment, label or close an issue.
    - `ready-for-agent`: post an Agent Brief using [AGENT-BRIEF.md](AGENT-BRIEF.md); make acceptance criteria concrete enough for `/bc-pipeline-to-done`.
    - `ready-for-human`: post the same structure, plus why it cannot be delegated.
    - `needs-info`: post triage notes with established facts and specific questions.
    - `wontfix` already implemented: close with a pointer to the existing behavior; do **not** record it in work-dropped. Why: that folder holds decisions not to build something, and an implemented feature recorded there would later read as a rejection.
-   - `wontfix` rejected enhancement: record it in the work-dropped folder with the reason, using [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md), then comment and close; in a worktree, do not close the issue until the item exists. The reason is the point of the record: without it the next request for the same thing gets argued again from nothing.
+   - `wontfix` rejected enhancement: record the reason in the project’s rejection home. With a work-dropped role, use [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md); then comment and close when there is an issue to close. In a worktree, do not close a linked issue before its dropped item exists. The reason is the point of the record: without it the next request for the same thing gets argued again from nothing.
 
 ## Quick override
 

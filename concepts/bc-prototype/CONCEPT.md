@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # writeup home changed to the research role 2026-11-12; not yet pressure-tested
-tested: 2026-08-21
+test_status: partial # 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested
+tested: 2026-12-10
 deployed: 2026-06-21
 ---
 # Concept: prototype
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 User-invoked throwaway exploration step for design uncertainty: build a small runnable artifact for logic/state or UI direction, record the answer, then delete or absorb it before production implementation.
 
 ## Design decisions
+
+- **Verdict follows the project’s record home (item 222).** The dated research folder is the scaffold default. Keep the verdict in the project’s own research or decision record otherwise; the scratch prototype is not a requirements source. [Pressure results](tests/pressure-existing-verdict-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** File a picked prototype follow-up in work-drafts before planning it; the verdict itself does not make an item ready.
 - **Loads `bc-file-findings` when the verdict becomes project work (2026-11-28, item 056-file-findings-module).** The follow-up item is filed through the module (`Source: prototype`, citing the writeup), which then runs `/bc-plan-to-pipeline` on it.
