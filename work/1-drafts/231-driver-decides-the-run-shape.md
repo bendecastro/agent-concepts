@@ -5,6 +5,8 @@ Done when: a driver started with no instructions beyond "work" surveys the queue
 Stage: next
 Blocked by: 218-fix-narrow-rules-and-plan-for-strangers
 Kind: improvement
+Rounds: 2 blocking reviews, 0 replans
+Replanning: both plan reviews found unmodelled run and chain states (closing a failed run, stale blocker evidence); asked the owner whether to shrink the item to continuing after a finished run — decides: owner
 Planned: owner, 2026-12-10 (asked for it in chat; left the design to the agent)
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2

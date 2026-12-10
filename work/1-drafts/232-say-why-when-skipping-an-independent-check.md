@@ -5,6 +5,8 @@ Done when: before an agent hands planned work to an unattended builder (`bc-plan
 Stage: next
 Blocked by: 219-instruction-library-teaches-defaults-with-reasons
 Kind: improvement
+Rounds: 2 blocking reviews, 0 replans
+Replanning: both plan reviews found gaps (handoff without a verdict, reviews that may not be waived); corrections are known and wait on the same owner answer — decides: owner
 Planned: owner, 2026-12-10 (asked for it in chat; left the design to the agent)
 Dependencies: none new
 Planned by: pi · anthropic/claude-fable-5-2
