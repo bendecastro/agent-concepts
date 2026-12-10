@@ -26,7 +26,7 @@ BM25_K1 = 1.2
 BM25_B = 0.75
 TOKEN_RE = re.compile(r"[^\W_]+(?:['\u2019][^\W_]+)?")
 # These scripts commonly write words without spaces; do not substring-match spaced scripts.
-UNSPACED_SCRIPT_PREFIXES = ("CJK ", "HIRAGANA ", "KATAKANA", "THAI ", "LAO ", "KHMER ", "MYANMAR ")
+UNSPACED_SCRIPT_PREFIXES = ("CJK ", "HIRAGANA ", "KATAKANA")
 
 
 @dataclass(frozen=True)
