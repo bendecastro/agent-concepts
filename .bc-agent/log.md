@@ -3093,3 +3093,9 @@ Scaffold and project rules: regenerate and `--check` the work index after every 
 
 ## [2026-12-10] implement | docs give run timing as triggers (137)
 `bc-codebase-docs`: name the trigger or the code that sets an interval; never invent one. Pressure-tested blind vs with rule.
+
+## [2026-12-10] implement | kernel closes override-only inbox questions (207); drop 136
+Kernel: before reporting work complete, withdraw only that work's override-only inbox questions. 136 dropped: blind baseline already sized the process sensibly.
+
+## [2026-12-10] implement | worker memory budget (206)
+`bc-safe-runs` owns a memory budget before launching or resuming workers; dispatch applies it. Pressure-tested blind vs with rule, incl. an away fixture.

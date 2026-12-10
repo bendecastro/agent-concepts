@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: feature
 Source: 0.11.0 release audit, private-versus-public comparison (PUBLIC-PARTIAL), 2026-12-08
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Steps
 
@@ -16,4 +15,6 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+Dropped: the blind baseline on openai-codex/gpt-6.1-terra (low), with no sizing rule, already rejected a recurring 45-minute sign-off and chose a cheap per-edition check (`concepts/agent-kernel/tests/pressure-preventive-process-and-inbox-results-2026-12-10.md`). That meets this item's drop condition; no kernel rule added.
+
+Spent: 47m active, 11M tokens, $3.47 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

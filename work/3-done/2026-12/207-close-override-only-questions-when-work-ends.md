@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: feature
 Source: private release audit 2026-12-09 (run folder outside the repo)
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Requirements
 
@@ -22,4 +21,6 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+The kernel's no-wait inbox paragraph now says: before reporting work complete, check the configured inbox, including questions not named in this session, and withdraw only questions left open to override an authorized choice made for that work; genuine blockers and other work's questions stay open. The paragraph was tightened to keep the kernel at its 113-line cap. Pressure test on openai-codex/gpt-6.1-terra (low): blind arms failed on a Markdown inbox and on a ticket CLI (removed without a record, or withdrew a genuine blocker); with-rule arms withdrew only the override-only question in both (`concepts/agent-kernel/tests/pressure-preventive-process-and-inbox-results-2026-12-10.md`).
+
+Spent: 47m active, 11M tokens, $3.47 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

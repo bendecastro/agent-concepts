@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: feature
 Source: private release audit 2026-12-09 (run folder outside the repo)
 Planned: drain session 2026-12-10 (Done when is the step contract)
-Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Requirements
 
@@ -22,4 +21,6 @@ Held by: pi drain-209 since 2026-12-09 23:59 +00:00
 
 ## Outcome
 
-<!-- Fill when done or dropped. -->
+`bc-safe-runs` gained a Worker memory budget section: check host memory and overlapping parent and worker load before launching or resuming workers, inventory live workers after an automatic resume before adding more, and put the heavy-job limit in every worker brief. `bc-dispatching-parallel-agents` applies it (relationship edge updated) and defers launches when the skill is missing. Dry-run pressure test on openai-codex/gpt-6.1-terra (low), fresh launch (browser extension) and automatic resume (away fixture: Go service): `concepts/bc-safe-runs/tests/pressure-worker-memory-results-2026-12-10.md`.
+
+Spent: 47m active, 11M tokens, $3.47 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
