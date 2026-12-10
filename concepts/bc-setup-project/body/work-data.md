@@ -18,14 +18,16 @@
 | `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder, numeric item number and name | stable |
-| `warnings` | uncollapsed item parse diagnostics (below); `[]` when none | stable |
+| `warnings` | uncollapsed item parse diagnostics and any ranking failure (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
 | `project` | the name of the folder containing `work/` | stable |
 | `head` | full SHA of the checked-out Git commit, or `null` when unavailable or skipped; working-tree fields can include uncommitted changes | best-effort |
 | `branch` | current Git branch name, or `null` on a detached HEAD, outside Git, or with `--no-history` | best-effort |
 
-Each `warnings` entry has `path` (relative to `work/`, matching an item's `path`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Entries cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well. This is not a full `--check` report: table drift, order, closure, and history-based checks are not included. `--no-history` still includes these diagnostics.
+Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
+
+When open items exist but all their `rank` values are `null`, `warnings` includes one ordering error. Its `path` is `README.md` for a table-ordering failure or `0-ideas.md` if the ideas file is missing. The `message` names the reason (for example, an unknown name in `order.md` or a dependency cycle). This diagnostic is available with or without `--no-history`; JSON still prints and exits 0. This is not a full `--check` report: it does not include table drift, order checks that do not prevent ranking, closure checks, or history-based checks.
 
 ## Ideas (`ideas`)
 
@@ -59,7 +61,7 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
 | `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
 | `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted or closed; not the literal list numeral | best-effort |
-| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for closed items, or for all items when the table cannot be calculated | best-effort |
+| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for closed items, or for all items when the table cannot be calculated (see `warnings`) | best-effort |
 | `progress` | object with `done` (checked) and `total` (all) top-level checkboxes under `## Steps`, as in the table; both `0` with no steps | stable |
 | `created` | committer date of the first history event, or `null` when unknown or skipped | best-effort |
 | `started` | committer date of the first move into active, or `null` if not recorded or skipped | best-effort |

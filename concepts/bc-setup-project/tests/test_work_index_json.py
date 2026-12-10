@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 from hypothesis import HealthCheck, example, given, settings, strategies as st
+import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
 README = "# Work\n\nIntro.\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n"
@@ -65,6 +66,7 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
     result = run(tmp_path, "--json")
     assert result.returncode == 0, result.stderr
     data = json.loads(result.stdout)
+    assert data["warnings"] == []  # No order.md is required to rank the open items.
     assert data["format_version"] == 1
     assert data["stages"] == ["now", "next", "later"]
     assert [(i["folder"], i["name"]) for i in data["items"]] == [
@@ -195,15 +197,17 @@ def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
 @given(st.sampled_from(["1-drafts", "1-ready", "2-active", "3-done", "4-dropped"]),
        st.sampled_from([None, "", "choose an option"]), st.sampled_from([None, "", "yes"]),
        st.one_of(st.none(), st.lists(st.sampled_from(["002-done", "003-draft", "004-ready", "005-active",
-                                                     "006-dropped", "007-unknown"]), max_size=8)))
-@example(folder="1-drafts", waiting=None, replanning=None, blockers=None)
-@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"])
-@example(folder="1-ready", waiting=None, replanning=None, blockers=["007-unknown"])
-@example(folder="1-ready", waiting=None, replanning=None, blockers=["006-dropped"])
-@example(folder="1-ready", waiting=None, replanning=None, blockers=None)
-@example(folder="1-ready", waiting="", replanning=None, blockers=[])
-@example(folder="1-ready", waiting=None, replanning="", blockers=[])
-def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder, waiting, replanning, blockers):
+                                                     "006-dropped", "007-unknown"]), max_size=8)),
+       st.booleans())
+@example(folder="1-drafts", waiting=None, replanning=None, blockers=None, has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["007-unknown"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["006-dropped"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=None, has_ideas=True)
+@example(folder="1-ready", waiting="", replanning=None, blockers=[], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning="", blockers=[], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"], has_ideas=False)
+def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder, waiting, replanning, blockers, has_ideas):
     work = tmp_path / "work"
     for bucket, name in [("3-done", "002-done"), ("1-drafts", "003-draft"), ("1-ready", "004-ready"),
                          ("2-active", "005-active"), ("4-dropped", "006-dropped")]:
@@ -219,10 +223,14 @@ def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder,
     if blockers is not None:
         text += "Blocked by: " + (", ".join(blockers) or "nothing") + "\n"
     path.write_text(text)
+    ideas = work / "0-ideas.md"
+    if has_ideas:
+        ideas.write_text("# Ideas\n")
     try:
         data = WORK_INDEX.work_data(work, ("now",), False, no_history=True)
     finally:
         path.unlink()
+        ideas.unlink(missing_ok=True)
     item = next(item for item in data["items"] if item["name"] == "001-candidate")
     candidate = (folder == "1-ready" and waiting is None and replanning is None and blockers is not None
                  and all((work / "3-done" / f"{name}.md").is_file() for name in blockers))
@@ -237,6 +245,10 @@ def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder,
     open_blockers = [name for name in dict.fromkeys(blockers or [])
                      if name in {"003-draft", "004-ready", "005-active"}]
     assert item["waits_on"] == ([] if folder in ("3-done", "4-dropped") else open_blockers)
+    open_items = [item for item in data["items"] if item["folder"] not in ("done", "dropped")]
+    lost_ranks = bool(open_items) and all(item["rank"] is None for item in open_items)
+    ordering_warnings = [w for w in data["warnings"] if w["path"] in ("README.md", "0-ideas.md")]
+    assert len(ordering_warnings) == int(lost_ranks)
 
 
 def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_path):
@@ -275,6 +287,65 @@ def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_p
     assert all(item["rank"] is None for item in items.values())
 
 
+def assert_json_ordering_error(root, path, message, *history_args):
+    result = run(root, "--json", *history_args)
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    assert (data["warnings"], [item["rank"] for item in data["items"]]) == ([{
+        "path": path, "message": message, "severity": "error",
+    }], [None] * len(data["items"]))
+
+
+@pytest.mark.parametrize("history_args", [(), ("--no-history",)], ids=["history", "no-history"])
+def test_json_reports_unknown_owner_order_name(tmp_path, history_args):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 099-unknown\n")
+    assert_json_ordering_error(tmp_path, "README.md", "order.md: names unknown item 099-unknown", *history_args)
+
+
+def test_json_reports_repeated_owner_order_name(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 025-dashboard-data\n2. 025-dashboard-data\n")
+    assert_json_ordering_error(tmp_path, "README.md", "order.md: names 025-dashboard-data more than once")
+
+def test_json_reports_dependency_cycle(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "2-active/025-dashboard-data/plan.md").write_text(ACTIVE.replace("001-base", "030-waiting"))
+    (work / "1-planned/030-waiting.md").write_text("# Waiting\n\nBlocked by: 025-dashboard-data\n")
+    assert_json_ordering_error(tmp_path, "README.md", "dependency cycle: 025-dashboard-data -> 030-waiting -> 025-dashboard-data")
+
+
+def test_json_reports_missing_ideas_file(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "0-ideas.md").unlink()
+    assert_json_ordering_error(tmp_path, "0-ideas.md", "0-ideas.md: missing", "--no-history")
+
+
+def test_json_with_only_closed_items_has_no_ordering_error(tmp_path):
+    work = tmp_path / "work"
+    closed = work / "3-done/2026-11/001-base.md"
+    closed.parent.mkdir(parents=True)
+    closed.write_text(DONE)
+    result = run(tmp_path, "--json", "--no-history")
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    assert (data["warnings"], [item["rank"] for item in data["items"]]) == ([], [None])
+
+
+def test_json_does_not_report_check_only_order_error_when_ranks_exist(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 025-dashboard-data\n")
+    run(tmp_path).check_returncode()
+    check = run(tmp_path, "--check")
+    result = run(tmp_path, "--json", "--no-history")
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    ranks = [item["rank"] for item in data["items"] if item["folder"] not in ("done", "dropped")]
+    assert (check.returncode, "order.md does not list 030-waiting" in check.stderr, data["warnings"], ranks) == (
+        1, True, [], [2, 1],
+    )
+
+
 def test_json_rank_matches_generated_rows_and_ideas_preserve_line_text(tmp_path):
     from datetime import datetime, timezone
 
@@ -291,6 +362,7 @@ def test_json_rank_matches_generated_rows_and_ideas_preserve_line_text(tmp_path)
     data = json.loads(result.stdout)
     rows = [line.split(" | ")[1].split("](")[0][1:] for line in (work / "README.md").read_text().splitlines() if line.startswith(("| 1 |", "| 2 |"))]
     assert rows == ["025-dashboard-data", "030-waiting"]
+    assert data["warnings"] == []
     assert {item["name"]: item["rank"] for item in data["items"] if item["rank"] is not None} == dict(zip(rows, [1, 2]))
     active = next(item for item in data["items"] if item["name"] == rows[0])
     assert active["order"] == 2

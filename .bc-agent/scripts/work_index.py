@@ -1309,7 +1309,7 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
-def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> None:
+def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> tuple[str, str] | None:
     open_items = [item for item in items if item["folder"] not in ("done", "dropped")]
     open_names = {item["name"] for item in open_items}
     closed = closed_names(work)
@@ -1319,12 +1319,16 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> No
     except (OSError, UnicodeDecodeError):
         order = {}
     ranks = {}
-    if (work / "0-ideas.md").is_file():
-        try:
-            rows = table_order(work, stages, read_kind_order(work.resolve().parent))
-            ranks = {item["name"]: rank for rank, item in enumerate(rows, 1)}
-        except (WorkIndexError, OSError, UnicodeDecodeError, RecursionError):
-            pass  # The JSON graph remains readable when the Markdown table cannot be ordered.
+    ordering_error = None
+    if open_items:
+        if not (work / "0-ideas.md").is_file():
+            ordering_error = ("0-ideas.md", "0-ideas.md: missing")
+        else:
+            try:
+                rows = table_order(work, stages, read_kind_order(work.resolve().parent))
+                ranks = {item["name"]: rank for rank, item in enumerate(rows, 1)}
+            except (WorkIndexError, OSError, UnicodeDecodeError, RecursionError) as error:
+                ordering_error = ("README.md", str(error))
     outgoing = {}
     for item in open_items:
         raw = item["header"]["blocked_by"]
@@ -1341,12 +1345,13 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> No
         item["unblocks"] = [dependent for dependent in dependents[name] if dependent != name]
         item["order"] = order[name] + 1 if name in order else None
         item["rank"] = ranks.get(name)
+    return ordering_error
 
 
 def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history: bool = False) -> dict:
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
-    open_work_data(work, items, stages)
+    ordering_error = open_work_data(work, items, stages)
     head = branch = None
     if not no_history:
         work_history(work, items)
@@ -1354,6 +1359,8 @@ def work_data(work: Path, stages: tuple[str, ...], closeout: bool, *, no_history
         branch = git_output(work, "symbolic-ref", "--quiet", "--short", "HEAD").strip() or None
     ideas, reviewed, reviewed_count = read_ideas(work)
     warnings, errors = item_header_findings(work)
+    if ordering_error is not None:
+        errors.append(ordering_error)
     warnings += held_by_warnings(work) + step_record_warnings(work, closeout) + spent_warnings(work)
     return {
         "warnings": ([{"path": w.path, "message": w.message, "severity": "warning"} for w in warnings]

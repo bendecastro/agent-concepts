@@ -11,6 +11,21 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Work data JSON ordering errors
+
+Arrived in: 0.15.0
+
+Check: refresh if `grep -qF 'ordering_error = open_work_data(' .bc-agent/scripts/work_index.py`
+fails. For an existing visible-layout project:
+
+1. Compare the local script with this release's [work_index.py](work_index.py). If the local
+   copy has no project-specific changes, run
+   `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+   Otherwise merge the changes into the local copy without losing its project-specific checks.
+2. Run `python3 .bc-agent/scripts/work_index.py --check`. If you consume [work data](work-data.md),
+   `--json` now explains why open items have no rank in its `warnings` array, with or without
+   `--no-history`. The JSON exit status and `format_version` are unchanged.
+
 ## Work item numbers, merge checks, and dashboard data
 
 Arrived in: 0.14.0
