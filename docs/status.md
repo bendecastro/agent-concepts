@@ -23,7 +23,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | concept | kind | tested | deployed |
 |---|---|---|---|
 | [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-09 | 2026-11-15 |
-| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-09 | yes |
+| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-11-28 | yes |
@@ -37,7 +37,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-handoff](../concepts/bc-handoff/CONCEPT.md) | pressure | 2026-12-08 | 2026-08-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-08 | 2026-06-21 |
-| [bc-pipeline-to-done](../concepts/bc-pipeline-to-done/CONCEPT.md) | pressure | 2026-12-09 | 2026-11-25 |
+| [bc-pipeline-to-done](../concepts/bc-pipeline-to-done/CONCEPT.md) | pressure | 2026-12-10 | 2026-11-25 |
 | [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-11-24 | yes |
 | [bc-plan-to-pipeline](../concepts/bc-plan-to-pipeline/CONCEPT.md) | pressure | 2026-12-09 | 2026-06-21 |
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | accuracy | 2026-11-28 | yes |

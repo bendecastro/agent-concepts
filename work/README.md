@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [136-size-preventive-processes-to-intent](2-active/136-size-preventive-processes-to-intent.md) | active | — | — | the 0.11.0 private-versus-public comparison found a maintainer rule with only partial public cover. | 0/1 |
-| 2 | [205-rounds-line-and-parse-warnings](2-active/205-rounds-line-and-parse-warnings.md) | active | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 0/4 |
+| 2 | [205-rounds-line-and-parse-warnings](2-active/205-rounds-line-and-parse-warnings.md) | active | — | — | the owner's dashboard always shows a collapsed box of 36 parse warnings in the busiest project, so nobody reads it. | 1/4 |
 | 3 | [206-budget-memory-before-launching-or-resuming-workers](2-active/206-budget-memory-before-launching-or-resuming-workers.md) | active | — | — | Individually reasonable builds, browser tests, and typechecks can overlap across the parent and workers, exhaust available memory, and stop the agent host appl… | 0/2 |
 | 4 | [207-close-override-only-questions-when-work-ends](2-active/207-close-override-only-questions-when-work-ends.md) | active | — | — | When an agent is allowed to proceed without waiting, an inbox question kept open only to let the user override its choice can remain actionable after the assoc… | 0/2 |
 | 5 | [209-richer-work-data](2-active/209-richer-work-data.md) | active | — | — | `work_index.py --json` gives raw facts, but a dashboard needs answers worked out from them (can an agent start this item, what does it wait on, where is it in… | 0/5 |
