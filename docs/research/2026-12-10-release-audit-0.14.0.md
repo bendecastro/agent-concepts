@@ -26,3 +26,7 @@ Reviewed `git diff v0.13.0..HEAD -- ':(glob)concepts/*/body/**'` following [the 
 
 - **Private-versus-public.** Incremental against the 0.13.0 comparison: run folder `2026-12-10-private-to-public-0.14.0` (`delta.md`), covering the two private-layer files changed since the 0.13.0 tag: 0 gaps, 2 partials, 0 private-right. Both partials belong to `bc-qmd` and are filed as `212-qmd-setup-verifies-each-host` and `213-qmd-checks-runtime-health-first`.
 - **Kernel deletion.** The kernel's only change since `v0.13.0` is the item 207 inbox paragraph, whose blind baseline failed on both fixtures, so it stays; the reworded neighbouring sentences carry the same clauses the [0.12.0 audit](2026-12-09-kernel-deletion-audit.md) already tested. The kernel stays at the 113-line cap.
+
+## Gate
+
+- The local full gate on `2fcc4dfc` found four failures: one stale test still expected closed items in the current month to go unchecked (item 205 changed that; CI had failed on it since the 205 picks), and three git-backed property tests exceeded Hypothesis's 200 ms deadline. The test fix moved the closed fixture to an old month and gave the slow tests `deadline=None`, as the other git-backed tests already do; the three affected files pass (92 tests). The CI gate on the release commit is the full run for this tree.

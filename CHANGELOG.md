@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-10
+
+Work data for dashboards, item numbers past 999, stricter checks on this month's closed items, and opt-in protection for a project's default branch. Existing projects: see the [0.14.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-item-numbers-merge-checks-and-dashboard-data).
+
 ### Added
 
 - `work_index.py --json` carries what a dashboard needs without its own parser: each item's state, rank, step progress, change dates, open blockers and parse `warnings`, documented in [`work-data.md`](concepts/bc-setup-project/body/work-data.md). `--no-history` skips Git entirely, and history now comes from one `git log` over `work/` instead of one per item.
@@ -450,7 +454,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...v0.11.0
