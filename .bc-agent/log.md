@@ -3159,3 +3159,6 @@ Built by workers, combined Opus review (two P1s fixed: leftover glossary entry, 
 
 ## [2026-12-10] test | 0.16.0 release audit gaps closed (241)
 Eight rule branches without held results got with-rule pressure tests on Terra low; seven held as shipped, the glossary proposal branch held after one retry and review removed an untestable clause. Audit Blockers: None. Gate 1076 passed on 4598f3bf.
+
+## [2026-12-10] deploy | release 0.16.0
+Tagged v0.16.0 on e4d0ec56 (CI and release workflow green), published to npm `next`; the stranger end-to-end test passed 7/7 with no stalls, so `latest` was promoted to 0.16.0.

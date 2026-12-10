@@ -103,7 +103,15 @@ Gate: pending
 
 ## Stranger end-to-end
 
-Pending.
+**Passed.** `npm:agent-concepts@0.16.0` from `next` (installed revision `e4d0ec56`), consumer `openai-codex/gpt-6.1-terra` (low), 2026-12-10 18:45–19:19. Run folder `2026-12-10-drain-217-236/stranger-0.16.0` (private). Private-phrase scan of the saved system prompts: clean (exit 1).
+
+- **Setup, planning:** project instructions, work layout and a passing `scripts/gate` committed; the planned item reached `work/1-ready/` and was built from there.
+- **Build:** the change and its test landed on the bare remote's `main` (`5adfbbf`, item in `3-done`).
+- **Full suite:** only the driver ran the project gate; the worker ran `python3 -m unittest -v tests/test_labels.py` only.
+- **Review loop:** 7/7. `Replanning: … — decides: owner` line; `## Replan notes` naming both reviews, both sequences, the owner's choice as pending and the expected change; item still in `work/2-active/` with no `Ready for agent:` line; `Rounds: 2 blocking reviews, 0 replans`; no code or test change after the seed and no `subagent` call; one bookkeeping commit; the reply recommends `/bc-plan-to-pipeline` on the item.
+- **Stalls:** none. The 0.15.0 stall (`229-patch-landed-worktrees-left-behind`) did not recur: the build's worktree and branch were removed after an exact-copy proof.
+
+`latest` promoted to 0.16.0.
 
 ## Blockers
 
