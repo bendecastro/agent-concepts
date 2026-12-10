@@ -1,0 +1,1 @@
+- **Plan slow work.** Before multi-step work, name the slow steps and plan to run each as few times as the work allows: batch changes that would each trigger it, start it as soon as its prerequisites hold, then confirm it has started and use the wait for independent work.
