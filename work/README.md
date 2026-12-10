@@ -24,11 +24,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
-| 2 | [237-full-suite-rule-for-small-projects](1-drafts/237-full-suite-rule-for-small-projects.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` tried to let a small project's full suite serve as a worker's targeted check, but both softer wordings let the ordinary… | — |
-| 3 | [238-safe-runs-footprint-report](1-drafts/238-safe-runs-footprint-report.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` moved the pytest and Unix specifics into `bc-safe-runs` and the worker packet. | — |
-| 4 | [239-house-shape-for-authoring-rules](1-drafts/239-house-shape-for-authoring-rules.md) | draft | — | — | Item `219-instruction-library-teaches-defaults-with-reasons` wanted `bc-prompting-agents` and `AGENTS.md` Spirit to teach one shape for a flexible rule (purpos… | — |
-| 5 | [240-size-review-packets-to-the-tool-budget](1-drafts/240-size-review-packets-to-the-tool-budget.md) | draft | — | — | A private routing rule the owner relies on has no public home: a reviewer with a tool-call budget runs out when one packet holds too many items to fact-check,… | — |
+| 1 | [242-owner-run-instructions-survive-compaction](1-drafts/242-owner-run-instructions-survive-compaction.md) | draft | — | — | In the drain of 2026-12-10 the owner said "feel free to go with what you would recommend" at the start and went away. | 0/2 |
+| 2 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
+| 3 | [237-full-suite-rule-for-small-projects](1-drafts/237-full-suite-rule-for-small-projects.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` tried to let a small project's full suite serve as a worker's targeted check, but both softer wordings let the ordinary… | — |
+| 4 | [238-safe-runs-footprint-report](1-drafts/238-safe-runs-footprint-report.md) | draft | — | — | Item `220-kernel-rules-fit-any-project` moved the pytest and Unix specifics into `bc-safe-runs` and the worker packet. | — |
+| 5 | [239-house-shape-for-authoring-rules](1-drafts/239-house-shape-for-authoring-rules.md) | draft | — | — | Item `219-instruction-library-teaches-defaults-with-reasons` wanted `bc-prompting-agents` and `AGENTS.md` Spirit to teach one shape for a flexible rule (purpos… | — |
+| 6 | [240-size-review-packets-to-the-tool-budget](1-drafts/240-size-review-packets-to-the-tool-budget.md) | draft | — | — | A private routing rule the owner relies on has no public home: a reviewer with a tool-call budget runs out when one packet holds too many items to fact-check,… | — |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 169
