@@ -102,6 +102,11 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   difference is inside noise at n=20; the order is inverted for the operational properties: no
   install, registration, or stale index, compact path-only output, and coverage of orphan pages.
   If the bundled reader cannot run, use a bounded lexical candidate search.
+- **Unicode search stays lexical.** Pages and queries both use NFKC and casefold before
+  tokenization. Terms from commonly unspaced scripts can match literally inside a single
+  token when there is no whole-token match on that page; spaced scripts still require whole
+  tokens. The BM25 formula, command, and tracked-only scope do not change. CLI regressions
+  and a normalization property cover the [rigidity audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) finding.
 - **The read path works from an installed skill.** `wiki_search.py` lives beside the installed
   `SKILL.md`; `$AGENT_CONCEPTS` is only a checkout override. The generated vault read block mirrors
   the pasteable block. The runners locate the detector and the promotion body beside their own

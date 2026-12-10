@@ -11,6 +11,8 @@ import sys
 import tempfile
 import unittest
 
+from hypothesis import example, given, strategies as st
+
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = ROOT / "concepts/bc-wiki-maintain/body/wiki_search.py"
 SPEC = importlib.util.spec_from_file_location("wiki_search", SCRIPT)
@@ -71,6 +73,55 @@ def test_documented_search_uses_the_agent_concepts_checkout(tmp_path, monkeypatc
                      cwd=vault, check=False)
         assert result.returncode == 0, result.stderr
         assert result.stdout.splitlines() == ["answer.md"]
+
+
+def test_cli_finds_canonically_equivalent_accented_query(tmp_path):
+    (tmp_path / "cafe.md").write_text("Le CAFE\u0301 du village", encoding="utf-8")
+    run("git", "init", "-q", cwd=tmp_path)
+    run("git", "add", "cafe.md", cwd=tmp_path)
+
+    result = run(sys.executable, str(SCRIPT), str(tmp_path), "café", cwd=ROOT)
+
+    assert result.stdout.splitlines() == ["cafe.md"]
+
+
+def test_cli_finds_japanese_query_inside_unspaced_text(tmp_path):
+    pages = {"match.md": "社内の顧客検索機能を使う", "split.md": "顧客、検索", "other.md": "注文検索"}
+    run("git", "init", "-q", cwd=tmp_path)
+    for path, content in pages.items():
+        (tmp_path / path).write_text(content, encoding="utf-8")
+    run("git", "add", ".", cwd=tmp_path)
+
+    result = run(sys.executable, str(SCRIPT), str(tmp_path), "顧客検索", cwd=ROOT, check=False)
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == ["match.md"]
+
+
+def test_cli_matches_cyrillic_whole_words(tmp_path):
+    pages = {"match.md": "Это важное РЕШЕНИЕ.", "other.md": "неразрешение"}
+    run("git", "init", "-q", cwd=tmp_path)
+    for path, content in pages.items():
+        (tmp_path / path).write_text(content, encoding="utf-8")
+    run("git", "add", ".", cwd=tmp_path)
+
+    result = run(sys.executable, str(SCRIPT), str(tmp_path), "решение", cwd=ROOT, check=False)
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines() == ["match.md"]
+
+
+@given(st.lists(st.sampled_from([("７", "7"), ("А", "а"), ("Ｅ\u0301", "é"), ("ß", "ss")]), min_size=1))
+@example([("７", "7")])
+def test_compatibility_and_case_variants_rank_like_the_same_term(pairs):
+    query = "".join(variant for variant, _ in pairs)
+    term = "".join(canonical for _, canonical in pairs)
+    documents = [
+        WIKI_SEARCH.Document("match.md", WIKI_SEARCH.Counter({term: 1}), 1),
+        WIKI_SEARCH.Document("longer.md", WIKI_SEARCH.Counter({term + "x": 1}), 1),
+    ]
+
+    assert [item.relative for item in WIKI_SEARCH.rank_documents(documents, query)] == ["match.md"]
 
 
 class WikiSearchTests(unittest.TestCase):

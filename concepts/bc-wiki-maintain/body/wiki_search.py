@@ -17,13 +17,16 @@ import re
 import subprocess
 import sys
 from typing import Iterable
+import unicodedata
 
 
 SKIP_DIR_NAMES = {".git", ".obsidian", "scratch", "temp", "node_modules", "vendor"}
 DEFAULT_LIMIT = 15
 BM25_K1 = 1.2
 BM25_B = 0.75
-TOKEN_RE = re.compile(r"[A-Za-z0-9]+(?:['\u2019][A-Za-z0-9]+)?")
+TOKEN_RE = re.compile(r"[^\W_]+(?:['\u2019][^\W_]+)?")
+# These scripts commonly write words without spaces; do not substring-match spaced scripts.
+UNSPACED_SCRIPT_PREFIXES = ("CJK ", "HIRAGANA ", "KATAKANA", "THAI ", "LAO ", "KHMER ", "MYANMAR ")
 
 
 @dataclass(frozen=True)
@@ -112,7 +115,7 @@ def tracked_markdown_paths(vault: Path, repo: Path) -> list[tuple[str, Path]]:
 
 def tokenize(value: str) -> list[str]:
     """Tokenize text consistently for both query terms and page content."""
-    return [match.group(0).casefold() for match in TOKEN_RE.finditer(value)]
+    return TOKEN_RE.findall(unicodedata.normalize("NFKC", value).casefold())
 
 
 def load_documents(vault: Path) -> list[Document]:
@@ -141,19 +144,29 @@ def rank_documents(documents: Iterable[Document], query: str, limit: int = DEFAU
     if not corpus:
         return []
     average_length = sum(document.length for document in corpus) / len(corpus) or 1.0
-    document_frequency = {
-        term: sum(term in document.term_counts for document in corpus)
-        for term in query_terms
+    substring_terms = {
+        term for term in query_terms
+        if any(unicodedata.name(char, "").startswith(UNSPACED_SCRIPT_PREFIXES) for char in term)
     }
-    scores: list[RankedDocument] = []
+    frequencies = []
+    document_frequency: Counter[str] = Counter()
     for document in corpus:
+        counts = {}
+        for term in query_terms:
+            count = document.term_counts.get(term, 0)
+            if not count and term in substring_terms:
+                count = sum(token.count(term) * n for token, n in document.term_counts.items())
+            if count:
+                counts[term] = count
+                document_frequency[term] += 1
+        frequencies.append(counts)
+
+    scores: list[RankedDocument] = []
+    for document, counts in zip(corpus, frequencies):
         score = 0.0
         normalizer = BM25_K1 * (1 - BM25_B + BM25_B * document.length / average_length)
-        for term in query_terms:
-            term_frequency = document.term_counts.get(term, 0)
+        for term, term_frequency in counts.items():
             frequency = document_frequency[term]
-            if not term_frequency or not frequency:
-                continue
             inverse_document_frequency = math.log(1 + (len(corpus) - frequency + 0.5) / (frequency + 0.5))
             score += inverse_document_frequency * (
                 term_frequency * (BM25_K1 + 1) / (term_frequency + normalizer)
