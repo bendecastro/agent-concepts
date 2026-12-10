@@ -15,7 +15,7 @@ Held by: pi 01a25d30 since 2026-12-10 03:47 +00:00
 
 ### State model
 
-For one authorized rollout, take the intended hosts and the target revision of the versioned collection definitions as inputs. Track two facts separately for each host: whether that revision is present, and whether setup applied it and the live global registry matches. A synced definition, exit zero, or a prior successful run is not current rollout evidence. Compare `qmd collection list` on that host with the expected collection names and roots (and patterns if changed by the rollout). Registration is not proof of embedding freshness.
+For one authorized rollout, take the intended hosts and the target revision of the versioned collection definitions (a commit, or a content hash of the definitions file when the host has no git checkout) as inputs. Track two facts separately for each host: whether that revision is present, and whether setup applied it and the live global registry matches. A synced definition, exit zero, or a prior successful run is not current rollout evidence. Compare `qmd collection list` on that host with the expected collection names and roots (and patterns and contexts if changed by the rollout, using qmd's own listing commands; confirm against the installed qmd's help which listing shows each). A collection the rollout removed must no longer be registered. Registration is not proof of embedding freshness.
 
 | Host state | During setup and verification | Report for that host |
 | --- | --- | --- |
@@ -23,10 +23,11 @@ For one authorized rollout, take the intended hosts and the target revision of t
 | Stale canon revision | Wait for or use the existing authorized sync path. Confirm the target revision before setup. An earlier setup on the stale revision does not count; apply and verify again after sync. | **Failed — stale canon** if still stale at close-out; otherwise report the retried result. |
 | Target revision applied; live registration matches | Check setup success and the live registered collection on this host (not another host or the local YAML). | **Applied**, with the target revision and verification result. |
 | Setup or registry check failed | Preserve the diagnostic, including a failed runtime health check before mutation. An existing registration does not turn a failed setup into success. | **Failed**, with the failing operation and reason. |
-| Setup exited zero but registered the wrong collection, root or pattern, or the expected entry is missing | Treat the live mismatch as a verification failure. | **Failed — registration mismatch**, with expected versus observed. |
+| Setup exited zero but registered the wrong collection, root, pattern or context, the expected entry is missing, or a collection the rollout removed is still registered | Treat the live mismatch as a verification failure. | **Failed — registration mismatch**, with expected versus observed. |
+| qmd not installed on the host | Do not install it or run setup; the definition still syncs (per `bc-setup-project`). | **Unchecked — qmd absent**. If qmd is installed but `qmd status` fails, use the Failed row. |
 | Host unreachable or not checked | Do not infer that sync or setup ran or widen access to get a result. | **Unchecked**, with the reason. If a setup failure was already observed, retain **Failed** and note that verification could not run. |
 
-Hosts can sync or apply in either order or at the same time; each only advances on its own evidence. If one has the target revision and another has an older checkout, or one goes offline mid-rollout, report the actual mix of applied, failed and unchecked hosts, with one outcome per intended host. Report full success only when all intended hosts are applied. Do not contact out-of-scope hosts or introduce new sync or state storage.
+Hosts can sync or apply in either order or at the same time; each only advances on its own evidence. If one has the target revision and another has an older checkout, or one goes offline mid-rollout, report the actual mix of applied, failed and unchecked hosts, with one outcome per intended host. Report each host by its last direct observation: a host seen stale earlier that cannot be checked at close-out is **Unchecked (last seen stale)**. Report full success only when all intended hosts are applied. Out-of-scope hosts are not contacted and not listed; they do not affect full success. A project recorded as excluded from the global qmd index starts no rollout and gets no host report. Do not introduce new sync or state storage.
 
 ## Steps
 
