@@ -30,7 +30,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md)
 
 - incoming from [bc-naming-things](../bc-naming-things/RELATIONSHIPS.md): loads this concept — required, when glossary persistence, conflicts or ADR decisions.
-  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things supplies criteria and conceptual persistence categories only.
+  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things decides which names merit an entry and supplies conceptual persistence categories.
   Source: [bc-naming-things/body/SKILL.md](../bc-naming-things/body/SKILL.md)
 
 - incoming from [bc-plan-slicing](../bc-plan-slicing/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.

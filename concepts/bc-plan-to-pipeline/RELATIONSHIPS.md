@@ -32,7 +32,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-prd-drafting` — required.
-  Step 4 synthesizes the PRD from the grill and the codebase.
+  Step 4 synthesizes the PRD from the grill and the codebase, recording seams and assumptions without a separate confirmation unless the choice changes scope, cost or acceptance.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - hands off to `bc-prototype` — optional, when working a map's prototype step.

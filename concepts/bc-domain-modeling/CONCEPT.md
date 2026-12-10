@@ -1,7 +1,7 @@
 ---
-test_kind: accuracy
-test_status: partial # role lookup and hybrid shared glossary changed 2026-11-12; not yet checked or pressure-tested
-tested: 2026-10-22
+test_kind: pressure
+test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-domain-modeling
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline for actively building and sharpening a project's domain model: challenge vague/conflicting terms into canonical names, stress-test with edge cases, cross-check claims against code, and persist the result into `glossary.md` (a pure glossary) and — at a high bar — ADRs. Pair it with `bc-grilling` for an interview that captures decisions as they resolve; the former stateful `grill-me` wrapper was removed 2026-09-27.
 
 ## Design decisions
+
+- **Keep the glossary people already use (2026-12-10).** When there is no mapped role, an established `CONTEXT.md` or other glossary stays in place. Propose a rename only if requested or if discovery is blocked; performing a rename still requires explicit agreement. Legacy callers already delegate discovery. The shared hybrid glossary and ADR rules are unchanged.
 
 - **Glossary stays pure.** `glossary.md` holds concepts and canonical names only — no file paths, schema, or specs. Mixing implementation in is the failure mode that makes the glossary rot and stop being a shared *language*; it's enforced as a rule with a refuted excuse in the pressure tests.
 - **ADR three-part bar.** An ADR is written only when the decision is costly to reverse AND would puzzle a future reader AND reflects a real trade-off. Without the bar, agents emit trivial ADRs that bury the load-bearing ones.
@@ -29,6 +31,8 @@ Model-invoked discipline for actively building and sharpening a project's domain
 - Owner decision, 2026-10-22: canonical glossary filename; layout and legacy defaults owner-confirmed the same day.
 
 ## Tests
+
+[Document-default pressure results](../bc-prd-drafting/tests/pressure-document-defaults-results-2026-12-10.md): existing-glossary fixtures pass; hybrid glossary lookup not retested here.
 
 `tests/accuracy-check.md` — checks the body faithfully encodes the three disciplines (challenge / stress-test / cross-reference), the pure-glossary rule, the multi-context `glossary-map.md` layout, the ADR three-part bar, and the 2026-08-18 alternatives / supersede clauses. Accuracy-checked 2026-08-21 **PASS** (including the 2026-08-18 ADR alternatives/supersede clauses, flagged in CONCEPT.md as not-upstream). Historical discipline pressure evidence came transitively through the `grill-me` wrapper, removed 2026-09-27.
 

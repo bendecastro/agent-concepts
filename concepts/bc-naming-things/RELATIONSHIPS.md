@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-domain-modeling` — required, when glossary persistence, conflicts or ADR decisions.
-  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things supplies criteria and conceptual persistence categories only.
+  Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things decides which names merit an entry and supplies conceptual persistence categories.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

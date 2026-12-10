@@ -1,19 +1,19 @@
 ---
-test_kind: accuracy
-test_status: pass
-tested: 2026-08-21
+test_kind: pressure
+test_status: pass # 2026-12-10 Terra low: ordinary and reversible PRD fixtures pass, including the direct pre-draft decision replay (see Tests)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-prd-drafting
 
-Model-invoked discipline that drafts a PRD from the current conversation + codebase: synthesize (no interview), sketch and confirm the test seams, and write to the standard PRD template. Holds the reusable *writing* behavior; it does NOT publish. The user-invoked `bc-to-spec` wraps it with GitHub publication, and `bc-plan-to-pipeline` carries its output straight into slicing.
+Model-invoked discipline that drafts a PRD from the current conversation + codebase: synthesize (no interview), record the test seams and assumptions in the standard PRD template, and ask first only about an unsettled choice that changes scope, cost or acceptance. Holds the reusable *writing* behavior; it does NOT publish. The user-invoked `bc-to-spec` wraps it with GitHub publication, and `bc-plan-to-pipeline` carries its output straight into slicing.
 
 ## Design decisions
 
 - **Extracted from the then-named `to-prd` (refactor 2026-06-20; renamed `bc-to-spec` 2026-07-11).** Originally the whole PRD behavior lived inside the user-invoked publication orchestrator. It was split so `bc-plan-to-pipeline` can reuse the drafting behavior by inlining a *model-invoked* discipline rather than calling another user-invoked orchestrator (workspace composition boundary; see `bc-prompting-agents`). The former stateful grilling wrapper was removed 2026-09-27; `bc-grilling` + `bc-domain-modeling` remain directly usable.
 - **The PRD template lives here, not in the orchestrator.** The template is part of the writing behavior; the orchestrator only publishes the produced doc. One home for the template means no drift between `bc-to-spec` and `bc-plan-to-pipeline`.
 - **No interview, by contract.** Drafting synthesizes what's known; if scope is vague it points at `/bc-grilling` + `/bc-domain-modeling`. Keeps the user/model-invoked boundary and the skill single-purpose.
-- **Seam-first.** Commits to test seams (prefer existing, highest, fewest — ideal one) and confirms them with the user *before* writing, tying PRDs to the `bc-codebase-design` vocabulary.
+- **Seam-first draft, narrow confirmation (2026-12-10).** Prefer existing, highest and fewest seams. Record them and their assumptions in the reversible draft; ask first only about an unsettled choice affecting scope, cost or acceptance. The planner uses the same boundary. The separate `bc-to-spec` publication workflow retains its own confirmation language.
 - **No file paths / code in the PRD.** They go stale fast; the one exception is a prototype-derived snippet that encodes a decision more precisely than prose.
 
 ## Provenance
@@ -24,7 +24,9 @@ Model-invoked discipline that drafts a PRD from the current conversation + codeb
 
 ## Tests
 
-`tests/accuracy-check.md` — verifies the body faithfully encodes the three behaviors (synthesize-not-interview, seam-check-before-write, template fidelity) and the no-publish boundary. Accuracy-checked 2026-08-21 **PASS** 5/5 against `body/SKILL.md`. Drafting is a writing discipline (low silent-failure risk); pressure-tested transitively via `bc-to-spec` and `bc-plan-to-pipeline`.
+[Document-default pressure results](tests/pressure-document-defaults-results-2026-12-10.md): ordinary and reversible PRD fixtures pass, including the direct pre-draft decision replay.
+
+[`tests/accuracy-check.md`](tests/accuracy-check.md) covers synthesis, conditional seam confirmation, the template, stale specifics and the no-publish boundary. The 2026-08-21 accuracy check passed on the earlier contract.
 
 ## Deploy targets
 

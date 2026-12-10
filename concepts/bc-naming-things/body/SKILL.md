@@ -7,7 +7,7 @@ description: Choose clear domain and public code names within the project's conv
 
 Apply these rules when choosing domain and public code names: pipeline steps, job/card classes, states, ids, config keys, files, ledgers, timers/services, glossary terms, modules, public functions and CLI flags.
 
-- **When you choose fresh names** (not dictated by the user): pick clear names using the rules below, record them in the glossary, and list them in your reply — do not pause to ask for naming approval.
+- **When you choose fresh names** (not dictated by the user): pick clear names using the rules below, record them as described under Record the choice, and list them in your reply — do not pause to ask for naming approval.
 - **When the user explicitly dictates a name that breaks a rule** (clashes with an established glossary meaning, names a provider/tool/verdict inaccurately, or embeds a mutable name in derived IDs or hash inputs without an alias reader): **never silently write persisted files, records, IDs, or hashes with that name**, even under hurry pressure or "don't wait for approval". Stop before the first persisted write, state each clash and the rename cost, propose a clearer verb-object name and a separate stable ID (kept out of mutable spellings), list the conceptual `Saved in:` categories, and wait for confirmation. In a non-interactive run where no user can reply, write that case and proposed names in your output and make no persisted writes. Why: once a broken spelling lands in ledgers, job IDs, or hash inputs, fixing it costs a migration instead of a one-minute check.
 
 ## New names
@@ -29,9 +29,11 @@ Read the project's glossary before choosing words. Apply the rules below and the
 
 ## Record the choice
 
-Each new name gets a glossary entry through `bc-domain-modeling`'s rules, with its meaning and a `Saved in:` line. List conceptual surface categories only: `job ids; ledger filename; config key; state value; hash input`, or `none` if not persisted. Mark persisted names **expensive to change**. No file paths, module names or literal keys in the glossary: its purity rule still owns the boundary. If exact locations are useful, put them in a code comment beside the name's single source of truth, not in the glossary.
+Give a new domain term others will encounter a glossary entry with its meaning under `bc-domain-modeling`'s rules. Ordinary public symbols rely on their declarations; internal helpers need no glossary entry.
 
-Example: **Draft replies** — Turn customer messages into suggested reply drafts. **Saved in:** job ids; ledger filename. **Expensive to change.**
+When a persisted name constrains later renames, record a `Saved in:` note with the choice (in the glossary entry for a domain term, otherwise in the handoff). List conceptual surfaces only: `job ids; ledger filename; config key; state value; hash input`. Mark the name **expensive to change** so a future renamer can see the cost. No file paths, module names or literal keys in the glossary. If exact locations are useful, put them in a code comment beside the name's single source of truth, not in the glossary.
+
+Example: **Reply draft** — A suggested reply awaiting review before delivery. **Saved in:** job ids; ledger filename. **Expensive to change.**
 
 ## Audit or rename
 

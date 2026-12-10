@@ -221,7 +221,7 @@
       "relation": "loads",
       "required": true,
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 4 synthesizes the PRD from the grill and the codebase."
+      "reason": "Step 4 synthesizes the PRD from the grill and the codebase, recording seams and assumptions without a separate confirmation unless the choice changes scope, cost or acceptance."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -390,7 +390,7 @@
       "required": true,
       "when": "glossary persistence, conflicts or ADR decisions",
       "source": "concepts/bc-naming-things/body/SKILL.md",
-      "reason": "Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things supplies criteria and conceptual persistence categories only."
+      "reason": "Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things decides which names merit an entry and supplies conceptual persistence categories."
     },
     {
       "from": "bc-improve-codebase-architecture",

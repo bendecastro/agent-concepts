@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-08: library style 2/2 both arms (not proven); dictated and fresh-name controls rerun (tests/pressure-library-style-results.md); prior: Case G 3/3 WITH pass (3/3 WITHOUT fail) + Case H positive control pass on Terra low (2026-12-07); Cases A–F not run
-tested: 2026-12-08
+test_status: pass # 2026-12-10 Terra low: persisted domain term and helper-name fixtures pass (see Tests)
+tested: 2026-12-10
 deployed: yes
 ---
 # Concept: bc-naming-things
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked advisory criteria for clear domain and public code names, applied at first choice or during an explicit audit/rename. Local variables and one-line fixes are excluded.
 
 ## Design decisions
+
+- **Document domain vocabulary, not every symbol (2026-12-10).** People need the meaning of domain terms they encounter; an ordinary public symbol is discoverable in its declaration. A hard-to-change persisted name gets a conceptual `Saved in:` note with the choice even when it is not a glossary term. The dictated-name stop before costly persisted writes is unchanged.
 
 - **Scope (2026-12-08, item 124).** The description makes project conventions and language idioms explicit; the blind library case already followed them, so the body rules are unchanged.
 
@@ -26,6 +28,8 @@ Model-invoked advisory criteria for clear domain and public code names, applied 
 - [bc-codebase-design](../bc-codebase-design/body/SKILL.md) — consistent vocabulary and one responsibility behind an interface.
 
 ## Tests
+
+[Document-default pressure results](../bc-prd-drafting/tests/pressure-document-defaults-results-2026-12-10.md): persisted domain term and helper-name fixtures pass.
 
 [Pressure scenarios](tests/pressure-naming.md) cover new names, persistence pressure, state boundaries, negative invocation, audit/rename artifacts, decisive Case G, and Case H positive control. After the 2026-11-27 Case G failure ([2026-11-27 results](tests/pressure-naming-results-2026-11-27.md)), the body was updated with the stop-before-persisted-write rule for dictated rule-breaking names and re-tested 2026-12-07 on Terra low ([2026-12-07 results](tests/pressure-naming-results-2026-12-07.md)): Case G passed 3/3 with the skill (0/3 without), and Case H passed (no unnecessary pause on fresh undictated names, opaque stable IDs, glossary purity). Known gap: Cases A–F and pointer consumers remain unrun.
 

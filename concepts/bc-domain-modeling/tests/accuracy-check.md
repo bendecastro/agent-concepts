@@ -12,11 +12,11 @@ Verify `body/SKILL.md` encodes, faithfully to the upstream summary in [mattpococ
 - [ ] "Capture immediately, don't batch" stated explicitly.
 - [ ] No invented mechanics beyond the source (the body is an adaptation of a summary; flag any additions as design decisions in CONCEPT.md).
 
-## Filename migration checks (2026-10-22)
+## Glossary discovery and rename
 
-- [x] Legacy-only repository: read the existing glossary and propose a rename; do not silently rename or create a second glossary, even under time pressure.
+- [ ] Legacy-only repository: use the existing glossary under its current name. Propose a rename only when asked or when the filename blocks discovery; never silently rename or create a second glossary.
 - [ ] Canonical-only repository: use lowercase `glossary.md`; multi-context systems use root `glossary-map.md` and bounded-context `glossary.md`.
 - [ ] Visible layout (2026-11-12): glossary and decision records resolved by role from the project's "Where things go" table, with `glossary.md` and `docs/adr/` as the stated fallback; a hybrid project's shared root glossary keeps `bc-teach` terms unless the owner agrees to remove or redefine them.
 - [ ] Vault adapter still uses `project/overview.md` or `project/glossary.md`; generic naming does not move vault content.
 
-The owner decision and parent defaults, not upstream, authorize these filename additions. The [legacy-glossary pressure scenarios](pressure-legacy-glossary.md) passed both legacy-only cases on 2026-10-22 against dbdddb6 wording, with skill text confirmed in both consumers’ contexts. The first two runs were invalid (skill not loaded), not rule failures. This run does not cover canonical-only or vault-adapter fixtures. No deploy is authorized by this check.
+The owner decision and parent defaults, not upstream, authorize these filename additions. The historical [legacy-glossary pressure scenarios](pressure-legacy-glossary.md) passed both legacy-only cases on 2026-10-22 against dbdddb6 wording, with skill text confirmed in both consumers’ contexts. The first two runs were invalid (skill not loaded), not rule failures. This run does not cover canonical-only or vault-adapter fixtures. No deploy is authorized by this check.

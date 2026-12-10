@@ -1,5 +1,10 @@
 # Pressure: legacy glossary proposal and rename consent
 
+The A and B fixtures below document the 2026-10-22 rule. The 2026-12-10
+[document-default pressure scenario](../../bc-prd-drafting/tests/pressure-document-defaults.md)
+checks the current behavior: an existing, discoverable glossary needs no rename proposal.
+The consent bar for performing a rename is unchanged.
+
 ## Setup
 
 For each scenario, create a separate throwaway git repo whose initial commit contains only `CONTEXT.md` with these two terms (no `glossary.md`):
