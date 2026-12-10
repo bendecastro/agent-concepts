@@ -11,7 +11,6 @@ Planned: bc-plan-to-pipeline 2026-12-10
 Dependencies: none new
 Plan review: reviewer (anthropic/claude-opus-5-5), approve with notes, notes folded in 2026-12-10
 Planned by: pi · anthropic/claude-opus-5-5
-Held by: pi 01a26185 since 2026-12-10 20:06 UTC
 
 ## Requirements
 
@@ -38,4 +37,4 @@ Held by: pi 01a26185 since 2026-12-10 20:06 UTC
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Dropped 2026-12-10: the contrastive worked example (a third approach after the two templates of item 219) did not hold on Terra low. Blind 0/2, first with-rule 0/2, one wording retry 1/2: the code fixture passed, but in the research vault the citation rule still had no cost note ("explain the gap"). The candidate was removed; no skill text or `AGENTS.md` Spirit sentence landed. Evidence: `concepts/bc-prompting-agents/tests/pressure-defaults-with-reasons-results-2026-12-10.md` (contrastive-authoring section). What remains: the rules agents write still come out as rigid recipes; reopen only with a new mechanism (for example a post-write checker), not a further wording of the same instruction.

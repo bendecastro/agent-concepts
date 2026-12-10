@@ -3162,3 +3162,6 @@ Eight rule branches without held results got with-rule pressure tests on Terra l
 
 ## [2026-12-10] deploy | release 0.16.0
 Tagged v0.16.0 on e4d0ec56 (CI and release workflow green), published to npm `next`; the stranger end-to-end test passed 7/7 with no stalls, so `latest` was promoted to 0.16.0.
+
+## [2026-12-10] test | 239 house shape for authoring rules (dropped)
+Contrastive worked example tested on both authoring fixtures (Terra low): blind 0/2, with-rule 0/2, retry 1/2 (vault citation rule lacked a cost note). Candidate removed; results recorded in bc-prompting-agents tests; item dropped.
