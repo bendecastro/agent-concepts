@@ -3180,3 +3180,6 @@ The driver passed the skill's turn and tool bounds as `maxTurns`/numeric `toolBu
 
 ## [2026-12-10] implement | 244 read-only report capture, 247 pipeline reviewer bounds, 245 closeout evidence checker; 243 dropped
 244: read-only children return full reports in the reply; harness or parent saves them (Terra low 6/6, live Pi smoke passed). 247: drain auditor/reviewer tool budgets live in their Pi profiles; no turn limit (fixes the 0.16.1 stranger stall). 245: `--check` reads committed archived evidence against the original closeout; Slice wording not adopted. 243: model-first routing 17/18, dropped. Gate pass at 25223b45.
+
+## [2026-12-11] deploy | release 0.16.2 promoted to latest
+Stranger end-to-end on npm 0.16.2 (Terra low) passed: build launched the reviewer without the 0.16.1 options error, review loop 7/7, prompt scan clean. `latest` moved 0.16.0 → 0.16.2; 0.16.1 was never promoted.
