@@ -3186,3 +3186,6 @@ Stranger end-to-end on npm 0.16.2 (Terra low) passed: build launched the reviewe
 
 ## [2026-12-11] implement | self-improve picks: lint scaffold copies, harness runs are not subagent launches, macOS runner shortage
 `scripts/lint.py` errors when a `.bc-agent/scripts/` file differs from its shipped scaffold copy (the 245 gate miss). `AGENTS.md` Test operation: harness consumer runs are tests, not subagent launches. `releasing.md` step 9: rerun a macOS job cancelled before it started. Report: owner's agent-reflect 2026-12-11 plan-drain session.
+
+## [2026-12-11] implement | plan 248 grade what the rule protects
+Filed from the self-improve report (proposal 1) and planned: freeze-time pressure grades name the protected behaviour, incidental wording is advisory, single home the AGENTS.md Test operation. Opus plan review requested changes (proxy pressure, hashed samples, blinded grading, defined miss, early drop); fix-verifier approved. Promoted to ready and to the top of work/order.md.
