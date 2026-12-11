@@ -2,7 +2,7 @@
 
 # Agent concepts
 
-**Skills for coding agents, from a one-off docs edit to a queue of planned work.**
+**Pressure-tested skills that stop coding agents from guessing, cutting corners, and forgetting.**
 
 [![Gate](https://github.com/bendecastro/agent-concepts/actions/workflows/gate.yml/badge.svg)](https://github.com/bendecastro/agent-concepts/actions/workflows/gate.yml)
 [![Release](https://badgen.net/github/release/bendecastro/agent-concepts)](https://github.com/bendecastro/agent-concepts/releases)
@@ -14,13 +14,11 @@
 
 ---
 
-## Start with one skill
+Leave a coding agent alone for ten minutes and you get the same surprises: silent guesses about what you wanted, 300 lines where one would do, tests that never failed once, and a fresh session tomorrow that remembers none of it.
 
-For a small or one-off task, pick one skill and use it in a normal agent session. You don't need to set up project folders or run the pipeline. For example, to make a docs site's setup page easier to follow, [install just `bc-plain-language`](docs/guides/install-packs.md) and ask your agent to use it to rewrite the page.
+These skills put real guardrails in the way. Questions get settled before code is written, every test has to fail before it is trusted, a separate agent reviews the diff, and plans, decisions and limits live in repository files so you can step away and let work run through a queue. Every discipline skill is pressure tested before it ships — because a rule an agent can talk itself out of is decoration.
 
-Use the [setup, planning and build loop](#the-workflow) if you want to keep a queue of work across sessions. If a session got bogged down, try the [session retrospective](docs/guides/workflows.md#bc-self-improve) in Pi. It reads Pi's session logs and does not run in other agents.
-
-The skills work in **Pi**, **Claude Code**, **Codex**, Cursor, and other skill-aware coding tools (council skills are Pi-only).
+Works in **Pi**, **Claude Code**, **Codex**, and other skill-aware coding tools (council skills are Pi-only). Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
 
 <br>
 
@@ -36,7 +34,7 @@ Explore rough ideas first, ask questions one at a time until every decision is s
 
 ### Test first, and prove the test can fail
 
-When adding a test or changing what an assertion checks, watch it fail for the right reason before making it pass. If the code already works, revert the fix or break the behavior in a disposable copy to show the test catches it, then restore the code and rerun the test. See [how the skills test code](docs/guides/workflows.md#how-the-skills-test-code) for when to test a rule across its inputs or propose a formal proof.
+Every change starts with a test watched failing before production code is written; on existing code, the agent introduces a temporary break to prove the test catches it. Rule-based logic also gets property-based tests across many generated inputs, formal proof stays opt-in for high-stakes logic, and "done" requires fresh command output rather than a guess.
 
 **Skills:** [bc-tdd](concepts/bc-tdd/body/SKILL.md) · [bc-diagnosing-bugs](concepts/bc-diagnosing-bugs/body/SKILL.md)
 
@@ -48,7 +46,7 @@ Before writing new code, the agent climbs a ladder: does this need to exist, doe
 
 ### Independent checking
 
-Ask for independent review before merging, after a major task or complex bug fix, or when you're stuck and need fresh eyes. Reviewers check what the change delivers against the requirements and how it's built against the project's standards. For high-stakes work, you can run a Pi council for additional review.
+A separate fresh agent reviews every change for spec fidelity and code quality. On high-stakes plans, bugs, security or performance audits, you can use several AI models to cross-examine each other's findings.
 
 **Skills:** [bc-code-review](concepts/bc-code-review/body/SKILL.md) · [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) · the [council skills](#running-several-agents)
 
@@ -60,7 +58,7 @@ Plans, work items, decisions and handoff notes live in the repository, surviving
 
 ### Keep the project consistent, and stop it getting worse
 
-Use the project’s existing design and guardrail homes first. The defaults are `docs/design/` for colours, sizes and wording (verify with screenshots before a UI change ships) and `docs/guardrails/README.md` for speed, size, memory and layering limits. Run cheap source and build-output checks on every change. For a check that takes minutes, run its short form on each change if it has one, and run the full check before a release or on demand. The agent cannot loosen a limit you set without your approval.
+Shared colours, sizes and wording live in `docs/design/` and are verified with screenshots before a UI change ships. Speed, size and layering limits live in `docs/guardrails/README.md` and run on every change, so fixes stay fixed and a limit you set is never loosened without asking.
 
 **Skills:** [bc-design](concepts/bc-design/body/SKILL.md) · [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md)
 
@@ -83,7 +81,7 @@ flowchart LR
     D -- "changes needed" --> C
 ```
 
-Use this loop for a project with an ongoing queue of work. Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-plan-to-pipeline`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
+Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-plan-to-pipeline`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
 
 > [!TIP]
 > **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items in `work/1-ready/` (moved there by `/bc-plan-to-pipeline` once they are fully planned) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
@@ -103,8 +101,8 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 - `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
 - `/bc-pipeline-to-done` to build while you are away.
 
-**After a session that went slowly or wrong (Pi only)**
-- `/bc-self-improve` reads the session log and suggests changes to skills, checks or tools.
+**At the end of each session**
+- `/bc-self-improve` suggests tweaks to skills, checks or tools so the next session goes better.
 
 **Regularly, as the code grows**
 - `/bc-improve-codebase-architecture` finds parts that would be simpler if reshaped.
