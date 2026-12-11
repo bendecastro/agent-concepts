@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
-| 2 | [248-grade-what-the-rule-protects](1-drafts/248-grade-what-the-rule-protects.md) | draft | — | — | Pressure-test candidates were dropped because a frozen mandatory grade item checked how the consumer's plan worded or formatted something, while the behaviour… | 0/1 |
+| 2 | [248-grade-what-the-rule-protects](1-drafts/248-grade-what-the-rule-protects.md) | draft | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 173
