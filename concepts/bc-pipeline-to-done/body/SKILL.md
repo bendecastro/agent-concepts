@@ -135,6 +135,8 @@ A passed gate materializes the round's review packet once, outside every worktre
 
 A failed gate returns fixable engineering defects for rework. Product/contract decisions, unavailable access/resources, or irreparable unit-local environment failures requiring human repair become `HUMAN_BLOCKED`; transient/repeated tooling, base, or environment failures stay out of `needs-human` and follow rework or `SYSTEMIC_FAILURE` handling. Do not spend reviewer tokens on mechanically incomplete work.
 
+While a deterministic gate, integrator browser run or other long check runs, the driver never waits in the foreground: start it in the background with a wake (`bc-pi-wake run --detach --marker` plus `bc-pi-wake --when-done`) and keep dispatching every unit, audit and review that does not need its result, up to `max-parallel`. The owner's rule in their always-loaded preferences says the same; a foreground sleep loop stalls every lane.
+
 ## Independent lean review and bounded rework
 
 Follow [review-contract.md](review-contract.md). Dispatch fresh read-only reviewers on the round's packet, without the worker's reasoning or parent transcript: two independent axes in parallel at tier 2, one combined reviewer at tier 1. Both axes must stand approved. Minor findings do not block.
