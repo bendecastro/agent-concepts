@@ -2,13 +2,13 @@
 
 Why: A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. On 2026-12-10, item 240's away plan named an inapplicable limit without imposing it, and item 243's retry missed an exact heading even though the state model and build routing held. Both were dropped under their frozen rubrics (240's away grade also required grouping by independence, which both arms missed; wording was not its only failure). Catch this before the run, without weakening genuine output contracts or revising grades after results.
 Done when: for every pressure scenario frozen after this lands, each grade that affects pass/fail names the behaviour the rule protects, and checks of incidental wording or format are advisory; wording or format that the rule itself protects still counts. The change holds its frozen pressure test or is dropped with evidence.
-Stage: unscheduled
+Stage: next
 Blocked by: nothing
 Kind: improvement
 Source: self-improve, report `2026-12-11-agent-concepts-plan-drain-0.16.2-session.md` in the owner's agent-reflect reports (proposal 1; owner picked it 2026-12-11)
 Planned: bc-plan-to-pipeline 2026-12-11
 Dependencies: none new
-Plan review: pending
+Plan review: reviewer (anthropic/claude-opus-5-5), changes requested; fixes verified by fix-verifier (claude-sonnet-5-5), approve 2026-12-11
 Planned by: pi · openai-codex/gpt-6.2-sol:medium
 Who else runs this: a web-service team testing a release checklist read by automation, where a parsed record matters but the caption above it does not; a solo author testing a prose-style skill, where wording stays mandatory when it is the thing the skill promises.
 
