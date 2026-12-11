@@ -16,9 +16,9 @@
 
 Leave a coding agent alone for ten minutes and you get the same surprises: silent guesses about what you wanted, 300 lines where one would do, tests that never failed once, and a fresh session tomorrow that remembers none of it.
 
-These skills put real guardrails in the way. Questions get settled before code is written, every test has to fail before it is trusted, a separate agent reviews the diff, and plans, decisions and limits live in repository files so you can step away and let work run through a queue. Every discipline skill is pressure tested before it ships — because a rule an agent can talk itself out of is decoration.
+These skills put real guardrails in the way. Before writing code, the agent settles open questions with you. It proves every test can fail, then hands the diff to a separate agent for review. Plans, decisions and limits live in repository files, so you can step away while work runs through a queue. Every discipline skill is pressure tested before it ships — because a rule an agent can talk itself out of is decoration.
 
-Works in **Pi**, **Claude Code**, **Codex**, and other skill-aware coding tools (council skills are Pi-only). Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
+[Install the skills](#install) in **Pi**, **Claude Code**, **Codex**, or other skill-aware coding tools (council skills are Pi-only). Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
 
 <br>
 
