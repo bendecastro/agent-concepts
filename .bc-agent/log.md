@@ -3183,3 +3183,6 @@ The driver passed the skill's turn and tool bounds as `maxTurns`/numeric `toolBu
 
 ## [2026-12-11] deploy | release 0.16.2 promoted to latest
 Stranger end-to-end on npm 0.16.2 (Terra low) passed: build launched the reviewer without the 0.16.1 options error, review loop 7/7, prompt scan clean. `latest` moved 0.16.0 → 0.16.2; 0.16.1 was never promoted.
+
+## [2026-12-11] implement | self-improve picks: lint scaffold copies, harness runs are not subagent launches, macOS runner shortage
+`scripts/lint.py` errors when a `.bc-agent/scripts/` file differs from its shipped scaffold copy (the 245 gate miss). `AGENTS.md` Test operation: harness consumer runs are tests, not subagent launches. `releasing.md` step 9: rerun a macOS job cancelled before it started. Report: owner's agent-reflect 2026-12-11 plan-drain session.

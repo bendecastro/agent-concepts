@@ -1141,6 +1141,24 @@ def lint_host_paths(issues: list[Issue]) -> None:
         issues.append(Issue("ERROR", f"host path in {occurrence}"))
 
 
+def lint_scaffold_copies(issues: list[Issue], root: Path | None = None) -> None:
+    """Flag this repository's `.bc-agent/scripts/` files that differ from the shipped scaffold copy.
+
+    Why: a scaffold script change that leaves the repository's own copy behind used to be
+    caught only by the full test suite.
+    """
+    root = root or ROOT
+    local = root / ".bc-agent" / "scripts"
+    shipped = root / "concepts" / "bc-setup-project" / "body"
+    if not local.is_dir():
+        return
+    for path in sorted(local.iterdir()):
+        source = shipped / path.name
+        if path.is_file() and source.is_file() and path.read_bytes() != source.read_bytes():
+            issues.append(Issue("ERROR", f".bc-agent/scripts/{path.name} differs from "
+                                f"concepts/bc-setup-project/body/{path.name}; copy the shipped file over"))
+
+
 def lint_conflict_markers(issues: list[Issue], root: Path | None = None) -> None:
     """Flag merge-conflict marker lines committed into tracked text files.
 
@@ -1281,6 +1299,7 @@ def main() -> int:
     lint_personal_terms(issues)
     lint_host_paths(issues)
     lint_conflict_markers(issues)
+    lint_scaffold_copies(issues)
 
     if not issues:
         print("agents lint: ok")

@@ -127,6 +127,9 @@ removal version.
    `github-release` job creates the tag's GitHub release with its `CHANGELOG.md` entry as the
    notes; GitHub's Releases page then labels it "Latest". If the job fails, create it by hand
    with `gh release create vMAJOR.MINOR.PATCH --verify-tag --notes-file <the entry>`.
+   A macOS install job cancelled before it started (no runner was available) is a runner
+   shortage, not a failed release: rerun it with `gh run rerun <run id> --failed`. Why: free
+   macOS runners are scarce; the 0.16.1 release waited about 25 minutes on two such cancellations.
 10. If it fails, do not move the tag. Fix the problem on `master` and release the next patch
     version; someone may already have installed the broken tag. A version on npm cannot be
     replaced either.
