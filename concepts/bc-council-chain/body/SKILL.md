@@ -36,13 +36,13 @@ If an advisor's sandbox cannot read the run directory (some external harnesses c
 
 Do the chain's pre-reading yourself. Then launch one `scout` to map the code into a file in the run directory, recording what the chain's map contents name. Every claim needs a `file:line`.
 
-Default to the strongest available model with high reasoning effort for a broad or uncertain map: every advisor judges from it, so missing context compounds. Use the overlay’s model if named; otherwise a cheaper route is enough for a small, straightforward map when it can meet the same citation and coverage bar. Record why you chose the cheaper route or fell back from an unavailable model in chat and in the report’s roster section.
+Default to the strongest available model with high reasoning effort for a broad or uncertain map: a useful shared starting point saves each advisor from rediscovering the same context. Use the overlay’s model if named; otherwise a cheaper route is enough for a small, straightforward map when it can meet the same citation and coverage bar. Record why you chose the cheaper route or fell back from an unavailable model in chat and in the report’s roster section.
 
-Advisors receive the map plus read access to the tree. They judge the map; they verify against the code only what they cite. Why: when each advisor scans on its own, disagreements come from what each happened to read rather than from judgment.
+Advisors receive the map plus read access to the tree. The map is a starting point, not a boundary: a scout’s omission should not become a blind spot for the whole council. Focus the reading on the assignment; no full rescan is required.
 
 ## 3. Pass 1: independent candidates
 
-Give every advisor the same brief: the map path, the chain's brief extras, its focus or stance if the chain deals them, and the chain's candidate format. Advisors do not see each other's output in this pass.
+Give every advisor the same brief: the map path, the agreed scope, the chain's brief extras, its focus or stance if the chain deals them, and the chain's candidate format. Tell advisors they may independently follow relevant paths within their assignment, correct the map's omissions or errors, and propose candidates the map missed. Ask them to verify claims against the source and cite `file:line` whether or not a path is on the map. Advisors do not see each other's output in this pass.
 
 ## 4. Merge
 
@@ -58,7 +58,7 @@ Resume each advisor with selected candidates it did not propose, curated per `bc
 - **Dispute** with code evidence (`file:line`) showing the problem is absent or the direction is wrong.
 - **No view**, with a one-line reason.
 
-Ask for refinements in the relay, not only a verdict. Carry each refinement onto its candidate under the advisor's name ("<advisor>'s refinement: …"). Why: in the first two live reviews the most useful pass-2 work was one advisor correcting and narrowing the others' candidates; it did so unprompted, and an advisor that answers only "Confirm Strong" would lose it.
+In the relay, tell advisors they may independently follow relevant paths within the cross-exam assignment, including paths the map or candidate omitted. Ask them to verify claims against the source and cite `file:line` for corrections and refinements, not just give a verdict. Carry each refinement onto its candidate under the advisor's name ("<advisor>'s refinement: …"). Why: in the first two live reviews the most useful pass-2 work was one advisor correcting and narrowing the others' candidates; it did so unprompted, and an advisor that answers only "Confirm Strong" would lose it.
 
 Run a third pass only when a dispute affects the ranking and advisor evidence could settle it.
 

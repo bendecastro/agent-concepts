@@ -11,7 +11,7 @@ Who else runs this: A service review can follow an omitted queue consumer; a mob
 
 ## Steps
 
-- [ ] Change the shared brief and the architecture and performance candidate formats.
+- [x] Change the shared brief and the architecture and performance candidate formats.
 - [ ] Pressure-test omitted paths, verify scope and check the integrated change.
 
 ## Outcome

@@ -6,15 +6,15 @@ deployed: yes
 ---
 # Concept: bc-council-improve-architecture
 
-Runs `bc-improve-codebase-architecture` through the advisor council (`bc-council-mode`): one scout maps the codebase, every advisor proposes deep-module candidates from that map, they cross-examine each other's candidates, and candidates are ranked by evidence-backed agreement before the normal report and grilling.
+Runs `bc-improve-codebase-architecture` through the advisor council (`bc-council-mode`): one scout maps the codebase, every advisor uses the map as a starting point for finding deep-module candidates, they cross-examine each other's candidates, and candidates are ranked by evidence-backed agreement before the normal report and grilling.
 
 ## Design decisions
 
 - **`Kind: architecture` and a slicing hand-off (owner decision 2026-11-24).** Filed items carry `Kind: architecture`; placement follows the kind, not the skill, below the existing top group so new items cannot flood ahead of the owner's. After filing, the council recommends `/bc-plan-to-pipeline` per chosen item, reusing the grill's settled answers so the owner is not asked twice.
-- **One shared map (owner, 2026-11-22).** A single scout maps the codebase once; advisors judge the map rather than each scanning the tree. Why: separate scans make disagreements come from what each advisor happened to read, not from judgment.
+- **One shared map (owner, 2026-11-22).** A single scout maps the codebase once to avoid duplicate scans. `bc-council-chain` now treats the map as a starting point, not a limit.
 - **Agreement by evidence, not vote (owner, 2026-11-22).** Disputes the code cannot settle go to the user; unanimity is not required, and single-advisor finds are kept as Speculative.
 - **Roster discovered at run time, thresholds as shares of N.** The council's membership changes; a rule written for three advisors breaks when a fourth joins.
-- **The map scout runs on a strong model with high effort (owner, 2026-11-22, after the first live run).** Every advisor judges from the map, so its depth caps the review. Item 226 narrowed this default: the shared council chain permits a cheaper route for a small map.
+- **The map scout runs on a strong model with high effort (owner, 2026-11-22, after the first live run).** A broad map benefits from deeper reasoning because every advisor starts from it. Item 226 narrowed this default: the shared council chain permits a cheaper route for a small map.
 - **Citations checked before merging (owner, 2026-11-22, from a session reflection).** In the first live run an advisor cited a test file that does not exist.
 - **Sandboxed advisors get a copy of the map inside the repo.** In the first live run an Antigravity advisor's sandbox refused the run directory twice; the copy goes under `.git/` and step 7 deletes it.
 - **Composes the two parent skills by reference; it restates neither.**

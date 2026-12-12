@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [255-council-map-is-a-starting-point](2-active/255-council-map-is-a-starting-point.md) | active | — | — | A scout’s omission can become a blind spot for the whole council. | 0/2 |
+| 1 | [255-council-map-is-a-starting-point](2-active/255-council-map-is-a-starting-point.md) | active | — | — | A scout’s omission can become a blind spot for the whole council. | 1/2 |
 | 2 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | — | Nine closeouts needed extra review records after a version-only release. | 0/1 |
 | 3 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 4 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |

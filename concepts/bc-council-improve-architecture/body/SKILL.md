@@ -27,7 +27,7 @@ Return each candidate as:
 
 ```
 Candidate: <short name>
-Module / seam: <names from the map>
+Module / seam: <affected module and seam>
 Problem: <one or two sentences>
 Direction: <recommended change>
 Evidence: <file:line for every claim>

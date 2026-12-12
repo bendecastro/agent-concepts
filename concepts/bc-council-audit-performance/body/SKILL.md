@@ -33,7 +33,7 @@ Return each candidate as:
 Candidate: <short name>
 Lens: Computing | Waiting | Memory growth | Startup | Size and transfer | Fixed per-action delays | Worst-case latency | Perceived speed | Developer loop | Running cost | Guardrail coverage and drift
 Fix class: structural | hot-path
-Files / surfaces: <paths from the map>
+Files / surfaces: <affected paths and surfaces>
 Problem: <what degrades, which journey and target it affects (or latent risk), with measurement, big-O, or I/O count>
 Modular direction: <reusable fix across the app>
 Guardrail: <static | artifact | dynamic check that catches it>

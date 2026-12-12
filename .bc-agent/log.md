@@ -3247,3 +3247,6 @@ Revised the worker deadline plan to test varying queue and check times instead o
 
 ## [2026-12-12] implement | publish approved drain plans
 Independent review cleared both queue deadlines and release-only review freshness for unattended work. Neither implementation started.
+
+## [2026-12-12] implement | use the council scout map as a starting point
+Both advisor briefs now invite evidence-backed checks beyond the scout map within the assignment. Removed map-only wording from architecture and performance candidate fields; performance measurement and audit scope still apply.
