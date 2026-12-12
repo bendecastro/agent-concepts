@@ -122,6 +122,8 @@ For replacement work, inventory the complete old public interface from source, t
 
 Dispatch a fresh builder with [execute-issue.md](execute-issue.md), the unit's contract (issue/Agent Brief, or work item and step), acceptance matrix, worktree, remote identity, base SHA, and baseline summary. For a performance, size, memory, or structure regression, include `bc-performance-guardrails` and require the check or explanation from the builder contract. Keep validation artifacts outside the project worktree. A work item's review-only step (such as `**Review the state model**`) gets no builder: follow [source-work-items.md § Review-only steps](source-work-items.md#review-only-steps).
 
+For a partial work-item handoff because a simultaneous step outgrew one assignment, follow [the work-item continuation rule](source-work-items.md#when-a-simultaneous-step-outgrows-one-assignment) before the gate.
+
 When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must deterministically verify:
 
 - every acceptance-matrix row has evidence—on a rework round, carried-forward plus newly re-evidenced rows together, with the matrix→file map proving every row the fix touched was actually re-evidenced;

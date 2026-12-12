@@ -3201,3 +3201,6 @@ State review clarified late writes and missing snapshot proof. A second new inte
 
 ## [2026-12-12] lint | remove private identifiers from closeout draft
 The baseline lint found a private project name and report path in the closeout draft. Kept the source date, session and proposal number without publishing machine-specific details.
+
+## [2026-12-12] implement | recover a simultaneous step that grew
+The builder proposes bounded continuation assignments; the driver preserves one accepted change, reviews it whole and records the split and outcomes in the step. Terra low candidate passed 2 of 2 dry runs; blind and current each passed 0 of 2. No live drain or deployment.

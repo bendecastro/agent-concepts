@@ -18,7 +18,7 @@ An item already in work-active is either a live claim (see [Claim](#claim)) or i
 
 ## Claim
 
-The claim unit is the whole item: one builder works through all its steps. Different items may run at the same time, one builder each.
+The claim unit is the whole item. Different items may run at the same time, with one active builder per item.
 
 **When preflight permits remote claims**, claim the item with the same no-force protocol the core uses for issues, on `refs/heads/bc-drain-claims/item-<slug>`: create-if-absent without force, ownership proven by the push update plus `git ls-remote` equality, a lost race skipped before dispatch. Released Claim Marker reuse applies only to a valid marker whose body names `item=<slug>` in place of `issue=<n>`; any other existing tip is held. Then `git mv` the item from work-ready to work-active, add the driver's `Held by:` line (below), run the work index script, and commit the move on the recorded local target branch before the builder starts. Do not push the move separately; the claim ref coordinates drivers until the batch is published.
 
@@ -38,7 +38,7 @@ The driver holds the item, not its builder: in the commit that moves the item to
 
 ## Build
 
-The item gets one builder, which works its build steps in order (a review-only step gets no builder; see [Review-only steps](#review-only-steps)) in one worktree for the whole item, with the item and step as its contract in place of an issue and Agent Brief. For each step:
+Build the item's steps in order in one worktree, with the item and step as the builder's contract in place of an issue and Agent Brief. A review-only step gets no builder; see [Review-only steps](#review-only-steps). For each build step:
 
 1. the builder implements the step as the core's build contract says, ticks the step's checkbox in the item and reruns the project's work index script in its worktree, so the tick and the regenerated index are part of the step's diff, and returns `READY_FOR_REVIEW` for that step;
 2. the driver runs the deterministic pre-review gate and full review on the step's diff, with rework as the core says;
@@ -47,7 +47,13 @@ The item gets one builder, which works its build steps in order (a review-only s
 
 A step whose `Blocked by:` names an earlier unfinished step waits for it; the order of the steps is the build order. A step deferred under the core's rework rules defers the whole item: record the Agent Rework Brief in the item under the step, remove its `Held by:` line, and keep the item in work-active. Validate the bundle before releasing the worktree; keep the claim until the batch push succeeds (or local closeout in local-only mode). A replan stop (two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, `bc-code-review`'s Review loops) is recorded the same way, plus the `Replanning:` line, Replan notes and `Rounds: <n> blocking reviews, <m> replans` line that rule names, and the question is filed as for a park; the item stays in work-active.
 
-### Review-only steps
+#### When a simultaneous step outgrows one assignment
+
+On a partial builder handoff, check the diff and verification evidence and confirm the writer has stopped. If the acceptance is unchanged and the combined diff is reviewable, keep the claim, worktree, original base and verified work. Divide the remainder into sequential worker-sized assignments. Give each fresh builder the existing diff and evidence, the unchanged step contract, and only its part and focused checks. Keep the step unticked until the whole step is ready; gate, review and land the combined diff against the original base as one step. If acceptance must change, use the existing park or replan rules instead.
+
+In the landing or deferring commit, the driver writes a short note under the original step: why it split, the assignments and their outcomes (including anything still unfinished). The run log alone is not the item record. A continuation is not a blocking review or replan and does not increment `Rounds:`. Unsplit steps need no such note.
+
+## Review-only steps
 
 A review-only step asks for an independent review of what the item already states and changes no code or artifact: `**Review the state model**`, or any step whose contract is to review the item's existing requirements or model. It has nothing to build, so:
 
