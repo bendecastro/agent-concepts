@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [252-sol-builder-comparison](2-active/252-sol-builder-comparison.md) | active | — | — | Low was faster on five small assignments but had similar estimated total cost. | 0/3 |
+| 1 | [252-sol-builder-comparison](2-active/252-sol-builder-comparison.md) | active | — | — | Low was faster on five small assignments but had similar estimated total cost. | 1/3 |
 | 2 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 3 | [249-closeout-check-trusts-other-items-reviews](1-drafts/249-closeout-check-trusts-other-items-reviews.md) | draft | — | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/1 |
 | 4 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |

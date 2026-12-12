@@ -13,7 +13,7 @@ Plan review: none: isolated measurement, no production or routing changes.
 
 ## Steps
 
-- [ ] **Prepare six paired historical tasks.** Blocked by: nothing. Done when base snapshots, requests, later tests and scoring are frozen and checked against historical code. Out of scope: live project edits.
+- [x] **Prepare six paired historical tasks.** Blocked by: nothing. Done when base snapshots, requests, later tests and scoring are frozen and checked against historical code. Out of scope: live project edits.
 - [ ] **Run and grade the pairs.** Blocked by: Prepare six paired historical tasks. Done when both efforts receive identical tasks, reviewers cannot see effort, and corrections and incomplete cases are counted. Out of scope: concurrent runs.
 - [ ] **Compare cost to approval.** Blocked by: Run and grade the pairs. Done when per-task quality, time, usage and limits support a recommendation. Out of scope: changing defaults.
 

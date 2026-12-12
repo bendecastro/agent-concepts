@@ -3232,3 +3232,6 @@ Recorded independent approval and the integrated gate. Updated version, install 
 
 ## [2026-12-12] deploy | promote 0.16.4
 Verified the published package from setup through the review stop and confirmed both npm tags. Started the historical builder comparison without changing routing.
+
+## [2026-12-12] test | freeze six Sol builder study tasks
+Recorded the paired protocol and certified six scoped first-parent fixtures: visible checks passed, and held-out historical regressions failed on each parent and passed on its fix. No builder or reviewer ran.
