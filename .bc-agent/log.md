@@ -3256,3 +3256,6 @@ Defined one report section and versioned JSON companion for direct and chained c
 
 ## [2026-12-12] implement | clarify council contribution reports after review
 Added comparable seat summaries, late-lead credit and private record routing for versioned or temporary reports. Clarified retry independence, baseline and usage gaps; added scenarios for the new branches without changing council verification or report filing.
+
+## [2026-12-12] implement | retain chained late leads and workflow measurements
+Collect in-scope cross-exam leads separately and check citations and duplicates before ranking, without changing pass-one credit or thresholds. Capture permitted attempt metadata before reducing workflow results; update pressure scenarios for both paths.

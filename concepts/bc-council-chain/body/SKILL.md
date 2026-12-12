@@ -60,9 +60,13 @@ Resume each advisor with selected candidates it did not propose, curated per `bc
 
 In the relay, tell advisors they may independently follow relevant paths within the cross-exam assignment, including paths the map or candidate omitted. Ask them to verify claims against the source and cite `file:line` for corrections and refinements, not just give a verdict. Carry each refinement onto its candidate under the advisor's name ("<advisor>'s refinement: …"). Why: in the first two live reviews the most useful pass-2 work was one advisor correcting and narrowing the others' candidates; it did so unprompted, and an advisor that answers only "Confirm Strong" would lose it.
 
-Run a third pass only when a dispute affects the ranking and advisor evidence could settle it.
+In the same relay, ask separately for **new in-scope leads** not covered by the relayed candidates. Use the chain's candidate format and evidence requirements for those leads; do not put them among the relay responses or bring out-of-scope findings into the matrix.
 
-Then rank by the chain's verdict rule. Never force agreement. An open dispute the code cannot settle becomes an owner decision, with each side's best evidence. Why: required consensus pushes advisors toward the safest candidate and loses the unusual finds that justify a council.
+Before ranking, apply §4's citation checks and the chain's duplicate rule to the late leads against the existing rows and each other. Use only evidence that resolves and supports the claim; do not rank a new lead without it. Preserve the original pass-1 evidence, strengths and proposers. Add one row per distinct supported late lead with its source evidence and the strength of each seat that proposed it; label the other seats **unexamined** where they never reviewed it. No late response adds pass-1 credit.
+
+Run a third pass only when already permitted by `bc-council-mode` and a dispute affects the ranking and advisor evidence could settle it. Do not add a call to get peer views on late leads.
+
+Then rank by the chain's verdict rule, using the original roster size N for any agreement threshold. Do not change its verification steps. Never force agreement. An open dispute the code cannot settle becomes an owner decision, with each side's best evidence. Why: required consensus pushes advisors toward the safest candidate and loses the unusual finds that justify a council.
 
 ## 6. Report and cleanup
 

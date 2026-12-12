@@ -37,7 +37,7 @@ Use the keys below. `null` means unknown, withheld, or not applicable; say why w
 
 ## Example
 
-Both seats independently proposed C1. B narrowed A's C2 in pass 2 and raised a new lead, C3. Neither changes pass-1 discovery credit.
+Both seats independently proposed C1. In pass 2 B rated A's C2 Strong with a narrower scope and raised a new lead, C3. No other seat examined C3, so its lone rating leaves it Speculative under the architecture chain's rule. Neither review changes pass-1 discovery credit.
 
 | Seat | Pass 1 unique / corroborated / unique final Strong | Later leads | Cross-exam corrections / refinements; accuracy issues | Example | Attempts / fallbacks; summed attempt time; cost |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Both seats independently proposed C1. B narrowed A's C2 in pass 2 and raised a n
   "candidates": [
     {"id":"C1","label":"Reuse row decoding","pass1_seats":["A","B"],"pass1_origin":"corroborated","final_verdict":"Strong","evidence":["store.py:42"]},
     {"id":"C2","label":"Share import cleanup","pass1_seats":["A"],"pass1_origin":"unique","final_verdict":"Strong","evidence":["importer.py:18"]},
-    {"id":"C3","label":"Reuse header read","pass1_seats":[],"pass1_origin":null,"final_verdict":"Strong","evidence":["importer.py:54"]}
+    {"id":"C3","label":"Reuse header read","pass1_seats":[],"pass1_origin":null,"final_verdict":"Speculative","evidence":["importer.py:54"]}
   ],
   "seats": [
     {"id":"A","profile":"council-depth","events":[
@@ -64,7 +64,7 @@ Both seats independently proposed C1. B narrowed A's C2 in pass 2 and raised a n
     ]},
     {"id":"B","profile":"council-risk","events":[
       {"kind":"cross_exam_refinement","candidate_id":"C2","pass":2,"detail":"Keep retry cleanup separate; narrowed the Strong recommendation to successful imports.","evidence":["importer.py:36"]},
-      {"kind":"later_lead","candidate_id":"C3","pass":2,"detail":"Found a duplicate header read; retained as Strong.","evidence":["importer.py:54"]}
+      {"kind":"later_lead","candidate_id":"C3","pass":2,"detail":"Found a duplicate header read; retained as Speculative.","evidence":["importer.py:54"]}
     ],"attempts":[
       {"pass":1,"attempt":1,"status":"completed","fallback":"none","reason":null,"model":"example/model-b","thinking":null,"context_mode":null,"elapsed_ms":6700,"input_tokens":null,"output_tokens":null,"total_tokens":null,"context_tokens":null,"peak_context_tokens":null,"cost_usd":null},
       {"pass":2,"attempt":1,"status":"completed","fallback":"fresh-context","reason":"Runner cannot resume.","model":"example/model-b","thinking":null,"context_mode":"fresh","elapsed_ms":2700,"input_tokens":null,"output_tokens":null,"total_tokens":null,"context_tokens":null,"peak_context_tokens":null,"cost_usd":null}

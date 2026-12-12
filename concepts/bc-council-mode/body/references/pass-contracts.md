@@ -74,6 +74,10 @@ For external runners, say: `Return only JSON matching this shape. Do not wrap it
 
 Return one aggregate receipt. Preserve result order or map it by stable key.
 
+Before reducing the workflow results to reports, build `attemptByKey` in the workflow: for each result, extract the permitted [Attempt fields](../contributions.md#record-v1) using the actual harness fields and known dispatch facts. This keeps measurements that are only visible during capture. Capture each attempt separately, including failures and fallbacks; if an attempt returned no result, retain only the known facts under that attempt in the permitted run record. Unavailable or withheld measurements stay null.
+
+Construct the attempt row field by field; do not copy the raw result, provider payload, error body or metadata object into the receipt or a file. Apply user restrictions and the report's output gate to telemetry too.
+
 ```js
 return {
   pass: 1,
@@ -82,7 +86,8 @@ return {
     agent: result.agent,
     requestedContext: roster[index].context ?? "runtime-default-unknown",
     runId: result.runId,
-    report: result.structuredOutput ?? result.output
+    report: result.structuredOutput ?? result.output,
+    attempt: attemptByKey.get(result.key)
   }))
 };
 ```
@@ -126,7 +131,7 @@ const pass2OutputSchema = {
 };
 ```
 
-Use stable resume keys such as `cross-oracle`, `phase: "Council pass 2"`, concise labels, and a distinct report path in the run folder per advisor; use the Protocol’s output capture choice for each resume. The aggregate Pass 2 receipt uses the Pass 1 row shape with the new `runId` and `structuredOutput ?? output`. Pass 3 resumes those latest ids with new stable keys.
+Use stable resume keys such as `cross-oracle`, `phase: "Council pass 2"`, concise labels, and a distinct report path in the run folder per advisor; use the Protocol’s output capture choice for each resume. The aggregate Pass 2 receipt uses the Pass 1 row shape with the new `runId`, `structuredOutput ?? output` and capture-time attempt data for the resume or fallback. Pass 3 resumes those latest ids with new stable keys and captures its own attempt data.
 
 ## Advisor profiles
 
