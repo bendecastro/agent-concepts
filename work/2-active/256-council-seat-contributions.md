@@ -10,6 +10,7 @@ Rounds: 4 blocking reviews, 1 replans
 Planned: bc-plan-to-pipeline 2026-12-12
 Plan review: independent re-reviewer (GPT-6.2 Sol), approved 2026-12-12
 Dependencies: none new
+Held by: pi 01a26c56 since 2026-12-12 23:54 UTC
 Who else runs this: A service team can distinguish corroboration from discovery in a plan challenge. A mobile team can compare independent performance leads without rewarding proposal volume.
 
 ## Requirements
