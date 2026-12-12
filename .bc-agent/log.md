@@ -3241,3 +3241,6 @@ Measured six pairs and six corrections. Replayed review findings across both eff
 
 ## [2026-12-12] implement | plan two drain follow-ups
 Filed and planned queue-aware worker deadlines and review freshness across release-only commits. Both await independent plan review; no behavior changed.
+
+## [2026-12-12] implement | separate queue estimates from local policy
+Revised the worker deadline plan to test varying queue and check times instead of prescribing one installation's timeout.

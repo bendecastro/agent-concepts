@@ -1,7 +1,7 @@
 # Budget queue time for offloaded worker checks
 
-Why: Three fix workers expired at the default 30 minutes while checks queued, leaving changes for manual recovery. Later launches with 90-minute budgets finished.
-Done when: The pipeline budgets about 90 minutes for workers with offloaded checks, including queue time, and requests a recoverable checkpoint before expiry.
+Why: Three fix workers expired while checks queued, leaving changes for manual recovery. Later launches that allowed for the queue finished.
+Done when: The pipeline sets worker deadlines that cover expected work, check runtime and queue wait and requests a recoverable checkpoint before expiry.
 Stage: next
 Blocked by: nothing
 Kind: bug
@@ -12,11 +12,11 @@ Plan review: pending
 
 ## Requirements
 
-At the pipeline dispatch point apply the existing durable-subagent deadline rules to initial builders and fix workers when the packet sends checks to a queue. Budget roughly 90 minutes including waiting, more if justified by known work. Distinguish the total deadline from one tool's deadline. Plain async launches request a pre-expiry checkpoint; workflow launches budget the enclosing run for all children and carry checkpoint instructions in the packet. No new harness defaults, provider-specific commands, automatic retries or change to recovery authority.
+At the pipeline dispatch point apply the existing durable-subagent deadline rules to initial builders and fix workers when the packet sends checks to a queue. Add expected queue wait to the time needed for the task and its targeted checks. Set the deadline explicitly rather than relying on a harness default or a fixed duration. Distinguish the total deadline from one tool's deadline. Plain async launches request a pre-expiry checkpoint; workflow launches budget the enclosing run for all children and carry checkpoint instructions in the packet. No new harness defaults, provider-specific commands, automatic retries or change to recovery authority.
 
 ## Steps
 
-- [ ] **Make queued launches recoverable.** Blocked by: nothing. Trace the launch instructions to the durable Pi contract, avoiding a second copy of general rules. Pressure-test blind versus changed dry-run launch packets for a queued initial build, a queued fix, a multi-child workflow and a local-only control. Inspect actual timeout options and checkpoint directions, including patch or commit and validation state. Done when the queued cases have adequate budgets, the local control has no forced extension, and results and relationship checks are recorded. No live long waits.
+- [ ] **Make queued launches recoverable.** Blocked by: nothing. Trace the launch instructions to the durable Pi contract, avoiding a second copy of general rules. Pressure-test blind versus changed dry-run launch packets for a queued initial build, a queued fix, a multi-child workflow and a local-only control. Inspect actual timeout options and checkpoint directions, including patch or commit and validation state. Vary the expected wait and check runtime independently. Done when each queued deadline covers the task plus both estimates, the local control has no forced extension, and results and relationship checks are recorded. No live long waits.
 
 ## Schedule
 
