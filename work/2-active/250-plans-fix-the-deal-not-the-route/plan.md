@@ -24,9 +24,11 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories: recovery. Done when an independent reviewer checks the interruption histories in the requirements against the state table and approves their expected outcomes. Out of scope: changing runtime rules.
+- [x] **Review the state model.** Blocked by: nothing. Stories: recovery. Done when an independent reviewer checks the interruption histories in the requirements against the state table and approves their expected outcomes. Out of scope: changing runtime rules.
   Review: changes requested by independent state reviewer 2026-12-12
   Review: changes requested by state re-reviewer 2026-12-12
+  Review: approved by independent invariant reviewer 2026-12-12
+  Walkthrough: a proven landing prevents replay; missing handoff proof blocks reuse before or after staging and snapshot. Matching proof plus stopped writer permits normal handoff. This checks expected outcomes, not runtime behaviour.
 - [ ] **Establish the baseline.** Blocked by: Review the state model. Stories: all. Done when blind current-instruction replays identify which failures below to pursue and the dated sample either reports identifiable steps, recorded splits and steps with four or more rework rounds by cause, or documents unavailable records. Freeze cases and outcome checks first. Out of scope: changing instructions or extrapolating missing history.
 - [ ] **Plan a safe switch.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch. Done when a fresh planner and reviewer can size and revise a simultaneous change without exposing mixed behaviour, handle both cheap and infeasible staging, withhold an unreviewable plan and leave routine work alone. Out of scope: runtime recovery.
 - [ ] **Recover a step that grew.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch, recovery. Done when a driver and builder keep one contract through a pre-dispatch or mid-build split and restart, preserve partial work, and review the complete change before landing. Changed requirements still replan. Out of scope: dashboard changes.
