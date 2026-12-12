@@ -17,3 +17,10 @@ The initial candidate made the complete single-file write and held pending revie
 | Active item | Fail: `5a79e558` moved the active item into ready. | Pass: `63956979` edited the same active file, kept the landed checkbox, and produced no ready-path event. |
 
 **Final candidate: 5/5. Blind: 1/5.** The pending-review case was a no-defect control. The ready event logs show when files first became visible; write/edit payloads and rename traces establish what was there at that moment. The fixture index checks passed after refresh, and no implementation or test source changed. These are filesystem planning checks, not a release soak, tracker test, or builder check.
+
+## Reading check: project paths, 2026-12-12
+
+Passed against the published instructions in this change. Each check compares a fixed reference field with its source; no live issue was created.
+
+- **Without a tracker:** [step 6](../body/SKILL.md#pipeline) puts the intended project path in the pending tag. For a new item assembled outside the queue, that means e.g. `(pending work/1-ready/001-help)`, never the assembly directory. If review is pending, step 8 requires the saved item to remain in drafts and the live tag to point to `work/1-drafts/001-help` at close-out. A matching path needs no edit.
+- **With a tracker:** [Parent](../body/tracker-publication.md#parent) puts the intended project path in `Planning artifacts:`. [Close-out](../body/tracker-publication.md#close-out) updates it to the final path if different, including when an intended ready item stays in drafts. A matching pointer stays unchanged. Pending tags still use issue numbers, and a single slice still skips the parent.

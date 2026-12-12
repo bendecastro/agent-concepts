@@ -9,13 +9,17 @@ Planned: 2026-12-12
 Planned by: pi · gpt-6.3-astra
 Plan review: none: owner chose a narrow, reversible publication rule with unchanged readiness criteria.
 Dependencies: none new
-Rounds: 0 blocking reviews, 0 replans
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi · gpt-6.2-sol:medium
+Reviewed by: pi · claude-opus-5-5:low
 Kind: bug
 Source: [0.16.3 release audit](../../docs/research/2026-12-12-release-audit-0.16.3.md)
 
 ## Steps
 
 - [x] **Check readiness before publication.** Blocked by: nothing. Done when the planner and release check allow direct creation of a complete new plan only after the same readiness checks as a draft promotion, incomplete plans stay out of ready, existing drafts still move and active items stay put. Pressure-test those boundaries. Out of scope: changing the readiness bar or the builder.
+  Review: changes requested by independent reviewer 2026-12-12
+  Recorded the missing [project-path checks](../../concepts/bc-plan-to-pipeline/tests/pressure-ready-publication-results-2026-12-12.md#reading-check-project-paths-2026-12-12). The local gate and re-review were interrupted; CI passed on the implementation commit.
 - [ ] **Verify the replacement package.** Blocked by: Check readiness before publication. Done when independent review, integrated checks and the published-package test pass and the replacement is promoted. Out of scope: regrading the previous package under the new rule.
 
 ## Outcome

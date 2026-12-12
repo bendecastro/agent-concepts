@@ -3220,3 +3220,6 @@ The clean install built and pushed the change and stopped the review loop correc
 ## [2026-12-12] implement | publish only complete plans to ready
 Allowed new plans to enter ready directly after the existing checks, with whole-folder publication for multi-file plans. Retained draft moves and active placement, and aligned the scaffold, planner relationships and stranger test rubric.
 Terra low passed all five final pressure cases; the blind arm passed only the pending-review control.
+
+## [2026-12-12] test | project paths at publication
+Checked that pending requirements and tracker parents point to project paths, never assembly paths, and follow the final destination when a plan stays in drafts.
