@@ -3189,3 +3189,6 @@ Stranger end-to-end on npm 0.16.2 (Terra low) passed: build launched the reviewe
 
 ## [2026-12-11] implement | plan 248 grade what the rule protects
 Filed from the self-improve report (proposal 1) and planned: freeze-time pressure grades name the protected behaviour, incidental wording is advisory, single home the AGENTS.md Test operation. Opus plan review requested changes (proxy pressure, hashed samples, blinded grading, defined miss, early drop); fix-verifier approved. Promoted to ready and to the top of work/order.md.
+
+## [2026-12-12] implement | adaptive planning draft review
+Sliced the planning proposal around observed failures and paired controls. Two plan reviews left it in drafts pending a decision on interrupted builder and driver writes; no deployed instructions changed.

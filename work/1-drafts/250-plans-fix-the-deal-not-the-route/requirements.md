@@ -1,5 +1,16 @@
 # Requirements: plans fix the deal, not the route
 
+## User stories
+
+- Safe switch: as a planner I can keep behaviour atomic without requiring one worker to build everything.
+- Recovery: as a driver I can resume verified partial work without mistaking a checkpoint for approval.
+- Judgement: as a builder I can discover a decision depends on local facts, change course or stop, and leave evidence the owner can read.
+- Fidelity: as a reviewer I can distinguish a different route from a changed promise.
+
+## Testing decisions
+
+Use the existing pressure harness and the instructions each role actually sees. Freeze expected observable decisions before the first run. Compare identical fixtures against the previous and candidate text with isolated consumers; inspect artifacts and command traces, not recitations. Include a different project type and a no-wait routine control. In the uncertain case, vary only a local fact that reverses the better implementation, without suggesting an experiment. Check the resulting behaviour independently. A missing tool, ambiguous fixture or interrupted run is inconclusive, not a rule failure. Preserve negative results and do not ship a failing branch.
+
 ## Diagnosis (settled)
 
 Item 291's cutover step was oversized because of a missing rule. The planner was not lazy, and the oversize was knowable on paper: the step covered 12 of 16 stories, and plan review 1 called it too large. Where to split was not knowable in advance. `bc-plan-slicing` already has a size rule ("An ordinary slice fits one fresh agent context window"), but its only exception for landing together is the wide-refactor expand–contract case. Item 291's plan says "Rounds: 13 blocking reviews, 0 replans", while the driver's T1–T8 split lived only in the run folder.

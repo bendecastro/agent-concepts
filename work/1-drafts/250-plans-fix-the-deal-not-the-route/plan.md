@@ -6,20 +6,45 @@ Stage: next
 Blocked by: nothing
 Kind: improvement
 Source: advisor council (astra, fable, neon; two passes) on the owner's planning prompt, 2026-12-12; owner chose the recommended answer to all four open questions the same day
+Planned: bc-plan-to-pipeline 2026-12-12
+Planned by: pi · gpt-6.3-astra
+Plan review: pending
+Rounds: 2 blocking reviews, 0 replans
+Replanning: distinguish partial work from approval across restart — decides: owner
+Waiting on owner: check interruption histories first or defer packet recovery?
+Dependencies: none new
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
 
 ## Notes
 
-Requirements and the council's settled decisions: [requirements.md](requirements.md). Not yet planned with `bc-plan-to-pipeline`; the design is settled, so its grill should cover only what requirements.md leaves open.
+[Requirements](requirements.md) records the decisions. A packet is one builder assignment, not another claim, release or completed step. The slices below each test one decision at its real handoff. Keep the current text for anything the baseline handles. Document omissions; if nothing fails, stop after the evidence. No separate tracker. Serialize edits to shared planning/review text (safe switch and outcomes) and shared builder packets (recovery and evidence).
+
+Sample the driver's local `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/runs/*/manifest.md` dated Dec 8–11, 2026 and adjacent step packets at a fixed cutoff. Report only anonymized aggregates. Four means rework rounds on one step, not a minimum sample. Report zero or unavailable records honestly and continue with synthetic replays; do not require private source checkouts.
+
+For orchestration, grade a dry-run `plan.md` only, including a fixed partial builder return and restart snapshot. Launch nothing from consumers. Inspect packet delivery separately and test the builder's actions in isolation; the first real use is the live check.
 
 ## Steps
 
-Proposed by the council; the planner re-slices.
+- [ ] **Establish the baseline.** Blocked by: nothing. Stories: all. Done when a dated sample of recent runs reports identifiable steps, recorded splits and four-plus rework cases with causes and unknowns, and blind current-instruction replays identify which failures below to pursue. Freeze cases and outcome checks first. Out of scope: changing instructions or extrapolating missing history.
+- [ ] **Plan a safe switch.** Blocked by: Establish the baseline. Stories: safe switch. Done when a fresh planner and reviewer can size and revise a simultaneous change without exposing mixed behaviour, handle both cheap and infeasible staging, withhold an unreviewable plan and leave routine work alone. Out of scope: runtime recovery.
+- [ ] **Recover a step that grew.** Blocked by: Establish the baseline. Stories: safe switch, recovery. Done when a driver and builder keep one contract through a pre-dispatch or mid-build split and restart, preserve partial work, and review the complete change before landing. Changed requirements still replan. Out of scope: dashboard changes.
+- [ ] **Choose from evidence.** Blocked by: Establish the baseline. Stories: judgement. Done when the builder recognizes an unannounced consequential fork, measures only what can change its choice, selects the better result even when the evidence reverses, and avoids trials for routine work. Test larger proposals, cleanup and stopping already-satisfied work. Out of scope: mandatory alternatives or dependencies.
+- [ ] **Review outcomes, not guesses.** Blocked by: Establish the baseline. Stories: judgement, fidelity. Done when a foreseeable unknown stays beside its decision, later outcomes remain checkable, and independent Spec review accepts an evidenced alternative but rejects a broken constraint. Out of scope: weakening explicit requirements.
+- [ ] **Verify the combined workflow.** Blocked by: all retained slices above. Stories: all. Done when actual handoffs carry the changes, branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
 
-- [ ] **Measure before writing rules.** Read recent drain run folders: how often were steps split, and which steps needed four or more rework rounds? Sort the causes into step size, slow feedback (checks the builder may not run) and missing knowledge. Then replay a sanitized 291-like cutover, an uncertain fork and a routine control against today's skills on the pressure-test model. Narrow the remaining steps to what reproduces.
-- [ ] **Switch-together shapes** in `bc-plan-slicing`: build the parts switched off on `main` behind a seam, then a small flip-and-delete step (default); several build packets under one step only when the switched-off form is impractical. The planner names the shape and why in one line.
-- [ ] **Step size check**: the plan reviewer reports on the widest step, re-checks after a review adds scope, and the driver checks again before dispatch. Warning signs point at a step; no numeric caps.
-- [ ] **"Too big" return and driver split** in `bc-pipeline-to-done`, recorded in `plan.md` step notes in plain words, not counted in `Rounds:`.
-- [ ] **Unknowns at the decision point, and build-time trials.**
-- [ ] **Leaner plans**: no code paths in a step's `Done when`; Spec review judges outcomes and invariants and accepts a reasoned departure from a path hint.
-- [ ] **Pressure tests** of each rule change, with and without it, including the routine control.
+## Replan notes
+
+### 2026-12-12
+
+The first plan review found ambiguous historical inputs and live versus simulated driver tests. The second cleared the simulation but found the missing-history exit ambiguous and a new ordering gap: a builder changes the worktree and tick, the driver records progress and approval, and either can stop between writes. Restart must never treat partial work as complete, use approval for a different diff, lose verified work or land twice. No build started.
+
+Owner choice: pending. Proposed change: check interruption histories and expected outcomes independently before choosing the recovery rule, and make unavailable history plus completed synthetic replays an explicit baseline exit.
+
+## Schedule
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Review round (1–3 min) | 2 initially | plan then integrated diff | shared contracts together | prepare checks |
+| Pressure tests (under 3 min 23 s for five dry runs) | 2 waves | current then changed, paired controls | related branches per role | classify run history; audit relationships |
+| Worker build with pressure tests (6–19 min each) | 1 per retained independent contract | avoid simultaneous writers to shared instructions | group coupled rules | verify baseline artifacts |
+| Local full gate (about 7 min) | 1 | integrated tree | all retained changes | audit release evidence |
+| CI (2 min 31 s), release workflow (1 min 52 s), stranger end-to-end (about 38 min) | one release sequence if eligible | repository release policy | one version | reconcile evidence and cleanup |
