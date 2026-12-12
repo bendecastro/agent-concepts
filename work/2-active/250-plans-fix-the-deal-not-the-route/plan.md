@@ -38,9 +38,10 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
   Both handoffs passed in isolation. Review required two additional controls before release: a live writer and ordinary work. Both passed; see the [pressure results](../../../concepts/bc-pipeline-to-done/tests/pressure-simultaneous-step-handoffs-2026-12-12.md).
 - [ ] **Verify the combined workflow.** Blocked by: Review the state model, Establish the baseline, Recover a step that grew. Stories: all. Done when actual handoffs carry the changes, comparison and branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
 
-  Gate: pass bc-offload --budget 300 -- env PYTEST_CMD=bc-pytest scripts/gate at 73016542 2026-12-12
+  Gate: pass scripts/gate at 73016542 2026-12-12
   Review: changes requested by implementation re-reviewer 2026-12-12
-  Replayed the migration handoff and the unsafe combined-review case. Both safe outcomes are now explicit in the contracts. Rerun the gate because the instruction text changed.
+  Replayed the migration handoff and the unsafe combined-review case. Both safe outcomes are now explicit in the contracts. The gate stopped at lint on private runner names in the earlier gate record. Removed those names before rerunning.
+  Review: approved by independent fix verifier 2026-12-12
 
 ## Replan notes
 
