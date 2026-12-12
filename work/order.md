@@ -1,4 +1,5 @@
 1. 248-grade-what-the-rule-protects
+1. 251-plan-draft-promotion
 2. 249-closeout-check-trusts-other-items-reviews
 4. 139-lint-checks-readme-skill-coverage
 5. 140-work-index-places-new-items

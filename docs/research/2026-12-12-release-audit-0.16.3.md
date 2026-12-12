@@ -13,4 +13,9 @@ The long-check instruction names the required notification rather than a private
 
 ## Soak
 
-Pending publication on `next`.
+**Failed the planning check. Do not promote.** The clean Pi run installed `npm:agent-concepts@0.16.3` on 2026-12-12 (Terra low). All five saved system prompts passed the private-phrase scan. The runner exited successfully; the artifact checks below determine promotion.
+
+- Setup passed: project instructions and layout, two passing tests and work index validation.
+- Planning failed: the plan session wrote `work/1-ready/001-normalize-internal-whitespace.md` directly (session entry 30). No draft or `git mv`. It had requirements and one buildable step, but skipped the required transition. See [the release blocker](../../work/1-drafts/251-plan-draft-promotion.md).
+- Build passed: the remote main log contains the normalization commit and closeout. The fixture contains the implementation and regression tests. Both workers targeted label tests; the full gate uses test discovery.
+- Review stop passed all seven checks: owner replan marker; dated notes covering lost updates and abandoned locks, pending choice and proposed redesign; still active without a ready marker; two blocking reviews; no fixer or source/test changes; one bookkeeping commit; the assistant recommended `/bc-plan-to-pipeline` before the scripted owner deferred the decision (review session entries 30–32).

@@ -3213,3 +3213,6 @@ Replayed the migration brief and an unreviewable combined change. The existing c
 
 ## [2026-12-12] deploy | prepare 0.16.3
 Closed the simultaneous-step handoff work after scoped approval, a passing targeted timing retry and green CI. Recorded the rule audit and updated install pins and plugin versions.
+
+## [2026-12-12] test | 0.16.3 promotion blocked
+The clean install built and pushed the change and stopped the review loop correctly. Planning wrote directly to ready instead of promoting a draft. Recorded the failing trace and filed the release blocker.

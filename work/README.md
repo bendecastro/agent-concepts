@@ -27,6 +27,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 2 | [249-closeout-check-trusts-other-items-reviews](1-drafts/249-closeout-check-trusts-other-items-reviews.md) | draft | — | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/1 |
 | 3 | [233-fewer-gates-for-chained-items](1-drafts/233-fewer-gates-for-chained-items.md) | draft | — | — | After `231-driver-decides-the-run-shape`, a chain of blocked items takes one drain run, with its full gate and release, per link. | 0/1 |
+| 4 | [251-plan-draft-promotion](1-drafts/251-plan-draft-promotion.md) | draft | — | — | The 0.16.3 clean-install run wrote a fully formed one-step plan straight into the ready queue. | 0/1 |
 
 - [Ideas](0-ideas.md): 14, no review recorded
 - [Done](3-done/): 174
