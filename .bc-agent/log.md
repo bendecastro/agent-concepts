@@ -3223,3 +3223,6 @@ Terra low passed all five final pressure cases; the blind arm passed only the pe
 
 ## [2026-12-12] test | project paths at publication
 Checked that pending requirements and tracker parents point to project paths, never assembly paths, and follow the final destination when a plan stays in drafts.
+
+## [2026-12-12] implement | rename whole new plans into ready
+Extended the whole-folder rename rule and stranger-test grading to single files. The earlier 5/5 was 4/5: the single-file write exposed a `CREATE` before close. Both atomic-publication replays passed on Terra low against matching masked blind failures; the project-path checks are unchanged.
