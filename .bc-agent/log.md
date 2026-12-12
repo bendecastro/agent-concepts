@@ -3250,3 +3250,6 @@ Independent review cleared both queue deadlines and release-only review freshnes
 
 ## [2026-12-12] implement | use the council scout map as a starting point
 Both advisor briefs now invite evidence-backed checks beyond the scout map within the assignment. Removed map-only wording from architecture and performance candidate fields; performance measurement and audit scope still apply.
+
+## [2026-12-12] implement | report council seat contributions
+Defined one report section and versioned JSON companion for direct and chained councils. The contract separates independent discovery from later review, uses only retained evidence, and keeps each report's output and security rules. Added pressure scenarios; backfill and pressure execution remain open.

@@ -47,6 +47,6 @@ Rank candidates by evidence, not by vote alone:
 
 ## Report and grilling
 
-Produce the report `bc-improve-codebase-architecture` describes, with two additions per card: an agreement line (for example `3 of 4 Strong, 1 no view`) and any open dispute, plus the roster section `bc-council-chain` adds. Then hand over to that skill's grilling and filing steps unchanged, except that a work item filed from this review gets the header lines `Kind: architecture` and `Source: bc-council-improve-architecture`, so tools that list work items can filter the ones it filed.
+Produce the report `bc-improve-codebase-architecture` describes, with two additions per card: an agreement line (for example `3 of 4 Strong, 1 no view`) and any open dispute, plus the shared report additions from `bc-council-chain` §6. Then hand over to that skill's grilling and filing steps unchanged, except that a work item filed from this review gets the header lines `Kind: architecture` and `Source: bc-council-improve-architecture`, so tools that list work items can filter the ones it filed.
 
 When the review ends, do `bc-council-chain`'s cleanup.

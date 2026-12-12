@@ -11,7 +11,7 @@ Who else runs this: A service team can distinguish corroboration from discovery 
 
 ## Steps
 
-- [ ] Define shared reporting and record rules for direct and chained councils, with reproducible examples.
+- [x] Define shared reporting and record rules for direct and chained councils, with reproducible examples.
 - [ ] Verify on a past architecture review, pressure-test common and restricted cases, and check the integrated change.
 
 ## Outcome

@@ -63,7 +63,7 @@ After pass 2, launch ONE `worker` to run `bc-find-bugs` §3 on the top `--max-re
 
 ## Report and filing
 
-Write the `bc-find-bugs` §4 report in the hunt worktree and commit it on the hunt branch. Add per candidate: an agreement line (for example `2 of 3 Strong, 1 disputed`), any open dispute with each side's evidence, and its focus; in Suspected, rank by the verdict order above. List dropped candidates with their dispute. Add the roster section `bc-council-chain` asks for, with each advisor's dealt focus.
+Write the `bc-find-bugs` §4 report in the hunt worktree and commit it on the hunt branch. Add per candidate: an agreement line (for example `2 of 3 Strong, 1 disputed`), any open dispute with each side's evidence, and its focus; in Suspected, rank by the verdict order above. List dropped candidates with their dispute. Include the shared report additions from `bc-council-chain` §6, with each advisor's dealt focus in the roster.
 
 Filing is `bc-find-bugs` §5 unchanged, except that every filed item carries `Source: bc-council-find-bugs` instead of `Source: find-bugs`.
 

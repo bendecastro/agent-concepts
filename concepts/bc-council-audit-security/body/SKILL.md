@@ -65,7 +65,7 @@ Then write `findings.json` from the reviewers' records, update the ledger, and r
 
 ## Report and filing
 
-Write `REPORT.md` as `bc-security-audit` step 4 says, in the run folder. Add per candidate: an agreement line (for example `2 of 3 Strong, 1 disputed`) beside its verdict, which never changes the verdict; any pass-2 dispute with each side's evidence; and its boundary. List unverified candidates with their queue place. Add the roster section `bc-council-chain` asks for, with each advisor's dealt boundaries.
+Write `REPORT.md` as `bc-security-audit` step 4 says, in the run folder. Add per candidate: an agreement line (for example `2 of 3 Strong, 1 disputed`) beside its verdict, which never changes the verdict; any pass-2 dispute with each side's evidence; and its boundary. List unverified candidates with their queue place. Include the shared report additions from `bc-council-chain` §6 under the Output gate, with each advisor's dealt boundaries in the roster.
 
 Without a work pipeline (a "Where things go" table in `.bc-agent/AGENTS.md`, as `bc-setup-project` sets up), file nothing outside the approved audit run folder; list the picks and say they are not filed.
 

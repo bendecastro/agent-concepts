@@ -71,7 +71,7 @@ After each answer, write it into the plan at the line it concerns, as the owner'
 
 ## Report
 
-Write the report to the run directory: per objection, its kind, quoted plan line, agreement line (for example `2 of 3 Strong, 1 disputed`), refinements under the advisor's name, any dispute with each side's evidence, and the owner's answer (or "rejected"). List dropped objections with their dispute. Add the roster section `bc-council-chain` asks for, with each advisor's dealt parts.
+Write the report to the run directory: per objection, its kind, quoted plan line, agreement line (for example `2 of 3 Strong, 1 disputed`), refinements under the advisor's name, any dispute with each side's evidence, and the owner's answer (or "rejected"). List dropped objections with their dispute. Include the shared report additions from `bc-council-chain` §6, with each advisor's dealt parts in the roster.
 
 ## Hand-off
 

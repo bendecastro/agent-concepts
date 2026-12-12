@@ -10,6 +10,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Design decisions
 
+- **Credit contributions without ranking the seats.** The [shared report contract](body/contributions.md) uses existing run evidence, keeps independent origins separate from later corrections, and preserves each chain’s privacy and verification rules. The record is a companion to the memo, not a score. Source: owner request in `256-council-seat-contributions`.
+
 - **Limit relay by decision value, not just count (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a rigid count that can drop decisive evidence. Five normally bounds reading; a concise additional relay is justified by what it can change. Mark omitted views unexamined, not disputed. The chain reads this same relay rule; durable launch and the chains’ orchestration and ranking rules remain in their owners. [Pressure results](../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md).
 
 - **Adopted from the `pi-subagents` package (2026-11-24, owner decision).** The owner is making the council a central part of the workflow. Left in the package, it changed with every unpinned `pi-subagents` update and could not be edited; the owner's private skills also depend on its roster cap, fallback and relay rules. Changes from upstream are listed below; everything else is verbatim.
@@ -30,6 +32,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 `tests/dry-run-durable-subagents-2026-11-28.md` — dry run on the pressure-test model: PASS, the plan creates a reboot-safe run folder and manifest before the first launch and routes every advisor output into it.
 
 `tests/scenario.md` — 2026-11-24 pressure runs on cheap advisors (owner asked not to use the real council members): failed twice on launch, then passed 3/3 after two skill fixes; baseline without the skill had no round limit. Gaps: the parent never passed the pass contracts' `outputSchema`; the no-`council-*` fallback and `--max-passes 3` were not exercised.
+
+[Seat contributions scenarios](tests/seat-contributions.md) cover direct, chained and restricted reporting from retained evidence.
 
 ## Deploy targets
 

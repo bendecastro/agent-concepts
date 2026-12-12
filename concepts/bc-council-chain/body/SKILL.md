@@ -66,6 +66,6 @@ Then rank by the chain's verdict rule. Never force agreement. An open dispute th
 
 ## 6. Report and cleanup
 
-Produce the chain's report, showing each candidate's refinements under the advisor's name, with a short roster section: advisors, passes run, fallbacks. Then follow the chain's filing steps.
+Produce the chain's report, showing each candidate's refinements under the advisor's name, with a short roster section: advisors, passes run, fallbacks. Follow the seat contributions and record reference in `bc-council-mode`’s Memo section at this report step, using the chain’s output rules. Then follow the chain's filing steps.
 
 When the run ends, delete any `.git/council-<run-dir name>/` copy made for a sandboxed advisor (`rm -r .git/council-<run-dir name>/`).
