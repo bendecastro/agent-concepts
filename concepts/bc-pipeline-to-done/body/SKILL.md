@@ -137,7 +137,7 @@ A passed gate materializes the round's review packet once, outside every worktre
 
 A failed gate returns fixable engineering defects for rework. Product/contract decisions, unavailable access/resources, or irreparable unit-local environment failures requiring human repair become `HUMAN_BLOCKED`; transient/repeated tooling, base, or environment failures stay out of `needs-human` and follow rework or `SYSTEMIC_FAILURE` handling. Do not spend reviewer tokens on mechanically incomplete work.
 
-While a deterministic gate, integrator browser run or other long check runs, the driver never waits in the foreground: start it in the background with a wake (`bc-pi-wake run --detach --marker` plus `bc-pi-wake --when-done`) and keep dispatching every unit, audit and review that does not need its result, up to `max-parallel`. The owner's rule in their always-loaded preferences says the same; a foreground sleep loop stalls every lane.
+Run a long check (such as a deterministic gate or browser run) in the background with a completion notification to the driver. Keep dispatching independent units, audits and reviews up to `max-parallel`. Why: waiting in the foreground stalls every lane.
 
 ## Independent lean review and bounded rework
 

@@ -3204,3 +3204,6 @@ The baseline lint found a private project name and report path in the closeout d
 
 ## [2026-12-12] implement | recover a simultaneous step that grew
 The builder proposes bounded continuation assignments; the driver preserves one accepted change, reviews it whole and records the split and outcomes in the step. Terra low candidate passed 2 of 2 dry runs; blind and current each passed 0 of 2. No live drain or deployment.
+
+## [2026-12-12] test | handoff controls and builder comparison
+Verified the stopped-writer, changed-acceptance and routine controls. All four configurations passed five small functional checks; one skipped test-first on four. Replaced a private wake command example with the portable action and restored sibling heading levels.

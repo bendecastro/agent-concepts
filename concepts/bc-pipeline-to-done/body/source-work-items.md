@@ -47,13 +47,13 @@ Build the item's steps in order in one worktree, with the item and step as the b
 
 A step whose `Blocked by:` names an earlier unfinished step waits for it; the order of the steps is the build order. A step deferred under the core's rework rules defers the whole item: record the Agent Rework Brief in the item under the step, remove its `Held by:` line, and keep the item in work-active. Validate the bundle before releasing the worktree; keep the claim until the batch push succeeds (or local closeout in local-only mode). A replan stop (two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, `bc-code-review`'s Review loops) is recorded the same way, plus the `Replanning:` line, Replan notes and `Rounds: <n> blocking reviews, <m> replans` line that rule names, and the question is filed as for a park; the item stays in work-active.
 
-#### When a simultaneous step outgrows one assignment
+### When a simultaneous step outgrows one assignment
 
 On a partial builder handoff, check the diff and verification evidence and confirm the writer has stopped. If the acceptance is unchanged and the combined diff is reviewable, keep the claim, worktree, original base and verified work. Divide the remainder into sequential worker-sized assignments. Give each fresh builder the existing diff and evidence, the unchanged step contract, and only its part and focused checks. Keep the step unticked until the whole step is ready; gate, review and land the combined diff against the original base as one step. If acceptance must change, use the existing park or replan rules instead.
 
 In the landing or deferring commit, the driver writes a short note under the original step: why it split, the assignments and their outcomes (including anything still unfinished). The run log alone is not the item record. A continuation is not a blocking review or replan and does not increment `Rounds:`. Unsplit steps need no such note.
 
-## Review-only steps
+### Review-only steps
 
 A review-only step asks for an independent review of what the item already states and changes no code or artifact: `**Review the state model**`, or any step whose contract is to review the item's existing requirements or model. It has nothing to build, so:
 

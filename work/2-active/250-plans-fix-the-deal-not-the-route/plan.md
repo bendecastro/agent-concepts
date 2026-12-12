@@ -9,7 +9,9 @@ Source: advisor council (astra, fable, neon; two passes) on the owner's planning
 Planned: bc-plan-to-pipeline 2026-12-12
 Planned by: pi · gpt-6.3-astra
 Plan review: independent fix-verifier cleared outstanding blockers after two reviews
-Rounds: 4 blocking reviews, 2 replans
+Rounds: 5 blocking reviews, 2 replans
+Built by: pi · gpt-6.2-sol:medium
+Reviewed by: pi · claude-opus-5-5:low
 Held by: pi 01a268dd since 2026-12-12 07:08 UTC
 Dependencies: none new
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
@@ -32,6 +34,8 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 - [x] **Establish the baseline.** Blocked by: Review the state model. Stories: all. Done when historical evidence and blind current-instruction replays identify the failures worth pursuing. Out of scope: changing instructions.
   [Baseline and narrowing decisions](baseline.md). Dropped extra switch-planning, choice and Spec rules: even without sizing hints the existing skills handled these cases. Keep their controls in verification.
 - [x] **Recover a step that grew.** Blocked by: Review the state model, Establish the baseline. Stories: recovery, safe switch, judgement. Done when the builder proposes individually bounded assignments with verified progress and remaining work; the driver preserves one contract and original base, records the split and results where the owner reads them, and reviews the whole change once complete. No early tick, lost work or inflated review count. Out of scope: new status storage or changes to review authority.
+  Review: changes requested by implementation reviewer 2026-12-12
+  Both handoffs passed in isolation. Review required two additional controls before release: a live writer and ordinary work. Both passed; see the [pressure results](../../../concepts/bc-pipeline-to-done/tests/pressure-simultaneous-step-handoffs-2026-12-12.md).
 - [ ] **Verify the combined workflow.** Blocked by: Review the state model, Establish the baseline, Recover a step that grew. Stories: all. Done when actual handoffs carry the changes, comparison and branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
 
 ## Replan notes
@@ -49,6 +53,8 @@ State review found a live writer after approval and a crash after the snapshot c
 Owner choice (2026-12-12): check one invariant over interruption points rather than adding a row per write. Test the expected decisions independently of the implementation; do not redesign existing cleanup machinery.
 
 ## Builder comparison
+
+[Five assignments per configuration](builders.md). All four chose the right implementation on both pairs. No routing changes.
 
 Separate from instruction pressure tests, compare the same isolated builder tasks on Terra low, Sonnet low, Sol low and Sol medium. Include the paired choice and routine control. Score independently verified outcomes, avoidable work, elapsed time and usage where recorded. No change to routing defaults. This small sample screens candidates; it cannot establish general reliability.
 
