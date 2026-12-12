@@ -3238,3 +3238,6 @@ Recorded the paired protocol and certified six scoped first-parent fixtures: vis
 
 ## [2026-12-12] test | compare Sol effort through final review
 Measured six pairs and six corrections. Replayed review findings across both efforts; low spent less, medium got one more approval. Recorded results and limits without changing routing.
+
+## [2026-12-12] implement | plan two drain follow-ups
+Filed and planned queue-aware worker deadlines and review freshness across release-only commits. Both await independent plan review; no behavior changed.

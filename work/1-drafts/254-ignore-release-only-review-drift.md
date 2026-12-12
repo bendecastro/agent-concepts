@@ -6,9 +6,26 @@ Stage: next
 Blocked by: nothing
 Kind: tests
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 3; private report path in the run manifest)
+Dependencies: none new
+Planned: 2026-12-12
+Plan review: pending
+
+## Requirements
+
+An approved review must still cover its original paths. For later changes to those paths, apply the existing gate release filter over the review end to final range. Only configured single-parent commits with a full subject match and no touched paths outside the release list qualify. An ordinary edit to the same file must not disappear behind a later release. Preserve missing-review checks, gate behavior, disabled configuration and unrelated paths. No change to how another item's review can count.
 
 ## Steps
 
-- [ ] Plan with bc-plan-to-pipeline.
+- [ ] **Align review and gate freshness.** Blocked by: nothing. In the scaffold's work index, reproduce stale review after a qualifying release with a gate already current. Make that case pass and table-test false positives: near-match subject, extra path, merge, no configuration, and an ordinary edit before or after a release. Verify missing evidence still fails and unrelated paths stay independent. Done when focused closeout tests and scaffold copy checks pass; document the shared rule. No consumer repository edits.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Full gate (about 7 min) | 1 | Integrated tree after fast checks | Share across compatible items | Prepare release notes |
+| CI (2 min 31 s) | 1 per push | Verify published tree | Share integration push | Inspect package inputs |
+| Release (1 min 52 s) and stranger test (about 38 min) | 1 each | Verify packaged behavior | Share release | Prepare audit record |
+
+One sequential step, no parallel writes. Coordinate with the other closeout freshness draft if it lands first; rerun both sets of regressions.
 
 ## Outcome

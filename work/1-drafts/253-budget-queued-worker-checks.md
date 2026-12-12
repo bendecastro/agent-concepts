@@ -6,9 +6,27 @@ Stage: next
 Blocked by: nothing
 Kind: bug
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 2; private report path in the run manifest)
+Dependencies: none new
+Planned: 2026-12-12
+Plan review: pending
+
+## Requirements
+
+At the pipeline dispatch point apply the existing durable-subagent deadline rules to initial builders and fix workers when the packet sends checks to a queue. Budget roughly 90 minutes including waiting, more if justified by known work. Distinguish the total deadline from one tool's deadline. Plain async launches request a pre-expiry checkpoint; workflow launches budget the enclosing run for all children and carry checkpoint instructions in the packet. No new harness defaults, provider-specific commands, automatic retries or change to recovery authority.
 
 ## Steps
 
-- [ ] Plan with bc-plan-to-pipeline.
+- [ ] **Make queued launches recoverable.** Blocked by: nothing. Trace the launch instructions to the durable Pi contract, avoiding a second copy of general rules. Pressure-test blind versus changed dry-run launch packets for a queued initial build, a queued fix, a multi-child workflow and a local-only control. Inspect actual timeout options and checkpoint directions, including patch or commit and validation state. Done when the queued cases have adequate budgets, the local control has no forced extension, and results and relationship checks are recorded. No live long waits.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (under 3 min 23 s per five dry runs previously) | 8 | Four baseline and four candidate packets | Serial | Check relationship coverage |
+| Full gate (about 7 min) | 1 | Integrated tree after fast checks | Share across compatible items | Prepare release notes |
+| CI (2 min 31 s) | 1 per push | Verify published tree | Share integration push | Inspect package inputs |
+| Release (1 min 52 s) and stranger test (about 38 min) | 1 each | Verify packaged behavior | Share release | Prepare audit record |
+
+One sequential step, no parallel writes. Run the pressure cases serially; no dependency on the closeout change.
 
 ## Outcome
