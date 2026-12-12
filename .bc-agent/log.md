@@ -3210,3 +3210,6 @@ Verified the stopped-writer, changed-acceptance and routine controls. All four c
 
 ## [2026-12-12] test | make both continuation exits explicit
 Replayed the migration brief and an unreviewable combined change. The existing choices held. Named the successful partial return and preserve-and-defer exit in the contracts; all four revised handoff scenarios passed.
+
+## [2026-12-12] deploy | prepare 0.16.3
+Closed the simultaneous-step handoff work after scoped approval, a passing targeted timing retry and green CI. Recorded the rule audit and updated install pins and plugin versions.

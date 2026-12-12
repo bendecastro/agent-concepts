@@ -9,6 +9,13 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-12
+
+### Fixed
+
+- When one work-item step needs more than one builder, `bc-pipeline-to-done` now splits the remaining work into smaller assignments. The driver records what each builder finished under the original step. The step stays open until the whole change is ready for review. If the combined change is too large to review safely, the driver preserves the work and stops for a new plan.
+- During a long check, the pipeline now asks for a completion notification without assuming a particular job launcher.
+
 ## [0.16.2] - 2026-12-10
 
 The pipeline's reviewer launches work again under `pi-subagents`, and read-only subagents are no longer asked to write their reports to files.
@@ -522,7 +529,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...HEAD
+[0.16.3]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...v0.16.2
 [0.16.1]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...v0.16.0

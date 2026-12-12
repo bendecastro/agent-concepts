@@ -12,7 +12,6 @@ Plan review: independent fix-verifier cleared outstanding blockers after two rev
 Rounds: 6 blocking reviews, 2 replans
 Built by: pi · gpt-6.2-sol:medium
 Reviewed by: pi · claude-opus-5-5:low
-Held by: pi 01a268dd since 2026-12-12 07:08 UTC
 Dependencies: none new
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
 
@@ -35,13 +34,16 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
   [Baseline and narrowing decisions](baseline.md). Dropped extra switch-planning, choice and Spec rules: even without sizing hints the existing skills handled these cases. Keep their controls in verification.
 - [x] **Recover a step that grew.** Blocked by: Review the state model, Establish the baseline. Stories: recovery, safe switch, judgement. Done when the builder proposes individually bounded assignments with verified progress and remaining work; the driver preserves one contract and original base, records the split and results where the owner reads them, and reviews the whole change once complete. No early tick, lost work or inflated review count. Out of scope: new status storage or changes to review authority.
   Review: changes requested by implementation reviewer 2026-12-12
-  Both handoffs passed in isolation. Review required two additional controls before release: a live writer and ordinary work. Both passed; see the [pressure results](../../../concepts/bc-pipeline-to-done/tests/pressure-simultaneous-step-handoffs-2026-12-12.md).
-- [ ] **Verify the combined workflow.** Blocked by: Review the state model, Establish the baseline, Recover a step that grew. Stories: all. Done when actual handoffs carry the changes, comparison and branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
+  Both handoffs passed in isolation. Review required two additional controls before release: a live writer and ordinary work. Both passed; see the [pressure results](../../../../concepts/bc-pipeline-to-done/tests/pressure-simultaneous-step-handoffs-2026-12-12.md).
+- [x] **Verify the combined workflow.** Blocked by: Review the state model, Establish the baseline, Recover a step that grew. Stories: all. Done when actual handoffs carry the changes, comparison and branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
 
   Gate: pass scripts/gate at 73016542 2026-12-12
   Review: changes requested by implementation re-reviewer 2026-12-12
   Replayed the migration handoff and the unsafe combined-review case. Both safe outcomes are now explicit in the contracts. The gate stopped at lint on private runner names in the earlier gate record. Removed those names before rerunning.
   Review: approved by independent fix verifier 2026-12-12
+  Gate: fail scripts/gate at 6d6174b0 2026-12-12
+  Gate: pass scripts/gate at b4099b7e 2026-12-12
+  CI and Ubuntu fresh install passed on tree 602152813696edbe28413caa3024d9a8f8f861ba. Local gate ran 649 seconds against a 300-second budget: 1,091 passed, five skipped, 88 subtests passed, one timing failure in the ideas review property (335 ms then 49 ms). The isolated retry passed.
 
 ## Replan notes
 
@@ -74,3 +76,9 @@ After the review stop, replace further whole-plan rounds with one focused invari
 | Worker build with pressure tests (6–19 min each) | 1 per retained independent contract | avoid simultaneous writers to shared instructions | group coupled rules | verify baseline artifacts |
 | Local full gate (about 7 min) | 1 | integrated tree | all retained changes | audit release evidence |
 | CI (2 min 31 s), release workflow (1 min 52 s), stranger end-to-end (about 38 min) | one release sequence if eligible | repository release policy | one version | reconcile evidence and cleanup |
+
+## Outcome
+
+The builder now splits oversized work instead of passing the same remainder on. The driver records assignment outcomes under the original step. One claim, base and combined review still cover the change. Verified both failure replays and the successful intermediate and unsafe-review exits in simulations, not a live migration. The existing planner, reviewer and recovery contracts held; no model defaults changed. See [baseline](baseline.md) and [builder comparison](builders.md).
+
+Spent: 1h 10m active, 35M tokens, $17.60 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
