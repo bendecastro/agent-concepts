@@ -52,7 +52,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when work-item source.
-  Selects only items in work-ready, where bc-plan-to-pipeline promotes drafts when every step states its done-criteria and out of scope and no waiting or replan line remains.
+  Selects only items in work-ready, where bc-plan-to-pipeline publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining.
   Source: [body/source-work-items.md](body/source-work-items.md#eligibility)
 
 - loads `bc-qmd` — required, when qmd is on PATH at preflight step 10.

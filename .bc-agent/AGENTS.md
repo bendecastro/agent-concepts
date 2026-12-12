@@ -172,11 +172,11 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   sees questions (check the project's or machine's instructions), never in chat. If no such place
   is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
   in drafts and start the next eligible ready item in the same run.
-- **Move a fully planned item from drafts to ready.** Use `git mv` from `work/1-drafts/` to
-  `work/1-ready/` when every step states its done-criteria and what is out of scope, the
-  dependency decision is recorded, and the item can be built unattended. `bc-pipeline-to-done`
-  picks up ready items only after their blockers finish. Readiness comes from the folder;
-  do not write a `Ready for agent:` line.
+- **Publish only complete plans to ready.** Apply `bc-plan-to-pipeline`'s readiness checks
+  before putting the complete item in `work/1-ready/`. A new plan may enter ready directly;
+  move an existing draft there with `git mv`. Keep incomplete plans in `work/1-drafts/` and
+  active items in place. `bc-pipeline-to-done` picks up ready items only after their blockers
+  finish. Readiness comes from the folder; do not write a `Ready for agent:` line.
 - **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
   to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
   decision, an explicit grant of choice quoted in the run manifest counts as the owner's answer

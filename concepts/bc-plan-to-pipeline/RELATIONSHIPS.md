@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule and records its outcome before a work-ready move or ready-for-agent label.
+  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
@@ -52,7 +52,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, promotes complete drafts with cleared review to work-ready, and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -110,7 +110,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when work-item source.
-  Selects only items in work-ready, where bc-plan-to-pipeline promotes drafts when every step states its done-criteria and out of scope and no waiting or replan line remains.
+  Selects only items in work-ready, where bc-plan-to-pipeline publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining.
   Source: [bc-pipeline-to-done/body/source-work-items.md](../bc-pipeline-to-done/body/source-work-items.md#eligibility)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

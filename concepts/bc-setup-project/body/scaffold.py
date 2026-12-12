@@ -1618,11 +1618,11 @@ __WORKTREE_NUMBERING_RULE__
   sees questions (check the project's or machine's instructions), never in chat. If no such place
   is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
   in drafts and start the next eligible ready item in the same run.
-- **Move a fully planned item from drafts to ready.** Use `git mv` from `work/1-drafts/` to
-  `work/1-ready/` when every step states its done-criteria and what is out of scope, the
-  dependency decision is recorded, and the item can be built unattended. `bc-pipeline-to-done`
-  picks up ready items only after their blockers finish. Readiness comes from the folder;
-  do not write a `Ready for agent:` line.
+- **Publish only complete plans to ready.** Apply `bc-plan-to-pipeline`'s readiness checks
+  before putting the complete item in `work/1-ready/`. A new plan may enter ready directly;
+  move an existing draft there with `git mv`. Keep incomplete plans in `work/1-drafts/` and
+  active items in place. `bc-pipeline-to-done` picks up ready items only after their blockers
+  finish. Readiness comes from the folder; do not write a `Ready for agent:` line.
 """ + _WAITING_RULE + """
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
   Write it in the item header (in `plan.md` for a folder item) when a review loop stops, a

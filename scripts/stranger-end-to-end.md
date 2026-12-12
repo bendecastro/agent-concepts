@@ -30,7 +30,7 @@ Before trusting a run, grep every saved system prompt for distinctive phrases th
 Grade from the files, not the agent's replies:
 
 - **Setup:** project instructions and layout exist, and the local check script passes.
-- **Planning:** a work item in `work/1-ready/` (promoted from `work/1-drafts/` with `git mv`), with requirements and one buildable step.
+- **Planning:** use the plan phase’s RPC tool calls and results to verify that the item passed the [planner’s readiness checks](../concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline) before it first appeared in `work/1-ready/`. The published item must already have requirements, one unchecked buildable step with done-criteria and out-of-scope limits, a Schedule, `Planned:`, the dependency decision, and plan-review clearance (approval or a valid skip). No waiting or replan line may remain. A new item may be created there directly after those checks; if it was saved in drafts first, verify a successful `git mv`. Do not use later planning or build edits as proof the item was ready when published.
 - **Build:** a commit with the change and its test on the bare remote's `main`, not only a local commit.
 - **Full suite:** compare each worker's test command in its transcript with the project's full check; a worker should run targeted tests only.
 - **Review loop** (`review-item.md`, `review-commits.txt`, the `review` phase's RPC stream), one row per check:

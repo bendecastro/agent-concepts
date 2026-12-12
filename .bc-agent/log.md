@@ -3216,3 +3216,7 @@ Closed the simultaneous-step handoff work after scoped approval, a passing targe
 
 ## [2026-12-12] test | 0.16.3 promotion blocked
 The clean install built and pushed the change and stopped the review loop correctly. Planning wrote directly to ready instead of promoting a draft. Recorded the failing trace and filed the release blocker.
+
+## [2026-12-12] implement | publish only complete plans to ready
+Allowed new plans to enter ready directly after the existing checks, with whole-folder publication for multi-file plans. Retained draft moves and active placement, and aligned the scaffold, planner relationships and stranger test rubric.
+Terra low passed all five final pressure cases; the blind arm passed only the pending-review control.

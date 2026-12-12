@@ -2,7 +2,7 @@
 
 ## Parent
 
-5. **Publish the PRD parent issue (tracker mode only; skip without a tracker).** The parent is a planning/coordination artifact, not a drainable implementation task, so do **not** label it `ready-for-agent`. Its body is a coordination pointer, not a second copy of the PRD (a duplicated PRD drifts from the canonical one): the problem/solution summary plus `Planning artifacts: <path of the work item or change folder>`.
+5. **Publish the PRD parent issue (tracker mode only; skip without a tracker).** The parent is a planning/coordination artifact, not a drainable implementation task, so do **not** label it `ready-for-agent`. Its body is a coordination pointer, not a second copy of the PRD (a duplicated PRD drifts from the canonical one): the problem/solution summary plus `Planning artifacts: <path of the work item or change folder>` (use the intended project path, not a temporary assembly path).
    ```
    gh issue create --title "PRD: <feature name>" --body-file <summary-with-pointer>
    ```
@@ -22,4 +22,4 @@ Apply step 7’s plan review before handing off tracker slices. Create slices in
 
 ## Close-out
 
-If the item moved in step 8, update the parent’s `Planning artifacts:` pointer to the final path. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff only for slice issues that actually have the `ready-for-agent` label: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."** Otherwise report what blocks handoff.
+If the final item path differs from the intended path in the parent’s `Planning artifacts:` pointer, update it. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff only for slice issues that actually have the `ready-for-agent` label: **"Run `/bc-pipeline-to-done` to execute this queue autonomously."** Otherwise report what blocks handoff.
