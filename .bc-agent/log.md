@@ -3244,3 +3244,6 @@ Filed and planned queue-aware worker deadlines and review freshness across relea
 
 ## [2026-12-12] implement | separate queue estimates from local policy
 Revised the worker deadline plan to test varying queue and check times instead of prescribing one installation's timeout.
+
+## [2026-12-12] implement | publish approved drain plans
+Independent review cleared both queue deadlines and release-only review freshness for unattended work. Neither implementation started.

@@ -8,7 +8,7 @@ Kind: bug
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 2; private report path in the run manifest)
 Dependencies: none new
 Planned: 2026-12-12
-Plan review: pending
+Plan review: reviewer (anthropic/claude-opus-5-5), approve 2026-12-12
 
 ## Requirements
 
