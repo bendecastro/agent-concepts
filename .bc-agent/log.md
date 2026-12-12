@@ -3253,3 +3253,6 @@ Both advisor briefs now invite evidence-backed checks beyond the scout map withi
 
 ## [2026-12-12] implement | report council seat contributions
 Defined one report section and versioned JSON companion for direct and chained councils. The contract separates independent discovery from later review, uses only retained evidence, and keeps each report's output and security rules. Added pressure scenarios; backfill and pressure execution remain open.
+
+## [2026-12-12] implement | clarify council contribution reports after review
+Added comparable seat summaries, late-lead credit and private record routing for versioned or temporary reports. Clarified retry independence, baseline and usage gaps; added scenarios for the new branches without changing council verification or report filing.
