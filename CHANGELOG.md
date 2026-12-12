@@ -9,6 +9,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.4] - 2026-12-12
+
+### Fixed
+
+- `bc-plan-to-pipeline` can now publish a complete new plan without first filing a draft. It checks readiness, finishes the file or folder outside the queue, then moves it into place in one operation. Existing drafts still move when ready, and active items stay put. New projects inherit the same rule.
+
 ## [0.16.3] - 2026-12-12
 
 ### Fixed
@@ -529,7 +535,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...HEAD
+[0.16.4]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...v0.16.4
 [0.16.3]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...v0.16.2
 [0.16.1]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...v0.16.1
