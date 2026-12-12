@@ -3229,3 +3229,6 @@ Extended the whole-folder rename rule and stranger-test grading to single files.
 
 ## [2026-12-12] deploy | prepare 0.16.4
 Recorded independent approval and the integrated gate. Updated version, install instructions and plugin manifests for the replacement release; published-package verification remains open.
+
+## [2026-12-12] deploy | promote 0.16.4
+Verified the published package from setup through the review stop and confirmed both npm tags. Started the historical builder comparison without changing routing.
