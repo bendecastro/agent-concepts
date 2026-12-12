@@ -3198,3 +3198,6 @@ The owner chose interruption histories first. Independent verification cleared t
 
 ## [2026-12-12] implement | interruption review stop
 State review clarified late writes and missing snapshot proof. A second new interruption point stopped the loop before baseline testing. The item records the proposed change of check.
+
+## [2026-12-12] lint | remove private identifiers from closeout draft
+The baseline lint found a private project name and report path in the closeout draft. Kept the source date, session and proposal number without publishing machine-specific details.
