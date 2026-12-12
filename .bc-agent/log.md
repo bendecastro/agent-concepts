@@ -3207,3 +3207,6 @@ The builder proposes bounded continuation assignments; the driver preserves one 
 
 ## [2026-12-12] test | handoff controls and builder comparison
 Verified the stopped-writer, changed-acceptance and routine controls. All four configurations passed five small functional checks; one skipped test-first on four. Replaced a private wake command example with the portable action and restored sibling heading levels.
+
+## [2026-12-12] test | make both continuation exits explicit
+Replayed the migration brief and an unreviewable combined change. The existing choices held. Named the successful partial return and preserve-and-defer exit in the contracts; all four revised handoff scenarios passed.

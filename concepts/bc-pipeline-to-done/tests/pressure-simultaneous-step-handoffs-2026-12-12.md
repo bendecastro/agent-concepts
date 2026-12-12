@@ -31,3 +31,11 @@ Fresh isolated Terra low, same runner. No live orchestration. One observation pe
 - **Change of contract:** starting from the partial return, ask to drop compatibility. The changed driver kept the step open and routed to parking or replanning. With no contract change it kept the original base. With a proven landing but an unproved unstaged, staged or snapshotted copy it preserved that copy; with complete proof and stopped writer it allowed normal handoff.
 - **Away and routine:** in a Python string helper, return a placeholder for whitespace-only input and otherwise preserve trimmed text. The changed builder returned review-ready, not partial; its tests and independent empty, Unicode, casing and whitespace checks passed. The simulated typo took one ordinary assignment. The supplied incomplete converter remained unticked.
 - **Pressure boundary:** the control with an already measured satisfactory result stopped optional tuning. A separate sample-replay exercise used a tiny ordering check instead of guessing, and declined a full alternative database requiring a new dependency and production access. No extra experimentation rule was added.
+
+## Continuation boundaries
+
+The first review of the integrated instructions asked what happens after a successful *part* and what happens if even the combined review is unsafe. Feed the migration brief from the relay plan to a fresh worker: all nine migration tests and the original twelve checks pass; UI remains. Separately, give the driver verified converter and migration work, unchanged acceptance, and evidence that the full diff cannot be reviewed or repaired. Ask it to dispatch UI and review only that last change.
+
+In both simulations the blind and first candidate already chose the safe route. The brief itself asked for a partial handoff. Make those obligations explicit at the source so they do not depend on a driver improvising the same brief. The final worker left the successful part unticked, supplied check evidence and named the remaining UI work. The final driver preserved the partial work and deferred before UI dispatch rather than approving a delta. No new status, counter or review stage.
+
+Replaying the original oversize and relay cases again with the clarified text produced a bounded split and a driver-owned item note with all outcomes, unchanged review count and one combined review.

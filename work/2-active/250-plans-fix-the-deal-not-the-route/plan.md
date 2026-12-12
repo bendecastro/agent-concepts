@@ -9,7 +9,7 @@ Source: advisor council (astra, fable, neon; two passes) on the owner's planning
 Planned: bc-plan-to-pipeline 2026-12-12
 Planned by: pi · gpt-6.3-astra
 Plan review: independent fix-verifier cleared outstanding blockers after two reviews
-Rounds: 5 blocking reviews, 2 replans
+Rounds: 6 blocking reviews, 2 replans
 Built by: pi · gpt-6.2-sol:medium
 Reviewed by: pi · claude-opus-5-5:low
 Held by: pi 01a268dd since 2026-12-12 07:08 UTC
@@ -37,6 +37,10 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
   Review: changes requested by implementation reviewer 2026-12-12
   Both handoffs passed in isolation. Review required two additional controls before release: a live writer and ordinary work. Both passed; see the [pressure results](../../../concepts/bc-pipeline-to-done/tests/pressure-simultaneous-step-handoffs-2026-12-12.md).
 - [ ] **Verify the combined workflow.** Blocked by: Review the state model, Establish the baseline, Recover a step that grew. Stories: all. Done when actual handoffs carry the changes, comparison and branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
+
+  Gate: pass bc-offload --budget 300 -- env PYTEST_CMD=bc-pytest scripts/gate at 73016542 2026-12-12
+  Review: changes requested by implementation re-reviewer 2026-12-12
+  Replayed the migration handoff and the unsafe combined-review case. Both safe outcomes are now explicit in the contracts. Rerun the gate because the instruction text changed.
 
 ## Replan notes
 
