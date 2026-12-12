@@ -9,9 +9,8 @@ Source: advisor council (astra, fable, neon; two passes) on the owner's planning
 Planned: bc-plan-to-pipeline 2026-12-12
 Planned by: pi · gpt-6.3-astra
 Plan review: independent fix-verifier cleared outstanding blockers after two reviews
-Rounds: 4 blocking reviews, 1 replans
-Replanning: successive state reviews exposed unproved handoffs — decides: owner
-Waiting on owner: test one handoff safety rule across interrupted writes or defer packet recovery?
+Rounds: 4 blocking reviews, 2 replans
+Held by: pi 01a268dd since 2026-12-12 07:08 UTC
 Dependencies: none new
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
 
@@ -47,9 +46,16 @@ Owner chose on 2026-12-12 to check interruption histories and expected outcomes 
 
 State review found a live writer after approval and a crash after the snapshot commit but before proof. Re-review cleared both, then found a crash after staging but before the snapshot commit. The target already contains the change; preserve staged work and the claim without repeating the landing or reusing the worktree prematurely.
 
-Owner choice: pending. Proposed: check one invariant over interruption points rather than adding a row per write. Test the expected decisions independently of the implementation; do not redesign existing cleanup machinery.
+Owner choice (2026-12-12): check one invariant over interruption points rather than adding a row per write. Test the expected decisions independently of the implementation; do not redesign existing cleanup machinery.
+
+## Builder comparison
+
+Separate from instruction pressure tests, compare the same isolated builder tasks on Terra low, Sonnet low, Sol low and Sol medium. Include the paired choice and routine control. Score independently verified outcomes, avoidable work, elapsed time and usage where recorded. No change to routing defaults. This small sample screens candidates; it cannot establish general reliability.
 
 ## Schedule
+
+After the review stop, replace further whole-plan rounds with one focused invariant check. Add one comparison wave (four configurations on identical inputs; reuse matching runs).
+
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
 | Review round (1–3 min) | 2 initially | plan then integrated diff | shared contracts together | prepare checks |
