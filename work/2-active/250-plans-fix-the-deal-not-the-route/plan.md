@@ -9,9 +9,10 @@ Source: advisor council (astra, fable, neon; two passes) on the owner's planning
 Planned: bc-plan-to-pipeline 2026-12-12
 Planned by: pi · gpt-6.3-astra
 Plan review: independent fix-verifier cleared outstanding blockers after two reviews
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 1 replans
+Replanning: successive state reviews exposed unproved handoffs — decides: owner
+Waiting on owner: test one handoff safety rule across interrupted writes or defer packet recovery?
 Dependencies: none new
-Held by: pi 01a268dd since 2026-12-12 07:01 UTC
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
 
 ## Notes
@@ -25,6 +26,8 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 ## Steps
 
 - [ ] **Review the state model.** Blocked by: nothing. Stories: recovery. Done when an independent reviewer checks the interruption histories in the requirements against the state table and approves their expected outcomes. Out of scope: changing runtime rules.
+  Review: changes requested by independent state reviewer 2026-12-12
+  Review: changes requested by state re-reviewer 2026-12-12
 - [ ] **Establish the baseline.** Blocked by: Review the state model. Stories: all. Done when blind current-instruction replays identify which failures below to pursue and the dated sample either reports identifiable steps, recorded splits and steps with four or more rework rounds by cause, or documents unavailable records. Freeze cases and outcome checks first. Out of scope: changing instructions or extrapolating missing history.
 - [ ] **Plan a safe switch.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch. Done when a fresh planner and reviewer can size and revise a simultaneous change without exposing mixed behaviour, handle both cheap and infeasible staging, withhold an unreviewable plan and leave routine work alone. Out of scope: runtime recovery.
 - [ ] **Recover a step that grew.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch, recovery. Done when a driver and builder keep one contract through a pre-dispatch or mid-build split and restart, preserve partial work, and review the complete change before landing. Changed requirements still replan. Out of scope: dashboard changes.
@@ -39,6 +42,12 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 The first plan review found ambiguous historical inputs and live versus simulated driver tests. The second cleared the simulation but found the missing-history exit ambiguous and a new ordering gap: a builder changes the worktree and tick, the driver records progress and approval, and either can stop between writes. Restart must never treat partial work as complete, use approval for a different diff, lose verified work or land twice. No build started.
 
 Owner chose on 2026-12-12 to check interruption histories and expected outcomes independently before choosing the recovery rule, and make unavailable history plus completed synthetic replays an explicit baseline exit.
+
+### 2026-12-12
+
+State review found a live writer after approval and a crash after the snapshot commit but before proof. Re-review cleared both, then found a crash after staging but before the snapshot commit. The target already contains the change; preserve staged work and the claim without repeating the landing or reusing the worktree prematurely.
+
+Owner choice: pending. Proposed: check one invariant over interruption points rather than adding a row per write. Test the expected decisions independently of the implementation; do not redesign existing cleanup machinery.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
