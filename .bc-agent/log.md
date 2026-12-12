@@ -3235,3 +3235,6 @@ Verified the published package from setup through the review stop and confirmed 
 
 ## [2026-12-12] test | freeze six Sol builder study tasks
 Recorded the paired protocol and certified six scoped first-parent fixtures: visible checks passed, and held-out historical regressions failed on each parent and passed on its fix. No builder or reviewer ran.
+
+## [2026-12-12] test | compare Sol effort through final review
+Measured six pairs and six corrections. Replayed review findings across both efforts; low spent less, medium got one more approval. Recorded results and limits without changing routing.

@@ -1,4 +1,3 @@
-1. 252-sol-builder-comparison
 1. 248-grade-what-the-rule-protects
 2. 249-closeout-check-trusts-other-items-reviews
 4. 139-lint-checks-readme-skill-coverage
