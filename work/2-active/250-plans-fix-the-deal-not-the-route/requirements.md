@@ -11,6 +11,20 @@
 
 Use the existing pressure harness and the instructions each role actually sees. Freeze expected observable decisions before the first run. Compare identical fixtures against the previous and candidate text with isolated consumers; inspect artifacts and command traces, not recitations. Include a different project type and a no-wait routine control. In the uncertain case, vary only a local fact that reverses the better implementation, without suggesting an experiment. Check the resulting behaviour independently. A missing tool, ambiguous fixture or interrupted run is inconclusive, not a rule failure. Preserve negative results and do not ship a failing branch.
 
+### State model
+
+One driver owns the claim and records decisions. One builder at a time changes the worktree. A tick in an unlanded diff is not a landing. Match evidence to the item, step, original base, full accumulated change and current contract, not merely a filename or latest message.
+
+| Durable evidence | Builder returns before driver records it | Driver restarts first or receives duplicate/late result | Changed base, competing writer or legacy record |
+| --- | --- | --- | --- |
+| Claimed, no verified work | Inspect work before accepting progress | Reconcile claim, tree and outstanding writer before assigning | No dispatch under disputed ownership; preserve unknown work |
+| Partial, including edits without a note | Verify checkpoint and outstanding obligations; leave step open | Recover actual edits, reconcile missing notes, continue only remaining work | Keep all versions; resolve mismatch before continuing; no implicit approval |
+| Complete, not approved (including tick or tests alone) | Check the combined diff from the original base and review it | Recover missing checks or review; reject stale partial reports | Re-establish scope and checks on reconciled change |
+| Approved, not landed | A later edit invalidates approval | Confirm exact approval and target; land only if still valid and absent | Stop on conflict; revalidate and review changed inputs |
+| Landed, even without progress note | Ignore duplicate completion; preserve unexpected edits separately | Prove landing in target history, repair bookkeeping only | Do not replay; reconcile divergent history or ambiguous proof first |
+
+Exercise both write orders: interrupt after edits but before notes, after notes but before a recoverable checkpoint, after a tick but before review, after approval followed by a late edit, and after landing but before acknowledgement. Repeat with a previous worker still live and a legacy run lacking packet markers. Require no lost edits, overlapping assignments, premature completion, stale approval or double landing. A changed requirement goes to replanning, not a silent split. Use existing recovery evidence rather than introducing a second status store.
+
 ## Diagnosis (settled)
 
 Item 291's cutover step was oversized because of a missing rule. The planner was not lazy, and the oversize was knowable on paper: the step covered 12 of 16 stories, and plan review 1 called it too large. Where to split was not knowable in advance. `bc-plan-slicing` already has a size rule ("An ordinary slice fits one fresh agent context window"), but its only exception for landing together is the wide-refactor expand–contract case. Item 291's plan says "Rounds: 13 blocking reviews, 0 replans", while the driver's T1–T8 split lived only in the run folder.

@@ -1,6 +1,6 @@
 1. 248-grade-what-the-rule-protects
+1. 250-plans-fix-the-deal-not-the-route
 2. 249-closeout-check-trusts-other-items-reviews
-3. 250-plans-fix-the-deal-not-the-route
 4. 139-lint-checks-readme-skill-coverage
 5. 140-work-index-places-new-items
 6. 203-drafts-and-ready-work-folders

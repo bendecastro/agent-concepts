@@ -8,16 +8,15 @@ Kind: improvement
 Source: advisor council (astra, fable, neon; two passes) on the owner's planning prompt, 2026-12-12; owner chose the recommended answer to all four open questions the same day
 Planned: bc-plan-to-pipeline 2026-12-12
 Planned by: pi · gpt-6.3-astra
-Plan review: pending
-Rounds: 2 blocking reviews, 0 replans
-Replanning: distinguish partial work from approval across restart — decides: owner
-Waiting on owner: check interruption histories first or defer packet recovery?
+Plan review: independent fix-verifier cleared outstanding blockers after two reviews
+Rounds: 2 blocking reviews, 1 replans
 Dependencies: none new
+Held by: pi 01a268dd since 2026-12-12 07:01 UTC
 Who else runs this: a backend service team whose schema migration must switch on at once (dark launch is cheap there); a solo developer's small CLI where nothing ever needs splitting (every new rule must cost nothing there).
 
 ## Notes
 
-[Requirements](requirements.md) records the decisions. A packet is one builder assignment, not another claim, release or completed step. The slices below each test one decision at its real handoff. Keep the current text for anything the baseline handles. Document omissions; if nothing fails, stop after the evidence. No separate tracker. Serialize edits to shared planning/review text (safe switch and outcomes) and shared builder packets (recovery and evidence).
+[Requirements](requirements.md) records the decisions. A packet is one builder assignment, not another claim, release or completed step. The slices below each test one decision at its real handoff. Keep the current text for anything the baseline handles. Document omissions; if nothing fails, stop after the evidence. No separate tracker. Trace both chains through their component skills, templates, dispatch packets and fresh reviewer inputs. Test what each role receives, not a convenient combination of all instructions. Serialize edits to shared planning/review text (safe switch and outcomes) and shared builder packets (recovery and evidence).
 
 Sample the driver's local `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain/runs/*/manifest.md` dated Dec 8–11, 2026 and adjacent step packets at a fixed cutoff. Report only anonymized aggregates. Four means rework rounds on one step, not a minimum sample. Report zero or unavailable records honestly and continue with synthetic replays; do not require private source checkouts.
 
@@ -25,12 +24,13 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 
 ## Steps
 
-- [ ] **Establish the baseline.** Blocked by: nothing. Stories: all. Done when a dated sample of recent runs reports identifiable steps, recorded splits and four-plus rework cases with causes and unknowns, and blind current-instruction replays identify which failures below to pursue. Freeze cases and outcome checks first. Out of scope: changing instructions or extrapolating missing history.
-- [ ] **Plan a safe switch.** Blocked by: Establish the baseline. Stories: safe switch. Done when a fresh planner and reviewer can size and revise a simultaneous change without exposing mixed behaviour, handle both cheap and infeasible staging, withhold an unreviewable plan and leave routine work alone. Out of scope: runtime recovery.
-- [ ] **Recover a step that grew.** Blocked by: Establish the baseline. Stories: safe switch, recovery. Done when a driver and builder keep one contract through a pre-dispatch or mid-build split and restart, preserve partial work, and review the complete change before landing. Changed requirements still replan. Out of scope: dashboard changes.
-- [ ] **Choose from evidence.** Blocked by: Establish the baseline. Stories: judgement. Done when the builder recognizes an unannounced consequential fork, measures only what can change its choice, selects the better result even when the evidence reverses, and avoids trials for routine work. Test larger proposals, cleanup and stopping already-satisfied work. Out of scope: mandatory alternatives or dependencies.
-- [ ] **Review outcomes, not guesses.** Blocked by: Establish the baseline. Stories: judgement, fidelity. Done when a foreseeable unknown stays beside its decision, later outcomes remain checkable, and independent Spec review accepts an evidenced alternative but rejects a broken constraint. Out of scope: weakening explicit requirements.
-- [ ] **Verify the combined workflow.** Blocked by: all retained slices above. Stories: all. Done when actual handoffs carry the changes, branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
+- [ ] **Review the state model.** Blocked by: nothing. Stories: recovery. Done when an independent reviewer checks the interruption histories in the requirements against the state table and approves their expected outcomes. Out of scope: changing runtime rules.
+- [ ] **Establish the baseline.** Blocked by: Review the state model. Stories: all. Done when blind current-instruction replays identify which failures below to pursue and the dated sample either reports identifiable steps, recorded splits and steps with four or more rework rounds by cause, or documents unavailable records. Freeze cases and outcome checks first. Out of scope: changing instructions or extrapolating missing history.
+- [ ] **Plan a safe switch.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch. Done when a fresh planner and reviewer can size and revise a simultaneous change without exposing mixed behaviour, handle both cheap and infeasible staging, withhold an unreviewable plan and leave routine work alone. Out of scope: runtime recovery.
+- [ ] **Recover a step that grew.** Blocked by: Review the state model, Establish the baseline. Stories: safe switch, recovery. Done when a driver and builder keep one contract through a pre-dispatch or mid-build split and restart, preserve partial work, and review the complete change before landing. Changed requirements still replan. Out of scope: dashboard changes.
+- [ ] **Choose from evidence.** Blocked by: Review the state model, Establish the baseline. Stories: judgement. Done when the builder recognizes an unannounced consequential fork, measures only what can change its choice, selects the better result even when the evidence reverses, and avoids trials for routine work. Test larger proposals, cleanup and stopping already-satisfied work. Out of scope: mandatory alternatives or dependencies.
+- [ ] **Review outcomes, not guesses.** Blocked by: Review the state model, Establish the baseline. Stories: judgement, fidelity. Done when a foreseeable unknown stays beside its decision, later outcomes remain checkable, and independent Spec review accepts an evidenced alternative but rejects a broken constraint. Out of scope: weakening explicit requirements.
+- [ ] **Verify the combined workflow.** Blocked by: Review the state model and all retained slices above. Stories: all. Done when actual handoffs carry the changes, branch evidence and relationship checks are recorded, routine controls still pass, independent review clears the diff and the integrated gate passes. Out of scope: unrelated pipeline fixes.
 
 ## Replan notes
 
@@ -38,7 +38,7 @@ For orchestration, grade a dry-run `plan.md` only, including a fixed partial bui
 
 The first plan review found ambiguous historical inputs and live versus simulated driver tests. The second cleared the simulation but found the missing-history exit ambiguous and a new ordering gap: a builder changes the worktree and tick, the driver records progress and approval, and either can stop between writes. Restart must never treat partial work as complete, use approval for a different diff, lose verified work or land twice. No build started.
 
-Owner choice: pending. Proposed change: check interruption histories and expected outcomes independently before choosing the recovery rule, and make unavailable history plus completed synthetic replays an explicit baseline exit.
+Owner chose on 2026-12-12 to check interruption histories and expected outcomes independently before choosing the recovery rule, and make unavailable history plus completed synthetic replays an explicit baseline exit.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

@@ -3192,3 +3192,6 @@ Filed from the self-improve report (proposal 1) and planned: freeze-time pressur
 
 ## [2026-12-12] implement | adaptive planning draft review
 Sliced the planning proposal around observed failures and paired controls. Two plan reviews left it in drafts pending a decision on interrupted builder and driver writes; no deployed instructions changed.
+
+## [2026-12-12] implement | adaptive planning restart cases
+The owner chose interruption histories first. Independent verification cleared the revised handoff. Begin with a separate state review, then measure the component instructions each role receives.
