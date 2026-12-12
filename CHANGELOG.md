@@ -9,6 +9,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.5] - 2026-12-12
+
+### Fixed
+
+- Council advisors can follow relevant code the scout missed in either pass. Architecture and performance reports now accept findings outside the map without widening the agreed scope.
+
 ## [0.16.4] - 2026-12-12
 
 ### Fixed
@@ -535,7 +541,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...HEAD
+[0.16.5]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...v0.16.5
 [0.16.4]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...v0.16.4
 [0.16.3]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...v0.16.3
 [0.16.2]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...v0.16.2

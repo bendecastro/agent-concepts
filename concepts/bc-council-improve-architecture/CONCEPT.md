@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # roster, agreement and citation rules held (2026-11-22, 2026-11-24); full live review never pressure-tested end to end; Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind/hand-off lines not run; plan-every-item change 2026-11-24 (recommend paragraph removed; hand-off via parent skill) not run (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md covers bc-find-bugs only)
-tested: 2026-11-24
+tested: 2026-12-12
 deployed: yes
 ---
 # Concept: bc-council-improve-architecture
@@ -30,6 +30,8 @@ Runs `bc-improve-codebase-architecture` through the advisor council (`bc-council
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
+
+[Off-map evidence in both passes](../bc-council-chain/tests/pressure-off-map-results-2026-12-12.md): two coordinator dry runs passed on 2026-12-12. This covers the map rule, not a full live council.
 
 [tests/scenario.md](tests/scenario.md) — roster cap, forced consensus and citation checks (2026-11-22), and the public/overlay roster split (2026-11-24). Gap: a full live review has not been pressure-tested end to end.
 

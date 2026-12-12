@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
-tested: 2026-12-10
+tested: 2026-12-12
 deployed: yes
 ---
 # Concept: bc-council-chain
@@ -27,6 +27,8 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 - Loads [bc-council-mode](../bc-council-mode/CONCEPT.md).
 
 ## Tests
+
+[Off-map evidence in both passes](../bc-council-chain/tests/pressure-off-map-results-2026-12-12.md): two coordinator dry runs passed on 2026-12-12. This covers the map rule, not a full live council.
 
 [tests/scenario.md](tests/scenario.md); results in [tests/results-2026-11-24.md](tests/results-2026-11-24.md).
 
