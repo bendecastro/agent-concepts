@@ -31,6 +31,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 6 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |
 | 7 | [260-detect-stranger-background-work](1-ready/260-detect-stranger-background-work.md) | ready | — | — | A long quiet period protects a live build from being cut off while a child runs. | 0/2 |
+| 8 | [264-bounded-replanning](1-ready/264-bounded-replanning.md) | ready | — | — | A driver can run out of eligible work while items from the requested queue sit back in planning. | 0/2 |
 
 - [Ideas](0-ideas.md): 12, no review recorded
 - [Done](3-done/): 182

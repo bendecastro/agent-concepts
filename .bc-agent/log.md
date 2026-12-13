@@ -3312,3 +3312,6 @@ Kept one re-review scope rule and made the drain defer to it without changing ex
 
 ## [2026-12-13] test | close proportional assurance
 Independent review approved the scoped first recheck. The integrated gate passed; the item records the partial privacy control and the private routing limitation.
+
+## [2026-12-13] implement | plan bounded replanning for ready work
+Filed the independently approved plan for one automatic planning attempt per eligible return, including restart recovery and independent handoff. No driver change or release.

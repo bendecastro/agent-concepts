@@ -10,3 +10,4 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 248-grade-what-the-rule-protects
 7. 253-budget-queued-worker-checks
 8. 260-detect-stranger-background-work
+9. 264-bounded-replanning
