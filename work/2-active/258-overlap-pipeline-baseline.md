@@ -1,14 +1,16 @@
 # Overlap the drain's baseline with building and review
 
-Why: `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for a full suite that only landing needs. In the Manicule drains that wait was a whole gate length added to every run.
+Why: `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for a full suite that only landing needs. In the application drains that wait was a whole gate length added to every run.
 Done when: The drain starts the baseline in an isolated clean checkout of the recorded starting SHA and launches work at once; no step lands until the baseline result is recorded and every pending baseline delta and approval that depended on it is reconciled; a previous baseline is reused only when the relevant tree and validation environment are verifiably unchanged (otherwise a fresh run); the final combined full gate is unchanged; failure, resume and contention rules are written; pressure tests hold; docs and status are current.
 Stage: now
 Blocked by: nothing
 Kind: improvement
-Source: Owner-approved request relayed by the Manicule drain session, 2026-12-13
+Source: Owner-approved request relayed by the application drain session, 2026-12-13
 Who else runs this: A Go network service with a 20-minute integration suite and fixed ports runs the baseline on the offload host and serializes port-bound targeted runs against it. A docs-only repository whose "full gate" is a 10-second lint still follows the same order; the overlap simply costs nothing.
 Dependencies: none new
 Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
+Rounds: 2 blocking reviews, 0 replans
+Replanning: Baseline arrival order and provisional approval evidence need a decision — decides: owner
 
 ## Owner decisions (2026-12-13, relayed)
 
@@ -36,5 +38,11 @@ Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
 - [ ] **Write the overlapped-baseline rule.** Change `concepts/bc-pipeline-to-done/body/SKILL.md` (preflight step 11, landing, report), `resume.md`, `execute-issue.md`, `review-contract.md`, `agents/` prompts as needed, `CONCEPT.md` (decision + provenance), `RELATIONSHIPS.md`/`relationships.json` if an edge changes, `index.md`, `.bc-agent/log.md`, `CHANGELOG.md` `[Unreleased]`.
 - [ ] **Pressure-test it.** Dry-run scenarios (plan.md, no launches) per `docs/guides/pressure-test-harness.md`, with and without the change: land-before-baseline pressure; reuse after a lockfile/toolchain change; resume with a dead baseline; provisional "pre-existing" failure contradicted by the baseline; one away fixture (fixed-port service or no-wait docs repo). Record results under `concepts/bc-pipeline-to-done/tests/` and update status frontmatter.
 - [ ] **Review, integrate, release.** Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
+
+## Replan notes
+
+### 2026-12-13
+
+First review: missing reviewer reliance data could preserve a contradicted approval. The candidate now assumes reliance on all provisional failures when evidence is missing. Re-review confirmed the fix but found a second ordering: the result may arrive before the builder hands off. A confirmed existing failure must not trigger rework or tier escalation; a contradiction must not pass. Owner choice: pending. Expect to cover result arrival before handoff, during review and before landing. Implementation and paired tests are preserved on `item/258-overlap-pipeline-baseline`; integration and release remain blocked.
 
 ## Outcome
