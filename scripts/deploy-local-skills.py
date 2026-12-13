@@ -101,7 +101,6 @@ DEPLOY_ALIASES: dict[str, str] = {
     "prd-drafting": "bc-prd-drafting",
     "prompting-agents": "bc-prompting-agents",
     "prototype": "bc-prototype",
-    "qmd": "bc-qmd",
     "research": "bc-research",
     "security-audit": "bc-security-audit",
     "seo": "bc-seo",

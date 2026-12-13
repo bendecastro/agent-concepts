@@ -37,8 +37,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated read block must mirror the maintenance skill’s installed wiki_search.py invocation and bounded lookup rules, including directly reading a known untracked page without staging it; a drift test compares the blocks byte for byte.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
 
-- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when registering for search and linting a scaffolded project.
-  Setup runs the installed wiki_lint.py for all archetypes. For visible layouts, step 9 appends its --qmd-entry output; the registration check expects exactly that shape and a test pins the setup sample to it. Only classic vaults get the promotion timer offer.
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when linting a scaffolded project.
+  Setup runs the installed wiki_lint.py for all archetypes. Only classic vaults get the promotion timer offer.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — optional, when learning or knowledge vault and the owner is offered the promotion timer.

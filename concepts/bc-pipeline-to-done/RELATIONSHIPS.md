@@ -63,10 +63,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Hands off only the replanning procedure in bc-plan-to-pipeline to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption.
   Source: [body/SKILL.md](body/SKILL.md#bounded-replanning)
 
-- loads `bc-qmd` — required, when qmd is on PATH at preflight step 10.
-  bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
-  Source: [body/SKILL.md](body/SKILL.md)
-
 - loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
   Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
   Source: [body/SKILL.md](body/SKILL.md)

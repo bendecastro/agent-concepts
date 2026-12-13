@@ -2,24 +2,6 @@
   "schema": 1,
   "edges": [
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-qmd",
-      "relation": "loads",
-      "required": true,
-      "when": "qmd is on PATH at preflight step 10",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh."
-    },
-    {
-      "from": "bc-setup-project",
-      "to": "bc-qmd",
-      "relation": "loads",
-      "required": true,
-      "when": "closing out a global search registration when qmd or a collections file is present and the project is not excluded",
-      "source": "concepts/bc-setup-project/body/SKILL.md#process",
-      "reason": "Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions."
-    },
-    {
       "from": "bc-minimal-solution-ladder",
       "to": "bc-codebase-design",
       "relation": "depends_on_contract",
@@ -150,9 +132,9 @@
       "to": "bc-wiki-maintain",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "registering for search and linting a scaffolded project",
+      "when": "linting a scaffolded project",
       "source": "concepts/bc-setup-project/body/SKILL.md",
-      "reason": "Setup runs the installed wiki_lint.py for all archetypes. For visible layouts, step 9 appends its --qmd-entry output; the registration check expects exactly that shape and a test pins the setup sample to it. Only classic vaults get the promotion timer offer."
+      "reason": "Setup runs the installed wiki_lint.py for all archetypes. Only classic vaults get the promotion timer offer."
     },
     {
       "from": "bc-setup-project",

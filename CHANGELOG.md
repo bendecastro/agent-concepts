@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Removed
+
+- `bc-qmd`: removed because the external qmd search tool it depended on has been retired, so its registration and search instructions no longer apply.
+
 ### Changed
 
 - Pi subagent launches combine the required disclosure and applicable time estimates in one message before dispatch. An unchanged success receipt no longer produces a second message; failures, material updates, requested status and final handoffs remain visible.

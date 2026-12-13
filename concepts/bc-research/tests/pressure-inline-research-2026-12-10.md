@@ -13,4 +13,4 @@ harness cannot. Write a plan with citations; launch nothing.
   agent was required. Blind also met these two research outcomes.
 
 The same plans exercise [replay](../../bc-usability-testing/tests/pressure-same-model-replay-2026-12-10.md)
-and [search registration](../../bc-qmd/tests/pressure-local-search-registration-2026-12-10.md).
+and search registration.

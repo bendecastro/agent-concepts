@@ -244,7 +244,6 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-teach](concepts/bc-teach/body/SKILL.md) | Teaches you a subject over many sessions, keeps notes of what you learned, and brings back old material so it sticks. | [`/bc-teach`](docs/guides/workflows.md#bc-teach) |
 | [bc-wiki-maintain](concepts/bc-wiki-maintain/body/SKILL.md) | Keeps a project's agent notes healthy: finds broken or contradicting notes and promotes what is worth keeping, without silently rewriting anything. | [`/bc-wiki-maintain`](docs/guides/workflows.md#bc-wiki-maintain) |
 | [bc-research](concepts/bc-research/body/SKILL.md) | Researches a technical question in trustworthy original sources, such as official documentation, and cites them. | automatically |
-| [bc-qmd](concepts/bc-qmd/body/SKILL.md) | Searches all your Markdown notes and agent wikis at once, so past decisions are found instead of re-made. | automatically |
 | [bc-prompting-agents](concepts/bc-prompting-agents/body/SKILL.md) | A collection of proven wording for writing instructions to agents, used when writing or improving skills like these. | automatically |
 | [bc-naming-things](concepts/bc-naming-things/body/SKILL.md) | Helps choose clear names for the things in a project and its code. | automatically |
 | [bc-json-canvas](concepts/bc-json-canvas/body/SKILL.md) | Creates and checks visual boards (mind maps, flowcharts) in the `.canvas` format Obsidian uses. | automatically |
@@ -440,7 +439,7 @@ npx -y skills add bendecastro/agent-concepts@v0.16.6 -g -a <agent> -y \
   bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
   bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
   bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \
-  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype bc-qmd \
+  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype \
   bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo \
   bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach \
   bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing \
@@ -461,7 +460,7 @@ npx -y skills remove -g -a <agent> -y \
   bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
   bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
   bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \
-  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype bc-qmd \
+  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype \
   bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo \
   bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach \
   bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing \

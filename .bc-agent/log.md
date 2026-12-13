@@ -3333,3 +3333,6 @@ Targeted checks passed on the integrated Step 2 diff: `scripts/lint.py` (0 error
 
 ## [2026-12-13] implement | plan qmd removal
 Drafted `work/1-ready/266-remove-qmd/` (`requirements.md` and `plan.md`) to delete `concepts/bc-qmd/`, strip `qmd` hooks and checks from consumer skills, scaffold, and `wiki_lint.py`, and update packaging, `README.md`, `CHANGELOG.md`, `relationships.json`, and generated docs/manifests; verified with `bc-drain-reviewer`, `work_index.py --check`, and `scripts/lint.py` (exit 0).
+
+## [2026-12-13] implement | remove bc-qmd
+Deleted `concepts/bc-qmd/` and removed its deploy alias, README and workflow entries, and relationship edges; regenerated manifests and views. The external qmd search tool it depended on is retired, so local search tools replace it.

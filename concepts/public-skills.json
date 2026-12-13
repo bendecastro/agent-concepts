@@ -107,7 +107,6 @@
       "bc-codebase-docs",
       "bc-durable-subagents",
       "bc-performance-guardrails",
-      "bc-qmd",
       "bc-safe-runs",
       "bc-tdd"
     ],
@@ -131,7 +130,6 @@
       "bc-file-findings",
       "bc-safe-runs"
     ],
-    "bc-qmd": [],
     "bc-research": [],
     "bc-safe-runs": [
       "bc-using-git-worktrees"
@@ -145,7 +143,6 @@
     "bc-seo": [],
     "bc-setup-project": [
       "bc-naming-things",
-      "bc-qmd",
       "bc-teach",
       "bc-wiki-maintain"
     ],

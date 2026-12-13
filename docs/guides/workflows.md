@@ -243,7 +243,6 @@ Skills worth attaching to most roles that read or write code:
 | `bc-diagnosing-bugs` | A subagent that meets a bug builds a failing command first instead of guessing at a fix. |
 | `bc-tdd` | Tests are written first and watched failing before the code that makes them pass. |
 | `bc-code-review` | Reviewer subagents report Spec and Standards findings separately, with severities and evidence. |
-| `bc-qmd` | Searches your local Markdown notes with the [qmd](https://github.com/tobi/qmd) search tool, so a subagent finds earlier decisions. Useful only if qmd is installed. |
 
 Skills worth attaching to one role:
 

@@ -47,10 +47,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
-- loads `bc-qmd` — required, when closing out a global search registration when qmd or a collections file is present and the project is not excluded.
-  Setup owns project opt-out and its versioned single-host closeout; bc-qmd owns the runtime health check and shared rollout reporting. Setup does not use the direct-local path because it registers from versioned definitions.
-  Source: [body/SKILL.md](body/SKILL.md#process)
-
 - adapts `bc-safe-runs` — required, when visible-layout scaffold writes its full gate invocation guidance.
   The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages.
   Source: [CONCEPT.md](CONCEPT.md#design-decisions)
@@ -87,8 +83,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated read block must mirror the maintenance skill’s installed wiki_search.py invocation and bounded lookup rules, including directly reading a known untracked page without staging it; a drift test compares the blocks byte for byte.
   Source: [body/scaffold.py](body/scaffold.py)
 
-- depends on `bc-wiki-maintain`'s contract — required, when registering for search and linting a scaffolded project.
-  Setup runs the installed wiki_lint.py for all archetypes. For visible layouts, step 9 appends its --qmd-entry output; the registration check expects exactly that shape and a test pins the setup sample to it. Only classic vaults get the promotion timer offer.
+- depends on `bc-wiki-maintain`'s contract — required, when linting a scaffolded project.
+  Setup runs the installed wiki_lint.py for all archetypes. Only classic vaults get the promotion timer offer.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-wiki-maintain` — optional, when learning or knowledge vault and the owner is offered the promotion timer.

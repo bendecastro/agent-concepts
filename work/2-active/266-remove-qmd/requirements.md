@@ -21,9 +21,9 @@ The `bc-qmd` concept and its consumer hooks across project setup, triage, wiki m
 - `concepts/bc-setup-project/body/MIGRATIONS.md`: add a dated removal entry instructing existing projects to replace the scaffolded vault read-path block and drop `qmd` entries from `.bc-agent/references/agent-skills.md`, while preserving older `Arrived in:` history entries intact.
 
 ### R3. Delete concepts/bc-qmd/ and update packaging, docs, and release metadata
-- Delete `concepts/bc-qmd/` completely.
+- Delete the `bc-qmd` concept completely.
 - `scripts/deploy-local-skills.py`: remove the `"qmd": "bc-qmd"` alias entry.
-- `README.md`: remove the `bc-qmd` skill table link (`concepts/bc-qmd/body/SKILL.md`) and `bc-qmd` arguments from the `npx skills add`/`remove` command examples.
+- `README.md`: remove the `bc-qmd` skill table link and `bc-qmd` arguments from the `npx skills add`/`remove` command examples.
 - `CHANGELOG.md`: add `- \`bc-qmd\`: <reason>` under `### Removed` in `[Unreleased]` to satisfy `scripts/release_check.py`.
 - `docs/guides/workflows.md`: remove the `bc-qmd` table row.
 - `concepts/relationships.json`: remove the `bc-qmd` node and all incoming/outgoing edges, and update/remove the `bc-setup-project` -> `bc-wiki-maintain` edge (`when: "registering for search and linting a scaffolded project"`) that mentions step 9 and `--qmd-entry`; then regenerate derived manifests and docs (`--write-relationships`, `--write-status`, `--write-public-skills`, `--write-pi-package`, `--write-plugin-manifests`, `--write-install-packs`).
