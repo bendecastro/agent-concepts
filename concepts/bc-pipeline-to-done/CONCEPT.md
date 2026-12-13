@@ -10,6 +10,8 @@ User-invoked AFK executor (renamed from `bc-drain-issues` 2026-11-25; the old na
 
 ## Design decisions
 
+- **The baseline gates landing, not work (owner decision, 2026-12-13).** Run the full starting-tree check in a clean detached checkout while claims, audits, builds and reviews proceed. The driver owns the evidence and reconciles provisional failures and dependent approvals before any local landing; reuse requires intact evidence and an exact tree/environment match. Safe Runs still owns scheduling and resources, durable subagents still owns run recovery mechanics, and the final full gate still validates the combined local tree before push.
+
 - **A simultaneous switch needs one landing, not one builder.** The [adaptive-planning baseline replay](tests/pressure-simultaneous-step-handoffs-2026-12-12.md) found that an oversized handoff reassigned the entire remainder and a driver that did split work left the assignment outcomes only in run artifacts. The delivered builder contract now asks for individually bounded assignments; the work-item driver keeps the original acceptance, base, and combined review, and records the adaptation in the step notes. Issue-source dispatch, review and recovery rules are unchanged.
 
 - **Keep Pi review limits in the read-only profiles (work item `247-pipeline-reviewer-bounds-use-valid-options`).** The 0.16.1 stranger build stalled on rejected launch options before review. The shipped auditor and reviewer now carry the budget in their profiles; the driver does not override it or set a turn limit. `pi-subagents` 0.90.0 accepts the profile JSON object and uses it when no launch budget is supplied. Blocking all tools at the hard limit includes `bash`, which Pi's default block list omits. Reading and headless profile-load checks passed; the next release's stranger test will check the live launch.
@@ -112,6 +114,8 @@ Issue #29 recorded 16 child implementation/review runs totaling about 1.89M chil
 - **Resume was the loop's real durability hole (2026-08-20).** The drain had recovery bundles for *deferred work* and remote claim branches for *ownership*, but no contract for a run that simply died between phases: nothing said which claims a fresh driver owned, which worktrees held unreviewed diffs, or whether to adopt or release them. `bc-delegate-investigation` carries exactly this rule (recover before relaunch) and the drain inherits none of it, because `bc-delegate-investigation` is read-shaped and hands implementation fan-out *to* this loop — so the loop that can lose the most had the least. The remote claim refs became the authoritative index for the stated reason that they are the one record not living in the context that vanished. The sharpest decision: an adopted worktree takes **full fresh review on every axis**, discarding prior approvals, because a standing approval is a durable record and a record nobody can read is not one. The fail-safe mirrors the recovery contract's — an unaccountable claim is reported, never released and never cleaned, since the inconsistency is the evidence.
 
 ## Provenance
+
+- Owner request relayed by the application drain session, 2026-12-13 (work item `258-overlap-pipeline-baseline`).
 
 - Work item `242-owner-run-instructions-survive-compaction`, from the 2026-12-10 drain reflection: decisions with recommendations were treated as blocking after compaction dropped the opening delegation.
 

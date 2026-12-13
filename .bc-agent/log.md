@@ -3262,3 +3262,6 @@ Collect in-scope cross-exam leads separately and check citations and duplicates 
 
 ## [2026-12-13] implement | align council cross-exam delivery and attribution
 Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.
+
+## [2026-12-13] implement | overlap the drain baseline with building and review
+The driver starts an isolated starting-tree baseline without blocking compatible work; only landing waits for the recorded baseline and reconciled approvals. The integrated gate remains required before push.

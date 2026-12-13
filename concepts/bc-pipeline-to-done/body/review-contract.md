@@ -12,13 +12,15 @@ review-packet/issue-<n>/round-<r>/
 ├── diff.patch             # exact reviewed diff (git diff --no-ext-diff <base>..worktree)
 ├── changed-files.txt
 ├── acceptance-matrix.json
-├── validation.json        # commands, statuses, failing IDs, baseline delta, raw-log paths
+├── validation.json        # commands, statuses, failing IDs, baseline state/summary and delta, raw-log paths
 └── findings-prior.json    # re-review rounds only
 ```
 
 Each reviewer receives only these paths, its assigned scope, and—on re-review—prior findings and dispositions. Do not include worker reasoning, an accumulating implementation transcript, the parent transcript, or another reviewer's report.
 
 Read the packet; **do not re-derive it**. The driver has already computed status, the diff, and the changed-file set deterministically at the pre-review gate, so `git status`, `git diff`, and changed-file enumeration are wasted duplication. Reading repository files for context remains unrestricted within your tool-call budget. The packet is authoritative and complete: do not request generic `plan.md`, `progress.md`, or similarly conventional artifacts unless the driver explicitly supplied them; their absence is not a review blocker.
+
+With `baseline: pending`, review the raw targeted results now; do not wait for or run the baseline. If your verdict relies on a provisional pre-existing failure claim, record the failing ID under `baseline_reliance` in the verdict so the driver can reconcile it before landing. Why: only approvals relying on contradicted claims need invalidation for that reason.
 
 ## Review tiers
 
@@ -50,7 +52,7 @@ A tier-1 reviewer applies both scopes in one pass and must not silently drop eit
 
 ## Reproduction budget
 
-Run reproduction commands only **after** forming a specific candidate Critical or Important finding, and only to prove or refute that named finding. Run at most two commands per finding by default: exploratory runs are how review cost escapes its bound. If exactly one named evidence gap remains and one more command can settle it, name both the gap and the extra command in the evidence and run it. If more is needed, stop running commands; the verdict is `changes_requested`, not `approved`. In the standard JSON use an Important evidence-gap finding whose `evidence` says `untested: review incomplete` and names the unresolved checks, without asserting the suspected defect is real. Never run the full project suite; the driver owns cached baseline and final full validation. Drop refuted hypotheses silently rather than reporting them.
+Run reproduction commands only **after** forming a specific candidate Critical or Important finding, and only to prove or refute that named finding. Run at most two commands per finding by default: exploratory runs are how review cost escapes its bound. If exactly one named evidence gap remains and one more command can settle it, name both the gap and the extra command in the evidence and run it. If more is needed, stop running commands; the verdict is `changes_requested`, not `approved`. In the standard JSON use an Important evidence-gap finding whose `evidence` says `untested: review incomplete` and names the unresolved checks, without asserting the suspected defect is real. Never run the full project suite; the driver owns baseline and final full validation. Drop refuted hypotheses silently rather than reporting them.
 
 ## Output
 
@@ -70,7 +72,7 @@ Return only strict compact JSON (no Markdown, walkthrough, `Correct` section, su
 }
 ```
 
-A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and a top-level `"axes_covered": ["spec", "standards"]`. No other key is permitted in any variant.
+A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and a top-level `"axes_covered": ["spec", "standards"]`. For an approval relying on provisional claims, add `"baseline_reliance": {"spec": ["<failing ID>"]}` with only the relying axes and their IDs. Omit it otherwise. No other key is permitted.
 
 `approved` requires an empty `findings` array. `changes_requested` requires at least one Critical or Important finding; Minor findings may accompany that material finding but never determine the verdict. Omit minor-only observations from this gate rather than making approval ambiguous. Findings must be actionable and evidence-backed; missing evidence is not itself proof of a defect unless the contract requires that evidence.
 
@@ -84,7 +86,7 @@ On the work-item source the driver records each verdict as a `Review:` line in t
 
 ## Standing approval and selective re-review
 
-An approval is a durable record bound to the exact diff it examined, not a one-time event:
+An approval is a durable record bound to the exact diff it examined, not a one-time event. Carry any `baseline_reliance` IDs into the corresponding axis record:
 
 ```json
 {"axis": "spec", "round": 1, "diff_sha256": "<packet diff hash>", "verdict": "approved"}

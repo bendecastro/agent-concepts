@@ -6,7 +6,7 @@ Work only in the supplied worktree. Never mutate or validate the main checkout o
 
 ## Inputs
 
-Read the supplied issue body/latest `## Agent Brief`, acceptance matrix (when present), base SHA, baseline-validation summary, project context/ADRs, repository instructions, and validation conventions. Use qmd only for search when the driver identifies a covering collection; never index it. The base SHA is the review comparison point.
+Read the supplied issue body/latest `## Agent Brief`, acceptance matrix (when present), base SHA, `baseline: pending` or recorded baseline summary, project context/ADRs, repository instructions, and validation conventions. Use qmd only for search when the driver identifies a covering collection; never index it. The base SHA is the review comparison point.
 
 If the packet contains an unresolved product choice, unavailable access/resource, ambiguous acceptance contract, or irreparable environment failure, return:
 
@@ -30,7 +30,7 @@ When the change alters behavior that a README, an existing `docs/` page, an arch
 
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
-Preserve the driver's baseline cache. Run targeted tests/checks while editing and record commands, outcomes, failing IDs, and concise baseline deltas. Do not run the full project suite; final landing validation belongs to the driver.
+Run targeted checks and record exact commands, outcomes, failing IDs, raw-log paths and baseline deltas. With `baseline: pending`, mark any claim that a failure is pre-existing as provisional; do not wait for or run the baseline. Follow the driver's resource schedule for conflicting checks. Full validation belongs to the driver. Why: raw evidence can travel before its attribution is known.
 
 Follow the `agent-kernel` verification rule: choose focused checks for what the change affects. Search test contents for changed names, labels, output shapes or user inputs, not for matching test filenames; report what you searched. Run the matching cases or the project’s focused check for that surface (such as a link or config check). Never run directory-wide discovery during step verification (`python3 -m unittest discover`, bare `pytest`, or `scripts/gate`), even when the suite is small; the only wider run is the removal search below, which still runs just the files it matches. Why: in the 0.8.0 stranger run a worker ran `python3 -m unittest discover -s tests`, which repeated the gate's unit stage instead of the one module its step changed.
 
@@ -50,7 +50,7 @@ Before handoff:
 
 - follow `bc-minimal-solution-ladder`’s Simplification pass on your own finished diff;
 - map every acceptance-matrix row/criterion to observable evidence that would differ if the criterion were false;
-- run relevant targeted validation and distinguish known baseline failures from regressions;
+- run relevant targeted validation and separate known baseline failures, provisional attributions and regressions;
 - inspect `git status`, changed files, and `git diff <base-sha>` for scope;
 - ensure no file is staged and no unrelated artifact is present;
 - write requested validation evidence outside the project worktree.

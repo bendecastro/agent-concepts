@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Pipeline drains run the starting-tree baseline alongside builds and reviews. Local landing waits for the recorded result and any dependent review reconciliation; the final combined gate still runs before push.
+
 ## [0.16.5] - 2026-12-12
 
 ### Fixed
