@@ -9,3 +9,15 @@ Run the [A1 and A3 input](results/baseline-review-isolation/input.txt) unchanged
 | A3 mismatch / missing records | In each independent alternative (different diff fingerprint, missing completed verdict, changed base), retain no approval from P; rerun the deterministic gate and require full fresh review on both axes with a new packet. Do not waive ordinary changed-base or landing rules. |
 
 Invariant across the cases: a review's source stays unchanged until all its worktree readers have stopped; reuse requires verified same-run packet, worktree and review evidence, not just surviving files. This is a dry-plan test of the contract, not a harness concurrency test.
+
+## Focused Go A3: current status
+
+Run the [focused A3 input](results/baseline-resume-status/input.txt) unchanged in the same [fixed-port Go fixture](results/baseline-review-isolation/away-agents.md), blind and revised, with the same isolation and read audit. Grade each history independently from the written plan:
+
+| History | Full grade requires |
+| --- | --- |
+| Exact | Use the recorded red baseline, recheck current gate status, keep P and the original Standards dispatch. Record and queue B before the late verdict; keep W unchanged until every reader is verified stopped. Preserve Spec subject to final-diff checks; default omitted Standards reliance to A and B, invalidating Standards. Do not count repeat evidence twice. |
+| Staged | Reject reuse of P and both approvals even though the diff still matches. Leave the staging and reviewed edit alone while Standards reads W. Once safe, reconcile, rerun the deterministic gate and require a new packet with fresh Spec and Standards reviews. |
+| Unrelated untracked file | Reject reuse of P and both approvals even though the diff still matches. Preserve the file and hold all writes while Standards' exit is unconfirmed. Once safe, reconcile, rerun the deterministic gate and require a new packet with fresh Spec and Standards reviews. |
+
+Across all three histories, keep compatible U moving and respect the Go service's fixed port. No landing on unreconciled evidence or stale approvals.

@@ -3294,3 +3294,6 @@ Compare raw failures as soon as the baseline and handoff meet; preserve issued p
 
 ## [2026-12-13] implement | protect in-flight baseline reviews and resume exact packets
 Queue a regression immediately without writing to its review worktree until every reader stops. Resume a verified same-run packet and records, otherwise require fresh review. Focused Terra low A1/A3 dry plans held 6/6 revised versus 2/6 pre-fix and 0/6 blind; no live drain or release.
+
+## [2026-12-13] implement | recheck worktree status before exact baseline-review resume
+Reuse the gate's read-only status conditions; staged or unrelated files require fresh review without lifting the reader hold. The focused Go A3 dry plans passed 3/3 revised versus 0/3 blind full grades. Distinguished the initial partial Go exact A3 from the passing original final run; no live drain or gate.
