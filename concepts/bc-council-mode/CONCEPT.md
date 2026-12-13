@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
-tested: 2026-12-12
+tested: 2026-12-13
 deployed: yes
 ---
 # Concept: bc-council-mode
@@ -28,6 +28,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 - [bc-durable-subagents Pi notes](../bc-durable-subagents/body/pi.md) — `options.script` as the reliable fan-out form.
 
 ## Tests
+
+[Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 
 [Seat contribution results](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md) cover private records, late leads, missing data and verification boundaries.
 

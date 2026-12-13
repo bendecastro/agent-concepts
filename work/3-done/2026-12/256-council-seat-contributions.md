@@ -10,7 +10,6 @@ Rounds: 6 blocking reviews, 1 replans
 Planned: bc-plan-to-pipeline 2026-12-12
 Plan review: independent re-reviewer (GPT-6.2 Sol), approved 2026-12-12
 Dependencies: none new
-Held by: pi 01a26c56 since 2026-12-13 00:10 UTC
 Who else runs this: A service team can distinguish corroboration from discovery in a plan challenge. A mobile team can compare independent performance leads without rewarding proposal volume.
 
 ## Requirements
@@ -45,8 +44,10 @@ Direct councils retain their existing dispositions and no formal tier. A late di
 - [x] **Review the state model** — Blocked by: nothing. Stories 1–2. Done when an independent reader has checked mixed response formats, missing evidence, ordering, duplicates and retry identity against the table and resolved omissions are recorded. Out of scope: implementation.
   Review: changes requested by independent state reviewer 2026-12-12
   Review: recheck requested changes 2026-12-13. Owner authorized the narrow fixes after the stop. Both outcomes are recorded above; no further plan review.
-- [ ] **Replay a cross-examination through both formats** — Blocked by: Review the state model. Stories 1–2. First exercise the actual documented schema and external JSON instructions with the same fixture, not a prose summary. Show the missing declared channel before changing it. Then align the late-lead channel, confirmation strength, explicit no-view and reason across the native schema, external packet and shared chain merge. Preserve separate attempts in the retry receipt in `bc-council-mode` and `bc-council-chain`. Done when retained inputs, decoded responses, merged rows, seat summary and parsed private JSON demonstrate the table outcomes, including reversed arrival order and no raw payload. Require a real structured-output exercise for native delivery, not only a permissive JSON parse; if the native harness is unavailable, leave this step unchecked, record the blocker and ask the owner how to proceed. Out of scope: another review pass, package/runtime redesign or new telemetry collection.
-- [ ] **Verify and close reporting** — Blocked by: Replay a cross-examination through both formats. Stories 1–2. Done when the scenarios in `concepts/bc-council-mode/tests/seat-contributions.md` cover the table, both formats yield the same ranked rows and attributions, restricted files remain solely in the approved destination, the historical comparison agrees with its private record, the conditions of the previous review are independently verified, tested status and evidence links are current, and the integrated gate passes. Reuse earlier artifacts where their inputs and rules did not change. Out of scope: another full council run, dashboard or model ranking.
+- [x] **Replay a cross-examination through both formats** — Blocked by: Review the state model. Stories 1–2. First exercise the actual documented schema and external JSON instructions with the same fixture, not a prose summary. Show the missing declared channel before changing it. Then align the late-lead channel, confirmation strength, explicit no-view and reason across the native schema, external packet and shared chain merge. Preserve separate attempts in the retry receipt in `bc-council-mode` and `bc-council-chain`. Done when retained inputs, decoded responses, merged rows, seat summary and parsed private JSON demonstrate the table outcomes, including reversed arrival order and no raw payload. Require a real structured-output exercise for native delivery, not only a permissive JSON parse; if the native harness is unavailable, leave this step unchecked, record the blocker and ask the owner how to proceed. Out of scope: another review pass, package/runtime redesign or new telemetry collection.
+  Gate: pass scripts/gate at 184a1188 2026-12-13
+- [x] **Verify and close reporting** — Blocked by: Replay a cross-examination through both formats. Stories 1–2. Done when the scenarios in `concepts/bc-council-mode/tests/seat-contributions.md` cover the table, both formats yield the same ranked rows and attributions, restricted files remain solely in the approved destination, the historical comparison agrees with its private record, the conditions of the previous review are independently verified, tested status and evidence links are current, and the integrated gate passes. Reuse earlier artifacts where their inputs and rules did not change. Out of scope: another full council run, dashboard or model ranking.
+  Gate: pass scripts/gate at 184a1188 2026-12-13
 
 ## Schedule
 
@@ -75,3 +76,7 @@ The state recheck found a new sequence: a seat can submit conflicting strengths 
 Owner choice (2026-12-13): proceed despite the stop. No disposable model or further whole-plan review. Apply the two narrow rules above, exercise real structured responses and verify the historical example before release. Block only on demonstrated correctness, privacy or data-loss problems.
 
 ## Outcome
+
+Direct and chained councils compare proposals, corrections, evidence and available costs without a leaderboard. The owner authorized bounded fixes after the review stop. Native structured delivery and the JSON-only packet produced the same findings. A separate consumer retained three attempts without extra votes. The historical comparison matched the original ten anchors. See [pressure results](../../../concepts/bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md).
+
+Spent: 17m active, 6M tokens, $5.19 (estimated; pi 8 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

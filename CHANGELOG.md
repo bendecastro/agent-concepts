@@ -13,6 +13,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - Pipeline drains run the starting-tree baseline alongside builds and reviews. Local landing waits for the recorded result and any dependent review reconciliation; the final combined gate still runs before push.
 
+## [0.16.6] - 2026-12-13
+
+### Added
+
+- Council reports show what each advisor found independently, what others confirmed and what changed during cross-examination. A private JSON record keeps the evidence and available time and cost figures. Retries do not add votes.
+
 ## [0.16.5] - 2026-12-12
 
 ### Fixed
@@ -545,7 +551,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...HEAD
+[0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
 [0.16.5]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...v0.16.5
 [0.16.4]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...v0.16.4
 [0.16.3]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...v0.16.3

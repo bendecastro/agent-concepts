@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass # Terra low: 2/2 dry-run regressions pass after one map-brief tune; live end-to-end council run pending
-tested: 2026-12-12
+tested: 2026-12-13
 deployed: yes
 ---
 # Concept: bc-council-audit-performance
@@ -23,6 +23,8 @@ Runs `bc-audit-performance` through the advisor council (`bc-council-mode` via `
 - Modeled on [bc-council-improve-architecture](../bc-council-improve-architecture/CONCEPT.md).
 
 ## Tests
+
+[Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 
 [Off-map evidence in both passes](../bc-council-chain/tests/pressure-off-map-results-2026-12-12.md): two coordinator dry runs passed on 2026-12-12. This covers the map rule, not a full live council.
 
