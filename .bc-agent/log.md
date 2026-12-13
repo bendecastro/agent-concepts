@@ -3315,3 +3315,6 @@ Independent review approved the scoped first recheck. The integrated gate passed
 
 ## [2026-12-13] implement | plan bounded replanning for ready work
 Filed the independently approved plan for one automatic planning attempt per eligible return, including restart recovery and independent handoff. No driver change or release.
+
+## [2026-12-13] implement | start combined launch updates
+Track the selected reflection proposal for one dispatch update rather than two.
