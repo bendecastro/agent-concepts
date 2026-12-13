@@ -769,21 +769,6 @@ def test_hybrid_teach_adapter_does_not_offer_log_promotion(tmp_path):
     assert 'does not promote log entries in this layout' in adapter
 
 
-def test_skill_qmd_sample_is_what_the_lint_prints_for_a_demo_project(tmp_path):
-    """SKILL.md step 9 quotes `wiki_lint.py --qmd-entry` output; this fails when they drift."""
-    home = tmp_path / 'home'
-    root = home / 'Projects/demo'
-    root.mkdir(parents=True)
-    subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(root), '--slug', 'demo', '--archetype', 'code'],
-                   check=True, capture_output=True)
-    linter = SCAFFOLD.parents[2] / 'bc-wiki-maintain/body/wiki_lint.py'
-    printed = subprocess.run([sys.executable, str(linter), str(root / '.bc-agent'), '--qmd-entry', 'demo'],
-                             check=True, capture_output=True, text=True, env={**os.environ, 'HOME': str(home)}).stdout
-    skill = (SCAFFOLD.parent / 'SKILL.md').read_text()
-    sample = skill.split('```yaml\n', 1)[1].split('```', 1)[0]
-    assert '\n'.join(line[5:] for line in sample.rstrip().splitlines()) + '\n' == printed
-
-
 # --- work index (Stages line, Stage rule, generated table) -------------------
 
 WORK_INDEX = Path(__file__).resolve().parents[1] / 'body/work_index.py'

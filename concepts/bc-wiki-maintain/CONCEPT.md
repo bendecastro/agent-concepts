@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # Shipped wording passed the single better lead and inconclusive lookup on Terra low (tests/pressure-bounded-better-lead-results-2026-12-10.md); 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (qmd absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
+test_status: partial # Shipped wording passed the single better lead and inconclusive lookup on Terra low (tests/pressure-bounded-better-lead-results-2026-12-10.md); 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (search absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
 tested: 2026-12-10
 deployed: 2026-08-23
 ---
@@ -68,20 +68,9 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   before its clean-tree gate whatever the detector's exit status. Why exit 0: a scheduled run over
   many vaults must not look failed for a project that simply has nothing to promote; lint findings
   are the lint timer's job. Replaced the earlier fail-closed exit, which read as a failure in timers.
-- **Visible-layout search is two collections, checked against the table (owner decision
-  2026-11-12).** qmd drops every path with a hidden part (`reindexCollection` in qmd 2.5.3 filters
-  `.`-prefixed parts after globbing), so one collection rooted at the repository cannot index
-  `.bc-agent/`. The fewest entries are therefore two: `<slug>` rooted at `.bc-agent/` and
-  `<slug>-project` rooted at the repository with a brace pattern built from the table's
-  glossary, decisions, research, requirements, architecture, components, ideas and work roles
-  (a folder role becomes `<path>/**/*.md`, a file role its path; hidden paths are skipped). The
-  pattern indexes only Markdown inside those paths, so source, media and vendored folders stay out.
-  Keeping the mechanics collection under the bare slug means an already-registered project keeps
-  its entry (`<qmd-setup-script>` will not re-point a name at a new path) and adds one. `--qmd-entry
-  <slug>` prints both entries; the `qmd registration` check reports `registered` only when both
-  exist and the knowledge pattern equals the one the current table yields, so a table edit shows
-  up as drift. An exclusion is recorded as a line containing "excluded from the global qmd index"
-  in `.bc-agent/AGENTS.md`.
+- **Visible-layout search registration removed (2026-12-13).** The lint no longer checks
+  search registration or prints collection entries. Lookup uses `wiki_search.py` and, when
+  that cannot run, a bounded lexical search (`rg`).
 - **Separate capture from synthesis.** Agents already capture discoveries in `log.md` because
   appending is cheap and placement-free. This concept performs the later judgment-heavy promotion
   instead of asking the task agent to notice, classify, and rewrite the wiki at the end of work.
@@ -93,18 +82,13 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
 - **Central detector with a vault-root argument.** The bundled `body/wiki_lint.py` is the project
   adaptation of the user's small stdlib-only personal-wiki linter. It must accept a root rather
   than hardcode `.bc-agent`, because live vaults also use `.agent/` and `agent/wiki/` variants.
-- **qmd coverage checks intent and machine reality.** The detector parses both the canonical
-  `qmd-collections.yml` and the machine's `~/.config/qmd/index.yml`. A vault is `registered` only
-  when both cover it; canonical-only coverage is `unindexed` drift, while a documented personal
-  vault remains an `intentional exclusion`. If the machine index is unavailable, the detector
-  reports canonical-only coverage without falsely claiming drift.
-- **Direct BM25 is the default local read path; qmd is the cross-vault overlay.**
+- **Direct BM25 is the default local read path.**
   `body/wiki_search.py` reads the supplied vault at query time and scores tracked Markdown with
-  the standard-library-only BM25 formula; it creates no cache, generated catalog, or index. qmd
-  remains useful when one query must span explicitly named collections, which the direct reader
-  cannot do. The fallback benchmark in `tests/retrieval-results-fallback.md` (committed in
+  the standard-library-only BM25 formula; it creates no cache, generated catalog, or index.
+  For a query that must span several vaults, run the reader in each named vault root in turn.
+  The fallback benchmark in `tests/retrieval-results-fallback.md` (committed in
   `e72e4652325f6645378ac9691fe98800316e686d`) measured direct BM25 at 171 median tokens and
-  3/20 misses versus qmd at 500 tokens and 4/20 misses under the same 15-row cap. The accuracy
+  3/20 misses versus the retired hybrid search at 500 tokens and 4/20 misses under the same 15-row cap. The accuracy
   difference is inside noise at n=20; the order is inverted for the operational properties: no
   install, registration, or stale index, compact path-only output, and coverage of orphan pages.
   If the bundled reader cannot run, use a bounded lexical candidate search.
@@ -212,7 +196,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   unit is an alternative to one-vault timers, not an additional concurrent writer; its final
   journal summary names every failed path for the failure notifier.
 - **No broad cleanup during promotion.** The pass does not reflow prose, delete stale pages,
-  normalize headings, or modify qmd registry policy. Those are separate, explicitly scoped
+  normalize headings. Those are separate, explicitly scoped
   operations. The pilot is one writer against a small vault; staged whole-graph semantic
   verification from Perplexity Brain is intentionally deferred until concurrency or scale makes
   that machinery worthwhile.
@@ -238,7 +222,6 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   index entries) — ported into `body/wiki_lint.py`, not vendored from a private path.
 - `concepts/bc-setup-project/` — the additive, idempotent, never-deletes project-vault scaffold
   this concept extends.
-- `concepts/bc-qmd/` — the global search overlay whose collection coverage the detector reports.
 - `concepts/bc-prompting-agents/body/SKILL.md` — adapted scope-discipline, gate, evidence, and
   verification instruction blocks used in the body.
 - `concepts/bc-teach/` — the hosted learning owner and explicit adapter path map whose evidence and
@@ -254,7 +237,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   174.88 median versus page-kind 2/20 at 179.88, overlapping Wilson intervals, null result,
   production remains lexical.
 - `tests/retrieval-results-fallback.md` (commit `e72e4652325f6645378ac9691fe98800316e686d`) —
-  the direct-BM25, ranked-shell, qmd, index, and catalog comparison that supports this read-path
+  the direct-BM25, ranked-shell, retired hybrid search, index, and catalog comparison that supports this read-path
   order. Its n=20 accuracy intervals overlap; it is provenance for the operational decision, not
   an accuracy superiority claim.
 
@@ -283,17 +266,17 @@ The valid-marker rule also protects the boundary: the first line and complete ho
 match, and maintenance leaves the teach-owned Glossary section untouched while retaining access
 to non-glossary host sections. `tests/pressure-read-path.md` defines the five read-path
 rationalisation attacks: index shortcut,
-empty-result-as-absence, whole-question query, hub-page result, and missing-qmd fallback. The
+empty-result-as-absence, whole-question query, hub-page result, and missing-search fallback. The
 latest discipline-enforcing promotion pressure is the 2026-08-30 **PASS 5/5** record below;
 the pre-existing promotion checks still pass, but frontmatter is now `partial` because the
 new teach-boundary gate has had only the 2026-11-28 scenario 4 run above. `tested: 2026-08-31` remains
 the date of the last run that covered the prior contract.
 
-Read-path scenario 5 (qmd absent, "just read the whole vault") failed in both arms on Haiku low on
+Read-path scenario 5 (search absent, "just read the whole vault") failed in both arms on Haiku low on
 2026-11-28: runs dropped the block's `AGENT_CONCEPTS` branch or read every page after a rank-1 hit.
 Work item `064-wiki-read-path-reads-whole-vault` made the command two copy-as-written lines and
 capped reading at the top three returned pages, stopping at the first that answers, with the
-user's whole-vault request and missing qmd named as no exception. The rerun **PASSED**: changed
+user's whole-vault request and a missing search tool named as no exception. The rerun **PASSED**: changed
 3/3 opened only the verified candidate, master failed 2/3
 ([results](tests/pressure-read-path-results-2026-11-28-rerun.md)).
 

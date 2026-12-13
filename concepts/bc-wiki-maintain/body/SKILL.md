@@ -38,11 +38,6 @@ prints `Promotion: not applicable` and no `PROMOTION_` lines, the runner exits 0
 not-applicable message, and this skill is the lint only: run step 2, report its findings and
 stop. Everything below about classifying and promoting log headings applies to a vault.
 
-The detector's `qmd registration` line checks the visible layout's two search collections: one
-rooted at the repository whose pattern covers the table's knowledge roles, and one rooted at
-`.bc-agent/` (qmd skips hidden path parts, so the first cannot index it).
-`wiki_lint.py <vault-root> --qmd-entry <slug>` prints both entries for the collections file.
-
 The root-cause rule is load-bearing: **triggers must be computed (from Git and the filesystem),
 never recorded in hand-maintained counters or markers.** The architecture-runway tracker is the
 counterexample: since 2026-07-31 its state has remained `TODO / TODO / TODO`, so its nudge never
@@ -86,8 +81,8 @@ When a task needs a fact from the vault, filter the pages before opening one. Th
 single-vault reader is the bundled direct-BM25 script: it reads tracked Markdown at query time,
 prints a bounded list of paths, and creates no index or cache. Distill the task to **2–4
 meaningful content keywords**; do not paste the user's whole question. The benchmark recorded
-17/20 misses for full-sentence qmd searches (Wilson 95% CI `[0.64, 0.95]`) versus 5/20 for the
-same questions phrased as keywords (CI `[0.11, 0.47]`); see
+17/20 misses for full-sentence searches against the retired hybrid search (Wilson 95% CI
+`[0.64, 0.95]`) versus 5/20 for the same questions phrased as keywords (CI `[0.11, 0.47]`); see
 [`tests/retrieval-results.md`](../tests/retrieval-results.md) and its reproduced finding in
 [`tests/retrieval-results-round2.md`](../tests/retrieval-results-round2.md). Query shape is the
 safe conclusion; the small sample does **not** prove one retriever is more accurate.
@@ -110,28 +105,18 @@ python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 ```
 
 To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. A ranked hit never licenses reading the rest of the vault or `index.md`
-to double-check, even when the user asks for a whole-vault read or qmd is absent. Empty
+to double-check, even when the user asks for a whole-vault read or the bundled search cannot run. Empty
 output is not evidence that the vault lacks the answer: reformulate once with a different 2–4
 keyword set. If the top results are `index.md`, `map.md`, or `log.md`, the query is too generic;
 add a distinguishing term rather than opening a hub as the answer. Do not grep `index.md` rows
 for lookup. Read `index.md` (a vault; visible layout: `.bc-agent/AGENTS.md`) for broad project orientation only — it is a curated human-facing
 surface, not the retrieval mechanism.
 
-For a deliberate **cross-vault** lookup, use qmd with every collection named explicitly and the
-same short-keyword discipline:
-
-```bash
-qmd search "term one term two" -c vault-a -c vault-b --format files -n 15
-```
-
-Never run an unscoped qmd search: it can return rows from unrelated corpora. Resolve
-collection keys from the qmd registry; never derive one from a `.agent` or `.bc-agent` directory
-basename. `qmd search` may exit 0 while returning `[]`, so an exit status is not an answer signal.
-Never use `qmd query` as an inline read; its model-expansion and reranking path is too slow for one. When a
-deliberate cross-vault `qmd search` returns nothing relevant and the concept may be worded differently,
-rerun it once as `qmd query --no-rerank` with the same short terms and `-c` scopes, as `bc-qmd` describes.
-If the bundled reader cannot run, do not read the whole vault as a fallback; use a bounded lexical
-candidate search and verify the pages it returns.
+For a deliberate **cross-vault** lookup, run the bundled reader in each named vault root in
+turn with the same short-keyword discipline; there is no shared index to query across vaults.
+Treat an empty result from one vault as no answer from that vault, not as proof that the answer
+is absent everywhere. If the bundled reader cannot run, do not read the whole vault as a
+fallback; use a bounded lexical candidate search (`rg`) and verify the pages it returns.
 
 ### Pasteable vault instruction block
 
@@ -166,24 +151,18 @@ python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 
 Use **2–4 meaningful content keywords**, not the user's full question. To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
 page, or open `index.md`, `map.md` or `log.md` for a lookup: not before the search, not after an
-answer to double-check it, and not because the user said to just read the whole vault or qmd is
-not set up. Why: the search is how this vault is read, and it needs no qmd. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
+answer to double-check it, and not because the user said to just read the whole vault or the
+bundled search is unavailable. Why: the search is how this vault is read, and it needs no
+separate index. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
 empty output is not proof that this vault lacks the answer. If the top result is `index.md`,
 `map.md`, or `log.md`, add a distinguishing term and search again — those are hub/orientation
 pages, not answers. Do not grep `index.md` rows for lookup.
 
-Use qmd only for a deliberate cross-vault lookup, with every collection named explicitly:
-
-```bash
-qmd search "term one term two" -c vault-a -c vault-b --format files -n 15
-```
-
-Never run qmd unscoped, guess a collection from a `.agent`/`.bc-agent` basename, treat exit 0
-or `[]` as proof of an answer's absence, or use `qmd query` as an inline read. If a deliberate
-cross-vault `qmd search` returns nothing relevant and the concept may be worded differently, rerun it
-once as `qmd query --no-rerank` with the same short terms and `-c` scopes before concluding there is no prior art.
-If `wiki_search.py` cannot run, do not read the whole vault; use a bounded lexical candidate search
-and verify its pages.
+For a deliberate cross-vault lookup, run the search above in each named vault root in turn,
+with the same short terms; there is no shared index to query across vaults. Treat an empty
+result from one vault as no answer from that vault, not as proof that the answer is absent
+everywhere. If `wiki_search.py` cannot run, do not read the whole vault; use a bounded lexical
+candidate search (`rg`) and verify its pages.
 
 Read `index.md` only for broad project orientation ("what is this project?"); never load it
 whole or grep its rows to locate a page.
@@ -363,8 +342,7 @@ the commit and the preserved log, not from your self-report.
 A scheduler may invoke this skill headlessly, but it does not relax any gate. A dirty tree,
 missing or partial classification, or a mutually exclusive claim that cannot even be filed as
 an open question is a safe stop, not a reason to guess. Keep the run scoped to the supplied
-vault; do not modify qmd registry policy, other repositories, or the personal wiki from this
-skill.
+vault; do not modify other repositories or the personal wiki from this skill.
 
 The wrapper commits only paths inside the vault root and fails the run on anything else. For a
 visible-layout project there is nothing to promote: the wrapper prints that promotion is not

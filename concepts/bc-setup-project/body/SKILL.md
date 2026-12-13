@@ -120,7 +120,7 @@ Archetypes:
 
 8. **Wire publish authorization (offer).** `/bc-pipeline-to-done` needs this repo authorized in `publish.yaml` for AFK push. Detect the remote (`git remote get-url origin`). Draft a repo-specific allow rule following the existing publish-policy schema, with `paths`/`remotes` filled from this repo. Show it to the user and **offer to append it** to `~/.config/agent-concepts/publish.yaml` after they confirm. Never push that change (self-amendment immunity) — leave the user to push it. If they decline, record a line in `work/0-ideas.md` for the visible layout, or `tasks/parking-lot.md` for legacy learning/knowledge vaults.
 
-For steps 9 and 10, `wiki_lint.py`, `INSTALL-TIMER.md` and `runner/` sit next to the installed `bc-wiki-maintain`
+For step 9, `wiki_lint.py`, `INSTALL-TIMER.md` and `runner/` sit next to the installed `bc-wiki-maintain`
 `SKILL.md`. It loads only by command, so it is not in your skills list; find it from `<dir>`, the
 directory this `bc-setup-project` `SKILL.md` was loaded from. Set `wiki_skill_dir` to the first
 candidate where `test -f <candidate>/wiki_lint.py` succeeds (`test -f` follows symlinks; do not
@@ -133,60 +133,20 @@ use `find`):
 Report the wiki tools unavailable only when both fail.
 Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkout override.
 
-9. **Register the project for global search (all archetypes; default yes where configured, opt-out).** If qmd is absent and there is no collections file, skip registration and report the skip in one line; do not install or configure search. Otherwise ask only if the user wants this project **excluded** ("should this one stay unindexed?") — e.g. for throwaway or sensitive repos — and then record a line containing "excluded from the global qmd index" and the reason in `.bc-agent/AGENTS.md` (learning/knowledge: `project/overview.md`), which `bc-wiki-maintain`'s lint reads. For a recorded exclusion, do not add a definition, start a rollout, or write a host report. Otherwise append to the versioned qmd collections file, even when qmd is not installed. Never `qmd init` inside the repo — project-local indexes shadow the global collections.
-   - **Code, ops and hybrid:** two collections, printed from the project's own table by
-     `python3 "$wiki_skill_dir/wiki_lint.py" "<repo-root>/.bc-agent" --qmd-entry <slug>`.
-     Append its output under `collections:` unchanged. `<slug>` is rooted at `.bc-agent/` (agent
-     mechanics); `<slug>-project` is rooted at the repository with a pattern listing only the
-     table's glossary, decisions, research, requirements, architecture, components, ideas and
-     work paths. Why two: qmd skips every hidden path part, so a collection rooted at the
-     repository cannot index `.bc-agent/`; and a pattern built from the table keeps source,
-     media and vendored folders out. For a code project `demo` at `~/Projects/demo` the output is:
-
-     ```yaml
-       demo:
-         path: ~/Projects/demo/.bc-agent
-         pattern: "**/*.md"
-         ignore: []
-         contexts:
-           "/": "Agent mechanics for demo: session protocol and Where things go table, map, journal log"
-           "/conventions": "Validation, git, layout and workflow norms — follow these"
-           "/references": "Recurring commands, paths, gotchas"
-
-       demo-project:
-         path: ~/Projects/demo
-         pattern: "{glossary.md,docs/decisions/**/*.md,docs/research/**/*.md,docs/PRD.md,ARCHITECTURE.md,work/0-ideas.md,work/1-drafts/**/*.md,work/1-ready/**/*.md,work/2-active/**/*.md,work/3-done/**/*.md,work/4-dropped/**/*.md}"
-         ignore: []
-         contexts:
-           "/": "Project knowledge for demo: glossary, work items (the folder is the status), decisions, research"
-           "/docs/decisions": "Decision records — binding unless superseded"
-           "/docs/research": "Dated investigations and architecture reviews — evidence, not authoritative"
-           "/work/1-drafts": "Decided work items not ready to start"
-           "/work/1-ready": "Fully planned work items ready when blockers finish"
-           "/work/2-active": "Work items in progress"
-           "/work/3-done": "Finished work items by month, each with its Outcome"
-           "/work/4-dropped": "Dropped work and rejected requests with the reason — check before proposing similar work"
-     ```
-
-     If the table changes a searchable role's path later, the lint reports the pattern as stale;
-     replace the `<slug>-project` pattern with the new `--qmd-entry` output.
-   - **Learning and knowledge:** one collection for `.bc-agent/` (collection name = the slug; copy an existing entry's shape, contexts stating each directory's *authority level*).
-   - **Close out registration:** Load `bc-qmd`. For one intended host, run its runtime health check, apply the definitions with the authorized local setup command, and verify each expected entry in the live global registry with `qmd collection show <name>`. If qmd is absent, report that the definitions were recorded but not applied; do not install it. Only when more than one host is intended, follow `bc-qmd`'s per-host rollout and reporting procedure. Neither synced definitions nor the lint's `qmd registration:` summary proves application. Do not extend a local setup to other hosts without authorization.
-
-10. **Run wiki lint (all archetypes); offer rolling promotion (learning and knowledge only).**
+9. **Run wiki lint (all archetypes); offer rolling promotion (learning and knowledge only).**
     Run `python3 "$wiki_skill_dir/wiki_lint.py" "<repo-root>/.bc-agent"` for code, ops, hybrid,
     learning and knowledge. If `$HOME/.config/agent-concepts/wiki-lint-vaults.txt` already exists,
     say it is detection-only and offer to append this vault path; do not install `bc-wiki-lint.timer`.
 
-    For code, ops and hybrid, skip the promotion offer and go to step 11: decisions and
+    For code, ops and hybrid, skip the promotion offer and go to step 10: decisions and
     research go directly to the table's role folders and `log.md` is a plain journal.
 
     For learning and knowledge, offer the per-vault promotion timer: read
     `$wiki_skill_dir/INSTALL-TIMER.md` and follow it. Three parts hold even when the user's
     message makes you skip that file:
-    - **qmd is not promotion.** qmd search and its refresh timer only keep the index fresh;
-      nothing promotes `log.md` entries into vault pages without the per-vault
-      `bc-wiki-maintain-<slug>` timer. When the user says qmd already covers maintenance, say
+    - **Search is not promotion.** Searching a vault only finds pages; nothing promotes
+      `log.md` entries into vault pages without the per-vault
+      `bc-wiki-maintain-<slug>` timer. When the user says search already covers maintenance, say
       this and still offer the timer with its slug-suffixed unit names.
     - **Confirmation gate.** Before copying, enabling or starting any unit, show the exact
       unit names and commands and wait for the user's yes to that list. "Just enable it",
@@ -197,7 +157,7 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
       record one line in the vault's `log.md` saying why the timer was not installed, and
       commit it with the scaffold. This is a setup decision, not a parking-lot TODO.
 
-11. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-triage` on existing issues or `/bc-plan-to-pipeline` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-pipeline-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
+10. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-triage` on existing issues or `/bc-plan-to-pipeline` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-pipeline-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
 
 ## Optional GitHub default-branch protection
 

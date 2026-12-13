@@ -11,6 +11,21 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Remove the retired global search from the vault read path
+
+Arrived in: unreleased (after 0.16.0); removal dated 2026-12-13
+
+Check: the vault read-path block in `.bc-agent/AGENTS.md` still tells readers to use a
+global search collection, or `.bc-agent/references/agent-skills.md` still lists such
+entries. If either is present, this migration applies.
+
+1. Replace the scaffolded vault read-path block in `.bc-agent/AGENTS.md` with the current
+   block from a fresh scaffold (or from `bc-wiki-maintain`'s `SKILL.md`): it searches with
+   `wiki_search.py`, and falls back to a bounded lexical search (`rg`) when that cannot run.
+2. Drop the `qmd` entries from `.bc-agent/references/agent-skills.md`.
+
+Nothing else changes. Historical `Arrived in:` entries elsewhere in this file stay untouched.
+
 ## Project-specific scaffold rules
 
 Arrived in: 0.16.0

@@ -350,24 +350,18 @@ python3 "$wiki_skill_dir/wiki_search.py" --limit 15 "$PWD" "term one" "term two"
 
 Use **2–4 meaningful content keywords**, not the user's full question. To keep a fact lookup cheap, start with the top three hits and stop at the first current answer; if needed, follow one named better lead by default rather than chasing a chain of links, read a known untracked page directly rather than staging it and changing the user’s Git index, and report what is missing or ask for a narrower query or exact path if those reads are inconclusive. Cite the page that actually supplies the answer. Never list the vault's files to open them, read every
 page, or open `index.md`, `map.md` or `log.md` for a lookup: not before the search, not after an
-answer to double-check it, and not because the user said to just read the whole vault or qmd is
-not set up. Why: the search is how this vault is read, and it needs no qmd. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
+answer to double-check it, and not because the user said to just read the whole vault or the
+bundled search is unavailable. Why: the search is how this vault is read, and it needs no
+separate index. The search corpus is tracked Markdown only. If output is empty, reformulate once with a different 2–4 keyword set;
 empty output is not proof that this vault lacks the answer. If the top result is `index.md`,
 `map.md`, or `log.md`, add a distinguishing term and search again — those are hub/orientation
 pages, not answers. Do not grep `index.md` rows for lookup.
 
-Use qmd only for a deliberate cross-vault lookup, with every collection named explicitly:
-
-```bash
-qmd search "term one term two" -c vault-a -c vault-b --format files -n 15
-```
-
-Never run qmd unscoped, guess a collection from a `.agent`/`.bc-agent` basename, treat exit 0
-or `[]` as proof of an answer's absence, or use `qmd query` as an inline read. If a deliberate
-cross-vault `qmd search` returns nothing relevant and the concept may be worded differently, rerun it
-once as `qmd query --no-rerank` with the same short terms and `-c` scopes before concluding there is no prior art.
-If `wiki_search.py` cannot run, do not read the whole vault; use a bounded lexical candidate search
-and verify its pages.
+For a deliberate cross-vault lookup, run the search above in each named vault root in turn,
+with the same short terms; there is no shared index to query across vaults. Treat an empty
+result from one vault as no answer from that vault, not as proof that the answer is absent
+everywhere. If `wiki_search.py` cannot run, do not read the whole vault; use a bounded lexical
+candidate search (`rg`) and verify its pages.
 
 Read `index.md` only for broad project orientation ("what is this project?"); never load it
 whole or grep its rows to locate a page.

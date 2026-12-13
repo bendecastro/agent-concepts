@@ -16,7 +16,7 @@ Held by: muse-code seaglass-culmination since 2026-12-13 23:03 UTC
 
 ## Steps
 
-- [ ] Strip qmd from consumer skills, scaffold, and wiki_lint.py
+- [x] Strip qmd from consumer skills, scaffold, and wiki_lint.py
   Covers: R1, R2, R4
   Blocked by: nothing
   Done when:
@@ -24,6 +24,10 @@ Held by: muse-code seaglass-culmination since 2026-12-13 23:03 UTC
     - `concepts/bc-setup-project/body/scaffold.py` replaces the `qmd` paragraphs in `CANONICAL_VAULT_READ_PATH` with `wiki_search.py` and bounded lexical search (`rg`), `concepts/bc-wiki-maintain/body/SKILL.md` mirrors that updated block identically, and `concepts/bc-setup-project/body/MIGRATIONS.md` adds a dated removal note (leaving historical `Arrived in:` entries untouched).
     - `concepts/bc-setup-project/tests/test_visible_layout.py`, `concepts/bc-setup-project/tests/test_read_contract.py`, `concepts/bc-wiki-maintain/tests/test_visible_layout_lint.py`, and `concepts/bc-wiki-maintain/tests/test_wiki_maintain.py` pass with updated assertions.
   Out of scope: Deleting `concepts/bc-qmd/` or editing `README.md`, `CHANGELOG.md`, `relationships.json`, or packaging aliases (done in step 2).
+
+  Review: approved by bc-drain-reviewer-spec 2026-12-13
+  Review: approved by bc-drain-reviewer-standards 2026-12-13
+  Gate: pass bc-pytest targeted 4 test files at b2465e75 2026-12-13
 
 - [ ] Delete concepts/bc-qmd/, update packaging/docs/relationships, and verify full gate
   Covers: R3, R4, R5

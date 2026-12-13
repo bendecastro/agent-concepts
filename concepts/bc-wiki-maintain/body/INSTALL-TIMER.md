@@ -7,8 +7,8 @@ one holding `wiki_lint.py` and `runner/`). Placeholder details, the wrapper cont
 and removal are in [runner/README.md](runner/README.md).
 
 Capture into `.bc-agent/log.md` is cheap; promotion is not. Without a per-vault user
-timer, the new wiki will not promote overnight. This is not qmd:
-`bc-qmd-refresh.timer` only refreshes search indexes. `/bc-wiki-maintain`
+timer, the new wiki will not promote overnight. Searching a vault does not
+promote it. `/bc-wiki-maintain`
 is the maintenance skill; its systemd templates
 (`$wiki_skill_dir/runner/`) do not install,
 enable, or start themselves.

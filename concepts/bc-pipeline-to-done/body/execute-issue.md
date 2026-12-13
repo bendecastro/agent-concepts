@@ -6,7 +6,7 @@ Work only in the supplied worktree. Never mutate or validate the main checkout o
 
 ## Inputs
 
-Read the supplied issue body/latest `## Agent Brief`, acceptance matrix (when present), base SHA, `baseline: pending` or recorded baseline summary, project context/ADRs, repository instructions, and validation conventions. Use qmd only for search when the driver identifies a covering collection; never index it. The base SHA is the review comparison point.
+Read the supplied issue body/latest `## Agent Brief`, acceptance matrix (when present), base SHA, `baseline: pending` or recorded baseline summary, project context/ADRs, repository instructions, and validation conventions. The base SHA is the review comparison point.
 
 If the packet contains an unresolved product choice, unavailable access/resource, ambiguous acceptance contract, or irreparable environment failure, return:
 
@@ -16,7 +16,7 @@ Do not use `BLOCKED_NEEDS_HUMAN` for ordinary test failures, reviewer findings, 
 
 ## Build loop
 
-On every implementation packet, load and follow the repo-available `bc-minimal-solution-ladder` before writing code, stopping at the first rung that holds. Rung 2 — already in this codebase — is the rung a fresh worktree gets wrong, because you arrive with no accumulated familiarity: search the driver's qmd collection and the tree for prior art before defining anything new, and treat a wrapper that only forwards to an existing helper as a failed rung rather than as reuse. The acceptance matrix is explicitly requested behavior, so no criterion is skippable as speculative and the never-simplify list stays absolute. The ladder governs how much to build; use `bc-codebase-design` vocabulary for the shape you build, where a small interface over substantial implementation is fully compatible with the ladder and fewest-files never overrides a real seam. Its terse output convention does not apply here — return the full `READY_FOR_REVIEW` form below, and write a deliberate corner-cut's `ceiling:` comment into the code rather than only into your handoff.
+On every implementation packet, load and follow the repo-available `bc-minimal-solution-ladder` before writing code, stopping at the first rung that holds. Rung 2 — already in this codebase — is the rung a fresh worktree gets wrong, because you arrive with no accumulated familiarity: search the tree for prior art before defining anything new, and treat a wrapper that only forwards to an existing helper as a failed rung rather than as reuse. The acceptance matrix is explicitly requested behavior, so no criterion is skippable as speculative and the never-simplify list stays absolute. The ladder governs how much to build; use `bc-codebase-design` vocabulary for the shape you build, where a small interface over substantial implementation is fully compatible with the ladder and fewest-files never overrides a real seam. Its terse output convention does not apply here — return the full `READY_FOR_REVIEW` form below, and write a deliberate corner-cut's `ceiling:` comment into the code rather than only into your handoff.
 
 For bug/performance-regression issues, load and follow the repo-available `bc-diagnosing-bugs` discipline: establish a red-capable reproduction, minimise it, rank and test hypotheses, instrument where useful, fix the cause, and add a regression test. Missing evidence needed to reproduce is human-blocking only when it cannot be derived or generated with available resources.
 

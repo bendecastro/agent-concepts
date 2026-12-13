@@ -61,19 +61,13 @@ It reports:
 | Missing from index | The page exists but is absent from the contents |
 | Stale pages | `tasks/active.md` points at a page git says is 90+ days untouched |
 | Unpromoted log entries | Diary entries never filed into pages |
-| qmd registration | Whether the notebook is searchable, or documented as deliberately excluded |
 
-Two notes on reading it.
+One note on reading it.
 
 **Raw counts overstate the problem.** "Missing from index: 21" sounds alarming, but many will be
 empty `README.md` stubs and unfilled templates. Sort by file size — the real signal is the large
 pages. In one measured case, six pages over 1 KB held about 30 KB of genuine research and
 decisions; the rest was scaffolding noise.
-
-**A documented exclusion is not a defect.** A notebook may be deliberately excluded from search —
-because it holds private data, or is a scratch space. Rather than nagging, the checker reads the
-stated reason from `project/overview.md` and quotes it back. If you exclude a notebook on
-purpose, write down why and the tool will stop asking.
 
 The last line, `PROMOTION_REQUIRED=0` or `=1`, is for machines. The promotion runner greps
 exactly that.

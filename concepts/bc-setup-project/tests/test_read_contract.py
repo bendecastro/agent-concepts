@@ -43,6 +43,10 @@ class GeneratedReadContractTests(unittest.TestCase):
     def test_scaffold_and_skill_use_the_same_canonical_block(self) -> None:
         self.assertEqual(SCAFFOLD.CANONICAL_VAULT_READ_PATH.rstrip("\n"), canonical_block_from_skill())
         self.assertIn(SCAFFOLD.CANONICAL_VAULT_READ_PATH, SCAFFOLD.VAULT_AGENTS)
+        self.assertNotIn("qmd", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
+        self.assertIn("wiki_search.py", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
+        self.assertIn("bounded lexical", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
+        self.assertIn("`rg`", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
         self.assertIn("tracked Markdown only", SCAFFOLD.CANONICAL_VAULT_READ_PATH)
         self.assertIn("read a known untracked page directly rather than staging it",
                       SCAFFOLD.CANONICAL_VAULT_READ_PATH)
