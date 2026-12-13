@@ -2,8 +2,9 @@
 
 Why: Council contribution reporting went through six blocking reviews. A missing structured field could lose a discovery, but deciding how to handle two ratings from one advisor also stopped delivery. Each new rule created another opportunity for a blocker. We need to distinguish those cases before the next review starts.
 Done when: Paired pressure cases show that agents finish bounded, reversible work without speculative escalation and still stop material failures, including credible irreversible harm. Interactive and unattended paths agree. No extra standing review stage.
-Stage: next
+Stage: now
 Blocked by: nothing
+Held by: pi 01a26cd0 since 2026-12-13 02:10 UTC
 Kind: improvement
 Source: Owner-approved proportional assurance proposal after the council reporting review loop, 2026-12-13
 Planned: bc-plan-to-pipeline 2026-12-13

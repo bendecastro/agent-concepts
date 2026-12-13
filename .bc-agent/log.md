@@ -3295,6 +3295,9 @@ Compare raw failures as soon as the baseline and handoff meet; preserve issued p
 ## [2026-12-13] implement | protect in-flight baseline reviews and resume exact packets
 Queue a regression immediately without writing to its review worktree until every reader stops. Resume a verified same-run packet and records, otherwise require fresh review. Focused Terra low A1/A3 dry plans held 6/6 revised versus 2/6 pre-fix and 0/6 blind; no live drain or release.
 
+## [2026-12-13] implement | start proportional assurance
+The owner selected the reviewed plan for calibrated blocking decisions and scoped rechecks. Other ready work and release are excluded.
+
 ## [2026-12-13] test | close the overlapped baseline after verification
 Focused verification passed and the integrated gate passed on the recorded tree. Removed a private project name from a prior item's source citation to clear lint. No release or drain.
 
