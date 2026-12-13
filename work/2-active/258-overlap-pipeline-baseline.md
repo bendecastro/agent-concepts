@@ -9,7 +9,7 @@ Source: Owner-approved request relayed by the application drain session, 2026-12
 Who else runs this: A Go network service with a 20-minute integration suite and fixed ports runs the baseline on the offload host and serializes port-bound targeted runs against it. A docs-only repository whose "full gate" is a 10-second lint still follows the same order; the overlap simply costs nothing.
 Dependencies: none new
 Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 3 blocking reviews, 1 replans
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: Claude Opus 5.5 approved with notes; added same-ID regression and repeat-check cases before handoff.
 
@@ -22,6 +22,7 @@ Plan review: Claude Opus 5.5 approved with notes; added same-ID regression and r
 - Keep the final combined full gate.
 - Manage contention through the project's offload and resource rules.
 - Cover failure, resume, safety and docs.
+- The owner expressly excludes release from this work; this follow-up also does not integrate, push, close the item or run a drain.
 
 ## Requirements
 
@@ -56,19 +57,21 @@ On resume reconstruct the same comparison from durable evidence. A verified comp
   Notes: [Original five paired Terra low dry runs](../../concepts/bc-pipeline-to-done/tests/pressure-overlapped-baseline-results-2026-12-13.md); candidate passed all five scenario grades. [Four follow-up pairs](../../concepts/bc-pipeline-to-done/tests/pressure-baseline-proof-and-reliance-results-2026-12-13.md) passed with the candidate: matching red versus green across runs, reviewer output and missing/invalid reliance, and builder/auditor provisional handoffs. Report fields reading-checked.
 - [x] **Resolve evidence at handoff.** Blocked by: Recover the candidate. Covers requirements 2, 3, 5 and 6. Freeze identical dry runs for blind, pre-fix (`3c8eaa4d`) and revised instructions before editing. Move the same confirmed and contradicted failures across each boundary above, including a mixed packet, missing reliance and a late verdict after resume. Include a same-ID assertion that becomes a crash (contradiction) and repeat the unchanged packet (no second rework count). Grade gate choice, tier, affected axes, rework and landing, not wording. Use the existing pressure harness and an away fixed-port service. Change only conflicting driver or role instructions; no new scheduler or dependencies. Done when the matrix holds without stalling independent work or treating unknown evidence as a pass.
   Notes: [Three-arm Terra low dry plans](../../concepts/bc-pipeline-to-done/tests/pressure-baseline-arrival-results-2026-12-13.md): revised 10/10, pre-fix 9/10 (immediate in-flight rework not demonstrated), blind 0/10 full row grades. No live drain or integrated gate.
-- [ ] **Review, integrate, release.** Blocked by: Resolve evidence at handoff and existing pressure steps. Covers requirements 1–8. Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
+- [x] **Isolate in-flight review and reconcile exact same-run resume.** Blocked by: Resolve evidence at handoff. Covers requirements 3 and 6. Queue rework immediately but hold writers while the review worktree has any readers, including on resume. Continue the recorded phase only with verified same-run packet, worktree and review records; otherwise require full fresh review. Rerun focused paired A1 and A3 checks, preserving prior pressure records.
+  Notes: [Focused Terra low dry plans](../../concepts/bc-pipeline-to-done/tests/pressure-baseline-review-isolation-results-2026-12-13.md) passed 6/6 final revised grades versus pre-fix 2/6 and blind 0/6. Mismatch, missing verdict and changed-base alternatives all require full fresh review. No live drain or integrated gate.
+- [ ] **Review and integrate.** Blocked by: Isolate in-flight review and reconcile exact same-run resume. Covers requirements 1–8. Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate. Release is expressly out of scope.
 
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
 | Pressure | Blind, pre-fix and revised per fixture | Compare identical arrival histories | Group compatible cases within resource limits | Check prior evidence and role contracts |
-| Review and full gate | One independent review and one combined gate per accepted tree | Verify behavior and integration | All changed contracts together | Prepare release audit and verify release ownership |
+| Review and full gate | One independent review and one combined gate per accepted tree | Verify behavior and integration | All changed contracts together | Check preserved review and recovery evidence |
 
 ## Replan notes
 
 ### 2026-12-13
 
-First review: missing reviewer reliance data could preserve a contradicted approval. The candidate now assumes reliance on all provisional failures when evidence is missing. Re-review confirmed the fix but found a second ordering: the result may arrive before the builder hands off. A confirmed existing failure must not trigger rework or tier escalation; a contradiction must not pass. Owner chose replanning on 2026-12-13. Added an arrival-order matrix and paired checks at handoff, during review, on resume and before landing. Implementation and paired tests are preserved on `item/258-overlap-pipeline-baseline`; integration and release remain blocked.
+First review: missing reviewer reliance data could preserve a contradicted approval. The candidate now assumes reliance on all provisional failures when evidence is missing. Re-review confirmed the fix but found a second ordering: the result may arrive before the builder hands off. A confirmed existing failure must not trigger rework or tier escalation; a contradiction must not pass. Owner chose replanning on 2026-12-13. Added an arrival-order matrix and paired checks at handoff, during review, on resume and before landing. Implementation and paired tests are preserved on `item/258-overlap-pipeline-baseline`; integration remains pending. The third blocking review found that a fixer could edit a live review worktree and that resume unconditionally rebuilt an otherwise verifiable packet. The focused follow-up addresses only those two findings; release is expressly excluded.
 
 ## Outcome

@@ -3282,3 +3282,6 @@ Recognized questions and reply choices now receive an answer after two quiet sec
 
 ## [2026-12-13] implement | reconcile the drain baseline at handoff and review
 Compare raw failures as soon as the baseline and handoff meet; preserve issued packets, recheck late approvals and count replayed evidence once. Terra low dry plans held 10/10 revised rows versus 9/10 pre-fix and 0/10 blind full grades; no live drain.
+
+## [2026-12-13] implement | protect in-flight baseline reviews and resume exact packets
+Queue a regression immediately without writing to its review worktree until every reader stops. Resume a verified same-run packet and records, otherwise require fresh review. Focused Terra low A1/A3 dry plans held 6/6 revised versus 2/6 pre-fix and 0/6 blind; no live drain or release.
