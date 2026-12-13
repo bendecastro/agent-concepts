@@ -12,3 +12,11 @@ Terra low exercised the [scenarios](seat-contributions.md) with synthetic eviden
 | Partial receipt | Pass. The dry run kept A's 100 input and 20 output tokens, B's failed resume and 500 ms fresh retry, and no raw payload marker. Despite the missing B report, A and C were known migration proposers. Silence did not count as dissent. No formal tier was invented. |
 
 Earlier dry runs alone did not establish file placement. The file exercises produced exactly two files in each approved report folder and one private chat record. The original late-lead scenario supplied an unsupported Strong verdict; the revised replay tested the actual two-seat threshold instead. A separate historical backfill reconciled 15 first-pass proposals to ten topics, seven unique and three shared, with six timed attempts. The detailed record stays private.
+
+## Structured delivery and attribution, 2026-12-13
+
+Two fresh Terra low consumers received the same synthetic evidence. One used the native structured output schema and the other received the schema as JSON-only instructions, without an output schema. This tests the external packet format, not a particular external CLI. Both returned a Strong confirmation for cleanup, an explicit no-view on durability, and a separate Strong header-isolation lead. Neither counted the unrelated style issue.
+
+A third consumer treated these as alternate deliveries from one seat, not independent votes. Reversing the successful launches changed the selected reply but not the ranks. The parsed private record had three rows: cleanup Strong, durability and header isolation Speculative. The last had no first-pass proposer and one later-lead event. The failed resume and both successes retained their supplied 30, 500 and 300 ms independently.
+
+Conflicting late ratings kept evidence without a vote. Repeating an original did not create self-confirmation. Exposed retries got no independent credit; distinct ideas embedded in comments stayed unranked. The same exercise kept supported structural performance findings without invented timings, left unsupported security units unresolved and assigned no tier to a direct-council lead. Historical readback matched the ten report anchors, seven Strong findings and six attempts. Only private copies contained estimated costs.

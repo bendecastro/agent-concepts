@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass # 2026-12-10: Git-decline and no-pipeline filing dry run PASS after one gate wording retry (../bc-security-audit/tests/pressure-declined-git-store-results-2026-12-10.md); dry run 2/2 on Terra low after one body fix: plan.md met all 12 criteria (2026-11-24); filing contract (criterion 11) re-run 2026-11-28 on Haiku low 2/2 (tests/results-2026-11-28.md); no live run yet
-tested: 2026-12-10
+tested: 2026-12-13
 deployed: yes
 ---
 # Concept: bc-council-audit-security
@@ -32,6 +32,8 @@ From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/
 - Composes [bc-council-chain](../bc-council-chain/CONCEPT.md), [bc-security-audit](../bc-security-audit/CONCEPT.md) and [bc-council-mode](../bc-council-mode/CONCEPT.md); shape copied from [bc-council-find-bugs](../bc-council-find-bugs/CONCEPT.md).
 
 ## Tests
+
+[Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 
 [tests/scenario.md](tests/scenario.md) is a dry run on `bc-security-audit`'s own fixture with a fictional three-advisor roster, graded from the consumer's `plan.md`. [Results 2026-11-24](tests/results-2026-11-24.md): round 1 failed one criterion in both runs (the cap rule); after a body fix round 2 passed 2/2. The first live run with the real council is the live test.
 
