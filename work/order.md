@@ -6,7 +6,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 2. 254-ignore-release-only-review-drift
 3. 262-codex-stranger-task
 4. 249-closeout-check-trusts-other-items-reviews
-5. 263-clean-python-stranger-check
-6. 260-detect-stranger-background-work
+5. 260-detect-stranger-background-work
+6. 263-clean-python-stranger-check
 7. 248-grade-what-the-rule-protects
 8. 253-budget-queued-worker-checks
