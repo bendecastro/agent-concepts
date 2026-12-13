@@ -109,3 +109,7 @@ Before landing, the driver verifies that every axis holds a standing approval wh
 ## Focused re-review
 
 A fresh re-review receives the round's packet, previous findings/dispositions, and its assigned axis and scope. Load `bc-code-review` and apply its Re-review scope rule when assigning scope; use the standing approval rules above to determine which axes re-review. Output uses the same schema.
+
+## Independent plan check (bounded replanning)
+
+When `bc-pipeline-to-done` dispatches a fresh `reviewer` (`bc-drain-reviewer`) for an independent plan check during bounded replanning, explicitly pass `bc-code-review` and the `bc-safe-runs` packet line along with the revised plan diff, original item contract, landed-step evidence, and readiness criteria (no planner reasoning or transcript). Why: `bc-drain-reviewer` sets `inheritSkills: false`, so it needs `bc-code-review`'s **Independent check before plan handoff** contract explicitly passed rather than relying on code-diff review rules alone.

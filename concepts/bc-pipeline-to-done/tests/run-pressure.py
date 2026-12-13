@@ -314,8 +314,8 @@ minimal_keys=['worktree','base_sha','issue','acceptance_matrix','changed_files',
 role_dir=CONCEPT/'body/agents'
 manifest=json.loads((WORKSPACE/'package.json').read_text())
 assert_((WORKSPACE/(manifest.get('pi-subagents',{}).get('agents') or [''])[0]).resolve()==role_dir.resolve(),'package.json does not ship the drain roles to pi-subagents')
-assert_(sorted(p.name for p in role_dir.iterdir())==sorted(f'{n}.md' for n in ['bc-drain-auditor','bc-drain-worker','bc-drain-reviewer']),'role folder holds non-role files pi-subagents would parse')
-role_names=['bc-drain-auditor','bc-drain-worker','bc-drain-reviewer']
+assert_(sorted(p.name for p in role_dir.iterdir())==sorted(f'{n}.md' for n in ['bc-drain-auditor','bc-drain-worker','bc-drain-planner','bc-drain-reviewer']),'role folder holds non-role files pi-subagents would parse')
+role_names=['bc-drain-auditor','bc-drain-worker','bc-drain-planner','bc-drain-reviewer']
 role_audit={}
 for name in role_names:
  rp=role_dir/f'{name}.md'; assert_(rp.is_file(),f'missing bundled role {name}')
@@ -326,7 +326,7 @@ for name in role_names:
  assert_('glossary.md' not in rt and 'load all skills' not in rt.lower(),f'{name} inherits generic context')
  budget=next((line.removeprefix('toolBudget: ') for line in rt.split('\n---',1)[0].splitlines() if line.startswith('toolBudget: ')),None)
  budget=json.loads(budget) if budget is not None else None
- expected_budget=None if name=='bc-drain-worker' else {'soft':10,'hard':12,'block':'*'}
+ expected_budget=None if name in {'bc-drain-worker','bc-drain-planner'} else {'soft':10,'hard':12,'block':'*'}
  assert_(budget==expected_budget,f'{name} has the wrong profile tool budget')
  role_audit[name]={'path':str(rp),'minimal':True,'replace_system_prompt':True,'inherit_project_context':False,'inherit_skills':False,'generic_plan_progress_reads':False,'tool_budget':budget}
 skill_text=issue_skill_text()

@@ -8,7 +8,9 @@ Kind: improvement
 Source: Owner request for the public drain contract, 2026-12-13.
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: approved for handoff by Claude Sonnet 5.5 after independent review and scoped verification, 2026-12-13
-Rounds: 2 blocking reviews, 0 replans
+Built by: antigravity · inherit
+Reviewed by: antigravity · inherit
+Rounds: 5 blocking reviews, 0 replans
 Held by: antigravity 1ce938aa since 2026-12-13 03:52 UTC
 Dependencies: none new
 Who else runs this: A local library with no remote resumes reviewed progress without remote writes. A service team with shared claims and a release gate continues independent work while a dependency plan is checked.
@@ -34,7 +36,19 @@ Who else runs this: A local library with no remote resumes reviewed progress wit
 
 ## Steps
 
-- [ ] **Define and exercise the bounded path.** Covers 1–6. Trace current contracts, freeze paired pressure cases before edits, then update the public driver, work-item source, recovery rules and separate planner-to-independent-review handoff. Freeze a restart between the two pre-dispatch writes: only one attempt record exists and no child launched. Require reconciliation before any dispatch, without granting a second automatic attempt. Test first and repeated returns, missing authority, review-loop stop, rejected plan, surviving and lost jobs, blocked dependents, unrelated drafts, caps, local-only and shared claims. Include an away fixture. Done when dry-run actions demonstrate one attempt, independent readiness and bounded continuation with no scope or authority expansion. Out of scope: live drains, release, private configuration, unrelated review changes.
+- [x] **Define and exercise the bounded path.** Covers 1–6. Trace current contracts, freeze paired pressure cases before edits, then update the public driver, work-item source, recovery rules and separate planner-to-independent-review handoff. Freeze a restart between the two pre-dispatch writes: only one attempt record exists and no child launched. Require reconciliation before any dispatch, without granting a second automatic attempt. Test first and repeated returns, missing authority, review-loop stop, rejected plan, surviving and lost jobs, blocked dependents, unrelated drafts, caps, local-only and shared claims. Include an away fixture. Done when dry-run actions demonstrate one attempt, independent readiness and bounded continuation with no scope or authority expansion. Out of scope: live drains, release, private configuration, unrelated review changes.
+
+  Notes: Pressure runs on `openai-codex/gpt-6.1-terra` (low) passed 6/6 candidate vs 0/6 current and 0/6 blind (`concepts/bc-pipeline-to-done/tests/pressure-bounded-replanning-results-2026-12-13.md`).
+
+  Review: approved by bc-drain-reviewer-spec 2026-12-13
+  Review: changes requested by bc-drain-reviewer-standards 2026-12-13
+  Review: approved by bc-drain-reviewer-spec 2026-12-13
+  Review: changes requested by bc-drain-reviewer-standards 2026-12-13
+  Review: approved by bc-drain-reviewer-standards 2026-12-13
+  Review: changes requested by bc-drain-reviewer-spec 2026-12-13
+  Review: approved by bc-drain-reviewer-standards 2026-12-13
+  Review: approved by bc-drain-reviewer-spec 2026-12-13
+  Gate: pass targeted checks (lint, work_index, portability, bc-pytest) at 25c9f56c 2026-12-13
 - [ ] **Verify and integrate.** Blocked by: Define and exercise the bounded path. Done when independent review, the new driver-to-planner `hands_off` edge, regenerated relationship views, consumer and documentation checks and the combined full gate pass. Out of scope: publication of a package or implementation of any queued items.
 
 ## Schedule

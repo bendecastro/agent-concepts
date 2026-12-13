@@ -55,6 +55,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Selects only items in work-ready, where bc-plan-to-pipeline publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining.
   Source: [body/source-work-items.md](body/source-work-items.md#eligibility)
 
+- hands off to `bc-plan-to-pipeline` — optional, when bounded agent-decided replanning on an in-scope work item.
+  Hands off only the replanning procedure in bc-plan-to-pipeline to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption.
+  Source: [body/SKILL.md](body/SKILL.md#bounded-replanning)
+
 - loads `bc-qmd` — required, when qmd is on PATH at preflight step 10.
   bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
   Source: [body/SKILL.md](body/SKILL.md)

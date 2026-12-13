@@ -113,6 +113,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Selects only items in work-ready, where bc-plan-to-pipeline publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining.
   Source: [bc-pipeline-to-done/body/source-work-items.md](../bc-pipeline-to-done/body/source-work-items.md#eligibility)
 
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): hands off to this concept — optional, when bounded agent-decided replanning on an in-scope work item.
+  Hands off only the replanning procedure in bc-plan-to-pipeline to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption.
+  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#bounded-replanning)
+
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)

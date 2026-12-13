@@ -1091,6 +1091,15 @@
       "reason": "The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level."
     },
     {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-plan-to-pipeline",
+      "relation": "hands_off",
+      "required": false,
+      "when": "bounded agent-decided replanning on an in-scope work item",
+      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#bounded-replanning",
+      "reason": "Hands off only the replanning procedure in bc-plan-to-pipeline to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption."
+    },
+    {
       "from": "bc-tdd",
       "to": "bc-plan-to-pipeline",
       "relation": "depends_on_contract",
