@@ -3265,3 +3265,6 @@ Use one schema for native and external replies, with separate evidenced late lea
 
 ## [2026-12-13] implement | overlap the drain baseline with building and review
 The driver starts an isolated starting-tree baseline without blocking compatible work; only landing waits for the recorded baseline and reconciled approvals. The integrated gate remains required before push.
+
+## [2026-12-13] test | overlapped baseline dry runs
+Terra low passed 5 of 5 candidate plans versus 0 of 5 full scenario grades without the body, including a fixed-port Go fixture. Live drain and full integration gate remain pending.

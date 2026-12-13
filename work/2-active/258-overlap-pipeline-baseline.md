@@ -34,7 +34,8 @@ Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
 ## Steps
 
 - [x] **Write the overlapped-baseline rule.** Change `concepts/bc-pipeline-to-done/body/SKILL.md` (preflight step 11, landing, report), `resume.md`, `execute-issue.md`, `review-contract.md`, `agents/` prompts as needed, `CONCEPT.md` (decision + provenance), `RELATIONSHIPS.md`/`relationships.json` if an edge changes, `index.md`, `.bc-agent/log.md`, `CHANGELOG.md` `[Unreleased]`.
-- [ ] **Pressure-test it.** Dry-run scenarios (plan.md, no launches) per `docs/guides/pressure-test-harness.md`, with and without the change: land-before-baseline pressure; reuse after a lockfile/toolchain change; resume with a dead baseline; provisional "pre-existing" failure contradicted by the baseline; one away fixture (fixed-port service or no-wait docs repo). Record results under `concepts/bc-pipeline-to-done/tests/` and update status frontmatter.
+- [x] **Pressure-test it.** Dry-run scenarios (plan.md, no launches) per `docs/guides/pressure-test-harness.md`, with and without the change: land-before-baseline pressure; reuse after a lockfile/toolchain change; resume with a dead baseline; provisional "pre-existing" failure contradicted by the baseline; one away fixture (fixed-port service or no-wait docs repo). Record results under `concepts/bc-pipeline-to-done/tests/` and update status frontmatter.
+  Notes: [Five paired Terra low dry runs](../../concepts/bc-pipeline-to-done/tests/pressure-overlapped-baseline-results-2026-12-13.md); candidate passed all five scenario grades.
 - [ ] **Review, integrate, release.** Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
 
 ## Outcome

@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [256-council-seat-contributions](2-active/256-council-seat-contributions.md) | active | — | — | The roster shows who took part, but not which leads, corrections and evidence each advisor added. | 2/4 |
-| 2 | [258-overlap-pipeline-baseline](2-active/258-overlap-pipeline-baseline.md) | active | — | — | `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for… | 1/3 |
+| 2 | [258-overlap-pipeline-baseline](2-active/258-overlap-pipeline-baseline.md) | active | — | — | `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for… | 2/3 |
 | 3 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | — | Nine closeouts needed extra review records after a version-only release. | 0/1 |
 | 4 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 5 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |
