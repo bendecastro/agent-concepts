@@ -6,11 +6,11 @@ Stage: now
 Blocked by: nothing
 Kind: feature
 Source: owner request, 2026-12-12
-Rounds: 4 blocking reviews, 1 replans
+Rounds: 5 blocking reviews, 1 replans
 Planned: bc-plan-to-pipeline 2026-12-12
 Plan review: independent re-reviewer (GPT-6.2 Sol), approved 2026-12-12
 Dependencies: none new
-Held by: pi 01a26c56 since 2026-12-12 23:54 UTC
+Waiting on owner: Use strict discovery credit or recover off-channel leads after validation? The historical replies embed leads in refinements. Recommend flagging distinct off-channel leads without ranking, using explicit chain verdicts and counting only the earliest valid attempt per seat in dispatch order, never crediting exposed repeats.
 Who else runs this: A service team can distinguish corroboration from discovery in a plan challenge. A mobile team can compare independent performance leads without rewarding proposal volume.
 
 ## Requirements
@@ -38,6 +38,8 @@ Direct councils retain their existing dispositions and no formal tier. A late di
 
 - [x] Define shared reporting and record rules for direct and chained councils, with reproducible examples.
 - [ ] **Review the state model** — Blocked by: nothing. Stories 1–2. Done when an independent reader has checked mixed response formats, missing evidence, ordering, duplicates and retry identity against the table and resolved omissions are recorded. Out of scope: implementation.
+  Review: changes requested by independent state reviewer 2026-12-12
+  Resolve how older or misplaced leads differ from refinements, how direct dispositions map to chain votes and abstentions, and which of two complete replies counts if a fallback saw peer evidence. Check missing or misaddressed replies, stable row identity, overlaps and direct and non-ranking outcomes in the same revision.
 - [ ] **Replay a cross-examination through both formats** — Blocked by: Review the state model. Stories 1–2. First exercise the actual documented schema and external JSON instructions with the same fixture, not a prose summary. Show the missing declared channel before changing it. Then align the late-lead channel, confirmation strength, explicit no-view and reason across the native schema, external packet and shared chain merge. Preserve separate attempts in the retry receipt in `bc-council-mode` and `bc-council-chain`. Done when retained inputs, decoded responses, merged rows, seat summary and parsed private JSON demonstrate the table outcomes, including reversed arrival order and no raw payload. Require a real structured-output exercise for native delivery, not only a permissive JSON parse; if the native harness is unavailable, leave this step unchecked, record the blocker and ask the owner how to proceed. Out of scope: another review pass, package/runtime redesign or new telemetry collection.
 - [ ] **Verify and close reporting** — Blocked by: Replay a cross-examination through both formats. Stories 1–2. Done when the scenarios in `concepts/bc-council-mode/tests/seat-contributions.md` cover the table, both formats yield the same ranked rows and attributions, restricted files remain solely in the approved destination, the historical comparison agrees with its private record, the conditions of the previous review are independently verified, tested status and evidence links are current, and the integrated gate passes. Reuse earlier artifacts where their inputs and rules did not change. Out of scope: another full council run, dashboard or model ranking.
 
