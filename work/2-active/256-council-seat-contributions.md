@@ -6,11 +6,12 @@ Stage: now
 Blocked by: nothing
 Kind: feature
 Source: owner request, 2026-12-12
-Rounds: 5 blocking reviews, 1 replans
+Rounds: 6 blocking reviews, 1 replans
 Planned: bc-plan-to-pipeline 2026-12-12
 Plan review: independent re-reviewer (GPT-6.2 Sol), approved 2026-12-12
 Dependencies: none new
-Held by: pi 01a26c56 since 2026-12-13 00:02 UTC
+Replanning: Two state reviews exposed order-dependent ratings and a conflict with structural performance audits — decides: owner
+Waiting on owner: Test a throwaway merge model first (recommended), or authorize a narrow rules fix despite the stop?
 Who else runs this: A service team can distinguish corroboration from discovery in a plan challenge. A mobile team can compare independent performance leads without rewarding proposal volume.
 
 ## Requirements
@@ -65,5 +66,13 @@ The initial review found no attribution for discoveries after the first pass. Th
 Owner choice (2026-12-12): replan before another fix. DECISION: use a structured replay, not a further prose-only patch. The revised requirements follow the lead through both formats, preserving the existing comparison and privacy rules. The remaining steps now check the state model, exercise the actual response boundary and verify the resulting report before release.
 
 The historical report and private record were produced. The integrated gate passed on the revised instructions, but the review remains blocked. No public release of these reporting changes yet.
+
+### 2026-12-13
+
+The first state review found unspecified handling for embedded leads, chain answers and multiple attempts. The owner chose flag-only for embedded leads. Keep that decision for undeclared properties and historical comments alike. Keep explicit chain votes and select the first valid attempt in launch order without credit for exposed repeats.
+
+The state recheck found a new sequence: a seat can submit conflicting strengths for one lead in either order or across channels. The tier must not depend on order. Keep evidence, count no conflicting late rating, and preserve the original pass-one rating without self-confirmation. The new performance rule also conflicts with the parent audit: when timing is unavailable, retain supported structural findings, disclose the gap and put measurement first.
+
+Owner choice: pending. Proposed change: exercise these outcomes in a disposable model with permuted replies and retries. Independently check the expected results, not the whole plan again. The structured delivery test remains mandatory.
 
 ## Outcome
