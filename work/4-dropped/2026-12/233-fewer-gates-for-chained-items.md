@@ -18,6 +18,8 @@ Who else runs this: a team whose gate takes an hour; a solo developer whose gate
 
 ## Steps
 
-- [ ] **Measure, then decide.** Blocked by: nothing. From the run records of the first queue drained with item 231, count the gates and releases that chains added and their elapsed time. Done when this item is dropped with that number, or has a reviewed state list and build steps with done-criteria. Out of scope: building.
+- [x] **Measure, then decide.** Blocked by: nothing. From the run records of the first queue drained with item 231, count the gates and releases that chains added and their elapsed time. Done when this item is dropped with that number, or has a reviewed state list and build steps with done-criteria. Out of scope: building.
 
 ## Outcome
+
+Dropped 2026-12-13 under the measurement decision above. In the 2026-12-10 local dashboard queue, a blocker closing at 22:28:41 UTC freed one dependent. The two gate calls lasted 59.2 s (22:27:17.887–22:28:17.073) and 52.8 s (23:47:08.310–23:48:01.109). The second run reused baseline evidence. One additional gate, no extra baseline execution, push or release. The first minute is the potential saving, not measured speedup; the combined final gate must remain. That does not justify changing claim, recovery and dependency rules. Reopen if a slow or publishing queue shows material repeated gate or release costs caused specifically by dependency crossings.
