@@ -4,8 +4,10 @@ Usage: stranger_rpc_driver.py PHASE PROMPT ANSWER QUIET_SECONDS LIMIT_SECONDS [P
 
 A long-lived RPC process is used instead of `pi -p` because the pipeline's background
 children wake the parent after its first reply; a print-mode process would already have
-exited. The first time the agent stops with a question (a `?`, or a "Reply `1`" choice; in the build phase, any stop at
-all) it receives ANSWER; up to two later questions receive FOLLOW_UP, a neutral go-ahead
+exited. A settled question (a `?` or a "Reply `1`" choice) gets an answer after two quiet
+seconds or QUIET_SECONDS, whichever is shorter. A first build stop without a question
+still uses QUIET_SECONDS, as does phase completion. The first reply uses ANSWER; up to
+two later questions receive FOLLOW_UP, a neutral go-ahead
 ($STRANGER_FOLLOW_UP replaces it, for a scripted owner who must keep a question open).
 Project AGENTS.md files load as they would for a stranger; the sandbox masks the global ones.
 STRANGER_PI (default `pi`) is split like a shell command, so it can name the pi_sandbox.py wrapper.
@@ -73,12 +75,20 @@ def main(argv):
     error = None  # errorMessage of the latest assistant message_end, while it stopped with "error"
     fatal = False
     while time.monotonic() - start < limit:
+        wait = min(5, quiet)
+        asked = False
+        if settled and answers < MAX_ANSWERS and error is None:
+            tail = final[-600:]
+            asked = "?" in tail or re.search(r"\b[Rr]eply\b[^\n]*`", tail) is not None
+            if asked:
+                deadline = min(last + min(2, quiet), start + limit)
+                wait = max(0, deadline - time.monotonic())
         try:
-            event = events.get(timeout=min(5, quiet))
+            event = events.get(timeout=wait)
         except queue.Empty:
-            if settled and time.monotonic() - last > quiet:
-                tail = final[-600:]
-                asked = "?" in tail or re.search(r"\b[Rr]eply\b[^\n]*`", tail) is not None
+            if asked and time.monotonic() - start >= limit:
+                continue
+            if asked or (settled and time.monotonic() - last > quiet):
                 if answers < MAX_ANSWERS and (asked or (phase == "build" and answers == 0)):
                     reply = answer if answers == 0 and answer else FOLLOW_UP
                     answers += 1

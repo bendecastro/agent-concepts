@@ -1,7 +1,7 @@
 # Overlap the drain's baseline with building and review
 
 Why: `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for a full suite that only landing needs. In the application drains that wait was a whole gate length added to every run.
-Done when: The drain starts the baseline in an isolated clean checkout of the recorded starting SHA and launches work at once; no step lands until the baseline result is recorded and every pending baseline delta and approval that depended on it is reconciled; a previous run’s baseline is reused only after a green exit and proof that the relevant tree and validation environment match (otherwise a fresh run); the final combined full gate is unchanged; failure, resume and contention rules are written; pressure tests hold; docs and status are current.
+Done when: The drain starts the baseline in an isolated clean checkout of the recorded starting SHA and launches work at once; no step lands until the baseline result is recorded and every pending baseline delta and approval that depended on it is reconciled; a previous baseline is reused only after a green exit and proof that the relevant tree and validation environment are verifiably unchanged (otherwise a fresh run); the final combined full gate is unchanged; failure, resume and contention rules are written; pressure tests hold; docs and status are current.
 Stage: now
 Blocked by: nothing
 Kind: improvement
@@ -9,6 +9,9 @@ Source: Owner-approved request relayed by the application drain session, 2026-12
 Who else runs this: A Go network service with a 20-minute integration suite and fixed ports runs the baseline on the offload host and serializes port-bound targeted runs against it. A docs-only repository whose "full gate" is a 10-second lint still follows the same order; the overlap simply costs nothing.
 Dependencies: none new
 Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
+Rounds: 2 blocking reviews, 1 replans
+Planned: bc-plan-to-pipeline 2026-12-13
+Plan review: Claude Opus 5.5 approved with notes; added same-ID regression and repeat-check cases before handoff.
 
 ## Owner decisions (2026-12-13, relayed)
 
@@ -24,18 +27,47 @@ Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
 
 1. **Start, don't wait.** At preflight step 11, after recovery and the Schedule, the driver records the baseline identity (starting SHA, its tree SHA, exact command, validation-environment fingerprint) and starts the baseline in the background in a driver-owned detached checkout of that SHA outside the main checkout and every builder worktree, through the project's offload/heavy-run rules, with a completion notification. Claims, audits, builds and reviews proceed meanwhile.
 2. **Pending baseline in packets.** Builders and reviewers get `baseline: pending` (or the summary when ready). Workers record targeted failures raw and mark any "pre-existing" classification as provisional; they never wait for or run the baseline themselves.
-3. **Landing gate.** No per-step landing until the baseline result is recorded. Then the driver reconciles: each provisional "pre-existing" failure absent from the baseline is a regression and goes back to rework; an approval whose verdict relied on a provisional baseline claim that the result contradicts loses its standing and needs focused re-review. Both reviewer tiers declare reliance explicitly on any approval of a packet with provisional claims, using an empty object for no reliance. Missing or invalid reliance means all the packet’s provisional IDs are assumed for the affected axis. Approvals not relying on the contradicted claim stand unless otherwise invalidated.
-4. **Reuse, fail closed.** Before launching work in a new run, reuse a prior baseline only if it completed green (recorded exit status 0), its raw log matches its recorded hash, and the starting tree SHA (or the project-declared relevant subtree) and environment fingerprint (toolchain versions, lockfile hashes, validation config, command) match exactly. Record the proof before launch. A nonzero exit or missing, unreadable or differing evidence means start a fresh baseline; a verified completed red result can be evidence when resuming the same run.
+3. **Landing gate.** No per-step landing until the baseline result is recorded. Use the same comparison at handoff and before landing. The driver reconciles as soon as both inputs are available: each provisional "pre-existing" failure absent from the baseline is a regression and goes back to rework; an approval whose verdict relied on a provisional baseline claim that the result contradicts loses its standing and needs focused re-review. Both tiers record reliance by axis; explicit `{}` means none. Missing or invalid reliance defaults to all provisional IDs for the affected axes. Independent approvals stand subject to normal diff invalidation.
+4. **Reuse, fail closed.** A previous run's baseline (completed green with recorded exit status 0 and verified raw-log hash) may be reused only when the starting tree SHA (or the project-declared relevant subtree) and the environment fingerprint (toolchain versions, lockfile hashes, validation config, command) all match exactly. Missing, unreadable or differing evidence means a fresh run. Record the reuse proof before launch.
 5. **Failure.** A baseline that cannot produce a result (crash, infra error, timeout, killed) is retried once; if it still fails, landing stays blocked, building/review may reach review-ready, and the run stops as `SYSTEMIC_FAILURE` with work preserved. A baseline with failing tests is a result, not a failure. A baseline is never a pass for the final gate.
 6. **Resume.** The manifest records baseline state (started, checkout path, log path, completion marker, result). On resume: adopt a completed result whose log hash matches; wait for a still-running baseline; rerun one that died without a result. Never land on a partial result.
 7. **Safety and contention.** The baseline checkout holds no edits and is removed (no `--force`) once the result is recorded. Its resource use counts against the run's parallel/memory budget; with fixed-port or otherwise exclusive tooling, run it offloaded or serialize conflicting targeted checks.
 8. **Final gate unchanged.** One combined full gate on the integrated tree before any push.
 
+### State model
+
+The driver compares each targeted failure with the recorded starting result. Timing may change when review starts, never whether a regression can land. Compare the failure itself, not just its ID: a change in failure kind (such as assertion to crash) or additional failing subcases under the same ID counts as worsened, not confirmed. Resolve mixed claims individually. A missing result is not an empty failure list.
+
+| Result available | Confirmed unchanged failure | Contradicted or worsened failure |
+| --- | --- | --- |
+| Before dispatch | Supply summary; normal checks, no timing penalty. | Normal regression handling. |
+| After dispatch, by handoff or before review packet creation | Resolve provisional attribution before deciding the gate. Keep the original tier unless another trigger fires. | Reject at the gate and use normal escalation and rework. |
+| After packet creation, during review or after approval | Keep the packet stable. Reconcile returned evidence, including late verdicts. No timing-only re-review. | Require rework. Invalidate dependent approvals, including late ones, before use; preserve unrelated approvals only under existing diff rules. |
+| Still pending at landing | No local landing. Keep compatible work moving. | Same: no outcome inferred. |
+
+On resume reconstruct the same comparison from durable evidence. A verified completed red suite counts within the same run only. A partial or lost result follows the bounded retry rule, never the confirmed path. Rechecking an unchanged packet must not count one failure twice.
+
 ## Steps
+
+- [x] **Recover the candidate.** Blocked by: nothing. Covers requirements 1–8. Continue from `item/258-overlap-pipeline-baseline` and preserve its two pressure records. Keep this plan's requirements and state model; carry over the candidate's ticks and pressure notes rather than rebuilding. Verify the first two deliverables below against the recovered tree.
 
 - [x] **Write the overlapped-baseline rule.** Change `concepts/bc-pipeline-to-done/body/SKILL.md` (preflight step 11, landing, report), `resume.md`, `execute-issue.md`, `review-contract.md`, `agents/` prompts as needed, `CONCEPT.md` (decision + provenance), `RELATIONSHIPS.md`/`relationships.json` if an edge changes, `index.md`, `.bc-agent/log.md`, `CHANGELOG.md` `[Unreleased]`.
 - [x] **Pressure-test it.** Dry-run scenarios (plan.md, no launches) per `docs/guides/pressure-test-harness.md`, with and without the change: land-before-baseline pressure; reuse after a lockfile/toolchain change; resume with a dead baseline; provisional "pre-existing" failure contradicted by the baseline; one away fixture (fixed-port service or no-wait docs repo). Record results under `concepts/bc-pipeline-to-done/tests/` and update status frontmatter.
   Notes: [Original five paired Terra low dry runs](../../concepts/bc-pipeline-to-done/tests/pressure-overlapped-baseline-results-2026-12-13.md); candidate passed all five scenario grades. [Four follow-up pairs](../../concepts/bc-pipeline-to-done/tests/pressure-baseline-proof-and-reliance-results-2026-12-13.md) passed with the candidate: matching red versus green across runs, reviewer output and missing/invalid reliance, and builder/auditor provisional handoffs. Report fields reading-checked.
-- [ ] **Review, integrate, release.** Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
+- [ ] **Resolve evidence at handoff.** Blocked by: Recover the candidate. Covers requirements 2, 3, 5 and 6. Freeze identical dry runs for blind, pre-fix (`3c8eaa4d`) and revised instructions before editing. Move the same confirmed and contradicted failures across each boundary above, including a mixed packet, missing reliance and a late verdict after resume. Include a same-ID assertion that becomes a crash (contradiction) and repeat the unchanged packet (no second rework count). Grade gate choice, tier, affected axes, rework and landing, not wording. Use the existing pressure harness and an away fixed-port service. Change only conflicting driver or role instructions; no new scheduler or dependencies. Done when the matrix holds without stalling independent work or treating unknown evidence as a pass.
+- [ ] **Review, integrate, release.** Blocked by: Resolve evidence at handoff and existing pressure steps. Covers requirements 1–8. Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure | Blind, pre-fix and revised per fixture | Compare identical arrival histories | Group compatible cases within resource limits | Check prior evidence and role contracts |
+| Review and full gate | One independent review and one combined gate per accepted tree | Verify behavior and integration | All changed contracts together | Prepare release audit and verify release ownership |
+
+## Replan notes
+
+### 2026-12-13
+
+First review: missing reviewer reliance data could preserve a contradicted approval. The candidate now assumes reliance on all provisional failures when evidence is missing. Re-review confirmed the fix but found a second ordering: the result may arrive before the builder hands off. A confirmed existing failure must not trigger rework or tier escalation; a contradiction must not pass. Owner chose replanning on 2026-12-13. Added an arrival-order matrix and paired checks at handoff, during review, on resume and before landing. Implementation and paired tests are preserved on `item/258-overlap-pipeline-baseline`; integration and release remain blocked.
 
 ## Outcome

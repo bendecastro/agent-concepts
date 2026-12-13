@@ -3260,6 +3260,12 @@ Added comparable seat summaries, late-lead credit and private record routing for
 ## [2026-12-12] implement | retain chained late leads and workflow measurements
 Collect in-scope cross-exam leads separately and check citations and duplicates before ranking, without changing pass-one credit or thresholds. Capture permitted attempt metadata before reducing workflow results; update pressure scenarios for both paths.
 
+## [2026-12-13] implement | pause baseline overlap for replanning
+Two reviews identified missing approval evidence and a result arriving before builder handoff. The candidate stays on its branch pending the owner's decision.
+
+## [2026-12-13] implement | replan baseline arrival order
+The approved active plan compares handoff, review and landing outcomes across identical failure histories. Preserve the existing candidate and test a changed failure under the same ID and a repeated packet.
+
 ## [2026-12-13] implement | align council cross-exam delivery and attribution
 Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.
 
@@ -3271,3 +3277,5 @@ Terra low passed 5 of 5 candidate plans versus 0 of 5 full scenario grades witho
 
 ## [2026-12-13] implement | fail closed on baseline reuse and reviewer reliance
 Require verified exit 0 for reuse across runs; retain same-run red evidence. Reviewers declare reliance at either tier, and missing or invalid reliance defaults to all provisional IDs for the affected axis. Four paired Terra low cases passed with the candidate; report fields were reading-checked.
+## [2026-12-13] implement | answer explicit stranger-test questions sooner
+Recognized questions and reply choices now receive an answer after two quiet seconds, without shortening phase completion or the silent first-build fallback. The focused driver tests cover timing, resumed activity, the answer cap, phase limits and provider failures; live verification remains with the integrating session.
