@@ -11,7 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
-- Pipeline drains run the starting-tree baseline alongside builds and reviews. Local landing waits for the recorded result and any dependent review reconciliation; the final combined gate still runs before push.
+- Pipeline drains run the starting-tree baseline alongside builds and reviews. Only a verified green baseline can be reused across runs. Local landing waits for the recorded result and review reconciliation; missing or invalid reliance is treated as reliance on every provisional failure for that review axis. The final combined gate still runs before push.
 
 ## [0.16.6] - 2026-12-13
 

@@ -20,7 +20,7 @@ Each reviewer receives only these paths, its assigned scope, and—on re-review�
 
 Read the packet; **do not re-derive it**. The driver has already computed status, the diff, and the changed-file set deterministically at the pre-review gate, so `git status`, `git diff`, and changed-file enumeration are wasted duplication. Reading repository files for context remains unrestricted within your tool-call budget. The packet is authoritative and complete: do not request generic `plan.md`, `progress.md`, or similarly conventional artifacts unless the driver explicitly supplied them; their absence is not a review blocker.
 
-With `baseline: pending`, review the raw targeted results now; do not wait for or run the baseline. If your verdict relies on a provisional pre-existing failure claim, record the failing ID under `baseline_reliance` in the verdict so the driver can reconcile it before landing. Why: only approvals relying on contradicted claims need invalidation for that reason.
+With `baseline: pending`, review the raw targeted results now; do not wait for or run the baseline. If the packet carries any provisional pre-existing claims, report reliance explicitly in each approval as specified under Output, so the driver can reconcile it before landing.
 
 ## Review tiers
 
@@ -72,7 +72,9 @@ Return only strict compact JSON (no Markdown, walkthrough, `Correct` section, su
 }
 ```
 
-A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and a top-level `"axes_covered": ["spec", "standards"]`. For an approval relying on provisional claims, add `"baseline_reliance": {"spec": ["<failing ID>"]}` with only the relying axes and their IDs. Omit it otherwise. No other key is permitted.
+A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and a top-level `"axes_covered": ["spec", "standards"]`.
+
+At either tier, an `approved` verdict for a packet with any provisional claims must include a top-level `"baseline_reliance": {"spec": ["<failing ID>"]}`. Include only covered axes that relied on a claim, each with a nonempty array of its relied-on provisional IDs from this packet. Use `"baseline_reliance": {}` explicitly when none relied. Omit the field for other verdicts or if the packet has no provisional claims. No other key is permitted.
 
 `approved` requires an empty `findings` array. `changes_requested` requires at least one Critical or Important finding; Minor findings may accompany that material finding but never determine the verdict. Omit minor-only observations from this gate rather than making approval ambiguous. Findings must be actionable and evidence-backed; missing evidence is not itself proof of a defect unless the contract requires that evidence.
 
@@ -86,10 +88,10 @@ On the work-item source the driver records each verdict as a `Review:` line in t
 
 ## Standing approval and selective re-review
 
-An approval is a durable record bound to the exact diff it examined, not a one-time event. Carry any `baseline_reliance` IDs into the corresponding axis record:
+An approval is a durable record bound to the exact diff it examined, not a one-time event. For a packet containing provisional claims, carry the resolved `baseline_reliance` IDs into each approval's axis record. An axis omitted from a valid object has no reliance. If the object is missing, is not an object, or names an axis the verdict does not cover, assume reliance on all provisional IDs in the packet for each covered axis. If an individual covered axis has an invalid value (not a nonempty array of the packet's provisional IDs), assume reliance on all those IDs for that axis. Never treat missing or invalid evidence as explicit non-reliance.
 
 ```json
-{"axis": "spec", "round": 1, "diff_sha256": "<packet diff hash>", "verdict": "approved"}
+{"axis": "spec", "round": 1, "diff_sha256": "<packet diff hash>", "verdict": "approved", "baseline_reliance": ["<failing ID>"]}
 ```
 
 After each rework round the driver computes the new reviewed diff and evaluates invalidation **per axis, deterministically from the diff delta**—never from a model's judgment:

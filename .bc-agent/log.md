@@ -3268,3 +3268,6 @@ The driver starts an isolated starting-tree baseline without blocking compatible
 
 ## [2026-12-13] test | overlapped baseline dry runs
 Terra low passed 5 of 5 candidate plans versus 0 of 5 full scenario grades without the body, including a fixed-port Go fixture. Live drain and full integration gate remain pending.
+
+## [2026-12-13] implement | fail closed on baseline reuse and reviewer reliance
+Require verified exit 0 for reuse across runs; retain same-run red evidence. Reviewers declare reliance at either tier, and missing or invalid reliance defaults to all provisional IDs for the affected axis. Four paired Terra low cases passed with the candidate; report fields were reading-checked.
