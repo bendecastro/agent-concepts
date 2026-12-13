@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [259-fast-stranger-replies](2-active/259-fast-stranger-replies.md) | active | — | — | The published-package exercise waited ten minutes to answer a push question because the same timer protects background work. | 0/2 |
+| 1 | [259-fast-stranger-replies](2-active/259-fast-stranger-replies.md) | active | — | — | The published-package exercise waited ten minutes to answer a push question because the same timer protects background work. | 1/2 |
 | 2 | [258-overlap-pipeline-baseline](2-active/258-overlap-pipeline-baseline.md) | active, replanning | — | — | `bc-pipeline-to-done` runs the full baseline on the starting base before the first launch (preflight step 11), so every builder, auditor and reviewer waits for… | 0/3 |
 | 3 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | — | Nine closeouts needed extra review records after a version-only release. | 0/1 |
 | 4 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |

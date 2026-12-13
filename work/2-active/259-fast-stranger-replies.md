@@ -11,7 +11,7 @@ Held by: pi 01a26c56 since 2026-12-13 01:03 UTC
 
 ## Steps
 
-- [ ] Separate explicit-question timing from phase completion in the RPC driver. Cover question and choice timing, cancellation on resumed work, silent build fallback, answer cap and provider errors with targeted checks.
+- [x] Separate explicit-question timing from phase completion in the RPC driver. Cover question and choice timing, cancellation on resumed work, silent build fallback, answer cap and provider errors with targeted checks.
 - [ ] Verify timing against the prior driver and run the integrated gate. Leave the live release exercise unchanged.
 
 ## Outcome

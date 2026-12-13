@@ -3265,3 +3265,6 @@ Two reviews identified missing approval evidence and a result arriving before bu
 
 ## [2026-12-13] implement | align council cross-exam delivery and attribution
 Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.
+
+## [2026-12-13] implement | answer explicit stranger-test questions sooner
+Recognized questions and reply choices now receive an answer after two quiet seconds, without shortening phase completion or the silent first-build fallback. The focused driver tests cover timing, resumed activity, the answer cap, phase limits and provider failures; live verification remains with the integrating session.
