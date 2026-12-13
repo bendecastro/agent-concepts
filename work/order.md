@@ -2,6 +2,7 @@
 2. 256-council-seat-contributions
 3. 259-fast-stranger-replies
 3. 258-overlap-pipeline-baseline
+3. 261-reuse-gate-and-release-timings
 2. 254-ignore-release-only-review-drift
 1. 248-grade-what-the-rule-protects
 1. 253-budget-queued-worker-checks
