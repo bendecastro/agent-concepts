@@ -11,6 +11,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- Pi subagent launches combine the required disclosure and applicable time estimates in one message before dispatch. An unchanged success receipt no longer produces a second message; failures, material updates, requested status and final handoffs remain visible.
+
 - Review rechecks start with the fix, earlier findings and plausible regressions, even in the first round. New evidence, a changed shared assumption or a binding requirement can still widen the review. Required independent approvals and loop stops are unchanged.
 
 - Pipeline drains run the starting-tree baseline alongside builds and reviews. Only a verified green baseline can be reused across runs. The driver reconciles failure evidence as soon as the baseline and handoff are both available, checks failure details (not just IDs), and rechecks dependent approvals, including late verdicts. Local landing waits for the recorded result and reconciliation; missing or invalid reliance is treated as reliance on every provisional failure for that review axis. The final combined gate still runs before push.

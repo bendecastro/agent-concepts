@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [265-combine-launch-updates](2-active/265-combine-launch-updates.md) | active | — | — | Twice in one session a second status message repeated the launch seconds later. | 0/1 |
+| 1 | [265-combine-launch-updates](2-active/265-combine-launch-updates.md) | active | — | — | Twice in one session a second status message repeated the launch seconds later. | 1/1 |
 | 2 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 0/1 |
 | 3 | [262-codex-stranger-task](1-ready/262-codex-stranger-task.md) | ready | — | — | The fresh-install check lists installed plugins and exercises hooks. | 0/2 |
 | 4 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |

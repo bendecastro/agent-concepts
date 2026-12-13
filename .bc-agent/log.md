@@ -3318,3 +3318,6 @@ Filed the independently approved plan for one automatic planning attempt per eli
 
 ## [2026-12-13] implement | start combined launch updates
 Track the selected reflection proposal for one dispatch update rather than two.
+
+## [2026-12-13] implement | combine Pi subagent launch updates
+Keep the run and routing disclosure with applicable estimates in one pre-dispatch message. In frozen Terra-low replays, blind and current repeated an unchanged receipt; the candidate did not and kept failures and later updates visible. No deployment.

@@ -10,6 +10,8 @@ ${XDG_STATE_HOME:-$HOME/.local/state}/bc-swarm/<YYYY-MM-DD>-<slug>/
 
 `mkdir -p` it **before** dispatch. The parent, harness, or authorized writer needs the destination ready before it can save a result. The manifest goes at `manifest.md` in that root. Why not `/tmp`: a reboot clears it mid-run, taking the manifest, logs and worktree with it; the state directory survives reboots and stays on this machine. Old run folders are removed automatically after 7 days (where the machine runs a cleanup job; check its agent instructions), so do not clean them by hand, and promote anything needed longer out of the run folder.
 
+Put the required launch disclosures and, when applicable, rough estimates for the child work and the overall goal in one chat message before dispatch. If the receipt only confirms what you just announced, record it as usual without sending a second message. Still report launch failures and material changes, answer requested status, and give the final handoff.
+
 ## Fan-out
 
 Run the project's or machine's storage health check, if one exists (check the project's and machine's agent instructions and docs), before multi-worker launch or managed worktree creation; stop/report on critical or unknown health, or if an existing check cannot run. If no storage health check is configured, skip it and note that in one line in the report. Why: harness-managed isolation still allocates storage.
