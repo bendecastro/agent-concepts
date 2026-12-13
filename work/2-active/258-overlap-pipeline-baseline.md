@@ -9,7 +9,8 @@ Source: Owner-approved request relayed by the application drain session, 2026-12
 Who else runs this: A Go network service with a 20-minute integration suite and fixed ports runs the baseline on the offload host and serializes port-bound targeted runs against it. A docs-only repository whose "full gate" is a 10-second lint still follows the same order; the overlap simply costs nothing.
 Dependencies: none new
 Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 1 replans
+Replanning: Verify current checkout state and correct late-verdict evidence — decides: owner
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: Claude Opus 5.5 approved with notes; added same-ID regression and repeat-check cases before handoff.
 
@@ -68,5 +69,9 @@ On resume reconstruct the same comparison from durable evidence. A verified comp
 ### 2026-12-13
 
 First review: missing reviewer reliance data could preserve a contradicted approval. The candidate now assumes reliance on all provisional failures when evidence is missing. Re-review confirmed the fix but found a second ordering: the result may arrive before the builder hands off. A confirmed existing failure must not trigger rework or tier escalation; a contradiction must not pass. Owner chose replanning on 2026-12-13. Added an arrival-order matrix and paired checks at handoff, during review, on resume and before landing. Implementation and paired tests are preserved on `item/258-overlap-pipeline-baseline`; integration and release remain blocked.
+
+### 2026-12-13
+
+After the first replan, review found that rework could write while a reviewer was still reading, and recovery discarded verifiable approvals. The candidate now queues fixes but holds writes and preserves verified records. The next review found that staging an edit or adding an unrelated untracked file can leave a matching diff: never reuse approvals on that proof alone. The away resume plan also queues rework after the late verdict rather than before; its reported pass is unsupported. Owner choice pending. Proposed: check status at resume, require fresh review on drift while protecting readers, correct the grade and rerun the affected histories. Release excluded by owner.
 
 ## Outcome
