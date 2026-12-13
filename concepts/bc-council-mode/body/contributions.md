@@ -8,6 +8,12 @@ The parent adds **Seat contributions** to the final report or memo, even if part
 
 Use the existing reports, claim matrix, verification and harness records; no extra model calls or passes. Explain material differences in scope, assignments or evidence and telemetry coverage. No leaderboard or overall score; the council's ranking and verification rules stay unchanged.
 
+## Lead attribution
+
+Only the declared `newLeads` channel can introduce a distinct later lead. Match against existing rows and other leads before crediting it. For each distinct supported later-only row, record `pass1_seats: []` and null origin, with one `later_lead` per independent proposing seat. Equivalent evidence or repeat delivery by the same seat earns no extra event. A separate supported proposal by another seat matching an unrelayed earlier row gets one `cross_exam_confirmation` (raised unrelayed), not discovery credit. A supported refinement stays on the original claim with its own credit. Do not credit repetition or self-confirmation.
+
+Record missing legacy channels, malformed entries and unsupported evidence as limitations without discarding unrelated valid work. For a distinct idea found outside `newLeads` (including undeclared properties and historical comments), flag it for follow-up in `limitations`, naming the seat and channel where safe. Do not create a row, rank it, grant discovery credit, or make another call. Keep excluded findings separate.
+
 ## Record destination
 
 Check the report's output gate and the user's restrictions before writing either output. Do not copy secrets, sensitive locations, raw transcripts, payloads or private metadata into a wider audience; redact from both outputs as needed. Choose where to write `council-contributions.json` in this order:

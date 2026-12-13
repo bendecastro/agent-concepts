@@ -3259,3 +3259,6 @@ Added comparable seat summaries, late-lead credit and private record routing for
 
 ## [2026-12-12] implement | retain chained late leads and workflow measurements
 Collect in-scope cross-exam leads separately and check citations and duplicates before ranking, without changing pass-one credit or thresholds. Capture permitted attempt metadata before reducing workflow results; update pressure scenarios for both paths.
+
+## [2026-12-13] implement | align council cross-exam delivery and attribution
+Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.

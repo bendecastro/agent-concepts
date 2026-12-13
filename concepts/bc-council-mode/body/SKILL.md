@@ -34,10 +34,10 @@ Pass 1 is independent reports. Pass 2 is one cross-exam. Run Pass 3 only when `-
 3. Launch one async workflow script for Pass 1 with the script inside the call: `subagent({ async: true, options: { script: "<js using runs.all>" } })`. Do not use the `workflow: true` form, which needs a separate ```` ```js workflow ```` block in the same reply; when that block goes missing the launch fails with no advisors run. Use stable keys, `phase: "Council pass 1"`, concise labels, and a distinct report path in the run folder per advisor. Apply Pi output capture from `bc-durable-subagents` to the effective tools on each launch or resume. If that guidance is unavailable, disable automatic binding with `output: false` and save each full advisor result yourself. Set `context` only when the profile context is known or a fallback rule requires it.
 4. Return one aggregate Pass 1 receipt. In direct and chained councils, use the [capture-time attempt rule](references/pass-contracts.md#pass-1-aggregate-receipt) for every pass and fallback, even when the chain uses its own report format. On completion, tell the user completion count, agreement count, dispute count, and whether Pass 2 is needed.
 5. Synthesize the claim matrix in the parent: agreements, disputed claims, missing proof, owner decisions, and usually up to five material relay claims per advisor to bound their reading. Relay more only if you can name what the extra claims could change; keep the packet concise. Mark a claim an advisor neither proposed nor received as unexamined by that advisor, not disputed.
-6. For Pass 2, tell the user which claims are relayed and why they matter. Resume each advisor with a curated challenge packet. In the `runs.all` script each resume entry has the shape `{ key: "cross-<advisor>", resume: "<Pass 1 runId>", task: "<challenge packet>", output: capture }`: `capture` is the distinct bound path or `false` from step 3. The run id goes in `resume` (not `id`), and the entry excludes `agent` and rejects `gate`. Record each new run id; Pass 3 resumes those latest ids with new stable keys.
+6. For Pass 2, tell the user which claims are relayed and why they matter. Resume each advisor with the [Pass 2 challenge packet](references/pass-contracts.md#pass-2-challenge) for its runner and council type. In the `runs.all` script each resume entry has `{ key: "cross-<advisor>", resume: "<Pass 1 runId>", task: "<challenge packet>", output: capture }`, plus `outputSchema: pass2OutputSchema` for native Pi. `capture` is the distinct bound path or `false` from step 3. Use `resume` (not `id`); do not add `agent` or `gate`. Record each new run id; if Pass 3 is authorized, resume the latest usable ids with new keys and the same packet rules.
 7. Stop at convergence, pass cap, failed fallback, or user interruption. The parent writes the final memo.
 
-If an advisor is not resumable, run the same profile fresh with its Pass 1 report and challenge packet. Label it a fresh-context fallback, not true cross-exam.
+If an advisor is not resumable, run the same profile fresh with its Pass 1 report and challenge packet. Label it a fresh-context fallback, not true cross-exam. Preserve the failed resume as a separate attempt before a fallback; a new attempt is not a new seat.
 
 Do not set `clarify`, `worktree`, `gate`, tool budgets, or tight usage budgets on advisors. Bound work through the roster, pass cap, and report length.
 
@@ -55,6 +55,6 @@ The memo states:
 - confidence and what would change the decision
 - roster, passes, fallbacks, and known advisor context modes
 
-Add the [seat contributions and record](contributions.md).
+For direct councils, deduplicate supported `newLeads` against the claim matrix by claim and direction, not title. Keep existing dispositions and no formal tier. Apply the [lead attribution and seat record rules](contributions.md) in both council types.
 
 Identify advisors by profile name. State when fallback `oracle` was forked and context-aware. Escalate to a writer only after the memo and only when the user requests it.

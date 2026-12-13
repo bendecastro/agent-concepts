@@ -47,7 +47,7 @@ Units: <ledger unit IDs, or "new" with surface × boundary × subsystem × attac
 Strength: Strong | Worth verifying | Weak
 ```
 
-Duplicate rule: candidates with the same source-derived root cause are one (`bc-security-audit`'s consolidation). The same location with a different root cause or outcome is two candidates. Add every new unit to the ledger at merge.
+Duplicate rule: candidates with the same source-derived root cause are one (`bc-security-audit`'s consolidation). The same location with a different root cause or outcome is two candidates. Add every new unit to the ledger at merge, including units from declared in-scope late leads. Queue supported late leads; leave unsupported units unresolved and disclose the gap subject to the Output gate.
 
 ## Verdict rule
 

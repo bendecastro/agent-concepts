@@ -45,7 +45,7 @@ Duplicate rule: candidates targeting the same root mechanism with the same modul
 
 ## Agreement rule
 
-Rank candidates by verified code evidence, not vote count alone:
+Apply the parent audit's measurement rule to late leads as well as pass-1 candidates. If timing is unavailable, keep supported Structural findings, disclose why measurement could not run, and put a way to measure a named journey first. Rank candidates by verified code evidence, not vote count alone:
 
 - **Strong:** more than half of N rate it Strong, its scaling/I/O cost holds at target scale, and no advisor holds an unanswered evidence-backed dispute.
 - **Worth exploring:** more than half of N confirm it at any strength, or it would be Strong but carries an open trade-off dispute (for example cache invalidation or complexity cost).
