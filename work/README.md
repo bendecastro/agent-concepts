@@ -31,6 +31,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [263-clean-python-stranger-check](1-ready/263-clean-python-stranger-check.md) | ready | — | — | A historical stranger run imported Hypothesis from the host. | 0/3 |
 | 6 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 7 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |
+| 8 | [266-remove-qmd](1-ready/266-remove-qmd/plan.md) | ready | — | — | Retiring the `bc-qmd` skill and removing all `qmd` assumptions from consumer skills, project scaffolding, wiki lint, deploy aliases, and relationship graphs so… | 0/2 |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 184

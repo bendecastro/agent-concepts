@@ -3330,3 +3330,6 @@ Audited incoming and outgoing edges for `bc-pipeline-to-done` and `bc-plan-to-pi
 
 ## [2026-12-13] test | verify bounded replanning integration and consumers
 Targeted checks passed on the integrated Step 2 diff: `scripts/lint.py` (0 errors), `scripts/portability-check.py` (exit 0), `work_index.py --check` (exit 0), and 19 targeted relationship/lint/manifest/work-index test files (`497 passed, 5 skipped, 16 subtests passed` in one run). Combined full gate deferred to the driver post-landing batch gate.
+
+## [2026-12-13] implement | plan qmd removal
+Drafted `work/1-ready/266-remove-qmd/` (`requirements.md` and `plan.md`) to delete `concepts/bc-qmd/`, strip `qmd` hooks and checks from consumer skills, scaffold, and `wiki_lint.py`, and update packaging, `README.md`, `CHANGELOG.md`, `relationships.json`, and generated docs/manifests; verified with `bc-drain-reviewer`, `work_index.py --check`, and `scripts/lint.py` (exit 0).
