@@ -12,7 +12,6 @@ Planned: bc-plan-to-pipeline 2026-12-13
 Planned by: antigravity · inherit
 Plan review: approved for handoff by bc-drain-reviewer, 2026-12-13
 Dependencies: none new
-Held by: muse-code seaglass-culmination since 2026-12-13 23:03 UTC
 
 ## Steps
 
@@ -42,6 +41,7 @@ Held by: muse-code seaglass-culmination since 2026-12-13 23:03 UTC
   Review: approved by bc-drain-reviewer-spec 2026-12-13
   Review: approved by bc-drain-reviewer-standards 2026-12-13
   Gate: pass lint, release check and targeted 4 test files at 5a21824b 2026-12-13
+  Gate: pass scripts/gate at ce83128a (tree 7186de64) 2026-12-13
 
 ## Schedule
 
@@ -51,3 +51,7 @@ Held by: muse-code seaglass-culmination since 2026-12-13 23:03 UTC
 | Local full gate (~7 min per AGENTS.md Step costs) | 1 | Final integrated verification after step 2 regeneration | Yes, single end-of-item gate | Draft commit message and `.bc-agent/log.md` entry |
 
 ## Outcome
+
+Removed the `bc-qmd` skill and every consumer qmd hook. Step 1 (`5a21824b`) stripped qmd preflight, search, registration and `--qmd-entry` handling from `bc-pipeline-to-done`, `bc-triage`, `bc-setup-project` (including the scaffold vault read-path block, kept byte-identical to the `bc-wiki-maintain` mirror, and a dated `MIGRATIONS.md` entry) and `bc-wiki-maintain` (including `wiki_lint.py`), with the four named test files updated (254 passed). Step 2 (`ce83128a`) deleted `concepts/bc-qmd/`, removed the deploy alias, README/workflows/index entries, rewrote the setup-to-wiki relationship edge, regenerated the derived manifests and views, and recorded the CHANGELOG Removed entry; lint exits 0 and the release check accepts the entry. Both steps passed Tier 2 Spec and Standards approval with no findings. The combined `scripts/gate` on `ce83128a` (tree `7186de64`) passed lint, portability and the full suite (1089 passed, 5 skipped). The starting-tree baseline was red for one pre-existing lint error (the `bc-qmd` deploy symlink absent on the integrating host); deleting the concept removed its cause. Host teardown, other repositories and a versioned release remain separate work.
+
+Spent: not measured (no agent session for this item was found)
