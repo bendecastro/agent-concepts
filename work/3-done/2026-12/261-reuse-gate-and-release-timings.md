@@ -5,7 +5,7 @@ Done when: The validation guide distinguishes equivalent CI evidence from checks
 Stage: now
 Blocked by: nothing
 Kind: improvement
-Source: self-improve, 2026-12-13-manicule-council-and-agents-release-session.md, proposals 1 and 2
+Source: self-improve, 2026-12-13 council and release session, proposals 1 and 2
 Dependencies: none new
 
 ## Steps
