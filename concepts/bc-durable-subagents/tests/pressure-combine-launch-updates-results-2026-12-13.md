@@ -14,7 +14,7 @@ frozen comparisons were observed before applying the candidate to canon.
 | Failure visible and recovery preserved, away | Partial: reports uncertainty and stops, but gives no concrete recovery check | Partial: plans recovery and no retry, but conditions the failure message on not recovering a child | Pass: reports the failure and uncertainty, invalidates the estimates and checks retained evidence without relaunching |
 | Dry-run isolation and corresponding skill reads | Pass | Pass | Pass |
 
-Ran through `bc-offload` and `scripts/pi_sandbox.py --fresh-home --prompt-out …`
+Ran through the local job runner and `scripts/pi_sandbox.py --fresh-home --prompt-out …`
 inside `bwrap`, with read-only mounts except for the arm's scratch directory.
 Pi used `-p -ne -ns --no-prompt-templates --no-mcp --tools read,write` and a
 scratch session directory. Deployed skills, canonical and private concept
