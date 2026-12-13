@@ -11,7 +11,6 @@ Plan review: approved for handoff by Claude Sonnet 5.5 after independent review 
 Built by: antigravity · inherit
 Reviewed by: antigravity · inherit
 Rounds: 5 blocking reviews, 0 replans
-Held by: antigravity 1ce938aa since 2026-12-13 03:52 UTC
 Dependencies: none new
 Who else runs this: A local library with no remote resumes reviewed progress without remote writes. A service team with shared claims and a release gate continues independent work while a dependency plan is checked.
 
@@ -56,6 +55,7 @@ Who else runs this: A local library with no remote resumes reviewed progress wit
   Review: approved by bc-drain-reviewer-spec 2026-12-13
   Review: approved by bc-drain-reviewer-standards 2026-12-13
   Gate: pass targeted checks (lint, portability, work_index, pytest) at b1e0adc2 2026-12-13
+  Gate: pass scripts/gate at c4806f9f (tree b31fcb57) 2026-12-13
 
 ## Schedule
 
@@ -65,3 +65,12 @@ Who else runs this: A local library with no remote resumes reviewed progress wit
 | Integrated gate | Once per integrated tree | Verify the combined changes | All affected consumers | Check artifacts against the frozen criteria |
 
 ## Outcome
+
+Implemented and integrated one-attempt bounded replanning for eligible work-item returns across `bc-pipeline-to-done` (`SKILL.md`, `source-work-items.md`, `resume.md`, `roles.md`, `review-contract.md`, `agents/bc-drain-planner.md`), `bc-plan-to-pipeline` (`SKILL.md`, `replanning.md`, `absent-owner.md`), owning docs (`docs/guides/harnesses.md`, `docs/guides/pipeline.md`), and `concepts/relationships.json` (new `bc-pipeline-to-done` -> `bc-plan-to-pipeline` `hands_off` edge with regenerated `RELATIONSHIPS.md` views, `docs/status.md`, `index.md`, and `.bc-agent/log.md`).
+
+- Step 1 landed locally at `b1e0adc2` after Tier 2 `Spec` and `Standards` approvals; headless Pi dry runs (`openai-codex/gpt-6.1-terra`, low) passed 6/6 candidate vs 0/6 current and 0/6 blind (`concepts/bc-pipeline-to-done/tests/pressure-bounded-replanning-results-2026-12-13.md`).
+- Step 2 landed locally at `f1fbc3ca` after Tier 2 `Spec` and `Standards` approvals (`497 passed, 5 skipped, 16 subtests passed`, `lint.py` 0 errors, `portability-check.py` PASS); pre-existing `run-pressure.py` line 726 drift recorded in `work/0-ideas.md` (`c4806f9f`).
+- Combined `scripts/gate` on `c4806f9f` (tree `b31fcb57`) passed `lint.py`, `portability-check.py`, and `1102 passed, 5 skipped, 88 subtests passed`, with one unrelated Hypothesis 200ms deadline flake in `concepts/bc-setup-project/tests/test_work_index_ideas.py::test_ideas_review_due_stays_due_after_the_first_eligible_day` (303.47ms vs 200ms under host load 12.56, 48.79ms on Hypothesis retry) that passed in isolation (`1 passed, 15 deselected in 1.69s`) on the same tree per `.bc-agent/conventions/validation.md`.
+- Package release and live drains remain out of scope.
+
+Spent: not measured (no agent session for this item was found)
