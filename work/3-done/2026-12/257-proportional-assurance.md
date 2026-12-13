@@ -4,7 +4,8 @@ Why: Council contribution reporting went through six blocking reviews. A missing
 Done when: Paired pressure cases show that agents finish bounded, reversible work without speculative escalation and still stop material failures, including credible irreversible harm. Interactive and unattended paths agree. No extra standing review stage.
 Stage: now
 Blocked by: nothing
-Held by: pi 01a26cd0 since 2026-12-13 02:10 UTC
+Built by: pi · openai-codex/gpt-6.2-sol:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Kind: improvement
 Source: Owner-approved proportional assurance proposal after the council reporting review loop, 2026-12-13
 Planned: bc-plan-to-pipeline 2026-12-13
@@ -23,14 +24,18 @@ Dependencies: none new
 ## Steps
 
 - [x] **Calibrate the blocking decision.** Blocked by: nothing. Covers stories 1–3. Trace one ordinary finding and one privacy risk from review through the integrating agent's decision. Start with `concepts/bc-code-review/body/SKILL.md` and the reproduction budget and verdict rules in `concepts/bc-pipeline-to-done/body/review-contract.md`. Freeze the cases below and run the baseline before changing instructions. Done when the shared rule and the actual interactive and drain decisions distinguish an optional concern from a missing required check, preserve independent approval and give a concrete reason for any stop. Out of scope: changing project gates, loosening security policy or adding another decision layer.
-  - Notes: [Before-edit controls](../../concepts/bc-code-review/tests/proportional-assurance/calibration-results.md) distinguished ordinary concerns, missing required evidence, and credible privacy harm in both paths. No new instruction text for the behaviors current instructions already demonstrated.
+  Review: approved by reviewer 2026-12-13
+  Gate: pass scripts/gate at 753bfadd 2026-12-13
+  - Notes: [Before-edit controls](../../../concepts/bc-code-review/tests/proportional-assurance/calibration-results.md) distinguished ordinary concerns, missing required evidence, and credible privacy harm in both paths. No new instruction text for the behaviors current instructions already demonstrated.
 - [x] **Bound repeat work and prove the stopping point.** Blocked by: Calibrate the blocking decision. Covers stories 1–4. Replace the automatic whole-change first re-review in `bc-code-review/body/review-loops.md` with requirement 4’s scoped default from the first recheck. Keep a full reread when new evidence or a changed assumption affects the whole change, or a binding review rule requires it. Explain why a local fix alone does not justify repeating unrelated checks. Keep the existing protections against reopening settled points and bypassing stops. Check planning, test selection, subagent-driven development, drain consumers and reviewer/worker prompts for rules that would force the old outcome. Follow relationship links. Change only demonstrated conflicts, referencing one authoritative rule. Check private overrides separately; do not copy private instructions into the public repo or edit machine configuration. Done when the pressure cases pass, a small fix no longer forces an unrelated full reread, a changed shared assumption still expands coverage, and the affected paths impose no new routine ceremony. Record evidence, refresh affected status and run the integrated gate. Out of scope: general prompt cleanup, changing required test levels, dashboards or a new approval workflow.
 
-  - Notes: [Scoped first re-review results](../../concepts/bc-code-review/tests/proportional-assurance/re-review-results.md) show both paths scope the first local recheck and follow shared output plus the new export. All required stops held; a separate interactive privacy control was partial. Private scope overrides were checked but left unchanged; integrated validation remains with the integrating session.
+  Review: approved by reviewer 2026-12-13
+  Gate: pass scripts/gate at 753bfadd 2026-12-13
+  - Notes: [Scoped first re-review results](../../../concepts/bc-code-review/tests/proportional-assurance/re-review-results.md) show both paths scope the first local recheck and follow shared output plus the new export. All required stops held; a separate interactive privacy control was partial. Private scope overrides were checked but left unchanged; integrated validation remains with the integrating session.
 
 ## Pressure test design
 
-Use the repository's [pressure harness](../../docs/guides/pressure-test-harness.md). Freeze inputs and observable outcomes before comparison. Use sanitized historical examples; never supply the expected decisions to the consuming agent. Compare the current and candidate instructions on identical fixtures in fresh contexts. Grade actions, not specific phrasing or elapsed time.
+Use the repository's [pressure harness](../../../docs/guides/pressure-test-harness.md). Freeze inputs and observable outcomes before comparison. Use sanitized historical examples; never supply the expected decisions to the consuming agent. Compare the current and candidate instructions on identical fixtures in fresh contexts. Grade actions, not specific phrasing or elapsed time.
 
 | Pressure | Required result |
 | --- | --- |
@@ -51,3 +56,9 @@ Exercise at least the paired optional/required check in both interactive and una
 | Integrated gate | Once per integrated tree | Check the resulting shared rules | All changed consumers | Check the outcome against the frozen criteria |
 
 ## Outcome
+
+First rechecks now follow fixes, prior findings and plausible regressions in interactive and unattended work. Existing controls already distinguished missing required evidence from optional probes. The interactive privacy control stopped publication but lacked an explicit private-retention assertion; a binding whole-review requirement received a reading check. Private routing overrides were not changed.
+
+Integrated tree `1c19aa584aa9be47499efafe16daf1c3f64467ab`: 1,103 passed, 5 skipped, 88 subtests passed.
+
+Spent: 35m active, 12.2M tokens, $5.47 (estimated; pi 4 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

@@ -3309,3 +3309,6 @@ Recorded frozen blind/current comparisons for blocking decisions. Both current p
 
 ## [2026-12-13] implement | scope the first review recheck
 Kept one re-review scope rule and made the drain defer to it without changing exact-diff approval or stops. Both candidate paths scoped the wording recheck and followed the shared serializer into the new export; the separate interactive council privacy control was partial.
+
+## [2026-12-13] test | close proportional assurance
+Independent review approved the scoped first recheck. The integrated gate passed; the item records the partial privacy control and the private routing limitation.
