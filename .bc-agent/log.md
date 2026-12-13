@@ -3263,6 +3263,9 @@ Collect in-scope cross-exam leads separately and check citations and duplicates 
 ## [2026-12-13] implement | pause baseline overlap for replanning
 Two reviews identified missing approval evidence and a result arriving before builder handoff. The candidate stays on its branch pending the owner's decision.
 
+## [2026-12-13] implement | replan baseline arrival order
+The approved active plan compares handoff, review and landing outcomes across identical failure histories. Preserve the existing candidate and test a changed failure under the same ID and a repeated packet.
+
 ## [2026-12-13] implement | align council cross-exam delivery and attribution
 Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.
 
