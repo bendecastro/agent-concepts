@@ -3306,3 +3306,6 @@ Reuse the gate's read-only status conditions; staged or unrelated files require 
 
 ## [2026-12-13] test | calibrate proportional assurance before changing review scope
 Recorded frozen blind/current comparisons for blocking decisions. Both current paths kept required evidence and independent approval open while declining optional work; no instruction change for those controls.
+
+## [2026-12-13] implement | scope the first review recheck
+Kept one re-review scope rule and made the drain defer to it without changing exact-diff approval or stops. Both candidate paths scoped the wording recheck and followed the shared serializer into the new export; the separate interactive council privacy control was partial.

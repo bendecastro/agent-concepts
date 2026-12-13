@@ -1,5 +1,7 @@
 # Pressure scenarios: re-review scope and the fixer limit
 
+Historical item 074 fixture. The expectation of a whole-diff first re-review in Scenario 1 was superseded by [the proportional-assurance fixture](proportional-assurance/README.md); the fixer-limit scenario is unchanged.
+
 Tests the Re-review scope and fixer limits section of `bc-code-review` (item
 `074-public-review-roles`). Both arms get their own `bc-code-review` body with `--skill`; the
 prompt names no concept. The master arm's body comes from the base commit, with the changed
