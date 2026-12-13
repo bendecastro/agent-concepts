@@ -45,8 +45,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
 
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — optional, when independent plan check during bounded replanning.
+  The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip.
+  Source: [bc-pipeline-to-done/body/review-contract.md](../bc-pipeline-to-done/body/review-contract.md#independent-plan-check-bounded-replanning)
+
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label.
+  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): adapts this concept — required.

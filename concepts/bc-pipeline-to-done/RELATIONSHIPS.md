@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
   Source: [body/SKILL.md](body/SKILL.md#independent-lean-review-and-bounded-rework)
 
+- loads `bc-code-review` — optional, when independent plan check during bounded replanning.
+  The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip.
+  Source: [body/review-contract.md](body/review-contract.md#independent-plan-check-bounded-replanning)
+
 - loads `bc-codebase-docs` — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.
   Reviewers check source-tree documentation against the diff.
   Source: [body/review-contract.md](body/review-contract.md#independent-scopes)
@@ -63,12 +67,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   bc-qmd owns the runtime health check and unattended no-repair rule; the driver owns optional coverage, failure reporting from discovery and the once-only refresh.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet.
-  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line.
+- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
+  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - hands off to `bc-setup-project` — required, when the project still uses the legacy work-planned layout.

@@ -48,8 +48,14 @@ Who else runs this: A local library with no remote resumes reviewed progress wit
   Review: changes requested by bc-drain-reviewer-spec 2026-12-13
   Review: approved by bc-drain-reviewer-standards 2026-12-13
   Review: approved by bc-drain-reviewer-spec 2026-12-13
-  Gate: pass targeted checks (lint, work_index, portability, bc-pytest) at 25c9f56c 2026-12-13
-- [ ] **Verify and integrate.** Blocked by: Define and exercise the bounded path. Done when independent review, the new driver-to-planner `hands_off` edge, regenerated relationship views, consumer and documentation checks and the combined full gate pass. Out of scope: publication of a package or implementation of any queued items.
+  Gate: pass targeted checks (lint, work_index, portability, pytest) at 25c9f56c 2026-12-13
+- [x] **Verify and integrate.** Blocked by: Define and exercise the bounded path. Done when independent review, the new driver-to-planner `hands_off` edge, regenerated relationship views, consumer and documentation checks and the combined full gate pass. Out of scope: publication of a package or implementation of any queued items.
+
+  Notes: Verified all incoming and outgoing edges in `concepts/relationships.json`, regenerated `RELATIONSHIPS.md` views, updated `.bc-agent/log.md`, `index.md`, and `docs/guides/pipeline.md`, and passed lint, portability, work-index, and 19 targeted test files (`497 passed, 5 skipped, 16 subtests passed`).
+
+  Review: approved by bc-drain-reviewer-spec 2026-12-13
+  Review: approved by bc-drain-reviewer-standards 2026-12-13
+  Gate: pass targeted checks (lint, portability, work_index, pytest) at b1e0adc2 2026-12-13
 
 ## Schedule
 

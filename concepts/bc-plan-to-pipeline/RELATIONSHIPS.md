@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label.
+  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.

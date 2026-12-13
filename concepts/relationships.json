@@ -247,7 +247,7 @@
       "required": true,
       "when": "before handing a final plan to the unattended queue",
       "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label."
+      "reason": "Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -595,7 +595,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
-      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
+      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -1264,9 +1264,9 @@
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers or worktree removal; every implementation packet",
+      "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
-      "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder gets the skill explicitly, and worker and reviewer tasks get its packet line."
+      "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line."
     },
     {
       "from": "bc-dispatching-parallel-agents",
@@ -1582,6 +1582,15 @@
       "when": "a review round blocks, rework is considered, or a re-review is dispatched",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
       "reason": "bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit."
+    },
+    {
+      "from": "bc-pipeline-to-done",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": false,
+      "when": "independent plan check during bounded replanning",
+      "source": "concepts/bc-pipeline-to-done/body/review-contract.md#independent-plan-check-bounded-replanning",
+      "reason": "The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip."
     },
     {
       "from": "bc-code-review",

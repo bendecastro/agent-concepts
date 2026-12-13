@@ -3324,3 +3324,9 @@ Keep the run and routing disclosure with applicable estimates in one pre-dispatc
 
 ## [2026-12-13] test | close combined Pi launch updates
 Verified the portable evidence wording and full gate required by independent review. Dry runs retained failures and handoffs without repeating unchanged success.
+
+## [2026-12-13] implement | integrate bounded replanning relationships and docs
+Audited incoming and outgoing edges for `bc-pipeline-to-done` and `bc-plan-to-pipeline` in `concepts/relationships.json`, added the bounded-replan `bc-code-review` `loads` edge, updated `bc-safe-runs`/`bc-setup-project`/`bc-plan-to-pipeline -> bc-code-review` descriptions alongside the `hands_off` edge, regenerated relationship views, verified zero drift across status, public skills, package, plugin manifests, and install packs, and updated `index.md` and `docs/guides/pipeline.md`. Cleared a private runner name in `work/2-active/264-bounded-replanning.md` Step 1 notes.
+
+## [2026-12-13] test | verify bounded replanning integration and consumers
+Targeted checks passed on the integrated Step 2 diff: `scripts/lint.py` (0 errors), `scripts/portability-check.py` (exit 0), `work_index.py --check` (exit 0), and 19 targeted relationship/lint/manifest/work-index test files (`497 passed, 5 skipped, 16 subtests passed` in one run). Combined full gate deferred to the driver post-landing batch gate.
