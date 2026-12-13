@@ -3,6 +3,7 @@
 2. 254-ignore-release-only-review-drift
 1. 248-grade-what-the-rule-protects
 1. 253-budget-queued-worker-checks
+1. 257-proportional-assurance
 2. 249-closeout-check-trusts-other-items-reviews
 4. 139-lint-checks-readme-skill-coverage
 5. 140-work-index-places-new-items
