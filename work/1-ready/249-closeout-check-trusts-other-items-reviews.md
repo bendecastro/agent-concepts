@@ -6,7 +6,7 @@ Stage: next
 Blocked by: 254-ignore-release-only-review-drift
 Dependencies: none new
 Planned: bc-plan-to-pipeline 2026-12-13
-Plan review: pending
+Plan review: GPT-6.2 Sol approved after checking archive transitions and sync, 2026-12-13.
 Rounds: 2 blocking reviews, 1 replans
 Changes UI: Closeout errors explain where to put Gate evidence and which command counts.
 Kind: tests

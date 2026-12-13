@@ -3269,6 +3269,9 @@ The approved active plan compares handoff, review and landing outcomes across id
 ## [2026-12-13] implement | align council cross-exam delivery and attribution
 Use one schema for native and external replies, with separate evidenced late leads and explicit chain responses. Preserve all attempts and verified evidence without double rating or crediting embedded ideas. Bounded schema checks passed; paired live replay and historical verification remain with the integrating session.
 
+## [2026-12-13] implement | promote both history plans and bound the resume fix
+Independent history checks approved both plans. The active baseline replan covers status drift and the order of the late verdict only; no release.
+
 ## [2026-12-13] implement | check archive and build histories
 Added expected outcomes for sibling archive changes and the build-to-review boundary. Recorded the separate baseline recovery review stop; the candidate remains isolated.
 

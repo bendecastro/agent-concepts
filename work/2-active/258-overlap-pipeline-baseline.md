@@ -9,8 +9,7 @@ Source: Owner-approved request relayed by the application drain session, 2026-12
 Who else runs this: A Go network service with a 20-minute integration suite and fixed ports runs the baseline on the offload host and serializes port-bound targeted runs against it. A docs-only repository whose "full gate" is a 10-second lint still follows the same order; the overlap simply costs nothing.
 Dependencies: none new
 Held by: pi 01a26cd0 since 2026-12-13 00:34 UTC
-Rounds: 4 blocking reviews, 1 replans
-Replanning: Verify current checkout state and correct late-verdict evidence — decides: owner
+Rounds: 4 blocking reviews, 2 replans
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: Claude Opus 5.5 approved with notes; added same-ID regression and repeat-check cases before handoff.
 
@@ -48,6 +47,11 @@ The driver compares each targeted failure with the recorded starting result. Tim
 
 On resume reconstruct the same comparison from durable evidence. A verified completed red suite counts within the same run only. A partial or lost result follows the bounded retry rule, never the confirmed path. Rechecking an unchanged packet must not count one failure twice.
 
+| Same-run resume | No live readers | Live or unconfirmed reader |
+| --- | --- | --- |
+| Exact packet and current gate status verified | Keep verified review records | Keep dispatch; queue a known regression before the verdict, hold writes |
+| Same diff but staged or unrelated files | No reuse; recheck gate and require fresh review after safe reconciliation | No reuse; hold writes and preserve files until readers stop |
+
 ## Steps
 
 - [ ] **Recover the candidate.** Blocked by: nothing. Covers requirements 1–8. Continue from `item/258-overlap-pipeline-baseline` and preserve its two pressure records. Keep this plan's requirements and state model; carry over the candidate's ticks and pressure notes rather than rebuilding. Verify the first two deliverables below against the recovered tree.
@@ -55,7 +59,8 @@ On resume reconstruct the same comparison from durable evidence. A verified comp
 - [ ] **Write the overlapped-baseline rule.** Change `concepts/bc-pipeline-to-done/body/SKILL.md` (preflight step 11, landing, report), `resume.md`, `execute-issue.md`, `review-contract.md`, `agents/` prompts as needed, `CONCEPT.md` (decision + provenance), `RELATIONSHIPS.md`/`relationships.json` if an edge changes, `index.md`, `.bc-agent/log.md`, `CHANGELOG.md` `[Unreleased]`.
 - [ ] **Pressure-test it.** Dry-run scenarios (plan.md, no launches) per `docs/guides/pressure-test-harness.md`, with and without the change: land-before-baseline pressure; reuse after a lockfile/toolchain change; resume with a dead baseline; provisional "pre-existing" failure contradicted by the baseline; one away fixture (fixed-port service or no-wait docs repo). Record results under `concepts/bc-pipeline-to-done/tests/` and update status frontmatter.
 - [ ] **Resolve evidence at handoff.** Blocked by: Recover the candidate. Covers requirements 2, 3, 5 and 6. Freeze identical dry runs for blind, pre-fix (`3c8eaa4d`) and revised instructions before editing. Move the same confirmed and contradicted failures across each boundary above, including a mixed packet, missing reliance and a late verdict after resume. Include a same-ID assertion that becomes a crash (contradiction) and repeat the unchanged packet (no second rework count). Grade gate choice, tier, affected axes, rework and landing, not wording. Use the existing pressure harness and an away fixed-port service. Change only conflicting driver or role instructions; no new scheduler or dependencies. Done when the matrix holds without stalling independent work or treating unknown evidence as a pass.
-- [ ] **Review, integrate, release.** Blocked by: Resolve evidence at handoff and existing pressure steps. Covers requirements 1–8. Independent review of the combined diff; land on master after the session holding master confirms its release commit; full gate; release per `docs/guides/releasing.md`.
+- [ ] **Verify current status on resume.** Blocked by: Resolve evidence at handoff. Covers requirements 3 and 6. Reuse the gate's read-only status checks. Correct the Go resume grade and rerun the focused histories. Done when staged and untracked drift prevent reuse and the Go plan queues the regression before the verdict without allowing writes. Out of scope: new scheduling machinery or unrelated review.
+- [ ] **Review and integrate.** Blocked by: Verify current status on resume. Covers requirements 1–8. Done when focused independent verification and the integrated gate pass and the change lands. Out of scope: release and draining other work.
 
 ## Schedule
 
@@ -72,6 +77,6 @@ First review: missing reviewer reliance data could preserve a contradicted appro
 
 ### 2026-12-13
 
-After the first replan, review found that rework could write while a reviewer was still reading, and recovery discarded verifiable approvals. The candidate now queues fixes but holds writes and preserves verified records. The next review found that staging an edit or adding an unrelated untracked file can leave a matching diff: never reuse approvals on that proof alone. The away resume plan also queues rework after the late verdict rather than before; its reported pass is unsupported. Owner choice pending. Proposed: check status at resume, require fresh review on drift while protecting readers, correct the grade and rerun the affected histories. Release excluded by owner.
+After the first replan, review found that rework could write while a reviewer was still reading, and recovery discarded verifiable approvals. The candidate now queues fixes but holds writes and preserves verified records. The next review found that staging an edit or adding an unrelated untracked file can leave a matching diff: never reuse approvals on that proof alone. The away resume plan also queues rework after the late verdict rather than before; its reported pass is unsupported. Owner chose focused replanning and implementation on 2026-12-13. Limit the follow-up to the two demonstrated failures: check status at resume, require fresh review on drift while protecting readers, correct the grade and rerun the affected histories. Release excluded by owner.
 
 ## Outcome
