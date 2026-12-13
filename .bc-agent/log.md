@@ -3277,6 +3277,15 @@ Terra low passed 5 of 5 candidate plans versus 0 of 5 full scenario grades witho
 
 ## [2026-12-13] implement | fail closed on baseline reuse and reviewer reliance
 Require verified exit 0 for reuse across runs; retain same-run red evidence. Reviewers declare reliance at either tier, and missing or invalid reliance defaults to all provisional IDs for the affected axis. Four paired Terra low cases passed with the candidate; report fields were reading-checked.
+## [2026-12-13] implement | promote both history plans and bound the resume fix
+Independent history checks approved both plans. The active baseline replan covers status drift and the order of the late verdict only; no release.
+
+## [2026-12-13] implement | check archive and build histories
+Added expected outcomes for sibling archive changes and the build-to-review boundary. Recorded the separate baseline recovery review stop; the candidate remains isolated.
+
+## [2026-12-13] implement | prepare the next queue without draining it
+Promoted the Codex task smoke and background completion probe after review. Recorded review stops for sibling closeout credit and clean Python grading. Dropped the chained-gates proposal after measuring a one-minute intermediate gate and no extra release.
+
 ## [2026-12-13] implement | answer explicit stranger-test questions sooner
 Recognized questions and reply choices now receive an answer after two quiet seconds, without shortening phase completion or the silent first-build fallback. The focused driver tests cover timing, resumed activity, the answer cap, phase limits and provider failures; live verification remains with the integrating session.
 

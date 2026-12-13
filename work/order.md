@@ -2,12 +2,15 @@
 2. 256-council-seat-contributions
 3. 259-fast-stranger-replies
 3. 258-overlap-pipeline-baseline
+3. 261-reuse-gate-and-release-timings
 2. 254-ignore-release-only-review-drift
+2. 262-codex-stranger-task
+2. 249-closeout-check-trusts-other-items-reviews
+2. 263-clean-python-stranger-check
 1. 248-grade-what-the-rule-protects
 1. 253-budget-queued-worker-checks
 1. 257-proportional-assurance
-2. 249-closeout-check-trusts-other-items-reviews
-2. 260-detect-stranger-background-work
+1. 260-detect-stranger-background-work
 4. 139-lint-checks-readme-skill-coverage
 5. 140-work-index-places-new-items
 6. 203-drafts-and-ready-work-folders

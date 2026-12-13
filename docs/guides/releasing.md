@@ -143,8 +143,15 @@ so a bad version on `latest` reaches every stranger at their next update.
 11. Run the [stranger end-to-end test](../../scripts/stranger-end-to-end.md) against the
     version as published:
     `STRANGER_SOURCE=npm STRANGER_VERSION=MAJOR.MINOR.PATCH EVIDENCE=<new dir> MODEL=<provider/id> THINKING=<effort> scripts/stranger_end_to_end.sh`.
-    It takes about 30 minutes; start it detached from the main checkout, not inside a
-    worktree worker. Before waiting on it, check that its log shows `== setup`; a run that
+    Start it detached from the main checkout, not inside a worktree worker.
+    Estimate from the last comparable run’s console log: `== setup`, `== plan`,
+    `== build`, `== review` and `== done` give UTC phase boundaries. Count the wait
+    for the npm tarball before setup separately, and allow time for promotion after
+    the test. If a phase overruns, revise the estimate using the remaining phases.
+    After a driver change, flag the first estimate as uncertain rather than assuming
+    the old timing still holds. Without a comparable log, allow roughly 30 minutes
+    for the test alone.
+    Before waiting on it, check that its log shows `== setup`; a run that
     stops at once (for example on an existing `EVIDENCE` folder) waits for nothing. Grade it from its evidence files as that page says, and record the
     result in the release audit.
 12. If it passed, check the promotion for the same release tag:

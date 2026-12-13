@@ -20,7 +20,19 @@ python3 -m pytest -q <the affected test files>   # or the machine's guarded pyte
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
-so CI runs the same file on a clean checkout. Start it in the background with a wake, through
+so CI runs the same file on a clean checkout.
+
+Before queuing a local gate for a clean, pushed commit, check the existing
+[gate workflow](../../.github/workflows/gate.yml) once, for example with
+`gh run list --workflow gate.yml --commit "$(git rev-parse HEAD)" --limit 1 --json headSha,conclusion,url`.
+Reuse a successful run only if the full SHA matches, the inputs match and the required
+checks actually ran. Record its URL with the tree and result below. A green branch name,
+a skipped job or a pending run is not a pass. If the matching run is underway, follow it
+rather than queue a duplicate when the schedule permits. Investigate failures; if evidence
+is unavailable or not equivalent, run the gate locally. Never skip mandatory local,
+machine-specific or pre-push checks.
+
+For a local run, start it in the background with a wake, through
 the machine's offload wrapper if its agent instructions name one. This project's target is 300 s:
 pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
 an over-budget run must finish so you can see which stages were slow.
