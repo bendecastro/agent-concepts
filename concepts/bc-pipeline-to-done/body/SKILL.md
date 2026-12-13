@@ -132,7 +132,7 @@ When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must det
 
 - every acceptance-matrix row has evidence—on a rework round, carried-forward plus newly re-evidenced rows together, with the matrix→file map proving every row the fix touched was actually re-evidenced;
 - status, changed-file list, and diff are in scope;
-- targeted validation passed except for recorded pre-existing failures or explicitly provisional attributions while `baseline: pending`; match claimed commands and results to execution evidence and reject an unrun check reported as run;
+- targeted validation passed except for failures allowed by [baseline reconciliation](#reconcile-baseline-evidence); match claimed commands and results to execution evidence and reject an unrun check reported as run;
 - no files are staged and no unrelated files are present;
 - validation evidence and raw logs are outside the worktree.
 - the handoff contains the Test levels record from the `bc-tdd` skill (section Test levels): accept a block with non-empty L1, L2 and L3 lines, or a `Test levels: not applicable: <reason>` line with a non-empty reason when test-first does not apply. Reject a missing or empty record. The short form does not waive applicable checks; the truth of the level or applicability claims is the Spec reviewer's audit.
@@ -142,6 +142,17 @@ A passed gate materializes the round's review packet once, outside every worktre
 A failed gate returns fixable engineering defects for rework. Product/contract decisions, unavailable access/resources, or irreparable unit-local environment failures requiring human repair become `HUMAN_BLOCKED`; transient/repeated tooling, base, or environment failures stay out of `needs-human` and follow rework or `SYSTEMIC_FAILURE` handling. Do not spend reviewer tokens on mechanically incomplete work.
 
 Run a long check (such as a deterministic gate or browser run) in the background with a completion notification to the driver. Keep dispatching independent units, audits and reviews up to `max-parallel`. Why: waiting in the foreground stalls every lane.
+
+### Reconcile baseline evidence
+
+The driver compares targeted failures as soon as both the raw handoff and a recorded baseline result exist, regardless of which arrives first. Compare each failure, not just its ID: an absent failure, a different failure kind (such as assertion to crash), or additional failing subcases under the same ID is a regression. Record each confirmed or contradicted claim against its durable validation evidence and record any rework disposition; rechecking unchanged evidence, including on resume, does not open or count rework again.
+
+| When the result is available | Driver action |
+|---|---|
+| Before dispatch | Send the summary. Use the same comparison at the gate. |
+| At handoff or before packet creation | Reconcile before passing the gate or creating the packet, even if a pending gate check already passed. Confirmed failures pass this check at the existing tier; regressions reject the gate, escalate to tier 2 and go to rework, not review. |
+| After packet creation | Keep the packet unchanged. Confirmed failures alone do not trigger rework, escalation or re-review. Send regressions to bounded rework and invalidate the approvals whose resolved reliance includes a contradicted claim. Apply this to verdicts already received and to late verdicts when they arrive, using their original packet. Re-review affected axes under the ordinary diff rules; independent approvals remain subject to those rules. |
+| Still pending | Explicitly provisional attributions with raw evidence can pass this gate check, not landing. Do not infer confirmation or contradiction from a missing result. Keep compatible work moving. |
 
 ## Independent lean review and bounded rework
 
@@ -158,7 +169,7 @@ On deferral, use [recovery-bundle.md](recovery-bundle.md), then record the defer
 
 ## Driver-owned landing
 
-**Before any local landing**, the driver must record the baseline result and reconcile pending evidence for the step. A provisionally pre-existing failure absent from the baseline is a regression: send the step to rework and invalidate each approval that relied on the contradicted claim. Focus re-review on that reliance and apply the normal diff-delta rules; approvals that did not rely on the claim stand unless otherwise invalidated. Why: a matching diff hash does not make a contradicted premise true.
+**Before any local landing**, require the recorded baseline result and [reconcile](#reconcile-baseline-evidence) the step's evidence and approvals. Do not land with unresolved regressions or on a contradicted approval, even with a matching diff hash.
 
 **Per step.** Keep the deterministic pre-review gate, targeted checks and independent review. Only after verifying that **every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff**, inspect status and commit only that diff on the recorded local target branch, plus the source's progress update (the tick and driver review and targeted-check records for a work item; the linked-item update in [source-issues.md](source-issues.md#landing) for an issue). Record the unit, step, reviewed diff hash and landed commit in the manifest immediately. No full gate or target-branch push here. Hold every claim taken this run, including parked and deferred units, until the batch push succeeds (or local closeout in local-only mode). Coordination refs remain separate under the existing claim authorization. A rebase that changes the reviewed diff invalidates standing approval: validate the new diff and obtain fresh focused approval on both axes before landing it.
 

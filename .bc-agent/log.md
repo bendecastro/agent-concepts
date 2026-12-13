@@ -3279,3 +3279,6 @@ Terra low passed 5 of 5 candidate plans versus 0 of 5 full scenario grades witho
 Require verified exit 0 for reuse across runs; retain same-run red evidence. Reviewers declare reliance at either tier, and missing or invalid reliance defaults to all provisional IDs for the affected axis. Four paired Terra low cases passed with the candidate; report fields were reading-checked.
 ## [2026-12-13] implement | answer explicit stranger-test questions sooner
 Recognized questions and reply choices now receive an answer after two quiet seconds, without shortening phase completion or the silent first-build fallback. The focused driver tests cover timing, resumed activity, the answer cap, phase limits and provider failures; live verification remains with the integrating session.
+
+## [2026-12-13] implement | reconcile the drain baseline at handoff and review
+Compare raw failures as soon as the baseline and handoff meet; preserve issued packets, recheck late approvals and count replayed evidence once. Terra low dry plans held 10/10 revised rows versus 9/10 pre-fix and 0/10 blind full grades; no live drain.
