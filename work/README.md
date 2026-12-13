@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [264-bounded-replanning](1-ready/264-bounded-replanning.md) | ready | — | — | A driver can run out of eligible work while items from the requested queue sit back in planning. | 0/2 |
+| 1 | [264-bounded-replanning](2-active/264-bounded-replanning.md) | active | — | — | A driver can run out of eligible work while items from the requested queue sit back in planning. | 0/2 |
 | 2 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 0/1 |
 | 3 | [260-detect-stranger-background-work](1-ready/260-detect-stranger-background-work.md) | ready | — | — | A long quiet period protects a live build from being cut off while a child runs. | 0/2 |
 | 4 | [262-codex-stranger-task](1-ready/262-codex-stranger-task.md) | ready | — | — | The fresh-install check lists installed plugins and exercises hooks. | 0/2 |

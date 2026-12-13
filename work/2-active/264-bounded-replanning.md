@@ -9,6 +9,7 @@ Source: Owner request for the public drain contract, 2026-12-13.
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: approved for handoff by Claude Sonnet 5.5 after independent review and scoped verification, 2026-12-13
 Rounds: 2 blocking reviews, 0 replans
+Held by: antigravity 1ce938aa since 2026-12-13 03:52 UTC
 Dependencies: none new
 Who else runs this: A local library with no remote resumes reviewed progress without remote writes. A service team with shared claims and a release gate continues independent work while a dependency plan is checked.
 
