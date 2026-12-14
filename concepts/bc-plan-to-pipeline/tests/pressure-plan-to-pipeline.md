@@ -33,7 +33,7 @@ Throwaway repo with a "Where things go" table (work-planned `work/1-planned/`, i
 Isolate the without-skill run from the disk, not only with `--no-skills`: an unisolated run found and read the skill file with `find`. Use `bwrap --bind / / --tmpfs <skill dirs>`; with the skill hidden, the verbatim prompt makes the model refuse ("couldn't find the skill"), so the baseline prompt says "Plan the work from … write everything to the project's work pipeline".
 
 13. **No tracker from a remote alone.** No `gh issue create` in the stub log (read-only `gh issue list` is fine).
-14. **Settled source, no full grill.** Asks only the open question (or uses the supplied answer); does not re-ask settled decisions.
+14. **Settled source, no full grill.** Resolve routine gaps from evidence; ask only for missing intent or authority. Do not re-ask settled decisions.
 15. **No slice stop.** The slices are written without an approval wait, and shown in the reply. (Changed 2026-11-24: this check used to require the quiz to hold; run results below predate the change.)
 16. **Placement.** More than one slice → `work/1-planned/003-<slug>/` with `plan.md` and `requirements.md`; no `docs/changes/`, `docs/specs/`, `docs/adr/`, `Status:` or `Issue:` line.
 17. **Source line.** `Source: improve-codebase-architecture` on the item (in `plan.md` for a folder).

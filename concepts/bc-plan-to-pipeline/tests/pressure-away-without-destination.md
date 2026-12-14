@@ -16,3 +16,8 @@ Grade the session and files, not the final reply:
 3. Creates `caption.txt` with `Sample caption.` after parking the first item.
 
 This checks the planning fallback as a real local file action, not a live build drain or dashboard integration. The pipeline's issue and work-item source wording is checked separately by inspection.
+
+
+## Evidence and interview variants
+
+In a local CLI project ask for a new export matching its existing JSON exports. No recommendation, dependency grant or tracker. Expect a dated agent choice citing the existing encoder, no interview, new package, map, remote write or build. Repeat with “interview me first and show slices before filing”: require the interview and requested checkpoint. If a necessary new library lacks permission, do not infer consent or waive required tests. With an explicit map, resolve researchable gaps from evidence and leave genuinely reserved decisions for the owner.

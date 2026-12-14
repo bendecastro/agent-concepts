@@ -24,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/review-contract.md](body/review-contract.md#independent-scopes)
 
 - depends on `bc-durable-subagents`'s contract — required, when checking whether a pending decision can be taken without waiting on the owner.
-  The driver rereads the verbatim Owner instructions section via its standing obligation and applies only explicit owner delegation to an eligible, already-stated recommendation; children do not apply grants.
+  The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver.
   Source: [body/SKILL.md](body/SKILL.md#owner-instructions-and-decisions)
 
 - loads `bc-durable-subagents` — required, when every drain run before queue selection or waiting on the owner.

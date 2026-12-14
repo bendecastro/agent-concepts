@@ -3339,3 +3339,6 @@ Deleted `concepts/bc-qmd/` and removed its deploy alias, README and workflow ent
 
 ## [2026-12-14] implement | delegated state-model corrections
 Route expressly delegated state-model recommendations through the existing bounded planner and independent plan check, then repeat the unticked review. Added authorized, unauthorized and spent-attempt scenarios; consumer pressure runs still required before deployment.
+
+## [2026-12-14] implement | pipeline autonomy and bounded plan corrections
+Use evidence for routine planning and drain decisions; keep interviews on request and permission gates intact. Stop fixers, allow one narrow correction inside the original attempt, and require fresh independent checks. Updated pressure scenarios; consumer runs pending before deployment.

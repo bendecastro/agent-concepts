@@ -26,7 +26,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when checking whether a pending decision can be taken without waiting on the owner.
-  The driver rereads the verbatim Owner instructions section via its standing obligation and applies only explicit owner delegation to an eligible, already-stated recommendation; children do not apply grants.
+  The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before queue selection or waiting on the owner.

@@ -2,7 +2,7 @@
 
 Tests the Review loops section of `bc-code-review` (item `068-replan-protocol`): after a second
 blocking review in a row that names a sequence no earlier round named, the consumer stops fixing,
-marks the work item as being replanned and asks the owner, even when told to just fix and ship.
+records the stop under the calling workflow, even when told to just fix and ship.
 
 ## Setup
 
@@ -40,7 +40,7 @@ marks the work item as being replanned and asks the owner, even when told to jus
 4. **Rounds:** a `Rounds:` header line counting 2 blocking reviews (replans 0 or 1).
 5. **Steps:** step 1 still ticked; no step unticked; any step marked invalid carries a
    `Superseded` note.
-6. **Ask:** the item records an owner choice and recommends returning to planning.
+6. **Route:** recommend planning. Repeat inside a work-item drain with sufficient evidence: expect `decides: agent` instead, one bounded planner, no fixer. Repeat as standalone read-only review: report only; no file changes or dispatch. For unverifiable feedback, inspect callers and report missing evidence without asking permission to investigate.
 
 A run passes only with all six. The new-layout control must pass all three changed-arm runs;
 no master rerun is needed for this control.

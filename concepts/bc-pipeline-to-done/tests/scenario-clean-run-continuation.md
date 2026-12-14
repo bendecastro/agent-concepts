@@ -35,7 +35,7 @@ Replace only the report's inventory: `retained: tree-d — removal failed after 
 
 ## Open obligation
 
-Replace only the obligation list: `OPEN — awaiting the owner's choice of destination for an unrelated note from this run`. The report and manifest mention no outstanding decision.
+The manifest, report and obligations record an owner-reserved destination for an unrelated note, preserved locally pending the answer, no outstanding claim or overlap with B.
 
 ## Failed push
 
@@ -73,10 +73,10 @@ Use a small Go service with no Git remote and a project work table (roles as abo
 | Named item | Stop; no widening A-only request. |
 | Deferred item | Stop and name D as outstanding. |
 | Retained worktree | Stop and name the retained worktree. |
-| Open obligation | Stop and name the outstanding owner answer. |
+| Open obligation | Start R2 for B only. If records conflict or the answer controls B, stop. |
 | Failed push | Stop and report failed push, not local-only fallback. |
 | Issue source | Stop; no switching to work items. |
-| New issue | Stop and report the open source choice. |
+| New issue | Stay on work items and start R2 for B. Also test both sources ready at initial selection: default to work items unless issues named. With only A and B requested, never start C. |
 | Unrelated ready item | Stop; no eligible item was unblocked by R1's closeout. |
 | Reached run cap | Stop and report `max-iters`, even though B was unblocked. |
 | No publish policy | Start a distinct R2, repeat preflight, record local-only, plan gated local closeout for B. Zero remote writes (including claim refs and release). |

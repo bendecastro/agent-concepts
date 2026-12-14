@@ -115,3 +115,5 @@ Deployed to the shared bus, Pi, and Claude Code by `scripts/deploy-local-skills.
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is the owner’s private storage-prevention document. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+Owner request, 2026-12-14: stopping fixers need not stop an authorized work-item drain. Route correctable plan defects through its bounded planner without changing standalone review authority or other callers’ stop requirements. [Routing variants](tests/pressure-replan-stop.md) pending pressure testing.

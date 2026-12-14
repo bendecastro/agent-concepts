@@ -107,14 +107,14 @@ Apply this section only when making a final plan available for unattended execut
 
 If the plan check is discretionary, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and the drain's approval on the exact diff).
 
-Record `Plan review: <who, verdict>` for an approving verdict on the plan as it stands, `Plan review: none: <reason>` for a valid skip, or `Plan review: pending` otherwise. Only approval or a valid skip clears the handoff. A review merely requested, unavailable or asking for changes leaves the plan pending: keep it out of the unattended queue, report the outcome and end the turn rather than waiting on the user.
+Record `Plan review: <who, verdict>` for an approving verdict on the plan as it stands, `Plan review: none: <reason>` for a valid skip, or `Plan review: pending` otherwise. Only approval or a valid skip clears the handoff. A review merely requested, unavailable or asking for changes leaves the plan pending: keep it out of the unattended queue, report the outcome and end the turn rather than waiting on the user. In bounded drain replanning, return the verdict and concrete findings to the driver for its single correction or hold; approval of a plan never approves its review-only step.
 
 ## Receiving review
 
 Before implementing feedback:
 
 1. Read all feedback.
-2. Restate unclear requirements or ask before changing code.
+2. Investigate unclear requirements against the contract and implementation. Escalate unresolved intent before changing code.
 3. Verify against codebase reality.
 4. Evaluate whether it is sound for this codebase.
 5. Implement one item at a time and test each fix.
@@ -136,10 +136,10 @@ External feedback is a suggestion to evaluate, not an order. Check whether it:
 
 - Breaks existing behavior or compatibility.
 - Conflicts with user/project decisions.
-- Adds unused “proper” infrastructure. Grep for actual usage; if unused, ask whether to remove/defer instead.
+- Adds unused infrastructure. Search for callers and document the evidence for omitting it.
 - Assumes context the reviewer did not have.
 
-If you cannot verify a suggestion, say what evidence is missing and ask whether to investigate, ask the reviewer, or proceed.
+Investigate within scope. If still unverifiable, report the missing evidence and leave the suggestion unverified. A review-only request never authorizes changes.
 
 ## GitHub review comments
 

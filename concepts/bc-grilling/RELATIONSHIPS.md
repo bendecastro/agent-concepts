@@ -25,6 +25,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Asking the owner one question at a time, recommended answer first, has one home in grilling.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required.
-  Step 1 interviews the idea before any artifact is written.
+- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when the user requests an interview.
+  Step 1 uses the interview discipline on request, not for routine planning choices.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)

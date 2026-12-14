@@ -19,8 +19,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 3 captures terms and decisions inline during the grill.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
-- loads `bc-grilling` — required.
-  Step 1 interviews the idea before any artifact is written.
+- loads `bc-grilling` — required, when the user requests an interview.
+  Step 1 uses the interview discipline on request, not for routine planning choices.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-naming-things` — required, when choosing domain or public code names, or renaming or retiring a term.
@@ -74,7 +74,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.
-  For a code change, recommends the owner return the item to planning (after a Level 3 stop on stored state with more than one writer, naming never-happen outcomes and generated-history tests of a pure core as the first check); for a plan under review, recommends changing what is checked or stopping instead. bc-plan-to-pipeline's replanning path reads the Replan notes and restores readiness.
+  Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
   Source: [bc-code-review/body/review-loops.md](../bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): hands off to this concept — required, when after the owner's answers are written into the plan.
