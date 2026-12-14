@@ -3342,3 +3342,6 @@ Route expressly delegated state-model recommendations through the existing bound
 
 ## [2026-12-14] implement | pipeline autonomy and bounded plan corrections
 Use evidence for routine planning and drain decisions; keep interviews on request and permission gates intact. Stop fixers, allow one narrow correction inside the original attempt, and require fresh independent checks. Updated pressure scenarios; consumer runs pending before deployment.
+
+## [2026-12-14] implement | progress-based drain replanning
+Replace fixed plan and correction limits with independent evidence across revisions, a strategy change on recurrence and recovery of count-only holds. Existing planner and review handoffs carry that evidence; scope, standalone authority, code-fixer limits and approval gates stay intact. Added dry-run cases; pressure runs pending before deployment.

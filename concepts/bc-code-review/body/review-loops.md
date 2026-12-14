@@ -15,7 +15,9 @@ After each **blocking review** (one with Critical or Important findings) of the 
 - **failed fix:** a finding an earlier round named, still reachable;
 - **new sequence:** a path no earlier round named (a state, event, ordering, writer or version pairing nobody modelled).
 
-Then:
+For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule, not implementation fixer counts or a fixed rejection limit. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority.
+
+For implementation and other review loops, apply these stops:
 
 1. **The same finding still reachable after two attempted fixes stops fixing it.** Inside `bc-pipeline-to-done`, defer the unit as its review contract says; elsewhere, ask the owner. The drain also stops at the initial review plus three rework cycles, continuing before that only while material findings are resolved or the failure class materially changes.
 2. **Two blocking reviews in a row on new sequences stop the loop for that item.** Dispatch no further fixer. Why: a patch that moves the hole to another sequence needs a different plan. The driver records the stop in one commit following the project's work-item rules:
@@ -26,7 +28,7 @@ Then:
 
    In the drain, send agent returns through its bounded replanning procedure, not another fixer. Preserve owner stops and defer/cap precedence. Outside that procedure, recommend `/bc-plan-to-pipeline` on the item for code; ask the owner where required by the calling workflow or a reserved decision. Only a fresh explicit post-stop owner instruction can reopen fixing, never override a cap. A standalone reviewer reports the trigger and next action only; no edits, planning dispatch or build.
 
-   **When both reviews covered only a plan**, change what is checked instead of another whole-plan loop. For example, specify forbidden outcomes and independently check a pure model’s expected results on generated histories. If no different check fits, stop. Never silently narrow scope. Why: each whole-plan rewrite can introduce its own new sequences.
+   **Outside drain replanning, when both reviews covered only a plan**, change what is checked instead of another whole-plan loop. For example, specify forbidden outcomes and independently check a pure model’s expected results on generated histories. If no different check fits, stop. Never silently narrow scope. Why: each whole-plan rewrite can introduce its own new sequences.
 3. **One blocking review stops the loop when it finds a new sequence in stored state that more than one writer changes and names that state a Level 3 candidate, or says in other words that those states must be modelled first.** The trigger needs all three: the review blocks; one of its blocking findings is a new sequence in data kept on disk or in a database that more than one writer changes (two programs, processes, machines or versions); and the review names that state a Level 3 candidate (`bc-tdd`'s risk-class line) or says in other words that those states must be modelled first. A `Level 3 candidate:` line in the builder's report alone, single-writer state, or blocking findings that are not new sequences in that state (a typo, a missing test) do not fire it. Apply rule 2 immediately, including its routing and bookkeeping. Start planning with forbidden outcomes and tests of the pure update logic against generated histories of all writers before touching user data. If rule 1 or a drain cap also fires, record both triggers but defer or stop; do not dispatch. Why: another patch cannot verify a missing model.
 4. **Count every blocking review on the item's `Rounds: <n> blocking reviews, <m> replans` header,** adding the line at the first one. Use those exact labels even when a count is 0 or 1.
 
