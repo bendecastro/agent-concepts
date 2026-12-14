@@ -32,7 +32,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 7 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |
 
-- [Ideas](0-ideas.md): 16, no review recorded
+- [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 185
 - [Dropped](4-dropped/): 14
 <!-- work-index:end -->

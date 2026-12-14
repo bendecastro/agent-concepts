@@ -3336,3 +3336,6 @@ Drafted `work/1-ready/266-remove-qmd/` (`requirements.md` and `plan.md`) to dele
 
 ## [2026-12-13] implement | remove bc-qmd
 Deleted `concepts/bc-qmd/` and removed its deploy alias, README and workflow entries, and relationship edges; regenerated manifests and views. The external qmd search tool it depended on is retired, so local search tools replace it.
+
+## [2026-12-14] implement | delegated state-model corrections
+Route expressly delegated state-model recommendations through the existing bounded planner and independent plan check, then repeat the unticked review. Added authorized, unauthorized and spent-attempt scenarios; consumer pressure runs still required before deployment.

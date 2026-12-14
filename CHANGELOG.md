@@ -15,6 +15,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-pipeline-to-done`: explicitly delegated state-model recommendations can use the existing bounded replan. Independent plan approval and fresh model approval are both required before building.
+
 - Pi subagent launches combine the required disclosure and applicable time estimates in one message before dispatch. An unchanged success receipt no longer produces a second message; failures, material updates, requested status and final handoffs remain visible.
 
 - Review rechecks start with the fix, earlier findings and plausible regressions, even in the first round. New evidence, a changed shared assumption or a binding requirement can still widen the review. Required independent approvals and loop stops are unchanged.
