@@ -3405,3 +3405,6 @@ Owner decision: an away map whose only open question is owner-reserved parks and
 
 ## [2026-12-15] test | Round 5: replace, not append, in bc-plan-to-pipeline replanning
 A Round 4 run raised the replan count but left `Replanning:`, because its header edit did not include that line. `replanning.md` now deletes the line, raises the count and sets pending review in one header edit, and keeps a correction's attempt label. Terra low: new replan 4 of 4 and rejected correction 4 of 4 (blind 0 of 1 each). Blocker 5 cleared; `tested` 2026-12-15.
+
+## [2026-12-15] deploy | release 0.16.7
+Release audit docs/research/2026-12-15-release-audit-0.16.7.md: all rule changes since v0.16.6 held (six first-pass blockers cleared in drain r2). Version, changelog, README pins and plugin manifests set to 0.16.7.

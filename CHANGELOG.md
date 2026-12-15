@@ -9,11 +9,23 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.7] - 2026-12-15
+
 ### Removed
 
 - `bc-qmd`: removed because the external qmd search tool it depended on has been retired, so its registration and search instructions no longer apply.
 
 ### Changed
+
+- `bc-plan-to-pipeline`: planning settles routine choices from the code and recorded decisions as dated agent judgment and interviews only when you ask for one. A replan keeps the original scope. With the owner away, a map request whose only open question is the owner's own choice parks the item and files the question instead of charting a map. A replan clears `Replanning:` in the same header edit that raises the count.
+
+- `bc-pipeline-to-done`: the driver settles routine pipeline decisions itself, keeps each item's original boundary across reviews and resumes, names each blocking review before counting it toward the per-item cap, and gives queued workers explicit deadlines with a checkpoint before expiry.
+
+- `bc-code-review`: findings outside the change's blocking scope are reported as adjacent, not blocking, and a review-only request never authorizes edits.
+
+- `work_index.py --check` (projects set up with `bc-setup-project`): a later change to a reviewed file no longer makes the review stale when it is a release-only commit or is covered by another item's approved review in the same closeout. Gate-record errors now say the line belongs in a step's Notes and name the accepted command. Existing projects pick this up through the usual scaffold sync; see `MIGRATIONS.md`.
+
+- `bc-durable-subagents`: explicit requests for secondary outcomes survive focus changes and resumes and are reported at close.
 
 - `bc-pipeline-to-done`: an item whose plan or state model is rejected a third time in one request is held for the owner while the drain continues with other items. Progress between rejections no longer extends this.
 
@@ -563,7 +575,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...HEAD
+[0.16.7]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...v0.16.7
 [0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
 [0.16.5]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...v0.16.5
 [0.16.4]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...v0.16.4
