@@ -4,7 +4,7 @@ Why: The fresh-install check lists installed plugins and exercises hooks. That d
 Done when: A repeatable, opt-in clean-install smoke test distinguishes installation from actual skill use on a small task, with one recorded real result and negative controls. Missing access is reported as blocked, never as success.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
+Waiting on owner: How should an isolated Codex consumer get access? a) you create a separate Codex login or API key for isolated tests and tell the drain where it is (lets step 1 probe for a skill-read trace); b) drop the live run and close the item as unproven (keeps the install-only check). Evidence: 2026-12-15 drain probe with codex-cli 0.177.4 in an isolated CODEX_HOME installed agent-concepts 0.16.6 and listed agent-concepts:bc-tdd in prompt input, but `codex login status` exits 1 (Not logged in); OPENAI_API_KEY and CODEX_API_KEY are unset; the item forbids copying the owner's tokens, so no read event could be checked. Step 1 unticked; no diff.
 Kind: tests
 Source: Owner selected the Codex stranger test from the ideas list, 2026-12-13.
 Dependencies: none new
