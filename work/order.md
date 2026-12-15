@@ -11,4 +11,3 @@ The dashboard writes this file when the owner reorders open work items; agents f
 7. 248-grade-what-the-rule-protects
 8. 253-budget-queued-worker-checks
 9. 266-remove-qmd
-10. 262-codex-stranger-task

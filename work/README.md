@@ -30,9 +30,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 4 | [248-grade-what-the-rule-protects](2-active/248-grade-what-the-rule-protects.md) | active | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 5 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
 | 6 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |
-| 7 | [262-codex-stranger-task](1-drafts/262-codex-stranger-task.md) | draft, waiting on owner | — | — | The fresh-install check lists installed plugins and exercises hooks. | 0/2 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 186
-- [Dropped](4-dropped/): 14
+- [Dropped](4-dropped/): 15
 <!-- work-index:end -->
