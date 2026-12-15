@@ -3371,3 +3371,6 @@ The disposable tinylabels checks distinguish a clean Build from user-site and in
 
 ## [2026-12-15] test | distinguish the stranger fallback from a fresh venv
 A disposable fallback site-packages path exposes the planted import even with user sites disabled. Skipping the fresh venv now fails the regression test.
+
+## [2026-12-15] implement | Clean stranger Build evidence
+Pin remote main before review seeding and require fresh-venv test evidence for that run and revision. Local wheel and failure controls exercise the fixture without network access.

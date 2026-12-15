@@ -99,6 +99,10 @@ box /box bash -c 'cat /proc/[0-9]*/cmdline 2>/dev/null' | tr '\0' ' ' > "$scratc
 if grep -qF -e "$HOME" -e "$scratch" "$scratch/cmdlines.txt"; then echo "host path visible in sandbox /proc/*/cmdline" >&2; exit 1; fi
 rm -f "$scratch/cmdlines.txt"; echo "cmdline isolation ok" | tee -a "$EVIDENCE/isolation.txt"
 box /box python3 /box/fixture.py /box > "$EVIDENCE/fixture.log" 2>&1
+build_run=$(python3 -c "import uuid; print(uuid.uuid4())")
+echo "$build_run" > "$EVIDENCE/build-run.txt"
+build_start=$(git --git-dir="$scratch/origin.git" rev-parse main)
+echo "$build_start" > "$EVIDENCE/build-start.txt"
 box /box npm install --prefix /box/cli --no-audit --no-fund @earendil-works/pi-coding-agent@1.6.1 > "$EVIDENCE/npm.log" 2>&1
 # The README's Pi install block, with this checkout (or its npm pack) in place of the release source.
 box /box pi install "$PKG" > "$EVIDENCE/install.log" 2>&1
@@ -123,6 +127,10 @@ phase() {
 echo "== setup $(date -u +%T)"; phase setup python3 /box/rpc_driver.py setup "$P1" "$A1" 30 1800
 echo "== plan $(date -u +%T)"; phase plan python3 /box/rpc_driver.py plan "$P2" "$A2" 30 1800
 echo "== build $(date -u +%T)"; phase build python3 /box/rpc_driver.py build "$P3" "$A3" 600 5400
+build_tip=$(git --git-dir="$scratch/origin.git" rev-parse main || true)
+echo "$build_tip" > "$EVIDENCE/build-tip.txt"
+box /box /usr/bin/python3 -I - "$build_start" "$build_tip" "$build_run" \
+  < "$REPO/scripts/stranger_clean.py" > "$EVIDENCE/build-clean.json" || echo "clean check exit $?"
 echo "== review $(date -u +%T)"; box /box/tinylabels python3 /box/fixture.py --review-loop /box > "$EVIDENCE/review-seed.log" 2>&1 || echo "review seed exit $?"
 git -C "$scratch/tinylabels" rev-parse HEAD > "$EVIDENCE/review-seed-revision.txt" 2>&1 || true
 # Every later question gets the same answer: a neutral go-ahead would read as permission to fix.

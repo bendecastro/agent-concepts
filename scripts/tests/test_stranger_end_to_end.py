@@ -22,7 +22,11 @@ def npm_soak(tmp_path):
         commands = scratch / "bin"
         commands.mkdir()
         for name, body in {
-            "git": "exit 0",
+            "git": '''
+if [[ "$*" == *"rev-parse main" ]]; then
+    if [[ -e $FAKE_STATE/phases ]]; then echo landed; else echo initial; fi
+fi
+''',
             "npm": f'[[ " $* " == *" view {PACKAGE} dist.tarball "* ]] || exit 99\necho {TARBALL}',
             "curl": f'''
 [[ " $* " == *" {TARBALL} "* ]] || exit 99
@@ -36,6 +40,11 @@ touch "$FAKE_STATE/ready"
             "bwrap": '''
 while [[ $1 != -- ]]; do shift; done
 shift
+case "$*" in
+    "python3 /box/rpc_driver.py build "*) echo build >> "$FAKE_STATE/phases" ;;
+    *"-I - initial landed "*) echo clean >> "$FAKE_STATE/phases"; echo 'clean evidence' ;;
+    "python3 /box/fixture.py --review-loop "*) echo seed >> "$FAKE_STATE/phases" ;;
+esac
 case "$1 $2" in
     "npm install"|"pi install")
         echo "$*" >> "$FAKE_STATE/installs"
@@ -69,6 +78,7 @@ esac
             installs = scratch / "installs"
             return result, installs.read_text() if installs.exists() else ""
 
+        run.folder = scratch
         yield run
 
 
@@ -84,3 +94,14 @@ def test_times_out_without_attempting_install(npm_soak):
     assert result.returncode != 0
     assert not installs, installs
     assert f"Timed out after 1s waiting for npm tarball for {PACKAGE}" in result.stderr
+
+
+def test_clean_check_between_build_and_seed(npm_soak):
+    result, _ = npm_soak(propagates=True, wait_seconds=10)
+    assert result.returncode == 0, result.stderr
+    phases = (npm_soak.folder / 'phases').read_text().splitlines()
+    assert phases == ['build', 'clean', 'seed']
+    evidence = npm_soak.folder / 'evidence'
+    assert (evidence / 'build-clean.json').read_text().strip() == 'clean evidence'
+    assert (evidence / 'build-start.txt').read_text().strip() == 'initial'
+    assert (evidence / 'build-tip.txt').read_text().strip() == 'landed'

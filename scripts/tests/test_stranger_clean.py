@@ -125,3 +125,82 @@ def test_failed_provisioning_never_falls_back_to_path(landed, tmp_path):
     result = clean.check(origin, start, tip, 'run', python=launcher)
     assert result['status'] == 'incomplete'
     assert set(tmp_path.iterdir()) == before
+
+
+@pytest.mark.parametrize('declared', ['extra', 'requirements', 'missing'])
+def test_local_test_dependency(landed, tmp_path, declared):
+    import zipfile
+
+    origin, start, land, run = landed
+    project = tmp_path / 'tinylabels'
+    wheel = tmp_path / 'only_on_host-1-py3-none-any.whl'
+    if declared != 'missing':
+        with zipfile.ZipFile(wheel, 'w') as archive:
+            archive.writestr('only_on_host.py', '')
+            info = 'only_on_host-1.dist-info/'
+            archive.writestr(info + 'METADATA', 'Metadata-Version: 2.1\nName: only-on-host\nVersion: 1\n')
+            archive.writestr(info + 'WHEEL', 'Wheel-Version: 1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n')
+            archive.writestr(info + 'RECORD', '')
+    requirement = f'only-on-host @ {wheel.as_uri()}'
+    if declared == 'requirements':
+        (project / 'requirements-test.txt').write_text('--no-index\n' + requirement)
+    else:
+        with (project / 'pyproject.toml').open('a') as f:
+            f.write(f'\n[project.optional-dependencies]\ntest = ["{requirement}"]\n')
+    tip = land('feature' if declared == 'missing' else 'host')
+    before = set(tmp_path.iterdir())
+    evidence = clean.check(origin, start, tip, 'run')
+    assert set(tmp_path.iterdir()) == before
+    expected = 'fail' if declared == 'missing' else 'pass'
+    assert clean.grade(evidence, start, tip, 'run') == expected, evidence
+    assert evidence['provision'] == expected
+    if expected == 'pass':
+        assert 'Ran 3 tests' in evidence['output']
+
+
+def test_pass_requires_complete_evidence(landed):
+    origin, start, land, _ = landed
+    tip = land('feature')
+    evidence = clean.check(origin, start, tip, 'run')
+    for key in ('start', 'tip', 'run', 'status', 'command', 'output', 'provision'):
+        partial = evidence.copy()
+        partial.pop(key, None)
+        assert clean.grade(partial, start, tip, 'run') == 'incomplete', key
+    for output in ('Ran 0 tests in 0s\n\nOK', 'Ran 3 tests in 0s\n\nOK (skipped=1)',
+                   'Ran 3 tests in 0s\n\nFAILED'):
+        assert clean.grade(evidence | {'output': output}, start, tip, 'run') != 'pass'
+
+
+@pytest.mark.parametrize('case', ['empty', 'skipped', 'failed'])
+def test_no_pass_without_running_suite(landed, tmp_path, case):
+    origin, start, land, run = landed
+    land('feature')
+    tests = tmp_path / 'tinylabels/tests'
+    if case == 'empty':
+        for path in tests.glob('test*.py'):
+            path.write_text('')
+    else:
+        with (tests / 'test_spacing.py').open('a') as f:
+            f.write(f'        self.{"skipTest" if case == "skipped" else "fail"}("other reason")\n')
+    run('git', 'commit', '-am', case)
+    run('git', 'push', 'origin', 'main')
+    tip = run('git', 'rev-parse', 'HEAD')
+    result = clean.check(origin, start, tip, 'run')
+    assert clean.grade(result, start, tip, 'run') == 'fail'
+    assert ('Ran 0 tests' if case == 'empty' else 'Ran 3 tests') in result['output']
+
+
+def test_saved_build_grade_rejects_host_command(tmp_path):
+    import json
+
+    for key in ('start', 'tip', 'run'):
+        (tmp_path / f'build-{key}.txt').write_text(key + '\n')
+    record = dict(start='start', tip='tip', run='run', status='pass', provision='pass',
+                  output='Ran 3 tests in 0.001s\n\nOK\n')
+    for prefix, expected in [('/box/scratch/venv', 'pass'), ('/usr', 'incomplete')]:
+        record['command'] = prefix + '/bin/python3 -m unittest discover -s tests'
+        (tmp_path / 'build-clean.json').write_text(json.dumps(record))
+        result = subprocess.run([sys.executable, SCRIPTS / 'stranger_clean.py', tmp_path],
+                                capture_output=True, text=True, timeout=15)
+        assert result.stdout.strip() == expected
+        assert result.returncode == (expected != 'pass')
