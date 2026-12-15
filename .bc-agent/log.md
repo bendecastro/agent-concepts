@@ -3364,3 +3364,5 @@ Point the cap's design record at the paired replay summarized in the closed drai
 The work index now applies the gate's configured release exception to changes after review. An ordinary edit to a reviewed file still makes the review stale.
 ## [2026-12-15] test | Grade what the rule protects
 Neither blind nor current canon missed the distinction in 6 runs each. Skipped the retry and left the Test operation unchanged; [results](../docs/research/2026-12-15-grade-what-the-rule-protects/evidence/decision.md).
+## [2026-12-15] implement | budget queued pipeline workers
+Apply durable deadlines and checkpoints at builder and fix dispatch. Terra low dry packets passed 4 of 4 runs after naming Pi fields; blind and first wording each passed 0 of 4 runs.

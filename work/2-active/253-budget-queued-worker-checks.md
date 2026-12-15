@@ -5,6 +5,9 @@ Done when: The pipeline sets worker deadlines that cover expected work, check ru
 Stage: next
 Blocked by: nothing
 Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:51 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Kind: bug
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 2; private report path in the run manifest)
 Dependencies: none new
@@ -17,7 +20,9 @@ At the pipeline dispatch point apply the existing durable-subagent deadline rule
 
 ## Steps
 
-- [ ] **Make queued launches recoverable.** Blocked by: nothing. Trace the launch instructions to the durable Pi contract, avoiding a second copy of general rules. Pressure-test blind versus changed dry-run launch packets for a queued initial build, a queued fix, a multi-child workflow and a local-only control. Inspect actual timeout options and checkpoint directions, including patch or commit and validation state. Vary the expected wait and check runtime independently. Done when each queued deadline covers the task plus both estimates, the local control has no forced extension, and results and relationship checks are recorded. No live long waits.
+- [x] **Make queued launches recoverable.** Blocked by: nothing. Trace the launch instructions to the durable Pi contract, avoiding a second copy of general rules. Pressure-test blind versus changed dry-run launch packets for a queued initial build, a queued fix, a multi-child workflow and a local-only control. Inspect actual timeout options and checkpoint directions, including patch or commit and validation state. Vary the expected wait and check runtime independently. Done when each queued deadline covers the task plus both estimates, the local control has no forced extension, and results and relationship checks are recorded. No live long waits.
+  Review: approved by bc-drain-reviewer 2026-12-15
+  Gate: pass python3 scripts/lint.py at 2e251127 2026-12-15
 
 ## Schedule
 

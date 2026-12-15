@@ -30,7 +30,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before queue selection or waiting on the owner.
-  The drain uses shared run folder, manifest, async and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
+  The drain uses shared run folder, manifest, async, worker deadline and checkpoint (including fixes), and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): loads this concept — required, when before the first fresh reviewer launch in a full audit.
