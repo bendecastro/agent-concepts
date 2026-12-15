@@ -3351,3 +3351,7 @@ A classification plan grew from 572 to over 15,000 words as fresh reviews promot
 
 ## [2026-12-15] implement | restore a per-item cap on plan and model reviews
 The progress-only replanning rule let one item reach 16 blocking reviews and 10 replans inside authorized launch caps. The third blocking plan or model review now holds the item while the drain continues; only an owner instruction naming the item lifts it. Scope pinning stays; the launch-counting guard was not adopted. Reading check recorded as replanning case 10.
+
+## [2026-12-15] test | replay the review limit and preserve secondary requests
+
+Terra low paired dry runs: blind and previous instructions dispatched another planner; the per-item cap held the third rejection through a resume and a larger run allowance while unrelated work continued. The manifest recount included the correction. The revised reporting contract retained the secondary outcome in both cases.

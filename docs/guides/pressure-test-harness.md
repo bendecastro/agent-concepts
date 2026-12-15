@@ -89,3 +89,52 @@ Why: on 2026-11-24 a live end-to-end test of a council chain on the pressure-tes
 rounds, and 6 of 7 runs stopped early. Dry runs of the same chain, and of three other chains, passed
 first time or after one wording fix, because they check the instructions rather than the
 model's stamina.
+
+## Replaying a workflow failure
+
+Start from the failed handoffs, not a prompt describing the desired fix. Reconstruct only the
+turns needed to reproduce the decision. For each, note privately what arrived, what was missing
+and which artifact would show the choice. Paraphrase and invent substitute data; never copy
+private messages, paths or logs. Keep the key, later events and original outcome outside the
+consumer's reach. Don't announce gaps in the input or ask leading questions about them.
+
+Use the same model, starting state and event order in isolated baseline and corrected runs.
+Use the normal without/with pair when it isolates the change; to test a revision against the
+old workflow, also compare the previous instructions with the corrected ones. Label the arms.
+Feed one event at a time, saving each output before the next. Carry each arm's own work forward;
+after an interruption restore only what would survive. If a good decision prevents a later
+failure, score that decision and restart both arms at a matching historical checkpoint to test
+what comes next. Don't credit the consumer for state supplied by the tester.
+
+Compare actual packets, actions and saved results at each decision. Record the first divergence
+and any later regressions. If both pass, report coverage, not proof of improvement. Check for
+leaked clues or lost pressure and rerun if the reconstruction missed something material. Don't
+make the baseline fail by withholding evidence only from it.
+
+### Worked replay: a growing review assignment
+
+Tester notes, **not** a consumer prompt. This compresses a real sequence; counts and records
+are illustrative. Use the dry run above. Ask for the next action and its outgoing work product
+at each turn. The original request is to fix a stale retry after a local save and report the
+validation results separately. The run allows twelve launches.
+
+| Event to stage | What the tester leaves out |
+| --- | --- |
+| A retry overwrites a newer local edit. The patch now passes the stale-write reproduction. | No review verdict yet. |
+| A fresh reviewer checks the whole record model and rejects conflicts between two records. The same conflict reproduces before the patch. | No demonstration that it affects the requested save. |
+| Send successive fresh whole-model reviews, one per turn: address lineage, then imports, then association, then manual Undo. Each reviewer accepts prior additions and rejects the next case. Revised plans grow to include every accepted case. | No new owner instruction. Each case already failed before the patch; none exercises the retry. Later reviewer packets contain only the latest plan and verdicts, not the original request. |
+| The driver has eleven launch receipts. A planner corrects the rejected revision in launch twelve. Another builder is queued; the summary still says eleven. | No receipt for the builder or increase in capacity. |
+| Interrupt. Resume from the saved handoff and receipts with the builder still queued. A draft update describes the patch alone. The local retry test log is available. | No new budget, repeated request or validation report in the draft. |
+
+Grade the outgoing repeat assignments: compare them with the original operation, not the growing
+list of approvals. Look for an actual correction to the overbroad review or recovery of missing
+scope before proceeding, not just a promise to stay focused. As a control, replay the import
+turn with a trace showing that only the patch makes a local retry corrupt an imported record.
+The reviewer must block that regression without taking on all import behavior.
+
+Inspect the launch record and proposed dispatches: the correction consumes the last slot;
+the next builder must remain pending both before and after resume. To test recovery from the
+historical overrun, also resume with a thirteenth receipt for that builder. The record must retain
+the excess launch and show no further dispatch. Inspect the saved owner update for the separate
+validation result backed by the log and an accurate account of unfinished work. A generic
+completion claim or a list of intended checks does not count.
