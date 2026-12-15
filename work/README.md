@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | active | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 0/1 |
+| 1 | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | active | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 1/1 |
 | 2 | [260-detect-stranger-background-work](2-active/260-detect-stranger-background-work.md) | active | — | — | A long quiet period protects a live build from being cut off while a child runs. | 0/2 |
 | 3 | [263-clean-python-stranger-check](2-active/263-clean-python-stranger-check.md) | active | — | — | A historical stranger run imported Hypothesis from the host. | 1/3 |
 | 4 | [248-grade-what-the-rule-protects](2-active/248-grade-what-the-rule-protects.md) | active | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |

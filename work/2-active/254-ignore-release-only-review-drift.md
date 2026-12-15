@@ -5,6 +5,9 @@ Done when: Review freshness uses the same restricted release exception as gate f
 Stage: next
 Blocked by: nothing
 Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Kind: tests
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 3; private report path in the run manifest)
 Dependencies: none new
@@ -17,7 +20,10 @@ An approved review must still cover its original paths. For later changes to tho
 
 ## Steps
 
-- [ ] **Align review and gate freshness.** Blocked by: nothing. In the scaffold's work index, reproduce stale review after a qualifying release with a gate already current. Make that case pass and table-test false positives: near-match subject, extra path, merge, no configuration, and an ordinary edit before or after a release. Verify missing evidence still fails and unrelated paths stay independent. Done when focused closeout tests and scaffold copy checks pass; document the shared rule. No consumer repository edits.
+- [x] **Align review and gate freshness.** Blocked by: nothing. In the scaffold's work index, reproduce stale review after a qualifying release with a gate already current. Make that case pass and table-test false positives: near-match subject, extra path, merge, no configuration, and an ordinary edit before or after a release. Verify missing evidence still fails and unrelated paths stay independent. Done when focused closeout tests and scaffold copy checks pass; document the shared rule. No consumer repository edits.
+  Review: approved by bc-drain-reviewer spec 2026-12-15
+  Review: approved by bc-drain-reviewer standards 2026-12-15
+  Gate: pass bc-pytest -q concepts/bc-setup-project/tests/test_work_index_closeout.py at 7c0c0c59 2026-12-15
 
 ## Schedule
 

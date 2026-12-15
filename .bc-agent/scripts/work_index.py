@@ -1720,7 +1720,7 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         else:
             conflicting = [r for r in records["review"] if r["result"] == "changes requested" and r.get("commit")
                            and git.commit(r["commit"]) == end]
-            stale = sorted(set(code(git.changed(base, end))) & git.changed(end, final))
+            stale = sorted(set(code(git.changed(base, end))) & gate_changed_paths(git, end, final, policy))
             if conflicting:
                 errors.append(f"{label}: conflicting records name {review['commit']}: `Review: {conflicting[0]['text']}` against {line}")
             elif stale:

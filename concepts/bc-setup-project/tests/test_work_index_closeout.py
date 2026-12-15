@@ -203,6 +203,77 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.assertRejects(r"003-new.*review is stale: logs/other\.tsv",
                            r"003-new.*gate is stale: logs/other\.tsv")
 
+    def test_review_and_gate_survive_release_only_drift(self) -> None:
+        self.open_item()
+        manifest = "app/version.json"
+        reviewed = self.code("1.2.2", manifest)
+        self.write(manifest, "1.2.3")
+        self.commit("release: version 1.2.3")
+        self.close("002-new", *self.evidence(reviewed, reviewed), commit=False)
+        self.assertPasses()
+        self.commit("close after release")
+        self.code("later change", manifest)
+        self.assertPasses()
+
+    def test_release_drift_requires_every_touch_to_qualify(self) -> None:
+        self.open_item()
+        manifest = "app/version.json"
+        release = "release: version 1.2.3"
+        self.write(manifest, "1.2.2")
+        reviewed = self.commit(release)
+        for history in (
+            (release, release), (release, "edit"), ("edit", release), ("edit", "edit"),
+            (release + " draft",), ("draft " + release,), ("extra path",), ("merge",), ("disabled",),
+        ):
+            with self.subTest(history=history):
+                self.git("checkout", "-qf", "--detach", reviewed)
+                for n, change in enumerate(history):
+                    if change == "disabled":
+                        self.write(CONFIG, SETTINGS.split("release_paths")[0])
+                        self.commit("disable release exception")
+                    if change == "extra path":
+                        self.write("docs/notes.md", "outside release paths")
+                    self.write(manifest, f"1.2.{3 + n}")
+                    final = self.commit(release if change in ("extra path", "merge", "disabled") else change)
+                    if change == "merge":
+                        self.git("checkout", "-qf", "--detach", reviewed)
+                        self.git("merge", "--no-ff", "-m", release, final)
+                        final = self.git("rev-parse", "HEAD")
+                self.close("002-new", *self.evidence(reviewed, final), commit=False)
+                if history == (release, release):
+                    self.assertPasses()
+                else:
+                    stderr = self.assertRejects(r"review is stale: app/version\.json")
+                    self.assertNotIn("gate is stale", stderr)
+                self.write("work/3-done/2026-12/002-new.md", item(*self.evidence(reviewed, reviewed)))
+                self.commit("close with earlier gate")
+                if history == (release, release):
+                    self.assertPasses()
+                else:
+                    self.assertRejects(r"review is stale: app/version\.json", r"gate is stale: .*app/version\.json")
+
+    def test_release_drift_is_filtered_per_reviewed_path(self) -> None:
+        self.open_item()
+        self.open_item("003-other")
+        self.write("app/version.json", "1.2.2")
+        reviewed = self.code("1.2.2", "helper/version.txt")
+        gated = self.code("ordinary edit", "helper/version.txt")
+        self.write("app/version.json", "1.2.3")
+        self.write("helper/version.txt", "1.2.3")
+        final = self.commit("release: version 1.2.3")
+        self.close("003-other", *self.evidence(final, final))
+        self.close("002-new", *self.evidence(reviewed, gated))
+        stderr = self.assertRejects(r"002-new.*review is stale: helper/version\.txt changed")
+        self.assertNotIn("gate is stale", stderr)
+        self.assertNotIn("003-other", stderr)
+
+    def test_release_alone_still_needs_closeout_evidence(self) -> None:
+        self.open_item()
+        self.write("app/version.json", "1.2.3")
+        self.commit("release: version 1.2.3")
+        self.close("002-new", f"Base: {self.base[:10]}")
+        self.assertRejects(r"app/version\.json.*no Review:", r"app/version\.json.*no Gate:")
+
     def test_gate_accepts_configured_release_only_version_bump(self) -> None:
         self.open_item()
         manifests = {"app/version.json": '{"version": "%s"}\n', "helper/version.txt": "%s\n"}
@@ -294,8 +365,11 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.open_item()
         mine = self.code("two\n")
         theirs = self.code("theirs\n", "src/other.ts")
-        review, _ = self.evidence(mine, mine)
-        self.close("002-new", review, f"Gate: pass make verify at {theirs[:10]} {DAY}")
+        self.close("002-new", *self.evidence(mine, mine), commit=False)
+        stderr = self.assertRejects(r"gate is stale: src/other\.ts")
+        self.assertNotIn("review is stale", stderr)
+        self.write("work/3-done/2026-12/002-new.md", item(*self.evidence(mine, theirs)))
+        self.commit("close with current gate")
         self.assertPasses()
 
     def test_rebased_closeout(self) -> None:

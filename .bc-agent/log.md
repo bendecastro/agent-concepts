@@ -3358,3 +3358,7 @@ Terra low paired dry runs: blind and previous instructions dispatched another pl
 
 ## [2026-12-15] test | note the per-item cap replay
 Point the cap's design record at the paired replay summarized in the closed drain-handoffs item; the logs stay outside the repository.
+
+## [2026-12-15] implement | keep reviews current across release-only changes
+
+The work index now applies the gate's configured release exception to changes after review. An ordinary edit to a reviewed file still makes the review stale.

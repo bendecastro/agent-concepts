@@ -154,9 +154,14 @@ without it, the first commit that added the config is the boundary. If the file 
 only question warnings, set `boundary_commit` explicitly when opting into closeout evidence.
 The optional path lists are relative to the Git root: `tested_markdown` adds exact Markdown
 paths, `tested_markdown_folders` adds Markdown files directly inside the listed directories, and
-`ignored_paths` excludes exact paths. To exempt gate-only release changes, specify both
+`ignored_paths` excludes exact paths. To keep reviews and gates current across later releases, set both
 `release_subject` (a regular expression matching the entire commit subject) and `release_paths`
-(the complete set of allowed paths). Closeouts after the boundary need a ranged `Review:` and
+(the complete set of allowed paths). A changed path is exempt only if every commit touching it
+since the review or gate has one parent, matches the subject and touches only listed paths.
+An ordinary edit to that path still counts, even before a release. This exception does not
+narrow the original review or remove the need for evidence.
+
+Closeouts after the boundary need a ranged `Review:` and
 passing `Gate:` that cover the final code, or a `Base:` commit for docs-only edits. Run these
 checks in a full Git checkout. In a committed archive, `--check` reads the current committed
 Notes but keeps the original closeout commit as the proof endpoint, including after an archive
