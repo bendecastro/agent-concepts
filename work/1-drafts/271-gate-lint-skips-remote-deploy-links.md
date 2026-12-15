@@ -1,7 +1,7 @@
 # Keep remote gate runs from failing on the remote machine's deploy links
 
 Why: When the gate was offloaded to another machine, lint failed on that machine's own dangling deploy symlinks (one under `~/.agents/skills/`), so every gate in the 2026-12-15 drain had to be forced local.
-Done when: Gate runs on a machine other than the checkout's do not fail on that machine's deploy symlinks (the check is skipped or a warning there, with a test), and the stale remote link is reported to the owner for removal.
+Done when: Gate runs on a machine other than the checkout's do not fail on that machine's deploy symlinks (the check is a nonblocking warning there, with a test), and the stale remote link is reported to the owner for removal.
 Stage: next
 Blocked by: nothing
 Kind: build
@@ -11,14 +11,13 @@ Dependencies: none new
 Planned by: pi · openai-codex/gpt-6.3-astra
 Plan review: pending
 Needs owner: Choose remote dangling-link visibility before implementation.
-Waiting on owner: On a confirmed remote gate, skip dangling deploy links or show a nonblocking warning? — decides: owner
 
 ## Requirements
 
 1. As a gate runner, I want the remote host's unrelated dangling deploy links not to reject a checkout, without weakening local checks or hiding repository errors.
 2. As the owner, I want the observed stale link reported privately for cleanup, not silently deleted.
 
-Only the dangling-link error in `scripts/lint.py` is in scope. Retain the outside-concepts warning, status/deployment checks, other errors and ordinary standalone lint behavior. The owner choice affects whether a confirmed remote gate reports a warning or suppresses that finding. Warning preserves visibility; skipping avoids exposing unrelated host paths in logs. Neither choice permits dropping lint from the gate.
+Only the dangling-link error in `scripts/lint.py` is in scope. Retain the outside-concepts warning, status/deployment checks, other errors and ordinary standalone lint behavior. Owner decision 2026-12-15: on a confirmed remote gate the dangling-link finding is a nonblocking warning, not skipped, so it stays visible. Neither choice permits dropping lint from the gate.
 
 Agent finding (2026-12-15): `scripts/gate` calls lint directly. The inspected offload wrapper sets the slot flag for local and remote jobs and can set local routing inside a remote job. Neither flag proves a host change. Require a verified origin/execution distinction scoped to the gate invocation; absent or ambiguous evidence keeps the current strict behavior. Prove the signal survives actual routing before relying on it; if that requires an external wrapper change, stop and report that dependency rather than guessing from home paths, CI or SSH.
 
