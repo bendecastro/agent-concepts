@@ -4,7 +4,6 @@ Why: When several items that touch the same files close together, `work_index.py
 Done when: a reviewed path that changed after an item's review is not stale when every commit that changed it after the review is inside the approved `Review:` range of another item in the same closeout. The errors for a missing or misplaced `Gate:` line say that records go in a step's Notes and name the accepted command (`closeout.full_gate`). The project copies receive the change through the usual scaffold sync.
 Stage: next
 Blocked by: 254-ignore-release-only-review-drift
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 04:53 UTC
 Dependencies: none new
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: approved by bc-drain-reviewer 2026-12-15
@@ -79,4 +78,6 @@ Initial review found that a later rejection could supersede a sibling approval a
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Landed `919fc027` (closeout credits a later change to a reviewed path when a same-group sibling's approved Review range covers that commit, or it is a qualifying release commit; gate freshness keeps 254's per-path rule) and `ba0012d7` (singleton revert-to-base restored, Gate diagnostics name the configured command and placement, pipeline closeout guidance, [pressure results](../../../concepts/bc-pipeline-to-done/tests/pressure-closeout-2026-12-15/results.md)).
+Batch gate: `scripts/gate` at f72edcc3 2026-12-15, 1131 passed; one Hypothesis deadline failure (202 ms) under host load passed on rerun.
+Spent: 2h 8m active, 22.3M tokens, $20.13 (estimated; pi 17 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
