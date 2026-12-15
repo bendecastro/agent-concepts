@@ -3394,3 +3394,8 @@ Distinct-verdict counting failed on compact failed-step history in two rounds.
 The cap now names each blocking review by revision and gate. The gate that blocked picks correction or new replan. Terra low held 3 of 3 compact and 2 of 2 receipts failed-step dry runs; the cap, second plan rejection, cases 7–8 and local-writer rows also held. Blind 7 runs. See `concepts/bc-pipeline-to-done/tests/pressure-replanning-2026-12-15/results.md`.
 ## [2026-12-15] lint | releasing guide diff command
 The step 2 pathspec missed removed concepts (shell glob) or matched nothing (quoted); `'concepts/*/body/*'` lists all 27 body changes since v0.16.6 (found by the 0.16.7 release audit).
+## [2026-12-15] test | Evidence and scope in bc-plan-to-pipeline
+Terra low held 6/8 dry runs versus 3/8 blind. Replanning held; conditional interview answers and evidence-settled map steps still failed after two tuning rounds. Kept the prior tested date; release remains blocked.
+
+## [2026-12-15] test | Round 3: interview and map in bc-plan-to-pipeline
+Rebuilt fixture, Terra low. Interview held 4/4 with the skill; the earlier failure came from pre-supplied answers in a one-shot run. A map invented a stdout-encoding task to justify charting while the owner was away (1/6 pre-edit); the final body held 10/10. Matching, certified and settled-source controls held. Tested date advanced.

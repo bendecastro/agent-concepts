@@ -20,7 +20,7 @@ If asked to file the map itself in GitHub instead of in project files, record th
 
 Then `## Steps` in the work item or `map.md`. Each step is one decision, typed:
 
-- **grilling** — a conversation with the owner (`bc-grilling` + `bc-domain-modeling`). Only the owner's words resolve it; never answer for them.
+- **grilling** — a conversation with the owner (`bc-grilling` + `bc-domain-modeling`) about intent, authority or a choice they reserved. Only the owner's words resolve it; never answer for them. An owner calling a point open does not make it theirs.
 - **research** — a fact outside this repository a decision waits on (`bc-research`).
 - **prototype** — a rough artifact to react to when "how should it look or behave" is the question. `/bc-prototype` is user-invoked: give the owner the command with the step's question and record its verdict.
 - **task** — work that must happen before a decision can be made (access, a sign-up, data to look at). Do it if you can; otherwise hand the owner a precise checklist. Its answer records what was done and the facts later steps need.
@@ -29,9 +29,9 @@ A step exists only when its question can be stated sharply now, even if it is bl
 
 ## Chart the map
 
-- **From a new idea only**, apply step 1’s evidence check before mapping a residual question. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; promote nothing to work-ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
+- **From a new idea only**, apply step 1’s evidence check before typing any step: settle now, as dated agent judgment in Decisions so far, whatever code, project rules or recorded decisions answer; a step is only for what this session cannot settle. A new idea includes a grilling that finished in this session (run through this skill or on its own) and a grilling record that lists questions it could not settle; an approval the owner gave to a breakdown drafted before this check ran does not settle it, so tell the owner that and chart the map: read the rest of this section. Charting ends with its report; promote nothing to work-ready. For a new idea the owner can override either way ("make a map", "just slice it"), but only by naming the map or its absence: a request to record it, plan it or break it into work items asks for planning, and planning with a question open means a map. If slicing by override, record the unsettled question as `Needs owner:` or a Requirements open question; never guess it.
 
-The absent-owner rule ([absent-owner.md](absent-owner.md)) takes precedence: with no one to answer, only a research or task question that needs no owner answer may still make a map.
+The absent-owner rule ([absent-owner.md](absent-owner.md)) takes precedence: with no one to answer, only a research or task question that needs no owner answer and that this session cannot finish may still make a map.
 
 Name the destination (usually what the grill settled), put settled answers in Decisions so far, write each open question the session could not settle as a typed step, sketch the rest into Not yet specified, and add Slice. Do not draft a PRD, `## Requirements` or build steps. Research steps may start now as parallel subagents with `bc-research`. For each result that returns during charting, apply Work the map steps 3 and 4; that counts as the step's session. Leave all other steps open. Then report: where the map is, the questions that made it a map, the next step to work, and how to switch ("say 'just slice it' to plan build items now").
 
