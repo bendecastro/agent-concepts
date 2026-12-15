@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [249-closeout-check-trusts-other-items-reviews](2-active/249-closeout-check-trusts-other-items-reviews.md) | active | — | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
+| 1 | [249-closeout-check-trusts-other-items-reviews](2-active/249-closeout-check-trusts-other-items-reviews.md) | active, replanning | — | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 190

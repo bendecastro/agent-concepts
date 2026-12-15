@@ -5,10 +5,11 @@ Done when: a reviewed path that changed after an item's review is not stale when
 Stage: next
 Blocked by: 254-ignore-release-only-review-drift
 Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 04:53 UTC
+Replanning: state model does not say how 254's release exemption composes with sibling credit on one path — decides: agent
 Dependencies: none new
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: GPT-6.2 Sol approved after checking archive transitions and sync, 2026-12-13.
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 3 blocking reviews, 1 replans
 Changes UI: Closeout errors explain where to put Gate evidence and which command counts.
 Kind: tests
 Source: self-improve report for the 2026-12-11 browser-extension fill-in drain session (proposal 4)
@@ -37,6 +38,8 @@ Check A-first and B-first discovery; if a change races the check, retry from a c
 ## Steps
 
 - [ ] **Review the state model.** Blocked by: nothing after the item prerequisite. Covers 1–2. Done when an independent reviewer approves the archive histories and cold/warm outcomes. Out of scope: implementation.
+  Review: changes requested by bc-drain-reviewer spec 2026-12-15
+  Review: changes requested by bc-drain-reviewer standards 2026-12-15
 
 - [ ] **Prove sibling coverage.** Blocked by: Review the state model. Exercise every table cell, including reopen and reclose. Covers 1–2. In `concepts/bc-setup-project/tests/test_work_index_closeout.py`, build real temporary Git histories and watch the valid overlap fail first. Exercise multi-step and superseded sibling records, rewritten ranges, pending and committed batches, multiple siblings, ordinary gaps, wrong path, different batch, malformed or missing own review, release-only drift, rename or ambiguous merge, and a cached pass followed by a sibling correction. Compare cold and warm outcomes. Implement in the canonical `work_index.py`, not a generated copy. Require identical outcomes independent of item order and reject unproven coverage. Done when all cases give the specified results. Out of scope: altering approval authority or the driver's review rules.
 - [ ] **Explain and distribute.** Blocked by: Review the state model, Prove sibling coverage. Covers 2–3. Assert the diagnostic and command on header-only, absent and wrong Gate cases, plus a passing correctly placed command. Check a single-item project and a batch with a stale gate. Refresh tracked copies by normal scaffold sync and verify generated parity; do not edit unrelated checkouts. Update the owning closeout guidance and check the relationship with `bc-pipeline-to-done`. Pressure-test an overlapping batch where the checker grants path credit but the driver must still obtain integration review, plus a disjoint control. Done when diagnostics, sync and independent review behavior hold. Out of scope: relaxing gates or changing the review format.
@@ -49,6 +52,9 @@ Check A-first and B-first discovery; if a change races the check, retry from a c
 | Integrated gate | Once per combined tree (about 7 min locally) | Validate generated copies | Share with batch | Inspect sync diff |
 
 ## Replan notes
+
+### 2026-12-15
+Drain request drain-2026-12-15-ac, state-model review round 1 (both axes) changed requested: the model has no release dimension; a reviewed path changed by both a sibling-covered ordinary commit and a qualifying release commit has no defined outcome, and it is unclear whether sibling credit may touch gate freshness. DECISION: agent choice — compose per commit for the review check only: each later commit touching a reviewed path is accounted for when it is a qualifying release commit (single parent, full subject match, touched paths within the release list) or lies on that path inside a valid sibling range in the same closeout group; any other commit leaves the path stale; gate freshness keeps 254's per-path rule unchanged. Evidence: both state-model reviewers (2026-12-15) found the composition unspecified and proposed this; it keeps 254's gate behaviour and avoids a path losing its release exemption because a sibling-covered edit shares the file. 2026-12-15. Next: planner dispatch replan-249-1 on input revision HEAD.
 
 ### 2026-12-13
 
