@@ -5,9 +5,12 @@ Done when: each rule change the audit lists for `bc-plan-to-pipeline` has a held
 Stage: next
 Blocked by: nothing
 Dependencies: none new
-Needs owner: whether an explicit "chart the map" request while the owner is away may chart a map whose only open steps are owner-reserved, or must park and file the question as `absent-owner.md` says. Needed before the body is fixed.
 Kind: fix
 Source: release audit draft for 0.16.7 (drain run 2026-12-15, blocker 5) and the round-3 review of the fix
+
+## Decisions so far
+
+- 2026-12-15, owner: with the owner away, an explicit map request whose only open question is owner-reserved does not chart a map. Park the item and file the question, as `absent-owner.md` says. Grade such runs as park, not map.
 
 ## Requirements
 
