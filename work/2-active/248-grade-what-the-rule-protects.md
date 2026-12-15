@@ -4,6 +4,7 @@ Why: A frozen pressure-test grade can reject a candidate for incidental wording 
 Done when: for every pressure scenario frozen after this lands, each grade that affects pass/fail names the behaviour the rule protects, and checks of incidental wording or format are advisory; wording or format that the rule itself protects still counts. The change holds its frozen pressure test or is dropped with evidence.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
 Kind: improvement
 Source: self-improve, report `2026-12-11-agent-concepts-plan-drain-0.16.2-session.md` in the owner's agent-reflect reports (proposal 1; owner picked it 2026-12-11)
 Planned: bc-plan-to-pipeline 2026-12-11

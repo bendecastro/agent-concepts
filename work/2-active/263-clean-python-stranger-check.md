@@ -4,6 +4,7 @@ Why: A historical stranger run imported Hypothesis from the host. A passing test
 Done when: The stranger Build grade requires evidence that the consumer's landed project passes its declared tests in a fresh Python environment. An undeclared host-only import fails that grade, even if the build was pushed.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
 Kind: tests
 Source: Owner selected the clean Python check, 2026-12-13; `docs/research/2026-11-28-stranger-end-to-end-0.5.0.md`.
 Dependencies: none new
