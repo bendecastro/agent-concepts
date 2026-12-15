@@ -4,7 +4,6 @@ Why: Three fix workers expired while checks queued, leaving changes for manual r
 Done when: The pipeline sets worker deadlines that cover expected work, check runtime and queue wait and requests a recoverable checkpoint before expiry.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:51 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -36,3 +35,7 @@ At the pipeline dispatch point apply the existing durable-subagent deadline rule
 One sequential step, no parallel writes. Run the pressure cases serially; no dependency on the closeout change.
 
 ## Outcome
+
+Landed `8bcf22cf`: bc-pipeline-to-done dispatch and rework cues now set explicit worker deadlines covering task, check runtime and queue wait, with a pre-expiry checkpoint; pressure evidence in `concepts/bc-pipeline-to-done/tests/pressure-queued-workers-2026-12-15.md`.
+Batch gate: `scripts/gate` at 7bfce744 2026-12-15, 1116 passed; three Hypothesis deadline failures under host load passed on rerun.
+Spent: 1h 41m active, 16.7M tokens, $11.80 (estimated; pi 16 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

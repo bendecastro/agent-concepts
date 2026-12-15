@@ -4,7 +4,6 @@ Why: A frozen pressure-test grade can reject a candidate for incidental wording 
 Done when: for every pressure scenario frozen after this lands, each grade that affects pass/fail names the behaviour the rule protects, and checks of incidental wording or format are advisory; wording or format that the rule itself protects still counts. The change holds its frozen pressure test or is dropped with evidence.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -62,3 +61,5 @@ If blind or current canon shows no targeted miss on the first run, skip the retr
 ## Outcome
 
 [Pressure evidence](../../docs/research/2026-12-15-grade-what-the-rule-protects/evidence/decision.md): recommend dropping without retry. Neither blind nor current canon missed the targeted distinction. The frozen home samples do not demonstrate pre-wait timing, an unrelated failure across all arms. Project instructions unchanged.
+Landed evidence `755ee1f8`; `AGENTS.md` unchanged. Dropped per the item's drop path.
+Spent: 2h 10m active, 21M tokens, $16.19 (estimated; pi 21 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

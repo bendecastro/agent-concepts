@@ -24,14 +24,9 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | active | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 1/1 |
-| 2 | [260-detect-stranger-background-work](2-active/260-detect-stranger-background-work.md) | active | — | — | A long quiet period protects a live build from being cut off while a child runs. | 2/2 |
-| 3 | [263-clean-python-stranger-check](2-active/263-clean-python-stranger-check.md) | active | — | — | A historical stranger run imported Hypothesis from the host. | 3/3 |
-| 4 | [248-grade-what-the-rule-protects](2-active/248-grade-what-the-rule-protects.md) | active | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 1/1 |
-| 5 | [253-budget-queued-worker-checks](2-active/253-budget-queued-worker-checks.md) | active | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 1/1 |
-| 6 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
+| 1 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | — | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
-- [Done](3-done/): 186
-- [Dropped](4-dropped/): 15
+- [Done](3-done/): 190
+- [Dropped](4-dropped/): 16
 <!-- work-index:end -->

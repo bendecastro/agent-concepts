@@ -4,7 +4,6 @@ Why: A historical stranger run imported Hypothesis from the host. A passing test
 Done when: The stranger Build grade requires evidence that the consumer's landed project passes its declared tests in a fresh Python environment. An undeclared host-only import fails that grade, even if the build was pushed.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
 Rounds: 3 blocking reviews, 1 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -60,3 +59,7 @@ Record the test remote's starting tip, then capture its exact Build tip immediat
 Initial review found that a failed install followed by system-site fallback could hide a missing dependency. The revision covers that path. Re-review found that review seeding can advance the remote even when no feature landed. Never grade the seed instead of the build. Owner chose explicit history checks on 2026-12-13. Added a pre-seed capture table to test the phase boundary with a feature push followed by a seed and with a seed alone; only the former may pass on clean evidence for the captured feature revision.
 
 ## Outcome
+
+Landed `77a70282` (`scripts/stranger_clean.py` runs the fixture tests in a fresh venv on the pinned build; contaminated and system-site fallback controls fail for the expected reason) and `7bfce744` (the stranger runner runs the clean check right after Build capture and the Build grade requires its evidence). Stranger tests: 47 passed on the combined tree.
+Batch gate: `scripts/gate` at 7bfce744 2026-12-15, 1116 passed; three Hypothesis deadline failures under host load passed on rerun.
+Spent: 2h 10m active, 21M tokens, $16.19 (estimated; pi 21 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

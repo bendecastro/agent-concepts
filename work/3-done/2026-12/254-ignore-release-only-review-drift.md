@@ -4,7 +4,6 @@ Why: Nine closeouts needed extra review records after a version-only release. Ga
 Done when: Review freshness uses the same restricted release exception as gate freshness without hiding other edits.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -36,3 +35,7 @@ An approved review must still cover its original paths. For later changes to tho
 One sequential step, no parallel writes. Coordinate with the other closeout freshness draft if it lands first; rerun both sets of regressions.
 
 ## Outcome
+
+Landed `22057c23` (review freshness now filters later drift through the existing release-only gate filter; table tests for near subjects, extra paths, merges, disabled config and ordinary edits) and `dcb4fd1e` (gate record wording). Closeout tests: 69 passed, 25 subtests.
+Batch gate: `scripts/gate` at 7bfce744 2026-12-15, 1116 passed; three Hypothesis deadline failures under host load passed on rerun.
+Spent: 2h 25m active, 24.1M tokens, $18.60 (estimated; pi 24 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

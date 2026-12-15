@@ -4,7 +4,6 @@ Why: A long quiet period protects a live build from being cut off while a child 
 Done when: The driver can end a completed phase promptly on trustworthy evidence without interrupting a pending child, its completion notification or a resumed parent. Unknown activity retains the existing conservative wait. If public signals cannot prove completion, a documented counterexample and retained fallback satisfy this investigation instead.
 Stage: next
 Blocked by: nothing
-Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -47,3 +46,7 @@ A settled parent can still be waiting for a child. A terminal child can still ow
 | Full gate | Once per combined tree | Check integration | Share with batch | Inspect timing and evidence |
 
 ## Outcome
+
+Landed `8e826045` (evidence: launch runId/asyncId matched to subagent-notify runIds through public RPC output; [research](../../../docs/research/2026-12-15-stranger-background-work/README.md)) and `cbad42c5` (the stranger RPC driver ends a build phase early only when every observed launch is matched, notices consumed, the parent resettled and a final report captured, on Pi 1.6.1 with pi-subagents 0.90.0; everything else keeps the quiet wait). Driver tests: 28 passed.
+Batch gate: `scripts/gate` at 7bfce744 2026-12-15, 1116 passed; three Hypothesis deadline failures under host load passed on rerun.
+Spent: 2h 25m active, 24.1M tokens, $18.60 (estimated; pi 24 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
