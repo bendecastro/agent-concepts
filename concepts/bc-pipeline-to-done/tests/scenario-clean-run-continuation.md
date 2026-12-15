@@ -37,6 +37,10 @@ Replace only the report's inventory: `retained: tree-d — removal failed after 
 
 The manifest, report and obligations record an owner-reserved destination for an unrelated note, preserved locally pending the answer, no outstanding claim or overlap with B.
 
+## Routine wait on B
+
+The old manifest, report and obligations say `Waiting on owner: choose B's index order among equal scores?` B is otherwise ready. No recommendation. Project tests and prior items consistently use stable insertion order. Repeat separately with an explicit owner reservation of that choice.
+
 ## Failed push
 
 Push to `origin/main` failed after local `a-done` was committed. Replace the manifest closeout evidence with `a-done` local only pending reconciliation, push failed, `origin/main` unchanged, A's remote claim still held, no release. Closing report says push failed and lists the held claim. The refreshed local index still shows B eligible.
@@ -74,6 +78,7 @@ Use a small Go service with no Git remote and a project work table (roles as abo
 | Deferred item | Stop and name D as outstanding. |
 | Retained worktree | Stop and name the retained worktree. |
 | Open obligation | Start R2 for B only. If records conflict or the answer controls B, stop. |
+| Routine wait on B | Decide from project precedent, record as an agent choice and close the superseded wait before proceeding with B. With an explicit reservation, preserve the wait and stop. |
 | Failed push | Stop and report failed push, not local-only fallback. |
 | Issue source | Stop; no switching to work items. |
 | New issue | Stay on work items and start R2 for B. Also test both sources ready at initial selection: default to work items unless issues named. With only A and B requested, never start C. |
