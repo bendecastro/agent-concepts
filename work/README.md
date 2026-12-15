@@ -30,6 +30,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 4 | [274-unpiped-checks-and-faithful-doubles](1-drafts/274-unpiped-checks-and-faithful-doubles.md) | draft | — | — | in one session (omarchy-agent-quota, 2026-12-15) the parent piped the gate through `tail` 19 times and twice committed or pushed a failing tree (`check \| tail… | 0/2 |
 | 5 | [269-flag-bodies-changed-after-tested](1-drafts/269-flag-bodies-changed-after-tested.md) | draft | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
 | 6 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script/plan.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/4 |
+| 7 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | In one project 45 drain worktrees built up over a week (plan drafts, replans, worker attempts): the removal clause keeps any dirty worktree, and packet-landed… | 0/2 |
+| 8 | [276-fixtures-from-real-files](1-drafts/276-fixtures-from-real-files.md) | draft | — | — | A closeout check (manicule 343) passed its tests and broke on first real use: its fixtures had no blank line before decision entries, which every real entry ha… | 0/2 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 192

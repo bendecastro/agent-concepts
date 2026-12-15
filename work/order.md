@@ -11,3 +11,5 @@ The dashboard writes this file when the owner reorders open work items; agents f
 5. 274-unpiped-checks-and-faithful-doubles
 7. 269-flag-bodies-changed-after-tested
 8. 272-stranger-grade-script
+8. 275-landed-packet-worktree-removal
+8. 276-fixtures-from-real-files
