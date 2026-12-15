@@ -3398,4 +3398,10 @@ The step 2 pathspec missed removed concepts (shell glob) or matched nothing (quo
 Terra low held 6/8 dry runs versus 3/8 blind. Replanning held; conditional interview answers and evidence-settled map steps still failed after two tuning rounds. Kept the prior tested date; release remains blocked.
 
 ## [2026-12-15] test | Round 3: interview and map in bc-plan-to-pipeline
-Rebuilt fixture, Terra low. Interview held 4/4 with the skill; the earlier failure came from pre-supplied answers in a one-shot run. A map invented a stdout-encoding task to justify charting while the owner was away (1/6 pre-edit); the final body held 10/10. Matching, certified and settled-source controls held. Tested date advanced.
+Rebuilt fixture, Terra low. Interview held 4/4 with the skill; the earlier failure came from pre-supplied answers in a one-shot run. A map invented a stdout-encoding task to justify charting while the owner was away (1/6 pre-edit); the final body charted 8 of 8 maps that waited only on private accounts. Matching JSON held 2 of 3 runs; certified and settled-source held. Round 4 withdrew the map verdict.
+
+## [2026-12-15] test | Round 4: park, not map, in bc-plan-to-pipeline
+Owner decision: an away map whose only open question is owner-reserved parks and files the question. `map-mode.md` says so; step 1's interview wording is restored from `f72edcc3`. Terra low, fresh fixtures: away map parked 3 of 3 runs (blind 0 of 2, round-3 body 1 of 2); research-wait and owner-present maps 2 of 2 each; interview 2 of 2; matching 3 of 3; certified, settled source 1 of 1 each; invoice 2 of 2. New replan and rejected correction were clean in 3 of 4 runs each, so blocker 5 stays open and `tested` stays 2026-12-13.
+
+## [2026-12-15] test | Round 5: replace, not append, in bc-plan-to-pipeline replanning
+A Round 4 run raised the replan count but left `Replanning:`, because its header edit did not include that line. `replanning.md` now deletes the line, raises the count and sets pending review in one header edit, and keeps a correction's attempt label. Terra low: new replan 4 of 4 and rejected correction 4 of 4 (blind 0 of 1 each). Blocker 5 cleared; `tested` 2026-12-15.
