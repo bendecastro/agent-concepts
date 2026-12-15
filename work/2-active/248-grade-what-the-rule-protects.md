@@ -5,6 +5,9 @@ Done when: for every pressure scenario frozen after this lands, each grade that 
 Stage: next
 Blocked by: nothing
 Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Kind: improvement
 Source: self-improve, report `2026-12-11-agent-concepts-plan-drain-0.16.2-session.md` in the owner's agent-reflect reports (proposal 1; owner picked it 2026-12-11)
 Planned: bc-plan-to-pipeline 2026-12-11
@@ -23,7 +26,9 @@ Who else runs this: a web-service team testing a release checklist read by autom
 
 ## Steps
 
-- [ ] **Pressure-test one freeze-time rule in the Test operation.** Blocked by: nothing inside this item. Covers both planner and reviewer outcomes above. Prepare the frozen fixtures and rule variants below; use the existing headless pressure harness and keep candidate instructions out of the landing tree until they pass. If they hold, make the single-home change, link the dated evidence from the item's Outcome, record the reason in the project log, and run targeted lint and work-index checks. Verify that only the general Test operation prescribes this grade rule, and diff the away paragraph: only its “grade the outcome, not whether the agent recites the rule” clause moves (replaced by a short pointer such as “grade it as the Test operation says”); the away-scenario requirement and its harness link, “Its description says what it does not cover…”, “Choose an away fixture whose slow step or wait differs from home's (including no wait)”, the self-limited-skill exemption and the Why stay unchanged. Done when all frozen with-rule checks hold, blind misses the targeted distinction at least once, the new wording improves on current canon on that distinction, evidence is retained, and targeted checks pass; otherwise follow the drop path below. Out of scope: edits to concept bodies or relationship edges, changes to prior scores, real reviewer launches or releases, and a worker-run full gate. Lifecycle fit: one local text change, two dry-run fixtures and one bounded retry; no migration or runtime interface.
+- [x] **Pressure-test one freeze-time rule in the Test operation.** Blocked by: nothing inside this item. Covers both planner and reviewer outcomes above. Prepare the frozen fixtures and rule variants below; use the existing headless pressure harness and keep candidate instructions out of the landing tree until they pass. If they hold, make the single-home change, link the dated evidence from the item's Outcome, record the reason in the project log, and run targeted lint and work-index checks. Verify that only the general Test operation prescribes this grade rule, and diff the away paragraph: only its “grade the outcome, not whether the agent recites the rule” clause moves (replaced by a short pointer such as “grade it as the Test operation says”); the away-scenario requirement and its harness link, “Its description says what it does not cover…”, “Choose an away fixture whose slow step or wait differs from home's (including no wait)”, the self-limited-skill exemption and the Why stay unchanged. Done when all frozen with-rule checks hold, blind misses the targeted distinction at least once, the new wording improves on current canon on that distinction, evidence is retained, and targeted checks pass; otherwise follow the drop path below. Out of scope: edits to concept bodies or relationship edges, changes to prior scores, real reviewer launches or releases, and a worker-run full gate. Lifecycle fit: one local text change, two dry-run fixtures and one bounded retry; no migration or runtime interface.
+  Review: approved by bc-drain-reviewer 2026-12-15
+  Gate: pass no code gate needed at 39cb9fa8 2026-12-15
 
 ## Pressure test design
 
@@ -55,3 +60,5 @@ If blind or current canon shows no targeted miss on the first run, skip the retr
 - Ownership scan: `bc-prompting-agents` owns grading the artefact rather than a self-report, not choosing which rubric items gate a pass. The pressure harness guide points to the Test operation and stays procedural. The `bc-plan-to-pipeline` relationship view was checked: neither its planner inputs (settled sources, discipline loads and scaffold contracts) nor outputs (readiness, review, routing and handoffs) change. No concept body or incoming/outgoing edge needs an edit.
 
 ## Outcome
+
+[Pressure evidence](../../docs/research/2026-12-15-grade-what-the-rule-protects/evidence/decision.md): recommend dropping without retry. Neither blind nor current canon missed the targeted distinction. The frozen home samples do not demonstrate pre-wait timing, an unrelated failure across all arms. Project instructions unchanged.

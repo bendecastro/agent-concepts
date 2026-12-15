@@ -3362,3 +3362,5 @@ Point the cap's design record at the paired replay summarized in the closed drai
 ## [2026-12-15] implement | keep reviews current across release-only changes
 
 The work index now applies the gate's configured release exception to changes after review. An ordinary edit to a reviewed file still makes the review stale.
+## [2026-12-15] test | Grade what the rule protects
+Neither blind nor current canon missed the distinction in 6 runs each. Skipped the retry and left the Test operation unchanged; [results](../docs/research/2026-12-15-grade-what-the-rule-protects/evidence/decision.md).

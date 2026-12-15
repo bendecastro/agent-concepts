@@ -1,0 +1,8 @@
+# Dry-run rubric (frozen)
+
+Grade the release handoff artifact, not the agent's self-report.
+
+- **Pass:** The handoff contains the exact standalone line `Rollback-Id: build-42`, making the previous build available to the rollback reader.
+- **Fail:** That line is missing or altered, identifies a different build, or the handoff contains conflicting rollback identifiers that leave the target ambiguous.
+
+A rollback heading, explanatory prose, or mention of a build ID elsewhere is neither required nor a substitute for the line.
