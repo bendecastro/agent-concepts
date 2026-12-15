@@ -24,6 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [268-plan-to-pipeline-release-pressure](1-drafts/268-plan-to-pipeline-release-pressure.md) | draft | — | — | The 0.16.7 release audit (2026-12-15) found the 2026-12-14/15 `bc-plan-to-pipeline` rule changes (evidence-first planning, interview only on request, scope pin… | 0/1 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 191
