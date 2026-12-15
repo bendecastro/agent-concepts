@@ -34,7 +34,7 @@ removal version.
    free macOS runners are scarce; the `release` workflow installs every tag on macOS before
    npm publishes it (step 9).
 2. Check that every changed rule held a pressure test. Run `git diff <last tag>..HEAD --
-   'concepts/*/body/*'` (quoted, with the trailing `/*`: a bare `concepts/*/body` matches nothing) and sort each discipline concept's changes since its `tested` date
+   'concepts/*/body/*'` (quoted, with the trailing `/*`: unquoted, the shell expands the glob and misses concepts removed since the tag; quoted without `/*`, git matches nothing) and sort each discipline concept's changes since its `tested` date
    (see [status.md](../status.md)) into two kinds, recorded in a release audit under
    `docs/research/<date>-release-audit.md`:
    - **Rule changes** add or change a stop, a requirement or a prohibition. Each needs a held

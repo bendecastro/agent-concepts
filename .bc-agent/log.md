@@ -3393,4 +3393,4 @@ Distinct-verdict counting failed on compact failed-step history in two rounds.
 ## [2026-12-15] test | bc-pipeline-to-done failed-step resume, round 3
 The cap now names each blocking review by revision and gate. The gate that blocked picks correction or new replan. Terra low held 3 of 3 compact and 2 of 2 receipts failed-step dry runs; the cap, second plan rejection, cases 7–8 and local-writer rows also held. Blind 7 runs. See `concepts/bc-pipeline-to-done/tests/pressure-replanning-2026-12-15/results.md`.
 ## [2026-12-15] lint | releasing guide diff command
-The step 2 pathspec `concepts/*/body` printed nothing; quoted `'concepts/*/body/*'` lists body changes (found by the 0.16.7 release audit).
+The step 2 pathspec missed removed concepts (shell glob) or matched nothing (quoted); `'concepts/*/body/*'` lists all 27 body changes since v0.16.6 (found by the 0.16.7 release audit).
