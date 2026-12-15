@@ -23,7 +23,7 @@ Who else runs this: a project whose items close one at a time sees no change. A 
 
 ### State model
 
-A needs coverage for a later ordinary change to its reviewed path. B is the only possible provider. Credit follows current membership in the same closeout, never the filename alone. Each cell must agree with and without cached evidence; recompute when membership or evidence changes. No credit means apply the normal stale check, not an unconditional failure of unrelated items.
+A needs coverage for a later ordinary change to its reviewed path. Any valid sibling in the same closeout group may provide coverage; this table shows one, B. Credit follows current membership in the same closeout, never the filename alone. Each cell must agree with and without cached evidence; recompute when membership or evidence changes. No credit means apply the normal stale check, not an unconditional failure of unrelated items.
 
 | B's evidence | Both pending together | Both archived in one commit | B reopens | B closes later in another batch |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,9 @@ Check A-first and B-first discovery; if a change races the check, retry from a c
   Review: changes requested by bc-drain-reviewer spec 2026-12-15
   Review: approved by bc-drain-reviewer spec+standards 2026-12-15 (round 2)
   Gate: pass pytest -q concepts/bc-setup-project/tests/test_work_index_closeout.py at 919fc027
-- [ ] **Explain and distribute.** Blocked by: Review the state model, Prove sibling coverage. Covers 2–3. Assert the diagnostic and command on header-only, absent and wrong Gate cases, plus a passing correctly placed command. Check a single-item project and a batch with a stale gate. Refresh tracked copies by normal scaffold sync and verify generated parity; do not edit unrelated checkouts. Update the owning closeout guidance and check the relationship with `bc-pipeline-to-done`. Pressure-test an overlapping batch where the checker grants path credit but the driver must still obtain integration review, plus a disjoint control. Done when diagnostics, sync and independent review behavior hold. Out of scope: relaxing gates or changing the review format.
+- [x] **Explain and distribute.** Blocked by: Review the state model, Prove sibling coverage. Covers 2–3. Assert the diagnostic and command on header-only, absent and wrong Gate cases, plus a passing correctly placed command. Check a single-item project and a batch with a stale gate. Refresh tracked copies by normal scaffold sync and verify generated parity; do not edit unrelated checkouts. Update the owning closeout guidance and check the relationship with `bc-pipeline-to-done`. Pressure-test an overlapping batch where the checker grants path credit but the driver must still obtain integration review, plus a disjoint control. Done when diagnostics, sync and independent review behavior hold. Out of scope: relaxing gates or changing the review format.
+  Review: approved by bc-drain-reviewer spec+standards 2026-12-15
+  Gate: pass targeted closeout/work_index tests, lint 0 ERROR at ba0012d7
 
 ## Schedule
 
