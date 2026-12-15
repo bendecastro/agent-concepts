@@ -3408,3 +3408,6 @@ A Round 4 run raised the replan count but left `Replanning:`, because its header
 
 ## [2026-12-15] deploy | release 0.16.7
 Release audit docs/research/2026-12-15-release-audit-0.16.7.md: all rule changes since v0.16.6 held (six first-pass blockers cleared in drain r2). Version, changelog, README pins and plugin manifests set to 0.16.7.
+
+## [2026-12-15] implement | Plan four drain and release follow-ups
+Drafted checks for stale test dates, a bounded pressure wait, remote deploy-link handling and offline stranger grading. Independent plan review is pending; remote warning versus suppression is reserved for the owner. No tooling changed.
