@@ -4,6 +4,7 @@ Why: Three fix workers expired while checks queued, leaving changes for manual r
 Done when: The pipeline sets worker deadlines that cover expected work, check runtime and queue wait and requests a recoverable checkpoint before expiry.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:51 UTC
 Kind: bug
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 2; private report path in the run manifest)
 Dependencies: none new
