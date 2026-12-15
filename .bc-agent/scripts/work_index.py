@@ -1523,7 +1523,10 @@ class Git:
         return self.run("merge-base", "--is-ancestor", ancestor, commit).returncode == 0
 
     def changed(self, *revisions: str) -> set[str]:
-        return set(filter(None, (self.out("diff", "--no-renames", "--name-only", "-z", *revisions, "--") or "").split("\0")))
+        paths = self.out("diff", "--no-renames", "--name-only", "-z", *revisions, "--")
+        if paths is None:
+            raise WorkIndexError(f"cannot read git diff for {' '.join(revisions)}")
+        return set(filter(None, paths.split("\0")))
 
 
 def closeout_boundary(git: Git, configured: str | None) -> tuple[str, str] | None:
@@ -1557,7 +1560,7 @@ class Closeout(NamedTuple):
     evidence_blob: str | None
 
 
-def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[Closeout]:
+def closeouts(git: Git, boundary: str, prefix: str, work: Path, head: str) -> list[Closeout]:
     """Find the latest transition into done after rollout and the archived evidence now in HEAD.
 
     Pending closeouts have neither a closeout commit nor a committed evidence blob.
@@ -1570,14 +1573,14 @@ def closeouts(git: Git, boundary: str, prefix: str, work: Path) -> list[Closeout
             if (work / rel).is_file():
                 now[item_name(rel)] = prefix + rel
     committed = {}
-    tree = git.out("ls-tree", "-rz", "--full-tree", "HEAD", "--", f"{prefix}3-done") or ""
+    tree = git.out("ls-tree", "-rz", "--full-tree", head, "--", f"{prefix}3-done") or ""
     for entry in tree.split("\0"):
         metadata, _, path = entry.partition("\t")
         if m := item_file.match(path):
             committed[m.group(1)] = (path, metadata.split()[-1])
     found = {name: Closeout(path, None, None) for name, path in now.items() if name not in committed}
     # Merge commits list their changes against the first parent, so a move made inside a merge counts.
-    log = git.out("log", "--format=%x01%H", "--diff-merges=first-parent", "-M", "--name-status", "--diff-filter=ADR", f"{boundary}..HEAD", "--",
+    log = git.out("log", "--format=%x01%H", "--diff-merges=first-parent", "-M", "--name-status", "--diff-filter=ADR", f"{boundary}..{head}", "--",
                   f":(top){prefix}3-done") or ""
     for chunk in log.split("\x01")[1:]:
         lines = chunk.split("\n")
@@ -1653,17 +1656,62 @@ def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) 
     return changed - (candidates & release_paths)
 
 
-def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutPolicy) -> list[str]:
+def sibling_coverage(git: Git, steps: list[dict], final: str) -> dict[str, set[str]]:
+    """Paths in the approved net diff, indexed by commits inside its range."""
+    coverage = {}
+    rejected = {git.commit(r["commit"]) for step in steps for r in step["review"]
+                if r["result"] == "changes requested" and r.get("commit")}
+    for step in steps:
+        review = latest_record(step["review"])
+        if not review or review["result"] != "approved" or not review.get("base"):
+            continue
+        if any(not r["result"] for r in step["review"]):
+            continue  # An undated malformed verdict could supersede this approval.
+        base, end = git.commit(review["base"]), git.commit(review["commit"])
+        if not base or not end or end in rejected or not git.reaches(base, end) or not git.reaches(end, final):
+            continue
+        paths = git.changed(base, end)
+        for commit in (git.out("rev-list", f"{base}..{end}") or "").split():
+            coverage.setdefault(commit, set()).update(paths)
+    return coverage
+
+
+def stale_review_paths(git: Git, reviewed: set[str], end: str, final: str, policy: CloseoutPolicy,
+                       siblings: list[dict[str, set[str]]]) -> set[str]:
+    if not reviewed or end == final:
+        return set()
+    history = git.out("log", "--format=%H%x00%P%x00%s", f"{end}..{final}")
+    if history is None:
+        return reviewed
+    stale = set()
+    for line in history.split("\n"):
+        if not line:
+            continue
+        commit, parent_text, subject = line.split("\0", 2)
+        parents = parent_text.split()
+        if not parents:
+            return reviewed
+        # A merge may land the reviewed branch unchanged as its second parent.
+        # Compare from the reviewed side; never lend sibling credit to a merge.
+        parent = parents[0]
+        if len(parents) > 1:
+            parent = next((p for p in parents if git.reaches(end, p)), parent)
+        touched = git.changed(parent, commit)
+        if len(parents) == 1:
+            if policy.release_subject and policy.release_subject.fullmatch(subject) and touched <= policy.release_paths:
+                continue
+            for sibling in siblings:
+                touched -= sibling.get(commit, set())
+        stale |= reviewed & touched
+    return stale
+
+
+def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutPolicy,
+                    final: str, steps: list[dict], siblings: list[dict[str, set[str]]]) -> list[str]:
     """Why one item's closeout lacks evidence covering its final code; empty when it is covered."""
-    path, closeout_commit, evidence_blob = closeout
+    path, closeout_commit, _ = closeout
     where = f"closeout {closeout_commit[:12]}" if closeout_commit else "pending closeout"
     label = f"{path} ({where})"
-    final = closeout_commit or "HEAD"
-    if evidence_blob is not None:
-        text = git.out("cat-file", "blob", evidence_blob) or ""
-    else:
-        top = Path((git.out("rev-parse", "--show-toplevel") or ".").strip())
-        text = read_text(top / path)
 
     def code(paths: set[str]) -> list[str]:
         return sorted(p for p in paths if p not in policy.ignored_paths and (
@@ -1676,7 +1724,7 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         if dirty:
             return [f"{label} has uncommitted changes on code paths ({', '.join(dirty)}); commit them and record evidence for that commit"]
     records: dict[str, list[dict]] = {"review": [], "gate": [], "base": []}
-    for step in parse_steps(text, closeout=True):
+    for step in steps:
         for key in records:
             records[key] += step.get(key, [])
     review, gate, base_record = (latest_record(records[key]) for key in ("review", "gate", "base"))
@@ -1700,17 +1748,18 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
     if not git.reaches(base, final):
         return [f"{label}: base {base_text} in `{source}` is not reachable from the closeout"]
     changed = code(git.changed(base, final))
-    if not changed:
+    # Reverting to the item base can erase the net change but not the reviewed path's history.
+    end = git.commit(review["commit"]) if review else None
+    if not changed and (not end or not git.reaches(end, final) or not code(git.changed(base, end))):
         return []
     errors = []
     shown = ", ".join(changed[:5]) + (", …" if len(changed) > 5 else "")
     if review is None:
         errors.append(f"{label} changes code paths ({shown}) but has no Review: line; write `{review_form}`")
-    if gate is None:
+    if changed and gate is None:
         errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; write `{gate_form}`")
     if review is not None:
         line = f"`Review: {review['text']}`"
-        end = git.commit(review["commit"])
         if review["result"] != "approved":
             errors.append(f"{label}: latest Review: line is not an approval: {line}")
         elif end is None:
@@ -1720,12 +1769,12 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         else:
             conflicting = [r for r in records["review"] if r["result"] == "changes requested" and r.get("commit")
                            and git.commit(r["commit"]) == end]
-            stale = sorted(set(code(git.changed(base, end))) & gate_changed_paths(git, end, final, policy))
+            stale = sorted(stale_review_paths(git, set(code(git.changed(base, end))), end, final, policy, siblings))
             if conflicting:
                 errors.append(f"{label}: conflicting records name {review['commit']}: `Review: {conflicting[0]['text']}` against {line}")
             elif stale:
                 errors.append(f"{label}: review is stale: {', '.join(stale)} changed after it: {line}")
-    if gate is not None:
+    if changed and gate is not None:
         line = f"`Gate: {gate['text']}`"
         commit = git.commit(gate["commit"]) if gate["commit"] else None
         if not passed_full_gate(gate, policy):
@@ -1768,15 +1817,39 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
         cached = set()
     passed = set()
     errors = []
-    for closeout in closeouts(git, boundary, prefix, work):
-        key = f"{cache_version} {closeout.commit} {closeout.evidence_blob} {closeout.path}"
-        if closeout.commit and key in cached:
-            passed.add(key)
+    head = git.commit("HEAD")
+    if not head:
+        raise WorkIndexError("cannot resolve HEAD during closeout check")
+    snapshot = closeouts(git, boundary, prefix, work, head)
+    groups = {}
+    pending = {}
+    for closeout in snapshot:
+        groups.setdefault(closeout.commit, []).append(closeout)
+    for commit, group in groups.items():
+        # Membership and every sibling's current committed notes are part of the proof.
+        fingerprint = hashlib.sha256(repr(group).encode()).hexdigest()
+        keys = {c: f"{cache_version} {commit} {fingerprint} {c.path}" for c in group}
+        if commit and cached.issuperset(keys.values()):
+            passed.update(keys.values())
             continue
-        found_errors = closeout_errors(git, closeout, prefix, policy)
-        errors += found_errors
-        if closeout.commit and not found_errors:
-            passed.add(key)
+        steps = {}
+        for c in group:
+            if c.evidence_blob:
+                text = git.out("cat-file", "blob", c.evidence_blob) or ""
+            else:
+                path = work / c.path.removeprefix(prefix)
+                text = pending[path] = read_text(path)
+            steps[c] = parse_steps(text, closeout=True)
+        coverage = {c: sibling_coverage(git, steps[c], commit or head) for c in group} if len(group) > 1 else {}
+        for c in group:
+            siblings = [paths for other, paths in coverage.items() if other != c]
+            found_errors = closeout_errors(git, c, prefix, policy, commit or head, steps[c], siblings)
+            errors += found_errors
+            if commit and not found_errors:
+                passed.add(keys[c])
+    if (any(read_text(path) != text for path, text in pending.items())
+            or snapshot != closeouts(git, boundary, prefix, work, head) or git.commit("HEAD") != head):
+        raise WorkIndexError("closeout evidence changed during check; retry")
     if cache and passed != cached:
         try:
             cache.write_text("".join(f"{line}\n" for line in sorted(passed)), encoding="utf-8")

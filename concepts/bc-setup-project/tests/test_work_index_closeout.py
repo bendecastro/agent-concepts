@@ -361,6 +361,225 @@ class TestCloseoutEvidence(unittest.TestCase):
         stderr = self.assertRejects(r"003-b.*Gate: pass make verify at")
         self.assertNotIn("002-a", stderr)
 
+    def approval(self, base, end):
+        return f"Review: approved by reviewer at {base}..{end} {DAY}"
+
+    def assertColdWarm(self, stale_item=None):
+        warm = self.check()
+        self.cache_file().unlink(missing_ok=True)
+        self.assertEqual(self.check(), warm)
+        if stale_item:
+            self.assertRegex(warm[1], rf"{stale_item}.*review is stale")
+        else:
+            self.assertEqual(warm, (0, ""))
+
+    def test_sibling_membership_and_corrections(self):
+        for a, b in (("002-a", "003-b"), ("003-a", "002-b")):
+            with self.subTest(a=a):
+                self.git("checkout", "-qf", "--detach", self.base)
+                self.open_item(a)
+                self.open_item(b)
+                first = self.code("A")
+                last = self.code("B")
+                review, gate = self.evidence(first, last)
+                valid = self.approval(first, last)
+                archive = f"work/3-done/2026-12/{b}.md"
+                active = f"work/2-active/{b}.md"
+                self.close(a, review, gate, commit=False)
+                self.close(b, valid, gate, commit=False)
+                for state, path in (("pending", archive), ("archived", archive),
+                                    ("reopened", active), ("reclosed", archive)):
+                    if state == "reopened":
+                        self.git("mv", archive, active)
+                    elif state == "reclosed":
+                        self.git("mv", active, archive)
+                    if state != "pending":
+                        self.commit(state)
+                    for record in (valid, "", "Review: broken", f"Review: approved by reviewer {DAY}", valid):
+                        with self.subTest(state=state, record=record):
+                            self.write(path, item(record, gate))
+                            if state != "pending":
+                                self.commit("correct evidence")
+                            credit = state in ("pending", "archived") and record == valid
+                            self.assertColdWarm(None if credit else a)
+
+    def test_sibling_release_composition(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        path = "app/version.json"
+        first = self.code("A", path)
+        for order in ("R", "CR", "RC", "UR", "RU"):
+            with self.subTest(order=order):
+                self.git("checkout", "-qf", "--detach", first)
+                previous = first
+                for change in order:
+                    self.write(path, change)
+                    last = self.commit("release: version 1.2.3" if change == "R" else "edit")
+                    if change == "C":
+                        approval = self.approval(previous, last)
+                    previous = last
+                self.close("002-a", *self.evidence(first, first), commit=False)
+                if "C" in order:
+                    self.close("003-b", approval, self.evidence(last, last)[1], commit=False)
+                self.commit("archive")
+                cold = self.check()
+                self.assertEqual(self.check(), cold)
+                self.assertEqual("002-a.md" in cold[1], order != "R", cold)
+                self.assertEqual("gate is stale" in cold[1], order != "R", cold)
+                self.assertEqual("review is stale" in cold[1], "U" in order, cold)
+
+    def test_sibling_step_ranges(self):
+        for name in ("002-a", "003-b", "004-c"):
+            self.open_item(name)
+        first = self.code("A")
+        middle = self.code("B")
+        last = self.code("C")
+        other = self.code("other", "src/other.ts")
+        review, gate = self.evidence(first, other)
+        valid = self.approval(first, middle)
+        unrelated = self.approval(last, other)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", valid, gate, commit=False)
+        self.close("004-c", self.approval(middle, last), gate, commit=False)
+        path = "work/3-done/2026-12/003-b.md"
+        for case, records in {
+            "first step": [valid],
+            "rewritten": [unrelated, valid],
+            "superseded": [valid, unrelated],
+            "rejected": [valid, f"Review: changes requested by reviewer {DAY}"],
+            "conflict": [valid.replace("approved", "changes requested"), valid],
+            "malformed": [valid, "Review: broken"],
+            "unresolved": [self.approval(first, "deadbee")],
+            "gap": [self.approval(middle, last)],
+            "shared endpoint": [self.approval(middle, middle)],
+            "missing": [],
+        }.items():
+            with self.subTest(case=case):
+                self.write(path, item(*records, "\n- [x] Later step.\n  Notes:", unrelated, gate))
+                self.assertColdWarm(None if case in ("first step", "rewritten") else "002-a")
+
+    def test_sibling_correction_cannot_extend_archive_endpoint(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        last = self.code("B")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(first, last), gate)
+        self.assertColdWarm()
+        later = self.code("after archive")
+        self.write("work/3-done/2026-12/003-b.md", item(self.approval(first, later), gate))
+        self.assertColdWarm()  # An uncommitted correction is not archived evidence.
+        self.commit("replace endpoint")
+        self.assertColdWarm("002-a")
+        self.write("work/3-done/2026-12/002-a.md", item(*self.evidence(last, last)))
+        self.commit("A has its own integration review")
+        self.assertNotIn("002-a", self.assertRejects("003-b.*not reachable"))
+
+    def test_sibling_cannot_supply_own_review(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        last = self.code("both")
+        review, gate = self.evidence(last, last)
+        self.close("002-a", f"Base: {self.base}", gate, commit=False)
+        self.close("003-b", review, gate, commit=False)
+        self.assertRejects("002-a.*no Review:")
+        self.write("work/3-done/2026-12/002-a.md", item("Review: broken", gate))
+        self.assertRejects("002-a.*malformed Review:")
+
+    def test_sibling_uncovered_revert_to_item_base(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        middle = self.code("B")
+        last = self.code("one\n")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(first, middle), gate)
+        self.assertColdWarm("002-a")
+
+    def test_sibling_cannot_credit_path_absent_from_net_diff(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        self.code("temporary change")
+        self.write("src/app.ts", "A")
+        last = self.code("other", "src/other.ts")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(first, last), gate)
+        self.assertColdWarm("002-a")
+
+    def test_sibling_review_after_rename_does_not_cover_rename(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        self.git("mv", "src/app.ts", "src/renamed.ts")
+        renamed = self.commit("rename app")
+        last = self.code("B", "src/renamed.ts")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(renamed, last), gate)
+        self.assertColdWarm("002-a")
+        self.write("work/3-done/2026-12/003-b.md", item(self.approval(first, last), gate))
+        self.commit("include rename in reviewed range")
+        self.assertColdWarm()
+
+    def test_sibling_cannot_credit_ambiguous_merge(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        self.git("switch", "-qc", "side")
+        self.code("B")
+        self.git("switch", "-q", "main")
+        self.git("merge", "--no-ff", "-m", "merge side", "side")
+        last = self.git("rev-parse", "HEAD")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(first, last), gate)
+        self.assertColdWarm("002-a")
+
+    def test_sibling_gap_with_unreadable_diff(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        gap = self.code("unreviewed")
+        last = self.code("B")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(gap, last), gate, commit=False)
+        run = subprocess.run
+
+        def fail_gap_diff(args, **kwargs):
+            if "diff" in args and first in args and gap in args:
+                return subprocess.CompletedProcess(args, 1, "", "unreadable diff")
+            return run(args, **kwargs)
+
+        with mock.patch.object(subprocess, "run", fail_gap_diff):
+            self.assertRejects("cannot read.*diff|002-a.*review is stale")
+
+    def test_sibling_correction_during_check(self):
+        self.open_item("002-a")
+        self.open_item("003-b")
+        first = self.code("A")
+        last = self.code("B")
+        review, gate = self.evidence(first, last)
+        self.close("002-a", review, gate, commit=False)
+        self.close("003-b", self.approval(first, last), gate, commit=False)
+        run = subprocess.run
+        corrected = False
+
+        def correct_during_git(args, **kwargs):
+            nonlocal corrected
+            result = run(args, **kwargs)
+            if not corrected and "status" in args:
+                corrected = True
+                self.write("work/3-done/2026-12/003-b.md", item(gate))
+            return result
+
+        with mock.patch.object(subprocess, "run", correct_during_git):
+            self.assertRejects("changed during|002-a.*review is stale")
+
     def test_review_not_stale_after_another_items_code(self) -> None:
         self.open_item()
         mine = self.code("two\n")
@@ -494,6 +713,13 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.write("docs/notes.md", "new words\n")
         self.commit("words")
         self.close("002-new", f"Base: {self.base[:10]}")
+        self.assertPasses()
+
+    def test_docs_only_closeout_with_changes_requested(self) -> None:
+        self.open_item()
+        self.write("docs/notes.md", "new words\n")
+        end = self.commit("words")
+        self.close("002-new", f"Review: changes requested by reviewer at {self.base[:10]}..{end[:10]} {DAY}")
         self.assertPasses()
 
     # Rejected closeouts

@@ -3374,3 +3374,6 @@ A disposable fallback site-packages path exposes the planted import even with us
 
 ## [2026-12-15] implement | Clean stranger Build evidence
 Pin remote main before review seeding and require fresh-venv test evidence for that run and revision. Local wheel and failure controls exercise the fixture without network access.
+
+## [2026-12-15] implement | Same-closeout sibling review coverage
+The work index checks later edits against approved sibling ranges and release commits without granting gate credit. Refreshed the tracked script. Docs-only closeouts still accept non-approvals; a rename requires coverage of the original path. The closeout slices passed 70 of 70 non-sibling tests and 11 of 11 sibling tests.
