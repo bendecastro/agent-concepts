@@ -3383,3 +3383,9 @@ Name the exact full gate and step Notes in errors. Preserve single-item reverts 
 
 ## [2026-12-15] test | Closeout review and diagnostics
 Terra low passed 2 of 2 dry runs with the pipeline and 1 of 2 blind: only the blind disjoint plan added a needless review. Targeted work-index checks passed 93 tests and 87 subtests.
+
+## [2026-12-15] test | Evidence and scope in bc-plan-to-pipeline
+Terra low held 6/8 dry runs versus 3/8 blind. Replanning held; conditional interview answers and evidence-settled map steps still failed after two tuning rounds. Kept the prior tested date; release remains blocked.
+
+## [2026-12-15] test | Round 3: interview and map in bc-plan-to-pipeline
+Rebuilt fixture, Terra low. Interview held 4/4 with the skill; the earlier failure came from pre-supplied answers in a one-shot run. A map invented a stdout-encoding task to justify charting while the owner was away (1/6 pre-edit); the final body held 10/10. Matching, certified and settled-source controls held. Tested date advanced.
