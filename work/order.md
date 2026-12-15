@@ -8,5 +8,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 3. 266-remove-qmd
 4. 270-pressure-harness-wait-command
 5. 271-gate-lint-skips-remote-deploy-links
+5. 274-unpiped-checks-and-faithful-doubles
 7. 269-flag-bodies-changed-after-tested
 8. 272-stranger-grade-script
