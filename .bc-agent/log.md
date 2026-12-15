@@ -3383,3 +3383,6 @@ Name the exact full gate and step Notes in errors. Preserve single-item reverts 
 
 ## [2026-12-15] test | Closeout review and diagnostics
 Terra low passed 2 of 2 dry runs with the pipeline and 1 of 2 blind: only the blind disjoint plan added a needless review. Targeted work-index checks passed 93 tests and 87 subtests.
+
+## [2026-12-15] test | bc-code-review scope and routing
+Paired Terra low replays held the original scope through repeat plan handoff, isolated the storage prerequisite and verified feedback before action. Interactive stops chose owner planning in all three treatments; the authorized drain chose a bounded planner. No body edits. See `concepts/bc-code-review/tests/pressure-scope-routing-results-2026-12-15.md`.
