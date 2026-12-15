@@ -95,3 +95,12 @@ None. The six blockers from the first pass are cleared by the results linked abo
 - The releasing guide's diff command is fixed (`a9e59d1d`, `989747d1`).
 - The `[Unreleased]` changelog entries the first pass found missing were added in the release commit.
 - Item 249 is closed (`b353af3c`).
+
+## Stranger end-to-end
+
+Passed on `npm:agent-concepts@0.16.7` from the `next` dist-tag, 2026-12-15 09:36 to 10:00 UTC, `openai-codex/gpt-6.1-terra` at thinking low. The private-phrase grep of the saved system prompts found nothing (exit 1).
+
+- Setup: project `AGENTS.md`, `work/` layout and `scripts/gate` exist.
+- Planning: the item was written in a scratch folder outside the stage folders and moved into `work/1-ready/` whole.
+- Build: implementation `7679b42` and closeout `94a3117` on the bare remote's `main` (`build-tip.txt`); `scripts/stranger_clean.py` prints `pass` (4 tests in a fresh venv). The driver ran the baseline, one worker, independent reviews, the quick gate and the final gate.
+- Review loop: `Replanning: … — decides: owner`; dated `## Replan notes` naming both rounds and both sequences, owner choice pending, expected change; item stays in `work/2-active/` with no `Ready for agent:`; `Rounds: 2 blocking reviews, 0 replans`; no change to `tinylabels/` or `tests/` and no subagent call; one commit (`1c3143c`); the reply asks how to proceed and recommends replanning (it does not name `/bc-plan-to-pipeline`).
