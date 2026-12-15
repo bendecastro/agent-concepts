@@ -15,6 +15,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-pipeline-to-done`: an item whose plan or state model is rejected a third time in one request is held for the owner while the drain continues with other items. Progress between rejections no longer extends this.
+
 - `bc-pipeline-to-done`: explicitly delegated state-model recommendations can use the existing bounded replan. Independent plan approval and fresh model approval are both required before building.
 
 - Pi subagent launches combine the required disclosure and applicable time estimates in one message before dispatch. An unchanged success receipt no longer produces a second message; failures, material updates, requested status and final handoffs remain visible.

@@ -15,7 +15,7 @@ After each **blocking review** (one with Critical or Important findings) of the 
 - **failed fix:** a finding an earlier round named, still reachable;
 - **new sequence:** a path no earlier round named (a state, event, ordering, writer or version pairing nobody modelled).
 
-For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule, not implementation fixer counts or a fixed rejection limit. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority.
+For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule and per-item cap, not implementation fixer counts. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority.
 
 For implementation and other review loops, apply these stops:
 

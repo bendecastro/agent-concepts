@@ -3348,3 +3348,6 @@ Replace fixed plan and correction limits with independent evidence across revisi
 
 ## [2026-12-15] implement | preserve approved scope across review and replanning
 A classification plan grew from 572 to over 15,000 words as fresh reviews promoted adjacent defects. Tie blockers and progress to the original operation and baseline, carry dispositions across resumes and separate necessary redesign from adjacent observations. Terra low, isolated dry runs with and without the rules: both rejected unrelated work. The guided handoff required a corrected independent verdict and preserved the original baseline and review delta. Both blocked a direct prerequisite and an induced regression. A mixed fixer changed both affected exports but not the unrelated archive. A repeat approval kept evidence outside the empty findings list. These exercises check the handoffs, not a live drain.
+
+## [2026-12-15] implement | restore a per-item cap on plan and model reviews
+The progress-only replanning rule let one item reach 16 blocking reviews and 10 replans inside authorized launch caps. The third blocking plan or model review now holds the item while the drain continues; only an owner instruction naming the item lifts it. Scope pinning stays; the launch-counting guard was not adopted. Reading check recorded as replanning case 10.
