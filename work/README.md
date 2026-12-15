@@ -24,6 +24,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [270-pressure-harness-wait-command](1-drafts/270-pressure-harness-wait-command.md) | draft | — | — | Pressure-test workers polled for arm results with `sleep 240`-`290` loops: 29 calls, 4125 s of child time in the 2026-12-15 drain. | 0/1 |
+| 2 | [271-gate-lint-skips-remote-deploy-links](1-drafts/271-gate-lint-skips-remote-deploy-links.md) | draft | — | — | When the gate was offloaded to another machine, lint failed on that machine's own dangling deploy symlinks (one under `~/.agents/skills/`), so every gate in th… | 0/1 |
+| 3 | [269-flag-bodies-changed-after-tested](1-drafts/269-flag-bodies-changed-after-tested.md) | draft | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
+| 4 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/1 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 192
