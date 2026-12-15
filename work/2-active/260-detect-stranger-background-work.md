@@ -35,7 +35,9 @@ A settled parent can still be waiting for a child. A terminal child can still ow
   Review: changes requested by bc-drain-reviewer 2026-12-15
   Review: approved by bc-drain-reviewer 2026-12-15
   Gate: pass python3 scripts/lint.py at 7c0c0c59 2026-12-15
-- [ ] **Shorten only proven completion.** Blocked by: Establish the public evidence boundary. Covers all three requirements. If proof exists, first demonstrate the unnecessary wait with bounded fake RPC sequences in `scripts/tests/test_stranger_rpc_driver.py`. Exercise two out-of-order children, duplicate and late wakes, a new child during resume, failed or cancelled retries, unknown versions and missing final report. Require no lost report or early exit under uncertainty. Preserve the existing scripted answer, quota, timeout and grading tests. Compare final-event-to-exit times under identical clocks and update the test guide with the supported scope. Done when proven completion exits sooner without truncating delayed work. Out of scope: routine ten-minute waits or release.
+- [x] **Shorten only proven completion.** Blocked by: Establish the public evidence boundary. Covers all three requirements. If proof exists, first demonstrate the unnecessary wait with bounded fake RPC sequences in `scripts/tests/test_stranger_rpc_driver.py`. Exercise two out-of-order children, duplicate and late wakes, a new child during resume, failed or cancelled retries, unknown versions and missing final report. Require no lost report or early exit under uncertainty. Preserve the existing scripted answer, quota, timeout and grading tests. Compare final-event-to-exit times under identical clocks and update the test guide with the supported scope. Done when proven completion exits sooner without truncating delayed work. Out of scope: routine ten-minute waits or release.
+  Review: approved by bc-drain-reviewer 2026-12-15
+  Gate: pass pytest -q scripts/tests/test_stranger_rpc_driver.py at 8e826045 2026-12-15
 
 ## Schedule
 

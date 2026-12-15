@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -202,3 +203,112 @@ def test_rate_limit_429_error_fails_the_phase_at_once(tmp_path):
     assert "[setup] fatal error: 429" in result.stdout
     assert (tmp_path / "prompts.txt").read_text().splitlines() == ["Start"]
     assert (tmp_path / "logs/setup/final.txt").exists()
+
+
+BACKGROUND_PI = r'''#!/usr/bin/env python3
+import json, sys, time
+
+def emit(kind, **fields):
+    print(json.dumps({"type": kind, **fields}), flush=True)
+
+def report(text):
+    emit("message_end", message={"role": "assistant", "content": text, "stopReason": "stop"})
+    emit("agent_settled")
+
+def launch(key):
+    args = {"async": True, "agent": "worker", "task": "check"}
+    emit("tool_execution_start", toolName="subagent", toolCallId=key, args=args)
+    emit("tool_execution_end", toolName="subagent", toolCallId=key, isError=False,
+         result={"details": {"mode": "single", "runId": key, "asyncId": key}})
+
+def wake(key, status="completed"):
+    emit("agent_start")
+    emit("message_end", message={"role": "custom", "customType": "subagent-notify",
+         "details": {"runs": [{"runId": key, "status": status}]}})
+
+with open("prompts.txt", "w") as prompts:
+    for line in sys.stdin:
+        prompts.write(json.loads(line)["message"] + "\n")
+        if json.loads(line)["id"] == "p0":
+            report("Ready?")
+            continue
+        emit("agent_start")
+        if UNSUPPORTED:
+            emit("tool_execution_start", toolName="subagent", toolCallId="U", args={"tasks": []})
+            emit("tool_execution_end", toolName="subagent", toolCallId="U", result={})
+        launch("A")
+        launch("B")
+        report("Waiting.")
+        wake("B")
+        report("B done.")
+        time.sleep(0.32)
+        wake("A", STATUS)
+        launch("C")
+        report("Checking again.")
+        time.sleep(0.32)
+        wake(LAST)
+        if HAS_REPORT:
+            report("All checked.")
+        else:
+            emit("agent_settled")
+        if DUPLICATE:
+            time.sleep(0.1)
+            wake("C")
+            report("Rechecked.")
+        with open("settled.txt", "w") as stamp:
+            print(time.monotonic(), file=stamp)
+    with open("closed.txt", "w") as stamp:
+        print(time.monotonic(), file=stamp)
+'''
+
+
+@pytest.mark.parametrize("version,status,last,has_report,fast", [
+    ("0.90.0", "completed", "C", True, True),
+    ("0.90.0", "unsupported", "C", True, False),
+    ("0.90.0", "duplicate", "C", True, False),
+    ("unknown", "completed", "C", True, False),
+    ("0.90.0", "completed", "B", True, False),
+    ("0.90.0", "failed", "C", True, False),
+    ("0.90.0", "cancelled", "C", True, False),
+    ("0.90.0", "completed", "C", False, False),
+])
+def test_background_completion(tmp_path, version, status, last, has_report, fast):
+    for package, installed in [("cli/node_modules/@earendil-works/pi-coding-agent", "1.6.1"),
+                               ("home/.pi/agent/npm/node_modules/pi-subagents", version)]:
+        folder = tmp_path / package
+        folder.mkdir(parents=True)
+        (folder / "package.json").write_text(json.dumps({"version": installed}))
+    script = BACKGROUND_PI.replace("UNSUPPORTED", repr(status == "unsupported"))
+    script = script.replace("DUPLICATE", repr(status == "duplicate"))
+    expected = "Rechecked." if status == "duplicate" else "All checked."
+    if status in ("unsupported", "duplicate"):
+        status = "completed"
+    script = (script.replace("STATUS", repr(status)).replace("LAST", repr(last))
+              .replace("HAS_REPORT", repr(has_report)))
+    assert run_driver(tmp_path, script, "build", quiet=0.6) == ["Start", "Scripted answer."]
+    settled = float((tmp_path / "settled.txt").read_text())
+    wait = float((tmp_path / "closed.txt").read_text()) - settled
+    assert (tmp_path / "logs/build/final.txt").read_text() == (expected if has_report else "Checking again.")
+    print(f"final settlement to driver exit: {time.monotonic() - settled:.3f}s; stdin close: {wait:.3f}s")
+    assert wait < 0.5 if fast else wait >= 0.6
+
+
+def test_only_a_permutation_of_launches_can_complete(monkeypatch):
+    from itertools import product
+    monkeypatch.syspath_prepend(str(DRIVER.parent))
+    from stranger_rpc_driver import BackgroundBuild
+
+    for notices in product("ABCX", repeat=3):
+        build = BackgroundBuild()
+        for key in "ABC":
+            call = {"toolName": "subagent", "toolCallId": key}
+            build.observe(dict(call, type="tool_execution_start", args={"async": True, "agent": "worker", "task": "check"}))
+            build.observe(dict(call, type="tool_execution_end", isError=False,
+                               result={"details": {"mode": "single", "runId": key, "asyncId": key}}))
+        for index, key in enumerate(notices):
+            build.observe({"type": "agent_start"})
+            build.observe({"type": "message_end", "message": {"role": "custom", "customType": "subagent-notify",
+                           "details": {"runs": [{"runId": key, "status": "completed"}]}}})
+            build.observe({"type": "message_end", "message": {"role": "assistant", "stopReason": "stop", "content": "Done."}})
+            build.observe({"type": "agent_settled"})
+            assert build.complete == (index == 2 and sorted(notices) == list("ABC")), notices
