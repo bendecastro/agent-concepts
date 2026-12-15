@@ -2,11 +2,11 @@
 
 The dashboard writes this file when the owner reorders open work items; agents finish active items first, then process ready items top first.
 
+6. 273-glossary-in-docs
 1. 264-bounded-replanning
 2. 267-enforce-drain-handoffs
 3. 266-remove-qmd
 4. 270-pressure-harness-wait-command
 5. 271-gate-lint-skips-remote-deploy-links
-6. 273-glossary-in-docs
 7. 269-flag-bodies-changed-after-tested
 8. 272-stranger-grade-script
