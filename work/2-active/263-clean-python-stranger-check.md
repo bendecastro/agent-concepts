@@ -5,13 +5,14 @@ Done when: The stranger Build grade requires evidence that the consumer's landed
 Stage: next
 Blocked by: nothing
 Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:43 UTC
+Rounds: 3 blocking reviews, 1 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Kind: tests
 Source: Owner selected the clean Python check, 2026-12-13; `docs/research/2026-11-28-stranger-end-to-end-0.5.0.md`.
 Dependencies: none new
 Planned: bc-plan-to-pipeline 2026-12-13
 Plan review: GPT-6.2 Sol approved after checking build and seed histories, 2026-12-13.
-Rounds: 2 blocking reviews, 1 replans
 
 ## Requirements
 
@@ -36,7 +37,10 @@ Record the test remote's starting tip, then capture its exact Build tip immediat
   Review: approved by bc-drain-reviewer 2026-12-15
   Gate: pass no code gate needed at 221f4690 2026-12-15
 
-- [ ] **Expose accidental imports.** Blocked by: Review the state model. Cover every table cell with bounded remote histories. Covers 1–2. Generate the actual fixture and plant a harmless test-only module outside it. Show the deliberately contaminated control imports it and the clean check rejects a test relying on it for the expected reason. Include a passing stdlib-only project and distinguish a missing interpreter from a missing dependency. Include a contaminated `--system-site-packages` fallback control. Verify cleanup on failures. Done when tests distinguish host contamination, clean success and unavailable provisioning on simulated landed projects. Out of scope: live provider calls or host changes.
+- [x] **Expose accidental imports.** Blocked by: Review the state model. Cover every table cell with bounded remote histories. Covers 1–2. Generate the actual fixture and plant a harmless test-only module outside it. Show the deliberately contaminated control imports it and the clean check rejects a test relying on it for the expected reason. Include a passing stdlib-only project and distinguish a missing interpreter from a missing dependency. Include a contaminated `--system-site-packages` fallback control. Verify cleanup on failures. Done when tests distinguish host contamination, clean success and unavailable provisioning on simulated landed projects. Out of scope: live provider calls or host changes.
+  Review: changes requested by bc-drain-reviewer 2026-12-15
+  Review: approved by bc-drain-reviewer 2026-12-15
+  Gate: pass pytest -q scripts/tests/test_stranger_clean.py at a3b3c993 2026-12-15
 - [ ] **Check the supported path.** Blocked by: Review the state model, Expose accidental imports. Covers 1–3. Capture the revision, clean provisioning result, test command and result in `scripts/stranger_end_to_end.sh` and require that evidence in the Build grade in `scripts/stranger-end-to-end.md`. Verify the real test command runs the expected tests, including a declared local dependency control if supported, and cannot pass through an empty suite. Document how to repeat and what the check proves in the stranger test guide. Run the existing fixture and runner checks. Done when a local disposable remote demonstrates successful declared provisioning and failure on missing, stale or contaminated evidence. Out of scope: changing dependency consent, scaffold policy or running a release.
 
 ## Schedule

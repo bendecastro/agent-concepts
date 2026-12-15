@@ -3366,3 +3366,8 @@ The work index now applies the gate's configured release exception to changes af
 Neither blind nor current canon missed the distinction in 6 runs each. Skipped the retry and left the Test operation unchanged; [results](../docs/research/2026-12-15-grade-what-the-rule-protects/evidence/decision.md).
 ## [2026-12-15] implement | budget queued pipeline workers
 Apply durable deadlines and checkpoints at builder and fix dispatch. Terra low dry packets passed 4 of 4 runs after naming Pi fields; blind and first wording each passed 0 of 4 runs.
+## [2026-12-15] test | expose host-only imports in stranger Builds
+The disposable tinylabels checks distinguish a clean Build from user-site and injected-path controls, even after review seeding. The focused run passed 8 of 8 tests.
+
+## [2026-12-15] test | distinguish the stranger fallback from a fresh venv
+A disposable fallback site-packages path exposes the planted import even with user sites disabled. Skipping the fresh venv now fails the regression test.
