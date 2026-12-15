@@ -24,10 +24,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | ready | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 0/1 |
-| 2 | [260-detect-stranger-background-work](1-ready/260-detect-stranger-background-work.md) | ready | — | — | A long quiet period protects a live build from being cut off while a child runs. | 0/2 |
-| 3 | [262-codex-stranger-task](1-ready/262-codex-stranger-task.md) | ready | — | — | The fresh-install check lists installed plugins and exercises hooks. | 0/2 |
-| 4 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | [254-ignore-release-only-review-drift](1-ready/254-ignore-release-only-review-drift.md) | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
+| 1 | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | active | — | 249-closeout-check-trusts-other-items-reviews | Nine closeouts needed extra review records after a version-only release. | 0/1 |
+| 2 | [260-detect-stranger-background-work](2-active/260-detect-stranger-background-work.md) | active | — | — | A long quiet period protects a live build from being cut off while a child runs. | 0/2 |
+| 3 | [262-codex-stranger-task](2-active/262-codex-stranger-task.md) | active | — | — | The fresh-install check lists installed plugins and exercises hooks. | 0/2 |
+| 4 | [249-closeout-check-trusts-other-items-reviews](1-ready/249-closeout-check-trusts-other-items-reviews.md) | ready | [254-ignore-release-only-review-drift](2-active/254-ignore-release-only-review-drift.md) | — | When several items that touch the same files close together, `work_index.py --check` marks each earlier item's review stale, because later items changed its fi… | 0/3 |
 | 5 | [263-clean-python-stranger-check](1-ready/263-clean-python-stranger-check.md) | ready | — | — | A historical stranger run imported Hypothesis from the host. | 0/3 |
 | 6 | [248-grade-what-the-rule-protects](1-ready/248-grade-what-the-rule-protects.md) | ready | — | — | A frozen pressure-test grade can reject a candidate for incidental wording even when the behaviour it protects holds. | 0/1 |
 | 7 | [253-budget-queued-worker-checks](1-ready/253-budget-queued-worker-checks.md) | ready | — | — | Three fix workers expired while checks queued, leaving changes for manual recovery. | 0/1 |

@@ -4,6 +4,7 @@ Why: A long quiet period protects a live build from being cut off while a child 
 Done when: The driver can end a completed phase promptly on trustworthy evidence without interrupting a pending child, its completion notification or a resumed parent. Unknown activity retains the existing conservative wait. If public signals cannot prove completion, a documented counterexample and retained fallback satisfy this investigation instead.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
 Kind: improvement
 Source: Owner request, 2026-12-13, follow-up to 259-fast-stranger-replies
 

@@ -4,6 +4,7 @@ Why: Nine closeouts needed extra review records after a version-only release. Ga
 Done when: Review freshness uses the same restricted release exception as gate freshness without hiding other edits.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
 Kind: tests
 Source: self-improve (2026-12-12 browser-extension sync drain closing report, proposal 3; private report path in the run manifest)
 Dependencies: none new

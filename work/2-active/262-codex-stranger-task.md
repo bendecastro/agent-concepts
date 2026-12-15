@@ -4,6 +4,7 @@ Why: The fresh-install check lists installed plugins and exercises hooks. That d
 Done when: A repeatable, opt-in clean-install smoke test distinguishes installation from actual skill use on a small task, with one recorded real result and negative controls. Missing access is reported as blocked, never as success.
 Stage: next
 Blocked by: nothing
+Held by: pi drain-agent-concepts-01a277c5 since 2026-12-15 03:37 UTC
 Kind: tests
 Source: Owner selected the Codex stranger test from the ideas list, 2026-12-13.
 Dependencies: none new
