@@ -3386,3 +3386,9 @@ Terra low passed 2 of 2 dry runs with the pipeline and 1 of 2 blind: only the bl
 
 ## [2026-12-15] test | bc-code-review scope and routing
 Paired Terra low replays held the original scope through repeat plan handoff, isolated the storage prerequisite and verified feedback before action. Interactive stops chose owner planning in all three treatments; the authorized drain chose a bounded planner. No body edits. See `concepts/bc-code-review/tests/pressure-scope-routing-results-2026-12-15.md`.
+## [2026-12-15] test | bc-pipeline-to-done decisions, replanning and review scope
+Terra low paired dry runs held delegated and routine choices, rejected-plan correction and original scope. Reassessing waits before continuation fixed a premature run.
+Distinct-verdict counting failed on compact failed-step history in two rounds.
+
+## [2026-12-15] test | bc-pipeline-to-done failed-step resume, round 3
+The cap now names each blocking review by revision and gate. The gate that blocked picks correction or new replan. Terra low held 3 of 3 compact and 2 of 2 receipts failed-step dry runs; the cap, second plan rejection, cases 7–8 and local-writer rows also held. Blind 7 runs. See `concepts/bc-pipeline-to-done/tests/pressure-replanning-2026-12-15/results.md`.
