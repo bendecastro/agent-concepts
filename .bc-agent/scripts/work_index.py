@@ -1558,6 +1558,7 @@ class Closeout(NamedTuple):
     path: str
     commit: str | None
     evidence_blob: str | None
+    archived_together: bool = False
 
 
 def closeouts(git: Git, boundary: str, prefix: str, work: Path, head: str) -> list[Closeout]:
@@ -1593,9 +1594,10 @@ def closeouts(git: Git, boundary: str, prefix: str, work: Path, head: str) -> li
                 removed.add(m.group(1))
             if fields[0][:1] in "AR" and (m := item_file.match(fields[-1])):
                 added.add(m.group(1))
-        for name in (added - removed) & now.keys() & committed.keys():
+        batch = added - removed
+        for name in batch & now.keys() & committed.keys():
             path, blob = committed[name]
-            found.setdefault(name, Closeout(path, lines[0].strip(), blob))
+            found.setdefault(name, Closeout(path, lines[0].strip(), blob, len(batch) > 1))
     return sorted(found.values(), key=lambda closeout: item_sort_key(item_name(closeout.path)))
 
 
@@ -1709,7 +1711,7 @@ def stale_review_paths(git: Git, reviewed: set[str], end: str, final: str, polic
 def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutPolicy,
                     final: str, steps: list[dict], siblings: list[dict[str, set[str]]]) -> list[str]:
     """Why one item's closeout lacks evidence covering its final code; empty when it is covered."""
-    path, closeout_commit, _ = closeout
+    path, closeout_commit = closeout.path, closeout.commit
     where = f"closeout {closeout_commit[:12]}" if closeout_commit else "pending closeout"
     label = f"{path} ({where})"
 
@@ -1728,8 +1730,11 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         for key in records:
             records[key] += step.get(key, [])
     review, gate, base_record = (latest_record(records[key]) for key in ("review", "gate", "base"))
-    review_form, gate_form = STEP_RECORDS["review"][3], STEP_RECORDS["gate"][3]
-    malformed = [f"{label}: malformed {name}: line `{record['text']}`; write `{form}`"
+    review_form = STEP_RECORDS["review"][3]
+    gate_form = STEP_RECORDS["gate"][3].replace("<pass | fail> <command>", f"pass {policy.full_gate}")
+    gate_hint = f"write `{gate_form}` on an indented line in the step's Notes"
+    malformed = [f"{label}: malformed {name}: line `{record['text']}`; "
+                 + (gate_hint if key == 'gate' else f"write `{form}`")
                  for key, (name, _, fields, form) in STEP_RECORDS.items() for record in records[key] if record[fields[0]] is None]
     if malformed:
         return malformed
@@ -1748,7 +1753,10 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
     if not git.reaches(base, final):
         return [f"{label}: base {base_text} in `{source}` is not reachable from the closeout"]
     changed = code(git.changed(base, final))
-    # Reverting to the item base can erase the net change but not the reviewed path's history.
+    # Preserve the single-item net-diff shortcut. Reopening a sibling must not
+    # turn an archived batch into a single-item closeout and hide a revert.
+    if not changed and not (siblings or closeout.archived_together):
+        return []
     end = git.commit(review["commit"]) if review else None
     if not changed and (not end or not git.reaches(end, final) or not code(git.changed(base, end))):
         return []
@@ -1757,7 +1765,7 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
     if review is None:
         errors.append(f"{label} changes code paths ({shown}) but has no Review: line; write `{review_form}`")
     if changed and gate is None:
-        errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; write `{gate_form}`")
+        errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; {gate_hint}")
     if review is not None:
         line = f"`Review: {review['text']}`"
         if review["result"] != "approved":
@@ -1778,7 +1786,7 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         line = f"`Gate: {gate['text']}`"
         commit = git.commit(gate["commit"]) if gate["commit"] else None
         if not passed_full_gate(gate, policy):
-            errors.append(f"{label}: latest Gate: line is not a passing full gate (`pass {policy.full_gate}`): {line}")
+            errors.append(f"{label}: latest Gate: line is not a passing full gate: {line}; {gate_hint}")
         elif commit is None:
             errors.append(f"{label}: {gate['commit']} does not resolve to one commit: {line}")
         elif not git.reaches(commit, final):

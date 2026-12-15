@@ -3377,3 +3377,9 @@ Pin remote main before review seeding and require fresh-venv test evidence for t
 
 ## [2026-12-15] implement | Same-closeout sibling review coverage
 The work index checks later edits against approved sibling ranges and release commits without granting gate credit. Refreshed the tracked script. Docs-only closeouts still accept non-approvals; a rename requires coverage of the original path. The closeout slices passed 70 of 70 non-sibling tests and 11 of 11 sibling tests.
+
+## [2026-12-15] implement | Closeout evidence and scaffold sync
+Name the exact full gate and step Notes in errors. Preserve single-item reverts without hiding batch drift after reopen. Synced the checker and clarified the pipeline's independent review obligation.
+
+## [2026-12-15] test | Closeout review and diagnostics
+Terra low passed 2 of 2 dry runs with the pipeline and 1 of 2 blind: only the blind disjoint plan added a needless review. Targeted work-index checks passed 93 tests and 87 subtests.

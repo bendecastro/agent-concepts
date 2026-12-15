@@ -156,19 +156,29 @@ The optional path lists are relative to the Git root: `tested_markdown` adds exa
 paths, `tested_markdown_folders` adds Markdown files directly inside the listed directories, and
 `ignored_paths` excludes exact paths. To keep reviews and gates current across later releases, set both
 `release_subject` (a regular expression matching the entire commit subject) and `release_paths`
-(the complete set of allowed paths). A changed path is exempt only if every commit touching it
-since the review or gate has one parent, matches the subject and touches only listed paths.
-An ordinary edit to that path still counts, even before a release. This exception does not
-narrow the original review or remove the need for evidence.
+(the complete set of allowed paths).
+A release commit must have one parent, match the subject and touch only listed paths.
+A gate stays fresh on a changed path only if every later commit touching it qualifies as a
+release. An ordinary edit still counts, even before a release.
 
-Closeouts after the boundary need a ranged `Review:` and
-passing `Gate:` that cover the final code, or a `Base:` commit for docs-only edits. Run these
-checks in a full Git checkout. In a committed archive, `--check` reads the current committed
+Closeouts after the boundary need a ranged `Review:` and a passing `Gate:` that cover the
+final code, or a `Base:` commit for docs-only edits. Put the exact `full_gate` command in
+`Gate: pass <command> at <commit> <YYYY-MM-DD>` on an indented line in the step's Notes,
+not the header. Run these checks in a full Git checkout.
+
+For review freshness only, another item can account for a later non-release edit to a
+reviewed path. Both moves must be pending together or archived in the same commit. Each
+edit needs a valid latest step approval whose range includes that commit and whose net
+diff includes that path. Different siblings can cover different edits. Reopening an item
+withdraws its credit; closing it separately does not restore it. This never supplies an
+item's own approval or proves the earlier behavior still works on the combined tree.
+
+In a committed archive, `--check` reads the current committed
 Notes but keeps the original closeout commit as the proof endpoint, including after an archive
 month move. Commit any correction in the archived item; no reopen, reclose, or order edit is
 needed. A later review or gate endpoint cannot prove an earlier closeout, and a committed
 closeout cannot name itself as its base. Successful verdicts are cached in Git's directory by
-checker, policy, closeout and evidence blob; removing or corrupting the record is checked again.
+checker, policy, closeout group and all its evidence blobs; removing or corrupting the record is checked again.
 
 The updated checker produced no verdict changes on this repository's history: it has no
 `[closeout]` policy. Opt-in behavior is exercised on temporary repositories with real Git history.

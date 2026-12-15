@@ -487,6 +487,15 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.write("work/3-done/2026-12/002-a.md", item("Review: broken", gate))
         self.assertRejects("002-a.*malformed Review:")
 
+    def test_single_item_reverted_to_base_needs_no_code_evidence(self):
+        self.open_item()
+        first = self.code("A")
+        last = self.code("one\n")
+        self.close("002-new", *self.evidence(first, last), commit=False)
+        self.assertPasses()
+        self.commit("archive")
+        self.assertPasses()
+
     def test_sibling_uncovered_revert_to_item_base(self):
         self.open_item("002-a")
         self.open_item("003-b")
@@ -496,6 +505,9 @@ class TestCloseoutEvidence(unittest.TestCase):
         review, gate = self.evidence(first, last)
         self.close("002-a", review, gate, commit=False)
         self.close("003-b", self.approval(first, middle), gate)
+        self.assertColdWarm("002-a")
+        self.git("mv", "work/3-done/2026-12/003-b.md", "work/2-active/003-b.md")
+        self.commit("reopen B")
         self.assertColdWarm("002-a")
 
     def test_sibling_cannot_credit_path_absent_from_net_diff(self):
@@ -765,12 +777,25 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.close("002-new", review, f"Gate: fail make verify at {final[:10]} {DAY}")
         self.assertRejects(r"002-new.*not a passing full gate.*Gate: fail")
 
-    def test_quick_check_is_not_a_gate(self) -> None:
+    def test_gate_requires_configured_command_in_step_notes(self) -> None:
         self.open_item()
         final = self.code("two\n")
-        review, _ = self.evidence(final, final)
-        self.close("002-new", review, f"Gate: pass check:quick at {final[:10]} {DAY}")
-        self.assertRejects(r"002-new.*not a passing full gate.*check:quick")
+        review, gate = self.evidence(final, final)
+        self.close("002-new", review, commit=False)
+        for case, text, error in (
+            ("absent", item(review), "no Gate: line"),
+            ("header", item(review).replace("Why:", f"{gate}\nWhy:"), "no Gate: line"),
+            ("wrong", item(review, gate.replace("make verify", "check:quick")), "not a passing full gate.*check:quick"),
+            ("malformed", item(review, "Gate: pass"), "malformed Gate:"),
+            ("correct", item(review, gate), None),
+        ):
+            with self.subTest(case=case):
+                self.write("work/3-done/2026-12/002-new.md", text)
+                self.stage()
+                if error:
+                    self.assertRejects(error, r"indented.*step's Notes", r"Gate: pass make verify at <commit>")
+                else:
+                    self.assertPasses()
 
     def test_changes_requested_is_not_approval(self) -> None:
         self.open_item()
