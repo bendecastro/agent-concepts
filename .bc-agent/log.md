@@ -3345,3 +3345,6 @@ Use evidence for routine planning and drain decisions; keep interviews on reques
 
 ## [2026-12-14] implement | progress-based drain replanning
 Replace fixed plan and correction limits with independent evidence across revisions, a strategy change on recurrence and recovery of count-only holds. Existing planner and review handoffs carry that evidence; scope, standalone authority, code-fixer limits and approval gates stay intact. Added dry-run cases; pressure runs pending before deployment.
+
+## [2026-12-15] implement | preserve approved scope across review and replanning
+A classification plan grew from 572 to over 15,000 words as fresh reviews promoted adjacent defects. Tie blockers and progress to the original operation and baseline, carry dispositions across resumes and separate necessary redesign from adjacent observations. Terra low, isolated dry runs with and without the rules: both rejected unrelated work. The guided handoff required a corrected independent verdict and preserved the original baseline and review delta. Both blocked a direct prerequisite and an induced regression. A mixed fixer changed both affected exports but not the unrelated archive. A repeat approval kept evidence outside the empty findings list. These exercises check the handoffs, not a live drain.

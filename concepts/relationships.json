@@ -1562,9 +1562,9 @@
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
-      "when": "a review round blocks, rework is considered, or a re-review is dispatched",
+      "when": "assigning review scope, routing blockers or considering rework",
       "source": "concepts/bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
-      "reason": "bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit."
+      "reason": "bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit."
     },
     {
       "from": "bc-pipeline-to-done",

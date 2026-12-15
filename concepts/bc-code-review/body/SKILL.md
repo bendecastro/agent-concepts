@@ -33,6 +33,8 @@ With no written spec, still review Standards and judge Spec against what the req
 
 ### 2. Review independently
 
+**Blocking scope (code, plans and review-only steps).** Start from the original approved operation and outcomes, explicit scope decisions and binding requirements, not examples accumulated in revisions. Before calling a finding blocking, compare with the unchanged baseline. Show the concrete path by which it defeats required acceptance for that operation (even if pre-existing), introduces a regression, or violates an applicable binding rule, including safety or required evidence. Shared words, state or code alone prove none of these. When a blocker exposes a shared mechanism, check sibling paths that can cause the same failure together; report the search boundary and affected cases once rather than discovering one per round. Preserve adjacent defects separately as nonblocking observations, not new requirements. If a necessary prerequisite needs separate redesign, name it and keep acceptance blocked rather than expanding the assignment or weakening the outcome.
+
 Default to two independent read-only reviewers in parallel, one for Spec and one for Standards, so each axis gets fresh scrutiny. For a small, low-risk change, one independent reviewer may cover both axes: keep the reports separate and disclose that the same reviewer covered both and why. Reviewers must not edit files, commit, push, close issues, mutate labels, reset a worktree, or manage its lifecycle.
 
 Reviewers receive the diff, the spec/acceptance criteria, and the standards sources — **never the implementer's reasoning, chat history, or self-justification**. An author's narrative biases a reviewer toward acceptance; and if a diff can't be judged without the author's explanation, that is itself a finding — the code and its comments must carry that context.
@@ -103,7 +105,7 @@ Use before merging, after a major task, after a complex bug fix, or when stuck a
 
 ### Independent check before plan handoff
 
-Apply this section only when making a final plan available for unattended execution. Default to a reader who did not write that plan. A fresh reader catches what the author cannot see; the more work builds on the plan or the more costly it is to be wrong, the more the check is worth. Try a reviewer subagent first, a fresh session if subagents are unavailable, then the user. A build step that reviews the state model is not this check.
+Apply this section only when making a final plan available for unattended execution. Default to a reader who did not write that plan. A fresh reader catches what the author cannot see; the more work builds on the plan or the more costly it is to be wrong, the more the check is worth. Try a reviewer subagent first, a fresh session if subagents are unavailable, then the user. A build step that reviews the state model is not this check. Give the reader the original source and baseline; apply **Blocking scope** above and, on repeats, [Re-review scope](review-loops.md#re-review-scope-and-fixer-limits).
 
 If the plan check is discretionary, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and the drain's approval on the exact diff).
 

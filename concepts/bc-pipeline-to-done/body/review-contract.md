@@ -2,6 +2,10 @@
 
 The driver dispatches fresh, read-only reviewers: no edits, commits, pushes, issue mutations, resets, cleanup, or worktree management. Review independence is costly but necessary because one axis must not anchor the other or let implementation reasoning substitute for observable evidence. The economy rules below reduce *repeated* review of already-approved work; they never reduce the standard that both axes stand approved on the exact landed diff.
 
+## Scope for every packet
+
+For code, independent plan checks and review-only steps, load `bc-code-review` and pass its **Blocking scope** in the assignment with the original approved source, applicable requirements and unchanged baseline. On repeats include the revision delta, prior dispositions and **Re-review scope**, naming any reason to widen. Fresh context removes author reasoning, not review boundaries. Require the causal comparison in blocking evidence.
+
 ## Driver-materialized packet
 
 The driver writes the packet once per round, outside the project worktree, under the run artifact root:
@@ -72,11 +76,13 @@ Return only strict compact JSON (no Markdown, walkthrough, `Correct` section, su
 }
 ```
 
+On repeat plan and model checks, include a top-level `"dispositions": [{"prior": "finding ID or location", "status": "resolved | partial | still reachable | disputed", "evidence": "path and observation"}]` for the supplied prior findings, even on approval. The driver checks coverage and evidence before counting progress or accepting the verdict. Request correction if required dispositions lack evidence or an approval contradicts an unresolved in-scope blocker. Route an evidence-backed rejection through the normal progress and stop rules. Why: an empty approval findings list cannot show which prior failures were checked.
+
 A tier-1 combined reviewer adds `"axis": "spec | standards"` to each finding and a top-level `"axes_covered": ["spec", "standards"]`.
 
-At either tier, an `approved` verdict for a packet with any provisional claims must include a top-level `"baseline_reliance": {"spec": ["<failing ID>"]}`. Include only covered axes that relied on a claim, each with a nonempty array of its relied-on provisional IDs from this packet. Use `"baseline_reliance": {}` explicitly when none relied. Omit the field for other verdicts or if the packet has no provisional claims. No other key is permitted.
+At either tier, an `approved` verdict for a packet with any provisional claims must include a top-level `"baseline_reliance": {"spec": ["<failing ID>"]}`. Include only covered axes that relied on a claim, each with a nonempty array of its relied-on provisional IDs from this packet. Use `"baseline_reliance": {}` explicitly when none relied. Omit the field for other verdicts or if the packet has no provisional claims. No keys beyond the schema and exceptions in this section are permitted.
 
-`approved` requires an empty `findings` array. `changes_requested` requires at least one Critical or Important finding; Minor findings may accompany that material finding but never determine the verdict. Omit minor-only observations from this gate rather than making approval ambiguous. Findings must be actionable and evidence-backed; missing evidence is not itself proof of a defect unless the contract requires that evidence.
+`approved` requires an empty `findings` array. `changes_requested` requires at least one Critical or Important finding; Minor findings may accompany that material finding but never determine the verdict. Omit minor-only observations from this gate. For concrete adjacent defects only, allow a separate optional top-level `adjacent` array of concise evidence strings, even on approval. The driver preserves these in the run report, outside findings, rework and acceptance. Findings must be actionable and evidence-backed; missing evidence is not itself proof of a defect unless the contract requires that evidence.
 
 A named check the axis could not run is recorded, not omitted: put the word `untested` and the reason in that finding's `evidence`. Same word as `bc-code-review`. Why: silent omission reads as coverage.
 

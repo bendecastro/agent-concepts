@@ -41,8 +41,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when a review round blocks, rework is considered, or a re-review is dispatched.
-  bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
+- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when assigning review scope, routing blockers or considering rework.
+  bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
   Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — optional, when independent plan check during bounded replanning.

@@ -11,8 +11,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
-- loads `bc-code-review` — required, when a review round blocks, rework is considered, or a re-review is dispatched.
-  bc-code-review owns the scope from the first re-review, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
+- loads `bc-code-review` — required, when assigning review scope, routing blockers or considering rework.
+  bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
   Source: [body/SKILL.md](body/SKILL.md#independent-lean-review-and-bounded-rework)
 
 - loads `bc-code-review` — optional, when independent plan check during bounded replanning.

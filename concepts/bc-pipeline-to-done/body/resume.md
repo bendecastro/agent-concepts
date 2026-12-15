@@ -23,7 +23,7 @@ For remaining held claims, apply these dispositions only with the required claim
 
 ## Recovering bounded replanning (work items)
 
-Recover `request_id`, original ready set, attempt records, claims, and planning artifacts before deciding any replanning action:
+Recover `request_id`, original ready set, original approved scope and baseline (recover from source history or hold, never substitute the expanded plan), prior dispositions, attempt records, claims, and planning artifacts before deciding any replanning action:
 
 - **Reconcile before dispatch:** Match manifest and dated item notes to harness jobs, claims, revisions and verdicts by request, item, phase and dispatch. Restore consumed iterations and resource usage. Complete a missing counterpart from verified evidence; dispatch a reserved action only with proof it never started. Adopt live planners and reviewers, reuse verified completed handoffs and verdicts, and advance only from the latest verified phase. Hold on uncertain dispatch, inconsistent records or lost incomplete work; preserve artifacts and continue compatible work within caps.
 - **Old fixed-limit holds:** On resume of the original request, reconstruct the revision chain from recorded attempts, corrections, reviews and job evidence in both records. Reassess a count-only hold (including repeated rejection or failed step re-review) under [bounded replanning](SKILL.md#bounded-replanning). If justified, reserve only the next unstarted action. Never reroll a rejection as pending, recount a blocking review, reset history or lift another stop. If reconstruction fails, hold with the missing evidence and next action.
