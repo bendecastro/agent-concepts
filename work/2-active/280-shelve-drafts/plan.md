@@ -14,6 +14,7 @@ Who else runs this: A network service keeps a deferred protocol change out of pl
 Planned by: pi · openai-codex/gpt-6.3-astra
 Held by: pi 01a27dca since 2026-12-16 07:42 UTC
 Rounds: 2 blocking reviews, 1 replans
+Replanning: state-model re-review found 'stale or changed reader' has no test the moving agent can run — decides: agent
 
 ## Steps
 
