@@ -51,6 +51,7 @@ same meaning.
 - **slice** — one thin piece of a plan that works end to end on its own; it becomes a step of a work item, a ticket, or both.
 - **drain** — an unattended run that works through the eligible tickets (ready work items or issues) one by one until none are left or a stop condition fires.
 - **claim** — the marker an agent sets on a ticket before working on it, so no other agent takes it: a claim branch on the Git remote, or, with no remote, the committed move of the work item to the active folder.
+- **shelved item** (proposed) — decided work set aside by the owner, outside routine planning until the owner brings it back. Unlike an idea, the decision to do it stands; unlike an owner wait, it needs no answer.
 - **draft** — a decided work item in `work/1-drafts/` that is not ready to start.
 - **ready item** — a fully planned item in `work/1-ready/`: every step states its done-criteria and what is out of scope, and the folder records the owner’s consent to unattended building. Dependencies may still block pickup.
 - **Waiting on owner** — the line `Waiting on owner: <question>` in a parked work item: the decision a drain needs before it can continue; a parked item stays in drafts until the owner answers and it can be promoted again.

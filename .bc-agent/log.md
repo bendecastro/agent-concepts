@@ -3411,3 +3411,6 @@ Release audit docs/research/2026-12-15-release-audit-0.16.7.md: all rule changes
 
 ## [2026-12-15] implement | Plan four drain and release follow-ups
 Drafted checks for stale test dates, a bounded pressure wait, remote deploy-link handling and offline stranger grading. Independent plan review is pending; remote warning versus suppression is reserved for the owner. No tooling changed.
+
+## [2026-12-16] implement | Plan shelving outside routine draft selection
+Recorded the owner-approved display order and draft-only moves in the shelving plan. Independent re-review cleared handoff after adding compatibility checks for projects without shelved work. No implementation or adoption yet.

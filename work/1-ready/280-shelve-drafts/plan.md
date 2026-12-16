@@ -1,0 +1,39 @@
+# Shelve drafts outside routine planning
+
+Why: The owner wants to keep decided work without having to exclude it by name each time an agent plans all drafts.
+Done when: Fresh and upgraded projects can shelve and restore drafts safely, routine planning excludes them, dependency splits preserve scope, and the dashboard adoption contract is verified against representative data.
+Stage: next
+Blocked by: nothing
+Kind: feature
+Source: bc-grilling (owner interview, 2026-12-16)
+Planned: bc-plan-to-pipeline 2026-12-16
+Dependencies: none new
+Plan review: independent reviewer requested no-shelf compatibility checks; independent re-reviewer approved handoff after fixes (2026-12-16).
+Changes UI: Downstream dashboard only: separate read-only Shelved count and list between Ideas and Drafts; no shelving controls.
+Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
+Planned by: pi · openai-codex/gpt-6.3-astra
+
+## Steps
+
+- [ ] **Review the state model** (stories 1–5). Blocked by: nothing. A fresh independent reviewer checks requirements.md for missing states, orderings, ownership conflicts and mixed reader versions. Done when the reviewer approves the table and any corrections. Out of scope: implementation or treating plan review as this check.
+- [ ] **Index a shelf without queuing it** (stories 1, 4, 5). Blocked by: Review the state model. Start with a file and directory fixture through the shared setup scaffold and work index. Add the role, folder, migration guidance, work-data contract and local generated copies by the supported update path. Check number allocation, link validation, lint, merge and order handling, including --place and --check. Done when legacy, absent and empty shelf fixtures retain baseline generated README and --json output for identical inputs (normalize clock and checkout metadata), no shelved folder value appears without a shelved item, and new and upgraded populated fixtures expose a separate shelved JSON category and Markdown listing, count each identity once, accept shelved blockers without satisfying them, preserve unknown/cycle errors and unrelated order, and repeat setup without reclassification. Out of scope: live project migration or selecting work.
+- [ ] **Move drafts only on owner instruction** (stories 1, 2, 5). Blocked by: Review the state model; Index a shelf without queuing it. Update generated work rules, planning, sync and drain entry points and their contract edges. Done when paired blind baseline and instructed pressure scenarios verify single and bulk moves, discussion versus named planning, plain restore, normal review before promotion, no implicit moves on empty queues, waits or replans, and refusal of non-drafts. Exercise away fixtures with no build wait. Verify real paths, content, links and index, not claims. Out of scope: bypassing holds or adding a command dependency.
+- [ ] **Split a dependent draft without touching its prerequisite** (story 3). Blocked by: Review the state model; Move drafts only on owner instruction. Cover planner and slicer handoff. Done when paired pressure runs demonstrate a useful independent slice taking the ordinary planning path, the original retaining only blocked scope, no split for inseparable work, and idempotent retry; test stale blockers and a ready dependent staying blocked in a dry drain. Out of scope: splitting the shelved item or starting builds.
+- [ ] **Verify the dashboard handoff and rollout** (stories 4, 5). Blocked by: Review the state model; Split a dependent draft without touching its prerequisite. Supply old and mixed JSON fixtures, explicit presentation order and a downstream acceptance checklist. Done when fixture checks distinguish one idea, one shelf and one draft, exclude the shelf from draft totals and ordering actions, and the checklist requires a compatible reader before activation, first-adopter dry run and rollback with no lost work. Record separate downstream verification still owed. Refresh affected relationships, concept test records, glossary, catalog and guides; run lint and normal gates before deployment. Out of scope: editing external repositories, moving owner drafts or claiming live dashboard adoption.
+
+## Notes
+
+See requirements.md for the owner decisions and agent choices. This changes the planner and drain that execute it: use the starting contract for this run, not partially updated instructions. Shared setup and selection rules overlap; land in order. Check setup work-index dependency, tier and JSON tests, setup-rule and merge-driver tests. Map each changed behavioral branch to pressure evidence before deployment, including setup and sync, with a different project type for each applicable skill.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Independent review (1–3 min each) | 2 minimum | State model before build; integrated change after | All affected contracts together at final review | Prepare fixture inventory; then inspect rollout evidence |
+| Pressure tests (under 3 min 23 s for five dry runs) | 2 arms per scenario | Blind baseline and instructed replay | Group compatible home and away scenarios by changed skill | Check untouched fixtures and catalog links |
+| Local full gate (about 7 min) | 1 | Integrated tree after fast checks | All slices | Prepare downstream handoff |
+| Fresh install (unknown), CI (2 min 31 s), release workflow (1 min 52 s), stranger soak (about 38 min) | 1 each when releasing | Repository release checks in required order | One eligible release batch | Review compatibility notes |
+
+## Outcome
+
+Pending implementation.
