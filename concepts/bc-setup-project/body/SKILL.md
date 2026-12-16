@@ -13,7 +13,7 @@ If `~/.config/agent-concepts/overlays/bc-setup-project.md` exists, read it for t
 
 - **Code, ops and hybrid use the visible layout.** Work items live in `work/` (`0-ideas.md`, then
   `1-drafts/` for decided work, `1-ready/` for work an agent can start, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/<year>-<month>/`), decisions and research in
-  `docs/decisions/` and `docs/research/`, the vocabulary in root `glossary.md`; `.bc-agent/` holds
+  `docs/decisions/` and `docs/research/`, the vocabulary in `docs/glossary.md`; `.bc-agent/` holds
   agent mechanics only (instructions, map, log, conventions, references, templates, scripts). Why: people
   browse the repository, not a hidden folder, so knowledge kept out of sight goes stale.
   Project-specific skills and agents go to `.agents/skills/local-<name>/` and
@@ -24,7 +24,7 @@ If `~/.config/agent-concepts/overlays/bc-setup-project.md` exists, read it for t
 - **Learning and knowledge keep the `.bc-agent/` vault.** Why: `bc-teach` reads exact vault paths;
   changing them is a separate plan.
 - **Hybrid also keeps the paths the hosted `bc-teach` adapter maps under `.bc-agent/`**, except the
-  glossary: its adapter maps `bc-teach`'s glossary to the project's root `glossary.md`, so a hybrid
+  glossary: its adapter maps `bc-teach`'s glossary to the project's `docs/glossary.md`, so a hybrid
   project has one glossary, shared by the project and the learner (see the `bc-teach` skill's `HOSTING.md`).
 
 ## Operating modes and wiki archetypes
@@ -54,14 +54,14 @@ Archetypes:
   destructive and verifies every destination before deleting standalone originals. `questions/`
   is for open questions only, not a second review queue or evidence store.
 - **knowledge** — LLM-maintained knowledge graph: immutable `raw/`, compiled `wiki/sources`, `wiki/entities`, `wiki/concepts`, `wiki/syntheses`, and a wiki log.
-- **hybrid** — the ops layout plus a hosted `bc-teach` workspace, for a folder that both ships or operates something and supports learning. The scaffold adds exactly the paths the teach adapter maps under `.bc-agent/` (`learning/`, `sources/`, `concepts/`, `questions/`, `sessions/`, and the teach catalog `index.md`); do not add a parallel learning state tree. Its adapter maps `bc-teach`'s glossary to the project's root `glossary.md`, shared: `bc-teach` adds the terms the learner needs and does not remove or redefine project terms without asking. Project work still goes where the table says, not into the teach paths.
+- **hybrid** — the ops layout plus a hosted `bc-teach` workspace, for a folder that both ships or operates something and supports learning. The scaffold adds exactly the paths the teach adapter maps under `.bc-agent/` (`learning/`, `sources/`, `concepts/`, `questions/`, `sessions/`, and the teach catalog `index.md`); do not add a parallel learning state tree. Its adapter maps `bc-teach`'s glossary to the project's `docs/glossary.md`, shared: `bc-teach` adds the terms the learner needs and does not remove or redefine project terms without asking. Project work still goes where the table says, not into the teach paths.
 
 ## Process
 
 1. **Locate the project.** Find the repo root (`git rev-parse --show-toplevel`). If choosing a new root, read the user's preferences file when one exists and names a default project location, and suggest that location; otherwise ask. Why: the user decides where projects live, and their preferences file is that decision's one home. If the chosen root is inside a folder replicated by a file-sync tool, warn before scaffolding: the tool replicates `.git` file by file, so two machines can corrupt the repository or leave conflict copies inside it. If not a git repo, ask whether to initialize here, use the folder, or choose another root. Pick the slug from the argument or directory name; confirm ambiguity.
 
 2. **Recon before grilling.** Inspect the environment before asking questions. Keep it bounded; do not crawl huge dependency/build output directories. Check at least:
-   - Git state: repo root, branch, dirty status, remotes, existing `AGENTS.md`, existing `.bc-agent/`, `glossary.md`, docs/plans/ADRs. For legacy glossary discovery, follow `bc-domain-modeling`’s legacy glossary rule.
+   - Git state: repo root, branch, dirty status, remotes, existing `AGENTS.md`, existing `.bc-agent/`, `docs/glossary.md` or root `glossary.md`, docs/plans/ADRs. For legacy glossary discovery, follow `bc-domain-modeling`’s legacy glossary rule.
    - GitHub readiness, only when a remote points at GitHub: whether `gh` exists/auths and whether `gh repo view` works. Without a GitHub remote, skip this check and say nothing about `gh` in the survey. Why: a note about an unauthenticated `gh` in a project with no GitHub is noise to a newcomer. Check [default-branch protection](#optional-github-default-branch-protection) before presenting the plan.
    - Project shape: empty/near-empty vs active vs old/messy; package/build/deploy markers (`package.json`, lockfiles, `pyproject.toml`, `Cargo.toml`, `go.mod`, Docker/Compose, CI, infra, scripts, Makefile/justfile, README).
    - Identify the current CI provider and workflow files or external build configuration. A GitHub remote is not evidence of GitHub Actions.
@@ -98,7 +98,7 @@ Archetypes:
    Apply `bc-naming-things` when choosing domain or public code names: list them in the init plan and persist glossary entries only after plan approval.
    For code, ops and hybrid, ask whether the project has a product-level specification. Create `docs/PRD.md` only on yes; a feature's requirements belong in its work item, and `ARCHITECTURE.md` is created when the project first needs one. Why: an empty placeholder looks like knowledge and is not; the table already names both homes.
 
-5. **Safe to re-run / plug into an existing project.** The script is **additive and idempotent**: it creates only the files that are missing, leaves every existing file untouched (an existing root `AGENTS.md` is preserved verbatim and flagged for a manual pointer-merge), and **never deletes anything** (the only exceptions are the explicit migrations below). Re-running changes nothing. Use `--dry-run` when previewing an existing or messy project. Existing files are overwritten only when explicitly forced (`--force` for files under `.bc-agent/`, `--force-root` for the root `AGENTS.md`) — don't use those unless the user asks. Nothing else is ever overwritten, not even with `--force`: root `glossary.md`, `work/` and `docs/` hold the project's own content.
+5. **Safe to re-run / plug into an existing project.** The script is **additive and idempotent**: it creates only the files that are missing, leaves every existing file untouched (an existing root `AGENTS.md` is preserved verbatim and flagged for a manual pointer-merge), and **never deletes anything** (the only exceptions are the explicit migrations below). An existing root `glossary.md` stays in use instead of creating a second glossary. Use `--dry-run` when previewing an existing or messy project. Existing files are overwritten only when explicitly forced (`--force` for files under `.bc-agent/`, `--force-root` for the root `AGENTS.md`) — don't use those unless the user asks. Nothing else is ever overwritten, not even with `--force`: `docs/glossary.md`, `work/` and `docs/` hold the project's own content.
    A project still using `work/1-planned/` needs the explicit [drafts and ready migration](MIGRATIONS.md#drafts-and-ready-work-folders), not another scaffold run.
 
    For code, ops and hybrid, when earlier-layout paths exist under `.bc-agent/` (`tasks/`, `decisions/`, `research/`, `components/`, `plans/`, `conventions/planning-workflow.md` and similar), the script writes nothing, names the paths it found and exits non-zero. Why: two sets of homes for the same knowledge would both look current. Tell the user that moving the project to the visible layout is a separate, explicit migration (see **Migrate an existing project** below). Only if the user wants the new files beside the old ones anyway, re-run with `--allow-earlier-layout`: it creates the missing files, leaves every existing file untouched and repeats the note. The shipped [migration guide](MIGRATIONS.md) describes manual upgrade steps. If the script prints **Upgrade notes for existing files left untouched**, treat them as follow-up work for the current agent: inspect the named files and merge the smallest safe pointer by hand rather than assuming the scaffold alone upgraded old instructions.

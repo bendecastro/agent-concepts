@@ -256,7 +256,7 @@ CODE_FILES = {
     '.bc-agent/scripts/work_index.py',
     '.bc-agent/scripts/work_index_pre_commit.py',
     '.bc-agent/scripts/work_spent.py',
-    'glossary.md',
+    'docs/glossary.md',
     'work/0-ideas.md',
     'work/README.md',
     'work/1-drafts/.gitkeep',
@@ -321,7 +321,7 @@ CODE_ROLES = {
     'ideas': 'work/0-ideas.md',
     'decisions': 'docs/decisions/',
     'research': 'docs/research/',
-    'glossary': 'glossary.md',
+    'glossary': 'docs/glossary.md',
     'requirements': 'docs/PRD.md',
     'architecture': 'ARCHITECTURE.md',
     'project-skills': '.agents/skills/',
@@ -487,7 +487,7 @@ def test_allow_earlier_layout_creates_missing_files_beside_old_ones(tmp_path, ar
 
 def test_force_never_overwrites_project_files_outside_bc_agent(tmp_path):
     root = _scaffold(tmp_path, 'ops')
-    mine = {'glossary.md': 'my terms\n', 'work/0-ideas.md': 'my ideas\n',
+    mine = {'docs/glossary.md': 'my terms\n', 'work/0-ideas.md': 'my ideas\n',
             'docs/components/README.md': 'my hosts\n',
             'AGENTS.md': 'my root\n', '.bc-agent/log.md': 'old log\n'}
     _write(root, mine)
@@ -590,12 +590,12 @@ def test_open_questions_live_in_work_items(tmp_path, archetype):
     assert 'open-questions/' not in generated
 
 
-def test_hybrid_shares_the_root_glossary_with_teach(tmp_path):
+def test_hybrid_shares_the_docs_glossary_with_teach(tmp_path):
     root = _scaffold(tmp_path, 'hybrid')
     agents = (root / '.bc-agent/AGENTS.md').read_text()
     rows = {row.split('|')[1].strip(): row for row in agents.splitlines() if row.startswith('| ')}
     assert 'teach' not in rows['glossary']
-    assert '`glossary.md`' in rows['teach-workspace']
+    assert '`docs/glossary.md`' in rows['teach-workspace']
     assert 'project/overview.md' not in rows['teach-workspace']
     section = ' '.join(agents[agents.index('## Hosted teach workspace'):].split())
     assert 'shared with the project' in section
@@ -728,7 +728,9 @@ def test_map_note_ignores_inline_code_for_outside_paths_created_on_first_need(tm
 
 def test_hybrid_root_glossary_is_not_standalone_teach_state_on_case_insensitive_fs(tmp_path):
     module = _module()
-    root = _scaffold(tmp_path, 'hybrid')
+    root = tmp_path
+    (root / 'glossary.md').write_text('# Legacy glossary\n')
+    _run(root, 'hybrid')
     real_exists = Path.exists
 
     def case_insensitive_exists(path, *args, **kwargs):
@@ -1113,3 +1115,17 @@ def test_agents_states_role_lookup_and_worktree_numbering_once(tmp_path, archety
                     'one line to `work/0-ideas.md`', "owner's choice and its reason",
                     'still to be numbered', 'until the item exists', 'Why:', 'separate clones', 'at merge'):
         assert meaning in numbering, meaning
+
+
+@pytest.mark.parametrize('archetype', VISIBLE)
+def test_rerun_keeps_existing_root_glossary(tmp_path, archetype):
+    (tmp_path / 'glossary.md').write_text('my terms\n')
+    _run(tmp_path, archetype)
+    out = _run(tmp_path, archetype)
+    assert (tmp_path / 'glossary.md').read_text() == 'my terms\n'
+    assert not (tmp_path / 'docs/glossary.md').exists()
+    agents = (tmp_path / '.bc-agent/AGENTS.md').read_text()
+    assert _module().parse_where_things_go(agents)['glossary'] == 'glossary.md'
+    if archetype == 'hybrid':
+        assert '`../glossary.md`' in (tmp_path / '.bc-agent/references/teach-skill.md').read_text()
+        assert 'not the explicit v1 teach adapter' not in out

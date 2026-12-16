@@ -2,7 +2,7 @@
 """Scaffold a project's agent workspace + root AGENTS.md for the grill→issues→drain workflow.
 
 Code, ops and hybrid (the visible layout) get work items in `work/`, decisions and
-research in `docs/`, a root `glossary.md`, and agent mechanics only in `.bc-agent/`,
+research in `docs/`, `docs/glossary.md`, and agent mechanics only in `.bc-agent/`,
 whose "Where things go" table names every path. Learning and knowledge keep the
 `.bc-agent/` Markdown/Obsidian vault: the glossary lives in project/overview.md, ADRs
 in decisions/, and conventions/planning-workflow.md redirects planning persistence
@@ -145,28 +145,28 @@ in place; this marker alone implies no migration or copied pedagogy.
 def _hybrid_teach_adapter() -> str:
     """The adapter for a visible-layout hybrid host: only the glossary differs.
 
-    The glossary is the project's root `glossary.md`, shared with the project, so a
+    The glossary is the project's `docs/glossary.md`, shared with the project, so a
     hybrid project keeps one vocabulary instead of a second teach-only glossary.
     """
     text = TEACH_ADAPTER
     for old, new in (
         ("| Glossary | the existing Glossary section of `project/overview.md` | `bc-teach` |",
-         "| Glossary | the project's root `glossary.md` (`../glossary.md`), shared with the project | the project; `bc-teach` adds and refines learner terms |"),
+         "| Glossary | the project's `docs/glossary.md` (`../docs/glossary.md`), shared with the project | the project; `bc-teach` adds and refines learner terms |"),
         ("""valid, `bc-teach` owns the Glossary section of `project/overview.md`; planning and maintenance
 skills must leave that section alone, while non-glossary host sections remain available to
 host maintenance.""",
-         """valid, the Glossary is `glossary.md` at the project root, one level above `<teach-root>`,
+         """valid, the Glossary is `docs/glossary.md`,
 shared with the project: `bc-teach` adds and refines the terms the learner needs there, in the
 file's one-line format, and does not remove or redefine project terms without asking;
 `bc-domain-modeling` and planning skills keep using the same file."""),
         ("| `GLOSSARY.md` | Glossary section of `project/overview.md` | every term and definition represented |",
-         "| `GLOSSARY.md` | the project's root `glossary.md` (`../glossary.md`) | every term represented in the one-line format; no project term removed or redefined without asking |"),
+         "| `GLOSSARY.md` | the project's `docs/glossary.md` (`../docs/glossary.md`) | every term represented in the one-line format; no project term removed or redefined without asking |"),
         ("may search host context and promote ordinary host evidence,",
          "may search host context (it does not promote log entries in this layout),"),
         ("""but it must not fabricate learning evidence, edit teach-owned records or Glossary terms, or
 advance the review queue.""",
          """but it must not fabricate learning evidence, edit teach-owned records, or advance the
-review queue. The shared root `glossary.md` is a project file: keep the terms the learner
+review queue. The shared `docs/glossary.md` is a project file: keep the terms the learner
 needs when maintaining it."""),
     ):
         if old not in text:
@@ -176,6 +176,9 @@ needs when maintaining it."""),
 
 
 TEACH_ADAPTER_HYBRID = _hybrid_teach_adapter()
+TEACH_ADAPTER_HYBRID_LEGACY = TEACH_ADAPTER_HYBRID.replace(
+    "the project's `docs/glossary.md`", "the project's root `glossary.md`"
+).replace("docs/glossary.md", "glossary.md")
 
 
 def _teach_adapter_map_rows(text: str) -> tuple[tuple[str, str, str], ...] | None:
@@ -210,7 +213,8 @@ def is_valid_teach_adapter(text: str) -> bool:
     return (
         text.startswith(TEACH_ADAPTER_MARKER + "\n")
         and _teach_adapter_map_rows(text) in {
-            _teach_adapter_map_rows(TEACH_ADAPTER), _teach_adapter_map_rows(TEACH_ADAPTER_HYBRID)}
+            _teach_adapter_map_rows(TEACH_ADAPTER), _teach_adapter_map_rows(TEACH_ADAPTER_HYBRID),
+            _teach_adapter_map_rows(TEACH_ADAPTER_HYBRID_LEGACY)}
         and bool(_teach_adapter_map_rows(text))
     )
 
@@ -1368,7 +1372,7 @@ _BASE_ROWS = _WORK_LAYOUT_ROWS + (
     ("ideas", "work/0-ideas.md", "undecided ideas and observations, one line each"),
     ("decisions", "docs/decisions/", "one numbered decision record per file"),
     ("research", "docs/research/", "one `<date>-<slug>/` folder per investigation"),
-    ("glossary", "glossary.md", "canonical names for the project's domain concepts"),
+    ("glossary", "docs/glossary.md", "canonical names for the project's domain concepts"),
     ("requirements", "docs/PRD.md", "product-level spec, created on first need; a feature's requirements live in its work item"),
     ("architecture", "ARCHITECTURE.md", "created on first need"),
     ("project-skills", ".agents/skills/", "created on first need; one `local-<name>/` folder per skill, with a README naming shared copies and how to refresh them"),
@@ -1378,7 +1382,7 @@ _OPS_ROWS = (
     ("components", "docs/components/", "verified state of real systems, hosts, tools and services"),
 )
 _TEACH_ROWS = (
-    ("teach-workspace", ".bc-agent/references/teach-skill.md", "path map of the hosted `bc-teach` workspace; `bc-teach` owns `learning/`, `sources/`, `concepts/`, `sessions/`, `questions/` and `index.md` under `.bc-agent/`, and shares the project's `glossary.md`"),
+    ("teach-workspace", ".bc-agent/references/teach-skill.md", "path map of the hosted `bc-teach` workspace; `bc-teach` owns `learning/`, `sources/`, `concepts/`, `sessions/`, `questions/` and `index.md` under `.bc-agent/`, and shares the project's `docs/glossary.md`"),
 )
 
 
@@ -1442,7 +1446,7 @@ and the work-item rules; pick further context with `.bc-agent/map.md`.
 
 - `work/` — what is planned, active, done and dropped. The folder an item sits in is its status.
 - `docs/decisions/`, `docs/research/` — decision records and investigations.
-- `glossary.md` — the project's vocabulary. Use its terms in code, issues and docs.
+- `docs/glossary.md` — the project's vocabulary. Use its terms in code, issues and docs.
 - `.bc-agent/` — agent mechanics only: instructions, conventions, references, templates, scripts, log.
 
 ## Planning loop trigger
@@ -1723,7 +1727,7 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 | Drop an item | Record why it was dropped and what remains in `## Outcome`, remove the `Held by:` line, then `git mv` it into the closing `YYYY-MM/` folder under `4-dropped/` and run `python3 .bc-agent/scripts/work_index.py`. Passing checks are not required. A worker in a worktree never moves an item. |
 | Make an architectural or hard-to-reverse choice | Add a numbered record under `docs/decisions/` from [templates/adr.md](templates/adr.md). |
 | Investigate something at length | Write it up in a dated folder under `docs/research/`. |
-__OPS_KEEP_CURRENT__| Sharpen domain vocabulary | Update `glossary.md`. |
+__OPS_KEEP_CURRENT__| Sharpen domain vocabulary | Update `docs/glossary.md`. |
 | Learn a recurring command | Add it to [references/commands.md](references/commands.md). |
 | Learn a durable fact with no better home | Append one to three lines to [log.md](log.md). |
 | Find a page that is wrong | Fix it in the same commit. Never leave a stale claim. |
@@ -1742,7 +1746,7 @@ HYBRID_TEACH_SECTION = """
 This project also hosts a `bc-teach` learning workspace inside `.bc-agent/`. Read
 [references/teach-skill.md](references/teach-skill.md) before using `bc-teach`: it is the
 explicit adapter for the host's learning paths. `bc-teach` owns the mapped pedagogy,
-evidence and review state. There is one glossary: `glossary.md` at the repository root,
+evidence and review state. There is one glossary: `docs/glossary.md`,
 shared with the project. `bc-teach` adds and refines the terms the learner needs there and
 does not remove or redefine project terms without asking.
 Host search-first is for knowledge and learning-record retrieval. Teach may directly read
@@ -1783,7 +1787,7 @@ __OPS_MAP__
 ## Outside this folder
 
 Work items are in `work/` (ideas in `work/0-ideas.md`), decision records in
-`docs/decisions/`, investigations in `docs/research/`, and vocabulary in `glossary.md`.
+`docs/decisions/`, investigations in `docs/research/`, and vocabulary in `docs/glossary.md`.
 The "Where things go" table in `AGENTS.md` is the full list.
 
 Design, UI or CLI wording work (a control, a screen, a message, a design decision) starts at `docs/design/README.md`.
@@ -2082,7 +2086,7 @@ def _visible_log() -> str:
         ("""- Scaffolded the project agent workspace (root `AGENTS.md` + `.bc-agent/` vault) with
   `bc-setup-project`. Ready for the grill → issues → drain workflow. Validation/file-layout
   stubs still TODO.""", """- Scaffolded the project agent workspace with `bc-setup-project`: root `AGENTS.md`,
-  `glossary.md`, `work/`, `docs/` and the `.bc-agent/` mechanics. Ready for the
+  `docs/glossary.md`, `work/`, `docs/` and the `.bc-agent/` mechanics. Ready for the
   grill → issues → drain workflow. Validation/file-layout stubs still TODO."""),
     ), "LOG")
 
@@ -2130,6 +2134,7 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
                     add_github_actions: bool = False) -> list[tuple[Path, str, bool]]:
     """Scaffold targets for archetypes that use the visible layout."""
     has_ops = archetype in {"ops", "hybrid"}
+    glossary = "glossary.md" if (root / "glossary.md").is_file() else "docs/glossary.md"
     agents = (VISIBLE_AGENTS.replace("__TABLE__", where_things_go_table(archetype))
               .replace("__DEFAULT_PATH_RULE__", DEFAULT_PATH_RULE)
               .replace("__ROLE_LOOKUP_RULE__", ROLE_LOOKUP_RULE)
@@ -2161,7 +2166,7 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         vault_files_["scripts/work_spent.py"] = WORK_SPENT_SCRIPT.read_text()
     root_files: dict[str, str] = {
         ".gitignore": "/.ideas-review-reminder\n",
-        "glossary.md": GLOSSARY,
+        glossary: GLOSSARY,
         "work/0-ideas.md": IDEAS.format(date=date),
         "work/README.md": WORK_README.format(date=date),
         **{f"work/{stage}/.gitkeep": "" for stage in WORK_STATUS_FOLDERS},
@@ -2182,7 +2187,8 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
             {path: text for path, text in archetype_files("learning").items() if path != "archetype.md"})
         vault_files_.update(
             {path: text for path, text in archetype_files("hybrid").items() if path.startswith("concepts/")})
-        vault_files_["references/teach-skill.md"] = TEACH_ADAPTER_HYBRID
+        vault_files_["references/teach-skill.md"] = (
+            TEACH_ADAPTER_HYBRID_LEGACY if glossary == "glossary.md" else TEACH_ADAPTER_HYBRID)
         vault_files_["index.md"] = HYBRID_INDEX
         vault_files_["AGENTS.md"] = (agents + HYBRID_TEACH_SECTION + CANONICAL_VAULT_READ_PATH
                                      + VAULT_LOOKUP_VERIFICATION)
@@ -2191,6 +2197,10 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         root_files[".github/workflows/gate.yml"] = CI_WORKFLOW
     has_ci = github_actions or _has_ci_config(root, OTHER_CI_CONFIG)
     root_agents = VISIBLE_ROOT.replace("__CI_LANDING_RULE__", CI_LANDING_RULE if has_ci else "")
+    if glossary == "glossary.md":
+        root_agents = root_agents.replace("docs/glossary.md", glossary)
+        for path in ("AGENTS.md", "map.md", "log.md"):
+            vault_files_[path] = vault_files_[path].replace("docs/glossary.md", glossary)
     result = [(root / "AGENTS.md", render(root_agents, slug, date), True)]
     result += [(vault / path, render(text, slug, date), False) for path, text in vault_files_.items()]
     result += [(root / path, render(text, slug, date), False) for path, text in root_files.items()]
@@ -2412,7 +2422,7 @@ RULE_WORK = ("only work still open becomes numbered work items in `work/` (main 
              "number); finished lists are kept unchanged as one dated record under the research role")
 RULE_IDEAS = "meaningful lines move to the ideas file `work/0-ideas.md`"
 RULE_DRAFTS = "drafts go inside their parent work item's folder as evidence"
-RULE_OVERVIEW = "glossary terms move to `glossary.md`; the rest is split by role"
+RULE_OVERVIEW = "glossary terms move to the glossary role (`docs/glossary.md` by default); the rest is split by role"
 RULE_PRD = ("project-level -> `docs/PRD.md`; feature-level -> the work item's `requirements.md`")
 RULE_FINDINGS = "-> research role (`docs/research/`) as dated folders; take the date from git history"
 RULE_QUESTIONS = ("blocking -> a step in its work item; standalone -> a planned item with the answer in "

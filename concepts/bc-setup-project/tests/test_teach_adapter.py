@@ -64,7 +64,7 @@ EXPECTED_HOST_MAP = [
 ]
 HYBRID_GLOSSARY_ROW = (
     "Glossary",
-    "the project's root `glossary.md` (`../glossary.md`), shared with the project",
+    "the project's `docs/glossary.md` (`../docs/glossary.md`), shared with the project",
     "the project; `bc-teach` adds and refines learner terms",
 )
 EXPECTED_HYBRID_HOST_MAP = [
@@ -142,7 +142,7 @@ class TeachAdapterTests(unittest.TestCase):
             self.assertEqual(hosted_map(marker), EXPECTED_HYBRID_HOST_MAP)
             self.assertNotIn("project/overview.md", marker)
             self.assertFalse((vault / "project/overview.md").exists())
-            self.assertTrue((root / "glossary.md").is_file())
+            self.assertTrue((root / "docs/glossary.md").is_file())
             self.assertNotIn("not the explicit v1 teach adapter", self.run_scaffold(root, "hybrid").stdout)
             self.assertTrue((vault / "conventions/architecture-runway.md").is_file())
             self.assertTrue((vault / "references/teach-resources.md").is_file())
@@ -242,7 +242,7 @@ class TeachAdapterTests(unittest.TestCase):
             marker_path = root / ".bc-agent/references/teach-skill.md"
             marker = marker_path.read_text(encoding="utf-8")
             marker_path.write_text(
-                marker.replace("`../glossary.md`", "`../GLOSSARY.md`", 1), encoding="utf-8"
+                marker.replace("`../docs/glossary.md`", "`../docs/GLOSSARY.md`", 1), encoding="utf-8"
             )
 
             result = self.run_scaffold(root, "hybrid")

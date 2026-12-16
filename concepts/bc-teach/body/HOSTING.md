@@ -47,7 +47,7 @@ for the Glossary row, which names the project's root `glossary.md`, one level ab
 
 | Teach surface | Hosted path | Owner |
 |---|---|---|
-| Glossary | the project's root `glossary.md` (`../glossary.md`), shared with the project | the project; `bc-teach` adds and refines learner terms |
+| Glossary | the project's `docs/glossary.md` (`../docs/glossary.md`), shared with the project | the project; `bc-teach` adds and refines learner terms |
 
 In a hybrid host there is one glossary. Add and refine the terms the learner needs there, in
 that file's one-line format, and do not remove or redefine project terms without asking the

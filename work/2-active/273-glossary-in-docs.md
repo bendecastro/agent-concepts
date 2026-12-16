@@ -9,10 +9,15 @@ Source: owner request 2026-12-15 (omarchy-agent-quota session)
 Planned: owner answered existing-project handling 2026-12-15
 Dependencies: none new
 Held by: pi 01a27dca since 2026-12-16 07:42 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
 ## Steps
 
-- [ ] `scaffold.py`, `scaffold-output.md`, `SKILL.md` and tests: create `docs/glossary.md`, table row `glossary | docs/glossary.md`; legacy discovery still finds a root file.
+- [x] `scaffold.py`, `scaffold-output.md`, `SKILL.md` and tests: create `docs/glossary.md`, table row `glossary | docs/glossary.md`; legacy discovery still finds a root file.
+  Review: approved by bc-drain-reviewer 2026-12-16
+  Gate: pass driver pre-review gate (bc-pytest setup tests 239 passed) at ae3d861e 2026-12-16
 - [ ] Sweep skill bodies and docs naming a root `glossary.md` (`rg -l "glossary\.md" concepts/*/body docs README.md`): use the glossary role or the new path; `bc-teach/body/HOSTING.md` hybrid mapping.
 - [ ] Migration in `bc-setup-project/body/MIGRATIONS.md` + `scaffold.py`: on re-run, offer to `git mv glossary.md docs/glossary.md`, update the table row and links; never without consent; tests.
 

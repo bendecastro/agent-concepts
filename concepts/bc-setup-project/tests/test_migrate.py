@@ -242,7 +242,7 @@ def test_adr_filename_clash_goes_to_judgment(tmp_path):
 
 def test_plan_creates_replaces_and_keeps(tmp_path):
     out = _sections(_migrate(_vault_repo(tmp_path)).stdout)
-    for path in ("work/0-ideas.md", "work/1-drafts/.gitkeep", "work/1-ready/.gitkeep", "glossary.md",
+    for path in ("work/0-ideas.md", "work/1-drafts/.gitkeep", "work/1-ready/.gitkeep", "docs/glossary.md",
                  ".bc-agent/templates/work-item.md", ".bc-agent/conventions/file-layout.md"):
         assert path in out["CREATE"], path
     assert "docs/decisions/.gitkeep" not in out["CREATE"]  # receives moved files
@@ -282,7 +282,7 @@ def test_every_judgment_class_is_listed_with_its_rule(tmp_path):
         assert work in rule_for(path), path
     assert "ideas file" in rule_for(".bc-agent/tasks/parking-lot.md")
     assert "parent work item" in rule_for(".bc-agent/tasks/issue-drafts")
-    assert "glossary.md" in rule_for(".bc-agent/project/overview.md")
+    assert "docs/glossary.md" in rule_for(".bc-agent/project/overview.md")
     assert "docs/PRD.md" in rule_for(".bc-agent/project/feature-prd.md")
     assert "git history" in rule_for(".bc-agent/findings")
     assert "blocking" in rule_for(".bc-agent/open-questions")
