@@ -3429,3 +3429,6 @@ Bash 3.2 misparsed the promotion prompt inside command substitution and exited s
 
 ## [2026-12-16] implement | Close glossary-in-docs and shelve-drafts
 Both items landed and passed the full gate at 9778a6f3 (1161 passed). Shelving needs a committed reader record per project before first use. Gate fixes on the way: lint warns for deploy links into another machine's system folders, the gate script runs on bash 3.2, and macOS and Debian-specific test guards.
+
+## [2026-12-16] implement | Prepare 0.16.8
+[Release audit](../docs/research/2026-12-16-release-audit-0.16.8.md) found no blockers. Updated the release version, plugin manifests, migration markers, install examples and changelog for shelving and glossary migration.

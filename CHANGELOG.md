@@ -9,6 +9,22 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.16.8] - 2026-12-16
+
+### Added
+
+- You can set drafts aside in `work/1-shelved/`. Only the owner can request a move to or from the shelf. Before first use, commit a [record of compatible readers](concepts/bc-setup-project/body/MIGRATIONS.md#shelved-work). Restored items return to drafts, not Ready.
+- When shelved work blocks a draft, `bc-plan-to-pipeline` can split off an independently useful part for review. The blocked remainder stays in the original draft and the shelved item stays untouched.
+
+### Changed
+
+- New projects use `docs/glossary.md`. Setup keeps an existing root glossary in place unless you approve the [migration](concepts/bc-setup-project/body/MIGRATIONS.md#move-the-root-glossary).
+- Lint warns instead of failing when a synced deployment link points into another machine's system folders.
+
+### Fixed
+
+- The gate and wiki promotion now run on macOS Bash 3.2. Tests skip sandbox checks when `bwrap` is unavailable and skip the Python gate fixture when a relocated interpreter cannot bootstrap pip on Debian.
+
 ## [0.16.7] - 2026-12-15
 
 ### Removed
@@ -575,7 +591,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...HEAD
+[0.16.8]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...v0.16.8
 [0.16.7]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...v0.16.7
 [0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
 [0.16.5]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...v0.16.5
