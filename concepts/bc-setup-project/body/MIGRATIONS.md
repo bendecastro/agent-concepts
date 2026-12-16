@@ -13,7 +13,7 @@ version was unavailable, so check each section.
 
 ## Shelved work
 
-Arrived in: unreleased
+Arrived in: 0.16.8
 
 Check: `grep -qF '1-shelved' .bc-agent/scripts/work_index.py` must succeed before use.
 This tests the local script, not reader compatibility. No adoption step shelves an item.
@@ -42,7 +42,7 @@ or a `--no-history` snapshot is not downgrade evidence. Never rewrite history to
 
 ## Move the root glossary
 
-Arrived in: unreleased
+Arrived in: 0.16.8
 
 Check: a code, ops or hybrid project has a root `glossary.md` and no `docs/glossary.md`.
 If both exist, reconcile them by hand. Normal setup keeps the root file.
