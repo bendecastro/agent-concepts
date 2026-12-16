@@ -64,6 +64,22 @@ The setup gives you what a dashboard needs, but no dashboard. Build your own on 
 
 Every field, where it comes from and how far you can rely on it are listed in the [work data reference](../../concepts/bc-setup-project/body/work-data.md). An older project picks these up with the steps in [MIGRATIONS.md](../../concepts/bc-setup-project/body/MIGRATIONS.md#work-data).
 
+#### Shelf acceptance checklist for maintainers
+
+The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/tests/dashboard/) and a [sample reader test](../../concepts/bc-setup-project/tests/test_dashboard_shelf.py), not a verified dashboard. Deployment, reader verification and the first authorized move are still separate work in each adopting project.
+
+- [ ] Follow the [shelf migration](../../concepts/bc-setup-project/body/MIGRATIONS.md#shelved-work) without moving any drafts. Inventory every consumer of work data, including background jobs. Run these files through each actual reader and check the rendered dashboard, not just its JSON parser.
+
+| Fixture | Expected result |
+| --- | --- |
+| [legacy.json](../../concepts/bc-setup-project/tests/dashboard/legacy.json) | v1: Atlas is a draft in the old planned folder. No shelf data. |
+| [before.json](../../concepts/bc-setup-project/tests/dashboard/before.json) | v2: Atlas and Index are drafts. No shelf data. |
+| [mixed.json](../../concepts/bc-setup-project/tests/dashboard/mixed.json) | v3: Ideas → Shelved → Drafts → Ready → Active, one each: Add maps, Atlas, Index, Proof, Cover. Atlas appears only under Shelved, with no rank, drag handle or ordering action. No dashboard controls to shelve or restore. |
+| [restored.json](../../concepts/bc-setup-project/tests/dashboard/restored.json) | v3: both drafts are back in the count and order. Only Atlas's history mentions the shelf. Both moves are visible in the data. |
+
+- [ ] Before enabling shelving, check the deployed versions. An old or unknown reader leaves the project at **before**, even if it reads v2. After every reader passes, commit `.bc-agent/shelf-readers.md` with `Shelf readers verified: v3`, the verification date, and each reader's name, deployed version and links to its passing fixture results (legacy, populated and restored history). If the inventory found no readers, record that finding instead of versions and results. Invalidate the record when a reader changes and repeat verification.
+- [ ] Check the committed record with `git show HEAD:.bc-agent/shelf-readers.md`. Verification alone moves nothing. For first use, follow the project's owner and ownership checks. For rollback, stop new shelving and restore only as authorized. Keep v3 tools and readers while full data still needs them: **restored** looks like **before** without history. Neither an empty shelf nor `--no-history` justifies a downgrade.
+
 ## During a task
 
 ### bc-diagnosing-bugs

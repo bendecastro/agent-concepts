@@ -1,0 +1,81 @@
+{
+  "warnings": [],
+  "format_version": 1,
+  "stages": [
+    "now",
+    "next",
+    "later"
+  ],
+  "items": [
+    {
+      "number": "001",
+      "slug": "atlas",
+      "name": "001-atlas",
+      "folder": "planned",
+      "path": "1-planned/001-atlas.md",
+      "title": "Atlas",
+      "header": {
+        "why": null,
+        "done_when": null,
+        "stage": "now",
+        "blocked_by": "nothing",
+        "kind": null,
+        "needs_owner": null,
+        "changes_ui": null,
+        "source": null,
+        "planned": "2026-11-01",
+        "ready_for_agent": null,
+        "waiting_on_owner": null,
+        "replanning": null,
+        "rounds": null,
+        "held_by": null,
+        "built_by": null,
+        "planned_by": null,
+        "reviewed_by": null,
+        "issue": null,
+        "extra": {}
+      },
+      "steps": [],
+      "state": "draft",
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "waits_on": [],
+      "blockers": [],
+      "unblocks": [],
+      "order": null,
+      "rank": 1,
+      "created": "2026-11-01T10:00:00Z",
+      "started": null,
+      "finished": null,
+      "changed": "2026-11-01T10:00:00Z",
+      "outcome": null,
+      "history": [
+        {
+          "event": "created",
+          "folder": "planned",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "6499cdc867ef11a809d4290e9b8739ce80ecd552",
+          "author": "t"
+        }
+      ],
+      "held_by": null,
+      "replanning": null,
+      "rounds": null,
+      "spent": null
+    }
+  ],
+  "ideas": {
+    "count": 1,
+    "items": [
+      "Add maps"
+    ],
+    "last_reviewed": null,
+    "review_due": true
+  },
+  "generated_at": "2026-11-02T10:00:00+00:00",
+  "project": "press",
+  "head": "6499cdc867ef11a809d4290e9b8739ce80ecd552",
+  "branch": "main"
+}

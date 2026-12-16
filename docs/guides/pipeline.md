@@ -54,7 +54,7 @@ After a landed issue, `bc-pipeline-to-done` may prepend at most one bounded stru
 
 Run `/bc-setup-project` once. For a fresh code project it creates a root `AGENTS.md` and keeps project knowledge in ordinary folders:
 
-- `work/0-ideas.md` holds undecided ideas. Incomplete plans stay in `work/1-drafts/`. Complete new plans can enter `work/1-ready/` directly; existing drafts move there with `git mv`. Ready items move to `work/2-active/` when claimed. Finished or dropped work goes to `work/3-done/YYYY-MM/` or `work/4-dropped/YYYY-MM/`. `work/README.md` shows the work index. The owner can add `work/order.md` to rank open items; setup does not create that file.
+- `work/0-ideas.md` holds undecided ideas. Incomplete plans stay in `work/1-drafts/`. The owner can set a draft aside in `work/1-shelved/` after [reader verification](workflows.md#shelf-acceptance-checklist-for-maintainers). It remains decided work, but batch planning and drain skip it. Asking to plan that item restores it as a draft; discussion alone does not. Complete new plans can enter `work/1-ready/` directly; existing drafts move there with `git mv`. Ready items move to `work/2-active/` when claimed. Finished or dropped work goes to `work/3-done/YYYY-MM/` or `work/4-dropped/YYYY-MM/`. `work/README.md` shows the work index. The owner can add `work/order.md` to rank unshelved open items; setup does not create that file.
 - Decisions and research go in `docs/decisions/` and `docs/research/`; the domain glossary is `docs/glossary.md`.
 - `.bc-agent/` holds agent mechanics: `AGENTS.md` (including the **Where things go** table), `map.md`, `log.md`, `conventions/`, `references/`, `templates/`, and `scripts/`. The planning and execution skills use the table to find project paths.
 

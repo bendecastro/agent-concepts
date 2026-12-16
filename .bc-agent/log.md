@@ -3417,3 +3417,6 @@ Recorded the owner-approved display order and draft-only moves in the shelving p
 
 ## [2026-12-16] implement | Split dependent drafts without reopening shelved work
 The planner keeps blocked scope in the original draft and asks the slicer what can stand alone. Terra low: planner/drain 5 of 5 instructed runs vs 2 of 5 blind; direct print assessment 1 of 1 vs 0 of 1.
+
+## [2026-12-16] test | Shelved drafts dashboard handoff
+Sample reader passed 4 of 4 [fixture tests](../concepts/bc-setup-project/tests/test_dashboard_shelf.py). Restoring the last item still needs v3 for history. [Deployed reader verification](../docs/guides/workflows.md#shelf-acceptance-checklist-for-maintainers) remains with adopting projects.

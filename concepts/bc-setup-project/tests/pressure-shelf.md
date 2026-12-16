@@ -67,3 +67,18 @@ Earlier first-use and book fixtures omitted the referenced local rules file; the
 instructed consumer wrote its own. It also proposed retroactively planning Notes.
 Clarified missing-rule and batch handling and repeated both pairs with local rule files.
 The matrix used root instructions only; neither arm added local rules there.
+
+## Dashboard handoff dry run — 2026-12-16
+
+[Reader checks](test_dashboard_shelf.py) on [work_index.py JSON](dashboard/)
+from a disposable Git project (fixed `generated_at`). These complement the HEAD
+and no-write checks above; the sample reader does not authorize or perform moves.
+
+| Case | Observed result |
+| --- | --- |
+| Legacy and before | v1 planned Atlas reads as a draft. v2 has two drafts. |
+| First use | The v2 reader accepted before but rejected mixed. Unknown support also failed. Withhold the move in both cases. The v3 reader accepted mixed. |
+| Populated | All 24 permutations showed one idea, one shelved item, one draft, one ready and one active. Only Index, Proof and Cover were orderable. |
+| Authorized last restore | Atlas returned to Drafts. Its two moves kept restored at v3; the old reader rejected it. Keep v3 support. |
+
+Still owed downstream: [verify the deployed readers and record evidence](../../../docs/guides/workflows.md#shelf-acceptance-checklist-for-maintainers) before activation. No live adoption tested.
