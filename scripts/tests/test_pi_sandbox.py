@@ -280,6 +280,7 @@ def test_fresh_home_fails_clearly_without_a_usable_provider(fresh, args, model, 
     assert list(scratch.iterdir()) == []
 
 
+@needs_bwrap
 def test_fresh_home_uses_auth_flag_path(fresh, tmp_path):
     project, fake, scratch = fresh
     other = tmp_path / "other-auth.json"
