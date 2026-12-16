@@ -36,7 +36,7 @@ Before reading or writing any teaching state, resolve `<teach-root>` and both ca
    required when invoked from `<project>/.bc-agent`, where root standalone state would otherwise be
    missed. If any is present, preserve that standalone home and report it as a competing home.
    Match names by exact case from a directory listing: in a host whose adapter maps the Glossary
-   to the root `glossary.md`, that file is the shared project glossary, not standalone state,
+   to a legacy root `glossary.md`, that file is the shared project glossary, not standalone state,
    even where a case-insensitive filesystem also answers to `GLOSSARY.md`.
 3. With a valid marker and no competing standalone state, use the marked `.bc-agent` directory as
    `<teach-root>` — `.bc-agent` when invoked from the project root and the current vault when
@@ -97,7 +97,7 @@ untouched.
 | `sources/*` | existing `sources/` | each source arrives byte-identical |
 | `wiki/*` | existing `concepts/` | each knowledge page arrives byte-identical |
 | `RESOURCES.md` | `references/teach-resources.md` | every catalog entry represented |
-| `GLOSSARY.md` | the adapter's Glossary path: the Glossary section of `project/overview.md` (vault host) or the root `glossary.md` (hybrid host) | every term and definition represented; in a hybrid host, in the one-line format and with no project term removed or redefined without asking |
+| `GLOSSARY.md` | the adapter's Glossary path: the Glossary section of `project/overview.md` (vault host) or the project glossary (`docs/glossary.md` by default) (hybrid host) | every term and definition represented; in a hybrid host, in the one-line format and with no project term removed or redefined without asking |
 | `index.md` | shared `index.md` | every teach catalog entry represented without replacing host orientation |
 | `log.md` | shared `log.md` | every teach history entry represented without replacing host history |
 

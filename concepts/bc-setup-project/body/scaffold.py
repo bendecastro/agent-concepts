@@ -421,7 +421,7 @@ Update the wiki *in the same turn* as the work — not "later," not only when as
 
 - A multi-step effort gets a **plan page** under `project/` from `templates/plan.md`.
 - For `bc-grilling` + `bc-domain-modeling` or `bc-plan-to-pipeline` → `bc-pipeline-to-done` work, apply
-  `conventions/planning-workflow.md`: it maps generic `glossary.md`/`docs/adr/` persistence
+  `conventions/planning-workflow.md`: it maps generic `docs/glossary.md`/`docs/adr/` persistence
   into this vault's pages.
 - Use `references/agent-skills.md` as the local map of required loop skills and where their
   canonical bodies live in the shared agent-concepts workspace.
@@ -585,7 +585,7 @@ The project's shared vocabulary — canonical names for the domain concepts, no 
 detail. When `references/teach-skill.md` is a valid adapter, `bc-teach` owns this Glossary section
 and `bc-plan-to-pipeline` and maintenance leave it unchanged. Without that adapter,
 `bc-domain-modeling` (paired with `bc-grilling` directly or used through `bc-plan-to-pipeline`) maintains
-this as the project's `glossary.md`-equivalent. Keep it a pure glossary.
+this as the project's `docs/glossary.md`-equivalent. Keep it a pure glossary.
 
 <!-- Term — one-line canonical definition. -->
 
@@ -610,7 +610,7 @@ Date: __DATE__
 
 This project is wired for the full loop. Use the `bc-` orchestrators with this repo-local
 adapter so planning persistence lands in `.bc-agent/` instead of generic
-`glossary.md` / `docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop.
+`docs/glossary.md` / `docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop.
 
 ## Planning intent trigger
 
@@ -624,7 +624,7 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
 
 - **Glossary / domain facts:** the Glossary section of `project/overview.md` (or a dedicated
   `project/glossary.md` if it grows). Without a valid teach adapter, this is this project's
-  `glossary.md`-equivalent and `bc-domain-modeling` / `bc-plan-to-pipeline` maintain it. With the adapter,
+  `docs/glossary.md`-equivalent and `bc-domain-modeling` / `bc-plan-to-pipeline` maintain it. With the adapter,
   `bc-teach` owns the Glossary section; planning and maintenance skills leave that section alone.
 - **ADRs:** numbered files under `decisions/` using `templates/adr.md`.
 - **Plans / actual PRDs:** durable planning artifacts under `project/`, linked from `index.md`. Only call it a PRD when the PRD drafting/publishing step actually happened; exploratory notes stay under `research/` or as plans.
@@ -652,7 +652,7 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
 ## Planning — `/bc-plan-to-pipeline`
 
 One command runs grill → domain capture → PRD → slices. When the underlying skills would
-persist to generic `glossary.md` / `docs/adr/`, persist here instead:
+persist to generic `docs/glossary.md` / `docs/adr/`, persist here instead:
 
 - Canonical terminology → the glossary in `project/overview.md`.
 - Costly + surprising + trade-off decision → `decisions/adr-NNNN-<slug>.md` (`templates/adr.md`).
@@ -1925,7 +1925,7 @@ ROLE_LOOKUP_RULE = """Shared skills name project files by role (glossary, decisi
 ideas, the work folders), not by path. Resolve each role in this table, and follow the Work
 items rules below for an item's naming, numbering and template. A role with no row here, or
 with `—` as its path, has no home in this project yet: use the skill's own default for it
-(for example `glossary.md` for the glossary and `docs/adr/` for decisions). Why: each
+(for example `docs/glossary.md` for the glossary and `docs/adr/` for decisions). Why: each
 project has one table, so a project that keeps something elsewhere changes one place and
 every skill follows."""
 
@@ -2137,7 +2137,6 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
     glossary = "glossary.md" if (root / "glossary.md").is_file() else "docs/glossary.md"
     agents = (VISIBLE_AGENTS.replace("__TABLE__", where_things_go_table(archetype))
               .replace("__DEFAULT_PATH_RULE__", DEFAULT_PATH_RULE)
-              .replace("__ROLE_LOOKUP_RULE__", ROLE_LOOKUP_RULE)
               .replace("__WORKTREE_NUMBERING_RULE__", WORKTREE_NUMBERING_RULE)
               .replace("__OPS_KEEP_CURRENT__", VISIBLE_OPS_KEEP_CURRENT if has_ops else ""))
     map_text = VISIBLE_MAP.replace("__OPS_MAP__", VISIBLE_OPS_MAP if has_ops else "")
@@ -2201,6 +2200,7 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         root_agents = root_agents.replace("docs/glossary.md", glossary)
         for path in ("AGENTS.md", "map.md", "log.md"):
             vault_files_[path] = vault_files_[path].replace("docs/glossary.md", glossary)
+    vault_files_["AGENTS.md"] = vault_files_["AGENTS.md"].replace("__ROLE_LOOKUP_RULE__", ROLE_LOOKUP_RULE)
     result = [(root / "AGENTS.md", render(root_agents, slug, date), True)]
     result += [(vault / path, render(text, slug, date), False) for path, text in vault_files_.items()]
     result += [(root / path, render(text, slug, date), False) for path, text in root_files.items()]
@@ -2250,7 +2250,7 @@ def _teach_notes(root: Path) -> list[str]:
         "learning-records", "lessons",
     }
     # Compare exact directory entry names: on a case-insensitive filesystem a hybrid
-    # project's shared root `glossary.md` would otherwise answer to `GLOSSARY.md`.
+    # project's legacy root `glossary.md` would otherwise answer to `GLOSSARY.md`.
     try:
         root_names = {entry.name for entry in root.iterdir()}
     except OSError:

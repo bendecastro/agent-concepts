@@ -98,7 +98,7 @@ When asked to refactor while a test is failing, read [refactoring.md](refactorin
 ## Workflow
 
 ### 1. Planning
-When exploring, read `glossary.md` (if it exists) so test names and interface vocabulary match the domain language, and respect ADRs in the area you're touching. For work in scope, before writing code:
+When exploring, read the project glossary (the “Where things go” table’s glossary role, defaulting to `docs/glossary.md` or an existing root `glossary.md`) if it exists so test names and interface vocabulary match the domain language, and respect ADRs in the area you're touching. For work in scope, before writing code:
 - [ ] Confirm with the user what interface changes are needed.
 - [ ] Confirm which behaviors to test, prioritized — **you can't test everything**; focus on critical paths and complex logic, not every edge case.
 - [ ] Identify deep-module opportunities (small interface, deep implementation) — run `/bc-codebase-design` for the vocabulary and testability checks.

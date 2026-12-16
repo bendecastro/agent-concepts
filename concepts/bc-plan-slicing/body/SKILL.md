@@ -13,7 +13,7 @@ Break a plan into independently-grabbable units using **vertical slices (tracer 
 Work from whatever is already in the conversation. If the caller passes a ticket reference (number, URL, or path), fetch it (`gh issue view <n> --comments`) and read the full body and comments.
 
 ### 2. Explore the codebase (optional)
-If you haven't already, explore the code. Slice titles and descriptions should use the project's `glossary.md` glossary vocabulary, and respect ADRs in the area you're touching. Look for **prefactoring** opportunities: "Make the change easy, then make the easy change."
+If you haven't already, explore the code. Slice titles and descriptions should use terms from the project glossary (“Where things go” → glossary) and respect ADRs in the area you're touching. Look for **prefactoring** opportunities: "Make the change easy, then make the easy change."
 
 ### 3. Draft vertical slices
 Break the plan into tracer-bullet slices. Each slice is a thin vertical slice that cuts through **all** integration layers end-to-end — NOT a horizontal slice of one layer.

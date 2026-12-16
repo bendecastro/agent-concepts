@@ -1107,7 +1107,7 @@ def test_agents_states_role_lookup_and_worktree_numbering_once(tmp_path, archety
     numbering = ' '.join(_module().WORKTREE_NUMBERING_RULE.split())
     assert flat.count(lookup) == 1 and flat.index(lookup) < flat.index('## Work items')
     for meaning in ('name project files by role', 'naming, numbering and template',
-                    'no row', '`glossary.md`', '`docs/adr/`', 'Why:'):
+                    'no row', '`docs/glossary.md`', '`docs/adr/`', 'Why:'):
         assert meaning in lookup, meaning
     assert flat.count(numbering) == 1 and flat.index('## Work items') < flat.index(numbering)
     assert 'Working in a git worktree, add a line' not in flat
@@ -1125,6 +1125,7 @@ def test_rerun_keeps_existing_root_glossary(tmp_path, archetype):
     assert (tmp_path / 'glossary.md').read_text() == 'my terms\n'
     assert not (tmp_path / 'docs/glossary.md').exists()
     agents = (tmp_path / '.bc-agent/AGENTS.md').read_text()
+    assert "`docs/glossary.md` for the glossary" in agents
     assert _module().parse_where_things_go(agents)['glossary'] == 'glossary.md'
     if archetype == 'hybrid':
         assert '`../glossary.md`' in (tmp_path / '.bc-agent/references/teach-skill.md').read_text()

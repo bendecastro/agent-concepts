@@ -140,7 +140,7 @@ the work-active folder (the work in flight), the decisions and research
 folders, the glossary, the ideas file for deferred ideas, and the
 work-dropped folder for rejected requests. Why: each project has one
 table, so a project that keeps something elsewhere changes one place.
-Without that table, the earlier homes apply: ADRs and `glossary.md` from
+Without that table, the earlier homes apply: ADRs and `docs/glossary.md` from
 `bc-domain-modeling`, `.bc-agent/out-of-scope/`, a `docs/changes/<slug>/`
 folder, `docs/specs/`. Use an existing home rather than inventing a new
 store, because a store nobody else reads decays exactly like a relay;

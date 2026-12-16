@@ -11,7 +11,7 @@ Use this when a code, ops or hybrid project still has the earlier `.bc-agent/` v
    - Task lists and plans (`tasks/active.md`, `tasks/completed.md`, `plans/`, `docs/plans/`, `project/*-plan*`, `project/*-tasks*`): only work still open becomes numbered work items, created in the main checkout with the next free number; finished lists are kept unchanged as one dated record in the research folder. Why: writing `Why:` and `Done when:` for finished tasks would be fiction.
    - `tasks/parking-lot.md`: meaningful lines move to the ideas file. Why: an idea is one line until someone decides to do it.
    - Issue drafts: they go inside their parent work item's folder as evidence. Why: a draft belongs to the work it slices, not to a list of its own.
-   - `project/overview.md`: glossary terms move to `glossary.md`; the rest is split by role. Why: the project has one glossary.
+   - `project/overview.md`: glossary terms move to the glossary role (`docs/glossary.md` by default); the rest is split by role. Why: the project has one glossary.
    - Requirements documents (`project/*prd*`): project-level ones become `docs/PRD.md`, feature-level ones the work item's `requirements.md`. Why: each spec lives with what it specifies.
    - `findings/`: each becomes a dated folder in the research folder, dated from git history. Why: an invented date would mislead every later reader.
    - `open-questions/`: a blocking question becomes a step in its work item, a standalone one a planned item whose answer lands in research, a minor one a line in the ideas file. Why: `work/` stays the one place that shows what is pending.

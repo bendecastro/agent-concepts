@@ -1,6 +1,6 @@
 ---
 name: bc-domain-modeling
-description: Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge cases, and update glossary.md and ADRs inline. Use when terminology is vague or a hard design decision needs recording.
+description: Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge cases, and update the glossary and ADRs inline. Use when terminology is vague or a hard design decision needs recording.
 ---
 
 # Domain Modeling
@@ -18,14 +18,14 @@ When stated domain logic contradicts how the code actually behaves, flag the con
 
 ## Capture decisions immediately — don't batch
 
-Vocabulary goes to the project's glossary role and decision records to its decisions role. Resolve both from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. Without that table, the glossary is `glossary.md` at the repo root and decision records go under `docs/adr/`; in a `bc-setup-project` vault, follow the vault's own `.bc-agent/AGENTS.md` and, where its `references/teach-skill.md` adapter is valid, the Glossary section that adapter names, which `bc-teach` owns.
+Vocabulary goes to the project's glossary role and decision records to its decisions role. Resolve both from the "Where things go" table in the project's `.bc-agent/AGENTS.md`. Without that table, the glossary is `docs/glossary.md` and decision records go under `docs/adr/`; in a `bc-setup-project` vault, follow the vault's own `.bc-agent/AGENTS.md` and, where its `references/teach-skill.md` adapter is valid, the Glossary section that adapter names, which `bc-teach` owns.
 
-In a hybrid project with the table, the glossary is the shared root `glossary.md`, where `bc-teach` also adds the terms a learner needs. Add and sharpen project terms there, but ask before removing or redefining a term you did not add this session. Why: a learner term may look redundant to the project and still be one the owner is studying; one shared file keeps one vocabulary only if neither side silently overwrites the other.
+In a hybrid project with the table, `bc-teach` also uses the glossary role to add the terms a learner needs. Add and sharpen project terms there, but ask before removing or redefining a term you did not add this session. Why: a learner term may look redundant to the project and still be one the owner is studying; one shared file keeps one vocabulary only if neither side silently overwrites the other.
 
-- **The glossary** (default `glossary.md` at the repo root) is a **pure glossary**: canonical terms and their meanings, stripped of implementation detail, file paths, or specs. Update it the moment a term crystallizes, not at the end.
+- **The glossary** is a **pure glossary**: canonical terms and their meanings, stripped of implementation detail, file paths, or specs. Update it the moment a term crystallizes, not at the end.
 - **Multi-context systems:** put a `glossary-map.md` at the root pointing to a `glossary.md` inside each bounded context (e.g. `src/ordering/glossary.md`).
 
-- **Legacy glossary:** use the project’s existing glossary as it is, including `CONTEXT.md` or another established glossary file when there is no mapped role. Add terms there. If the filename blocks people from finding the glossary, record a specific proposed name and why in the handoff. Otherwise propose a rename only when asked. Do not rename until the user explicitly agrees; saying the standard file is `glossary.md` is not agreement. Never create a second glossary: one vocabulary needs one authoritative home.
+- **Legacy glossary:** use the project’s existing glossary as it is, including `CONTEXT.md` or another established glossary file when there is no mapped role. Add terms there. If the filename blocks people from finding the glossary, record a specific proposed name and why in the handoff. Otherwise propose a rename only when asked. Do not rename until the user explicitly agrees; saying the standard file is `docs/glossary.md` is not agreement. Never create a second glossary: one vocabulary needs one authoritative home.
 
 ## ADRs — a deliberately high bar
 Write an Architecture Decision Record in the decisions role only when **all three** hold:

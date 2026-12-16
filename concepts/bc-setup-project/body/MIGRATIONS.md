@@ -292,7 +292,7 @@ has the earlier vault layout writes nothing: it names the earlier-layout paths i
 `scratch`, `out-of-scope`, `home.md`, `components`, `findings`, `open-questions`, `plans`,
 `conventions/planning-workflow.md`, `templates/plan.md` and `project`, and for code and ops also
 `index.md` (hybrid generates it as its teach catalog). A `.bc-agent/project/overview.md` from an
-earlier hybrid scaffold holds a separate teach glossary; hybrid now shares the root `glossary.md`,
+earlier hybrid scaffold holds a separate teach glossary; hybrid now shares the project glossary,
 so its terms move there when the project is migrated. `open-questions` is detected because the
 visible layout has no open-questions folder: open questions become work-item steps, planned work
 items or lines in `work/0-ideas.md`. Why: creating the visible homes

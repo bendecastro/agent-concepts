@@ -42,8 +42,7 @@ maintenance skills leave that section alone, and its other sections stay with th
 ## Hybrid host map
 
 A visible-layout hybrid host (code or operations work plus learning) uses the vault map except
-for the Glossary row, which names the project's root `glossary.md`, one level above
-`<teach-root>`:
+for the Glossary row, which follows the project’s glossary role (default `docs/glossary.md`):
 
 | Teach surface | Hosted path | Owner |
 |---|---|---|

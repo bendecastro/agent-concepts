@@ -7,7 +7,7 @@ argument-hint: "[area/surface/workload]"
 
 # Audit Performance
 
-Find slowness and propose modular fixes. Do not edit production code. Use the project's glossary and decisions. Resolve roles (glossary, decisions, research, ideas, work-drafts, work-dropped) from the “Where things go” table in `.bc-agent/AGENTS.md`; without it, use `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md` and a temp directory for the report.
+Find slowness and propose modular fixes. Do not edit production code. Use the project's glossary and decisions. Resolve roles (glossary, decisions, research, ideas, work-drafts, work-dropped) from the “Where things go” table in `.bc-agent/AGENTS.md`; without it, use `docs/glossary.md` or an existing root `glossary.md`, `docs/decisions/` (or `docs/adr/`), `docs/guardrails/README.md` and a temp directory for the report.
 
 ## Agree what matters first
 

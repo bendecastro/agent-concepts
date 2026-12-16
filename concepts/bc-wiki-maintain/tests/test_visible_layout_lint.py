@@ -183,7 +183,7 @@ def test_badly_named_item_and_folder_without_plan_are_warnings(tmp_path):
 
 def test_missing_role_path_is_a_warning_unless_created_on_first_need_or_undecided(tmp_path):
     root = scaffold(tmp_path / "p", "ops")
-    (root / "glossary.md").unlink()
+    (root / "docs/glossary.md").unlink()
     for gitkeep in (root / "docs/decisions").iterdir():
         gitkeep.unlink()
     (root / "docs/decisions").rmdir()
@@ -191,7 +191,7 @@ def test_missing_role_path_is_a_warning_unless_created_on_first_need_or_undecide
     roles = findings(report, "role-path")
     # requirements, architecture and project-skills are "created on first need";
     # project-agents is created on first need too.
-    assert [entry["path"] for entry in roles] == ["docs/decisions", "glossary.md"]
+    assert [entry["path"] for entry in roles] == ["docs/decisions", "docs/glossary.md"]
     assert {entry["severity"] for entry in roles} == {"warning"}
     assert "decisions" in roles[0]["problem"]
 

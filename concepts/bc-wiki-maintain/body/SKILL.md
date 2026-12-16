@@ -64,8 +64,8 @@ If log evidence appears to target a teach-owned path, classify it as `skip` with
 leave the edit to `bc-teach`; raw source files remain immutable. Do not infer this boundary from
 directory names alone when the explicit marker is absent.
 
-In a visible-layout hybrid project the glossary is the shared root glossary (the table's
-`glossary` role, `glossary.md` by default), not a section of `project/overview.md`. `bc-teach`
+In a visible-layout hybrid project the glossary is shared with the project (the table's
+`glossary` role, `docs/glossary.md` by default), not a section of `project/overview.md`. `bc-teach`
 adds learner terms to it; follow the shared-glossary rule in `bc-domain-modeling` (ask before
 removing or redefining a term you did not add this session). A hosted teach workspace keeps its own `index.md` in the vault root: it catalogs only
 teach's folders, so leave it to `bc-teach` and never extend it to agent-mechanics pages.

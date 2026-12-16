@@ -19,7 +19,7 @@ Every tracker comment you post during triage starts with:
 
 This skill names project files by role: the **glossary**, the **decisions** folder, the **work-drafts** and **work-dropped** folders and the **ideas** file. Use the project’s existing intake and decision records first (issue tracker, shared task list or notes). Use the scaffolded roles only when the project’s "Where things go" table in `.bc-agent/AGENTS.md` defines them. Without a table, look for existing legacy records, but do not create a new home for a triage decision:
 
-- glossary: the Glossary section of `.bc-agent/project/overview.md` when it exists, otherwise `glossary.md`;
+- glossary: the Glossary section of `.bc-agent/project/overview.md` when it exists, otherwise `docs/glossary.md` or an existing root `glossary.md`;
 - decisions: `.bc-agent/decisions/` when it exists, otherwise `docs/adr/`;
 - past rejections: `.bc-agent/out-of-scope/` only if the project still keeps it. If there is no durable intake or decision record, give the maintainer the outcome and reason in one line.
 

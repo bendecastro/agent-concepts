@@ -25,7 +25,7 @@ A multi-session learning tutor. Turns a dedicated directory into a stateful teac
   failure.
 - **The host's adapter file is the authority for the path map; two maps are valid (2026-11-12).**
   A vault host (`learning`) maps teach's Glossary to the Glossary section of `project/overview.md`,
-  which teach owns. A visible-layout `hybrid` host maps it to the project's root `glossary.md`,
+  which teach owns. A visible-layout `hybrid` host maps it to the project's glossary role (`docs/glossary.md` by default),
   shared with the project: teach adds and refines the terms the learner needs in that file's
   one-line format and does not remove or redefine project terms without asking; `bc-domain-modeling`
   and planning skills keep using the same file. The two maps differ only in that row; any other
