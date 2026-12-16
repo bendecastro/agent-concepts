@@ -8,7 +8,6 @@ Kind: build
 Source: owner request 2026-12-15 (omarchy-agent-quota session)
 Planned: owner answered existing-project handling 2026-12-15
 Dependencies: none new
-Held by: pi 01a27dca since 2026-12-16 07:42 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -25,7 +24,11 @@ Reviewed by: pi · anthropic/claude-opus-5-5:medium
 - [x] Migration in `bc-setup-project/body/MIGRATIONS.md` + `scaffold.py`: on re-run, offer to `git mv glossary.md docs/glossary.md`, update the table row and links; never without consent; tests.
   Review: approved by bc-drain-reviewer 2026-12-16
   Gate: pass driver pre-review gate (setup tests 277 passed) at 394802ad 2026-12-16
+  Gate: pass scripts/gate (1161 passed, 14 skipped) at 9778a6f3 2026-12-16
+  Review: approved by bc-drain-reviewer (closeout integration) 9786a936^..9778a6f3 2026-12-16
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Setup now scaffolds `docs/glossary.md` and still accepts a legacy root `glossary.md` (9786a936); references point at `docs/glossary.md` (394802ad); `--move-glossary` moves a root glossary only with the owner's consent (51ffa877). Closeout integration review approved the combined tree after item 280. Known minor gaps: no test covers links inside the moved glossary, and outside Git the move does not say it skipped scanning other files. This repository's own root glossary was left in place.
+
+Spent: 4h 48m active, 63.8M tokens, $43.72 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

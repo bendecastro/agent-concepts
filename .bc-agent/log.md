@@ -3426,3 +3426,6 @@ Synced skills folders can hold links into one machine's system packages (under /
 
 ## [2026-12-16] test | Wiki promotion and sandbox portability
 Bash 3.2 misparsed the promotion prompt inside command substitution and exited successfully without promoting. Moved the heredoc into a function and stripped BSD wc padding before byte validation. Tests find Bash on PATH and skip sandbox execution without bwrap. Both files passed on Linux and macOS (seven bwrap skips on macOS).
+
+## [2026-12-16] implement | Close glossary-in-docs and shelve-drafts
+Both items landed and passed the full gate at 9778a6f3 (1161 passed). Shelving needs a committed reader record per project before first use. Gate fixes on the way: lint warns for deploy links into another machine's system folders, the gate script runs on bash 3.2, and macOS and Debian-specific test guards.

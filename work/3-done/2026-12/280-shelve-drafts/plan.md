@@ -12,7 +12,6 @@ Plan review: independent reviewer approved bounded replans 1 and 2; state-model 
 Changes UI: Downstream dashboard only: separate read-only Shelved count and list between Ideas and Drafts; no shelving controls.
 Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
 Planned by: pi · openai-codex/gpt-6.3-astra
-Held by: pi 01a27dca since 2026-12-16 07:42 UTC
 Rounds: 4 blocking reviews, 2 replans
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -44,6 +43,7 @@ Reviewed by: pi · anthropic/claude-opus-5-5:medium
   Review: approved by bc-drain-reviewer (spec) 2026-12-16
   Review: approved by bc-drain-reviewer (standards) 2026-12-16
   Gate: pass driver pre-review gate (lint, index check, test_dashboard_shelf.py 4 passed) at 48409bec 2026-12-16
+  Gate: pass scripts/gate (1161 passed, 14 skipped) at 9778a6f3 2026-12-16
 
 ## Notes
 
@@ -67,4 +67,6 @@ See requirements.md for the owner decisions and agent choices. This changes the 
 
 ## Outcome
 
-Pending implementation.
+Drafts can be shelved and restored only on owner instruction, in `work/1-shelved/` with `state: shelved`, `rank: null`, and `format_version: 3` only when shelf data exists. Landed: state model (fa63414c, 521cb015), index support (91598e52), owner-only shelving rules across setup, planning, drain and sync (805a750e), splitting a draft blocked by shelved work (48409bec; Terra low 6/6 vs 2/6 blind, evidence kept in the run folder), dashboard handoff fixtures and checklist (951c0727). Shelving stays blocked in each project until `.bc-agent/shelf-readers.md` records verified readers; the dashboard reader change is separate work in the dashboard project. Minor follow-ups: the glossary still marks shelved item as (proposed) (owner-owned file); the dashboard fixtures are frozen snapshots not regenerated from `work_index.py`.
+
+Spent: 4h 48m active, 63.8M tokens, $43.72 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
