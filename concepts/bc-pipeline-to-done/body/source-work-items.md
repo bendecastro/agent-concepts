@@ -1,8 +1,12 @@
 # Work-item source
 
-The work-item source of [bc-pipeline-to-done](SKILL.md). The unit of work is one work item, its claim key is `item-<slug>` (the item's file or folder name without `.md`), and its contract is the item: its `plan.md` steps and `requirements.md` for a large item, its steps for a small one. Resolve the work-drafts, work-ready, work-active and work-done folders and the ideas file through the project's "Where things go" table, and follow the work-item rules in `.bc-agent/AGENTS.md`. Everything here is specific to work items; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
+The work-item source of [bc-pipeline-to-done](SKILL.md). The unit of work is one work item, its claim key is `item-<slug>` (the item's file or folder name without `.md`), and its contract is the item: its `plan.md` steps and `requirements.md` for a large item, its steps for a small one. Resolve the optional work-shelved, work-drafts, work-ready, work-active and work-done folders and the ideas file through the project's "Where things go" table, and follow the work-item rules in `.bc-agent/AGENTS.md`. Everything here is specific to work items; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
 
 ## Eligibility
+
+**Recheck before writing and again immediately before promotion**, both after replan review and on resume. Verify the unique path in the current target checkout, identity, scope, blockers and ownership under the project work-item rules. Only promote a still-current draft, unclaimed or held by this verified driver. Stop and report on drift, a competing or uncertain claim, or a move to the shelf. Why: an approved planning copy or answered wait can outlive the draft.
+
+Exclude work-shelved before selection, wait reassessment and replanning, even for named work or an empty queue. A retained marker is not a request to return; a shelved blocker is unfinished. Never claim, edit or restore a shelved item. Why: an empty queue or an answered wait does not reverse the owner’s decision to set work aside.
 
 An item is eligible when all three hold:
 

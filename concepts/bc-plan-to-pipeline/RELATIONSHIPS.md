@@ -52,7 +52,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -98,7 +98,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
+  Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [bc-pipeline-to-done/body/source-issues.md](../bc-pipeline-to-done/body/source-issues.md#select)
 
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when selecting a queue when the planner's fallback tasks.md exists.

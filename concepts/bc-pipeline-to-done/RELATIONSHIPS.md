@@ -44,7 +44,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when project has a Where things go table.
-  Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
+  Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
   Source: [body/source-issues.md](body/source-issues.md#select)
 
 - depends on `bc-plan-to-pipeline`'s contract — required, when selecting a queue when the planner's fallback tasks.md exists.
@@ -68,7 +68,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate.
+  Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - hands off to `bc-setup-project` — required, when the project still uses the legacy work-planned layout.
@@ -97,8 +97,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
-- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated execution guidance for vault archetypes.
-  Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol.
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated execution guidance for vault archetypes or shelf moves in visible layouts.
+  Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
 
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when recording Level 2 fail-first evidence inside a drain.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps
-tested: 2026-12-08
+test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps
+tested: 2026-12-16
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync

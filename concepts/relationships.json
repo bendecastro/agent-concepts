@@ -87,9 +87,9 @@
       "to": "bc-pipeline-to-done",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "generated execution guidance for vault archetypes",
+      "when": "generated execution guidance for vault archetypes or shelf moves in visible layouts",
       "source": "concepts/bc-setup-project/body/scaffold.py",
-      "reason": "Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol."
+      "reason": "Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing."
     },
     {
       "from": "bc-setup-project",
@@ -578,7 +578,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
-      "reason": "Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate."
+      "reason": "Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate."
     },
     {
       "from": "bc-pipeline-to-done",
@@ -596,7 +596,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-plan-to-pipeline/CONCEPT.md",
-      "reason": "Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
+      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
     },
     {
       "from": "bc-improve-codebase-architecture",
@@ -740,7 +740,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-work-sync/body/SKILL.md",
-      "reason": "Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule."
+      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule."
     },
     {
       "from": "bc-setup-project",
@@ -1053,7 +1053,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-pipeline-to-done/body/source-issues.md#select",
-      "reason": "Skips an issue linked to work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
+      "reason": "Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
     },
     {
       "from": "bc-pipeline-to-done",

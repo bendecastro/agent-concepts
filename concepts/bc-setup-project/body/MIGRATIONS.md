@@ -24,7 +24,7 @@ This tests the local script, not reader compatibility. No adoption step shelves 
    `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
    Do not use blanket `--force`.
 2. Keep `work/1-shelved/.gitkeep` tracked (repeat setup creates missing files). Merge the
-   `work-shelved` row from the fresh Where things go table into `.bc-agent/AGENTS.md` and the
+   `work-shelved` row and shelf move rules from the fresh scaffold into `.bc-agent/AGENTS.md` and the
    folder description between Ideas and Drafts into `work/README.md`. Preserve local rules,
    order and item paths. Include the shelf in numbering, dependency and live-link checks,
    not planning or ranking. Regenerate with `python3 .bc-agent/scripts/work_index.py` and run

@@ -10,6 +10,7 @@ assuming a path, so change a path here when the project keeps something elsewher
 
 | Role | Path | Notes |
 | --- | --- | --- |
+| work-shelved | `work/1-shelved/` | decided work set aside by the owner, outside routine planning |
 | work-drafts | `work/1-drafts/` | decided work that is not ready to start |
 | work-ready | `work/1-ready/` | fully planned work an agent can start when its blockers are done |
 | work-active | `work/2-active/` | work in progress; several items may be active |
@@ -61,7 +62,38 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
 
 - **The folder is the status.** Move an item between status folders with `git mv`, in the
   same commit as the work that changes its state. Why: the tree then always shows what is
-  draft, ready, active, done and dropped, with nothing else to keep in step.
+  shelved, draft, ready, active, done and dropped, with nothing else to keep in step.
+- **Only the owner can set drafts aside.** On an explicit instruction to shelve one draft
+  or a specified set, move only those unclaimed drafts to work-shelved (`work/1-shelved/`).
+  Refuse every other source, including ready and active. Suggest, never infer from age,
+  stage, blockers, deferral, waits or replanning. Shelved items still reserve their numbers
+  and block dependants but are outside order, planning and drain, even on an empty queue.
+  Listing, discussion and references change nothing. Restore only on an owner request to
+  restore or plan that specific item: return it to drafts, then only for a plan request
+  follow normal planning and review. Restore never clears a hold or authorizes a build.
+  Why: a blocked or aging draft may still belong in the owner’s next planning batch.
+- **Before each move to or from the shelf, stop without writes on any failed check:**
+  - Run `grep -qF '1-shelved' .bc-agent/scripts/work_index.py`. Upgrade first if it fails.
+  - To shelve, read `git show HEAD:.bc-agent/shelf-readers.md`, never the working copy or
+    deployments. Require `Shelf readers verified: v3` (the post-move version, even on first
+    use), a verification date and either an explicit inventory finding no readers or deployed
+    reader versions with fixture evidence for each of legacy, populated and restored-history
+    payloads. Missing, blank or mismatched is a stop. Why: a reader may reject the new state.
+  - Refresh after offline work. Check the current checkout, not a cached index: verify one
+    identity, expected path, unchanged scope, blockers and ownership. Reconcile stale order
+    or partial moves against history first; report ambiguity, never merge or overwrite copies.
+  - Require no `Held by:` line, planning worktree, live session on the item or outstanding
+    `refs/heads/bc-drain-claims/item-<slug>` where remote claims apply (slug includes number).
+    Only if sessions cannot be listed, substitute clean Git evidence for that check: no
+    competing worktree, branch or activation commit. Even a parked draft can retain a claim
+    through batch push. Never clear one. Stop on stale or uncertain ownership until the
+    responsible driver confirms release and all checks pass again.
+    Why: moving a claimed draft can leave another driver working from a stale copy.
+- **Move the file or entire folder with its history**, preserving name, contents and holds.
+  Fix live links. Remove only its own `work/order.md` entry on shelving; on return run
+  `python3 .bc-agent/scripts/work_index.py --place`. Regenerate the index, run `--check`
+  and publish move, links, order and index together.
+  Why: shelving changes where the same item lives, not its identity or history.
 - **No `Status:` line in an item.** Why: a written status can disagree with the folder.
 - **Finished items go into `work/3-done/<year>-<month>/`** (for example `work/3-done/2026-03/`);
   create the month folder when it is missing, and never put an item directly in `3-done/`.
@@ -116,7 +148,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   `work_index.py` rejects unknown names, dropped blockers, self-blocks and cycles, and never
   puts an item before what it waits for.
   Why: what each item waits for is written once, on the item, where it changes.
-- **The owner may rank open items in `work/order.md`**, a numbered list of item names, top
+- **The owner may rank unshelved open items in `work/order.md`**, a numbered list of item names, top
   first (`1. 012-search-ranking`). The table has four tiers: active items, then open blockers
   of active work, then ready items without an open draft blocker, then drafts and ready items
   waiting on drafts. A ready item stays in `1-ready/` while it waits on a draft. Within each tier listed items
@@ -127,7 +159,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
-  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/`, and never move to
+  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/` unless shelved, and never move to
   `work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain, even when ordered ahead of build
   items. Why: a map's steps are decisions and research, so building one would act on questions
   nobody has answered yet.
@@ -153,7 +185,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   already sits on the ready side of the boundary,
   so `--place` would not re-place it in its `Kind order:` band. Before adding a `Blocked by:` line
   that names an item listed below this one, check with the owner. `work_index.py --check` fails
-  while the file leaves out an open item, lists an item on the wrong side of the ready/draft
+  while the file leaves out an unshelved open item, lists an item on the wrong side of the ready/draft
   boundary, or lists an item above one it waits on, and says where the item goes. Why: the owner sets this
   order, in `order.md` or on a dashboard that writes it, and never puts a blocker below its
   dependant; an unplaced item or a new blocker silently pushed the owner's items to the bottom.
