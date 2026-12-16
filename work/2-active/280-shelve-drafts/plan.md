@@ -12,6 +12,7 @@ Plan review: independent reviewer requested no-shelf compatibility checks; indep
 Changes UI: Downstream dashboard only: separate read-only Shelved count and list between Ideas and Drafts; no shelving controls.
 Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
 Planned by: pi · openai-codex/gpt-6.3-astra
+Held by: pi 01a27dca since 2026-12-16 07:42 UTC
 
 ## Steps
 

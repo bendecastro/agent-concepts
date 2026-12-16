@@ -8,6 +8,7 @@ Kind: build
 Source: owner request 2026-12-15 (omarchy-agent-quota session)
 Planned: owner answered existing-project handling 2026-12-15
 Dependencies: none new
+Held by: pi 01a27dca since 2026-12-16 07:42 UTC
 
 ## Steps
 
