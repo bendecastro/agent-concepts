@@ -716,7 +716,12 @@ def lint_deploy_symlinks(issues: list[Issue]) -> None:
             raw = os.readlink(link)
             target = (link.parent / raw).resolve()
             if not target.exists():
-                issues.append(Issue("ERROR", f"dangling deploy symlink: {link} -> {raw}"))
+                # A synced skills folder can hold links into another machine's system packages
+                # (for example /usr/share/<distro>/...); they resolve there, so only warn here.
+                if os.path.isabs(raw) and not target.is_relative_to(Path.home().resolve()):
+                    issues.append(Issue("WARN", f"deploy symlink points outside the home folder and is missing on this machine: {link} -> {raw}"))
+                else:
+                    issues.append(Issue("ERROR", f"dangling deploy symlink: {link} -> {raw}"))
                 continue
             try:
                 target.relative_to(concepts_root)
