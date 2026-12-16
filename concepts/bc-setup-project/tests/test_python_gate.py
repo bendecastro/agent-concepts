@@ -31,7 +31,10 @@ def isolated_python(prefix, env):
     if probe.returncode:
         # Some builds (framework or $ORIGIN-runpath interpreters) cannot be relocated this way.
         pytest.skip(f"cannot relocate this interpreter: {probe.stderr.strip()[-200:]}")
-    subprocess.run([python, "-m", "ensurepip", "--default-pip"], env=env, check=True)
+    bootstrap = subprocess.run([python, "-m", "ensurepip", "--default-pip"], env=env, capture_output=True, text=True)
+    if bootstrap.returncode:
+        # Distribution builds (Debian) bundle pip's wheels outside the stdlib, so a relocated copy cannot bootstrap pip.
+        pytest.skip(f"cannot bootstrap pip in the relocated interpreter: {bootstrap.stderr.strip()[-200:]}")
     marker = stdlib / "EXTERNALLY-MANAGED"
     marker.write_text("[externally-managed]\nError=This Python belongs to the test fixture.\n")
     return python, marker
