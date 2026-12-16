@@ -16,6 +16,8 @@ Work from whatever is already in the conversation. If the caller passes a ticket
 If you haven't already, explore the code. Slice titles and descriptions should use terms from the project glossary (“Where things go” → glossary) and respect ADRs in the area you're touching. Look for **prefactoring** opportunities: "Make the change easy, then make the easy change."
 
 ### 3. Draft vertical slices
+For a **split assessment** of a draft blocked by shelved work, return only a proposed partition to the caller: what is useful and testable without that prerequisite, how to verify it, and what still needs which blockers. Return “no split” if nothing qualifies. Stop there; the normal breakdown comes when the caller supplies the resulting plan. Why: a prefactor or placeholder alone does not deliver independent value.
+
 Break the plan into tracer-bullet slices. Each slice is a thin vertical slice that cuts through **all** integration layers end-to-end — NOT a horizontal slice of one layer.
 
 <vertical-slice-rules>

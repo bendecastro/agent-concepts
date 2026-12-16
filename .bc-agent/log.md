@@ -3414,3 +3414,6 @@ Drafted checks for stale test dates, a bounded pressure wait, remote deploy-link
 
 ## [2026-12-16] implement | Plan shelving outside routine draft selection
 Recorded the owner-approved display order and draft-only moves in the shelving plan. Independent re-review cleared handoff after adding compatibility checks for projects without shelved work. No implementation or adoption yet.
+
+## [2026-12-16] implement | Split dependent drafts without reopening shelved work
+The planner keeps blocked scope in the original draft and asks the slicer what can stand alone. Terra low: planner/drain 5 of 5 instructed runs vs 2 of 5 blind; direct print assessment 1 of 1 vs 0 of 1.

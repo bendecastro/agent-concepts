@@ -13,7 +13,7 @@ Changes UI: Downstream dashboard only: separate read-only Shelved count and list
 Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
 Planned by: pi · openai-codex/gpt-6.3-astra
 Held by: pi 01a27dca since 2026-12-16 07:42 UTC
-Rounds: 3 blocking reviews, 2 replans
+Rounds: 4 blocking reviews, 2 replans
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
 
@@ -35,7 +35,11 @@ Reviewed by: pi · anthropic/claude-opus-5-5:medium
   Review: changes requested by bc-drain-reviewer (standards) 2026-12-16
   Review: approved by bc-drain-reviewer (re-review) 2026-12-16
   Gate: pass driver pre-review gate (rule tests, lint, index check; Terra-low paired pressure runs) at 91598e52 2026-12-16
-- [ ] **Split a dependent draft without touching its prerequisite** (story 3). Blocked by: Review the state model; Move drafts only on owner instruction. Cover planner and slicer handoff. Done when paired pressure runs demonstrate a useful independent slice taking the ordinary planning path, the original retaining only blocked scope, no split for inseparable work, and idempotent retry; test stale blockers and a ready dependent staying blocked in a dry drain. Out of scope: splitting the shelved item or starting builds.
+- [x] **Split a dependent draft without touching its prerequisite** (story 3). Blocked by: Review the state model; Move drafts only on owner instruction. Cover planner and slicer handoff. Done when paired pressure runs demonstrate a useful independent slice taking the ordinary planning path, the original retaining only blocked scope, no split for inseparable work, and idempotent retry; test stale blockers and a ready dependent staying blocked in a dry drain. Out of scope: splitting the shelved item or starting builds.
+  Review: approved by bc-drain-reviewer (standards) 2026-12-16
+  Review: changes requested by bc-drain-reviewer (spec) 2026-12-16
+  Review: approved by bc-drain-reviewer (re-review) 2026-12-16
+  Gate: pass driver pre-review gate (lint, index check; Terra-low paired pressure runs 6/6 vs 2/6, evidence retained) at 805a750e 2026-12-16
 - [ ] **Verify the dashboard handoff and rollout** (stories 4, 5). Blocked by: Review the state model; Split a dependent draft without touching its prerequisite. Supply old and mixed JSON fixtures, explicit presentation order and a downstream acceptance checklist. Done when fixture checks distinguish one idea, one shelf and one draft, exclude the shelf from draft totals and ordering actions, and the checklist walks the maintainer through recording verified reader versions and evidence before activation. Dry-run first use and rollback on fixtures: reject old or unknown readers before moving, accept verified readers, and keep v3 support after the last authorized restore even when only history mentions the shelf. Record separate downstream verification still owed. Refresh affected relationships, concept test records, glossary, catalog and guides; run lint and normal gates before deployment. Out of scope: editing external repositories, moving owner drafts or claiming live dashboard adoption.
 
 ## Notes
