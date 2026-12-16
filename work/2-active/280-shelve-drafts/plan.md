@@ -8,16 +8,17 @@ Kind: feature
 Source: bc-grilling (owner interview, 2026-12-16)
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
-Plan review: independent bc-drain-reviewer approved bounded replan 1 (2026-12-16); state-model re-review pending.
+Plan review: replan 1 approved; state-model re-review requested changes (stale-evidence test); replan 2 pending.
 Changes UI: Downstream dashboard only: separate read-only Shelved count and list between Ideas and Drafts; no shelving controls.
 Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
 Planned by: pi · openai-codex/gpt-6.3-astra
 Held by: pi 01a27dca since 2026-12-16 07:42 UTC
-Rounds: 1 blocking reviews, 1 replans
+Rounds: 2 blocking reviews, 1 replans
 
 ## Steps
 
 - [ ] **Review the state model** (stories 1–5). Blocked by: nothing. A fresh independent reviewer checks requirements.md for missing states, orderings, ownership conflicts and mixed reader versions. Done when the reviewer approves the table and any corrections. Out of scope: implementation or treating plan review as this check.
+  Review: changes requested by bc-drain-reviewer 2026-12-16
   Review: changes requested by bc-drain-reviewer 2026-12-16
 - [ ] **Index a shelf without queuing it** (stories 1, 4, 5). Blocked by: Review the state model. Start with a file and directory fixture through the shared setup scaffold and work index. Add the role, folder, migration guidance, work-data contract and local generated copies by the supported update path. Check number allocation, link validation, lint, merge and order handling, including --place and --check. Done when legacy, absent and empty shelf fixtures without shelf history retain baseline generated README and --json output for identical inputs (normalize clock and checkout metadata), and new and upgraded populated fixtures expose a separate shelved JSON category and Markdown listing, count each identity once, accept shelved blockers without satisfying them, preserve unknown/cycle errors and unrelated order, and repeat setup without reclassification.
   Verify `state: shelved` and null rank with and without each hold and blocker, including combinations. Commit file and folder round trips in fixtures: one original creation, prior ticks retained, `moved` draft → shelved → draft, restored state from retained headers and blockers, no current shelf listing after last restore. Assert v3 while populated in both JSON modes and after restore with shelf history; restored `--no-history` has empty histories and the baseline layout version. Out of scope: live project migration or selecting work.
@@ -42,6 +43,7 @@ See requirements.md for the owner decisions and agent choices. This changes the 
 
 - 2026-12-16 drain-2026-12-16-ac, dispatch plan-280-r1, input revision HEAD at dispatch: replan the state model for findings in run children/review-280-s1.md (Important: shelved `state` value and precedence; history events across shelve/restore/rollback; reader-compatibility signal and who sets it. Minor: define 'unclaimed' for drafts). Original approved boundary: requirements.md as of 5bfc9bb4.
   Revision plan-280-r1 at 45833d3d: specified shelf precedence, payload versioning, rename history and rollback, project reader evidence and claim conflicts. Added round-trip and refusal checks to distinguish empty snapshots from restored history and missing holders from released claims. Prior Plan review: independent reviewer requested no-shelf compatibility checks; independent re-reviewer approved handoff after fixes (2026-12-16). The state-model review remains open. Adjacent only: ready dependents stay blocked under existing rules; ordering-error documentation versus exception handling is outside this revision.
+- 2026-12-16 drain-2026-12-16-ac, dispatch plan-280-r2: replan for children/review-280-s1-r2.md finding A (define stale from the record's own committed fields; maintainer updates the record when a reader changes); adjacent B (script capability check) and C (session-listing fallback) optional.
 
 ## Outcome
 
