@@ -125,7 +125,9 @@ cleanup_classify() {
   fi
 }
 trap cleanup_classify EXIT
-PROMOTION_PROMPT=$(cat <<EOF
+# Bash 3.2 misparses apostrophes in a heredoc inside command substitution.
+promotion_prompt() {
+  cat <<EOF
 Run the scheduled bc-wiki-maintain promotion pass.
 
 Repository: $REPO_ROOT
@@ -160,7 +162,8 @@ Safety rules are absolute:
 When done, briefly report the files considered and the files changed. Do not claim a
 promotion occurred unless the corresponding files are actually changed on disk.
 EOF
-)
+}
+PROMOTION_PROMPT="$(promotion_prompt)"
 
 log 'invoking verified Pi headless promotion agent (gpt-5.6-luna, max)'
 set +e
@@ -244,9 +247,10 @@ while IFS=$'\t' read -r added deleted changed_path; do
     fail "could not determine additivity for tracked vault file: $changed_path (binary diff)"
   fi
 
-  old_bytes="$(git -C "$REPO_ROOT" cat-file blob "$BASE_HEAD:$changed_path" | wc -c)" \
+  # BSD wc pads counts with leading spaces.
+  old_bytes="$(git -C "$REPO_ROOT" cat-file blob "$BASE_HEAD:$changed_path" | wc -c | sed 's/^ *//')" \
     || fail "could not read committed contents for tracked vault file: $changed_path"
-  current_bytes="$(wc -c < "$REPO_ROOT/$changed_path")" \
+  current_bytes="$(wc -c < "$REPO_ROOT/$changed_path" | sed 's/^ *//')" \
     || fail "could not read working-tree contents for tracked vault file: $changed_path"
   if [[ ! "$old_bytes" =~ ^[0-9]+$ || ! "$current_bytes" =~ ^[0-9]+$ ]]; then
     fail "could not determine byte lengths for tracked vault file: $changed_path"

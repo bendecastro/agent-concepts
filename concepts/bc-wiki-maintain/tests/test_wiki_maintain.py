@@ -14,6 +14,8 @@ import textwrap
 import time
 import unittest
 
+# Resolve before notifier tests replace PATH with an empty directory.
+BASH = shutil.which("bash") or "bash"
 ROOT = Path(__file__).resolve().parents[3]
 LINTER = ROOT / "concepts/bc-wiki-maintain/body/wiki_lint.py"
 RUNNER = ROOT / "concepts/bc-wiki-maintain/body/runner/run-promotion.sh"
@@ -58,6 +60,7 @@ def runner_env(repo: Path, vault: Path, pi: Path, **extra: str) -> dict[str, str
         "AGENT_CONCEPTS": str(ROOT),
         "VAULT_ROOT": str(vault),
         "PI_BIN": str(pi),
+        "TMPDIR": str(repo.parent),
         "PROMOTION_SKILL": str(SKILL),
     })
     env.update(extra)
@@ -295,7 +298,7 @@ class FailureNotificationTests(unittest.TestCase):
     def test_notifier_fails_when_desktop_display_is_unavailable(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(NOTIFIER),
                 "bc-wiki-maintain.service",
                 cwd=ROOT,
@@ -345,7 +348,7 @@ class FailureNotificationTests(unittest.TestCase):
                 "NOTIFY_ARGS_FILE": str(args_file),
             })
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(NOTIFIER),
                 "bc-wiki-maintain.service",
                 cwd=ROOT,
@@ -389,7 +392,7 @@ class FailureNotificationTests(unittest.TestCase):
                 "NOTIFY_ARGS_FILE": str(args_file),
             })
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(NOTIFIER),
                 "bc-wiki-maintain-all.service",
                 cwd=ROOT,
@@ -412,7 +415,7 @@ class FailureNotificationTests(unittest.TestCase):
             env = os.environ.copy()
             env["PATH"] = f"{directory}{os.pathsep}{env['PATH']}"
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(NOTIFIER),
                 "bc-wiki-maintain.service",
                 cwd=ROOT,
@@ -460,7 +463,7 @@ class FailureNotificationTests(unittest.TestCase):
                 "NOTIFY_ARGS_FILE": str(args_file),
             })
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(NOTIFIER),
                 "bc-wiki-maintain.service",
                 cwd=ROOT,
@@ -485,7 +488,7 @@ class FailureNotificationTests(unittest.TestCase):
                 "NOTIFY_MARKER": str(marker),
             })
             result = run(
-                "/usr/bin/bash",
+                BASH,
                 str(RUNNER),
                 cwd=repo,
                 env=env,
@@ -801,7 +804,7 @@ class PromotionAllRunnerTests(unittest.TestCase):
         **extra: str,
     ) -> subprocess.CompletedProcess[str]:
         return run(
-            "/usr/bin/bash",
+            BASH,
             str(PROMOTION_ALL),
             cwd=ROOT,
             env=self.runner_environment(list_file, runner, visits, **extra),
@@ -921,7 +924,7 @@ class PromotionAllRunnerTests(unittest.TestCase):
             env = self.runner_environment(list_file, runner, visits)
             env["PATH"] = f"{fake_bin}{os.pathsep}{env['PATH']}"
 
-            result = run("/usr/bin/bash", str(PROMOTION_ALL), cwd=ROOT, env=env, check=False)
+            result = run(BASH, str(PROMOTION_ALL), cwd=ROOT, env=env, check=False)
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("GNU timeout is required", result.stderr)
@@ -937,7 +940,7 @@ class PromotionAllRunnerTests(unittest.TestCase):
             env = self.runner_environment(list_file, runner, visits)
             env.pop("VAULT_LIST")
 
-            result = run("/usr/bin/bash", str(PROMOTION_ALL), cwd=ROOT, env=env, check=False)
+            result = run(BASH, str(PROMOTION_ALL), cwd=ROOT, env=env, check=False)
 
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("VAULT_LIST is not set", result.stderr)

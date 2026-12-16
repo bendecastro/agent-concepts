@@ -3423,3 +3423,6 @@ Sample reader passed 4 of 4 [fixture tests](../concepts/bc-setup-project/tests/t
 
 ## [2026-12-16] lint | Warn for deploy links into another machine's system folders
 Synced skills folders can hold links into one machine's system packages (under /usr/share) that resolve only there; lint now warns for absolute links outside the home folder and keeps errors for dangling links inside it, so the full gate can run on other machines.
+
+## [2026-12-16] test | Wiki promotion and sandbox portability
+Bash 3.2 misparsed the promotion prompt inside command substitution and exited successfully without promoting. Moved the heredoc into a function and stripped BSD wc padding before byte validation. Tests find Bash on PATH and skip sandbox execution without bwrap. Both files passed on Linux and macOS (seven bwrap skips on macOS).
