@@ -5,7 +5,7 @@ Done when: the kernel Verification section says to read a check's own exit code 
 Stage: next
 Blocked by: nothing
 Kind: build
-Source: self-improve (/home/ben/Sync/Automation-reports/agent-reflect/2026-12-15-agent-quota-architecture-session.md, proposals 1 and 2)
+Source: self-improve (owner reflection report 2026-12-15, proposals 1 and 2)
 Planned: draft; owner picked both proposals 2026-12-15
 Dependencies: none new
 

@@ -5,7 +5,7 @@ Done when: The worktree-removal clause in bc-safe-runs (and its kernel mirror) t
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (/home/ben/Sync/Automation-reports/agent-reflect/2026-12-15-manicule-drain-run-2-release.md, proposal 4)
+Source: self-improve (owner reflection report 2026-12-15, proposal 4)
 Planned: draft; owner picked 2026-12-15
 Dependencies: none new
 

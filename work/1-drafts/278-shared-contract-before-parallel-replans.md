@@ -5,7 +5,7 @@ Done when: replanning.md tells the driver, when items replanned together name ea
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (~/Sync/Automation-reports/agent-reflect/2026-12-16-manicule-planning-grill-session.md, proposal 3)
+Source: self-improve (owner reflection report 2026-12-16, proposal 3)
 Who else runs this: a monorepo of services with a tracker (two tickets that change one API get the contract in both ticket bodies); a single-file script project (items never name each other, so the rule adds nothing).
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new

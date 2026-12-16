@@ -5,7 +5,7 @@ Done when: review-loops.md says, for plan reviews, that a fix lands in the Requi
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (~/Sync/Automation-reports/agent-reflect/2026-12-16-manicule-planning-grill-session.md, proposal 4)
+Source: self-improve (owner reflection report 2026-12-16, proposal 4)
 Who else runs this: a project whose plans are tracker issues (the fix goes in the acceptance criteria, not a comment); a design-document workflow (the fix goes in the specification section, not the change log).
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new

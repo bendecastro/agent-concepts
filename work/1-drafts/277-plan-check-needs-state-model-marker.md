@@ -5,7 +5,7 @@ Done when: A planned item carries either its state tables or a header line `Stat
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (~/Sync/Automation-reports/agent-reflect/2026-12-16-manicule-planning-grill-session.md, proposal 1)
+Source: self-improve (owner reflection report 2026-12-16, proposal 1)
 Who else runs this: a network service with a job queue (retry and status states get a table; a README fix gets the none-line); a data-pipeline repository without a work pipeline (the marker goes in the tracker issue body instead of a header line).
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
