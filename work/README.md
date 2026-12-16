@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [273-glossary-in-docs](2-active/273-glossary-in-docs.md) | active | — | — | the owner finds a project root easier to read when it holds only the main files; the glossary is project documentation like decisions and research, which alrea… | 0/3 |
-| 2 | [280-shelve-drafts](2-active/280-shelve-drafts/plan.md) | active | — | — | The owner wants to keep decided work without having to exclude it by name each time an agent plans all drafts. | 0/5 |
+| 2 | [280-shelve-drafts](2-active/280-shelve-drafts/plan.md) | active, replanning | — | — | The owner wants to keep decided work without having to exclude it by name each time an agent plans all drafts. | 0/5 |
 | 3 | [270-pressure-harness-wait-command](1-drafts/270-pressure-harness-wait-command/plan.md) | draft | — | — | Pressure-test workers polled for arm results with `sleep 240`-`290` loops: 29 calls, 4125 s of child time in the 2026-12-15 drain. | 0/2 |
 | 4 | [271-gate-lint-skips-remote-deploy-links](1-drafts/271-gate-lint-skips-remote-deploy-links.md) | draft | — | — | When the gate was offloaded to another machine, lint failed on that machine's own dangling deploy symlinks (one under `~/.agents/skills/`), so every gate in th… | 0/1 |
 | 5 | [274-unpiped-checks-and-faithful-doubles](1-drafts/274-unpiped-checks-and-faithful-doubles.md) | draft | — | — | in one session (omarchy-agent-quota, 2026-12-15) the parent piped the gate through `tail` 19 times and twice committed or pushed a failing tree (`check \| tail… | 0/2 |
