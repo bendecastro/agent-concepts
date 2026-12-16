@@ -13,3 +13,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 8. 272-stranger-grade-script
 8. 275-landed-packet-worktree-removal
 8. 276-fixtures-from-real-files
+8. 277-plan-check-needs-state-model-marker
+8. 278-shared-contract-before-parallel-replans
+8. 279-plan-fixes-go-in-executed-text

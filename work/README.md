@@ -32,6 +32,9 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script/plan.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/4 |
 | 7 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | In one project 45 drain worktrees built up over a week (plan drafts, replans, worker attempts): the removal clause keeps any dirty worktree, and packet-landed… | 0/2 |
 | 8 | [276-fixtures-from-real-files](1-drafts/276-fixtures-from-real-files.md) | draft | — | — | A closeout check (manicule 343) passed its tests and broke on first real use: its fixtures had no blank line before decision entries, which every real entry ha… | 0/2 |
+| 9 | [277-plan-check-needs-state-model-marker](1-drafts/277-plan-check-needs-state-model-marker.md) | draft | — | — | The state-model paragraph exists, but a planner under time pressure skips it silently: in one session 7 of 10 plans were blocked in the first plan review and 5… | 0/2 |
+| 10 | [278-shared-contract-before-parallel-replans](1-drafts/278-shared-contract-before-parallel-replans.md) | draft | — | — | Six planners replanned six linked items in parallel, each allowed to edit only its own file. | 0/2 |
+| 11 | [279-plan-fixes-go-in-executed-text](1-drafts/279-plan-fixes-go-in-executed-text.md) | draft | — | — | A driver wrote two reviewer-named plan fixes into the item's notes and a parenthetical. | 0/2 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 192
