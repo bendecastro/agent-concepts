@@ -63,3 +63,16 @@ def test_audience_warning_requires_open_stage_instruction_reference_and_missing_
     issues = []
     lint.lint_work_item_audiences(issues)
     assert [f"{issue.severity}: {issue.message}" for issue in issues] == AUDIENCE_WARNINGS
+
+
+def test_shelf_links_follow_open_item_rules_without_requiring_audience(tmp_path, monkeypatch, capsys):
+    write_items(tmp_path, 'tracer')
+    shelf = tmp_path / 'work/1-shelved/008-saved.md'
+    shelf.parent.mkdir(parents=True)
+    shelf.write_text('Update bc-tracer. [missing](missing.md)\n\n## Outcome\n[ideas](../../0-ideas.md)\n')
+    (tmp_path / 'work/0-ideas.md').write_text('# Ideas\n')
+    monkeypatch.setattr(lint, 'ROOT', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['lint.py'])
+    lint.main()
+    assert [line for line in capsys.readouterr().out.splitlines() if '008-saved' in line] == [
+        'ERROR: broken markdown link in work/1-shelved/008-saved.md: missing.md']

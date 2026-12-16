@@ -259,6 +259,7 @@ CODE_FILES = {
     'docs/glossary.md',
     'work/0-ideas.md',
     'work/README.md',
+    'work/1-shelved/.gitkeep',
     'work/1-drafts/.gitkeep',
     'work/1-ready/.gitkeep',
     'work/2-active/.gitkeep',
@@ -313,6 +314,7 @@ def test_vault_archetypes_output_is_byte_identical_to_base(tmp_path, archetype):
 
 
 CODE_ROLES = {
+    'work-shelved': 'work/1-shelved/',
     'work-drafts': 'work/1-drafts/',
     'work-ready': 'work/1-ready/',
     'work-active': 'work/2-active/',

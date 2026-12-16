@@ -75,6 +75,7 @@ def test_work_layout_dry_run_and_apply_preserve_order_and_archive(legacy):
         assert reason in dry.stdout
     assert not git(legacy, "status", "--porcelain")
     assert not (legacy / "work/1-ready").exists()
+    assert "work/1-shelved/.gitkeep" in dry.stdout and not (legacy / "work/1-shelved").exists()
 
     applied = migrate(legacy, "--apply")
     assert applied.returncode == 0, applied.stdout + applied.stderr
@@ -99,6 +100,8 @@ def test_work_layout_dry_run_and_apply_preserve_order_and_archive(legacy):
     agents = (legacy / ".bc-agent/AGENTS.md").read_text()
     assert "| work-drafts | `work/1-drafts/` |" in agents and "| work-ready | `work/1-ready/` |" in agents
     assert "work-planned" not in agents and "Keep this local rule." in agents
+    assert "| work-shelved | `work/1-shelved/` |" in agents
+    assert git(legacy, "ls-files", "work/1-shelved").strip() == "work/1-shelved/.gitkeep"
     rules = " ".join(agents.split())
     assert "an explicit grant of choice quoted in the run manifest" in rules
     assert "only for an already-stated recommendation" in rules

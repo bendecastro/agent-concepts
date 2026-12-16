@@ -1344,7 +1344,7 @@ def render(text: str, slug: str, date: str) -> str:
 # archetypes keep the vault above unchanged.
 
 VISIBLE_ARCHETYPES = frozenset({"code", "ops", "hybrid"})
-WORK_STATUS_FOLDERS = ("1-drafts", "1-ready", "2-active", "3-done", "4-dropped")
+WORK_STATUS_FOLDERS = ("1-shelved", "1-drafts", "1-ready", "2-active", "3-done", "4-dropped")
 WORK_INDEX_SCRIPT = Path(__file__).resolve().with_name("work_index.py")
 WORK_INDEX_HOOK = WORK_INDEX_SCRIPT.with_name("work_index_pre_commit.py")
 WORK_SPENT_SCRIPT = Path(__file__).resolve().with_name("work_spent.py")
@@ -1352,7 +1352,7 @@ WHERE_THINGS_GO_HEADING = "## Where things go"
 # Stable role keys of the "Where things go" table. Other skills look a role up
 # with parse_where_things_go() instead of assuming a path.
 LAYOUT_ROLES = (
-    "work-drafts", "work-ready", "work-active", "work-done", "work-dropped", "ideas",
+    "work-shelved", "work-drafts", "work-ready", "work-active", "work-done", "work-dropped", "ideas",
     "decisions", "research", "glossary", "requirements", "architecture",
     "project-skills", "project-agents",
 )
@@ -1362,6 +1362,7 @@ LAYOUT_ROLES = (
 OPTIONAL_LAYOUT_ROLES = ("agent-extras",)
 
 _WORK_LAYOUT_ROWS = (
+    ("work-shelved", "work/1-shelved/", "decided work set aside by the owner, outside routine planning"),
     ("work-drafts", "work/1-drafts/", "decided work that is not ready to start"),
     ("work-ready", "work/1-ready/", "fully planned work an agent can start when its blockers are done"),
 )
@@ -1805,7 +1806,7 @@ Where project knowledge and work items go: the "Where things go" table in
 ## Agent guidance
 
 - Confirm source/build relationships before editing generated-looking files.
-- The four `work/` status folders keep their `.gitkeep` file permanently. Why: git drops an
+- The `work/` status folders keep their `.gitkeep` file permanently. Why: git drops an
   empty folder, and every stage must stay visible even when it holds no items.
 """
 
@@ -1857,6 +1858,7 @@ WORK_README = """# Work
 The pipeline of work items. The folder an item sits in is its status:
 
 - [`0-ideas.md`](0-ideas.md): undecided ideas, one line each.
+- [`1-shelved/`](1-shelved/): set aside by the owner, outside routine planning and ranking.
 - [`1-drafts/`](1-drafts/): decided, not ready to start.
 - [`1-ready/`](1-ready/): fully planned, can start when blockers finish.
 - [`2-active/`](2-active/): in progress.
@@ -2332,12 +2334,14 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
         if agents_path.exists() and not re.search(r"^Stages:", agents_path.read_text(errors="ignore"), re.M):
             notes.append(f"`.bc-agent/AGENTS.md` has no `Stages:` line; work_index.py falls back to now, next, later, unscheduled (see {migrations}#work-index).")
         try:
-            has_table = agents_path.exists() and bool(parse_where_things_go(agents_path.read_text(errors="ignore")))
+            roles = parse_where_things_go(agents_path.read_text(errors="ignore")) if agents_path.exists() else {}
         except ValueError:
-            has_table = False
-        if agents_path.exists() and not has_table:
+            roles = {}
+        if agents_path.exists() and not roles:
             notes.append("`.bc-agent/AGENTS.md` has no \"Where things go\" table; skills cannot look paths up until it is added")
         work_index = vault / "scripts/work_index.py"
+        if (roles and "work-shelved" not in roles) or (work_index.is_file() and b"1-shelved" not in work_index.read_bytes()):
+            notes.append(f"Refresh the index and work-shelved role before shelving (see {migrations}#shelved-work).")
         work_index_hook = vault / "scripts/work_index_pre_commit.py"
         if work_index.is_file() and (work_index.read_bytes() != WORK_INDEX_SCRIPT.read_bytes()
                 or not work_index_hook.is_file() or work_index_hook.read_bytes() != WORK_INDEX_HOOK.read_bytes()
@@ -2970,7 +2974,7 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
             raise ValueError(f"the working tree has uncommitted changes:\n{dirty.rstrip()}")
         if not legacy.is_dir():
             raise ValueError("no legacy work/1-planned/ directory to migrate")
-        for path in (work, legacy, work / "1-drafts", work / "1-ready", work / "2-active",
+        for path in (work, legacy, work / "1-shelved", work / "1-drafts", work / "1-ready", work / "2-active",
                      work / "3-done", work / "4-dropped", root / ".bc-agent", root / ".bc-agent/scripts"):
             if path.is_symlink():
                 raise ValueError(f"{path.relative_to(root)} is a symlink; migrate by hand")
@@ -3063,6 +3067,7 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
             if rel == "work/README.md":  # the scaffold's own prose, word for word
                 text = text.replace(_OLD_WAITING_INTRO, _WAITING_INTRO)
                 text = text.replace("- [`1-planned/`](1-planned/): decided, not started.\n",
+                                    "- [`1-shelved/`](1-shelved/): set aside by the owner, outside routine planning and ranking.\n"
                                     "- [`1-drafts/`](1-drafts/): decided, not ready to start.\n"
                                     "- [`1-ready/`](1-ready/): fully planned, can start when blockers finish.\n")
             if rel == "work/0-ideas.md":
@@ -3073,7 +3078,7 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
         readme = work / "README.md"
         if readme.is_symlink() or not readme.is_file():
             raise ValueError("work/README.md: expected a regular file for the work index")
-        keep_files = [f"work/{folder}/.gitkeep" for folder in ("1-drafts", "1-ready")
+        keep_files = [f"work/{folder}/.gitkeep" for folder in ("1-shelved", "1-drafts", "1-ready")
                       if not (work / folder / ".gitkeep").exists()]
         old_keep = "work/1-planned/.gitkeep"
     except (OSError, ValueError, SyntaxError, WorkIndexError) as error:

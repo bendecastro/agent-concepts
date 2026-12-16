@@ -1,13 +1,15 @@
 # Work data: the `work_index.py --json` fields
 
-`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, an unfilled Outcome, or a duplicate item number across any open or closed folders); with more than three warnings of one kind it usually prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
+`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-shelved/`, `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, an unfilled Outcome, or a duplicate item number across any open or closed folders); with more than three warnings of one kind it usually prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
 
 - **Stable**: the field is provided by a script implementing this reference, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
 - **Best-effort**: the field is read from text people and agents write by hand, so it can be missing, stale or loosely formatted. Show it, but do not build logic that breaks when it is odd.
 
 `format_version` changes only on a breaking change (a field removed, renamed or given a new meaning). New fields are added without a version change. Ignore keys you do not know, and allow for older scripts with the same version to omit newer keys.
 
-**Compatibility:** New-layout projects use version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with legacy folder values; `state` uses `Ready for agent: yes` for `1-planned/` items only. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
+**Compatibility:** Version `3` is required exactly when `shelved` appears in an item's `folder` or `state`, or an emitted history event's `folder`, `from` or `to`. A restored or archived item can therefore require version `3` even with an empty shelf. `--no-history` omits those events, not current shelf items. Neither an empty folder nor the word in free text changes the version. See [reader verification and rollback](MIGRATIONS.md#shelved-work).
+
+Otherwise the layout selects the version. New-layout projects default to version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with legacy folder values; `state` uses `Ready for agent: yes` for `1-planned/` items only. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
 
 `--no-history` makes no Git calls. Every `history` is `[]`; `head`, `branch`, `created`, `started`, `finished` and `changed` are `null`. If `held_by` is present, its `committed`, `author` and `age_seconds` are `null`. There are no history events, and thus no history authors, in this mode. The rest of the payload comes from the working tree.
 
@@ -15,9 +17,9 @@
 
 | Field | Source | Reliability |
 |---|---|---|
-| `format_version` | the script (`2` for new layout; `1` for legacy) | stable |
+| `format_version` | the script (`3` for shelf data; otherwise `2` for new layout or `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
-| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, active, done, dropped, then by folder, numeric item number and name | stable |
+| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, shelved, active, done, dropped, then by folder, numeric item number and name | stable |
 | `warnings` | uncollapsed item diagnostics and any ranking failure (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
@@ -53,7 +55,7 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `number` | the numeric prefix of the item name as written (`025`, `1000`), always three or more digits | stable |
 | `slug` | the item name after the number (`dashboard-data`) | stable |
 | `name` | the full item name (`025-dashboard-data`) | stable |
-| `folder` | the lifecycle folder: `draft`, `ready`, `active`, `done`, `dropped` or legacy `planned` | stable |
+| `folder` | the lifecycle folder: `shelved`, `draft`, `ready`, `active`, `done`, `dropped` or legacy `planned` | stable |
 | `path` | the item file relative to `work/` (`2-active/025-dashboard-data/plan.md`) | stable |
 | `title` | the first `# ` heading | best-effort |
 | `header` | the header lines below (an object) | stable keys for the layout, best-effort values |
@@ -64,8 +66,8 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `waits_on` | direct `Blocked by:` names of open items, deduplicated in header order | best-effort |
 | `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
 | `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
-| `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted or closed; not the literal list numeral | best-effort |
-| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for closed items, or for all items when the table cannot be calculated (see `warnings`) | best-effort |
+| `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted, shelved or closed; not the literal list numeral | best-effort |
+| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for shelved and closed items, or for all items when the table cannot be calculated (see `warnings`) | best-effort |
 | `progress` | object with `done` (checked) and `total` (all) top-level checkboxes under `## Steps`, as in the table; both `0` with no steps | stable |
 | `created` | committer date of the first history event, or `null` when unknown or skipped | best-effort |
 | `started` | committer date of the first move into active, or `null` if not recorded or skipped | best-effort |
@@ -76,7 +78,9 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `rounds` | the `Rounds:` line parsed (below); `null` when the item has none | best-effort |
 | `spent` | the `Spent:` line in the Outcome, parsed (below); `null` when the Outcome has none | best-effort |
 
-For `state`, closed items are `done` or `dropped`. For open items the first match wins:
+For `state`, closed items are `done` or `dropped`. A `1-shelved/` item always reports `folder: "shelved"`, `state: "shelved"`, `rank: null` and `order: null`. Keep it in the dependency graph: it does not satisfy a blocker. Its headers, including holds, remain visible. Show Ideas → Shelved → Drafts → Ready → Active explicitly, not in array order. Count each shelved identity only there, never in the draft or wait totals. The generated README lists a nonempty shelf separately below Ideas. `--place` never inserts it; a stale order entry is an error.
+
+For other open items, including restored drafts, the first match wins:
 
 1. A `Waiting on owner:` line, even with no value → `waiting-on-owner`.
 2. A `Replanning:` line, even with no value → `replanning`.
@@ -101,7 +105,7 @@ Except for `extra`, each value is the text after the label on its line, trimmed,
 | `changes_ui` | `Changes UI:` (what the user will see change) | best-effort |
 | `source` | `Source:` | best-effort |
 | `planned` | `Planned:` | best-effort |
-| `ready_for_agent` | `Ready for agent:` (legacy only; omit in version `2` unless the item is in `1-planned/`) | best-effort |
+| `ready_for_agent` | `Ready for agent:` (legacy only; omit in the new layout unless the item is in `1-planned/`) | best-effort |
 | `waiting_on_owner` | `Waiting on owner:` (the owner question) | best-effort |
 | `replanning` | `Replanning:` (the raw line; parsed in the item's `replanning` field) | best-effort |
 | `rounds` | `Rounds:` (the raw line; parsed in the item's `rounds` field) | best-effort |

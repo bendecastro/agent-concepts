@@ -11,6 +11,35 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Shelved work
+
+Arrived in: unreleased
+
+Check: `grep -qF '1-shelved' .bc-agent/scripts/work_index.py` must succeed before use.
+This tests the local script, not reader compatibility. No adoption step shelves an item.
+
+1. For `1-planned/`, first follow [Drafts and ready work folders](#drafts-and-ready-work-folders).
+   This creates an empty shelf. For an existing visible layout, compare local customizations
+   with a fresh scaffold. Merge custom checks by hand; for an unmodified script use
+   `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
+   Do not use blanket `--force`.
+2. Keep `work/1-shelved/.gitkeep` tracked (repeat setup creates missing files). Merge the
+   `work-shelved` row from the fresh Where things go table into `.bc-agent/AGENTS.md` and the
+   folder description between Ideas and Drafts into `work/README.md`. Preserve local rules,
+   order and item paths. Include the shelf in numbering, dependency and live-link checks,
+   not planning or ranking. Regenerate with `python3 .bc-agent/scripts/work_index.py` and run
+   `python3 .bc-agent/scripts/work_index.py --check`. Review and commit the upgrade together.
+3. Before first use, verify every reader against [work data](work-data.md) for legacy,
+   populated and restored-history cases. Commit `.bc-agent/shelf-readers.md` with
+   `Shelf readers verified: v3`, a verification date and deployed reader versions with
+   fixture evidence, or an explicit inventory finding no readers. The maintainer invalidates
+   this record when readers change and recommits only after rechecking. Before each shelve
+   require the complete record at HEAD matching the post-move version, not an uncommitted edit.
+
+To roll back, stop new shelving and restore only as authorized. Keep compatible tools and
+readers while any payload still emits shelf data, including historical moves. An empty shelf
+or a `--no-history` snapshot is not downgrade evidence. Never rewrite history to downgrade.
+
 ## Move the root glossary
 
 Arrived in: unreleased
@@ -230,7 +259,7 @@ or overwriting them. Review diffs even when the mode can proceed: it cannot dete
 a function whose name exists in both copies, including helpers defined inside it. Update the project's prose and templates to match
 the Work items section of a fresh scaffold while preserving local rules. Refresh any external
 search registrations: an index that already registered the project keeps its old file mask
-until you change it, so check that the mask it actually uses names `1-drafts/` and `1-ready/`
+until you change it, so check that the mask it actually uses names `1-shelved/`, `1-drafts/` and `1-ready/`
 before reindexing. Review any remaining folder-level references. Run
 `python3 .bc-agent/scripts/work_index.py --check`; review any new tier conflicts with the owner
 if demotions affected their order. Stage these follow-ups with the migration, review the staged

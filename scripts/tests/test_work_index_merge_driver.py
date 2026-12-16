@@ -54,6 +54,8 @@ def make_repo(tmp_path: Path) -> Path:
 
     git(repo, "checkout", "-qb", "worker")
     (repo / "work/2-active/101-second.md").write_text(ITEM.format(title="Second", tick=" "))
+    (repo / "work/1-shelved").mkdir()
+    (repo / "work/1-shelved/102-saved.md").write_text(ITEM.format(title="Saved", tick=" "))
     append_log(repo, "\n## [2026-01-02] implement | worker\nWorker.\n")
     regenerate_and_commit(repo, "worker")
 
@@ -83,6 +85,8 @@ def test_merge_is_clean_after_setup(tmp_path):
     assert "| main\n" in log and "| worker\n" in log and "<<<<<<<" not in log
     readme = (repo / "work/README.md").read_text()
     assert "101-second" in readme and "| 1/1 |" in readme
+    assert readme.startswith("# Work\n") and readme.count("[102-saved]") == 1
+    assert "  - [102-saved](1-shelved/102-saved.md)" in readme
     check = subprocess.run(["python3", ".bc-agent/scripts/work_index.py", "--check"], cwd=repo,
                            capture_output=True, text=True)
     assert check.returncode == 0, check.stderr

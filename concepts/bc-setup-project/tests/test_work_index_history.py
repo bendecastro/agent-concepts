@@ -280,3 +280,72 @@ def test_history_keeps_patch_paths_aligned_after_a_file_type_change(tmp_path):
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-qm", "replace the sidecar with a symlink and tick the item")
     assert [event["event"] for event in items(tmp_path)["001-thing"]["history"]] == ["created", "ticked"]
+
+
+@pytest.mark.parametrize('entry', ['001-item.md', '001-item/plan.md'])
+def test_work_index_preserves_shelf_round_trip_and_negotiates_version(tmp_path, entry):
+    project(tmp_path)
+    git(tmp_path, 'init', '-q')
+    write(tmp_path, 'work/0-ideas.md', '# Ideas\n')
+    write(tmp_path, 'work/README.md', '# Work\n<!-- work-index:start -->\n<!-- work-index:end -->\nTail\n')
+    write(tmp_path, f'work/1-planned/{entry}', PLAN.replace('Why: w.', 'Why: shelved text.\nWaiting on owner: why?'))
+    git(tmp_path, 'add', '-A')
+    git(tmp_path, 'commit', '-qm', 'plan')
+
+    def index(*args):
+        return subprocess.check_output([sys.executable, SCRIPT, *args, tmp_path / 'work'], text=True)
+
+    def move(old, new):
+        (tmp_path / 'work' / new).mkdir(parents=True, exist_ok=True)
+        name = entry.split('/')[0]
+        git(tmp_path, 'mv', f'work/{old}/{name}', f'work/{new}/{name}')
+        git(tmp_path, 'commit', '-qm', new)
+        assert 'R100' in git(tmp_path, 'diff', '--name-status', '-M', 'HEAD~', 'HEAD')
+
+    assert json.loads(index('--json'))['format_version'] == 1
+    move('1-planned', '1-drafts')
+    plan = tmp_path / 'work/1-drafts' / entry
+    plan.write_text(plan.read_text().replace('[ ] First', '[x] First'))
+    git(tmp_path, 'commit', '-qam', 'tick')
+    index()
+    readme = tmp_path / 'work/README.md'
+    before = readme.read_bytes()
+    assert json.loads(index('--json'))['format_version'] == 2
+    move('1-drafts', '1-shelved')
+    index()
+    assert '- [Shelved](1-shelved/): 1' in readme.read_text()
+    assert '| 1 |' not in readme.read_text()
+    move('1-shelved', '1-drafts')
+    index()
+    assert readme.read_bytes() == before
+    snapshot = json.loads(index('--json', '--no-history'))
+    assert snapshot['format_version'] == 2 and snapshot['items'][0]['history'] == []
+    data = json.loads(index('--json'))
+    item, = data['items']
+    assert data['format_version'] == 3
+    assert item['state'] == 'waiting-on-owner' and item['rank'] == 1
+    assert item['started'] is None
+    events = item['history']
+    assert [e['event'] for e in events] == ['created', 'moved', 'ticked', 'moved', 'moved']
+    assert events[0]['folder'] == 'planned' and events[2]['step'] == 'First step.'
+    assert [(e['from'], e['to']) for e in events[-2:]] == [('draft', 'shelved'), ('shelved', 'draft')]
+    assert [e['commit'] for e in events] == git(tmp_path, 'rev-list', '--reverse', 'HEAD').splitlines()
+    assert all(e['author'] == 't' and e['date'] == '2026-11-01T10:00:00Z' for e in events)
+    move('1-drafts', '3-done/2026-11')
+    archived = json.loads(index('--json'))
+    assert archived['format_version'] == 3 and archived['items'][0]['history'][:-1] == events
+
+
+def test_work_index_keeps_creation_on_shelf_after_restore(tmp_path):
+    project(tmp_path)
+    git(tmp_path, 'init', '-q')
+    write(tmp_path, 'work/0-ideas.md', '# Ideas\n')
+    write(tmp_path, 'work/1-shelved/001-saved.md', PLAN)
+    git(tmp_path, 'add', '-A')
+    git(tmp_path, 'commit', '-qm', 'save')
+    (tmp_path / 'work/1-drafts').mkdir()
+    git(tmp_path, 'mv', 'work/1-shelved/001-saved.md', 'work/1-drafts/001-saved.md')
+    git(tmp_path, 'commit', '-qm', 'restore')
+    history = items(tmp_path)['001-saved']['history']
+    assert [(e['event'], e.get('folder'), e.get('from'), e.get('to')) for e in history] == [
+        ('created', 'shelved', None, None), ('moved', None, 'shelved', 'draft')]

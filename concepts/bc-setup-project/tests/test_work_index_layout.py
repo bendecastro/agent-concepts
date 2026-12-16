@@ -78,6 +78,7 @@ def test_check_rejects_malformed_attribution_in_new_open_folders(tmp_path, folde
 
 
 @pytest.mark.parametrize("folder, label", [
+    ("1-shelved", "shelved"),
     ("1-drafts", "draft"), ("1-ready", "ready"), ("1-planned", "planned"),
     ("2-active", "active"), ("3-done/2026-11", "done"), ("4-dropped/2026-11", "dropped"),
 ])
@@ -112,6 +113,9 @@ def test_month_shaped_item_name_is_recognized_in_open_and_month_folders(tmp_path
 
 
 @pytest.mark.parametrize("first, second", [
+    ("1-shelved/010-first.md", "1-drafts/010-second.md"),
+    ("1-shelved/010-first.md", "1-shelved/010-second/plan.md"),
+    ("1-shelved/010-first.md", "3-done/2026-11/010-second.md"),
     ("1-drafts/010-first.md", "2-active/010-second/plan.md"),
     ("1-ready/010-first.md", "3-done/2026-11/010-second/plan.md"),
     ("3-done/2026-11/010-first.md", "4-dropped/2026-11/0010-second/plan.md"),
@@ -124,3 +128,29 @@ def test_check_rejects_duplicate_item_numbers_even_with_different_slugs(tmp_path
     assert result.returncode == 1, result.stderr
     assert any("duplicate item number 010" in line and first in line and second in line
                for line in result.stderr.splitlines()), result.stderr
+
+
+@pytest.mark.parametrize('header, other, error', [
+    ('Blocked by: 002-other', '1-shelved', 'dependency cycle'),
+    ('Blocked by: 002-other', '1-drafts', 'dependency cycle'),
+    ('Blocked by: 002-other', '4-dropped/2026-11', 'dropped item 002-other'),
+    ('Blocked by: 001-saved', '1-ready', 'names the item itself'),
+    ('Blocked by: 003-missing', '1-ready', 'unknown item 003-missing'),
+    ('Blocked by: nothing\nStage: nonexistent', '1-ready', 'unknown Stage'),
+    ('', '1-ready', 'missing Blocked by'),
+    ('Blocked by: ', '1-ready', 'missing Blocked by'),
+])
+def test_work_index_validates_shelf_graph_before_placement(tmp_path, header, other, error):
+    project(tmp_path, {'1-shelved/001-saved.md': f'# Saved\n\n{header}\n',
+                       f'{other}/002-other.md': '# Other\n\nBlocked by: 001-saved\n', 'order.md': '# Order\n'})
+    for flag in ('--check', '--place'):
+        result = run(tmp_path, flag)
+        assert result.returncode == 1 and error in result.stderr
+        assert (tmp_path / 'order.md').read_text() == '# Order\n'
+
+
+def test_work_index_refuses_to_place_conflicting_shelf_number(tmp_path):
+    project(tmp_path, {'1-shelved/010-first.md': PLAN, '1-drafts/010-second.md': PLAN, 'order.md': '# Keep\n'})
+    result = run(tmp_path, '--place')
+    assert result.returncode == 1 and 'duplicate item number 010' in result.stderr
+    assert (tmp_path / 'order.md').read_text() == '# Keep\n'
