@@ -8,7 +8,7 @@ Kind: feature
 Source: bc-grilling (owner interview, 2026-12-16)
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
-Plan review: independent bc-drain-reviewer approved bounded replan 2 (2026-12-16); state-model re-review pending.
+Plan review: independent reviewer approved bounded replans 1 and 2; state-model step approved (2026-12-16).
 Changes UI: Downstream dashboard only: separate read-only Shelved count and list between Ideas and Drafts; no shelving controls.
 Who else runs this: A network service keeps a deferred protocol change out of planning; a documentation project can plan independent chapters while an appendix stays shelved.
 Planned by: pi · openai-codex/gpt-6.3-astra
@@ -17,9 +17,11 @@ Rounds: 2 blocking reviews, 2 replans
 
 ## Steps
 
-- [ ] **Review the state model** (stories 1–5). Blocked by: nothing. A fresh independent reviewer checks requirements.md for missing states, orderings, ownership conflicts and mixed reader versions. Done when the reviewer approves the table and any corrections. Out of scope: implementation or treating plan review as this check.
+- [x] **Review the state model** (stories 1–5). Blocked by: nothing. A fresh independent reviewer checks requirements.md for missing states, orderings, ownership conflicts and mixed reader versions. Done when the reviewer approves the table and any corrections. Out of scope: implementation or treating plan review as this check.
   Review: changes requested by bc-drain-reviewer 2026-12-16
   Review: changes requested by bc-drain-reviewer 2026-12-16
+  Review: approved by bc-drain-reviewer 2026-12-16
+  Gate: pass no code gate needed at fa63414c 2026-12-16
 - [ ] **Index a shelf without queuing it** (stories 1, 4, 5). Blocked by: Review the state model. Start with a file and directory fixture through the shared setup scaffold and work index. Add the role, folder, migration guidance, work-data contract and local generated copies by the supported update path. Check number allocation, link validation, lint, merge and order handling, including --place and --check. Done when legacy, absent and empty shelf fixtures without shelf history retain baseline generated README and --json output for identical inputs (normalize clock and checkout metadata), and new and upgraded populated fixtures expose a separate shelved JSON category and Markdown listing, count each identity once, accept shelved blockers without satisfying them, preserve unknown/cycle errors and unrelated order, and repeat setup without reclassification.
   Verify `state: shelved` and null rank with and without each hold and blocker, including combinations. Commit file and folder round trips in fixtures: one original creation, prior ticks retained, `moved` draft → shelved → draft, restored state from retained headers and blockers, no current shelf listing after last restore. Assert v3 while populated in both JSON modes and after restore with shelf history; restored `--no-history` has empty histories and the baseline layout version. Out of scope: live project migration or selecting work.
 - [ ] **Move drafts only on owner instruction** (stories 1, 2, 5). Blocked by: Review the state model; Index a shelf without queuing it. Update generated work rules, planning, sync and drain entry points and their contract edges. Done when paired blind baseline and instructed pressure scenarios verify single and bulk moves, discussion versus named planning, plain restore, normal review before promotion, no implicit moves on empty queues, waits or replans, and refusal of non-drafts. Exercise away fixtures with no build wait. Before each move require `grep -qF '1-shelved' .bc-agent/scripts/work_index.py` as in `MIGRATIONS.md`; prove no writes with an old script even with a valid record.
