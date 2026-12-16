@@ -1122,6 +1122,7 @@ def test_rerun_keeps_existing_root_glossary(tmp_path, archetype):
     (tmp_path / 'glossary.md').write_text('my terms\n')
     _run(tmp_path, archetype)
     out = _run(tmp_path, archetype)
+    assert "--move-glossary" in out
     assert (tmp_path / 'glossary.md').read_text() == 'my terms\n'
     assert not (tmp_path / 'docs/glossary.md').exists()
     agents = (tmp_path / '.bc-agent/AGENTS.md').read_text()
@@ -1130,3 +1131,46 @@ def test_rerun_keeps_existing_root_glossary(tmp_path, archetype):
     if archetype == 'hybrid':
         assert '`../glossary.md`' in (tmp_path / '.bc-agent/references/teach-skill.md').read_text()
         assert 'not the explicit v1 teach adapter' not in out
+
+
+@pytest.mark.parametrize('source', [False, True])
+@pytest.mark.parametrize('destination', [False, True])
+def test_move_glossary_only_from_root_to_empty_destination(tmp_path, source, destination):
+    old, new = tmp_path / 'glossary.md', tmp_path / 'docs/glossary.md'
+    if source:
+        old.write_text('terms')
+    if destination:
+        new.parent.mkdir()
+        new.write_text('other')
+    cmd = [sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--move-glossary']
+    subprocess.run([*cmd, '--dry-run'], capture_output=True)
+    assert old.exists() == source and new.exists() == destination
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if source and not destination:
+        assert result.returncode == 0 and not old.exists()
+        assert new.read_text() == 'terms'
+        assert subprocess.run(cmd).returncode != 0
+        assert new.read_text() == 'terms'
+    else:
+        assert result.returncode != 0 and 'ERROR' in result.stdout
+        assert (old.read_text() if old.exists() else None) == ('terms' if source else None)
+        assert (new.read_text() if new.exists() else None) == ('other' if destination else None)
+
+
+def test_move_glossary_updates_role_and_tracked_links(tmp_path):
+    subprocess.run(['git', 'init', '-q'], cwd=tmp_path, check=True)
+    (tmp_path / 'glossary.md').write_text('terms')
+    _run(tmp_path, 'hybrid')
+    guide = tmp_path / 'docs/guide.md'
+    guide.write_text('[terms](../glossary.md#term) `[example](../glossary.md)`')
+    subprocess.run(['git', 'add', '.'], cwd=tmp_path, check=True)
+    untouched = tmp_path / 'local.md'
+    untouched.write_text('[terms](glossary.md)')
+    subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--move-glossary'], check=True)
+    subprocess.run(['git', 'ls-files', '--error-unmatch', 'docs/glossary.md'], cwd=tmp_path, check=True)
+    assert guide.read_text() == '[terms](glossary.md#term) `[example](../glossary.md)`'
+    assert untouched.read_text() == '[terms](glossary.md)'
+    agents = (tmp_path / '.bc-agent/AGENTS.md').read_text()
+    assert _module().parse_where_things_go(agents)['glossary'] == 'docs/glossary.md'
+    assert '`../docs/glossary.md`' in (tmp_path / '.bc-agent/references/teach-skill.md').read_text()
+    assert '--move-glossary' not in _run(tmp_path, 'hybrid')

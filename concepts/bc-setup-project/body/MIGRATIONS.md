@@ -2,7 +2,7 @@
 
 This file holds procedures for an existing initialized vault. It is a human-facing reference, not
 an injected agent instruction. The scaffold remains additive: it creates the new form for a new
-vault and reports a manual upgrade note for an existing one, but it does not rewrite live files.
+vault and reports a manual upgrade note for an existing one, but it does not rewrite live files without an explicit migration.
 
 ## Which migrations may apply?
 
@@ -10,6 +10,23 @@ Read `.bc-agent/.scaffold-version` for the agent-concepts version used to create
 Sections that arrived after that version may apply; projects without a stamp predate stamping.
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
+
+## Move the root glossary
+
+Arrived in: unreleased
+
+Check: a code, ops or hybrid project has a root `glossary.md` and no `docs/glossary.md`.
+If both exist, reconcile them by hand. Normal setup keeps the root file.
+
+1. Ask the owner before moving the glossary. With consent, preview with
+   `python3 scaffold.py --root <project> --move-glossary --dry-run` from this skill folder.
+2. Review the file list and rerun without `--dry-run`. This uses `git mv` (a plain move
+   outside Git), updates the glossary row and scaffold pointers in both instruction files,
+   the context map and hybrid adapter, and adjusts relative Markdown links in tracked
+   `.md` files, those pointer files and the glossary itself.
+3. Check unresolved links, other untracked files, symlinks, non-UTF-8 files, bare paths,
+   custom instructions and wikilinks by hand. In Git, review and stage the edits separately;
+   only the move is staged automatically.
 
 ## Remove the retired global search from the vault read path
 

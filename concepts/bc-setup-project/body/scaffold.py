@@ -2580,7 +2580,8 @@ def _rewrite_wikilinks(line: str, location: str, new_file: str, moved_file: bool
     return line, count
 
 
-def _plan_links(root: Path, tracked: list[str], plan: MigrationPlan, dir_moves: dict[str, str]) -> None:
+def _plan_links(root: Path, tracked: list[str], plan: MigrationPlan, dir_moves: dict[str, str],
+                *, wikilinks: bool = True) -> None:
     file_moves = dict(plan.moves)
     # Obsidian resolves a wikilink by bare file name anywhere, or by path suffix.
     by_name: dict[str, list[str]] = {}
@@ -2621,6 +2622,9 @@ def _plan_links(root: Path, tracked: list[str], plan: MigrationPlan, dir_moves: 
                     plan.link_count += 1
                     plan.link_files.add(new_file)
                     changed = True
+            if not wikilinks:
+                lines[number - 1] = line
+                continue
             # After the Markdown links, so a link this produces is not rewritten a second time.
             line, wiki = _rewrite_wikilinks(line, f"{old_file}:{number}", new_file, old_file in file_moves,
                                             by_name, file_moves, plan)
@@ -3113,6 +3117,79 @@ def run_migrate_work_layout(root: Path, apply: bool) -> int:
     return 0
 
 
+def move_glossary(root: Path, dry_run: bool) -> int:
+    old, new = "glossary.md", "docs/glossary.md"
+    if os.path.lexists(root / new) or (root / "docs").is_symlink():
+        print(f"ERROR: {new} already exists or docs is a symlink. Nothing was written.")
+        return 1
+    if not (root / old).is_file() or (root / old).is_symlink():
+        print(f"ERROR: expected a regular {old} at the project root.")
+        return 1
+
+    try:
+        git = _git(root, "rev-parse", "--is-inside-work-tree").stdout.strip() == "true"
+        tracked = set()
+        if git:
+            files = _git(root, "ls-files", "-z")
+            files.check_returncode()
+            tracked = set(files.stdout.split("\0"))
+            if old not in tracked or new in tracked:
+                print(f"ERROR: Git must track {old} and not {new}.")
+                return 1
+        elif os.path.lexists(root / ".git"):
+            print("ERROR: cannot read the Git worktree.")
+            return 1
+
+        pointers = {
+            "AGENTS.md": VISIBLE_ROOT,
+            ".bc-agent/AGENTS.md": VISIBLE_AGENTS.replace("__OPS_KEEP_CURRENT__", "") + HYBRID_TEACH_SECTION
+                                  + where_things_go_table("hybrid"),
+            ".bc-agent/map.md": VISIBLE_MAP,
+            ".bc-agent/references/teach-skill.md": TEACH_ADAPTER_HYBRID,
+        }
+        live = [name for name in tracked | pointers.keys() | {old} if name.endswith(".md")
+                and (root / name).is_file() and (root / name).resolve() == root / name]
+        plan = MigrationPlan()
+        plan.moves.append((old, new))
+        _plan_links(root, live, plan, {}, wikilinks=False)
+        for name in pointers.keys() & set(live):
+            original = (root / name).read_text()
+            text = plan.link_edits.get(name, original)
+            # Upgrade scaffold pointers, not arbitrary examples in custom instructions.
+            for line in pointers[name].splitlines():
+                if "docs/glossary.md" in line:
+                    legacy = line.replace("docs/glossary.md", old)
+                    if name.endswith("teach-skill.md"):
+                        legacy = legacy.replace("the project's `glossary.md`", "the project's root `glossary.md`")
+                    text = text.replace(legacy, line)
+            if name == ".bc-agent/AGENTS.md" and (heading := _WHERE_THINGS_GO_LINE.search(text)):
+                before, section = text[:heading.end()], text[heading.end():]
+                table, sep, after = section.partition("\n## ")
+                table = re.sub(r"(?m)^([ \t]*\|[ \t]*glossary[ \t]*\|[ \t]*`?)glossary\.md(?=`?[ \t]*\|)",
+                               r"\1docs/glossary.md", table)
+                text = before + table + sep + after
+            if text != original:
+                plan.link_edits[name] = text
+
+        print(f"Move {old} to {new}; update: {', '.join(sorted(plan.link_edits)) or 'no references'}.")
+        print("Check other untracked files, symlinks, non-UTF-8 files, bare paths and wikilinks by hand.")
+        if plan.unresolved:
+            print("Unresolved links left unchanged:", ", ".join(plan.unresolved))
+        if dry_run:
+            return 0
+        (root / "docs").mkdir(exist_ok=True)
+        if git:
+            _git(root, "mv", old, new).check_returncode()
+        else:
+            (root / old).rename(root / new)
+        for name, text in plan.link_edits.items():
+            (root / name).write_text(text)
+    except (OSError, UnicodeError, subprocess.CalledProcessError) as exc:
+        print(f"ERROR: glossary migration failed; inspect the project before retrying: {exc}")
+        return 1
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Idempotent: creates only missing files; never deletes, and never "
@@ -3135,6 +3212,8 @@ def main() -> int:
                     help="code/ops/hybrid: add the GitHub Actions gate workflow even without an existing one")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
     migrations = ap.add_mutually_exclusive_group()
+    migrations.add_argument("--move-glossary", action="store_true",
+                            help="move glossary.md to docs/ and update references; preview with --dry-run")
     migrations.add_argument("--migrate-work-layout", action="store_true",
                             help="plan moving legacy 1-planned items to 1-drafts or 1-ready")
     migrations.add_argument("--migrate", action="store_true",
@@ -3154,12 +3233,16 @@ def main() -> int:
     if not root.is_dir():
         print(f"ERROR: root is not a directory: {root}")
         return 1
+    if args.move_glossary:
+        if args.apply or args.add_github_actions:
+            ap.error("--move-glossary does not take --apply or --add-github-actions")
+        return move_glossary(root, args.dry_run)
     if args.migrate_work_layout:
         if args.dry_run and args.apply:
             ap.error("choose --dry-run or --apply, not both")
         return run_migrate_work_layout(root, args.apply)
     if args.slug is None:
-        ap.error("--slug is required except with --migrate-work-layout")
+        ap.error("--slug is required except with --migrate-work-layout or --move-glossary")
     slug = args.slug.strip()
     if not slug or slug != slug.lower() or " " in slug:
         print(f"ERROR: slug must be lower-case kebab with no spaces: {slug!r}")
@@ -3176,6 +3259,10 @@ def main() -> int:
         return 1
     if args.archetype is None:
         args.archetype = "code"
+
+    if (args.archetype in VISIBLE_ARCHETYPES and (root / "glossary.md").is_file()
+            and not os.path.lexists(root / "docs/glossary.md")):
+        print("Keeping glossary.md. With owner approval, use --move-glossary to move it to docs/glossary.md.")
 
     if (args.archetype in VISIBLE_ARCHETYPES and (root / "work/1-planned").is_dir()
             and not (root / "work/1-drafts").is_dir() and not (root / "work/1-ready").is_dir()):

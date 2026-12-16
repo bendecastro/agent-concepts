@@ -22,7 +22,9 @@ Reviewed by: pi · anthropic/claude-opus-5-5:medium
   Review: changes requested by bc-drain-reviewer 2026-12-16
   Review: approved by bc-drain-reviewer 2026-12-16
   Gate: pass driver pre-review gate (setup and wiki tests 265 passed) at 9786a936 2026-12-16
-- [ ] Migration in `bc-setup-project/body/MIGRATIONS.md` + `scaffold.py`: on re-run, offer to `git mv glossary.md docs/glossary.md`, update the table row and links; never without consent; tests.
+- [x] Migration in `bc-setup-project/body/MIGRATIONS.md` + `scaffold.py`: on re-run, offer to `git mv glossary.md docs/glossary.md`, update the table row and links; never without consent; tests.
+  Review: approved by bc-drain-reviewer 2026-12-16
+  Gate: pass driver pre-review gate (setup tests 277 passed) at 394802ad 2026-12-16
 
 ## Outcome
 
