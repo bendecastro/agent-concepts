@@ -3422,4 +3422,4 @@ The planner keeps blocked scope in the original draft and asks the slicer what c
 Sample reader passed 4 of 4 [fixture tests](../concepts/bc-setup-project/tests/test_dashboard_shelf.py). Restoring the last item still needs v3 for history. [Deployed reader verification](../docs/guides/workflows.md#shelf-acceptance-checklist-for-maintainers) remains with adopting projects.
 
 ## [2026-12-16] lint | Warn for deploy links into another machine's system folders
-Synced skills folders hold links into /usr/share/omarchy that resolve only on omarchy; lint now warns for absolute links outside the home folder and keeps errors for dangling links inside it, so the full gate can run on the mac and beelink.
+Synced skills folders can hold links into one machine's system packages (under /usr/share) that resolve only there; lint now warns for absolute links outside the home folder and keeps errors for dangling links inside it, so the full gate can run on other machines.
