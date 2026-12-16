@@ -13,5 +13,7 @@ python3 scripts/lint.py
 python3 scripts/portability-check.py
 # Real tests only: the practice projects under find-bugs and bc-council-challenge-plan fail on
 # purpose (skills train on them), so they are never collected here.
-mapfile -t tests < <(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')
+# A read loop, not mapfile: macOS ships bash 3.2, which has no mapfile.
+tests=()
+while IFS= read -r test; do tests+=("$test"); done < <(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')
 "${pytest_cmd[@]}" -q "${tests[@]}"
