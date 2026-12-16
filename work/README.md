@@ -34,6 +34,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 8 | [277-plan-check-needs-state-model-marker](1-drafts/277-plan-check-needs-state-model-marker.md) | draft | — | — | The state-model paragraph exists, but a planner under time pressure skips it silently: in one session 7 of 10 plans were blocked in the first plan review and 5… | 0/2 |
 | 9 | [278-shared-contract-before-parallel-replans](1-drafts/278-shared-contract-before-parallel-replans.md) | draft | — | — | Six planners replanned six linked items in parallel, each allowed to edit only its own file. | 0/2 |
 | 10 | [279-plan-fixes-go-in-executed-text](1-drafts/279-plan-fixes-go-in-executed-text.md) | draft | — | — | A driver wrote two reviewer-named plan fixes into the item's notes and a parenthetical. | 0/2 |
+| 11 | [281-no-shelf-means-migrate-not-drop](1-drafts/281-no-shelf-means-migrate-not-drop.md) | draft | — | — | In a project without `work/1-shelved/`, an agent asked to shelve ten drafts moved them to the dropped folder with the note "Shelved by the owner". | 0/2 |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 194

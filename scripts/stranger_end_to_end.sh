@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pi stranger end-to-end test: install this checkout into a sandbox with no private config,
 # then set up, plan and build a generated fixture repository, and stop a review loop. See stranger-end-to-end.md.
-# Usage: EVIDENCE=/abs/new/dir MODEL=provider/id THINKING=low scripts/stranger_end_to_end.sh
+# Usage: EVIDENCE=/abs/new/dir [MODEL=provider/id THINKING=low] scripts/stranger_end_to_end.sh
 # Optional: STRANGER_AUTH (Pi auth.json to copy the MODEL provider's credential from);
 # STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the README's npm:agent-concepts);
 # STRANGER_SOURCE=npm STRANGER_VERSION=X.Y.Z installs that published version from npm (the release soak, releasing.md).
@@ -9,6 +9,12 @@
 # Runs about 30 minutes: start it detached from the main checkout with a completion wake, not inside a
 # subagent worktree, whose timeout removes the directory mid-run.
 set -euo pipefail
+# MODEL and THINKING default to consumer_model and thinking in the private pressure-test config, when present.
+PT_CONFIG=${AGENT_CONCEPTS_PRESSURE_TEST:-$HOME/.config/agent-concepts/pressure-test.json}
+if [[ -z "${MODEL:-}" || -z "${THINKING:-}" ]] && [[ -f "$PT_CONFIG" ]]; then
+  MODEL=${MODEL:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("consumer_model",""))' "$PT_CONFIG")}
+  THINKING=${THINKING:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("thinking",""))' "$PT_CONFIG")}
+fi
 : "${EVIDENCE:?Set an absolute evidence path}" "${MODEL:?Set provider/model}" "${THINKING:?Set effort}"
 [[ "$EVIDENCE" = /* ]] || { echo "EVIDENCE must be an absolute path" >&2; exit 2; }
 [[ ! -e "$EVIDENCE" ]] || { echo "EVIDENCE must be a new folder; $EVIDENCE already exists" >&2; exit 2; }

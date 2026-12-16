@@ -3432,3 +3432,6 @@ Both items landed and passed the full gate at 9778a6f3 (1161 passed). Shelving n
 
 ## [2026-12-16] implement | Prepare 0.16.8
 [Release audit](../docs/research/2026-12-16-release-audit-0.16.8.md) found no blockers. Updated the release version, plugin manifests, migration markers, install examples and changelog for shelving and glossary migration.
+
+## [2026-12-16] implement | stranger test model defaults; file 281
+`stranger_end_to_end.sh` defaults MODEL and THINKING from the private pressure-test config. Filed draft 281 (a missing shelf means migrate or ask, never drop) from a self-improve reflection.
