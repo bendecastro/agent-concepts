@@ -18,3 +18,4 @@ The dashboard writes this file when the owner reorders open work items; agents f
 8. 278-shared-contract-before-parallel-replans
 8. 279-plan-fixes-go-in-executed-text
 8. 281-no-shelf-means-migrate-not-drop
+8. 282-plan-to-pipeline-survey-mode

@@ -3435,3 +3435,6 @@ Both items landed and passed the full gate at 9778a6f3 (1161 passed). Shelving n
 
 ## [2026-12-16] implement | stranger test model defaults; file 281
 `stranger_end_to_end.sh` defaults MODEL and THINKING from the private pressure-test config. Filed draft 281 (a missing shelf means migrate or ask, never drop) from a self-improve reflection.
+
+## [2026-12-16] implement | draft 282 plan-to-pipeline survey mode
+Filed owner grill decisions: grill by default when present, survey mode (pick and go), cohesive draft/ready edits, map decided out loud.

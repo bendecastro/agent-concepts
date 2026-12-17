@@ -35,6 +35,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 9 | [278-shared-contract-before-parallel-replans](1-drafts/278-shared-contract-before-parallel-replans.md) | draft | — | — | Six planners replanned six linked items in parallel, each allowed to edit only its own file. | 0/2 |
 | 10 | [279-plan-fixes-go-in-executed-text](1-drafts/279-plan-fixes-go-in-executed-text.md) | draft | — | — | A driver wrote two reviewer-named plan fixes into the item's notes and a parenthetical. | 0/2 |
 | 11 | [281-no-shelf-means-migrate-not-drop](1-drafts/281-no-shelf-means-migrate-not-drop.md) | draft | — | — | In a project without `work/1-shelved/`, an agent asked to shelve ten drafts moved them to the dropped folder with the note "Shelved by the owner". | 0/2 |
+| 12 | [282-plan-to-pipeline-survey-mode](1-drafts/282-plan-to-pipeline-survey-mode.md) | draft | — | — | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | — |
 
 - [Ideas](0-ideas.md): 17, no review recorded
 - [Done](3-done/): 194
