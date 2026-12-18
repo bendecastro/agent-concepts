@@ -3,6 +3,7 @@
 Why: The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit drafts and ready items so the plan is cohesive… consider a map." Two gaps cause this. First, since 2026-12-14 (`f976bdc5`, "Evidence before questions") the skill interviews only on request, so the owner has to ask for the grill every time, even though it used to run by default. Second, the skill needs a named source: it has no mode that surveys the backlog and picks what to plan. Merged in (owner's triage, 2026-12-16): 277 (planners silently skip the state model: 7 of 10 plans blocked in one session, recurring) and the simple half of 278 (six parallel planners of linked items produced six of nine blockers). Each change touches the same skill, so one planning pass and one pressure cycle cover them.
 Done when: decisions 1–7 below are in `concepts/bc-plan-to-pipeline/body/` (and the state-model refusal in `bc-code-review`) with their reasons, `CONCEPT.md` records them, and paired pressure runs (blind vs with skill, pressure-test model) hold for each rule branch the Steps list, including an away fixture.
 Stage: next
+Held by: pi 2026-12-18-drain since 2026-12-18 03:16 UTC
 Blocked by: 283-weigh-additions, 285-idea-to-draft-station
 Kind: concept
 Source: bc-plan-to-pipeline (owner grill 2026-12-16); merges 277-plan-check-needs-state-model-marker and 278-shared-contract-before-parallel-replans
