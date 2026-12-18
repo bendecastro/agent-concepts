@@ -4,6 +4,7 @@ Why: Agents add machinery one reasonable piece at a time: a rule from one incide
 Done when: `bc-minimal-solution-ladder` holds the general rule for any addition; `bc-code-review` and `bc-prompting-agents` load it at the moment they decide an addition; the kernel carries a one-sentence pointer; paired pressure tests hold on the four fixtures in Steps; the skill is redeployed.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 02:30 UTC
+Replanning: step 2 pressure did not hold through rounds 2-4 (fixture fairness and reviewer branch d) — decides: agent
 Blocked by: nothing
 Kind: concept
 Source: bc-plan-to-pipeline (owner grill 2026-12-16)
@@ -50,3 +51,7 @@ Owner decisions, 2026-12-16 (answers `b`, then `yes` to the ladder-as-home desig
 ## Outcome
 
 _To be filled when finished or dropped._
+
+## Replan notes
+
+- 2026-12-18 request drain-2026-12-18, replan 1, phase planner, input revision: worktree item-283-weigh-additions over 55cf7699 plus rounds 2-4 evidence (handoffs 283-build, 283-rework-1, 283-rework-2). Proposed action: revise the plan for fixture fairness (explicit prevention requests), the restructured ladder section, and the reviewer branch (a suggested heavy form is still weighed), then independent plan check.
