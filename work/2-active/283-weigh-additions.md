@@ -12,7 +12,7 @@ Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Plan review: approved by bc-drain-reviewer (plan check, corrected candidate) 2026-12-18
-Rounds: 0 blocking reviews, 1 replans
+Rounds: 1 blocking reviews, 1 replans
 State model: none, instruction text only; no stored state or events
 Weight: overengineering recurs in every planning batch (6 of 12 drafts shrank or dropped on 2026-12-16) → one section in an existing skill, two loader sentences, one kernel pointer; no new skill
 
