@@ -3447,3 +3447,6 @@ Plan checks (reviewer, re-reviewer on fallback after Codex quota, fix-verifier) 
 
 ## [2026-12-18] implement | intake station planned (285, 282 replan, 286)
 Owner grill: bc-triage widens into bc-idea-to-draft (idea→draft, light grill, Settled/Open questions), survey loads it, then stations renamed to bc-draft-to-ready / bc-ready-to-done. Plan check + recheck (Claude fallback for Codex quota) approved all three; queued 285 → 282 → 286.
+
+## [2026-12-18] implement | 274 four one-sentence rules
+Exit code before commit (kernel, 112 lines kept), real-sample fixtures (bc-tdd), plan fixes in builder text (bc-code-review review-loops), exit-marker waits (pressure-test harness guide). Reading checks 3 of 3 written; lint 0 ERROR.

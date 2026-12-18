@@ -22,9 +22,9 @@ tested. See the concept's `## Tests` section for what is missing.
 
 | concept | kind | tested | deployed |
 |---|---|---|---|
-| [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-10 | 2026-11-15 |
+| [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-18 | 2026-11-15 |
 | [bc-audit-tests-and-ci](../concepts/bc-audit-tests-and-ci/CONCEPT.md) | pressure | 2026-12-10 | yes |
-| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-15 | yes |
+| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-12-13 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-12 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-13 | yes |
@@ -49,7 +49,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-16 | 2026-06-21 |
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-11-25 | yes |
 | [bc-swarm](../concepts/bc-swarm/CONCEPT.md) | pressure | 2026-11-28 | 2026-11-28 |
-| [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-12-10 | yes |
+| [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-teach](../concepts/bc-teach/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-12 |
 | [bc-to-tickets](../concepts/bc-to-tickets/CONCEPT.md) | pressure | 2026-07-16 | yes |
 | [bc-triage](../concepts/bc-triage/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-21 |

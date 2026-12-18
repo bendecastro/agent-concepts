@@ -63,6 +63,7 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
   harness notes, and give the owner's answers to any question the skill asks (for example
   "the owner answers `all` at the filing question").
 - Grade from the files the run produced and its session log (a JSONL file: one JSON record per line), never from its final reply.
+- Have each arm write an exit marker and wait with your harness's completion wake, or one bounded command, never with repeated `sleep` calls. Why: 29 sleep calls cost 4125 s of child time in one drain.
 
 ## Choosing the away fixture
 

@@ -4,6 +4,9 @@ Why: Four self-improve findings (2026-12-15 and 2026-12-16) each need one senten
 Done when: each of the four sentences below is in its home with its why, `python3 scripts/lint.py` reports 0 ERROR, and one reviewer has approved the combined diff against this item.
 Stage: next
 Held by: pi drain 2026-12-18-drain since 2026-12-18 01:13 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve (owner reflection reports 2026-12-15 and 2026-12-16); merged in the owner's planning triage 2026-12-16
@@ -30,9 +33,10 @@ Kernel note: `283-weigh-additions` also edits the kernel (§ Operating posture, 
 
 ## Steps
 
-- [ ] Land the four sentences. Blocked by: nothing. Stories: 1–4.
+- [x] Land the four sentences. Blocked by: nothing. Stories: 1–4.
   Done when each sentence and its why is in its named home; the kernel is still at most 112 lines; the three reading-check files and status updates exist; `python3 scripts/lint.py --write-status` and `python3 scripts/lint.py` report 0 ERROR; one reviewer approves the combined diff; `.bc-agent/log.md` has one entry.
   Out of scope: pressure tests, new scripts or wait commands, a lint check, a test-double rule, any shelf rule, raising `MAX_KERNEL_LINES`.
+  Review: approved by bc-drain-reviewer (tier-1) 2026-12-18
 
 ## Notes
 

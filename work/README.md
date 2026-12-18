@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [269-flag-bodies-changed-after-tested](2-active/269-flag-bodies-changed-after-tested.md) | active | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
-| 2 | [274-one-sentence-rules-batch](2-active/274-one-sentence-rules-batch.md) | active | — | — | Four self-improve findings (2026-12-15 and 2026-12-16) each need one sentence, not a mechanism. | 0/1 |
+| 2 | [274-one-sentence-rules-batch](2-active/274-one-sentence-rules-batch.md) | active | — | — | Four self-improve findings (2026-12-15 and 2026-12-16) each need one sentence, not a mechanism. | 1/1 |
 | 3 | [275-landed-packet-worktree-removal](2-active/275-landed-packet-worktree-removal.md) | active | — | — | One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). | 0/1 |
 | 4 | [285-idea-to-draft-station](2-active/285-idea-to-draft-station.md) | active | — | 282-plan-to-pipeline-survey-mode, 286-rename-stations | The factory has a station for draft→ready (`bc-plan-to-pipeline`) and one for ready→done (`bc-pipeline-to-done`), but none for idea→draft. | 0/3 |
 | 5 | [283-weigh-additions](1-ready/283-weigh-additions.md) | ready | — | 282-plan-to-pipeline-survey-mode | Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. | 0/2 |

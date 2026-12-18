@@ -15,7 +15,7 @@ After each **blocking review** (one with Critical or Important findings) of the 
 - **failed fix:** a finding an earlier round named, still reachable;
 - **new sequence:** a path no earlier round named (a state, event, ordering, writer or version pairing nobody modelled).
 
-For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule and per-item cap, not implementation fixer counts. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority.
+For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule and per-item cap, not implementation fixer counts. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority. A fix to a plan goes in the text a builder executes (Requirements, a step or the step's Done when); notes only record the history. Why: a builder follows Requirements and Done when, so fixes placed in notes were rejected for placement alone.
 
 For implementation and other review loops, apply these stops:
 

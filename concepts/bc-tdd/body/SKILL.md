@@ -129,6 +129,7 @@ After the current cycle is green, look for [refactor candidates](refactoring.md)
 [ ] Test describes behavior, not implementation; source/config scans are labelled lints
 [ ] Plausible regression named; RED failed for that reason (confirm-red.py or behavioral mutation); both RED/GREEN runs recorded
 [ ] Independent oracle; fixtures preserve the claimed failure mode
+[ ] A test of code that reads a real project file includes at least one sample copied from that file (why: fixtures missing the blank line every real entry has broke a closeout check on first use)
 [ ] Test uses public interface only
 [ ] Test would survive an internal refactor
 [ ] No call-count / mock-invocation assertions on internals
