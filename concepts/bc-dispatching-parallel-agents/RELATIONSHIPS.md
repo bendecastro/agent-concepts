@@ -11,7 +11,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- depends on `bc-pipeline-to-done`'s contract — required, when a packet removes or renames a user-visible name.
+- depends on `bc-ready-to-done`'s contract — required, when a packet removes or renames a user-visible name.
   The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
   Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
 

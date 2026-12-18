@@ -17,9 +17,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Apply shared naming criteria without changing the surrounding workflow gates.
   Source: [bc-brainstorming/body/SKILL.md](../bc-brainstorming/body/SKILL.md)
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when choosing domain or public code names, or renaming or retiring a term.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when choosing domain or public code names, or renaming or retiring a term.
   Apply shared naming criteria without changing the surrounding workflow gates.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md)
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when choosing domain or public code names.
   Apply shared naming criteria without changing the surrounding workflow gates.

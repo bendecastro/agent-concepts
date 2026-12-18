@@ -36,7 +36,7 @@ def run_driver(tmp_path, replies, phase="plan"):
     env = {**os.environ, "STRANGER_CLAUDE": str(fake), "STRANGER_LOG_DIR": str(tmp_path / "logs"),
            "MODEL": "claude-haiku-5-5", "EFFORT": "low", "FAKE_DIR": str(tmp_path),
            "FAKE_REPLIES": json.dumps(replies), "TMPDIR": str(scratch_tmp)}
-    proc = subprocess.run([sys.executable, str(DRIVER), phase, "/bc-plan-to-pipeline Plan it",
+    proc = subprocess.run([sys.executable, str(DRIVER), phase, "/bc-draft-to-ready Plan it",
                            "Use the proposed layout.", "20"],
                           cwd=tmp_path, env=env, capture_output=True, text=True, timeout=30)
     calls = [json.loads(line) for line in (tmp_path / "calls.jsonl").read_text().splitlines()]
@@ -48,7 +48,7 @@ def test_driver_resumes_the_session_with_each_scripted_answer(tmp_path):
     proc, calls = run_driver(tmp_path, [["Which layout?", False], ["Is that okay?", False], ["Done.", False]])
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert [c[c.index("-p") + 1] for c in calls] == [
-        "/bc-plan-to-pipeline Plan it", "Use the proposed layout.", "Yes, that's fine. Go ahead."]
+        "/bc-draft-to-ready Plan it", "Use the proposed layout.", "Yes, that's fine. Go ahead."]
     first = calls[0]
     for flag, value in (("--model", "claude-haiku-5-5"), ("--effort", "low"),
                         ("--output-format", "stream-json"), ("--permission-mode", "bypassPermissions")):

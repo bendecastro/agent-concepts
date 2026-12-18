@@ -1,6 +1,6 @@
 ---
 name: bc-setup-project
-description: Scaffold a project's agent workspace (visible work/ and docs/ folders plus .bc-agent/ mechanics, or a .bc-agent vault for learning/knowledge) and a repo-root AGENTS.md so a repo is ready for the plan→issues→drain workflow. Run once per project before /bc-plan-to-pipeline.
+description: Scaffold a project's agent workspace (visible work/ and docs/ folders plus .bc-agent/ mechanics, or a .bc-agent vault for learning/knowledge) and a repo-root AGENTS.md so a repo is ready for the plan→issues→drain workflow. Run once per project before /bc-draft-to-ready.
 disable-model-invocation: true
 argument-hint: "[project-slug] (defaults to the repo directory name)"
 ---
@@ -39,7 +39,7 @@ Modes:
 - **Migration assist**: for old/messy projects, propose how existing docs/files could seed the roles in the "Where things go" table (learning/knowledge: `.bc-agent/`); move/copy files only after explicit approval.
 
 Archetypes:
-- **code** — default project execution workspace: work items (a plan or feature is one item), decision records, research including architecture reviews, validation, commands, architecture-runway nudge tracking, `/bc-plan-to-pipeline` → `/bc-pipeline-to-done`.
+- **code** — default project execution workspace: work items (a plan or feature is one item), decision records, research including architecture reviews, validation, commands, architecture-runway nudge tracking, `/bc-draft-to-ready` → `/bc-ready-to-done`.
 - **ops** — operational/system workspace: the code layout plus `docs/components/` (verified state of real systems); findings go to `docs/research/`, plans are work items, and open questions are work-item steps, planned items or ideas lines (the rule is in the generated `.bc-agent/AGENTS.md`); evidence before plan.
 
 ### Learning archetype adapter
@@ -120,7 +120,7 @@ Archetypes:
 
 7. **Fill validation and layout from recon; apply upgrade notes.** For an existing code, ops or hybrid project, read [existing-project-validation.md](existing-project-validation.md). For any gate installation, including a gate-only request, read `GATE_SCRIPT` and the Full gate section of `VALIDATION` in [scaffold.py](scaffold.py) and adapt that template. In the summary, name the failed input or condition; a stage name, “check failed” or an exit status alone is not a reason. On a new project the stub stays red until the first real test or build command lands; never turn it green with a no-op.
 
-8. **Wire publish authorization (offer).** `/bc-pipeline-to-done` needs this repo authorized in `publish.yaml` for AFK push. Detect the remote (`git remote get-url origin`). Draft a repo-specific allow rule following the existing publish-policy schema, with `paths`/`remotes` filled from this repo. Show it to the user and **offer to append it** to `~/.config/agent-concepts/publish.yaml` after they confirm. Never push that change (self-amendment immunity) — leave the user to push it. If they decline, record a line in `work/0-ideas.md` for the visible layout, or `tasks/parking-lot.md` for legacy learning/knowledge vaults.
+8. **Wire publish authorization (offer).** `/bc-ready-to-done` needs this repo authorized in `publish.yaml` for AFK push. Detect the remote (`git remote get-url origin`). Draft a repo-specific allow rule following the existing publish-policy schema, with `paths`/`remotes` filled from this repo. Show it to the user and **offer to append it** to `~/.config/agent-concepts/publish.yaml` after they confirm. Never push that change (self-amendment immunity) — leave the user to push it. If they decline, record a line in `work/0-ideas.md` for the visible layout, or `tasks/parking-lot.md` for legacy learning/knowledge vaults.
 
 For step 9, `wiki_lint.py`, `INSTALL-TIMER.md` and `runner/` sit next to the installed `bc-wiki-maintain`
 `SKILL.md`. It loads only by command, so it is not in your skills list; find it from `<dir>`, the
@@ -159,7 +159,7 @@ Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkou
       record one line in the vault's `log.md` saying why the timer was not installed, and
       commit it with the scaffold. This is a setup decision, not a parking-lot TODO.
 
-10. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-idea-to-draft` on existing ideas and issues or `/bc-plan-to-pipeline` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-pipeline-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
+10. **Close out.** Point at the created files, name each starter item filed, and note the wiki-maintain timer offer outcome and any migration plan. For existing code, ops and hybrid projects, record the actual local gate result and name each unresolved gate, validation (including Release) or file-layout gap as a concrete owner action. Next steps for the user: run `/bc-idea-to-draft` on existing ideas and issues or `/bc-draft-to-ready` for a new feature; use `/bc-prototype` or `/bc-improve-codebase-architecture` when planning needs evidence/runway; then `/bc-ready-to-done` to execute. Commit the scaffold (it's the user's repo — stage the new files explicitly, concise message; don't sweep unrelated drift). <!-- trigger-allow: setup recommends evidence tools for future planning; the planning pipeline does not trigger setup -->
 
 ## Optional GitHub default-branch protection
 

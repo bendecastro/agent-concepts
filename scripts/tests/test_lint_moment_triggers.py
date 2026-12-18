@@ -93,10 +93,10 @@ def test_ignores_undeployed_body(workspace):
 
 
 @pytest.mark.parametrize(("phrase", "owner"), [
-    ("BEFORE PLANNING", "bc-plan-to-pipeline"),
-    ("When planning", "bc-plan-to-pipeline"),
-    ("during a drain", "bc-pipeline-to-done"),
-    ("while draining", "bc-pipeline-to-done"),
+    ("BEFORE PLANNING", "bc-draft-to-ready"),
+    ("When planning", "bc-draft-to-ready"),
+    ("during a drain", "bc-ready-to-done"),
+    ("while draining", "bc-ready-to-done"),
 ])
 def test_checks_nested_bodies_and_reports_the_phrase_as_written(workspace, phrase, owner):
     concept, check = workspace

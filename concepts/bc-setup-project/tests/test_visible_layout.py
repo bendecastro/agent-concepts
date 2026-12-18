@@ -183,20 +183,20 @@ def _base_scaffold(tmp_path):
     base = tmp_path / 'base_scaffold.py'
     # Normalize the intentional skill renames, guide move and executor preflight guidance
     # changes before comparing the otherwise unchanged vault output.
-    renamed = shown.stdout.replace(b'bc-plan-to-' + b'issues', b'bc-plan-to-pipeline')
-    renamed = renamed.replace(b'bc-drain-' + b'issues', b'bc-pipeline-to-done')
+    renamed = shown.stdout.replace(b'bc-plan-to-' + b'issues', b'bc-draft-to-ready')
+    renamed = renamed.replace(b'bc-drain-' + b'issues', b'bc-ready-to-done')
     renamed = renamed.replace(b'$AGENT_CONCEPTS/docs/' + b'pipeline.md', b'$AGENT_CONCEPTS/docs/guides/pipeline.md')
     renamed = re.sub(
         rb'- \*\*Authorization\.\*\* The executor\'s preflight[^\n]*\n(?:  [^\n]*\n)+',
-        b'- **Authorization.** Follow `/bc-pipeline-to-done` preflight for the target-branch push, including its\n'
+        b'- **Authorization.** Follow `/bc-ready-to-done` preflight for the target-branch push, including its\n'
         b'  local-only fallback. Claim refs and issue mutations need separate authorization.\n',
         renamed, count=1)
     renamed = renamed.replace(
         b'Confirm this repo is authorized in `policies/publish.yaml` before the first AFK drain.',
-        b'Follow `/bc-pipeline-to-done` preflight before the first AFK drain.')
+        b'Follow `/bc-ready-to-done` preflight before the first AFK drain.')
     renamed = renamed.replace(
-        b"authorize this repo in policies/publish.yaml if you'll run /bc-pipeline-to-done AFK; ",
-        b'follow /bc-pipeline-to-done preflight before an AFK drain; ')
+        b"authorize this repo in policies/publish.yaml if you'll run /bc-ready-to-done AFK; ",
+        b'follow /bc-ready-to-done preflight before an AFK drain; ')
     renamed = renamed.replace(b'issue-' + b'slicing', b'bc-plan-slicing')
     # Every public skill gained the bc- prefix (2026-11-25, decision 0001).
     public = json.loads((SCAFFOLD.parents[3] / 'concepts/public-skills.json').read_text())['skills']
@@ -229,7 +229,7 @@ def test_vault_executor_defers_publish_authority_to_pipeline_preflight(tmp_path,
     output = _run(tmp_path, archetype)
     workflow = (tmp_path / '.bc-agent/conventions/planning-workflow.md').read_text()
     authorization = workflow.split('- **Authorization.** ', 1)[1].split('- **Validation gate.**', 1)[0]
-    assert 'Follow `/bc-pipeline-to-done` preflight' in authorization
+    assert 'Follow `/bc-ready-to-done` preflight' in authorization
     assert 'local-only fallback' in authorization
     assert 'Claim refs and issue mutations need separate authorization.' in authorization
     assert 'publish.yaml' not in authorization
@@ -1033,8 +1033,8 @@ def test_scaffold_documents_ready_folders_and_waiting_lines(tmp_path, archetype)
     assert 'only for an already-stated recommendation' in work
     assert 'and no `Replanning:`' in work
     assert 'including an eligible recorded delegation' in readme
-    assert 'bc-pipeline-to-done' in work
-    assert 'bc-pipeline-to-done' in readme
+    assert 'bc-ready-to-done' in work
+    assert 'bc-ready-to-done' in readme
 
 
 @pytest.mark.parametrize('archetype', VISIBLE)

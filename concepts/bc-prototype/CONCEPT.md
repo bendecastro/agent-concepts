@@ -14,7 +14,7 @@ User-invoked throwaway exploration step for design uncertainty: build a small ru
 - **Verdict follows the project’s record home (item 222).** The dated research folder is the scaffold default. Keep the verdict in the project’s own research or decision record otherwise; the scratch prototype is not a requirements source. [Pressure results](tests/pressure-existing-verdict-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** File a picked prototype follow-up in work-drafts before planning it; the verdict itself does not make an item ready.
-- **Loads `bc-file-findings` when the verdict becomes project work (2026-11-28, item 056-file-findings-module).** The follow-up item is filed through the module (`Source: prototype`, citing the writeup), which then runs `/bc-plan-to-pipeline` on it.
+- **Loads `bc-file-findings` when the verdict becomes project work (2026-11-28, item 056-file-findings-module).** The follow-up item is filed through the module (`Source: prototype`, citing the writeup), which then runs `/bc-draft-to-ready` on it.
 - **Loads `bc-safe-runs` (2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback for running code.
 
 - **Question-first.** The artifact shape follows the question; otherwise prototypes become mini-features.
@@ -27,7 +27,7 @@ User-invoked throwaway exploration step for design uncertainty: build a small ru
 ## Provenance
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) — upstream Matt Pocock `prototype/SKILL.md` captured 2026-06-21.
-- `concepts/bc-plan-to-pipeline/` — optional pre-PRD evidence step when grilling exposes design uncertainty.
+- `concepts/bc-draft-to-ready/` — optional pre-PRD evidence step when grilling exposes design uncertainty.
 
 ## Tests
 

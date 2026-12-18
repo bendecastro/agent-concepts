@@ -1,6 +1,6 @@
 ---
 name: bc-council-challenge-plan
-description: "Challenge a plan or PRD through the advisor council before it is sliced: one scout maps the code the plan touches, every council advisor attacks a dealt part of the plan for wrong premises, missing cases, cheaper paths and risky order, they attack each other's objections, the owner is grilled only on the surviving ones, the answers are written into the plan, then bc-plan-to-pipeline slices it as a settled source. Use when the user says bc-council-challenge-plan or asks the council to challenge a plan. Pi only: runs on bc-council-mode, which needs the pi-subagents `subagent` tool."
+description: "Challenge a plan or PRD through the advisor council before it is sliced: one scout maps the code the plan touches, every council advisor attacks a dealt part of the plan for wrong premises, missing cases, cheaper paths and risky order, they attack each other's objections, the owner is grilled only on the surviving ones, the answers are written into the plan, then bc-draft-to-ready slices it as a settled source. Use when the user says bc-council-challenge-plan or asks the council to challenge a plan. Pi only: runs on bc-council-mode, which needs the pi-subagents `subagent` tool."
 disable-model-invocation: true
 argument-hint: "<plan or PRD path>"
 ---
@@ -12,7 +12,7 @@ This skill joins four skills and copies none. Load all four before starting:
 - `bc-council-chain`: the council steps every chain shares (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and the parts a chain must define.
 - `bc-council-mode`: how to brief, launch, relay to and resume advisors, and the pass cap.
 - `bc-grilling`: how to ask the owner one question at a time, recommended answer first.
-- `bc-plan-to-pipeline`: the hand-off at the end, in its settled-source mode.
+- `bc-draft-to-ready`: the hand-off at the end, in its settled-source mode.
 
 The parent is the plan itself: its path is the argument. Run the `bc-council-chain` steps in order, then the grill, the plan edits, the report and the hand-off below, without stopping between them; the owner is asked only the questions those skills and this file require (the roster question, the surviving objections). Why: a challenge that stops after a pass has changed nothing the owner can use. This file defines only the parts that recipe leaves to the chain. Where this file is silent, those skills decide.
 
@@ -75,4 +75,4 @@ Write the report to the run directory: per objection, its kind, quoted plan line
 
 ## Hand-off
 
-Run `bc-council-chain`'s cleanup. Then run `/bc-plan-to-pipeline` on the edited plan in its settled-source mode. Pass it the owner's answers from the grill as settled, so it asks only the questions the plan still leaves open and none the owner has already answered. Why: the owner should never be asked the same question twice.
+Run `bc-council-chain`'s cleanup. Then run `/bc-draft-to-ready` on the edited plan in its settled-source mode. Pass it the owner's answers from the grill as settled, so it asks only the questions the plan still leaves open and none the owner has already answered. Why: the owner should never be asked the same question twice.

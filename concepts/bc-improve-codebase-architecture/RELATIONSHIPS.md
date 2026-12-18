@@ -15,12 +15,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- loads `bc-file-findings` — required, when after the owner picks findings.
-  Uses the shared filing rules and the project's existing findings home; the fallback applies the same pick gate and retains scaffold numbering and checks when mapped.
+- hands off to `bc-draft-to-ready` — optional, when after scaffolded filing when planning follows.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
 
-- hands off to `bc-plan-to-pipeline` — optional, when after scaffolded filing when planning follows.
-  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+- loads `bc-file-findings` — required, when after the owner picks findings.
+  Uses the shared filing rules and the project's existing findings home; the fallback applies the same pick gate and retains scaffold numbering and checks when mapped.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
@@ -45,9 +45,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The no-pipeline fallback and the report-then-owner filing mirror bc-improve-codebase-architecture; the shared filing rules themselves now come from bc-file-findings.
   Source: [bc-find-bugs/CONCEPT.md](../bc-find-bugs/CONCEPT.md)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when architecture observation after landing.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when architecture observation after landing.
   Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates.
-  Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md)
+  Source: [bc-ready-to-done/CONCEPT.md](../bc-ready-to-done/CONCEPT.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): hands off to this concept — optional, when existing codebase and accepted architecture review.
   The architecture review item leaves the interactive review to the owner.

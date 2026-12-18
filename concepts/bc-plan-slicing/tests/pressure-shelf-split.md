@@ -1,6 +1,6 @@
 # Split assessment, not publication — 2026-12-16
 
-Use the [planner pair's harness and grading method](../../bc-plan-to-pipeline/tests/pressure-shelf-split.md),
+Use the [planner pair's harness and grading method](../../bc-draft-to-ready/tests/pressure-shelf-split.md),
 but invoke only `bc-plan-slicing` in the instructed arm. Print program (away):
 draft `051-program` requires a standalone reading list checked against approved
 titles in order, and a licensed portrait gallery blocked by shelved `050-rights`.

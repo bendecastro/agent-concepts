@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-draft-to-ready`'s contract — required, when project has a Where things go table.
+  The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
+  Source: [body/scaffold.py](body/scaffold.py)
+
 - hands off to `bc-idea-to-draft` — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
   The issue triage item leaves the interactive disposition of open issues to the owner.
   Source: [body/starter-items.md](body/starter-items.md#issue-triage)
@@ -43,12 +47,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The guardrails items defer sourced stack checks and baseline measurement until the item is executed; for a new project, limits wait until the first code exists.
   Source: [body/starter-items.md](body/starter-items.md#guardrails-setup-checks)
 
-- depends on `bc-pipeline-to-done`'s contract — required, when generated execution guidance for vault archetypes or shelf moves in visible layouts.
+- depends on `bc-ready-to-done`'s contract — required, when generated execution guidance for vault archetypes or shelf moves in visible layouts.
   Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing.
-  Source: [body/scaffold.py](body/scaffold.py)
-
-- depends on `bc-plan-to-pipeline`'s contract — required, when project has a Where things go table.
-  The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
 - adapts `bc-safe-runs` — required, when visible-layout scaffold writes its full gate invocation guidance.
@@ -125,6 +125,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolves glossary and decisions in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
+  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Source: [bc-draft-to-ready/CONCEPT.md](../bc-draft-to-ready/CONCEPT.md)
+
 - incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): depends on this concept's contract — required, when filing rejected findings in a project with work items.
   Uses the generated work-item rules for archive placement of rejected items.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
@@ -149,21 +153,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Only the default guardrails page uses the scaffold template; the project’s established home takes precedence.
   Source: [bc-performance-guardrails/body/SKILL.md](../bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate.
-  Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md)
-
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): hands off to this concept — required, when the project still uses the legacy work-planned layout.
-  Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#choose-the-source)
-
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
-  Source: [bc-plan-to-pipeline/CONCEPT.md](../bc-plan-to-pipeline/CONCEPT.md)
-
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped.
   Source: [bc-prototype/CONCEPT.md](../bc-prototype/CONCEPT.md)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
+  Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate.
+  Source: [bc-ready-to-done/CONCEPT.md](../bc-ready-to-done/CONCEPT.md)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): hands off to this concept — required, when the project still uses the legacy work-planned layout.
+  Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#choose-the-source)
 
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — optional, when a project has a Step costs table.
   Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table.

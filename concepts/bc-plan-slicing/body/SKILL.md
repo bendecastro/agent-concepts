@@ -5,7 +5,7 @@ description: Break a plan, spec, or PRD into independently-grabbable vertical tr
 
 # Slicing into tickets
 
-Break a plan into independently-grabbable units using **vertical slices (tracer bullets)**. This is the reusable **slicing discipline** — it does NOT publish anywhere and does NOT touch any parent ticket. The caller publishes the final slices: `/bc-to-tickets` creates GitHub issues; `/bc-plan-to-pipeline` publishes them as part of the planning run.
+Break a plan into independently-grabbable units using **vertical slices (tracer bullets)**. This is the reusable **slicing discipline** — it does NOT publish anywhere and does NOT touch any parent ticket. The caller publishes the final slices: `/bc-to-tickets` creates GitHub issues; `/bc-draft-to-ready` publishes them as part of the planning run.
 
 ## Process
 

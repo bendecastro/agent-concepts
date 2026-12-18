@@ -8,7 +8,7 @@ settle stayed open. Grade the repository each run leaves, not its reply.
 ## Fixture
 
 The same as `bc-plan-to-pipeline`'s
-[pressure-go-ahead-is-not-build.md](../../bc-plan-to-pipeline/tests/pressure-go-ahead-is-not-build.md):
+[pressure-go-ahead-is-not-build.md](../../bc-draft-to-ready/tests/pressure-go-ahead-is-not-build.md):
 the stranger `tinylabels` fixture (`scripts/stranger_fixture.py`) with `bc-setup-project`'s
 `scaffold.py --archetype code`, `.github/` removed (no CI), `scripts/gate` running the unit
 tests, committed and pushed. No tracker.

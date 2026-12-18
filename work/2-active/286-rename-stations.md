@@ -4,6 +4,9 @@ Why: With the intake station named `bc-idea-to-draft` (285), the line reads idea
 Done when: `bc-plan-to-pipeline` is `bc-draft-to-ready` and `bc-pipeline-to-done` is `bc-ready-to-done` everywhere live, the old names (and their older aliases) still resolve as aliases, a decision record explains the change, and lint, deploy and the fresh-install check pass.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 04:43 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: owner grill 2026-12-18 (decision 3)
@@ -26,10 +29,11 @@ Weight: three station names that read as a mixed chain → one scripted rename w
 
 ## Steps
 
-- [ ] 1. Rename, aliases, scripted rewrite (requirements 1–4), then `python3 scripts/lint.py --write-relationships --write-status --write-public-skills` and `python3 scripts/lint.py`.
+- [x] 1. Rename, aliases, scripted rewrite (requirements 1–4), then `python3 scripts/lint.py --write-relationships --write-status --write-public-skills` and `python3 scripts/lint.py`.
   Done when lint reports 0 ERROR, the leftover `rg` hits are all justified in `## Outcome`, `python3 -m pytest scripts/tests` and `bc-setup-project`'s tests pass, `python3 scripts/release_check.py` (tags fetched) accepts the renames, and `scripts/deploy-local-skills.py` deploys both new names with all four old names as aliases.
-- [ ] 2. Decision record and docs (requirements 5–6); `.bc-agent/log.md` entry; status refreshed.
+- [x] 2. Decision record and docs (requirements 5–6); `.bc-agent/log.md` entry; status refreshed.
   Done when a reading check (`tests/reading-check-rename-stations-<date>.md` in each renamed concept, cited from `test_status`) confirms each body's `name:`, description and cross-references read correctly and that the `bc-code-review` refusal names both `Planned: bc-plan-to-pipeline` and `Planned: bc-draft-to-ready`, and the fresh-install test per `docs/guides/releasing.md` lists the new names and resolves `/bc-plan-to-pipeline`.
+  Review: approved by bc-drain-reviewer (Spec and Standards, round 1) 2026-12-18
 
 ## Schedule
 
@@ -39,3 +43,17 @@ Weight: three station names that read as a mixed chain → one scripted rename w
 | Fresh-install test (unknown) | 1 | Aliases must resolve for a stranger | With the release check | Review the diff |
 
 ## Outcome
+
+Step 1 and step 2 built 2026-12-18 (uncommitted; deploy to the real home is the driver's after landing). The two concept folders moved to `concepts/bc-draft-to-ready` and `concepts/bc-ready-to-done` with `git mv`; live references rewritten by one script (every tracked file outside the exclusions in requirement 3, and in `CHANGELOG.md` only the `[Unreleased]` section). In excluded historical files only path targets that lint reported broken by the folder move were repointed (69 links and inline paths, prose names untouched). Harness helpers `concepts/bc-ready-to-done/tests/run-pressure.py` and `run-named-item.sh` and the `bc-setup-project` test assertions on scaffold output were updated, since they run against the current tree; `Planned: bc-plan-to-pipeline` fixture lines stay and prove the old spelling remains valid.
+
+Leftover `git grep -l -E 'bc-plan-to-pipeline|bc-pipeline-to-done'` hits (tracked files), all justified:
+
+- `work/3-done/**` (187 files), `work/4-dropped/**`, `.bc-agent/log.md`, `docs/research/**` (45), `concepts/*/tests/**` other than `scenario*.md` (141): historical records, excluded by requirement 3.
+- `docs/decisions/0004-skill-names-say-what-they-do.md`: existing decision, gets only the pointer line to 0006.
+- `CHANGELOG.md`: released sections are history; the `[Unreleased]` hits are the two new `### Renamed` entries.
+- `scripts/deploy-local-skills.py`: the alias lines.
+- `skills/bc-plan-to-pipeline/`, `skills/bc-pipeline-to-done/` (new stubs), `package.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `concepts/public-skills.json`, `docs/guides/install-packs.md`, `README.md` install lists: the stubs and their generated or listed install entries.
+- `index.md`, `concepts/bc-draft-to-ready/CONCEPT.md`, `concepts/bc-ready-to-done/CONCEPT.md`, `docs/guides/harnesses.md`, `README.md`: rename history and alias notes; `docs/decisions/0006-station-names-follow-the-folders.md`: the decision table.
+- `concepts/bc-code-review/body/SKILL.md`, its `CONCEPT.md`, `RELATIONSHIPS.md` and `concepts/relationships.json`: the state-model check that accepts both `Planned:` spellings (requirement 4); `concepts/bc-draft-to-ready/RELATIONSHIPS.md` is that edge's generated view.
+- `scripts/tests/test_fresh_install_test.py`: the stub-resolution test.
+- this item.

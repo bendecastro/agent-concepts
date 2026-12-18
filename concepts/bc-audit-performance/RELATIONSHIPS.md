@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — required, when planning filed Structural refactor items.
+  Structural refactors are sliced through bc-draft-to-ready after filing.
+  Source: [body/SKILL.md](body/SKILL.md#2-ground-each-candidate-in-evidence)
+
 - loads `bc-file-findings` — required, when filing chosen, rejected and remaining candidates.
   Filing rules, numbering, work_index checks and planning handoff live in bc-file-findings.
   Source: [body/SKILL.md](body/SKILL.md#5-file-every-finding-projects-with-the-table)
@@ -22,10 +26,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - hands off to `bc-performance-guardrails` — required, when naming the check per card and closing every filed performance item.
   Guardrail classification and ratcheting in the project's existing guardrail home (or the default page) have one home in bc-performance-guardrails.
   Source: [body/SKILL.md](body/SKILL.md#5-file-every-finding-projects-with-the-table)
-
-- hands off to `bc-plan-to-pipeline` — required, when planning filed Structural refactor items.
-  Structural refactors are sliced through bc-plan-to-pipeline after filing.
-  Source: [body/SKILL.md](body/SKILL.md#2-ground-each-candidate-in-evidence)
 
 - loads `bc-safe-runs` — required, when before local runs for measurement.
   Storage-safe scratch and measurement rules have one home in bc-safe-runs.

@@ -1,6 +1,6 @@
 # Reading check: place work items with `work_index.py --place` (2026-12-09)
 
-Item: `140-work-index-places-new-items`. Compared the changed clauses against `6404b644` and read the final wording with each trigger in context. AGENTS.md § Test allows a reading check for a one-sentence mechanical rule: one fixed action at a named moment, with nothing to weigh. The placement command replaces the manual placement action; surrounding filing decisions are unchanged. This supersedes the [2026-12-07 ready-line reading check](../../bc-plan-to-pipeline/tests/reading-check-ready-replaces-order-line-2026-12-07.md). No model pressure run was performed.
+Item: `140-work-index-places-new-items`. Compared the changed clauses against `6404b644` and read the final wording with each trigger in context. AGENTS.md § Test allows a reading check for a one-sentence mechanical rule: one fixed action at a named moment, with nothing to weigh. The placement command replaces the manual placement action; surrounding filing decisions are unchanged. This supersedes the [2026-12-07 ready-line reading check](../../bc-draft-to-ready/tests/reading-check-ready-replaces-order-line-2026-12-07.md). No model pressure run was performed.
 
 ## Filing and refusal (`bc-file-findings`, step 2)
 

@@ -55,7 +55,7 @@ DEFAULT_PACK = "bc-code-review"
 # Helper run from the installed copy when bc-tdd is present: argparse --help, no side effects.
 HELPER_SKILL = "bc-tdd"
 HELPER_RELPATH = "scripts/confirm-red.py"
-PUBLISH_SKILL = "bc-pipeline-to-done"
+PUBLISH_SKILL = "bc-ready-to-done"
 PUBLISH_RELPATH = "scripts/publish-check.py"
 KERNEL_PLUGIN_ID = "agent-kernel@agent-concepts"
 KERNEL_SOURCE = ROOT / "concepts/agent-kernel/body/AGENT-KERNEL.md"
@@ -66,7 +66,7 @@ PACKED_REQUIRED = ("LICENSE", "packages/agent-kernel-pi/index.js", "packages/age
                    "packages/agent-kernel/cli.js", "packages/agent-kernel/install.py",
                    "packages/agent-kernel/AGENT-KERNEL.md",
                    *sorted(p.relative_to(ROOT).as_posix()
-                           for p in (ROOT / "concepts/bc-pipeline-to-done/body/agents").glob("*.md")))
+                           for p in (ROOT / "concepts/bc-ready-to-done/body/agents").glob("*.md")))
 
 # Lists every skill Pi itself would load, the way a Pi session does (no model call).
 PI_LISTER = r"""
@@ -101,12 +101,14 @@ const { session, extensionsResult } = await pi.createAgentSession({
 });
 if (extensionsResult.errors.length) throw new Error(JSON.stringify(extensionsResult.errors));
 await session.bindExtensions({});
-const command = process.argv[3];
-if (command) {
+// Each argument is <alias>=<target>: /skill:<alias> must expand to the stub that loads <target>.
+for (const pair of process.argv.slice(3)) {
+  const [alias, target] = pair.split("=");
+  const command = `/skill:${alias}`;
   // This is the same expansion used by _preparePrompt, before it validates model/auth.
   const expanded = session._expandSkillCommand(command);
-  if (!expanded.startsWith('<skill name="bc-ui-design" ') || !expanded.includes('Load `bc-design`')) {
-    throw new Error(`${command} did not expand to the bc-design redirect`);
+  if (!expanded.startsWith(`<skill name="${alias}" `) || !expanded.includes(`Load \`${target}\``)) {
+    throw new Error(`${command} did not expand to the ${target} redirect`);
   }
 }
 await session._prepareRun({ messageType: "user", prompt: "check", images: [] });
@@ -260,15 +262,25 @@ def packed_problems(paths: list[str]) -> list[str]:
     return problems
 
 
+def stub_targets(skills_dir: Path) -> dict[str, str]:
+    """Each compatibility stub under `skills_dir` and the renamed skill it loads."""
+    stubs = {}
+    for stub in sorted(skills_dir.glob("*/SKILL.md")):
+        found = re.search(r"Load `([^`]+)`", stub.read_text(encoding="utf-8"))
+        if found:
+            stubs[stub.parent.name] = found[1]
+    return stubs
+
+
 class PiNpmPackage(PiPackage):
     """The tarball `npm publish` would upload, unpacked and installed as a local Pi package."""
 
     def check_kernel_prompt(self):
         probe = self.box.root / "check-pi-kernel.mjs"
         probe.write_text(PI_KERNEL_PROMPT, encoding="utf-8")
-        # Expect the command if the alias is shipped, even if Pi fails to discover it.
-        alias = self.box.root / "package/skills/bc-ui-design/SKILL.md"
-        commands = ["/skill:bc-ui-design"] if alias.is_file() else []
+        # Expect each shipped alias stub to expand, even if Pi fails to discover it.
+        commands = [f"{alias}={target}" for alias, target in
+                    stub_targets(self.box.root / "package/skills").items()]
         try:
             out = self.box.run("node", str(probe), shutil.which("pi") or "pi", *commands)
             prompt = json.loads(out)
@@ -283,8 +295,9 @@ class PiNpmPackage(PiPackage):
         if f"<agent-kernel>\n{kernel}\n</agent-kernel>" not in prompt:
             raise CheckFailed("kernel section missing from Pi system prompt")
         print("  ok: kernel section present in Pi system prompt", flush=True)
-        if commands:
-            print("  ok: /skill:bc-ui-design expanded to the bc-design redirect", flush=True)
+        for pair in commands:
+            alias, target = pair.split("=")
+            print(f"  ok: /skill:{alias} expanded to the {target} redirect", flush=True)
 
     def install(self):
         tarball = self.box.run("npm", "pack", "--silent", "--pack-destination", str(self.box.root),

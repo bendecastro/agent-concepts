@@ -1,6 +1,6 @@
 # Writing Agent Briefs
 
-The intake uses this structure only for a `ready-for-human` brief, adding why the work cannot be delegated. It never writes a brief that marks work ready for an agent; `bc-plan-to-pipeline` does that. The original issue body and comments are context; the brief is what the person picking it up should be able to act on.
+The intake uses this structure only for a `ready-for-human` brief, adding why the work cannot be delegated. It never writes a brief that marks work ready for an agent; `bc-draft-to-ready` does that. The original issue body and comments are context; the brief is what the person picking it up should be able to act on.
 
 ## Principles
 

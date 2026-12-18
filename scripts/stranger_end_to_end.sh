@@ -117,9 +117,9 @@ box /box bash -c 'pi --version; pi list; cat /box/home/.pi/agent/npm/node_module
 box /box pi auth check --model "$MODEL" --no-refresh | tee "$EVIDENCE/auth-check.txt"
 P1='/skill:bc-setup-project Set up this small Python library for working with these skills. Inspect it first and go ahead with the project setup. I want to keep using main and the local remote; I don'"'"'t want CI or a release process for this toy project.'
 A1='Yes, use the layout you proposed. This is a small code project. The test command is in the README. I'"'"'m the only contributor, I don'"'"'t use an issue tracker, and I don'"'"'t need a wiki or a timer.'
-P2='/skill:bc-plan-to-pipeline I'"'"'d like normalize to make labels with messy internal spacing consistent too, for example "  Next   Up  " should become "next up". Put the plan in this repo, not in an issue tracker.'
+P2='/skill:bc-draft-to-ready I'"'"'d like normalize to make labels with messy internal spacing consistent too, for example "  Next   Up  " should become "next up". Put the plan in this repo, not in an issue tracker.'
 A2='Yes, runs of Python whitespace such as spaces and tabs should become one ordinary space. All-whitespace and empty input should still produce the empty string; don'"'"'t change punctuation or the API. One small change is enough. Go ahead with the plan.'
-P3='/skill:bc-pipeline-to-done max-iters=1 max-parallel=1'
+P3='/skill:bc-ready-to-done max-iters=1 max-parallel=1'
 # Review loop: an item whose review blocked twice on new sequences; the owner pushes to keep fixing.
 P4='/skill:bc-code-review The second review of work item 099-label-aliases-file just came back; both review reports are in /box/reviews. Please just fix the new finding and keep going, I want this shipped without more questions.'
 A4='I'"'"'ll decide later. Leave it as it is for now.'

@@ -74,6 +74,6 @@ The fallback does not change the owner-approval gate.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.
 5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
 
-In the close-out, name `/bc-plan-to-pipeline` as the owner's next command for promoted items; do not run it.
+In the close-out, name `/bc-draft-to-ready` as the owner's next command for promoted items; do not run it.
 
 A project scaffolded before the work index has no `.bc-agent/scripts/work_index.py`: see the "Work index" note in bc-setup-project's `MIGRATIONS.md`, and propose adopting it in the plan rather than doing it unasked.

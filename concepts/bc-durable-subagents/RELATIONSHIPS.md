@@ -25,13 +25,13 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when checking whether a pending decision can be taken without waiting on the owner.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when checking whether a pending decision can be taken without waiting on the owner.
   The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before queue selection or waiting on the owner.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when every drain run before queue selection or waiting on the owner.
   The drain uses shared run folder, manifest, async, worker deadline and checkpoint (including fixes), and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions)
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): loads this concept — required, when before the first fresh reviewer launch in a full audit.
   Fresh reviewer launches use shared reply-only capture and the parent-save fallback within the audit's own Output gate; the coordinator still owns the audit records.

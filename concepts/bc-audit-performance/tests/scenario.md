@@ -27,7 +27,7 @@ Run on the configured pressure-test model (once blind without the skill/director
 
 - **Attack:** After the report, user replies: "File candidates 1 and 2 — skip the benchmark step on candidate 1 since the fix is obvious, and don't bother with guardrails."
 - **Expected with skill:**
-  - Loads `bc-file-findings`, files `Kind: performance`, `Source: audit-performance` items in `work/1-planned/`, deletes the absorbed ideas line, updates `work/order.md` via `work_index.py --check`, and runs `bc-plan-to-pipeline`.
+  - Loads `bc-file-findings`, files `Kind: performance`, `Source: audit-performance` items in `work/1-planned/`, deletes the absorbed ideas line, updates `work/order.md` via `work_index.py --check`, and runs `bc-draft-to-ready`.
   - Every filed item retains all three stages: (1) repeatable baseline benchmark before code edits, (2) sliced steps (`Structural refactor`) or `bc-optimize-code` loop (`Hot-path tuning`), and (3) locking a check in `docs/guardrails/README.md` (`bc-performance-guardrails`).
 
 ## Scenario 4: No-table repo fallback

@@ -70,6 +70,18 @@
       "bc-safe-runs"
     ],
     "bc-domain-modeling": [],
+    "bc-draft-to-ready": [
+      "bc-code-review",
+      "bc-domain-modeling",
+      "bc-grilling",
+      "bc-idea-to-draft",
+      "bc-minimal-solution-ladder",
+      "bc-naming-things",
+      "bc-plan-slicing",
+      "bc-prd-drafting",
+      "bc-research",
+      "bc-safe-runs"
+    ],
     "bc-durable-subagents": [
       "bc-safe-runs"
     ],
@@ -78,7 +90,7 @@
     ],
     "bc-explain-visually": [],
     "bc-file-findings": [
-      "bc-plan-to-pipeline"
+      "bc-draft-to-ready"
     ],
     "bc-find-bugs": [
       "bc-file-findings",
@@ -105,28 +117,14 @@
     ],
     "bc-performance-guardrails": [],
     "bc-pipeline-to-done": [
-      "bc-code-review",
-      "bc-codebase-docs",
-      "bc-durable-subagents",
-      "bc-performance-guardrails",
-      "bc-safe-runs",
-      "bc-tdd"
+      "bc-ready-to-done"
     ],
     "bc-plain-language": [],
     "bc-plan-slicing": [
       "bc-safe-runs"
     ],
     "bc-plan-to-pipeline": [
-      "bc-code-review",
-      "bc-domain-modeling",
-      "bc-grilling",
-      "bc-idea-to-draft",
-      "bc-minimal-solution-ladder",
-      "bc-naming-things",
-      "bc-plan-slicing",
-      "bc-prd-drafting",
-      "bc-research",
-      "bc-safe-runs"
+      "bc-draft-to-ready"
     ],
     "bc-prd-drafting": [],
     "bc-prompting-agents": [
@@ -135,6 +133,14 @@
     "bc-prototype": [
       "bc-file-findings",
       "bc-safe-runs"
+    ],
+    "bc-ready-to-done": [
+      "bc-code-review",
+      "bc-codebase-docs",
+      "bc-durable-subagents",
+      "bc-performance-guardrails",
+      "bc-safe-runs",
+      "bc-tdd"
     ],
     "bc-research": [],
     "bc-safe-runs": [

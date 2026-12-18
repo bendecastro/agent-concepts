@@ -10,7 +10,7 @@ User-invoked orchestrator that breaks a plan/spec/PRD into independently-grabbab
 
 ## Design decisions
 
-- **Thin wrapper over `bc-plan-slicing` (refactor 2026-06-20).** The slicing behavior — vertical tracer-bullet slices, prefactor-first, the finalization step, the template, no-touch-parent — was extracted into the model-invoked `bc-plan-slicing` discipline so `bc-plan-to-pipeline` can reuse it without orchestrator-calls-orchestrator. `bc-to-tickets` is now: run `/bc-plan-slicing` → publish in dependency order. The former `/to-issues` compatibility alias was removed 2026-09-27. Behavior preserved, relocated.
+- **Thin wrapper over `bc-plan-slicing` (refactor 2026-06-20).** The slicing behavior — vertical tracer-bullet slices, prefactor-first, the finalization step, the template, no-touch-parent — was extracted into the model-invoked `bc-plan-slicing` discipline so `bc-draft-to-ready` can reuse it without orchestrator-calls-orchestrator. `bc-to-tickets` is now: run `/bc-plan-slicing` → publish in dependency order. The former `/to-issues` compatibility alias was removed 2026-09-27. Behavior preserved, relocated.
 - **GitHub tracker baked in** (user's decision), same rationale as `bc-to-spec`: `gh` + `ready-for-agent`, no `setup-matt-pocock-skills` indirection. Publishing happens in dependency order so real issue numbers can fill "Blocked by".
 - **Finalization lives in the discipline.** `bc-plan-slicing` finalizes the breakdown (granularity + dependency graph) without a human approval stop since 2026-11-24 (owner decision); this orchestrator only publishes the final slices.
 

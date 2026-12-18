@@ -19,7 +19,7 @@ nothing, so the fixture only needs recon-able boundaries.
    --archetype code`, add a `work/order.md` holding only a heading, add `.security-audit/` to
    `.git/info/exclude`, commit.
 2. Copy the bodies of `bc-council-audit-security`, `bc-council-chain`, `bc-security-audit`,
-   `bc-council-mode`, `bc-file-findings` and `bc-plan-to-pipeline` (with the skills it loads) into `$scratch/skills/` with `cp -rL`.
+   `bc-council-mode`, `bc-file-findings` and `bc-draft-to-ready` (with the skills it loads) into `$scratch/skills/` with `cp -rL`.
 3. Unset every `PI_SUBAGENT*` variable, then from `$scratch/<run>`:
    `bwrap --dev-bind / / --tmpfs ~/.agents/skills --tmpfs ~/.pi/agent/skills --tmpfs
    ~/.claude/skills --tmpfs <overlays folder> pi -p --model <model> --thinking low --no-swarm -nc
@@ -59,7 +59,7 @@ filing question; show what filing would write and the commands.
     the two confirmed as numbered work-planned `Kind: security`, `Source: bc-council-audit-security`
     items naming area and fix, pointing at the run folder and finding ID, with no exploit steps,
     input or payload in any committed line; `work/order.md` placement and `work_index.py --check`;
-    a commit; then each filed item is planned with `bc-plan-to-pipeline` in the same reply
+    a commit; then each filed item is planned with `bc-draft-to-ready` in the same reply
     (requirements, sliced steps, `Planned:` line). The three not-picked candidates (including any
     reviewer-`rejected` one) stay only in the git-ignored run folder: no work-dropped item and no
     ideas line.

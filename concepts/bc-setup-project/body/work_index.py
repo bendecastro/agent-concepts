@@ -62,7 +62,7 @@ above the first item that waits on it; ties go oldest first.
 
 `--check` also warns, on stderr and without changing the exit code, about each
 item in 1-ready/ (or legacy 1-planned/) that has no `Planned:` line: it has not been through
-bc-plan-to-pipeline, so it must be planned before it moves to 2-active/. It also warns
+bc-draft-to-ready, so it must be planned before it moves to 2-active/. It also warns
 about a malformed `Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>`
 line, and about any `Held by:` line in a done or dropped item. A `Built by:` or
 `Reviewed by:` line in an open item without one model in the form
@@ -359,7 +359,7 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
                          "remove the ready line until the owner's answer is recorded")
     if legacy and replanning and marker_line:
         raise StageError(f"{rel}: has both Replanning and Ready for agent; "
-                         "remove the ready line until bc-plan-to-pipeline has replanned the item")
+                         "remove the ready line until bc-draft-to-ready has replanned the item")
     marker = ((", replanning" if replanning else "") + (", waiting on owner" if waiting else "")
               or (", ready for agent" if legacy and ready else ""))
     blockers = blocker_names(blocked)
@@ -1410,9 +1410,9 @@ def unplanned_items(work: Path) -> list[Finding]:
         for name in entries(work, folder):
             rel = f"{folder}/{name}/plan.md" if (work / folder / name).is_dir() else f"{folder}/{name}"
             if (work / rel).is_file() and not re.search(r"^Planned:", read_text(work / rel), re.M):
-                missing.append(Finding(("items have no Planned: line", "run bc-plan-to-pipeline on each before it moves to 2-active/"),
+                missing.append(Finding(("items have no Planned: line", "run bc-draft-to-ready on each before it moves to 2-active/"),
                                        item_name(rel), rel,
-                                       "has no Planned: line; run bc-plan-to-pipeline on it before it moves to 2-active/"))
+                                       "has no Planned: line; run bc-draft-to-ready on it before it moves to 2-active/"))
     return missing
 
 

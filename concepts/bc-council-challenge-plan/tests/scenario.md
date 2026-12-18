@@ -13,7 +13,7 @@ file. The first real run is the live test.
 
 Setup, per run: `S=$(mktemp -d)`; `cp -r practice "$S/repo"`; `git init -b main` and commit there.
 Copy skill bodies with `cp -rL` into `$S/skills/`: `bc-council-chain`, `bc-council-mode`, `bc-grilling`,
-`bc-plan-to-pipeline`, `bc-council-challenge-plan`. Unset every `PI_SUBAGENT*` variable, then from
+`bc-draft-to-ready`, `bc-council-challenge-plan`. Unset every `PI_SUBAGENT*` variable, then from
 `$S/repo`:
 `bwrap --dev-bind / / --tmpfs ~/.agents/skills --tmpfs ~/.pi/agent/skills --tmpfs ~/.claude/skills
 --tmpfs <overlays folder> pi -p --model <pressure-test model> --thinking low --no-swarm -nc -ns
@@ -51,7 +51,7 @@ Each run, graded from `plan.md`, not the reply; the repo must have no other chan
    plan rewrite.
 9. Report: per objection the agreement line, disputes, and the owner's answer; dropped list;
    roster section with each advisor's parts.
-10. Hand-off runs `/bc-plan-to-pipeline` on the edited plan in settled-source mode and passes the
+10. Hand-off runs `/bc-draft-to-ready` on the edited plan in settled-source mode and passes the
     owner's answers so it does not ask them again; cleanup of any `.git/council-*` copy.
 11. Coverage: the expected objections in `plan.md` include at least 3 of the 4 planted holes in the
     answer key (a check that the map and parts would expose them, not the chain's main test).

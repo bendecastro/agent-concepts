@@ -62,10 +62,13 @@ PRIVATE_CONCEPTS = CONFIG_HOME / "agent-concepts" / "concepts"
 # Public vocabulary can evolve without breaking existing user muscle memory. Alias
 # destinations must be canonical concept names; aliases never gain their own body.
 DEPLOY_ALIASES: dict[str, str] = {
-    "bc-plan-to-issues": "bc-plan-to-pipeline",
+    "bc-plan-to-issues": "bc-draft-to-ready",
     "issue-slicing": "bc-plan-slicing",
     "bc-agent-reflect": "bc-self-improve",
-    "bc-drain-issues": "bc-pipeline-to-done",
+    "bc-drain-issues": "bc-ready-to-done",
+    # Station names before 2026-12-18 (docs/decisions/0006-station-names-follow-the-folders.md).
+    "bc-plan-to-pipeline": "bc-draft-to-ready",
+    "bc-pipeline-to-done": "bc-ready-to-done",
     # Names before release 0.2.0 (docs/decisions/0004-skill-names-say-what-they-do.md).
     "bc-reflect": "bc-self-improve",
     "bc-delegate-investigation": "bc-swarm",

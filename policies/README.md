@@ -54,7 +54,7 @@ later. Pushing a policy change always requires current explicit user instruction
 > A policy that can publish its own amendments is default-allow in disguise — one self-edit away
 > from authorizing anything.
 
-The [publish checker bundled with `bc-pipeline-to-done`](../concepts/bc-pipeline-to-done/body/scripts/publish-check.py) resolves the
+The [publish checker bundled with `bc-ready-to-done`](../concepts/bc-ready-to-done/body/scripts/publish-check.py) resolves the
 policy's real path and excludes it whenever it falls inside the repository being pushed — so the
 protection holds even when the config directory is synced through a git repo by symlink.
 

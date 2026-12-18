@@ -6,7 +6,7 @@ deployed: 2026-06-21
 ---
 # Concept: idea to draft
 
-The intake station of the bc line: idea → work-drafts (here) → work-ready (`bc-plan-to-pipeline`) → done (`bc-pipeline-to-done`). It takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin per idea (draft, keep as idea, needs info, drop, not for the factory), files only what the owner confirms, and never plans or marks work ready. Rejections keep their reason in the project's work-dropped folder (`.bc-agent/out-of-scope/` in projects without a "Where things go" table). Formerly `bc-triage`, which only labelled tracker issues; `/bc-triage` stays as a compatibility alias.
+The intake station of the bc line: idea → work-drafts (here) → work-ready (`bc-draft-to-ready`) → done (`bc-ready-to-done`). It takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin per idea (draft, keep as idea, needs info, drop, not for the factory), files only what the owner confirms, and never plans or marks work ready. Rejections keep their reason in the project's work-dropped folder (`.bc-agent/out-of-scope/` in projects without a "Where things go" table). Formerly `bc-triage`, which only labelled tracker issues; `/bc-triage` stays as a compatibility alias.
 
 ## Design decisions
 
@@ -14,15 +14,15 @@ Owner grill 2026-12-18, source item 285 (`285-idea-to-draft-station`):
 
 - **Widen, don't add (decision 1).** The missing idea→draft station is `bc-triage` widened to every idea source, not a new skill; capture-only filing moves here from `bc-work-sync`'s Promote verdict.
 - **Named for the folders it moves work between (decision 2).** `bc-idea-to-draft`; the old name `bc-triage` (and the unprefixed local `triage`) stay as aliases until the earliest removal version in the changelog.
-- **Light grill (decision 4).** At most about two questions per idea, only those that change the bin, `Why:` or `Done when:`. Answers go to `Settled:`, deeper questions to `Open questions:` for `bc-plan-to-pipeline`. Why: the next station grills what is still open; asking twice overwhelms the owner.
-- **Each station reads only its own input bin (decision 5).** `bc-work-sync`'s Promote hands approved idea lines here instead of filing them, and `bc-plan-to-pipeline` removes the `draft` label from a tracker draft it publishes.
+- **Light grill (decision 4).** At most about two questions per idea, only those that change the bin, `Why:` or `Done when:`. Answers go to `Settled:`, deeper questions to `Open questions:` for `bc-draft-to-ready`. Why: the next station grills what is still open; asking twice overwhelms the owner.
+- **Each station reads only its own input bin (decision 5).** `bc-work-sync`'s Promote hands approved idea lines here instead of filing them, and `bc-draft-to-ready` removes the `draft` label from a tracker draft it publishes.
 - **Bins, and never ready (decision 6).** Draft, keep as idea, needs info, drop, not for the factory. The intake never sets `ready-for-agent` or writes an agent's Agent Brief; "make #42 ready" is handed to the planning station. Why: the old Quick override was a side door past the planning station's plan check. `AGENT-BRIEF.md` stays for `ready-for-human` only.
 - **Model-invocable.** The sort list waits for the owner's reply codes before anything is filed, so loading the skill on a phrase such as "jot this down" cannot file work by itself.
 
 - **Triage records follow intake (item 222).** For a specific triage decision, an existing task or decision record carries the same reason and next action as an issue tracker; the no-argument listing still uses the tracker. For recording decisions, the scaffold’s work-dropped shape applies only if that role is present. [Pressure results](tests/pressure-existing-intake-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** Reconsidering a dropped request returns it to work-drafts, not to the ready queue; the earlier rejection is replaced with the reconsideration note.
-- **Intake, not execution.** The intake produces drafts for `bc-plan-to-pipeline`; it does not plan or build the feature itself.
+- **Intake, not execution.** The intake produces drafts for `bc-draft-to-ready`; it does not plan or build the feature itself.
 - **Out-of-scope is project memory.** Rejections belong in the work-dropped folder only when they are durable enhancement decisions, not temporary deferrals or already-built features.
 - **Prior-art check uses local search.** The redundancy/prior-rejection step searches by domain concept with the project's local search tools (`wiki_search.py` where a vault is present, otherwise a bounded `rg` search), because searching by concept catches prior ADRs/rejections that exact-name greps miss.
 - **Project paths are looked up by role (2026-11-12).** The body names the glossary, decisions, work-dropped and ideas roles and resolves them in the project's "Where things go" table in `.bc-agent/AGENTS.md`; without a table it uses these fallbacks (`.bc-agent/project/overview.md` Glossary, `docs/glossary.md` or an existing root `glossary.md`, `.bc-agent/decisions/` or `docs/adr/`, `.bc-agent/out-of-scope/`). With a table a rejection is a numbered work item in work-dropped with the reason under `## Outcome`, created only from the main checkout, and a repeat request is added to the existing item's prior requests. A missing `planning-workflow.md` means canonical labels. In a hybrid project the glossary is shared with `bc-teach`; the body points to `bc-domain-modeling`'s shared-glossary rule rather than restating it (W3 review, 2026-11-12). A rejection found from a worktree is an ideas line, and the issue stays open until the dropped item exists, so the reason cannot survive only as that line. Provenance: decisions 8, 10–12, 20 and 25 in [the bc-setup-project visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md).
@@ -31,7 +31,7 @@ Owner grill 2026-12-18, source item 285 (`285-idea-to-draft-station`):
 ## Provenance
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) — upstream Matt Pocock `bc-triage`, `AGENT-BRIEF.md`, and `OUT-OF-SCOPE.md` captured 2026-06-21.
-- `concepts/bc-pipeline-to-done/` — Agent Brief requirements are tightened so drainable issues are self-contained.
+- `concepts/bc-ready-to-done/` — Agent Brief requirements are tightened so drainable issues are self-contained.
 - `concepts/bc-grilling/` and `concepts/bc-domain-modeling/` — used when triage needs to resolve missing decisions.
 
 ## Tests

@@ -30,7 +30,7 @@ Seven ideas run through the whole set.
 
 Explore rough ideas first, ask questions one at a time until every decision is settled, and bring real trade-offs to you instead of quietly picking a side.
 
-**Skills:** [bc-grilling](concepts/bc-grilling/body/SKILL.md) · [bc-brainstorming](concepts/bc-brainstorming/body/SKILL.md) · [bc-plan-to-pipeline](concepts/bc-plan-to-pipeline/body/SKILL.md) · the [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md), a short set of rules loaded in every session
+**Skills:** [bc-grilling](concepts/bc-grilling/body/SKILL.md) · [bc-brainstorming](concepts/bc-brainstorming/body/SKILL.md) · [bc-draft-to-ready](concepts/bc-draft-to-ready/body/SKILL.md) · the [agent kernel](concepts/agent-kernel/body/AGENT-KERNEL.md), a short set of rules loaded in every session
 
 ### Test first, and prove the test can fail
 
@@ -48,7 +48,7 @@ Before writing new code, the agent climbs a ladder: does this need to exist, doe
 
 A separate fresh agent reviews every change for spec fidelity and code quality. On high-stakes plans, bugs, security or performance audits, you can use several AI models to cross-examine each other's findings.
 
-**Skills:** [bc-code-review](concepts/bc-code-review/body/SKILL.md) · [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) · the [council skills](#running-several-agents)
+**Skills:** [bc-code-review](concepts/bc-code-review/body/SKILL.md) · [bc-ready-to-done](concepts/bc-ready-to-done/body/SKILL.md) · the [council skills](#running-several-agents)
 
 ### Work lives in files, not chat
 
@@ -74,17 +74,17 @@ Every skill records its sources ([hard rules](AGENTS.md)), and no discipline ski
 
 ```mermaid
 flowchart LR
-    A["Set up<br/><code>/bc-setup-project</code>"] --> B["Plan<br/><code>/bc-plan-to-pipeline</code><br/>you answer questions"]
+    A["Set up<br/><code>/bc-setup-project</code>"] --> B["Plan<br/><code>/bc-draft-to-ready</code><br/>you answer questions"]
     B --> C["Build<br/>test first"]
     C --> D["Review<br/>fresh eyes"]
     D --> E["Merged"]
     D -- "changes needed" --> C
 ```
 
-Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-plan-to-pipeline`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
+Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-draft-to-ready`, and let your agent build. It finishes work already under way before taking the next planned item, ticks off each step as it lands, and asks whenever something is unclear.
 
 > [!TIP]
-> **Working while you are away.** `/bc-pipeline-to-done` keeps the same work moving when you step away. It takes only items in `work/1-ready/` (moved there by `/bc-plan-to-pipeline` once they are fully planned) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
+> **Working while you are away.** `/bc-ready-to-done` keeps the same work moving when you step away. It takes only items in `work/1-ready/` (moved there by `/bc-draft-to-ready` once they are fully planned) or GitHub issues labelled `ready-for-agent`, because you already settled their questions. It claims each item so two agents never collide, builds in a separate copy of the project, and has other agents review every step before merging. When a genuine decision comes up, it sets the item aside with your question and moves on.
 
 <br>
 
@@ -96,14 +96,14 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 - `/bc-setup-project` gets the project ready for agents.
 
 Work moves along one line, and each station is named for the folders it moves work between:
-`/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done.
+`/bc-idea-to-draft` → work-drafts → `/bc-draft-to-ready` → work-ready → `/bc-ready-to-done` → done.
 The intake has four exits besides a draft: keep it as an idea, ask for missing information, drop it with the reason recorded, or hand it to a person.
 
 **For each idea**
 - `/bc-idea-to-draft` sorts the idea, whether a chat jot, an ideas-file line or a GitHub issue, into a draft or one of its four other exits, asking only what decides that. It never plans.
-- `/bc-plan-to-pipeline` settles open questions and turns the draft into planned work.
+- `/bc-draft-to-ready` settles open questions and turns the draft into planned work.
 - `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
-- `/bc-pipeline-to-done` to build while you are away.
+- `/bc-ready-to-done` to build while you are away.
 
 **At the end of each session**
 - `/bc-self-improve` suggests tweaks to skills, checks or tools so the next session goes better.
@@ -131,10 +131,10 @@ flowchart TD
     intake["Sort<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-idea-to-draft</span>"] --> drafts[("Drafts")]
     intake -. "#nbsp;keep as idea, needs info, drop, not for the factory#nbsp;" .-> exits(["Other exits"])
     drafts --> plan
-    plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-plan-to-pipeline</span>"] --> queue[("Ready work")]
+    plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-draft-to-ready</span>"] --> queue[("Ready work")]
     plan -. "#nbsp;large or risky#nbsp;" .-> challenge["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-council-challenge-plan</span>"]
     challenge -.-> queue
-    queue --> build["Build and review<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-pipeline-to-done</span><br/>when you are away"]
+    queue --> build["Build and review<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-ready-to-done</span><br/>when you are away"]
     build --> merged(["Merged"])
     merged -- "#nbsp;as the code grows#nbsp;" --> sweep["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-improve-codebase-architecture</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-audit-performance</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-audit-tests-and-ci</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-find-bugs</span>"]
     sweep -- "#nbsp;findings#nbsp;" --> queue
@@ -173,7 +173,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-prd-drafting](concepts/bc-prd-drafting/body/SKILL.md) | Writes up what was already decided in the conversation as a requirements document, without asking you again. | automatically |
 | [bc-writing-plans](concepts/bc-writing-plans/body/SKILL.md) | Turns agreed requirements into a step-by-step build plan before any code is touched. | automatically |
 | [bc-plan-slicing](concepts/bc-plan-slicing/body/SKILL.md) | Cuts a plan into small pieces that each work end to end on their own, ordered by what depends on what, so an agent can pick one up and finish it. | automatically |
-| [bc-plan-to-pipeline](concepts/bc-plan-to-pipeline/body/SKILL.md) | Runs the whole planning sequence in one go: questions, requirements, then slicing into work items. For a settled design, it asks only what is still open; it opens GitHub issues only if the project already uses them or you ask. | `/bc-plan-to-pipeline` |
+| [bc-draft-to-ready](concepts/bc-draft-to-ready/body/SKILL.md) | Runs the whole planning sequence in one go: questions, requirements, then slicing into work items. For a settled design, it asks only what is still open; it opens GitHub issues only if the project already uses them or you ask. | `/bc-draft-to-ready` |
 | [bc-to-spec](concepts/bc-to-spec/body/SKILL.md) | Turns what you have discussed into a written spec on GitHub. | [`/bc-to-spec`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
 | [bc-to-tickets](concepts/bc-to-tickets/body/SKILL.md) | Breaks a plan into GitHub issues that agents can each pick up on their own. | [`/bc-to-tickets`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
 | [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Sorts ideas, from a chat jot, your ideas file or GitHub issues, into drafts, kept ideas, questions, or rejections with a reason, filing only what you confirm. It never plans or marks work ready; the old name `/bc-triage` still works. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
@@ -189,7 +189,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-tdd](concepts/bc-tdd/body/SKILL.md) | Test-driven development: write the test first and watch it fail, then write the code. Logic with clear rules also gets tests that try many inputs automatically; formal proof only where you turn it on. | automatically |
 | [bc-executing-plans](concepts/bc-executing-plans/body/SKILL.md) | Works through a written plan step by step in the current session. | automatically |
 | [bc-subagent-driven-development](concepts/bc-subagent-driven-development/body/SKILL.md) | Works through a written plan by giving each step to a fresh helper agent, with a review after each one. | automatically |
-| [bc-pipeline-to-done](concepts/bc-pipeline-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | [`/bc-pipeline-to-done`](docs/guides/workflows.md#bc-pipeline-to-done) |
+| [bc-ready-to-done](concepts/bc-ready-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | [`/bc-ready-to-done`](docs/guides/workflows.md#bc-ready-to-done) |
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
@@ -441,16 +441,17 @@ npx -y skills add bendecastro/agent-concepts@v0.16.8 -g -a <agent> -y \
   bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
-  bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings \
-  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-idea-to-draft \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \
-  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype \
-  bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach \
-  bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing \
-  bc-using-git-worktrees bc-wiki-maintain bc-work-sync bc-writing-plans
+  bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
+  bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
+  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture bc-json-canvas \
+  bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown \
+  bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
+  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
+  bc-prototype bc-ready-to-done bc-research bc-safe-runs bc-security-audit \
+  bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm \
+  bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop \
+  bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync \
+  bc-writing-plans
 ```
 
 **Uninstall** (use the same `-a <agent>`):
@@ -462,16 +463,17 @@ npx -y skills remove -g -a <agent> -y \
   bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
-  bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings \
-  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-idea-to-draft \
-  bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
-  bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
-  bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \
-  bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents bc-prototype \
-  bc-research bc-safe-runs bc-security-audit bc-self-improve bc-seo \
-  bc-setup-project bc-subagent-driven-development bc-swarm bc-tdd bc-teach \
-  bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop bc-usability-testing \
-  bc-using-git-worktrees bc-wiki-maintain bc-work-sync bc-writing-plans
+  bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
+  bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
+  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture bc-json-canvas \
+  bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown \
+  bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
+  bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
+  bc-prototype bc-ready-to-done bc-research bc-safe-runs bc-security-audit \
+  bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm \
+  bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop \
+  bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync \
+  bc-writing-plans
 ```
 
 **Optional [agent kernel](#optional-agent-kernel)** (needs Python 3.9+; Windows is not supported — use the path from the table above):

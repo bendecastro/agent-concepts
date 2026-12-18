@@ -4,8 +4,8 @@ Since v0.16.3 only the planner and the project scaffold changed in deployed bodi
 
 ## Rule changes
 
-- The planner and generated work instructions allow new plans to enter ready without a draft step, after the same checks as draft promotion. [Pressure results](../../concepts/bc-plan-to-pipeline/tests/pressure-ready-publication-results-2026-12-12.md) cover pending review, completed drafts, active work, and whole-folder publication. The initial single-file write failed the visibility check. Both the corrected single-file and folder replays showed completed writes before the rename into ready. The clean-install rubric now checks that order.
-- Pending requirements and tracker parent pointers use project paths, not temporary locations. The [reading check](../../concepts/bc-plan-to-pipeline/tests/pressure-ready-publication-results-2026-12-12.md#reading-check-project-paths-2026-12-12) covers both fixed fields and final-path corrections. No tracker label timing changed.
+- The planner and generated work instructions allow new plans to enter ready without a draft step, after the same checks as draft promotion. [Pressure results](../../concepts/bc-draft-to-ready/tests/pressure-ready-publication-results-2026-12-12.md) cover pending review, completed drafts, active work, and whole-folder publication. The initial single-file write failed the visibility check. Both the corrected single-file and folder replays showed completed writes before the rename into ready. The clean-install rubric now checks that order.
+- Pending requirements and tracker parent pointers use project paths, not temporary locations. The [reading check](../../concepts/bc-draft-to-ready/tests/pressure-ready-publication-results-2026-12-12.md#reading-check-project-paths-2026-12-12) covers both fixed fields and final-path corrections. No tracker label timing changed.
 
 ## Verification
 

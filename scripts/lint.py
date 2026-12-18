@@ -500,10 +500,10 @@ def lint_status_doc(issues: list[Issue]) -> None:
 MOMENT_OWNERS = {
     "at project setup": "bc-setup-project",
     "during setup": "bc-setup-project",
-    "before planning": "bc-plan-to-pipeline",
-    "when planning": "bc-plan-to-pipeline",
-    "during a drain": "bc-pipeline-to-done",
-    "while draining": "bc-pipeline-to-done",
+    "before planning": "bc-draft-to-ready",
+    "when planning": "bc-draft-to-ready",
+    "during a drain": "bc-ready-to-done",
+    "while draining": "bc-ready-to-done",
 }
 # ceiling: literal, single-line phrases only; add recurring variants as the corpus evolves.
 MOMENT_PHRASE = re.compile(r"\b(?ai:" + "|".join(map(re.escape, MOMENT_OWNERS)) + r")\b")

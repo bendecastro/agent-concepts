@@ -16,9 +16,19 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-triage` is now `bc-idea-to-draft`, the intake station that sorts chat jots, ideas-file lines and tracker issues into drafts without planning them. The old name remains a compatibility alias, and local deploys also keep the unprefixed `triage`.
   Earliest removal: v0.18.0.
 
+<a id="bc-plan-to-pipeline-rename"></a>
+
+- `bc-plan-to-pipeline` is now `bc-draft-to-ready`, the planning station that turns drafts into ready items. The old name remains a compatibility alias, and local deploys also keep `bc-plan-to-issues`. New plans write `Planned: bc-draft-to-ready <date>`; review still accepts items marked `Planned: bc-plan-to-pipeline`.
+  Earliest removal: v0.18.0.
+
+<a id="bc-pipeline-to-done-rename"></a>
+
+- `bc-pipeline-to-done` is now `bc-ready-to-done`, the build station that takes ready items to done. The old name remains a compatibility alias, and local deploys also keep `bc-drain-issues`. See [decision 0006](docs/decisions/0006-station-names-follow-the-folders.md).
+  Earliest removal: v0.18.0.
+
 ### Changed
 
-- `bc-idea-to-draft` (formerly `bc-triage`) no longer labels issues `ready-for-agent` or writes an Agent Brief for an agent; "make #42 ready" is handed to `bc-plan-to-pipeline`. If you relied on intake to queue issues for `/bc-pipeline-to-done`, plan them with `/bc-plan-to-pipeline` instead. Intake now adds a `draft` label, and `bc-work-sync`'s approved Promote lines are filed by `bc-idea-to-draft`.
+- `bc-idea-to-draft` (formerly `bc-triage`) no longer labels issues `ready-for-agent` or writes an Agent Brief for an agent; "make #42 ready" is handed to `bc-draft-to-ready`. If you relied on intake to queue issues for `/bc-ready-to-done`, plan them with `/bc-draft-to-ready` instead. Intake now adds a `draft` label, and `bc-work-sync`'s approved Promote lines are filed by `bc-idea-to-draft`.
 - Drains can now remove a finished planning or replan worktree once its step has landed: they save the leftover diff as a binary patch with its SHA-256 and snapshot first, and keep the worktree when an ignored file is designated evidence or the base is missing (`bc-safe-runs`).
 - `release_check.py` and lint flag a concept whose body changed after its `tested:` date with no dated results or reading check, so an untested rule change cannot ship quietly.
 - Test statuses for eight concepts were re-run against their post-test rule changes; where a branch did not hold on the fallback model, the status stays `partial` and names the failure.

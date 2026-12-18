@@ -159,7 +159,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
-  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/` unless shelved, and never move to
+  build work: they are worked through `bc-draft-to-ready` (map mode), stay in `work/1-drafts/` unless shelved, and never move to
   `work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain, even when ordered ahead of build
   items. Why: a map's steps are decisions and research, so building one would act on questions
   nobody has answered yet.
@@ -197,22 +197,22 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   lines the new item absorbs. Why: duplicated items drift apart and split one decision across two places.
 - **One item, one deliverable.** Split an item that holds several deliverables that could ship
   and be used separately. Why: a large item's later parts block nothing but still hide behind its first.
-- **Plan a draft before starting it.** Run `bc-plan-to-pipeline` on it from a settled source.
-  The planner writes `Planned: bc-plan-to-pipeline <date>` under `Source:` once it has requirements
+- **Plan a draft before starting it.** Run `bc-draft-to-ready` on it from a settled source.
+  The planner writes `Planned: bc-draft-to-ready <date>` under `Source:` once it has requirements
   and sliced `## Steps`. `work_index.py --check` warns about a ready item without that line.
   When the owner is away or the run is a drain and a question stays open, file it where the owner
   sees questions (check the project's or machine's instructions), never in chat. If no such place
   is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
   in drafts and start the next eligible ready item in the same run.
-- **Publish only complete plans to ready.** Apply `bc-plan-to-pipeline`'s readiness checks
+- **Publish only complete plans to ready.** Apply `bc-draft-to-ready`'s readiness checks
   before putting the complete item in `work/1-ready/`. A new plan may enter ready directly;
   move an existing draft there with `git mv`. Keep incomplete plans in `work/1-drafts/` and
-  active items in place. `bc-pipeline-to-done` picks up ready items only after their blockers
+  active items in place. `bc-ready-to-done` picks up ready items only after their blockers
   finish. Readiness comes from the folder; do not write a `Ready for agent:` line.
 - **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
   to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
   decision, an explicit grant of choice quoted in the run manifest counts as the owner's answer
-  only for an already-stated recommendation that `bc-pipeline-to-done` can take under its
+  only for an already-stated recommendation that `bc-ready-to-done` can take under its
   reread-and-apply rule. Record the `DECISION:` before clearing the wait. Move to ready only
   when the planner's readiness bar is met and no `Replanning:` marker remains.
   Why: a question the owner has not answered must stop unattended work on it, visibly.
@@ -221,7 +221,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   pressure test fails or the owner changes scope. Move a ready item back to `1-drafts/` in
   the same commit; an active item stays in `2-active/`. `decides:` names who settles the new
   plan; when it is the owner, ask where the owner sees questions, as for `Waiting on owner:`,
-  which may stand beside it for that question. `bc-plan-to-pipeline` removes the line once the
+  which may stand beside it for that question. `bc-draft-to-ready` removes the line once the
   item is replanned. `work_index.py` marks both lines in the table and rejects either in `1-ready/`.
   Why: an item being reworked otherwise looks like normal progress, and the real story sits in
   run folders nobody reads.
@@ -245,7 +245,7 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   tree no longer matches.
 - **`Rounds: <n> blocking reviews, <m> replans` counts the churn.** Add it to the header at the
   item's first blocking review, raise a count at each blocking review and at each completed
-  replan (when `bc-plan-to-pipeline` removes `Replanning:`, not when fixing stops), never
+  replan (when `bc-draft-to-ready` removes `Replanning:`, not when fixing stops), never
   reset it, and keep the line when the item is done. Why: counts that restart with each replan
   hide what an item cost.
 - **A `Held by:` line says who is working on an item.** Its form is

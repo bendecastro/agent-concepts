@@ -51,4 +51,4 @@ Load `bc-grilling` for open constraints: which defects need early detection, how
 
 ## 5. File through the project's workflow
 
-Load `bc-file-findings`. With a work pipeline, use `Kind: tests` and `Source: audit-tests-and-ci`; carry the report citation, the decision and the expected feedback (cadence, cost and coverage trade-off or pilot measurements and stop rule). When many linked decisions need sequencing, hand them to `bc-plan-to-pipeline` in map mode. Without a pipeline, report the picks, do not invent one. Planning is not implementation.
+Load `bc-file-findings`. With a work pipeline, use `Kind: tests` and `Source: audit-tests-and-ci`; carry the report citation, the decision and the expected feedback (cadence, cost and coverage trade-off or pilot measurements and stop rule). When many linked decisions need sequencing, hand them to `bc-draft-to-ready` in map mode. Without a pipeline, report the picks, do not invent one. Planning is not implementation.

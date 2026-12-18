@@ -11,6 +11,6 @@ None.
 
 ## Incoming
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when a map has research steps.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when a map has research steps.
   A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline.
-  Source: [bc-plan-to-pipeline/body/map-mode.md](../bc-plan-to-pipeline/body/map-mode.md)
+  Source: [bc-draft-to-ready/body/map-mode.md](../bc-draft-to-ready/body/map-mode.md)

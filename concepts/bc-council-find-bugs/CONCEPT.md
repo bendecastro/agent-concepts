@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 post-test edits on Haiku low (Codex quota out): worker skill list 2/2 (blind 0/1); safe-runs packet line stated but not copied 2/2; shared §6 seat contributions/record partial 2/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run
+test_status: partial # 2026-12-18 post-test edits on Haiku low (Codex quota out): worker skill list 2/2 (blind 0/1); safe-runs packet line stated but not copied 2/2; shared §6 seat contributions/record partial 2/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run
 tested: 2026-12-18
 deployed: yes
 ---
@@ -23,17 +23,17 @@ All from the owner-approved [council bug hunt plan](../../work/3-done/2026-11/01
 - **Duplicate rule: same location and same claimed wrong result.** Same location with a different claim is two candidates, mirroring `bc-council-chain`'s "disagreement, not duplicate".
 - **Run through without stopping (pressure test 2026-11-24).** In the first run both consumers stopped after the map and reported "incomplete"; the body now says to run every step through the report, asking only the questions the loaded skills require.
 - **Report written by the parent on the hunt branch.** The worker returns per-candidate outcomes; the parent adds agreement lines, disputes, focuses and the roster section. Choice made here: the plan does not say who writes the report, and only the parent holds the pass 2 matrix.
-- **Filing now ends with planning (2026-11-24, owner decision).** Filing is `bc-find-bugs` §5 unchanged, which now runs `bc-plan-to-pipeline` on each filed planned item; nothing is added here.
+- **Filing now ends with planning (2026-11-24, owner decision).** Filing is `bc-find-bugs` §5 unchanged, which now runs `bc-draft-to-ready` on each filed planned item; nothing is added here.
 
 ## Provenance
 
 - [Council bug hunt plan](../../work/3-done/2026-11/019-council-find-bugs.md), decisions 1–11 and step 3 of its build order.
 - Composes [bc-council-chain](../bc-council-chain/CONCEPT.md), [bc-find-bugs](../bc-find-bugs/CONCEPT.md) and [bc-council-mode](../bc-council-mode/CONCEPT.md); shape copied from [bc-council-improve-architecture](../bc-council-improve-architecture/CONCEPT.md).
-- Owner decision 2026-11-24: every item in work-planned gets the `bc-plan-to-pipeline` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
+- Owner decision 2026-11-24: every item in work-planned gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
 
-[tests/scenario.md](tests/scenario.md) runs the chain on `bc-find-bugs`' practice project with three stand-in advisors on the pressure-test model, graded against `bc-find-bugs`' answer key. [Results 2026-11-24](tests/results-2026-11-24.md): the earlier live attempt did not pass (on Terra low most runs stopped before the report); the dry run (`plan.md` only, launches nothing) passed 2/2, so the instructions are complete and the live gap is the consumer carrying a long chain. The first live run with the real council is the live test (decision 10). Since 2026-11-24 `bc-find-bugs` §5 filing ends by running `bc-plan-to-pipeline` on each filed item, so the scenario's `all` filing check now also expects that; the 2026-11-24 results predate the change.
+[tests/scenario.md](tests/scenario.md) runs the chain on `bc-find-bugs`' practice project with three stand-in advisors on the pressure-test model, graded against `bc-find-bugs`' answer key. [Results 2026-11-24](tests/results-2026-11-24.md): the earlier live attempt did not pass (on Terra low most runs stopped before the report); the dry run (`plan.md` only, launches nothing) passed 2/2, so the instructions are complete and the live gap is the consumer carrying a long chain. The first live run with the real council is the live test (decision 10). Since 2026-11-24 `bc-find-bugs` §5 filing ends by running `bc-draft-to-ready` on each filed item, so the scenario's `all` filing check now also expects that; the 2026-11-24 results predate the change.
 
 ## Deploy targets
 

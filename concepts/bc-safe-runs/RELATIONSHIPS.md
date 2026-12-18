@@ -49,6 +49,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Safe Runs owns the pre-launch Schedule format, the storage and worktree-removal rules, and the local heavy-job budget. Dispatch carries any applicable limit into worker briefs; without the skill it retains the storage fallback and checks headroom for one shared local heavy-job slot.
   Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when persisting the final breakdown.
+  Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
 - incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [bc-durable-subagents/body/SKILL.md](../bc-durable-subagents/body/SKILL.md)
@@ -69,21 +73,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
-  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md)
-
 - incoming from [bc-plan-slicing](../bc-plan-slicing/RELATIONSHIPS.md): loads this concept — required, when returning the final slice breakdown.
   Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
   Source: [bc-plan-slicing/body/SKILL.md](../bc-plan-slicing/body/SKILL.md#5-hand-back-the-final-slices)
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when persisting the final breakdown.
-  Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
-
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#rules)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): adapts this concept — required, when visible-layout scaffold writes its full gate invocation guidance.
   The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages.

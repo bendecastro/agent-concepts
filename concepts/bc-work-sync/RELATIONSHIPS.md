@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — required, when the approved ideas review promoted work items.
+  Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Source: [body/SKILL.md](body/SKILL.md#after-the-owner-approves)
+
 - loads `bc-durable-subagents` — required, when before launching the fresh reviewer after owner approval.
   The single read-only reviewer returns its full review for shared harness capture or parent save in the fallback; owner review launches nothing.
   Source: [body/SKILL.md](body/SKILL.md)
@@ -15,19 +19,15 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Each station reads only its own input bin; the intake files the approved idea lines as drafts in the shape of its What a draft holds section without re-asking the sort.
   Source: [body/PLAN.md](body/PLAN.md)
 
-- hands off to `bc-plan-to-pipeline` — required, when the approved ideas review promoted work items.
-  Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
-  Source: [body/SKILL.md](body/SKILL.md#after-the-owner-approves)
-
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): hands off to this concept — optional, when the work index prints an ideas review reminder at end of run.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): hands off to this concept — optional, when the work index prints an ideas review reminder at end of run.
   The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it.
-  Source: [bc-pipeline-to-done/CONCEPT.md](../bc-pipeline-to-done/CONCEPT.md#design-decisions)
+  Source: [bc-ready-to-done/CONCEPT.md](../bc-ready-to-done/CONCEPT.md#design-decisions)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when the work index reads an ideas review.
   The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review.

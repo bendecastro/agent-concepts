@@ -13,7 +13,7 @@ Model-invoked inline executor for a written implementation plan when the user wa
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 
 - **Critical review first.** A plan is not blindly executed; the agent checks for blockers, ambiguity, and unsafe branch state before changing code.
-- **Inline fallback.** Existing `bc-pipeline-to-done` is the AFK/GitHub queue executor and `bc-subagent-driven-development` handles fresh-agent task execution; this concept is for direct execution in the current session.
+- **Inline fallback.** Existing `bc-ready-to-done` is the AFK/GitHub queue executor and `bc-subagent-driven-development` handles fresh-agent task execution; this concept is for direct execution in the current session.
 - **Verify the work, not a prescribed runner.** Use the targeted and shared landing checks named by the plan, whether authored with `bc-writing-plans` or supplied by the user. Inspect their results and record a baseline only when the comparison needs it. At a squash/review checkpoint the patch is left for that workflow, not committed task by task.
 - **Stop on real blockers.** The upstream stop rules are preserved because guessing during plan execution compounds errors.
 

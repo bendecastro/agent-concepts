@@ -12,14 +12,14 @@ User-invoked collaborative design step for turning a rough idea into an approved
 
 - **Softer than upstream default.** Upstream says use before every creative/code change; this port narrows invocation to genuinely unresolved design or behavior changes, because local agent-kernel favors acting directly on clear tasks.
 - **One-question discipline.** Keeps upstream one-question-at-a-time interview and alternatives-with-recommendation pattern.
-- **Design feeds planning.** This concept stops at an approved design/spec and hands off to `bc-writing-plans`, `bc-prd-drafting`, or `bc-plan-to-pipeline`; it does not implement.
+- **Design feeds planning.** This concept stops at an approved design/spec and hands off to `bc-writing-plans`, `bc-prd-drafting`, or `bc-draft-to-ready`; it does not implement.
 - **Visual companion omitted.** Upstream browser companion scripts are filed as provenance but not ported until there is a local tool path worth maintaining.
 
 ## Provenance
 
 - [obra/superpowers `skills/bc-brainstorming/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-brainstorming/SKILL.md) — design gate, context exploration, alternatives, spec review, handoff.
 - [obra/superpowers `skills/bc-brainstorming/visual-companion.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-brainstorming/visual-companion.md) and `scripts/` — upstream visual companion, not ported.
-- `concepts/bc-grilling/`, `concepts/bc-prototype/`, `concepts/bc-plan-to-pipeline/` — local adjacent planning skills.
+- `concepts/bc-grilling/`, `concepts/bc-prototype/`, `concepts/bc-draft-to-ready/` — local adjacent planning skills.
 
 ## Tests
 

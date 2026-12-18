@@ -127,7 +127,7 @@ def test_npx_pack_alias_completes_without_the_unrelated_helper(tmp_path, monkeyp
 
 @pytest.mark.parametrize("has_checker", [False, True], ids=["missing", "present"])
 def test_claude_install_checks_for_bundled_publish_checker(tmp_path, monkeypatch, has_checker):
-    skill = "bc-pipeline-to-done"
+    skill = "bc-ready-to-done"
     listing = {skill: [], fit.HELPER_SKILL: []}
     checker = Path("scripts/publish-check.py")
 
@@ -158,7 +158,7 @@ def test_claude_install_checks_for_bundled_publish_checker(tmp_path, monkeypatch
     if has_checker:
         fit.run_method("claude", tmp_path, listing, fit.DEFAULT_PACK, None)
     else:
-        with pytest.raises(fit.CheckFailed, match=r"bc-pipeline-to-done/scripts/publish-check\.py"):
+        with pytest.raises(fit.CheckFailed, match=r"bc-ready-to-done/scripts/publish-check\.py"):
             fit.run_method("claude", tmp_path, listing, fit.DEFAULT_PACK, None)
 
 
@@ -345,3 +345,10 @@ def test_codex_kernel_check_applies_the_hooks_declared_limit(tmp_path, monkeypat
             plugin.check_kernel()
     else:
         plugin.check_kernel()
+
+
+def test_stub_targets_name_every_renamed_station():
+    stubs = fit.stub_targets(fit.ROOT / "skills")
+    assert stubs["bc-plan-to-pipeline"] == "bc-draft-to-ready"
+    assert stubs["bc-pipeline-to-done"] == "bc-ready-to-done"
+    assert stubs["bc-ui-design"] == "bc-design"

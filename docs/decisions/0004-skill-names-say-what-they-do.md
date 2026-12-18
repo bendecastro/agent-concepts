@@ -2,6 +2,7 @@
 
 Date: 2026-11-25
 Status: accepted
+Amended by: [0006](0006-station-names-follow-the-folders.md) (station names follow the folders they move work between)
 
 ## Context
 

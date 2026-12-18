@@ -21,6 +21,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): hands off to this concept — optional, when working a map's prototype step.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): hands off to this concept — optional, when working a map's prototype step.
   bc-prototype is user-invoked: a prototype step gives the owner the command with the step's question and records its verdict.
-  Source: [bc-plan-to-pipeline/body/map-mode.md](../bc-plan-to-pipeline/body/map-mode.md)
+  Source: [bc-draft-to-ready/body/map-mode.md](../bc-draft-to-ready/body/map-mode.md)

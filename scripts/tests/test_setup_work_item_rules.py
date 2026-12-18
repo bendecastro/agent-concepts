@@ -28,7 +28,7 @@ def test_promotion_to_ready_removes_old_draft_line_before_placement(generated_ag
 
 def test_kind_map_items_are_worked_by_planning_and_never_built(generated_agents):
     assert ("Items with `Kind: map` hold unresolved decision maps, not build work: they are worked "
-            "through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/` unless shelved, and never move to "
+            "through `bc-draft-to-ready` (map mode), stay in `work/1-drafts/` unless shelved, and never move to "
             "`work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain") in generated_agents
 
 

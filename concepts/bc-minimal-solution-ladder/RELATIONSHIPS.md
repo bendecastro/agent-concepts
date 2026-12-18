@@ -17,17 +17,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
-  The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
-  Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#review-ready-gate)
-
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when weighing each planned item, and every survey candidate.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when weighing each planned item, and every survey candidate.
   Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
 
 - incoming from [bc-prompting-agents](../bc-prompting-agents/RELATIONSHIPS.md): loads this concept — required, when before adding a rule.
   A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better.
   Source: [bc-prompting-agents/body/SKILL.md](../bc-prompting-agents/body/SKILL.md)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
+  The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
+  Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#review-ready-gate)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.

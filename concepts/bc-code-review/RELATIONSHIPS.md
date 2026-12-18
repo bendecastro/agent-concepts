@@ -11,17 +11,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The standards reviewer flags stale or change-narrating docs.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
+- depends on `bc-draft-to-ready`'s contract — required, when independent plan check of a plan from bc-draft-to-ready.
+  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
+  Source: [body/SKILL.md](body/SKILL.md#independent-check-before-plan-handoff)
+
+- hands off to `bc-draft-to-ready` — optional, when a review loop stops for replanning.
+  Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
+  Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)
+
 - loads `bc-minimal-solution-ladder` — required, when the Standards reviewer judges whether the amount built is warranted.
   An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
   Source: [body/SKILL.md](body/SKILL.md)
-
-- depends on `bc-plan-to-pipeline`'s contract — required, when independent plan check of a plan from bc-plan-to-pipeline.
-  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
-  Source: [body/SKILL.md](body/SKILL.md#independent-check-before-plan-handoff)
-
-- hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
-  Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
-  Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
@@ -49,17 +49,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when assigning review scope, routing blockers or considering rework.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
+  Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when assigning review scope, routing blockers or considering rework.
   bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — optional, when independent plan check during bounded replanning.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when independent plan check during bounded replanning.
   The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip.
-  Source: [bc-pipeline-to-done/body/review-contract.md](../bc-pipeline-to-done/body/review-contract.md#independent-plan-check-bounded-replanning)
-
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule, naming bc-plan-to-pipeline in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
+  Source: [bc-ready-to-done/body/review-contract.md](../bc-ready-to-done/body/review-contract.md#independent-plan-check-bounded-replanning)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): adapts this concept — required.
   Adapts fresh-context reviewer isolation and findings-are-not-obligations calibration, not the two-axis diff workflow.

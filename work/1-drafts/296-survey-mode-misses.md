@@ -5,4 +5,4 @@ Done when: survey mode's map trigger (survey.md step 5) changes so j holds 2 of 
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-plan-to-pipeline/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18
+Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18

@@ -63,7 +63,7 @@ def test_five_unplanned_items_collapse_to_one_line_naming_all_five(root, script)
     assert "warning: 5 items have no Planned: line" in line
     assert all(name in line for name in NAMES)
     assert "1-planned/" not in line and ".md" not in line
-    assert "bc-plan-to-pipeline" in line
+    assert "bc-draft-to-ready" in line
 
 
 @pytest.mark.parametrize("count, expected_lines", [(2, 2), (3, 3), (4, 1)])

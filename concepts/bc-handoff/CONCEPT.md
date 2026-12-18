@@ -139,7 +139,7 @@ user's word.
   because its mechanics genuinely differ; this one's do not.
 - **Name kept as `bc-handoff`.** What every upstream calls it and what the
   user asked for. No `bc-` prefix: that marks the user's own composite
-  orchestrators (`bc-plan-to-pipeline`, `bc-pipeline-to-done`, `bc-swarm`),
+  orchestrators (`bc-draft-to-ready`, `bc-ready-to-done`, `bc-swarm`),
   and this is an adaptation of external work, like `bc-grilling` and
   `bc-code-review`.
 

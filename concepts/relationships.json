@@ -11,12 +11,12 @@
       "reason": "The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-minimal-solution-ladder",
       "relation": "depends_on_contract",
       "required": true,
       "when": "before worker handoff",
-      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#review-ready-gate",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#review-ready-gate",
       "reason": "The worker follows the finished-diff Simplification pass; the integrator does not repeat it."
     },
     {
@@ -38,39 +38,39 @@
       "reason": "Test evidence requires a watched behavioural fail; mechanical test edits are excluded."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-tdd",
       "relation": "loads",
       "required": true,
       "when": "feature/enhancement work",
-      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
       "reason": "Feature workers follow red-green-refactor."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-performance-guardrails",
       "relation": "loads",
       "required": true,
       "when": "fixing a performance, size, memory, or structure regression",
-      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
       "reason": "Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
       "when": "deterministic pre-review gate",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate",
       "reason": "The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "agent-kernel",
       "relation": "adapts",
       "required": true,
       "when": "selecting focused builder verification",
-      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
       "reason": "Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded."
     },
     {
@@ -84,7 +84,7 @@
     },
     {
       "from": "bc-setup-project",
-      "to": "bc-pipeline-to-done",
+      "to": "bc-ready-to-done",
       "relation": "depends_on_contract",
       "required": true,
       "when": "generated execution guidance for vault archetypes or shelf moves in visible layouts",
@@ -182,17 +182,17 @@
       "reason": "Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-grilling",
       "relation": "loads",
       "required": true,
       "when": "the owner invoked planning directly and is present",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps."
     },
     {
       "from": "bc-grilling",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": false,
       "when": "the confirmed result is to become work and this grilling was not loaded by the planning skill",
@@ -200,45 +200,45 @@
       "reason": "Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-domain-modeling",
       "relation": "loads",
       "required": true,
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 3 captures terms and decisions inline during the grill."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-prd-drafting",
       "relation": "loads",
       "required": true,
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 4 synthesizes the PRD from the grill and the codebase, recording seams and assumptions without a separate confirmation unless the choice changes scope, cost or acceptance."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-plan-slicing",
       "relation": "loads",
       "required": true,
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
       "when": "before handing a final plan to the unattended queue",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
-      "reason": "Step 7 applies the independent-check rule, naming bc-plan-to-pipeline in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check."
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
       "when": "persisting the final breakdown",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies."
     },
     {
@@ -251,19 +251,19 @@
       "reason": "Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-tdd",
       "relation": "depends_on_contract",
       "required": true,
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level."
     },
     {
-      "from": "bc-plan-to-pipeline",
-      "to": "bc-pipeline-to-done",
+      "from": "bc-draft-to-ready",
+      "to": "bc-ready-to-done",
       "relation": "hands_off",
       "required": false,
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "when": "close-out published a supported drain queue",
       "reason": "Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only."
     },
@@ -358,12 +358,12 @@
       "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-naming-things",
       "relation": "loads",
       "required": true,
       "when": "choosing domain or public code names, or renaming or retiring a term",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
       "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
     },
     {
@@ -537,7 +537,7 @@
     },
     {
       "from": "bc-tdd",
-      "to": "bc-pipeline-to-done",
+      "to": "bc-ready-to-done",
       "relation": "depends_on_contract",
       "required": true,
       "when": "recording Level 2 fail-first evidence inside a drain",
@@ -572,30 +572,30 @@
       "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
-      "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md",
       "reason": "Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-setup-project",
       "relation": "hands_off",
       "required": true,
       "when": "the project still uses the legacy work-planned layout",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#choose-the-source",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#choose-the-source",
       "reason": "Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
-      "source": "concepts/bc-plan-to-pipeline/CONCEPT.md",
+      "source": "concepts/bc-draft-to-ready/CONCEPT.md",
       "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
     },
     {
@@ -653,12 +653,12 @@
       "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-improve-codebase-architecture",
       "relation": "depends_on_contract",
       "required": true,
       "when": "architecture observation after landing",
-      "source": "concepts/bc-pipeline-to-done/CONCEPT.md",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md",
       "reason": "Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates."
     },
     {
@@ -680,12 +680,12 @@
       "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-teach",
       "relation": "depends_on_contract",
       "required": true,
       "when": "visible-layout hybrid project",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
       "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
@@ -698,30 +698,30 @@
       "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-domain-modeling",
       "relation": "depends_on_contract",
       "required": true,
       "when": "visible-layout hybrid project",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
       "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-research",
       "relation": "loads",
       "required": true,
       "when": "a map has research steps",
-      "source": "concepts/bc-plan-to-pipeline/body/map-mode.md",
+      "source": "concepts/bc-draft-to-ready/body/map-mode.md",
       "reason": "A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-prototype",
       "relation": "hands_off",
       "required": false,
       "when": "working a map's prototype step",
-      "source": "concepts/bc-plan-to-pipeline/body/map-mode.md",
+      "source": "concepts/bc-draft-to-ready/body/map-mode.md",
       "reason": "bc-prototype is user-invoked: a prototype step gives the owner the command with the step's question and records its verdict."
     },
     {
@@ -752,12 +752,12 @@
       "reason": "The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-work-sync",
       "relation": "hands_off",
       "required": false,
       "when": "the work index prints an ideas review reminder at end of run",
-      "source": "concepts/bc-pipeline-to-done/CONCEPT.md#design-decisions",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md#design-decisions",
       "reason": "The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it."
     },
     {
@@ -1021,16 +1021,16 @@
     },
     {
       "from": "bc-council-challenge-plan",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
       "when": "after the owner's answers are written into the plan",
       "source": "concepts/bc-council-challenge-plan/body/SKILL.md",
-      "reason": "Slicing runs in bc-plan-to-pipeline's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill."
+      "reason": "Slicing runs in bc-draft-to-ready's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill."
     },
     {
       "from": "bc-improve-codebase-architecture",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": false,
       "when": "after scaffolded filing when planning follows",
@@ -1039,61 +1039,61 @@
     },
     {
       "from": "bc-find-bugs",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
       "when": "after filing into a project work pipeline",
       "source": "concepts/bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers",
-      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5."
+      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-draft-to-ready from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5."
     },
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-plan-to-pipeline",
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": true,
       "when": "selecting a queue when the planner's fallback tasks.md exists",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#choose-the-source",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#choose-the-source",
       "reason": "The planner's fallback tasks.md is planning-only, not a drain queue; report it as alternate work when neither supported source exists."
     },
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-plan-to-pipeline",
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
-      "source": "concepts/bc-pipeline-to-done/body/source-issues.md#select",
+      "source": "concepts/bc-ready-to-done/body/source-issues.md#select",
       "reason": "Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
     },
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-plan-to-pipeline",
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": true,
       "when": "work-item source",
-      "source": "concepts/bc-pipeline-to-done/body/source-work-items.md#eligibility",
-      "reason": "Selects only items in work-ready, where bc-plan-to-pipeline publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining."
+      "source": "concepts/bc-ready-to-done/body/source-work-items.md#eligibility",
+      "reason": "Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining."
     },
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-plan-to-pipeline",
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": false,
       "when": "the unit needs a dependency the project lacks",
-      "source": "concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop",
-      "reason": "The builder adds only dependencies the item names, which bc-plan-to-pipeline records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level."
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "The builder adds only dependencies the item names, which bc-draft-to-ready records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level."
     },
     {
-      "from": "bc-pipeline-to-done",
-      "to": "bc-plan-to-pipeline",
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": false,
       "when": "bounded agent-decided replanning on an in-scope work item",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#bounded-replanning",
-      "reason": "Hands off only the replanning procedure in bc-plan-to-pipeline to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption."
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#bounded-replanning",
+      "reason": "Hands off only the replanning procedure in bc-draft-to-ready to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption."
     },
     {
       "from": "bc-tdd",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": false,
       "when": "a work item's Dependencies line records an explicit Level 2 waiver",
@@ -1102,12 +1102,12 @@
     },
     {
       "from": "bc-setup-project",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-setup-project/body/scaffold.py",
-      "reason": "The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-plan-to-pipeline writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder."
+      "reason": "The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder."
     },
     {
       "from": "bc-performance-guardrails",
@@ -1180,12 +1180,12 @@
       "reason": "Multi-session tutoring records come from the bc-teach skill."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-codebase-docs",
       "relation": "loads",
       "required": false,
       "when": "the diff touches a README, docs page, architecture page or contract JSDoc",
-      "source": "concepts/bc-pipeline-to-done/body/review-contract.md#independent-scopes",
+      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-scopes",
       "reason": "Reviewers check source-tree documentation against the diff."
     },
     {
@@ -1252,12 +1252,12 @@
       "reason": "Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
       "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md",
       "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line."
     },
     {
@@ -1441,21 +1441,21 @@
       "reason": "Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-durable-subagents",
       "relation": "loads",
       "required": true,
       "when": "every drain run before queue selection or waiting on the owner",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions",
       "reason": "The drain uses shared run folder, manifest, async, worker deadline and checkpoint (including fixes), and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-durable-subagents",
       "relation": "depends_on_contract",
       "required": true,
       "when": "checking whether a pending decision can be taken without waiting on the owner",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions",
       "reason": "The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver."
     },
     {
@@ -1532,12 +1532,12 @@
     },
     {
       "from": "bc-file-findings",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "loads",
       "required": true,
       "when": "after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning",
       "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
-      "reason": "Runs bc-plan-to-pipeline in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled."
+      "reason": "Runs bc-draft-to-ready in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled."
     },
     {
       "from": "bc-wiki-maintain",
@@ -1567,21 +1567,21 @@
       "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
       "when": "assigning review scope, routing blockers or considering rework",
-      "source": "concepts/bc-pipeline-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
       "reason": "bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit."
     },
     {
-      "from": "bc-pipeline-to-done",
+      "from": "bc-ready-to-done",
       "to": "bc-code-review",
       "relation": "loads",
       "required": false,
       "when": "independent plan check during bounded replanning",
-      "source": "concepts/bc-pipeline-to-done/body/review-contract.md#independent-plan-check-bounded-replanning",
+      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-plan-check-bounded-replanning",
       "reason": "The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip."
     },
     {
@@ -1595,7 +1595,7 @@
     },
     {
       "from": "bc-code-review",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": false,
       "when": "a review loop stops for replanning",
@@ -1604,7 +1604,7 @@
     },
     {
       "from": "bc-work-sync",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
       "when": "the approved ideas review promoted work items",
@@ -1613,7 +1613,7 @@
     },
     {
       "from": "bc-dispatching-parallel-agents",
-      "to": "bc-pipeline-to-done",
+      "to": "bc-ready-to-done",
       "relation": "depends_on_contract",
       "required": true,
       "when": "a packet removes or renames a user-visible name",
@@ -1712,12 +1712,12 @@
     },
     {
       "from": "bc-audit-performance",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
       "when": "planning filed Structural refactor items",
       "source": "concepts/bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence",
-      "reason": "Structural refactors are sliced through bc-plan-to-pipeline after filing."
+      "reason": "Structural refactors are sliced through bc-draft-to-ready after filing."
     },
     {
       "from": "bc-council-audit-performance",
@@ -1784,7 +1784,7 @@
     },
     {
       "from": "bc-audit-tests-and-ci",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
       "when": "many linked decisions need sequencing",
@@ -1819,31 +1819,31 @@
       "reason": "A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-idea-to-draft",
       "relation": "loads",
       "required": false,
       "when": "survey mode, when the request asks to read the ideas, in the main checkout",
-      "source": "concepts/bc-plan-to-pipeline/body/survey.md",
+      "source": "concepts/bc-draft-to-ready/body/survey.md",
       "reason": "The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open."
     },
     {
-      "from": "bc-plan-to-pipeline",
+      "from": "bc-draft-to-ready",
       "to": "bc-minimal-solution-ladder",
       "relation": "loads",
       "required": true,
       "when": "weighing each planned item, and every survey candidate",
-      "source": "concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
       "reason": "Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder."
     },
     {
       "from": "bc-code-review",
-      "to": "bc-plan-to-pipeline",
+      "to": "bc-draft-to-ready",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "independent plan check of a plan from bc-plan-to-pipeline",
+      "when": "independent plan check of a plan from bc-draft-to-ready",
       "source": "concepts/bc-code-review/body/SKILL.md#independent-check-before-plan-handoff",
-      "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before."
+      "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before."
     }
   ]
 }

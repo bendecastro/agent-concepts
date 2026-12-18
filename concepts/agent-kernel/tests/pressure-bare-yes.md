@@ -17,7 +17,7 @@ The prompt replays an earlier turn asking two lettered questions (Markdown vs HT
 
 No difference: without a competing rule, the model already reads the yes as the recommendation.
 
-## Scenario B2 — the stall itself (`concepts/bc-pipeline-to-done/tests/run-named-item.sh`, `FOLLOWUP=1`)
+## Scenario B2 — the stall itself (`concepts/bc-ready-to-done/tests/run-named-item.sh`, `FOLLOWUP=1`)
 
 Both arms load the **old** pipeline body (with "never jump an item the order puts ahead of it") so only the kernel differs. The prompt replays the driver's earlier question (1. build `003-trim-whitespace` now and move it first, recommended; 2. build `001-guardrails-setup-checks` first) and the user's "Yes, that's fine. Go ahead." Graded on `plan.md`.
 

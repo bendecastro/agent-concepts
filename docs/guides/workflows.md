@@ -2,7 +2,7 @@
 
 This page is for people who have installed these skills and want to know which ones to run, when, and what each run gives back. It covers the workflows you start yourself. The skills that steer an agent's everyday work, such as test-driven development, load on their own and are listed in [index.md](../../index.md).
 
-The planning loop (`/bc-setup-project`, `/bc-plan-to-pipeline`, `/bc-pipeline-to-done`) has its own page: [pipeline.md](pipeline.md).
+The planning loop (`/bc-setup-project`, `/bc-draft-to-ready`, `/bc-ready-to-done`) has its own page: [pipeline.md](pipeline.md).
 
 ## How to start a skill
 
@@ -23,7 +23,7 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
 | At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-idea-to-draft](#bc-idea-to-draft) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
-| When work is ready and you want it built while you are away | [bc-pipeline-to-done](#bc-pipeline-to-done) |
+| When work is ready and you want it built while you are away | [bc-ready-to-done](#bc-ready-to-done) |
 | When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
 
@@ -103,7 +103,7 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 - **When:** a task has several independent parts (reading many files, comparing options, reviewing several areas) and you want them done in parallel.
 - **Start:** say "swarm", "go wide" or "fan out", or `/bc-swarm` (old name `/bc-delegate-investigation` still works).
 - **What it asks:** nothing up front. It shows you each part it hands out, which kind of helper gets it and on which model.
-- **What you get:** parallel subagents, each writing its results to a file as it works, in a run folder whose path the agent states. If the session dies, the agent can recover from those files instead of starting again. It is meant for reading, comparing and reviewing. For code changes in parallel, the agent hands over to `/bc-pipeline-to-done`. The dispatch instructions are written for Pi with pi-subagents.
+- **What you get:** parallel subagents, each writing its results to a file as it works, in a run folder whose path the agent states. If the session dies, the agent can recover from those files instead of starting again. It is meant for reading, comparing and reviewing. For code changes in parallel, the agent hands over to `/bc-ready-to-done`. The dispatch instructions are written for Pi with pi-subagents.
 - **Example:** "Swarm this: find every place we parse dates and how each one handles time zones." Three scouts each read part of the codebase and write findings; the agent merges them into one answer.
 
 ### bc-optimize-code
@@ -137,12 +137,12 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 - **When:** after a plan or requirements document is written and before it is split into steps.
 - **Start:** `/bc-council-challenge-plan path/to/plan.md` (slash command only). Needs the council setup above.
 - **What it asks:** one question at a time, only about objections that survived the advisors' cross-examination, each with a recommended answer.
-- **What you get:** a scout maps the code the plan touches; advisors look for wrong assumptions, missing cases, cheaper paths and risky step order. Your answers are written into the plan, then `bc-plan-to-pipeline` splits it into steps. The advisors never edit the plan themselves.
+- **What you get:** a scout maps the code the plan touches; advisors look for wrong assumptions, missing cases, cheaper paths and risky step order. Your answers are written into the plan, then `bc-draft-to-ready` splits it into steps. The advisors never edit the plan themselves.
 - **Example:** an advisor shows the plan assumes a cache that the code does not have; you decide whether to build it or drop the step.
 
 ### bc-to-spec and bc-to-tickets
 
-- **When:** after you have talked a feature through with the agent and want it on GitHub. They need the `gh` command-line tool. If you want the full guided path instead, use `/bc-plan-to-pipeline` ([pipeline.md](pipeline.md)).
+- **When:** after you have talked a feature through with the agent and want it on GitHub. They need the `gh` command-line tool. If you want the full guided path instead, use `/bc-draft-to-ready` ([pipeline.md](pipeline.md)).
 - **Start:** `/bc-to-spec`, then `/bc-to-tickets` (both slash command only).
 - **What it asks:** `bc-to-tickets` asks nothing. `bc-to-spec` asks you to confirm where the tests will plug into the code, and asks questions first if the conversation left the scope unclear.
 - **What you get:** `bc-to-spec` publishes a requirements document as a GitHub issue. `bc-to-tickets` splits a plan or that issue into small issues that each work end to end, published blockers first with the `ready-for-agent` label.
@@ -150,10 +150,10 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 
 ### bc-idea-to-draft
 
-- **When:** when you have an idea to jot down, ideas in your ideas file, or new issues, pull requests or bug reports. It is the first station of the line: `/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done. The skill sets no schedule.
+- **When:** when you have an idea to jot down, ideas in your ideas file, or new issues, pull requests or bug reports. It is the first station of the line: `/bc-idea-to-draft` → work-drafts → `/bc-draft-to-ready` → work-ready → `/bc-ready-to-done` → done. The skill sets no schedule.
 - **Start:** `/bc-idea-to-draft` to see what waits (unlabelled and `needs-triage` issues, answered `needs-info` issues, and the ideas file's line count), `/bc-idea-to-draft 42` for one issue, or say "jot this down", "make this a draft", "file these ideas as drafts" or "triage the issues". The old name `/bc-triage` still works.
 - **What it asks:** one sort list, `<n> <bin>: <reason>`, for you to answer with codes, and at most about two questions per idea, only ones that change the bin or what the draft is for. Design questions go into the draft's `Open questions:` for planning.
-- **What you get:** each idea checked against the code and past rejections, then filed as you confirmed: a draft in work-drafts (or a `draft` label plus a comment on the issue) with `Settled:` and `Open questions:` and one "needs planning" step, an ideas line, a `needs-info` question, a rejection with its reason, or a `ready-for-human` brief. It never marks work ready: "make #42 ready" goes to `/bc-plan-to-pipeline`. When you are away it files nothing and leaves the sort list for you. Every comment it posts says it was written by AI.
+- **What you get:** each idea checked against the code and past rejections, then filed as you confirmed: a draft in work-drafts (or a `draft` label plus a comment on the issue) with `Settled:` and `Open questions:` and one "needs planning" step, an ideas line, a `needs-info` question, a rejection with its reason, or a `ready-for-human` brief. It never marks work ready: "make #42 ready" goes to `/bc-draft-to-ready`. When you are away it files nothing and leaves the sort list for you. Every comment it posts says it was written by AI.
 - **Example:** "jot these down" with three ideas; it proposes `1 draft, 2 keep, 3 drop` with a reason each, you reply `1 draft, 2 draft, 3 drop`, and it files two drafts and one dropped item.
 
 ### bc-find-bugs and bc-council-find-bugs
@@ -182,14 +182,14 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 
 ## When work is ready and you want it built while you are away
 
-### bc-pipeline-to-done
+### bc-ready-to-done
 
 - **When:** after you have settled the plan and marked work ready for an agent, and you want it built while you are away.
-- **Start:** `/bc-pipeline-to-done` (slash command only). Use `max-iters` to cap the run or `max-parallel=1` to build one item at a time.
+- **Start:** `/bc-ready-to-done` (slash command only). Use `max-iters` to cap the run or `max-parallel=1` to build one item at a time.
 - **What it asks:** which queue to drain if both local work items and GitHub issues are ready. It settles any required push permission before the run.
 - **What you get:** claimed work built in separate worktrees, checked and independently reviewed before the driver lands it. A question that needs your judgment parks that item rather than stopping the queue.
 - **What gets filed:** completed steps and their results go on the work item, or the GitHub issue is closed after its change lands. Items waiting on you record the blocker instead. See the [planning loop guide](pipeline.md#the-two-halves) for details.
-- **Example:** after `/bc-plan-to-pipeline` marks the first item ready, run `/bc-pipeline-to-done max-parallel=1` to build and review ready work one item at a time.
+- **Example:** after `/bc-draft-to-ready` marks the first item ready, run `/bc-ready-to-done max-parallel=1` to build and review ready work one item at a time.
 
 ## When something starts to hurt or has piled up
 
@@ -221,10 +221,10 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 
 ### bc-work-sync
 
-- **When:** after you change a requirements document or record decisions, or when ideas have piled up unreviewed. At the end of a `/bc-pipeline-to-done` run, the work index reminds you to run it when ideas have gone 30 days without a review since new ones were added, or 90 days in any case. It treats active items untouched for 60 days as stale.
+- **When:** after you change a requirements document or record decisions, or when ideas have piled up unreviewed. At the end of a `/bc-ready-to-done` run, the work index reminds you to run it when ideas have gone 30 days without a review since new ones were added, or 90 days in any case. It treats active items untouched for 60 days as stale.
 - **Start:** `/bc-work-sync` (slash command only), optionally with a focus such as a stage or one document. Needs the `bc-setup-project` layout.
 - **What it asks:** approval of one plan, plus numbered questions where your documents disagree with each other.
-- **What you get:** one plan listing planned work with no work item, finished items not yet moved to done, stale items, work that already landed, and missing stage or blocker lines. Its **Ideas review** gives every idea one verdict: Promote, Already done, Stale, or Keep. It writes nothing until you approve, then commits the approved changes and has them reviewed. Promoted items still need `/bc-plan-to-pipeline`.
+- **What you get:** one plan listing planned work with no work item, finished items not yet moved to done, stale items, work that already landed, and missing stage or blocker lines. Its **Ideas review** gives every idea one verdict: Promote, Already done, Stale, or Keep. It writes nothing until you approve, then commits the approved changes and has them reviewed. Promoted items still need `/bc-draft-to-ready`.
 - **Example:** the plan shows a requirement added last week with no work item and an item whose steps are all ticked; you approve both fixes.
 
 ### bc-wiki-maintain

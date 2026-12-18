@@ -28,5 +28,5 @@ The v1 runs of b and f1 filed a draft at once when the request already named the
 
 - Worktree checkout (a draft becomes an ideas line): only the main checkout ran.
 - Fresh project with no ideas file: no run; check by reading the § Where project files go line "Create the ideas file only when an idea is kept as one and the table names it".
-- A `draft`-labelled source in `bc-plan-to-pipeline`: reading check only ([reading-check-draft-label-2026-12-18.md](../../bc-plan-to-pipeline/tests/reading-check-draft-label-2026-12-18.md)).
+- A `draft`-labelled source in `bc-plan-to-pipeline`: reading check only ([reading-check-draft-label-2026-12-18.md](../../bc-draft-to-ready/tests/reading-check-draft-label-2026-12-18.md)).
 - Minor: in a, the with arm also wrote the sort list to `docs/owner-questions.md` while the owner was present. In b v2, it read the "later turn" harness note as the owner being away and committed that file.

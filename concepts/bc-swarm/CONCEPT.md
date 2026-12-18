@@ -24,7 +24,7 @@ read-only boundary, and the Test levels packet rules.
 
 - **Swarm packets carry the Level 2 evidence bar (item 227).** The Test levels rule consumes `bc-tdd`’s definition: an exhaustive table or the runner’s generator can satisfy Level 2, so a no-new-dependencies scope is not by itself a waiver or a blocker. An actual waiver still needs the owner’s approval. [Reading check](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
 
-- **Split into `bc-swarm` and `bc-durable-subagents` (2026-11-28, owner decision in bc-self-improve 2026-11-27).** The durability rules had three drifting copies (this skill, the Pi swarm-mode prompt, `bc-pipeline-to-done`) and other launching skills had none. The durability contract, recovery rule, evidence anchors, the durability and storage packet bullets, the `bc-safe-runs` load, the private overlay and all of `pi.md` moved to `bc-durable-subagents`; this body keeps the posture and loads it in one line. Fan-out width came over from the swarm-mode prompt, since the requirements name it as job A. The name returns to `bc-swarm` (reversing decision 0004 for this skill) because that is how the owner calls it. This supersedes "One concept, not two" below. Design decisions below about the manifest, async, artifacts, Commit/Branch records and recovery are kept as history; their rules now live in `bc-durable-subagents`, whose tests hold the moved scenarios. The `bc-safe-runs` load, the example tool-budget settings (`body/examples/`), the private overlay read and its test also moved to `bc-durable-subagents`; the bullets below about them are history.
+- **Split into `bc-swarm` and `bc-durable-subagents` (2026-11-28, owner decision in bc-self-improve 2026-11-27).** The durability rules had three drifting copies (this skill, the Pi swarm-mode prompt, `bc-ready-to-done`) and other launching skills had none. The durability contract, recovery rule, evidence anchors, the durability and storage packet bullets, the `bc-safe-runs` load, the private overlay and all of `pi.md` moved to `bc-durable-subagents`; this body keeps the posture and loads it in one line. Fan-out width came over from the swarm-mode prompt, since the requirements name it as job A. The name returns to `bc-swarm` (reversing decision 0004 for this skill) because that is how the owner calls it. This supersedes "One concept, not two" below. Design decisions below about the manifest, async, artifacts, Commit/Branch records and recovery are kept as history; their rules now live in `bc-durable-subagents`, whose tests hold the moved scenarios. The `bc-safe-runs` load, the example tool-budget settings (`body/examples/`), the private overlay read and its test also moved to `bc-durable-subagents`; the bullets below about them are history.
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders. Other skills are named, not linked (`bc-tdd`, section Test levels and friends), with a `loads` edge.
 
@@ -124,7 +124,7 @@ read-only boundary, and the Test levels packet rules.
   *all* anchors was considered and rejected as the same cost as re-reading.
 - **Read-shaped by default, with a handoff.** The skill itself covers
   investigation, analysis, and review. `bc-subagent-driven-development` and
-  `bc-pipeline-to-done` already own implementation *fan-out* with worker
+  `bc-ready-to-done` already own implementation *fan-out* with worker
   packets, spec/standards review, worktree isolation, and rework loops. A
   thinner competing path would lose in ways nobody notices until something
   is merged, and read-only children keep the durability contract simple:
@@ -166,7 +166,7 @@ read-only boundary, and the Test levels packet rules.
   disclosure keeps the skill honest in other harnesses instead of teaching
   syntax that is wrong there.
 - **`bc-` prefix.** Follows the workspace convention marking the user's own
-  originals (`bc-setup-project`, `bc-pipeline-to-done`, `bc-idea-to-draft`) against
+  originals (`bc-setup-project`, `bc-ready-to-done`, `bc-idea-to-draft`) against
   upstream-derived concepts. The shorter `swarm` was considered for typing
   ergonomics and rejected for consistency.
 
@@ -194,7 +194,7 @@ read-only boundary, and the Test levels packet rules.
   — right altitude, explain-the-why, gates reserved for in-the-moment
   rationalization, progressive disclosure.
 - [`concepts/bc-subagent-driven-development/CONCEPT.md`](../bc-subagent-driven-development/CONCEPT.md)
-  and [`concepts/bc-pipeline-to-done/CONCEPT.md`](../bc-pipeline-to-done/CONCEPT.md)
+  and [`concepts/bc-ready-to-done/CONCEPT.md`](../bc-ready-to-done/CONCEPT.md)
   — the implementation-fan-out boundary this concept hands off to.
 - Pi's `pi-subagents` extension skill — tool surface for `runs.all`,
   per-child `output`, `children.list`, `subagent_wait`, and async retention.

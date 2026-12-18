@@ -15,16 +15,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- hands off to `bc-draft-to-ready` — required, when after the owner's answers are written into the plan.
+  Slicing runs in bc-draft-to-ready's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - loads `bc-file-findings` — optional, when the owner accepts an objection but wants it handled outside the plan.
   Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
   Source: [body/SKILL.md](body/SKILL.md#grill-and-plan-edits)
 
 - loads `bc-grilling` — required, when every council plan challenge.
   Asking the owner one question at a time, recommended answer first, has one home in grilling.
-  Source: [body/SKILL.md](body/SKILL.md)
-
-- hands off to `bc-plan-to-pipeline` — required, when after the owner's answers are written into the plan.
-  Slicing runs in bc-plan-to-pipeline's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

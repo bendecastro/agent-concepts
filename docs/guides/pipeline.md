@@ -1,10 +1,10 @@
 # The plan→execute loop
 
-Use `/bc-plan-to-pipeline` to turn an idea into ready work. Build it in a normal session or use `/bc-pipeline-to-done` to build the queue while you're away.
+Use `/bc-draft-to-ready` to turn an idea into ready work. Build it in a normal session or use `/bc-ready-to-done` to build the queue while you're away.
 
 **Before you run the build pipeline:** You need a Git repository with worktrees, ready work items or GitHub issues, and a tool that can launch [fresh agents in auditor, builder, planner and reviewer roles](#what-the-pipeline-needs). The pipeline lands changes on the target branch. It can keep commits local or push directly to that branch if authorized. It does not open pull requests.
 
-If your team requires approved pull requests, skip `/bc-pipeline-to-done`. Run [planning](../../concepts/bc-plan-to-pipeline/body/SKILL.md) and [review](workflows.md#bc-code-review) separately, and use your team's usual pull request process. The [install packs](install-packs.md) list the skills each of those workflows needs.
+If your team requires approved pull requests, skip `/bc-ready-to-done`. Run [planning](../../concepts/bc-draft-to-ready/body/SKILL.md) and [review](workflows.md#bc-code-review) separately, and use your team's usual pull request process. The [install packs](install-packs.md) list the skills each of those workflows needs.
 
 Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../../glossary.md).
 
@@ -19,7 +19,7 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
    │
    ├──► /improve-codebase-architecture (optional architectural runway)
    │
-   ▼   /bc-plan-to-pipeline   ── interactive planning (human in the loop) ──┐
+   ▼   /bc-draft-to-ready   ── interactive planning (human in the loop) ──┐
    │     grilling ─► bc-domain-modeling ─► bc-prd-drafting ─► [publish PRD issue] │
    │                                     └► bc-plan-slicing ─► [publish slices]
    │                                    (slices finalized by the agent)     │
@@ -30,7 +30,7 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
    │
    ├──► attended (standard): "continue the work" in a session
    │
-   ▼   /bc-pipeline-to-done ── unattended execution (AFK) ──┐
+   ▼   /bc-ready-to-done ── unattended execution (AFK) ──┐
    │     loop: claim next ready item or issue                         │
    │       └► fresh worker: tdd OR bc-diagnosing-bugs ─► validate        │
    │            └► deterministic gate ─► tiered review                │
@@ -46,11 +46,11 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
 ## Optional architecture feedback edge (bounded, not an autonomous phase)
 
 ```text
-bc-plan-to-pipeline → bc-pipeline-to-done → optional observation inbox
-                                      → human-approved bc-improve-codebase-architecture → bc-plan-to-pipeline
+bc-draft-to-ready → bc-ready-to-done → optional observation inbox
+                                      → human-approved bc-improve-codebase-architecture → bc-draft-to-ready
 ```
 
-After a landed issue, `bc-pipeline-to-done` may prepend at most one bounded structural observation to the project's declared context inbox. New entries are written in the consumer's current newest-first order, so bounded reads cannot hide new observations below older history. This is a separate context-only, non-authoritative update. `bc-improve-codebase-architecture` verifies the open evidence before exploration and keeps its existing human decision points: choosing a candidate, and the grilling. This is feedback, not another autonomous drain phase or a direct issue-creation path: only the human-approved route back through `bc-plan-to-pipeline` can turn a verified runway candidate into planned issues.
+After a landed issue, `bc-ready-to-done` may prepend at most one bounded structural observation to the project's declared context inbox. New entries are written in the consumer's current newest-first order, so bounded reads cannot hide new observations below older history. This is a separate context-only, non-authoritative update. `bc-improve-codebase-architecture` verifies the open evidence before exploration and keeps its existing human decision points: choosing a candidate, and the grilling. This is feedback, not another autonomous drain phase or a direct issue-creation path: only the human-approved route back through `bc-draft-to-ready` can turn a verified runway candidate into planned issues.
 
 ## Setup (once per repo) — `/bc-setup-project`
 
@@ -64,9 +64,9 @@ Setup can also offer a `publish.yaml` push-authorization rule if the project wil
 
 ### What the pipeline needs
 
-`/bc-pipeline-to-done` checks that your harness can launch fresh subagents and has executable roles for the auditor, builder, planner and reviewer. If the harness cannot launch them or any role is missing or does not meet the job's limits, the pipeline stops before claiming work. To work from GitHub issues, also install and sign in to the [GitHub CLI](https://cli.github.com/) (`gh`); `/bc-setup-project` checks it when the project has a GitHub remote, and local work items do not need it.
+`/bc-ready-to-done` checks that your harness can launch fresh subagents and has executable roles for the auditor, builder, planner and reviewer. If the harness cannot launch them or any role is missing or does not meet the job's limits, the pipeline stops before claiming work. To work from GitHub issues, also install and sign in to the [GitHub CLI](https://cli.github.com/) (`gh`); `/bc-setup-project` checks it when the project has a GitHub remote, and local work items do not need it.
 
-In Pi, the [Pi install](../../README.md#pi) brings `pi-subagents` and the pipeline's auditor, builder, planner and reviewer [roles](../../concepts/bc-pipeline-to-done/body/roles.md), with nothing to copy. If `pi-subagents` is missing, the pipeline offers to install it, then asks you to restart Pi.
+In Pi, the [Pi install](../../README.md#pi) brings `pi-subagents` and the pipeline's auditor, builder, planner and reviewer [roles](../../concepts/bc-ready-to-done/body/roles.md), with nothing to copy. If `pi-subagents` is missing, the pipeline offers to install it, then asks you to restart Pi.
 
 ### Optional machine tools
 
@@ -81,18 +81,18 @@ The skills name a few machine tools a project may have configured. None is requi
 
 ## The two halves
 
-**Intake — `/bc-idea-to-draft`** (interactive, as needed). The first station of the line `/bc-idea-to-draft` → `work/1-drafts/` → `/bc-plan-to-pipeline` → `work/1-ready/` → `/bc-pipeline-to-done` → `work/3-done/`. It sorts chat jots, ideas-file lines and issues/PRs into one bin each and files only what the owner confirms: a draft (with `Settled:`, `Open questions:` and one "needs planning" step; on a tracker, the `draft` label plus a comment), a kept idea, a `needs-info` question, a dropped work item in `work/4-dropped/` with its reason, or a `ready-for-human` brief. It asks at most about two questions per idea and never plans or marks work `ready-for-agent`; that is the planning station's job. The old name `/bc-triage` still works.
+**Intake — `/bc-idea-to-draft`** (interactive, as needed). The first station of the line `/bc-idea-to-draft` → `work/1-drafts/` → `/bc-draft-to-ready` → `work/1-ready/` → `/bc-ready-to-done` → `work/3-done/`. It sorts chat jots, ideas-file lines and issues/PRs into one bin each and files only what the owner confirms: a draft (with `Settled:`, `Open questions:` and one "needs planning" step; on a tracker, the `draft` label plus a comment), a kept idea, a `needs-info` question, a dropped work item in `work/4-dropped/` with its reason, or a `ready-for-human` brief. It asks at most about two questions per idea and never plans or marks work `ready-for-agent`; that is the planning station's job. The old name `/bc-triage` still works.
 
 **Evidence / runway — `/bc-prototype` and `/bc-improve-codebase-architecture`** (interactive, optional). Use prototypes when a state/UI decision needs a throwaway artifact before the PRD. Use architecture review when a feature or bug exposes poor seams and needs a deep-module plan before slicing.
 
-**Planning — `/bc-plan-to-pipeline`** (interactive, run once per feature). Grills the idea one question at a time, captures the domain model inline (glossary + ADRs), drafts a PRD, then slices it into vertical tracer bullets (small pieces that each run the whole path from user action to result). It publishes only complete plans to ready, including an independent plan check or a valid skip. With a tracker it also publishes the slices as `ready-for-agent` issues in dependency order. One human decision point: the grill; the agent finalizes the slices without an approval stop. Composes model-invoked disciplines only (`bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`) — never the user-invoked single-step orchestrators.
+**Planning — `/bc-draft-to-ready`** (interactive, run once per feature). Grills the idea one question at a time, captures the domain model inline (glossary + ADRs), drafts a PRD, then slices it into vertical tracer bullets (small pieces that each run the whole path from user action to result). It publishes only complete plans to ready, including an independent plan check or a valid skip. With a tracker it also publishes the slices as `ready-for-agent` issues in dependency order. One human decision point: the grill; the agent finalizes the slices without an approval stop. Composes model-invoked disciplines only (`bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`) — never the user-invoked single-step orchestrators.
 
 **Building — attended (the standard way).** Open a session and tell the agent to continue the work. It follows the project's work rules in `.bc-agent/AGENTS.md`: it reads the active items and checks for a live holder before resuming unfinished work. Then it takes the next item in pipeline order and ticks the steps as they land, using your own agent, skills and checks. It asks you when something is unclear.
 
-**Building — unattended, `/bc-pipeline-to-done`** (AFK, the option for when you are away; the old name `/bc-drain-issues` still works as an alias). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
+**Building — unattended, `/bc-ready-to-done`** (AFK, the option for when you are away; the old name `/bc-drain-issues` still works as an alias). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
 
 - **Claim.** The driver claims each unit before any work starts so two drivers cannot build the same thing: a no-force `bc-drain-claims/issue-<n>` or `bc-drain-claims/item-<slug>` branch on the remote recorded at publishing preflight. A work item is claimed whole; one builder works through its steps in order and ticks each as it lands. With no Git remote, only one driver may run, the committed move of the item to `work/2-active/` is the claim, and the run commits locally without pushing.
-- **Audit and build.** High-risk units get a read-only audit first. A **fresh builder** then builds the unit test-first (or runs `bc-diagnosing-bugs` for bugs) in its own worktree; it cannot commit, push, or change the issue or work item. Performance, size, memory and structure fixes follow the [builder's guardrails rule](../../concepts/bc-pipeline-to-done/body/execute-issue.md#build-loop).
+- **Audit and build.** High-risk units get a read-only audit first. A **fresh builder** then builds the unit test-first (or runs `bc-diagnosing-bugs` for bugs) in its own worktree; it cannot commit, push, or change the issue or work item. Performance, size, memory and structure fixes follow the [builder's guardrails rule](../../concepts/bc-ready-to-done/body/execute-issue.md#build-loop).
 - **Review and land.** A deterministic pre-review gate (an automated check with fixed rules, not an agent's judgment) runs, then tiered review: tier 1 uses one combined reviewer, while tier 2 uses two independent axes (Spec and Standards). The driver commits a step on the local target branch (with its tick or issue update) only when every review approves the exact final diff. By default the driver runs one full gate at batch end. It may schedule an earlier gate for a concrete reason, such as a risky migration that later steps depend on. Only a passing final gate on the combined tree lets the driver push once to the preflight-recorded target branch and close the finished issues and items. A failing gate names the step from the failing tests, gets a reviewed fix, and is rerun. Material findings receive bounded same-worktree rework/re-review for up to three cycles. A finished work item gets its Outcome filled and moves to `work/3-done/`.
 - **Outcomes.** `HUMAN_BLOCKED` for a human decision, unavailable access, contract clarification, or irreparable environment repair; `REWORK_DEFERRED` when fixable findings outlast the round or token bound; `SYSTEMIC_FAILURE` for repeated tooling, base, or environment failure. A work item that needs a decision is parked: the driver moves the item to `work/1-drafts/`, adds `Waiting on owner: <question>` and moves on. The driver holds every claim taken in the run, including parked and deferred items, until the batch push succeeds (or local closeout in local-only mode). After you answer, record the answer, clear the waiting line and move the item back to `work/1-ready/` if it is ready. A ready item sent back for replanning also moves to drafts; an active item being replanned stays active with `Replanning:`. An in-scope item returned with `Replanning: <reason> — decides: agent` gets one automatic replanning attempt per request from a separate planner and an independent `bc-code-review` plan check before resuming. Preflight (the checks and decisions made before a run starts) is the only planned human decision point.
 - **When the driver starts another run.** If you asked for an open-ended drain of work items, the driver continues in the same session when an in-scope item becomes newly eligible because a clean closeout moved its blocker to `work/3-done/` or an independent plan review approved its bounded replan (and resumes in the same run when nothing has landed yet). Any landed work must have cleared closeout, the final gate, publication (or local closeout), and any required release, with no unresolved claims or non-bounded stops; a safely recorded bounded replan hold does not block unrelated items from continuing. The driver reports why it continues or stops. It keeps any limits you gave, never widens a request for named items, one run, or local-only work, and stops if the choice between work items and issues is open. Each new run repeats preflight and has its own gate; permission to push in one run does not carry over to the next.
@@ -103,7 +103,7 @@ The skills name a few machine tools a project may have configured. None is requi
 | Layer | Skills |
 |---|---|
 | User-invoked setup | `bc-setup-project` (scaffolds the per-repo workspace) |
-| User-invoked orchestrators (loop) | `bc-plan-to-pipeline`, `bc-pipeline-to-done` |
+| User-invoked orchestrators (loop) | `bc-draft-to-ready`, `bc-ready-to-done` |
 | Intake / exploration | `bc-idea-to-draft`, `bc-prototype`, `bc-improve-codebase-architecture` |
 | User-invoked single-step (standalone) | `bc-to-spec`, `bc-to-tickets` |
 | Model-invoked disciplines | `bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`, `bc-tdd`, `bc-diagnosing-bugs`, `bc-codebase-design`, `bc-optimize-code`, `bc-code-review` |
@@ -111,7 +111,7 @@ The skills name a few machine tools a project may have configured. None is requi
 `bc-to-spec` and `bc-to-tickets` remain for one-phase-at-a-time publication. For a standalone interview and domain capture, use `bc-grilling` + `bc-domain-modeling` directly. The loop orchestrators inline the *disciplines* beneath them so nothing is duplicated and no orchestrator calls another orchestrator.
 
 ## Safety posture (execution)
-- **Push is authorization-gated.** [Pipeline preflight](../../concepts/bc-pipeline-to-done/body/SKILL.md#preflight--before-the-loop) uses the overlay's checker or the bundled one. If there is no policy file, the driver asks once for this run's target-branch push when the owner can answer, or commits locally and pushes nothing when they cannot. A yes sets single-driver mode and does not authorize claim-ref writes, issue changes, or a policy change.
+- **Push is authorization-gated.** [Pipeline preflight](../../concepts/bc-ready-to-done/body/SKILL.md#preflight--before-the-loop) uses the overlay's checker or the bundled one. If there is no policy file, the driver asks once for this run's target-branch push when the owner can answer, or commits locally and pushes nothing when they cannot. A yes sets single-driver mode and does not authorize claim-ref writes, issue changes, or a policy change.
 - **Trunk-based, not PR-per-slice** — so dependency-ordered slices see prior work, and it matches what `publish.yaml` authorizes.
 - **Parallel-safe claiming** — when authorized, drain runners claim through a remote `bc-drain-claims/issue-<n>` or `bc-drain-claims/item-<slug>` branch before working a unit; concurrent runners skip units they fail to claim. Local-only runs use one driver and no remote writes.
 - **Bounded outcome handling** — fixable material findings use same-worktree rework/re-review for up to three cycles and then `REWORK_DEFERRED`; `HUMAN_BLOCKED` and `SYSTEMIC_FAILURE` remain distinct classifications.

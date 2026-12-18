@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — required, when many linked decisions need sequencing.
+  Linked choices are mapped in map mode instead of filing disconnected work.
+  Source: [body/SKILL.md](body/SKILL.md#5-file-through-the-projects-workflow)
+
 - loads `bc-file-findings` — required, when filing after the owner picks.
   Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence.
   Source: [body/SKILL.md](body/SKILL.md#5-file-through-the-projects-workflow)
@@ -14,10 +18,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-grilling` — required, when after the owner picks candidates with open constraints.
   Grilling resolves cadence and coverage trade-offs before filing.
   Source: [body/SKILL.md](body/SKILL.md#4-grill-chosen-candidates)
-
-- hands off to `bc-plan-to-pipeline` — required, when many linked decisions need sequencing.
-  Linked choices are mapped in map mode instead of filing disconnected work.
-  Source: [body/SKILL.md](body/SKILL.md#5-file-through-the-projects-workflow)
 
 - loads `bc-safe-runs` — required, when before timing a normal project check without recorded durations.
   The existing run-safety contract applies to the single timing run.

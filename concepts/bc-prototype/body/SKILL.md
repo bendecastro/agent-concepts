@@ -7,7 +7,7 @@ argument-hint: "What question should the prototype answer?"
 
 # Prototype
 
-A prototype is throwaway code that answers one design question. It feeds the bc planning loop: learn fast, record the answer, then delete/absorb before `/bc-pipeline-to-done` executes production slices.
+A prototype is throwaway code that answers one design question. It feeds the bc planning loop: learn fast, record the answer, then delete/absorb before `/bc-ready-to-done` executes production slices.
 
 ## Pick the branch
 
@@ -30,7 +30,7 @@ Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no cust
 
 ## Handoff to the bc loop
 
-Before moving to `/bc-plan-to-pipeline` or implementation, capture:
+Before moving to `/bc-draft-to-ready` or implementation, capture:
 
 - The question the prototype answered.
 - The verdict / chosen behavior or UI direction.
@@ -39,6 +39,6 @@ Before moving to `/bc-plan-to-pipeline` or implementation, capture:
 
 Save the verdict where this project keeps research or decisions, such as a research note or a shared task list. If the project has a "Where things go" table in `.bc-agent/AGENTS.md`, its research role is the default for a dated `<YYYY-MM-DD>-prototype-<slug>/` writeup; a costly-to-reverse verdict also goes to its decisions role, and a product-level requirement to its requirements role when present. If the user explicitly names another place for the writeup, save it there. With a table, say in your report that the research role is where later work will look for it, and offer to move it. Without a durable home, report the verdict and the next action in one line rather than creating a parallel tree. Why: the verdict is the surviving evidence, not the scratch prototype.
 
-When the verdict becomes project work, file it through `bc-file-findings` with `Source: prototype`, the `Kind:` that fits the work, and the writeup’s path. If that skill is unavailable, after the owner agrees, draft the work with its next action in the project’s existing queue; for a scaffolded work-drafts role, number only from the main checkout, then run `work_index.py --place`, `work_index.py` and `work_index.py --check` before handing off to `/bc-plan-to-pipeline`.
+When the verdict becomes project work, file it through `bc-file-findings` with `Source: prototype`, the `Kind:` that fits the work, and the writeup’s path. If that skill is unavailable, after the owner agrees, draft the work with its next action in the project’s existing queue; for a scaffolded work-drafts role, number only from the main checkout, then run `work_index.py --place`, `work_index.py` and `work_index.py --check` before handing off to `/bc-draft-to-ready`.
 
-Do not send prototype files to `/bc-pipeline-to-done` as production acceptance criteria; the writeup is the evidence, and the prototype code is throwaway.
+Do not send prototype files to `/bc-ready-to-done` as production acceptance criteria; the writeup is the evidence, and the prototype code is throwaway.

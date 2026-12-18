@@ -23,7 +23,7 @@ body:
     id: skill
     attributes:
       label: Skill
-      description: The skill involved, for example bc-pipeline-to-done; or "install" for an install problem.
+      description: The skill involved, for example bc-ready-to-done; or "install" for an install problem.
   - type: textarea
     id: what
     attributes:

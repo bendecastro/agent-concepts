@@ -7,7 +7,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- hands off to `bc-plan-to-pipeline` — optional, when the confirmed result is to become work and this grilling was not loaded by the planning skill.
+- hands off to `bc-draft-to-ready` — optional, when the confirmed result is to become work and this grilling was not loaded by the planning skill.
   Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill.
   Source: [body/SKILL.md](body/SKILL.md)
 
@@ -25,6 +25,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Asking the owner one question at a time, recommended answer first, has one home in grilling.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when the owner invoked planning directly and is present.
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when the owner invoked planning directly and is present.
   Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)

@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [286-rename-stations](2-active/286-rename-stations.md) | active | — | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 0/2 |
+| 1 | [286-rename-stations](2-active/286-rename-stations.md) | active | — | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 2/2 |
 | 2 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves; no public body tells a stranger to check remaining quota before launching m… | — |
 | 3 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
 | 4 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes and steers to a background job with a completion wake; the public rule exists o… | — |

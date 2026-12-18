@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — required, when after filing into a project work pipeline.
+  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-draft-to-ready from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
+  Source: [body/SKILL.md](body/SKILL.md#5-file-after-the-owner-answers)
+
 - loads `bc-file-findings` — required, when after the owner answers the filing question.
   Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
   Source: [body/SKILL.md](body/SKILL.md#5-file-after-the-owner-answers)
@@ -14,10 +18,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - adapts `bc-improve-codebase-architecture` — required, when filing after the owner answers.
   The no-pipeline fallback and the report-then-owner filing mirror bc-improve-codebase-architecture; the shared filing rules themselves now come from bc-file-findings.
   Source: [CONCEPT.md](CONCEPT.md)
-
-- hands off to `bc-plan-to-pipeline` — required, when after filing into a project work pipeline.
-  Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-plan-to-pipeline from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5.
-  Source: [body/SKILL.md](body/SKILL.md#5-file-after-the-owner-answers)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.

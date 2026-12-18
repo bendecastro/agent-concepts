@@ -240,7 +240,7 @@ before finishing. See `.bc-agent/AGENTS.md` for the update triggers and protocol
 
 If the human's request sounds like planning future codebase work — feature ideas,
 architecture direction, implementation strategy, slicing, or "what should we build/change" —
-pause before implementing and ask whether they want to enter `/bc-plan-to-pipeline`.
+pause before implementing and ask whether they want to enter `/bc-draft-to-ready`.
 If they are already asking for a concrete edit/fix, proceed normally. If the request is
 about architectural runway, offer `/bc-improve-codebase-architecture` first. For code/hybrid
 wikis, also check `.bc-agent/conventions/architecture-runway.md`: if enough PRD-sized
@@ -276,8 +276,8 @@ See `.bc-agent/references/agent-skills.md` for the local skill map and
 This project is wired for the grill→issues→drain loop. See
 `.bc-agent/conventions/planning-workflow.md`:
 
-- `/bc-plan-to-pipeline` — interactive planning (grill → domain capture → PRD → ready-for-agent issues).
-- `/bc-pipeline-to-done` — autonomous (AFK) execution of the ready-for-agent queue.
+- `/bc-draft-to-ready` — interactive planning (grill → domain capture → PRD → ready-for-agent issues).
+- `/bc-ready-to-done` — autonomous (AFK) execution of the ready-for-agent queue.
 
 ## Publishing
 
@@ -405,7 +405,7 @@ Update the wiki *in the same turn* as the work — not "later," not only when as
 | When you… | Do this |
 |---|---|
 | Start non-trivial work | Follow the canonical search-first read path above, then read the relevant returned pages and any in-flight plan. |
-| Hear planning intent for codebase work | Before implementing, ask whether to enter `/bc-plan-to-pipeline`; offer `/bc-improve-codebase-architecture` first for architecture runway. For code/hybrid wikis, check `conventions/architecture-runway.md` and nudge if the PRD-count threshold has been reached. |
+| Hear planning intent for codebase work | Before implementing, ask whether to enter `/bc-draft-to-ready`; offer `/bc-improve-codebase-architecture` first for architecture runway. For code/hybrid wikis, check `conventions/architecture-runway.md` and nudge if the PRD-count threshold has been reached. |
 | Verify/learn a durable fact | Update the smallest relevant `project/` or `references/` page (dated); append a line to `log.md`. |
 | Find a recurring command / path / gotcha | Put it in `references/commands.md` / `paths.md` / `gotchas.md`. |
 | Learn something that contradicts a page | Fix the page; note it in `log.md`. Never leave a stale claim. |
@@ -420,7 +420,7 @@ Update the wiki *in the same turn* as the work — not "later," not only when as
 ## Plans & the live layer
 
 - A multi-step effort gets a **plan page** under `project/` from `templates/plan.md`.
-- For `bc-grilling` + `bc-domain-modeling` or `bc-plan-to-pipeline` → `bc-pipeline-to-done` work, apply
+- For `bc-grilling` + `bc-domain-modeling` or `bc-draft-to-ready` → `bc-ready-to-done` work, apply
   `conventions/planning-workflow.md`: it maps generic `docs/glossary.md`/`docs/adr/` persistence
   into this vault's pages.
 - Use `references/agent-skills.md` as the local map of required loop skills and where their
@@ -583,8 +583,8 @@ OVERVIEW = """# Project Overview
 
 The project's shared vocabulary — canonical names for the domain concepts, no implementation
 detail. When `references/teach-skill.md` is a valid adapter, `bc-teach` owns this Glossary section
-and `bc-plan-to-pipeline` and maintenance leave it unchanged. Without that adapter,
-`bc-domain-modeling` (paired with `bc-grilling` directly or used through `bc-plan-to-pipeline`) maintains
+and `bc-draft-to-ready` and maintenance leave it unchanged. Without that adapter,
+`bc-domain-modeling` (paired with `bc-grilling` directly or used through `bc-draft-to-ready`) maintains
 this as the project's `docs/glossary.md`-equivalent. Keep it a pure glossary.
 
 <!-- Term — one-line canonical definition. -->
@@ -616,7 +616,7 @@ adapter so planning persistence lands in `.bc-agent/` instead of generic
 
 When the human sounds like they are planning codebase work — feature ideas, refactor
 direction, architecture strategy, implementation approach, or issue slicing — ask whether
-they want to enter `/bc-plan-to-pipeline` before writing implementation code. If the request is
+they want to enter `/bc-draft-to-ready` before writing implementation code. If the request is
 architectural runway rather than a settled feature, offer `/bc-improve-codebase-architecture`
 first. If they clearly ask for a concrete edit/fix, proceed normally.
 
@@ -624,7 +624,7 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
 
 - **Glossary / domain facts:** the Glossary section of `project/overview.md` (or a dedicated
   `project/glossary.md` if it grows). Without a valid teach adapter, this is this project's
-  `docs/glossary.md`-equivalent and `bc-domain-modeling` / `bc-plan-to-pipeline` maintain it. With the adapter,
+  `docs/glossary.md`-equivalent and `bc-domain-modeling` / `bc-draft-to-ready` maintain it. With the adapter,
   `bc-teach` owns the Glossary section; planning and maintenance skills leave that section alone.
 - **ADRs:** numbered files under `decisions/` using `templates/adr.md`.
 - **Plans / actual PRDs:** durable planning artifacts under `project/`, linked from `index.md`. Only call it a PRD when the PRD drafting/publishing step actually happened; exploratory notes stay under `research/` or as plans.
@@ -640,7 +640,7 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
 
 - Use `/bc-idea-to-draft` to sort ideas and existing GitHub issues/PRs before they enter the
   loop: it files each as a draft, keeps it as an idea, asks for missing info, or records a
-  durable rejection in `.bc-agent/out-of-scope/`. It never marks work ready; `/bc-plan-to-pipeline`
+  durable rejection in `.bc-agent/out-of-scope/`. It never marks work ready; `/bc-draft-to-ready`
   does that.
 - Use `/bc-prototype` when a state model or UI direction needs a throwaway artifact before the
   PRD. Capture the verdict in `project/` or an ADR; don't send prototype code to the drain.
@@ -650,7 +650,7 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
   consider `/bc-improve-codebase-architecture` after enough PRD-sized implementation work has
   landed since the last review.
 
-## Planning — `/bc-plan-to-pipeline`
+## Planning — `/bc-draft-to-ready`
 
 One command runs grill → domain capture → PRD → slices. When the underlying skills would
 persist to generic `docs/glossary.md` / `docs/adr/`, persist here instead:
@@ -663,18 +663,18 @@ persist to generic `docs/glossary.md` / `docs/adr/`, persist here instead:
 The one-question-at-a-time grilling rule and the slicing quiz (the last human gate before
 AFK) still apply. Don't write implementation code while major branches remain open.
 
-## Execution — `/bc-pipeline-to-done`
+## Execution — `/bc-ready-to-done`
 
-Once planning leaves a `ready-for-agent` queue, `/bc-pipeline-to-done` executes it autonomously
+Once planning leaves a `ready-for-agent` queue, `/bc-ready-to-done` executes it autonomously
 (AFK): per unblocked issue it dispatches a fresh subagent that builds the slice test-first and
 lands it **trunk-based**, then moves on.
 
-- **Authorization.** Follow `/bc-pipeline-to-done` preflight for the target-branch push, including its
+- **Authorization.** Follow `/bc-ready-to-done` preflight for the target-branch push, including its
   local-only fallback. Claim refs and issue mutations need separate authorization.
 - **Validation gate.** The per-issue agent reads THIS repo's `conventions/validation.md` +
   `references/commands.md` for what "validated" means — not a generic test command. Criteria
   met **and** that validation clean = eligible to land.
-- **Claim before work.** Follow `/bc-pipeline-to-done`' authorized claim protocol: no-force create-if-absent or lease-guarded reuse of a Released Claim Marker; skip a lost race before dispatch.
+- **Claim before work.** Follow `/bc-ready-to-done`' authorized claim protocol: no-force create-if-absent or lease-guarded reuse of a Released Claim Marker; skip a lost race before dispatch.
 - **Trunk-based, not PRs.** Each slice commits → pushes to the target branch recorded by preflight → closes its issue with a
   sha + validation comment. Dependent slices then see prior work immediately.
 - **Parking.** A slice that can't complete cleanly is parked: comment on the issue, swap
@@ -767,7 +767,7 @@ counts more history and may nudge again.
 VALIDATION = """# Validation
 
 > **TODO:** canonical validation commands are not established yet. Fill these in as you learn
-> the project; `bc-pipeline-to-done` reads this page to know what "validated" means.
+> the project; `bc-ready-to-done` reads this page to know what "validated" means.
 
 ## Build / test validation
 
@@ -796,7 +796,7 @@ git status --short
 # Visible-layout projects carry code; vault archetypes keep the base VALIDATION byte-identical.
 VISIBLE_VALIDATION = """# Validation
 
-Run from the repository root. `bc-pipeline-to-done` reads this page to know what "validated" means.
+Run from the repository root. `bc-ready-to-done` reads this page to know what "validated" means.
 Each stage has one owner. **TODO:** replace each placeholder with the real command when the
 first test or build step lands.
 
@@ -1081,7 +1081,7 @@ Deferred / future ideas and wiki improvements.
 
 - Fill `conventions/validation.md` with canonical commands once discovered.
 - Fill `conventions/file-layout.md` once the source/build layout is known.
-- Follow `/bc-pipeline-to-done` preflight before the first AFK drain.
+- Follow `/bc-ready-to-done` preflight before the first AFK drain.
 """
 
 
@@ -1165,8 +1165,8 @@ map so agents know what to invoke.
 
 ## Planning/execution loop
 
-- `/bc-plan-to-pipeline` — interactive planning front: grill → domain capture → PRD → issue slices.
-- `/bc-pipeline-to-done` — AFK executor for `ready-for-agent` issue queues.
+- `/bc-draft-to-ready` — interactive planning front: grill → domain capture → PRD → issue slices.
+- `/bc-ready-to-done` — AFK executor for `ready-for-agent` issue queues.
 - `/bc-improve-codebase-architecture` — optional architecture runway before planning/slicing.
 
 ## Supporting skills used by the loop
@@ -1180,7 +1180,7 @@ map so agents know what to invoke.
 ## Agent behavior
 
 If the user's request sounds like planning future codebase work, ask whether to enter
-`/bc-plan-to-pipeline` before implementing. Offer `/bc-improve-codebase-architecture` first when
+`/bc-draft-to-ready` before implementing. Offer `/bc-improve-codebase-architecture` first when
 the main uncertainty is architecture/seams. In code/hybrid wikis, run the computed check in
 `conventions/architecture-runway.md` and give the optional architecture-runway nudge when its
 planning-surface signal reaches the threshold.
@@ -1454,7 +1454,7 @@ and the work-item rules; pick further context with `.bc-agent/map.md`.
 ## Planning loop trigger
 
 If the request sounds like planning future work (feature ideas, architecture direction,
-slicing, "what should we build"), pause and ask whether to enter `/bc-plan-to-pipeline`
+slicing, "what should we build"), pause and ask whether to enter `/bc-draft-to-ready`
 before implementing. A concrete edit or fix proceeds normally. When the question is
 architectural runway, check `.bc-agent/conventions/architecture-runway.md` and offer
 `/bc-improve-codebase-architecture` first. Skill map: `.bc-agent/references/agent-skills.md`.
@@ -1484,7 +1484,7 @@ _OLD_WAITING_RULE = """- **`Waiting on owner: <question>` parks an item.** If th
 _WAITING_RULE = """- **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
   to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
   decision, an explicit grant of choice quoted in the run manifest counts as the owner's answer
-  only for an already-stated recommendation that `bc-pipeline-to-done` can take under its
+  only for an already-stated recommendation that `bc-ready-to-done` can take under its
   reread-and-apply rule. Record the `DECISION:` before clearing the wait. Move to ready only
   when the planner's readiness bar is met and no `Replanning:` marker remains.
   Why: a question the owner has not answered must stop unattended work on it, visibly."""
@@ -1604,7 +1604,7 @@ __WORKTREE_NUMBERING_RULE__
   performance, tests, feature, docs, ...): what the item is, while `Source:` says who filed it.
   Your dashboard shows it (`work_index.py --json` carries it). Why: placement in `work/order.md` follows the kind.
 - **`Kind: map` items are never built.** Items with `Kind: map` hold unresolved decision maps, not
-  build work: they are worked through `bc-plan-to-pipeline` (map mode), stay in `work/1-drafts/` unless shelved, and never move to
+  build work: they are worked through `bc-draft-to-ready` (map mode), stay in `work/1-drafts/` unless shelved, and never move to
   `work/1-ready/` or `work/2-active/`, nor are they claimed or built by a builder or drain, even when ordered ahead of build
   items. Why: a map's steps are decisions and research, so building one would act on questions
   nobody has answered yet.
@@ -1642,17 +1642,17 @@ __WORKTREE_NUMBERING_RULE__
   lines the new item absorbs. Why: duplicated items drift apart and split one decision across two places.
 - **One item, one deliverable.** Split an item that holds several deliverables that could ship
   and be used separately. Why: a large item's later parts block nothing but still hide behind its first.
-- **Plan a draft before starting it.** Run `bc-plan-to-pipeline` on it from a settled source.
-  The planner writes `Planned: bc-plan-to-pipeline <date>` under `Source:` once it has requirements
+- **Plan a draft before starting it.** Run `bc-draft-to-ready` on it from a settled source.
+  The planner writes `Planned: bc-draft-to-ready <date>` under `Source:` once it has requirements
   and sliced `## Steps`. `work_index.py --check` warns about a ready item without that line.
   When the owner is away or the run is a drain and a question stays open, file it where the owner
   sees questions (check the project's or machine's instructions), never in chat. If no such place
   is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
   in drafts and start the next eligible ready item in the same run.
-- **Publish only complete plans to ready.** Apply `bc-plan-to-pipeline`'s readiness checks
+- **Publish only complete plans to ready.** Apply `bc-draft-to-ready`'s readiness checks
   before putting the complete item in `work/1-ready/`. A new plan may enter ready directly;
   move an existing draft there with `git mv`. Keep incomplete plans in `work/1-drafts/` and
-  active items in place. `bc-pipeline-to-done` picks up ready items only after their blockers
+  active items in place. `bc-ready-to-done` picks up ready items only after their blockers
   finish. Readiness comes from the folder; do not write a `Ready for agent:` line.
 """ + _WAITING_RULE + """
 - **`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone.**
@@ -1660,7 +1660,7 @@ __WORKTREE_NUMBERING_RULE__
   pressure test fails or the owner changes scope. Move a ready item back to `1-drafts/` in
   the same commit; an active item stays in `2-active/`. `decides:` names who settles the new
   plan; when it is the owner, ask where the owner sees questions, as for `Waiting on owner:`,
-  which may stand beside it for that question. `bc-plan-to-pipeline` removes the line once the
+  which may stand beside it for that question. `bc-draft-to-ready` removes the line once the
   item is replanned. `work_index.py` marks both lines in the table and rejects either in `1-ready/`.
   Why: an item being reworked otherwise looks like normal progress, and the real story sits in
   run folders nobody reads.
@@ -1684,7 +1684,7 @@ __WORKTREE_NUMBERING_RULE__
   tree no longer matches.
 - **`Rounds: <n> blocking reviews, <m> replans` counts the churn.** Add it to the header at the
   item's first blocking review, raise a count at each blocking review and at each completed
-  replan (when `bc-plan-to-pipeline` removes `Replanning:`, not when fixing stops), never
+  replan (when `bc-draft-to-ready` removes `Replanning:`, not when fixing stops), never
   reset it, and keep the line when the item is done. Why: counts that restart with each replan
   hide what an item cost.
 - **A `Held by:` line says who is working on an item.** Its form is
@@ -1852,16 +1852,16 @@ Issue: <optional issue number; delete the line when there is none>
 Kind: <optional: security, bug, build, architecture, performance, tests, feature, docs, ...; delete the line when unclear>
 Needs owner: <optional: what the owner must decide or do, and when; delete the line when nothing, or once it is settled>
 Changes UI: <optional: what the user will see change, e.g. new launcher box in the side panel; delete the line when the build changes nothing users see or operate>
-Source: <optional: the skill or review that produced this item, e.g. bc-plan-to-pipeline; delete the line when unknown>
+Source: <optional: the skill or review that produced this item, e.g. bc-draft-to-ready; delete the line when unknown>
 Who else runs this: <for changes to a concept body or other public instructions, name two project kinds unlike this one and what the rule does in each; delete this line for other changes>
-Planned: <written by bc-plan-to-pipeline once it has planned this item, e.g. bc-plan-to-pipeline 2026-11-24; delete the line until then>
-Dependencies: <required before moving to 1-ready/: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-plan-to-pipeline>
+Planned: <written by bc-draft-to-ready once it has planned this item, e.g. bc-draft-to-ready 2026-11-24; delete the line until then>
+Dependencies: <required before moving to 1-ready/: none new, may add <name> (<why>) (owner's answer, <date>), or the owner's refusal; written by bc-draft-to-ready>
 Waiting on owner: <optional: the question that parks this item; delete the line when there is none, and never keep it in 1-ready/>
 Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept in 1-ready/; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
 Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
-Weight: <written by bc-plan-to-pipeline: what the item buys → the form chosen; delete the line until planned>
-State model: <written by bc-plan-to-pipeline: none, <reason a checker can test>; delete the line when the requirements hold a state model table, or until planned>
+Weight: <written by bc-draft-to-ready: what the item buys → the form chosen; delete the line until planned>
+State model: <written by bc-draft-to-ready: none, <reason a checker can test>; delete the line when the requirements hold a state model table, or until planned>
 Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
 Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete the line until then>
 
@@ -1907,7 +1907,7 @@ ranking in `order.md`, when present, orders each tier, before `Kind order:`, `St
 number (see [.bc-agent/AGENTS.md](../.bc-agent/AGENTS.md#work-items)).
 It is generated: run `python3 .bc-agent/scripts/work_index.py` after changing an item or
 `order.md`; `--check` fails while it is out of date.
-An item in `1-ready/` may be built unattended by `bc-pipeline-to-done` after its blockers finish.
+An item in `1-ready/` may be built unattended by `bc-ready-to-done` after its blockers finish.
 """ + _WAITING_INTRO + """
 Write project-specific notes outside the markers; the script keeps them.
 
@@ -3389,8 +3389,8 @@ def main() -> int:
 
     print("\nNext: fill conventions/validation.md + file-layout.md as you learn the project; "
           "read .bc-agent/references/agent-skills.md for the loop skill map; "
-          "follow /bc-pipeline-to-done preflight before an AFK drain; "
-          "then /bc-idea-to-draft to sort existing ideas and issues, or /bc-plan-to-pipeline to plan the first feature.")
+          "follow /bc-ready-to-done preflight before an AFK drain; "
+          "then /bc-idea-to-draft to sort existing ideas and issues, or /bc-draft-to-ready to plan the first feature.")
     return 0
 
 

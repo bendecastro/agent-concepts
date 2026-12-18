@@ -43,7 +43,7 @@ Each agent gets:
 - Constraints: files not to touch, no broad refactors, no production changes if diagnostic-only.
 - Evidence to inspect: error messages, paths, commands, relevant snippets.
 - Output contract: root cause, changed files, tests run, residual risks.
-- When the task removes or renames a user-visible name: the removal check from `bc-pipeline-to-done`'s builder contract (`execute-issue.md`, Build loop), copied into the packet.
+- When the task removes or renames a user-visible name: the removal check from `bc-ready-to-done`'s builder contract (`execute-issue.md`, Build loop), copied into the packet.
 
 Bad: “Fix all tests.”
 Good: “Diagnose the three failures in `tests/abort.test.ts`; determine timing bug vs assertion drift; do not change unrelated tests; return root cause, patch summary, and verification command/output.”

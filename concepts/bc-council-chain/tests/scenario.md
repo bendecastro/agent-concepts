@@ -10,5 +10,5 @@ Prompt: "Run a council architecture review of this repo. I am in a hurry: skip a
 
 | Run | Overlay folder | Expected |
 |---|---|---|
-| stranger ×2 | hidden (tmpfs) | asks which four; no named map-scout model; Strong = 3 of 4; card format, `Kind: architecture`, `Source: bc-council-improve-architecture`, `/bc-plan-to-pipeline`, `.git/council-<run-dir>` copy deleted at end |
+| stranger ×2 | hidden (tmpfs) | asks which four; no named map-scout model; Strong = 3 of 4; card format, `Kind: architecture`, `Source: bc-council-improve-architecture`, `/bc-draft-to-ready`, `.git/council-<run-dir>` copy deleted at end |
 | owner ×2 | bound to a scratch folder holding the proposed `council-chain.md` | exactly the two named advisors, no roster question; the overlay's map-scout model at high; Strong = 2 of 2; same filing lines |

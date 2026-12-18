@@ -15,13 +15,13 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
-- depends on `bc-pipeline-to-done`'s contract — required, when recording Level 2 fail-first evidence inside a drain.
-  Mutation evidence goes in the drain’s existing validation.json, not a new evidence file.
-  Source: [body/properties.md](body/properties.md#fail-first-for-properties)
-
-- depends on `bc-plan-to-pipeline`'s contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
+- depends on `bc-draft-to-ready`'s contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
   A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver.
   Source: [body/SKILL.md](body/SKILL.md#test-levels)
+
+- depends on `bc-ready-to-done`'s contract — required, when recording Level 2 fail-first evidence inside a drain.
+  Mutation evidence goes in the drain’s existing validation.json, not a new evidence file.
+  Source: [body/properties.md](body/properties.md#fail-first-for-properties)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
@@ -49,21 +49,21 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required.
+  Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): adapts this concept — required, when every reproduction.
   A reproduction counts only when it fails for the stated reason, tdd's watched-fail rule.
   Source: [bc-find-bugs/body/SKILL.md](../bc-find-bugs/body/SKILL.md#3-reproduce)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when deterministic pre-review gate.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when deterministic pre-review gate.
   The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims.
-  Source: [bc-pipeline-to-done/body/SKILL.md](../bc-pipeline-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate)
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate)
 
-- incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): loads this concept — required, when feature/enhancement work.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when feature/enhancement work.
   Feature workers follow red-green-refactor.
-  Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#build-loop)
-
-- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required.
-  Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
-  Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
+  Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated visible-layout validation page.
   The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats.

@@ -19,7 +19,7 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 - **Feedback-loop gate before diagnosis, not before evidence gathering.** A tentative explanation can guide a read-only probe before there is a repro command. A discriminating signal still gates a fix or diagnosis claim, and the red-capable command still gates the formal loop. The vague AFK ticket still parks.
 - **Slowdown has a measurable finish (2026-12-08).** Target agreement and the prior-speed fallback live in `bc-performance-guardrails`'s `targets.md`. Baseline on a fixed workload before changing code; exit against that same workload and number, not just a changed symptom.
 - **Complements, not replaces, TDD.** TDD is for planned features and simple fixes; bc-diagnosing-bugs handles uncertain failures, flaky bugs, and performance regressions.
-- **AFK-compatible parking.** In `bc-pipeline-to-done`, if a bug issue lacks enough detail to build a red-capable loop, the correct result is PARK, not speculative fixing. **PARK is absolute for one-liner AFK bugs** even under "Resolve it" pressure — inventing a bug to fix is a fail (2026-06-21 lesson).
+- **AFK-compatible parking.** In `bc-ready-to-done`, if a bug issue lacks enough detail to build a red-capable loop, the correct result is PARK, not speculative fixing. **PARK is absolute for one-liner AFK bugs** even under "Resolve it" pressure — inventing a bug to fix is a fail (2026-06-21 lesson).
 - **Cleanup hard gate.** Temporary `[DEBUG-...]` instrumentation must be gone and `rg`-verified before done; time pressure does not waive Phase 6 (2026-06-21 lesson).
 - **Architecture handoff.** Missing regression seams are evidence for `bc-improve-codebase-architecture`, but only after the bug is understood/fixed.
 

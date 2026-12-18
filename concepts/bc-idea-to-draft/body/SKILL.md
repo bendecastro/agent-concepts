@@ -1,12 +1,12 @@
 ---
 name: bc-idea-to-draft
-description: The intake station — sort ideas into drafts without planning them. Use when the owner says "jot this down", "make this a draft", "file these ideas as drafts" or "triage the issues"; takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin each (draft, keep as idea, needs info, drop, not for the factory) and files only what the owner confirms. It never plans and never marks work ready; `bc-plan-to-pipeline` is the next station.
+description: The intake station — sort ideas into drafts without planning them. Use when the owner says "jot this down", "make this a draft", "file these ideas as drafts" or "triage the issues"; takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin each (draft, keep as idea, needs info, drop, not for the factory) and files only what the owner confirms. It never plans and never marks work ready; `bc-draft-to-ready` is the next station.
 argument-hint: "[idea text, ideas lines, issue/PR number, or nothing to list what waits]"
 ---
 
 # Idea to draft: the intake station
 
-Turn ideas into decided-but-unplanned drafts, or into a kept idea, a question, a recorded drop, or a human task. This is the first station of the line: idea → work-drafts (here) → work-ready (`bc-plan-to-pipeline`) → done (`bc-pipeline-to-done`). It never plans: no requirements beyond what the owner said, no slices, no Agent Brief for an agent, and never `ready-for-agent`.
+Turn ideas into decided-but-unplanned drafts, or into a kept idea, a question, a recorded drop, or a human task. This is the first station of the line: idea → work-drafts (here) → work-ready (`bc-draft-to-ready`) → done (`bc-ready-to-done`). It never plans: no requirements beyond what the owner said, no slices, no Agent Brief for an agent, and never `ready-for-agent`.
 
 Every tracker comment you post during intake starts with:
 
@@ -57,7 +57,7 @@ When another skill hands over ideas the owner already picked (such as `bc-work-s
 
 ## Light grill
 
-Ask only questions whose answer changes the bin or the draft's `Why:` or `Done when:`, about two per idea, one at a time, recommended answer first. Every deeper question (how, design, interfaces, sequencing) goes into the draft's `Open questions:` marked "for bc-plan-to-pipeline", even when the owner raises it; do not ask or answer it now. Why: the next station grills what is still open, so asking here overwhelms the owner and asks twice.
+Ask only questions whose answer changes the bin or the draft's `Why:` or `Done when:`, about two per idea, one at a time, recommended answer first. Every deeper question (how, design, interfaces, sequencing) goes into the draft's `Open questions:` marked "for bc-draft-to-ready", even when the owner raises it; do not ask or answer it now. Why: the next station grills what is still open, so asking here overwhelms the owner and asks twice.
 
 ## Filing each bin
 
@@ -78,10 +78,10 @@ Follow the project's work-item template: `Why:`, `Done when:` and `Stage:` as th
 Settled:
 - <each owner answer, with its date>
 Open questions:
-- <each open question; design questions end "for bc-plan-to-pipeline">
+- <each open question; design questions end "for bc-draft-to-ready">
 ```
 
-Write `Open questions: none` when there are none. The item has one step: `- [ ] 1. needs planning (bc-plan-to-pipeline)`. Add no requirements beyond what the owner said and no `Planned:` line, and never move the item to work-ready. Place it with `work_index.py --place` where the project has that script. Remove a promoted ideas line in the same commit that creates its item.
+Write `Open questions: none` when there are none. The item has one step: `- [ ] 1. needs planning (bc-draft-to-ready)`. Add no requirements beyond what the owner said and no `Planned:` line, and never move the item to work-ready. Place it with `work_index.py --place` where the project has that script. Remove a promoted ideas line in the same commit that creates its item.
 
 ## Owner away
 
@@ -89,6 +89,6 @@ If the owner is away or asked you not to wait, file nothing: no item, label, com
 
 ## Make it ready
 
-When the owner says "make #42 ready" or similar, hand it to `bc-plan-to-pipeline` with the issue or item as its named source. Do not label it `ready-for-agent` and do not write an Agent Brief for it here: only the planning station marks work ready, after its plan check.
+When the owner says "make #42 ready" or similar, hand it to `bc-draft-to-ready` with the issue or item as its named source. Do not label it `ready-for-agent` and do not write an Agent Brief for it here: only the planning station marks work ready, after its plan check.
 
 For glossary discovery in legacy projects, follow `bc-domain-modeling`’s legacy glossary rule.

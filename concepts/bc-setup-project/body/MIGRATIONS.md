@@ -707,7 +707,7 @@ while the map lacks the line; copy the line from a fresh scaffold's map into "Ou
 Arrived in: 0.1.0
 
 Since 2026-11-22 the work-item template has an optional `Source:` line under `Issue:`, naming the
-skill or review that produced the item (for example `bc-plan-to-pipeline` or
+skill or review that produced the item (for example `bc-draft-to-ready` or
 `bc-improve-codebase-architecture`). The scaffold does not rewrite an existing template; to adopt it,
 copy the line from a fresh scaffold's `.bc-agent/templates/work-item.md`. Existing items need no
 change: the line is optional.
@@ -957,7 +957,7 @@ To adopt it:
 Arrived in: 0.9.0
 
 Since 2026-12-07 the Work items rules in `.bc-agent/AGENTS.md` say that items with `Kind: map`
-hold unresolved decision maps, are worked through `bc-plan-to-pipeline` (map mode), and are never
+hold unresolved decision maps, are worked through `bc-draft-to-ready` (map mode), and are never
 moved to `work/2-active/` or claimed or built by a builder or drain, even when ordered ahead of
 build items. Only wording changes; `work_index.py` does not. Check:
 `grep -n "Kind: map" .bc-agent/AGENTS.md` prints nothing. To adopt it, copy the

@@ -11,7 +11,7 @@ from hypothesis import HealthCheck, example, given, settings, strategies as st
 
 
 ROOT = Path(__file__).resolve().parents[2]
-BUNDLED = ROOT / "concepts/bc-pipeline-to-done/body/scripts/publish-check.py"
+BUNDLED = ROOT / "concepts/bc-ready-to-done/body/scripts/publish-check.py"
 LEGACY = ROOT / "scripts/publish-check.py"
 REMOTE = "https://example.invalid/project.git"
 

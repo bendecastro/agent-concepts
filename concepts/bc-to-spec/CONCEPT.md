@@ -10,7 +10,7 @@ User-invoked orchestrator that turns the current conversation + codebase underst
 
 ## Design decisions
 
-- **Thin wrapper over `bc-prd-drafting` (refactor 2026-06-20).** The PRD writing behavior — synthesize-not-interview, seam-first, the template, no-stale-specifics — was extracted into the model-invoked `bc-prd-drafting` discipline so `bc-plan-to-pipeline` can reuse it without orchestrator-calls-orchestrator. `bc-to-spec` is now: run `/bc-prd-drafting` → publish. The former `/to-prd` compatibility alias was removed 2026-09-27. Behavior preserved, relocated.
+- **Thin wrapper over `bc-prd-drafting` (refactor 2026-06-20).** The PRD writing behavior — synthesize-not-interview, seam-first, the template, no-stale-specifics — was extracted into the model-invoked `bc-prd-drafting` discipline so `bc-draft-to-ready` can reuse it without orchestrator-calls-orchestrator. `bc-to-spec` is now: run `/bc-prd-drafting` → publish. The former `/to-prd` compatibility alias was removed 2026-09-27. Behavior preserved, relocated.
 - **GitHub tracker baked in** (user's decision). Upstream defers the tracker vocabulary to a `setup-matt-pocock-skills` configuration step; we hard-wire GitHub via `gh` so there's no per-repo setup skill to port. Parent PRDs are intentionally not `ready-for-agent`; switching trackers later means editing the publish step in this body.
 - **No interview, by contract.** `bc-to-spec` deliberately doesn't grill — use `bc-grilling` + `bc-domain-modeling` first when scope is vague. The stateful `grill-me` wrapper was removed 2026-09-27; the underlying disciplines remain directly usable.
 

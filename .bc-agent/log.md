@@ -3495,3 +3495,6 @@ Tunes: survey.md step 3 candidates and `Weight:` in the pick list, step 5 litera
 
 ## [2026-12-18] deploy | bc-plan-to-pipeline survey mode (282, owner exception)
 Deployed as test_status partial by the owner's explicit exception to the Test rule (option a) after the replan 2 round did not hold (17 of 22; c, d, j 0/2; l1, l2 1/2). The review rework lets the drain replan write the `State model:` line (reading check). Follow-up 296; retests run on whatever model is available.
+
+## [2026-12-18] implement | rename stations to bc-draft-to-ready and bc-ready-to-done (286)
+`bc-plan-to-pipeline` → `bc-draft-to-ready` and `bc-pipeline-to-done` → `bc-ready-to-done` (decision 0006, amends 0004): folders moved, live references rewritten by script, old names plus `bc-plan-to-issues`/`bc-drain-issues` kept as deploy aliases, stubs under `skills/`, CHANGELOG `### Renamed`. `bc-code-review`'s state-model check accepts both `Planned:` spellings; reading checks in both concepts. Deploy left to the driver after landing.

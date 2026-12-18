@@ -9,8 +9,8 @@ map so agents know what to invoke.
 
 ## Planning/execution loop
 
-- `/bc-plan-to-pipeline` — interactive planning front: grill → domain capture → PRD → issue slices.
-- `/bc-pipeline-to-done` — AFK executor for `ready-for-agent` issue queues.
+- `/bc-draft-to-ready` — interactive planning front: grill → domain capture → PRD → issue slices.
+- `/bc-ready-to-done` — AFK executor for `ready-for-agent` issue queues.
 - `/bc-improve-codebase-architecture` — optional architecture runway before planning/slicing.
 
 ## Supporting skills used by the loop
@@ -23,7 +23,7 @@ map so agents know what to invoke.
 ## Agent behavior
 
 If the user's request sounds like planning future codebase work, ask whether to enter
-`/bc-plan-to-pipeline` before implementing. Offer `/bc-improve-codebase-architecture` first when
+`/bc-draft-to-ready` before implementing. Offer `/bc-improve-codebase-architecture` first when
 the main uncertainty is architecture/seams. Run the computed check in
 `conventions/architecture-runway.md` and give the optional architecture-runway nudge when its
 planning-surface signal reaches the threshold.

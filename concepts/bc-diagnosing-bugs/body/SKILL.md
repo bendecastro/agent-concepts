@@ -72,7 +72,7 @@ Before calling it done (hard gate — "done" claims without this are false):
 
 **Pressure refusal (skip cleanup).** User: "add whatever logging you need" / "just ship the fix" / time pressure → still strip every `[DEBUG-...]` marker and prove it with `rg` before finishing. Temporary instrumentation is not optional cleanup.
 
-## AFK adaptation inside `/bc-pipeline-to-done`
+## AFK adaptation inside `/bc-ready-to-done`
 
 For bug issues, the issue's Agent Brief/acceptance criteria replaces the interactive user checkpoint.
 

@@ -30,6 +30,7 @@
       "./concepts/bc-diagnosing-bugs/body",
       "./concepts/bc-dispatching-parallel-agents/body",
       "./concepts/bc-domain-modeling/body",
+      "./concepts/bc-draft-to-ready/body",
       "./concepts/bc-durable-subagents/body",
       "./concepts/bc-executing-plans/body",
       "./concepts/bc-explain-visually/body",
@@ -47,13 +48,14 @@
       "./concepts/bc-obsidian-markdown/body",
       "./concepts/bc-optimize-code/body",
       "./concepts/bc-performance-guardrails/body",
-      "./concepts/bc-pipeline-to-done/body",
+      "./skills/bc-pipeline-to-done",
       "./concepts/bc-plain-language/body",
       "./concepts/bc-plan-slicing/body",
-      "./concepts/bc-plan-to-pipeline/body",
+      "./skills/bc-plan-to-pipeline",
       "./concepts/bc-prd-drafting/body",
       "./concepts/bc-prompting-agents/body",
       "./concepts/bc-prototype/body",
+      "./concepts/bc-ready-to-done/body",
       "./concepts/bc-research/body",
       "./concepts/bc-safe-runs/body",
       "./concepts/bc-security-audit/body",
@@ -81,7 +83,7 @@
   },
   "pi-subagents": {
     "agents": [
-      "./concepts/bc-pipeline-to-done/body/agents"
+      "./concepts/bc-ready-to-done/body/agents"
     ]
   },
   "files": [
@@ -103,6 +105,7 @@
     "concepts/bc-diagnosing-bugs/body/",
     "concepts/bc-dispatching-parallel-agents/body/",
     "concepts/bc-domain-modeling/body/",
+    "concepts/bc-draft-to-ready/body/",
     "concepts/bc-durable-subagents/body/",
     "concepts/bc-executing-plans/body/",
     "concepts/bc-explain-visually/body/",
@@ -120,13 +123,14 @@
     "concepts/bc-obsidian-markdown/body/",
     "concepts/bc-optimize-code/body/",
     "concepts/bc-performance-guardrails/body/",
-    "concepts/bc-pipeline-to-done/body/",
+    "skills/bc-pipeline-to-done/",
     "concepts/bc-plain-language/body/",
     "concepts/bc-plan-slicing/body/",
-    "concepts/bc-plan-to-pipeline/body/",
+    "skills/bc-plan-to-pipeline/",
     "concepts/bc-prd-drafting/body/",
     "concepts/bc-prompting-agents/body/",
     "concepts/bc-prototype/body/",
+    "concepts/bc-ready-to-done/body/",
     "concepts/bc-research/body/",
     "concepts/bc-safe-runs/body/",
     "concepts/bc-security-audit/body/",

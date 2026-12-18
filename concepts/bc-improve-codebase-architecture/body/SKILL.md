@@ -66,11 +66,11 @@ If the owner rejects a candidate for a load-bearing reason, offer to record a de
 
 ## 4. Record every finding
 
-Load `bc-file-findings` and file as it says. If unavailable, wait for the owner’s pick and use the project’s existing findings home; without one, report the next action in chat. With the table, the fallback stays chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner’s reason, the rest → ideas lines. Number only from the main checkout; run `work_index.py --place`, `work_index.py` and `work_index.py --check`, then plan each filed item with `bc-plan-to-pipeline` in the same reply.
+Load `bc-file-findings` and file as it says. If unavailable, wait for the owner’s pick and use the project’s existing findings home; without one, report the next action in chat. With the table, the fallback stays chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner’s reason, the rest → ideas lines. Number only from the main checkout; run `work_index.py --place`, `work_index.py` and `work_index.py --check`, then plan each filed item with `bc-draft-to-ready` in the same reply.
 
 What this review supplies to it:
 
-- **Chosen** findings get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report when there is one, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-plan-to-pipeline` so the owner is not asked them again.
+- **Chosen** findings get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report when there is one, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-draft-to-ready` so the owner is not asked them again.
 - With an ideas file, undecided findings (including discarded observations still worth watching) point at the report when there is one.
 - When the review used an ideas file, delete each ideas line that seeded a chosen or rejected finding, in the same commit as its item; replace a line that seeded an "everything else" finding instead of adding a second line. Why: the ideas file lists only what is undecided, and a decided line left there would seed the next review again.
 
@@ -78,9 +78,9 @@ If the project has an ideas file, observations you make outside a review, in any
 
 ## Integration with bc skills
 
-- Before `/bc-plan-to-pipeline`: use this when the next feature needs an architectural runway before slicing.
+- Before `/bc-draft-to-ready`: use this when the next feature needs an architectural runway before slicing.
 - After `bc-diagnosing-bugs`: use this when a bug fix reveals no correct regression-test seam.
-- A chosen finding becomes a draft with a next action in the project’s work home. Use `/bc-plan-to-pipeline` for the default scaffolded planning handoff; do not edit production code.
+- A chosen finding becomes a draft with a next action in the project’s work home. Use `/bc-draft-to-ready` for the default scaffolded planning handoff; do not edit production code.
 
 Inline how-it-works visuals outside this report → `bc-explain-visually`; this report keeps its own format.
 
