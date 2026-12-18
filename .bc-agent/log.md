@@ -3513,3 +3513,5 @@ Description now leads with the suggested-guard case and drops "smallest form tha
 
 ## [2026-12-18] implement | bc-ready-to-done no wait-for-model option when a fallback is configured (301)
 § Owner instructions and decisions: owner options (park, per-item-cap hold, stop report) leave out waiting for a model or provider when the run's model configuration names an available fallback. Source pages point to the section. Reading check passes (1 of 1 check, three moments). Not deployed.
+## [2026-12-18] implement | bc-durable-subagents provider usage before a wide fan-out (item 289)
+Rule 2 gains a default paragraph: check remaining provider usage by the harness's own means; when low or unseen, launch a first wave and widen only after it succeeds; when clearly covered, launch in full. Haiku 5.5 low dry runs (Terra quota out): see tests/pressure-quota-waves-results-2026-12-18.md.

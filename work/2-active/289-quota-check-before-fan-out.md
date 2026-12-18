@@ -4,6 +4,9 @@ Why: The owner's private helpers check provider quota and launch wide fan-outs i
 Done when: `bc-durable-subagents` rule 2 says, generically, to check remaining provider usage by the harness's own means before a wide fan-out on one provider, and to launch a first wave and widen only after it succeeds when usage is low or cannot be seen; a dry-run pressure test holds with blind failing.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:15 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/concepts-overlays-helpers.md)
@@ -11,7 +14,6 @@ Who else runs this: a CI runner on an API key with no usage meter (it cannot see
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: stops wide fan-outs from stalling half-launched on quota → one paragraph in the async fan-out rule every launcher already loads, no threshold number and no tool name
 State model: none, instruction text only; no stored state
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -30,11 +32,12 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Write the wave rule and its dry-run pressure test. Blocked by: nothing. Stories: 1–5.
+- [x] Write the wave rule and its dry-run pressure test. Blocked by: nothing. Stories: 1–5.
   Done when the rule is in rule 2 as its own paragraph. A new scenario file, `concepts/bc-durable-subagents/tests/<pressure-quota-waves>.md`, has three scenarios:
   - **(a) home:** an investigation over twelve modules, with the usage meter reading "8% left, resets in 2h".
   - **(b) away:** a CI runner with no usage meter, translating ten docs.
   - **(c) control:** a meter at 90% left, where a full launch is correct.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Each scenario is run as a dry run (the consumer writes `plan.md` and launches nothing, per AGENTS.md § Test), without and with the skill, on the configured pressure model (follow the config's `if_unavailable` rule and name the model used). The blind arm is hidden as AGENTS.md § Test says. The with-skill arm plans a first wave in (a) and (b) in 2 of 2 runs and does not shrink (c). The blind arm fails (a) or (b) at least once. Results go in `concepts/bc-durable-subagents/tests/pressure-quota-waves-results-<date>.md`. `CONCEPT.md` status frontmatter is updated and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: a threshold number; naming private tools; any rule about which model a fallback route may review (it stays in the owner's private routing skill); changing `bc-swarm` fan-out width; the pi.md mechanics file.

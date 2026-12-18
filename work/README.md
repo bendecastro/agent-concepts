@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [290-gate-on-clean-expected-commit](2-active/290-gate-on-clean-expected-commit.md) | active | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 1/1 |
-| 2 | [289-quota-check-before-fan-out](2-active/289-quota-check-before-fan-out.md) | active | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
+| 2 | [289-quota-check-before-fan-out](2-active/289-quota-check-before-fan-out.md) | active | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 1/1 |
 | 3 | [294-releases-are-publishing](2-active/294-releases-are-publishing/plan.md) | active | — | — | On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. | 0/3 |
 | 4 | [295-weigh-additions-home-code-and-reviewer](2-active/295-weigh-additions-home-code-and-reviewer.md) | active | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 1/1 |
 | 5 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
