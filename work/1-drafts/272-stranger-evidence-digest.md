@@ -9,7 +9,7 @@ Source: self-improve, private reflection report 2026-12-15-agent-concepts-drain-
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–6 applied; re-check pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–6 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), approve 2026-12-16
 State model: none, a read-only report over one immutable evidence directory
 Weight: hand log-digging at every release → one read-only script with no verdicts, so it never encodes grading rules that drift
 Who else runs this: a release team grading an archived Pi run offline (the digest replaces log searching; judging stays human); a run with truncated or missing phase logs (the digest names each missing file and prints what exists, never guessing).

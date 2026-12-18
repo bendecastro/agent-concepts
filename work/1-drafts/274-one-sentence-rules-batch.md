@@ -12,7 +12,7 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 State model: none, instruction text only
 Weight: four one-off findings → four sentences checked by reading, one gate and one review
-Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–7 applied; re-check pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–7 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), approve 2026-12-16
 
 ## Requirements
 
@@ -35,7 +35,7 @@ Kernel note: `283-weigh-additions` also edits the kernel (§ Operating posture, 
 
 ## Notes
 
-`bc-plan-to-pipeline/body/replanning.md` is what a planner reads when applying findings; if it does not already send planners to review-loops.md, note it in the reviewer's report rather than adding a copy.
+`bc-plan-to-pipeline/body/replanning.md` is what a planner reads when applying findings; if it does not already send planners to review-loops.md, record it in `## Outcome` rather than adding a copy.
 
 ## Schedule: no slow steps
 

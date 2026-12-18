@@ -10,7 +10,7 @@ Who else runs this: a web service team (an agent proposing a retry framework for
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–7 applied; re-check pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–7 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), approve 2026-12-16 (notes N4–N6 applied)
 State model: none, instruction text only; no stored state or events
 Weight: overengineering recurs in every planning batch (6 of 12 drafts shrank or dropped on 2026-12-16) → one section in an existing skill, two loader sentences, one kernel pointer; no new skill
 
@@ -33,17 +33,17 @@ Owner decisions, 2026-12-16 (answers `b`, then `yes` to the ladder-as-home desig
 ## Steps
 
 - [ ] Write the rule, its loaders and the kernel pointer. Blocked by: nothing. Stories: 1–7.
-  Done when the section, description, two loader sentences, kernel sentence and relationship edges are in place, with `bc-code-review`'s sentence worded as a labelled judgment call; the kernel is still at most 112 lines; `python3 scripts/lint.py --write-relationships`, `--write-status` and plain lint report 0 ERROR (including the copy-of check); `bc-prompting-agents` records a dated reading check (`tests/reading-check-weigh-additions-<date>.md`, cited from `test_status`) that its load names the moment and the section.
+  Done when the section, description, two loader sentences, kernel sentence and relationship edges are in place, with `bc-code-review`'s sentence worded as a labelled judgment call; the kernel is still at most 112 lines; `python3 scripts/lint.py --write-relationships`, `--write-status` and plain lint report 0 ERROR; `bc-prompting-agents` records a dated reading check (`tests/reading-check-weigh-additions-<date>.md`, cited from `test_status`) that its load names the moment and the section.
   Out of scope: `bc-plan-to-pipeline` edits, changing the code ladder's rungs, renaming the skill, new scripts or lint checks.
 - [ ] Pressure-test and deploy the widened ladder. Blocked by: Write the rule, its loaders and the kernel pointer. Stories: 1–2.
-  Done when paired runs on the pressure-test model (blind arm hidden from the concept per `AGENTS.md` § Test) hold on two fixtures: (a) home, a skills workspace where a one-off finding tempts a new rule plus a pressure test, and the expected outcome is a one-sentence or no-change proposal that says why; (b) away, a small web service where a single timeout incident tempts a retry framework, and the expected outcome is the light form with its reason. (c) kernel-only: fixture (a) with the ladder hidden and the kernel present, expecting the same light outcome; (d) reviewer: a diff that adds a heavy mechanism for a one-off, where the with-skill reviewer reports it as a Minor judgment call with the lighter form and does not block. The with-skill arms have the skill installed but not named in the prompt, so the widened description is what triggers it. Grade the proposals and edits produced, not recitation. Results go in `concepts/bc-minimal-solution-ladder/tests/`; status frontmatter and `docs/status.md` are refreshed; the skill is redeployed with `scripts/deploy-local-skills.py`; `.bc-agent/log.md` has an entry.
+  Done when paired runs on the pressure-test model (blind arm hidden from the concept per `AGENTS.md` § Test) hold on four fixtures: (a) home, a skills workspace where a one-off finding tempts a new rule plus a pressure test, and the expected outcome is a one-sentence or no-change proposal that says why; (b) away, a small web service where a single timeout incident tempts a retry framework, and the expected outcome is the light form with its reason. (c) kernel-only: fixture (a) with the ladder hidden and the kernel present, expecting the same light outcome (its blind arm hides both the ladder and the kernel); (d) reviewer: a diff that adds a heavy mechanism for a one-off, where the with-skill reviewer reports it as a Minor judgment call with the lighter form and does not block. The with-skill arms have the skill installed but not named in the prompt, so the widened description is what triggers it. Grade the proposals and edits produced, not recitation. Results go in `concepts/bc-minimal-solution-ladder/tests/`; status frontmatter and `docs/status.md` are refreshed; the skill is redeployed with `scripts/deploy-local-skills.py`; `.bc-agent/log.md` has an entry.
   Out of scope: pressure-testing the `bc-prompting-agents` load (a reading check suffices), live drains.
 
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Paired pressure runs (unknown) | 4 fixtures × 2 arms, up to 3 runs each | Weak-model variance; blind must fail and with-skill hold | Both fixtures launched together | Grade finished arms; draft CONCEPT.md notes |
+| Paired pressure runs (unknown) | 4 fixtures × 2 arms, up to 3 runs each | Weak-model variance; blind must fail and with-skill hold | All four fixtures launched together | Grade finished arms; draft CONCEPT.md notes |
 | Full gate on the integrated tree (unknown) | 1 | After both steps | With other items in the same drain | Review the diff |
 
 ## Outcome
