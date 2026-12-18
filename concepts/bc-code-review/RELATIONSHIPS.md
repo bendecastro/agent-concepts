@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The standards reviewer flags stale or change-narrating docs.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
+- loads `bc-minimal-solution-ladder` — required, when the Standards reviewer judges whether the amount built is warranted.
+  An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
   Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
   Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)

@@ -16,6 +16,7 @@
     ],
     "bc-code-review": [
       "bc-codebase-docs",
+      "bc-minimal-solution-ladder",
       "bc-safe-runs",
       "bc-tdd"
     ],
@@ -126,7 +127,9 @@
       "bc-safe-runs"
     ],
     "bc-prd-drafting": [],
-    "bc-prompting-agents": [],
+    "bc-prompting-agents": [
+      "bc-minimal-solution-ladder"
+    ],
     "bc-prototype": [
       "bc-file-findings",
       "bc-safe-runs"

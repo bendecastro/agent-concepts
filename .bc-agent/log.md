@@ -3475,3 +3475,14 @@ New read-only `scripts/stranger_digest.py` prints each phase's tool calls with r
 
 ## [2026-12-18] implement | Releases wait for the owner's go-ahead
 AGENTS.md Release rule and releasing.md: the integrating session prepares the release and asks; it never cuts or grows scope to make a batch releasable. Owner decision replacing the 2026-11-27 "without asking" rule, after a drain removed a named item to release.
+## [2026-12-18] test | bc-minimal-solution-ladder any-addition section (283)
+Added the general weigh-every-addition section, loaders in bc-code-review and bc-prompting-agents, and a kernel pointer. Pressure on Haiku 5.5 low (Codex quota out) did not hold: the unnamed skill was never read; named, away 2/2 but home 0/2. Round 3 retuned the wording (cause-fix over guard, inline reviewer criterion): home 0/2, kernel-only 0/2, reviewer 1/2; still not held. Round 4 found round 3's ladder frontmatter broken (skill never loaded) and the fixtures instructing rather than tempting; with suggest-not-instruct fixtures: home 2/2 and kernel-only 2/2 against blind 0/2, reviewer 1/3 against 0/2. Not held; not redeployed. Results: concepts/bc-minimal-solution-ladder/tests/pressure-any-addition-results-2026-12-18.md.
+
+## [2026-12-18] test | bc-minimal-solution-ladder any-addition round 5 (283)
+Replan 1 wording: the general sentence is restored, the explicit-request sentence deleted, and the suggested-form clause added in bc-code-review. The kernel sentence keeps the approved words. On Haiku 5.5 low (Codex quota out) with skill: a 1/2, b 1/2, c 2/2, d at most 1/2, e 2/2, f 1/2; blind f 0/2. Not held; not redeployed.
+
+## [2026-12-18] test | bc-minimal-solution-ladder any-addition round 6 (283)
+Replan 2: the ladder's description now carries the operative clause (980 characters), and the reviewer fixture loads bc-code-review with /skill:. The clause was delivered in every with-skill arm. On Haiku 5.5 low (Codex quota out) with skill: a 0/2, b 2/2, d 1/2 (blind d 1/2, fresh), e 2/2, f 2/2; c 2/2 reused. Not held.
+
+## [2026-12-18] deploy | bc-minimal-solution-ladder any-addition section (owner exception)
+Deployed as test_status partial by the owner's explicit exception to the Test rule (option b) after round 6 did not hold (home code fixture a 0/2; reviewer fixture d 1/2, equal to blind). Follow-up 295 must make (a) hold on Haiku and redesign (d).

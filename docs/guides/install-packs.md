@@ -29,13 +29,13 @@ Each pack is one skill plus every skill it needs, directly or through another ne
 ### bc-audit-performance
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-audit-performance bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-audit-performance bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-audit-tests-and-ci
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-audit-tests-and-ci bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-audit-tests-and-ci bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-brainstorming
@@ -47,7 +47,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-brainstorming bc-domain-mode
 ### bc-code-review
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-code-review bc-codebase-docs bc-explain-visually bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-code-review bc-codebase-docs bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-codebase-docs
@@ -59,13 +59,13 @@ npx skills add <source> -g -a <agent> -y --skill bc-codebase-docs bc-explain-vis
 ### bc-council-audit-performance
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-audit-performance bc-audit-performance bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-audit-performance bc-audit-performance bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-council-audit-security
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-audit-security bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-security-audit bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-audit-security bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-security-audit bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-council-chain
@@ -77,19 +77,19 @@ npx skills add <source> -g -a <agent> -y --skill bc-council-chain bc-council-mod
 ### bc-council-challenge-plan
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-challenge-plan bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-challenge-plan bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-council-find-bugs
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-find-bugs bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-find-bugs bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-find-bugs bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-find-bugs bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-council-improve-architecture
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-improve-architecture bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-improve-codebase-architecture bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-improve-architecture bc-code-review bc-codebase-docs bc-council-chain bc-council-mode bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-improve-codebase-architecture bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-council-mode
@@ -131,13 +131,13 @@ npx skills add <source> -g -a <agent> -y --skill bc-executing-plans bc-safe-runs
 ### bc-file-findings
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-file-findings bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-file-findings bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-find-bugs
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-find-bugs bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-find-bugs bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-finishing-development-branch
@@ -149,7 +149,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-finishing-development-branch
 ### bc-improve-codebase-architecture
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-improve-codebase-architecture bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-improve-codebase-architecture bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-naming-things
@@ -167,7 +167,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs b
 ### bc-pipeline-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-plan-slicing
@@ -179,13 +179,19 @@ npx skills add <source> -g -a <agent> -y --skill bc-plan-slicing bc-safe-runs bc
 ### bc-plan-to-pipeline
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-grilling bc-naming-things bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+```
+
+### bc-prompting-agents
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-prompting-agents bc-minimal-solution-ladder
 ```
 
 ### bc-prototype
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-prototype bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-prototype bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-safe-runs
@@ -203,7 +209,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-security-audit bc-durable-su
 ### bc-self-improve
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-code-review bc-codebase-docs bc-domain-modeling bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-setup-project
@@ -215,7 +221,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-mode
 ### bc-subagent-driven-development
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-subagent-driven-development bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-subagent-driven-development bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-swarm
@@ -245,7 +251,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-ui-design bc-design
 ### bc-usability-testing
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-usability-testing bc-code-review bc-codebase-docs bc-design bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-usability-testing bc-code-review bc-codebase-docs bc-design bc-domain-modeling bc-durable-subagents bc-explain-visually bc-file-findings bc-grilling bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-using-git-worktrees

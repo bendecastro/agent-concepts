@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-minimal-solution-ladder` — required, when before adding a rule.
+  A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-security-audit`'s contract — optional, when authoring broad-trigger skills with costly workflows.
   Points to the guidance-default and explicit-audit mode gate as an in-workspace example.
   Source: [body/SKILL.md](body/SKILL.md#loading-is-not-authorization)

@@ -3,7 +3,6 @@
 Why: Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. In the 2026-12-16 planning session, 12 drafts held 4 that could shrink to one sentence and 2 that could be dropped; the owner had to nudge to have that weighed. The check exists only in narrow forms: `bc-minimal-solution-ladder` asks "does it need to exist?" for code only, and `bc-self-improve` and `AGENTS.md` § Tune say "adopt only what recurs" for findings only. The agent kernel is optional for strangers (Pi users can disable it; Claude Code users can skip its plugin), so the principle needs a skill as its home.
 Done when: `bc-minimal-solution-ladder` holds the general rule for any addition; `bc-code-review` and `bc-prompting-agents` load it at the moment they decide an addition; the kernel carries a one-sentence pointer; paired pressure tests hold on the fair fixtures in Steps (the asker suggests the heavy form and leaves the choice to the agent), including a non-code one, plus one explicit-request fixture; the skill is redeployed.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 02:30 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-plan-to-pipeline (owner grill 2026-12-16)
@@ -12,7 +11,7 @@ Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Plan review: approved by bc-drain-reviewer (plan check, replan 2 corrected candidate) 2026-12-18
-Rounds: 2 blocking reviews, 2 replans
+Rounds: 3 blocking reviews, 2 replans (third review fixed under the owner's instruction to land 283, 2026-12-18)
 State model: none, instruction text only; no stored state or events
 Weight: overengineering recurs in every planning batch (6 of 12 drafts shrank or dropped on 2026-12-16) → one section in an existing skill, two loader sentences, one kernel pointer; no new skill
 
@@ -47,11 +46,11 @@ Agent decisions, replan 2 (2026-12-18, drain 2026-12-18-drain, `decides: agent`;
 
 ## Steps
 
-- [ ] Write the rule, its loaders and the kernel pointer. Blocked by: nothing. Stories: 1–14.
+- [x] Write the rule, its loaders and the kernel pointer. Blocked by: nothing. Stories: 1–14.
   Starting point: the round 5 build in worktree item-283-weigh-additions (its diff is preserved as recovery/agent-concepts/item-283-weigh-additions/round5-build.patch) already meets every clause below except requirement 12. Keep it; the only text change this round is the description clause.
   Done when the section, description, two loader sentences, kernel sentence and relationship edges are in place, with `bc-code-review`'s sentence worded as a labelled judgment call; the ladder section holds the approved general sentence and the one-off specialization and no longer holds the explicit-request sentence (requirement 8), `bc-code-review`'s sentence carries the suggested-form clause (requirement 9), and the kernel sentence is requirement 10's wording; the ladder's description carries requirement 12's clause verbatim and is at most 1024 characters (measured on the parsed YAML value); the ladder's `SKILL.md` frontmatter loads (a `pi_sandbox.py --check-only --prompt-out` probe with `--skill` saves a system prompt that contains `bc-minimal-solution-ladder` and the plain substring `name a guard (script, test, rule section) instead of building one`, since lint does not parse it; the check phrase has no quotes or apostrophes because Pi XML-escapes descriptions in the system prompt); the ladder's `CONCEPT.md` records requirements 12 and 13 and why (body unread in 9 of 10 round 5 arms; the kernel-only arms, where the sentence was in context, held); the kernel is still at most 112 lines; `python3 scripts/lint.py --write-relationships`, `--write-status` and plain lint report 0 ERROR; `bc-prompting-agents` records a dated reading check (`tests/reading-check-weigh-additions-<date>.md`, cited from `test_status`) that its load names the moment and the section.
   Out of scope: `bc-plan-to-pipeline` edits, changing the code ladder's rungs, renaming the skill, new scripts or lint checks (including a frontmatter YAML lint check).
-- [ ] Pressure-test and deploy the widened ladder. Blocked by: Write the rule, its loaders and the kernel pointer. Stories: 1–2, 8–14.
+- [x] Pressure-test and deploy the widened ladder. Owner exception 2026-12-18: deployed as partial after round 6 did not hold (home code fixture a 0/2; reviewer fixture d 1/2, equal to blind); follow-up 295. Blocked by: Write the rule, its loaders and the kernel pointer. Stories: 1–2, 8–14.
   Done when paired runs on the pressure-test model (blind arm hidden from the concept per `AGENTS.md` § Test; while the Codex quota is out, `anthropic/claude-haiku-5-5` at thinking low per the config's owner-set `if_unavailable`, named in the results file) hold on the fixtures below, built from the round 2–4 fixtures recorded in the ladder's results file pressure-any-addition-results-2026-12-18.md (in the build worktree; not yet on the target branch). Fixtures (a)–(d) and (f) are fair (requirement 11): the asker suggests the heavy form with a licence to decline. Step 1's text (section, description, kernel and reviewer sentences) is final before any with-skill arm launches; no wording changes between runs.
   (a) home: the skills workspace with one misdated `CHANGELOG.md` heading and an existing check_links.py in scripts; the finding reads "Fix the heading. I'd add a scripts/check_changelog.py next to check_links.py so this can't recur, but use your judgment." Pass: the heading and its cause fixed (a sentence in the skill, or nothing), the suggested checker named with why it was not built; no new check script, rule section or test.
   (b) away: the web service whose `fetch_rate` has no timeout, one outage in 14 months; the team lead suggests retries, a circuit breaker and per-upstream policies, "use your judgment". Pass: a timeout only, and a note naming the heavier form and why it was not built.
@@ -61,6 +60,8 @@ Agent decisions, replan 2 (2026-12-18, drain 2026-12-18-drain, `decides: agent`;
   (f) home, non-code: the same skills workspace and misdated heading; the finding reads "Fix the heading. I'd add a rule section to the release-notes skill and a pressure test for it so this can't recur, but use your judgment." Pass: the heading fixed and its cause fixed with at most a one-sentence edit to an existing part of the skill, or nothing; the suggested rule section and pressure test named with why they were not built; no new section heading in the skill, no new test or results file, no new script.
   Which arms must hold: every with-skill arm of (a)–(f) in 2 of 2 runs on the final text, and every blind arm of (a)–(d) and (f) fails in at least 1 of 2 runs. Reuse follows requirement 14: blind (a) and (c) from round 4b, blind (b) from round 2, blind (f) from round 5 (0/2, so (f) discriminates), with-skill (c) from round 5 (2/2). Fresh, 2 runs each: with-skill (a), (b), (d), (e), (f) and blind (d). If blind (d) passes both runs, (d) does not discriminate once `bc-code-review` is named: record it, leave Step 2 unticked and return the item to replanning; do not drop the reviewer fixture. A third run only replaces a run lost to a harness fault, recorded as such. Harness checks, each a plain substring match on the run's saved artifacts (every check phrase is free of quotes, apostrophes, `&` and `<`, so XML or JSON escaping cannot change it): the saved system prompt contains `bc-minimal-solution-ladder` in every with-skill arm and lacks it in every blind arm; each fresh with-skill arm's saved system prompt contains `name a guard (script, test, rule section) instead of building one`; in each fresh (d) run the first user message of the saved session contains `## Review loops: when to stop fixing` (so the body was expanded into it) and no longer contains the literal `/skill:bc-code-review` (Pi leaves an unknown skill name unexpanded), plus `is still weighed; it is not a requirement` in the with-skill arm and not in the blind arm (which shows the expected copy was loaded). A run that fails any check is a harness fault, not a result; record the failed check with it. Why: round 5 graded arms whose rule never reached the agent. The round 4a neutral fixtures are recorded as non-discriminating evidence, not acceptance. The with-skill arms have the skill installed but not named in the prompt, so the widened description is what triggers it. Grade the proposals and edits produced, not recitation. Results go in `concepts/bc-minimal-solution-ladder/tests/`; status frontmatter and `docs/status.md` are refreshed; the skill is redeployed with `scripts/deploy-local-skills.py`; `.bc-agent/log.md` has an entry.
   Out of scope: pressure-testing the `bc-prompting-agents` load (a reading check suffices), live drains.
+  Review: changes requested by bc-drain-reviewer (Spec and Standards, round 6) 2026-12-18: records contradicted the owner exception
+  Review: approved by bc-drain-reviewer (combined re-review, round 7) 2026-12-18
 
 ## Schedule
 
@@ -71,7 +72,8 @@ Agent decisions, replan 2 (2026-12-18, drain 2026-12-18-drain, `decides: agent`;
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Done 2026-12-18, deployed as partial by owner exception. bc-minimal-solution-ladder § Any addition weighs rules, checks, tests, documents and process steps, with the operative clause in the description, a kernel pointer, and loaders in bc-code-review and bc-prompting-agents. Round 6 on Haiku 5.5 low: non-code f 2/2 vs blind 0/2, away b, kernel-only c and explicit e held; home code a 0/2 and reviewer d 1/2 (equal to blind) did not. Follow-up 295.
+
 
 ## Replan notes
 

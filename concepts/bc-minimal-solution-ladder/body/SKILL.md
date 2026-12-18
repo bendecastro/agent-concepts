@@ -5,11 +5,16 @@ description: >
   codebase already have it, stdlib, native platform feature, installed
   dependency, one line — and stop at the first rung that holds. Use on any
   coding task where the amount to build is a live decision: implementing,
-  refactoring, fixing, reviewing, or choosing a library. Also use when the user
+  refactoring, fixing, reviewing, or choosing a library. Also use before adding
+  or proposing a rule, check, test layer, document, process step or plan item,
+  and when asked to make sure something "can't happen again": weigh it against
+  what it buys and choose the smallest form that pays for itself; once a
+  one-off's cause is fixed, name a guard (script, test, rule section) instead
+  of building one. Also use when the user
   says "ponytail", "be lazy", "lazy mode", "yagni", "simplest solution",
   "minimal solution", "do less", or "shortest path", or complains about
   over-engineering, bloat, boilerplate, or an unnecessary dependency. Accepts an
-  intensity argument: lite, full (default), ultra. Not for non-coding requests.
+  intensity argument: lite, full (default), ultra.
 argument-hint: "[lite|full|ultra]"
 ---
 
@@ -41,6 +46,27 @@ editing, grep every caller of the function you are about to touch. The lazy fix
 *is* the root-cause fix: one guard in the shared function is a smaller diff
 than a guard in every caller — and patching only the path the ticket names
 leaves every sibling caller still broken.
+
+## Any addition, not only code
+
+Weigh every addition against what it buys. Before you add code, a rule, a
+check, a test layer, a document, an abstraction or a process step — in a
+change, a plan or a proposal — compare its ongoing cost (to build, to read, to
+keep correct, to slow every later change) with how often the problem it
+addresses occurs and how much each occurrence costs. Choose the smallest form
+that pays for itself: often a sentence instead of a mechanism, an edit to
+something that exists instead of a new thing, a merge instead of a sibling, or
+nothing. When you propose something heavier than the problem's evidence
+supports, say so and offer the lighter form. Once the instruction, default or
+call that allowed a problem seen once is fixed, a new check, script, test or
+module against it is heavier than the evidence supports, and matching an
+existing pattern lowers its cost to build, not to keep: build the cause fix
+alone and name the guard as an option with why you did not build it. Why: each
+addition is cheap to justify alone and expensive in aggregate; overengineering
+arrives one reasonable piece at a time.
+
+For a non-code addition, state the lighter form you chose and why; the
+`skipped:` line from Output is optional there.
 
 ## Rules
 

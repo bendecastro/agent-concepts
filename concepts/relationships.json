@@ -1799,6 +1799,24 @@
       "when": "multi-step work with a time sink",
       "source": "concepts/agent-kernel/body/AGENT-KERNEL.md",
       "reason": "The reworded kernel principle stands alone and points to Safe Runs for the optional Schedule format."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "the Standards reviewer judges whether the amount built is warranted",
+      "source": "concepts/bc-code-review/body/SKILL.md",
+      "reason": "An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding."
+    },
+    {
+      "from": "bc-prompting-agents",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "before adding a rule",
+      "source": "concepts/bc-prompting-agents/body/SKILL.md",
+      "reason": "A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better."
     }
   ]
 }

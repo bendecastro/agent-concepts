@@ -13,9 +13,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when the Standards reviewer judges whether the amount built is warranted.
+  An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
+  Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md)
+
 - incoming from [bc-pipeline-to-done](../bc-pipeline-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
   Source: [bc-pipeline-to-done/body/execute-issue.md](../bc-pipeline-to-done/body/execute-issue.md#review-ready-gate)
+
+- incoming from [bc-prompting-agents](../bc-prompting-agents/RELATIONSHIPS.md): loads this concept — required, when before adding a rule.
+  A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better.
+  Source: [bc-prompting-agents/body/SKILL.md](../bc-prompting-agents/body/SKILL.md)
 
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.

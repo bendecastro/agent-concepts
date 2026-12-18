@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial
+test_status: partial # 2026-12-18 ladder load before adding a rule: reading check passed (tests/reading-check-weigh-additions-2026-12-18.md)
 tested: 2026-12-10
 deployed: yes
 ---
