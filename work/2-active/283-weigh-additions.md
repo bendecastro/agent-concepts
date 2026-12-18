@@ -13,6 +13,7 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Plan review: approved by bc-drain-reviewer (plan check, corrected candidate) 2026-12-18
 Rounds: 1 blocking reviews, 1 replans
+Replanning: round 5 pressure step not held (a, b, d, f with-skill 1/2; ladder body unread in 9 of 10 arms) — decides: agent
 State model: none, instruction text only; no stored state or events
 Weight: overengineering recurs in every planning batch (6 of 12 drafts shrank or dropped on 2026-12-16) → one section in an existing skill, two loader sentences, one kernel pointer; no new skill
 
