@@ -95,9 +95,13 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 **Once, when you start a project**
 - `/bc-setup-project` gets the project ready for agents.
 
+Work moves along one line, and each station is named for the folders it moves work between:
+`/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done.
+The intake has four exits besides a draft: keep it as an idea, ask for missing information, drop it with the reason recorded, or hand it to a person.
+
 **For each idea**
-- `/bc-triage` first, if the idea arrives as a GitHub issue.
-- `/bc-plan-to-pipeline` settles open questions and turns the idea into planned work.
+- `/bc-idea-to-draft` sorts the idea, whether a chat jot, an ideas-file line or a GitHub issue, into a draft or one of its four other exits, asking only what decides that. It never plans.
+- `/bc-plan-to-pipeline` settles open questions and turns the draft into planned work.
 - `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
 - `/bc-pipeline-to-done` to build while you are away.
 
@@ -122,9 +126,12 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 ```mermaid
 flowchart TD
     setup["Once<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-setup-project</span>"] --> plan
-    idea(["<span style='font-size:22px;font-weight:bold;padding:6px 14px;display:inline-block;white-space:nowrap'>Your idea</span>"]) --> plan
-    issue(["GitHub issue"]) --- triage["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-triage</span>"] --> plan
-    plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-plan-to-pipeline</span>"] --> queue[("Planned work")]
+    idea(["<span style='font-size:22px;font-weight:bold;padding:6px 14px;display:inline-block;white-space:nowrap'>Your idea</span>"]) --> intake
+    issue(["GitHub issue"]) --> intake
+    intake["Sort<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-idea-to-draft</span>"] --> drafts[("Drafts")]
+    intake -. "#nbsp;keep as idea, needs info, drop, not for the factory#nbsp;" .-> exits(["Other exits"])
+    drafts --> plan
+    plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-plan-to-pipeline</span>"] --> queue[("Ready work")]
     plan -. "#nbsp;large or risky#nbsp;" .-> challenge["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-council-challenge-plan</span>"]
     challenge -.-> queue
     queue --> build["Build and review<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-pipeline-to-done</span><br/>when you are away"]
@@ -169,7 +176,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-plan-to-pipeline](concepts/bc-plan-to-pipeline/body/SKILL.md) | Runs the whole planning sequence in one go: questions, requirements, then slicing into work items. For a settled design, it asks only what is still open; it opens GitHub issues only if the project already uses them or you ask. | `/bc-plan-to-pipeline` |
 | [bc-to-spec](concepts/bc-to-spec/body/SKILL.md) | Turns what you have discussed into a written spec on GitHub. | [`/bc-to-spec`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
 | [bc-to-tickets](concepts/bc-to-tickets/body/SKILL.md) | Breaks a plan into GitHub issues that agents can each pick up on their own. | [`/bc-to-tickets`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
-| [bc-triage](concepts/bc-triage/body/SKILL.md) | Sorts incoming GitHub issues: checks each one, asks you what is unclear, and marks it ready for an agent or rejected with a reason. | [`/bc-triage`](docs/guides/workflows.md#bc-triage) |
+| [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Sorts ideas, from a chat jot, your ideas file or GitHub issues, into drafts, kept ideas, questions, or rejections with a reason, filing only what you confirm. It never plans or marks work ready; the old name `/bc-triage` still works. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
 | [bc-prototype](concepts/bc-prototype/body/SKILL.md) | Builds a quick, throwaway version to answer a design question ("would this work?", "which layout reads better?") before real work starts. | [`/bc-prototype`](docs/guides/workflows.md#bc-prototype) |
 
 </details>
@@ -435,7 +442,7 @@ npx -y skills add bendecastro/agent-concepts@v0.16.8 -g -a <agent> -y \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
   bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings \
-  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff \
+  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-idea-to-draft \
   bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
   bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
   bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \
@@ -456,7 +463,7 @@ npx -y skills remove -g -a <agent> -y \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
   bc-durable-subagents bc-executing-plans bc-explain-visually bc-file-findings \
-  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff \
+  bc-find-bugs bc-finishing-development-branch bc-grilling bc-handoff bc-idea-to-draft \
   bc-improve-codebase-architecture bc-json-canvas bc-minimal-solution-ladder \
   bc-naming-things bc-obsidian-bases bc-obsidian-markdown bc-optimize-code \
   bc-performance-guardrails bc-pipeline-to-done bc-plain-language bc-plan-slicing \

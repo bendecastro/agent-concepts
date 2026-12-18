@@ -126,5 +126,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md#test-levels)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): hands off to this concept — required, when the approved ideas review promoted work items.
-  Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
   Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md#after-the-owner-approves)

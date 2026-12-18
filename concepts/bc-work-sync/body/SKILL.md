@@ -55,7 +55,7 @@ Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
 3. Active items untouched by any commit for a long time (`git log -1 --format=%cs -- <item>`; say what "long" was, default 60 days).
    Also report stale `Held by:` lines: a line on an item no commit has touched for a day (say what "a day" was, from `git log -1 --format=%cI -- <item>`; `work_index.py --json` gives each line's own age as `held_by.age_seconds`), a line naming a session the session tool shows as ended (if none is available, report session status as unverified), a line `--check` calls malformed, and any line left in work-done or work-dropped. Propose removing each; never remove a line from a session that may still be live. Why: a line left behind by a crashed or finished agent shows your dashboard work that is not happening.
 4. Draft or ready items whose work already landed in commits: name the commits.
-5. Ideas review: give every idea line one proposed verdict (Promote, Already done, Stale, Keep). Already done and Stale need named evidence; without it Keep, with a question if needed. The owner may change any verdict.
+5. Ideas review: give every idea line one proposed verdict (Promote, Already done, Stale, Keep). Already done and Stale need named evidence; without it Keep, with a question if needed. The owner may change any verdict. Approved Promote lines go to `bc-idea-to-draft`, which files them as drafts in the shape of its § What a draft holds.
 6. Open items with no or an unknown `Stage:` line, and a missing `Stages:` line.
 7. Open items with no `Blocked by:` line, and `Blocked by:` names that are unknown, dropped (in work-dropped), the item itself or part of a cycle: propose the real blockers, or a changed plan for a dropped one. A project whose items have no `Blocked by:` lines at all needs the "Blocked by" note in bc-setup-project's `MIGRATIONS.md`; propose it.
 8. Links to items by path in docs or other items: docs refer to items by number ("work item 012"); only the generated `work/README.md` links paths.
@@ -68,7 +68,7 @@ Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else
 The fallback does not change the owner-approval gate.
 
 1. Write items from `.bc-agent/templates/work-item.md` under the project's work-item rules in `.bc-agent/AGENTS.md`. Number new items as those rules say. Link to the docs an item comes from instead of copying their content. Set a `Kind:` line when the doc makes the kind clear (a bug, a security fix, a feature, ...).
-   Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. File approved ideas in work-drafts, removing each idea line in the same commit as its item; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
+   Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. Approved Promote lines go to `bc-idea-to-draft` as PLAN.md says; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
 2. Run `python3 .bc-agent/scripts/work_index.py --place` for the new items, regenerate with `python3 .bc-agent/scripts/work_index.py`, then run `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.
 3. Commit only your own changes, with a subject naming the sync.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.

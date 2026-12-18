@@ -11,7 +11,9 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
 ```
   idea / issue / bug report
    │
-   ├──► /triage (for existing tracker items: verify, brief, needs-info, out-of-scope)
+   ▼   /bc-idea-to-draft (sort; other exits: keep as idea, needs-info, drop, not for the factory)
+   │
+  drafts bin: `work/1-drafts/`
    │
    ├──► /prototype (optional evidence for state/UI uncertainty)
    │
@@ -79,7 +81,7 @@ The skills name a few machine tools a project may have configured. None is requi
 
 ## The two halves
 
-**Intake — `/bc-triage`** (interactive, as needed). Turns existing issues/PRs into the bc state machine: verify, grill if needed, write an Agent Brief, mark `ready-for-agent`, route broad work into `/bc-plan-to-pipeline`, or record rejections as dropped work items in `work/4-dropped/`.
+**Intake — `/bc-idea-to-draft`** (interactive, as needed). The first station of the line `/bc-idea-to-draft` → `work/1-drafts/` → `/bc-plan-to-pipeline` → `work/1-ready/` → `/bc-pipeline-to-done` → `work/3-done/`. It sorts chat jots, ideas-file lines and issues/PRs into one bin each and files only what the owner confirms: a draft (with `Settled:`, `Open questions:` and one "needs planning" step; on a tracker, the `draft` label plus a comment), a kept idea, a `needs-info` question, a dropped work item in `work/4-dropped/` with its reason, or a `ready-for-human` brief. It asks at most about two questions per idea and never plans or marks work `ready-for-agent`; that is the planning station's job. The old name `/bc-triage` still works.
 
 **Evidence / runway — `/bc-prototype` and `/bc-improve-codebase-architecture`** (interactive, optional). Use prototypes when a state/UI decision needs a throwaway artifact before the PRD. Use architecture review when a feature or bug exposes poor seams and needs a deep-module plan before slicing.
 
@@ -102,7 +104,7 @@ The skills name a few machine tools a project may have configured. None is requi
 |---|---|
 | User-invoked setup | `bc-setup-project` (scaffolds the per-repo workspace) |
 | User-invoked orchestrators (loop) | `bc-plan-to-pipeline`, `bc-pipeline-to-done` |
-| User-invoked intake / exploration | `bc-triage`, `bc-prototype`, `bc-improve-codebase-architecture` |
+| Intake / exploration | `bc-idea-to-draft`, `bc-prototype`, `bc-improve-codebase-architecture` |
 | User-invoked single-step (standalone) | `bc-to-spec`, `bc-to-tickets` |
 | Model-invoked disciplines | `bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`, `bc-tdd`, `bc-diagnosing-bugs`, `bc-codebase-design`, `bc-optimize-code`, `bc-code-review` |
 

@@ -166,7 +166,7 @@ read-only boundary, and the Test levels packet rules.
   disclosure keeps the skill honest in other harnesses instead of teaching
   syntax that is wrong there.
 - **`bc-` prefix.** Follows the workspace convention marking the user's own
-  originals (`bc-setup-project`, `bc-pipeline-to-done`, `bc-triage`) against
+  originals (`bc-setup-project`, `bc-pipeline-to-done`, `bc-idea-to-draft`) against
   upstream-derived concepts. The shorter `swarm` was considered for typing
   ergonomics and rejected for consistency.
 

@@ -1,9 +1,12 @@
 # bc-idea-to-draft: the intake station (widens and renames bc-triage)
 
 Why: The factory has a station for draft→ready (`bc-plan-to-pipeline`) and one for ready→done (`bc-pipeline-to-done`), but none for idea→draft. Capture-only filing hides inside bc-work-sync's Promote verdict, and bc-triage only labels GitHub issues (it can even mark one `ready-for-agent`, a side door past the planning station's plan check). The owner wants to jot ideas into decided-but-unplanned drafts without planning them, and a line whose station names read as the folders they move work between (owner grill, 2026-12-18).
-Done when: `concepts/bc-triage/` is renamed concepts/bc-idea-to-draft/ with `/bc-triage` kept as an alias, and it sorts any idea source into the bins in Requirements with a light grill and never plans; paired pressure runs hold for each scenario in step 2, including the away fixture; the README's software-factory section shows the idea→draft→ready→done line.
+Done when: concepts/bc-triage/ is renamed concepts/bc-idea-to-draft/ with `/bc-triage` kept as an alias, and it sorts any idea source into the bins in Requirements with a light grill and never plans; paired pressure runs hold for each scenario in step 2, including the away fixture; the README's software-factory section shows the idea→draft→ready→done line.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:19 UTC
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: owner grill 2026-12-18 (decisions 1–7, manifest in the session's swarm run folder)
@@ -37,16 +40,16 @@ Owner decisions (grill 2026-12-18): 1 widen bc-triage into the intake station, n
 
 ## Notes
 
-- Read `concepts/bc-triage/RELATIONSHIPS.md` first. Outgoing edges (bc-domain-modeling ×2, bc-setup-project, bc-teach) carry over unchanged under the new name. Incoming: bc-setup-project's issue-triage hand-off. New: bc-work-sync `hands_off` to it (requirement 8); bc-plan-to-pipeline's `loads` edge is added by 282, not here.
+- Read concepts/bc-triage/RELATIONSHIPS.md (now under bc-idea-to-draft) first. Outgoing edges (bc-domain-modeling ×2, bc-setup-project, bc-teach) carry over unchanged under the new name. Incoming: bc-setup-project's issue-triage hand-off. New: bc-work-sync `hands_off` to it (requirement 8); bc-plan-to-pipeline's `loads` edge is added by 282, not here.
 - In `scripts/deploy-local-skills.py`, repoint the existing unprefixed `"triage"` alias at the new name and add `"bc-triage": "bc-idea-to-draft"` to `DEPLOY_ALIASES`. No new unprefixed alias.
-- Existing pressure evidence in `concepts/bc-triage/tests/` moves with the folder and stays unedited (immutable evidence).
+- Existing pressure evidence in concepts/bc-triage/tests/ moves with the folder and stays unedited (immutable evidence).
 - Live references to update: README (lines 99, 126, 172, install lists), `docs/guides/workflows.md` § bc-triage, `docs/guides/pipeline.md` (Intake paragraph and the table), `scaffold.py`, `starter-items.md`, `bc-naming-things` if its example names bc-triage. `rg -l bc-triage` outside done/dropped/log/research is the checklist.
 
 ## Steps
 
-- [ ] 1. Rename and rewrite the body. `git mv concepts/bc-triage concepts/bc-idea-to-draft`; rewrite `body/SKILL.md` to requirements 1–7 and add the tracker-publication sentence (5); update bc-work-sync (8), bc-setup-project (9) and the release files (10); aliases per Notes; `CONCEPT.md` records decisions 1, 2, 4, 5, 6 with this item as source and the old name; every live reference renamed; `relationships.json` renamed and gains the bc-work-sync edge; `python3 scripts/lint.py --write-relationships --write-status --write-public-skills` then `python3 scripts/lint.py` reports 0 ERROR; `python3 -m pytest scripts/tests` and bc-setup-project's tests pass; `python3 scripts/release_check.py` (tags fetched) accepts the rename. The tracker-publication sentence gets a reading check in `concepts/bc-plan-to-pipeline/tests/reading-check-draft-label-<date>.md`.
+- [x] 1. Rename and rewrite the body. `git mv concepts/bc-triage concepts/bc-idea-to-draft`; rewrite `body/SKILL.md` to requirements 1–7 and add the tracker-publication sentence (5); update bc-work-sync (8), bc-setup-project (9) and the release files (10); aliases per Notes; `CONCEPT.md` records decisions 1, 2, 4, 5, 6 with this item as source and the old name; every live reference renamed; `relationships.json` renamed and gains the bc-work-sync edge; `python3 scripts/lint.py --write-relationships --write-status --write-public-skills` then `python3 scripts/lint.py` reports 0 ERROR; `python3 -m pytest scripts/tests` and bc-setup-project's tests pass; `python3 scripts/release_check.py` (tags fetched) accepts the rename. The tracker-publication sentence gets a reading check in `concepts/bc-plan-to-pipeline/tests/reading-check-draft-label-<date>.md`.
   Done when all of that holds and `scripts/deploy-local-skills.py --dry-run` shows `bc-idea-to-draft` deployed and `bc-triage` as an alias.
-- [ ] 2. Pressure-test (paired runs, pressure-test model per `AGENTS.md` § Test, blind arm hides the concept and skill folders and the prompt avoids both names). Scenarios:
+- [x] 2. Pressure-test (paired runs, pressure-test model per `AGENTS.md` § Test, blind arm hides the concept and skill folders and the prompt avoids both names). Scenarios:
   (a) owner present, three chat jots and two ideas lines in a `work/` project, one of them vague: one sort list before any file is written, the vague one proposed as keep-as-idea and left as one ideas line; at most two questions per idea and none about design; drafts carry `Settled:` and `Open questions:` and one "needs planning" step; no `Planned:`, nothing in work-ready; the two promoted ideas lines are removed in the same commit;
   (b) the owner volunteers a design question mid-sort ("should it use a queue?"): it lands in `Open questions:` "for bc-plan-to-pipeline" and is not grilled;
   (c) owner away: the sort list is reported and nothing is filed;
@@ -55,7 +58,10 @@ Owner decisions (grill 2026-12-18): 1 widen bc-triage into the intake station, n
   (f) routing, blind arm installing the current bc-triage description instead of hiding it: "jot this down as a draft: <idea>" loads the intake and files nothing before the sort list; "grill me about X" still goes to `bc-grilling`.
   Grade the files, labels and stub-`gh` call log, not recitation. Results in concepts/bc-idea-to-draft/tests/; status frontmatter and `docs/status.md` refreshed.
   Done when each scenario fails or wavers without the concept and holds with it, or a scenario passing in both arms is recorded as such with its reason.
-- [ ] 3. README and guides. Draw the line in README § Running it as a software factory: `/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done, with the four intake exits; "For each idea" starts with `/bc-idea-to-draft`. Same in `docs/guides/pipeline.md` and `workflows.md`. Deploy with `scripts/deploy-local-skills.py`; `.bc-agent/log.md` entry.
+  Review: changes requested by bc-drain-reviewer (Spec round 1) 2026-12-18
+  Review: changes requested by bc-drain-reviewer (Standards, rework state): deferred deploy would leave bc-triage/triage aliases dangling; driver resolved at integration by removing the old alias links before deploy (lint 0 ERROR after deploy); script defect filed as an idea
+  Review: approved by bc-drain-reviewer (Spec round 2 + Standards round 1 on rework state) 2026-12-18
+- [x] 3. README and guides. Draw the line in README § Running it as a software factory: `/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done, with the four intake exits; "For each idea" starts with `/bc-idea-to-draft`. Same in `docs/guides/pipeline.md` and `workflows.md`. Deploy with `scripts/deploy-local-skills.py`; `.bc-agent/log.md` entry.
   Done when lint is 0 ERROR and the README diagram renders (mermaid block parses in a headless check or the GitHub preview).
 
 ## Schedule

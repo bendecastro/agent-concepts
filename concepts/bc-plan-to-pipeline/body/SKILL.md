@@ -23,7 +23,7 @@ Decide both modes before step 1 and state them in one line (for example "Mode: w
 
 In every mode, slicing (step 7) continues without waiting unless the user asked in this request to review the slices first.
 
-This orchestrator composes **model-invoked disciplines only** (`bc-grilling`, `bc-domain-modeling`, `bc-naming-things`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`) — never another user-invoked orchestrator. It owns the publication steps itself. User-invoked exploration tools (`bc-prototype`, `bc-improve-codebase-architecture`, `bc-triage`) can feed this command, but this command does not invoke them as nested orchestrators. A skill that files drafts (`bc-improve-codebase-architecture`, `bc-find-bugs`) runs this command on them after its own filing has finished: a handoff in sequence, not a nested call, so each run keeps its own gates.
+This orchestrator composes **model-invoked disciplines only** (`bc-grilling`, `bc-domain-modeling`, `bc-naming-things`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`) — never another user-invoked orchestrator. It owns the publication steps itself. User-invoked exploration tools (`bc-prototype`, `bc-improve-codebase-architecture`, `bc-idea-to-draft`) can feed this command, but this command does not invoke them as nested orchestrators. A skill that files drafts (`bc-improve-codebase-architecture`, `bc-find-bugs`) runs this command on them after its own filing has finished: a handoff in sequence, not a nested call, so each run keeps its own gates.
 
 ## Where project files go
 

@@ -13,6 +13,7 @@ Owner-started skill (`disable-model-invocation: true`) that brings a visible-lay
 - **Scaffold-only scope (item 222).** The description names the scaffolded work index; without the roles table the existing stop remains. [Reading check](../bc-file-findings/tests/pressure-existing-findings-home-2026-12-10.md).
 
 - **Drafts and ready folders (owner decision, 2026-12-09).** An approved idea is filed in work-drafts for separate interactive planning. Sync reads both queues without promoting a draft to ready.
+- **Promote hands off to the intake (owner grill 2026-12-18, item 285).** Approved Promote lines go to `bc-idea-to-draft`, which files them in the shape of its § What a draft holds without re-asking the sort. Why: each station reads only its own input bin, and the draft shape has one home.
 - **`Kind:` when the doc makes it clear (owner decision 2026-11-24).** Items created from docs get a `Kind:` line only when the source makes the kind clear, and are placed where `work_index.py --check` says: placement by kind, not by skill, below the existing top group so new items cannot flood ahead of the owner's.
 All agreed with the owner on 2026-11-16.
 

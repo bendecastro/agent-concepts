@@ -1,6 +1,6 @@
 # Writing Agent Briefs
 
-An Agent Brief is the authoritative contract for `/bc-pipeline-to-done`. The original issue body and comments are context; the brief is what the AFK agent should be able to execute.
+The intake uses this structure only for a `ready-for-human` brief, adding why the work cannot be delegated. It never writes a brief that marks work ready for an agent; `bc-plan-to-pipeline` does that. The original issue body and comments are context; the brief is what the person picking it up should be able to act on.
 
 ## Principles
 

@@ -55,7 +55,7 @@ Rules for the plan:
 
 Only after approval of the plan:
 
-- **Promote:** follow the project's template and work-item rules to file in work-drafts. Take `Why:` and `Done when:` from the idea. Write only one step, saying the item needs planning; no invented requirements or `Planned:` line. Place it with the other new items using `work_index.py --place`. Remove the idea line in the same commit that creates the item. Where numbering is not allowed, leave the idea in place.
+- **Promote:** hand the approved idea lines to `bc-idea-to-draft`; the owner's pick is already given, so it files them without re-asking the sort. Each draft takes the shape of its § What a draft holds, with `Why:` and `Done when:` from the idea and no invented requirements or `Planned:` line. The intake places the item and removes the idea line in the same commit that creates it. Where numbering is not allowed, leave the idea in place.
 - **Already done / Stale:** remove the line and name the evidence in the commit message. If the owner rejects an idea for a reason that should stop it returning, file it in work-dropped with the reason under the project's work-item rules.
 - **Keep:** leave the line byte-identical.
 

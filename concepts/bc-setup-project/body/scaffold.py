@@ -631,16 +631,17 @@ first. If they clearly ask for a concrete edit/fix, proceed normally.
 - **Research / evidence:** exploratory reports, architecture-review HTML summaries, and investigation writeups under `research/` (or temp storage if intentionally throwaway), with durable conclusions summarized back to `project/` / `decisions/`.
 - **Skill map:** required loop skills and source paths in `references/agent-skills.md`.
 - **Live cursor:** `tasks/active.md` while work is in flight.
-- **Issue tracker:** GitHub issues via `gh`; intake uses `needs-triage` / `needs-info`;
+- **Issue tracker:** GitHub issues via `gh`; intake uses `needs-triage` / `needs-info` / `draft`;
   ready agent work uses `ready-for-agent`; claimed work may show `in-progress-agent`;
   parked work uses `needs-human`; durable rejections use `wontfix` plus `.bc-agent/out-of-scope/`.
 - **Session log:** short durable notes appended to `log.md`.
 
-## Intake and evidence — `/bc-triage`, `/bc-prototype`, `/bc-improve-codebase-architecture`
+## Intake and evidence — `/bc-idea-to-draft`, `/bc-prototype`, `/bc-improve-codebase-architecture`
 
-- Use `/bc-triage` for existing GitHub issues/PRs before they enter the loop: verify, ask for
-  missing info, write an Agent Brief, mark `ready-for-agent`, or record durable rejections in
-  `.bc-agent/out-of-scope/`.
+- Use `/bc-idea-to-draft` to sort ideas and existing GitHub issues/PRs before they enter the
+  loop: it files each as a draft, keeps it as an idea, asks for missing info, or records a
+  durable rejection in `.bc-agent/out-of-scope/`. It never marks work ready; `/bc-plan-to-pipeline`
+  does that.
 - Use `/bc-prototype` when a state model or UI direction needs a throwaway artifact before the
   PRD. Capture the verdict in `project/` or an ADR; don't send prototype code to the drain.
 - Use `/bc-improve-codebase-architecture` when a feature or bug needs a deep-module runway before
@@ -1170,7 +1171,7 @@ map so agents know what to invoke.
 
 ## Supporting skills used by the loop
 
-- Intake/evidence: `/bc-triage`, `/bc-prototype`.
+- Intake/evidence: `/bc-idea-to-draft`, `/bc-prototype`.
 - Planning disciplines: `bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-codebase-design`.
 - Source-tree docs: `bc-codebase-docs` — README / existing `docs/` / JSDoc only; not this vault.
 - Execution disciplines: `bc-tdd`, `bc-diagnosing-bugs`, `bc-optimize-code`.
@@ -3387,7 +3388,7 @@ def main() -> int:
     print("\nNext: fill conventions/validation.md + file-layout.md as you learn the project; "
           "read .bc-agent/references/agent-skills.md for the loop skill map; "
           "follow /bc-pipeline-to-done preflight before an AFK drain; "
-          "then /triage existing issues or /bc-plan-to-pipeline to plan the first feature.")
+          "then /bc-idea-to-draft to sort existing ideas and issues, or /bc-plan-to-pipeline to plan the first feature.")
     return 0
 
 

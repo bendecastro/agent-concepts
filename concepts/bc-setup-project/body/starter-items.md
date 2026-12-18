@@ -99,7 +99,7 @@ Done when: The owner has triaged the open issues and recorded their dispositions
 Stage: {{stage}}
 Blocked by: nothing
 Kind: none
-Needs owner: Run `/bc-triage` when ready to decide which issues to take forward.
+Needs owner: Run `/bc-idea-to-draft` when ready to decide which issues to take forward.
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
 

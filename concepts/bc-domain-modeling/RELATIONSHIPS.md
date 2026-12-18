@@ -25,6 +25,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-handoff/body/SKILL.md](../bc-handoff/body/SKILL.md)
 
+- incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
+  Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
+  Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
+
+- incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
+  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it.
+  Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
+
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md)
@@ -56,14 +64,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
-
-- incoming from [bc-triage](../bc-triage/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
-  Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
-  Source: [bc-triage/body/SKILL.md](../bc-triage/body/SKILL.md)
-
-- incoming from [bc-triage](../bc-triage/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; triage points to it.
-  Source: [bc-triage/body/SKILL.md](../bc-triage/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it.

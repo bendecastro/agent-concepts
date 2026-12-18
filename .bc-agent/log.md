@@ -3458,3 +3458,6 @@ run-pressure.py resume rules now read body/resume.md and the qmd prior-art expec
 
 ## [2026-12-18] lint | 287 clear stale-test hits
 Reading checks clear 11 concepts whose post-test body edits are mechanical (audit-performance, brainstorming, diagnosing-bugs, domain-modeling, explain-visually, handoff, obsidian-bases, obsidian-markdown, plain-language, teach, to-tickets); 8 with new rule branches are parked to item 288. body_freshness: HEAD-lookup failure is an error, filename dates need a digit boundary.
+## [2026-12-18] implement | bc-triage → bc-idea-to-draft (item 285)
+Renamed and widened bc-triage into the intake station: sorts chat jots, ideas lines and issues into draft, keep, needs info, drop or not for the factory, files only confirmed picks, never sets ready-for-agent. bc-work-sync's Promote hands off to it; aliases `bc-triage` (stub + deploy) and `triage` kept; README/pipeline/workflows show the idea→draft→ready→done line.
+Pressure test on anthropic/claude-haiku-5-5:low (Codex quota fallback): of 7 scenarios, 4 hold with and fail without, 2 hold with one waver each, 1 passes both arms (tests/pressure-intake-station-2026-12-18.md).

@@ -9,6 +9,17 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Renamed
+
+<a id="bc-triage-rename"></a>
+
+- `bc-triage` is now `bc-idea-to-draft`, the intake station that sorts chat jots, ideas-file lines and tracker issues into drafts without planning them. The old name remains a compatibility alias, and local deploys also keep the unprefixed `triage`.
+  Earliest removal: v0.18.0.
+
+### Changed
+
+- `bc-idea-to-draft` (formerly `bc-triage`) no longer labels issues `ready-for-agent` or writes an Agent Brief for an agent; "make #42 ready" is handed to `bc-plan-to-pipeline`. If you relied on intake to queue issues for `/bc-pipeline-to-done`, plan them with `/bc-plan-to-pipeline` instead. Intake now adds a `draft` label, and `bc-work-sync`'s approved Promote lines are filed by `bc-idea-to-draft`.
+
 ## [0.16.8] - 2026-12-16
 
 ### Added

@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Inline visuals do not authorize mid-lesson HTML or replace after-lesson artifacts.
   Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
 
+- incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
+  In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule.
+  Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
+
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
   In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md)
@@ -36,10 +40,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — optional, when learning workspace and the owner wants tutoring records.
   Multi-session tutoring records come from the bc-teach skill.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
-
-- incoming from [bc-triage](../bc-triage/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; triage edits it under bc-domain-modeling's shared-glossary rule.
-  Source: [bc-triage/body/SKILL.md](../bc-triage/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when teach adapter marker present.
   Host maintenance must preserve teach-owned evidence and review state instead of promoting claims into learning records or the queue.

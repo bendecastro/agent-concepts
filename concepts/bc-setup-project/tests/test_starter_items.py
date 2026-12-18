@@ -77,7 +77,7 @@ def test_starter_items_pass_work_index_check(project):
         "guardrails-setup-checks": ("performance", None),
         "design-inventory": ("design", None),
         "architecture-review": ("architecture", "/bc-improve-codebase-architecture"),
-        "issue-triage": ("none", "/bc-triage"),
+        "issue-triage": ("none", "/bc-idea-to-draft"),
     }
     file_starters(project, expected)
 

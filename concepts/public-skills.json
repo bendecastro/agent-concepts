@@ -88,6 +88,7 @@
     ],
     "bc-grilling": [],
     "bc-handoff": [],
+    "bc-idea-to-draft": [],
     "bc-improve-codebase-architecture": [
       "bc-file-findings"
     ],
@@ -161,7 +162,9 @@
     "bc-teach": [],
     "bc-to-spec": [],
     "bc-to-tickets": [],
-    "bc-triage": [],
+    "bc-triage": [
+      "bc-idea-to-draft"
+    ],
     "bc-ui-design": [
       "bc-design"
     ],

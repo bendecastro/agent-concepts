@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- hands off to `bc-idea-to-draft` — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
+  The issue triage item leaves the interactive disposition of open issues to the owner.
+  Source: [body/starter-items.md](body/starter-items.md#issue-triage)
+
 - hands off to `bc-improve-codebase-architecture` — optional, when existing codebase and accepted architecture review.
   The architecture review item leaves the interactive review to the owner.
   Source: [body/starter-items.md](body/starter-items.md#architecture-review)
@@ -66,10 +70,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-teach` — optional, when learning workspace and the owner wants tutoring records.
   Multi-session tutoring records come from the bc-teach skill.
   Source: [body/SKILL.md](body/SKILL.md)
-
-- hands off to `bc-triage` — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
-  The issue triage item leaves the interactive disposition of open issues to the owner.
-  Source: [body/starter-items.md](body/starter-items.md#issue-triage)
 
 - depends on `bc-wiki-maintain`'s contract — required, when checking closed work items.
   The standalone work-index checker mirrors calendar-month and filled Outcome semantics, without the other wiki checks.
@@ -137,6 +137,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback.
   Source: [bc-handoff/CONCEPT.md](../bc-handoff/CONCEPT.md)
 
+- incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
+  Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule.
+  Source: [bc-idea-to-draft/CONCEPT.md](../bc-idea-to-draft/CONCEPT.md)
+
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.
   Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md)
@@ -168,10 +172,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-teach](../bc-teach/RELATIONSHIPS.md): depends on this concept's contract — required, when valid teach-host-adapter marker.
   Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default.
   Source: [bc-teach/body/SKILL.md](../bc-teach/body/SKILL.md#hosted-bc-agent-adapter)
-
-- incoming from [bc-triage](../bc-triage/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule.
-  Source: [bc-triage/CONCEPT.md](../bc-triage/CONCEPT.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   The detector carries a verbatim copy of the Where things go table parser and checks work folders through the table's paths; a drift test fails when the copies differ. Its agent-mechanics check allows the .bc-agent/ entries the hybrid scaffold writes and the optional agent-extras role; a test compares the hybrid list with the scaffold's output.

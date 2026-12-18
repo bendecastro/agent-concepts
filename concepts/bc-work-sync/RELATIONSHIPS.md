@@ -11,8 +11,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The single read-only reviewer returns its full review for shared harness capture or parent save in the fallback; owner review launches nothing.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- hands off to `bc-idea-to-draft` — required, when the owner approved Promote verdicts in the ideas review.
+  Each station reads only its own input bin; the intake files the approved idea lines as drafts in the shape of its What a draft holds section without re-asking the sort.
+  Source: [body/PLAN.md](body/PLAN.md)
+
 - hands off to `bc-plan-to-pipeline` — required, when the approved ideas review promoted work items.
-  Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
+  Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
   Source: [body/SKILL.md](body/SKILL.md#after-the-owner-approves)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.

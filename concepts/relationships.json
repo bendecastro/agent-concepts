@@ -268,12 +268,12 @@
       "reason": "Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only."
     },
     {
-      "from": "bc-triage",
+      "from": "bc-idea-to-draft",
       "to": "bc-domain-modeling",
       "relation": "depends_on_contract",
       "required": true,
       "when": "glossary discovery in legacy projects",
-      "source": "concepts/bc-triage/body/SKILL.md",
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
       "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
     },
     {
@@ -563,12 +563,12 @@
       "reason": "The detector carries a verbatim copy of the Where things go table parser and checks work folders through the table's paths; a drift test fails when the copies differ. Its agent-mechanics check allows the .bc-agent/ entries the hybrid scaffold writes and the optional agent-extras role; a test compares the hybrid list with the scaffold's output."
     },
     {
-      "from": "bc-triage",
+      "from": "bc-idea-to-draft",
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
-      "source": "concepts/bc-triage/CONCEPT.md",
+      "source": "concepts/bc-idea-to-draft/CONCEPT.md",
       "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule."
     },
     {
@@ -671,13 +671,13 @@
       "reason": "Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates."
     },
     {
-      "from": "bc-triage",
+      "from": "bc-idea-to-draft",
       "to": "bc-teach",
       "relation": "depends_on_contract",
       "required": true,
       "when": "visible-layout hybrid project",
-      "source": "concepts/bc-triage/body/SKILL.md",
-      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; triage edits it under bc-domain-modeling's shared-glossary rule."
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -689,13 +689,13 @@
       "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
-      "from": "bc-triage",
+      "from": "bc-idea-to-draft",
       "to": "bc-domain-modeling",
       "relation": "depends_on_contract",
       "required": true,
       "when": "visible-layout hybrid project",
-      "source": "concepts/bc-triage/body/SKILL.md",
-      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; triage points to it."
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it."
     },
     {
       "from": "bc-plan-to-pipeline",
@@ -841,12 +841,21 @@
     },
     {
       "from": "bc-setup-project",
-      "to": "bc-triage",
+      "to": "bc-idea-to-draft",
       "relation": "hands_off",
       "required": false,
       "when": "existing codebase with confirmed open GitHub issues and accepted issue triage",
       "source": "concepts/bc-setup-project/body/starter-items.md#issue-triage",
       "reason": "The issue triage item leaves the interactive disposition of open issues to the owner."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "bc-idea-to-draft",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the owner approved Promote verdicts in the ideas review",
+      "source": "concepts/bc-work-sync/body/PLAN.md",
+      "reason": "Each station reads only its own input bin; the intake files the approved idea lines as drafts in the shape of its What a draft holds section without re-asking the sort."
     },
     {
       "from": "bc-council-improve-architecture",
@@ -1600,7 +1609,7 @@
       "required": true,
       "when": "the approved ideas review promoted work items",
       "source": "concepts/bc-work-sync/body/SKILL.md#after-the-owner-approves",
-      "reason": "Files approved ideas in work-drafts, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
+      "reason": "Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
     },
     {
       "from": "bc-dispatching-parallel-agents",

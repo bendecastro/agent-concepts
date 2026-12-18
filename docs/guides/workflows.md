@@ -22,7 +22,7 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 |---|---|
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
-| At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-triage](#bc-triage) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
+| At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-idea-to-draft](#bc-idea-to-draft) when issues arrive; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
 | When work is ready and you want it built while you are away | [bc-pipeline-to-done](#bc-pipeline-to-done) |
 | When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
@@ -148,13 +148,13 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 - **What you get:** `bc-to-spec` publishes a requirements document as a GitHub issue. `bc-to-tickets` splits a plan or that issue into small issues that each work end to end, published blockers first with the `ready-for-agent` label.
 - **Example:** after discussing a CSV export, `/bc-to-spec` opens "PRD: CSV export" (PRD: product requirements document) and `/bc-to-tickets` opens four issues, each linked to the ones it waits on.
 
-### bc-triage
+### bc-idea-to-draft
 
-- **When:** when new issues, pull requests or bug reports arrive. The skill sets no schedule; going through the queue before you plan new work is a suggestion.
-- **Start:** `/bc-triage` (slash command only) to see the queue, or `/bc-triage 42` for one issue.
-- **What it asks:** what to do with each item after it recommends a state; for a nearly-ready issue, the missing decisions one at a time.
-- **What you get:** each item checked against the code (a bug is reproduced if possible) and moved to one state: needs more information, ready for an agent (with a written brief and acceptance criteria), ready for a person, or rejected with the reason recorded. Every comment it posts says it was written by AI.
-- **Example:** `/bc-triage` lists three unlabelled issues; for one you approve "ready for agent" and it posts a brief that `/bc-pipeline-to-done` can build from.
+- **When:** when you have an idea to jot down, ideas in your ideas file, or new issues, pull requests or bug reports. It is the first station of the line: `/bc-idea-to-draft` → work-drafts → `/bc-plan-to-pipeline` → work-ready → `/bc-pipeline-to-done` → done. The skill sets no schedule.
+- **Start:** `/bc-idea-to-draft` to see what waits (unlabelled and `needs-triage` issues, answered `needs-info` issues, and the ideas file's line count), `/bc-idea-to-draft 42` for one issue, or say "jot this down", "make this a draft", "file these ideas as drafts" or "triage the issues". The old name `/bc-triage` still works.
+- **What it asks:** one sort list, `<n> <bin>: <reason>`, for you to answer with codes, and at most about two questions per idea, only ones that change the bin or what the draft is for. Design questions go into the draft's `Open questions:` for planning.
+- **What you get:** each idea checked against the code and past rejections, then filed as you confirmed: a draft in work-drafts (or a `draft` label plus a comment on the issue) with `Settled:` and `Open questions:` and one "needs planning" step, an ideas line, a `needs-info` question, a rejection with its reason, or a `ready-for-human` brief. It never marks work ready: "make #42 ready" goes to `/bc-plan-to-pipeline`. When you are away it files nothing and leaves the sort list for you. Every comment it posts says it was written by AI.
+- **Example:** "jot these down" with three ideas; it proposes `1 draft, 2 keep, 3 drop` with a reason each, you reply `1 draft, 2 draft, 3 drop`, and it files two drafts and one dropped item.
 
 ### bc-find-bugs and bc-council-find-bugs
 
