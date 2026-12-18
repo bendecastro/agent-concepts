@@ -3,6 +3,7 @@
 Why: On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. To make the release possible, the drain removed a named item from the run. The owner wants every release, in every repository, under their control, expressed through the publish-policy machinery, for strangers too. Today the kernel covers releases only by implication ("or otherwise publish"). `bc-ready-to-done` says to "follow the project's own release rules". `policies/publish.example.yaml` offers a commented-out release rule and says nothing about the default.
 Done when: every step below is ticked. The kernel names release actions as publishing. `bc-ready-to-done` routes its release step through the publish check and never cuts or grows the batch. The example policy states that releases are asked for unless a rule opts in. `publish-check.py` warns on unknown action names. Pressure tests hold, the blind arm releases at least once, and the away fixture holds.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:27 UTC
 Blocked by: nothing
 Kind: concept
 Source: owner, 2026-12-18 drain session ("make this the standard procedure for every repo … the standard way to operate, using the publish policy infrastructure"); this repository's own Release rule already defers to the policy (AGENTS.md, 2026-12-18).
