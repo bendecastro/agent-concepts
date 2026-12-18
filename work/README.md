@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [282-plan-to-pipeline-survey-mode](2-active/282-plan-to-pipeline-survey-mode.md) | active, replanning | — | 286-rename-stations | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
+| 1 | [282-plan-to-pipeline-survey-mode](2-active/282-plan-to-pipeline-survey-mode.md) | active | — | 286-rename-stations | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
 | 2 | [286-rename-stations](1-ready/286-rename-stations.md) | ready | [282-plan-to-pipeline-survey-mode](2-active/282-plan-to-pipeline-survey-mode.md) | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 0/2 |
 | 3 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves; no public body tells a stranger to check remaining quota before launching m… | — |
 | 4 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
