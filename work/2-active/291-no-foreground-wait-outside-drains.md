@@ -3,6 +3,7 @@
 Why: A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. Its own comment cites a drain that was blocked for about 80 minutes. The public rule exists only in three narrow places: inside a drain (`bc-ready-to-done` SKILL.md, "Run a long check … in the background"), for the integration gate (`bc-durable-subagents/body/integrated-tree-gate.md`, "Never wait with sleep or poll loops"), and in a reference guide. An ordinary session waiting on a long job is not covered (PUBLIC-PARTIAL).
 Done when: `bc-safe-runs` § Long waits is the one home of the background-and-notify rule, with a fallback for harnesses that have no wake. Its description triggers on starting any long command, not only tests. The drain and integration-gate sentences point to it. A pressure test in a non-drain session holds with the blind arm failing, and the control case (a short command run in the foreground) still passes.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:27 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/extensions.md)
