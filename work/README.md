@@ -32,6 +32,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing.md) | draft | — | — | on 2026-12-18 a drain released on its own because a project instruction said to release "without asking" and the owner's policy had an allow rule for release t… | — |
 | 7 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
 | 8 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed by owner choice as partial on 2026-12-18 after two replans and a review-cap hold. | — |
+| 9 | [297-rename-leftovers](1-drafts/297-rename-leftovers.md) | draft | — | — | Landing 286 (rename stations) on 2026-12-18 showed three gaps a stranger or the next release would hit. | — |
 
 - [Ideas](0-ideas.md): 21, no review recorded
 - [Done](3-done/): 205
