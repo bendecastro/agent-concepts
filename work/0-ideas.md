@@ -22,3 +22,4 @@ someone decides to do becomes a numbered work item in `1-drafts/`; delete its li
 - herdr concept: the no-licence claim is wrong (upstream LICENSE since 2026-03-27), the root SKILL.md path is stale, and `herdr --skill` now ships its own text (item 288 accuracy check).
 - `bc-finishing-development-branch`: 2 of 3 runs with the skill skipped the required packaging check (item 288 lane B).
 - Check the mermaid diagrams changed by item 285 render on GitHub after the push.
+- SKILL.md frontmatter YAML is not validated by lint: a mis-indented folded description made Pi drop bc-minimal-solution-ladder from the prompt during item 283's round 3, and lint passed (drain 2026-12-18).

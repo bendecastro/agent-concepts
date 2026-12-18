@@ -24,15 +24,17 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [283-weigh-additions](2-active/283-weigh-additions.md) | active | — | 282-plan-to-pipeline-survey-mode | Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. | 0/2 |
+| 1 | [283-weigh-additions](2-active/283-weigh-additions.md) | active, replanning | — | 282-plan-to-pipeline-survey-mode | Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. | 0/2 |
 | 2 | [272-stranger-evidence-digest](2-active/272-stranger-evidence-digest.md) | active | — | — | Every release grades the stranger run by hand from its RPC logs, and most of that time goes to digging: finding the planning moves, the subagent calls, the com… | 0/1 |
 | 3 | [282-plan-to-pipeline-survey-mode](1-ready/282-plan-to-pipeline-survey-mode.md) | ready | [283-weigh-additions](2-active/283-weigh-additions.md) | 286-rename-stations | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
 | 4 | [286-rename-stations](1-ready/286-rename-stations.md) | ready | [282-plan-to-pipeline-survey-mode](1-ready/282-plan-to-pipeline-survey-mode.md) | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 0/2 |
 | 5 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves; no public body tells a stranger to check remaining quota before launching m… | — |
 | 6 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
 | 7 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes and steers to a background job with a completion wake; the public rule exists o… | — |
+| 8 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain the original requested set was recorded in the manifest, yet closeout and a release started with one named item (272) never claimed; no… | — |
+| 9 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; under bc-offload t… | — |
 
-- [Ideas](0-ideas.md): 20, no review recorded
+- [Ideas](0-ideas.md): 21, no review recorded
 - [Done](3-done/): 201
 - [Dropped](4-dropped/): 23
 <!-- work-index:end -->
