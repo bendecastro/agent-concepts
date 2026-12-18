@@ -11,9 +11,9 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
 ```
   idea / issue / bug report
    │
-   ▼   /bc-idea-to-draft (sort; other exits: keep as idea, needs-info, drop, not for the factory)
+   ▼   /bc-idea-to-draft (sort; or keep as idea, ask for info, drop, hand to a person)
    │
-  drafts bin: `work/1-drafts/`
+  drafts: `work/1-drafts/`
    │
    ├──► /prototype (optional evidence for state/UI uncertainty)
    │
@@ -81,7 +81,7 @@ The skills name a few machine tools a project may have configured. None is requi
 
 ## The two halves
 
-**Intake — `/bc-idea-to-draft`** (interactive, as needed). The first station of the line `/bc-idea-to-draft` → `work/1-drafts/` → `/bc-draft-to-ready` → `work/1-ready/` → `/bc-ready-to-done` → `work/3-done/`. It sorts chat jots, ideas-file lines and issues/PRs into one bin each and files only what the owner confirms: a draft (with `Settled:`, `Open questions:` and one "needs planning" step; on a tracker, the `draft` label plus a comment), a kept idea, a `needs-info` question, a dropped work item in `work/4-dropped/` with its reason, or a `ready-for-human` brief. It asks at most about two questions per idea and never plans or marks work `ready-for-agent`; that is the planning station's job. The old name `/bc-triage` still works.
+**Intake — `/bc-idea-to-draft`** (interactive, as needed). Sorts chat notes, ideas-file lines and issues into drafts for planning, and files only what you confirm. Ideas that are not ready are kept, sent back with a question, dropped with a reason in `work/4-dropped/`, or handed to a person. Planning is left to `/bc-draft-to-ready`. (Old name `/bc-triage` still works.)
 
 **Evidence / runway — `/bc-prototype` and `/bc-improve-codebase-architecture`** (interactive, optional). Use prototypes when a state/UI decision needs a throwaway artifact before the PRD. Use architecture review when a feature or bug exposes poor seams and needs a deep-module plan before slicing.
 
@@ -89,7 +89,7 @@ The skills name a few machine tools a project may have configured. None is requi
 
 **Building — attended (the standard way).** Open a session and tell the agent to continue the work. It follows the project's work rules in `.bc-agent/AGENTS.md`: it reads the active items and checks for a live holder before resuming unfinished work. Then it takes the next item in pipeline order and ticks the steps as they land, using your own agent, skills and checks. It asks you when something is unclear.
 
-**Building — unattended, `/bc-ready-to-done`** (AFK, the option for when you are away; the old name `/bc-drain-issues` still works as an alias). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
+**Building — unattended, `/bc-ready-to-done`** (AFK, for when you are away; old names `/bc-pipeline-to-done` and `/bc-drain-issues` still work). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
 
 - **Claim.** The driver claims each unit before any work starts so two drivers cannot build the same thing: a no-force `bc-drain-claims/issue-<n>` or `bc-drain-claims/item-<slug>` branch on the remote recorded at publishing preflight. A work item is claimed whole; one builder works through its steps in order and ticks each as it lands. With no Git remote, only one driver may run, the committed move of the item to `work/2-active/` is the claim, and the run commits locally without pushing.
 - **Audit and build.** High-risk units get a read-only audit first. A **fresh builder** then builds the unit test-first (or runs `bc-diagnosing-bugs` for bugs) in its own worktree; it cannot commit, push, or change the issue or work item. Performance, size, memory and structure fixes follow the [builder's guardrails rule](../../concepts/bc-ready-to-done/body/execute-issue.md#build-loop).
@@ -104,7 +104,7 @@ The skills name a few machine tools a project may have configured. None is requi
 |---|---|
 | User-invoked setup | `bc-setup-project` (scaffolds the per-repo workspace) |
 | User-invoked orchestrators (loop) | `bc-draft-to-ready`, `bc-ready-to-done` |
-| Intake / exploration | `bc-idea-to-draft`, `bc-prototype`, `bc-improve-codebase-architecture` |
+| User-invoked intake / exploration | `bc-idea-to-draft`, `bc-prototype`, `bc-improve-codebase-architecture` |
 | User-invoked single-step (standalone) | `bc-to-spec`, `bc-to-tickets` |
 | Model-invoked disciplines | `bc-grilling`, `bc-domain-modeling`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-research`, `bc-tdd`, `bc-diagnosing-bugs`, `bc-codebase-design`, `bc-optimize-code`, `bc-code-review` |
 

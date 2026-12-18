@@ -90,17 +90,13 @@ Prepare your project with `/bc-setup-project`, talk through the plan with `/bc-d
 
 ### Running it as a software factory
 
-The loop above builds one change at a time. To keep a whole project healthy as agents work on it day after day, run these skills on a simple rhythm:
+The loop above builds one change at a time. To keep a whole project healthy as agents work on it day after day, run these skills on a simple rhythm. The three main skills are named for where they take the work: idea to draft, draft to ready, ready to done.
 
 **Once, when you start a project**
 - `/bc-setup-project` gets the project ready for agents.
 
-Work moves along one line, and each station is named for the folders it moves work between:
-`/bc-idea-to-draft` → work-drafts → `/bc-draft-to-ready` → work-ready → `/bc-ready-to-done` → done.
-The intake has four exits besides a draft: keep it as an idea, ask for missing information, drop it with the reason recorded, or hand it to a person.
-
 **For each idea**
-- `/bc-idea-to-draft` sorts the idea, whether a chat jot, an ideas-file line or a GitHub issue, into a draft or one of its four other exits, asking only what decides that. It never plans.
+- `/bc-idea-to-draft` turns a new idea, from chat, your ideas file or a GitHub issue, into a draft worth planning, or keeps, parks or drops it with a reason.
 - `/bc-draft-to-ready` settles open questions and turns the draft into planned work.
 - `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
 - `/bc-ready-to-done` to build while you are away.
@@ -129,7 +125,7 @@ flowchart TD
     idea(["<span style='font-size:22px;font-weight:bold;padding:6px 14px;display:inline-block;white-space:nowrap'>Your idea</span>"]) --> intake
     issue(["GitHub issue"]) --> intake
     intake["Sort<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-idea-to-draft</span>"] --> drafts[("Drafts")]
-    intake -. "#nbsp;keep as idea, needs info, drop, not for the factory#nbsp;" .-> exits(["Other exits"])
+    intake -. "#nbsp;keep, park or drop#nbsp;" .-> exits(["Other exits"])
     drafts --> plan
     plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-draft-to-ready</span>"] --> queue[("Ready work")]
     plan -. "#nbsp;large or risky#nbsp;" .-> challenge["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-council-challenge-plan</span>"]
@@ -143,6 +139,8 @@ flowchart TD
 ```
 
 When a bug gets out, fix it, then ask what would have caught it: a test, a guardrail or a change to a skill? Add that too. That is how both your checks and the product get better.
+
+**What you get out is what you put in.** The quality of what you ship follows the care you put into it. This factory is not a button that turns ideas into finished software: the skills do the work you ask for, and only that. If you never run `/bc-audit-performance`, nobody measures speed, and your product will not become fast by accident. If you never use and test what you ship, nobody notices what is awkward or broken, and you will ship slop. Choose the checks that matter for your project, run them on the rhythm above, and use your own product every day.
 
 <br>
 
@@ -176,7 +174,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-draft-to-ready](concepts/bc-draft-to-ready/body/SKILL.md) | Runs the whole planning sequence in one go: questions, requirements, then slicing into work items. For a settled design, it asks only what is still open; it opens GitHub issues only if the project already uses them or you ask. | `/bc-draft-to-ready` |
 | [bc-to-spec](concepts/bc-to-spec/body/SKILL.md) | Turns what you have discussed into a written spec on GitHub. | [`/bc-to-spec`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
 | [bc-to-tickets](concepts/bc-to-tickets/body/SKILL.md) | Breaks a plan into GitHub issues that agents can each pick up on their own. | [`/bc-to-tickets`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
-| [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Sorts ideas, from a chat jot, your ideas file or GitHub issues, into drafts, kept ideas, questions, or rejections with a reason, filing only what you confirm. It never plans or marks work ready; the old name `/bc-triage` still works. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
+| [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Sorts new ideas, from chat, your ideas file or GitHub issues, into drafts ready to plan, and keeps, parks or drops the rest with a reason. It files only what you confirm. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
 | [bc-prototype](concepts/bc-prototype/body/SKILL.md) | Builds a quick, throwaway version to answer a design question ("would this work?", "which layout reads better?") before real work starts. | [`/bc-prototype`](docs/guides/workflows.md#bc-prototype) |
 
 </details>

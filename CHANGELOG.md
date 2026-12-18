@@ -15,39 +15,39 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 <a id="bc-triage-rename"></a>
 
-- `bc-triage` is now `bc-idea-to-draft`, the intake station that sorts chat jots, ideas-file lines and tracker issues into drafts without planning them. The old name remains a compatibility alias, and local deploys also keep the unprefixed `triage`.
+- `bc-triage` is now `bc-idea-to-draft`, and it now also sorts ideas from chat and your ideas file into drafts. The old name remains a compatibility alias.
   Earliest removal: v0.18.0.
 
 <a id="bc-plan-to-pipeline-rename"></a>
 
-- `bc-plan-to-pipeline` is now `bc-draft-to-ready`, the planning station that turns drafts into ready items. The old name remains a compatibility alias, and local deploys also keep `bc-plan-to-issues`. New plans write `Planned: bc-draft-to-ready <date>`; review still accepts items marked `Planned: bc-plan-to-pipeline`.
+- `bc-plan-to-pipeline` is now `bc-draft-to-ready`. The old name remains a compatibility alias, and work planned under the old name still passes review.
   Earliest removal: v0.18.0.
 
 <a id="bc-pipeline-to-done-rename"></a>
 
-- `bc-pipeline-to-done` is now `bc-ready-to-done`, the build station that takes ready items to done. The old name remains a compatibility alias, and local deploys also keep `bc-drain-issues`. See [decision 0006](docs/decisions/0006-station-names-follow-the-folders.md).
+- `bc-pipeline-to-done` is now `bc-ready-to-done`, so the three main skills are named for where they take the work. The old name remains a compatibility alias; see [decision 0006](docs/decisions/0006-station-names-follow-the-folders.md).
   Earliest removal: v0.18.0.
 
 ### Changed
 
-- `bc-idea-to-draft` (formerly `bc-triage`) no longer labels issues `ready-for-agent` or writes an Agent Brief for an agent; "make #42 ready" is handed to `bc-draft-to-ready`. If you relied on intake to queue issues for `/bc-ready-to-done`, plan them with `/bc-draft-to-ready` instead. Intake now adds a `draft` label, and `bc-work-sync`'s approved Promote lines are filed by `bc-idea-to-draft`.
-- Drains can now remove a finished planning or replan worktree once its step has landed: they save the leftover diff as a binary patch with its SHA-256 and snapshot first, and keep the worktree when an ignored file is designated evidence or the base is missing (`bc-safe-runs`).
-- `release_check.py` and lint flag a concept whose body changed after its `tested:` date with no dated results or reading check, so an untested rule change cannot ship quietly.
-- Releases are publishing: the kernel names release tag pushes, package publishes, GitHub releases and dist-tag promotions, and `bc-ready-to-done` runs the publish check for each release action, asks when no rule matches, and never changes the batch to make a release possible. `publish-check.py` warns on stderr about an unknown `--action` name without changing its verdict, and the example policy says releases are asked for unless a release rule opts in.
-- Test statuses for eight concepts were re-run against their post-test rule changes; where a branch did not hold on the fallback model, the status stays `partial` and names the failure.
-- `bc-draft-to-ready` (formerly `bc-plan-to-pipeline`) has a survey mode: with no named source it reads the drafts and ready items (ideas go through `bc-idea-to-draft` first), picks what to plan with a reason for each, and edits them into one cohesive plan. It grills you when you are present, writes `Weight:` and `State model:` lines on each plan, and `bc-code-review` returns a plan with no state-model line unread. Some survey branches did not hold on the fallback test model; this ships as partial by the owner's choice.
-- Weigh every addition: `bc-minimal-solution-ladder` now covers rules, checks, documents and process steps as well as code. When the cause of a one-off problem is already fixed, it fixes the cause and names a suggested guard instead of building it, even a small one, and `bc-code-review` reports a heavier-than-needed addition as a judgment call.
+- `bc-idea-to-draft` no longer marks issues ready for an agent; to queue work for `/bc-ready-to-done`, plan it with `/bc-draft-to-ready` instead. Sorted issues now get a `draft` label.
+- `/bc-ready-to-done` now cleans up finished planning worktrees after saving any leftover changes, and keeps a worktree it cannot safely remove.
+- `release_check.py` and lint now flag a skill whose rules changed after its last test, so an untested rule change cannot ship quietly.
+- Agents now treat a release (tag, package publish, GitHub release, dist-tag move) as publishing and ask before releasing unless your publish policy allows it. `/bc-ready-to-done` never adds or drops work to make a release possible.
+- `publish-check.py` now warns about an unknown `--action` name, and the example policy asks before every release unless you add a release rule.
+- Run `/bc-draft-to-ready` with nothing named and it now picks which drafts and ready items to plan, gives a reason for each, and plans them as one, asking you questions when you are there. Some of these cases did not hold in testing, so this ships as partly tested.
+- `bc-minimal-solution-ladder` now weighs rules, checks, documents and process steps as well as code. When a one-off problem's cause is already fixed, it fixes the cause and names a suggested guard instead of building it, and `bc-code-review` flags an addition heavier than needed.
 - Before launching many subagents on one provider, `bc-durable-subagents` checks your remaining usage; when it is low or cannot be seen, it launches a first wave and widens only after that wave succeeds.
-- The full gate starts only on a clean tree whose `HEAD` is the commit being landed, and the drain records that commit with the result, so a green gate always describes code that will ship.
-- When `bc-ready-to-done` offers you options, it no longer offers to wait for a model or provider to come back if your model configuration names a fallback; follow-ups run on whatever that configuration picks.
-- Before any push, release or local closeout, a work-item drain lists every item you asked for with its state (landed, held, waiting, not reached or removed by you) and does not publish while any item is unaccounted.
-- When the gate runs on another machine, lint reports the host's deploy-link checks as "not checked here" instead of failing on links from another checkout.
-- The drain planner's list of files it may edit is kept in one place, and lint flags a copy that drifts. `scripts/deploy-local-skills.py` warns when an installed Pi role differs from the shipped one; it never writes to your Pi agents folder.
-- Landing a work-item step applies the reviewed diff without the work folder and then ticks the step on the target branch's own copy, so the item file no longer conflicts. The drain stops before committing while a conflict marker or unmerged path remains, and never amends a landing.
+- The full gate now runs only on a clean copy of the exact commit being landed, so a passing gate always describes the code that ships.
+- When `/bc-ready-to-done` offers you options, it no longer offers to wait for a model to come back if your model settings name a fallback.
+- Before it pushes, releases or finishes a local-only run, `/bc-ready-to-done` lists every item you asked for with its state (landed, held, waiting, not reached or removed by you). It does not publish while any item is missing from that list.
+- When the gate runs on another machine, lint reports deploy links from another checkout as "not checked here" instead of failing.
+- The list of files the `/bc-ready-to-done` planner may edit is kept in one place, and lint flags a copy that drifts. `scripts/deploy-local-skills.py` warns when an installed Pi role differs from the shipped one, and never writes to your Pi agents folder.
+- Landing a work-item step no longer conflicts on the item file. `/bc-ready-to-done` stops before committing while a merge conflict remains, and never amends a landed commit.
 
 ### Fixed
 
-- Rename leftovers: the deploy script recognizes its own links when they reach this checkout through another path, lint now checks links whose text is in backticks, and the old-folder links it found are fixed.
+- The deploy script now recognizes its own links when they reach this checkout through another path. Lint now checks links written in backticks, and the outdated links it found are fixed.
 
 ## [0.16.8] - 2026-12-16
 
