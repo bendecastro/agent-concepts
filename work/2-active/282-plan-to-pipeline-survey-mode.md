@@ -12,6 +12,8 @@ Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Plan review: replan 2026-12-18: reviewer · anthropic/claude-opus-5-5:medium, changes requested; findings 1–10 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), approve 2026-12-18 (notes applied) ( earlier: reviewer · anthropic/claude-opus-5-5:medium, re-reviewer · anthropic/claude-opus-5-5:low, fix-verifier · anthropic/claude-sonnet-5-5:medium, approve 2026-12-16)
+Replanning: pre-build audit found decision 6's refusal keyed on a `Planned:` line that tracker slices never carry and first-pass plans may lack at the plan check (review-packet/item-282-audit/audit.md) — decides: agent
+Rounds: 0 blocking reviews, 1 replans
 State model: none, instruction text only; no stored state or events
 Weight: the owner retypes the same planning prompt every session, and two recurring planning failures (skipped state models, linked replans) → seven decisions in one skill, one pressure cycle
 
