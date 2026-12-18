@@ -8,6 +8,7 @@ Why: 282 (planning survey mode) deployed as partial by owner choice on 2026-12-1
 
 Done when: survey.md's map trigger changes so j holds 2 of 2 with blind still failing; c's ready-item leg is reachable or dropped with the reason; d, l1 and l2 hold 2 of 2; the pressure sandbox stops consumers from launching `pi`, with tests; the failing 2026-12-18 runs stay in the results file.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:59 UTC
 Blocked by: nothing
 Kind: concept
 Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18
