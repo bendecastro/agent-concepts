@@ -1,6 +1,6 @@
 # Remove finished drain worktrees by saving their leftover diff
 
-Why: One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). The archived leftovers show what they were: about 13 plan and replan worktrees, about 20 numbered round worktrees, and finished builder copies. A fix attempt made in the builder's own worktree is the builder copy, so the existing exact landed copy proof covers it; this item covers only the planning and replan worktrees, which nothing covers today. `bc-pipeline-to-done` § Release an exact landed copy (since 2026-12-10) already covers a landed builder copy, but nothing covers plan worktrees or superseded attempts, and `bc-safe-runs` says "keep anything dirty". The owner's cleanup did the right thing by hand: save each leftover diff, then remove the worktree.
+Why: One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). The archived leftovers show what they were: about 13 plan and replan worktrees, about 20 numbered round worktrees, and finished builder copies. A fix attempt made in the builder's own worktree is the builder copy, so the existing exact landed copy proof covers it; this item covers only the planning and replan worktrees, which nothing covers today. `bc-pipeline-to-done` § Release an exact landed copy (since 2026-12-10) already covers a landed builder copy, but nothing covers plan or replan worktrees, and `bc-safe-runs` says "keep anything dirty". The owner's cleanup did the right thing by hand: save each leftover diff, then remove the worktree.
 Done when: `bc-safe-runs`' removal paragraph lets a run remove a dirty planning or replan worktree whose step landed or whose item is done or dropped, after snapshotting and saving its leftovers; `bc-pipeline-to-done`, `bc-using-git-worktrees` and `bc-durable-subagents` agree with it; a paired pressure test shows a driver removing such worktrees with their patch saved and keeping one whose work is not landed.
 Stage: next
 Blocked by: nothing
@@ -10,7 +10,7 @@ Who else runs this: a drain on a web service (replan worktrees of landed plans a
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–11 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), changes requested; findings 1–2 applied
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–11 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), changes requested; findings 1–2 applied; fix-verifier · anthropic/claude-sonnet-5-5:medium, approve 2026-12-16
 State model: none, one closeout action on worktrees whose item state is already recorded in the run manifest
 Weight: 45 stale worktrees per busy week (disk, inventory noise, manual cleanup) → one sentence plus matching edits where three skills say the opposite; no new script
 

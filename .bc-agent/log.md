@@ -3441,3 +3441,6 @@ Filed owner grill decisions: grill by default when present, survey mode (pick an
 
 ## [2026-12-16] implement | planning triage of all drafts
 Owner triage (overengineering check): merged 277+278 into 282, 276+279+281+270+part of 274 into 274-one-sentence-rules-batch; dropped 270, 271, 276-279, 281; replanned 275 lighter; filed 283-weigh-additions (overengineering rule homed in bc-minimal-solution-ladder) and 284-stale-reference-cleanup from four ideas lines.
+
+## [2026-12-16] implement | all drafts planned to ready
+Plan checks (reviewer, re-reviewer on fallback after Codex quota, fix-verifier) cleared 269, 272, 274, 275, 282, 283; 284 skipped as mechanical. Queue: work/order.md.

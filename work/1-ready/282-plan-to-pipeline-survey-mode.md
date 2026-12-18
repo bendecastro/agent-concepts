@@ -10,7 +10,7 @@ Who else runs this: a tracker-only library (survey mode reads open `ready-for-ag
 Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–11 applied (12 recorded); re-reviewer · anthropic/claude-opus-5-5:low (fallback), changes requested; N1–N3 applied
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-16; findings 1–11 applied (12 recorded); re-reviewer · anthropic/claude-opus-5-5:low (fallback), changes requested; N1–N3 applied; fix-verifier · anthropic/claude-sonnet-5-5:medium, approve 2026-12-16
 State model: none, instruction text only; no stored state or events
 Weight: the owner retypes the same planning prompt every session, and two recurring planning failures (skipped state models, linked replans) → seven decisions in one skill, one pressure cycle
 
