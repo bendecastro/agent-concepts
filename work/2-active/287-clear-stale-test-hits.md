@@ -23,7 +23,7 @@ Weight: a release blocked by 19 records → one reading-check file per concept, 
 
 ## Steps
 
-- [ ] Write the records and fix the two findings. Blocked by: nothing. Stories: 1–3.
+- [x] Write the records and fix the two findings. Blocked by: nothing. Stories: 1–3.
   Done when the reading-check files and status updates exist; `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR; `python3 -m pytest scripts/tests/test_body_freshness.py scripts/tests/test_release_check.py` passes; `python3 scripts/release_check.py --no-personal-terms` lists no stale-test problem except concepts still being changed by other items in the drain (name them) and those listed under requirement 2; `.bc-agent/log.md` has one entry.
   Out of scope: pressure tests, changing body text, changing the freshness rule.
 
