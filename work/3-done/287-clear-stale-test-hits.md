@@ -3,7 +3,6 @@
 Why: Item 269 made `scripts/release_check.py` fail when a concept's body changed after its `tested:` date and no dated results or reading-check file covers the change. It reported 21 current hits; `bc-tdd` and `bc-triage` are cleared by items 274 and 285 in the same drain, leaving 19. The release the owner asked for (2026-12-18) cannot pass until they are cleared.
 Done when: `python3 scripts/release_check.py --no-personal-terms` reports no stale-test problem, each cleared concept has one dated reading-check file that names the body commits since its tested date and why they need no pressure test (or the item records which need one and parks only those), and the two Minor findings from 269's review are fixed with tests.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 01:26 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -36,4 +35,4 @@ Weight: a release blocked by 19 records → one reading-check file per concept, 
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Done 2026-12-18. 11 concepts cleared by reading checks; 8 with new rule branches handed to item 288; body_freshness HEAD-lookup and date-boundary fixes.

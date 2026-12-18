@@ -3,7 +3,6 @@
 Why: The factory has a station for draft→ready (`bc-plan-to-pipeline`) and one for ready→done (`bc-pipeline-to-done`), but none for idea→draft. Capture-only filing hides inside bc-work-sync's Promote verdict, and bc-triage only labels GitHub issues (it can even mark one `ready-for-agent`, a side door past the planning station's plan check). The owner wants to jot ideas into decided-but-unplanned drafts without planning them, and a line whose station names read as the folders they move work between (owner grill, 2026-12-18).
 Done when: concepts/bc-triage/ is renamed concepts/bc-idea-to-draft/ with `/bc-triage` kept as an alias, and it sorts any idea source into the bins in Requirements with a light grill and never plans; paired pressure runs hold for each scenario in step 2, including the away fixture; the README's software-factory section shows the idea→draft→ready→done line.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 01:19 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium

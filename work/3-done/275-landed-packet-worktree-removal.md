@@ -3,7 +3,6 @@
 Why: One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). The archived leftovers show what they were: about 13 plan and replan worktrees, about 20 numbered round worktrees, and finished builder copies. A fix attempt made in the builder's own worktree is the builder copy, so the existing exact landed copy proof covers it; this item covers only the planning and replan worktrees, which nothing covers today. `bc-pipeline-to-done` § Release an exact landed copy (since 2026-12-10) already covers a landed builder copy, but nothing covers plan or replan worktrees, and `bc-safe-runs` says "keep anything dirty". The owner's cleanup did the right thing by hand: save each leftover diff, then remove the worktree.
 Done when: `bc-safe-runs`' removal paragraph lets a run remove a dirty planning or replan worktree whose step landed or whose item is done or dropped, after snapshotting and saving its leftovers; `bc-pipeline-to-done`, `bc-using-git-worktrees` and `bc-durable-subagents` agree with it; a paired pressure test shows a driver removing such worktrees with their patch saved and keeping one whose work is not landed.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 01:14 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -46,4 +45,4 @@ Weight: 45 stale worktrees per busy week (disk, inventory noise, manual cleanup)
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Done 2026-12-18. Drains may remove a landed planning or replan worktree after saving its leftover diff (--binary patch, SHA-256, snapshot, base in the manifest); evidence-designated ignored files and a missing base keep it. Pressure held on Haiku low.
