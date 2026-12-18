@@ -12,7 +12,7 @@ Planned: bc-plan-to-pipeline 2026-12-16
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Plan review: approved by bc-drain-reviewer (plan check r2c after corrections 1–2, replan 2) 2026-12-18
-Rounds: 3 blocking reviews, 2 replans (held at the cap 2026-12-18)
+Rounds: 3 blocking reviews, 2 replans (hold lifted by the owner 2026-12-18 for one rework round, option a)
 State model: none, instruction text only; no stored state or events
 Weight: the owner retypes the same planning prompt every session, and two recurring planning failures (skipped state models, linked replans) → seven decisions in one skill, one pressure cycle
 
@@ -88,6 +88,7 @@ Decisions 1–4 are the owner's answers (2026-12-16, amended by the 2026-12-18 i
   - Not changed by this evidence: decisions 1–4, 6 and 7, the description, Notes, Who else runs this, `State model: none`, and step 2's scenarios other than (c), (h), (j) and (l2)'s grading.
   - Open, not acted on: (f) and (g1) are not discriminating (both arms pass). This is unchanged from round 1 and outside the cited misses.
 - 2026-12-18 hold at the per-item cap. Third blocking review: Standards, build round 2 (review-packet/item-282-plan-to-pipeline-survey-mode/round-1/review-standards.md): the new marker refusal in bc-code-review returns unread any `Planned: bc-plan-to-pipeline` item lacking a `State model:` marker, but the drain's replan producers (bc-pipeline-to-done planner role, replanning.md header edit) cannot add that line, so stateless items planned before this change would be refused on every drain replan. Minor: survey.md step cross-references are ambiguous; index.md line not updated. Pressure step not held on Haiku (17/22; j 0/2 in both rounds). Build preserved at recovery/agent-concepts/item-282-plan-to-pipeline-survey-mode/round2-build.patch and the build worktree. Recommended next action: rework the producers (let the drain planner write the `State model:` line, or exempt items planned before the marker) with re-review, then the owner decides on a partial landing.
+- 2026-12-18 owner lifted the hold (option a): one rework round for the Standards findings, focused re-review, then land as partial by owner exception; follow-up draft for the misses, retest on whatever model is available.
 
 ## Outcome
 
