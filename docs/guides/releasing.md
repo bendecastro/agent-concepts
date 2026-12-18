@@ -28,7 +28,7 @@ removal version.
 
 ## Before you tag
 
-An agent starts these steps only after the owner says to release; until then it prepares the release and asks ([AGENTS.md](../../AGENTS.md), Release).
+An agent starts these steps only when the publish check in step 8 answers `MATCH:` for the tag or the owner has said to release this version; otherwise it prepares the release and asks ([AGENTS.md](../../AGENTS.md), Release).
 
 1. Pick the commit to release, normally the tip of `master`. Check that its `gate` workflow
    run is green, including `fresh-install` on Ubuntu, and on macOS if it ran. The gate runs
