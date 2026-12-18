@@ -3,6 +3,7 @@
 Why: 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. With the operative clause in the skill description, the home fixture still built the script in 2 of 2 runs; its finding suggests a script "matching an existing pattern". The reviewer fixture scored 1/2 both with and without the skill, so it measures nothing. The owner's view: a failure on the weaker model already says the rule is not good enough, and a rerun on a stronger model does not cancel it.
 Done when: the rule changes so the home code fixture holds 2 of 2 on anthropic/claude-haiku-5-5 at thinking low (the model it failed on), with blind still failing. The reviewer fixture is redesigned so its blind arm fails, or dropped with the reason recorded. Both fixtures are committed under the concept's `tests/`. The failing round-6 runs stay in the results file.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Blocked by: nothing
 Kind: concept
 Source: 283-weigh-additions round 6 (concepts/bc-minimal-solution-ladder/tests/pressure-any-addition-results-2026-12-18.md); owner, 2026-12-18
