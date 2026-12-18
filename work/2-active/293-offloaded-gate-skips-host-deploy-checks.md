@@ -3,6 +3,7 @@
 Why: Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. The gate ran on another machine, and that machine's synced checkout predated a new concept, so its links looked dangling. A second check, `lint_status` ("deployed: … but no deploy symlink exists"), fails for the same reason.
 Done when: lint reports both host-home deploy checks as "not checked here" (one WARN per deploy folder for dangling links, and one WARN listing concepts for `lint_status`) when a link deploys from a checkout other than the tree under test. It still reports an ERROR for a dangling link, or a missing link for a deployed concept, when the link deploys from the tree under test. Unit tests cover both cases for both checks.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Blocked by: nothing
 Kind: code
 Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-drain-session.md, proposal 3)
