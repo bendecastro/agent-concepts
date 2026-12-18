@@ -7,6 +7,7 @@ Why: Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger o
 
 Done when: the deploy script treats a link into any path that resolves to this checkout (or the private concepts folder) as its own, and repoints those links. Each of the 11 concepts has a dated reading check naming `4a881b2e` as rename-only, so `python3 scripts/release_check.py --no-personal-terms` reports no stale test. Lint checks links with backticked text, and the old-folder links it then finds are fixed. Tests cover the script changes.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:08 UTC
 Blocked by: nothing
 Kind: chore
 Source: 286-rename-stations landing (drain 2026-12-18, Spec review adjacent notes); driver
