@@ -138,7 +138,7 @@ flowchart TD
     improve -- "#nbsp;better skills and checks#nbsp;" --> build
 ```
 
-**What you get out is what you put in.** The quality of what you ship follows the care you put into it. This factory is not a button that turns ideas into finished software: the skills do the work you ask for, and only that. If you never run `/bc-audit-performance`, nobody measures speed, and your product will not become fast by accident. If you never use and test what you ship, you will ship slop. And when a bug gets out anyway, fix it, then ask what would have caught it (a test, a guardrail or a change to a skill) and add that too. That is how both your checks and the product get better.
+**What you get out is what you put in.** The quality of what you ship follows the care you put into it. This factory is not a button that turns ideas into finished software: the skills do the work you ask for, and only that. If you never run `/bc-audit-performance`, nobody measures speed, and your product will not become fast by accident. If you never use and test what you ship, you will ship slop. And when a bug gets out anyway, fix it, then talk it through with your agent: what would have caught it? A test, a guardrail, a change to a skill? That is how both your checks and the product get better.
 
 <br>
 
