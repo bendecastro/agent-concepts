@@ -126,3 +126,5 @@ The `Spent:` line comes from the spent script beside the work index script: run 
 ## Report
 
 Report, per item: steps landed with commits, the item finished or parked (with its question and where it was filed), any step deferred, and any bounded replanning attempt (independent plan-review result, active/draft hold reason, next action, and remaining blocked items).
+
+For the [original set accounting](SKILL.md#driver-owned-landing), run `python3 .bc-agent/scripts/work_index.py --json --no-history` and read each item's `name`, `folder`, `state` and `header.blocked_by`. Folder `done` is landed; an open item's `progress` and `steps` show its landed steps; state `waits-on` lists the unfinished blockers in `waits_on`; `header.held_by` and `replanning` show a hold. An item still in work-ready with no open blocker and no `Held by:` was never claimed: not reached if the run stopped early, otherwise unaccounted.

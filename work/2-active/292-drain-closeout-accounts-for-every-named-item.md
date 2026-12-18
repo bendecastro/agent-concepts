@@ -4,6 +4,9 @@ Why: In the 2026-12-18 drain, the original requested set was recorded in the man
 Done when: in a work-item drain, before any target-branch push, release or local-only closeout, `bc-ready-to-done` lists every item of the original requested set with its state, read from the work folders the way the source page says, and does not publish or close out while any item is unaccounted. A replay of the 272 omission holds under a pressure test with blind failing, and a second work-item project with no release step holds too.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-drain-session.md, proposal 2)
@@ -11,7 +14,6 @@ Who else runs this: a work-item drain in a small Python app with no releases (th
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 2 blocking reviews, 0 replans
 Weight: a named item silently left out of a release → one closeout rule that reads the existing work index; no new script (owner's shrink, 2026-12-18 09:15)
 State model: none, the rule reads existing item states; it adds no stored state
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
@@ -35,7 +37,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Write the closeout accounting rule and its pressure test. Blocked by: nothing. Stories: 1–4.
+- [x] Write the closeout accounting rule and its pressure test. Blocked by: nothing. Stories: 1–4.
   Done when:
   - The rule is in place.
   - New sibling fixtures exist next to `concepts/bc-ready-to-done/tests/batch-landing-edge-fixtures/closeout.md`; leave that file, which has recorded results, unchanged:
@@ -49,6 +51,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Results are in `concepts/bc-ready-to-done/tests/pressure-closeout-accounting-results-<date>.md`.
   - The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Out of scope: a new script; recording an original set for issue drains; release rules (item 294).
 
