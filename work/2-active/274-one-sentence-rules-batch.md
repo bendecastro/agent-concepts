@@ -3,6 +3,7 @@
 Why: Four self-improve findings (2026-12-15 and 2026-12-16) each need one sentence, not a mechanism. The owner's planning triage on 2026-12-16 judged that a separate item, pressure test and review for each one would cost more than the problems they address. Sources: the old 274 (checks piped through `tail` before commit), 276 (fixtures without a real sample), 279 (plan fixes placed in notes), 270 (sleep loops waiting for pressure arms). Removed at plan review (2026-12-16): the old 274's test-double clause (it needs judgment, so a reading check cannot cover it, and `bc-tdd`'s existing fixture line and `bc-code-review` § Verify a guard can actually fire cover the neighbourhood) and 281's shelf sentence (a project without a shelf predates the shelf rule, so the sentence would never reach that agent; projects with the rule already have the folder and the upgrade check).
 Done when: each of the four sentences below is in its home with its why, `python3 scripts/lint.py` reports 0 ERROR, and one reviewer has approved the combined diff against this item.
 Stage: next
+Held by: pi drain 2026-12-18-drain since 2026-12-18 01:13 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve (owner reflection reports 2026-12-15 and 2026-12-16); merged in the owner's planning triage 2026-12-16
