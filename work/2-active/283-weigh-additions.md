@@ -3,7 +3,7 @@
 Why: Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. In the 2026-12-16 planning session, 12 drafts held 4 that could shrink to one sentence and 2 that could be dropped; the owner had to nudge to have that weighed. The check exists only in narrow forms: `bc-minimal-solution-ladder` asks "does it need to exist?" for code only, and `bc-self-improve` and `AGENTS.md` § Tune say "adopt only what recurs" for findings only. The agent kernel is optional for strangers (Pi users can disable it; Claude Code users can skip its plugin), so the principle needs a skill as its home.
 Done when: `bc-minimal-solution-ladder` holds the general rule for any addition; `bc-code-review` and `bc-prompting-agents` load it at the moment they decide an addition; the kernel carries a one-sentence pointer; paired pressure tests hold on the four fixtures in Steps; the skill is redeployed.
 Stage: next
-Deferred: 2026-12-18 drain — step 1 built, step 2 pressure not held on Haiku low after one tune round (fixtures a, c, d 0/2 with the rule; mechanism: weak model reads "can't happen again" as a request for a guard). Work saved: recovery bundle ~/.local/state/bc-drain/recovery/agent-concepts/item-283-weigh-additions/ and branch bc-drain-work/item-283-weigh-additions (457a3325). Next: retest on the configured pressure model (Terra) after the Codex quota resets 2026-12-21; if Terra fails without the rule and holds with it, the rule is shown to work and lands.
+Held by: pi 2026-12-18-drain since 2026-12-18 02:30 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-plan-to-pipeline (owner grill 2026-12-16)
