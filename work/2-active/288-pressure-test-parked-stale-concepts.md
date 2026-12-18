@@ -3,6 +3,7 @@
 Why: Item 287 cleared 11 of the stale-test hits that 269's release check reports, and held back eight because their bodies gained or changed rule branches after their `tested:` date with no dated result covering them: bc-council-challenge-plan, bc-council-find-bugs, bc-swarm, bc-wiki-maintain, bc-subagent-driven-development, bc-finishing-development-branch, bc-to-spec (pressure tests) and herdr (an accuracy check). The release check fails until each has a dated result, and the owner asked for a release (2026-12-18).
 Done when: each of the eight concepts has a dated results file under its `tests/` covering the rule branches its post-test commits added (the 287 build handoff names the commits), its `tested:` and `test_status` are updated honestly (pass, partial or fail, never invented), and `python3 scripts/release_check.py --no-personal-terms` reports no stale-test problem for a concept that passed.
 Stage: next
+Held by: pi 2026-12-18-drain since 2026-12-18 01:45 UTC
 Blocked by: nothing
 Kind: concept
 Source: 287 build handoff (drain 2026-12-18); driver decision recorded in the run manifest
