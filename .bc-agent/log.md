@@ -3466,3 +3466,6 @@ Haiku 5.5 low (Codex quota out): subagent-driven-development dry run pass 8/8 vs
 
 ## [2026-12-18] test | cross-concept reading checks
 bc-durable-subagents, bc-pipeline-to-done, bc-using-git-worktrees (item 275) and bc-setup-project, bc-work-sync (item 285) got reading checks pointing to the pressure results in bc-safe-runs and bc-idea-to-draft; clears release_check stale hits.
+
+## [2026-12-18] lint | v0.17.0 minor-release audits
+Release audit, kernel deletion audit (deleted the 274 exit-code sentence, 3/3 blind on Haiku) and private-versus-public comparison; three gaps filed as drafts 289-291.
