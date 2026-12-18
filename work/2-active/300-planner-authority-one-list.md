@@ -3,6 +3,7 @@
 Why: In drain 2026-12-18 the drain planner's closed edit list lived in two places: bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. 282's rework updated one, and the re-review blocked on the other. The two match again now, but nothing stops them drifting. The owner's installed role copies in the local Pi agents folder have drifted from the shipped roles: the planner still names `bc-plan-to-pipeline`, reviewer and auditor lack `toolBudget`, and the worker has old wording. No deploy step notices.
 Done when: the role file's edit list is a tracked `copy-of` of the skill's list, so lint flags drift. `scripts/deploy-local-skills.py` warns when an installed Pi role with a shipped role's name differs from the shipped role in its body text, and never writes to the Pi agents folder. Tests cover both.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:30 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 3
