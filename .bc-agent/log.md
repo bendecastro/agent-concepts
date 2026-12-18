@@ -3463,3 +3463,6 @@ Renamed and widened bc-triage into the intake station: sorts chat jots, ideas li
 Pressure test on anthropic/claude-haiku-5-5:low (Codex quota fallback): of 7 scenarios, 4 hold with and fail without, 2 hold with one waver each, 1 passes both arms (tests/pressure-intake-station-2026-12-18.md).
 ## [2026-12-18] test | 288 post-test rule branches, lane B
 Haiku 5.5 low (Codex quota out): subagent-driven-development dry run pass 8/8 vs blind 1/8; finishing-branch storage stop pass, temp output partial (packaging check skipped 2/3); to-spec seam confirmation fails 0/3; herdr accuracy partial (licence claim wrong, upstream path stale). No body edits; failures reported for follow-up.
+
+## [2026-12-18] test | cross-concept reading checks
+bc-durable-subagents, bc-pipeline-to-done, bc-using-git-worktrees (item 275) and bc-setup-project, bc-work-sync (item 285) got reading checks pointing to the pressure results in bc-safe-runs and bc-idea-to-draft; clears release_check stale hits.
