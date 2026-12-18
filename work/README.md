@@ -35,7 +35,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 9 | [292-drain-closeout-accounts-for-every-named-item](2-active/292-drain-closeout-accounts-for-every-named-item.md) | active | — | — | In the 2026-12-18 drain, the original requested set was recorded in the manifest. | 1/1 |
 | 10 | [293-offloaded-gate-skips-host-deploy-checks](2-active/293-offloaded-gate-skips-host-deploy-checks.md) | active | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 1/1 |
 | 11 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
-| 12 | [298-land-without-item-conflicts](2-active/298-land-without-item-conflicts.md) | active | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. | 0/1 |
+| 12 | [298-land-without-item-conflicts](2-active/298-land-without-item-conflicts.md) | active | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. | 1/1 |
 | 13 | [297-rename-leftovers](2-active/297-rename-leftovers.md) | active | — | — | Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger or the next release would hit. | 1/1 |
 
 - [Ideas](0-ideas.md): 23, no review recorded

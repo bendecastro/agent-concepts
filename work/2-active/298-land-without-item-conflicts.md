@@ -4,6 +4,9 @@ Why: In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 
 Done when: `source-work-items.md` § Build says how a work-item step lands: the driver checks that the diff's work-folder part is only the tick and the regenerated index, applies the reviewed diff without the work folder, then ticks the step and reruns the index on the target branch's copy. `bc-ready-to-done` § Driver-owned landing says to stop before any commit while a conflict marker or unmerged path remains, and never to `--amend` a landing. A pressure scenario replaying the conflicting landing holds with blind failing, and an issues-source away scenario holds.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
+Rounds: 1 blocking review, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 1
@@ -11,7 +14,6 @@ Who else runs this: a GitHub-issues drain on a TypeScript app, where the issue b
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 2 blocking reviews, 0 replans
 Weight: committed conflict markers and a commit folded into another → a rewrite of the work-item landing sentences in their source page plus two source-neutral sentences in the core landing paragraph; no helper script
 State model: none, instruction text; it relies on git's index and the work-item file, both already part of the drain's landing contract
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
@@ -34,7 +36,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Write the landing mechanics in both homes and the replay pressure test. Blocked by: nothing. Stories: 1–5.
+- [x] Write the landing mechanics in both homes and the replay pressure test. Blocked by: nothing. Stories: 1–5.
   Done when:
   - The rules are in both files.
   - A scenario file named `scenario-landing-item-conflict.md` in `concepts/bc-ready-to-done/tests/` (matching the sibling `scenario-landing-headers.md`) covers two cases:
@@ -47,6 +49,8 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Results are in `concepts/bc-ready-to-done/tests/pressure-landing-item-conflict-results-<date>.md`.
   - The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
+  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Out of scope: a landing helper script; changing who ticks steps in the worktree.
 
