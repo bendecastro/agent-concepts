@@ -3,6 +3,7 @@
 Why: In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. The results verdict, the log, `deployed:` and the step tick still said "not redeployed", so both reviewers blocked, and that became 283's third blocking review. Writing the same four records before 282's re-review avoided a repeat.
 Done when: `bc-ready-to-done` § Owner instructions and decisions says what to do when the owner explicitly grants an exception to land or deploy a step whose check did not hold. Before the pre-review gate materializes the review packet (or rerunning that gate), the driver updates the project's records of that step's state, including the follow-up item, and names the exception in the reviewer task. A paired pressure test holds, with the blind arm failing.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:52 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 2
