@@ -60,7 +60,7 @@ Run the project’s bounded setup and baseline check before making changes; reus
 
 Prune owned worktrees when they are done. Do not ask. Why: leftover worktrees go stale, waste disk, and the next session cannot tell whether they are still in use.
 
-Done means integration passes the proof recorded in the manifest (below), or discard was explicitly confirmed. Superseded or squash-merged without that proof is unclear: keep it.
+Done means integration passes the proof recorded in the manifest (below), or discard was explicitly confirmed. Superseded or squash-merged without that proof is unclear: keep it. Exception: a run with a manifest may use `bc-safe-runs`' saved-leftovers proof.
 
 Before removing, prove the integration. After integrating a worker result, prove its tip is an ancestor of `HEAD` (`git merge-base --is-ancestor <tip> HEAD`), or prove every worker commit is patch-equivalent in `HEAD` (`git cherry HEAD <tip>` succeeds and prints only `-` lines, no `+`; empty output alone is not proof without ancestry). A resolved-pick proof matches each commit `git cherry` marks `+` to one named commit in `HEAD` carrying the same change, differing only where a conflict was resolved; record both SHAs. Record the tip, landed HEAD and proof in the run manifest before cleanup. If your subagent tool already removed the worktree after capturing its patch, there is nothing to remove. Why: integration without recorded cleanup leaks worktrees; deletion without proof loses work.
 
@@ -80,7 +80,7 @@ Do not prune when:
 - The user chose to keep the branch/worktree.
 - An open PR still needs this workspace for review iteration.
 
-Unmerged unique work still needs explicit discard confirmation. Integrated or irrelevant owned worktrees do not.
+Unmerged unique work still needs explicit discard confirmation or that proof. Integrated or irrelevant owned worktrees do not.
 
 ## Red flags
 

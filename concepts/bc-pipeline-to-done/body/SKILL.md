@@ -206,7 +206,7 @@ For `HUMAN_BLOCKED`, [reread and apply](#owner-instructions-and-decisions) befor
 
 Local release remains the no-force deletion of an accounted-for claim after the terminal-state checks below. A valid marker ref may also be deleted as optional cleanup with `--force-with-lease=refs/heads/bc-drain-claims/issue-<n>:<marker sha>`. A moved tip rejects cleanup; leave it alone. Markers left in place are harmless. Why: cleanup must not delete a claim acquired since inspection.
 
-Release terminal worktrees and branches only with landing proof (including the [exact landed copy proof](#release-an-exact-landed-copy)), a blocked unit with no useful local work, or a validated recovery bundle. Release a terminal claim only after the batch push (or local-only closeout) and its applicable source closeout, and only with the same terminal-state evidence. If publishing stops before a successful push, keep all claims taken this run. Never reset/clean the main checkout or another unit's worktree.
+Release terminal worktrees and branches only with landing proof (including the [exact landed copy proof](#release-an-exact-landed-copy), or the saved-leftovers proof in `bc-safe-runs` (planning and replan worktrees only)), a blocked unit with no useful local work, or a validated recovery bundle. Release a terminal claim only after the batch push (or local-only closeout) and its applicable source closeout, and only with the same terminal-state evidence. If publishing stops before a successful push, keep all claims taken this run. Never reset/clean the main checkout or another unit's worktree.
 
 ### Release an exact landed copy
 

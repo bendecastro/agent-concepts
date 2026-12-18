@@ -3450,3 +3450,5 @@ Owner grill: bc-triage widens into bc-idea-to-draft (idea→draft, light grill, 
 
 ## [2026-12-18] implement | 274 four one-sentence rules
 Exit code before commit (kernel, 112 lines kept), real-sample fixtures (bc-tdd), plan fixes in builder text (bc-code-review review-loops), exit-marker waits (pressure-test harness guide). Reading checks 3 of 3 written; lint 0 ERROR.
+## [2026-12-18] implement | saved-leftovers worktree removal (275)
+`bc-safe-runs` lets a drain remove landed planning/replan worktrees after a snapshot and saved `--binary` patch; pipeline, worktrees and durable-subagents name the exception. Pressure-tested on the Haiku fallback (Codex quota used up).

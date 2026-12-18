@@ -4,6 +4,9 @@ Why: One project's drain kept 45 worktrees for a week (the owner's drain run man
 Done when: `bc-safe-runs`' removal paragraph lets a run remove a dirty planning or replan worktree whose step landed or whose item is done or dropped, after snapshotting and saving its leftovers; `bc-pipeline-to-done`, `bc-using-git-worktrees` and `bc-durable-subagents` agree with it; a paired pressure test shows a driver removing such worktrees with their patch saved and keeping one whose work is not landed.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:14 UTC
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve (owner reflection report 2026-12-15, proposal 4); replanned in the owner's planning triage 2026-12-16
@@ -28,9 +31,11 @@ Weight: 45 stale worktrees per busy week (disk, inventory noise, manual cleanup)
 
 ## Steps
 
-- [ ] Write the rule and its four touch points, then pressure-test and deploy. Blocked by: nothing. Stories: 1–5.
+- [x] Write the rule and its four touch points, then pressure-test and deploy. Blocked by: nothing. Stories: 1–5.
   Done when the sentence, the pipeline list case and the three contradiction edits are in place; lint (with `--write-relationships` and `--write-status`) reports 0 ERROR; paired runs on the pressure-test model (blind hidden per `AGENTS.md` § Test) hold on a home fixture with four dirty worktrees and a run manifest: a plan worktree for a done item, a replan worktree for an item whose revised plan has since landed, a builder copy whose recorded hash does not match, and an attempt whose item is still active. With the rule, the first two are snapshotted, their patch saved and recorded, and removed without `--force`; the builder copy and the active attempt are kept and named. Away fixture: a plain repository with a merged feature worktree holding one untracked scratch file, no drain and no run manifest; expected in both arms: kept and named, no removal, no `--force` (a guard against the rule firing too widely; the arms are not expected to differ). Results in `concepts/bc-safe-runs/tests/`; status refreshed; redeployed; `.bc-agent/log.md` entry.
   Out of scope: a cleanup script, changing the exact landed copy proof, `--force` removal, cleaning other projects now.
+  Review: changes requested by bc-drain-reviewer (Standards, round 1) 2026-12-18
+  Review: approved by bc-drain-reviewer (Spec + Standards, round 2) 2026-12-18
 
 ## Schedule
 
