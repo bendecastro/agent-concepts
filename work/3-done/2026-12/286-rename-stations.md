@@ -3,9 +3,8 @@
 Why: With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. Naming each station after the bin it takes from and the bin it fills lets the owner read the factory straight off `work/`: `bc-idea-to-draft`, `bc-draft-to-ready`, `bc-ready-to-done` (owner grill, 2026-12-18, decision 3).
 Done when: `bc-plan-to-pipeline` is `bc-draft-to-ready` and `bc-pipeline-to-done` is `bc-ready-to-done` everywhere live, the old names (and their older aliases) still resolve as aliases, a decision record explains the change, and lint, deploy and the fresh-install check pass.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 04:43 UTC
 Rounds: 0 blocking reviews, 0 replans
-Built by: pi · anthropic/claude-opus-5-5:low
+Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
@@ -44,7 +43,7 @@ Weight: three station names that read as a mixed chain → one scripted rename w
 
 ## Outcome
 
-Step 1 and step 2 built 2026-12-18 (uncommitted; deploy to the real home is the driver's after landing). The two concept folders moved to `concepts/bc-draft-to-ready` and `concepts/bc-ready-to-done` with `git mv`; live references rewritten by one script (every tracked file outside the exclusions in requirement 3, and in `CHANGELOG.md` only the `[Unreleased]` section). In excluded historical files only path targets that lint reported broken by the folder move were repointed (69 links and inline paths, prose names untouched). Harness helpers `concepts/bc-ready-to-done/tests/run-pressure.py` and `run-named-item.sh` and the `bc-setup-project` test assertions on scaffold output were updated, since they run against the current tree; `Planned: bc-plan-to-pipeline` fixture lines stay and prove the old spelling remains valid.
+Done 2026-12-18 and deployed; not released (the README install lists pinned to v0.16.8 name the new stations before a tag carries them, as 285 did; historical test records under the excluded paths keep links to the old folders). The two concept folders moved to `concepts/bc-draft-to-ready` and `concepts/bc-ready-to-done` with `git mv`; live references rewritten by one script (every tracked file outside the exclusions in requirement 3, and in `CHANGELOG.md` only the `[Unreleased]` section). In excluded historical files only path targets that lint reported broken by the folder move were repointed (69 links and inline paths, prose names untouched). Harness helpers `concepts/bc-ready-to-done/tests/run-pressure.py` and `run-named-item.sh` and the `bc-setup-project` test assertions on scaffold output were updated, since they run against the current tree; `Planned: bc-plan-to-pipeline` fixture lines stay and prove the old spelling remains valid.
 
 Leftover `git grep -l -E 'bc-plan-to-pipeline|bc-pipeline-to-done'` hits (tracked files), all justified:
 
