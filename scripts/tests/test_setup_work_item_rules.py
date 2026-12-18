@@ -46,3 +46,10 @@ def test_agent_header_lines_are_documented_and_templated(tmp_path):
     assert "Planned by:" in template
     assert "Built by:" in template
     assert "Reviewed by:" in template
+    lines = [line.split(":", 1)[0] for line in template.splitlines()]
+    planned_by = lines.index("Planned by")
+    assert lines[planned_by + 1:planned_by + 3] == ["Weight", "State model"]
+    repo_template = (ROOT / ".bc-agent/templates/work-item.md").read_text(encoding="utf-8")
+    for name in ("Weight:", "State model:"):
+        generated = next(line for line in template.splitlines() if line.startswith(name))
+        assert generated in repo_template.splitlines()

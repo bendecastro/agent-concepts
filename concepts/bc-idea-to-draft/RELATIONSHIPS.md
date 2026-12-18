@@ -25,6 +25,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — optional, when survey mode, when the request asks to read the ideas, in the main checkout.
+  The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open.
+  Source: [bc-plan-to-pipeline/body/survey.md](../bc-plan-to-pipeline/body/survey.md)
+
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): hands off to this concept — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
   The issue triage item leaves the interactive disposition of open issues to the owner.
   Source: [bc-setup-project/body/starter-items.md](../bc-setup-project/body/starter-items.md#issue-triage)

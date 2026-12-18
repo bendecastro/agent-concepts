@@ -24,18 +24,17 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [282-plan-to-pipeline-survey-mode](2-active/282-plan-to-pipeline-survey-mode.md) | active | — | 286-rename-stations | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
-| 2 | [286-rename-stations](1-ready/286-rename-stations.md) | ready | [282-plan-to-pipeline-survey-mode](2-active/282-plan-to-pipeline-survey-mode.md) | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 0/2 |
-| 3 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves; no public body tells a stranger to check remaining quota before launching m… | — |
-| 4 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
-| 5 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes and steers to a background job with a completion wake; the public rule exists o… | — |
-| 6 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain the original requested set was recorded in the manifest, yet closeout and a release started with one named item (272) never claimed; no… | — |
-| 7 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; when the gate runs… | — |
-| 8 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing.md) | draft | — | — | on 2026-12-18 a drain released on its own because a project instruction said to release "without asking" and the owner's policy had an allow rule for release t… | — |
-| 9 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
-| 10 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed by owner choice as partial on 2026-12-18 after two replans and a review-cap hold. | — |
+| 1 | [286-rename-stations](1-ready/286-rename-stations.md) | ready | — | — | With the intake station named `bc-idea-to-draft` (285), the line reads idea→draft, plan→pipeline, pipeline→done. | 0/2 |
+| 2 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves; no public body tells a stranger to check remaining quota before launching m… | — |
+| 3 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
+| 4 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes and steers to a background job with a completion wake; the public rule exists o… | — |
+| 5 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain the original requested set was recorded in the manifest, yet closeout and a release started with one named item (272) never claimed; no… | — |
+| 6 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; when the gate runs… | — |
+| 7 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing.md) | draft | — | — | on 2026-12-18 a drain released on its own because a project instruction said to release "without asking" and the owner's policy had an allow rule for release t… | — |
+| 8 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
+| 9 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed by owner choice as partial on 2026-12-18 after two replans and a review-cap hold. | — |
 
 - [Ideas](0-ideas.md): 21, no review recorded
-- [Done](3-done/): 203
+- [Done](3-done/): 204
 - [Dropped](4-dropped/): 23
 <!-- work-index:end -->

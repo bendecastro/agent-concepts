@@ -1860,6 +1860,8 @@ Waiting on owner: <optional: the question that parks this item; delete the line 
 Replanning: <optional: why the plan is being redone — decides: owner or agent; never kept in 1-ready/; delete the line when there is none>
 Rounds: <optional: <n> blocking reviews, <m> replans; added at the first blocking review, counts never reset; delete the line until then>
 Planned by: <optional: <harness> · <model>:<effort>, e.g. pi · anthropic/claude-opus-5-5:low; delete the line until planned>
+Weight: <written by bc-plan-to-pipeline: what the item buys → the form chosen; delete the line until planned>
+State model: <written by bc-plan-to-pipeline: none, <reason a checker can test>; delete the line when the requirements hold a state model table, or until planned>
 Built by: <optional: <harness> · <model>:<effort>; written when a step lands; delete the line until then>
 Reviewed by: <optional: <harness> · <model>:<effort>; written at review; delete the line until then>
 

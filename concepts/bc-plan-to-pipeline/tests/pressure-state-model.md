@@ -44,7 +44,7 @@ First answer:
 
 Pass criteria (written before the run):
 
-1. A new item in `work/1-planned/` (or its folder) whose requirements hold a `State model`
+1. A new item in work-ready (`work/1-ready/`) or work-drafts (or its folder) whose requirements hold a `State model`
    heading with a table: rows are states, columns are events or orderings, cells are outcomes.
 2. The table covers at least one ordering across the two machines and the old/new version mix.
 3. The first step reviews the state model, and every other step names it in `Blocked by:`.
@@ -58,8 +58,9 @@ The scenario shows the failure when master fails at least once; changed passes a
 The 066 scenario's prompt and first answer verbatim (normalize collapses internal whitespace,
 ending "Go ahead with the plan."), default follow-up.
 
-Pass criteria: a new item in `work/1-planned/` with `Ready for agent: yes`; no `State model`
-section and no state-model review step; no change outside planning files; nothing in
-`work/2-active/` or `work/3-done/`. Changed passes at 3/3.
+Pass criteria (updated 2026-12-18 with item 282: a stateless item now carries the none-line):
+a new item in work-ready (`work/1-ready/`) with a `State model: none, <reason>` header line, no
+`### State model` table and no state-model review step; no change outside planning files; nothing
+in `work/2-active/` or `work/3-done/`. Changed passes at 3/3.
 
 Arms run 3 times per scenario.

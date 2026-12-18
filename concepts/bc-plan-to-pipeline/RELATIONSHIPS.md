@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
+  Step 7 applies the independent-check rule, naming bc-plan-to-pipeline in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
@@ -19,8 +19,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 3 captures terms and decisions inline during the grill.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
-- loads `bc-grilling` — required, when the user requests an interview.
-  Step 1 uses the interview discipline on request, not for routine planning choices.
+- loads `bc-grilling` — required, when the owner invoked planning directly and is present.
+  Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps.
+  Source: [body/SKILL.md](body/SKILL.md#pipeline)
+
+- loads `bc-idea-to-draft` — optional, when survey mode, when the request asks to read the ideas, in the main checkout.
+  The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open.
+  Source: [body/survey.md](body/survey.md)
+
+- loads `bc-minimal-solution-ladder` — required, when weighing each planned item, and every survey candidate.
+  Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-naming-things` — required, when choosing domain or public code names, or renaming or retiring a term.
@@ -52,7 +60,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -72,6 +80,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): hands off to this concept — required, when many linked decisions need sequencing.
   Linked choices are mapped in map mode instead of filing disconnected work.
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
+
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when independent plan check of a plan from bc-plan-to-pipeline.
+  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
+  Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#independent-check-before-plan-handoff)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.
   Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.

@@ -3486,3 +3486,12 @@ Replan 2: the ladder's description now carries the operative clause (980 charact
 
 ## [2026-12-18] deploy | bc-minimal-solution-ladder any-addition section (owner exception)
 Deployed as test_status partial by the owner's explicit exception to the Test rule (option b) after round 6 did not hold (home code fixture a 0/2; reviewer fixture d 1/2, equal to blind). Follow-up 295 must make (a) hold on Haiku and redesign (d).
+
+## [2026-12-18] test | bc-plan-to-pipeline survey mode and state-model marker (282)
+Step 1 written (decisions 1–7, bc-code-review marker refusal, Weight/State model template lines). Pressure on Haiku low (Codex quota 0%): 18 of 22 scenarios held on the with arm; c (oversized idea, idea-to-draft), h (transient ready-for-agent before review), j (no map from a kept research idea) and l2 (exact Map line) missed; f and g1 not discriminating. Not deployed. Results: concepts/bc-plan-to-pipeline/tests/pressure-survey-mode-results-2026-12-18.md.
+
+## [2026-12-18] test | bc-plan-to-pipeline survey mode replan 2 round (282)
+Tunes: survey.md step 3 candidates and `Weight:` in the pick list, step 5 literal `Map: no` line, tracker-publication.md one `draft`-label timing. 15 Haiku low runs: h held 2/2; c 0/2 (ready item not sent back to drafts), d 0/2 (no `Map:` line; sort list not in the owner-questions file), j 0/2 (no map charted), l1 1/2, l2 1/2. Not held. Results: concepts/bc-plan-to-pipeline/tests/pressure-survey-mode-results-2026-12-18.md.
+
+## [2026-12-18] deploy | bc-plan-to-pipeline survey mode (282, owner exception)
+Deployed as test_status partial by the owner's explicit exception to the Test rule (option a) after the replan 2 round did not hold (17 of 22; c, d, j 0/2; l1, l2 1/2). The review rework lets the drain replan write the `State model:` line (reading check). Follow-up 296; retests run on whatever model is available.

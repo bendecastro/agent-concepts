@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-plan-to-pipeline`'s contract — required, when independent plan check of a plan from bc-plan-to-pipeline.
+  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
+  Source: [body/SKILL.md](body/SKILL.md#independent-check-before-plan-handoff)
+
 - hands off to `bc-plan-to-pipeline` — optional, when a review loop stops for replanning.
   Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
   Source: [body/review-loops.md](body/review-loops.md#review-loops-when-to-stop-fixing)
@@ -54,7 +58,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-pipeline-to-done/body/review-contract.md](../bc-pipeline-to-done/body/review-contract.md#independent-plan-check-bounded-replanning)
 
 - incoming from [bc-plan-to-pipeline](../bc-plan-to-pipeline/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
-  Step 7 applies the independent-check rule and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
+  Step 7 applies the independent-check rule, naming bc-plan-to-pipeline in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [bc-plan-to-pipeline/body/SKILL.md](../bc-plan-to-pipeline/body/SKILL.md#pipeline)
 
 - incoming from [bc-security-audit](../bc-security-audit/RELATIONSHIPS.md): adapts this concept — required.
