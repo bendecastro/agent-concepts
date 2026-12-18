@@ -3,6 +3,7 @@
 Why: Every release grades the stranger run by hand from its RPC logs, and most of that time goes to digging: finding the planning moves, the subagent calls, the commits and the review-loop events. The 0.16.7 grade needed ad hoc Python for this. The owner chose (2026-12-16, answer `a`) a read-only digest instead of a full grader: the grader keeps judging the rows in `scripts/stranger-end-to-end.md`, and nothing has to change when those rows change.
 Done when: `python3 scripts/stranger_digest.py "$EVIDENCE"` prints, per phase, every tool call in order with its result (for example file writes, `subagent` launches, shell commands), then a files section (Requirement 6), each line with its evidence location; it has network-free tests on synthetic evidence; and the guide's Audit and grade section tells graders to run it first.
 Stage: next
+Held by: pi 2026-12-18-drain since 2026-12-18 02:26 UTC
 Blocked by: nothing
 Kind: chore
 Source: self-improve, private reflection report 2026-12-15-agent-concepts-drain-release.md (proposal 4), the owner's pick 2026-12-15; reshaped in the owner's planning triage 2026-12-16
