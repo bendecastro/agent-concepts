@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: releases cut without the owner's say → wording changes inside existing kernel and drain sentences (kernel stays at 112 lines), one comment block in the example policy, an unknown-action warning in the existing checker, and pressure tests; no new mechanism
 State model: none, instruction text and a stateless checker; the policy file is read, never written
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Steps
 

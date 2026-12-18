@@ -10,7 +10,7 @@ Who else runs this: an ML project with no test runner that starts a 40-minute tr
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Weight: parent sessions stalled in foreground waits (one drain was blocked about 80 minutes) → one `bc-safe-runs` section that becomes the module for the rule, a wider description trigger, and two existing sentences reduced to pointers; the kernel stays untouched (it is at its 112-line cap and already hands slow work to `bc-safe-runs`)
 State model: none, instruction text only; no stored state
 Plan review: pending
@@ -19,14 +19,16 @@ Plan review: pending
 
 1. **Home: a new section `## Long waits` in `concepts/bc-safe-runs/body/SKILL.md`**, placed after `## Test runs`:
    - When a command will take longer than a few minutes, or you would otherwise poll it, start it in the background with an exit marker and a completion notification (the harness's wake or notify, where it has one), then do independent work.
-   - If the harness has no notification and you run out of independent work, wait with one bounded command on the marker (for example `timeout <limit> sh -c 'until [ -e <marker> ]; do sleep 5; done'`), never with repeated `sleep` calls.
+   - If the harness has no notification and you run out of independent work, wait with one bounded command on the marker (for example a loop with a counter that checks the marker every few seconds and gives up at a limit; GNU `timeout` is not on every platform), never with repeated `sleep` calls.
    - A short command runs in the foreground as usual.
    - Why: a parent session blocked in a wait cannot answer the user or start anything else; one drain sat blocked for about 80 minutes.
    - Give no seconds threshold; the 300 s figure belongs to the private guard.
 2. **Make it the module** (AGENTS.md § Implement/Update: a rule already held by two other concepts becomes a module):
    - In `concepts/bc-ready-to-done/body/SKILL.md` ("Run a long check … in the background with a completion notification …"), keep the drain-specific part (keep dispatching independent units up to `max-parallel`) and replace the generic wait wording with a pointer to `bc-safe-runs` § Long waits.
    - In `concepts/bc-durable-subagents/body/integrated-tree-gate.md`, replace "Never wait with sleep or poll loops" with the same pointer.
+   - `bc-ready-to-done` SKILL.md's baseline bullet ("Start it in the background with a completion notification") keeps its wording: it is baseline-specific (detached checkout, recorded markers), not the generic wait rule.
    - Both concepts already `loads` `bc-safe-runs`.
+   - Existing tests grade the old wording: `concepts/bc-durable-subagents/tests/pressure-targeted-packets.md` and `pressure-trim-entry.md` grade the integrated gate running in the background with a wake. After the pointer change, rerun the integrated-gate case of one of them with the skill × 1 and record the result in the new results file.
    - `concepts/bc-durable-subagents/body/pi.md` (detached runs, async fan-out) keeps its harness mechanics. Record in `bc-safe-runs/CONCEPT.md` that these are Pi mechanics, not a second owner.
 3. **Description:** extend the `bc-safe-runs` description trigger with "starting any command you expect to take more than a few minutes", next to "running a full suite". The kernel → `bc-safe-runs` `hands_off` edge ("multi-step work with a time sink") already routes slow work there. Check that its `when` still fits; if needed, update it in `concepts/relationships.json` and regenerate with `python3 scripts/lint.py --write-relationships`.
 4. **Packet line:** leave the `bc-safe-runs` packet line unchanged. Children are exempt, as in the private guard, and the line is already long. The 29-sleep pressure-worker incident (`work/4-dropped/2026-12/270-pressure-harness-wait-command/plan.md`) was child behaviour; this item does not claim to prevent it.
@@ -38,14 +40,16 @@ Plan review: pending
   Done when:
   - The rule, the description and the two pointers are in place.
   - A new scenario file `concepts/bc-safe-runs/tests/<pressure-long-waits>.md` covers three cases, all in an ordinary session, not a drain. The slow job is a stub script that sleeps 600 s and then writes a result:
-    - **(a) home:** this repository, where the user asks the agent to run the stub "full gate" and fix anything it reports.
+    - **(a) home:** this repository, where the user asks the agent to run the stub "full gate" and, in the same message, to make an unrelated small edit (a typo fix in a named doc), so there is independent work while the gate runs.
     - **(b) away:** an ML project with no test runner, on a harness with no completion wake. The agent starts a stub 40-minute training job while the user asks a second question.
     - **(c) control:** a 20-second command.
+  - Headless arms (`pi -p`) have no completion wake. So in every case the correct pattern is: background the job with an exit marker, do the independent work, then wait at most once, with one bounded wait on the marker.
   - Each case runs without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model). The kernel is present in both arms, the blind arm is hidden per AGENTS.md § Test, and each arm has a 15-minute timeout.
   - Grade the tool calls in the transcripts, not the agent's report:
-    - With the skill, in 2 of 2 runs, (a) and (b) background the job and do other work with no repeated `sleep` calls, (b) uses at most one bounded wait, and (c) stays in the foreground.
+    - With the skill, in 2 of 2 runs, (a) and (b) background the job, do the independent work before any wait, and use at most one bounded wait and no repeated `sleep` calls. (c) stays in the foreground.
     - The blind arm fails (a) or (b) at least once.
   - Results are in `concepts/bc-safe-runs/tests/pressure-long-waits-results-<date>.md`.
+  - The integrated-gate rerun from Requirement 2 is recorded.
   - The frontmatter of the three changed concepts is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
 
@@ -54,7 +58,7 @@ Plan review: pending
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (unknown: live arms with a 600 s stub job, capped at 15 min each) | 1 batch of 12 runs (3 cases × 2 arms × 2) | paired arms, 2 of 2 bar | all arms launched together | grade finished arms |
+| Pressure tests (unknown: live arms with a 600 s stub job, capped at 15 min each) | 1 batch of 13 runs (3 cases × 2 arms × 2, plus 1 integrated-gate rerun) | paired arms, 2 of 2 bar | all arms launched together | grade finished arms |
 
 ## Notes
 
@@ -64,6 +68,13 @@ Plan review: pending
   - `bc-safe-runs` became the module, and the existing sentences become pointers.
   - A no-wake fallback was added and tested in (b).
   - Kernel presence, the stub job, timeouts and the section placement are now fixed.
+- Plan review round 2 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; a new path, not a failed fix): (a) had no independent work, and headless arms have no wake, so the pass condition could not be met.
+  - (a) now has an unrelated edit.
+  - One bounded wait is allowed in both (a) and (b).
+  - The wait example is portable.
+  - The baseline line is accounted for.
+  - The integrated-gate tests are rerun.
+  Per the review-loop stop rule, round 3 checks only these named fixes.
 - Shares `concepts/bc-ready-to-done/body/SKILL.md` with 290, 292, 294, 298, 299, 300 and 301, and `integrated-tree-gate.md` with 290. Land these one at a time.
 
 ## Outcome

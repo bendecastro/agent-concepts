@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: makes the partial 283 deploy actually hold → a description rewrite aimed at the tempting case, plus committed fixtures; no new rule and no kernel edit unless the description alone fails
 State model: none, instruction text and test fixtures only
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 

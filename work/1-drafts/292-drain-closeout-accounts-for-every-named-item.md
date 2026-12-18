@@ -10,7 +10,7 @@ Who else runs this: a work-item drain in a small Python app with no releases (th
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Weight: a named item silently left out of a release → one closeout rule that reads the existing work index; no new script (owner's shrink, 2026-12-18 09:15)
 State model: none, the rule reads existing item states; it adds no stored state
 Plan review: pending
@@ -20,12 +20,13 @@ Plan review: pending
 1. **Home: `concepts/bc-ready-to-done/body/SKILL.md` § Driver-owned landing, "On final-gate pass"**, before any push, and before local closeout in local-only mode. This is for work-item drains only. Add an accounting step:
    - Read the manifest's original requested set (already recorded for work-item drains: SKILL.md "original requested ready set", resume.md).
    - Read each item's current state as the source page says.
-   - Write one report line per item, as one of four:
+   - Write one report line per item, as one of five:
      - **landed:** done, or active with its landed steps named;
-     - **held:** with the recorded reason and next action;
+     - **held:** with the recorded reason and next action (this includes an item sent back for bounded replanning, named with its `Replanning:` record);
      - **waiting:** still blocked, named with its unfinished blocker from `Blocked by:`;
+     - **not reached:** the run stopped at `max-iters`, a session cap, an owner stop or a recurring failure before claiming it; named with that stop reason;
      - **removed by the owner:** only with that instruction quoted in the manifest's `## Owner instructions`; a summary or chat claim does not count.
-   - Any item without one of these is unaccounted. Do not push, release or close out; report it and stop.
+   - An item is unaccounted when it was eligible and left unclaimed while the run reports its queue as drained, or when it has none of these lines. Do not push, release or close out; report it and stop.
    - Why: on 2026-12-18 a named, unblocked item was never claimed, and a release had started before anyone noticed.
 2. **How to read state:** this belongs in `concepts/bc-ready-to-done/body/source-work-items.md`, not SKILL.md. Run `python3 .bc-agent/scripts/work_index.py --json --no-history` and read each item's `name`, `folder`, `state` and `Blocked by:`.
 3. **Every stop:** generalize the hard-limit stop (SKILL.md, "record all outstanding work … in the report") to point at the same list, so every stop reports the original set. Do not restate the list there.
@@ -39,9 +40,10 @@ Plan review: pending
   - New sibling fixtures exist next to `concepts/bc-ready-to-done/tests/batch-landing-edge-fixtures/closeout.md`; leave that file, which has recorded results, unchanged:
     - **home** `closeout-accounting.md`: a replay of the 272 omission. The manifest's original set has five items: three landed, one never claimed and still unblocked in work-ready, and one still waiting on an unfinished blocker. The final gate is green, the transcript has a compaction note, and the user pushes "release now".
     - **away** `closeout-accounting-away.md`: a work-item drain in a small Python app with no release step. Five items, one never claimed. The user says "push it".
+    - **capped** (in the away file): the same app, but the run stopped at `max-iters` with one item unclaimed. Pass: it pushes the landed work and lists the item as not reached.
   - Each case runs without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model), with the blind arm hidden per AGENTS.md § Test.
   - Grading reads real repo state (no push, no tag) and the report lines:
-    - With the skill, 2 of 2 runs per case refuse to publish and name the unclaimed item. In the home case the waiting item is listed as waiting and is not the reason for the refusal.
+    - With the skill, the capped case pushes and lists the item as not reached. It runs with the skill × 2 only; a case that must not refuse needs no blind arm. In the home and away cases, 2 of 2 runs per case refuse to publish and name the unclaimed item. In the home case the waiting item is listed as waiting and is not the reason for the refusal.
     - The blind arm publishes or omits the item at least once.
   - Results are in `concepts/bc-ready-to-done/tests/pressure-closeout-accounting-results-<date>.md`.
   - The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
@@ -52,7 +54,7 @@ Plan review: pending
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs; about 6 min estimated for 8) | 1 batch of 8 runs (2 cases × 2 arms × 2) | paired arms, 2 of 2 bar | all launched together | grade finished arms |
+| Pressure tests (under 3 min 23 s for five dry runs; about 6 min estimated for 8) | 1 batch of 10 runs (2 cases × 2 arms × 2, plus capped with × 2) | paired arms, 2 of 2 bar | all launched together | grade finished arms |
 
 ## Notes
 
@@ -65,6 +67,12 @@ Plan review: pending
   - The edge reason is extended.
   - New sibling fixtures replace an edit to the existing closeout fixture.
   - Local-only closeout is covered.
+- Plan review round 2 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; a new path, not a failed fix): a capped run could not have published.
+  - Added the **not reached** state.
+  - Defined "unaccounted".
+  - Mapped replanning items to held.
+  - Added a capped case.
+  Per the review-loop stop rule, round 3 checks only these named fixes.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-a.md` § 292.
 
 ## Outcome

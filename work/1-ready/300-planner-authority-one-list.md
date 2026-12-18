@@ -13,12 +13,12 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: drift that cost a blocking review, and stale installed roles → one `copy-of` marker on a split-out paragraph and a read-only deploy warning; no syncing (owner's shrink, 2026-12-18 09:15)
 State model: none, lint and deploy compare files at run time; nothing is stored
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 
 1. **Copy-of.** Replace the two edit lists with one shared paragraph.
-   - In SKILL.md's `## Jobs`, write a standalone paragraph worded so it reads correctly in both the skill and the role, for example: "The planner's planning files are `## Requirements`, `### State model` or the `State model:` header line, `## Steps`, `## Replan notes`, and `Plan review: pending`."
+   - In SKILL.md's `## Jobs`, write a standalone paragraph worded so it reads correctly in both the skill and the role, for example: "The planner's planning files are `## Requirements`, `### State model` or the `State model:` header line, `## Steps`, `## Replan notes`, and `Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)`."
    - Put the same paragraph in `body/agents/bc-drain-planner.md`, preceded by `<!-- copy-of: bc-ready-to-done#jobs -->` (use the real anchor; it must be unique in the body).
    - The Jobs bullet and the role's "Edit only …" sentence then both refer to "the planning files" without listing them.
    - The role keeps its extra prohibitions (untick landed steps, `decides: owner`, claims, never stage or push), which the skill does not have.

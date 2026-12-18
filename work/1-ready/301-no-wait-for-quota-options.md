@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: owner questions that offer a pointless wait → one sentence in the section that already governs every owner-facing decision
 State model: none, instruction text only
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 

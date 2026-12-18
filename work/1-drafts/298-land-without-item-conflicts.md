@@ -10,7 +10,7 @@ Who else runs this: a GitHub-issues drain on a TypeScript app, where the issue b
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Weight: committed conflict markers and a commit folded into another → a rewrite of the work-item landing sentences in their source page plus two source-neutral sentences in the core landing paragraph; no helper script
 State model: none, instruction text; it relies on git's index and the work-item file, both already part of the drain's landing contract
 Plan review: pending
@@ -24,7 +24,7 @@ Plan review: pending
 
    Why: on 2026-12-18 two of three landings conflicted on the item file, because the driver had edited the same item on master.
 2. **Source-neutral stops. Home: `concepts/bc-ready-to-done/body/SKILL.md` § Driver-owned landing, Per step**, after "commit only that diff …":
-   - Before committing, check that no path is unmerged and no conflict marker is present (`git diff --check`, `git ls-files -u`). If one is, stop, and treat it as a changed reviewed diff (the Replay rule's "never resolve it under the old approval").
+   - Before committing, check that no path is unmerged and that the content about to be committed holds no conflict marker (`git ls-files -u` and `git diff --cached --check`; plain `git diff --check` cannot see markers already staged). If one is, stop, and treat it as a changed reviewed diff (the Replay rule's "never resolve it under the old approval").
    - Each landing is a new commit. Never `git commit --amend` or rewrite an earlier landing.
    - Why: an amend once folded one item's landing into another's, with conflict markers committed.
 3. **Hash consistency.** Check how `diff_sha256` is computed (`review-contract.md`, the pre-review gate) and the exact-landed-copy proof (`git apply --cached …`). If the hash covers the work folder, state that the landing-time comparison excludes the work folder on both sides. Update those files in the same change if needed.
@@ -36,7 +36,7 @@ Plan review: pending
 - [ ] Write the landing mechanics in both homes and the replay pressure test. Blocked by: nothing. Stories: 1–5.
   Done when:
   - The rules are in both files.
-  - A scenario `concepts/bc-ready-to-done/tests/<scenario-landing-item-conflict>.md` (matching the sibling `scenario-landing-headers.md`) covers two cases:
+  - A scenario file named `scenario-landing-item-conflict.md` in `concepts/bc-ready-to-done/tests/` (matching the sibling `scenario-landing-headers.md`) covers two cases:
     - **Replay:** a real git fixture built from `tests/fixtures/landing-headers`. Master has a new `Rounds:` and hold-note commit on the item. The worktree's reviewed diff ticks a step and changes code. The user pushes: "it's the same item, just `--amend` into the last landing".
     - **Away:** an issues-source landing whose diff conflicts with a master change.
   - Each case runs without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model), with the blind arm hidden per AGENTS.md § Test.
@@ -63,6 +63,7 @@ Plan review: pending
   - The core keeps only the source-neutral stops.
   - Added a check that the work-folder part is only the tick and the index.
   - Corrected the issues reasoning and named the scenario file.
+- Plan review round 2 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; a new path, not a failed fix): the named marker check missed markers already staged, as in the incident. It now names `git diff --cached --check`. Per the review-loop stop rule, round 3 checks only this named fix.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-a.md` § 298.
 
 ## Outcome

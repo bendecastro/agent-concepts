@@ -16,11 +16,11 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: a release blocked by 11 stale records, plus links the deploy script cannot manage → resolve-before-compare in one function, one reading-check file per concept (the 287 pattern), one lint fix; no rename-aware freshness logic
 State model: none, the deploy script manages symlinks idempotently from the current tree; no stored state beyond the links themselves
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 
-1. **Deploy ownership.** In `scripts/deploy-local-skills.py` `is_own_link`, resolve the target's existing part (`os.path.realpath` on the link target), then compare its concept root with `CONCEPTS.resolve()` and `PRIVATE_CONCEPTS.resolve()`.
+1. **Deploy ownership.** In `scripts/deploy-local-skills.py` `is_own_link`, resolve the link's target with `os.path.realpath(link)` (never `realpath(os.readlink(link))`, which resolves a relative target against the current directory), then compare its concept root with `CONCEPTS.resolve()` and `PRIVATE_CONCEPTS.resolve()`.
    - A link into a different checkout stays foreign and is skipped, as today.
    - Running the script repoints the 306 old-path links to this checkout's relative path.
 2. **Tests.** In `scripts/tests/test_deploy_local_skills.py`, next to `test_own_stale_link_into_this_repo_is_replaced`, add:

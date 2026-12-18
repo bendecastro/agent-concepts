@@ -25,18 +25,18 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [290-gate-on-clean-expected-commit](1-ready/290-gate-on-clean-expected-commit.md) | ready | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
-| 2 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
-| 3 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
-| 4 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain, the original requested set was recorded in the manifest. | 0/1 |
-| 5 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 0/1 |
-| 6 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing/plan.md) | draft | — | — | On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. | 0/3 |
-| 7 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 0/1 |
-| 8 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
-| 9 | [297-rename-leftovers](1-drafts/297-rename-leftovers.md) | draft | — | — | Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger or the next release would hit. | 0/1 |
-| 10 | [298-land-without-item-conflicts](1-drafts/298-land-without-item-conflicts.md) | draft | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. | 0/1 |
-| 11 | [299-owner-exception-records-before-review](1-drafts/299-owner-exception-records-before-review.md) | draft | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
-| 12 | [300-planner-authority-one-list](1-drafts/300-planner-authority-one-list.md) | draft | — | — | In drain 2026-12-18 the drain planner's closed edit list lived in two places: bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. | 0/1 |
-| 13 | [301-no-wait-for-quota-options](1-drafts/301-no-wait-for-quota-options.md) | draft | — | — | In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config al… | 0/1 |
+| 2 | [289-quota-check-before-fan-out](1-ready/289-quota-check-before-fan-out.md) | ready | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
+| 3 | [294-releases-are-publishing](1-ready/294-releases-are-publishing/plan.md) | ready | — | — | On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. | 0/3 |
+| 4 | [295-weigh-additions-home-code-and-reviewer](1-ready/295-weigh-additions-home-code-and-reviewer.md) | ready | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 0/1 |
+| 5 | [299-owner-exception-records-before-review](1-ready/299-owner-exception-records-before-review.md) | ready | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
+| 6 | [300-planner-authority-one-list](1-ready/300-planner-authority-one-list.md) | ready | — | — | In drain 2026-12-18 the drain planner's closed edit list lived in two places: bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. | 0/1 |
+| 7 | [301-no-wait-for-quota-options](1-ready/301-no-wait-for-quota-options.md) | ready | — | — | In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config al… | 0/1 |
+| 8 | [297-rename-leftovers](1-ready/297-rename-leftovers.md) | ready | — | — | Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger or the next release would hit. | 0/1 |
+| 9 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
+| 10 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain, the original requested set was recorded in the manifest. | 0/1 |
+| 11 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 0/1 |
+| 12 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
+| 13 | [298-land-without-item-conflicts](1-drafts/298-land-without-item-conflicts.md) | draft | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. | 0/1 |
 
 - [Ideas](0-ideas.md): 23, no review recorded
 - [Done](3-done/): 205

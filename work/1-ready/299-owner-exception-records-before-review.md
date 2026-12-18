@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 1 blocking reviews, 0 replans
 Weight: one wasted blocking review per owner exception → one sentence at a named moment, worded generically ("the project's records of that state"), plus a pressure test because the agent must judge which records exist
 State model: none, instruction text only
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 

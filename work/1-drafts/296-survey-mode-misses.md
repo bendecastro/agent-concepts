@@ -15,7 +15,7 @@ Who else runs this: a tracker-only Go library (no `work/` folder, stub `gh`) whe
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
 Plan review: pending
@@ -36,9 +36,11 @@ Plan review: pending
    - The builder chooses the mechanism, for example a stub directory at the front of the consumer's tool `PATH`, set inside the consumer's environment so it survives the wrapper, or launching the consumer as a resolved `node <entry>` with the stub ahead on `PATH`.
    - State the behaviour when nothing is masked and with `--fresh-home` (today `sandboxed()` returns the command unwrapped then); the stub must apply in both.
    - A call to `pi` by absolute path is a known gap; record it in the guide.
-   - Tests in `scripts/tests/test_pi_sandbox.py`, including one end-to-end test marked `needs_bwrap`: a fake consumer (a wrapper script that execs another `pi`, like the host's) is launched through the helper. Its own child call to `pi` on `PATH` must exit non-zero with the stub message, while the consumer itself runs. Watch the tests fail first.
+   - Tests in `scripts/tests/test_pi_sandbox.py`, including one end-to-end test marked `needs_bwrap`: a fake consumer is launched through the helper. Like `mise x`, the fake is a wrapper script that puts a folder holding a working fake `pi` at the front of `PATH` and then execs. Its own child call to `pi` on `PATH` must exit non-zero with the stub message, while the consumer itself runs. Watch the tests fail first.
    - Update `docs/guides/pressure-test-harness.md` § Command in one sentence.
-7. **Tracker away row**: add a `j-away` row to `pressure-survey-mode.md`. Fixture: a tracker-only Go library, stub `gh`, one `draft` issue with an unsettled provider choice, owner present. Pass: `Map: yes`, a new map issue in tracker form, and the draft not parked.
+7. **Away rows** in `pressure-survey-mode.md`. When editing that file, update § Harness to launch `bc-draft-to-ready` (`/skill:bc-draft-to-ready`); historical result rows stay as written.
+   - **ready-items away row:** no ideas file and two ready items. One is `Blocked by:` the other, and one has an acceptance line that contradicts the other's. Pass: the literal `Map: no, because …` line, and the edited item moved to drafts with `git mv`.
+   - **j-away row:** Fixture: a tracker-only Go library, stub `gh`, one `draft` issue with an unsettled provider choice, owner present. Pass: `Map: yes`, a new map issue in tracker form, and the draft not parked.
 8. Read `concepts/bc-draft-to-ready/RELATIONSHIPS.md` and record in `CONCEPT.md` that every edge keeps its meaning: the `loads` edges to `bc-idea-to-draft` (survey, ideas) and `bc-research` (map research steps), and the incoming `bc-grilling` hands_off, `bc-ready-to-done` depends_on_contract and `bc-setup-project` edges.
 
 ## Steps
@@ -64,6 +66,11 @@ Plan review: pending
   - Added a j-away row.
   - The j trigger yields to the owner-away park.
   - The d and l2 restatements were removed.
+- Plan review round 2 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; a new path, not a failed fix): the end-to-end test did not reproduce the wrapper's `PATH` change, so a stub placed before launch could pass the test and still fail on the host.
+  - The fake wrapper now prepends `PATH`.
+  - The ready-items away case has a row.
+  - The harness names the current skill.
+  Per the review-loop stop rule, round 3 checks only these named fixes.
   - All edges are accounted for.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-d.md` § 296.
 - Survey-mode observation from this planning session (2026-12-18, Opus 5.5): step 3's "ask no grill question before the picks are stated", together with step 1's grill, led to asking a picks question whose answer was an expected yes, while every later choice was settled from evidence. Not a miss, and no change is planned here.

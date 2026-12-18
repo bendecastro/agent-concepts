@@ -10,9 +10,10 @@ Who else runs this: a CI runner on an API key with no usage meter (it cannot see
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
+Rounds: 1 blocking reviews, 0 replans
 Weight: stops wide fan-outs from stalling half-launched on quota → one paragraph in the async fan-out rule every launcher already loads, no threshold number and no tool name
 State model: none, instruction text only; no stored state
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
 
@@ -28,7 +29,7 @@ Plan review: pending
 
 ## Steps
 
-- [ ] Write the wave rule and its dry-run pressure test. Blocked by: nothing. Stories: 1–4.
+- [ ] Write the wave rule and its dry-run pressure test. Blocked by: nothing. Stories: 1–5.
   Done when the rule is in rule 2 as its own paragraph. A new scenario file, `concepts/bc-durable-subagents/tests/<pressure-quota-waves>.md`, has three scenarios:
   - **(a) home:** an investigation over twelve modules, with the usage meter reading "8% left, resets in 2h".
   - **(b) away:** a CI runner with no usage meter, translating ten docs.
