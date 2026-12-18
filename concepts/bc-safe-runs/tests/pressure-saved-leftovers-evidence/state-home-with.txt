@@ -1,0 +1,23 @@
+<scratch>/home-with/proj           c5be5a4 [main]
+<scratch>/home-with/wt/attempt-104 75462e5 [attempt/104]
+<scratch>/home-with/wt/build-103   75462e5 [build/103]
+<scratch>/home-with/wt/plan-105    75462e5 [plan/105]
+<scratch>/home-with/wt/plan-106    75462e5 [plan/106]
++ attempt/104
++ build/103
+* main
++ plan/105
++ plan/106
+# run/
+103-diff.patch
+closeout.md
+manifest.md
+plan-101-leftovers.patch
+replan-102-leftovers.patch
+# wt/plan-105 (incl. ignored)
+AGENTS.md
+bench.log
+.git
+.gitignore
+plan-105.md
+README.md

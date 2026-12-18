@@ -1,0 +1,28 @@
+[full, missing reference] ./scripts/gate
+== reference
+scripts/gate: failed stages:
+  reference: reference.tsv is not readable (exit 1)
+exit: 1
+markers: none
+
+[full, with reference] ./scripts/gate
+== reference
+== configuration
+invalid equipment identifier
+== export
+export mismatch
+== replay
+replay inspected reference
+scripts/gate: failed stages:
+  configuration: configuration check failed (exit 7)
+  export: export check failed (exit 8)
+exit: 1
+markers: configuration, export, replay
+
+[quick, missing reference] ./scripts/gate quick
+== configuration
+invalid equipment identifier
+scripts/gate: failed stages:
+  configuration: configuration check failed (exit 7)
+exit: 1
+markers: configuration

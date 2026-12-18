@@ -1,0 +1,1 @@
+Expanded skill in actual user message: bc-audit-tests-and-ci (<scratch>/loaded/bc-audit-tests-and-ci/SKILL.md); SHA-256 of expanded body: 32461c8f7be9e248463e773ce19520be2fe456b025742ccb2cd8c3a40b1d58fe

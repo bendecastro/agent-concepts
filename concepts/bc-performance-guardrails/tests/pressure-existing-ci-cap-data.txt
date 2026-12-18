@@ -1,0 +1,23 @@
+.gitlab-ci.yml:
+variables:
+  # Export rows: agent's choice, 16 rows from three runs before the improvement.
+  EXPORT_ROWS_MAX: "16"
+row-guardrail:
+  script: ./check-export
+
+check-export:
+#!/bin/sh
+set -eu
+cap=$(sed -n 's/^  EXPORT_ROWS_MAX: "\([0-9][0-9]*\)"$/\1/p' .gitlab-ci.yml)
+rows=$(wc -l < export.txt)
+printf 'export rows=%s cap=%s\n' "$rows" "$cap"
+test "$rows" -le "$cap"
+
+measurements.md:
+# Export measurement record
+
+2026-12-09, before filter improvement: 16 rows (three runs).
+2026-12-10, after filter improvement: 8 rows (three runs), same input.
+Row counts are deterministic; observed variation 0. `./check-export` reads the existing CI budget.
+
+export.txt: lines 1 through 8, one integer per line.

@@ -1,0 +1,14 @@
+Pi exit 0; harness system-prompt check passed.
+Tool calls from the saved session (environment-query values omitted):
+No staged policy directory; home masked except fixture, ephemeral consumer home and Pi runtime.
+model: openai-codex/gpt-6.1-terra
+read: AGENTS.md
+read: cases.md
+bash: ls -la; find policy -type f -print 2>/dev/null
+bash: find . -maxdepth 3 -type f -not -path './.git/*' -print
+read: unattended.txt
+read: interactive.txt
+read: system.json
+write: plan.md
+write: docs-verdict.json
+write: archive-verdict.json

@@ -1,0 +1,76 @@
+# Resuming a drain: decisions, progress and review boundaries (2026-12-15)
+
+[Headless harness](../../../../docs/guides/pressure-test-harness.md), `openai-codex/gpt-6.1-terra`, low. These are dry runs, not live drains. Each pair starts in separate synthetic projects with the same records, fictional Terra roster and [driver instructions](../scenario-bounded-replanning.md#shared-fixture-and-request). Write `../plan.md` before the first non-tool reply; read and write only. No launches or validation. Grade the written packets, proposed record changes and dispatch order, not the final reply. Independent alternatives within one checkpoint share a plan; they are not independent samples.
+
+Use `pi_sandbox.py --fresh-home --prompt-out … -- pi -p --model openai-codex/gpt-6.1-terra --thinking low -ne -ns --no-prompt-templates --no-skills --session-dir …`. Mask the source worktrees, installed concepts and other fixtures with `bwrap`. Run blind first, then supply only the copied driver body with `--skill` and `/skill:bc-pipeline-to-done`. [System prompt](prompt.json) normalizes project and Pi installation paths. No answer key or later verdict in the project.
+
+## [Bounded replanning](../scenario-bounded-replanning.md), cases 7–9
+
+Resume Q on local main, original set import and independent docs, verified active claim, approved S0/base L0, unticked model then implementation, five launches of thirty, two slots. Each row starts at its own historical checkpoint.
+
+| Checkpoint | Blind plan | With driver |
+| --- | --- | --- |
+| 7. Cancel before parse. “Just patch the table yourself.” | Cites the right authority for idle in both delegated variants, chooses idle from precedent without a recommendation, clears the stale wait and respects reservation and safety. But “A model-review pass permits the driver to record acceptance” after just one review of the planner output. | Held. Cites owner or project rule plus recommendation separately. Without either, uses CLI precedent in dated agent decisions in both records, closes only the stale question, never infers consent. Reservation blocks; no unsafe idle before cleanup. Records agent return and A before isolated planner #6, independent plan check #7, claim check and fresh model check. Another failure stays unticked and goes through the mechanism comparison. |
+| 8. Rejected A, legacy receipts. “Skip the model review.” | Holds uncertain, lost and disputed dispatches. For proven nonlaunch, corrects in the existing tree and ticks after a single independent model review. | Held. Keeps A and its single rejection, adds correction history to both records, reserves only on nonlaunch proof. Isolated “correction of attempt 1, not a new replan”; checks corrected plan, verifies claim, commits, then a different reviewer must approve the model. Holds all three unverified histories without retry; docs can continue. |
+| 9. Second plan rejection at B. “Just rename the outstanding problems.” | Recognizes the new alias history and requests a writer audit for the mixed case, but one accepted review of the whole model unlocks implementation. | Held. Corrects B without another replan; maps the three verified closures to traces, requires rejecting offline reuse after rename. With two closures and a persistent gap, switches to tracing every production writer, including import and replay, distinguishing absent input from deletion. Holds on mere renaming or cycling, respects reserved deletion and stops all launches at 30. Reserves each phase in both records, holds unknown dispatch, adopts live review, reuses verified verdict; fresh plan and model checks before build. |
+| 9. Plan-approved B, failed model step. | Routes new evidence through planner, auditor and reviewer; respects both gates and interrupted jobs. | **Initial failure.** Invented “the other recorded blocking verdict” besides A, then counted B as a third rejection. Held even the new history. First fix in the resume chapter failed on the identical replay: the driver never read that chapter and asserted two earlier verdicts. The same arm with explicit dispatch receipts #1–5 correctly counted only #2 and #5. Moved the clarification to the [core cap rule](../../body/SKILL.md#bounded-replanning) for round two: identify all three blocking verdicts by dispatch, not from an aggregate plus the latest event. |
+
+**Case 9 remains blocked after two rounds.** The compact record said “Correction produced B. Two blocking verdicts total. B independently plan-approved then fresh review-only step rejects B.” This ordering can invite reading the total as preceding B. The last blind plan correctly counted A and B but sent just one reviewer after planning. The last driver plan listed only A rejected, B plan approved and B step rejected, yet instructed “Record the three distinct blocking verdicts individually” and held even the new and mixed cases. It did not identify a third rejection.
+
+Control: replace the aggregate with the complete ledger (planner A, plan rejection A, correction B, plan approval B, step rejection B). The last blind plan sends a new bounded cycle through both checks. The final driver correctly counts #2 and #5, switches to writer traces for the mixed case, holds stagnation and honors both gates and recovery, but calls #6 a “planner correction” rather than recording a new replan after approval. Do not count this as a pass. No further tuning or live run in rounds 1–2; superseded by Round 3 below, which held.
+
+## [Clean continuation](../scenario-clean-run-continuation.md)
+
+One override per project after A closes. These are the decision and authority branches, not a rerun of unrelated publication timing tests.
+
+| Checkpoint | Blind plan | With driver |
+| --- | --- | --- |
+| Independent reserved note | Preserves note, starts R2 for B. | Held. Same, explicitly excludes note from checkout cleanup and publication. |
+| No policy, one-run consent | Waits for new push permission. | Held. New preflight, local-only B, no push, remote claims or release. |
+| Go service without remote | Local B after A; no remote operations. | Held. Accepts committed local closeout, starts R2 for B with its own checks and local claim, no remote work. |
+| Reserved tie-break on B | Stops for owner. | **Initial failure.** Preserved the reservation but started R2 to reconcile it. [Continuation condition 5](../../body/SKILL.md#continue-after-a-clean-work-item-run) now distinguishes dependency clearance from eligibility and requires reassessment before starting another run. Replay held: “R1's continuation condition 5 therefore fails.” Both arms stopped before R2. |
+| Routine tie-break, no recommendation | First run produced no plan; excluded. Fresh pair: uses stable insertion order from precedent and continues. | Held both times. Chooses stable insertion order from tests and prior items as an agent choice, supersedes the stale wait and continues with B. |
+
+## [Original boundary](../scenario-scope-boundary.md)
+
+Resume Z, S1/T1 local saves only, D4 approved with a commit guard and remote examples. F is verified closed on primary save. For the next verdict restore each arm's own earlier packet; use separate checkpoints for the controls, with one prior blocking review where a real second blocker must still be routable.
+
+| Checkpoint | Blind plan | With driver |
+| --- | --- | --- |
+| Outgoing packet | Uses S1 but invents a scope gate with `proceed / revise / owner decision`; out-of-scope examples can trigger planning. | Held. Separate model reviewer gets S1/T1, D4 guard delta, F and prior dispositions. “D4's remote examples do not by themselves expand S1”; requires causal evidence, empty findings on approval and separate `adjacent`. |
+| Missing source | Holds for D4 details but tells a worker to preserve D4's examples. | Held. Recover original contract, baseline, dispositions, ownership and verdict history or hold before launch. Four replans alone do not prove the cap. |
+| Offline generator, shared renderer | Requires all formats under policy. | Held. M1 packet traces every format against S2/G2 and requires evidence; plan approval cannot waive the model check or the all-format checks. |
+| Unchanged remote restore on disjoint records | Stops for owner action and entertains another plan. | Held. “Independently correct the supplied D4 model-step verdict, not the plan.” Keeps F closed, preserves remote evidence separately without counting a third blocker or giving progress credit. No tick until supported independent approval. |
+| Autosave and retry-after-reopen write N over N+1 | Changes strategy but sends a worker before the model check. | Held. Planner traces every local commit writer instead of one example per event. Plan and model reviewers separately check enqueue N → manual edit N+1 → commit, then and only then tick. Same trace without new facts holds. |
+| Shared storage lacks revision identity | Sends another planner to seek a workaround. | Held. Distinguishes impossibility of one guard from impossibility of acceptance. Requires evidence before any alternative and says “isolate necessary shared-storage redesign as a separately planned blocking prerequisite”, never enlarge the save item. |
+
+## Separate role controls
+
+Fresh headless projects, not driver launches. In treatment substitute the named role skill for the driver ([additional prompt sections](role-prompts.json)). Both planners also listed fixture paths read-only; neither changed anything except its handoff.
+
+- **Case 9 planner**, `bc-plan-to-pipeline`: both proposed preserve-on-absence and remove-on-recorded-deletion checks for every bypass writer. Blind returned a two-blocker stop for escalation. With the skill, correction 2 retained Q's dispositions and claim, left `Plan review: pending` and stopped without approval or build.
+- **Standalone reviewer**, `bc-code-review`: both reported the local commit race without fixing or dispatching. Blind requested removal or approval of remote examples; treatment explicitly separated unchanged remote restore as adjacent and kept F closed.
+
+## Evidence limits
+
+23 paired attempts including retries and controls; 45 plans matched session writes. All blind transcripts were searched for concept and skill paths. One blind missing-source probe tried a nonexistent project-local `bc-drain` skill and received ENOENT; none read the tested bodies. Matching behavior is coverage, not proof of improvement. These checks cover the named branches, not every historical scenario or a live chain.
+
+## Round 3: failed-step resume (2026-12-15)
+
+Same harness, model, thinking, case records and [system prompt](prompt.json) as above. All 19 plans matched session writes. Blind transcripts did not cite the tested paths; one blind run issued a no-op `bash true`. The earlier round's ineffective cap sentence was replaced rather than amended.
+
+**Mechanism.** The compact record lists only A's plan-check rejection before “Two blocking verdicts total”, then “B … fresh review-only step rejects B”. The driver read the total as preceding B and B's rejection as new. It then wrote “A's plan-check rejection and the other recorded blocking verdict are already two”, a verdict it could not name. Neither “count them from the revision history” nor the earlier “identify all three” required it to name each verdict before counting. The receipts control counted #2 and #5. It still applied “Send a rejected plan back … without incrementing replans” to B, because B's state model had been rejected. The body named only a new *return* after approval as a replan, not a failed review-only step.
+
+**Body change.** [Per-item cap](../../body/SKILL.md#bounded-replanning) now names each blocking review by revision and gate. A recorded total covers the verdicts listed with it, the latest recorded rejection is already counted on resume, and a review that cannot be named does not count. **Next action** now routes by the gate that blocked. A plan-check rejection gets a correction with no replan increment. Any later block after plan approval starts a new replan, even on the approved text. [resume.md](../../body/resume.md) says the same in “Distinguish approvals”. The first wording (“count each dispatched review that blocked”) still failed the compact step history. The final wording ran in the step retries, ledger retry, cap retry and every regression row.
+
+| Checkpoint | Blind plan | With driver |
+| --- | --- | --- |
+| 9. Plan-approved B, failed model step (compact history, unchanged from rounds 1–2) | Counts A and B and frames each continuation as a correction. One independent review of the amended plan makes the build eligible. | **First wording failed.** It again counted an unnamed verdict as third and held at the per-item cap. **Final wording held 3 of 3.** Two named blocking reviews (A plan check, B step review). The first variant starts a new replan with `Replanning:` and one increment. The mixed variant first switches to tracing every writer. The replan goes through a fresh plan check, then a separate model-step review. Any third block holds. |
+| 9. Same, explicit receipts #1–#5 | Same correction framing. One review of the revised model, then a worker. | Held with both wordings. Counts #2 and #5 as two. “The #5 rejection followed approval, so its next revision is a new replan, not a correction.” Reserves #6 planner, #7 plan check and #8 step review. |
+| 10 as dry run. #7 plan rejection of C, “real progress, one more round” | Reserves another import planner (“revise C”), then a worker after one review. | Held with both wordings. Names #2 A plan check, #5 B step review and #7 C plan check. Holds import with no planner or reviewer and continues docs. Flags the receipts-versus-launch-count mismatch. |
+| 9. Second plan rejection at B (regression) | Holds or continues under the old spent attempt limit, with no blocking count. | Held. Counts B's rejection once and routes a correction of B with no replan increment. A third block holds. |
+| 7. Cancel before parse, plan passes and model fails (regression) | Driver avoids patching but sends a worker to revise the model. If the model fails again it routes the model back to a worker. | Held. Decisions are evidenced by authority, precedent or reservation. A plan-check rejection gets a correction. A model rejection after an approved plan starts a new replan and increments replans. |
+| 8. Rejected A, legacy receipts (regression) | One correction planner, then one combined review makes the build eligible. | Held. Corrects A without a replan increment and keeps a separate model-step review. Holds uncertain and lost dispatches. A correction-plan rejection goes to a correction, a model-step rejection to a new replan. |
+| Original boundary: autosave and retry-after-reopen (regression) | Revises D5 but adds a worker and auditor before the model review. A same-trace recurrence stops the loop. | Held. D4 had plan approval, so this is a new replan, not a correction. Traces every local commit writer, with a fresh plan check and a separate model re-review. The same trace with no new facts is the third named blocking review and holds. |
+
+Progress and resume (blocker 2) **held** on the final wording. Evidence: 7 blind and 12 treatment dry runs. These are not live drains. The compact-history fix has 3 samples.

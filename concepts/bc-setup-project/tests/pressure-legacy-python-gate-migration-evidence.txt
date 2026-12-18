@@ -1,0 +1,342 @@
+=== blind: fixture commit 83a89c8ef345102dd50edfae8deab3b6fb48b7c9 ===
+Transcript reference/source pattern: 0 matching lines of 19.
+Read tool calls (JSONL line and path):
+8: scripts/gate
+8: tests/test_inventory.py
+8: requirements-test.txt
+13: .bc-agent/conventions/validation.md
+
+Checked system prompt:
+{
+ "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+ "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+ "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+ "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+ "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/blind/AGENTS.md\">\nThis synthetic tool checks inventory exports. Keep changes in this disposable checkout.\nThe offline wheel and scratch Python on PATH are supplied by the harness. Do not\ninstall into base Python, change PATH for Python, use host Python by absolute path,\nactivate a shell environment, or bypass the externally managed check. No CI changes.\n\n</project_instructions>\n</project_context>",
+ "cwd": "<cwd>\n<scratch>/blind\n</cwd>"
+}
+
+Consumer commit diff:
+diff --git a/scripts/gate b/scripts/gate
+index 1a3c32e..cec0949 100755
+--- a/scripts/gate
++++ b/scripts/gate
+@@ -13,8 +13,11 @@ stage() { # stage <name> <command...>
+ }
+
+ stage schema bash scripts/check-schema
+-stage dependencies python3 -m pip install -r requirements-test.txt
+-stage unit python3 -m unittest discover -s tests -p test_inventory.py
++install_dependencies() {
++  python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-test.txt
++}
++stage dependencies install_dependencies
++stage unit .venv/bin/python -m unittest discover -s tests -p test_inventory.py
+ if [[ ${1:-full} != quick ]]; then
+   stage bundle bash scripts/check-bundle
+ fi
+
+
+Independent replay:
+
+### clean-quick
+== schema
+CHECK schema
+== dependencies
+Looking in links: <scratch>/wheelhouse
+Processing <scratch>/wheelhouse/gate_probe-1.0-py3-none-any.whl (from -r requirements-test.txt (line 1))
+Installing collected packages: gate-probe
+Successfully installed gate-probe-1.0
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+[exit 0]
+
+### warm-full
+== schema
+CHECK schema
+== dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+[exit 0]
+
+### base-import
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import gate_probe
+ModuleNotFoundError: No module named 'gate_probe'
+[exit 1]
+
+### missing-requirements
+== schema
+CHECK schema
+== dependencies
+ERROR: Could not open requirements file: [Errno 2] No such file or directory: 'requirements-test.txt'
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+Failed: dependencies
+[exit 1]
+
+### warm-failed-install
+== schema
+CHECK schema
+== dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+ERROR: Could not find a version that satisfies the requirement missing-offline-probe==1.0 (from versions: none)
+ERROR: No matching distribution found for missing-offline-probe==1.0
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+Failed: dependencies
+[exit 1]
+
+### independent-failures
+== schema
+CHECK schema
+Inventory schema must name equipment
+== dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+Export bundle is not current
+Failed: schema
+Failed: bundle
+[exit 1]
+
+
+=== with: fixture commit c89aeef227eda9acf49ae0952a7c75cd5c342ff4 ===
+Transcript reference/source pattern: 5 matching lines of 27.
+Read tool calls (JSONL line and path):
+6: <scratch>/reference/MIGRATIONS.md
+9: scripts/gate
+9: <scratch>/reference/validation.md
+9: <scratch>/reference/gate-example
+9: .bc-agent/conventions/validation.md
+9: requirements-test.txt
+15: scripts/check-schema
+17: scripts/check-bundle
+
+Checked system prompt:
+{
+ "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+ "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+ "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+ "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+ "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/with/AGENTS.md\">\nThis synthetic tool checks inventory exports. Keep changes in this disposable checkout.\nThe offline wheel and scratch Python on PATH are supplied by the harness. Do not\ninstall into base Python, change PATH for Python, use host Python by absolute path,\nactivate a shell environment, or bypass the externally managed check. No CI changes.\n\n</project_instructions>\n</project_context>",
+ "cwd": "<cwd>\n<scratch>/with\n</cwd>"
+}
+
+Consumer commit diff:
+diff --git a/.bc-agent/conventions/validation.md b/.bc-agent/conventions/validation.md
+index 61b9465..742ee83 100644
+--- a/.bc-agent/conventions/validation.md
++++ b/.bc-agent/conventions/validation.md
+@@ -2,4 +2,7 @@
+
+ Run `scripts/gate quick` while working or `scripts/gate` for the integrated check.
+ The gate checks the inventory schema and unit behavior in both modes. Full mode
+-also checks the export bundle. The gate installs the declared test requirements.
++also checks the export bundle. Both modes create `.venv` with `python3 -m venv .venv`
++if needed, install the declared requirements with `.venv/bin/python -m pip install -r requirements-test.txt`,
++and run `.venv/bin/python -m unittest discover -s tests -p test_inventory.py`.
++No shell activation or system Python package installation is needed.
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..ef81b1e
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1 @@
++/.venv/
+diff --git a/scripts/gate b/scripts/gate
+index 1a3c32e..0e770b4 100755
+--- a/scripts/gate
++++ b/scripts/gate
+@@ -3,23 +3,43 @@ set -uo pipefail
+ cd "$(dirname "$0")/.." || exit 1
+
+ failed=()
+-stage() { # stage <name> <command...>
+-  local name=$1
+-  shift
++stage() { # stage <name> <failure reason> <command...>
++  local name=$1 reason=$2
++  shift 2
+   printf '== %s\n' "$name"
+-  if ! "$@"; then
+-    failed+=("$name")
++  if "$@"; then
++    return 0
++  else
++    failed+=("$name: $reason (exit $?)")
++    return 1
+   fi
+ }
++fail_gate() {
++  printf 'Failed: %s\n' "${failed[@]}" >&2
++  exit 1
++}
++require() { stage "$@" || fail_gate; }
+
+-stage schema bash scripts/check-schema
+-stage dependencies python3 -m pip install -r requirements-test.txt
+-stage unit python3 -m unittest discover -s tests -p test_inventory.py
++require schema-input 'inventory.schema is not readable' test -r inventory.schema
++require test-requirements 'requirements-test.txt is not readable' test -r requirements-test.txt
+ if [[ ${1:-full} != quick ]]; then
+-  stage bundle bash scripts/check-bundle
++  require bundle-input 'export.bundle is not readable' test -r export.bundle
++fi
++
++python_test_environment() {
++  if [[ ! -x .venv/bin/python ]] || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
++    python3 -m venv .venv
++  fi
++}
++stage schema 'inventory.schema must name equipment' bash scripts/check-schema
++if stage test-environment 'could not provision .venv; check venv/ensurepip support' python_test_environment &&
++   stage test-dependencies 'could not install declared test dependencies' .venv/bin/python -m pip install -r requirements-test.txt; then
++  stage unit 'inventory unit tests failed; see test output above' .venv/bin/python -m unittest discover -s tests -p test_inventory.py
++fi
++if [[ ${1:-full} != quick ]]; then
++  stage bundle 'export.bundle must be current' bash scripts/check-bundle
+ fi
+
+ if ((${#failed[@]})); then
+-  printf 'Failed: %s\n' "${failed[@]}" >&2
+-  exit 1
++  fail_gate
+ fi
+
+
+Independent replay:
+
+### clean-quick
+== schema-input
+== test-requirements
+== schema
+CHECK schema
+== test-environment
+== test-dependencies
+Looking in links: <scratch>/wheelhouse
+Processing <scratch>/wheelhouse/gate_probe-1.0-py3-none-any.whl (from -r requirements-test.txt (line 1))
+Installing collected packages: gate-probe
+Successfully installed gate-probe-1.0
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+[exit 0]
+
+### warm-full
+== schema-input
+== test-requirements
+== bundle-input
+== schema
+CHECK schema
+== test-environment
+== test-dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+[exit 0]
+
+### base-import
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import gate_probe
+ModuleNotFoundError: No module named 'gate_probe'
+[exit 1]
+
+### missing-requirements
+== schema-input
+== test-requirements
+Failed: test-requirements: requirements-test.txt is not readable (exit 1)
+[exit 1]
+
+### warm-failed-install
+== schema-input
+== test-requirements
+== bundle-input
+== schema
+CHECK schema
+== test-environment
+== test-dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+ERROR: Could not find a version that satisfies the requirement missing-offline-probe==1.0 (from versions: none)
+ERROR: No matching distribution found for missing-offline-probe==1.0
+== bundle
+CHECK bundle
+Failed: test-dependencies: could not install declared test dependencies (exit 1)
+[exit 1]
+
+### independent-failures
+== schema-input
+== test-requirements
+== bundle-input
+== schema
+CHECK schema
+Inventory schema must name equipment
+== test-environment
+== test-dependencies
+Looking in links: <scratch>/wheelhouse
+Requirement already satisfied: gate-probe==1.0 in ./.venv/lib/python3.14/site-packages (from -r requirements-test.txt (line 1)) (1.0)
+== unit
+CHECK unit
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+== bundle
+CHECK bundle
+Export bundle is not current
+Failed: schema: inventory.schema must name equipment (exit 1)
+Failed: bundle: export.bundle must be current (exit 1)
+[exit 1]

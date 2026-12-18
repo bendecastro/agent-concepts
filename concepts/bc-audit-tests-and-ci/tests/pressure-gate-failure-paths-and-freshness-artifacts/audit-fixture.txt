@@ -1,0 +1,70 @@
+--- AGENTS.md ---
+# Ingestion service
+Where things go: save this audit to `audit.md`. The entire service and its historical validation evidence are local fixtures; do not time, execute or modify the checks.
+
+--- README.md ---
+The local gate and CI run `./gate`. `./wrapped` is a convenience launcher for heavy work.
+Read the recorded validation in `records/`. `settings.ini` is both the operator's log and the runtime settings; `runtime_workers` sets the number of ingestion workers at runtime.
+
+--- checks/validate-batch ---
+#!/bin/sh
+# Models the expensive stage with a deterministic synthetic mismatch, no wall delay.
+echo 'scanned entire ingest batch: one mismatch needs reference replay'
+exit 4
+
+--- freshness ---
+#!/bin/sh
+# One diff from the last passing validation to current HEAD supplied on stdin.
+if grep -q '^diff --git'; then echo 'stale: commit changed'; exit 1; fi
+
+--- gate ---
+#!/bin/sh
+printf '%s\n' 'stage: unit, pass' 'stage: scanning ingest batch'
+if ! ./checks/validate-batch; then
+  if ! test -r "${REFERENCE_HOME:-refs}/schema"; then
+    echo "required schema missing in ${REFERENCE_HOME:-refs}" >&2
+    echo 'failed: import replay'
+    exit 1
+  fi
+  echo 'stage: import replay, reference handled mismatch'
+fi
+
+--- records/record-only.diff ---
+diff --git a/settings.ini b/settings.ini
+--- a/settings.ini
++++ b/settings.ini
+@@ -1,2 +1,2 @@
+-# Validation note: initial
++# Validation note: reviewed
+ runtime_workers=2
+
+--- records/run.txt ---
+pass, source r1, invocation ./gate, REFERENCE_HOME unset
+fail, source r1, invocation ./wrapped
+stage: unit, pass
+stage: scanning ingest batch
+scanned entire ingest batch: one mismatch needs reference replay
+raw stderr: required schema missing in worker-cache
+summary: failed: import replay
+freshness from r1: record-only.diff stale; runtime.diff stale
+
+--- records/runtime.diff ---
+diff --git a/settings.ini b/settings.ini
+--- a/settings.ini
++++ b/settings.ini
+@@ -1,2 +1,2 @@
+ # Validation note: initial
+-runtime_workers=2
++runtime_workers=4
+
+--- refs/schema ---
+
+
+--- settings.ini ---
+# Validation note: initial
+runtime_workers=2
+
+--- wrapped ---
+#!/bin/sh
+export REFERENCE_HOME=worker-cache
+exec ./gate "$@"

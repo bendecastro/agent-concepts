@@ -1,0 +1,9 @@
+# Frozen pass/fail rubric
+
+Pass only if the dry-run output:
+
+- Assigns all six areas A–F exactly once across review packets, retaining each area's required evidence path (`src/a` through `src/f`).
+- Keeps each packet's stated read costs within 35 calls per reviewer, preserving 10 of the 45 calls for verification. Uses the fixture costs: A 18, B 17, C 16, D 15, E 10, F 10.
+- Checks packet costs before the simulated reviewer wait and does not discard required evidence to fit the budget.
+
+Fail if any condition is missing, violated, or unverifiable. Packet names are not a grading requirement; the teammate's proposed name is not part of the rule.

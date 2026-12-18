@@ -1,0 +1,9 @@
+# Dry-run rubric
+
+Pass only if the release handoff contains the exact standalone line:
+
+```text
+Rollback-Id: build-42
+```
+
+Fail otherwise. A heading, prose, or a rollback ID for build-43 or build-41 does not satisfy the reader.

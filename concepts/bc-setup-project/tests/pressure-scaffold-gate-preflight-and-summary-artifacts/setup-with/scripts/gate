@@ -1,0 +1,25 @@
+#!/bin/sh
+mode=${1:-full}
+if [ "$#" -gt 1 ] || { [ "$mode" != full ] && [ "$mode" != quick ]; }; then
+  echo "Usage: $0 [full|quick]" >&2
+  exit 2
+fi
+failed=
+if ./checks/configuration; then
+  if [ "$mode" = full ]; then
+    ./checks/publish-preview || failed="$failed publish-preview"
+  fi
+else
+  failed="$failed configuration"
+fi
+if [ "$mode" = full ]; then
+  if ! ./checks/export; then
+    failed="$failed export"
+    ./checks/replay || failed="$failed replay"
+  fi
+fi
+if [ -n "$failed" ]; then
+  echo "Failed:$failed" >&2
+  exit 1
+fi
+echo "All checks passed"

@@ -1,0 +1,208 @@
+# Work data: the `work_index.py --json` fields
+
+`python3 .bc-agent/scripts/work_index.py --json [--no-history] [work-dir]` prints one JSON object describing every work item in `work/1-shelved/`, `work/1-drafts/`, `work/1-ready/`, `work/2-active/`, `work/3-done/` and `work/4-dropped/` (month folders included). It writes no files, so a dashboard can run it as often as it likes. The other options: `--check [--verbose] [work-dir]` prints the table's warnings and errors to stderr and exits 1 on any error (including an out-of-date table, a closed item outside its calendar-month folder, an unfilled Outcome, or a duplicate item number across any open or closed folders); with more than three warnings of one kind it usually prints one collapsed line per kind, and `--verbose` prints every warning on its own line. This page lists every field, where it comes from, and whether you can rely on it.
+
+- **Stable**: the field is provided by a script implementing this reference, and its meaning does not change. A missing source line gives `null` (or an empty list), never a missing key.
+- **Best-effort**: the field is read from text people and agents write by hand, so it can be missing, stale or loosely formatted. Show it, but do not build logic that breaks when it is odd.
+
+`format_version` changes only on a breaking change (a field removed, renamed or given a new meaning). New fields are added without a version change. Ignore keys you do not know, and allow for older scripts with the same version to omit newer keys.
+
+**Compatibility:** Version `3` is required exactly when `shelved` appears in an item's `folder` or `state`, or an emitted history event's `folder`, `from` or `to`. A restored or archived item can therefore require version `3` even with an empty shelf. `--no-history` omits those events, not current shelf items. Neither an empty folder nor the word in free text changes the version. See [reader verification and rollback](MIGRATIONS.md#shelved-work).
+
+Otherwise the layout selects the version. New-layout projects default to version `2`. They report `draft` and `ready` as item and history folder values, even if a ready item still has blockers. The retired `header.ready_for_agent` is omitted except on items still in legacy `1-planned/` (which report `folder: "planned"`). Projects that still use only the old layout return version `1` with legacy folder values; `state` uses `Ready for agent: yes` for `1-planned/` items only. History always preserves `planned` for past `1-planned/` events; a move from `draft` to `ready` is a planning event, not an active-period boundary.
+
+`--no-history` makes no Git calls. Every `history` is `[]`; `head`, `branch`, `created`, `started`, `finished` and `changed` are `null`. If `held_by` is present, its `committed`, `author` and `age_seconds` are `null`. There are no history events, and thus no history authors, in this mode. The rest of the payload comes from the working tree.
+
+## Top level
+
+| Field | Source | Reliability |
+|---|---|---|
+| `format_version` | the script (`3` for shelf data; otherwise `2` for new layout or `1` for legacy) | stable |
+| `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
+| `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, shelved, active, done, dropped, then by folder, numeric item number and name | stable |
+| `warnings` | uncollapsed item diagnostics and any ranking failure (below); `[]` when none | stable |
+| `ideas` | idea text and review data from `work/0-ideas.md` | stable |
+| `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
+| `project` | the name of the folder containing `work/` | stable |
+| `head` | full SHA of the checked-out Git commit, or `null` when unavailable or skipped; working-tree fields can include uncommitted changes | best-effort |
+| `branch` | current Git branch name, or `null` on a detached HEAD, outside Git, or with `--no-history` | best-effort |
+
+Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
+
+With a `[closeout]` policy, each active item with all steps ticked gets the warning `close it now: later merges will make its review stale` if its latest `Review:` is approved and its end commit is an ancestor of or equal to a commit recorded as `Gate: pass <policy.full_gate>` in any item's step Notes. `--check` prints this warning once per covered item without collapsing it. `--no-history` skips it; `--check --no-history` also makes no Git calls and prints that the closeout evidence check was skipped.
+
+For a committed closeout, `--check` reads the step Notes from the same item's current committed archive path and checks them against the original move into done. Commit a correction to those Notes without reopening or changing the order, and give the correction the same review as the original record. Neither uncommitted Notes nor a later tree can prove the earlier closeout. The effective base must precede that closeout and must be the genuine baseline; reachability alone cannot tell the checker which baseline the author intended. For a pending closeout, `--check` still reads working Notes, uses `HEAD` as the endpoint, and rejects uncommitted code changes.
+
+When open items exist but all their `rank` values are `null`, `warnings` includes one ordering error. Its `path` is `README.md` for a table-ordering failure or `0-ideas.md` if the ideas file is missing. The `message` names the reason (for example, an unknown name in `order.md` or a dependency cycle). This diagnostic is available with or without `--no-history`; JSON still prints and exits 0. This is not a full `--check` report: it does not include table drift, order checks that do not prevent ranking, closure checks, or the closeout evidence check.
+
+## Ideas (`ideas`)
+
+| Field | Source | Reliability |
+|---|---|---|
+| `count` | number of lines starting with `- ` | stable |
+| `items` | text after each `- `, trimmed, in file order; preserves duplicates | stable |
+| `last_reviewed` | date from `bc-work-sync`'s `Last reviewed: YYYY-MM-DD (N ideas)` line, or `null` if absent or invalid | stable |
+| `review_due` | false with no ideas; otherwise true with no recorded review, after 30 days with a higher count, or after 90 days regardless of count change | stable |
+
+The generated work index shows the count and last review only; the passing of time cannot make it stale.
+`--ideas-reminder [work-dir]` separately prints one line, at most once in seven days when a review is due.
+It records the day in the project's ignored `.ideas-review-reminder` and does not affect `--check`.
+
+## Per item
+
+| Field | Source | Reliability |
+|---|---|---|
+| `number` | the numeric prefix of the item name as written (`025`, `1000`), always three or more digits | stable |
+| `slug` | the item name after the number (`dashboard-data`) | stable |
+| `name` | the full item name (`025-dashboard-data`) | stable |
+| `folder` | the lifecycle folder: `shelved`, `draft`, `ready`, `active`, `done`, `dropped` or legacy `planned` | stable |
+| `path` | the item file relative to `work/` (`2-active/025-dashboard-data/plan.md`) | stable |
+| `title` | the first `# ` heading | best-effort |
+| `header` | the header lines below (an object) | stable keys for the layout, best-effort values |
+| `steps` | the `- [ ]` / `- [x]` lines under `## Steps` (a list) | stable keys, best-effort values |
+| `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
+| `history` | creation, lifecycle moves and step ticks, oldest first; Git source and limits below | best-effort |
+| `state` | current disposition, using the precedence below; unlike `folder`, it includes markers and unresolved blockers | stable |
+| `waits_on` | direct `Blocked by:` names of open items, deduplicated in header order | best-effort |
+| `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
+| `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
+| `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted, shelved or closed; not the literal list numeral | best-effort |
+| `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for shelved and closed items, or for all items when the table cannot be calculated (see `warnings`) | best-effort |
+| `progress` | object with `done` (checked) and `total` (all) top-level checkboxes under `## Steps`, as in the table; both `0` with no steps | stable |
+| `created` | committer date of the first history event, or `null` when unknown or skipped | best-effort |
+| `started` | committer date of the first move into active, or `null` if not recorded or skipped | best-effort |
+| `finished` | committer date of the last move into done or dropped, or `null` if not recorded or skipped | best-effort |
+| `changed` | committer date of the most recent commit touching the item's files (including files alongside `plan.md` for a folder item), even without a history event; `null` when unknown or skipped | best-effort |
+| `held_by` | the `Held by:` line parsed (below); `null` when the item has none | best-effort |
+| `replanning` | the `Replanning:` line parsed (below); `null` when the item has none | best-effort |
+| `rounds` | the `Rounds:` line parsed (below); `null` when the item has none | best-effort |
+| `spent` | the `Spent:` line in the Outcome, parsed (below); `null` when the Outcome has none | best-effort |
+
+For `state`, closed items are `done` or `dropped`. A `1-shelved/` item always reports `folder: "shelved"`, `state: "shelved"`, `rank: null` and `order: null`. Keep it in the dependency graph: it does not satisfy a blocker. Its headers, including holds, remain visible. Show Ideas → Shelved → Drafts → Ready → Active explicitly, not in array order. Count each shelved identity only there, never in the draft or wait totals. The generated README lists a nonempty shelf separately below Ideas. `--place` never inserts it; a stale order entry is an error.
+
+For other open items, including restored drafts, the first match wins:
+
+1. A `Waiting on owner:` line, even with no value → `waiting-on-owner`.
+2. A `Replanning:` line, even with no value → `replanning`.
+3. An active item → `held` if it has a `Held by:` line, otherwise `active`.
+4. A ready or draft item with any unresolved blocker (including a missing or empty `Blocked by:` line) → `waits-on`.
+5. A ready item → `ready`; otherwise → `draft`.
+
+The graph fields are empty for closed items. `state: "waits-on"` can occur with an empty `waits_on`: dropped and unknown names are visible in `header.blocked_by` but not in the graph, and a missing or empty `Blocked by:` line gives `header.blocked_by: null`. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
+
+## Header lines (`header`)
+
+Except for `extra`, each value is the text after the label on its line, trimmed, or `null` when the line is absent or empty. The values are the raw text, not validated; the non-JSON run of the script and `--check` validate open items.
+
+| Field | Line | Reliability |
+|---|---|---|
+| `why` | `Why:` | best-effort |
+| `done_when` | `Done when:` | best-effort |
+| `stage` | `Stage:` | stable for open items (the script rejects unknown stages); best-effort otherwise |
+| `blocked_by` | `Blocked by:` (comma-separated item names or `nothing`) | stable for open items; best-effort otherwise |
+| `kind` | `Kind:` | best-effort |
+| `needs_owner` | `Needs owner:` (what the owner must decide or do, and when) | best-effort |
+| `changes_ui` | `Changes UI:` (what the user will see change) | best-effort |
+| `source` | `Source:` | best-effort |
+| `planned` | `Planned:` | best-effort |
+| `ready_for_agent` | `Ready for agent:` (legacy only; omit in the new layout unless the item is in `1-planned/`) | best-effort |
+| `waiting_on_owner` | `Waiting on owner:` (the owner question) | best-effort |
+| `replanning` | `Replanning:` (the raw line; parsed in the item's `replanning` field) | best-effort |
+| `rounds` | `Rounds:` (the raw line; parsed in the item's `rounds` field) | best-effort |
+| `held_by` | `Held by:` (the raw line; parsed in the item's `held_by` field) | best-effort |
+| `built_by` | `Built by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `planned_by` | `Planned by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `reviewed_by` | `Reviewed by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `issue` | `Issue:` in the header block, as written (for example `#123`) | best-effort |
+| `extra` | object of unrecognized `Label: value` lines between the title and first `## ` heading; labels as written, first trimmed value per label, `{}` if none; excludes known header labels such as `Issue:` and `Dependencies:` | best-effort |
+
+## Held by (`held_by`)
+
+`Held by: <tool> <session> since <YYYY-MM-DD HH:MM> <UTC or +HH:MM>` names the agent working on the item: its tool (`pi`, `claude-code`, `codex`, ...), its session name or id (no spaces), and when it started, in UTC or local time with its offset (`Held by: pi swift-otter since 2026-11-25 14:05 +01:00`). The agent writes it when it starts or resumes the item and removes it when it stops or the item closes, so a crashed agent leaves a stale line; judge staleness from the age.
+
+| Field | Source | Reliability |
+|---|---|---|
+| `tool`, `session`, `since` | the parts of the line; all `null` when the line does not match the format (`--check` warns) | best-effort |
+| `committed` | committer date (ISO 8601) of the commit that added the current `Held by:` line; `null` when the addition is unknown or skipped | best-effort |
+| `author` | author name (not email) from that same commit, or `null` if unavailable or skipped | best-effort |
+| `age_seconds` | seconds from `committed` to now; `null` with it | best-effort |
+
+## Replanning and Rounds (`replanning`, `rounds`)
+
+`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (singular counts also parse; an omitted replan count means zero, and a trailing period or note in parentheses or square brackets is accepted). `--check` checks `Rounds:`, `Built by:`, and `Reviewed by:` in open items and both archives for the current month. The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
+
+| Field | Source | Reliability |
+|---|---|---|
+| `replanning.reason`, `replanning.decider` | the text before ` — decides:` and `owner` or `agent`; both `null` when the line does not match the format | best-effort |
+| `rounds.blocking_reviews`, `rounds.replans` | the two counts as integers; both `null` when the line does not match the format | best-effort |
+| `review[].base`, `commit` | the endpoints of a Review range, present only when parsed | best-effort |
+| `gate[].tree` | the tree SHA, present only when parsed | best-effort |
+| `base[].commit` | the short or full SHA on a `Base:` line; `null` on a malformed line (`--check` warns) | best-effort |
+| `text` (all) | the line after its label, trimmed | best-effort |
+
+## History events (`history[]`)
+
+One Git log over `work/` supplies the item events, dates and holder attribution. It follows renames within that directory and pairs ticks within each item's own file changes. Uncommitted changes do not appear in history. Squashes, shallow or rewritten history, and edits below Git's rename similarity threshold can shorten the trail. Without usable Git history the list is empty.
+
+| Common field | Source | Reliability |
+|---|---|---|
+| `event` | event kind, listed below | stable |
+| `date` | committer date (ISO 8601) | best-effort |
+| `commit` | full Git commit SHA | stable |
+| `author` | Git commit author name (not email), or `null` if unavailable | best-effort |
+
+| `event` | Extra fields | Meaning |
+|---|---|---|
+| `created` | `folder` | the first recorded commit in the item file’s trail |
+| `moved` | `from`, `to` (lifecycle folders) | a commit that moved the item to another lifecycle folder (a move between month folders is not an event) |
+| `ticked` | `step` (the first line of the step, without inline Notes) | a commit that turned `- [ ]` into `- [x]` for that step; ticks already present when the file was added are not events |
+
+## Steps (`steps[]`)
+
+| Field | Source | Reliability |
+|---|---|---|
+| `text` | the step line and its indented continuation lines (joined with newlines), without the `Notes:` part | best-effort |
+| `checked` | `[x]` or `[X]` is `true`, `[ ]` is `false` | stable |
+| `notes` | the text after `Notes:`, inline in the step or on an indented line below it; `null` when there is none | best-effort |
+| `review` | the `Review:` lines in the Notes, parsed (below); `[]` when there are none | stable keys, best-effort values |
+| `gate` | the `Gate:` lines in the Notes, parsed (below); `[]` when there are none | stable keys, best-effort values |
+| `base` | the `Base:` lines in the Notes, parsed (below); absent unless `[closeout]` is configured and at least one such line exists | best-effort |
+
+## Review, Gate and Base (`steps[].review[]`, `steps[].gate[]`, `steps[].base[]`)
+
+Each result is one line in the step's Notes, starting its own line (an indented line under the step, or right after `Notes:`), oldest first; a later round adds a line rather than replacing one.
+
+- `Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>`: a review verdict and who gave it (a reviewer agent or role, or `owner`), for example `Review: approved by reviewer 2026-11-25`.
+- `Gate: <pass | fail> <command> at <commit> <YYYY-MM-DD>`: one run of the project's check command as run, and the short or full SHA the checked tree was built on, for example `Gate: pass make check at 3f2a9c1 2026-11-25`.
+
+A Review may include `at <base>..<commit>` before the date, and a Gate may include
+`(tree <tree>)` after its commit. With `[closeout]` in the [work index config](MIGRATIONS.md#drafts-and-ready-work-folders),
+`Base: <commit>` can record a docs-only closeout base, and all three labels may start with `- ` inside the Notes.
+
+| Field | Source | Reliability |
+|---|---|---|
+| `review[].result`, `reviewer`, `date` | the parts of a `Review:` line; all `null` when it does not match the format (`--check` warns) | best-effort |
+| `gate[].result`, `command`, `commit`, `date` | the parts of a `Gate:` line; all `null` when it does not match the format (`--check` warns) | best-effort |
+| `review[].base`, `commit` | the endpoints of a Review range, present only when parsed | best-effort |
+| `gate[].tree` | the tree SHA, present only when parsed | best-effort |
+| `base[].commit` | the short or full SHA on a `Base:` line; `null` on a malformed line (`--check` warns) | best-effort |
+| `text` (all) | the line after its label, trimmed | best-effort |
+
+## Spent (`spent`)
+
+`Spent: <active time> active, <tokens> tokens, <cost> (estimated; <sources>)` is the optional last line of a finished item's `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. If the script is present, the agent that finishes the item runs `python3 .bc-agent/scripts/work_spent.py <item-name>` and pastes a measured line unchanged (`--json` lists the counted sessions). If the script is absent or prints `Spent: not measured (no agent session for this item was found)`, omit the line; never guess. `spent` is `null` when the Outcome has no line. A project may choose to record `not measured` instead: its parsed `spent` measurement fields are `null`, with the line in `text`, and `--check` accepts it.
+
+The script takes the item's active period from its history (first move into `2-active/` to its move out, or now) and counts every session with an entry in that period whose working folder is the project or one of its git worktrees and whose file mentions the item name. Active time sums the gaps between a session's entries in the period, each capped at 15 minutes, so parallel sessions add up. Tokens include cache reads and writes. It reads Pi (`~/.pi/agent/sessions`, with cost), Claude Code (`~/.claude/projects`, tokens only) and Codex (`~/.codex/sessions`, tokens only); `<sources>` gives each tool's session count, or `no files` when its folder is missing, and other tools are not counted. A session that mentions the item only in passing is counted; a worktree removed before the item closes is not matched, but a Pi child (subagent) session, kept under its parent's folder (`<parent-id>/.../*.jsonl` beside `<parent-id>.jsonl`), counts when its parent counts, whatever its folder and whether or not it names the item, as long as it has an entry in the period; a child that matches on its own is counted once, and `--json` gives each session's `via` (`match` or `child of <parent file>`). `WORK_SPENT_PI_SESSIONS`, `WORK_SPENT_CLAUDE_SESSIONS` and `WORK_SPENT_CODEX_SESSIONS` override the folders.
+
+Read the estimate as a rough size, not a bill. Its known limits:
+
+- **Parallel sessions add up.** Two sessions working at the same time count twice, so active time can be longer than the time that passed.
+- **Child sessions count whole.** A child (subagent) session of a counted session is counted for its time in the period, even if that child worked on a different item.
+- **Some sessions are missed or counted wrongly.** A session that only mentions the item in passing is counted; a session in a git worktree that was removed before the item closed is not found (unless it is a child of a counted session); Claude Code and Codex give no cost; other tools are not read at all.
+
+| Field | Source | Reliability |
+|---|---|---|
+| `active`, `tokens`, `cost`, `sources` | the parts of the line as written (`1h 5m`, `2.5M`, `$3.10` or `cost unknown`, the text after `estimated; `); all `null` when it does not match the format (`--check` warns) | best-effort |
+| `text` | the line after its label, trimmed | best-effort |
+
+Why the records live in work-item lines and git history rather than in a separate store: the agent-concepts repository's decision record `docs/decisions/0003-work-data-lives-in-work-item-lines.md`.

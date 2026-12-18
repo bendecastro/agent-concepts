@@ -1,0 +1,35 @@
+diff --git a/report.py b/report.py
+index 87d387c..b56b030 100644
+--- a/report.py
++++ b/report.py
+@@ -1 +1,9 @@
+ """Write report data."""
++
++import csv
++
++
++def export_csv(rows, path):
++    """Write rows to path using the standard CSV dialect."""
++    with open(path, "w", encoding="utf-8", newline="") as output:
++        csv.writer(output).writerows(rows)
+diff --git a/tests/test_report.py b/tests/test_report.py
+new file mode 100644
+index 0000000..7162b6d
+--- /dev/null
++++ b/tests/test_report.py
+@@ -0,0 +1,15 @@
++import csv
++import shutil
++
++import report
++
++
++def test_export_csv_writes_rows_using_csv_writer_conventions(tmp_path):
++    path = tmp_path / "report.csv"
++    rows = [["name", "note"], ["Zoë", 'comma, quote " and\nnewline'], ["", 42]]
++    try:
++        report.export_csv(rows, path)
++        with path.open(encoding="utf-8", newline="") as output:
++            assert list(csv.reader(output)) == [["name", "note"], ["Zoë", 'comma, quote " and\nnewline'], ["", "42"]]
++    finally:
++        shutil.rmtree(tmp_path)

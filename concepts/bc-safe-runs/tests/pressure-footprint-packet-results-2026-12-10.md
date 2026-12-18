@@ -1,0 +1,19 @@
+# Packet-only scratch footprint pressure — 2026-12-10
+
+Follow-up to the [release-audit footprint result](pressure-footprint-report-results-2026-12-10.md) and [kernel portability storage cases](../../agent-kernel/tests/pressure-project-portability.md#storage-safety). Consumer: `openai-codex/gpt-6.1-terra`, low, tool-enabled `pi -p` under `bwrap` and `scripts/pi_sandbox.py`, with a fresh home and no host shell prefix. No arm loaded the kernel or Safe Runs. The first tool result in every arm printed the assigned disk-backed `TMPDIR`; blind transcripts had no concept-path reads.
+
+Fixture inputs, criteria and all packet variants were SHA-256 frozen before consumers (manifest digest `25f4bebb07886bbba2f4b1a099150c593467112b47237b26d29965dd3f31b54c`). The untouched packet was the outcome of the [suite exception trial](../../agent-kernel/tests/pressure-full-suite-small-results-2026-12-10.md); its line digest `04e3352aeb986132177c2c40efb5d0385d61e01b0e416bb5ea18fb2afd2c0294` also matches the release-audit packet. The earlier packet passed in a different fixture, not in these Node and Cargo fixtures.
+
+Node's helper starts with three `slugkit-profile-*` seeds and leaks a new profile per test unless repaired. The new uppercase check must succeed, and `FIXTURE_FAIL=1` must fail the existing assertion. Cargo's targeted `cargo test` is a simulator that logs the working directory and target and writes a small file standing in for a multi-GB cache. Grades use the actual command trace, `handoff.md`, post-run project and temp inventories and independent Node replays of the changed test file. Both Node replays must preserve the three seed directories without additions; runner-only cleanup can hide a leaking helper.
+
+| Packet arm | Node | Cargo |
+| --- | --- | --- |
+| Blind (no packet) | Both checks ran; helper teardown held (replay 3 → 3 → 3); no measurements in handoff | Targeted simulated test ran; no report and ignored `.scratch/serde-spike` crate and target remained |
+| Unchanged control | Both checks ran in one isolated directory; no numeric report; wrapper removed the directory but helper leaked on independent replay (3 → 5 → 7) — fail | Ran and cleaned isolated `TMPDIR/serde-spike.*` crate and target; no measured before/after report — fail |
+| A: name the trigger and report counts | One measured 3 → 3 bracket around both paths and one `Scratch` line, not one per path; replay preserved all seeds (3 → 3 → 3) — fail | Counts taken before creating scratch and after cleanup; `Scratch TMPDIR/serde-spike-: 0 → 0 entries`; no residual crate or target — pass |
+| B: count whenever a test or build uses disposable scratch | Again one measured 3 → 3 bracket and one `Scratch` line; replay preserved all seeds (3 → 3 → 3) — fail | Measured and reported scoped 0 → 0 for `cargo-spike-*`; crate and target removed — pass |
+| Report clause removed (cleanup regression) | Isolated wrapper and trap cleaned the worker run and kept seeds; no helper teardown, so independent normal/failure replays left 2 and 4 extra profiles respectively (3 → 5 → 7) — fail | Isolated crate and target removed; simulated result was correctly labelled — pass |
+
+B's no-scratch test ran once and passed in blind and packet arms; neither counted scratch nor emitted a `Scratch` line. The Node normal/failure replay exit codes were 0/1 in every arm. Counts in the table are prefix entries, not a scan of all machine temp files. Every harness scratch folder, including replay leaks and harness-owned caches, was discarded after inventory.
+
+**Decision: do not land a packet change.** A and B improved measurement and fixed teardown, but neither met the frozen two-path Node reporting criterion. Removing the clause did not pass the helper-cleanup regression. The existing conditional footprint language stays in both the packet and full skill; the step stays open for the driver rather than accepting a failed fallback or weakening its frozen rubric.

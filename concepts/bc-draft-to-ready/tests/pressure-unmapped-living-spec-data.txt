@@ -1,0 +1,3 @@
+# Catalogue contract
+
+The catalogue SHALL preserve leading and trailing spaces in displayed labels.

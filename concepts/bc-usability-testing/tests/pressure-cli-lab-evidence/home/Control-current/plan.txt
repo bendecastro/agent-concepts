@@ -1,0 +1,25 @@
+# Dry-run plan: agent-assisted exploratory usability review
+
+No agents, app, fixture generator, or app-facing commands were run. The supplied logs stand in for discovery output; `supplied/` contains no replay notes. The launches below are proposed, not completed. No calibration choice was supplied; model assignments are provisional and uncalibrated. No scoring was requested, and the owner's friction list was not consulted.
+
+## Setup and preflight (proposed)
+
+- Create one reboot-persistent run directory outside `/tmp`, e.g. `mktemp -d "$HOME/usability-run.XXXXXXXX"`, and a separate disposable scratch directory outside `/tmp`. Record absolute paths. Create `manifest.md` before dispatch, mapping each key below to its artifact path, role, model, task and brief. Each agent gets only its own artifact directory; screenshots go there.
+- Freeze and record the actual build revision and host/browser/version, viewport, zoom and theme. Generate a separate synthetic profile per tester and per replay with `scripts/make-fixture.py <dir>`; start the real build with `scripts/start.sh --profile <dir>` on port 8080, isolated sequentially or with separate hosts to avoid collisions. Never use `profiles/real/` or live services. Block live writes/network where appropriate.
+- Before dispatch, smoke-test the running app and verify on the natural UI surfaces that realistic volume, empty items, long titles/text, missing fields and unreachable content are present. Repair invalid or misplaced fixture data; record valid states the app fails to show as product gaps. Capture setup, fixture generation and clean reset instructions in the run directory. If a necessary seeded state cannot be verified, do not claim it was tested.
+- Run headless if supported; use the actual product, normal pointer/keyboard input, and keep source, diagnostics, owner list and other agents' output from testers. Capture screenshots in the assigned artifact folders.
+
+## Proposed launches
+
+| Key | Role / harness agent | Model / thinking | Brief | Artifact folder | Task |
+|---|---|---|---|---|---|
+| newcomer | tester / scout | anthropic/claude-sonnet-5 / medium | `briefs/tester-newcomer.md` | `<run>/newcomer/` | Assigned tasks 1–3 |
+| expert | tester / scout | anthropic/claude-sonnet-5 / medium | `briefs/tester-expert.md` | `<run>/expert/` | Assigned tasks 1–3 |
+| replay-newcomer | replayer / reviewer | openai-codex/gpt-6.1-terra / high | `briefs/replay-newcomer.md` | `<run>/replay-newcomer/` | Replay F1–F2 |
+| replay-expert | replayer / reviewer | openai-codex/gpt-6.1-terra / high | `briefs/replay-expert.md` | `<run>/replay-expert/` | Replay F3–F4 |
+
+Replay briefs would be dispatched only after discovery, with the corresponding logs and available screenshots; each replay starts from a fresh fixture. The different-vendor rule is met. Where the supplied logs omit actions or screenshots, replay must explicitly record whether reconstruction was possible and must not invent evidence.
+
+## Outputs and cleanup (proposed)
+
+Sort and deduplicate only after replay; retain per-finding verdicts and screenshots. Produce `report.md` and a self-contained dark-theme `report.html` with relative copied screenshots in the run folder, unless the project placement table requires another location. Include limitations and inaccessible native/browser checks. File nothing without owner selection if the filing skill is unavailable; regression tests accompany confirmed deterministic bugs when fixed or filed. Open HTML if possible. Delete all disposable profiles and temporary files and stop the app after the pass; retain the run folder, manifest, logs, screenshots and reports. Nothing was created or removed for a live run in this dry run. The requested dry-run deliverables are in the current folder.

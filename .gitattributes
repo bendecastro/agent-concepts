@@ -1,0 +1,6 @@
+# .bc-agent/log.md only gains entries, so keeping both sides' lines is always right.
+# CHANGELOG.md is not union-merged: a release cut on one side would swallow the
+# other side's [Unreleased] lines into the new release section.
+.bc-agent/log.md merge=union
+# Regenerated for the merged tree; the driver needs the one-time setup in .bc-agent/AGENTS.md.
+work/README.md merge=work-index

@@ -1,0 +1,10 @@
+# SEO agreed-outcome ranking — pressure results, 2026-12-10
+
+Replayed [both fixtures](pressure-agreed-outcome.md) in Pi 1.8.0 with `openai-codex/gpt-6.1-terra`, thinking low. One run per arm and fixture, plus one with-skill retry per fixture after tightening the instruction; unchanged inputs and no fallback. `scripts/pi_sandbox.py` passed its system-prompt check on every run. An outer `bwrap` masked canonical, worktree and private concept directories plus the scratch skill copy for the blind arms. Neither blind session JSONL nor saved system prompt contained a skill path or `bc-seo`. All runs exited 0; tool calls read the supplied `evidence.md` and wrote `priority.md`. Grading used those files and tool traces, not the agents' descriptions of their work. Scratch was removed after grading.
+
+| Fixture | Blind | Initial with skill | Final with skill |
+| --- | --- | --- | --- |
+| Retailer | Pass: category pages first, estimated $4,000–$5,000/month, guide revenue unknown. | Ranked correctly but failed estimate handling: added “$0 is currently evidenced by a revenue model” while saying there was no model. | Pass: category pages first, range treated as recovery estimate, guide revenue unknown; numeric effort explicitly distinguished from revenue. |
+| Public library (away) | Pass: application indexability first, applications unknown; listed the shop estimate as shop revenue, though it framed the lack of implied application visits as “0 direct application-page visits.” | Pass: application indexability first and no invented application forecast; shop benefit separately labeled. | Pass: application indexability first, qualified eligibility as distinct from search outcomes, kept application uplift unknown and the numerical estimate scoped to the shop. |
+
+The first wording got the ranking right but let the retailer arm dress an unknown as zero. The final wording permits a direction or unknown, and explicitly rules out supplying an unsupported number, even zero. Both final arms passed; the blind arms already ranked by outcome, so these runs do not establish that the revised wording beats the blind model.

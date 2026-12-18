@@ -1,0 +1,1849 @@
+{
+  "schema": 1,
+  "edges": [
+    {
+      "from": "bc-minimal-solution-ladder",
+      "to": "bc-codebase-design",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "judging whether one implementation warrants an interface",
+      "source": "concepts/bc-minimal-solution-ladder/body/SKILL.md",
+      "reason": "The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "before worker handoff",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#review-ready-gate",
+      "reason": "The worker follows the finished-diff Simplification pass; the integrator does not repeat it."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "before worker handoff",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials",
+      "reason": "The worker follows the finished-diff Simplification pass; the integrator does not repeat it."
+    },
+    {
+      "from": "agent-kernel",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": true,
+      "when": "new tests or behaviour-changing assertions",
+      "source": "concepts/agent-kernel/body/AGENT-KERNEL.md#verification",
+      "reason": "Test evidence requires a watched behavioural fail; mechanical test edits are excluded."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": true,
+      "when": "feature/enhancement work",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "Feature workers follow red-green-refactor."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-performance-guardrails",
+      "relation": "loads",
+      "required": true,
+      "when": "fixing a performance, size, memory, or structure regression",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "deterministic pre-review gate",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#build-and-deterministic-pre-review-gate",
+      "reason": "The gate requires tdd's Test levels record: a full non-empty L1–L3 block or a reasoned not-applicable line where test-first does not apply. The latter does not waive applicable checks; Spec audits the level or applicability claims."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": true,
+      "when": "selecting focused builder verification",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "agent-kernel",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "surveying the current harness for the kernel",
+      "source": "concepts/bc-setup-project/body/SKILL.md#process",
+      "reason": "The read-only survey uses the kernel's opt-in install contract and marked-block signature; setup does not load the kernel."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-ready-to-done",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "generated execution guidance for vault archetypes or shelf moves in visible layouts",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "generated visible-layout validation page",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "checking closed work items",
+      "source": "concepts/bc-setup-project/body/work_index.py",
+      "reason": "The standalone work-index checker mirrors calendar-month and filled Outcome semantics, without the other wiki checks."
+    },
+    {
+      "from": "bc-file-findings",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "filing rejected findings in a project with work items",
+      "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
+      "reason": "Uses the generated work-item rules for archive placement of rejected items."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "generated map links",
+      "source": "concepts/bc-setup-project/CONCEPT.md#design-decisions",
+      "reason": "Generated map links rely on bc-wiki-maintain's existing links parser and resolver to participate in the vault graph."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "linting a scaffolded project",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "Setup runs the installed wiki_lint.py for all archetypes. Only classic vaults get the promotion timer offer."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "loads",
+      "required": false,
+      "when": "learning or knowledge vault and the owner is offered the promotion timer",
+      "source": "concepts/bc-setup-project/body/SKILL.md#process",
+      "reason": "The per-vault timer install procedure has one home, bc-wiki-maintain's INSTALL-TIMER.md next to runner/; setup owns the offer and records a skipped installation as a choice, not a task."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-wiki-maintain",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "generating the canonical vault read block for learning, knowledge and hybrid",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "The generated read block must mirror the maintenance skill’s installed wiki_search.py invocation and bounded lookup rules, including directly reading a known untracked page without staging it; a drift test compares the blocks byte for byte."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-teach",
+      "relation": "adapts",
+      "required": true,
+      "when": "learning or hybrid scaffold",
+      "source": "concepts/bc-setup-project/body/SKILL.md#learning-archetype-adapter",
+      "reason": "The initializer emits a thin host path adapter for teach without copying its pedagogy or migrating standalone state."
+    },
+    {
+      "from": "bc-wiki-maintain",
+      "to": "bc-teach",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "teach adapter marker present",
+      "source": "concepts/bc-wiki-maintain/body/SKILL.md#teach-adapter-boundary",
+      "reason": "Host maintenance must preserve teach-owned evidence and review state instead of promoting claims into learning records or the queue."
+    },
+    {
+      "from": "bc-teach",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "valid teach-host-adapter marker",
+      "source": "concepts/bc-teach/body/SKILL.md#hosted-bc-agent-adapter",
+      "reason": "Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "the owner invoked planning directly and is present",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps."
+    },
+    {
+      "from": "bc-grilling",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "the confirmed result is to become work and this grilling was not loaded by the planning skill",
+      "source": "concepts/bc-grilling/body/SKILL.md",
+      "reason": "Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": true,
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 3 captures terms and decisions inline during the grill."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-prd-drafting",
+      "relation": "loads",
+      "required": true,
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 4 synthesizes the PRD from the grill and the codebase, recording seams and assumptions without a separate confirmation unless the choice changes scope, cost or acceptance."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-plan-slicing",
+      "relation": "loads",
+      "required": true,
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": true,
+      "when": "before handing a final plan to the unattended queue",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "persisting the final breakdown",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies."
+    },
+    {
+      "from": "bc-plan-slicing",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "returning the final slice breakdown",
+      "source": "concepts/bc-plan-slicing/body/SKILL.md#5-hand-back-the-final-slices",
+      "reason": "Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-ready-to-done",
+      "relation": "hands_off",
+      "required": false,
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "when": "close-out published a supported drain queue",
+      "reason": "Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only."
+    },
+    {
+      "from": "bc-idea-to-draft",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-handoff",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-handoff/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-prd-drafting",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-prd-drafting/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-diagnosing-bugs",
+      "relation": "hands_off",
+      "required": true,
+      "when": "bugs without a tight repro",
+      "source": "concepts/bc-tdd/body/SKILL.md",
+      "reason": "Diagnosis belongs to bc-diagnosing-bugs before the regression-test RED/GREEN cycle."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-tdd/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-plan-slicing",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-plan-slicing/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "glossary discovery in legacy projects",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "Legacy glossary discovery and rename proposals have one home in bc-domain-modeling."
+    },
+    {
+      "from": "bc-brainstorming",
+      "to": "bc-naming-things",
+      "relation": "loads",
+      "required": true,
+      "when": "choosing domain or public code names",
+      "source": "concepts/bc-brainstorming/body/SKILL.md",
+      "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-naming-things",
+      "relation": "loads",
+      "required": true,
+      "when": "choosing domain or public code names, or renaming or retiring a term",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
+      "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
+    },
+    {
+      "from": "bc-writing-plans",
+      "to": "bc-naming-things",
+      "relation": "loads",
+      "required": true,
+      "when": "choosing domain or public code names",
+      "source": "concepts/bc-writing-plans/body/SKILL.md",
+      "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-naming-things",
+      "relation": "loads",
+      "required": true,
+      "when": "choosing domain or public code names",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "Apply shared naming criteria without changing the surrounding workflow gates."
+    },
+    {
+      "from": "bc-naming-things",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": true,
+      "when": "glossary persistence, conflicts or ADR decisions",
+      "source": "concepts/bc-naming-things/body/SKILL.md",
+      "reason": "Domain-modeling owns glossary purity, discovery, reconciliation and ADR rules; bc-naming-things decides which names merit an entry and supplies conceptual persistence categories."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-codebase-design",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "organic exploration",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#1-explore",
+      "reason": "The friction-signal list and deletion test have one home in bc-codebase-design, so builder roles that load it get the same signals the review uses."
+    },
+    {
+      "from": "bc-security-audit",
+      "to": "bc-prompting-agents",
+      "relation": "adapts",
+      "required": true,
+      "source": "concepts/bc-security-audit/CONCEPT.md#design-decisions",
+      "reason": "Adapts scope, ambiguity, evidence and enforced privileged-action phrasing for guidance versus explicit audit mode."
+    },
+    {
+      "from": "bc-security-audit",
+      "to": "bc-code-review",
+      "relation": "adapts",
+      "required": true,
+      "source": "concepts/bc-security-audit/CONCEPT.md#design-decisions",
+      "reason": "Adapts fresh-context reviewer isolation and findings-are-not-obligations calibration, not the two-axis diff workflow."
+    },
+    {
+      "from": "bc-prompting-agents",
+      "to": "bc-security-audit",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "authoring broad-trigger skills with costly workflows",
+      "source": "concepts/bc-prompting-agents/body/SKILL.md#loading-is-not-authorization",
+      "reason": "Points to the guidance-default and explicit-audit mode gate as an in-workspace example."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-prompting-agents",
+      "relation": "adapts",
+      "required": true,
+      "when": "authoring the skill",
+      "source": "concepts/bc-explain-visually/CONCEPT.md#design-decisions",
+      "reason": "Adapts loading-is-not-authorization, scope discipline and examples-over-rules."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "agent-kernel",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "any invocation",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Informational questions do not authorize edits; final-response rules remain kernel-owned."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-plain-language",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "words around visuals",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Reader-outcome prose stays with bc-plain-language, not visual-form selection."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-codebase-docs",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "durable source-tree docs",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Placement, current-state maintenance and one home per fact remain doc contracts."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-unslop",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "shipped wrapping prose",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Shipped prose is unslopped without rewriting code-shaped visuals."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "architecture-review reports",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Architecture-review report artifacts retain their own contract."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-teach",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "teaching sessions",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Inline visuals do not authorize mid-lesson HTML or replace after-lesson artifacts."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-design",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "UI redesign",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Product UI design is not an explanation sketch."
+    },
+    {
+      "from": "bc-codebase-docs",
+      "to": "bc-explain-visually",
+      "relation": "loads",
+      "required": false,
+      "when": "how-it-works pages",
+      "source": "concepts/bc-codebase-docs/body/SKILL.md",
+      "reason": "Use a smallest current-state visual on the owning page; placement rules still win."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "Standards review of new or changed tests",
+      "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
+      "reason": "Standards uses tdd’s tests-that-lie definitions to assess behavioral coverage, and flags test-file splitting only where tdd’s Test layout purpose (scheduling or isolation) calls for it."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels",
+      "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
+      "reason": "Spec checks Level 2 evidence against the spec and input domain, including equally discriminating tables or runner-native generators with the invariant and any remaining gap named; weakening or deleting a property without owner approval is Critical. Spec audits the Test levels record against the diff, accepting a reasoned not-applicable line where test-first does not apply and flagging it on rule-bearing code. Spec treats a Level 3 escape hatch outside formal.md’s approved assumptions as Critical."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate or says the states must be modelled first",
+      "source": "concepts/bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing",
+      "reason": "Rule 3 of the stop rule fires when a reviewer flags, as a tdd `Level 3 candidate`, the multi-writer stored state that a blocking new sequence is in; it uses tdd's risk-class meaning of the label (a suggestion that blocks nothing on its own), and excludes the builder's line alone. A change to the label's name or risk classes changes when the loop stops."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-ready-to-done",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "recording Level 2 fail-first evidence inside a drain",
+      "source": "concepts/bc-tdd/body/properties.md#fail-first-for-properties",
+      "reason": "Mutation evidence goes in the drain’s existing validation.json, not a new evidence file."
+    },
+    {
+      "from": "bc-design",
+      "to": "bc-explain-visually",
+      "relation": "hands_off",
+      "required": true,
+      "when": "explanation diagrams",
+      "source": "concepts/bc-design/body/SKILL.md",
+      "reason": "Explanation diagrams belong to bc-explain-visually, not product UI design."
+    },
+    {
+      "from": "bc-wiki-maintain",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-wiki-maintain/CONCEPT.md",
+      "reason": "The detector carries a verbatim copy of the Where things go table parser and checks work folders through the table's paths; a drift test fails when the copies differ. Its agent-mechanics check allows the .bc-agent/ entries the hybrid scaffold writes and the optional agent-extras role; a test compares the hybrid list with the scaffold's output."
+    },
+    {
+      "from": "bc-idea-to-draft",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-idea-to-draft/CONCEPT.md",
+      "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md",
+      "reason": "Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-setup-project",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the project still uses the legacy work-planned layout",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#choose-the-source",
+      "reason": "Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-draft-to-ready/CONCEPT.md",
+      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md",
+      "reason": "Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-diagnosing-bugs/CONCEPT.md",
+      "reason": "Resolves glossary, decisions and ideas in the scaffolded table, with its earlier paths as fallback."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-prototype/CONCEPT.md",
+      "reason": "Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped."
+    },
+    {
+      "from": "bc-handoff",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-handoff/CONCEPT.md",
+      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback."
+    },
+    {
+      "from": "bc-domain-modeling",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-domain-modeling/CONCEPT.md",
+      "reason": "Resolves glossary and decisions in the scaffolded table, with its earlier paths as fallback."
+    },
+    {
+      "from": "bc-domain-modeling",
+      "to": "bc-teach",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-domain-modeling/body/SKILL.md",
+      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "architecture observation after landing",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md",
+      "reason": "Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "bug fixed without a correct test seam",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates."
+    },
+    {
+      "from": "bc-idea-to-draft",
+      "to": "bc-teach",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-teach",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
+      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule."
+    },
+    {
+      "from": "bc-idea-to-draft",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md",
+      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-research",
+      "relation": "loads",
+      "required": true,
+      "when": "a map has research steps",
+      "source": "concepts/bc-draft-to-ready/body/map-mode.md",
+      "reason": "A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-prototype",
+      "relation": "hands_off",
+      "required": false,
+      "when": "working a map's prototype step",
+      "source": "concepts/bc-draft-to-ready/body/map-mode.md",
+      "reason": "bc-prototype is user-invoked: a prototype step gives the owner the command with the step's question and records its verdict."
+    },
+    {
+      "from": "bc-wiki-maintain",
+      "to": "bc-domain-modeling",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout hybrid project",
+      "source": "concepts/bc-wiki-maintain/body/SKILL.md",
+      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-work-sync/body/SKILL.md",
+      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-work-sync",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "the work index reads an ideas review",
+      "source": "concepts/bc-setup-project/body/work-data.md#ideas-ideas",
+      "reason": "The work index reads the `Last reviewed: YYYY-MM-DD (N ideas)` line written by bc-work-sync after an approved ideas review."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-work-sync",
+      "relation": "hands_off",
+      "required": false,
+      "when": "the work index prints an ideas review reminder at end of run",
+      "source": "concepts/bc-ready-to-done/CONCEPT.md#design-decisions",
+      "reason": "The pipeline relays the work index line recommending bc-work-sync; the user decides whether to run it."
+    },
+    {
+      "from": "bc-swarm",
+      "to": "bc-tdd",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "worker and review packets for code changes, and parent commits",
+      "source": "concepts/bc-swarm/body/SKILL.md#what-bc-swarm-packets-add",
+      "reason": "Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit."
+    },
+    {
+      "from": "bc-self-improve",
+      "to": "bc-prompting-agents",
+      "relation": "hands_off",
+      "required": false,
+      "source": "concepts/bc-self-improve/body/SKILL.md#every-proposal-names-its-home",
+      "reason": "A proposal homed in a concept or kernel clause is worded per bc-prompting-agents and pressure-tested before deploy."
+    },
+    {
+      "from": "bc-self-improve",
+      "to": "bc-code-review",
+      "relation": "hands_off",
+      "required": false,
+      "source": "concepts/bc-self-improve/body/SKILL.md#every-proposal-names-its-home",
+      "reason": "Judgement-call standards findings are proposed as bc-code-review standards; mechanical ones become checks."
+    },
+    {
+      "from": "bc-design",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "using the default because the project has no design home",
+      "source": "concepts/bc-design/body/design-framework.md#start-from-the-projects-design-readme",
+      "reason": "Only the default design README uses the scaffold template; the project’s established home takes precedence."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-design",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout scaffold writes docs/design/README.md",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "The generated design README names bc-design's design-framework.md as its method and restates only the project-facing summary."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-safe-runs",
+      "relation": "adapts",
+      "required": true,
+      "when": "visible-layout scaffold writes its full gate invocation guidance",
+      "source": "concepts/bc-setup-project/CONCEPT.md#design-decisions",
+      "reason": "The validation page keeps the machine wrapper fallback for a direct gate without moving a gate that already offloads its own stages."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-design",
+      "relation": "hands_off",
+      "required": false,
+      "when": "existing codebase with a UI or CLI, or new project with a planned UI or CLI, and accepted design starter item",
+      "source": "concepts/bc-setup-project/body/starter-items.md#design-inventory",
+      "reason": "The design items file the existing-surface inventory, or for a new project the intended design, plus reuse checks for later execution."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-performance-guardrails",
+      "relation": "hands_off",
+      "required": false,
+      "when": "existing codebase or new project, and accepted guardrails starter item",
+      "source": "concepts/bc-setup-project/body/starter-items.md#guardrails-setup-checks",
+      "reason": "The guardrails items defer sourced stack checks and baseline measurement until the item is executed; for a new project, limits wait until the first code exists."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "hands_off",
+      "required": false,
+      "when": "existing codebase and accepted architecture review",
+      "source": "concepts/bc-setup-project/body/starter-items.md#architecture-review",
+      "reason": "The architecture review item leaves the interactive review to the owner."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-idea-to-draft",
+      "relation": "hands_off",
+      "required": false,
+      "when": "existing codebase with confirmed open GitHub issues and accepted issue triage",
+      "source": "concepts/bc-setup-project/body/starter-items.md#issue-triage",
+      "reason": "The issue triage item leaves the interactive disposition of open issues to the owner."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "bc-idea-to-draft",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the owner approved Promote verdicts in the ideas review",
+      "source": "concepts/bc-work-sync/body/PLAN.md",
+      "reason": "Each station reads only its own input bin; the intake files the approved idea lines as drafts in the shape of its What a draft holds section without re-asking the sort."
+    },
+    {
+      "from": "bc-council-improve-architecture",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "loads",
+      "required": true,
+      "when": "every council architecture review",
+      "source": "concepts/bc-council-improve-architecture/body/SKILL.md",
+      "reason": "Inputs, card fields, report, grilling and filing have one home in bc-improve-codebase-architecture; this skill adds only the map contents, card format and agreement rule."
+    },
+    {
+      "from": "bc-council-improve-architecture",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council architecture review",
+      "source": "concepts/bc-council-improve-architecture/body/SKILL.md",
+      "reason": "Briefing, launch, relay, resume and the pass and roster caps have one home in bc-council-mode."
+    },
+    {
+      "from": "bc-council-improve-architecture",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council architecture review",
+      "source": "concepts/bc-council-improve-architecture/body/SKILL.md",
+      "reason": "Roster, shared map, pass 1, merge, pass 2, fallbacks and sandbox cleanup have one home in bc-council-chain; this skill defines only the chain parts."
+    },
+    {
+      "from": "bc-council-chain",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every chain run",
+      "source": "concepts/bc-council-chain/body/SKILL.md",
+      "reason": "Briefing, launch, relay, resume and the pass and roster caps have one home in bc-council-mode."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-tdd",
+      "relation": "adapts",
+      "required": true,
+      "when": "every reproduction",
+      "source": "concepts/bc-find-bugs/body/SKILL.md#3-reproduce",
+      "reason": "A reproduction counts only when it fails for the stated reason, tdd's watched-fail rule."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-security-audit",
+      "relation": "hands_off",
+      "required": false,
+      "when": "a security hole is seen in passing",
+      "source": "concepts/bc-find-bugs/body/SKILL.md#2-hunt",
+      "reason": "Security holes are reported with a pointer and audited by bc-security-audit, not here."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-improve-codebase-architecture",
+      "relation": "adapts",
+      "required": true,
+      "when": "filing after the owner answers",
+      "source": "concepts/bc-find-bugs/CONCEPT.md",
+      "reason": "The no-pipeline fallback and the report-then-owner filing mirror bc-improve-codebase-architecture; the shared filing rules themselves now come from bc-file-findings."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "filing into a work pipeline",
+      "source": "concepts/bc-find-bugs/CONCEPT.md",
+      "reason": "Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-council-find-bugs",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council bug hunt",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md",
+      "reason": "Roster, map, passes, merge, fallbacks and cleanup have one home in bc-council-chain."
+    },
+    {
+      "from": "bc-council-find-bugs",
+      "to": "bc-find-bugs",
+      "relation": "loads",
+      "required": true,
+      "when": "every council bug hunt",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md",
+      "reason": "Scope, hunted kinds, candidate block, reproduction, report and filing have one home in bc-find-bugs."
+    },
+    {
+      "from": "bc-council-find-bugs",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council bug hunt",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md",
+      "reason": "Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode."
+    },
+    {
+      "from": "bc-council-audit-security",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council security audit",
+      "source": "concepts/bc-council-audit-security/body/SKILL.md",
+      "reason": "Roster, passes, merge, fallbacks and cleanup have one home in bc-council-chain."
+    },
+    {
+      "from": "bc-council-audit-security",
+      "to": "bc-security-audit",
+      "relation": "loads",
+      "required": true,
+      "when": "every council security audit",
+      "source": "concepts/bc-council-audit-security/body/SKILL.md",
+      "reason": "Recon, Output gate (including the approved run folder), execution boundary, fresh verification, JSON records, validator and report have one home in bc-security-audit."
+    },
+    {
+      "from": "bc-council-audit-security",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council security audit",
+      "source": "concepts/bc-council-audit-security/body/SKILL.md",
+      "reason": "Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode."
+    },
+    {
+      "from": "bc-council-audit-security",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "filing into a work pipeline",
+      "source": "concepts/bc-council-audit-security/body/SKILL.md",
+      "reason": "Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule."
+    },
+    {
+      "from": "bc-council-challenge-plan",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council plan challenge",
+      "source": "concepts/bc-council-challenge-plan/body/SKILL.md",
+      "reason": "Roster, map, passes, merge, fallbacks and cleanup have one home in bc-council-chain."
+    },
+    {
+      "from": "bc-council-challenge-plan",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council plan challenge",
+      "source": "concepts/bc-council-challenge-plan/body/SKILL.md",
+      "reason": "Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode."
+    },
+    {
+      "from": "bc-council-challenge-plan",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "every council plan challenge",
+      "source": "concepts/bc-council-challenge-plan/body/SKILL.md",
+      "reason": "Asking the owner one question at a time, recommended answer first, has one home in grilling."
+    },
+    {
+      "from": "bc-council-challenge-plan",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "after the owner's answers are written into the plan",
+      "source": "concepts/bc-council-challenge-plan/body/SKILL.md",
+      "reason": "Slicing runs in bc-draft-to-ready's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "after scaffolded filing when planning follows",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
+      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "after filing into a project work pipeline",
+      "source": "concepts/bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers",
+      "reason": "Via bc-file-findings, or directly in its fallback: once its filing is committed it runs bc-draft-to-ready from a settled source on each work-drafts item it filed, passing the owner's filing answer and the report; bc-council-find-bugs inherits this through bc-find-bugs §5."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "selecting a queue when the planner's fallback tasks.md exists",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#choose-the-source",
+      "reason": "The planner's fallback tasks.md is planning-only, not a drain queue; report it as alternate work when neither supported source exists."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-ready-to-done/body/source-issues.md#select",
+      "reason": "Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "work-item source",
+      "source": "concepts/bc-ready-to-done/body/source-work-items.md#eligibility",
+      "reason": "Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "the unit needs a dependency the project lacks",
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "The builder adds only dependencies the item names, which bc-draft-to-ready records in a `Dependencies:` line after asking the owner. Adequate existing Level 2 evidence needs no new dependency or waiver; only a line marked as the owner's answer can waive a required level."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "bounded agent-decided replanning on an in-scope work item",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#bounded-replanning",
+      "reason": "Hands off only the replanning procedure in bc-draft-to-ready to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "a work item's Dependencies line records an explicit Level 2 waiver",
+      "source": "concepts/bc-tdd/body/SKILL.md#test-levels",
+      "reason": "A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "project has a Where things go table",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder."
+    },
+    {
+      "from": "bc-performance-guardrails",
+      "to": "bc-design",
+      "relation": "adapts",
+      "required": true,
+      "source": "concepts/bc-performance-guardrails/CONCEPT.md#design-decisions-2026-11-25",
+      "reason": "Copies design-framework.md's page model (read the project page first, copy the scaffold text when missing, agent's choice the owner may change, page line in the same commit) for limits and checks; design-consistency checks stay on the design page."
+    },
+    {
+      "from": "bc-performance-guardrails",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "using the default because the project has no guardrail home",
+      "source": "concepts/bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page",
+      "reason": "Only the default guardrails page uses the scaffold template; the project’s established home takes precedence."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "visible-layout scaffold writes docs/guardrails/README.md",
+      "source": "concepts/bc-setup-project/body/scaffold.py",
+      "reason": "The generated guardrails README names the bc-performance-guardrails skill as its method and restates only the project-facing summary (who chooses, check kinds, ratchet)."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "diagnosing a slowdown before changing code",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md#phase-1-—-build-a-feedback-loop",
+      "reason": "Target agreement and the pre-regression speed fallback live in targets.md."
+    },
+    {
+      "from": "bc-optimize-code",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "setting a stop value before the first iteration",
+      "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
+      "reason": "Target agreement and the no-stop-value budget fallback live in targets.md."
+    },
+    {
+      "from": "bc-optimize-code",
+      "to": "bc-performance-guardrails",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "baselining a metric; keeping a change in a project with a guardrail for that metric",
+      "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
+      "reason": "Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home."
+    },
+    {
+      "from": "bc-performance-guardrails",
+      "to": "bc-optimize-code",
+      "relation": "hands_off",
+      "required": false,
+      "source": "concepts/bc-performance-guardrails/body/measuring.md",
+      "reason": "measuring.md names bc-optimize-code as the improvement loop that uses the same method; a verified improvement tightens the limit."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-teach",
+      "relation": "loads",
+      "required": false,
+      "when": "learning workspace and the owner wants tutoring records",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "Multi-session tutoring records come from the bc-teach skill."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-codebase-docs",
+      "relation": "loads",
+      "required": false,
+      "when": "the diff touches a README, docs page, architecture page or contract JSDoc",
+      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-scopes",
+      "reason": "Reviewers check source-tree documentation against the diff."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-codebase-docs",
+      "relation": "loads",
+      "required": false,
+      "when": "the diff touches a README, docs page, architecture page or contract JSDoc",
+      "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
+      "reason": "The standards reviewer flags stale or change-narrating docs."
+    },
+    {
+      "from": "bc-swarm",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": true,
+      "when": "worker and review packets for code changes",
+      "source": "concepts/bc-swarm/body/SKILL.md#what-bc-swarm-packets-add",
+      "reason": "Packets carry tdd's Test levels rules; the body names the skill instead of linking into its folder."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": true,
+      "when": "reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels",
+      "source": "concepts/bc-code-review/body/SKILL.md#2-review-independently",
+      "reason": "Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder."
+    },
+    {
+      "from": "bc-durable-subagents",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-durable-subagents/body/SKILL.md",
+      "reason": "Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-code-review/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-optimize-code",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-optimize-code/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-safe-runs",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "a project has a Step costs table",
+      "source": "concepts/bc-safe-runs/CONCEPT.md#design-decisions",
+      "reason": "Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md",
+      "reason": "Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "writing the pre-launch manifest when a Schedule is needed, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
+      "reason": "Safe Runs owns the pre-launch Schedule format, the storage and worktree-removal rules, and the local heavy-job budget. Dispatch carries any applicable limit into worker briefs; without the skill it retains the storage fallback and checks headroom for one shared local heavy-job slot."
+    },
+    {
+      "from": "bc-executing-plans",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-executing-plans/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-executing-plans",
+      "to": "bc-writing-plans",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "running the plan's verification and checkpoints",
+      "source": "concepts/bc-executing-plans/CONCEPT.md#design-decisions",
+      "reason": "The plan names each targeted check, one shared whole-result check, any baseline needed for comparison, and the project's checkpoint. The executor uses these without imposing a test runner or commit cadence."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-writing-plans",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "sharing landing-check evidence with plan workers",
+      "source": "concepts/bc-subagent-driven-development/CONCEPT.md#design-decisions",
+      "reason": "Workers reuse the plan’s shared landing-check evidence, which may come from a whole-result check other than a full suite."
+    },
+    {
+      "from": "bc-writing-plans",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-writing-plans/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-tdd/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-finishing-development-branch",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-finishing-development-branch/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-using-git-worktrees",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-using-git-worktrees/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-find-bugs/body/SKILL.md#3-reproduce",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-council-find-bugs",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "launching the reproduction worker",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md#reproduction",
+      "reason": "The reproduction worker gets bc-safe-runs in its skill list and its packet line in the task, since children do not load skills on their own."
+    },
+    {
+      "from": "bc-council-find-bugs",
+      "to": "bc-durable-subagents",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "launching the reproduction worker",
+      "source": "concepts/bc-council-find-bugs/body/SKILL.md#reproduction",
+      "reason": "The reproduction worker's skill list repeats the worker's default skills because a launch skill list replaces them on Pi; the why for that has one home in bc-durable-subagents' Pi mechanics (pi.md)."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "running tests, making scratch folders, full suites, worktrees, workers or worktree removal",
+      "source": "concepts/bc-prototype/body/SKILL.md#rules",
+      "reason": "Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update."
+    },
+    {
+      "from": "bc-safe-runs",
+      "to": "agent-kernel",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "any invocation",
+      "source": "concepts/bc-safe-runs/body/SKILL.md",
+      "reason": "The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line."
+    },
+    {
+      "from": "bc-safe-runs",
+      "to": "bc-using-git-worktrees",
+      "relation": "loads",
+      "required": false,
+      "when": "removing a worktree or deleting its branch",
+      "source": "concepts/bc-safe-runs/body/SKILL.md#removing-a-worktree-or-branch",
+      "reason": "The full removal recipe (resolved conflict picks, branch deletion) stays in bc-using-git-worktrees section Cleanup; the module states the proof rule and names that section."
+    },
+    {
+      "from": "bc-swarm",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "every launch and every recovery of a prior run",
+      "source": "concepts/bc-swarm/body/SKILL.md",
+      "reason": "Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture."
+    },
+    {
+      "from": "bc-council-mode",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "every council launch and every advisor pass",
+      "source": "concepts/bc-council-mode/body/SKILL.md",
+      "reason": "The council uses shared manifest, async, recovery and read-only capture rules on each launch and resume. Council schemas and relays stay local; the fallback saves full advisor results without a child write demand."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "dispatching implementers and reviewers",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md",
+      "reason": "Dispatch uses shared durability, including writer checkpoints and complete read-only replies for review and re-review. The body keeps a standalone fallback; review ordering and formats stay local."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "every parallel dispatch",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md",
+      "reason": "Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "every drain run before queue selection or waiting on the owner",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "reason": "The drain uses shared run folder, manifest, async, worker deadline and checkpoint (including fixes), and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-durable-subagents",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "checking whether a pending decision can be taken without waiting on the owner",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#owner-instructions-and-decisions",
+      "reason": "The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver."
+    },
+    {
+      "from": "bc-security-audit",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "before the first fresh reviewer launch in a full audit",
+      "source": "concepts/bc-security-audit/body/SKILL.md",
+      "reason": "Fresh reviewer launches use shared reply-only capture and the parent-save fallback within the audit's own Output gate; the coordinator still owns the audit records."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "before launching the fresh reviewer after owner approval",
+      "source": "concepts/bc-work-sync/body/SKILL.md",
+      "reason": "The single read-only reviewer returns its full review for shared harness capture or parent save in the fallback; owner review launches nothing."
+    },
+    {
+      "from": "bc-find-bugs",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner answers the filing question",
+      "source": "concepts/bc-find-bugs/body/SKILL.md#5-file-after-the-owner-answers",
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner picks findings",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
+      "reason": "Uses the shared filing rules and the project's existing findings home; the fallback applies the same pick gate and retains scaffold numbering and checks when mapped."
+    },
+    {
+      "from": "bc-council-audit-security",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "with a work pipeline after the owner picks which findings to file",
+      "source": "concepts/bc-council-audit-security/body/SKILL.md#report-and-filing",
+      "reason": "Uses the shared pick, numbering, index and planning rules. Only picked findings are filed; unpicked and reviewer-rejected candidates stay in the audit run folder. Without a pipeline, nothing is filed outside that folder."
+    },
+    {
+      "from": "bc-self-improve",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": false,
+      "when": "a picked proposal becomes later work in a project with a work pipeline",
+      "source": "concepts/bc-self-improve/body/SKILL.md#decisions-record",
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": false,
+      "when": "the verdict becomes project work",
+      "source": "concepts/bc-prototype/body/SKILL.md#handoff-to-the-bc-loop",
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
+    },
+    {
+      "from": "bc-council-challenge-plan",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": false,
+      "when": "the owner accepts an objection but wants it handled outside the plan",
+      "source": "concepts/bc-council-challenge-plan/body/SKILL.md#grill-and-plan-edits",
+      "reason": "Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements."
+    },
+    {
+      "from": "bc-file-findings",
+      "to": "bc-draft-to-ready",
+      "relation": "loads",
+      "required": true,
+      "when": "after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning",
+      "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
+      "reason": "Runs bc-draft-to-ready in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled."
+    },
+    {
+      "from": "bc-wiki-maintain",
+      "to": "bc-teach",
+      "relation": "loads",
+      "required": true,
+      "when": "teach adapter marker present",
+      "source": "concepts/bc-wiki-maintain/body/SKILL.md#teach-adapter-boundary",
+      "reason": "bc-teach's HOSTING.md is the one home for the marker rule and the teach-owned path maps that host maintenance must leave alone."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-teach",
+      "relation": "loads",
+      "required": true,
+      "when": "changing the generated teach adapter",
+      "source": "concepts/bc-setup-project/body/SKILL.md#learning-archetype-adapter",
+      "reason": "bc-teach's HOSTING.md is the one home for the marker and path maps the scaffold's adapter text must match."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": true,
+      "when": "a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#per-task-loop",
+      "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": true,
+      "when": "assigning review scope, routing blockers or considering rework",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#independent-lean-review-and-bounded-rework",
+      "reason": "bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": false,
+      "when": "independent plan check during bounded replanning",
+      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-plan-check-bounded-replanning",
+      "reason": "The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a review loop stops for replanning in a project with work items",
+      "source": "concepts/bc-code-review/CONCEPT.md",
+      "reason": "Returns a ready item to work-drafts on a replan stop, leaving an active item in place, and writes the `Replanning:`, `Rounds:` and superseded-step lines and Replan notes under the scaffold's work-item rules."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "a review loop stops for replanning",
+      "source": "concepts/bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing",
+      "reason": "Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the approved ideas review promoted work items",
+      "source": "concepts/bc-work-sync/body/SKILL.md#after-the-owner-approves",
+      "reason": "Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-ready-to-done",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a packet removes or renames a user-visible name",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
+      "reason": "The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "integration changes or reverts a planned or recorded decision",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#parent-responsibilities",
+      "reason": "The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "before the first tester launch",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#roles",
+      "reason": "Run folder, manifest and per-agent artifacts have one home in bc-durable-subagents."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "setting up throwaway profiles and scratch",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#1-set-up-a-disposable-world",
+      "reason": "Scratch folders and cleanup have one home in bc-safe-runs."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "filing after the owner picks",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
+      "reason": "Filing rules have one home in bc-file-findings."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-design",
+      "relation": "loads",
+      "required": false,
+      "when": "judging a visual or wording finding",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
+      "reason": "UI critique principles have one home in bc-design."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "before local runs for measurement",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#1-explore-measure-then-read",
+      "reason": "Storage-safe scratch and measurement rules have one home in bc-safe-runs."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner picks candidates to explore",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#4-grill-chosen-candidates",
+      "reason": "Resolving open constraints for chosen candidates before filing runs through bc-grilling."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "filing chosen, rejected and remaining candidates",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Filing rules, numbering, work_index checks and planning handoff live in bc-file-findings."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-optimize-code",
+      "relation": "hands_off",
+      "required": true,
+      "when": "filing a Hot-path tuning candidate",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Filed Hot-path items embed bc-optimize-code's bounded measured keep/revert loop."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-performance-guardrails",
+      "relation": "hands_off",
+      "required": true,
+      "when": "naming the check per card and closing every filed performance item",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#5-file-every-finding-projects-with-the-table",
+      "reason": "Guardrail classification and ratcheting in the project's existing guardrail home (or the default page) have one home in bc-performance-guardrails."
+    },
+    {
+      "from": "bc-audit-performance",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "planning filed Structural refactor items",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#2-ground-each-candidate-in-evidence",
+      "reason": "Structural refactors are sliced through bc-draft-to-ready after filing."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-council-chain",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Shared council roster, map, two-pass merge, fallbacks and cleanup live in bc-council-chain. Unexamined advisor views contribute neither confirmation nor dispute; the performance audit keeps its full-roster denominator."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-audit-performance",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Journey targets, local measurement, categories and type lenses, evidence tiers, report format default and exceptions, grilling and filing live in bc-audit-performance."
+    },
+    {
+      "from": "bc-council-audit-performance",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "every council performance audit",
+      "source": "concepts/bc-council-audit-performance/body/SKILL.md",
+      "reason": "Advisor launching, relaying, resuming and pass cap live in bc-council-mode."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-setup-project",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the project has no checks",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md",
+      "reason": "Setup owns adding checks when there are none; the audit does not design a first gate."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-safe-runs",
+      "relation": "loads",
+      "required": true,
+      "when": "before timing a normal project check without recorded durations",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#1-explore-the-records",
+      "reason": "The existing run-safety contract applies to the single timing run."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": true,
+      "when": "after the owner picks candidates with open constraints",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#4-grill-chosen-candidates",
+      "reason": "Grilling resolves cadence and coverage trade-offs before filing."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-file-findings",
+      "relation": "loads",
+      "required": true,
+      "when": "filing after the owner picks",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
+      "reason": "Filing owns work roles, numbering and planning; audit-tests-and-ci supplies Kind, Source and evidence."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "many linked decisions need sequencing",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow",
+      "reason": "Linked choices are mapped in map mode instead of filing disconnected work."
+    },
+    {
+      "from": "agent-kernel",
+      "to": "bc-safe-runs",
+      "relation": "hands_off",
+      "required": false,
+      "when": "multi-step work with a time sink",
+      "source": "concepts/agent-kernel/body/AGENT-KERNEL.md",
+      "reason": "The reworded kernel principle stands alone and points to Safe Runs for the optional Schedule format."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "the Standards reviewer judges whether the amount built is warranted",
+      "source": "concepts/bc-code-review/body/SKILL.md",
+      "reason": "An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding."
+    },
+    {
+      "from": "bc-prompting-agents",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "before adding a rule",
+      "source": "concepts/bc-prompting-agents/body/SKILL.md",
+      "reason": "A new rule is weighed against what it buys; a sentence in an existing rule, or nothing, often pays better."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-idea-to-draft",
+      "relation": "loads",
+      "required": false,
+      "when": "survey mode, when the request asks to read the ideas, in the main checkout",
+      "source": "concepts/bc-draft-to-ready/body/survey.md",
+      "reason": "The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "weighing each planned item, and every survey candidate",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder."
+    },
+    {
+      "from": "bc-code-review",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "independent plan check of a plan from bc-draft-to-ready",
+      "source": "concepts/bc-code-review/body/SKILL.md#independent-check-before-plan-handoff",
+      "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before."
+    }
+  ]
+}
