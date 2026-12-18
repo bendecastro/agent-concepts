@@ -3,6 +3,7 @@
 Why: The owner's private helpers check provider quota and launch wide fan-outs in waves. No public body tells a stranger to check remaining provider usage before launching many children, so a fan-out can stall half-launched (PUBLIC-GAP). The private routing rule's evidence: on 2026-12-16 six plan checks launched together all failed on the session limit, and the run stood still for ninety minutes.
 Done when: `bc-durable-subagents` rule 2 says, generically, to check remaining provider usage by the harness's own means before a wide fan-out on one provider, and to launch a first wave and widen only after it succeeds when usage is low or cannot be seen; a dry-run pressure test holds with blind failing.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:15 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/concepts-overlays-helpers.md)
