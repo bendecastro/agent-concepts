@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested
-tested: 2026-12-10
+test_status: partial # 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: 2026-08-21
 ---
 # Concept: handoff

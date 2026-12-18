@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial
-tested: 2026-11-04
+test_status: partial # 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-explain-visually

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # slicing-quiz removal 2026-11-24 untested
-tested: 2026-07-16
+test_status: partial # slicing-quiz removal 2026-11-24 untested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-to-tickets

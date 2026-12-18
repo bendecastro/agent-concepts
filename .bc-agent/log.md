@@ -3455,3 +3455,6 @@ Exit code before commit (kernel, 112 lines kept), real-sample fixtures (bc-tdd),
 
 ## [2026-12-18] implement | 284 stale reference cleanup
 run-pressure.py resume rules now read body/resume.md and the qmd prior-art expectation is gone; bc-handoff notes qmd as retired history; retrieval benchmark scripts say qmd is retired and their measurements are historical. The four ideas lines were already absent from work/0-ideas.md.
+
+## [2026-12-18] lint | 287 clear stale-test hits
+Reading checks clear 11 concepts whose post-test body edits are mechanical (audit-performance, brainstorming, diagnosing-bugs, domain-modeling, explain-visually, handoff, obsidian-bases, obsidian-markdown, plain-language, teach, to-tickets); 8 with new rule branches are parked to item 288. body_freshness: HEAD-lookup failure is an error, filename dates need a digit boundary.

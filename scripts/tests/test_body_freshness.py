@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -168,6 +169,65 @@ class BodyFreshnessTests(unittest.TestCase):
                        check=True, capture_output=True, env={**os.environ, **GIT_ENV})
         [problem] = body_freshness.problems(shallow)
         self.assertIn("shallow", problem)
+
+    def test_head_lookup_failure_in_a_git_repo_is_a_lookup_error(self):
+        self.repo.concept("a", DAY[1])
+        self.repo.write("concepts/a/body/SKILL.md")
+        self.repo.commit(DAY[2])
+        real = subprocess.run
+
+        def broken_head(args, **kwargs):
+            if "HEAD" in args and "rev-parse" in args:
+                return subprocess.CompletedProcess(args, 128, "", "fatal: bad object HEAD")
+            return real(args, **kwargs)
+
+        with patch.object(body_freshness.subprocess, "run", broken_head):
+            [problem] = body_freshness.problems(self.root)
+        self.assertIn("cannot read body history", problem)
+        self.assertIn("bad object", problem)
+
+    def test_missing_git_executable_in_a_git_repo_is_a_lookup_error(self):
+        self.repo.concept("a", DAY[1])
+        self.repo.write("concepts/a/body/SKILL.md")
+        self.repo.commit(DAY[2])
+
+        def no_git(args, **kwargs):
+            raise FileNotFoundError(2, "No such file or directory", "git")
+
+        with patch.object(body_freshness.subprocess, "run", no_git):
+            [problem] = body_freshness.problems(self.root)
+        self.assertIn("cannot read body history", problem)
+        self.assertIn("git", problem)
+
+    def test_missing_git_executable_outside_a_repo_has_no_comparison(self):
+        plain = self.root.parent / "plain-no-git"
+        (plain / "concepts" / "a" / "body").mkdir(parents=True)
+        (plain / "concepts" / "a" / "CONCEPT.md").write_text(
+            f"---\ntested: {DAY[1]}\n---\n", encoding="utf-8")
+
+        def no_git(args, **kwargs):
+            raise FileNotFoundError(2, "No such file or directory", "git")
+
+        with patch.object(body_freshness.subprocess, "run", no_git):
+            self.assertEqual(body_freshness.problems(plain), [])
+
+    def test_filename_date_counts_only_as_a_whole_date(self):
+        """Invariant: a date in a results/reading-check filename counts iff no digit touches it."""
+        for prefix, suffix in itertools.product(["", "-", "_", "0", "x"], ["", "-rerun", "0", "1", "x"]):
+            with self.subTest(prefix=prefix, suffix=suffix), tempfile.TemporaryDirectory() as temp:
+                tests = Path(temp)
+                (tests / f"results{prefix}2026-01-05{suffix}.md").write_text("x\n", encoding="utf-8")
+                counted = not prefix[-1:].isdigit() and not suffix[:1].isdigit()
+                expected = date(2026, 1, 5) if counted else None
+                self.assertEqual(body_freshness._latest_result(tests), expected)
+
+    def test_two_digit_suffixed_results_file_does_not_clear_a_body_change(self):
+        self.repo.concept("a", DAY[1])
+        self.repo.write("concepts/a/body/SKILL.md")
+        self.repo.commit(DAY[2])
+        self.repo.write("concepts/a/tests/results-2026-01-050.md")
+        self.repo.commit(DAY[3])
+        self.assertEqual(self.stale_names(), {"a"})
 
     def test_git_failure_is_a_lookup_error(self):
         self.repo.concept("a", DAY[1])

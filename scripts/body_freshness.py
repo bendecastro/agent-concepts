@@ -20,6 +20,8 @@ from datetime import date
 from pathlib import Path
 
 ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# A filename date counts only as a whole date: no digit may touch it (results-2026-01-050.md is not 2026-01-05).
+FILE_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
 
 
 def _day(text: str | None) -> date | None:
@@ -41,18 +43,30 @@ def _latest_result(tests: Path) -> date | None:
     for path in tests.rglob("*.md"):
         below = path.relative_to(tests).as_posix()
         if "results" in below or "reading-check" in below:
-            days += [d for d in map(_day, ISO_DATE.findall(path.name)) if d]
+            days += [d for d in map(_day, FILE_DATE.findall(path.name)) if d]
     return max(days, default=None)
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=root, text=True, errors="replace", capture_output=True)
+    try:
+        return subprocess.run(["git", *args], cwd=root, text=True, errors="replace", capture_output=True)
+    except OSError as error:  # No git executable: a lookup failure, not a crash.
+        return subprocess.CompletedProcess(["git", *args], 127, "", f"git is not available: {error}")
+
+
+def _unborn_head(root: Path) -> bool:
+    """HEAD names a branch that does not exist yet (a fresh repository), as opposed to a broken HEAD."""
+    ref = _git(root, "symbolic-ref", "-q", "HEAD")
+    return ref.returncode == 0 and _git(root, "show-ref", "--verify", "-q", ref.stdout.strip()).returncode == 1
 
 
 def _body_days(root: Path) -> tuple[dict[str, date], str | None]:
     """Newest body author day per concept, or a lookup error. Outside Git or before the first commit: no days."""
-    if _git(root, "rev-parse", "--verify", "-q", "HEAD").returncode:
-        return {}, None
+    head = _git(root, "rev-parse", "--verify", "-q", "HEAD")
+    if head.returncode:
+        if not (root / ".git").exists() or _unborn_head(root):
+            return {}, None
+        return {}, f"cannot read body history: {head.stderr.strip() or 'HEAD does not resolve'}"
     shallow = _git(root, "rev-parse", "--is-shallow-repository")
     if shallow.returncode:
         return {}, f"cannot read body history: {shallow.stderr.strip()}"

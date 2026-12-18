@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun
-tested: 2026-12-10
+test_status: partial # 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs

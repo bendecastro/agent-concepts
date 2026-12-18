@@ -4,6 +4,9 @@ Why: Item 269 made `scripts/release_check.py` fail when a concept's body changed
 Done when: `python3 scripts/release_check.py --no-personal-terms` reports no stale-test problem, each cleared concept has one dated reading-check file that names the body commits since its tested date and why they need no pressure test (or the item records which need one and parks only those), and the two Minor findings from 269's review are fixed with tests.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:26 UTC
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: chore
 Source: 269 closeout (landed locally at 7451b7bf) (drain 2026-12-18); driver decision recorded in the run manifest
@@ -26,6 +29,8 @@ Weight: a release blocked by 19 records → one reading-check file per concept, 
 - [x] Write the records and fix the two findings. Blocked by: nothing. Stories: 1–3.
   Done when the reading-check files and status updates exist; `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR; `python3 -m pytest scripts/tests/test_body_freshness.py scripts/tests/test_release_check.py` passes; `python3 scripts/release_check.py --no-personal-terms` lists no stale-test problem except concepts still being changed by other items in the drain (name them) and those listed under requirement 2; `.bc-agent/log.md` has one entry.
   Out of scope: pressure tests, changing body text, changing the freshness rule.
+  Review: changes requested by bc-drain-reviewer (combined, round 1) 2026-12-18; driver applied the bookkeeping fixes
+  Review: approved by bc-drain-reviewer (combined, round 2) 2026-12-18
 
 ## Schedule: no slow steps
 

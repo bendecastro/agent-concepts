@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md); 2026-12-10 release audit: discovery-driven proposal held after one wording retry on Terra low (tests/pressure-glossary-discoverability-results-2026-12-10.md).
-tested: 2026-12-10
+test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md); 2026-12-10 release audit: discovery-driven proposal held after one wording retry on Terra low (tests/pressure-glossary-discoverability-results-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-domain-modeling

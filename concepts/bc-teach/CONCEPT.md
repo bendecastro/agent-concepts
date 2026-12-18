@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run
-tested: 2026-12-10
+test_status: partial # 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-18
 deployed: 2026-06-12
 ---
 # Concept: teach
