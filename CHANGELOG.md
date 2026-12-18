@@ -9,8 +9,6 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
-## [0.17.0] - 2026-12-18
-
 ### Renamed
 
 <a id="bc-triage-rename"></a>
@@ -607,8 +605,7 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.17.0...HEAD
-[0.17.0]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...v0.17.0
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...HEAD
 [0.16.8]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...v0.16.8
 [0.16.7]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...v0.16.7
 [0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
