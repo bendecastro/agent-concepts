@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [284-stale-reference-cleanup](1-drafts/284-stale-reference-cleanup.md) | draft | — | — | Four ideas-file lines record small leftovers from earlier work: three from retiring `bc-qmd` (item 266, one of them in) and one more in `concepts/bc-pipeline-t… | 0/1 |
+| 1 | [284-stale-reference-cleanup](1-ready/284-stale-reference-cleanup.md) | ready | — | — | Four ideas-file lines record small leftovers from earlier work: three from retiring `bc-qmd` (item 266, one of them in) and one more in `concepts/bc-pipeline-t… | 0/1 |
 | 2 | [274-one-sentence-rules-batch](1-drafts/274-one-sentence-rules-batch.md) | draft | — | — | Four self-improve findings (2026-12-15 and 2026-12-16) each need one sentence, not a mechanism. | 0/1 |
 | 3 | [269-flag-bodies-changed-after-tested](1-drafts/269-flag-bodies-changed-after-tested.md) | draft | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
 | 4 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). | 0/1 |
