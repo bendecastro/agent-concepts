@@ -20,6 +20,7 @@ from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 
+import body_freshness
 import host_paths
 import install_packs
 import kernel_package
@@ -580,6 +581,12 @@ def lint_plugin_manifests(issues: list[Issue]) -> None:
 def lint_release_versions(issues: list[Issue]) -> None:
     for error in release_check.version_problems(ROOT):
         issues.append(Issue("ERROR", f"release versions: {error}"))
+
+
+def lint_body_freshness(issues: list[Issue], root: Path | None = None) -> None:
+    # A warning here and a release_check.py error: evidence can still be supplied before release.
+    for problem in body_freshness.problems(root or ROOT):
+        issues.append(Issue("WARN", problem))
 
 
 def lint_public_skills(issues: list[Issue]) -> None:
@@ -1287,6 +1294,7 @@ def main() -> int:
     lint_concepts(issues, index)
     lint_skill_documentation(issues)
     lint_status(issues)
+    lint_body_freshness(issues)
     lint_status_doc(issues)
     lint_relationships(issues)
     lint_public_skills(issues)

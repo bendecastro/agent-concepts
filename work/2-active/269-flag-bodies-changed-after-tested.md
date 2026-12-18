@@ -4,6 +4,9 @@ Why: The 0.16.7 audit found six rule changes committed after their concepts' `te
 Done when: `scripts/lint.py` warns, and `scripts/release_check.py` fails, when a concept's `body/` has a commit later than its `tested:` date and no results file dated on or after it exists; each branch has a test that was watched failing; per-run cost stays under a second.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:13 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: tooling
 Source: self-improve, private reflection report 2026-12-15-agent-concepts-drain-release.md (proposal 1), the owner's pick 2026-12-15
@@ -26,10 +29,11 @@ Keep existing never/not-run, malformed status and deployment checks. No commit f
 
 ## Steps
 
-- [ ] Surface the same stale body in lint and release checks. Blocked by: nothing. Stories: 1–2.
+- [x] Surface the same stale body in lint and release checks. Blocked by: nothing. Stories: 1–2.
   Done when a fixture whose body commit is authored day 1, committed day 2 (rebased) and tested day 1 produces no finding; both entry points use one rule, lint stays nonblocking for this warning alone and release exits nonzero with or without a tag and with or without the personal-term scan. Watch tests fail first for each branch. Use dated temporary Git commits and a comparison table crossing earlier/equal/later body and result dates plus absent, unrelated, nested and malformed evidence, unchanged body after unrelated commits, missing history and lookup failure. Record added wall time on this corpus (under one second per invocation) and any existing hits.
   Also: `docs/guides/releasing.md` step 5 names the new failure and how to clear it; every current hit is listed in `## Outcome` with concept, body date and tested date, and if any exist, one work item that owns clearing them is filed and named in the log entry.
   Out of scope: changing frontmatter or results, judging test content, replacing the release audit, and detecting same-day or uncommitted changes.
+  Review: approved by bc-drain-reviewer (tier-1) 2026-12-18
 
 ## Notes
 

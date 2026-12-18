@@ -9,6 +9,8 @@ same version, CHANGELOG.md to have an entry for it, and the README's Install sec
 that tag and no other, to show the unpinned Pi install from npm (`pi install npm:agent-concepts`,
 which `pi update --extensions` moves to each release promoted to `latest`), and to pin npm only to
 this version. A release also rejects unreleased migration markers in staged concept bodies.
+Every run, tagged or not, fails on a concept body committed after its `tested:` date with no
+results file dated on or after it (`body_freshness.py`).
 Exit 1 on any problem.
 """
 
@@ -23,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import body_freshness  # noqa: E402
 import plugin_manifests  # noqa: E402
 
 CHANGELOG = "CHANGELOG.md"
@@ -167,7 +170,7 @@ def main(argv: list[str] | None = None, root: Path = ROOT) -> int:
         print("usage: release_check.py [--no-personal-terms] [vMAJOR.MINOR.PATCH]", file=sys.stderr)
         return 2
     tag = args[0] if args else None
-    problems = version_problems(root, tag)
+    problems = version_problems(root, tag) + body_freshness.problems(root)
     if not skip_personal_terms:
         import lint  # Local import: lint imports release_check for version checks.
         issues = []

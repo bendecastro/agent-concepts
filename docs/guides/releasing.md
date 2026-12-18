@@ -95,6 +95,12 @@ removal version.
    README's Install section does not name the tag or still names another one, does not show
    the unpinned `pi install npm:agent-concepts`, or pins `npm:agent-concepts@` or `npx -y agent-concepts@` to another version.
    It rejects `Arrived in: unreleased` markers in staged concept bodies.
+   It fails, with or without a tag, on `stale test: <concept> body changed <date> after tested
+   <date>`: a commit touched that concept's `body/` on a later day than its `tested:` date and
+   its `tests/` holds no results (or `reading-check`) Markdown file dated on or after the body
+   date. Clear it by rerunning the test and filing its dated results file, then updating
+   `tested:`. A shallow clone cannot be checked and fails too; fetch full history. Lint reports
+   the same finding as a warning.
    It also scans the private personal-terms list (`AGENT_CONCEPTS_PERSONAL_TERMS` overrides
    `~/.config/agent-concepts/personal-terms.txt`) and fails if missing or the scan reports
    errors or cannot complete; lint's warning-only matches remain warnings. Stage your release
