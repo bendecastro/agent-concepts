@@ -96,7 +96,7 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 - `/bc-setup-project` gets the project ready for agents.
 
 **For each idea**
-- `/bc-idea-to-draft` turns a new idea, from chat, your ideas file or a GitHub issue, into a draft worth planning, or keeps, parks or drops it with a reason.
+- `/bc-idea-to-draft` turns a new idea (from chat, ideas file or a GitHub issue) into a draft.
 - `/bc-draft-to-ready` settles open questions and turns the draft into planned work.
 - `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
 - `/bc-ready-to-done` to build while you are away.
@@ -138,9 +138,7 @@ flowchart TD
     improve -- "#nbsp;better skills and checks#nbsp;" --> build
 ```
 
-When a bug gets out, fix it, then ask what would have caught it: a test, a guardrail or a change to a skill? Add that too. That is how both your checks and the product get better.
-
-**What you get out is what you put in.** The quality of what you ship follows the care you put into it. This factory is not a button that turns ideas into finished software: the skills do the work you ask for, and only that. If you never run `/bc-audit-performance`, nobody measures speed, and your product will not become fast by accident. If you never use and test what you ship, nobody notices what is awkward or broken, and you will ship slop. Choose the checks that matter for your project, run them on the rhythm above, and use your own product every day.
+**What you get out is what you put in.** The quality of what you ship follows the care you put into it. This factory is not a button that turns ideas into finished software: the skills do the work you ask for, and only that. If you never run `/bc-audit-performance`, nobody measures speed, and your product will not become fast by accident. If you never use and test what you ship, you will ship slop. And when a bug gets out anyway, fix it, then ask what would have caught it (a test, a guardrail or a change to a skill) and add that too. That is how both your checks and the product get better.
 
 <br>
 
