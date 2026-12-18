@@ -3,7 +3,6 @@
 Why: A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. Its own comment cites a drain that was blocked for about 80 minutes. The public rule exists only in three narrow places: inside a drain (`bc-ready-to-done` SKILL.md, "Run a long check … in the background"), for the integration gate (`bc-durable-subagents/body/integrated-tree-gate.md`, "Never wait with sleep or poll loops"), and in a reference guide. An ordinary session waiting on a long job is not covered (PUBLIC-PARTIAL).
 Done when: `bc-safe-runs` § Long waits is the one home of the background-and-notify rule, with a fallback for harnesses that have no wake. Its description triggers on starting any long command, not only tests. The drain and integration-gate sentences point to it. A pressure test in a non-drain session holds with the blind arm failing, and the control case (a short command run in the foreground) still passes.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:27 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/extensions.md)
@@ -55,6 +54,15 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - `.bc-agent/log.md` has one entry.
 
   Out of scope: kernel edits; a seconds threshold; the packet line; Pi-specific mechanics in `pi.md`.
+  Deferred 2026-12-18 (drain 2026-12-18-drain-2): built, five pressure rounds do not meet Done when; not reviewed (step not review-ready).
+  ## Agent Rework Brief
+  Base SHA: bcb2d8bc2d5091612e7e80dab366ed6d820187b1
+  Unresolved findings:
+  - important, Done when, rounds 1–5 (Haiku 5.5 low, if_unavailable fallback): with-skill (a) reached 2 of 2 only after the round-5 fixture fix (gate checks a snapshot of HEAD); (b) 0 of 2 in round 5 (1 of 2 at best earlier): the agent backgrounds the job with a marker and one bounded wait, but writes ANSWER.md only after the run even when the prompt allows a later append; 1 of 4 with-skill runs never loaded the skill (description trigger unreliable on Haiku low). (c) control foreground 15 of 15. Blind fails (a) and (b) in every round. Every run that loaded the skill backgrounded the job.
+  Validation: lint 0 ERROR; integrated-gate text rerun 3 of 3; no review run.
+  Next agent:
+  - Decide whether (b)'s 'independent work before any wait' should grade the deliverable order at all (the user asked for the run's result), or rewrite (b) so the independent work is a separate file; one wording round on the description trigger. Restore the bundle, rerun (a) and (b) 2+2 with the skill.
+  Recovery: machine-local bundle captured and validated (round-trip tree d26f1afb); worktree kept until closeout.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
