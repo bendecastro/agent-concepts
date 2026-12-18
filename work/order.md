@@ -23,3 +23,4 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 293-offloaded-gate-skips-host-deploy-checks
 6. 294-releases-are-publishing
 6. 295-weigh-additions-home-code-and-reviewer
+6. 296-survey-mode-misses

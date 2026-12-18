@@ -33,6 +33,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 7 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; when the gate runs… | — |
 | 8 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing.md) | draft | — | — | on 2026-12-18 a drain released on its own because a project instruction said to release "without asking" and the owner's policy had an allow rule for release t… | — |
 | 9 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
+| 10 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed by owner choice as partial on 2026-12-18 after two replans and a review-cap hold. | — |
 
 - [Ideas](0-ideas.md): 21, no review recorded
 - [Done](3-done/): 203
