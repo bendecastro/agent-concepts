@@ -3498,3 +3498,6 @@ Deployed as test_status partial by the owner's explicit exception to the Test ru
 
 ## [2026-12-18] implement | rename stations to bc-draft-to-ready and bc-ready-to-done (286)
 `bc-plan-to-pipeline` → `bc-draft-to-ready` and `bc-pipeline-to-done` → `bc-ready-to-done` (decision 0006, amends 0004): folders moved, live references rewritten by script, old names plus `bc-plan-to-issues`/`bc-drain-issues` kept as deploy aliases, stubs under `skills/`, CHANGELOG `### Renamed`. `bc-code-review`'s state-model check accepts both `Planned:` spellings; reading checks in both concepts. Deploy left to the driver after landing.
+
+## [2026-12-18] implement | offloaded gate skips host deploy checks (293)
+`scripts/lint.py`: `lint_deploy_symlinks` and `lint_status`'s missing-link check now classify each deploy link by the checkout it deploys from (parent resolved, as the deploy script's `is_own_link`). Links into another checkout give one WARN per deploy folder ("not checked here"); a missing link for a deployed concept only warns when no link deploys from the tree under test. Links into `ROOT` and private concepts keep the ERROR. Tests in `scripts/tests/test_lint_deploy_symlinks.py`.

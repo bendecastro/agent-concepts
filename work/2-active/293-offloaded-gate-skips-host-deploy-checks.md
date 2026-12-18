@@ -4,13 +4,15 @@ Why: Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint
 Done when: lint reports both host-home deploy checks as "not checked here" (one WARN per deploy folder for dangling links, and one WARN listing concepts for `lint_status`) when a link deploys from a checkout other than the tree under test. It still reports an ERROR for a dangling link, or a missing link for a deployed concept, when the link deploys from the tree under test. Unit tests cover both cases for both checks.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
+Rounds: 1 blocking review, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: code
 Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-drain-session.md, proposal 3)
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 2 blocking reviews, 0 replans
 Weight: about 10 minutes of false gate failures per offloaded run → a per-link checkout comparison inside the two existing lint checks, plus tests
 State model: none, lint reads symlinks and the tree path at run time; nothing is stored
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
@@ -39,9 +41,12 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Make both host-home checks checkout-aware, with tests. Blocked by: nothing. Stories: 1–4.
+- [x] Make both host-home checks checkout-aware, with tests. Blocked by: nothing. Stories: 1–4.
+  Notes: gate-log check (driver baseline-1, 2026-12-18): the offload host's errors were dangling links into its own checkouts (a current and an old-path checkout under home) for the new concepts bc-draft-to-ready, bc-ready-to-done, bc-idea-to-draft, plus the matching three `no deploy symlink` errors — so there `ROOT` (the copied tree) differs from the links' checkout. Worktree lint run reports the WARNs; the driver reruns lint from the main checkout after landing.
   Done when `python3 -m pytest scripts/tests/test_lint_deploy_symlinks.py` passes with the new cases; `python3 scripts/lint.py` reports 0 ERROR (from a worktree this passes trivially, so the driver reruns it from the main checkout after landing and records the result); AGENTS.md § Lint's "dangling deploy symlinks" wording still holds (update it in one clause if the meaning changed); `.bc-agent/log.md` has one entry.
   Out of scope: repointing old-path links (item 297); changing which folders are deploy folders; the offload wrapper.
+  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18 (round 1: test (f) did not fail with the parent unresolved; fixed)
+  Review: approved by pi · anthropic/claude-opus-5-5:medium (tier 1, round 2) 2026-12-18
 
 ## Schedule: no slow steps
 

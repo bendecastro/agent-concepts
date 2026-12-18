@@ -48,6 +48,27 @@ KNOWN_DEPLOY_DIRS = [
     Path.home() / ".claude" / "skills",
     Path.home() / ".pi" / "agent" / "skills",
 ]
+PRIVATE_CONCEPTS = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "agent-concepts" / "concepts"
+
+
+def link_checkout(link: Path) -> Path | None:
+    """The checkout a deploy link deploys from, or None for private-concept and other links.
+
+    Matches the deploy script's `is_own_link`: the deploy folder may sit behind a symlink and
+    relative targets are written from its real path, so resolve the parent, not the target.
+    """
+    target = Path(os.path.normpath(link.parent.resolve() / os.readlink(link)))
+    if target.name != "body" or target.parent.parent.name != "concepts":
+        return None
+    if target.parent.parent.resolve() == PRIVATE_CONCEPTS.resolve():
+        return None
+    return target.parent.parent.parent.resolve()
+
+
+def other_checkout(link: Path) -> Path | None:
+    """The link's checkout when it is not the tree under test (an offloaded gate, a worktree)."""
+    checkout = link_checkout(link)
+    return checkout if checkout is not None and checkout != ROOT.resolve() else None
 
 
 @dataclass
@@ -339,6 +360,11 @@ def lint_status(issues: list[Issue]) -> None:
     # applies only once this home has deployed at least one concept.
     concept_names = [p.name for p in concepts_dir.iterdir() if p.is_dir()]
     home_has_deploys = any((d / name).exists() for d in KNOWN_DEPLOY_DIRS for name in concept_names)
+    # When every checkout link deploys from another checkout, a missing link says nothing about this tree.
+    checkouts = {link_checkout(link) for d in KNOWN_DEPLOY_DIRS if d.exists() for link in d.iterdir() if link.is_symlink()}
+    checkouts.discard(None)
+    deploys_elsewhere = bool(checkouts) and ROOT.resolve() not in checkouts
+    not_checked_here = []
     for cdir in sorted(p for p in concepts_dir.iterdir() if p.is_dir()):
         concept = cdir / "CONCEPT.md"
         if not concept.is_file():
@@ -383,7 +409,13 @@ def lint_status(issues: list[Issue]) -> None:
             if live and deployed == "no":
                 issues.append(Issue("ERROR", f"{cdir.name}: deployed:no but a deploy symlink is live"))
             elif not live and deployed != "no":
-                issues.append(Issue("ERROR", f"{cdir.name}: deployed:{deployed} but no deploy symlink exists"))
+                if deploys_elsewhere:
+                    not_checked_here.append(cdir.name)
+                else:
+                    issues.append(Issue("ERROR", f"{cdir.name}: deployed:{deployed} but no deploy symlink exists"))
+    if not_checked_here:
+        issues.append(Issue("WARN", f"deploy links not checked here: they deploy from another checkout, the tree "
+                                    f"under test is {ROOT}: {', '.join(not_checked_here)}"))
 
 
 RANK = {"fail": 0, "not-run": 1, "partial": 2, "pass": 3}
@@ -717,8 +749,13 @@ def lint_deploy_symlinks(issues: list[Issue]) -> None:
     for deploy_dir in KNOWN_DEPLOY_DIRS:
         if not deploy_dir.exists():
             continue
+        elsewhere: dict[Path, int] = {}
         for link in deploy_dir.iterdir():
             if not link.is_symlink():
+                continue
+            if checkout := other_checkout(link):
+                # These links resolve against another checkout's concepts, so this tree cannot judge them.
+                elsewhere[checkout] = elsewhere.get(checkout, 0) + 1
                 continue
             raw = os.readlink(link)
             target = (link.parent / raw).resolve()
@@ -736,6 +773,10 @@ def lint_deploy_symlinks(issues: list[Issue]) -> None:
                 # Only warn for skills whose name matches a local concept; other skills may be unrelated.
                 if (ROOT / "concepts" / link.name).exists():
                     issues.append(Issue("WARN", f"deploy symlink for local concept points outside concepts/: {link} -> {raw}"))
+        if elsewhere:
+            checkouts = ", ".join(str(c) for c in sorted(elsewhere))
+            issues.append(Issue("WARN", f"{deploy_dir}: {sum(elsewhere.values())} deploy links not checked here: "
+                                        f"they deploy from {checkouts}, the tree under test is {ROOT}"))
 
 
 def display(path: Path) -> str:
