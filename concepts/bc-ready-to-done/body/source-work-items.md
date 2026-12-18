@@ -100,7 +100,7 @@ Replace only the range on that line, add an indented `Review note: reviewed as <
 Before parking a decision (`HUMAN_BLOCKED`), follow [Reread and apply](SKILL.md#owner-instructions-and-decisions). If the driver settles it, record it and continue without writing `Waiting on owner:` or parking the item. If the item still needs an owner decision, park it in one commit. A decision that blocks only a later step does not stop the steps before it: claim the item, build and land those steps, and park when the build reaches the blocked step. Why: landed steps are useful work the owner's answer does not change. To park:
 
 - `git mv` it from work-active to work-drafts;
-- add the line `Waiting on owner: <question>`, phrased so the owner can answer it: the decision first, the options and what each leads to, then the evidence;
+- add the line `Waiting on owner: <question>`, phrased so the owner can answer it: the decision first, the options (as [Owner instructions and decisions](SKILL.md#owner-instructions-and-decisions) allows) and what each leads to, then the evidence;
 - tick only steps that landed and keep their commits;
 - remove its `Held by:` line;
 - run the work index script.

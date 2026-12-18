@@ -3507,3 +3507,9 @@ Description now leads with the suggested-guard case and drops "smallest form tha
 
 ## [2026-12-18] implement | rename leftovers: deploy ownership, stale tests, backticked links (297)
 `scripts/deploy-local-skills.py` `is_own_link` resolves the link with `os.path.realpath(link)`, so links through another path to this checkout (the old synced path) are its own and get repointed; tests (a)–(e) in `scripts/tests/test_deploy_local_skills.py`. `scripts/lint.py` `markdown_links` strips inline code only outside link brackets, so links with backticked text are checked (`scripts/tests/test_lint_markdown_links.py`); the broken links it then found were fixed (old-folder targets, dead `/tmp` evidence links in bc-improve-codebase-architecture turned into code paths). 11 concepts got a rename-only reading check for 4a881b2e and `tested: 2026-12-18`.
+
+## [2026-12-18] implement | gate only a clean tree at the commit to land (290)
+`bc-durable-subagents` integrated-tree gate: do not start the full gate unless `git status --porcelain` is empty and `HEAD` is the commit to land; record that commit with the tree SHA. `bc-ready-to-done` batch gate adds `HEAD` at the last landed commit in the manifest. Reading checks pass in both concepts (1 of 1 check each). Not deployed.
+
+## [2026-12-18] implement | bc-ready-to-done no wait-for-model option when a fallback is configured (301)
+§ Owner instructions and decisions: owner options (park, per-item-cap hold, stop report) leave out waiting for a model or provider when the run's model configuration names an available fallback. Source pages point to the section. Reading check passes (1 of 1 check, three moments). Not deployed.

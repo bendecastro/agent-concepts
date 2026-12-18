@@ -4,6 +4,9 @@ Why: In drain 2026-12-18 two hold questions offered "wait for the Codex reset an
 Done when: `bc-ready-to-done` § Owner instructions and decisions says that whenever the driver offers the owner options (a park, a per-item-cap hold, or a stop report), it leaves out "wait for <model> to become available" when the run's model configuration names an available fallback for that model, and says instead that follow-ups run on whatever the configuration selects at the time. Reading-checked.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 4
@@ -11,7 +14,6 @@ Who else runs this: a project whose pressure-test config has no substitute model
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: owner questions that offer a pointless wait → one sentence in the section that already governs every owner-facing decision
 State model: none, instruction text only
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -27,13 +29,14 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Add the no-wait-option sentence and its reading check. Blocked by: nothing. Stories: 1–3.
+- [x] Add the no-wait-option sentence and its reading check. Blocked by: nothing. Stories: 1–3.
   Done when:
   - The sentence is in place.
   - The reading-check file exists.
   - The frontmatter is updated.
   - `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Out of scope: changing the pressure-test config or its example; options in skills other than bc-ready-to-done.
 

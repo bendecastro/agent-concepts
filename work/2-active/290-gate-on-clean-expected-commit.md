@@ -4,6 +4,9 @@ Why: A private gate launcher refuses to start a gate on a dirty tree or the wron
 Done when: `bc-durable-subagents/body/integrated-tree-gate.md` says to start the full gate only when `git status --porcelain` is empty and `HEAD` is the commit being landed, and to record that commit with the result. `bc-ready-to-done`'s batch-gate sentence adds the `HEAD` check. Both are reading-checked.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:52 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/concepts-overlays-helpers.md)
@@ -24,9 +27,10 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (n
 
 ## Steps
 
-- [ ] Add the clean-tree and `HEAD` check to both gate homes. Blocked by: nothing. Stories: 1–4.
+- [x] Add the clean-tree and `HEAD` check to both gate homes. Blocked by: nothing. Stories: 1–4.
   Done when the sentences are in both files with a why. Both reading-check files exist and the frontmatter is updated. `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR (including the repeated-text check). `.bc-agent/log.md` has one entry.
   Out of scope: changing the `Gate:` line format; a gate-launcher script; `bc-safe-runs`.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
 ## Schedule: no slow steps
 
