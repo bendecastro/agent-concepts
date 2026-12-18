@@ -3532,3 +3532,6 @@ Release audit extended over `723f3666..f50fa5b8` (282 residual under owner excep
 
 ## [2026-12-18] implement | v0.17.0 README and guide voice pass
 Owner-reviewed (HTML diff, tuicr, Hunk): plain wording for the renamed pipeline skills in README, workflows, pipeline, harnesses and CHANGELOG; new "What you get out is what you put in" paragraph in the software factory section.
+
+## [2026-12-18] deploy | v0.17.0 released
+Tag v0.17.0, npm next then latest (owner option a after a same-model 0.16.8 baseline showed the stranger review-loop miss predates this release). Draft 302 filed for the weaker-model stop rule.

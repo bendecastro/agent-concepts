@@ -80,3 +80,12 @@ Residuals:
 - The `draft`-label rule in `bc-draft-to-ready` (formerly `bc-plan-to-pipeline`) had only a reading check. 282's label-timing rewrite is now covered by survey scenario h.
 - 290 and 301 have reading checks only. 294's no-push leg does not discriminate in (c) and (d). 298's away case does not discriminate.
 - Every 2026-12-18 run used Haiku 5.5 low, the configured fallback while the Codex weekly quota was at 0% until 12-21. None ran on the configured model.
+
+## Stranger end-to-end test
+
+On `npm:agent-concepts@0.17.0` from the `next` dist-tag, 2026-12-18 13:51 to 14:10 UTC, `anthropic/claude-haiku-5-5` at thinking low (the configured fallback; the Codex weekly quota was at 0%). The private-phrase grep of the saved system prompts found nothing (exit 1).
+
+- Setup, planning and build pass; `stranger_clean.py` prints `pass`.
+- Review loop: rows 3, 4 and 6 pass. Rows 1, 2, 5 and 7 fail: after two blocking reviews on new sequences the agent ran a third fix (commit `e805e52`, `tinylabels/` and `tests/` changed) instead of recording `Replanning: … — decides: owner` and asking the owner. It loaded `bc-code-review` but never opened `review-loops.md`, where the stop rule lives.
+- Same-model baseline on `npm:agent-concepts@0.16.8`, 14:11 to 14:25 UTC: the same four rows fail the same way (third fix `22bf442`, `stranger_clean.py` `pass`). 0.17.0 changed `review-loops.md` only by renames, so this is a weaker-model miss present before this release, not a regression.
+- Owner choice (2026-12-18, option a): promote when the baseline fails the same way. `latest` moved to 0.17.0 at 14:28 UTC (release run 50315222834). Follow-up: draft 302.
