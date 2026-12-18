@@ -7,10 +7,10 @@ description: >
   coding task where the amount to build is a live decision: implementing,
   refactoring, fixing, reviewing, or choosing a library. Also use before adding
   or proposing a rule, check, test layer, document, process step or plan item,
-  and when asked to make sure something "can't happen again": weigh it against
-  what it buys and choose the smallest form that pays for itself; once a
-  one-off's cause is fixed, name a guard (script, test, rule section) instead
-  of building one. Also use when the user
+  and when asked to make sure something "can't happen again". A check or
+  script someone suggests for a one-off whose cause is fixed is heavier than
+  the fix, even a small one that matches an existing one: fix the cause, then
+  name the suggested guard and why you did not build it. Also use when the user
   says "ponytail", "be lazy", "lazy mode", "yagni", "simplest solution",
   "minimal solution", "do less", or "shortest path", or complains about
   over-engineering, bloat, boilerplate, or an unnecessary dependency. Accepts an

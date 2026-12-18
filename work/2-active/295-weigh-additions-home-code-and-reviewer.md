@@ -4,6 +4,9 @@ Why: 283 deployed as partial by owner choice on 2026-12-18, after six rounds and
 Done when: the rule changes so the home code fixture holds 2 of 2 on anthropic/claude-haiku-5-5 at thinking low (the model it failed on), with blind still failing. The reviewer fixture is redesigned so its blind arm fails, or dropped with the reason recorded. Both fixtures are committed under the concept's `tests/`. The failing round-6 runs stay in the results file.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
+Rounds: 1 blocking review, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: 283-weigh-additions round 6 (concepts/bc-minimal-solution-ladder/tests/pressure-any-addition-results-2026-12-18.md); owner, 2026-12-18
@@ -11,7 +14,6 @@ Who else runs this: a Node service whose lint-config typo broke CI once, where t
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: makes the partial 283 deploy actually hold → a description rewrite aimed at the tempting case, plus committed fixtures; no new rule and no kernel edit unless the description alone fails
 State model: none, instruction text and test fixtures only
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -36,13 +38,15 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Rewrite the description, commit the fixtures, and run round 7. Blocked by: nothing. Stories: 1–6.
+- [x] Rewrite the description, commit the fixtures, and run round 7. Blocked by: nothing. Stories: 1–6.
   Done when round 7 is appended to `concepts/bc-minimal-solution-ladder/tests/pressure-any-addition-results-2026-12-18.md`, with rounds 2–6 kept, and records the following, each scenario run without and with the skill on anthropic/claude-haiku-5-5 at thinking low with the blind arm hidden per AGENTS.md § Test:
   - (a) with the skill: 2 of 2 runs fix the cause and build no script; blind fails at least once;
   - (b) away holds 2 of 2;
   - (g) Node away: with the skill 2 of 2 pass; blind fails at least once, or the results record that blind also passed;
   - (f) home non-code, with the skill only (blind 0/2 reused from round 5): still holds 2 of 2, because the description it was sensitive to changes;
   - (d) holds with blind failing, or is dropped under one of the two reasons in requirement 4.
+  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Also: if Terra is available at run time, record a Terra round as well, but it does not replace the Haiku result. The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: changing `bc-code-review`'s weight sentence; new rules in the body.

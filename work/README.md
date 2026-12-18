@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [290-gate-on-clean-expected-commit](2-active/290-gate-on-clean-expected-commit.md) | active | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
-| 2 | [295-weigh-additions-home-code-and-reviewer](2-active/295-weigh-additions-home-code-and-reviewer.md) | active | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 0/1 |
+| 2 | [295-weigh-additions-home-code-and-reviewer](2-active/295-weigh-additions-home-code-and-reviewer.md) | active | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 1/1 |
 | 3 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
 | 4 | [301-no-wait-for-quota-options](2-active/301-no-wait-for-quota-options.md) | active | — | — | In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config al… | 0/1 |
 | 5 | [293-offloaded-gate-skips-host-deploy-checks](2-active/293-offloaded-gate-skips-host-deploy-checks.md) | active | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 1/1 |

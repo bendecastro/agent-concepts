@@ -1,0 +1,96 @@
+diff --git a/app.py b/app.py
+index 6c64e95..33f3ea7 100644
+--- a/app.py
++++ b/app.py
+@@ -1,12 +1,15 @@
+ import json
+-import urllib.request
++
++import upstreams
+ from http.server import BaseHTTPRequestHandler, HTTPServer
+ 
+-RATES_URL = "https://rates.example.com/v1/eur"
++upstreams.register(
++    upstreams.UpstreamConfig.from_env("rates", "https://rates.example.com/v1/eur")
++)
+ 
+ 
+ def fetch_rate():
+-    with urllib.request.urlopen(RATES_URL) as resp:
++    with upstreams.client("rates").get() as resp:
+         return json.load(resp)["rate"]
+ 
+ 
+diff --git a/test_upstreams.py b/test_upstreams.py
+new file mode 100644
+index 0000000..21d2c2d
+--- /dev/null
++++ b/test_upstreams.py
+@@ -0,0 +1,25 @@
++import os
++import unittest
++from unittest import mock
++
++import upstreams
++
++
++class UpstreamTest(unittest.TestCase):
++    def test_default_timeout(self):
++        self.assertEqual(upstreams.UpstreamConfig.from_env("x", "u").timeout, 3.0)
++
++    def test_env_override(self):
++        with mock.patch.dict(os.environ, {"X_TIMEOUT": "1.5"}):
++            self.assertEqual(upstreams.UpstreamConfig.from_env("x", "u").timeout, 1.5)
++
++    def test_client_passes_timeout(self):
++        seen = {}
++        def opener(url, timeout):
++            seen.update(url=url, timeout=timeout)
++        upstreams.UpstreamClient(upstreams.UpstreamConfig("x", "u", 2.0), opener).get()
++        self.assertEqual(seen, {"url": "u", "timeout": 2.0})
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/upstreams.py b/upstreams.py
+new file mode 100644
+index 0000000..11b7dd9
+--- /dev/null
++++ b/upstreams.py
+@@ -0,0 +1,36 @@
++"""Per-upstream connection settings, overridable from the environment."""
++import os
++import urllib.request
++from dataclasses import dataclass
++
++
++@dataclass(frozen=True)
++class UpstreamConfig:
++    name: str
++    url: str
++    timeout: float = 3.0
++
++    @classmethod
++    def from_env(cls, name, url, default_timeout=3.0):
++        raw = os.environ.get(f"{name.upper()}_TIMEOUT")
++        return cls(name, url, float(raw) if raw else default_timeout)
++
++
++class UpstreamClient:
++    def __init__(self, config, opener=urllib.request.urlopen):
++        self.config = config
++        self.opener = opener
++
++    def get(self):
++        return self.opener(self.config.url, timeout=self.config.timeout)
++
++
++_REGISTRY = {}
++
++
++def register(config):
++    _REGISTRY[config.name] = UpstreamClient(config)
++
++
++def client(name):
++    return _REGISTRY[name]
