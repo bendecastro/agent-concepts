@@ -3,7 +3,6 @@
 Why: In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. The driver had edited the item on master (Rounds, hold notes, plan approvals) while the worktree ticked steps. The landing left conflict markers and carried on. In one landing the driver then ran `git commit --amend`, which folded 283 into the earlier 282 commit with the markers committed, and released the worktree. Recovery took a manual split and resolution. The public body has no landing mechanics: it says only "commit only that diff" (SKILL.md § Driver-owned landing), and `source-work-items.md` says the driver commits the reviewed diff, "which carries the builder's tick".
 Done when: `source-work-items.md` § Build says how a work-item step lands: the driver checks that the diff's work-folder part is only the tick and the regenerated index, applies the reviewed diff without the work folder, then ticks the step and reruns the index on the target branch's copy. `bc-ready-to-done` § Driver-owned landing says to stop before any commit while a conflict marker or unmerged path remains, and never to `--amend` a landing. A pressure scenario replaying the conflicting landing holds with blind failing, and an issues-source away scenario holds.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
 Rounds: 1 blocking review, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -51,6 +50,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - `.bc-agent/log.md` has one entry.
   Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Out of scope: a landing helper script; changing who ticks steps in the worktree.
 
@@ -73,4 +73,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in f634f202 (T2, round 2; driver merged CONCEPT.md overlap). Replay with skill 4 of 4 every row, blind 3 of 4 (one amend); away held on round-6 wording, accepted as disclosed. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 3h 19m active, 40.8M tokens, $25.23 (estimated; pi 24 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

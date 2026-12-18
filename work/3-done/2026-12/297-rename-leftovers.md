@@ -7,7 +7,6 @@ Why: Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger o
 
 Done when: the deploy script treats a link into any path that resolves to this checkout (or the private concepts folder) as its own, and repoints those links. Each of the 11 concepts has a dated reading check naming `4a881b2e` as rename-only, so `python3 scripts/release_check.py --no-personal-terms` reports no stale test. Lint checks links with backticked text, and the old-folder links it then finds are fixed. Tests cover the script changes.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:08 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -56,6 +55,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Out of scope: pruning orphan links (lint already reports dangling ones; pruning on synced folders could delete live links); making freshness rename-aware; editing body text; immutable `docs/research/raw/` files.
 
@@ -77,4 +77,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in 732e41a5 (T1, round 1); release_check rc 0. Follow-up: contested-gate-b prose still names bc-pipeline-to-done. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 5h 14m active, 67.3M tokens, $42.68 (estimated; pi 44 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

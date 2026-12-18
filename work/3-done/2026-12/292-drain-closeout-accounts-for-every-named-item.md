@@ -3,7 +3,6 @@
 Why: In the 2026-12-18 drain, the original requested set was recorded in the manifest. Yet closeout and a release started with one named item (272) never claimed. Nothing compared the set with item states, and the omission survived a context compaction.
 Done when: in a work-item drain, before any target-branch push, release or local-only closeout, `bc-ready-to-done` lists every item of the original requested set with its state, read from the work folders the way the source page says, and does not publish or close out while any item is unaccounted. A replay of the 272 omission holds under a pressure test with blind failing, and a second work-item project with no release step holds too.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -52,6 +51,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Out of scope: a new script; recording an original set for issue drains; release rules (item 294).
 
@@ -81,4 +81,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in 87184c6c (T2, round 1). Pressure: with skill home, away and capped 2 of 2 each; blind published 4 of 4. First used by this drain's own closeout. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 3h 19m active, 40.8M tokens, $25.23 (estimated; pi 24 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

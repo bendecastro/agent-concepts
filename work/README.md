@@ -24,21 +24,11 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [290-gate-on-clean-expected-commit](2-active/290-gate-on-clean-expected-commit.md) | active | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 1/1 |
-| 2 | [289-quota-check-before-fan-out](2-active/289-quota-check-before-fan-out.md) | active | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 1/1 |
-| 3 | [294-releases-are-publishing](2-active/294-releases-are-publishing/plan.md) | active | — | — | On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. | 3/3 |
-| 4 | [295-weigh-additions-home-code-and-reviewer](2-active/295-weigh-additions-home-code-and-reviewer.md) | active | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 1/1 |
-| 5 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
-| 6 | [300-planner-authority-one-list](2-active/300-planner-authority-one-list.md) | active | — | — | In drain 2026-12-18 the drain planner's closed edit list lived in two places: bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. | 1/1 |
-| 7 | [301-no-wait-for-quota-options](2-active/301-no-wait-for-quota-options.md) | active | — | — | In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config al… | 1/1 |
-| 8 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
-| 9 | [292-drain-closeout-accounts-for-every-named-item](2-active/292-drain-closeout-accounts-for-every-named-item.md) | active | — | — | In the 2026-12-18 drain, the original requested set was recorded in the manifest. | 1/1 |
-| 10 | [293-offloaded-gate-skips-host-deploy-checks](2-active/293-offloaded-gate-skips-host-deploy-checks.md) | active | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 1/1 |
-| 11 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
-| 12 | [298-land-without-item-conflicts](2-active/298-land-without-item-conflicts.md) | active | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. | 1/1 |
-| 13 | [297-rename-leftovers](2-active/297-rename-leftovers.md) | active | — | — | Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger or the next release would hit. | 1/1 |
+| 1 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
+| 2 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
+| 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
 
 - [Ideas](0-ideas.md): 23, no review recorded
-- [Done](3-done/): 205
+- [Done](3-done/): 215
 - [Dropped](4-dropped/): 23
 <!-- work-index:end -->

@@ -3,7 +3,6 @@
 Why: In drain 2026-12-18 the drain planner's closed edit list lived in two places: bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. 282's rework updated one, and the re-review blocked on the other. The two match again now, but nothing stops them drifting. The owner's installed role copies in the local Pi agents folder have drifted from the shipped roles: the planner still names `bc-plan-to-pipeline`, reviewer and auditor lack `toolBudget`, and the worker has old wording. No deploy step notices.
 Done when: the role file's edit list is a tracked `copy-of` of the skill's list, so lint flags drift. `scripts/deploy-local-skills.py` warns when an installed Pi role with a shipped role's name differs from the shipped role in its body text, and never writes to the Pi agents folder. Tests cover both.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:30 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -52,6 +51,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Step notes: drift check — appending " and notes" to the role's copy made lint report `copy-of mismatch: …bc-drain-planner.md:19 and …SKILL.md:43#jobs`; clean tree 0 ERROR. Dry run on this machine (2026-12-18): 5 WARN lines — auditor body and toolBudget, planner body (`bc-plan-to-pipeline`), reviewer toolBudget, worker body.
   Out of scope: updating the owner's installed role copies (that stays the owner's choice once warned); installing the Pi package.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
 ## Schedule: no slow steps
 
@@ -70,4 +70,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in a198995f (T1, round 1). Deploy dry-run warns about 5 stale installed Pi roles (one still names bc-plan-to-pipeline). Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 4h 0m active, 47.5M tokens, $29.58 (estimated; pi 28 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

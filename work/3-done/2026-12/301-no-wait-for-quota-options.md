@@ -3,7 +3,6 @@
 Why: In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config already names the fallback model. The owner pointed out that the configured fallbacks exist so work does not wait.
 Done when: `bc-ready-to-done` § Owner instructions and decisions says that whenever the driver offers the owner options (a park, a per-item-cap hold, or a stop report), it leaves out "wait for <model> to become available" when the run's model configuration names an available fallback for that model, and says instead that follow-ups run on whatever the configuration selects at the time. Reading-checked.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -37,6 +36,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Out of scope: changing the pressure-test config or its example; options in skills other than bc-ready-to-done.
 
@@ -53,4 +53,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed with 290 in 2e9a5dcf (T2, round 4). Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 6h 10m active, 81.2M tokens, $52.13 (estimated; pi 51 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

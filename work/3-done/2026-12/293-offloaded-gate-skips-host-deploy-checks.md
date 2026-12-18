@@ -3,7 +3,6 @@
 Why: Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. The gate ran on another machine, and that machine's synced checkout predated a new concept, so its links looked dangling. A second check, `lint_status` ("deployed: … but no deploy symlink exists"), fails for the same reason.
 Done when: lint reports both host-home deploy checks as "not checked here" (one WARN per deploy folder for dangling links, and one WARN listing concepts for `lint_status`) when a link deploys from a checkout other than the tree under test. It still reports an ERROR for a dangling link, or a missing link for a deployed concept, when the link deploys from the tree under test. Unit tests cover both cases for both checks.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Rounds: 1 blocking review, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -47,6 +46,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Out of scope: repointing old-path links (item 297); changing which folders are deploy folders; the offload wrapper.
   Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
 ## Schedule: no slow steps
 
@@ -71,4 +71,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in 623de111, Review-line fix 0a16c35f (T1, round 2). Offloaded gates skip host-only deploy-link checks. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 6h 10m active, 81.2M tokens, $52.13 (estimated; pi 51 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

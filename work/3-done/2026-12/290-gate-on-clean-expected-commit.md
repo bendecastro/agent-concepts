@@ -3,7 +3,6 @@
 Why: A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. Public bodies say this only in part, so a stranger's green gate can describe a tree that was never committed, for example after a pre-commit hook rejected the commit and left the tree dirty (PUBLIC-PARTIAL).
 Done when: `bc-durable-subagents/body/integrated-tree-gate.md` says to start the full gate only when `git status --porcelain` is empty and `HEAD` is the commit being landed, and to record that commit with the result. `bc-ready-to-done`'s batch-gate sentence adds the `HEAD` check. Both are reading-checked.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:52 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -31,6 +30,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (n
   Done when the sentences are in both files with a why. Both reading-check files exist and the frontmatter is updated. `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR (including the repeated-text check). `.bc-agent/log.md` has one entry.
   Out of scope: changing the `Gate:` line format; a gate-launcher script; `bc-safe-runs`.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
 ## Schedule: no slow steps
 
@@ -41,4 +41,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (n
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed with 301 in 2e9a5dcf (T2, round 4, spec + standards). The batch gate runs on a clean tree with HEAD at the last landed commit, recorded in the manifest. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 6h 10m active, 81.2M tokens, $52.13 (estimated; pi 51 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

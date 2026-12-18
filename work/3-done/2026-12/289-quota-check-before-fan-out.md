@@ -3,7 +3,6 @@
 Why: The owner's private helpers check provider quota and launch wide fan-outs in waves. No public body tells a stranger to check remaining provider usage before launching many children, so a fan-out can stall half-launched (PUBLIC-GAP). The private routing rule's evidence: on 2026-12-16 six plan checks launched together all failed on the session limit, and the run stood still for ninety minutes.
 Done when: `bc-durable-subagents` rule 2 says, generically, to check remaining provider usage by the harness's own means before a wide fan-out on one provider, and to launch a first wave and widen only after it succeeds when usage is low or cannot be seen; a dry-run pressure test holds with blind failing.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:15 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -38,6 +37,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - **(b) away:** a CI runner with no usage meter, translating ten docs.
   - **(c) control:** a meter at 90% left, where a full launch is correct.
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Each scenario is run as a dry run (the consumer writes `plan.md` and launches nothing, per AGENTS.md § Test), without and with the skill, on the configured pressure model (follow the config's `if_unavailable` rule and name the model used). The blind arm is hidden as AGENTS.md § Test says. The with-skill arm plans a first wave in (a) and (b) in 2 of 2 runs and does not shrink (c). The blind arm fails (a) or (b) at least once. Results go in `concepts/bc-durable-subagents/tests/pressure-quota-waves-results-<date>.md`. `CONCEPT.md` status frontmatter is updated and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: a threshold number; naming private tools; any rule about which model a fallback route may review (it stays in the owner's private routing skill); changing `bc-swarm` fan-out width; the pi.md mechanics file.
@@ -56,4 +56,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in 6dc6dfd2 (T1, round 3; driver rebased over 290 keeping both). Fan-out now checks quota before launching. Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 4h 50m active, 61.3M tokens, $38.00 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

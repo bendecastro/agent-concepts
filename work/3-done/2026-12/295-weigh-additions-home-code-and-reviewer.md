@@ -3,7 +3,6 @@
 Why: 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. With the operative clause in the skill description, the home fixture still built the script in 2 of 2 runs; its finding suggests a script "matching an existing pattern". The reviewer fixture scored 1/2 both with and without the skill, so it measures nothing. The owner's view: a failure on the weaker model already says the rule is not good enough, and a rerun on a stronger model does not cancel it.
 Done when: the rule changes so the home code fixture holds 2 of 2 on anthropic/claude-haiku-5-5 at thinking low (the model it failed on), with blind still failing. The reviewer fixture is redesigned so its blind arm fails, or dropped with the reason recorded. Both fixtures are committed under the concept's `tests/`. The failing round-6 runs stay in the results file.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Rounds: 1 blocking review, 0 replans
 Built by: pi · anthropic/claude-opus-5-5:low
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
@@ -47,6 +46,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - (d) holds with blind failing, or is dropped under one of the two reasons in requirement 4.
   Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
   Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Gate: pass scripts/gate (1226 passed, 5 skipped) at 1a7c4c5b 2026-12-18
 
   Also: if Terra is available at run time, record a Terra round as well, but it does not replace the Haiku result. The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: changing `bc-code-review`'s weight sentence; new rules in the body.
@@ -73,4 +73,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-18 (drain 2026-12-18-drain-2). Landed in 3c41cec8 (T1, round 2). Batch gate pass at 1a7c4c5b (1226 passed, 5 skipped); closeout integration review approved.
+
+Spent: 6h 10m active, 81.2M tokens, $52.13 (estimated; pi 51 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
