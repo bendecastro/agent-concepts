@@ -71,3 +71,5 @@ Owner decisions (grill 2026-12-18): 1 widen bc-triage into the intake station, n
 | Full gate on the integrated tree (unknown) | 1 | After all steps | With other items in the same drain | Review the diff |
 
 ## Outcome
+
+Done 2026-12-18. bc-triage became bc-idea-to-draft (drafts only, never marks ready); aliases kept, earliest removal v0.18.0; deployed. Mermaid render check after push is in work/0-ideas.md.
