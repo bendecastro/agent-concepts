@@ -206,3 +206,56 @@ def test_uninstall_rejects_deploy_only_flags(deploy, run, capsys):
 
     assert refused.value.code == 2
     assert "--uninstall" in capsys.readouterr().err
+
+
+SHIPPED_ROLE = REPO / "concepts" / "bc-ready-to-done" / "body" / "agents" / "bc-drain-reviewer.md"
+
+
+def installed_role(deploy, text):
+    folder = deploy.HOME / ".pi" / "agent" / "agents"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / SHIPPED_ROLE.name
+    path.write_text(text)
+    return path
+
+
+def snapshot(folder):
+    return {p.name: p.read_bytes() for p in folder.iterdir()}
+
+
+def test_identical_installed_role_is_silent(deploy, run):
+    installed_role(deploy, SHIPPED_ROLE.read_text())
+    assert not report_lines(run("--dry-run"), "WARN")
+
+
+def test_installed_role_with_a_different_body_warns_with_first_differing_line(deploy, run):
+    path = installed_role(deploy, SHIPPED_ROLE.read_text() + "\nOld extra wording.\n")
+    before = snapshot(path.parent)
+    out = run()
+    warns = report_lines(out, "WARN")
+    assert len(warns) == 1 and str(path) in warns[0] and "Old extra wording." in warns[0], out
+    assert snapshot(path.parent) == before
+
+
+def test_only_a_model_pin_differing_is_silent(deploy, run):
+    text = SHIPPED_ROLE.read_text().replace("tools:", "model: some/pinned-model\ntools:", 1)
+    installed_role(deploy, text)
+    assert not report_lines(run("--dry-run"), "WARN")
+
+
+def test_missing_tool_budget_warns(deploy, run):
+    text = "\n".join(l for l in SHIPPED_ROLE.read_text().split("\n") if not l.startswith("toolBudget:"))
+    path = installed_role(deploy, text)
+    warns = report_lines(run("--dry-run"), "WARN")
+    assert len(warns) == 1 and str(path) in warns[0] and "toolBudget" in warns[0], warns
+
+
+def test_no_pi_agents_folder_is_silent_and_not_created(deploy, run):
+    out = run("--dry-run")
+    assert not report_lines(out, "WARN")
+    assert not (deploy.HOME / ".pi" / "agent" / "agents").exists()
+
+
+def test_uninstall_does_not_check_roles(deploy, run):
+    installed_role(deploy, "---\nname: x\n---\nstale\n")
+    assert not report_lines(run("--uninstall", "--dry-run"), "WARN")

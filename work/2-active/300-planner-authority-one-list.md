@@ -4,6 +4,9 @@ Why: In drain 2026-12-18 the drain planner's closed edit list lived in two place
 Done when: the role file's edit list is a tracked `copy-of` of the skill's list, so lint flags drift. `scripts/deploy-local-skills.py` warns when an installed Pi role with a shipped role's name differs from the shipped role in its body text, and never writes to the Pi agents folder. Tests cover both.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:30 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 3
@@ -11,7 +14,6 @@ Who else runs this: a stranger with the Pi package installed who pinned `model:`
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: drift that cost a blocking review, and stale installed roles → one `copy-of` marker on a split-out paragraph and a read-only deploy warning; no syncing (owner's shrink, 2026-12-18 09:15)
 State model: none, lint and deploy compare files at run time; nothing is stored
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -45,9 +47,11 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Track the planner list as a copy and add the stale-role warning. Blocked by: nothing. Stories: 1–4.
+- [x] Track the planner list as a copy and add the stale-role warning. Blocked by: nothing. Stories: 1–4.
   Done when `python3 -m pytest scripts/tests/test_deploy_local_skills.py` and the lint tests pass. Editing one copy of the list in a scratch check makes `python3 scripts/lint.py` report the drift (record the check in the step notes), and the clean tree reports 0 ERROR. `rg -n 'Replan notes' concepts/bc-ready-to-done/body` shows the five-entry list only in the source paragraph and its `copy-of`. A dry run of the deploy script on this machine is recorded in the step notes (its WARN lines are evidence, not a gate, because the owner may refresh the installed copies first). `.bc-agent/log.md` has one entry. This is a script and marker change only; record a reading check for the SKILL.md paragraph split in `concepts/bc-ready-to-done/tests/reading-check-planner-list-copy-<date>.md`.
+  Step notes: drift check — appending " and notes" to the role's copy made lint report `copy-of mismatch: …bc-drain-planner.md:19 and …SKILL.md:43#jobs`; clean tree 0 ERROR. Dry run on this machine (2026-12-18): 5 WARN lines — auditor body and toolBudget, planner body (`bc-plan-to-pipeline`), reviewer toolBudget, worker body.
   Out of scope: updating the owner's installed role copies (that stays the owner's choice once warned); installing the Pi package.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
 ## Schedule: no slow steps
 

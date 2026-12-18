@@ -3515,3 +3515,6 @@ Description now leads with the suggested-guard case and drops "smallest form tha
 § Owner instructions and decisions: owner options (park, per-item-cap hold, stop report) leave out waiting for a model or provider when the run's model configuration names an available fallback. Source pages point to the section. Reading check passes (1 of 1 check, three moments). Not deployed.
 ## [2026-12-18] implement | bc-durable-subagents provider usage before a wide fan-out (item 289)
 Rule 2 gains a default paragraph: check remaining provider usage by the harness's own means; when low or unseen, launch a first wave and widen only after it succeeds; when clearly covered, launch in full. Haiku 5.5 low dry runs (Terra quota out): see tests/pressure-quota-waves-results-2026-12-18.md.
+
+## [2026-12-18] implement | planner list as one tracked copy, stale-role deploy warning (300)
+`bc-ready-to-done`: the planner's planning-file list is one `## Jobs` paragraph with a `copy-of` in `agents/bc-drain-planner.md`, so lint flags drift. `scripts/deploy-local-skills.py` warns (read-only) when an installed `~/.pi/agent/agents/` role's body differs from the shipped role or lacks its `toolBudget`; `model:` pins are ignored. Tests in `test_deploy_local_skills.py` and `test_lint_repeated_text.py`; reading check in the concept's tests.

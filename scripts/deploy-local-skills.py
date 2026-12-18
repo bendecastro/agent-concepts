@@ -30,6 +30,12 @@ and left alone, never replaced.
 --uninstall removes only the symlinks this script created, from the same folders,
 and leaves every other entry alone. Use --dry-run first to see what would go.
 
+On install and --dry-run it also warns about stale installed drain roles: for each
+shipped concepts/*/body/agents/<role>.md, a regular file of the same name in
+~/.pi/agent/agents/ gets a WARN line when its text below the frontmatter differs
+(whitespace-normalised) or it lacks the shipped role's `toolBudget`. Other
+frontmatter, such as a `model:` pin, is ignored. It never writes to that folder.
+
 Examples:
   deploy-local-skills.py --dry-run
   deploy-local-skills.py --harness claude
@@ -50,6 +56,7 @@ HOME = Path.home()
 GLOBAL_SKILLS = HOME / ".agents" / "skills"
 PI_SKILLS = HOME / ".pi" / "agent" / "skills"
 CLAUDE_SKILLS = HOME / ".claude" / "skills"
+PI_AGENTS = HOME / ".pi" / "agent" / "agents"
 
 # Private concepts live beside the user's other personal configuration, outside
 # this repository. Same shape as concepts/ here, so a concept can move between
@@ -214,6 +221,38 @@ def uninstall_dir(folder: Path, *, dry_run: bool) -> list[str]:
     return lines
 
 
+def split_role(text: str) -> tuple[str, str]:
+    """(frontmatter, body) of a role file; frontmatter is empty when there is none."""
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        if end != -1:
+            return text[4:end], text[end + 4:]
+    return "", text
+
+
+def stale_role_warnings() -> list[str]:
+    """WARN lines for installed Pi roles that drifted from the shipped ones. Read-only."""
+    lines = []
+    for shipped in sorted(CONCEPTS.glob("*/body/agents/*.md")):
+        installed = PI_AGENTS / shipped.name
+        if installed.is_symlink() or not installed.is_file():
+            continue
+        ship_front, ship_body = split_role(shipped.read_text())
+        inst_front, inst_body = split_role(installed.read_text())
+        ship_lines = [" ".join(l.split()) for l in ship_body.splitlines() if l.strip()]
+        inst_lines = [" ".join(l.split()) for l in inst_body.splitlines() if l.strip()]
+        if ship_lines != inst_lines:
+            first = next((i for i, pair in enumerate(zip(ship_lines, inst_lines)) if pair[0] != pair[1]),
+                         min(len(ship_lines), len(inst_lines)))
+            line = inst_lines[first] if first < len(inst_lines) else "<missing>"
+            lines.append(f"WARN     {installed} differs from {shipped.relative_to(REPO)} "
+                         f"at body line {first + 1}: {line[:120]}")
+        has_budget = lambda front: any(l.startswith("toolBudget:") for l in front.splitlines())
+        if has_budget(ship_front) and not has_budget(inst_front):
+            lines.append(f"WARN     {installed} lacks the shipped role's toolBudget")
+    return lines
+
+
 def discover() -> tuple[list[tuple[str, Path]], list[str], list[str]]:
     """Concepts to deploy, plus the private names and any that shadowed a public one."""
     canonical = {
@@ -299,6 +338,8 @@ def main() -> int:
             claude_link = CLAUDE_SKILLS / name
             print(link_dir(claude_link, body, force=args.force, dry_run=args.dry_run))
 
+    for line in stale_role_warnings():
+        print(line)
     print(f"Deployed {len(skills)} concept skill(s). Restart agent sessions to refresh advertised skill lists.")
     return 0
 

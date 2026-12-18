@@ -370,3 +370,15 @@ def test_allow_marker_naming_concept_without_shared_text_is_error(tmp_path):
     write(tmp_path, "beta", "# B\n\n" + ALLOW + PARAGRAPH)
     issues = check(tmp_path)
     assert [(i.severity, "shares no repeated text" in i.message) for i in issues] == [("ERROR", True)]
+
+
+def test_same_concept_copy_in_an_agent_role_with_frontmatter_is_checked(tmp_path):
+    write(tmp_path, "alpha", "# Jobs\n\nThe planning files are A and B.")
+    role = tmp_path / "concepts" / "alpha" / "body" / "agents" / "planner.md"
+    role.parent.mkdir(parents=True)
+    copy = "---\nname: planner\ntoolBudget: {\"soft\":1}\n---\n\nIntro.\n\n<!-- copy-of: alpha#jobs -->\n{}\n"
+    role.write_text(copy.replace("{}", "The planning files are A and B."))
+    assert check(tmp_path) == []
+    role.write_text(copy.replace("{}", "The planning files are A, B and C."))
+    messages = [issue.message for issue in check(tmp_path)]
+    assert any("copy-of mismatch: concepts/alpha/body/agents/planner.md" in m for m in messages), messages
