@@ -11,6 +11,8 @@ The dashboard writes this file when the owner reorders open work items; agents f
 5. 274-one-sentence-rules-batch
 5. 283-weigh-additions
 5. 275-landed-packet-worktree-removal
-5. 282-plan-to-pipeline-survey-mode
 5. 284-stale-reference-cleanup
 5. 272-stranger-evidence-digest
+5. 285-idea-to-draft-station
+5. 282-plan-to-pipeline-survey-mode
+5. 286-rename-stations
