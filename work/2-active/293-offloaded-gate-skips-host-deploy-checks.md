@@ -45,8 +45,8 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Notes: gate-log check (driver baseline-1, 2026-12-18): the offload host's errors were dangling links into its own checkouts (a current and an old-path checkout under home) for the new concepts bc-draft-to-ready, bc-ready-to-done, bc-idea-to-draft, plus the matching three `no deploy symlink` errors — so there `ROOT` (the copied tree) differs from the links' checkout. Worktree lint run reports the WARNs; the driver reruns lint from the main checkout after landing.
   Done when `python3 -m pytest scripts/tests/test_lint_deploy_symlinks.py` passes with the new cases; `python3 scripts/lint.py` reports 0 ERROR (from a worktree this passes trivially, so the driver reruns it from the main checkout after landing and records the result); AGENTS.md § Lint's "dangling deploy symlinks" wording still holds (update it in one clause if the meaning changed); `.bc-agent/log.md` has one entry.
   Out of scope: repointing old-path links (item 297); changing which folders are deploy folders; the offload wrapper.
-  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18 (round 1: test (f) did not fail with the parent unresolved; fixed)
-  Review: approved by pi · anthropic/claude-opus-5-5:medium (tier 1, round 2) 2026-12-18
+  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
 ## Schedule: no slow steps
 
