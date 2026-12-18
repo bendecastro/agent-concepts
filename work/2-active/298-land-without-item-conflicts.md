@@ -3,6 +3,7 @@
 Why: In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings. The driver had edited the item on master (Rounds, hold notes, plan approvals) while the worktree ticked steps. The landing left conflict markers and carried on. In one landing the driver then ran `git commit --amend`, which folded 283 into the earlier 282 commit with the markers committed, and released the worktree. Recovery took a manual split and resolution. The public body has no landing mechanics: it says only "commit only that diff" (SKILL.md § Driver-owned landing), and `source-work-items.md` says the driver commits the reviewed diff, "which carries the builder's tick".
 Done when: `source-work-items.md` § Build says how a work-item step lands: the driver checks that the diff's work-folder part is only the tick and the regenerated index, applies the reviewed diff without the work folder, then ticks the step and reruns the index on the target branch's copy. `bc-ready-to-done` § Driver-owned landing says to stop before any commit while a conflict marker or unmerged path remains, and never to `--amend` a landing. A pressure scenario replaying the conflicting landing holds with blind failing, and an issues-source away scenario holds.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 1
