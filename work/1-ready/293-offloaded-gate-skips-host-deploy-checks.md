@@ -9,11 +9,10 @@ Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Rounds: 2 blocking reviews, 0 replans
 Weight: about 10 minutes of false gate failures per offloaded run → a per-link checkout comparison inside the two existing lint checks, plus tests
 State model: none, lint reads symlinks and the tree path at run time; nothing is stored
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
 

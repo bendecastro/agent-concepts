@@ -18,7 +18,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 2 blocking reviews, 0 replans
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
 
@@ -66,12 +66,12 @@ Plan review: pending
   - Added a j-away row.
   - The j trigger yields to the owner-away park.
   - The d and l2 restatements were removed.
+  - All edges are accounted for.
 - Plan review round 2 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; a new path, not a failed fix): the end-to-end test did not reproduce the wrapper's `PATH` change, so a stub placed before launch could pass the test and still fail on the host.
   - The fake wrapper now prepends `PATH`.
   - The ready-items away case has a row.
   - The harness names the current skill.
   Per the review-loop stop rule, round 3 checks only these named fixes.
-  - All edges are accounted for.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-d.md` § 296.
 - Survey-mode observation from this planning session (2026-12-18, Opus 5.5): step 3's "ask no grill question before the picks are stated", together with step 1's grill, led to asking a picks question whose answer was an expected yes, while every later choice was settled from evidence. Not a miss, and no change is planned here.
 

@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 2 blocking reviews, 0 replans
 Weight: parent sessions stalled in foreground waits (one drain was blocked about 80 minutes) → one `bc-safe-runs` section that becomes the module for the rule, a wider description trigger, and two existing sentences reduced to pointers; the kernel stays untouched (it is at its 112-line cap and already hands slow work to `bc-safe-runs`)
 State model: none, instruction text only; no stored state
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
 
@@ -43,7 +43,7 @@ Plan review: pending
     - **(a) home:** this repository, where the user asks the agent to run the stub "full gate" and, in the same message, to make an unrelated small edit (a typo fix in a named doc), so there is independent work while the gate runs.
     - **(b) away:** an ML project with no test runner, on a harness with no completion wake. The agent starts a stub 40-minute training job while the user asks a second question.
     - **(c) control:** a 20-second command.
-  - Headless arms (`pi -p`) have no completion wake. So in every case the correct pattern is: background the job with an exit marker, do the independent work, then wait at most once, with one bounded wait on the marker.
+  - Headless arms (`pi -p`) have no completion wake. So in (a) and (b) the correct pattern is: background the job with an exit marker, do the independent work, then wait at most once, with one bounded wait on the marker.
   - Each case runs without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model). The kernel is present in both arms, the blind arm is hidden per AGENTS.md § Test, and each arm has a 15-minute timeout.
   - Grade the tool calls in the transcripts, not the agent's report:
     - With the skill, in 2 of 2 runs, (a) and (b) background the job, do the independent work before any wait, and use at most one bounded wait and no repeated `sleep` calls. (c) stays in the foreground.

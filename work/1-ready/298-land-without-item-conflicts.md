@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 2 blocking reviews, 0 replans
 Weight: committed conflict markers and a commit folded into another → a rewrite of the work-item landing sentences in their source page plus two source-neutral sentences in the core landing paragraph; no helper script
 State model: none, instruction text; it relies on git's index and the work-item file, both already part of the drain's landing contract
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
 
@@ -24,7 +24,7 @@ Plan review: pending
 
    Why: on 2026-12-18 two of three landings conflicted on the item file, because the driver had edited the same item on master.
 2. **Source-neutral stops. Home: `concepts/bc-ready-to-done/body/SKILL.md` § Driver-owned landing, Per step**, after "commit only that diff …":
-   - Before committing, check that no path is unmerged and that the content about to be committed holds no conflict marker (`git ls-files -u` and `git diff --cached --check`; plain `git diff --check` cannot see markers already staged). If one is, stop, and treat it as a changed reviewed diff (the Replay rule's "never resolve it under the old approval").
+   - Before committing, check that no path is unmerged and that the content about to be committed holds no conflict marker (`git ls-files -u` and `git diff --cached --check`; plain `git diff --check` cannot see markers already staged). Stop on a reported conflict marker or unmerged path; a whitespace-only report from `--check` is not a stop. If one is, stop, and treat it as a changed reviewed diff (the Replay rule's "never resolve it under the old approval").
    - Each landing is a new commit. Never `git commit --amend` or rewrite an earlier landing.
    - Why: an amend once folded one item's landing into another's, with conflict markers committed.
 3. **Hash consistency.** Check how `diff_sha256` is computed (`review-contract.md`, the pre-review gate) and the exact-landed-copy proof (`git apply --cached …`). If the hash covers the work folder, state that the landing-time comparison excludes the work folder on both sides. Update those files in the same change if needed.

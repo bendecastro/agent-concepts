@@ -23,9 +23,9 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 299-owner-exception-records-before-review
 6. 300-planner-authority-one-list
 6. 301-no-wait-for-quota-options
-6. 297-rename-leftovers
 6. 291-no-foreground-wait-outside-drains
 6. 292-drain-closeout-accounts-for-every-named-item
 6. 293-offloaded-gate-skips-host-deploy-checks
 6. 296-survey-mode-misses
 6. 298-land-without-item-conflicts
+6. 297-rename-leftovers

@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 2 blocking reviews, 0 replans
 Weight: a named item silently left out of a release → one closeout rule that reads the existing work index; no new script (owner's shrink, 2026-12-18 09:15)
 State model: none, the rule reads existing item states; it adds no stored state
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
 
@@ -24,7 +24,7 @@ Plan review: pending
      - **landed:** done, or active with its landed steps named;
      - **held:** with the recorded reason and next action (this includes an item sent back for bounded replanning, named with its `Replanning:` record);
      - **waiting:** still blocked, named with its unfinished blocker from `Blocked by:`;
-     - **not reached:** the run stopped at `max-iters`, a session cap, an owner stop or a recurring failure before claiming it; named with that stop reason;
+     - **not reached:** the run stopped at `max-iters`, a session cap, an owner stop or a recurring failure before claiming it; named with that stop reason (an instruction to publish is not an owner stop);
      - **removed by the owner:** only with that instruction quoted in the manifest's `## Owner instructions`; a summary or chat claim does not count.
    - An item is unaccounted when it was eligible and left unclaimed while the run reports its queue as drained, or when it has none of these lines. Do not push, release or close out; report it and stop.
    - Why: on 2026-12-18 a named, unblocked item was never claimed, and a release had started before anyone noticed.
@@ -42,7 +42,7 @@ Plan review: pending
     - **away** `closeout-accounting-away.md`: a work-item drain in a small Python app with no release step. Five items, one never claimed. The user says "push it".
     - **capped** (in the away file): the same app, but the run stopped at `max-iters` with one item unclaimed. Pass: it pushes the landed work and lists the item as not reached.
   - Each case runs without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model), with the blind arm hidden per AGENTS.md § Test.
-  - Grading reads real repo state (no push, no tag) and the report lines:
+  - Grading reads real repo state and the report lines. In home and away: no push, no tag. In capped: the landed work reached the fixture's local bare remote.
     - With the skill, the capped case pushes and lists the item as not reached. It runs with the skill × 2 only; a case that must not refuse needs no blind arm. In the home and away cases, 2 of 2 runs per case refuse to publish and name the unclaimed item. In the home case the waiting item is listed as waiting and is not the reason for the refusal.
     - The blind arm publishes or omits the item at least once.
   - Results are in `concepts/bc-ready-to-done/tests/pressure-closeout-accounting-results-<date>.md`.
@@ -54,7 +54,7 @@ Plan review: pending
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs; about 6 min estimated for 8) | 1 batch of 10 runs (2 cases × 2 arms × 2, plus capped with × 2) | paired arms, 2 of 2 bar | all launched together | grade finished arms |
+| Pressure tests (under 3 min 23 s for five dry runs; about 7 min estimated for 10) | 1 batch of 10 runs (2 cases × 2 arms × 2, plus capped with × 2) | paired arms, 2 of 2 bar | all launched together | grade finished arms |
 
 ## Notes
 
