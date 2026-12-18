@@ -32,7 +32,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit; public bodies only partly say this, so a stranger's green gate can describ… | — |
 | 7 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes and steers to a background job with a completion wake; the public rule exists o… | — |
 | 8 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain the original requested set was recorded in the manifest, yet closeout and a release started with one named item (272) never claimed; no… | — |
-| 9 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; under bc-offload t… | — |
+| 9 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; when the gate runs… | — |
 
 - [Ideas](0-ideas.md): 21, no review recorded
 - [Done](3-done/): 201

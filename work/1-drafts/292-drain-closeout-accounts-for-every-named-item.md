@@ -5,4 +5,4 @@ Done when: `bc-pipeline-to-done` closeout lists every original-set item with its
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (~/Sync/Automation-reports/agent-reflect/2026-12-18-agent-concepts-drain-session.md, proposal 2)
+Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-drain-session.md, proposal 2)

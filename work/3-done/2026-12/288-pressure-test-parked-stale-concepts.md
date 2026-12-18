@@ -5,7 +5,7 @@ Done when: each of the eight concepts has a dated results file under its `tests/
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:45 UTC
 Rounds: 1 blocking reviews, 0 replans
-Built by: pi bc-drain-worker anthropic/claude-opus-5-5:low (Codex quota fallback)
+Built by: pi · anthropic/claude-opus-5-5:low
 Blocked by: nothing
 Kind: concept
 Source: 287 build handoff (drain 2026-12-18); driver decision recorded in the run manifest
