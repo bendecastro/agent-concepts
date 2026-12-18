@@ -24,7 +24,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [290-gate-on-clean-expected-commit](1-ready/290-gate-on-clean-expected-commit.md) | ready | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
+| 1 | [290-gate-on-clean-expected-commit](2-active/290-gate-on-clean-expected-commit.md) | active | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
 | 2 | [289-quota-check-before-fan-out](1-ready/289-quota-check-before-fan-out.md) | ready | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
 | 3 | [294-releases-are-publishing](1-ready/294-releases-are-publishing/plan.md) | ready | — | — | On 2026-12-18 a drain released on its own: a project instruction said to release "without asking", and the owner's policy had an allow rule for release tags. | 0/3 |
 | 4 | [295-weigh-additions-home-code-and-reviewer](1-ready/295-weigh-additions-home-code-and-reviewer.md) | ready | — | — | 283 deployed as partial by owner choice on 2026-12-18, after six rounds and two replans. | 0/1 |

@@ -3,6 +3,7 @@
 Why: A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. Public bodies say this only in part, so a stranger's green gate can describe a tree that was never committed, for example after a pre-commit hook rejected the commit and left the tree dirty (PUBLIC-PARTIAL).
 Done when: `bc-durable-subagents/body/integrated-tree-gate.md` says to start the full gate only when `git status --porcelain` is empty and `HEAD` is the commit being landed, and to record that commit with the result. `bc-ready-to-done`'s batch-gate sentence adds the `HEAD` check. Both are reading-checked.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:52 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 private-versus-public comparison (~/.local/state/bc-swarm/2026-12-18-private-to-public/concepts-overlays-helpers.md)
