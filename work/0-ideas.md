@@ -23,3 +23,5 @@ someone decides to do becomes a numbered work item in `1-drafts/`; delete its li
 - `bc-finishing-development-branch`: 2 of 3 runs with the skill skipped the required packaging check (item 288 lane B).
 - Check the mermaid diagrams changed by item 285 render on GitHub after the push.
 - SKILL.md frontmatter YAML is not validated by lint: a mis-indented folded description made Pi drop bc-minimal-solution-ladder from the prompt during item 283's round 3, and lint passed (drain 2026-12-18).
+- Run lint before committing a plan approval: a worktree-only path cited in 282's plan broke an early gate (self-improve 2026-12-18 drain session 2, proposal 5, not picked).
+- A second subagent fallback for when the first fallback is rate-limited: a Claude 429 idled the 286 builder ~84 min while agy had quota (self-improve 2026-12-18 drain session 2, proposal 6, not picked).

@@ -25,3 +25,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 295-weigh-additions-home-code-and-reviewer
 6. 296-survey-mode-misses
 6. 297-rename-leftovers
+6. 298-land-without-item-conflicts
+6. 299-owner-exception-records-before-review
+6. 300-planner-authority-one-list
+6. 301-no-wait-for-quota-options

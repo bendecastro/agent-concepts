@@ -33,8 +33,12 @@ Write project-specific notes outside the markers; the script keeps them.
 | 7 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
 | 8 | [296-survey-mode-misses](1-drafts/296-survey-mode-misses.md) | draft | — | — | 282 (planning survey mode) deployed by owner choice as partial on 2026-12-18 after two replans and a review-cap hold. | — |
 | 9 | [297-rename-leftovers](1-drafts/297-rename-leftovers.md) | draft | — | — | Landing 286 (rename stations) on 2026-12-18 showed three gaps a stranger or the next release would hit. | — |
+| 10 | [298-land-without-item-conflicts](1-drafts/298-land-without-item-conflicts.md) | draft | — | — | In drain 2026-12-18 the landing helper conflicted on the work item in 2 of 3 landings, because the driver had edited the item on master (Rounds, hold notes, pl… | — |
+| 11 | [299-owner-exception-records-before-review](1-drafts/299-owner-exception-records-before-review.md) | draft | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial despite a not-held pressure step. | — |
+| 12 | [300-planner-authority-one-list](1-drafts/300-planner-authority-one-list.md) | draft | — | — | In drain 2026-12-18 the drain planner's closed edit list lived in both bc-ready-to-done's SKILL.md and body/agents/bc-drain-planner.md. | — |
+| 13 | [301-no-wait-for-quota-options](1-drafts/301-no-wait-for-quota-options.md) | draft | — | — | In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config al… | — |
 
-- [Ideas](0-ideas.md): 21, no review recorded
+- [Ideas](0-ideas.md): 23, no review recorded
 - [Done](3-done/): 205
 - [Dropped](4-dropped/): 23
 <!-- work-index:end -->
