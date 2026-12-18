@@ -4,6 +4,8 @@ Why: Item 287 cleared 11 of the stale-test hits that 269's release check reports
 Done when: each of the eight concepts has a dated results file under its `tests/` covering the rule branches its post-test commits added (the 287 build handoff names the commits), its `tested:` and `test_status` are updated honestly (pass, partial or fail, never invented), and `python3 scripts/release_check.py --no-personal-terms` reports no stale-test problem for a concept that passed.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:45 UTC
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi bc-drain-worker anthropic/claude-opus-5-5:low (Codex quota fallback)
 Blocked by: nothing
 Kind: concept
 Source: 287 build handoff (drain 2026-12-18); driver decision recorded in the run manifest
@@ -24,9 +26,12 @@ Weight: a blocked release → the tests the Test rule already requires, scoped t
 
 - [x] Lane A: bc-council-challenge-plan, bc-council-find-bugs, bc-swarm, bc-wiki-maintain. Blocked by: nothing. Stories: 1–2.
   Done when each has its results file and status update; lint 0 ERROR after `--write-status`.
-- [ ] Lane B: bc-subagent-driven-development, bc-finishing-development-branch, bc-to-spec, herdr. Blocked by: nothing. Stories: 1–3.
+  Review: approved by bc-drain-reviewer (combined, round 1) 2026-12-18
+- [x] Lane B: bc-subagent-driven-development, bc-finishing-development-branch, bc-to-spec, herdr. Blocked by: nothing. Stories: 1–3.
   Done when each has its results file and status update; lint 0 ERROR after `--write-status`; `.bc-agent/log.md` has one entry for the item.
   Out of scope (both lanes): body edits, new rules, changing the freshness check.
+  Review: changes requested by bc-drain-reviewer (combined, round 1) 2026-12-18: sdd status inflated; to-spec/herdr partial needed a recorded decision
+  Review: approved by bc-drain-reviewer (combined, round 2) 2026-12-18
 
 ## Schedule
 
@@ -36,4 +41,4 @@ Weight: a blocked release → the tests the Test rule already requires, scoped t
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Done 2026-12-18. Dated results for all eight concepts; release_check no longer reports them stale. Not held on the Haiku fallback: council chains' report-additions branch, bc-to-spec seam confirmation, part of bc-finishing-development-branch storage; herdr body has factual errors. Statuses stay partial with the failure named (driver decision, run manifest); retests and corrections are in work/0-ideas.md.

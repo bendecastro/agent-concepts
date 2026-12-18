@@ -3461,3 +3461,5 @@ Reading checks clear 11 concepts whose post-test body edits are mechanical (audi
 ## [2026-12-18] implement | bc-triage → bc-idea-to-draft (item 285)
 Renamed and widened bc-triage into the intake station: sorts chat jots, ideas lines and issues into draft, keep, needs info, drop or not for the factory, files only confirmed picks, never sets ready-for-agent. bc-work-sync's Promote hands off to it; aliases `bc-triage` (stub + deploy) and `triage` kept; README/pipeline/workflows show the idea→draft→ready→done line.
 Pressure test on anthropic/claude-haiku-5-5:low (Codex quota fallback): of 7 scenarios, 4 hold with and fail without, 2 hold with one waver each, 1 passes both arms (tests/pressure-intake-station-2026-12-18.md).
+## [2026-12-18] test | 288 post-test rule branches, lane B
+Haiku 5.5 low (Codex quota out): subagent-driven-development dry run pass 8/8 vs blind 1/8; finishing-branch storage stop pass, temp output partial (packaging check skipped 2/3); to-spec seam confirmation fails 0/3; herdr accuracy partial (licence claim wrong, upstream path stale). No body edits; failures reported for follow-up.

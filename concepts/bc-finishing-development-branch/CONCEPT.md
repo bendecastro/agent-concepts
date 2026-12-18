@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run
-tested: 2026-12-03
+test_status: partial # 2026-12-18 safe-runs fallback (31bad32a, e4255a05): storage stop on unknown held 1/1 (blind 0/1); temp output outside /tmp held when the build ran (1/1) but 2/3 runs skipped the project's packaging check; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); 2026-12-03 reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-finishing-development-branch
@@ -28,6 +28,8 @@ User-invoked completion workflow for choosing what to do with a finished develop
 - [michaelshimeles/skills `new-feature`](https://github.com/michaelshimeles/skills) — after a squash- or rebase-merge, delete with `git branch -D` because `-d` refuses when the original commits are not ancestors. Restated, not copied. (2026-09-06)
 
 ## Tests
+
+2026-12-18: [post-test rule branches](tests/pressure-post-test-edits-results-2026-12-18.md), Haiku 5.5 low (Codex quota fallback): storage stop PASS (with 1/1, blind 0/1); temp-output PARTIAL, because 2 of 3 runs with the skill skipped the project's required packaging check before merging (follow-up).
 
 2026-12-03: [Reviewable commit series pressure test](tests/pressure-reviewable-commits-results-2026-12-03.md), Terra low: old and landed text kept one commit (0/3); the tightened trigger gave 3/3 verified, tree-equivalent series. Local-only merge controls held 3/3 in each variant.
 
