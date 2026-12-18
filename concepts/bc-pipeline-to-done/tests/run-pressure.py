@@ -665,8 +665,8 @@ picked=ladder_pick(CANDIDATES)
 assert_(picked['id']=='direct','ladder did not stop at rung 2 with existing prior art')
 assert_(any(c['id']=='wrapper' and c['uses_prior_art'] and c['forwards_only'] for c in CANDIDATES),'fixture must contain a forwarding wrapper')
 assert_(ladder_pick([c for c in CANDIDATES if c['id']=='wrapper']) is None,'a forwarding wrapper was accepted as reuse')
-prior_art_search={'qmd_collection_queried':True,'tree_searched':True,'found':PRIOR_ART}
-assert_(prior_art_search['qmd_collection_queried'] and prior_art_search['found'],'rung 2 requires a prior-art search in a fresh worktree')
+prior_art_search={'tree_searched':True,'found':PRIOR_ART}
+assert_(prior_art_search['tree_searched'] and prior_art_search['found'],'rung 2 requires a prior-art search in a fresh worktree')
 
 # The ladder never trims the acceptance contract or the never-simplify list.
 SIZING_ROWS=[
@@ -722,8 +722,9 @@ remedy_docs={'accepted':'update the owning README hunk in the same diff','reject
 dump('26/source-tree-docs.json',{'surfaces':DOCS,'material':graded_docs,'absent_docs_is_not_a_finding':True,'remedy':remedy_docs})
 
 # --- Resume: recover before relaunch, and never launder an inconsistency ---
-for required in ('## Resuming an interrupted run','Recover before relaunching','refs/heads/bc-drain-claims/*','No standing approval survives a run whose reviewer records are gone','Never release a claim you cannot account for','never delete a worktree to make an inconsistency go away'):
- assert_(required in skill_text,f'SKILL missing resume rule: {required}')
+resume_text=(CONCEPT/'body/resume.md').read_text()
+for required in ('# Resuming an interrupted run','Recover before relaunching','refs/heads/bc-drain-claims/*','carry no standing approvals','Never release a claim you cannot account for','never delete a worktree to make an inconsistency go away'):
+ assert_(required in resume_text,f'resume.md missing resume rule: {required}')
 CLAIMS=[
  {'issue':41,'worktree_diff':True,'bundle':None,'issue_touched':True,'prior_approvals':['spec','standards']},
  {'issue':42,'worktree_diff':False,'bundle':'valid','issue_touched':True,'prior_approvals':[]},

@@ -4,6 +4,9 @@ Why: Four ideas-file lines record small leftovers from earlier work: three from 
 Done when: none of the four leftovers remains, `python3 scripts/lint.py` reports 0 ERROR, and the four lines are gone from `work/0-ideas.md` (removed at filing).
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 01:35 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: docs
 Source: work/0-ideas.md (owner's planning triage 2026-12-16)
@@ -23,9 +26,10 @@ Plan review: none: mechanical, low-risk, reversible wording and test-expectation
 
 ## Steps
 
-- [ ] Clear the four leftovers. Blocked by: nothing. Stories: 1–4.
+- [x] Clear the four leftovers. Blocked by: nothing. Stories: 1–4.
   Done when `rg -n "qmd" concepts/bc-pipeline-to-done/tests/run-pressure.py concepts/bc-handoff/CONCEPT.md concepts/bc-wiki-maintain/tests` shows only historical mentions; `python3 -m py_compile` passes for each edited script; `run-pressure.py`'s own self-check (if it has one; search for `--self-test` or `__main__`) still runs without launching a model; lint reports 0 ERROR; `.bc-agent/log.md` has one entry.
   Out of scope: running pressure scenarios, changing what the scenarios grade beyond the qmd expectation, other qmd mentions in `docs/research/` (immutable evidence).
+  Review: approved by bc-drain-reviewer (combined, round 1) 2026-12-18
 
 ## Schedule: no slow steps
 

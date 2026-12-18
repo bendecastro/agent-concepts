@@ -4,6 +4,8 @@
 The target vault is deliberately an argument, not a machine-specific constant.  The script
 only reads the vault and invokes read-only qmd search.  It writes the generated catalog to
 /tmp and the report to the repository's retrieval-results.md unless --results is supplied.
+qmd is retired (bc-qmd removed 2026-12-13): this harness records the 2026-08 measurement and
+runs only where a qmd binary is still installed.
 """
 from __future__ import annotations
 
@@ -544,7 +546,7 @@ def render_results(
             "",
             "## Runbook and definitions",
             "",
-            "Run from the repository root with the read-only vault path and its qmd collection name:",
+            "Historical runbook: qmd is retired, so these commands reproduce the 2026-08 measurement only where a qmd binary is still installed. Run from the repository root with the read-only vault path and its qmd collection name:",
             "",
             "```sh",
             "python3 concepts/bc-wiki-maintain/tests/run_retrieval_benchmark.py \\",

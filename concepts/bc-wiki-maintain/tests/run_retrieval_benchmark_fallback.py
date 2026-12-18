@@ -269,7 +269,7 @@ def render_report(
         "",
         "## Recommendation",
         "",
-        "Use qmd keyword search as the default. When qmd is unavailable, recommend the **stdlib BM25 script** as the installed fallback: it matches the shell pipeline's observed 3/20 miss rate while completing the 20-question run materially faster, enforces the benchmark's tracked/ignored eligibility in one batch, and has explicit deterministic ranking and tests. Keep the shell pipeline as a zero-deployment emergency fallback when the concept body is not installed; it is empirically comparable here, but its one-line form is harder to reproduce with all eligibility checks and its per-file `git check-ignore` loop is slower.",
+        "qmd keyword search was the default when this run was made; qmd is now retired, so the **stdlib BM25 script** is the installed search fallback: it matches the shell pipeline's observed 3/20 miss rate while completing the 20-question run materially faster, enforces the benchmark's tracked/ignored eligibility in one batch, and has explicit deterministic ranking and tests. Keep the shell pipeline as a zero-deployment emergency fallback when the concept body is not installed; it is empirically comparable here, but its one-line form is harder to reproduce with all eligibility checks and its per-file `git check-ignore` loop is slower.",
         "",
         "The recommendation is deliberately not an accuracy overclaim. Both fallbacks are close to qmd in this 20-question sample, and all differences from qmd are inside Wilson noise. The script's advantage is operational: no qmd, no cache, no generated catalog, no stale state, and a single portable implementation of the eligibility contract.",
         "",

@@ -62,7 +62,7 @@ user's word.
   is lost exactly when it was needed. Verified from a main checkout, a
   linked worktree, and outside a repository (2026-08-21, git 2.55).
 - **`.bc-agent/` was considered and rejected by the user.** It would have
-  made handoffs qmd-searchable prior art; the cost is stale transit
+  made handoffs searchable prior art through qmd (since retired); the cost is stale transit
   documents surfacing in vault searches months later, mixed in with
   durable knowledge. The user chose the two-tier resolution instead.
 - **One command, not a resolver script.** status203 ships ~60 lines of

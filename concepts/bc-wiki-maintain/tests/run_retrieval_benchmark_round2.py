@@ -3,6 +3,8 @@
 
 The vault is a positional argument so this harness is portable. It builds the proposed
 catalog in /tmp, runs only read-only qmd searches, and writes a separate round-two report.
+qmd is retired (bc-qmd removed 2026-12-13): this harness records the round-two measurement and
+runs only where a qmd binary is still installed.
 """
 from __future__ import annotations
 
@@ -1018,6 +1020,8 @@ def render_report(
             "status-fragment parser and four-word AND protocol.",
             "",
             "## Reproduction",
+            "",
+            "Historical reproduction: qmd is retired, so these commands reproduce the round-two measurement only where a qmd binary is still installed.",
             "",
             "```sh",
             "python3 concepts/bc-wiki-maintain/tests/run_retrieval_benchmark_round2.py \\",
