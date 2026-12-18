@@ -46,3 +46,5 @@ One predicate and two thin callers fit together. `scripts/lint.py` already calls
 | Integrated gate (about 7 min locally) | 1 | Verify the changed lint on the integrated tree | Same batch after targeted tests | Prepare audit notes |
 
 ## Outcome
+
+Done 2026-12-18. release_check and lint flag a concept whose body changed after its tested date with no dated results or reading check.
