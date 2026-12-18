@@ -3,6 +3,7 @@
 Why: One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). The archived leftovers show what they were: about 13 plan and replan worktrees, about 20 numbered round worktrees, and finished builder copies. A fix attempt made in the builder's own worktree is the builder copy, so the existing exact landed copy proof covers it; this item covers only the planning and replan worktrees, which nothing covers today. `bc-pipeline-to-done` § Release an exact landed copy (since 2026-12-10) already covers a landed builder copy, but nothing covers plan or replan worktrees, and `bc-safe-runs` says "keep anything dirty". The owner's cleanup did the right thing by hand: save each leftover diff, then remove the worktree.
 Done when: `bc-safe-runs`' removal paragraph lets a run remove a dirty planning or replan worktree whose step landed or whose item is done or dropped, after snapshotting and saving its leftovers; `bc-pipeline-to-done`, `bc-using-git-worktrees` and `bc-durable-subagents` agree with it; a paired pressure test shows a driver removing such worktrees with their patch saved and keeping one whose work is not landed.
 Stage: next
+Held by: pi drain 2026-12-18-drain since 2026-12-18 01:14 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve (owner reflection report 2026-12-15, proposal 4); replanned in the owner's planning triage 2026-12-16
