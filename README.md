@@ -172,7 +172,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-draft-to-ready](concepts/bc-draft-to-ready/body/SKILL.md) | Runs the whole planning sequence in one go: questions, requirements, then slicing into work items. For a settled design, it asks only what is still open; it opens GitHub issues only if the project already uses them or you ask. | `/bc-draft-to-ready` |
 | [bc-to-spec](concepts/bc-to-spec/body/SKILL.md) | Turns what you have discussed into a written spec on GitHub. | [`/bc-to-spec`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
 | [bc-to-tickets](concepts/bc-to-tickets/body/SKILL.md) | Breaks a plan into GitHub issues that agents can each pick up on their own. | [`/bc-to-tickets`](docs/guides/workflows.md#bc-to-spec-and-bc-to-tickets) |
-| [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Sorts new ideas, from chat, your ideas file or GitHub issues, into drafts ready to plan, and keeps, parks or drops the rest with a reason. It files only what you confirm. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
+| [bc-idea-to-draft](concepts/bc-idea-to-draft/body/SKILL.md) | Turns a new idea (from chat, ideas file or a GitHub issue) into a draft, filing only what you confirm. | [`/bc-idea-to-draft`](docs/guides/workflows.md#bc-idea-to-draft) |
 | [bc-prototype](concepts/bc-prototype/body/SKILL.md) | Builds a quick, throwaway version to answer a design question ("would this work?", "which layout reads better?") before real work starts. | [`/bc-prototype`](docs/guides/workflows.md#bc-prototype) |
 
 </details>
