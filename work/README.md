@@ -33,6 +33,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 7 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain the original requested set was recorded in the manifest, yet closeout and a release started with one named item (272) never claimed; no… | — |
 | 8 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only on lint's deploy-symlink check, which reads the running machine's skill folders; when the gate runs… | — |
 | 9 | [294-releases-are-publishing](1-drafts/294-releases-are-publishing.md) | draft | — | — | on 2026-12-18 a drain released on its own because a project instruction said to release "without asking" and the owner's policy had an allow rule for release t… | — |
+| 10 | [295-weigh-additions-home-code-and-reviewer](1-drafts/295-weigh-additions-home-code-and-reviewer.md) | draft | — | — | 283 deployed by owner choice as partial on 2026-12-18 after six rounds and two replans. | — |
 
 - [Ideas](0-ideas.md): 21, no review recorded
 - [Done](3-done/): 202
