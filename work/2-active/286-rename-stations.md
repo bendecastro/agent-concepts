@@ -4,7 +4,7 @@ Why: With the intake station named `bc-idea-to-draft` (285), the line reads idea
 Done when: `bc-plan-to-pipeline` is `bc-draft-to-ready` and `bc-pipeline-to-done` is `bc-ready-to-done` everywhere live, the old names (and their older aliases) still resolve as aliases, a decision record explains the change, and lint, deploy and the fresh-install check pass.
 Stage: next
 Held by: pi 2026-12-18-drain since 2026-12-18 04:43 UTC
-Blocked by: 285-idea-to-draft-station, 282-plan-to-pipeline-survey-mode
+Blocked by: nothing
 Kind: concept
 Source: owner grill 2026-12-18 (decision 3)
 Who else runs this: a stranger with the npm package who types `/bc-plan-to-pipeline` or `/bc-pipeline-to-done` from memory (the alias still loads the skill); a project scaffolded before the rename whose `.bc-agent/AGENTS.md` names the old skills (the alias still resolves; nothing in that project is rewritten).
