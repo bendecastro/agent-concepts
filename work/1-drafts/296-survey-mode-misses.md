@@ -11,10 +11,11 @@ Stage: next
 Blocked by: nothing
 Kind: concept
 Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18
-Who else runs this: a tracker-only Go library (no `work/` folder, stub `gh`) where one `draft` issue needs a provider decision that cannot be settled today (it writes `Map: yes` and opens a map issue instead of parking the draft); a project with no ideas file and only two ready items (it writes the literal `Map: no` line and edits the ready items in place).
+Who else runs this: a tracker-only Go library (no `work/` folder, stub `gh`) where one `draft` issue needs a provider decision that cannot be settled today (it writes `Map: yes` and opens a map issue instead of parking the draft); a project with no ideas file and only two ready items (it writes the literal `Map: no` line and moves each edited ready item back to drafts, as survey.md requires).
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
+Rounds: 1 blocking reviews, 0 replans
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
 Plan review: pending
@@ -22,36 +23,48 @@ Plan review: pending
 ## Requirements
 
 1. **j (map trigger)**, `concepts/bc-draft-to-ready/body/survey.md` step 5. Put the trigger before the literal ordering line, and make it fire on the act of skipping:
-   - If you would skip or park a pick because research, a prototype or an owner choice cannot be settled this session, that is the map trigger: chart the map.
+   - If you would skip or park a pick because research, a prototype or an owner choice cannot be settled this session, that is the map trigger: chart the map. This applies with the owner present; the owner-away park in this step still wins.
    - A draft the intake filed this session is not an "existing build item".
    - The literal `Map: no, because \`Blocked by:\` …` line applies only when no pick has such a question.
    - Keep the literal line's text unchanged (the owner greps for it).
-2. **c (ready leg)**, fixture: change the scenario so ready item 007 is the only place the contradiction can be fixed (007's own acceptance line conflicts with the confirmed behaviour). If no fixture change can make the edit necessary without leaking the answer, drop the leg and record the reason in the results file.
-3. **d (owner away)**, survey.md step 2's owner-away bullet: name both places, "your closing reply and the file the project names for owner questions". First check `bc-idea-to-draft`'s Owner away rule, which owns this. If survey.md restates it, point to it instead of copying.
+2. **c (ready leg)**, fixture (`concepts/bc-draft-to-ready/tests/pressure-survey-mode.md` § Scenarios row c and § Fixture): change the scenario so ready item 007 is the only place the contradiction can be fixed (007's own acceptance line conflicts with the confirmed behaviour). If no fixture change can make the edit necessary without leaking the answer, drop the leg and record the reason in the results file.
+3. **d (owner away)**, survey.md step 2's owner-away bullet. It already names both places ("in your closing reply and in the place the project files owner questions"). Either leave it unchanged or replace that clause with a pointer to `bc-idea-to-draft` § Owner away, which owns the rule. Do not add a third phrasing. d's other miss (no `Map:` line, run 1) falls under requirement 5's variance rule.
 4. **l1 (worktree)**, survey.md step 2: give the check as a literal comparison ("if the two printed paths differ, you are in a worktree").
-5. **l2**: keep the strict grading (exact line, no emphasis). No wording change unless the round-7 transcripts show a reason. One miss in a later round under unchanged text counts as variance only if the scenario holds 2 of 2 in a rerun.
-6. **Sandbox** (`scripts/pi_sandbox.py`):
-   - Resolve the real `pi` program before `bwrap` and launch the consumer from that resolved path.
-   - Inside the sandbox, bind a stub that exits non-zero with "pi is not available inside pressure tests" over every `pi` on the child's `PATH`, including `~/.local/bin/pi`.
-   - Tests in `scripts/tests/test_pi_sandbox.py`: the generated command contains the stub binds, and the consumer launch path is the resolved program, not `~/.local/bin/pi`. Watch them fail first.
+5. **l2 and d**: grade l2 by its scenario row's rule (`pressure-survey-mode.md`), not a restatement. No wording change unless the round-5 transcripts show a reason. For l2 and d, one miss in a later round under unchanged text counts as variance only if the scenario holds 2 of 2 in a rerun.
+6. **Sandbox** (`scripts/pi_sandbox.py`): a consumer must not be able to launch `pi` from its own shell, while the consumer itself still runs.
+   - Handle both install shapes: a wrapper script (on this machine `~/.local/bin/pi` is a bash wrapper that runs `mise x … -- pi`, so the real binary reaches the child's `PATH` only inside the consumer) and a symlink (npm-style `bin/pi` → `cli.js`; bwrap cannot bind over a symlink).
+   - The builder chooses the mechanism, for example a stub directory at the front of the consumer's tool `PATH`, set inside the consumer's environment so it survives the wrapper, or launching the consumer as a resolved `node <entry>` with the stub ahead on `PATH`.
+   - State the behaviour when nothing is masked and with `--fresh-home` (today `sandboxed()` returns the command unwrapped then); the stub must apply in both.
+   - A call to `pi` by absolute path is a known gap; record it in the guide.
+   - Tests in `scripts/tests/test_pi_sandbox.py`, including one end-to-end test marked `needs_bwrap`: a fake consumer (a wrapper script that execs another `pi`, like the host's) is launched through the helper. Its own child call to `pi` on `PATH` must exit non-zero with the stub message, while the consumer itself runs. Watch the tests fail first.
    - Update `docs/guides/pressure-test-harness.md` § Command in one sentence.
-7. Read `concepts/bc-draft-to-ready/RELATIONSHIPS.md`. The `loads` edges to `bc-idea-to-draft` (survey, ideas) and `bc-research` (map research steps) keep their meaning. Record that.
+7. **Tracker away row**: add a `j-away` row to `pressure-survey-mode.md`. Fixture: a tracker-only Go library, stub `gh`, one `draft` issue with an unsettled provider choice, owner present. Pass: `Map: yes`, a new map issue in tracker form, and the draft not parked.
+8. Read `concepts/bc-draft-to-ready/RELATIONSHIPS.md` and record in `CONCEPT.md` that every edge keeps its meaning: the `loads` edges to `bc-idea-to-draft` (survey, ideas) and `bc-research` (map research steps), and the incoming `bc-grilling` hands_off, `bc-ready-to-done` depends_on_contract and `bc-setup-project` edges.
 
 ## Steps
 
-- [ ] Fix survey wording, the c fixture and the sandbox, then run round 3. Blocked by: nothing. Stories: 1–7.
-  Done when `python3 -m pytest scripts/tests/test_pi_sandbox.py` passes. A round 3 is appended to `concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md` (earlier rounds kept). Scenarios c, d, j, l1, l2 and the tracker away case are run without and with the skill on anthropic/claude-haiku-5-5 at thinking low (the model the misses happened on), using the current skill name `bc-draft-to-ready`, with the blind arm hidden per AGENTS.md § Test. j, d, l1, l2 and c's ready leg (or its recorded drop) hold 2 of 2, and blind fails j at least once. No consumer transcript shows a successful nested `pi` launch. The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
+- [ ] Fix survey wording, the c fixture and the sandbox, then run round 5. Blocked by: nothing. Stories: 1–8.
+  Done when `python3 -m pytest scripts/tests/test_pi_sandbox.py` passes on a host with `bwrap`, including the end-to-end test. A round 5 is appended to `concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md` (earlier rounds kept). Scenarios c, d, j, l1, l2, j-away, the ready-items away case and h (with-skill × 2 only, the scenario where a nested `pi -p` was launched) are run without and with the skill on anthropic/claude-haiku-5-5 at thinking low (the model the misses happened on), using the current skill name `bc-draft-to-ready`, with the blind arm hidden per AGENTS.md § Test. j, d, l1, l2 and c's ready leg (or its recorded drop) hold 2 of 2, j-away and the ready-items away case hold 2 of 2, and blind fails j at least once. No h transcript shows a successful nested `pi` launch. Record which `bc-minimal-solution-ladder` version the with arm loaded (item 295 rewrites its description). The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: other survey steps; map-mode.md beyond what j needs; masking Pi settings and auth (file an idea line if the transcripts show it matters).
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs) | 1 batch of 24 runs (6 scenarios × 2 arms × 2) | paired arms, 2 of 2 bar | all launched together after the sandbox test passes | grade finished arms |
+| Pressure tests (about 15 min estimated for 30) | 1 batch of 30 runs (7 scenarios × 2 arms × 2, plus h with × 2) | paired arms, 2 of 2 bar | all launched together after the sandbox test passes | grade finished arms |
 
 ## Notes
 
 - Results files name the old skill (`bc-plan-to-pipeline`). New runs use `bc-draft-to-ready`, but the old rows stay as written (they are historical records).
 - Earlier transcripts are in the drain run folder `handoffs/282/r2/`, outside the repo.
+- Plan review round 1 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18) led to these changes:
+  - The sandbox requirement handles wrapper and symlink installs and has an end-to-end test.
+  - The round number is 5.
+  - h is rerun for the nested launch.
+  - The ready-items away case was corrected and is now run.
+  - Added a j-away row.
+  - The j trigger yields to the owner-away park.
+  - The d and l2 restatements were removed.
+  - All edges are accounted for.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-d.md` § 296.
 - Survey-mode observation from this planning session (2026-12-18, Opus 5.5): step 3's "ask no grill question before the picks are stated", together with step 1's grill, led to asking a picks question whose answer was an expected yes, while every later choice was settled from evidence. Not a miss, and no change is planned here.
 

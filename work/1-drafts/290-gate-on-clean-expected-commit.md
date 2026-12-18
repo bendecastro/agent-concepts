@@ -12,11 +12,11 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Weight: a passing gate that describes an uncommitted tree → one sentence in the gate file plus a few words in the drain's existing "clean tree" sentence; no script
 State model: none, instruction text only; no stored state
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (non-blocking notes 1–2 applied)
 
 ## Requirements
 
-1. **Owner: `concepts/bc-durable-subagents/body/integrated-tree-gate.md`.** Add one sentence after "start the project's full gate … with a completion wake": before starting, confirm `git status --porcelain` is empty and `HEAD` is the commit you mean to land; if either fails (for example a hook rejected the commit), fix and commit first. Record that commit beside the tree SHA it already records. Why: a gate started on a dirty tree or the wrong commit reports on code that will not ship. Not `bc-safe-runs`: it has no gate-start section.
+1. **Owner: `concepts/bc-durable-subagents/body/integrated-tree-gate.md`.** Add one sentence, worded as a stop, after "start the project's full gate … with a completion wake": "Do not start the gate unless `git status --porcelain` is empty and `HEAD` is the commit you will land; record that commit with the tree SHA." Why: a gate started on a dirty tree or the wrong commit (for example after a hook rejected the commit) reports on code that will not ship. Read `concepts/bc-durable-subagents/RELATIONSHIPS.md` and record in `CONCEPT.md` why each consumer is unaffected (the rule only orders commit before gate). Not `bc-safe-runs`: it has no gate-start section.
 2. **`concepts/bc-ready-to-done/body/SKILL.md` § Driver-owned landing, Per batch.** In "on the combined clean local target tree after the last change", add that `HEAD` is the last landed commit recorded in the manifest. Use a few words, not a second copy of the rule; the drain already loads durable.
 3. This is one fixed action at a named moment, so a reading check is allowed (AGENTS.md § Test). Write `concepts/bc-durable-subagents/tests/reading-check-gate-clean-head-<date>.md` and, because rule text in bc-ready-to-done changes too, `concepts/bc-ready-to-done/tests/reading-check-gate-head-<date>.md`. Each names the sentence, its moment and why it meets the one-sentence bar. Update `tested:`/`test_status` in both `CONCEPT.md` files.
 4. The `Gate:` line format (`concepts/bc-setup-project/body/work_index.py`, scaffold) does not change.

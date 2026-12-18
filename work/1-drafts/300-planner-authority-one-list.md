@@ -6,39 +6,46 @@ Stage: next
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 3
-Who else runs this: a stranger with the Pi package installed who pinned `model:` in a local copy of the planner role (no warning, because frontmatter is ignored and the body matches); a Claude Code user with no Pi agents folder (the warning step finds nothing and stays silent).
+Who else runs this: a stranger with the Pi package installed who pinned `model:` in a local copy of the planner role and deploys from a checkout (no warning, because frontmatter is ignored and the body matches); a Claude Code user with no Pi agents folder (the warning step finds nothing and stays silent); package-only installs get no warning, because they never run the deploy script.
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
+Rounds: 1 blocking reviews, 0 replans
 Weight: drift that cost a blocking review, and stale installed roles → one `copy-of` marker on a split-out paragraph and a read-only deploy warning; no syncing (owner's shrink, 2026-12-18 09:15)
 State model: none, lint and deploy compare files at run time; nothing is stored
 Plan review: pending
 
 ## Requirements
 
-1. **Copy-of.** Split the planner's edit list out of SKILL.md's `## Jobs` bullet into a standalone paragraph (or a sub-bullet paragraph that lint's paragraph matcher accepts). Give the role file the same paragraph, preceded by `<!-- copy-of: bc-ready-to-done#jobs -->` (use the real anchor; it must be unique in the body).
-   - Lint already scans `body/agents/*.md`.
-   - Remove the third restatement (SKILL.md "the planner writes only the item's planning files and ends at handoff…" in the replanning section), or reduce it to a pointer.
-   - Check the mechanics in `docs/guides/modularity-scan-brief.md`.
+1. **Copy-of.** Replace the two edit lists with one shared paragraph.
+   - In SKILL.md's `## Jobs`, write a standalone paragraph worded so it reads correctly in both the skill and the role, for example: "The planner's planning files are `## Requirements`, `### State model` or the `State model:` header line, `## Steps`, `## Replan notes`, and `Plan review: pending`."
+   - Put the same paragraph in `body/agents/bc-drain-planner.md`, preceded by `<!-- copy-of: bc-ready-to-done#jobs -->` (use the real anchor; it must be unique in the body).
+   - The Jobs bullet and the role's "Edit only …" sentence then both refer to "the planning files" without listing them.
+   - The role keeps its extra prohibitions (untick landed steps, `decides: owner`, claims, never stage or push), which the skill does not have.
+   - Reduce the replanning-section restatement (SKILL.md "the planner writes only the item's planning files and ends at handoff…") to a pointer to § Jobs. Keep "ends at handoff without editing code/tests, committing to the target branch, self-approving, or building", because § Jobs does not hold that duty.
+   - Lint already scans `body/agents/*.md`. Check the mechanics in `docs/guides/modularity-scan-brief.md`.
 2. **Deploy warning.** `scripts/deploy-local-skills.py` reads each `concepts/*/body/agents/*.md`. For each, if `~/.pi/agent/agents/<same name>` exists as a regular file, it compares the text below the frontmatter (whitespace-normalised). If they differ, it prints one WARN line naming the file and the first differing line.
    - Also warn when the shipped role's frontmatter has a `toolBudget` the installed copy lacks.
    - Other frontmatter differences (such as `model:`) are deliberate pins and are ignored.
    - It never writes, copies or deletes in that folder, including on `--dry-run`.
+   - When it runs: on install and on `--dry-run`, for every public `body/agents/*.md`, regardless of `--harness` or `--skip`. Not on `--uninstall`.
+   - Docs: the script's docstring, `concepts/bc-ready-to-done/body/roles.md` (after the pinning sentence) and `docs/guides/harnesses.md` say that deploy warns about stale installed drain roles and never writes there.
 3. **Tests.** In `scripts/tests/test_deploy_local_skills.py`, with a temp home:
    - an identical body: silent;
    - a body differing: WARN;
    - only `model:` differing: silent;
    - `toolBudget` missing: WARN;
    - no Pi agents folder: silent;
-   - the folder is never written.
+   - the folder is never written;
+   - `--uninstall` stays silent.
 
-   Add a lint test that a changed copy is reported if one does not already exist. Watch each fail first.
+   Add a lint test for a same-concept copy in a `body/agents/` file with YAML frontmatter: a changed copy is reported. Watch each fail first.
 4. Read `concepts/bc-ready-to-done/RELATIONSHIPS.md`. This is a copy within one concept, so no edge changes. `roles.md` ("replacement roles keep these … authority lines") stays accurate.
 
 ## Steps
 
 - [ ] Track the planner list as a copy and add the stale-role warning. Blocked by: nothing. Stories: 1–4.
-  Done when `python3 -m pytest scripts/tests/test_deploy_local_skills.py` and the lint tests pass. Editing one copy of the list in a scratch check makes `python3 scripts/lint.py` report the drift (record the check in the step notes), and the clean tree reports 0 ERROR. A dry run of the deploy script on this machine prints the expected WARN lines for the four stale installed roles. `.bc-agent/log.md` has one entry. This is a script and marker change only; record a reading check for the SKILL.md paragraph split in `concepts/bc-ready-to-done/tests/reading-check-planner-list-copy-<date>.md`.
+  Done when `python3 -m pytest scripts/tests/test_deploy_local_skills.py` and the lint tests pass. Editing one copy of the list in a scratch check makes `python3 scripts/lint.py` report the drift (record the check in the step notes), and the clean tree reports 0 ERROR. `rg -n 'Replan notes' concepts/bc-ready-to-done/body` shows the five-entry list only in the source paragraph and its `copy-of`. A dry run of the deploy script on this machine is recorded in the step notes (its WARN lines are evidence, not a gate, because the owner may refresh the installed copies first). `.bc-agent/log.md` has one entry. This is a script and marker change only; record a reading check for the SKILL.md paragraph split in `concepts/bc-ready-to-done/tests/reading-check-planner-list-copy-<date>.md`.
   Out of scope: updating the owner's installed role copies (that stays the owner's choice once warned); installing the Pi package.
 
 ## Schedule: no slow steps
@@ -47,6 +54,13 @@ Plan review: pending
 
 - Shares `scripts/deploy-local-skills.py` with 297, and `concepts/bc-ready-to-done/body/SKILL.md` with 290, 292, 294, 298, 299 and 301. Build them one at a time.
 - On this machine the agent-concepts Pi package is not installed, so the four regular-file copies in the local Pi agents folder are the only drain roles in use (scout-c, `~/.pi/agent/settings.json` packages).
+- Plan review round 1 (reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18) led to these changes:
+  - The shared paragraph is specified and the role's own list goes.
+  - The "ends at handoff" duty is kept.
+  - Deploy docs were added.
+  - The run conditions are defined.
+  - Lint test case named.
+  - Dry-run output is recorded as evidence, not a gate.
 - Evidence: `~/.local/state/bc-swarm/2026-12-18-plan-13-drafts/scout-c.md` § 300.
 
 ## Outcome
