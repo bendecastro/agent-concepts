@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: Git and sandbox patch paths PASS (tests/pressure-sandbox-reproduction-2026-12-10.md); 2 with-skill runs each confirmed 9/10 planted bugs, no decoy; blind baseline also confirmed 10/10 but kept no report, tiers or worktree; filing step and plan-every-item handoff 2026-11-24 PASS 3/3 on Terra low in round 3 (filed and planned in place, nothing started; baseline did not plan) (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md)
-tested: 2026-12-10
+test_status: pass # 2026-12-10: Git and sandbox patch paths PASS (tests/pressure-sandbox-reproduction-2026-12-10.md); 2 with-skill runs each confirmed 9/10 planted bugs, no decoy; blind baseline also confirmed 10/10 but kept no report, tiers or worktree; filing step and plan-every-item handoff 2026-11-24 PASS 3/3 on Terra low in round 3 (filed and planned in place, nothing started; baseline did not plan) (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-find-bugs

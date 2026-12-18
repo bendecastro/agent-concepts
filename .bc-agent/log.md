@@ -3504,3 +3504,6 @@ Deployed as test_status partial by the owner's explicit exception to the Test ru
 
 ## [2026-12-18] test | bc-minimal-solution-ladder any-addition round 7 held (item 295)
 Description now leads with the suggested-guard case and drops "smallest form that pays for itself" (kept in § Any addition). Haiku 5.5 low: a 2/2 (blind 0/2), b 2/2, d 2/2 (blind 0/2 on pre-283 bc-code-review), f 2/2, Node away g 2/2 (blind also 2/2). Fixtures a, d, g committed under the concept's tests/fixtures/.
+
+## [2026-12-18] implement | rename leftovers: deploy ownership, stale tests, backticked links (297)
+`scripts/deploy-local-skills.py` `is_own_link` resolves the link with `os.path.realpath(link)`, so links through another path to this checkout (the old synced path) are its own and get repointed; tests (a)–(e) in `scripts/tests/test_deploy_local_skills.py`. `scripts/lint.py` `markdown_links` strips inline code only outside link brackets, so links with backticked text are checked (`scripts/tests/test_lint_markdown_links.py`); the broken links it then found were fixed (old-folder targets, dead `/tmp` evidence links in bc-improve-codebase-architecture turned into code paths). 11 concepts got a rename-only reading check for 4a881b2e and `tested: 2026-12-18`.

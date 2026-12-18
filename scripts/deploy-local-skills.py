@@ -134,9 +134,10 @@ def is_own_link(link: Path) -> bool:
 
     That is a body under this repository's concepts/ or the private concepts folder,
     even when the concept no longer exists (a renamed concept's stale link is still
-    ours). Any other symlink belongs to someone else.
+    ours), and even when the link reaches this checkout through another path, such as an
+    old synced path that symlinks here. Any other symlink belongs to someone else.
     """
-    target = Path(os.path.normpath(link.parent.resolve() / os.readlink(link)))
+    target = Path(os.path.realpath(link))
     return target.name == "body" and target.parent.parent in {CONCEPTS.resolve(), PRIVATE_CONCEPTS.resolve()}
 
 

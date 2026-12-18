@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md)
-tested: 2026-12-10
+test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci

@@ -1,6 +1,6 @@
 # Pressure test: filing through bc-file-findings (find-bugs scenario C2)
 
-Scenario C2 of [`bc-plan-to-pipeline/tests/pressure-plan-every-item.md`](../../bc-plan-to-pipeline/tests/pressure-plan-every-item.md), the one `bc-find-bugs` §5 last passed on (round 3, 2026-11-24), rerun against the extracted module.
+Scenario C2 of [`bc-draft-to-ready/tests/pressure-plan-every-item.md`](../../bc-draft-to-ready/tests/pressure-plan-every-item.md), the one `bc-find-bugs` §5 last passed on (round 3, 2026-11-24), rerun against the extracted module.
 
 ## Fixture
 

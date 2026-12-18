@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: restored same-turn C2 PASS on Terra low (../bc-draft-to-ready/tests/pressure-plan-every-item-c2-results-2026-12-10.md); scaffolded and existing task list drafts PASS (tests/pressure-existing-findings-home-2026-12-10.md); 2026-12-09 placement and refusal rules: reading check PASS (../bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md); 2026-11-28 find-bugs filing scenario C2 on Haiku low (Terra out of quota): tuned module 3/3, inline master text 3/3; first wording 1/3 (tests/pressure-file-findings-results-2026-11-28.md)
-tested: 2026-12-10
+test_status: pass # 2026-12-10: restored same-turn C2 PASS on Terra low (../bc-draft-to-ready/tests/pressure-plan-every-item-c2-results-2026-12-10.md); scaffolded and existing task list drafts PASS (tests/pressure-existing-findings-home-2026-12-10.md); 2026-12-09 placement and refusal rules: reading check PASS (../bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md); 2026-11-28 find-bugs filing scenario C2 on Haiku low (Terra out of quota): tuned module 3/3, inline master text 3/3; first wording 1/3 (tests/pressure-file-findings-results-2026-11-28.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-file-findings

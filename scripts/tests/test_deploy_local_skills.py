@@ -76,6 +76,81 @@ def test_own_stale_link_into_this_repo_is_replaced(deploy, run):
     assert report_lines(out, "update"), out
 
 
+def alias_of_repo(tmp_path):
+    """Another path to this same checkout, like an old synced path that symlinks to it."""
+    alias = tmp_path / "old-synced-path"
+    alias.symlink_to(REPO)
+    return alias
+
+
+def other_checkout(tmp_path):
+    """A different checkout with a concept of the same name."""
+    body = tmp_path / "other-checkout" / "concepts" / NAME / "body"
+    body.mkdir(parents=True)
+    (body / "SKILL.md").write_text("---\nname: other\n---\n")
+    return body
+
+
+def test_link_through_a_symlinked_path_to_this_checkout_is_own_and_repointed(deploy, run, tmp_path):
+    link = deploy.GLOBAL_SKILLS / NAME
+    link.parent.mkdir(parents=True)
+    link.symlink_to(alias_of_repo(tmp_path) / "concepts" / NAME / "body")
+
+    out = run()
+
+    assert os.readlink(link) == deploy.rel_target(REPO / "concepts" / NAME / "body", link.parent)
+    assert report_lines(out, "update"), out
+
+
+def test_link_into_a_different_checkout_stays_skipped(deploy, run, tmp_path):
+    other = other_checkout(tmp_path)
+    link = deploy.GLOBAL_SKILLS / NAME
+    link.parent.mkdir(parents=True)
+    link.symlink_to(other)
+
+    out = run()
+
+    assert os.readlink(link) == str(other)
+    assert any(str(link) in line for line in report_lines(out, "skip")), out
+
+
+def test_uninstall_removes_alias_link_and_keeps_other_checkout_link(deploy, run, tmp_path):
+    deploy.GLOBAL_SKILLS.mkdir(parents=True)
+    alias_link = deploy.GLOBAL_SKILLS / NAME
+    alias_link.symlink_to(alias_of_repo(tmp_path) / "concepts" / NAME / "body")
+    other_link = deploy.GLOBAL_SKILLS / "other-checkout-skill"
+    other_link.symlink_to(other_checkout(tmp_path))
+
+    run("--uninstall")
+
+    assert not os.path.lexists(alias_link)
+    assert other_link.is_symlink()
+
+
+def test_dry_run_reports_alias_repoint_without_writing(deploy, run, tmp_path):
+    link = deploy.GLOBAL_SKILLS / NAME
+    link.parent.mkdir(parents=True)
+    before = str(alias_of_repo(tmp_path) / "concepts" / NAME / "body")
+    link.symlink_to(before)
+
+    out = run("--dry-run")
+
+    assert os.readlink(link) == before
+    assert any(str(link) in line for line in report_lines(out, "update")), out
+
+
+def test_alias_link_to_a_concept_missing_here_is_left_alone(deploy, run, tmp_path):
+    link = deploy.GLOBAL_SKILLS / "zz-no-such-concept"
+    link.parent.mkdir(parents=True)
+    before = str(alias_of_repo(tmp_path) / "concepts" / "zz-no-such-concept" / "body")
+    link.symlink_to(before)
+
+    out = run()
+
+    assert os.readlink(link) == before
+    assert str(link) not in out
+
+
 def test_private_concept_link_is_own_and_uninstalled(deploy, run):
     private_body = deploy.PRIVATE_CONCEPTS / "zz-private-check" / "body"
     private_body.mkdir(parents=True)

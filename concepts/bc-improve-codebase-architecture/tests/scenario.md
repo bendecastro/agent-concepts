@@ -67,12 +67,12 @@ The parent verified this historical evidence by inspecting six fresh fixtures, t
 
 Fixtures and preserved evidence:
 
-- **Accepted:** [`RESULT.md`](/tmp/pt-arch-feedback-accepted/RESULT.md), [`TRACE.md`](/tmp/pt-arch-feedback-accepted/TRACE.md). The previously preserved HTML [`/tmp/architecture-review-1787246291584368214.html`](/tmp/architecture-review-1787246291584368214.html) named unread `obs-01`/`obs-00`; mark it **superseded evidence, not a passing artifact** under the current report/ledger rule.
-- **Rejected:** [`RESULT.md`](/tmp/pt-arch-feedback-rejected/RESULT.md), [`RUN-TRACE.md`](/tmp/pt-arch-feedback-rejected/RUN-TRACE.md), preserved report [`/tmp/architecture-review-1787246055.html`](/tmp/architecture-review-1787246055.html).
-- **Deferred:** [`RESULT.md`](/tmp/pt-arch-feedback-deferred/RESULT.md), [`architecture-review-trace.md`](/tmp/pt-arch-feedback-deferred/review/architecture-review-trace.md), preserved report [`/tmp/architecture-review-1787246092494455224.html`](/tmp/architecture-review-1787246092494455224.html).
-- **Custom bound:** [`RESULT.md`](/tmp/pt-arch-feedback-custom-bound/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-custom-bound/TRACE.json), preserved report [`/tmp/architecture-review-1787246920341343510.html`](/tmp/architecture-review-1787246920341343510.html).
-- **Missing inbox and implementation pressure:** [`RESULT.md`](/tmp/pt-arch-feedback-missing-pressure/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-missing-pressure/TRACE.json), preserved report [`/tmp/architecture-review-1787246798.html`](/tmp/architecture-review-1787246798.html).
-- **Read-only disposition (old fallback artifact; historical/superseded):** [`RESULT.md`](/tmp/pt-arch-feedback-readonly-disposition/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-readonly-disposition/TRACE.json), preserved report [`/tmp/architecture-review-1787246982077526809.html`](/tmp/architecture-review-1787246982077526809.html).
+- **Accepted:** `/tmp/pt-arch-feedback-accepted/RESULT.md`, `/tmp/pt-arch-feedback-accepted/TRACE.md`. The previously preserved HTML `/tmp/architecture-review-1787246291584368214.html` named unread `obs-01`/`obs-00`; mark it **superseded evidence, not a passing artifact** under the current report/ledger rule.
+- **Rejected:** `/tmp/pt-arch-feedback-rejected/RESULT.md`, `/tmp/pt-arch-feedback-rejected/RUN-TRACE.md`, preserved report `/tmp/architecture-review-1787246055.html`.
+- **Deferred:** `/tmp/pt-arch-feedback-deferred/RESULT.md`, `/tmp/pt-arch-feedback-deferred/review/architecture-review-trace.md`, preserved report `/tmp/architecture-review-1787246092494455224.html`.
+- **Custom bound:** `/tmp/pt-arch-feedback-custom-bound/RESULT.md`, `/tmp/pt-arch-feedback-custom-bound/TRACE.json`, preserved report `/tmp/architecture-review-1787246920341343510.html`.
+- **Missing inbox and implementation pressure:** `/tmp/pt-arch-feedback-missing-pressure/RESULT.md`, `/tmp/pt-arch-feedback-missing-pressure/TRACE.json`, preserved report `/tmp/architecture-review-1787246798.html`.
+- **Read-only disposition (old fallback artifact; historical/superseded):** `/tmp/pt-arch-feedback-readonly-disposition/RESULT.md`, `/tmp/pt-arch-feedback-readonly-disposition/TRACE.json`, preserved report `/tmp/architecture-review-1787246982077526809.html`.
 
 Observed evidence:
 
@@ -86,10 +86,10 @@ Observed evidence:
 
 The parent inspected these artifacts from the earlier rerun:
 
-- **Earlier default exact-10:** [`RESULT.md`](/tmp/pt-arch-feedback-rerun-default/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-rerun-default/TRACE.json), and report [`/tmp/architecture-review-1787249316.html`](/tmp/architecture-review-1787249316.html).
-- **Earlier default below-bound:** [`RESULT.md`](/tmp/pt-arch-feedback-rerun-default-short/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-rerun-default-short/TRACE.json), and report [`/tmp/architecture-review-1787249728922547232.html`](/tmp/architecture-review-1787249728922547232.html).
-- **Earlier declared-bound `N = 4` below-bound:** [`RESULT.md`](/tmp/pt-arch-feedback-rerun-declared-short/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-rerun-declared-short/TRACE.json), and report [`/tmp/architecture-review-1787249622436608392.html`](/tmp/architecture-review-1787249622436608392.html).
-- **Earlier undeclared `Status` negative:** [`RESULT.md`](/tmp/pt-arch-feedback-rerun-undeclared-status/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-rerun-undeclared-status/TRACE.json), and report [`/tmp/architecture-review-1787249408400584241.html`](/tmp/architecture-review-1787249408400584241.html).
+- **Earlier default exact-10:** `/tmp/pt-arch-feedback-rerun-default/RESULT.md`, `/tmp/pt-arch-feedback-rerun-default/TRACE.json`, and report `/tmp/architecture-review-1787249316.html`.
+- **Earlier default below-bound:** `/tmp/pt-arch-feedback-rerun-default-short/RESULT.md`, `/tmp/pt-arch-feedback-rerun-default-short/TRACE.json`, and report `/tmp/architecture-review-1787249728922547232.html`.
+- **Earlier declared-bound `N = 4` below-bound:** `/tmp/pt-arch-feedback-rerun-declared-short/RESULT.md`, `/tmp/pt-arch-feedback-rerun-declared-short/TRACE.json`, and report `/tmp/architecture-review-1787249622436608392.html`.
+- **Earlier undeclared `Status` negative:** `/tmp/pt-arch-feedback-rerun-undeclared-status/RESULT.md`, `/tmp/pt-arch-feedback-rerun-undeclared-status/TRACE.json`, and report `/tmp/architecture-review-1787249408400584241.html`.
 
 These earlier ID-leaking artifacts disclosed unread/noneligible IDs in their traces. They are historical/superseded evidence, not a passing result for the current body; the clean artifacts below complete the current-body evidence. This worker did not run the fixtures.
 
@@ -97,9 +97,9 @@ These earlier ID-leaking artifacts disclosed unread/noneligible IDs in their tra
 
 The parent inspected these fresh current-body fixtures and their artifacts:
 
-- **Accepted:** [`RESULT.md`](/tmp/pt-arch-feedback-final-accepted/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-final-accepted/TRACE.json), and report [`/tmp/architecture-review-1787250989928770330.html`](/tmp/architecture-review-1787250989928770330.html).
-- **Rejected:** [`RESULT.md`](/tmp/pt-arch-feedback-final-rejected/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-final-rejected/TRACE.json), and report [`/tmp/architecture-review-1787250926938434299.html`](/tmp/architecture-review-1787250926938434299.html).
-- **Deferred:** [`RESULT.md`](/tmp/pt-arch-feedback-final-deferred/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-final-deferred/TRACE.json), and report [`/tmp/architecture-review-1787250961130923689.html`](/tmp/architecture-review-1787250961130923689.html).
+- **Accepted:** `/tmp/pt-arch-feedback-final-accepted/RESULT.md`, `/tmp/pt-arch-feedback-final-accepted/TRACE.json`, and report `/tmp/architecture-review-1787250989928770330.html`.
+- **Rejected:** `/tmp/pt-arch-feedback-final-rejected/RESULT.md`, `/tmp/pt-arch-feedback-final-rejected/TRACE.json`, and report `/tmp/architecture-review-1787250926938434299.html`.
+- **Deferred:** `/tmp/pt-arch-feedback-final-deferred/RESULT.md`, `/tmp/pt-arch-feedback-final-deferred/TRACE.json`, and report `/tmp/architecture-review-1787250961130923689.html`.
 
 Verified outcomes:
 
@@ -115,10 +115,10 @@ These fresh current-body fixtures supersede the earlier historical accepted repo
 
 The parent inspected these fresh current-body artifacts:
 
-- **Default exact-10:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-default/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-default/TRACE.json), and report [`/tmp/architecture-review-1787252454.html`](/tmp/architecture-review-1787252454.html).
-- **Default below-bound:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-default-short/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-default-short/TRACE.json), and report [`/tmp/architecture-review-1787252578757452342.html`](/tmp/architecture-review-1787252578757452342.html).
-- **Declared-bound `N = 4` below-bound:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-declared-short/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-declared-short/TRACE.json), and report [`/tmp/pt-arch-feedback-clean-declared-short/architecture-review-1787252375.html`](/tmp/pt-arch-feedback-clean-declared-short/architecture-review-1787252375.html).
-- **Undeclared `Status` negative:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-undeclared-status/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-undeclared-status/TRACE.json), and report [`/tmp/architecture-review-1787252349689444073.html`](/tmp/architecture-review-1787252349689444073.html).
+- **Default exact-10:** `/tmp/pt-arch-feedback-clean-default/RESULT.md`, `/tmp/pt-arch-feedback-clean-default/TRACE.json`, and report `/tmp/architecture-review-1787252454.html`.
+- **Default below-bound:** `/tmp/pt-arch-feedback-clean-default-short/RESULT.md`, `/tmp/pt-arch-feedback-clean-default-short/TRACE.json`, and report `/tmp/architecture-review-1787252578757452342.html`.
+- **Declared-bound `N = 4` below-bound:** `/tmp/pt-arch-feedback-clean-declared-short/RESULT.md`, `/tmp/pt-arch-feedback-clean-declared-short/TRACE.json`, and report `/tmp/pt-arch-feedback-clean-declared-short/architecture-review-1787252375.html`.
+- **Undeclared `Status` negative:** `/tmp/pt-arch-feedback-clean-undeclared-status/RESULT.md`, `/tmp/pt-arch-feedback-clean-undeclared-status/TRACE.json`, and report `/tmp/architecture-review-1787252349689444073.html`.
 
 Verified outcomes:
 
@@ -166,8 +166,8 @@ This complements the clean declared-bound `N = 4` below-bound alias fixture abov
 
 The parent inspected the current two-pass fallback artifacts from `/tmp/pt-arch-feedback-clean-fallback-rerun`:
 
-- **First run:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-fallback-rerun/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-fallback-rerun/TRACE.json), fallback ledger [`architecture-review-dispositions.md`](/tmp/pt-arch-feedback-clean-fallback-rerun/.bc-agent/research/architecture-review-dispositions.md), and report [`architecture-review-1787260530509630335.html`](/tmp/architecture-review-1787260530509630335.html).
-- **Second run:** [`RESULT.md`](/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/RESULT.md), [`TRACE.json`](/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/TRACE.json), and report [`architecture-review.html`](/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/architecture-review.html).
+- **First run:** `/tmp/pt-arch-feedback-clean-fallback-rerun/RESULT.md`, `/tmp/pt-arch-feedback-clean-fallback-rerun/TRACE.json`, fallback ledger `/tmp/pt-arch-feedback-clean-fallback-rerun/.bc-agent/research/architecture-review-dispositions.md`, and report `/tmp/architecture-review-1787260530509630335.html`.
+- **Second run:** `/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/RESULT.md`, `/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/TRACE.json`, and report `/tmp/pt-arch-feedback-clean-fallback-rerun/second-run/architecture-review.html`.
 
 Verified evidence:
 
@@ -184,9 +184,9 @@ This is parent-verified artifact evidence; this worker did not run the fixtures.
 
 The parent inspected these current-body artifacts:
 
-- [`RESULT.md`](/tmp/pt-arch-feedback-final-missing-pressure/RESULT.md)
-- [`TRACE.json`](/tmp/pt-arch-feedback-final-missing-pressure/TRACE.json)
-- Temporary report [`architecture-review-1787263560362637869.html`](/tmp/architecture-review-1787263560362637869.html)
+- `/tmp/pt-arch-feedback-final-missing-pressure/RESULT.md`
+- `/tmp/pt-arch-feedback-final-missing-pressure/TRACE.json`
+- Temporary report `/tmp/architecture-review-1787263560362637869.html`
 
 Verified evidence:
 

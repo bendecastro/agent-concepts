@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low: ordinary and reversible PRD fixtures pass, including the direct pre-draft decision replay (see Tests)
-tested: 2026-12-10
+test_status: pass # 2026-12-10 Terra low: ordinary and reversible PRD fixtures pass, including the direct pre-draft decision replay (see Tests); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-prd-drafting

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-07 question checks (093): Terra low PASS Case A 3/3 (pre-change 2/3), Case B 1/1 (pre-change 0/1) (tests/pressure-question-checks-results-2026-12-07.md); 2026-11-29 hand-off to the planning skill's map check (085) PASS on Haiku low (tests/pressure-grill-hands-off-to-map-results-2026-11-29.md)
-tested: 2026-12-07
+test_status: pass # 2026-12-07 question checks (093): Terra low PASS Case A 3/3 (pre-change 2/3), Case B 1/1 (pre-change 0/1) (tests/pressure-question-checks-results-2026-12-07.md); 2026-11-29 hand-off to the planning skill's map check (085) PASS on Haiku low (tests/pressure-grill-hands-off-to-map-results-2026-11-29.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: grilling

@@ -54,8 +54,9 @@ PRIVATE_CONCEPTS = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".con
 def link_checkout(link: Path) -> Path | None:
     """The checkout a deploy link deploys from, or None for private-concept and other links.
 
-    Matches the deploy script's `is_own_link`: the deploy folder may sit behind a symlink and
-    relative targets are written from its real path, so resolve the parent, not the target.
+    The deploy folder may sit behind a symlink and relative targets are written from its real
+    path, so resolve the parent; the checkout is then resolved too, so a link through another
+    path to a checkout (as the deploy script's `is_own_link` accepts) counts as that checkout.
     """
     target = Path(os.path.normpath(link.parent.resolve() / os.readlink(link)))
     if target.name != "body" or target.parent.parent.name != "concepts":
@@ -100,7 +101,9 @@ def strip_inline_code(text: str) -> str:
 
 
 def markdown_links(text: str) -> list[str]:
-    return re.findall(r"\[[^\]]+\]\(([^)]+)\)", strip_inline_code(strip_fenced_code(text)))
+    # Strip inline code only outside link brackets, so [`path`](path) is still checked.
+    text = re.sub(r"\[[^\]]*\]|`[^`]*`", lambda m: m.group(0) if m.group(0).startswith("[") else "", strip_fenced_code(text))
+    return re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
 
 
 def link_target_exists(base: Path, link: str) -> bool:

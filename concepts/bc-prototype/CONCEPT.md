@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested
-tested: 2026-12-10
+test_status: partial # 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
 deployed: 2026-06-21
 ---
 # Concept: prototype

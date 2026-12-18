@@ -8,13 +8,15 @@ Why: Landing 286 (rename stations) on 2026-12-18 exposed three gaps a stranger o
 Done when: the deploy script treats a link into any path that resolves to this checkout (or the private concepts folder) as its own, and repoints those links. Each of the 11 concepts has a dated reading check naming `4a881b2e` as rename-only, so `python3 scripts/release_check.py --no-personal-terms` reports no stale test. Lint checks links with backticked text, and the old-folder links it then finds are fixed. Tests cover the script changes.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:08 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: chore
 Source: 286-rename-stations landing (drain 2026-12-18, Spec review adjacent notes); driver
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: a release blocked by 11 stale records, plus links the deploy script cannot manage → resolve-before-compare in one function, one reading-check file per concept (the 287 pattern), one lint fix; no rename-aware freshness logic
 State model: none, the deploy script manages symlinks idempotently from the current tree; no stored state beyond the links themselves
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -46,13 +48,14 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Fix deploy ownership, write the reading checks, fix the lint gap and the links. Blocked by: nothing. Stories: 1–5.
+- [x] Fix deploy ownership, write the reading checks, fix the lint gap and the links. Blocked by: nothing. Stories: 1–5.
   Done when:
   - `python3 -m pytest scripts/tests/test_deploy_local_skills.py scripts/tests/test_lint*.py` passes.
   - `python3 scripts/deploy-local-skills.py --dry-run` on this machine reports no "did not create" skips for links into this checkout. The builder does not run the real deploy; the driver runs it after landing and records the result.
   - `python3 scripts/release_check.py --no-personal-terms` reports no stale-test problem, except concepts listed under requirement 3 and concepts whose bodies were changed by other items landed since this plan (name them).
   - `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
   Out of scope: pruning orphan links (lint already reports dangling ones; pruning on synced folders could delete live links); making freshness rename-aware; editing body text; immutable `docs/research/raw/` files.
 
