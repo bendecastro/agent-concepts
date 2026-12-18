@@ -28,6 +28,8 @@ removal version.
 
 ## Before you tag
 
+An agent starts these steps only after the owner says to release; until then it prepares the release and asks ([AGENTS.md](../../AGENTS.md), Release).
+
 1. Pick the commit to release, normally the tip of `master`. Check that its `gate` workflow
    run is green, including `fresh-install` on Ubuntu, and on macOS if it ran. The gate runs
    macOS only when a push changes install files (the list is in `gate.yml`), because GitHub's
@@ -143,7 +145,7 @@ removal version.
 ## Soak on `next`, then promote
 
 A new version reaches people who installed from npm only when `latest` moves to it. Why:
-agents release without asking, and the Pi package loads the agent kernel into every session,
+the Pi package loads the agent kernel into every session,
 so a bad version on `latest` reaches every stranger at their next update.
 
 11. Run the [stranger end-to-end test](../../scripts/stranger-end-to-end.md) against the

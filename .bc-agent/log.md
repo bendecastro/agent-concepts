@@ -3472,3 +3472,6 @@ Release audit, kernel deletion audit (deleted the 274 exit-code sentence, 3/3 bl
 
 ## [2026-12-18] implement | stranger evidence digest (item 272)
 New read-only `scripts/stranger_digest.py` prints each phase's tool calls with result status and `<file>:<line>`, then the files section; no verdicts, no bodies. Tests: 8 of 8 pass in scripts/tests/test_stranger_digest.py. Guide's Audit and grade says to run it first.
+
+## [2026-12-18] implement | Releases wait for the owner's go-ahead
+AGENTS.md Release rule and releasing.md: the integrating session prepares the release and asks; it never cuts or grows scope to make a batch releasable. Owner decision replacing the 2026-11-27 "without asking" rule, after a drain removed a named item to release.
