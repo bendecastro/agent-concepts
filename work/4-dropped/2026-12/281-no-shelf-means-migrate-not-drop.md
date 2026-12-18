@@ -19,3 +19,5 @@ Source: self-improve (owner reflection 2026-12-16, session shelf upgrade, propos
 - [ ] Pressure-test on a fixture without `work/1-shelved/` (without and with the clause), record the run, then deploy and log.
 
 ## Outcome
+
+Dropped 2026-12-16 in the owner's planning triage: one-off, one mechanical sentence; carried by 274-one-sentence-rules-batch with a reading check.

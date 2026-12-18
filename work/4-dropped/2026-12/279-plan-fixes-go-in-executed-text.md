@@ -24,4 +24,4 @@ Planned by: pi · anthropic/claude-fable-5-2
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Dropped 2026-12-16 in the owner's planning triage: one-off, one mechanical sentence; carried by 274-one-sentence-rules-batch with a reading check.

@@ -24,20 +24,15 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [270-pressure-harness-wait-command](1-drafts/270-pressure-harness-wait-command/plan.md) | draft | — | — | Pressure-test workers polled for arm results with `sleep 240`-`290` loops: 29 calls, 4125 s of child time in the 2026-12-15 drain. | 0/2 |
-| 2 | [271-gate-lint-skips-remote-deploy-links](1-drafts/271-gate-lint-skips-remote-deploy-links.md) | draft | — | — | When the gate was offloaded to another machine, lint failed on that machine's own dangling deploy symlinks (one under `~/.agents/skills/`), so every gate in th… | 0/1 |
-| 3 | [274-unpiped-checks-and-faithful-doubles](1-drafts/274-unpiped-checks-and-faithful-doubles.md) | draft | — | — | in one session (omarchy-agent-quota, 2026-12-15) the parent piped the gate through `tail` 19 times and twice committed or pushed a failing tree (`check \| tail… | 0/2 |
-| 4 | [269-flag-bodies-changed-after-tested](1-drafts/269-flag-bodies-changed-after-tested.md) | draft | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
-| 5 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script/plan.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/4 |
-| 6 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | In one project 45 drain worktrees built up over a week (plan drafts, replans, worker attempts): the removal clause keeps any dirty worktree, and packet-landed… | 0/2 |
-| 7 | [276-fixtures-from-real-files](1-drafts/276-fixtures-from-real-files.md) | draft | — | — | A closeout check (in another project) passed its tests and broke on first real use: its fixtures had no blank line before decision entries, which every real en… | 0/2 |
-| 8 | [277-plan-check-needs-state-model-marker](1-drafts/277-plan-check-needs-state-model-marker.md) | draft | — | — | The state-model paragraph exists, but a planner under time pressure skips it silently: in one session 7 of 10 plans were blocked in the first plan review and 5… | 0/2 |
-| 9 | [278-shared-contract-before-parallel-replans](1-drafts/278-shared-contract-before-parallel-replans.md) | draft | — | — | Six planners replanned six linked items in parallel, each allowed to edit only its own file. | 0/2 |
-| 10 | [279-plan-fixes-go-in-executed-text](1-drafts/279-plan-fixes-go-in-executed-text.md) | draft | — | — | A driver wrote two reviewer-named plan fixes into the item's notes and a parenthetical. | 0/2 |
-| 11 | [281-no-shelf-means-migrate-not-drop](1-drafts/281-no-shelf-means-migrate-not-drop.md) | draft | — | — | In a project without `work/1-shelved/`, an agent asked to shelve ten drafts moved them to the dropped folder with the note "Shelved by the owner". | 0/2 |
-| 12 | [282-plan-to-pipeline-survey-mode](1-drafts/282-plan-to-pipeline-survey-mode.md) | draft | — | — | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | — |
+| 1 | [284-stale-reference-cleanup](1-drafts/284-stale-reference-cleanup.md) | draft | — | — | Four ideas-file lines record small leftovers from earlier work: three from retiring `bc-qmd` (item 266, one of them in) and one more in `concepts/bc-pipeline-t… | 0/1 |
+| 2 | [274-one-sentence-rules-batch](1-drafts/274-one-sentence-rules-batch.md) | draft | — | — | Five self-improve findings (2026-12-15 and 2026-12-16) each need one sentence, not a mechanism. | 0/1 |
+| 3 | [269-flag-bodies-changed-after-tested](1-drafts/269-flag-bodies-changed-after-tested.md) | draft | — | — | The 0.16.7 audit found six rule changes committed after their concepts' `tested:` dates with no held result; clearing them cost most of a drain. | 0/1 |
+| 4 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). | 0/1 |
+| 5 | [283-weigh-additions](1-drafts/283-weigh-additions.md) | draft | — | 282-plan-to-pipeline-survey-mode | Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. | 0/2 |
+| 6 | [282-plan-to-pipeline-survey-mode](1-drafts/282-plan-to-pipeline-survey-mode.md) | draft | [283-weigh-additions](1-drafts/283-weigh-additions.md) | — | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
+| 7 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script/plan.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/4 |
 
-- [Ideas](0-ideas.md): 17, no review recorded
+- [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 194
-- [Dropped](4-dropped/): 16
+- [Dropped](4-dropped/): 23
 <!-- work-index:end -->

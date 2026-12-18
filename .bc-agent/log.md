@@ -3438,3 +3438,6 @@ Both items landed and passed the full gate at 9778a6f3 (1161 passed). Shelving n
 
 ## [2026-12-16] implement | draft 282 plan-to-pipeline survey mode
 Filed owner grill decisions: grill by default when present, survey mode (pick and go), cohesive draft/ready edits, map decided out loud.
+
+## [2026-12-16] implement | planning triage of all drafts
+Owner triage (overengineering check): merged 277+278 into 282, 276+279+281+270+part of 274 into 274-one-sentence-rules-batch; dropped 270, 271, 276-279, 281; replanned 275 lighter; filed 283-weigh-additions (overengineering rule homed in bc-minimal-solution-ladder) and 284-stale-reference-cleanup from four ideas lines.

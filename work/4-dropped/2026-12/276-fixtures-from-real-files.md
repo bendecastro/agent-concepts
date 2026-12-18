@@ -16,4 +16,4 @@ Dependencies: none new
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Dropped 2026-12-16 in the owner's planning triage: merged with the test-double half of 274 into one bc-tdd sentence in 274-one-sentence-rules-batch (bc-tdd owns fakes and fixtures, not bc-code-review).

@@ -26,4 +26,4 @@ Planned by: pi · anthropic/claude-fable-5-2
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Dropped 2026-12-16 in the owner's planning triage: merged into 282-plan-to-pipeline-survey-mode, shrunk to its simple half (items replanned together that name each other go to one planner); the contract-in-packet branch was dropped as a one-off.

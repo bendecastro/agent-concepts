@@ -35,3 +35,5 @@ The shared entry point is `scripts/pi_sandbox.py`, not a shared run.sh. Keep its
 | Integrated gate (about 7 min locally) | 1 | Verify after targeted tests | Same integrated batch | Prepare validation notes |
 
 ## Outcome
+
+Dropped 2026-12-16 in the owner's planning triage (overengineering check): a new blocking command with a state model is heavier than the problem. Replaced by one sentence in docs/guides/pressure-test-harness.md, carried by 274-one-sentence-rules-batch.

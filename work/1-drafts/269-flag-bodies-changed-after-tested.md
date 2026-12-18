@@ -10,6 +10,8 @@ Planned: bc-plan-to-pipeline 2026-12-15
 Dependencies: none new
 Planned by: pi · openai-codex/gpt-6.3-astra
 Plan review: pending
+State model: none, a stateless check over one checkout's git history
+Weight: a miss that held three release audits (0.6.0, 0.11.0, 0.16.7) → one shared predicate with two thin callers; no new rule for agents to follow
 Changes UI: lint names stale concepts in warnings; release check reports them as errors.
 
 ## Requirements
@@ -29,7 +31,7 @@ Keep existing never/not-run, malformed status and deployment checks. No commit f
 
 ## Notes
 
-One predicate and two thin callers fit together. `scripts/lint.py` already calls version checks; keep the freshness check out of that path to avoid recursion or double reporting. `scripts/release_check.py` currently imports lint only for the optional scan. Shares lint with 271-gate-lint-skips-remote-deploy-links and affects its own gate; reconcile edits, not execution order.
+One predicate and two thin callers fit together. `scripts/lint.py` already calls version checks; keep the freshness check out of that path to avoid recursion or double reporting. `scripts/release_check.py` currently imports lint only for the optional scan.
 
 ## Schedule
 

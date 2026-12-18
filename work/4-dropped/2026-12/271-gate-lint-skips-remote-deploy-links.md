@@ -39,3 +39,5 @@ The only open policy decision is remote visibility. This changes its own gate an
 | Remote integrated gate (unknown) | 1 | Exercise actual routing after targeted controls | Share the integrated gate when routed remotely | Inspect local control results |
 
 ## Outcome
+
+Dropped 2026-12-16 in the owner's planning triage: the cause was one stale deploy symlink on one remote machine. Remedy: the owner removes that link; a lint guard for a one-off is not worth its cost.

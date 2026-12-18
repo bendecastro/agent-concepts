@@ -26,4 +26,4 @@ Planned by: pi · anthropic/claude-fable-5-2
 
 ## Outcome
 
-_To be filled when finished or dropped._
+Dropped 2026-12-16 in the owner's planning triage: merged into 282-plan-to-pipeline-survey-mode (same skill, one pressure-test cycle); its requirements are carried there.
