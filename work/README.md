@@ -24,8 +24,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
-| 2 | [290-gate-on-clean-expected-commit](1-drafts/290-gate-on-clean-expected-commit.md) | draft | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
+| 1 | [290-gate-on-clean-expected-commit](1-ready/290-gate-on-clean-expected-commit.md) | ready | — | — | A private gate launcher refuses to start a gate on a dirty tree or the wrong commit. | 0/1 |
+| 2 | [289-quota-check-before-fan-out](1-drafts/289-quota-check-before-fan-out.md) | draft | — | — | The owner's private helpers check provider quota and launch wide fan-outs in waves. | 0/1 |
 | 3 | [291-no-foreground-wait-outside-drains](1-drafts/291-no-foreground-wait-outside-drains.md) | draft | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
 | 4 | [292-drain-closeout-accounts-for-every-named-item](1-drafts/292-drain-closeout-accounts-for-every-named-item.md) | draft | — | — | In the 2026-12-18 drain, the original requested set was recorded in the manifest. | 0/1 |
 | 5 | [293-offloaded-gate-skips-host-deploy-checks](1-drafts/293-offloaded-gate-skips-host-deploy-checks.md) | draft | — | — | Two full gates on 2026-12-18 (about 10 minutes) failed only because of lint's host-home deploy checks, which read the running machine's skill folders. | 0/1 |

@@ -16,8 +16,8 @@ The dashboard writes this file when the owner reorders open work items; agents f
 5. 286-rename-stations
 5. 284-stale-reference-cleanup
 5. 272-stranger-evidence-digest
-6. 289-quota-check-before-fan-out
 6. 290-gate-on-clean-expected-commit
+6. 289-quota-check-before-fan-out
 6. 291-no-foreground-wait-outside-drains
 6. 292-drain-closeout-accounts-for-every-named-item
 6. 293-offloaded-gate-skips-host-deploy-checks
