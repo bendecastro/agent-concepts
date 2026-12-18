@@ -3,6 +3,7 @@
 Why: In drain 2026-12-18 two hold questions offered "wait for the Codex reset and rerun on Terra" (283 option a, 282 option e), although the pressure-test config already names the fallback model. The owner pointed out that the configured fallbacks exist so work does not wait.
 Done when: `bc-ready-to-done` § Owner instructions and decisions says that whenever the driver offers the owner options (a park, a per-item-cap hold, or a stop report), it leaves out "wait for <model> to become available" when the run's model configuration names an available fallback for that model, and says instead that follow-ups run on whatever the configuration selects at the time. Reading-checked.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:53 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 4
