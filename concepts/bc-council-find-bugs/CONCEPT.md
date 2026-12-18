@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run
-tested: 2026-11-24
+test_status: partial # 2026-12-18 post-test edits on Haiku low (Codex quota out): worker skill list 2/2 (blind 0/1); safe-runs packet line stated but not copied 2/2; shared §6 seat contributions/record partial 2/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-plan-to-pipeline/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-council-find-bugs

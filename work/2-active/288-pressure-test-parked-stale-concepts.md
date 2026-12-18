@@ -22,7 +22,7 @@ Weight: a blocked release → the tests the Test rule already requires, scoped t
 
 ## Steps
 
-- [ ] Lane A: bc-council-challenge-plan, bc-council-find-bugs, bc-swarm, bc-wiki-maintain. Blocked by: nothing. Stories: 1–2.
+- [x] Lane A: bc-council-challenge-plan, bc-council-find-bugs, bc-swarm, bc-wiki-maintain. Blocked by: nothing. Stories: 1–2.
   Done when each has its results file and status update; lint 0 ERROR after `--write-status`.
 - [ ] Lane B: bc-subagent-driven-development, bc-finishing-development-branch, bc-to-spec, herdr. Blocked by: nothing. Stories: 1–3.
   Done when each has its results file and status update; lint 0 ERROR after `--write-status`; `.bc-agent/log.md` has one entry for the item.

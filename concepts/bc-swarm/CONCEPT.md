@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS
-tested: 2026-11-28
+test_status: partial # 2026-12-18 no-new-dependency L2 evidence branch PASS on Haiku low (Codex quota out), blind FAIL (tests/pressure-l2-no-new-dependency-results-2026-12-18.md); earlier: check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS
+tested: 2026-12-18
 deployed: 2026-11-28 # first as bc-delegate-investigation (2026-08-18); old name stays an alias
 ---
 # Concept: bc-swarm

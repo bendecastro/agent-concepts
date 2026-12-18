@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes
-tested: 2026-11-24
+test_status: partial # 2026-12-18 post-test edits on Haiku low (Codex quota out): accepted-outside objection filed via bc-file-findings 2/2; shared §6 report additions (seat contributions, record) 0/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-council-challenge-plan
