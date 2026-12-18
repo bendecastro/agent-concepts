@@ -3444,3 +3444,6 @@ Owner triage (overengineering check): merged 277+278 into 282, 276+279+281+270+p
 
 ## [2026-12-16] implement | all drafts planned to ready
 Plan checks (reviewer, re-reviewer on fallback after Codex quota, fix-verifier) cleared 269, 272, 274, 275, 282, 283; 284 skipped as mechanical. Queue: work/order.md.
+
+## [2026-12-18] implement | intake station planned (285, 282 replan, 286)
+Owner grill: bc-triage widens into bc-idea-to-draft (idea→draft, light grill, Settled/Open questions), survey loads it, then stations renamed to bc-draft-to-ready / bc-ready-to-done. Plan check + recheck (Claude fallback for Codex quota) approved all three; queued 285 → 282 → 286.

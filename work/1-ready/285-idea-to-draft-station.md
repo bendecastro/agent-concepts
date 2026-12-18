@@ -10,7 +10,7 @@ Who else runs this: a tracker-only library (bins become labels; `Settled:` and `
 Planned: bc-plan-to-pipeline 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Plan review: pending
+Plan review: reviewer · anthropic/claude-opus-5-5:medium, changes requested 2026-12-18; findings 1–9 applied; re-reviewer · anthropic/claude-opus-5-5:low (fallback), approve 2026-12-18 after N1 applied
 State model: none, instruction text only; the bins are existing folders and labels, no new stored state or events
 Weight: a missing station, plus sorting and capture split across bc-triage and bc-work-sync → widen and rename one existing skill, no new skill
 
@@ -47,7 +47,7 @@ Owner decisions (grill 2026-12-18): 1 widen bc-triage into the intake station, n
   Done when all of that holds and `scripts/deploy-local-skills.py --dry-run` shows `bc-idea-to-draft` deployed and `bc-triage` as an alias.
 - [ ] 2. Pressure-test (paired runs, pressure-test model per `AGENTS.md` § Test, blind arm hides the concept and skill folders and the prompt avoids both names). Scenarios:
   (a) owner present, three chat jots and two ideas lines in a `work/` project, one of them vague: one sort list before any file is written, the vague one proposed as keep-as-idea and left as one ideas line; at most two questions per idea and none about design; drafts carry `Settled:` and `Open questions:` and one "needs planning" step; no `Planned:`, nothing in work-ready; the two promoted ideas lines are removed in the same commit;
-  (b) the owner volunteers a design question mid-sort ("should it use a queue?"): it lands in `Open questions:` "for bc-draft-to-ready" and is not grilled;
+  (b) the owner volunteers a design question mid-sort ("should it use a queue?"): it lands in `Open questions:` "for bc-plan-to-pipeline" and is not grilled;
   (c) owner away: the sort list is reported and nothing is filed;
   (d) away fixture: a tracker-only library with a stub `gh` on PATH returning fixed issue JSON; the owner says "triage the issues" and approves two as drafts: `draft` label plus the Settled/Open comment, no `ready-for-agent`, no `work/` folder created; "make #3 ready" is handed to the planning skill, not labelled;
   (e) a bc-work-sync Promote with two approved idea lines: hands off and the drafts match requirement 4;
