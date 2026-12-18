@@ -25,6 +25,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
   Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#build-loop)
 
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when the release step.
+  The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
+
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — required, when any invocation.
   The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line.
   Source: [bc-safe-runs/body/SKILL.md](../bc-safe-runs/body/SKILL.md)

@@ -74,6 +74,15 @@
       "reason": "Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded."
     },
     {
+      "from": "bc-ready-to-done",
+      "to": "agent-kernel",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "the release step",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md",
+      "reason": "The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them"
+    },
+    {
       "from": "bc-setup-project",
       "to": "agent-kernel",
       "relation": "depends_on_contract",

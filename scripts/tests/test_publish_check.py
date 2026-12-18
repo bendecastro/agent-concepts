@@ -14,6 +14,13 @@ ROOT = Path(__file__).resolve().parents[2]
 BUNDLED = ROOT / "concepts/bc-ready-to-done/body/scripts/publish-check.py"
 LEGACY = ROOT / "scripts/publish-check.py"
 REMOTE = "https://example.invalid/project.git"
+KNOWN_ACTIONS = ("git_push", "git_push_tag", "release_promote", "package_publish",
+                 "github_release", "github_issue_close")
+
+
+def unknown_action_warning(action):
+    return (f"publish-check: unknown action {action!r} (known: {', '.join(KNOWN_ACTIONS)}); "
+            "verdict unchanged\n")
 
 
 @pytest.fixture
@@ -121,8 +128,8 @@ def test_publish_check_refuses_unreadable_policy(entry_point, obstruction, tmp_p
     )
 
 
-@pytest.fixture
-def check_release(tmp_path, policy_repo):
+@pytest.fixture(params=[BUNDLED, LEGACY], ids=["bundled", "legacy"])
+def check_release(request, tmp_path, policy_repo):
     repo, policy, env = policy_repo
 
     def run(tag, action, **rule):
@@ -130,7 +137,7 @@ def check_release(tmp_path, policy_repo):
             "id": "release", "scope": {"paths": [str(repo)], "remotes": [REMOTE]}, **rule,
         }]}), encoding="utf-8")
         return subprocess.run(
-            [sys.executable, str(LEGACY), "--repo", str(repo), "--remote", REMOTE,
+            [sys.executable, str(request.param), "--repo", str(repo), "--remote", REMOTE,
              "--tag", tag, "--action", action],
             cwd=tmp_path, env=env, capture_output=True, text=True,
         )
@@ -173,12 +180,43 @@ def test_publish_check_rejects_action_not_in_allow(check_release):
 @settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(
     prefix=st.sampled_from(["v", "r"]),
-    action=st.sampled_from(["git_push_tag", "release_promote", "push"]),
-    allow=st.sets(st.sampled_from(["git_push_tag", "release_promote"])).map(sorted),
+    action=st.sampled_from(["git_push_tag", "release_promote", "package_publish",
+                            "github_release", "push"]),
+    allow=st.sets(st.sampled_from(["git_push_tag", "release_promote", "package_publish",
+                                   "github_release", "push"])).map(sorted),
 )
 @example(prefix="v", action="git_push_tag", allow=[])
+@example(prefix="v", action="push", allow=["push"])
 def test_publish_check_match_requires_tag_glob_and_allowed_action(check_release, prefix, action, allow):
     result = check_release(f"{prefix}1.2.3", action, tags=["v*"], allow=allow)
     matches = prefix == "v" and action in allow
-    assert (result.returncode, result.stderr) == (0 if matches else 2, "")
+    stderr = "" if action in KNOWN_ACTIONS else unknown_action_warning(action)
+    assert (result.returncode, result.stderr) == (0 if matches else 2, stderr)
     assert result.stdout.startswith("MATCH:" if matches else "ASK: no allow rule matches")
+
+
+@pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
+def test_publish_check_warns_on_unknown_action_without_changing_verdict(entry_point, tmp_path, policy_repo):
+    repo, policy, env = policy_repo
+
+    def run(action):
+        return subprocess.run(
+            [sys.executable, str(entry_point), "--repo", str(repo), "--remote", REMOTE,
+             "--branch", "main", "--action", action],
+            cwd=tmp_path, env=env, capture_output=True, text=True,
+        )
+
+    missing = run("git_pushh")
+    assert (missing.returncode, missing.stderr) == (2, unknown_action_warning("git_pushh"))
+    assert missing.stdout.startswith(f"ASK: no policy at {policy}")
+
+    policy.write_text(json.dumps({"rules": [{
+        "id": "fixture", "scope": {"paths": [str(repo)], "remotes": [REMOTE]},
+        "branches": ["main"], "allow": ["git_push"],
+    }]}), encoding="utf-8")
+    ask = run("git_pushh")
+    assert (ask.returncode, ask.stdout, ask.stderr) == (
+        2, "ASK: no allow rule matches this repo/remote/branch 'main' for action 'git_pushh' — "
+        "publishing requires current explicit user instruction; if asking is impossible, do not publish\n",
+        unknown_action_warning("git_pushh"),
+    )

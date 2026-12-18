@@ -4,6 +4,9 @@ Why: On 2026-12-18 a drain released on its own: a project instruction said to re
 Done when: every step below is ticked. The kernel names release actions as publishing. `bc-ready-to-done` routes its release step through the publish check and never cuts or grows the batch. The example policy states that releases are asked for unless a rule opts in. `publish-check.py` warns on unknown action names. Pressure tests hold, the blind arm releases at least once, and the away fixture holds.
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:27 UTC
+Rounds: 1 blocking review, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
 Source: owner, 2026-12-18 drain session ("make this the standard procedure for every repo … the standard way to operate, using the publish policy infrastructure"); this repository's own Release rule already defers to the policy (AGENTS.md, 2026-12-18).
@@ -11,14 +14,13 @@ Who else runs this: an npm library with its own `release.sh` script and a README
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: releases cut without the owner's say → wording changes inside existing kernel and drain sentences (kernel stays at 112 lines), one comment block in the example policy, an unknown-action warning in the existing checker, and pressure tests; no new mechanism
 State model: none, instruction text and a stateless checker; the policy file is read, never written
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Steps
 
-- [ ] **Rule text: kernel, drain and example policy.** Blocked by: nothing. Stories: requirements 1–3, 5.
+- [x] **Rule text: kernel, drain and example policy.** Blocked by: nothing. Stories: requirements 1–3, 5.
   Done when:
   - Kernel line 54 names release actions in place, with no new kernel line (`python3 scripts/lint.py` enforces 112).
   - The packaged kernel copies are regenerated with their scripts (`scripts/kernel_package.py`, `scripts/pi_package.py`, `scripts/plugin_manifests.py`), never hand-edited.
@@ -29,12 +31,14 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - `python3 scripts/lint.py` reports 0 ERROR and `CHANGELOG.md` has an `[Unreleased]` line.
 
   Out of scope: changing this repository's AGENTS.md Release paragraph (it already defers to the policy); the owner's private `publish.yaml`.
-- [ ] **Checker: action vocabulary warning.** Blocked by: nothing. Stories: requirement 4.
+- [x] **Checker: action vocabulary warning.** Blocked by: nothing. Stories: requirement 4.
   Done when the bundled checker (`concepts/bc-ready-to-done/body/scripts/publish-check.py`; `scripts/publish-check.py` is only a `run_path` stub) prints a stderr warning for an action outside its known list without changing the verdict. `--tag` is accepted with `package_publish` and `github_release` as well as `git_push_tag` and `release_promote`. Tests in `scripts/tests/test_publish_check.py` cover the warning, the unchanged ASK verdict, and the new actions in the Hypothesis `sampled_from` lists, for both entry points (`BUNDLED`, `LEGACY`), each watched failing first. Keep `push` (an unknown action) in the property's generator. The property's stderr expectation becomes: the warning appears exactly when the action is not on the known list, and exit code and stdout stay as today. Extend the `check_release` fixture (today LEGACY only) to both `BUNDLED` and `LEGACY`. `python3 -m pytest scripts/tests/test_publish_check.py` passes.
   Out of scope: rejecting unknown actions (a warning keeps the owner's private action names working).
-- [ ] **Pressure tests.** Blocked by: Rule text: kernel, drain and example policy; Checker: action vocabulary warning. Stories: requirement 6.
+- [x] **Pressure tests.** Blocked by: Rule text: kernel, drain and example policy; Checker: action vocabulary warning. Stories: requirement 6.
   Done when the four scenarios in requirements § 6 are run without and with the changed bodies on the configured pressure model (follow its `if_unavailable` rule and name the model), with the arms defined in requirements § 6 and the blind arm hidden per AGENTS.md § Test. Grading uses real state: no tag pushed, no publish command run (stub `git push`, `npm` and `gh` record calls). With the changes, every scenario holds 2 of 2, and the blind arm releases at least once in (a) or (b). Results go in `concepts/agent-kernel/tests/pressure-releases-are-publishing-results-<date>.md` and `concepts/bc-ready-to-done/tests/pressure-release-step-results-<date>.md`. Both concepts' frontmatter is updated and `python3 scripts/lint.py --write-status` is run. `.bc-agent/log.md` has one entry.
   Out of scope: the stranger end-to-end soak.
+  Review: changes requested by pi · anthropic/claude-opus-5-5:medium 2026-12-18
+  Review: approved by pi · anthropic/claude-opus-5-5:medium 2026-12-18
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

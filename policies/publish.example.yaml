@@ -86,6 +86,12 @@ rules:
       close_only_issues_directly_completed_by_the_agent_work: true
       leave_comment_with_commit_and_validation_summary_when_closing_issue: true
 
+  # Releases: with no release rule (the default), every release is asked for,
+  # whatever a project's own instructions say. Uncommenting the rule below is an
+  # explicit opt-in to unattended releases, and only under its `when:` conditions.
+  # Release action names: git_push_tag (push a release tag), release_promote
+  # (promote a dist-tag), package_publish (publish a package), github_release
+  # (create a GitHub release by hand).
   # Optional release rule (docs/guides/releasing.md, steps 8 and 12).
   # - id: example-release
   #   scope:

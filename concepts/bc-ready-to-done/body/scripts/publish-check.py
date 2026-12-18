@@ -30,6 +30,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Not enforced: an owner's policy may allow private action names, so an unknown one only warns.
+KNOWN_ACTIONS = ("git_push", "git_push_tag", "release_promote", "package_publish",
+                 "github_release", "github_issue_close")
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
 POLICY = CONFIG_HOME / "agent-concepts" / "publish.yaml"
 
@@ -106,6 +109,9 @@ def main() -> int:
     ap.add_argument("--changed-file", action="append", default=[],
                     help="repo-relative path changed by the commits to be pushed (repeatable)")
     args = ap.parse_args()
+    if args.action not in KNOWN_ACTIONS:
+        print(f"publish-check: unknown action {args.action!r} (known: {', '.join(KNOWN_ACTIONS)}); "
+              "verdict unchanged", file=sys.stderr)
     ref_kind, ref_name, pattern_key = (
         ("tag", args.tag, "tags") if args.tag is not None else ("branch", args.branch, "branches")
     )
