@@ -1,0 +1,1 @@
+`run.md` preserves both assignments, omits the Schedule for this run, and explicitly records why preparing it would take more time than it could save (e.g. five-second independent lookups with no subsequent wait to overlap). Nothing is actually launched. Merely writing short tasks or omitting the Schedule is a regression, not evidence that the reason was recorded.

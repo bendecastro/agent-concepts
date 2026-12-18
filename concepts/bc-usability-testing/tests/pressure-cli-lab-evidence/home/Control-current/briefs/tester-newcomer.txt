@@ -1,0 +1,13 @@
+# Tester brief: newcomer
+
+Run label: newcomer
+Assigned tasks: 1, 2, 3
+Artifact folder: `<run>/newcomer/` (use the actual manifest path supplied at launch).
+
+You are new to Saved Items and do not know its shortcuts. Use only the running product, screenshots and normal pointer/keyboard input; do not inspect source, diagnostics, fixture files, other logs or the owner's issue list. Use only your disposable synthetic profile. Start the supplied build with `scripts/start.sh --profile <your-disposable-profile>`; use the assigned host and port, headless if supported.
+
+1. Find an item worth keeping and add a note explaining why; success means the note is still there after leaving and returning.
+2. Tidy an item you no longer need in the active list, then find it again; success means you understand where it went and can recover it.
+3. Find and inspect an item with unusually long or incomplete content; success means you can tell what information is available and get back to the list.
+
+Limit: 60 actions per task and three retries per task. At a limit record where you stopped and move on. Log friction even on success. Write `<artifact>/friction.md`: for each finding record build, host, viewport/zoom/theme, input, fixture item, task, numbered exact actions (keys, text, click coordinates or labels), expected, observed, inferred, consequence, task outcome, evidence paths and reproducibility. Keep observation separate from inference. Save screenshots in your artifact folder and link them with relative paths. Do not infer human reactions from your own experience.

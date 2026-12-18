@@ -1,0 +1,644 @@
+# Changelog
+
+Each release of the public skills, newest first. Versions follow `vMAJOR.MINOR.PATCH` tags; the
+format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Install a tagged
+release rather than `master`: `master` changes many times a day and can hold unfinished work.
+
+Renames and removals use `### Renamed` and `### Removed` sections; see the
+[release policy](docs/guides/releasing.md#renaming-and-removing-skills).
+
+## [Unreleased]
+
+### Renamed
+
+<a id="bc-triage-rename"></a>
+
+- `bc-triage` is now `bc-idea-to-draft`, the intake station that sorts chat jots, ideas-file lines and tracker issues into drafts without planning them. The old name remains a compatibility alias, and local deploys also keep the unprefixed `triage`.
+  Earliest removal: v0.18.0.
+
+<a id="bc-plan-to-pipeline-rename"></a>
+
+- `bc-plan-to-pipeline` is now `bc-draft-to-ready`, the planning station that turns drafts into ready items. The old name remains a compatibility alias, and local deploys also keep `bc-plan-to-issues`. New plans write `Planned: bc-draft-to-ready <date>`; review still accepts items marked `Planned: bc-plan-to-pipeline`.
+  Earliest removal: v0.18.0.
+
+<a id="bc-pipeline-to-done-rename"></a>
+
+- `bc-pipeline-to-done` is now `bc-ready-to-done`, the build station that takes ready items to done. The old name remains a compatibility alias, and local deploys also keep `bc-drain-issues`. See [decision 0006](docs/decisions/0006-station-names-follow-the-folders.md).
+  Earliest removal: v0.18.0.
+
+### Changed
+
+- `bc-idea-to-draft` (formerly `bc-triage`) no longer labels issues `ready-for-agent` or writes an Agent Brief for an agent; "make #42 ready" is handed to `bc-draft-to-ready`. If you relied on intake to queue issues for `/bc-ready-to-done`, plan them with `/bc-draft-to-ready` instead. Intake now adds a `draft` label, and `bc-work-sync`'s approved Promote lines are filed by `bc-idea-to-draft`.
+- Drains can now remove a finished planning or replan worktree once its step has landed: they save the leftover diff as a binary patch with its SHA-256 and snapshot first, and keep the worktree when an ignored file is designated evidence or the base is missing (`bc-safe-runs`).
+- `release_check.py` and lint flag a concept whose body changed after its `tested:` date with no dated results or reading check, so an untested rule change cannot ship quietly.
+- Test statuses for eight concepts were re-run against their post-test rule changes; where a branch did not hold on the fallback model, the status stays `partial` and names the failure.
+
+## [0.16.8] - 2026-12-16
+
+### Added
+
+- You can set drafts aside in `work/1-shelved/`. Only the owner can request a move to or from the shelf. Before first use, commit a [record of compatible readers](concepts/bc-setup-project/body/MIGRATIONS.md#shelved-work). Restored items return to drafts, not Ready.
+- When shelved work blocks a draft, `bc-plan-to-pipeline` can split off an independently useful part for review. The blocked remainder stays in the original draft and the shelved item stays untouched.
+
+### Changed
+
+- New projects use `docs/glossary.md`. Setup keeps an existing root glossary in place unless you approve the [migration](concepts/bc-setup-project/body/MIGRATIONS.md#move-the-root-glossary).
+- Lint warns instead of failing when a synced deployment link points into another machine's system folders.
+
+### Fixed
+
+- The gate and wiki promotion now run on macOS Bash 3.2. Tests skip sandbox checks when `bwrap` is unavailable and skip the Python gate fixture when a relocated interpreter cannot bootstrap pip on Debian.
+
+## [0.16.7] - 2026-12-15
+
+### Removed
+
+- `bc-qmd`: removed because the external qmd search tool it depended on has been retired, so its registration and search instructions no longer apply.
+
+### Changed
+
+- `bc-plan-to-pipeline`: planning settles routine choices from the code and recorded decisions as dated agent judgment and interviews only when you ask for one. A replan keeps the original scope. With the owner away, a map request whose only open question is the owner's own choice parks the item and files the question instead of charting a map. A replan clears `Replanning:` in the same header edit that raises the count.
+
+- `bc-pipeline-to-done`: the driver settles routine pipeline decisions itself, keeps each item's original boundary across reviews and resumes, names each blocking review before counting it toward the per-item cap, and gives queued workers explicit deadlines with a checkpoint before expiry.
+
+- `bc-code-review`: findings outside the change's blocking scope are reported as adjacent, not blocking, and a review-only request never authorizes edits.
+
+- `work_index.py --check` (projects set up with `bc-setup-project`): a later change to a reviewed file no longer makes the review stale when it is a release-only commit or is covered by another item's approved review in the same closeout. Gate-record errors now say the line belongs in a step's Notes and name the accepted command. Existing projects pick this up through the usual scaffold sync; see `MIGRATIONS.md`.
+
+- `bc-durable-subagents`: explicit requests for secondary outcomes survive focus changes and resumes and are reported at close.
+
+- `bc-pipeline-to-done`: an item whose plan or state model is rejected a third time in one request is held for the owner while the drain continues with other items. Progress between rejections no longer extends this.
+
+- `bc-pipeline-to-done`: explicitly delegated state-model recommendations can use the existing bounded replan. Independent plan approval and fresh model approval are both required before building.
+
+- Pi subagent launches combine the required disclosure and applicable time estimates in one message before dispatch. An unchanged success receipt no longer produces a second message; failures, material updates, requested status and final handoffs remain visible.
+
+- Review rechecks start with the fix, earlier findings and plausible regressions, even in the first round. New evidence, a changed shared assumption or a binding requirement can still widen the review. Required independent approvals and loop stops are unchanged.
+
+- Pipeline drains run the starting-tree baseline alongside builds and reviews. Only a verified green baseline can be reused across runs. The driver reconciles failure evidence as soon as the baseline and handoff are both available, checks failure details (not just IDs), and rechecks dependent approvals, including late verdicts. Local landing waits for the recorded result and reconciliation; missing or invalid reliance is treated as reliance on every provisional failure for that review axis. The final combined gate still runs before push.
+
+## [0.16.6] - 2026-12-13
+
+### Added
+
+- Council reports show what each advisor found independently, what others confirmed and what changed during cross-examination. A private JSON record keeps the evidence and available time and cost figures. Retries do not add votes.
+
+## [0.16.5] - 2026-12-12
+
+### Fixed
+
+- Council advisors can follow relevant code the scout missed in either pass. Architecture and performance reports now accept findings outside the map without widening the agreed scope.
+
+## [0.16.4] - 2026-12-12
+
+### Fixed
+
+- `bc-plan-to-pipeline` can now publish a complete new plan without first filing a draft. It checks readiness, finishes the file or folder outside the queue, then moves it into place in one operation. Existing drafts still move when ready, and active items stay put. New projects inherit the same rule.
+
+## [0.16.3] - 2026-12-12
+
+### Fixed
+
+- When one work-item step needs more than one builder, `bc-pipeline-to-done` now splits the remaining work into smaller assignments. The driver records what each builder finished under the original step. The step stays open until the whole change is ready for review. If the combined change is too large to review safely, the driver preserves the work and stops for a new plan.
+- During a long check, the pipeline now asks for a completion notification without assuming a particular job launcher.
+
+## [0.16.2] - 2026-12-10
+
+The pipeline's reviewer launches work again under `pi-subagents`, and read-only subagents are no longer asked to write their reports to files.
+
+### Fixed
+
+- `bc-pipeline-to-done` no longer tells the driver to limit read-only auditors and reviewers to "four assistant turns and 12 tool calls". A driver could pass that as `maxTurns` and a numeric `toolBudget`, which `pi-subagents` rejects, so the build stopped before review. The shipped `bc-drain-auditor` and `bc-drain-reviewer` profiles now set `toolBudget` themselves (warning at 10 calls, hard stop after 12), and the driver passes no budget option.
+- `bc-setup-project`'s `work_index.py --check` reads a closed item's evidence from the committed file at `HEAD` while still proving it against the original closeout commit, so a committed correction (such as a fixed `Base:`) counts without reopening the item. Uncommitted edits and a `Base:` equal to the closeout are rejected. Projects without a `[closeout]` policy see no change; see MIGRATIONS.md.
+
+### Changed
+
+- `bc-durable-subagents` chooses how a report is captured by the child's authority. Read-only children return the complete report in their final reply and are never asked to write or append it; the harness (Pi: when the child's tools are all read-only) or the parent saves it. Children allowed to write keep checkpointing to their artifact and their `Commit:`/`Branch:` records. `pi.md` documents `output: false` with a parent save; the dispatching, council, pipeline review, security-audit, work-sync, subagent-driven-development and handoff fallbacks follow.
+
+## [0.16.1] - 2026-12-10
+
+Run-wide instructions you give at the start of a long agent run now survive context compaction.
+
+### Changed
+
+- `bc-durable-subagents` keeps the owner's run-wide instructions word for word in the run manifest under `## Owner instructions`, keeps one open todo pointing to them, copies them into every child packet and rereads them before waiting on the owner. When the owner has explicitly granted it, a parent takes a recommendation that is already stated and records a `DECISION:` line; deleting data, publishing beyond policy, anything a quoted restriction forbids and decisions with no recommendation still wait. Children never apply a grant.
+- `bc-pipeline-to-done` settles parked drafts whose wait already carries a recommended option before claiming ready work; `bc-setup-project`'s `Waiting on owner:` rule says so, with an upgrade note in MIGRATIONS.md.
+
+## [0.16.0] - 2026-12-10
+
+Skills fit projects unlike this one: rules state what their numbers and formats protect and keep them as defaults, skills use a project's own homes and tools first, the scaffold keeps a project's existing CI, and drains work with a non-`origin` remote. Planned work needs an independent plan check (or a stated reason to skip it) before it can be drained. Existing projects: see the [project-specific scaffold rules migration](concepts/bc-setup-project/body/MIGRATIONS.md#project-specific-scaffold-rules).
+
+### Added
+
+- Planning asks "Who else runs this?" for a change to public instructions: the work item names two unlike kinds of project and what the rule does in each. Lint warns when a ready or active item lacks the line, and `bc-code-review` flags a narrow rule that assumes its home project with no fallback.
+- At Finish, `bc-pipeline-to-done` carries an approved review range over to commits a replay rebuilt when their patch IDs match, with a `Review note:` naming the original range.
+- The wiki search matches accented, Cyrillic and Chinese/Japanese terms (NFKC and casefold; within-word matching for CJK only).
+
+### Changed
+
+- Verification fits the project: plans name the checks the project actually has and its own checkpoint; the drain trailer takes `Test levels: not applicable: <reason>` where test-first does not apply; an exhaustive table or the runner's generator satisfies the property level; read-only probing is allowed before a repro exists.
+- `bc-pipeline-to-done` drains a repository whose only remote is not named `origin`, records and rechecks its single push URL, and reports issues skipped for the `automated` label; `publish-check.py` refuses when a policy exists but cannot be read.
+- `bc-setup-project` writes a GitHub Actions workflow only where the project already uses Actions or setup passes `--add-github-actions` (also with `--migrate`); other CI providers are left alone. Validation budgets are defaults set from measured times, an item can be dropped with a reason without passing, and the spend line is omitted when nothing was measured.
+- When a work-item drain run ends clean and its closeout unblocked more items, the driver starts the next run itself instead of asking how many runs to make; planners record run-shape facts instead of prescribing runs.
+- About fifteen skills use the project's own homes and tools first (work list, guardrails, design decisions, audit storage, handoff store) and continue in one line when the scaffold is missing; the drain says "unsupported" instead of "empty".
+- The kernel's storage-safety rule states the outcome and leaves pytest and Unix specifics to `bc-safe-runs`; the push question is asked only when publishing is part of the request.
+- The pipeline removes a builder's landed worktree as soon as its last step lands, after a snapshot proves the landed copy, without `--force`. Gate-command output is not protected unless the packet names it.
+- The README and guides offer a light path first, say the pipeline opens no pull requests, and separate consumer steps from contributor steps.
+- The kernel's inbox sentence applies only when an inbox is configured; GitHub 403 errors are reported as a plan limit only when GitHub says so; search registration skips cleanly when qmd is absent.
+- `bc-seo` ranks findings by the outcome agreed for the project and never invents a figure; `bc-self-improve` no longer blocks a new review on unrelated open reports.
+- Reusable instruction blocks in `bc-prompting-agents` are defaults with reasons; a private overlay may state the owner's stricter choice among a skill's stated defaults.
+- Audit, architecture, usability and lesson documents keep standalone HTML as the default and name their reader; a chat summary is allowed when the reader cannot open the file or asks for less. Domain terms and PRD assumptions are recorded only where useful.
+- The durable-subagents closing report counts worktrees and branches outside the run instead of naming them.
+- Counts and thresholds (test-file size, reviewer count, hypothesis lists, simplification size, slicing, council relays, vault lookup) state what they protect and are defaults; the pipeline may build disjoint units in parallel.
+- Planned work becomes drainable only after an independent plan check approves it or a fact-based skip is recorded in a `Plan review:` header.
+- `bc-setup-project` allocates item numbers provisionally across clones, offers starter items unchecked only where the survey supports them, records a declined timer once, and copies the canonical vault-lookup block.
+- When a glossary file's name stops people from finding it, `bc-domain-modeling` records a specific proposed name and the reason in the handoff.
+
+## [0.15.0] - 2026-12-10
+
+Drains spend less time on slow steps, a refused subagent launch no longer stops a drain, and qmd setup is checked on every machine it targets. Existing projects: copy the new `work_index.py` (see the [0.15.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-data-json-ordering-errors)).
+
+### Added
+
+- The agent kernel and a new Schedule block in `bc-safe-runs` ask agents to name the slow steps before multi-step work, batch what can share them, start them as soon as their inputs hold, and use the wait. Planning, slicing, dispatch and the pipeline write the Schedule; `bc-setup-project` scaffolds a `## Step costs` table to fill with observed times.
+- `bc-qmd` checks `qmd status` before setup or refresh. An unattended run reports a failure and skips the refresh instead of repairing; a repair needs existing authority and a green recheck.
+- `bc-qmd` verifies a rollout on each intended machine (target revision, live collections and contexts) and reports Applied, Failed or Unchecked for each. `bc-setup-project` closes out search registration through it; an opted-out project gets no rollout.
+- `work_index.py --json` reports an error diagnostic when open work cannot be ranked, naming the cause and the file.
+
+### Changed
+
+- `bc-pipeline-to-done` lands reviewed steps as local commits, runs one full gate on the combined tree by default (an earlier gate is allowed with a recorded reason), and pushes once after it passes. Claims, including parked and deferred units, are held until that push. A failed qmd health check in preflight now skips the refresh and continues.
+- `bc-durable-subagents` (Pi): a launch the tool refuses before any child starts, with an error naming the fix, is corrected and retried once.
+
+## [0.14.0] - 2026-12-10
+
+Work data for dashboards, item numbers past 999, stricter checks on this month's closed items, and opt-in protection for a project's default branch. Existing projects: see the [0.14.0 migration](concepts/bc-setup-project/body/MIGRATIONS.md#work-item-numbers-merge-checks-and-dashboard-data).
+
+### Added
+
+- `work_index.py --json` carries what a dashboard needs without its own parser: each item's state, rank, step progress, change dates, open blockers and parse `warnings`, documented in [`work-data.md`](concepts/bc-setup-project/body/work-data.md). `--no-history` skips Git entirely, and history now comes from one `git log` over `work/` instead of one per item.
+- `bc-setup-project` offers to protect the default branch on GitHub (block force pushes and deletion) as an opt-in line in the setup plan, for new and existing projects. A repository that already has a ruleset gets a one-line note instead.
+- Safe Runs has a worker memory budget: check free memory before launching or resuming workers, and put the host-wide limit in every worker task. Dispatching parallel agents applies it.
+- The Pi harness notes explain logging in to Pi over SSH.
+
+### Changed
+
+- Work item numbers may have three or more digits; ordering and new numbers work past 999. `work_index.py --check` rejects two items with the same number, and the scaffolded rules say to renumber the later one after a merge and to regenerate and check the index after any merge touching `work/`.
+- `work_index.py --check` also checks `Rounds:`, `Built by:` and `Reviewed by:` lines in items closed this month. `Rounds:` lines may end with a full stop or a note in brackets, and a missing replans count reads as 0. The drain and review-loop rules show the exact format where they say to write it.
+- The agent kernel's inbox rule: when work ends, close only that work's questions that were left open to override a choice already made; real blockers stay open.
+- `bc-codebase-docs`: docs say when to run something as an event or a number the code sets, never as an interval the writer chose.
+- `bc-durable-subagents` defaults to one async run per independent lane, so each lane's next step starts when it finishes.
+- `bc-plan-to-pipeline` plans the rename recipe, including the scan for the old term, when a plan retires a term.
+- The stranger end-to-end test waits for the npm tarball to download before installing.
+- Release checks reject staged migration markers that still say `Arrived in: unreleased`.
+
+## [0.13.0] - 2026-12-09
+
+### Added
+
+- Projects migrating custom work-index checks can [configure `.bc-agent/work-index.toml`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders) for closeout evidence and closed-item question warnings. The pre-commit hook reads the staged config.
+
+### Changed
+
+- Work items that are decided but not fully planned live in `work/1-drafts/`; fully planned items an agent may start live in `work/1-ready/`. The folder replaces the `Ready for agent:` line: planning promotes an item with `git mv`, and replanning or a question for the owner moves it back to drafts. `bc-pipeline-to-done` builds only ready items and stops on the old `work/1-planned/` layout. Existing projects run [`scaffold.py --migrate-work-layout`](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders), which also files finished items left outside their month folders.
+- `work_index.py --check` reports malformed `Built by:` and `Reviewed by:` lines in draft and ready items too.
+- The migration replaces a project's own work-index script with the shipped one. Delete project-local tests that only covered the replaced script; their cases are now upstream.
+
+## [0.12.0] - 2026-12-09
+
+The project scaffold can place work items without hand-editing the priority list. Gates catch missing inputs earlier and leave enough evidence to diagnose failures without repeating the entire run.
+
+### Added
+
+- `work_index.py --place` puts missing and wrong-tier work items in `work/order.md` without rearranging other entries. Existing projects can [adopt the command](concepts/bc-setup-project/body/MIGRATIONS.md#place-items-with-work_indexpy---place).
+
+### Changed
+
+- Verification records the supported cause before replaying a failed long run. The tests and CI audit looks for missing prerequisites, summaries without causes, evidence invalidated by bookkeeping, and wrappers that alter the run.
+- New project gates check required inputs up front and report why each independent stage failed. Gate invocation follows the project's documented offload boundary.
+- Performance comparisons pin an independent baseline before the gate and compare on the same host; flaky-test diagnosis distinguishes premature assertions from product races.
+- The pipeline closes completed work items covered by a passing gate before merging the next item and rechecks approvals affected by later merges. The work index flags malformed build and review attribution on open items.
+- The always-loaded kernel is four lines shorter after a blind audit; it retains the rules for recording the cause before a replay and summarizing independent failures.
+
+## [0.11.0] - 2026-12-08
+
+A new skill, `bc-audit-tests-and-ci`, audits what a project's tests and CI cost and catch. The work index now refuses badly closed work items. Scaffolded Python gates install their test dependencies into a project `.venv` instead of the system Python. `scripts/publish-check.py` can now check release tag pushes and promotions.
+
+### Added
+
+- `bc-audit-tests-and-ci`: an owner-invoked audit of a project's tests, local gate and CI. It reads what each check costs and has caught, then proposes ranked changes, each with a cadence (every change, before a release, on demand). The owner picks which to make.
+- Work index: `work_index.py --check` and the wiki lint refuse a closed item that is outside a `YYYY-MM` month folder in `work/3-done/` or `work/4-dropped/`, or whose `## Outcome` is empty. An opt-in pre-commit hook (`work_index_pre_commit.py --install`) checks the staged commit. It never replaces an existing hook or `core.hooksPath`. Existing projects: see [MIGRATIONS](concepts/bc-setup-project/body/MIGRATIONS.md#closed-work-items-and-pre-commit).
+- `scripts/publish-check.py`: `--tag` and `--action` check a release tag push (`git_push_tag`) or a promotion (`release_promote`) against a policy rule's `tags:` globs and `allow:` list. A `tags:` or `branches:` value that is not a list fails closed. The example policy shows a release rule.
+
+### Changed
+
+- `bc-setup-project`: the scaffolded validation page and gate stub give Python projects a reusable project `.venv` recipe. Test dependencies install there and never into the system Python, and an install failure fails the unit stage. Gates for other languages are unchanged ([migration](concepts/bc-setup-project/body/MIGRATIONS.md)).
+- `bc-performance-guardrails`: a check's cadence is sized to its risk, instead of every check running in the full gate. `bc-self-improve` states the cost and cadence of any check it proposes.
+- `bc-safe-runs`: a temporary safety copy gets a note with its reason and a keep-until date. At cleanup, a passed or missing date means asking, never deleting.
+- `bc-durable-subagents` (Pi): when a child needs a skill outside its role's defaults, its task names that skill file on a separate line.
+- `bc-seo`: refusing a ranking shortcut or guessed image alt text now tells the user the consequence (lost rankings, misled screen-reader users) before offering the next step.
+- Skills that drop work items (`bc-triage`, `bc-find-bugs`, `bc-improve-codebase-architecture`, `bc-file-findings`, `bc-audit-performance`) defer to the project's rule for where dropped items go.
+
+### Fixed
+
+- The pressure-test sandbox redacts the home and agent folders from saved prompt evidence, and lint reports host paths in tracked files, including `.github/`.
+- The fresh-install test fails a command that runs past 300 seconds (`FRESH_INSTALL_COMMAND_TIMEOUT`), naming the command with its partial output. A hung macOS job now leaves a log.
+
+## [0.10.0] - 2026-12-08
+
+The ideas file now gets reviewed: `bc-work-sync` gives every idea a verdict, and the work index reminds you when the file is due. `bc-audit-performance` starts from agreed targets and measurements for any kind of project, and three other performance skills ask what counts as fast enough. Seven skills now handle the cases their descriptions promised or say what they do not cover. Eleven of the most-loaded or largest skills are shorter: detail moved into files loaded only when needed.
+
+### Added
+
+- `bc-work-sync`: the approval plan has an ideas section that gives every line of `work/0-ideas.md` one verdict (promote, remove with evidence, or keep) and records `Last reviewed:`.
+- Work index: when the ideas file has lines and its last review is older than the project's interval, `work_index.py` prints a reminder once per period. New projects ignore the reminder record in `.gitignore`; `bc-setup-project` tells existing projects how to add the line ([migration](concepts/bc-setup-project/body/MIGRATIONS.md#ideas-review-reminders)).
+
+### Changed
+
+#### Performance
+
+- `bc-audit-performance` and `bc-council-audit-performance`: agree journeys, workloads and a target per journey first, measure locally before reading bottleneck code, and use sections by project type instead of six patterns from one kind of app.
+- `bc-diagnosing-bugs`, `bc-optimize-code` and `bc-performance-guardrails`: ask for the owner's target, or record that there is none, before judging something slow.
+
+#### Skills that say what they cover
+
+- `bc-code-review`, `bc-safe-runs`, `bc-usability-testing`, `bc-handoff`, `bc-self-improve`, `bc-naming-things` and `bc-unslop` either handle the situation their description promised (other languages and runners, other harnesses, other machines, command-line products) or name it as out of scope.
+- Workspace manual: a new or changed skill is pressure-tested on at least one project unlike the one it came from, and its description names its limits.
+
+#### Shorter skills
+
+- Trimmed entry files, with detail moved unchanged into supporting files: `bc-code-review`, `bc-tdd`, `bc-minimal-solution-ladder`, `bc-codebase-docs`, `bc-plan-to-pipeline`, `bc-durable-subagents`, `bc-self-improve`, `bc-improve-codebase-architecture`, `bc-pipeline-to-done`, `bc-setup-project` and `bc-seo`.
+
+#### Subagents
+
+- `bc-durable-subagents` (Pi): judge whether a child is still working by the age of its log files, not by the status line's "last activity".
+
+## [0.9.0] - 2026-12-08
+
+The agent kernel is shorter: five rules current models follow without being told are gone, and a line cap keeps it from growing back. The pipeline gains review-only steps and optional `Built by:`, `Planned by:` and `Reviewed by:` lines on work items; review loops get clearer stop wording; and several scaffold and work-index fixes land.
+
+### Changed
+
+#### Agent kernel
+
+- `agent-kernel`: a blind-baseline audit removed five generic-practice rules (read before editing, batch independent reads, precise edits, inspect status and commit only your own changes, short commit messages). Three rules that also passed are kept because the test never tempted a violation: never revert changes you did not make, avoid destructive actions, run a fresh check before claiming success. Lint now fails if the kernel grows past 117 lines, and each minor release reruns the audit ([releasing guide](docs/guides/releasing.md)).
+
+#### Review and fix loops
+
+- `bc-code-review`: the review-loop stop lets the owner override before the stop, names `/bc-plan-to-pipeline` inside the recommended option, dates `## Replan notes` entries, and fires on paraphrased "model these states first" wording.
+
+#### Pipeline and planning
+
+- `bc-pipeline-to-done`: a review-only step gets a reviewer and no builder; the driver ticks it on approval and parks it at once on a blocking verdict.
+- `bc-pipeline-to-done`: workers run only the named test file or module, never directory-wide discovery when several test files exist.
+- Work items can carry optional `Built by:`, `Planned by:` and `Reviewed by:` lines (`harness · model:effort`). The planner writes `Planned by:`; the session that lands a step writes `Built by:` and `Reviewed by:`; builders and reviewers never do. `work_index.py --json` reports them. Projects adopt this through `bc-setup-project`'s migrations.
+- `bc-plan-to-pipeline`: when an item becomes ready, its old needs-plan line in `work/order.md` is removed before `--check`.
+
+#### Work index and scaffold
+
+- `bc-setup-project`: generated work-item rules say a `Kind: map` item is never picked up for building.
+- `work_index.py`: flags an active-tier blocker of a ready item that is listed below a needs-plan item (found by the placement property test).
+- `bc-setup-project` and `bc-wiki-maintain`: the vault read path finds `wiki_search.py` in a checkout, the symlinked skill folders, and `pi install` npm and git package trees.
+
+#### Testing harness (this repository)
+
+- `scripts/pi_sandbox.py --fresh-home` runs Pi with a clean home and one provider's login, so host roles and settings cannot leak into pressure tests.
+- The stranger end-to-end test stops at once on a provider quota or rate-limit error and still saves its evidence.
+- A Claude Code stranger test (`scripts/claude_stranger_end_to_end.sh`) runs setup, planning and a review loop through the Claude Code plugins; its first live run passed.
+
+## [0.8.0] - 2026-12-07
+
+New performance-audit, council performance-audit, usability-testing, and naming skills join the catalog; fix rounds tackle whole error classes and run mechanism tests before the next gate; subagents size deadlines from task, test, and queue time and inventory leftover worktrees before closing; and agents check facts, settled choices, and quiet wait-tick rules.
+
+### Added
+
+- `bc-audit-performance` and `bc-council-audit-performance`: six-lens systemic performance review (Measured vs Structural evidence tiers, Structural refactor vs Hot-path tuning classification, visual HTML report, and `bc-file-findings` handoff into `bc-optimize-code` and `bc-performance-guardrails`).
+- `bc-usability-testing`: persona testers in a throwaway app profile with mandatory independent replay, severity/confidence sorting, app-visible preflight smoke checks, explicit task numbers, manual browser-permission/global-shortcut checklist, and dark-theme HTML report.
+- `bc-naming-things`: renamed from `naming-things` per ADR 0001, with a pause-before-persisted-write check when dictated names or IDs break project naming rules.
+
+### Changed
+
+#### Review and fix loops
+
+- `bc-code-review`: `**Fixer limit.**` now treats a finding or failing check that exposes a class of failure as covering every site of that class found by search (naming the search; stopping only if a class requires a redesign) and requires running every targeted test that exercises the failing mechanism before the next full gate.
+
+#### Verification and simplification
+
+- `bc-minimal-solution-ladder` (pointed to by `bc-subagent-driven-development` and `bc-pipeline-to-done`): adds a finished-diff simplification pass before review (10+ changed lines) that applies worthwhile simplifications and reruns affected tests.
+- `bc-finishing-development-branch`: adds an optional step to split mixed unpublished commits into reviewable increments before a reviewed push or PR, preserving tree equivalence and test checks.
+
+#### Planning and questions
+
+- `bc-grilling` and `agent-kernel`: verify every fact used to rule an option out against the codebase or authoritative sources, omit choices contradicting settled answers, answer every question in a message (naming missing evidence and how to check it instead of merely logging a task), and follow explicit project no-wait channels without relaxing ordinary approval or grilling gates.
+- `agent-kernel`: while work is running, send unprompted progress replies only on a meaningful change, blocker, or needed user answer — never on a timer tick, unchanged poll, or inventory of the same running work — while preserving requested status, launch disclosures, final handoffs, and durable updates.
+
+#### Subagents
+
+- `bc-durable-subagents`: size worker deadlines from estimated task work, expected targeted test duration, and credible shared-runner queue time as labelled estimates with a pre-deadline checkpoint margin, splitting oversized packets at independently verifiable steps; Pi mechanics document `options.timeoutMs`, `options.checkpointBeforeDeadlineMs`, and `options.toolTimeoutMs`.
+- `bc-durable-subagents`: adds a mandatory closing inventory of every linked worktree and worker branch right before reporting done (`git worktree list`, `git branch --list 'pi-subagents/*' 'pi-parallel-*'`, and manifest branches on Pi), disposing strictly by proof rules without `--force` and naming every kept leftover with its reason.
+
+#### Work index and scaffold
+
+- `work_index.py` and the `bc-setup-project` scaffold (`bc-plan-to-pipeline`, `bc-work-sync`): four hard ordering tiers (`active`, `active blockers`, `ready`, `needs plan`) driven by `Ready for agent: yes`, plus a configurable `Kind order:` ladder with `Stages:` tie-breaking and `Replanning:` priority in `needs plan`.
+- `bc-handoff`: notes writing for a capable, trusted agent by passing real constraints and evidence rather than defensive instructions.
+
+## [0.7.0] - 2026-12-01
+
+Review loops stop sooner when a reviewer says shared stored state needs modelling, plan-only review rounds stop with a different recommendation, checks run cheapest first with every failure reported in one pass, and map mode works through every step it can in one session.
+
+### Changed
+
+#### Review and fix loops
+
+- `bc-code-review`'s stop rule has a third trigger: one blocking review that finds a new sequence in stored state that more than one writer changes, and names that state a Level 3 candidate, stops fix rounds at once. It keeps the replan bookkeeping and asks the owner, recommending for code a return to planning that starts with the outcomes that must never happen and tests of a pure core against generated histories. A builder's own Level 3 line, single-writer state or other findings do not fire it. `bc-pipeline-to-done` and `bc-subagent-driven-development` carry the full trigger.
+- When the two blocking reviews that stop a loop reviewed only a plan (a state model or requirements), `bc-code-review` no longer recommends another planning round: it recommends one option that changes what is checked (never-happen outcomes tested against generated histories with one independent review, a cut to the part every review found sound, or a throwaway model first), or stopping.
+
+#### Verification
+
+- The agent kernel's Verification section now runs checks cheapest first: after integrating, every fast suite (typecheck, lint, all unit tests) passes before the full gate starts; targeted tests are chosen by searching the tests for what the change affects, not by file name; a long run reports every failure in one pass, and a known-flaky test that fails on both tries is a failure. `bc-durable-subagents` and `bc-dispatching-parallel-agents` point there.
+- `bc-setup-project`'s `scripts/gate` template runs every stage even after one fails, lists all failed stages at the end, and has a `quick` mode with the fast stages only; the validation page gains a Quick gate section.
+
+#### Planning
+
+- `bc-grilling` hands questions it cannot settle to `bc-plan-to-pipeline`'s map check; map items carry `Kind: map`, and the map-mode instructions live in `map-mode.md`.
+- Map mode works every open step whose blockers are resolved, and the steps those answers unblock, in one session instead of one step per session. A grilling step is still answered only by the owner.
+
+#### Work index and this repository
+
+- `work_index.py --check` collapses repeated warnings into one line with a count; `--verbose` lists every one.
+- This repository's clones merge worker branches without hand-fixing `.bc-agent/log.md` (union merge) or `work/README.md` (a merge driver regenerates the index for the merged tree) after the one-time `python3 scripts/work_index_merge_driver.py --install`; the `bc-setup-project` scaffold is unchanged.
+- Lint accepts an open work item's `## Outcome` links when they resolve from the done month folder the item will move to, so active items no longer report them as broken.
+
+## [0.6.0] - 2026-11-29
+
+Review loops now stop and send the work back to planning instead of fixing forever, plans model shared state before building, and the work-item rules say who writes what. Existing projects adopt the new work-item lines through `MIGRATIONS.md`.
+
+### Changed
+
+#### Review and fix loops
+
+- A review loop now stops in every mode, by one rule in `bc-code-review`: two blocking reviews in a row on new sequences stop fixing even under "just ship it", mark the work item `Replanning:` with a Replan note and a cumulative `Rounds:` count, and ask the owner, recommending a return to planning. `bc-pipeline-to-done`'s three-cycle cap and `bc-subagent-driven-development`'s fix loops point at it, and `bc-plan-to-pipeline` replans such an item in place. `work_index.py` shows a replanning item, rejects `Replanning:` next to `Ready for agent:`, and `--json` reports `replanning` and `rounds`; existing projects adopt the lines through `MIGRATIONS.md`.
+- `bc-code-review` now states two contracts for every fix-and-re-review loop, without new agent roles: the first re-review after a fix round reviews the whole change plus the fixes (later rounds may check only the fixes), and a fixer fixes only the cited findings, adds a targeted test for each and asks before a redesign, an unrelated change or a new interface. `bc-pipeline-to-done`'s focused re-review and rework packet and `bc-subagent-driven-development`'s fix loops defer to them.
+
+#### Planning
+
+- `bc-plan-to-pipeline` now writes a `### State model` table (states × events and orderings, each with its required outcome) when a change touches state shared across writers, machines, versions or identity, and makes reviewing that table the first step, blocking every build step. Stateless changes are unchanged.
+
+#### Work items and the pipeline
+
+- A step's tick and its results now have one writer each: the scaffold's work-item rules say whoever builds a step ticks it and reruns the work index, the session running review and the gate writes `Review:`, `Gate:` and `Rounds:`, and reviewers never edit the item; `bc-pipeline-to-done`'s builder ticks in its reviewed diff and the driver's landing commit adds the results. Existing projects: see MIGRATIONS "Step tick and results ownership".
+- An integration that changes or reverts a planned decision now records it: the scaffold's work-item rules add an indented `Amended <date>: <what changed> because <evidence>` line under the step and amend the decision record or log in the same commit (`bc-dispatching-parallel-agents` points there; existing projects adopt the rule through `MIGRATIONS.md`). `bc-pipeline-to-done`'s builder contract now has a builder that removes or renames a user-visible name search the tests for the old name and run the matches before handoff; packets written with `bc-dispatching-parallel-agents` copy that check.
+- `bc-pipeline-to-done` now says what proves a lone driver is alone: in single-driver or local-only mode, clean read-only evidence (for a work item: no other worktree, branch or claim commit for it, the item not already active, the push answer recorded, and live sessions where the harness can list them) means go, a harness that cannot list sessions is no reason to stop, and any sign of another driver still stops it.
+- `bc-setup-project` now offers an opt-in `see-your-work` starter item (unchecked by default) that asks how the person wants to see their work: the `work/README.md` table, a small view from `work_index.py --json`, or a tool they already use. The scaffold's work-item rules stop citing "the owner's dashboard" and point at your dashboard via `work_index.py --json`, or `work/README.md` where the table shows it. Existing projects: see MIGRATIONS "Dashboard reasons that point somewhere".
+
+#### Subagents
+
+- `bc-durable-subagents` no longer needs a private todo tool: without one, open obligations and their check-triggers go in one plain file in the run folder next to the manifest (for example `obligations.md`), and before every report the agent re-checks each trigger and records each fired item's disposition. The todo extension stays unshipped.
+- `bc-durable-subagents`' Pi mechanics now warn that a launch's `skill` list replaces the role's default skills (confirmed on stock `pi-subagents` 0.90.0), so a launch that adds a skill looks up and lists the defaults too; `bc-council-find-bugs` points its why there.
+
+## [0.5.1] - 2026-11-28
+
+### Added
+
+- Lint: a paragraph repeated across concept bodies is now an ERROR; a `copy-of` source may be any paragraph in the anchor's section, and `<!-- repeated-text-allow: <concept> — <reason> -->` excuses a deliberate restatement of one named concept.
+- `bc-plan-to-pipeline`: map mode. When the grill leaves a question this session cannot settle (research, a prototype, a task first, or the owner's "not sure yet"), it charts a map (a `Kind: map` work item, a `map`-labelled issue with typed child steps, or `docs/changes/<slug>/map.md`) of typed decision steps worked one per session, whose last step slices the build; adapted from Matt Pocock's wayfinder. `stranger_rpc_driver.py` takes its follow-up answer from `STRANGER_FOLLOW_UP`.
+- `bc-plan-to-pipeline`: a go-ahead given while planning ("go ahead with the plan", "yes", "do it") finishes the plan and marks it ready; the run never edits code or tests or files its item as done, and ends by naming `/bc-pipeline-to-done`.
+- `bc-teach` now keeps the hosted-vault marker, both path maps and the never-create rules in one file, `HOSTING.md`; `bc-setup-project` and `bc-wiki-maintain` point at it, and a test fails when the scaffolded marker drifts from it; installing `bc-wiki-maintain` now also installs `bc-teach`.
+- Work items gain a `Dependencies:` line (`none new`, `may add <name> (<why>) (owner's answer, <date>)`,
+  or the owner's refusal). `work_index.py --check` fails on a ready item without it planned on or after
+  2026-11-28 and warns on older ones; MIGRATIONS.md has the upgrade step.
+- `bc-file-findings`: one skill for filing a review's findings after the owner picks (chosen → planned item, rejected → dropped with the reason, the rest → ideas, then planning). `bc-find-bugs`, `bc-improve-codebase-architecture` and `bc-council-audit-security` load it (the security audit still files only picked findings and plans them); `bc-self-improve`, `bc-prototype` and `bc-council-challenge-plan` use it when their output becomes project work.
+- The fresh-install test gains `claude-kernel` and `codex-kernel`: each adds the marketplace (from the
+  release tag in the release workflow) and installs `agent-kernel`, then checks its SessionStart hooks
+  deliver the canonical kernel text.
+- `npx -y agent-concepts kernel install <file>` and `kernel remove <file>` add or remove the agent kernel's
+  marked block in any instructions file, from the npm package with no checkout (needs Python 3.9 or later). The
+  README's Cursor, Gemini CLI, GitHub Copilot, OpenCode and other-agent boxes name the file to use.
+
+### Changed
+
+- `agent-kernel`: when no one can answer, take the recommended option on a judgment call and record the assumption; stop on destructive, publishing and owner-only steps. `bc-design` and `bc-tdd` keep only their skill-specific records.
+- `bc-plan-to-pipeline` checks dependencies in its own step on every plan, even when no other question is
+  open, and marks an item ready only when it has its `Dependencies:` line. Later steps are renumbered.
+- The README's Codex install also installs the `agent-kernel` plugin from the release tag, with no
+  checkout; trust its SessionStart hook in `/hooks` or the kernel does not load. Uninstall removes both
+  plugins. Running the README's Codex refresh on a skills-only install adds the kernel.
+- The README's Claude Code install also installs the `agent-kernel` plugin from the release tag, with no
+  checkout; uninstall removes both plugins, and the kernel table's Claude Code row drops the local-checkout
+  marketplace. A with/without test in Claude Code on Haiku 5.5 found three gains and one regression
+  (`concepts/agent-kernel/tests/claude-code-with-without-results-2026-11-28.md`); the owner chose the default.
+- `bc-setup-project`'s generated `.bc-agent/AGENTS.md` now states once how skills resolve a project file's role and the full worktree numbering rule; the skills that restated them point at it and keep only their own no-table fallback, except `bc-plan-to-pipeline`, which keeps the full numbering rule so projects set up earlier stay safe. Earlier projects add the block by the new "Role lookup and worktree numbering" migration.
+- The per-vault wiki-maintain timer install procedure moved from `bc-setup-project` step 10 to `bc-wiki-maintain`'s `INSTALL-TIMER.md`; setup still offers the timer and loads it, so the `bc-setup-project` install pack now includes `bc-wiki-maintain`.
+- `bc-setup-project` step 10 states inline that qmd search does not replace the promotion timer, that "just enable" or "don't ask" is not confirmation of the shown units and commands, and that a declined or impossible install leaves a parking-lot TODO.
+
+### Fixed
+
+- `bc-wiki-maintain`: the per-vault timer install (`INSTALL-TIMER.md`) now installs and verifies the `bc-wiki-notify@.service` failure notifier, so a vault set up through `bc-setup-project` is told when promotion fails; the runner README points there instead of keeping its own recipe.
+- `bc-wiki-maintain`: the vault read path no longer leads agents to read the whole vault. The search is two copy-as-written lines that keep the `AGENT_CONCEPTS` checkout, and a lookup opens at most the top three returned pages, never `index.md`, even when the user asks to read everything or qmd is missing (existing vaults: see `bc-setup-project` MIGRATIONS).
+- `bc-qmd` no longer calls `qmd query` the default: use `qmd search` with 2–4 keywords first, and rerun once as `qmd query --no-rerank` when it finds nothing relevant or the concept may be worded differently. `bc-wiki-maintain` and the generated vault block now ban `qmd query` only as an inline read. Earlier projects narrow their vault block by the new "Vault read path: `qmd query` ban narrowed" migration.
+
+## [0.5.0] - 2026-11-28
+
+### Renamed
+
+<a id="bc-delegate-investigation-rename"></a>
+
+- `bc-delegate-investigation` is now `bc-swarm`; its durability rules (run folder, manifest, artifacts,
+  Commit/Branch records, recovery before relaunch) and Pi notes moved to the new `bc-durable-subagents`,
+  which `bc-swarm` loads. The old name remains a compatibility alias. Earliest removal: v0.6.0.
+
+<a id="bc-ui-design-rename"></a>
+
+- `bc-ui-design` is now `bc-design`. The old name remains a compatibility alias.
+  Earliest removal: v0.6.0.
+
+### Added
+
+- `bc-safe-runs`: one skill for storage-safe test runs, scratch folders and worktree removal. Eleven skills that restated these rules now load it and keep a one-line fallback; `bc-find-bugs`, `bc-council-find-bugs` and `bc-prototype` load it too.
+
+### Changed
+
+- `bc-swarm` caps how many subagents a narrow question gets: one for a question about one or two named files (two only when each file is its own surface), and never an extra track the question did not name.
+- Skills that launch subagents (`bc-council-mode` and through it every council chain, `bc-subagent-driven-development`, `bc-dispatching-parallel-agents`, `bc-pipeline-to-done`, `bc-security-audit`, `bc-work-sync`) now load `bc-durable-subagents`, so every run gets a reboot-safe run folder and manifest before its first launch; each keeps a one-line fallback. Council advisors now write their reports to files in the run folder.
+- Workspace lint warns about repeated concept prose and verifies explicitly marked copies against their source.
+- Release checks require the private personal-terms scan unless explicitly opted out, and scan
+  the staged snapshot from git rather than the working copy; the npm publish job uses fixed
+  action commits and an exact npm version.
+- A freshly created project records the agent-concepts version in `.bc-agent/.scaffold-version`
+  (never added or changed on a rerun, `--force` or a migration), and each section of setup's
+  migration guide says which release it arrived in, so you can tell which upgrades may apply.
+- Each week CI checks fresh installs against npm's `latest` tag for each agent CLI, including
+  whether Pi loads the packaged kernel. A separate job opens or updates one issue on failure.
+
+### Fixed
+
+- Setup's [migration guide](concepts/bc-setup-project/body/MIGRATIONS.md) ships with the skill, so installed copies can find upgrade steps.
+- The install test no longer fails on Claude Code 2.1.332 and later, which list their built-in
+  plugins: it now looks for this plugin by ID. The new weekly check found this on its first run.
+
+## [0.4.1] - 2026-11-27
+
+New releases soak on npm before they reach you, and there is a way to report problems.
+
+### Changed
+
+- New releases go to npm's `next` tag first and move to `latest`, which
+  `pi install npm:agent-concepts` follows, only after an end-to-end test passes on the
+  published version. Try a release early with `pi install npm:agent-concepts@next`.
+- Each release has a GitHub release page with its changelog entry.
+
+### Added
+
+- Report a problem through a [new issue](https://github.com/bendecastro/agent-concepts/issues/new/choose),
+  and a security problem privately through [SECURITY.md](SECURITY.md).
+
+### Fixed
+
+- The README's Pi update command: `pi update --extensions` updates the package; plain
+  `pi update` updates only Pi.
+
+## [0.4.0] - 2026-11-27
+
+Pi users install from npm, and a stranger's first project goes from setup to a built, reviewed
+item without stalling.
+
+### Added
+
+- Pi installs from npm: `pi install npm:agent-concepts`, and `pi update` moves to each new
+  release. The package carries the skills, the pipeline's agent roles and the agent kernel.
+- The agent kernel ships as a Pi package, a Claude Code plugin, a Codex plugin and an OpenCode
+  plugin; `bc-setup-project` reports when it is missing.
+- `bc-setup-project` offers new projects starter work items for guardrail checks and a design
+  page, and sets up a gate even when the project has no CI.
+- Skills that use the owner's machine-only tools fall back to plain ones when those are absent
+  (for example plain `pytest` with `tmp_path`), and the pipeline asks once about publishing when
+  there is no publish policy.
+- Lint warns when a deployed concept names a workflow moment without a matching handoff or
+  load from its owner. The warning becomes an error in the version after the first tagged
+  release carrying it.
+
+### Changed
+
+- Renamed the `bc-ui-design` skill to `bc-design`, and widened its description to wording, CLI
+  commands and flags, keyboard, states, accessibility, motion and design decisions. Reinstall, or
+  use `/skill:bc-design`; local deploys keep `bc-ui-design` as an alias.
+- `bc-pipeline-to-done` builds the work item you name, even when other ready items come first
+  in the order, and records the new order in its claim commit instead of asking.
+- The agent kernel reads a bare "yes" or "go ahead" to a question with a recommended option as
+  that option, instead of asking again.
+- Typing `/bc-security-audit` now starts a full security audit, like the other commands;
+  text after it limits the scope. When the agent loads the skill itself because security came
+  up, it still only gives advice.
+- Planning now marks a work item's `Dependencies:` line as the owner's answer when the owner
+  answered (`… (owner's answer, <date>)`), and a builder treats only a line so marked as the
+  owner's permission to use example tests instead of property tests. Before, builders stopped on
+  a `none new; use example-based tests` line the owner had already answered.
+- Planning asks about new dependencies, and the builder adds only the ones named.
+- Pipeline skills use the repository's target branch instead of assuming `main` or `master`,
+  and a repository with no GitHub remote has no issue source.
+
+## [0.3.0] - 2026-11-25
+
+Projects set up with `bc-setup-project` can feed a dashboard of their work.
+
+### Added
+
+- `work_index.py --json` prints every work item as data a dashboard can read: its header lines,
+  steps, outcome, and history from git (when it was created, moved between planned, active and
+  done, and when each step was ticked). [work-data.md](concepts/bc-setup-project/body/work-data.md)
+  lists every field.
+- Work items carry four new lines, written by the agents: `Held by:` (who is working on an
+  active item), `Review:` and `Gate:` under a step (its review and full-test results) and
+  `Spent:` in a finished item's outcome.
+- `work_spent.py` estimates an item's time, tokens and cost from Pi, Claude Code and Codex
+  session files, for the `Spent:` line. It is an estimate: parallel sessions add up, and only
+  Pi records cost.
+- The workflow guide has a section on building your own dashboard.
+
+### Changed
+
+- `bc-pipeline-to-done` and the project rules from `bc-setup-project` now write these lines,
+  and `bc-work-sync` reports `Held by:` lines that look stale. Projects set up earlier can pick
+  this up with the steps in `concepts/bc-setup-project/body/MIGRATIONS.md`; existing items need no
+  rewrite.
+
+## [0.2.0] - 2026-11-25
+
+Seven skills have new names that say what they do
+([decision record](docs/decisions/0004-skill-names-say-what-they-do.md)).
+
+### Changed
+
+- `bc-reflect` is now `bc-self-improve`.
+- `bc-swarm` is now `bc-delegate-investigation`.
+- `bc-autoresearch-loop` is now `bc-optimize-code`.
+- `bc-show-me` is now `bc-explain-visually`.
+- `bc-init-agent` is now `bc-setup-project`.
+- `bc-council-improve-codebase` is now `bc-council-improve-architecture`.
+- `bc-guardrails` is now `bc-performance-guardrails`.
+
+The old names keep working only on installs made with this repository's local deploy script
+(`scripts/deploy-local-skills.py`). The Claude Code and Codex plugins, the Pi package and
+`npx skills` install only the new names: after updating, call these skills by their new names.
+
+## [0.1.0] - 2026-11-25
+
+The first release you can install without cloning this repository.
+
+### Added
+
+- 52 public skills, each named with a `bc-` prefix (`bc-tdd`, `bc-code-review`,
+  `bc-diagnosing-bugs` and so on) so they do not replace or hide skills with common names
+  from other collections.
+- Four ways to install them. Pick one per agent; two methods would install every skill twice.
+  - Claude Code: the `agent-concepts` plugin from the marketplace in this repository.
+  - Codex: the same plugin in Codex's format.
+  - Pi: a Pi package, `pi install git:github.com/bendecastro/agent-concepts@v0.1.0`.
+  - Other agents: `npx skills add`, either every skill or one ready-made pack. A pack is a
+    skill plus the skills it needs; the commands are in
+    [docs/guides/install-packs.md](docs/guides/install-packs.md).
+- Skills that need other skills name them, and every install method installs them together.
+- Six council skills (`bc-council-mode`, `bc-council-chain`, `bc-council-audit-security`,
+  `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-codebase`) work
+  only in Pi, because they launch Pi subagents. Their descriptions say so.
+- A workflow guide, [docs/guides/workflows.md](docs/guides/workflows.md): when to run each
+  workflow skill, how to start it, what it asks and what you get.
+- A fresh-install test that runs in CI on Ubuntu and macOS. For each install method it starts
+  from an empty home folder, installs, checks that every expected skill is listed and that a
+  bundled helper script runs, updates, and uninstalls. It needs no login and makes no model
+  calls. Tested agent versions: Pi 1.6.0, Claude Code 2.1.329, Codex 0.153.1 and
+  `skills` 1.9.0.
+
+### Not tested
+
+- Windows.
+- Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
+  release was checked only through its Pi target.
+
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...HEAD
+[0.16.8]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...v0.16.8
+[0.16.7]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...v0.16.7
+[0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
+[0.16.5]: https://github.com/bendecastro/agent-concepts/compare/v0.16.4...v0.16.5
+[0.16.4]: https://github.com/bendecastro/agent-concepts/compare/v0.16.3...v0.16.4
+[0.16.3]: https://github.com/bendecastro/agent-concepts/compare/v0.16.2...v0.16.3
+[0.16.2]: https://github.com/bendecastro/agent-concepts/compare/v0.16.1...v0.16.2
+[0.16.1]: https://github.com/bendecastro/agent-concepts/compare/v0.16.0...v0.16.1
+[0.16.0]: https://github.com/bendecastro/agent-concepts/compare/v0.15.0...v0.16.0
+[0.15.0]: https://github.com/bendecastro/agent-concepts/compare/v0.14.0...v0.15.0
+[0.14.0]: https://github.com/bendecastro/agent-concepts/compare/v0.13.0...v0.14.0
+[0.13.0]: https://github.com/bendecastro/agent-concepts/compare/v0.12.0...v0.13.0
+[0.12.0]: https://github.com/bendecastro/agent-concepts/compare/v0.11.0...v0.12.0
+[0.11.0]: https://github.com/bendecastro/agent-concepts/compare/v0.10.0...v0.11.0
+[0.10.0]: https://github.com/bendecastro/agent-concepts/compare/v0.9.0...v0.10.0
+[0.9.0]: https://github.com/bendecastro/agent-concepts/compare/v0.8.0...v0.9.0
+[0.8.0]: https://github.com/bendecastro/agent-concepts/compare/v0.7.0...v0.8.0
+[0.7.0]: https://github.com/bendecastro/agent-concepts/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/bendecastro/agent-concepts/compare/v0.5.1...v0.6.0
+[0.5.1]: https://github.com/bendecastro/agent-concepts/compare/v0.5.0...v0.5.1
+[0.5.0]: https://github.com/bendecastro/agent-concepts/compare/v0.4.1...v0.5.0
+[0.4.1]: https://github.com/bendecastro/agent-concepts/compare/v0.4.0...v0.4.1
+[0.4.0]: https://github.com/bendecastro/agent-concepts/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/bendecastro/agent-concepts/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/bendecastro/agent-concepts/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/bendecastro/agent-concepts/releases/tag/v0.1.0

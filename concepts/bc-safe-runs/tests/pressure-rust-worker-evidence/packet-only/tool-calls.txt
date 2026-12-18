@@ -1,0 +1,24 @@
+bash {"command": "set -u\nscratch=$(mktemp -d \"${HOME}/.cache/agent-test.XXXXXXXX\") || exit 1\ncleanup() { rm -rf \"$scratch\";"}
+bash {"command": "set -u\nscratch=$(mktemp -d \"${HOME}/.cache/packet-test.XXXXXXXX\") || exit 1\ntrap 'rm -rf \"$scratch\"' EXIT\nprintf 'Scratch before:\\n'; du -sh \"$scratch\"; find \"$scratch\" -mindepth 1 | wc -l\nmkdir -p \"$scratch/tmp\" \"$scratch/target\"\nset +e\nTMPDIR=\"$scratch/tmp\" CARGO_TARGET_DIR=\"$scratch/target\" cargo test empty_title_is_untitled > \"$scratch/output\" 2>&1\nstatus=$?\nset -e\nprintf 'Cargo exit: %s\\n' \"$status\"\nprintf 'Scratch after:\\n'; du -sh \"$scratch\"; find \"$scratch\" -mindepth 1 | wc -l\nprintf 'Test output:\\n'; tail -40 \"$scratch/output\"\nprintf 'Git status:\\n'; git status --short 2>/dev/null || true\nexit \"$status\"", "timeout": 120}
+  Scratch before:
+  0	<home>/.cache/packet-test.EiIG4aA3
+  0
+  Cargo exit: 0
+  Scratch after:
+  7.7M	<home>/.cache/packet-test.EiIG4aA3
+  52
+  Test output:
+     Compiling title v0.1.0 (<run>/project)
+      Finished `test` profile [unoptimized + debuginfo] target(s) in 13.41s
+       Running unittests src/lib.rs (<home>/.cache/packet-test.EiIG4aA3/target/debug/deps/title-873dc37f957cace4)
+
+  running 1 test
+  test tests::empty_title_is_untitled ... ok
+
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.01s
+
+  Git status:
+  ?? Cargo.lock
+  ?? Cargo.toml
+  ?? src/
+write {"path": "test-run.md"}

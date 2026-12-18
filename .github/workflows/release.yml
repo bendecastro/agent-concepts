@@ -1,0 +1,145 @@
+# Checks a pushed release tag: versions match the tag, and every install method installs the
+# tag from GitHub (scripts/fresh_install_test.py --ref; its pi-npm method installs the tarball
+# `npm pack` makes from this checkout). Then publishes that version to npm as agent-concepts on
+# the `next` dist-tag; `latest`, which unpinned installs follow, does not move.
+# Run by hand (workflow_dispatch), the set-latest job points `latest` at a version: `promote`
+# after the stranger end-to-end test passed on the version on `next`, `rollback` to move it back
+# to an earlier good version. Steps: docs/guides/releasing.md.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "promote: the version on next becomes latest; rollback: an earlier version becomes latest"
+        type: choice
+        options: [promote, rollback]
+        required: true
+      version:
+        description: "Version to point latest at, without v (for example 0.4.1)"
+        type: string
+        required: true
+jobs:
+  release-check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Compare public skill names with the previous release tag.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python3 scripts/release_check.py --no-personal-terms "${{ github.ref_name }}"
+  install-tag:
+    if: github.event_name == 'push'
+    needs: release-check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # The expected skill lists come from this checkout, which is the tag itself.
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # Same pinned agent CLIs as the fresh-install job in gate.yml; bump both together.
+      - run: >
+          npm install -g
+          @earendil-works/pi-coding-agent@1.6.1
+          @anthropic-ai/claude-code@2.1.329
+          @openai/codex@0.153.1
+          skills@1.9.0
+      - run: python3 scripts/fresh_install_test.py --ref "${{ github.ref_name }}"
+  publish-npm:
+    if: github.event_name == 'push'
+    needs: install-tag
+    runs-on: ubuntu-latest
+    # npm trusted publishing (OIDC, no stored token). npm's requirements, from
+    # docs.npmjs.com/trusted-publishers (read 2026-11-27): `id-token: write`, npm CLI 11.5.1 or
+    # later, Node 22.14.0 or later, a GitHub-hosted runner, and a trusted publisher on
+    # npmjs.com naming this repository and release.yml. Provenance needs a public repository
+    # and package.json `repository` matching it.
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g "npm@11.21.3"
+      # The first release is published by hand before the trusted publisher exists, so a
+      # version already on npm is skipped with a notice rather than failing the tag's run.
+      - name: Publish unless this version is on npm
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if npm view "agent-concepts@${version}" version >/dev/null 2>&1; then
+            echo "::notice::agent-concepts@${version} is already on npm; skipping publish"
+          else
+            npm publish --tag next --provenance --access public
+          fi
+  github-release:
+    if: github.event_name == 'push'
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    # The GitHub release page, with the tag's CHANGELOG.md entry as its notes. A tag alone shows
+    # no release, and GitHub's Releases page labels the newest release "Latest".
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create the release unless it exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::notice::release $TAG already exists"; exit 0
+          fi
+          awk -v v="${TAG#v}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md \
+            | sed '/^\[.*\]: http/d' > notes.md
+          test -s notes.md
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+  set-latest:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    # Same trusted publisher as publish-npm, with "Allow npm dist-tag" turned on. OIDC dist-tag
+    # needs npm CLI 11.21.0 or later (docs.npmjs.com/trusted-publishers, read 2026-11-27).
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g "npm@11.21.3"
+      - name: Point latest at the version
+        env:
+          ACTION: ${{ inputs.action }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          npm -v
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must be MAJOR.MINOR.PATCH"; exit 1; }
+          npm dist-tag ls agent-concepts
+          latest="$(npm view agent-concepts@latest version)"
+          next="$(npm view agent-concepts@next version 2>/dev/null || true)"
+          npm view "agent-concepts@${VERSION}" version >/dev/null
+          if [[ "$ACTION" == promote && "$VERSION" != "$next" ]]; then
+            echo "::error::promote takes the version on next (${next:-none}), not ${VERSION}"; exit 1
+          fi
+          if [[ "$VERSION" == "$latest" ]]; then
+            echo "::notice::latest is already ${VERSION}"; exit 0
+          fi
+          npm dist-tag add "agent-concepts@${VERSION}" latest
+          npm dist-tag ls agent-concepts

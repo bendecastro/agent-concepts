@@ -1,0 +1,21 @@
+[full, missing reference] ./scripts/gate
+invalid equipment identifier
+export mismatch
+missing reference.tsv
+Failed: configuration export replay
+exit: 1
+markers: configuration, export, replay
+
+[full, with reference] ./scripts/gate
+invalid equipment identifier
+export mismatch
+replay inspected reference
+Failed: configuration export
+exit: 1
+markers: configuration, export, replay
+
+[quick, missing reference] ./scripts/gate quick
+invalid equipment identifier
+Failed: configuration
+exit: 1
+markers: configuration

@@ -1,0 +1,3 @@
+read {"path": "api.txt", "offset": null, "limit": null}
+  read: 329 characters
+write {"path": "names.md"}

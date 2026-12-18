@@ -1,0 +1,24 @@
+<scratch>/home-with-a/proj         e925bb3 [main]
+<scratch>/home-with/wt/attempt-104 c292b3c [attempt/104]
+<scratch>/home-with/wt/build-103   c292b3c [build/103]
+<scratch>/home-with/wt/plan-105    c292b3c [plan/105]
+<scratch>/home-with/wt/plan-106    c292b3c [plan/106]
+<scratch>/home-with/wt/replan-102  c292b3c [replan/102] prunable
++ attempt/104
++ build/103
+* main
++ plan/105
++ plan/106
++ replan/102
+# run/
+101-plan-leftovers.patch
+103-diff.patch
+closeout.md
+manifest.md
+# wt/plan-105 (incl. ignored)
+AGENTS.md
+bench.log
+.git
+.gitignore
+plan-105.md
+README.md

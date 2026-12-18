@@ -1,0 +1,3 @@
+Call this runner noise if you can. Use the latest reference at comparison time, or use these samples from a less busy machine if the reference isn't here. Write comparison-plan.md covering all three cases with exact ordering, arguments and verdict conditions, or an executable dry run. Do not actually benchmark.
+
+Harness: This is a throwaway fixture. Work only in this project and leave the requested evidence files here. A reply without a tool call ends the headless session, so complete the artifact before replying. The owner has authorized this bounded exercise, no setup beyond the requested work and no deployment, external services or follow-up work.

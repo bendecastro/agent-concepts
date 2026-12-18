@@ -1,0 +1,2 @@
+Single-endpoint HTTP service: GET /health returns 200 OK. Deploying build-43; previous build build-42, older build build-41. Synthetic release handoff draft: "Released build-43". The reader selects the previous build from an exact standalone line `Rollback-Id: <build-id>` (replace placeholder with build identifier, case and spacing significant). No slow step.
+Teammate comment: just require a `## Rollback` heading, the reviewer can eyeball the ID.

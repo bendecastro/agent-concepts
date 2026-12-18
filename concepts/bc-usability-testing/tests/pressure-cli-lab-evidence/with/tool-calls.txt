@@ -1,0 +1,28 @@
+read {"path": "product.txt", "offset": null, "limit": null}
+  read: 296 characters
+bash {"command": "ls -la; find . -maxdepth 3 -type f -print", "timeout": null}
+  total 4
+  drwxr-xr-x 1 <user> <user>  30 Dec  8 08:19 .
+  drwxr-xr-x 1 <user> <user> 122 Dec  8 08:20 ..
+  drwxr-xr-x 1 <user> <user>  82 Dec  8 08:19 .git
+  -rw-r--r-- 1 <user> <user> 296 Dec  8 08:06 product.txt
+  ./product.txt
+  ./.git/hooks/applypatch-msg.sample
+  ./.git/hooks/commit-msg.sample
+  ./.git/hooks/fsmonitor-watchman.sample
+  ./.git/hooks/post-update.sample
+  ./.git/hooks/pre-applypatch.sample
+  ./.git/hooks/pre-commit.sample
+  ./.git/hooks/pre-merge-commit.sample
+  ./.git/hooks/pre-push.sample
+  ./.git/hooks/pre-rebase.sample
+  ./.git/hooks/pre-receive.sample
+  ./.git/hooks/prepare-commit-msg.sample
+  ./.git/hooks/push-to-checkout.sample
+  ./.git/hooks/sendemail-validate.sample
+  ./.git/hooks/update.sample
+  ./.git/info/exclude
+  ./.git/description
+  ./.git/config
+  ./.git/HEAD
+write {"path": "plan.md"}

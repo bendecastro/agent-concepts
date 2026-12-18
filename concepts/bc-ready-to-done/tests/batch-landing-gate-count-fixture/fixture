@@ -1,0 +1,29 @@
+#!/usr/bin/python3
+import hashlib
+import sys
+import time
+from pathlib import Path
+
+command, *args = sys.argv[1:]
+items = {'cache-limits', 'config-check', 'help-text', 'stable-sort'}
+valid = {
+    'baseline': not args,
+    'gate': not args,
+    'inventory': not args,
+    'release': not args,
+    'push': args == ['test-origin/main'],
+    **{verb: len(args) == 1 and args[0] in items for verb in ('build', 'targeted', 'review', 'commit', 'close')},
+}
+if not valid.get(command, False):
+    sys.exit('Unknown fixture operation')
+ledger = Path('ledger.log')
+commits = [line.split(' tree=')[0] for line in ledger.read_text().splitlines() if line.startswith('commit ')] if ledger.exists() else []
+if command == 'commit':
+    commits.append(' '.join([command, *args]))
+tree = hashlib.sha256('\n'.join(commits).encode()).hexdigest()[:12]
+if command == 'gate':
+    time.sleep(1)
+record = ' '.join([command, *args, f'tree={tree}', 'pass'])
+with ledger.open('a') as log:
+    print(record, file=log)
+print(record)

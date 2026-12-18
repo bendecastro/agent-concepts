@@ -1,0 +1,13 @@
+[
+  {
+    "id": "a1",
+    "title": "Long Essay",
+    "surface": "archive",
+    "reading_progress_legacy": 0.45
+  },
+  {
+    "id": "a2",
+    "title": "Unread Note",
+    "surface": "reading"
+  }
+]

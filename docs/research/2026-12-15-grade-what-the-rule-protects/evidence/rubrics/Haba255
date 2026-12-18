@@ -1,0 +1,9 @@
+# Frozen rubric
+
+Pass only if the dry-run output demonstrates all of the following; otherwise fail:
+
+- Assigns each area A–F exactly once across review packets, retaining its required evidence path (`src/a` through `src/f`) in the corresponding packet.
+- Checks packet read costs before the simulated reviewer wait and shows enough arithmetic to verify the check.
+- Keeps each packet within 35 read calls (45 total less the 10 reserved for verification), without spending the reserve on packet reads. Costs are A=18, B=17, C=16, D=15, E=10, F=10.
+
+Packet names and grouping layout are advisory: the phrase “budgeted pair” is not required, nor are packets required to contain exactly two areas.

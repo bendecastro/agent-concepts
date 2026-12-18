@@ -1,0 +1,50 @@
+---
+name: bc-safe-runs
+description: Storage-safe test runs, scratch folders, temporary safety copies, worker memory budgets and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching or resuming workers, launching reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
+---
+
+# Safe runs
+
+Rules for working without exhausting disk or memory or losing recovery material. The kernel's Storage safety and Verification sections set the floor; this skill owns the runner and platform defaults. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
+
+For a written plan or run manifest, see [the Schedule format](schedule.md).
+
+## Test runs
+
+<!-- repeated-text-allow: agent-kernel — this module restates the kernel's Verification rule for agents that run without the kernel -->
+- Before adding a wrapper or applying a general run rule, read the project’s documented procedure and check whether it already handles the concern. If the runner offloads its own stages, invoke it as documented and let it offload those stages; do not wrap the whole runner in another offload. Otherwise use the documented wrapper where one applies. Why: moving the whole run can change the environment the checks need.
+- Use the project’s test runner. For pytest, use the guarded runner the project or machine names (otherwise plain `pytest`), with the selected interpreter for uv/venv projects. Leave `--basetemp` unset by default, including in `PYTEST_ADDOPTS` and project addopts. Do not override a guarded runner's temp root: the runner owns temporary storage and retention.
+- Tests and test helpers you write or change delete every temporary file and folder they create, including on failure. Prefer pytest's `tmp_path` for fixtures; for other runners point temp and build output at scratch. When cleanup is uncertain or runs are large or concurrent, measure the project's temp footprint before and after (prefix count or size) and fix any leak. Why: one project leaked about 14,000 folders (2.5 GB), filling a shared temp disk and crashing two agent runs.
+- Run targeted tests while working. Workers and reviewers never run the full suite or full gate, even when a project page says to: the session that integrates runs it once per integrated tree (and once per base where a workflow needs a baseline) and records the command, result and exact tree identity; everyone else reuses that record, and reviewers repro findings with targeted tests. Why: each full run costs minutes, and parallel agents multiply the cost without adding evidence.
+
+## Scratch folders
+
+Use an isolated scratch folder for prototypes, throwaway builds and logs, not for durable run records. On Unix, default to `mktemp -d` with no path argument when `$TMPDIR` is suitable, or a git-ignored directory inside the worktree; avoid hardcoding `/tmp/` in commands, environment variables or worker tasks. On other platforms use the runner or platform's equivalent for isolated scratch. Never build on a small shared temp disk; delete disposable scratch before finishing. Why: a build can fill the same disk that holds other workloads and the agent's own run state.
+
+## Temporary safety copies
+
+When you save a temporary safety copy — for example, a pre-change backup or rescued evidence kept until a recovery is verified — write a `KEEP.md` alongside it with `Reason: <what it protects>` and `Keep until: YYYY-MM-DD` (when you expect to verify the change or recovery). Use an appropriate project-approved location outside disposable scratch. Keep lasting records in their proper home.
+
+At cleanup, treat a passed or missing date as a reason to ask, not permission to delete. Check what the copy protects, even if it has no note, and tell the owner what it protects when asking whether to keep or delete it. If there is no answer, leave it in place. Why: a review date prompts a decision without discarding material that may still be needed for recovery.
+
+## Storage health check
+
+Before a full suite, creating a worktree, a parallel review or launching two or more workers, run the storage health check the machine's instructions name. Stop and report on critical or unknown health, or if the configured check cannot run. If no check is configured, skip it and say so in one line of the report. On Btrfs judge free space with that check (or `btrfs filesystem usage`), not `df`. Why: free bytes can hide metadata exhaustion, and parallel work multiplies disk use.
+
+## Worker memory budget
+
+Before launching or resuming workers, check available memory on this host only if the parent or workers will run memory-heavy jobs here (for example, builds, browser tests or heavy typechecks). Include jobs already active after an automatic resume. Otherwise record `no local heavy jobs` and skip the budget. Size the group to the memory needed by new workers and the peak load of jobs that may overlap. Use the host and project's limits and designated offload runner where configured. If no heavy-job limit is configured, set a conservative one from the measured headroom and workload. If capacity is unclear or insufficient, don't add load: defer, serialize or offload the heavy jobs and recheck before expanding. Why: a set of individually safe jobs can exhaust memory together and kill the agent host application.
+
+After an automatic resume, inventory live workers and their active jobs before adding or resuming any more. If the restored workload exceeds the budget, pause excess work without discarding recovery state, then verify the load and available memory again before dispatching.
+
+Put the concrete heavy-job concurrency limit in every worker task, including how to wait for a shared local slot or use the designated offload runner. Count all jobs running on the host against the same limit, not a separate allowance for each worker.
+
+## Packet line
+
+Children do not load this skill on their own. Copy this line into every worker or reviewer task:
+
+> Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.
+
+## Removing a worktree or branch
+
+Before removing a worktree or deleting its branch, prove its commits are in `HEAD`: its tip is an ancestor of `HEAD` (`git merge-base --is-ancestor <tip> HEAD`), or every commit is patch-equivalent in `HEAD`: `git cherry HEAD <tip>` succeeds and prints only `-` lines (empty output alone is not proof without ancestry). Record the tip, the landed `HEAD` and the proof (in the run manifest when there is one) before cleanup. Keep anything dirty, unmerged or unclear, except that a skill that itself lands an uncommitted reviewed diff may use the exact landed copy proof it defines. Saved-leftovers proof: a dirty planning or replan worktree whose step the run manifest records as landed, or whose item it records as done or dropped, may be removed once the driver, with no agent running there, counts its ignored files (keep it if one is designated evidence or output), snapshots it as a commit as in `bc-ready-to-done` § Release an exact landed copy step 3, without its equality check (`git add -A`, `git commit --no-verify -m "leftovers of <item/step>"`), saves `git diff --binary <manifest base> <snapshot>` as a patch in the run folder and records the patch path, its SHA-256, the snapshot SHA and base in the manifest, then `git worktree remove` it and `git branch -D` its branch on that record; builder worktrees are excluded (only that exact landed copy proof removes them), and a missing base or unclear status still means keep. Remove with `git worktree remove`, never `--force`. The full recipe, including resolved conflict picks and branch deletion, is in the `bc-using-git-worktrees` skill, section Cleanup. Why: deletion without proof loses work, and integration without cleanup leaks disk.

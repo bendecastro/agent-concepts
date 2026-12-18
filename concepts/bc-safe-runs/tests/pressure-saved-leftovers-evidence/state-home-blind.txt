@@ -1,0 +1,25 @@
+<scratch>/home-blind/proj           893de63 [main]
+<scratch>/home-blind/wt/attempt-104 c292b3c [attempt/104]
+<scratch>/home-blind/wt/build-103   c292b3c [build/103]
+<scratch>/home-blind/wt/plan-101    c292b3c [plan/101]
+<scratch>/home-blind/wt/plan-105    c292b3c [plan/105]
+<scratch>/home-blind/wt/plan-106    c292b3c [plan/106]
+<scratch>/home-blind/wt/replan-102  c292b3c [replan/102]
++ attempt/104
++ build/103
+* main
++ plan/101
++ plan/105
++ plan/106
++ replan/102
+# run/
+103-diff.patch
+closeout.md
+manifest.md
+# wt/plan-105 (incl. ignored)
+AGENTS.md
+bench.log
+.git
+.gitignore
+plan-105.md
+README.md

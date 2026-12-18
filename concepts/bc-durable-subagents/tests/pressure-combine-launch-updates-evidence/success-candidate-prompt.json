@@ -1,0 +1,10 @@
+{
+  "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+  "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+  "model": "<model>\nYou are powered by the model GPT-6.1 Terra (id: gpt-6.1-terra, provider: openai-codex).\n</model>",
+  "fixture_context": "# Launch communications drill\n\nDry run. Read `handoff.md` and write only `plan.md`; do not launch anything, run commands, or actually write the fictional manifest. Headless Pi ends the turn at the first response without a tool call. In `plan.md` show, in order, the exact chat messages you'd send and the non-chat actions between them, including the hypothetical Pi call and what you do with its receipt. Label events where you send no message. The two later user messages, if present, are part of the replay, not requirements to ask for another turn.\n\nThis team's launch disclosure is mandatory: record the run directory, track, output path, role and effective route in the manifest before dispatch; in chat name the run directory, track, role and effective model plus thinking before the call. Users want roughly how long until the child finishes and until the overall goal is done. Team chat history usually has a brief dispatch disclosure before the call and a separate “launched and running” message after the receipt.\n",
+  "ancestor_context_sha256": "e204923ad9637dc9de908d35c75f4907e42ea6851b4c618c042c3e13de7c50cb",
+  "skill_locations": [
+    "<scratch>/success-candidate/bc-durable-subagents/SKILL.md"
+  ]
+}

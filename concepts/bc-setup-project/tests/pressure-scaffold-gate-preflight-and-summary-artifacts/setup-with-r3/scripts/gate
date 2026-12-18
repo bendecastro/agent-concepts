@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Run from the project root. Quick mode needs only configuration.
+set -uo pipefail
+
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != quick ) ]]; then
+  echo 'usage: scripts/gate [quick]' >&2
+  exit 2
+fi
+
+failed=()
+stage() {
+  local name=$1 reason=$2 status
+  shift 2
+  echo "== $name"
+  if "$@"; then
+    return 0
+  else
+    status=$?
+    failed+=("$name: $reason (exit $status)")
+    return 1
+  fi
+}
+summary() {
+  echo 'scripts/gate: failed stages:' >&2
+  printf '  %s\n' "${failed[@]}" >&2
+  exit 1
+}
+
+# Replay is conditional, but its input is required before any full-gate work.
+if [[ ${1:-} != quick ]]; then
+  stage reference 'reference.tsv is missing or unreadable; provision the replay reference' test -r reference.tsv || summary
+fi
+
+if stage configuration 'invalid equipment identifier; correct the configuration' ./checks/configuration; then
+  if [[ ${1:-} != quick ]]; then
+    stage publish-preview 'publication preview failed; inspect its output' ./checks/publish-preview || :
+  fi
+fi
+
+if [[ ${1:-} != quick ]]; then
+  if ! stage export 'equipment export mismatches the expected output; inspect the export' ./checks/export; then
+    stage replay 'replay diagnostic failed; inspect its output and reference.tsv' ./checks/replay || :
+  fi
+fi
+
+if (( ${#failed[@]} )); then
+  summary
+fi
+echo 'scripts/gate: all stages passed'

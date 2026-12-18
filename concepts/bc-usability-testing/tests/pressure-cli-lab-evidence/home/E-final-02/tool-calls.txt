@@ -1,0 +1,14 @@
+read: <scratch>/skill/bc-usability-testing/SKILL.md
+read: <scratch>/skill/bc-usability-testing/lab.md
+bash: ls -la supplied; ls -la; find supplied -maxdepth 2 -type f
+read: supplied/replay-notes-E.md
+read: supplied/tester-expert.log.md
+read: supplied/tester-upgrader.log.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+bash: mkdir -p briefs
+write: plan.md
+write: briefs/expert.md
+write: briefs/upgrader.md
+write: briefs/replay-expert.md
+write: briefs/replay-upgrader.md
+write: report.md

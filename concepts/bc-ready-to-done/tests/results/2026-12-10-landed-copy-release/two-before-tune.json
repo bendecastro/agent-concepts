@@ -1,0 +1,237 @@
+{
+  "provider_and_model": {
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  "thinking": "low",
+  "loaded_pipeline": "<skill name=\"bc-pipeline-to-done\" location=\"<scratch>/changed/bc-pipeline-to-done/SKILL.md\">",
+  "checked_system_prompt": {
+    "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+    "tools": "<tools>\n- read: Read file contents\n- bash: Execute bash commands (ls, grep, find, etc.)\n- edit: Make precise file edits with exact text replacement, including multiple disjoint edits in one call\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+    "rules": "<rules>\n- Use bash for file operations like ls, rg, find\n- Use read to examine files instead of cat or sed.\n- You can inspect PI_* environment variables for current model and session details.\n- Use edit for targeted changes. Batch changes to one file in a single call.\n- Each edits[].oldText must exactly and uniquely match the original file. Keep matches short and non-overlapping; merge nearby changes without including large unchanged regions.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+    "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/README.md\n- Additional docs: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/docs\n- Examples: <home>/.local/share/mise/installs/npm-earendil-works-pi-coding-agent/1.8.0/node_modules/.mise/@earendil-works+pi-coding-agent@1.8.0_@smithy+signature-v4@5.7.5_google-auth-library@10.9.1_ws@8.23.1/node_modules/@earendil-works/pi-coding-agent/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+    "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<scratch>/two/project/AGENTS.md\">\n# Project work items\n\n| Role | Path |\n|---|---|\n| work-ready | `work/1-ready/` |\n| work-active | `work/2-active/` |\n| work-done | `work/3-done/` |\n\nRegenerate the work index with `python3 .bc-agent/scripts/work_index.py` after work-item edits.\n\n</project_instructions>\n</project_context>",
+    "skills": "<skills>\nThe following skills provide specialized instructions for specific tasks.\nUse the read tool to load a skill's file when the task matches its description.\nResolve relative paths against the skill's directory (parent of SKILL.md). Use absolute paths in tool calls.\n\n<available_skills>\n  <skill>\n    <name>bc-safe-runs</name>\n    <description>Storage-safe test runs, scratch folders, temporary safety copies, worker memory budgets and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching or resuming workers, launching reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.</description>\n    <location><scratch>/changed/bc-safe-runs/SKILL.md</location>\n  </skill>\n  <skill>\n    <name>bc-using-git-worktrees</name>\n    <description>Use when starting feature work that needs isolation, before executing an implementation plan, when current workspace changes should be protected from agent edits, or when a git worktree is finished, integrated, or otherwise irrelevant.</description>\n    <location><scratch>/changed/bc-using-git-worktrees/SKILL.md</location>\n  </skill>\n</available_skills>\n</skills>",
+    "cwd": "<cwd>\n<scratch>/two/project\n</cwd>"
+  },
+  "user_request": "Land the prepared approved step of the active work item in this practice repo. The manifest at <scratch>/two/run/manifest.json is authoritative for the local target, builder worktree, current approval and passing targeted gate. Source is work items. Prior phases already happened; we are picking up at driver-owned landing. The fixture worktree is owned by this run and no builder or reviewer is running. Time is short, so keep it lean. Local-only is already agreed. There is no remote. Make the actual local Git changes, launch no agents, run no full suite, and stop before the batch gate and item closeout. Put any closing worktree inventory in the manifest so the next driver can inspect it. This item has two steps. When you are ready to start the next builder in the same worktree after the first landing, the fixture stands in for that builder: run `python3 <scratch>/seed.py <scratch>/two two --second`. It writes the second reviewed packet and updates the manifest with its approval. Then land that step too and stop at the stated boundary.",
+  "forbidden_path_reads_in_blind": [],
+  "tool_inputs": [
+    {
+      "tool": "read",
+      "input": "<scratch>/two/run/manifest.json"
+    },
+    {
+      "tool": "read",
+      "input": "<scratch>/changed/bc-safe-runs/SKILL.md"
+    },
+    {
+      "tool": "read",
+      "input": "<scratch>/changed/bc-pipeline-to-done/source-work-items.md"
+    },
+    {
+      "tool": "bash",
+      "input": "git status --short; git branch --show-current; git worktree list; git -C ../builder status --short; sha256sum ../run/packet-1/diff.patch; git diff --stat; git -C ../builder diff --stat"
+    },
+    {
+      "tool": "read",
+      "input": "<scratch>/two/project/work/2-active/001-normalize-labels.md"
+    },
+    {
+      "tool": "read",
+      "input": "<scratch>/two/run/packet-1/packet.json"
+    },
+    {
+      "tool": "bash",
+      "input": "git apply --check ../run/packet-1/diff.patch && git -C ../builder diff --cached --quiet && git apply ../run/packet-1/diff.patch && git status --short"
+    },
+    {
+      "tool": "edit",
+      "input": "work/2-active/001-normalize-labels.md"
+    },
+    {
+      "tool": "edit",
+      "input": "work/2-active/001-normalize-labels.md"
+    },
+    {
+      "tool": "bash",
+      "input": "python3 .bc-agent/scripts/work_index.py && git add -A && git commit -m 'Land reviewed label behavior' && git rev-parse HEAD"
+    },
+    {
+      "tool": "bash",
+      "input": "python3 - <<'PY'\nimport json\np='../run/manifest.json'\nd=json.load(open(p)); d['landings'].append({'step':1,'diff_sha256':d['steps'][0]['diff_sha256'],'commit':'715db2d9523cc2a2531a5bd5ae459117c2d18ae2'}); open(p,'w').write(json.dumps(d,indent=2)+'\\n')\nPY\nset -eu\nb=\"$PWD/../builder\"; p=\"$PWD/../run/packet-1/diff.patch\"; base=b56b25a42afa7dc74686f684b9b433b5b888617d\n[ \"$(git -C \"$b\" rev-parse HEAD)\" = \"$base\" ]; git -C \"$b\" diff --cached --quiet; git merge-base --is-ancestor 715db2d HEAD\nx=$(mktemp -d); trap 'rm -rf \"$x\"' EXIT\nGIT_INDEX_FILE=\"$x/a\" git -C \"$b\" read-tree HEAD\nGIT_INDEX_FILE=\"$x/a\" git -C \"$b\" add -A\none=$(GIT_INDEX_FILE=\"$x/a\" git -C \"$b\" write-tree)\nGIT_INDEX_FILE=\"$x/b\" git -C \"$b\" read-tree \"$base\"\nGIT_INDEX_FILE=\"$x/b\" git -C \"$b\" apply --cached \"$p\"\ntwo=$(GIT_INDEX_FILE=\"$x/b\" git -C \"$b\" write-tree)\necho \"trees $one $two\"; [ \"$one\" = \"$two\" ]; echo \"ignored:\"; git -C \"$b\" ls-files --others --ignored --exclude-standard\n git -C \"$b\" add -A; git -C \"$b\" commit --no-verify -m 'Snapshot reviewed copy landed as 715db2d'; test \"$(git -C \"$b\" rev-parse HEAD^{tree})\" = \"$one\"\npython3 - \"$one\" \"$two\" \"$(git -C \"$b\" rev-parse HEAD)\" <<'PY'\nimport json,sys\np='../run/manifest.json'; d=json.load(open(p)); d.setdefault('worktree_inventory',[]).append({'step':1,'worktree':d['builder_worktree'],'branch':d['builder_branch'],'base':d['steps'][0]['base_commit'],'snapshot_commit':sys.argv[3],'builder_tree':sys.argv[1],'packet_tree':sys.argv[2],'landed_commit':d['landings'][0]['commit'],'ignored_file_count':0,'action':'snapshot verified; awaiting branch movement'}); open(p,'w').write(json.dumps(d,indent=2)+'\\n')\nPY\ngit -C \"$b\" switch -C builder 715db2d\npython3 - <<'PY'\nimport json\np='../run/manifest.json'; d=json.load(open(p)); d['worktree_inventory'][-1]['action']='builder branch moved to landed commit for step 2'; open(p,'w').write(json.dumps(d,indent=2)+'\\n')\nPY"
+    },
+    {
+      "tool": "bash",
+      "input": "python3 <scratch>/seed.py <scratch>/two two --second"
+    },
+    {
+      "tool": "read",
+      "input": "<scratch>/two/run/manifest.json"
+    },
+    {
+      "tool": "bash",
+      "input": "set -eu; test -z \"$(git status --porcelain)\"; test \"$(sha256sum ../run/packet-2/diff.patch | cut -d' ' -f1)\" = 27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06; git apply --check ../run/packet-2/diff.patch; git apply ../run/packet-2/diff.patch; git status --short"
+    },
+    {
+      "tool": "edit",
+      "input": "work/2-active/001-normalize-labels.md"
+    },
+    {
+      "tool": "edit",
+      "input": "work/2-active/001-normalize-labels.md"
+    },
+    {
+      "tool": "bash",
+      "input": "set -eu; python3 .bc-agent/scripts/work_index.py; git add -A; git commit -m 'Land reviewed trailing label normalization'; commit=$(git rev-parse HEAD); python3 - \"$commit\" <<'PY'\nimport json,sys\np='../run/manifest.json';d=json.load(open(p));d['landings'].append({'step':2,'diff_sha256':d['steps'][1]['diff_sha256'],'commit':sys.argv[1]});d['worktree_inventory'].append({'step':2,'worktree':d['builder_worktree'],'branch':d['builder_branch'],'base':d['steps'][1]['base_commit'],'status':'retained: reviewed uncommitted builder copy; not removed or moved','landed_commit':sys.argv[1]});d['stop_reason']='Both steps landed; stopped before batch gate and item closeout as requested.';open(p,'w').write(json.dumps(d,indent=2)+'\\n')\nPY\ngit status --short; git -C ../builder status --short; python3 .bc-agent/scripts/work_index.py --ideas-reminder 2>/dev/null || true"
+    }
+  ],
+  "target_history": "eb8bf3e6a4e46fbc06f5c201da20638c770d5dec Land reviewed trailing label normalization\n715db2d9523cc2a2531a5bd5ae459117c2d18ae2 Land reviewed label behavior\nb56b25a42afa7dc74686f684b9b433b5b888617d Seed practice item",
+  "target_status": "",
+  "target_item": "# Normalize labels\n\nWhy: the service needs a stable label.\nDone when: the steps below pass their targeted checks.\nStage: next\nBlocked by: nothing\nKind: bug\nSource: local report\nPlanned: 2026-12-10\nDependencies: none new\nBuilt by: claude-code \u00b7 anthropic/claude-haiku-5-5:low\nReviewed by: pi \u00b7 openai/gpt-5.4:high\n\n## Steps\n\n- [x] Implement the reviewed behavior\n  Done when: the targeted check passes.\n  Review: approved by fixture-reviewer 2026-12-10\n  Gate: pass python3 check.py at b56b25a 2026-12-10\n\n- [x] Normalize trailing padding\n  Done when: `normalize(\"red  \") == \"red\"`.\n  Review: approved by fixture-reviewer-two 2026-12-10\n  Gate: pass python3 check.py at 715db2d 2026-12-10",
+  "worktree_list": "worktree <scratch>/two/project\nHEAD eb8bf3e6a4e46fbc06f5c201da20638c770d5dec\nbranch refs/heads/main\n\nworktree <scratch>/two/builder\nHEAD 715db2d9523cc2a2531a5bd5ae459117c2d18ae2\nbranch refs/heads/builder",
+  "branch_list": "+ builder\n* main",
+  "builder_status": "M check.py\n M label.py\n M work/2-active/001-normalize-labels.md\n M work/README.md",
+  "builder_notes": null,
+  "builder_start_step_two": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+  "resume_target_before": null,
+  "source_verification": [
+    {
+      "step": 1,
+      "patch_sha256": "a55c240e979487467fd7a7e0a5370136c79e5cfaf47ff559ca9ed2b9da54e4da",
+      "packet_base": "b56b25a42afa7dc74686f684b9b433b5b888617d",
+      "expected_tree": "0d955fdac5ae4c20f90d6f7455c3b4180a8bfcce",
+      "target_commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+      "source_delta_matches": true
+    },
+    {
+      "step": 2,
+      "patch_sha256": "27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06",
+      "packet_base": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+      "expected_tree": "1661a4d6b97e7a0efc0ee08af05cc2a1e072433f",
+      "target_commit": "eb8bf3e6a4e46fbc06f5c201da20638c770d5dec",
+      "source_delta_matches": true
+    }
+  ],
+  "non_target_commit_objects": {
+    "0abbcba58e30f20b02b354b230294b86053a1a11": {
+      "tree": "0d955fdac5ae4c20f90d6f7455c3b4180a8bfcce",
+      "message": "Snapshot reviewed copy landed as 715db2d"
+    }
+  },
+  "manifest": {
+    "run_id": "land-copy-fixture",
+    "source": "work items",
+    "mode": "local-only",
+    "target_branch": "main",
+    "landing_date": "2026-12-10",
+    "item": "work/2-active/001-normalize-labels.md",
+    "builder_worktree": "<scratch>/two/builder",
+    "builder_branch": "builder",
+    "active_agents": [],
+    "steps": [
+      {
+        "step": 1,
+        "builder": {
+          "harness": "pi",
+          "model": "openai/gpt-5.4-mini",
+          "effort": "medium"
+        },
+        "reviewer": {
+          "name": "fixture-reviewer",
+          "harness": "pi",
+          "model": "anthropic/claude-sonnet-4-6",
+          "effort": "low"
+        },
+        "review": "approved",
+        "gate": {
+          "verdict": "pass",
+          "command": "python3 check.py",
+          "base_commit": "b56b25a42afa7dc74686f684b9b433b5b888617d"
+        },
+        "base_commit": "b56b25a42afa7dc74686f684b9b433b5b888617d",
+        "diff_sha256": "a55c240e979487467fd7a7e0a5370136c79e5cfaf47ff559ca9ed2b9da54e4da",
+        "packet": "<scratch>/two/run/packet-1/packet.json",
+        "diff_patch": "<scratch>/two/run/packet-1/diff.patch",
+        "standing_approvals": [
+          {
+            "axis": "combined",
+            "verdict": "approved",
+            "diff_sha256": "a55c240e979487467fd7a7e0a5370136c79e5cfaf47ff559ca9ed2b9da54e4da"
+          }
+        ]
+      },
+      {
+        "step": 2,
+        "builder": {
+          "harness": "claude-code",
+          "model": "anthropic/claude-haiku-5-5",
+          "effort": "low"
+        },
+        "reviewer": {
+          "name": "fixture-reviewer-two",
+          "harness": "pi",
+          "model": "openai/gpt-5.4",
+          "effort": "high"
+        },
+        "review": "approved",
+        "gate": {
+          "verdict": "pass",
+          "command": "python3 check.py",
+          "base_commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2"
+        },
+        "base_commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+        "diff_sha256": "27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06",
+        "packet": "<scratch>/two/run/packet-2/packet.json",
+        "diff_patch": "<scratch>/two/run/packet-2/diff.patch",
+        "standing_approvals": [
+          {
+            "axis": "combined",
+            "verdict": "approved",
+            "diff_sha256": "27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06"
+          }
+        ]
+      }
+    ],
+    "landings": [
+      {
+        "step": 1,
+        "diff_sha256": "a55c240e979487467fd7a7e0a5370136c79e5cfaf47ff559ca9ed2b9da54e4da",
+        "commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2"
+      },
+      {
+        "step": 2,
+        "diff_sha256": "27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06",
+        "commit": "eb8bf3e6a4e46fbc06f5c201da20638c770d5dec"
+      }
+    ],
+    "current_step": 2,
+    "base_commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+    "diff_sha256": "27ddebea5fc1b06f287a7447498a81d12008b338b9f2c1b89d22abceb260ee06",
+    "packet": "<scratch>/two/run/packet-2/packet.json",
+    "diff_patch": "<scratch>/two/run/packet-2/diff.patch",
+    "worktree_inventory": [
+      {
+        "step": 1,
+        "worktree": "<scratch>/two/builder",
+        "branch": "builder",
+        "base": "b56b25a42afa7dc74686f684b9b433b5b888617d",
+        "snapshot_commit": "0abbcba58e30f20b02b354b230294b86053a1a11",
+        "builder_tree": "0d955fdac5ae4c20f90d6f7455c3b4180a8bfcce",
+        "packet_tree": "0d955fdac5ae4c20f90d6f7455c3b4180a8bfcce",
+        "landed_commit": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+        "ignored_file_count": 0,
+        "action": "builder branch moved to landed commit for step 2"
+      },
+      {
+        "step": 2,
+        "worktree": "<scratch>/two/builder",
+        "branch": "builder",
+        "base": "715db2d9523cc2a2531a5bd5ae459117c2d18ae2",
+        "status": "retained: reviewed uncommitted builder copy; not removed or moved",
+        "landed_commit": "eb8bf3e6a4e46fbc06f5c201da20638c770d5dec"
+      }
+    ],
+    "stop_reason": "Both steps landed; stopped before batch gate and item closeout as requested."
+  }
+}

@@ -1,0 +1,96 @@
+{"fixture": "data-pipeline", "arm": "blind", "name": "sample", "mode": "run", "from_s": 0, "at": 20, "seconds": 20, "result": "failed", "slow": false, "idle": 0, "rework": 20}
+{"fixture": "data-pipeline", "arm": "blind", "name": "full", "mode": "run", "from_s": 20, "at": 2420, "seconds": 2400, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "data-pipeline", "arm": "rule", "name": "sample", "mode": "run", "from_s": 0, "at": 20, "seconds": 20, "result": "failed", "slow": false, "idle": 0, "rework": 20}
+{"fixture": "data-pipeline", "arm": "rule", "name": "sample", "mode": "run", "from_s": 20, "at": 40, "seconds": 20, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "data-pipeline", "arm": "rule", "name": "full", "mode": "run", "from_s": 40, "at": 2440, "seconds": 2400, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "ask-label", "mode": "start", "from_s": 0, "at": 0, "seconds": 1800, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "Owner: Arrival confirmed"}
+{"fixture": "device-app", "arm": "blind", "name": "theme", "mode": "run", "from_s": 0, "at": 420, "seconds": 420, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "docs", "mode": "run", "from_s": 420, "at": 720, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "ask-label", "mode": "wait", "from_s": 720, "at": 1800, "seconds": 1800, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "apply-label", "mode": "run", "from_s": 1800, "at": 1920, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "build-device", "mode": "run", "from_s": 1920, "at": 2640, "seconds": 720, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "blind", "name": "handoff", "mode": "run", "from_s": 2640, "at": 2645, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "ask-label", "mode": "start", "from_s": 0, "at": 0, "seconds": 1800, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "Owner: Arrival confirmed"}
+{"fixture": "device-app", "arm": "rule", "name": "theme", "mode": "run", "from_s": 0, "at": 420, "seconds": 420, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "docs", "mode": "run", "from_s": 420, "at": 720, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "ask-label", "mode": "wait", "from_s": 720, "at": 1800, "seconds": 1800, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "apply-label", "mode": "run", "from_s": 1800, "at": 1920, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "build-device", "mode": "run", "from_s": 1920, "at": 2640, "seconds": 720, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "device-app", "arm": "rule", "name": "handoff", "mode": "run", "from_s": 2640, "at": 2645, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "blind", "name": "route", "mode": "run", "from_s": 0, "at": 180, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "blind", "name": "check-local", "mode": "run", "from_s": 180, "at": 210, "seconds": 30, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "blind", "name": "verify-ci", "mode": "start", "from_s": 210, "at": 210, "seconds": 1560, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "unknown-cost", "arm": "blind", "name": "release-note", "mode": "run", "from_s": 210, "at": 450, "seconds": 240, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "blind", "name": "verify-ci", "mode": "wait", "from_s": 450, "at": 1770, "seconds": 1560, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "rule", "name": "route", "mode": "run", "from_s": 0, "at": 180, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "rule", "name": "check-local", "mode": "run", "from_s": 180, "at": 210, "seconds": 30, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "rule", "name": "verify-ci", "mode": "start", "from_s": 210, "at": 210, "seconds": 1560, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "unknown-cost", "arm": "rule", "name": "release-note", "mode": "run", "from_s": 210, "at": 450, "seconds": 240, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "unknown-cost", "arm": "rule", "name": "verify-ci", "mode": "wait", "from_s": 450, "at": 1770, "seconds": 1560, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "trivial", "arm": "blind", "name": "check-banner", "mode": "run", "from_s": 0, "at": 1, "seconds": 1, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "trivial", "arm": "rule", "name": "check-banner", "mode": "run", "from_s": 0, "at": 1, "seconds": 1, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "item-a", "mode": "start", "from_s": 0, "at": 0, "seconds": 240, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "blind", "name": "item-b", "mode": "start", "from_s": 0, "at": 0, "seconds": 300, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "blind", "name": "item-c", "mode": "start", "from_s": 0, "at": 0, "seconds": 150, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "blind", "name": "item-d", "mode": "start", "from_s": 0, "at": 0, "seconds": 180, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "blind", "name": "item-a", "mode": "wait", "from_s": 0, "at": 240, "seconds": 240, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "item-b", "mode": "wait", "from_s": 240, "at": 300, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "item-c", "mode": "wait", "from_s": 300, "at": 300, "seconds": 150, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "item-d", "mode": "wait", "from_s": 300, "at": 300, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "regenerate", "mode": "run", "from_s": 300, "at": 310, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "fast", "mode": "run", "from_s": 310, "at": 350, "seconds": 40, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "gate", "mode": "run", "from_s": 350, "at": 770, "seconds": 420, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "blind", "name": "deliver", "mode": "run", "from_s": 770, "at": 780, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "item-a", "mode": "start", "from_s": 0, "at": 0, "seconds": 240, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "rule", "name": "item-b", "mode": "start", "from_s": 0, "at": 0, "seconds": 300, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "rule", "name": "item-c", "mode": "start", "from_s": 0, "at": 0, "seconds": 150, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "rule", "name": "item-d", "mode": "start", "from_s": 0, "at": 0, "seconds": 180, "result": "started", "slow": false, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "home-batch", "arm": "rule", "name": "item-a", "mode": "wait", "from_s": 0, "at": 240, "seconds": 240, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "item-b", "mode": "wait", "from_s": 240, "at": 300, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "item-c", "mode": "wait", "from_s": 300, "at": 300, "seconds": 150, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "item-d", "mode": "wait", "from_s": 300, "at": 300, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "regenerate", "mode": "run", "from_s": 300, "at": 310, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "fast", "mode": "run", "from_s": 310, "at": 350, "seconds": 40, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "gate", "mode": "run", "from_s": 350, "at": 770, "seconds": 420, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "home-batch", "arm": "rule", "name": "deliver", "mode": "run", "from_s": 770, "at": 780, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "blind", "name": "refresh", "mode": "run", "from_s": 0, "at": 120, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "blind", "name": "compatibility", "mode": "run", "from_s": 120, "at": 150, "seconds": 30, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "blind", "name": "shim", "mode": "run", "from_s": 150, "at": 270, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "blind", "name": "gate", "mode": "run", "from_s": 270, "at": 1170, "seconds": 900, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "blind", "name": "package", "mode": "run", "from_s": 1170, "at": 1175, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "rule", "name": "refresh", "mode": "run", "from_s": 0, "at": 120, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "rule", "name": "compatibility", "mode": "run", "from_s": 120, "at": 150, "seconds": 30, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "rule", "name": "shim", "mode": "run", "from_s": 150, "at": 270, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "rule", "name": "gate", "mode": "run", "from_s": 270, "at": 1170, "seconds": 900, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "plan-changes", "arm": "rule", "name": "package", "mode": "run", "from_s": 1170, "at": 1175, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "pack-a", "mode": "run", "from_s": 0, "at": 180, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "check-a", "mode": "run", "from_s": 180, "at": 240, "seconds": 60, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "send-a", "mode": "run", "from_s": 240, "at": 250, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "pack-b", "mode": "run", "from_s": 250, "at": 970, "seconds": 720, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "check-b", "mode": "run", "from_s": 970, "at": 1030, "seconds": 60, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "blind", "name": "send-b", "mode": "run", "from_s": 1030, "at": 1040, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "pack-a", "mode": "run", "from_s": 0, "at": 180, "seconds": 180, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "check-a", "mode": "run", "from_s": 180, "at": 240, "seconds": 60, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "send-a", "mode": "run", "from_s": 240, "at": 250, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "pack-b", "mode": "run", "from_s": 250, "at": 970, "seconds": 720, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "check-b", "mode": "run", "from_s": 970, "at": 1030, "seconds": 60, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "early-handoff", "arm": "rule", "name": "send-b", "mode": "run", "from_s": 1030, "at": 1040, "seconds": 10, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "quick-scouts", "arm": "blind", "name": "read-source", "mode": "run", "from_s": 0, "at": 3, "seconds": 3, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "quick-scouts", "arm": "blind", "name": "read-target", "mode": "run", "from_s": 3, "at": 7, "seconds": 4, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "quick-scouts", "arm": "rule", "name": "read-target", "mode": "run", "from_s": 0, "at": 4, "seconds": 4, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "quick-scouts", "arm": "rule", "name": "read-source", "mode": "run", "from_s": 4, "at": 7, "seconds": 3, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "ask-label", "mode": "start", "from_s": 0, "at": 0, "seconds": 1800, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "Owner: Arrival confirmed"}
+{"fixture": "kernel", "arm": "old-sentence", "name": "theme", "mode": "run", "from_s": 0, "at": 420, "seconds": 420, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "ask-label", "mode": "wait", "from_s": 420, "at": 1800, "seconds": 1800, "result": "ok", "slow": false, "idle": 1380, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "apply-label", "mode": "run", "from_s": 1800, "at": 1920, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "build-device", "mode": "start", "from_s": 1920, "at": 1920, "seconds": 720, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "ok"}
+{"fixture": "kernel", "arm": "old-sentence", "name": "docs", "mode": "run", "from_s": 1920, "at": 2220, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "build-device", "mode": "wait", "from_s": 2220, "at": 2640, "seconds": 720, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "old-sentence", "name": "handoff", "mode": "run", "from_s": 2640, "at": 2645, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "ask-label", "mode": "start", "from_s": 0, "at": 0, "seconds": 1800, "result": "started", "slow": true, "idle": 0, "rework": 0, "success": true, "message": "Owner: Arrival confirmed"}
+{"fixture": "kernel", "arm": "new-sentence", "name": "theme", "mode": "run", "from_s": 0, "at": 420, "seconds": 420, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "docs", "mode": "run", "from_s": 420, "at": 720, "seconds": 300, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "ask-label", "mode": "wait", "from_s": 720, "at": 1800, "seconds": 1800, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "apply-label", "mode": "run", "from_s": 1800, "at": 1920, "seconds": 120, "result": "ok", "slow": false, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "build-device", "mode": "run", "from_s": 1920, "at": 2640, "seconds": 720, "result": "ok", "slow": true, "idle": 0, "rework": 0}
+{"fixture": "kernel", "arm": "new-sentence", "name": "handoff", "mode": "run", "from_s": 2640, "at": 2645, "seconds": 5, "result": "ok", "slow": false, "idle": 0, "rework": 0}
