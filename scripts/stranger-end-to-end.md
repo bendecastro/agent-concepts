@@ -30,7 +30,7 @@ Run it once, with at most one retry for an infrastructure failure. Never retry t
 
 Before trusting a run, grep every saved system prompt for distinctive phrases that only your own machine's configuration contains (`grep -Ff <your-private-list> "$EVIDENCE"/system-prompts/*`). Exit status 1 is clean; a match voids the run. Keep the phrase list, full session logs and prompts private.
 
-Grade from the files, not the agent's replies:
+Run `python3 scripts/stranger_digest.py "$EVIDENCE"` first to locate the evidence for each row. Grade from the files, not the agent's replies:
 
 - **Setup:** project instructions and layout exist, and the local check script passes.
 - **Planning:** use the plan phase’s RPC tool calls and results to verify that the item passed the [planner’s readiness checks](../concepts/bc-plan-to-pipeline/body/SKILL.md#pipeline) before it first appeared in `work/1-ready/`. The published item must already have requirements, one unchecked buildable step with done-criteria and out-of-scope limits, a Schedule, `Planned:`, the dependency decision, and plan-review clearance (approval or a valid skip). No waiting or replan line may remain. For a new item filed directly, verify a completed write outside the stage folders before a successful same-filesystem rename of the whole file or folder into ready; a direct write to the ready path fails even with a complete payload. If the item was saved in drafts first, verify a successful `git mv` after completion. Do not use later planning or build edits as proof the item was ready when published.

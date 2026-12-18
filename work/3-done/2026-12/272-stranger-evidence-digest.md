@@ -3,7 +3,9 @@
 Why: Every release grades the stranger run by hand from its RPC logs, and most of that time goes to digging: finding the planning moves, the subagent calls, the commits and the review-loop events. The 0.16.7 grade needed ad hoc Python for this. The owner chose (2026-12-16, answer `a`) a read-only digest instead of a full grader: the grader keeps judging the rows in `scripts/stranger-end-to-end.md`, and nothing has to change when those rows change.
 Done when: `python3 scripts/stranger_digest.py "$EVIDENCE"` prints, per phase, every tool call in order with its result (for example file writes, `subagent` launches, shell commands), then a files section (Requirement 6), each line with its evidence location; it has network-free tests on synthetic evidence; and the guide's Audit and grade section tells graders to run it first.
 Stage: next
-Held by: pi 2026-12-18-drain since 2026-12-18 02:26 UTC
+Rounds: 1 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: chore
 Source: self-improve, private reflection report 2026-12-15-agent-concepts-drain-release.md (proposal 4), the owner's pick 2026-12-15; reshaped in the owner's planning triage 2026-12-16
@@ -26,9 +28,11 @@ Who else runs this: a release team grading an archived Pi run offline (the diges
 
 ## Steps
 
-- [ ] Write the digest, its tests and the guide line. Blocked by: nothing. Stories: 1–6.
+- [x] Write the digest, its tests and the guide line. Blocked by: nothing. Stories: 1–6.
   Done when the new files scripts/stranger_digest.py and scripts/tests/test_stranger_digest.py exist; the tests, watched failing first, build synthetic evidence directories under `tmp_path` (lay out `<dir>/logs/{setup,plan,build,review}/rpc.jsonl` as `scripts/stranger_end_to_end.sh` saves them; emit events shaped like `scripts/tests/test_stranger_rpc_driver.py`: a call is a `tool_execution_start` event with `toolCallId`, `toolName` and `args`, and its result is the `tool_execution_end` event with the same `toolCallId` and `isError`) and cover: a complete run printed in phase order with locations; an unpaired call; a missing phase file; a malformed JSON line; a nonexistent directory (exit 2); the files section on a complete run, including the `build-tip.txt` marker and no diff body; no message body or system prompt text in the output. `python3 -m pytest` on the new test file passes; `scripts/stranger-end-to-end.md` § Audit and grade gains one sentence ("Run `python3 scripts/stranger_digest.py \"$EVIDENCE\"` first to locate the evidence for each row"); lint reports 0 ERROR; `.bc-agent/log.md` has an entry.
   Out of scope: pass/fail verdicts, the Claude stranger run, changing evidence collection, running Pi.
+  Review: changes requested by bc-drain-reviewer (combined, round 1) 2026-12-18: multi-line key arguments broke one-line output
+  Review: approved by bc-drain-reviewer (combined, round 2) 2026-12-18
 
 ## Schedule
 
@@ -38,4 +42,6 @@ Who else runs this: a release team grading an archived Pi run offline (the diges
 
 ## Outcome
 
-_To be filled when finished or dropped._
+
+Done 2026-12-18. scripts/stranger_digest.py prints a phase-ordered, one-line-per-call digest of a stranger run with file:line locations; 9 tests. Adjacent: diff paths with spaces or quotes are cut (non-blocking).
+

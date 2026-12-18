@@ -3469,3 +3469,6 @@ bc-durable-subagents, bc-pipeline-to-done, bc-using-git-worktrees (item 275) and
 
 ## [2026-12-18] lint | v0.17.0 minor-release audits
 Release audit, kernel deletion audit (deleted the 274 exit-code sentence, 3/3 blind on Haiku) and private-versus-public comparison; three gaps filed as drafts 289-291.
+
+## [2026-12-18] implement | stranger evidence digest (item 272)
+New read-only `scripts/stranger_digest.py` prints each phase's tool calls with result status and `<file>:<line>`, then the files section; no verdicts, no bodies. Tests: 8 of 8 pass in scripts/tests/test_stranger_digest.py. Guide's Audit and grade says to run it first.
