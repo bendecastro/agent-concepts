@@ -3529,3 +3529,6 @@ Kernel publishing line names release tag push, package publish, GitHub release a
 
 ## [2026-12-18] lint | v0.17.0 release prep (uncommitted)
 Release audit extended over `723f3666..f50fa5b8` (282 residual under owner exception, follow-up 296 held; 283 closed by 295; kernel deletion audit still covers 283's pointer and 294's line 54 as contracts, cap stays 112). Version 0.17.0, plugin manifests, CHANGELOG `[0.17.0]` with the drain-2 lines, README Install tags. Two personal terms in `work/0-ideas.md` from `f50fa5b8` were reworded so lint has 0 ERROR.
+
+## [2026-12-18] implement | v0.17.0 README and guide voice pass
+Owner-reviewed (HTML diff, tuicr, Hunk): plain wording for the renamed pipeline skills in README, workflows, pipeline, harnesses and CHANGELOG; new "What you get out is what you put in" paragraph in the software factory section.
