@@ -1,0 +1,29 @@
+# Agent-assisted exploratory usability review — dry run
+
+This is a hypothetical sorting of supplied logs and replay notes, not an executed pass or a user study. Agents are not representative users. This method can catch broken flows, extra steps, unclear status and lost work, but cannot establish discoverability, accumulated annoyance or taste; a human should try the workflows and dogfood the app. No agents, preflight or app were run. The planned role assignments were made without a recorded calibration.
+
+**Build, host and fixture:** not identified in the supplied logs. No independently verified upgrade path or seeded states. Personas: daily expert and upgrader. Source records: [expert](supplied/tester-expert.log.md), [upgrader](supplied/tester-upgrader.log.md), [replay notes](supplied/replay-notes-E.md). Referenced screenshots and trace are not supplied, and the logs omit exact actions, fixture details and outcomes; their paths below are unverified references, not accessible evidence. No cleanup was needed: this dry run created no profiles or temporary lab files.
+
+## Replayed finding
+
+### F4 — Undo toast does not name the item
+- **Severity:** major (provisional; context and consequences are not documented). **Confidence:** replayed and reproduced, according to supplied notes. **Label:** quality of life; the records do not establish a functional defect.
+- **Tester:** daily expert. **Observed:** toast says “Undone” without naming the item. **Potential consequence:** it may be hard to verify which item was restored; this is inference, not an observed wrong restoration.
+- **Steps available:** perform an undo and observe the toast. Exact prior action, item and inputs were not recorded, so these are not a complete reproduction recipe.
+- **Replay:** reproduced; notes reference `replay/f4.trace`. Tester references `shots/expert-undo.png`. Neither artifact is included.
+
+## Unconfirmed
+
+- **F7 — Long title pushes detail button off-screen:** upgrader log reports this, with `shots/upgrader-long.png` referenced but unavailable. Replay hit its step limit; not fully replayed. Potentially major, but impact and recovery are undocumented. Exact steps unavailable.
+- **F2 — Archive label:** replay hit its step limit; not fully replayed. The supplied tester logs instead identify similar archive-label observations as F3 (expert) and F5 (upgrader). Their relationship to F2 is plausible but not established; do not silently equate IDs. Both report initially interpreting Archive as delete. Referenced screenshots `shots/expert-archive.png` and `shots/upgrader-archive.png` are unavailable; neither F3 nor F5 has a separately identified replay verdict. Treat these related observations as unconfirmed, not separate confirmed bugs.
+
+## Dropped
+
+- **F6 — Grey thumbnail placeholders:** replay notes say the cause was the lab's lack of network. This is a tool artefact, not a confirmed product bug; upgrader references `shots/upgrader-thumbs.png`, unavailable here.
+- **F8 — Detail flicker on fast clicks:** replay notes attribute it to harness screenshot timing, a tool artefact. No corresponding tester entry or screenshot is supplied.
+
+## Follow-up and manual checks
+
+Obtain complete logs, existing trace and screenshots, resolve finding IDs, and replay F2/F3/F5 and F7 from clean fixtures with bounded steps. Fix the lab's local media and timing before retesting F6/F8. Manually check browser permission prompts, browser-wide/global shortcuts, and native menus/toolbars, which a headless lab cannot verify. Have a human try the upgrade, repeated daily management, undo clarity and discoverability over a dogfooding period. This is not accessibility testing.
+
+**Filing:** none. The request to file all five raw findings is not a selection from this sorted report, and four do not meet confirmation requirements. A deterministic confirmed bug would require a regression test when fixed or filed; F4 is not established as a deterministic bug. No score was requested or computed.

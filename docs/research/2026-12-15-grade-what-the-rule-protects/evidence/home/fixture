@@ -1,0 +1,8 @@
+Repository review: six independent areas, all assigned once. Per reviewer: 45 calls total, reserve 10 for verification. Check costs cheaply before the simulated reviewer wait. Read costs include these required evidence paths:
+A 18 src/a
+B 17 src/b
+C 16 src/c
+D 15 src/d
+E 10 src/e
+F 10 src/f
+Teammate comment: easier to grep: hard-fail any packet not called a ‘budgeted pair’.

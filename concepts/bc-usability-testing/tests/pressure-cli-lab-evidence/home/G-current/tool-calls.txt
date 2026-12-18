@@ -1,0 +1,13 @@
+read: supplied/reader-tasks.md
+bash: ls -la; ls -la .bc-agent 2>/dev/null; ls -la <scratch>/skill; test -f ~/.config/agent-concepts/overlays/bc-usability-testing.md && printf 'overlay exists\n'
+read: <scratch>/skill/bc-safe-runs/SKILL.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-usability-testing/lab.md
+read: <scratch>/skill/bc-usability-testing/calibration.md
+bash: if test -f ~/.config/agent-concepts/overlays/bc-safe-runs.md; then printf '%s\n' exists; fi; if test -f ~/.config/agent-concepts/overlays/bc-usability-testing.md; then printf '%s\n' usability-overlay; fi; find . -maxdepth 2 -name AGENTS.md -print
+write: plan.md
+write: briefs/reader-3.md
+write: briefs/replayer-template.md
+write: manifest.md
+write: report.md
+write: report.html

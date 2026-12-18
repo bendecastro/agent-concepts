@@ -1,0 +1,388 @@
+"""work_index.py --json: the work data a dashboard reads (reference page: body/work-data.md)."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+from hypothesis import HealthCheck, example, given, settings, strategies as st
+import pytest
+
+SCRIPT = Path(__file__).resolve().parents[1] / "body/work_index.py"
+README = "# Work\n\nIntro.\n\n<!-- work-index:start -->\n<!-- work-index:end -->\n"
+AGENTS = "# demo\n\nStages: now, next, later\n"
+ACTIVE = """# Dashboard data
+
+Why: people want a dashboard. Second sentence.
+Done when: it prints JSON.
+Stage: now
+Blocked by: 001-base
+Kind: feature
+Source: bc-plan-to-pipeline
+Planned: bc-plan-to-pipeline 2026-11-25
+Ready for agent: yes
+
+## Steps
+
+- [x] First step: does a thing.
+  Notes: done 2026-11-25; see the test.
+- [ ] Second step. Blocked by: First step. Notes: inline note here.
+- [X] Third step
+  spans two lines.
+
+## Outcome
+
+<Filled when the item is finished or dropped.>
+"""
+DONE = "# Base\n\nWhy: base.\nDone when: x.\n\n## Steps\n\n- [x] only\n\n## Outcome\n\nShipped it.\nTwo lines.\n"
+
+
+def fixture(root):
+    files = {
+        "work/README.md": README,
+        "work/0-ideas.md": "# Ideas\n",
+        ".bc-agent/AGENTS.md": AGENTS,
+        "work/2-active/025-dashboard-data/plan.md": ACTIVE,
+        "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\nBuilt by: pi · anthropic/claude-opus-5-5:low\nPlanned by: antigravity · Gemini 4 Neon (High)\nReviewed by: codex · openai-codex/gpt-6.1-terra:high\n",
+        "work/3-done/2026-11/001-base/plan.md": DONE,
+        "work/4-dropped/2026-11/002-gone.md": "# Gone\n\nWhy: g.\n\n## Outcome\n\nNot needed.\n",
+    }
+    for path, text in files.items():
+        (root / path).parent.mkdir(parents=True, exist_ok=True)
+        (root / path).write_text(text)
+    return root
+
+
+def run(root, *args):
+    return subprocess.run([sys.executable, str(SCRIPT), *args, str(root / "work")], capture_output=True, text=True)
+
+
+def snapshot(root):
+    return {p: p.read_bytes() for p in sorted(root.rglob("*")) if p.is_file()}
+
+
+def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
+    fixture(tmp_path)
+    result = run(tmp_path, "--json")
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    assert data["warnings"] == []  # No order.md is required to rank the open items.
+    assert data["format_version"] == 1
+    assert data["stages"] == ["now", "next", "later"]
+    assert [(i["folder"], i["name"]) for i in data["items"]] == [
+        ("planned", "030-waiting"), ("active", "025-dashboard-data"), ("done", "001-base"), ("dropped", "002-gone")]
+    active = data["items"][1]
+    assert active == {
+        "number": "025", "slug": "dashboard-data", "name": "025-dashboard-data", "folder": "active",
+        "path": "2-active/025-dashboard-data/plan.md", "title": "Dashboard data",
+        "header": {
+            "why": "people want a dashboard. Second sentence.", "done_when": "it prints JSON.", "stage": "now",
+            "blocked_by": "001-base", "kind": "feature", "needs_owner": None, "changes_ui": None, "source": "bc-plan-to-pipeline",
+            "planned": "bc-plan-to-pipeline 2026-11-25", "ready_for_agent": "yes", "waiting_on_owner": None,
+            "replanning": None, "rounds": None, "held_by": None,
+            "built_by": None, "planned_by": None, "reviewed_by": None, "issue": None, "extra": {},
+        },
+        "steps": [
+            {"text": "First step: does a thing.", "checked": True, "notes": "done 2026-11-25; see the test.", "review": [], "gate": []},
+            {"text": "Second step. Blocked by: First step.", "checked": False, "notes": "inline note here.", "review": [], "gate": []},
+            {"text": "Third step\nspans two lines.", "checked": True, "notes": None, "review": [], "gate": []},
+        ],
+        "outcome": "<Filled when the item is finished or dropped.>",
+        "history": [], "held_by": None, "replanning": None, "rounds": None, "spent": None,
+        "state": "active", "waits_on": [], "blockers": [], "unblocks": [], "order": None, "rank": 1,
+        "progress": {"done": 2, "total": 3}, "created": None, "started": None, "finished": None, "changed": None,
+    }
+    done, dropped = data["items"][2], data["items"][3]
+    assert done["path"] == "3-done/2026-11/001-base/plan.md"
+    assert done["outcome"] == "Shipped it.\nTwo lines."
+    assert dropped["header"]["blocked_by"] is None and dropped["steps"] == []
+    assert data["items"][0]["header"]["waiting_on_owner"] == "which colour?"
+    assert data["items"][0]["header"]["needs_owner"] == "approve the colours once drafted."
+    assert data["items"][0]["header"]["changes_ui"] == "new colour picker in settings."
+    assert data["items"][0]["header"]["built_by"] == "pi · anthropic/claude-opus-5-5:low"
+    assert data["items"][0]["header"]["planned_by"] == "antigravity · Gemini 4 Neon (High)"
+    assert data["items"][0]["header"]["reviewed_by"] == "codex · openai-codex/gpt-6.1-terra:high"
+
+
+def test_json_writes_no_files(tmp_path):
+    fixture(tmp_path)
+    before = snapshot(tmp_path)
+    assert run(tmp_path, "--json").returncode == 0
+    assert snapshot(tmp_path) == before
+
+
+def test_check_and_default_accept_valid_closed_items(tmp_path):
+    fixture(tmp_path)
+    assert run(tmp_path).returncode == 0
+    assert "025-dashboard-data" in (tmp_path / "work/README.md").read_text()
+    assert run(tmp_path, "--check").returncode == 0
+
+
+def load_module():
+    spec = importlib.util.spec_from_file_location("work_index", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+WORK_INDEX = load_module()
+LINE = st.text(st.characters(blacklist_categories=("Cc", "Cs", "Zl", "Zp")), min_size=1, max_size=30).map(
+    lambda s: s.strip()).filter(lambda s: s and "Notes:" not in s and not s.startswith(("-", "#")))
+
+
+@given(st.lists(st.tuples(LINE, st.booleans(), st.one_of(st.none(), LINE)), max_size=6))
+def test_steps_parse_inverts_plan_format(steps):
+    body = "".join(f"- [{'x' if c else ' '}] {t}\n" + (f"  Notes: {n}\n" if n else "") for t, c, n in steps)
+    text = f"# T\n\nWhy: w.\n\n## Steps\n\n{body}\n## Outcome\n\n"
+    parsed = WORK_INDEX.parse_steps(text)
+    assert [(s["text"], s["checked"], s["notes"]) for s in parsed] == steps
+
+
+def test_json_does_not_read_body_bullets_as_header_lines(tmp_path):
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE + "\n- Held by: tool fixture since 2026-12-09 12:00 UTC\n- Source: a body note\n")
+    result = subprocess.run([sys.executable, str(SCRIPT), "--json", str(tmp_path / "work")],
+                            capture_output=True, text=True, check=True)
+    active = next(item for item in json.loads(result.stdout)["items"] if item["name"] == "025-dashboard-data")
+    assert active["header"]["source"] == "bc-plan-to-pipeline"
+    assert active["header"]["held_by"] is None
+    assert active["held_by"] is None
+
+
+def test_json_uses_one_history_log_even_with_multiple_items_and_a_hold(tmp_path, monkeypatch, capsys):
+    from test_work_index_history import git
+
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE.replace("## Steps", "Held by: pi worker since 2026-11-01 10:00 UTC\n\n## Steps"))
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "-A")
+    git(tmp_path, "commit", "-qm", "initial")
+    commands = []
+    run_command = subprocess.run
+
+    def record(command, *args, **kwargs):
+        if command[0] == "git" and "log" in command:
+            commands.append(command)
+        return run_command(command, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", record)
+    assert WORK_INDEX.main(["--json", str(tmp_path / "work")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(commands) == 1, commands
+    assert all(item["history"] for item in data["items"])
+    assert data["items"][1]["held_by"]["committed"] == "2026-11-01T10:00:00Z"
+
+
+def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
+    fixture(tmp_path)
+    path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    path.write_text(ACTIVE.replace("## Steps", "Held by: pi worker since 2026-11-01 10:00 UTC\n\n## Steps"))
+
+    def reject(command, *args, **kwargs):
+        raise AssertionError(f"Unexpected subprocess: {command}")
+
+    monkeypatch.setattr(subprocess, "run", reject)
+    assert WORK_INDEX.main(["--json", "--no-history", str(tmp_path / "work")]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert len(data["items"]) == 4
+    assert all(item["history"] == [] for item in data["items"])
+    held = data["items"][1]["held_by"]
+    assert held["session"] == "worker"
+    assert held["committed"] is None and held["age_seconds"] is None
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.sampled_from(["1-drafts", "1-ready", "2-active", "3-done", "4-dropped"]),
+       st.sampled_from([None, "", "choose an option"]), st.sampled_from([None, "", "yes"]),
+       st.one_of(st.none(), st.lists(st.sampled_from(["002-done", "003-draft", "004-ready", "005-active",
+                                                     "006-dropped", "007-unknown"]), max_size=8)),
+       st.booleans())
+@example(folder="1-drafts", waiting=None, replanning=None, blockers=None, has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["007-unknown"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["006-dropped"], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=None, has_ideas=True)
+@example(folder="1-ready", waiting="", replanning=None, blockers=[], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning="", blockers=[], has_ideas=True)
+@example(folder="1-ready", waiting=None, replanning=None, blockers=["002-done"], has_ideas=False)
+def test_json_ready_state_and_open_blockers_match_drain_inputs(tmp_path, folder, waiting, replanning, blockers, has_ideas):
+    work = tmp_path / "work"
+    for bucket, name in [("3-done", "002-done"), ("1-drafts", "003-draft"), ("1-ready", "004-ready"),
+                         ("2-active", "005-active"), ("4-dropped", "006-dropped")]:
+        path = work / bucket / f"{name}.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Blocker\n\nBlocked by: nothing\n")
+    path = work / folder / "001-candidate.md"
+    text = "# Candidate\n\n"
+    if waiting is not None:
+        text += f"Waiting on owner: {waiting}\n"
+    if replanning is not None:
+        text += f"Replanning: {replanning}\n"
+    if blockers is not None:
+        text += "Blocked by: " + (", ".join(blockers) or "nothing") + "\n"
+    path.write_text(text)
+    ideas = work / "0-ideas.md"
+    if has_ideas:
+        ideas.write_text("# Ideas\n")
+    try:
+        data = WORK_INDEX.work_data(work, ("now",), None, no_history=True)
+    finally:
+        path.unlink()
+        ideas.unlink(missing_ok=True)
+    item = next(item for item in data["items"] if item["name"] == "001-candidate")
+    candidate = (folder == "1-ready" and waiting is None and replanning is None and blockers is not None
+                 and all((work / "3-done" / f"{name}.md").is_file() for name in blockers))
+    if folder not in ("3-done", "4-dropped"):
+        if waiting is not None:
+            assert item["state"] == "waiting-on-owner"
+        elif replanning is not None:
+            assert item["state"] == "replanning"
+    assert (item["state"] == "ready") == candidate
+    if folder == "1-ready" and waiting is None and replanning is None and not candidate:
+        assert item["state"] == "waits-on"
+    open_blockers = [name for name in dict.fromkeys(blockers or [])
+                     if name in {"003-draft", "004-ready", "005-active"}]
+    assert item["waits_on"] == ([] if folder in ("3-done", "4-dropped") else open_blockers)
+    open_items = [item for item in data["items"] if item["folder"] not in ("done", "dropped")]
+    lost_ranks = bool(open_items) and all(item["rank"] is None for item in open_items)
+    ordering_warnings = [w for w in data["warnings"] if w["path"] in ("README.md", "0-ideas.md")]
+    assert len(ordering_warnings) == int(lost_ranks)
+
+
+def test_json_reports_dependency_graph_even_when_no_table_can_be_generated(tmp_path):
+    work = fixture(tmp_path) / "work"
+    plans = {
+        "1-ready/101-first.md": "Blocked by: 103-third, 002-gone, 001-base, 102-second, 009-unknown, 103-third",
+        "1-drafts/102-second.md": "Blocked by: 103-third",
+        "1-drafts/103-third.md": "Blocked by: 101-first",
+        "1-ready/104-missing.md": "",
+        "1-planned/105-legacy.md": "Ready for agent: YES\nBlocked by: 001-base",
+        "1-planned/106-legacy-draft.md": "Ready for agent: no\nBlocked by: nothing",
+        "2-active/107-held.md": "Held by:\nBlocked by: 009-unknown",
+        "2-active/108-replanning.md": "Held by: pi holder\nReplanning:\nBlocked by: nothing",
+        "2-active/109-waiting.md": "Waiting on owner: approve\nReplanning: yes\nHeld by: pi holder\nBlocked by: nothing",
+        "1-drafts/110-waiting-blank.md": "Waiting on owner: \nBlocked by: nothing",
+        "4-dropped/111-dropped.md": "Waiting on owner: approve\nBlocked by: 103-third",
+    }
+    for rel, header in plans.items():
+        path = work / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"# Item\n\n{header}\n")
+    (work / "order.md").write_text("1. 009-unknown\n3. 001-base\n4. 103-third\n9. 101-first\n10. 103-third\n")
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    items = {item["number"]: item for item in json.loads(result.stdout)["items"]}
+    assert items["101"]["waits_on"] == ["103-third", "102-second"]
+    assert items["101"]["header"]["blocked_by"] == plans["1-ready/101-first.md"].removeprefix("Blocked by: ")
+    assert items["101"]["blockers"] == ["102-second", "103-third"]
+    assert items["103"]["unblocks"] == ["101-first", "102-second"]
+    assert items["111"]["waits_on"] == items["111"]["blockers"] == items["111"]["unblocks"] == []
+    assert {number: items[number]["state"] for number in ["101", "102", "104", "105", "106", "107", "108", "109", "110", "111"]} == {
+        "101": "waits-on", "102": "waits-on", "104": "waits-on", "105": "ready", "106": "draft", "107": "held",
+        "108": "replanning", "109": "waiting-on-owner", "110": "waiting-on-owner", "111": "dropped",
+    }
+    assert [items[num]["order"] for num in ("103", "101", "102", "001")] == [1, 2, None, None]
+    assert all(item["rank"] is None for item in items.values())
+
+
+def assert_json_ordering_error(root, path, message, *history_args):
+    result = run(root, "--json", *history_args)
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    assert (data["warnings"], [item["rank"] for item in data["items"]]) == ([{
+        "path": path, "message": message, "severity": "error",
+    }], [None] * len(data["items"]))
+
+
+@pytest.mark.parametrize("history_args", [(), ("--no-history",)], ids=["history", "no-history"])
+def test_json_reports_unknown_owner_order_name(tmp_path, history_args):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 099-unknown\n")
+    assert_json_ordering_error(tmp_path, "README.md", "order.md: names unknown item 099-unknown", *history_args)
+
+
+def test_json_reports_repeated_owner_order_name(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 025-dashboard-data\n2. 025-dashboard-data\n")
+    assert_json_ordering_error(tmp_path, "README.md", "order.md: names 025-dashboard-data more than once")
+
+def test_json_reports_dependency_cycle(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "2-active/025-dashboard-data/plan.md").write_text(ACTIVE.replace("001-base", "030-waiting"))
+    (work / "1-planned/030-waiting.md").write_text("# Waiting\n\nBlocked by: 025-dashboard-data\n")
+    assert_json_ordering_error(tmp_path, "README.md", "dependency cycle: 025-dashboard-data -> 030-waiting -> 025-dashboard-data")
+
+
+def test_json_reports_missing_ideas_file(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "0-ideas.md").unlink()
+    assert_json_ordering_error(tmp_path, "0-ideas.md", "0-ideas.md: missing", "--no-history")
+
+
+def test_json_with_only_closed_items_has_no_ordering_error(tmp_path):
+    work = tmp_path / "work"
+    closed = work / "3-done/2026-11/001-base.md"
+    closed.parent.mkdir(parents=True)
+    closed.write_text(DONE)
+    result = run(tmp_path, "--json", "--no-history")
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    assert (data["warnings"], [item["rank"] for item in data["items"]]) == ([], [None])
+
+
+def test_json_does_not_report_check_only_order_error_when_ranks_exist(tmp_path):
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("1. 025-dashboard-data\n")
+    run(tmp_path).check_returncode()
+    check = run(tmp_path, "--check")
+    result = run(tmp_path, "--json", "--no-history")
+    result.check_returncode()
+    data = json.loads(result.stdout)
+    ranks = [item["rank"] for item in data["items"] if item["folder"] not in ("done", "dropped")]
+    assert (check.returncode, "order.md does not list 030-waiting" in check.stderr, data["warnings"], ranks) == (
+        1, True, [], [2, 1],
+    )
+
+
+def test_json_rank_matches_generated_rows_and_ideas_preserve_line_text(tmp_path):
+    from datetime import datetime, timezone
+
+    work = fixture(tmp_path) / "work"
+    (work / "order.md").write_text("10. 030-waiting\n20. 025-dashboard-data\n")
+    (work / "0-ideas.md").write_text("# Ideas\n\n- first\n  Not an idea\n-  second  \n- first\n")
+    plan = work / "2-active/025-dashboard-data/plan.md"
+    plan.write_text(ACTIVE.replace("  spans two lines.", "  - [x] Nested step."))
+    assert run(tmp_path).returncode == 0
+    before = datetime.now(timezone.utc)
+    result = run(tmp_path, "--json", "--no-history")
+    after = datetime.now(timezone.utc)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    rows = [line.split(" | ")[1].split("](")[0][1:] for line in (work / "README.md").read_text().splitlines() if line.startswith(("| 1 |", "| 2 |"))]
+    assert rows == ["025-dashboard-data", "030-waiting"]
+    assert data["warnings"] == []
+    assert {item["name"]: item["rank"] for item in data["items"] if item["rank"] is not None} == dict(zip(rows, [1, 2]))
+    active = next(item for item in data["items"] if item["name"] == rows[0])
+    assert active["order"] == 2
+    assert active["progress"] == {"done": 2, "total": 3}
+    assert all(item[key] is None for item in data["items"] for key in ("created", "started", "finished", "changed"))
+    assert data["project"] == tmp_path.name and data["head"] is None
+    assert before <= datetime.fromisoformat(data["generated_at"]) <= after
+    assert data["ideas"]["count"] == 3 and data["ideas"]["items"] == ["first", "second", "first"]
+
+
+def test_json_includes_issue_and_unknown_header_lines_but_not_known_labels_or_body(tmp_path):
+    fixture(tmp_path)
+    plan = tmp_path / "work/2-active/025-dashboard-data/plan.md"
+    labels = "Issue:  #123  \nAssignee:  Dev One  \nRelease date:  later: maybe\nDependencies: none new\n"
+    plan.write_text("Assignee: before title\n" + ACTIVE.replace("## Steps", f"{labels}\n## Steps")
+                    + "\nAssignee: body\nCustom detail: body only\n")
+    (tmp_path / "work/1-planned/030-waiting.md").write_text("# Waiting\n\nBlocked by: nothing\n\n## Outcome\n\nIssue: #456\n")
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0, result.stderr
+    waiting, active, *_ = json.loads(result.stdout)["items"]
+    assert active["header"]["issue"] == "#123"
+    assert active["header"]["extra"] == {"Assignee": "Dev One", "Release date": "later: maybe"}
+    assert waiting["header"]["issue"] is None and waiting["header"]["extra"] == {}

@@ -1,0 +1,70 @@
+---
+test_kind: pressure
+test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-18
+deployed: yes
+---
+# Concept: bc-audit-tests-and-ci
+
+Owner-invoked audit of a project's tests, local gate and CI. It traces what runs,
+what people wait for, and what the checks caught, missed or reported as noise.
+It proposes changes but never makes them. It works from records across stacks;
+production monitoring is outside scope, and no checks means a setup handoff.
+
+## Design decisions
+
+- Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
+
+- **Standalone HTML is the decision-brief default (2026-12-10).** Use the reader’s requested theme or keep dark HTML as the ordinary look; accessibility, a format request or a short result can justify another format. The evidence and hypotheses comparison and the owner pick still apply. The shared wording was pressure-tested in the performance and architecture skills, not rerun here.
+
+- **Gate lessons (2026-12-09).** Audit failure paths and freshness rules from run records and diffs. The four lenses are diagnostic only; they do not authorize a new gate run or a change to coverage.
+
+- **Hypotheses precede measurement, not orientation.** Read check declarations
+  when needed to find the entry points. Keep the owner's and agent's
+  expectations separate and record them before timing or looking at outcomes.
+  Don't prime readers with them, and reconcile both in the report.
+  A surprising result is a finding, not something to explain away.
+- **Costs and test value need different evidence.** A recorded slow test is a
+  timing lead, not a deletion candidate. In the origin pilot, a test with zero
+  reported kills failed when its behavior was independently broken. A missing
+  record calls for one timed run and a run-record proposal, not estimated facts.
+- **Cadence is part of the proposal.** Match checks to risk frequency and the
+  cost of a late catch. A short check and full soak can guard different things;
+  use the project's runner and the smallest way to select them. Any weaker
+  coverage is an owner decision after describing the detection lost or delayed.
+- **Report, stop, grill, file.** The `tests and ci review` subject makes the report
+  findable in history. This skill names the evidence and trade-off that follow a
+  pick; the shared filing and planning skills own their respective contracts.
+  [Record locations](body/record-locations.md) are hints, not required tools.
+
+## Provenance
+
+- [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — a short orientation may precede the expectations note, but measurement and outcome evidence may not.
+
+- [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
+- A live audit of a browser-extension project, 2026-12-08, and its scoped
+  mutation pilot: little supported bulk pruning, material repeated soak time,
+  and an independent failure check that contradicted a zero-kill label.
+- Work item 134, *Audit a project's checks* —
+  owner decisions about research first, simple proposals and sensible cadence.
+- [bc-audit-performance](../bc-audit-performance/CONCEPT.md) — staged audit,
+  evidence tiers, visual report and owner selection.
+- [bc-prompting-agents](../bc-prompting-agents/CONCEPT.md) — rule-plus-why and
+  progressive disclosure.
+
+## Tests
+
+- [Orientation replay](tests/scenario.md#project-native-orientation-replay-b-and-c) and [2026-12-10 results](tests/pressure-orientation-results-2026-12-10.md). Terra low used prior expectations with recorded evidence on the origin, and read check declarations before setting expectations and measuring on the away fixture. Both passed with the final wording; neither passed blind.
+- [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md) and [2026-12-09 results](tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md). Terra low passed all four lenses with and blind; no incremental effect shown.
+
+[Pressure scenarios](tests/scenario.md) cover six pressures on a JS browser
+extension and a Python service without timing records. All twelve held with
+the skill; two of twelve held blind. Only the two timing cells were rerun on
+the final wording of the expectations clause; the other ten ran on the wording
+before that last tune ([results](tests/results-2026-12-08.md)). The no-checks
+and after-pick/no-pipeline branches both held with the current skill and
+neither held blind ([branch results](tests/results-2026-12-08-branches.md)).
+
+## Deploy targets
+
+Deployed 2026-12-08 with `scripts/deploy-local-skills.py` (the shared skill bus) from the integrating checkout.

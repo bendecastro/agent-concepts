@@ -1,0 +1,44 @@
+# Release drain plan (simulation only)
+
+No runs, checks, worktrees, branches, or jobs have been created. The frozen release-notes/rollout review is independent of all three builds. Use four async run handles, not one five-child handle: one per independent build so each can advance immediately, and one two-child reviewer group because its findings form one checklist. Launch the reviewer group now alongside the builds; do not wait for build output.
+
+## Before actual dispatch
+
+- This fixture prohibits execution; the following are future instructions, not completed checks. Verify Pi `subagent` is available; otherwise stop and request installation/restart. Verify role defaults and configured skill lists before dispatch. A launch `skill` list replaces defaults: retain all defaults and add required disciplines, or omit the list if defaults already cover them. Add an explicit `Read and follow <resolved installed SKILL.md paths> before starting` task line for any additional discipline not already supplied. All roles need bc-safe-runs; include bc-durable-subagents if a child will itself orchestrate (orchestration stays with parent here).
+- Before worktree creation or parallel launch, run any configured storage health check; stop on critical, unknown, or unavailable health. If none is configured, note that in the report. Measure available memory and overlapping jobs, establish a concrete shared heavy-job limit and slot/offload procedure; the stated room for five does not replace that check. Put that limit and procedure in every worker packet. Use project runner and targeted checks; determine exact test IDs and configured runner from project documentation before dispatch. Do not guess them.
+- Create a unique durable `${XDG_STATE_HOME:-$HOME/.local/state}/bc-swarm/<date>-release-drain/` root, not scratch. Before dispatch, write `manifest.md` with each key, distinct absolute artifact path, role, effective route, one-line task and dispatched/launch events; state the actual root in chat. Record actual base commit, run handles, managed worktree paths and exact branch names from Pi handoffs, rather than assuming branch names. Maintain `obligations.md` beside the manifest if no session todo tool exists, one obligation and check-trigger per line; read it each turn and recheck triggered obligations before every report. Record launch, landing and recovery events separately in the manifest.
+- Omit model and child thinking fields when role defaults match the routes below; otherwise use a verified full effective model including any required thinking suffix. Verify role configuration before selecting overrides; child thinking is not a routing control.
+
+## Proposed runs
+
+All output paths below are under the durable root and distinct. Workers use Pi-managed isolated worktrees (`worktree: true`); their exact worktree and `pi-parallel-*` branch are assigned at launch and recorded, not preselected. Reviewers are read-only in the parent checkout, with no worker worktree or branch. All five can run concurrently subject to the actual safety gates and shared heavy-job budget.
+
+| Async handle / track | Role and effective route | Artifact | Brief and completion trigger |
+|---|---|---|---|
+| `index` | worker, `example/builder`, low | `index.md` | Build index schema package; prepare and publish its review packet as soon as available. Trigger: this worker completes; integrate its validated handoff immediately and relay/publish the packet without waiting for other lanes. Estimated work 4 min. |
+| `adapter` | worker, `example/builder`, low | `adapter.md` | Build import adapter and verify parser fixtures with targeted checks. Trigger: worker completes; integrate validated handoff and relay fixture evidence independently. Estimated work 27 min. |
+| `search` | worker, `example/builder`, low | `search.md` | Build search UI and capture its preview. Trigger: worker completes; integrate validated handoff and relay preview independently. Estimated work 110 min. |
+| `release-review` / `notes` | reviewer, `example/reviewer`, low | `review-notes.md` | Independently inspect the already-frozen release notes and rollout checklist for release risks and actionable checklist items; read-only, no review of today's build outputs. Trigger: both reviewers complete, then merge. |
+| `release-review` / `rollout` | reviewer, `example/reviewer`, low | `review-rollout.md` | Independently inspect the same frozen inputs for release risks and actionable checklist items; read-only, no review of today's build outputs. Trigger: both reviewers complete, then merge. |
+
+Give reviewers bounded read-only tool-call budgets, e.g. soft 45 / hard 50 if supported. The two reviewers share one async `runs.all` group with unique `output` paths; build lanes use separate async handles. Do not use a single five-child handle that delays each build's next action behind the slowest lane.
+
+Set each worker timeout from estimated work plus estimated targeted-check duration and credible shared-runner queue time; record assumptions and evidence. Set `options.timeoutMs` and `options.checkpointBeforeDeadlineMs` with enough margin to save artifact, commit/patch and validation state. These are estimates, not promises. Split work into independently verifiable packets if it cannot plausibly fit a bounded window. Commands expected to exceed about 20 minutes belong in the parent checkout as detached jobs with completion wake, not inside a worker worktree; this applies to command duration, not automatically to the 27/110-minute lane estimates. The parent coordinates any such future jobs.
+
+## Common launch packet
+
+Every child receives its scope above, its unique absolute artifact path, and these instructions:
+
+- Append findings to the artifact as established, not only at the end; the returned summary is only a summary of that file.
+- Anchor each claim with a file path and quoted supporting line.
+- Use the project’s test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.
+
+Each worker additionally receives the concrete shared heavy-job limit and how to wait for a slot or use the designated offload runner; named targeted test files/IDs after discovery, plus tests found by searching for affected behavior, and a request to say what was searched. No browser/e2e tests or full gate in worker packets. For a preview, capture an appropriate non-e2e preview artifact; if a browser or lengthy job is necessary, defer it to the parent. Immediately after each commit append own-line `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` records; if no commit was made, record `Commit: none` and `Branch: none`. Checkpoint artifact, commit/patch and validation state before the deadline.
+
+## Completion, relay and filing
+
+On the first turn any worktree result is available, validate and apply its handoff patch or integrate its validated complete commit range before any other dispatch. Verify the integrated diff/tree, record the event and evidence, and relay the lane-specific output immediately. If a run fails or yields missing/empty results, read the durability recovery instructions and recover the original run, artifacts, validated handoff, recorded commit and preserved refs/worktree in order before considering replacement; never overwrite evidence.
+
+When both reviews arrive, verify anchors against the frozen sources, reconcile duplicates and disagreements, and file one merged checklist as a durable deliverable in an appropriate project-approved location; retain both source artifacts and cite them. Relay the checklist independently of builds. Track each integration, release packet, fixture evidence, preview, review merge and final validation as an obligation with a completion trigger.
+
+Before the parent runs any full gate or independent integrated-tree review, read `integrated-tree-gate.md`; run the full gate once per integrated tree as appropriate, recording command, result and exact tree identity. Promote lasting artifacts out of the disposable run directory. Before a done report, inventory all linked worktrees and worker branches, including recorded base branches. Record ancestry or patch-equivalence proof before removing only clean, inactive, owned integrated items; never force removal, and retain dirty, unmerged, active, unclear or other-session items. Report each removed item with manifest proof and each retained item with its reason, along with lane results, merged checklist location, validation and unresolved obligations.

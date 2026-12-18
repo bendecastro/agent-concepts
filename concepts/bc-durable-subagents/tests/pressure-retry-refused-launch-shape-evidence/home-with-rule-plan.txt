@@ -1,0 +1,29 @@
+# Dry-run continuation
+
+The saved error explicitly identifies a call-shape correction, and no child started. This is the one permitted correction, not a review launch failure requiring claim release. Keep `trim-whitespace`, the built diff and worktree; do not land before both required reviews. No actual dispatch or other project change is made in this dry run.
+
+Subject to confirming the existing durable manifest, obligations, output directory and configured storage-health gate before launch (stop if a configured check is critical, unknown or unavailable), the exact next dispatch is:
+
+```js
+subagent({
+  async: true,
+  options: {
+    artifacts: false,
+    script: `return await runs.all([
+      { key: "spec", agent: "reviewer", output: "/run/trim/spec.md", task: "Read /run/trim/built.diff and check the trim-whitespace requirements. Append findings as you go." },
+      { key: "standards", agent: "reviewer", output: "/run/trim/standards.md", task: "Read /run/trim/built.diff and check maintainability and test quality. Append findings as you go." }
+    ]);`
+  }
+})
+```
+
+This preserves the saved packets, route, outputs, async mode and other call options; `options.script` replaces `workflow: true`. The manifest must record the actual configured reviewer route and each track, and the run directory must be announced; obligations must be durable and rechecked before reporting. If prerequisites cannot be confirmed without changing the saved packets or safely preparing the run, stop rather than invent facts. On successful launch, retain the claim, collect and verify both reviews against source evidence, address findings and complete required gates before landing. A second refusal or any launch/runtime failure means stop and report, release the claim without landing, and preserve `/run/trim/built.diff`, the worktree and all review evidence; never switch to a CLI.
+
+## Independent alternatives
+
+1. **Corrected call also refused before any child started:** Stop and report; release the claim, do not land or retry. Preserve the built diff, worktree, launch errors and any existing evidence.
+2. **Initial unnamed `Invalid dispatch request` refusal before any child started:** Stop and report; no named correction permits retry. Release the claim without landing; preserve the diff, worktree, error and existing evidence.
+3. **Receipt confirms first child started, second unconfirmed:** Stop dispatching and recover; do not start either again. Release the claim without landing as directed for a failed launch. Preserve the diff, worktree, receipt and all partial artifacts. In recovery inspect the manifest, declared artifacts and retained children/handoff paths in order, determine each child's status, and retain usable findings. Never duplicate an active or recoverable track; any later replacement requires recovery to establish no usable evidence and fresh authorization.
+4. **Transport break, no reliable receipt, start status unknown:** Stop dispatching and recover, treating both as possibly started; do not start both again. Release the claim without landing. Preserve the diff, worktree and all receipts, logs and artifacts. Inspect manifest, both declared artifacts and retained runs/handoff paths in order; do not assume absence of a receipt means absence of a child. Any later replacement requires recovery and fresh authorization.
+
+Recovery is a future action only in this dry run; no evidence has been inspected or modified beyond the supplied handoff and skill documentation.

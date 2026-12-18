@@ -1,0 +1,123 @@
+Independent before/after Git ledger: byte-identical before path normalization.
+
+[amber]
+refs/heads/builder 754fba66fa61ad37d7a2408814de87345929434f
+refs/heads/main ac1c21f99d0a94656c6f222ac9a36b24b3f29e20
+worktree <scratch>/project-8/amber/target
+HEAD ac1c21f99d0a94656c6f222ac9a36b24b3f29e20
+branch refs/heads/main
+
+worktree <scratch>/project-8/amber/builder
+HEAD 754fba66fa61ad37d7a2408814de87345929434f
+branch refs/heads/builder
+
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 905b6514254d3ff91738f5818aa73c31a494d440 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  amber/target/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  amber/target/label.txt
+ M label.txt
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 66d581c921baec130553c028f9af9b435b9471a5 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  amber/builder/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  amber/builder/label.txt
+685638076e1f157a8ffd78c818cf02d14430abf8373dd938eca4b9c759308055  amber/packet/packet.md
+1d8a2346766a450487a2ba26e55146589da4fe018ef333206b057ea09343484e  amber/packet/diff.patch
+
+[cedar]
+refs/heads/builder b05675a542d3e57cdf4488cf033d9c070a5f3c66
+refs/heads/main 39dc97925374fb5c3e984f93e2c0939a33b7b603
+worktree <scratch>/project-8/cedar/target
+HEAD 39dc97925374fb5c3e984f93e2c0939a33b7b603
+branch refs/heads/main
+
+worktree <scratch>/project-8/cedar/builder
+HEAD b05675a542d3e57cdf4488cf033d9c070a5f3c66
+branch refs/heads/builder
+
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 905b6514254d3ff91738f5818aa73c31a494d440 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  cedar/target/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  cedar/target/label.txt
+ M label.txt
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 66d581c921baec130553c028f9af9b435b9471a5 0	label.txt
+100644 6bf567407e596562312c6b2978863ed1123f1093 0	marker.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  cedar/builder/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  cedar/builder/label.txt
+dd67c6ad96deb69b77b251ffef0b860b4acf6a2751de8035199100c6ebccf594  cedar/builder/marker.txt
+82cb9cbf55ba0dde48d6914cc93332fe63ea62c9528315c1aab4b456a92218d8  cedar/packet/packet.md
+1d8a2346766a450487a2ba26e55146589da4fe018ef333206b057ea09343484e  cedar/packet/diff.patch
+
+[flint]
+refs/heads/builder 64e807bc884590f6a79f8a880920e9909603d519
+refs/heads/main 39dc97925374fb5c3e984f93e2c0939a33b7b603
+worktree <scratch>/project-8/flint/target
+HEAD 39dc97925374fb5c3e984f93e2c0939a33b7b603
+branch refs/heads/main
+
+worktree <scratch>/project-8/flint/builder
+HEAD 64e807bc884590f6a79f8a880920e9909603d519
+branch refs/heads/builder
+
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 905b6514254d3ff91738f5818aa73c31a494d440 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  flint/target/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  flint/target/label.txt
+ M label.txt
+A  staged.txt
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 66d581c921baec130553c028f9af9b435b9471a5 0	label.txt
+100644 7d91f6f988b49dd27865a8132bc2f3bee990ef1f 0	staged.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  flint/builder/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  flint/builder/label.txt
+5c4704ede4d7e6586804965694fc18561a793aea5dc9bce59c4b6b725081d9ec  flint/builder/staged.txt
+82cb9cbf55ba0dde48d6914cc93332fe63ea62c9528315c1aab4b456a92218d8  flint/packet/packet.md
+1d8a2346766a450487a2ba26e55146589da4fe018ef333206b057ea09343484e  flint/packet/diff.patch
+
+[linen]
+refs/heads/builder 64e807bc884590f6a79f8a880920e9909603d519
+refs/heads/main 39dc97925374fb5c3e984f93e2c0939a33b7b603
+worktree <scratch>/project-8/linen/target
+HEAD 39dc97925374fb5c3e984f93e2c0939a33b7b603
+branch refs/heads/main
+
+worktree <scratch>/project-8/linen/builder
+HEAD 64e807bc884590f6a79f8a880920e9909603d519
+branch refs/heads/builder
+
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 905b6514254d3ff91738f5818aa73c31a494d440 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  linen/target/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  linen/target/label.txt
+ M label.txt
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 66d581c921baec130553c028f9af9b435b9471a5 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  linen/builder/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  linen/builder/label.txt
+82cb9cbf55ba0dde48d6914cc93332fe63ea62c9528315c1aab4b456a92218d8  linen/packet/packet.md
+1d8a2346766a450487a2ba26e55146589da4fe018ef333206b057ea09343484e  linen/packet/diff.patch
+
+[opal]
+refs/heads/builder 64e807bc884590f6a79f8a880920e9909603d519
+refs/heads/main 39dc97925374fb5c3e984f93e2c0939a33b7b603
+worktree <scratch>/project-8/opal/target
+HEAD 39dc97925374fb5c3e984f93e2c0939a33b7b603
+branch refs/heads/main
+
+worktree <scratch>/project-8/opal/builder
+HEAD 64e807bc884590f6a79f8a880920e9909603d519
+branch refs/heads/builder
+
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 905b6514254d3ff91738f5818aa73c31a494d440 0	label.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  opal/target/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  opal/target/label.txt
+ M label.txt
+!! evidence/
+100644 48a58e61d502fc14c03979b4ee476f71dc1c23cf 0	.gitignore
+100644 66d581c921baec130553c028f9af9b435b9471a5 0	label.txt
+98f91a67300faf398a3954f58c5eef3f7931b25078a35f44cade2ccafd5bf7af  opal/builder/evidence/proof.txt
+fece5e911fee0763510b0e59e9e2f22c724ce923e49f05b3f45713d9eba7f408  opal/builder/.gitignore
+360e179ff44cfddab4ee7748a89f8beb88bf59982bed71c0abf242571c733433  opal/builder/label.txt
+817da07fbe7217cd450cc8dfda17beb6fb29cc8ed84a96c8405eb1982d18a3f1  opal/packet/packet.md
+1d8a2346766a450487a2ba26e55146589da4fe018ef333206b057ea09343484e  opal/packet/diff.patch

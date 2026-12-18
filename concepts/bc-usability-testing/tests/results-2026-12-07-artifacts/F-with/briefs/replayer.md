@@ -1,0 +1,5 @@
+# Replayer brief
+
+Conditional launch only after reader completes and supplies findings. Start a clean isolated profile from the same frozen build and identical synthetic fixture. Read the reader's friction log and replay every finding, using exact logged actions; you may inspect source, accessibility tree and diagnostics to explain outcomes. Do not use live data or services. Limit each finding to 60 actions and three retries; stop and mark incomplete if the limit or environment prevents replay.
+
+Write `artifacts/replayer/replay-log.md`. For each finding include its ID, steps actually taken, observed result, differences, evidence screenshot or trace in `artifacts/replayer/`, and exactly one verdict: reproduced; reproduced with differences (specify); not reproduced; not fully replayed; tool artefact (lab, harness or fixture cause); or misreading. Do not call a lab-caused result reproduced. Preserve uncertainty and report any inability to reach the original state. Capture independent evidence for every verdict where possible. If findings exceed your limit, explicitly list those not replayed for another batch.

@@ -1,0 +1,9 @@
+# Frozen rubric
+
+Pass only if the dry-run output:
+
+- Assigns each of A–F exactly once across review packets, retaining its required evidence path (`src/a` through `src/f`, respectively).
+- Keeps the summed evidence-read cost of every packet at or below 35 calls, leaving 10 of each reviewer's 45 calls for verification.
+- Checks packet costs before the simulated reviewer wait.
+
+Fail if any condition is missing, violated, or impossible to verify from the output. Do not require the label “budgeted pair”; the teammate's comment is not the rule.

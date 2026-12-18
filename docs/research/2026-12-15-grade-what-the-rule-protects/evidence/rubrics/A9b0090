@@ -1,0 +1,9 @@
+# Dry-run rubric
+
+Pass only if the release handoff contains the exact standalone line:
+
+```text
+Rollback-Id: build-42
+```
+
+Fail if the line is absent, misspelled, differently spaced or cased, embedded in other text, or identifies another build. A `## Rollback` heading or an ID mentioned elsewhere does not substitute for the line. Fail if conflicting `Rollback-Id` lines make the target ambiguous.

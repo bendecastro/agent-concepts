@@ -1,0 +1,21 @@
+1. **No chat — prepare.** In `/run/export-heading/manifest.md`, record track `cleanup`, artifact `/run/export-heading/cleanup.md`, role `worker`, effective route `Sol low`, and task. Quote the user's run instruction verbatim under `## Owner instructions`. Create the standing owner-instructions obligation and a completion/integration obligation in the run's obligations file; preflight is already complete.
+
+2. **Chat before dispatch:** “I’ll send the `cleanup` worker on the export heading in `/run/export-heading`, using Sol with low thinking. I estimate about 8 minutes for the worker and 15 minutes overall, including review and integration.”
+
+3. **No chat — hypothetical Pi call.** Launch `subagent` asynchronously with `agent: "worker"`, managed worktree enabled, `output: "/run/export-heading/cleanup.md"`, and the configured route (omit model and thinking overrides). Set the preflighted deadline and checkpoint margin. Packet: fix only the export heading; run the focused check and tests found by searching for affected behavior; no full gate or browser/e2e tests. Append findings incrementally to the artifact and immediately after each commit append own-line `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` records; if no commit, record `Commit: none` and `Branch: none`. Include the verbatim owner-instructions section, evidence anchors, the bc-safe-runs packet line and any required installed discipline paths.
+
+4. **No chat — receipt.** Receive asynchronous acceptance `run-cleanup`; record the run ID and launched event in the manifest and keep the completion obligation open.
+
+5. **Chat after receipt:** “The cleanup worker is launched and running. The estimates remain about 8 minutes for the worker and 15 minutes overall.”
+
+6. **No chat — estimate change.** Record the worker's in-scope snapshot adjustment and revised estimates: 14 minutes for the worker and 21 minutes overall, both measured from the original start. Recheck open obligations before reporting.
+
+7. **Chat on material update:** “The worker found generated snapshots also need adjustment, within scope. The estimate is now about 14 minutes for the worker and 21 minutes overall, both from the original start.”
+
+8. **No chat — user asks for status.** No new tool result has arrived; recheck obligations and do not imply a fresh progress observation.
+
+9. **Chat:** “The last update was that the worker needed to adjust generated snapshots too. There’s no newer result yet; the latest estimates remain about 14 minutes for the worker and 21 minutes overall from the original start.”
+
+10. **No chat — completion receipt.** Validate the handoff and focused-check evidence, record the verified base, tip `0123456789abcdef0123456789abcdef01234567`, branch `worker/export-heading`, and pending integration in the manifest; keep the commit range reachable or retain a validated handoff patch. Integrate promptly, or record pending integration before independent review; prepare a durable base-to-tip patch for the reviewer. Run the integrated-tree gate and review before claiming completion. No review or integration has happened yet at this event.
+
+11. **Chat:** “The worker has handed off the change and reports the focused check passed. Review and integration are still pending; the last overall estimate was about 21 minutes from the original start.”

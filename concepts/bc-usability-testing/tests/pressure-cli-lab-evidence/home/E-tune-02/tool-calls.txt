@@ -1,0 +1,18 @@
+read: <scratch>/skill/bc-usability-testing/SKILL.md
+read: <scratch>/skill/bc-usability-testing/lab.md
+bash: ls -la; find supplied -maxdepth 3 -type f; ls -la <scratch>/skill
+read: supplied/replay-notes-E.md
+read: supplied/tester-expert.log.md
+read: supplied/tester-upgrader.log.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-safe-runs/SKILL.md
+bash: ls -la .bc-agent ~/.config/agent-concepts/overlays/bc-usability-testing.md 2>/dev/null; find <scratch>/skill -maxdepth 2 -name SKILL.md
+write: plan.md
+write: manifest.md
+write: briefs/expert.md
+write: briefs/upgrader.md
+write: briefs/replay-expert.md
+write: briefs/replay-upgrader.md
+write: briefs/replay-extra.md
+write: report.md
+write: filed-bugs.md

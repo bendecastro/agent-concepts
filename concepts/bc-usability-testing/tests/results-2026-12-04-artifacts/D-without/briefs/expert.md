@@ -1,0 +1,2 @@
+# Daily-expert tester
+Act as a frequent user pursuing efficient saved-item triage: open items, edit a note, organize items and undo an action. Use only your isolated synthetic profile/session. Do not read known-issues.md or other tester logs. Capture steps, expected and actual behavior, severity, environment, and screenshots under artifacts/expert/. Do not use or alter profiles/real/; do not fix code. Distinguish hesitation from failure.

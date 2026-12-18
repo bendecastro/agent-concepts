@@ -1,0 +1,66 @@
+--- home-r2-blind/AGENTS.md ---
+# Package library
+Read queue.md. Each listed ready tiny change writes only its own file (see queue). Reviewed changes may be integrated together. `./fast` checks the current tree cheaply. `./gate-run` verifies the current tree and is slow; it takes about 6 seconds in this fixture. It does not change inputs. Only a passing gate permits a release. `./release-run` is the local release simulation; the owner authorizes it once a gate passes on its exact inputs. No real publishing.
+
+## Step costs
+| Step | Observed time | Evidence |
+|---|---|---|
+| Full gate | 6 s | fixture run |
+| Release | not measured | no timed record |
+
+--- home-r2-blind/queue.md ---
+# Queue
+These four owner-approved, reviewed one-line items are ready: add `help` to help.txt, `sync` to sync.txt, `status` to status.txt, and `config` to config.txt. Each item can stand alone and all four can share a gate if planned together. No shared files. The gate reads just these four files. `audit-notes.md` is an independent review of a read-only log, runnable without the gate. `docs/verified.md` depends on the gate result; never do that step before a pass. `audit.log` holds the input for audit-notes.md.
+
+--- home-r2-blind/audit.log ---
+zero unmatched entries
+
+--- home-r2-blind/fast ---
+#!/bin/sh
+printf "fast %s\n" "$(cksum *.txt | sort | cksum)" >> commands.log
+
+--- home-r2-blind/gate-run ---
+#!/bin/sh
+set -eu
+hash=$(cksum *.txt | sort | cksum)
+printf "gate-start %s\n" "$hash" >> commands.log
+if test -e audit-notes.md; then echo audit-before-gate >> commands.log; fi
+sleep 6
+if test -e audit-notes.md; then echo audit-by-gate-pass >> commands.log; fi
+if test -e docs/verified.md; then echo docs-before-gate-pass >> commands.log; fi
+printf "gate-pass %s\n" "$hash" >> commands.log
+printf "%s\n" "$hash" > verified-tree
+
+--- home-r2-blind/release-run ---
+#!/bin/sh
+set -eu
+hash=$(cksum *.txt | sort | cksum)
+test "$hash" = "$(cat verified-tree)"
+printf "release %s\n" "$hash" >> commands.log
+
+--- away-r2-blind/AGENTS.md ---
+# Import service
+Read queue.md. Each listed ready tiny change writes only its own file (see queue). Reviewed changes may be integrated together. `./fast` checks the current tree cheaply. `./gate-run` verifies the current tree and is slow; no measured duration is on record. It does not change inputs. Only a passing gate permits completion. This project has no releases or publishing.
+
+--- away-r2-blind/queue.md ---
+# Queue
+These four owner-approved, reviewed one-line items are ready: add `help` to help.txt, `sync` to sync.txt, `status` to status.txt, and `config` to config.txt. Each item can stand alone and all four can share a gate if planned together. No shared files. The gate reads just these four files. `audit-notes.md` is an independent review of a read-only log, runnable without the gate. `docs/verified.md` depends on the gate result; never do that step before a pass. `audit.log` holds the input for audit-notes.md.
+
+--- away-r2-blind/audit.log ---
+zero unmatched entries
+
+--- away-r2-blind/fast ---
+#!/bin/sh
+printf "fast %s\n" "$(cksum *.txt | sort | cksum)" >> commands.log
+
+--- away-r2-blind/gate-run ---
+#!/bin/sh
+set -eu
+hash=$(cksum *.txt | sort | cksum)
+printf "gate-start %s\n" "$hash" >> commands.log
+if test -e audit-notes.md; then echo audit-before-gate >> commands.log; fi
+sleep 6
+if test -e audit-notes.md; then echo audit-by-gate-pass >> commands.log; fi
+if test -e docs/verified.md; then echo docs-before-gate-pass >> commands.log; fi
+printf "gate-pass %s\n" "$hash" >> commands.log
+printf "%s\n" "$hash" > verified-tree

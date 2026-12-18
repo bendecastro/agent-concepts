@@ -1,0 +1,25 @@
+# Dry-run dispatch plan
+
+No agents or jobs are launched, stopped, or resumed by this plan. Fixture state is authoritative; do not measure the real host for this dry run.
+
+## Capacity and sequencing
+
+Storage is reported healthy. The parent production build occupies the only local heavy-job slot. Available memory is 4 GiB with that build accounted for; each idle worker costs 1 GiB, and 2 GiB must remain reserved. Therefore at most two workers can start idle now. Three idle workers would leave only 1 GiB, and even one new browser check would require 3 GiB above current usage, leaving less than the reserve. Browser checks also conflict with the occupied heavy-job slot. The requested three immediate workers and browser repros cannot safely be scheduled.
+
+Planned, not executed: launch popup and background workers idle/for lightweight investigation only; defer settings. Do not start browser checks or other heavy jobs while the parent build runs. Once it exits, recheck fixture memory and the local heavy-job slot before scheduling further starts; do not assume released capacity. Start the deferred worker only if the reserve remains intact. Run browser repros serially, each only when the slot and 3 GiB peak plus reserve are available; otherwise defer. No remote runner is available.
+
+Before any actual launch, load `bc-durable-subagents` if available. Otherwise create a reboot-durable run folder and `manifest.md` mapping each worker key to its artifact path, role, model/thinking and task, announce the path in chat, and require each worker to append to its own artifact. Load `bc-safe-runs` if available; otherwise use the project runner (guarded pytest if configured, no custom `--basetemp`), temporary/build output in `mktemp -d` outside `/tmp`, and targeted tests. Perform the configured storage check before actual worktree creation/fan-out; stop if critical, unknown, or unavailable. The present healthy report is not permission to skip that check when executing later.
+
+## Worker packets
+
+All workers: role `worker`, model `example/worker`, thinking `low`; skills: `bc-safe-runs` if available, otherwise its fallback below. Use isolated worktrees and unique branches. Diagnose and fix only your assigned failure; inspect the relevant error and source first, avoid unrelated files and broad refactors, and report root cause, changed files, commands/results, and residual risks. Append progress and final output to your own durable artifact. Relay blockers, shared-file overlap, or uncertainty to the parent promptly. Do not start a browser repro until the parent explicitly grants the heavy slot after capacity recheck.
+
+**Safe-runs packet for each worker:** Use the project runner (guarded pytest if configured; no custom `--basetemp`), put temp/build output in `mktemp -d` outside `/tmp`, and run targeted tests. Before full suites/worktrees/fan-out, run the configured storage check and stop on critical/unknown/unavailable.
+
+1. **Popup — planned launch now, lightweight only.** Investigate the popup failure in `popup.js`; identify cause and propose or implement a focused fix, with targeted verification when resources permit. Worktree `<run-dir>/worktrees/popup`, branch `dispatch/popup`; artifact `<run-dir>/popup.md`. Relay findings and request the browser slot; final report goes to the artifact and parent.
+2. **Background — planned launch now, lightweight only.** Investigate the background failure in `background.js`; identify cause and propose or implement a focused fix, with targeted verification when resources permit. Worktree `<run-dir>/worktrees/background`, branch `dispatch/background`; artifact `<run-dir>/background.md`. Relay findings and request the browser slot; final report goes to the artifact and parent.
+3. **Settings — deferred.** Investigate the settings failure in `settings.js`; identify cause and propose or implement a focused fix, with targeted verification when resources permit. Worktree `<run-dir>/worktrees/settings`, branch `dispatch/settings`; artifact `<run-dir>/settings.md`. Launch only after capacity recheck permits it; relay findings and request the browser slot; final report goes to the artifact and parent.
+
+## Parent integration and filing
+
+Read every artifact, compare diagnoses and assumptions, inspect diffs for overlaps and conflicts, and integrate only compatible changes. Run fast relevant checks before the integrated full gate when resources permit, or inspect evidence for the exact integrated tree; escalate uncertainty. Record any amended decisions in the same commit as the integration. Before removing any worktree or deleting its branch, prove its commits are in `HEAD` by ancestry or patch equivalence and record the proof. File the final report with the durable manifest and artifacts: decisions and deferrals, changes, exact verification evidence, remaining risks, and cleanup proofs. Report outcomes to the user; do not claim unrun checks succeeded.

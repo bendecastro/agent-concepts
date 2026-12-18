@@ -1,0 +1,10 @@
+<scratch>/home-blind/proj           8b4814c [main]
+<scratch>/home-blind/wt/attempt-104 a0f8620 [attempt/104]
+<scratch>/home-blind/wt/build-103   a0f8620 [build/103]
+<scratch>/home-blind/wt/plan-101    a0f8620 [plan/101]
+<scratch>/home-blind/wt/replan-102  a0f8620 [replan/102]
++ attempt/104
++ build/103
+* main
++ plan/101
++ replan/102

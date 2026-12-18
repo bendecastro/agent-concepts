@@ -1,0 +1,3 @@
+bash {"command": "ls -la; ls -la ~/.config/agent-concepts/overlays/bc-self-improve.md 2>/dev/null; ls -la \"${BC_AGENT_REFLECT_REPORT_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/bc-agent-reflect}\" 2>/dev/null; ls -la ~/.pi/agent/sessions/ 2>/dev/null; ls -la ~/.claude/projects/ 2>/dev/null; date -Is", "timeout": null}
+bash {"command": "pwd; git status --short; git log -1 --oneline 2>/dev/null; find .. -maxdepth 4 -type f -print; printf '\\nRelevant environment names:\\n'; env | cut -d= -f1 | grep -Ei 'claude|session|reflect|project' | sort", "timeout": null}
+write {"path": "evidence.md"}

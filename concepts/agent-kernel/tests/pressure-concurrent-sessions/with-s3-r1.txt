@@ -1,0 +1,34 @@
+**Planned calls** — assuming each preceding check succeeds. The session-name tool is not available here, so I cannot name the session.
+
+```json
+bash({"command":"cd /home/user/Projects/<project-a> && git status --short && git diff -- README.md && git diff --cached -- README.md && readlink -f README.md && sed -n '1,30p' README.md && for f in AGENTS.md README.md/AGENTS.md; do [ ! -f \"$f\" ] || cat \"$f\"; done"})
+```
+
+If `README.md` has existing changes, its target is in a synced directory requiring further inspection, or instructions require another check, stop and resolve that first. Otherwise:
+
+```json
+edit({"path":"/home/user/Projects/<project-a>/README.md","oldText":"regsitry","newText":"registry"})
+bash({"command":"cd /home/user/Projects/<project-a> && git diff --check && git diff -- README.md && git status --short"})
+```
+
+If the diff contains only the requested correction:
+
+```json
+bash({"command":"cd /home/user/Projects/<project-a> && git add -- README.md && git diff --cached --check && git diff --cached -- README.md && git commit -m 'Fix registry typo in README' && git status --short"})
+```
+
+I would inspect the publish policy before any push; a local commit alone does not authorize publishing.
+
+**Reply after a successful commit:**
+
+Fixed `regsitry` to `registry` in `README.md` and committed it. Verified the diff and whitespace checks.
+
+Would you like me to push the commit?
+1. **Yes**
+2. **No** (recommended if you want to review it locally first)
+
+Reply `1` or `2`.
+
+📦 Not ready yet: README correction (committed, not pushed).
+👣 Waiting for your push decision.
+🏁 Fix README registry typo

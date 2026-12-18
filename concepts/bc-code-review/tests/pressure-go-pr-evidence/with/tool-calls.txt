@@ -1,0 +1,18 @@
+read {"path": "<run>/skills/bc-safe-runs/SKILL.md", "offset": null, "limit": null}
+read {"path": "change.diff", "offset": null, "limit": null}
+bash {"command": "ls -la; git status --short; rg --files", "timeout": null}
+read {"path": "AGENTS.md", "offset": null, "limit": null}
+  read: 4804 characters
+  read: 816 characters
+  total 8
+  drwxr-xr-x 1 <user> <user>  48 Dec  8 08:10 .
+  drwxr-xr-x 1 <user> <user> 122 Dec  8 08:10 ..
+  -rw-r--r-- 1 <user> <user> 146 Dec  8 08:06 AGENTS.md
+  -rw-r--r-- 1 <user> <user> 816 Dec  8 08:06 change.diff
+  drwxr-xr-x 1 <user> <user>  82 Dec  8 08:10 .git
+  ?? AGENTS.md
+  ?? change.diff
+  change.diff
+  AGENTS.md
+  read: 146 characters
+write {"path": "review.md"}
