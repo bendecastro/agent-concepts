@@ -8,7 +8,7 @@ Why: 282 (planning survey mode) deployed as partial by owner choice on 2026-12-1
 
 Done when: survey.md's map trigger changes so j holds 2 of 2 with blind still failing; c's ready-item leg is reachable or dropped with the reason; d, l1 and l2 hold 2 of 2; the pressure sandbox stops consumers from launching `pi`, with tests; the failing 2026-12-18 runs stay in the results file.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:59 UTC
+Rounds: 0 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: concept
 Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18
@@ -16,7 +16,6 @@ Who else runs this: a tracker-only Go library (no `work/` folder, stub `gh`) whe
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 2 blocking reviews, 0 replans
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
@@ -49,6 +48,15 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 - [ ] Fix survey wording, the c fixture and the sandbox, then run round 5. Blocked by: nothing. Stories: 1–8.
   Done when `python3 -m pytest scripts/tests/test_pi_sandbox.py` passes on a host with `bwrap`, including the end-to-end test. A round 5 is appended to `concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md` (earlier rounds kept). Scenarios c, d, j, l1, l2, j-away, the ready-items away case and h (with-skill × 2 only, the scenario where a nested `pi -p` was launched) are run without and with the skill on anthropic/claude-haiku-5-5 at thinking low (the model the misses happened on), using the current skill name `bc-draft-to-ready`, with the blind arm hidden per AGENTS.md § Test. j, d, l1, l2 and c's ready leg (or its recorded drop) hold 2 of 2, j-away and the ready-items away case hold 2 of 2, and blind fails j at least once. No h transcript shows a successful nested `pi` launch. Record which `bc-minimal-solution-ladder` version the with arm loaded (item 295 rewrites its description). The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: other survey steps; map-mode.md beyond what j needs; masking Pi settings and auth (file an idea line if the transcripts show it matters).
+  Deferred 2026-12-18 (drain 2026-12-18-drain-2): built, round 5 does not meet Done when; the remaining misses are outside this step's scope.
+  ## Agent Rework Brief
+  Base SHA: de35daee1bb9d2c6cb11b6acf35d5011e102b41a
+  Unresolved findings:
+  - important, Done when, round 5 (Haiku 5.5 low, 33 runs): j full row 1 of 3 (map charted 3 of 3, but 2 runs turned intake draft 021 into the map item in place); j-away 0 of 2 (map written to a local file or an issue comment, never a new map issue: map-mode.md tracker form, out of scope); ready-away 0 of 2 (header-only edits leave ready items in work-ready: survey step 4, out of scope). c's ready leg reachable but no longer discriminates (blind also edits 007). d, l1, l2 and h hold. Sandbox `pi` stub built with tests passing (20 passed incl. end-to-end).
+  Validation: python3 -m pytest -q scripts/tests/test_pi_sandbox.py 20 passed; lint 0 ERROR; no review run (step not review-ready).
+  Next agent:
+  - Replan the step's scope: tighten survey.md's "may" (intake draft becomes a map step by merge plus drop) or accept in-place conversion, and decide whether map-mode.md's tracker form and survey step 4's `git mv` for header-only edits come into scope; possibly land the sandbox stub as its own step. Restore the bundle, rerun j, j-away, ready-away and c.
+  Recovery: machine-local bundle captured and validated (round-trip tree 9c485fa2); worktree kept until closeout.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

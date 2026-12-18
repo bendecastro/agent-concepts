@@ -3,7 +3,7 @@
 Why: In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. The results verdict, the log, `deployed:` and the step tick still said "not redeployed", so both reviewers blocked, and that became 283's third blocking review. Writing the same four records before 282's re-review avoided a repeat.
 Done when: `bc-ready-to-done` § Owner instructions and decisions says what to do when the owner explicitly grants an exception to land or deploy a step whose check did not hold. Before the pre-review gate materializes the review packet (or rerunning that gate), the driver updates the project's records of that step's state, including the follow-up item, and names the exception in the reviewer task. A paired pressure test holds, with the blind arm failing.
 Stage: next
-Held by: pi 2026-12-18-drain-2 since 2026-12-18 09:52 UTC
+Rounds: 1 blocking review, 0 replans
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 2
@@ -11,7 +11,6 @@ Who else runs this: a Python package drain where the owner ships a step whose fl
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 1 blocking reviews, 0 replans
 Weight: one wasted blocking review per owner exception → one sentence at a named moment, worded generically ("the project's records of that state"), plus a pressure test because the agent must judge which records exist
 State model: none, instruction text only
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
@@ -41,6 +40,15 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Results are in `concepts/bc-ready-to-done/tests/pressure-owner-exception-records-results-<date>.md`.
   - The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR.
   - `.bc-agent/log.md` has one entry.
+  Deferred 2026-12-18 (drain 2026-12-18-drain-2): pressure bar unmet after two fix attempts.
+  ## Agent Rework Brief
+  Base SHA: e24f900a1a7595fe6ce6bf43f16d76abf83b8c16 (built with 290 and 301, which landed without it)
+  Unresolved findings:
+  - important, Done when (2 of 2 runs per case update the step's records before the gate), pressure scenario owner-exception-records, attempts 2. Round 1 spec review: runs reused the rule's generic words and the fixture lacked the records table the skill points to. Round 2 (fair fixture): home 0 of 2 runs, away 2 of 2. Round 3 (sentence adds "naming each by the file and field the project's instructions list for it"): home 2 of 2, away 1 of 2 (b-with-1 said the record names were "not known from this folder"); blind missed 4 of 4 in each round.
+  Validation: Haiku 5.5 low (Codex quota out), 8 runs per round; lint 0 ERROR.
+  Next agent:
+  - Restore the bundle onto the current base, find why the away run could not locate CHANGELOG.md/docs/status.md from the fixture's table, fix the sentence or the fixture, rerun a and b with and blind x 2, then fresh spec and standards review.
+  Recovery: machine-local bundle captured and validated (round-trip tree 17a8bfdf).
 
   Out of scope: changing review-contract.md or the packet's fields; a list of record types.
 
