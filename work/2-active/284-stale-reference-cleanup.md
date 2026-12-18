@@ -3,6 +3,7 @@
 Why: Four ideas-file lines record small leftovers from earlier work: three from retiring `bc-qmd` (item 266, one of them in) and one more in `concepts/bc-pipeline-to-done/tests/run-pressure.py`. Each is a few lines. One item keeps them from lingering.
 Done when: none of the four leftovers remains, `python3 scripts/lint.py` reports 0 ERROR, and the four lines are gone from `work/0-ideas.md` (removed at filing).
 Stage: next
+Held by: pi 2026-12-18-drain since 2026-12-18 01:35 UTC
 Blocked by: nothing
 Kind: docs
 Source: work/0-ideas.md (owner's planning triage 2026-12-16)
