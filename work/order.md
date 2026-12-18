@@ -13,4 +13,4 @@ The dashboard writes this file when the owner reorders open work items; agents f
 7. 275-landed-packet-worktree-removal
 8. 283-weigh-additions
 9. 282-plan-to-pipeline-survey-mode
-10. 272-stranger-grade-script
+10. 272-stranger-evidence-digest

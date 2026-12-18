@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 4 | [275-landed-packet-worktree-removal](1-drafts/275-landed-packet-worktree-removal.md) | draft | — | — | One project's drain kept 45 worktrees for a week (the owner's drain run manifest of 2026-12-15, cleanup entry). | 0/1 |
 | 5 | [283-weigh-additions](1-drafts/283-weigh-additions.md) | draft | — | 282-plan-to-pipeline-survey-mode | Agents add machinery one reasonable piece at a time: a rule from one incident, a script for a rare chore, a state model for a wait loop. | 0/2 |
 | 6 | [282-plan-to-pipeline-survey-mode](1-drafts/282-plan-to-pipeline-survey-mode.md) | draft | [283-weigh-additions](1-drafts/283-weigh-additions.md) | — | The owner opens almost every planning session with the same prompt: "grill me… read the ideas in the project and pick what is best to plan… planning only… edit… | 0/2 |
-| 7 | [272-stranger-grade-script](1-drafts/272-stranger-grade-script/plan.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs (review-loop checks 1-7, planning move, subagent calls); the 0.16.7 grade was ad hoc Python. | 0/4 |
+| 7 | [272-stranger-evidence-digest](1-drafts/272-stranger-evidence-digest.md) | draft | — | — | Every release grades the stranger run by hand from its RPC logs, and most of that time goes to digging: finding the planning moves, the subagent calls, the com… | 0/1 |
 
 - [Ideas](0-ideas.md): 13, no review recorded
 - [Done](3-done/): 194
