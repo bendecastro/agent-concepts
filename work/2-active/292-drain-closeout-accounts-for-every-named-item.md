@@ -3,6 +3,7 @@
 Why: In the 2026-12-18 drain, the original requested set was recorded in the manifest. Yet closeout and a release started with one named item (272) never claimed. Nothing compared the set with item states, and the omission survived a context compaction.
 Done when: in a work-item drain, before any target-branch push, release or local-only closeout, `bc-ready-to-done` lists every item of the original requested set with its state, read from the work folders the way the source page says, and does not publish or close out while any item is unaccounted. A replay of the 272 omission holds under a pressure test with blind failing, and a second work-item project with no release step holds too.
 Stage: next
+Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve (the owner's self-improve report 2026-12-18-agent-concepts-drain-session.md, proposal 2)
