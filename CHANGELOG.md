@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-18
+
 ### Renamed
 
 <a id="bc-triage-rename"></a>
@@ -33,6 +35,19 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `release_check.py` and lint flag a concept whose body changed after its `tested:` date with no dated results or reading check, so an untested rule change cannot ship quietly.
 - Releases are publishing: the kernel names release tag pushes, package publishes, GitHub releases and dist-tag promotions, and `bc-ready-to-done` runs the publish check for each release action, asks when no rule matches, and never changes the batch to make a release possible. `publish-check.py` warns on stderr about an unknown `--action` name without changing its verdict, and the example policy says releases are asked for unless a release rule opts in.
 - Test statuses for eight concepts were re-run against their post-test rule changes; where a branch did not hold on the fallback model, the status stays `partial` and names the failure.
+- `bc-draft-to-ready` (formerly `bc-plan-to-pipeline`) has a survey mode: with no named source it reads the drafts and ready items (ideas go through `bc-idea-to-draft` first), picks what to plan with a reason for each, and edits them into one cohesive plan. It grills you when you are present, writes `Weight:` and `State model:` lines on each plan, and `bc-code-review` returns a plan with no state-model line unread. Some survey branches did not hold on the fallback test model; this ships as partial by the owner's choice.
+- Weigh every addition: `bc-minimal-solution-ladder` now covers rules, checks, documents and process steps as well as code. When the cause of a one-off problem is already fixed, it fixes the cause and names a suggested guard instead of building it, even a small one, and `bc-code-review` reports a heavier-than-needed addition as a judgment call.
+- Before launching many subagents on one provider, `bc-durable-subagents` checks your remaining usage; when it is low or cannot be seen, it launches a first wave and widens only after that wave succeeds.
+- The full gate starts only on a clean tree whose `HEAD` is the commit being landed, and the drain records that commit with the result, so a green gate always describes code that will ship.
+- When `bc-ready-to-done` offers you options, it no longer offers to wait for a model or provider to come back if your model configuration names a fallback; follow-ups run on whatever that configuration picks.
+- Before any push, release or local closeout, a work-item drain lists every item you asked for with its state (landed, held, waiting, not reached or removed by you) and does not publish while any item is unaccounted.
+- When the gate runs on another machine, lint reports the host's deploy-link checks as "not checked here" instead of failing on links from another checkout.
+- The drain planner's list of files it may edit is kept in one place, and lint flags a copy that drifts. `scripts/deploy-local-skills.py` warns when an installed Pi role differs from the shipped one; it never writes to your Pi agents folder.
+- Landing a work-item step applies the reviewed diff without the work folder and then ticks the step on the target branch's own copy, so the item file no longer conflicts. The drain stops before committing while a conflict marker or unmerged path remains, and never amends a landing.
+
+### Fixed
+
+- Rename leftovers: the deploy script recognizes its own links when they reach this checkout through another path, lint now checks links whose text is in backticks, and the old-folder links it found are fixed.
 
 ## [0.16.8] - 2026-12-16
 
@@ -616,7 +631,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...v0.17.0
 [0.16.8]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...v0.16.8
 [0.16.7]: https://github.com/bendecastro/agent-concepts/compare/v0.16.6...v0.16.7
 [0.16.6]: https://github.com/bendecastro/agent-concepts/compare/v0.16.5...v0.16.6
