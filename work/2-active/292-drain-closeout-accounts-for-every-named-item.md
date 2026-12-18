@@ -5,7 +5,7 @@ Done when: in a work-item drain, before any target-branch push, release or local
 Stage: next
 Held by: pi 2026-12-18-drain-2 since 2026-12-18 10:37 UTC
 Rounds: 0 blocking reviews, 0 replans
-Built by: pi · anthropic/claude-opus-5-5:low
+Built by: pi · anthropic/claude-opus-5-5:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Blocked by: nothing
 Kind: concept
