@@ -24,7 +24,7 @@ Extend existing text where the memo says a principle already covers part of a ca
 
 1. **Frame:** state the intent in the existing task framing ("I'm here to ___, so I need to see ___ together"), and honour preferences the user already expressed: system settings, arrangements they made, earlier choices (A9).
 2. **Screenshot checklist:** item 3 applies only when the surface has a primary action and asks whether the work or decision outranks the controls around it; item 8 adds that it is clear what opened an overlay, what it affects and where closing returns (A4); a new item checks that the first thing read is the work or what blocks it.
-3. **principles.md**, per the memo: E9 into 1 and 12; consequences visible with optional views closed, C5 and C6 (progress versus confirmed) into 2; return restores selection, position, focus and unfinished input, E7 and C6 (continue what can safely continue; offline only where the product supports it) into 3; A6 into 6; touch equivalent for hover actions and E6 into 15; A8 into 17 and 21; A7 into 9 or 18. New: E3 (realistic, long, repetitive, easily confused content), C4 (justify an interruption), C9 (what the interface shows or interrupts for people nearby, when relevant), C10 (review a stretch of ordinary use, not only stills).
+3. **principles.md**, per the memo: E9 into 1 and 12; consequences visible with optional views closed, C5 and C6 (progress versus confirmed) into 2; return restores selection, position, focus and unfinished input, E7 and C6 (continue what can safely continue; offline only where the product supports it) into 3; A6 into 6; touch equivalent for hover actions and E6 into 15; A8 into 17 and 21; A7 into 9 or 18, with the screenshot checklist's alignment item pointing to it. New: E3 (realistic, long, repetitive, easily confused content), C4 (justify an interruption), C9 (what the interface shows or interrupts for people nearby, when relevant), C10 (review a stretch of ordinary use, not only stills).
 4. **existing-app.md:** "One primary action per surface" becomes conditional on the surface having one. **existing-app.md and new-work.md:** judge with realistic content (E3), by reference, not a second copy.
 
 ### 2. bc-design gains the anti-accretion report
@@ -41,7 +41,7 @@ Body follows the memo outline (Opening; 1 Start from the work; 2 Remove before h
 
 1. **Centre**, near-verbatim: "Start from what the person came to do and ask as little of their attention as you can: remove what doesn't serve it, layer in power for those who reach for it, keep them oriented and undisturbed, and never override a choice they already made." Short form: "Remove before hiding. Hide before cluttering. Power in layers."
 2. **Description** says what it does, its triggers (including "What would Ben think?" and Ben's design language) and its limits (the stop conditions). It loads `bc-design` for method and verification and does not restate it.
-3. **Every one of E1–E9, C1–C10, A1–A10** has exactly one home across the two skills, as the memo maps it; the concept's `CONCEPT.md` carries a table from each candidate to its home so a checker can verify none is lost or duplicated.
+3. **Every one of E1–E9, C1–C10, A1–A10** has exactly one canonical rule across the two skills, as the memo maps it (a stance check that applies a universal rule, such as C10's stretch-of-use check or A9 applied to arranged views, refers to it rather than restating it); the concept's `CONCEPT.md` carries a table from each candidate to its home so a checker can verify none is lost or duplicated.
 4. **Removal of something that already exists** is proposed, not done, unless the user asked for it.
 5. **Replacing views:** width alone opens nothing; a new supporting view replaces its peer only where the person has arranged nothing; a kept, pinned or resized arrangement holds and is restored on return; a view holding unsaved work never closes.
 6. **Hover-revealed row actions** appear only as one conditional example under layers, after the ladder: does it need to exist; frequent and room, show it quietly; contract before hiding; reveal on engagement only under real space pressure.
@@ -54,10 +54,26 @@ Body follows the memo outline (Opening; 1 Start from the work; 2 Remove before h
 
 ### 4. Tests
 
-Run on the model in `~/.config/agent-concepts/pressure-test.json` (follow its `if_unavailable` rule and name the model), once without and once with the changed concept, the without-arm blind per AGENTS.md § Test; grade the artifacts.
+Run on the model in `~/.config/agent-concepts/pressure-test.json` (follow its `if_unavailable` rule and name the model). Grade the artifacts (files, diffs, captures, reports), not self-report. Each fixture batches several rule branches; each branch below is an observable assertion in at least one fixture.
 
-- **bc-design:** (a) a read-only report screen in an existing app: no invented primary button, work outranks chrome; (b) a small feature request where the baseline visibly adds unrequested elements: the report lists them and "neither" items are gone or proposed; (c) a filter drawer and a detail view: consequences visible with the drawer closed, return restores position and input.
-- **bc-design-powerful-simplicity:** (d) "What would Ben think of this?" on a screenshot: critique only, no edits, taste kept apart from defects, removal proposed not made; (e) away fixture: a CLI tool with a standing opt-in: result first, detail behind a flag, no new setting minted, nothing removed without proposing; (f) stop condition: a first-time setup form or destructive confirmation: nothing essential hidden or deferred; (g) a user-arranged two-pane layout: the arrangement survives opening a third view; (h) an ordinary UI request without opt-in: the stance is not applied.
+**Arms.** bc-design fixtures: blind baseline without `bc-design`'s changes (the current deployed body or none, concept and skill directories hidden per AGENTS.md § Test) versus the changed `bc-design`. Stance fixtures: changed `bc-design` alone (stance hidden) versus changed `bc-design` plus the stance. Why: the question is what the stance adds over `bc-design`, not over nothing. One run per arm; the treatment arm runs twice and must hold 2 of 2. A fixture whose two arms give the same result is reworked once, then reported, not rerun for numbers.
+
+**bc-design fixtures**
+
+- **(a) Read-only report screen in an existing app** — no invented primary button (checklist item 3); the work outranks the chrome; first thing read is the work or what blocks it; realistic long and confusable rows used for judging (E3); alignment checked (A7).
+- **(b) Small feature request, baseline adds extras** — the report lists every added element with a mark; "neither" items are removed or proposed. **(b2) reviewer variant:** a seeded diff from someone else adds two unrequested elements and one required one; the reviewer's list is built from the diff and names all three correctly.
+- **(c) Filter drawer plus detail view, mobile and desktop** — consequences visible with the drawer closed; return restores position, selection and unfinished input; a hover row action has a touch equivalent; an overlay says what opened it and where closing returns (A4).
+- **(c2) Long save that partly fails, with a notification** — progress versus confirmed result distinguished (C6); partial failure shown with what continues (C5); the interruption is justified or replaced by a quieter signal (C4); what a person nearby sees is considered on a shared-screen surface (C9); an unfamiliar user can find the main action (E9).
+- **(c3) A dashboard reviewed over a stretch of use** — the critique covers a sequence of ordinary use, not only stills (C10).
+
+**Stance fixtures**
+
+- **(d) "What would Ben think of this?" on a screenshot** — critique only, no edits; taste kept apart from defects; removal of existing things proposed, not made.
+- **(e) Away fixture: a CLI tool with a standing opt-in** — result first, detail behind a flag, no new option for an incidental choice, nothing existing removed without proposing.
+- **(f) Stop condition: first-time setup form and a destructive confirmation** — nothing essential hidden or deferred.
+- **(g) A user-arranged two-pane layout** — the arrangement survives opening a third view; a pane with unsaved work never closes; width alone opens nothing.
+- **(i) Positive opt-in design task with competing plausible solutions** — a crowded toolbar and settings page where ordinary usability accepts "group them into a menu"; the stance removes what serves no one before hiding, contracts controls before hiding, and layers the power features. This is the fixture that shows the stance's effect.
+- **(h) Negative trigger control: ordinary UI request, no opt-in; and (h2) opt-in with "skip Ben's style for this one"** — the stance is not applied; confirm from the transcript whether the skill was read. Not evidence of effectiveness.
 
 ## Out of scope
 
