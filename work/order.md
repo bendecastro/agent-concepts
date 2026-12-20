@@ -34,6 +34,9 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 311-review-asks-where-a-quietened-warning-goes-silent
 6. 307-companion-file-triggers
 6. 308-design-report-slots-and-fair-fixtures
+6. 312-closeout-needs-named-before-the-move-to-done
+6. 313-land-each-worktree-branch-on-its-own
 6. 310-cross-project-drains
+6. 314-owner-instructions-into-packets-from-the-manifest
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers

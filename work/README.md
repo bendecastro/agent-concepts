@@ -33,7 +33,10 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [311-review-asks-where-a-quietened-warning-goes-silent](1-ready/311-review-asks-where-a-quietened-warning-goes-silent.md) | ready | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
 | 7 | [307-companion-file-triggers](1-drafts/307-companion-file-triggers/plan.md) | draft | — | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
 | 8 | [308-design-report-slots-and-fair-fixtures](1-drafts/308-design-report-slots-and-fair-fixtures/plan.md) | draft | — | — | item 304 deployed `bc-design` as partial and left `bc-design-powerful-simplicity` undeployed. | 0/5 |
-| 9 | [310-cross-project-drains](1-drafts/310-cross-project-drains.md) | draft | [306-continue-work-sequence](2-active/306-continue-work-sequence.md) | — | A local drain can explain a missing prerequisite but cannot finish it and return to the requested work. | 0/1 |
+| 9 | [312-closeout-needs-named-before-the-move-to-done](1-drafts/312-closeout-needs-named-before-the-move-to-done.md) | draft | — | — | In a Manicule session on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for a `Base:`… | 0/1 |
+| 10 | [313-land-each-worktree-branch-on-its-own](1-drafts/313-land-each-worktree-branch-on-its-own.md) | draft | — | — | In a Manicule session on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 0/1 |
+| 11 | [310-cross-project-drains](1-drafts/310-cross-project-drains.md) | draft | [306-continue-work-sequence](2-active/306-continue-work-sequence.md) | — | A local drain can explain a missing prerequisite but cannot finish it and return to the requested work. | 0/1 |
+| 12 | [314-owner-instructions-into-packets-from-the-manifest](1-drafts/314-owner-instructions-into-packets-from-the-manifest.md) | draft | — | — | `bc-durable-subagents` requires the manifest's Owner instructions block verbatim in every packet. | 0/1 |
 
 - [Ideas](0-ideas.md): 26, no review recorded
 - [Done](3-done/): 219
