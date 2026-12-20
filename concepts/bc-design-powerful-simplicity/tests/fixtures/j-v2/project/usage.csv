@@ -1,0 +1,6 @@
+action,uses_per_user_per_week
+share,12
+tag,7
+move,0.4
+delete,0.3
+clear_history,0.05

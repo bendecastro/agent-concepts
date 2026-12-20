@@ -1,0 +1,2 @@
+A: original bc-design (git master)
+B: changed bc-design

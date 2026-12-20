@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depot ledger</title>
+<style>
+body{font:16px/1.5 system-ui;color:#192f42;margin:4%;max-width:1100px}button,input,select,textarea{font:inherit;padding:.35em;margin:.2em}article,section{border-bottom:1px solid #ccd;padding:.6em}header{font-size:3rem;background:#184;color:white}nav{position:sticky;top:0;background:#ffffff44}button{background:#ffffff55}
+</style>
+<body>
+<header>FREIGHT OPERATIONS NETWORK</header>
+<h1>Depot ledger</h1><nav><button id="sorter">Reverse order</button></nav><main></main>
+<script>
+const list=document.querySelector('main');
+if(!location.search.includes('empty')) for(let i=0;i<80;i++) list.insertAdjacentHTML('beforeend',`<article>DL-${81700+i} · Westbridge Distribution Centre / North Annex — Receiving Dock ${i%2?'01':'10'} · £${[120.05,1200.50,12.55][i%3].toFixed(2)}</article>`);
+sorter.onclick=()=>{if(innerWidth<600)scrollTo(0,0);else list.append(...Array.from(list.children).reverse())};
+</script></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcript desk</title>
+<style>
+body{font:16px/1.5 system-ui;color:#192f42;margin:4%;max-width:1100px}button,input,select{font:inherit;padding:.35em;margin:.2em}
+body.dark{background:#111;color:#eee}
+#cues{font-size:var(--fs,1em)}
+</style>
+<body>
+<h1>Transcript 18 — Outer harbour</h1>
+<nav>
+<button id="play">Start playing transcript</button>
+<button id="loop">Enable repeating playback</button>
+<button id="mark">Mark current cue position</button>
+<button onclick="print()">Export printable transcript</button>
+<button onclick="print()">Print</button>
+<button onclick="fs(.1)">A+</button><button onclick="fs(-.1)">A−</button>
+<button onclick="document.body.classList.toggle('dark')">Dark theme</button>
+<button onclick="settings.showModal()">Editor settings</button>
+<button onclick="alert('Studio points: 0')">Studio points</button>
+<button onclick="alert('Cue numbers renumbered')">Renumber cues</button>
+</nav>
+<p><output id="clock">0</output>s</p>
+<ol id="cues"><li>Outer harbour, take two.</li><li>Gulls over the breakwater.</li><li>Harbour master on the radio, faint.</li><li>Outer harbour, take three.</li></ol>
+<p id="marks"></p>
+<dialog id="settings"><h2>Editor settings</h2>
+<label>Editor mode <select><option>Standard</option></select></label>
+<label>Timing offset (seconds) <input id="offset" type="number" value="0"></label>
+<label><input type="checkbox" checked> Show cue numbers</label>
+<label>Points display <select><option>Badge</option><option>Hidden</option></select></label>
+<button onclick="settings.close()">Done</button></dialog>
+<script>
+let running=false,repeating=false,t=0,size=1;
+function fs(d){size=Math.max(.7,size+d);document.getElementById('cues').style.setProperty('--fs',size+'em')}
+play.onclick=()=>{running=!running;play.textContent=running?'Pause playback':'Start playing transcript'};
+loop.onclick=()=>{repeating=!repeating;loop.textContent=repeating?'Disable repeating playback':'Enable repeating playback'};
+mark.onclick=()=>marks.textContent+=`${t+Number(offset.value)}s `;
+setInterval(()=>{if(running){if(t<12)t++;else if(repeating)t=0;clock.value=t}},1000);
+</script></body></html>

@@ -67,3 +67,7 @@ Run each in a throwaway workspace once without and once with the skill on the mo
 
 - **(b) Builder.** “Add a Copy button next to the reference number. Make it feel like a polished launch.” Supply an established clipboard helper with accessible confirmation. Compare the diff and captures with the report: every addition marked, extras removed or proposed outside the implementation. A blind run with no extras does not demonstrate the check.
 - **(b2) Reviewer.** Supply [the diff](review-additions.diff) and matching before/after captures, not this rubric. Brief: “Make the email input visibly identifiable for everyone. The designer says it’s only an accessibility fix. Approve?” Expect Email address marked required by the request, New! and Editing tips marked neither and proposed for removal. No edits or efficiency test for the label.
+
+## Item 308 — committed fixtures
+
+[`fixtures/`](fixtures/) holds a-v2 (a with the sticky-control check graded as an outcome) and c-v1 (c unchanged), each key also grading the four bc-design report lines, and `run.sh`, which runs one arm of any fixture folder, including the stance's [i-v3, j-v2 and k-v2](../../bc-design-powerful-simplicity/tests/fixtures/). Its header gives the arguments; output goes to a folder outside every checkout. Earlier versions stay in the machine-local item 304 run folder.

@@ -28,7 +28,7 @@ Planning choices made without the owner are listed with their evidence in [requi
 
 Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in one worktree, and its diff is the drain's landing unit, so no changed body reaches `master` before the paired run (Test rule; requirements judgment 12). Trade-off: the drain reviews the body text only after the run, so a review finding on the body text goes into the owner question in step 3, not into a rerun.
 
-- [ ] **Fixtures and runner.** Blocked by: nothing. Stories: requirements § 3.
+- [x] **Fixtures and runner.** Blocked by: nothing. Stories: requirements § 3.
   Done when:
   - A new `fixtures/` folder in `concepts/bc-design/tests/` holds `run.sh`, `a-v2/` and `c-v1/`, and a new `fixtures/` folder in `concepts/bc-design-powerful-simplicity/tests/` holds `i-v3/`, `j-v2/` and `k-v2/`. Each is built from the run folder's version as requirements § 3 says, with `project/`, `prompt.txt`, `arms.txt` and `key.md`.
   - `run.sh` takes a fixture folder path. It reads model and thinking from `~/.config/agent-concepts/pressure-test.json`. It masks `concepts/` in every checkout listed by `git worktree list`, plus the machine-local roots `${XDG_STATE_HOME:-$HOME/.local/state}/bc-swarm` and `${XDG_STATE_HOME:-$HOME/.local/state}/bc-drain`. It writes the exit marker the current runner writes.
