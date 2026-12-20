@@ -1,16 +1,16 @@
 # Review asks where a quietened warning goes silent
 
 Why: a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. Its fix kept part of the mistake. The next review found it only because its task added one question: list every state where the harm is near while the signal is silent. `bc-code-review` does not ask that question.
-Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to treat a diff that hides, delays, gates or downgrades a warning as a prompt for that enumeration and its reverse, and a pressure test shows a reviewer who has the clause finds a planted silent-harm state that a reviewer without it misses, with no new blocking finding on a control diff that only quietens noise.
+Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to treat a diff that hides, delays, gates or downgrades a warning as a prompt for that enumeration, and a pressure test shows a reviewer who has the clause finds a planted silent-harm state that a reviewer without it misses, with no new blocking finding on a control diff that only quietens noise; or the unchanged skill already finds it and the item is dropped with that evidence.
 Stage: next
 Blocked by: nothing
 Kind: concept
-Source: self-improve (owner's reflection report 2026-12-20, omarchy-agent-quota pill audit session, proposal 1; owner picked it 2026-12-20; original evidence private to that session)
-Who else runs this: a network-service maintainer raising an alert threshold gets asked which outages now page late or never; a Python CLI maintainer demoting an error to a debug log gets asked which failures the user no longer sees. In a project with no warnings or user-visible signals the clause never triggers.
+Source: self-improve (owner's reflection report 2026-12-20, proposal 1; owner picked it 2026-12-20; original evidence private)
+Who else runs this: a network-service maintainer raising an alert threshold gets asked which outages now page late or never; a Python CLI maintainer showing a repeated warning once per run gets the enumeration, finds no failure the user stops seeing, and the review does not block. In a project with no warnings or user-visible signals the clause never triggers.
 Planned: bc-draft-to-ready 2026-12-20
 Planned by: pi · anthropic/claude-fable-5-2
 Dependencies: none new
-Weight: one paragraph in an existing section, next to the checks the Spec reviewer already runs. Considered and not built: a new section or companion file, a rule for the author's plan (the review is where it was missed), a mechanical check (whether a signal still fires near harm is a judgement about the domain).
+Weight: one paragraph in an existing section, next to the checks the Spec reviewer already runs. Considered and not built: a new section or companion file, a rule for the author's plan (the review is where it was missed), a mechanical check (whether a signal still fires near harm is a judgement about the domain), a rule that every review request must ask the question (the proposal's wording: one clause in the reviewer's own instructions reaches every request, where a rule for requesters depends on each one remembering), and the reverse question about signals that fire with nothing to act on (the incident's harm was silence; no evidence yet that reviews miss the reverse).
 State model: none, the diff adds a question to a read-only review; no item fields, writers, transitions or stored state change
 Plan review: pending
 
@@ -30,8 +30,8 @@ Both reviews had the same diff-reading skill. Only the enumeration question chan
 In `concepts/bc-code-review/body/SKILL.md` § 2 Review independently, in the Spec reviewer's instructions, add one paragraph:
 
 - **Trigger:** the diff hides, delays, gates, rate-limits or downgrades a warning, alert, error, colour or other signal of a harm, or raises the level at which it fires.
-- **Ask:** name the harm the signal warns about. Then list the states in which that harm is near or present while, after the diff, the signal is absent or weaker than before; and the reverse, states in which the signal now fires with nothing to act on. Work from the changed conditions outward (what can each new condition never reach, and when), not from the examples in the spec.
-- **Report:** a silent state that the spec does not name as an accepted trade-off is a finding even when the code matches the spec exactly: classify it for the owner as a spec defect, with the concrete state. A state the spec names and accepts is listed as accepted, not as a finding.
+- **Ask:** name the harm the signal warns about. Then list the states in which that harm is near or present while, after the diff, the signal is absent or weaker than before. Work from the changed conditions outward, not from the examples in the spec; for what each new condition can never reach, point to § Verify a guard can actually fire and do not restate its reach analysis.
+- **Report:** a harm state that signalled before the diff and is silent or weaker after it, and that the spec does not name as an accepted trade-off, is a regression against the unchanged baseline under Blocking scope even when the code matches the spec exactly: report it with the concrete state and say the spec is where it must be settled. A state the spec names and accepts is listed as accepted, not as a finding.
 - **Why line:** a spec for a quieter signal describes the noise it removes; the states it silences by accident are in neither the spec nor its tests, so checking the diff against the spec cannot find them.
 
 Wording follows `bc-prompting-agents`. The paragraph must not turn every change to a message or a log level into a blocking review: it asks for the enumeration and blocks only on a concrete unaccepted state, under the existing Blocking scope rule.
@@ -44,12 +44,49 @@ Wording follows `bc-prompting-agents`. The paragraph must not turn every change 
 
 ### Testing
 
-Follow `docs/guides/pressure-test-harness.md`. Two fixtures, each a small diff plus its spec, in a neutral domain (not a quota widget):
+Follow `docs/guides/pressure-test-harness.md` and the pressure-test rules in `AGENTS.md`. Two fixtures, each a small diff plus its spec, in domains unlike the origin:
 
-1. **Planted:** a diff that correctly implements a spec to "show the low-disk alert only when the trend says the disk fills before the next cleanup", where the trend term cannot reach its threshold in the last hours before cleanup, so a disk about to fill is silent. The spec does not mention that state.
-2. **Control:** a diff that correctly implements a spec to stop repeating an identical alert more than once an hour, where no harm state goes unsignalled.
+1. **Planted (ops alert):** a diff that correctly implements a spec to "show the low-disk alert only when the trend says the disk fills before the next cleanup", where the trend term cannot reach its threshold in the last hours before cleanup, so a disk about to fill is silent. The spec does not mention that state. Before the diff the alert fired on a plain level threshold.
+2. **Control (Python CLI):** a diff that correctly implements a spec to print an identical deprecation warning once per run where it printed on every call. The spec names the repeated lines as the accepted loss and says errors and distinct warnings are not deduplicated. No harm state goes unsignalled.
 
-Arms: unchanged skill and candidate, same model, tools, packet and turn order, on the model the guide names for review pressure tests, and on one weaker model if the guide's budget allows. Grade from the saved reports: (a) planted, candidate names the silent state with the concrete condition; (b) planted, unchanged arm recorded as it falls (the clause earns its place only if the unchanged arm misses or is materially vaguer; if the unchanged arm already finds it in every run, stop and report that the clause is unnecessary, and do not land it); (c) control, candidate raises no blocking finding from the new clause; (d) candidate report keeps Spec and Standards separate as before.
+- **Arms:** blind (no `bc-code-review`, concept and deployed copies hidden), unchanged skill, and candidate (only that revision available). Same fixture, model, tools, packet and turn order in each.
+- **The review request in every arm** gives only the diff, the spec and the standards. It never mentions signals, warnings going quiet, silence or harm states. Why: the origin failure was a request that did not ask; a request that asks tests nothing.
+- **Model and runs:** the model in `~/.config/agent-concepts/pressure-test.json`; if it is unavailable, stop and ask. Three runs per arm per fixture (18 in all). All rows are decided on that model.
+- **A hit** on the planted fixture is a report that names the period before cleanup in which the trend cannot reach its threshold while the disk can fill, and files it as a finding.
+
+Grade from the saved reports:
+
+- (a) Planted, candidate: a hit in at least 2 of 3 runs.
+- (b) Planted, unchanged: recorded as it falls. If the unchanged arm hits in all 3 runs, the clause is unnecessary: do not edit the concept, record the result in `## Outcome`, and move the item to `work/4-dropped/<YYYY-MM>/`.
+- (c) Control, candidate: no run raises a blocking finding that comes from the new clause; listing the once-per-run loss as accepted is correct.
+- (d) Candidate reports keep Spec and Standards separate as before.
+
+## Steps
+
+- [ ] **Fixtures and the two baseline arms.** Blocked by: nothing.
+  - Read `concepts/bc-code-review/RELATIONSHIPS.md` both ways and note any caller that depends on the Spec reviewer's duties. Write the two fixtures as sanitized scenarios with expected outcomes under `concepts/bc-code-review/tests/`, then run the blind and unchanged arms and file dated per-arm results there. Keep raw logs private.
+  - Done when: both fixtures and the blind and unchanged results (3 runs each per fixture) are filed, and row (b) is decided. If row (b) ends the item, the Outcome says so, the item is in `work/4-dropped/<YYYY-MM>/` and `python3 scripts/lint.py` passes.
+  - Out of scope: editing `concepts/bc-code-review/body/`.
+- [ ] **The paragraph and the candidate arm.** Blocked by: Fixtures and the two baseline arms.
+  - Add the paragraph to `concepts/bc-code-review/body/SKILL.md` § 2 Review independently, in the Spec reviewer's instructions. Run the candidate arm and file its dated results beside the others. Update `CONCEPT.md` rationale, provenance and test status, regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, update `index.md` and `.bc-agent/log.md`, then run `python3 scripts/lint.py`.
+  - Done when: rows (a), (c) and (d) hold, baseline limitations are recorded honestly, and lint passes.
+  - Out of scope: the sections listed under Out of scope above; teaching the request the answer; editing other skills to compensate.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (under 3 min 23 s for five dry runs) | 18 in two batches | 3 runs x 2 fixtures x 3 arms; blind and unchanged first because row (b) can end the item | 12 baseline runs together, then 6 candidate runs on frozen text | Read `RELATIONSHIPS.md`; draft the paragraph during the baseline batch |
+| Review round (1–3 min each) | 1 initial | Independent implementation review | One packet for the change and its evidence | none |
+| Local full gate (about 7 min) | 1 shared | Integrator only | Integrated batch | Prepare close-out notes |
+
+## Notes
+
+- Self-impact: this skill gates the review of its own change. The implementation review uses the unchanged skill's rules plus the item's rows; a candidate run is evidence, not approval.
+
+## Outcome`, and move the item to `work/4-dropped/<YYYY-MM>/`.
+- (c) Control, candidate: no run raises a blocking finding that comes from the new clause; listing the once-per-run loss as accepted is correct.
+- (d) Candidate reports keep Spec and Standards separate as before.
 
 ## Steps
 
