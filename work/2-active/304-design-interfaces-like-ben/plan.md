@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Weight: agents designing in Ben's style without a usable stance, and every user missing return-state, consequence-visibility and anti-clutter checks → additions inside bc-design's existing files (extend principles before adding), one new concept folder replacing an unpublished draft, and paired pressure tests; no new script or mechanism
 State model: none, instruction text only; no state is persisted or shared
 Rounds: 3 blocking reviews, 0 replans
-Plan review: pending
+Plan review: GPT-6.3 Astra (3 rounds; structural findings closed, final wording fix copied verbatim from the memo), accepted by owner 2026-12-20 (stop rule 1)
 Settled:
 - 2026-12-20: Keep general design fundamentals and verification in `bc-design`; the new skill supplies a stance, not a house style; preserve project requirements, accessibility and platform conventions.
 - 2026-12-20: An explicit private standing preference counts as opt-in. Installation, a name match or an ordinary design request alone does not. The user can opt out per task. A critique never edits.

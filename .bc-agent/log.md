@@ -3548,3 +3548,5 @@ Filed 305-project-work-sequence for portable project metadata and 306-continue-w
 
 ## [2026-12-20] implement | Plan handoff
 Independent plan review cleared 302-review-loop-stop-on-weaker-models, 305-project-work-sequence, 306-continue-work-sequence. Published the plans to ready; no implementation or deployment.
+## [2026-12-20] implement | plan 304 bc-design-powerful-simplicity
+Council (three advisors, owner grill between passes) plus a three-school deep dive replaced the "Selective Generosity" draft; item 304 planned in place as bc-design-powerful-simplicity plus bc-design additions; research filed under docs/research/2026-12-20-powerful-simplicity/. Plan review: 3 rounds, accepted by owner.
