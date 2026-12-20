@@ -3556,3 +3556,6 @@ Extend bc-design from intent through recovery and sustained use, including read-
 
 ## [2026-12-20] implement | 304 account for user-facing additions
 Require an added-elements list and independent reconstruction from diff and captures. Added builder and seeded reviewer fixtures; pressure runs pending.
+
+## [2026-12-20] implement | 304 powerful simplicity stance
+Added opt-in bc-design-powerful-simplicity, with all 29 candidate homes mapped across the two skills. Scenarios written; not pressure-tested or deployed.

@@ -1,0 +1,65 @@
+---
+test_kind: pressure
+test_status: not-run
+tested: never
+deployed: no
+---
+# Concept: bc-design-powerful-simplicity
+
+## What it is
+
+An opt-in way to choose among usable designs for repeat work. [The stance](body/SKILL.md) loads bc-design for method and verification. Intended for shared skill consumers; not deployed.
+
+## Design decisions (2026-12-20)
+
+The scarce resource is attention, not screen space. A comparison grid can stay dense. Explicit and standing requests count, not installation or a matching name. Preserve deliberate arrangements, and distinguish leaving out a proposed extra from deleting an existing feature. The user's choice takes priority over a tidier default.
+
+Keep the two convergent pairs together (E1/A1 and E2/C7). The council moved A7, A9 and C10 into general design. The stance applies those checks rather than owning another version. The load is one-way: bc-design's unchanged entry point must work without the stance.
+
+## Candidate homes
+
+S = [stance sections](body/SKILL.md); D = [bc-design](../bc-design/body/SKILL.md); P = [bc-design principles](../bc-design/body/principles.md). Paired principle numbers identify one check and its application.
+
+| Candidate | Home | Rule anchor |
+|---|---|---|
+| E1 | S1 | Design the smallest complete piece of work |
+| E2 | S2 | Would the job still be complete without this feature? |
+| E3 | P22 | Judge with realistic content. |
+| E4 | S2 | Choose a default for incidental decisions |
+| E5 | S4 | Change the composition with the job |
+| E6 | P15 | On a first empty visit show the purpose |
+| E7 | P3 | Bring the failure and its remedy to the fore |
+| E8 | S4 | a dedicated working view |
+| E9 | P1/12 | can a newcomer find and use each primary action |
+| C1 | S5 | Name what the person can stop thinking about. |
+| C2 | S5 | a familiar signal they can inspect |
+| C3 | S5 | a lasting change on the affected object |
+| C4 | P23 | Justify interruptions. |
+| C5 | P2 | perceptible in each supported mode |
+| C6 | P2/3 | distinguish local progress from confirmed completion |
+| C7 | S2 (E2) | Automate mechanical steps that need no judgment. |
+| C8 | S5 | Keep a quiet signal visible |
+| C9 | P24 | Consider people nearby. |
+| C10 | P25 | Review a stretch of ordinary use. |
+| A1 | S1 (E1) | Strip away the shell on paper. |
+| A2 | S1 | Let the subject give the screen its character. |
+| A3 | S3 | Let supporting controls contract before hiding them. |
+| A4 | D checklist 8 | what opened each, what it affects |
+| A5 | S3 | Open choices from the object that invites them. |
+| A6 | P6 | busiest content that can pass behind a control |
+| A7 | P9 | judge neighbouring gaps and edges together |
+| A8 | P17/21 | actions retain their meaning and familiar behaviour |
+| A9 | D Frame | Honour system settings, arrangements the person made and earlier choices. |
+| A10 | S6 | A small pleasure can earn its place without saving time. |
+
+## Provenance
+
+[Research folder](../../docs/research/2026-12-20-powerful-simplicity/README.md), [owner answers](../../docs/research/2026-12-20-powerful-simplicity/owner-answers.md) and [council memo](../../docs/research/2026-12-20-powerful-simplicity/council-memo.md), 2026-12-20. The school reports preserve the candidate wording, examples, limits and complete bibliographies.
+
+- [Epicenter Design](../../docs/research/2026-12-20-powerful-simplicity/school-epicenter-design.md): 37signals, *Getting Real*, [Epicenter Design](https://basecamp.com/gettingreal/09.2-epicenter-design), [Context Over Consistency](https://basecamp.com/gettingreal/09.6-context-over-consistency) and [Avoid Preferences](https://basecamp.com/gettingreal/06.4-avoid-preferences), qualified by owner answer 6a.
+- [Calm Technology](../../docs/research/2026-12-20-powerful-simplicity/school-calm-technology.md): Mark Weiser and John Seely Brown, [Designing Calm Technology (1995)](https://calmtech.com/papers/designing-calm-technology) and [The Coming Age of Calm Technology (1996)](https://calmtech.com/papers/coming-age-calm-technology); [Amber Case, principles and examples](https://calmtech.com/).
+- [Apple deference](../../docs/research/2026-12-20-powerful-simplicity/school-apple-deference.md): Apple, [iOS 7 UI Transition Guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/), [Human Interface Guidelines: Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) and [Get to know the new design system, WWDC25](https://developer.apple.com/videos/play/wwdc2025/356/).
+
+## Tests
+
+[Pressure scenarios](tests/scenario.md) planned; no results yet.

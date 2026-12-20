@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-design-powerful-simplicity](../bc-design-powerful-simplicity/RELATIONSHIPS.md): loads this concept — required, when applying the opt-in stance.
+  General design method and verification stay in bc-design.
+  Source: [bc-design-powerful-simplicity/body/SKILL.md](../bc-design-powerful-simplicity/body/SKILL.md)
+
 - incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): depends on this concept's contract — required, when UI redesign.
   Product UI design is not an explanation sketch.
   Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
