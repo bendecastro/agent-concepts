@@ -90,8 +90,10 @@ The index describes saved work; project records prove effects. A saved stop is n
 
 ## Steps
 
-- [ ] 1. Review the state model. Blocked by: nothing. Stories: 1–7. A fresh independent reviewer checks 305 compatibility, mixed writers, ownership, edits and crash windows. Done when the reviewer approves the table. Out of scope: implementation.
+- [x] 1. Review the state model. Blocked by: nothing. Stories: 1–7. A fresh independent reviewer checks 305 compatibility, mixed writers, ownership, edits and crash windows. Done when the reviewer approves the table. Out of scope: implementation.
   Review: changes requested by model reviewer 2026-12-20
+  Review: approved by bc-drain-reviewer 2026-12-20
+  Gate: pass no code gate needed at 6dcdb4a7 2026-12-20
 - [ ] 2. Continue one instruction to a break. Blocked by: Review the state model. Stories: 1, 4, 5, 7. Add the canonical skill and guarded checkpoint path; exercise no trigger, bad source, pin, verified completion, consumed break, changed/deleted next, appended suffix and finished. Done when the step 2 transition and refusal cases above pass for real files including inherited `task`, and tests show no plan-byte loss, no double start on stale revision and no automatic restart. Out of scope: queue dispatch and investigations.
 - [ ] 3. Carry a batch across sessions. Blocked by: Review the state model; Continue one instruction to a break. Stories: 2–5, 7. Connect named planning and delivery, freeze, split advice, dependency stops and partial recovery. Done when the example survives reranking, a revised valid divider and an interrupted handoff without changing membership or repeating a proven outcome; a conflicting divider, claim or current edit stops. Contrast diagnosed versus unrelated batches, unclaimed planning pins and delivery before claim, during a live claim and after verified release; check original run evidence and confirmation boundaries. Out of scope: changing the planner or drain's authority.
 - [ ] 4. Bind decisions to findings. Blocked by: Review the state model; Continue one instruction to a break. Stories: 4–7. Exercise repeated investigations, scoped preapproval, empty and selective acceptance, changed evidence and denied release. Done when only the correct accepted IDs reach the proposed action and every unresolved decision leaves an actionable stop. Interrupt both investigation and action; verify chat-only refusal before inactivity confirmation and independent result/effect checks afterward. Out of scope: granting publishing rights.
@@ -118,5 +120,7 @@ Dispatch 1 revision (prior Plan review: Claude Opus 5.5 approved original; Astra
 2026-12-20 · request_id 2026-12-20-dashboard · 306-continue-work-sequence · planner 92e13fc8 returned plan306a.patch, blob 1685b61c44e78416c2d36f4c8b4c03bfc4dd398f. Dispatch 2 independent plan check: verify four corrections against original 5ddc1bfb and baseline 41dd0f08.
 
 2026-12-20 · request_id 2026-12-20-dashboard · 306-continue-work-sequence · dispatch 2 plan check a85f7624 approved all four corrections (check306a). Dispatch 3 focused step 1 re-review of model blob 1685b61c44e78416c2d36f4c8b4c03bfc4dd398f, unchanged except review bookkeeping; verify prior findings against original 5ddc1bfb, baseline 41dd0f08.
+
+2026-12-20 · Dispatch 3 model re-review 1292b99a approved 6dcdb4a7; all four findings resolved (model306b).
 
 ## Outcome
