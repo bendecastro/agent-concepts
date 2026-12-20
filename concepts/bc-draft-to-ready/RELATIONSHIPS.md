@@ -89,6 +89,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Correctable work-item plan defects route through bounded drain replanning. For stored state, start with forbidden outcomes and generated histories; change the check rather than repeat a plan loop.
   Source: [bc-code-review/body/review-loops.md](../bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing)
 
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when planning outstanding named drafts.
+  Preserves independent planning review, publication and planner closeout.
+  Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#batch-checks)
+
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): hands off to this concept — required, when after the owner's answers are written into the plan.
   Slicing runs in bc-draft-to-ready's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)

@@ -3,6 +3,24 @@
   "edges": [
     {
       "from": "bc-continue-work-sequence",
+      "to": "bc-draft-to-ready",
+      "relation": "loads",
+      "required": true,
+      "when": "planning outstanding named drafts",
+      "source": "concepts/bc-continue-work-sequence/body/SKILL.md#batch-checks",
+      "reason": "Preserves independent planning review, publication and planner closeout."
+    },
+    {
+      "from": "bc-continue-work-sequence",
+      "to": "bc-ready-to-done",
+      "relation": "loads",
+      "required": true,
+      "when": "delivering named work items or recovering their claims",
+      "source": "concepts/bc-continue-work-sequence/body/SKILL.md#batch-checks",
+      "reason": "Preserves the original request, claims, recovery and delivery gates."
+    },
+    {
+      "from": "bc-continue-work-sequence",
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,

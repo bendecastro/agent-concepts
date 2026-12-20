@@ -410,3 +410,321 @@ def test_uncertain_history(project, damage):
     else:
         reason = 'conflict' if damage == 'conflict' else 'invalid'
         refused(project, f'{commit}.*{reason}')
+
+
+INTRO, INDEX = '012-intro', '018-index'
+NAMES = [INTRO, INDEX]
+PLAN = dict(id='prep', kind='plan', batch='docs')
+BUILD = dict(id='first', kind='deliver', batch='docs')
+LIVE = dict(live=dict(folder='ready', take=2, exclude=['001-other']))
+
+
+def batch(root, steps, definition, tail=b''):
+    path = root / 'work/sequence.md'
+    (root / 'work/0-ideas.md').touch()
+    plan = json.dumps(dict(version=1, batches=dict(docs=definition), steps=steps))
+    path.write_bytes(f'```sequence\n{plan}\n```\n'.encode() + tail)
+    return path
+
+
+def item(root, name, folder='1-ready', blocked='nothing', extra=''):
+    path = root / 'work' / folder / (name + '.md')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f'# {name}\n\nWhy: docs.\nDone when: published.\nStage: now\nBlocked by: {blocked}\n{extra}\n')
+    return dict(path=str(path.relative_to(root / 'work')), blocked_by=blocked,
+                effect='outstanding', evidence='verified original request and clean run log')
+
+
+@pytest.mark.parametrize('definition', [dict(items=NAMES), LIVE])
+def test_first_subset_freezes_whole_batch(project, definition):
+    first = dict(BUILD, items=[INTRO])
+    batch(project, [first, BREAK, dict(BUILD, id='second', items=[INDEX])], definition)
+    item(project, '001-other')
+    item(project, INDEX)
+    members = {INTRO: item(project, INTRO)}
+    assert reader(project)['batches']['docs']['items'] == NAMES
+    pin = save(project, items=NAMES, members=members)
+    assert pin['current']['assignment'] == dict(step=first, batch=definition, items=NAMES)
+    assert pin['frozen'] == ({'docs': NAMES} if definition == LIVE else {})
+
+
+def close(root, name, record):
+    (root / 'work' / record['path']).unlink()
+    return dict(item(root, name, '3-done/2026-12'), effect='complete', evidence='review, gate and release log')
+
+
+@pytest.mark.parametrize('count', range(3))
+@pytest.mark.parametrize('order', list(permutations(NAMES)))
+def test_interruption_returns_only_proven_outstanding(project, count, order):
+    batch(project, [BUILD], LIVE)
+    members = {n: item(project, n) for n in order}
+    save(project, items=NAMES, members=members)
+    item(project, '002-new')
+    for name in order[:count]:
+        members[name] = close(project, name, members[name])
+    for n in NAMES:
+        members[n].update(run='request 31 / run 41', ownership='released' if n in order[:count] else 'before-claim')
+    remaining = [n for n in NAMES if n not in order[:count]]
+    values = dict(items=NAMES, members=members, action='resume', owner='confirmed-inactive', effect='outstanding')
+    if remaining:
+        result = checkpoint(project, request(project, **values))
+        assert result['outstanding'] == remaining
+        refused(project, 'outstanding', **(values | dict(action='complete', effect='complete', reason='all done')))
+    else:
+        refused(project, 'complete', **values)
+        done = save(project, **(values | dict(action='complete', effect='complete', reason='gate log')))
+        assert done['current'] is None and len(done['completed']) == 1
+    assert reader(project)['progress']['frozen'] == {'docs': NAMES}
+
+
+def test_claim_and_recovery(project):
+    batch(project, [BUILD], dict(items=[INTRO]))
+    record = item(project, INTRO)
+    values = dict(items=[INTRO], members={INTRO: record})
+    save(project, **values)
+    values.update(action='resume', effect='outstanding', owner='confirmed-inactive')
+    refused(project, 'original run', **values)
+    record.update(run='request 31 / run 41', ownership='before-claim')
+    assert checkpoint(project, request(project, **values))['outstanding'] == [INTRO]
+    (project / 'work' / record['path']).unlink()
+    holder = 'pi 01a293f2 since 2026-12-20 17:43 UTC'
+    record.update(item(project, INTRO, '2-active', extra='Held by: ' + holder))
+    for action in ('resume', 'decision', 'blocked'):
+        refused(project, 'claim', **(values | dict(action=action, reason='live claim')))
+    record.update(ownership='recovered', holder='someone else')
+    refused(project, 'claim', **values)
+    record.update(holder=holder)
+    result = checkpoint(project, request(project, **values))
+    assert result['recover'] == [INTRO] and not result['outstanding']
+    released = close(project, INTRO, record)
+    values['members'][INTRO] = released
+    values.update(action='complete', effect='complete', reason='verified closeout')
+    refused(project, 'original run', **values)
+    released.update(run='request 31 / run 41', ownership='released')
+    assert save(project, **values)['current'] is None
+
+
+def test_planning_and_revised_divider(project):
+    definition = dict(items=NAMES)
+    path = batch(project, [PLAN, BUILD], definition)
+    members = {INTRO: item(project, INTRO, '1-drafts'), INDEX: item(project, INDEX, '1-drafts', INTRO)}
+    values = dict(items=NAMES, members=members)
+    pin = save(project, **values)
+    refused(project, 'coordination', **values, action='resume', effect='outstanding')
+    resume = dict(action='resume', owner='confirmed-inactive', effect='outstanding')
+    for name in NAMES:
+        result = checkpoint(project, request(project, **values, **resume))
+        assert result['outstanding'] == NAMES[NAMES.index(name):]
+        (project / 'work' / members[name]['path']).unlink()
+        members[name] = dict(item(project, name, blocked=members[name]['blocked_by']),
+                             effect='complete', evidence='independent approval and planner closeout')
+    first = dict(BUILD, items=[INTRO])
+    second = dict(BUILD, id='second', items=[INDEX])
+    tail = b'```progress' + path.read_bytes().split(b'```progress')[1]
+    batch(project, [PLAN, first, BREAK, second], definition, tail)
+    authored = path.read_bytes().split(b'```progress')[0]
+    suggestion = dict(groups=[[INTRO], [INDEX]], reason='Short prerequisite before complex index')
+    complete = dict(action='complete', owner='same-run', effect='complete', reason='review records')
+    refused(project, '018-index.*012-intro', **values, **complete, suggestion=dict(suggestion, groups=[[INDEX], [INTRO]]))
+    planned = save(project, **values, **complete, suggestion=suggestion)
+    assert planned['suggestions'] == {'docs': suggestion} and pin['seen'] == planned['seen']
+    for name in NAMES:
+        proof = dict(members[name], effect='outstanding', evidence='not delivered, ready and unclaimed')
+        delivery = dict(items=NAMES, members={name: proof})
+        save(project, **delivery)
+        result = checkpoint(project, request(project, **delivery, **(resume | dict(owner='same-run'))))
+        assert result['outstanding'] == [name]
+        delivery['members'][name] = close(project, name, proof)
+        done = save(project, **delivery, **complete)
+        if name == INTRO:
+            assert save(project)['stop']['next'] == 'second'
+            item(project, '001-other')
+    assert [r['id'] for r in done['completed']] == ['prep', 'first', 'pause', 'second']
+    assert path.read_bytes().startswith(authored)
+
+
+def test_qualified_wait_reopened_and_older_reader(project, monkeypatch):
+    monkeypatch.setenv('XDG_STATE_HOME', str(project.parent))
+    registry = project.parent / 'agent-concepts/projects.json'
+    registry.parent.mkdir()
+    upstream = project.parent / 'schema'
+    registry.write_text(json.dumps(dict(version=1, projects=dict(client=str(project), schema=str(upstream)))))
+    api = '1000-api'
+    target = 'schema:' + api
+    remote = item(upstream, api)
+    batch(project, [BUILD], dict(live=dict(folder='ready', take=1)))
+    proof = dict(item(project, INTRO, blocked=target), source='client')
+    values = dict(items=[INTRO], members={INTRO: proof})
+    script = project / '.bc-agent/scripts/work_index.py'
+    args = [sys.executable, script, '--json', '--no-history', project / 'work']
+    row = json.loads(subprocess.check_output(args))['items'][0]
+    assert row['waits_on'] == row['blockers'] == []
+    refused(project, 'client:012-intro.*schema:1000-api.*open', **values)
+    closed = close(upstream, api, remote)
+    pin = save(project, **values)
+    values.update(action='resume', owner='same-run', effect='outstanding')
+    assert checkpoint(project, request(project, **values))['outstanding'] == [INTRO]
+    old = json.loads(subprocess.check_output(args))
+    (upstream / 'work' / closed['path']).unlink()
+    item(upstream, api)
+    refused(project, 'schema:1000-api.*open', **values)
+    assert reader(project)['progress'] == pin
+    for field in ('external_dependencies_complete', 'external_dependencies'):
+        legacy = json.loads(json.dumps(old))
+        del legacy['items'][0][field]
+        script.write_text('print(' + repr(json.dumps(legacy)) + ')')
+        refused(project, 'schema:1000-api.*upgrade', **values)
+
+
+@pytest.mark.parametrize('folder', [None, '1-shelved', '1-drafts', '1-ready', '2-active', '3-done/2026-12', '4-dropped/2026-12'])
+def test_local_blocker_only_done_clears(project, folder):
+    batch(project, [BUILD], dict(items=[INDEX]))
+    proof = item(project, INDEX, blocked=INTRO)
+    if folder:
+        item(project, INTRO, folder)
+    values = dict(items=[INDEX], members={INDEX: proof})
+    if folder == '3-done/2026-12':
+        save(project, **values)
+        item(project, INTRO)
+        values.update(action='resume', owner='same-run', effect='outstanding')
+    refused(project, '018-index.*012-intro', **values)
+
+
+@pytest.mark.parametrize('extra', ['Waiting on owner: scope?', 'Replanning: yes', 'Kind: map',
+                                   'Held by: pi 01a293f2 since 2026-12-20 17:43 UTC'])
+def test_held_or_map_draft_not_silently_substituted(project, extra):
+    batch(project, [PLAN, BUILD], dict(live=dict(folder='draft', take=1)))
+    proof = item(project, INTRO, '1-drafts', extra=extra)
+    item(project, INDEX, '1-drafts')
+    refused(project, '012-intro', items=[INTRO], members={INTRO: proof})
+
+
+def test_divider_and_protected_drift(project):
+    first = dict(BUILD, items=[INDEX])
+    second = dict(BUILD, id='second', items=[INTRO])
+    definition = dict(items=NAMES)
+    path = batch(project, [PLAN, BUILD], definition)
+    members = {INTRO: item(project, INTRO, '1-drafts'), INDEX: item(project, INDEX, '1-drafts', INTRO)}
+    values = dict(items=NAMES, members=members)
+    save(project, **values)
+    tail = b'```progress' + path.read_bytes().split(b'```progress')[1]
+    batch(project, [PLAN, first, BREAK, second], definition, tail)
+    values.update(action='resume', owner='same-run', effect='outstanding')
+    refused(project, '018-index.*012-intro.*earlier', **values)
+    batch(project, [dict(PLAN, text='replace'), BUILD], definition, tail)
+    refused(project, 'conflict', **values)
+    batch(project, [PLAN, first, BREAK, dict(second, items=[INDEX])], definition, tail)
+    refused(project, 'partition', **values)
+
+
+def test_same_delivery_waits_for_closeout(project):
+    batch(project, [BUILD], dict(items=NAMES))
+    members = {INTRO: item(project, INTRO), INDEX: item(project, INDEX, blocked=INTRO)}
+    values = dict(items=NAMES, members=members)
+    save(project, **values)
+    values.update(action='resume', owner='same-run', effect='outstanding')
+    result = checkpoint(project, request(project, **values))
+    assert result['outstanding'] == [INTRO] and result['waiting'] == {INDEX: [INTRO]}
+    members[INTRO] = close(project, INTRO, members[INTRO])
+    assert checkpoint(project, request(project, **values))['outstanding'] == [INDEX]
+
+
+@pytest.mark.parametrize('step,folder', [(PLAN, '1-drafts'), (BUILD, '1-ready')])
+def test_local_cycle(project, step, folder):
+    batch(project, [step], dict(items=NAMES))
+    members = {INTRO: item(project, INTRO, folder, INDEX), INDEX: item(project, INDEX, folder, INTRO)}
+    refused(project, 'cycle', items=NAMES, members=members)
+
+
+def test_changed_candidates_during_save(project):
+    batch(project, [BUILD], LIVE)
+    members = {n: item(project, n) for n in NAMES}
+    script = project / '.bc-agent/scripts/work_index.py'
+    # A new first candidate arrives after selection but before candidate validation.
+    script.rename(script.with_name("reader.py"))
+    script.write_text("""import runpy
+import sys
+from pathlib import Path
+if '--sequence-stdin' in sys.argv:
+    ready = Path(sys.argv[-1]) / '1-ready'
+    (ready / '002-new.md').write_bytes((ready / '012-intro.md').read_bytes())
+runpy.run_path(str(Path(__file__).with_name("reader.py")), run_name="__main__")
+""")
+    refused(project, 'batch changed', items=NAMES, members=members)
+
+
+def test_exact_names_and_item_header(project):
+    name = '012-intro.md'
+    batch(project, [BUILD], dict(items=[name]))
+    proof = item(project, name)
+    item(project, INTRO)
+    refused(project, 'membership', items=[INTRO], members={INTRO: proof})
+    refused(project, 'exact member', items=[name], members={INTRO: proof})
+    path = project / 'work' / proof['path']
+    path.write_text(path.read_text() + 'Blocked by: schema:1000-api\n')
+    refused(project, 'header', items=[name], members={name: proof})
+
+
+@pytest.mark.parametrize('obstacle', ['short', 'unranked', 'ambiguous'])
+def test_diagnosed_live_batch_can_only_stop(project, obstacle):
+    batch(project, [BUILD], LIVE)
+    item(project, INTRO)
+    if obstacle != 'short':
+        item(project, INDEX)
+    if obstacle == 'unranked':
+        (project / 'work/0-ideas.md').unlink()
+    if obstacle == 'ambiguous':
+        item(project, INTRO, '1-drafts')
+    diagnostic, = reader(project)['diagnostics']
+    refused(project, 'docs:')
+    reason = 'docs: ' + diagnostic['message']
+    stopped = save(project, action='blocked', reason=reason)
+    assert stopped['current'] is None and not stopped['frozen']
+    assert stopped['stop'] == dict(kind='blocked', at='first', next='first', reason=reason)
+
+
+def test_unsupported_work_data(project):
+    batch(project, [BUILD], dict(items=[INTRO]))
+    proof = item(project, INTRO)
+    script = project / '.bc-agent/scripts/work_index.py'
+    script.rename(script.with_name('reader.py'))
+    script.write_text("""import json, subprocess, sys
+from pathlib import Path
+data = json.loads(subprocess.check_output([sys.executable, Path(__file__).with_name('reader.py'), *sys.argv[1:]]))
+if 'sequence' in data:
+    data['format_version'] = 4
+print(json.dumps(data))
+""")
+    refused(project, 'unsupported work data', items=[INTRO], members={INTRO: proof})
+
+
+def test_ambiguous_planning_effect_and_competing_writer(project):
+    batch(project, [PLAN], dict(items=[INTRO]))
+    proof = item(project, INTRO, '1-drafts')
+    values = dict(items=[INTRO], members={INTRO: proof})
+    pin = save(project, **values)
+    proof.update(effect='unknown', evidence='review recorded, publication unclear')
+    values.update(action='decision', effect='unknown', reason='was this published?')
+    refused(project, 'coordination', **values)
+    values.update(owner='confirmed-inactive')
+    assert save(project, **values)['current'] == pin['current']
+    refused(project, 'eligible', **(values | dict(action='resume', effect='outstanding')))
+    (project / 'work' / proof['path']).unlink()
+    proof.update(item(project, INTRO, '2-active', extra='Held by: pi 01a293f2 since 2026-12-20 17:43 UTC'))
+    refused(project, 'competing claim', **(values | dict(reason='changed ownership')))
+
+
+def test_previous_delivery_reopened_after_break(project):
+    first = dict(BUILD, items=[INTRO])
+    second = dict(BUILD, id='second', items=[INDEX])
+    batch(project, [first, BREAK, second], LIVE)
+    other = item(project, INDEX)
+    proof = item(project, INTRO)
+    save(project, items=NAMES, members={INTRO: proof})
+    closed = close(project, INTRO, proof)
+    save(project, action='complete', effect='complete', owner='same-run', reason='gate and closure',
+         items=NAMES, members={INTRO: closed})
+    assert save(project)['stop']['next'] == 'second'
+    (project / 'work' / closed['path']).unlink()
+    item(project, INTRO)
+    refused(project, '012-intro.*closeout', items=NAMES, members={INDEX: other})

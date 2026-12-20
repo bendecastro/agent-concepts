@@ -1,6 +1,7 @@
 """One guarded Sequence checkpoint. Never executes a task."""
 from contextlib import contextmanager
 from copy import deepcopy
+from graphlib import TopologicalSorter
 import hashlib
 import json
 import os
@@ -36,7 +37,124 @@ def indexed(root, raw=None):
     require(seq['plan']['version'] == 1, 'unsupported plan')
     if raw is not None:
         require(seq['revision'] == digest(raw), 'reader did not validate supplied bytes')
-    return seq
+    return data
+
+
+def external_waits(item, proof, declarations):
+    targets = {d for d in declarations if ':' in d}
+    edges = item.get('external_dependencies', [])
+    if not targets and not edges and 'external_dependencies_complete' not in item:
+        return
+    source = proof.get('source', '')
+    start = f"{source}:{item['name']}"
+    repair = f'{start} → {sorted(targets)}: incomplete evidence; upgrade reader or verify registration'
+    direct = set()
+    for edge in edges:
+        path, target = edge['path'], edge['target']
+        require(edge['status'] == 'done', f"{path}: {target} {edge['status']}: {edge['reason']}; resolve upstream wait")
+        require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', source) and isinstance(path, list)
+                and len(path) >= 2 and path[0] == start and path[-1] == target
+                and all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*:[0-9]{3,}-[^\s/:,]+', n) for n in path)
+                and edge['direct'] is (target in targets) and (not edge['direct'] or len(path) == 2)
+                and isinstance(edge['reason'], str) and edge['reason'].strip(), repair)
+        if edge['direct']:
+            direct.add(target)
+    require(item.get('external_dependencies_complete') is True and direct == targets, repair)
+
+
+def check_member(root, item, proof, planning, request):
+    name = item['name']
+    require(proof.get('path') == item['path'] and proof.get('blocked_by') == item['header']['blocked_by'],
+            f'{name}: item changed')
+    path = root / 'work' / item['path']
+    require(path.resolve() == path and path.is_relative_to(root / 'work') and path.is_file(),
+            f'{name}: unsafe item path')
+    header = re.split(r'^## ', path.read_text(encoding='utf-8'), maxsplit=1, flags=re.M)[0]
+    blockers = re.findall(r'^Blocked by:[ \t]*(.*)$', header, re.M)
+    require([b.strip() for b in blockers] == ([proof['blocked_by']] if proof['blocked_by'] else []),
+            f'{name}: ambiguous or changed header')
+    require(isinstance(proof.get('evidence'), str) and proof['evidence'].strip(), f'{name}: missing evidence')
+    active = item['folder'] == 'active'
+    holder = item['header']['held_by']
+    if not planning and (active or request.get('owner') == 'confirmed-inactive'):
+        require(isinstance(proof.get('run'), str) and proof['run'].strip(), f'{name}: verify original run')
+        if active:
+            require(request['action'] != 'next' and proof.get('ownership') == 'recovered'
+                    and holder and proof.get('holder') == holder and item['state'] == 'held',
+                    f'{name}: verify original claim through drain recovery')
+        else:
+            require(proof.get('ownership') == 'released' or
+                    item['folder'] == 'ready' and proof.get('ownership') == 'before-claim',
+                    f'{name}: verify original claim or release')
+    require((not planning and active) or (not active and not holder), f'{name}: competing claim')
+    return active
+
+
+def check_batch(root, data, assignment, request):
+    require(type(data.get('format_version')) is int and data['format_version'] in (1, 2, 3), 'unsupported work data')
+    step = assignment['step']
+    planning = step['kind'] == 'plan'
+    names = assignment['items']
+    require(request.get('items') == names, 'batch membership changed')
+    scope = step.get('items', names)
+    members = request['members']
+    require(set(members) == set(scope), 'verify exact member evidence')
+    deliveries = [s.get('items', names) for s in data['sequence']['plan']['steps']
+                  if s['kind'] == 'deliver' and s['batch'] == step['batch']]
+    rows = {}
+    for row in data['items']:
+        rows.setdefault(row['name'], []).append(row)
+    stopping = request['action'] in ('blocked', 'decision')
+    if not stopping:
+        for record in data['sequence']['progress']['completed']:
+            earlier = record['assignment']['step']
+            if earlier['kind'] == 'deliver' and earlier['batch'] == step['batch']:
+                for name in earlier.get('items', names):
+                    require(rows[name][0]['folder'] == 'done', f'{name}: reconcile prior closeout')
+        graph = {n: rows[n][0]['waits_on'] for n in names}
+        TopologicalSorter(graph).prepare()
+        partitions = [deliveries] if deliveries else []
+        if planning and request['action'] == 'complete':
+            partitions.append(request['suggestion']['groups'])
+        for groups in partitions:
+            order = {member: i for i, group in enumerate(groups) for member in group}
+            for name, deps in graph.items():
+                for dep in deps:
+                    require(dep not in order or order[dep] <= order[name], f'{name}: move {dep} earlier')
+    outstanding, recover, waiting = [], [], {}
+    for name in scope:
+        item, = rows[name]
+        proof = members[name]
+        active = check_member(root, item, proof, planning, request)
+        if stopping:
+            continue
+        require(item['state'] not in ('waiting-on-owner', 'replanning', 'shelved', 'dropped'),
+                f"{name}: {item['state']}")
+        require(not deliveries or (item['header']['kind'] or '').lower() != 'map', f'{name}: map in build scope')
+        if item['folder'] != 'done':
+            declarations = [d.strip() for d in (proof['blocked_by'] or '').split(',')]
+            external_waits(item, proof, declarations)
+            for dep in declarations:
+                if ':' in dep or declarations == ['nothing']:
+                    continue
+                if dep in scope and rows[dep][0]['folder'] != 'done' and not active:
+                    if not planning:
+                        waiting.setdefault(name, []).append(dep)
+                    continue
+                require(len(rows.get(dep, [])) == 1 and rows[dep][0]['folder'] == 'done',
+                        f'{name}: verify unique completed {dep} or move it earlier')
+        if proof['effect'] == 'complete':
+            require(item['folder'] == 'done' or planning and item['folder'] == 'ready', f'{name}: unverified completion')
+        else:
+            eligible = item['folder'] == 'draft' if planning else active or item['folder'] == 'ready'
+            require(proof['effect'] == 'outstanding' and eligible, f'{name}: not eligible')
+            if name not in waiting:
+                (recover if active else outstanding).append(name)
+    if request['action'] == 'complete':
+        require(not outstanding and not recover and not waiting, f'outstanding: {outstanding}')
+    if request['action'] == 'resume':
+        require(outstanding or recover, 'already complete')
+    return dict(outstanding=outstanding, recover=recover, waiting=waiting)
 
 
 def transition(seq, request):
@@ -50,12 +168,12 @@ def transition(seq, request):
     if remaining:
         step = remaining[0]
         for diagnostic in seq['diagnostics']:
-            if diagnostic['id'] == step.get('batch'):
+            if diagnostic['id'] == step.get('batch') and (current or action not in ('blocked', 'decision')):
                 raise ValueError(f"{diagnostic['id']}: {diagnostic['message']}")
-        require(step['kind'] in ('task', 'break') and not (current and step['kind'] == 'break'),
+        require(step['kind'] in ('task', 'break', 'plan', 'deliver') and not (current and step['kind'] == 'break'),
                 f"unsupported step: {step['id']} ({step['kind']})")
-        if step['kind'] == 'task' and action in ('next', 'resume'):
-            require(request.get('authorized') is True, 'verify task authority')
+        if step['kind'] != 'break' and action in ('next', 'resume'):
+            require(request.get('authorized') is True, 'verify step authority')
     if current:
         require(request.get('owner') in ('same-run', 'confirmed-inactive'),
                 f"decision: {current['id']} needs prior-run coordination")
@@ -74,6 +192,8 @@ def transition(seq, request):
             require(effect == 'outstanding', 'verify outstanding effect before resume')
             return progress
         require(action == 'complete' and effect == 'complete', 'unverified completion effect')
+        if step['kind'] == 'plan':
+            progress['suggestions'][step['batch']] = request['suggestion']
         done.append(dict(current, outcome=request['reason']))
         progress['current'] = None
         return progress
@@ -84,6 +204,13 @@ def transition(seq, request):
                                 reason='No remaining steps', next=None)
         return progress
     record = dict(id=step['id'], assignment=dict(step=step))
+    if 'batch' in step:
+        key = step['batch']
+        names = seq['batches'][key]['items']
+        definition = seq['plan']['batches'][key]
+        record['assignment'].update(batch=definition, items=names)
+        if 'live' in definition:
+            progress['frozen'][key] = names
     if step['kind'] == 'break':
         done.append(dict(record, outcome='Session break'))
         progress['stop'] = dict(kind='break', at=step['id'], reason='Session break',
@@ -192,16 +319,31 @@ def checkpoint(root, request):
     path = root / 'work/sequence.md'
     lock = path.with_suffix('.md.lock')
     with owned(lock, os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as (_, token):
-        seq = indexed(root)
+        data = indexed(root)
+        seq = data['sequence']
         require(seq['revision'] == request['revision'], 'stale revision')
         original, raw = source(path, seq['revision'])
         history(root, head, seq, request['verified'])
         progress = transition(seq, request)
+        response = {}
+        pin = seq['progress']['current'] or progress['current']
+        batch = pin and 'batch' in pin['assignment']
+        if batch:
+            checked = check_batch(root, data, pin['assignment'], request)
+            if request['action'] == 'resume':
+                response = checked
         stop = seq['progress']['stop']
         upcoming = seq['steps'][len(seq['progress']['completed']):]
         hint = dict(old=stop['next'], new=upcoming[0]['id'] if upcoming else None) if stop else None
 
         def recheck():
+            if batch:
+                fresh = indexed(root)
+                key = pin['assignment']['step']['batch']
+                require(fresh['sequence']['revision'] == seq['revision'] and
+                        fresh['sequence']['batches'][key] == seq['batches'][key] and
+                        not any(d['id'] == key for d in fresh['sequence']['diagnostics']) and
+                        check_batch(root, fresh, pin['assignment'], request) == checked, f'{key}: batch changed')
             require(checkout(root, request) == head, 'checkout changed')
             latest, _ = source(path, seq['revision'])
             require(os.path.samestat(original, latest) and original.st_ctime_ns == latest.st_ctime_ns,
@@ -214,7 +356,7 @@ def checkpoint(root, request):
         require(same(result['progress'], progress), 'unexpected candidate progress')
         if unchanged:
             recheck()
-            return dict(sequence=result, hint=hint)
+            return dict(sequence=result, hint=hint, **response)
         fd, name = tempfile.mkstemp(dir=path.parent, prefix='.sequence-')
         temp = Path(name)
         with owned(temp, fd) as (stream, identity):
@@ -228,7 +370,7 @@ def checkpoint(root, request):
             saved, contents = source(path, result['revision'])
             require(os.path.samestat(identity, saved) and contents == candidate, 'failed readback')
             require(os.path.samestat(token, lock.lstat()), 'lock replaced during save')
-    return dict(sequence=result, hint=hint)
+    return dict(sequence=result, hint=hint, **response)
 
 
 if __name__ == '__main__':

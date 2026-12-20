@@ -3585,3 +3585,7 @@ Generate printable characters directly instead of discarding random Unicode draw
 ## [2026-12-20] implement | Explicit Sequence task continuation
 Item 306 step 2: added guarded task and break checkpoints and read-only installed candidate validation. Existing setup consumers keep their JSON shape and workflow contracts; candidate projection is opt-in.
 27 checkpoint tests and 82 focused reader and scaffold-copy tests passed. Pressure planned, not run; not deployed.
+
+## [2026-12-20] implement | Carry named Sequence batches across sessions
+Item 306 step 3: freeze full membership, save split advice and recheck blockers, ownership and per-member effects before named handoffs. Uses the existing reader, planner and drain contracts without changing their authority.
+73 checkpoint tests passed. Pressure planned for step 5, not run; not deployed.

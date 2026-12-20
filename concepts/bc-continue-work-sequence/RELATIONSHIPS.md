@@ -7,9 +7,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-draft-to-ready` — required, when planning outstanding named drafts.
+  Preserves independent planning review, publication and planner closeout.
+  Source: [body/SKILL.md](body/SKILL.md#batch-checks)
+
 - adapts `bc-prompting-agents` — required, when distinguishing a saved task from authority to act.
   Adapts the loading-versus-authorization and untrusted-input guidance for explicit continuation.
   Source: [CONCEPT.md](CONCEPT.md#provenance)
+
+- loads `bc-ready-to-done` — required, when delivering named work items or recovering their claims.
+  Preserves the original request, claims, recovery and delivery gates.
+  Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
 - depends on `bc-setup-project`'s contract — required, when reading and checkpointing a project Sequence.
   Uses the installed work index for Sequence v1 snapshots, diagnostics and read-only candidate validation.
