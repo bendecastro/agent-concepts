@@ -12,7 +12,7 @@ Planned by: pi · anthropic/claude-fable-5-2
 Dependencies: none new
 Weight: one paragraph in an existing section, next to the checks the Spec reviewer already runs. Considered and not built: a new section or companion file, a rule for the author's plan (the review is where it was missed), a mechanical check (whether a signal still fires near harm is a judgement about the domain), a rule that every review request must ask the question (the proposal's wording: one clause in the reviewer's own instructions reaches every request, where a rule for requesters depends on each one remembering), and the reverse question about signals that fire with nothing to act on (the incident's harm was silence; no evidence yet that reviews miss the reverse).
 State model: none, the diff adds a question to a read-only review; no item fields, writers, transitions or stored state change
-Plan review: pending
+Plan review: reviewer subagent (Claude Opus 5.5), two rounds: all four blocking findings closed; its one new finding, a stale duplicate of the old steps left by the edit, was removed afterwards and checked by heading count, not re-read
 
 ## Requirements
 
@@ -83,20 +83,5 @@ Grade from the saved reports:
 ## Notes
 
 - Self-impact: this skill gates the review of its own change. The implementation review uses the unchanged skill's rules plus the item's rows; a candidate run is evidence, not approval.
-
-## Outcome`, and move the item to `work/4-dropped/<YYYY-MM>/`.
-- (c) Control, candidate: no run raises a blocking finding that comes from the new clause; listing the once-per-run loss as accepted is correct.
-- (d) Candidate reports keep Spec and Standards separate as before.
-
-## Steps
-
-- [ ] Write the two fixtures and run the unchanged arm. Done when the reports are saved under the item's evidence and row (b) is decided; if the unchanged arm finds the planted state in every run, record that in Outcome and stop. Out of scope: editing the concept.
-- [ ] Add the paragraph to `concepts/bc-code-review/body/SKILL.md` § 2 and run the candidate arm. Blocked by: the fixtures step. Done when rows (a), (c) and (d) hold, the project's concept checks for a body edit pass, and the item records the runs. Out of scope: the sections listed under Out of scope above.
-
-## Schedule
-| Slow step | Runs | Why that many | Batched | During the wait |
-| --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs) | 2 | unchanged arm first because it can end the item; candidate arm after the edit | both fixtures in each run | write the paragraph during the unchanged run |
-| Local full gate (about 7 min) | 1 | one integrated tree | with any other landing change | none |
 
 ## Outcome
