@@ -15,5 +15,6 @@ Current investigations:
 - [2026-10-26-cross-provider-code-review/](2026-10-26-cross-provider-code-review/README.md) — whether a fresh code reviewer must come from a different model provider.
 - [2026-11-10-front-end-design/](2026-11-10-front-end-design/brief.md) — front-end design principles and agent-skill research.
 - [2026-11-25-performance-guardrails/](2026-11-25-performance-guardrails/README.md) — 60 fps and performance guardrails.
+- [2026-12-20-powerful-simplicity/](2026-12-20-powerful-simplicity/README.md) — council and design-school research behind `bc-design-powerful-simplicity` and the matching `bc-design` additions.
 
 Raw source files are evidence, not current behavior or normative requirements. Keep corrections and interpretation in authored reports, concepts, or work items without rewriting the source.
