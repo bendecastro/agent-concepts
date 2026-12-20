@@ -11,8 +11,7 @@ Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent now open
 ## Priority (owner, 2026-12-20: fix the ones real work depends on; teach and Obsidian are unimportant)
 
 - **Fix:** `bc-ready-to-done` (`review-contract.md`, 2 links), `bc-tdd` (`tests.md`, `mocking.md`), `bc-security-audit` (`VALIDATION-AND-REPORTING.md`), `bc-work-sync` (`PLAN.md`), `bc-design` (`surfaces.md`; `principles.md` is fixed in item 304), `bc-usability-testing` (`lab.md`).
-- **Ask the owner first:** `bc-seo` (11 reference links).
-- **Skip:** `bc-teach`, `bc-obsidian-markdown`, `bc-obsidian-bases`, `bc-json-canvas`.
+- **Skip:** `bc-seo` (owner, 2026-12-20), `bc-teach`, `bc-obsidian-markdown`, `bc-obsidian-bases`, `bc-json-canvas`.
 - **No lint check:** the survey's simple pattern flagged 52% false alarms and missed the real `bc-design` case.
 
 ## Steps
