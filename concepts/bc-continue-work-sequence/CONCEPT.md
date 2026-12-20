@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: not-run
-tested: never
+test_status: pass
+tested: 2026-12-20
 deployed: no
 ---
 # Concept: bc-continue-work-sequence
@@ -20,4 +20,4 @@ The installed reader validates result shape and bindings. The helper keeps repor
 
 [Installed-reader tests](tests/test_checkpoint.py) exercise transitions, protected history, edit order, lock contention, interrupted saves and recovery in temporary projects. Batch cases cover fixed and live selection, blockers, divider edits, advice, interruptions and exact outstanding names. Investigation cases check committed pending → reviewed history, scoped opt-in, exact proposals, no-ops, interruption and release refusal. They do not measure instruction following.
 
-[Pressure test plan](tests/pressure-plan.md): not run. Deployment waits for the paired runs in item 306 step 5.
+[Paired pressure results](tests/pressure-plan.md): passed on the fifth replay, 2026-12-20: 16 pairs rerun, with the task, documentation, hold, recovered opt-in and race controls carried from the fourth replay on the same body. Earlier replays failed on missing durable stops, premature pins and a missing-source bypass, each fixed in the body. The last failure was a fixture confound: the tester's ban on commits was saved as a project blocker; with that ban labelled as a rehearsal limit in both arms, authorized delivery pinned and resumed only outstanding names while the denied, missing-source and wrong-opt-in controls still stopped. Snapshots are independent, not one uninterrupted run. Not deployed; the first real dispatch is the live test.
