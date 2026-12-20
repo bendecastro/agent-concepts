@@ -386,3 +386,222 @@ def test_json_includes_issue_and_unknown_header_lines_but_not_known_labels_or_bo
     assert active["header"]["issue"] == "#123"
     assert active["header"]["extra"] == {"Assignee": "Dev One", "Release date": "later: maybe"}
     assert waiting["header"]["issue"] is None and waiting["header"]["extra"] == {}
+
+
+def external_pair(tmp_path, monkeypatch):
+    monkeypatch.setenv('XDG_STATE_HOME', str(tmp_path))
+    client = fixture(tmp_path / 'client')
+    (client / 'work/1-planned/030-waiting.md').write_text(
+        '# Client\n\nWhy: test\nBlocked by: schema:1000-api, schema:1000-api\nReady for agent: yes\n')
+    schema = tmp_path / 'schema'
+    (schema / 'work/3-done').mkdir(parents=True)
+    registry = tmp_path / 'agent-concepts/projects.json'
+    registry.parent.mkdir()
+    registry.write_text(json.dumps({'version': 1, 'projects': {'client': str(client), 'schema': str(schema),
+                                                               'offline': str(tmp_path / 'missing')}}))
+    return client, schema, registry
+
+
+def external_item(client, *args):
+    result = run(client, '--json', *args)
+    assert result.returncode == 0, result.stderr
+    assert str(client.parent) not in result.stdout
+    return next(i for i in json.loads(result.stdout)['items'] if i['name'] == '030-waiting')
+
+
+def test_qualified_punctuation_resolves_done(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    (schema / 'work/3-done/012-c++.md').write_text(DONE)
+    plan = client / 'work/1-planned/030-waiting.md'
+    plan.write_text(plan.read_text().replace('1000-api', '012-c++'))
+    assert run(client, '--no-history').returncode == 0
+    assert run(client, '--check', '--no-history').returncode == 0
+    item = external_item(client, '--no-history')
+    edge, = item['external_dependencies']
+    assert edge['target'] == 'schema:012-c++' and edge['status'] == 'done'
+    assert item['state'] == 'ready'
+
+
+def test_exact_unique_done_only(tmp_path, monkeypatch):
+    from itertools import combinations
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    work = schema / 'work'
+    (work / '3-done/1000-other.md').write_text(DONE)
+    stages = ['1-planned', '1-drafts', '1-ready', '1-shelved', '2-active', '3-done',
+              '3-done/2026-11', '3-done/2026-12', '4-dropped', '4-dropped/2026-11']
+    for count in range(3):
+        for locations in combinations(stages, count):
+            plans = [work / folder / '1000-api.md' for folder in locations]
+            for plan in plans:
+                plan.parent.mkdir(exist_ok=True, parents=True)
+                plan.write_text(DONE)
+            item = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items'][0]
+            status = ('missing' if not count else 'ambiguous' if count > 1 else
+                      'done' if locations[0].startswith('3-') else 'dropped' if locations[0].startswith('4-') else 'open')
+            assert item['state'] == ('ready' if status == 'done' else 'waits-on')
+            edge, = item['external_dependencies']
+            assert edge['status'] == status and edge['direct'] and edge['reason']
+            assert edge['target'] == 'schema:1000-api'
+            assert edge['path'] == ['client:030-waiting', 'schema:1000-api']
+            for plan in plans:
+                plan.unlink()
+
+
+def test_invalid_registry_never_clears_done(tmp_path, monkeypatch):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    original = registry.read_text()
+    registry.unlink()
+    for invalid in [None, '', '{', '[]', '{}', '{"version":1,"projects":[]}',
+                    original.replace('1,', 'true,'), original.replace('1,', '2,'),
+                    original.replace('"schema":', '"schema":"/other","schema":'),
+                    original.replace(str(schema), str(schema / "missing/..")),
+                    original.replace(str(client), str(client / "missing/..")),
+                    original.replace(str(schema), 'schema'), original.replace(str(client), str(tmp_path / 'alt/client')),
+                    original.replace(str(tmp_path / 'missing'), str(client / '..' / 'client')),
+                    original.replace(f'"{schema}"', 'false')]:
+        if invalid is not None:
+            registry.write_text(invalid)
+        item = external_item(client, '--no-history')
+        assert item['state'] == 'waits-on' and item['external_dependencies'][0]['status'] == 'unavailable'
+        if invalid is None:
+            assert not registry.exists()
+    monkeypatch.delenv('XDG_STATE_HOME')
+    monkeypatch.setenv('HOME', str(tmp_path))
+    default = tmp_path / '.local/state/agent-concepts/projects.json'
+    default.parent.mkdir(parents=True)
+    default.write_text(original)
+    assert external_item(client, '--no-history')['state'] == 'ready'
+
+
+def test_linked_checkout_uses_local_items_only_after_identity_proof(tmp_path, monkeypatch):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    main = tmp_path / 'main'
+    subprocess.run(['git', 'init', '-q', str(main)], check=True)
+    registry.write_text(registry.read_text().replace(str(client), str(main)))
+    # Model Git's reciprocal linked checkout metadata without altering the host's worktree list.
+    admin = main / '.git/worktrees/client'
+    admin.mkdir(parents=True)
+    (admin / 'HEAD').write_text('ref: refs/heads/client\n')
+    (admin / 'commondir').write_text('../..\n')
+    (admin / 'gitdir').write_text(str(client / '.git') + '\n')
+    (client / '.git').write_text(f'gitdir: {admin}\n')
+    assert external_item(client)['state'] == 'ready'
+    monkeypatch.setenv('GIT_COMMON_DIR', str(main / '.git'))
+    (admin / 'gitdir').write_text(str(main / '.git'))
+    assert external_item(client)['state'] == 'waits-on'
+    (client / '.git').unlink()
+    assert external_item(client)['state'] == 'waits-on'
+    trap = tmp_path / 'git'
+    trap.write_text('#!/bin/sh\ntouch "$HOME/invoked"\nexit 1\n')
+    trap.chmod(0o755)
+    monkeypatch.setenv('HOME', str(tmp_path))
+    monkeypatch.setenv('PATH', str(tmp_path) + ':/usr/bin')
+    assert external_item(client, '--no-history')['state'] == 'waits-on'
+    assert not (tmp_path / 'invoked').exists()
+
+
+@pytest.mark.parametrize('bad', ['work', '3-done', '2026-11', '1000-api', 'plan.md',
+                                 'missing', 'invalid', 'oversize', 'unsupported', 'unfiled', 'invalid-month'])
+def test_unsafe_snapshot_cannot_clear_wait(tmp_path, monkeypatch, bad):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    plan = schema / 'work/3-done/2026-11/1000-api/plan.md'
+    plan.parent.mkdir(parents=True)
+    plan.write_text(DONE)
+    if bad == 'missing':
+        plan.unlink()
+    elif bad == 'invalid':
+        plan.write_bytes(b'# \xff')
+    elif bad == 'oversize':
+        plan.write_text(DONE + 'a' * 1048576)
+    elif bad == 'unsupported':
+        (schema / 'work/5-pending').mkdir()
+    elif bad == 'unfiled':
+        archive = schema / 'work/4-dropped/unfiled'
+        archive.mkdir(parents=True)
+        (archive / '1000-api.md').write_text(DONE)
+    elif bad == 'invalid-month':
+        (schema / 'work/3-done/2026-13/1000-api').mkdir(parents=True)
+    else:
+        path = next(p for p in (plan, *plan.parents) if p.name == bad)
+        escaped = path.rename(tmp_path / 'escaped')
+        path.symlink_to(escaped)
+    item = external_item(client, '--no-history')
+    assert item['state'] == 'waits-on' and item['external_dependencies'][0]['status'] == 'unavailable'
+
+
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_live_external_wait_does_not_change_static_order(tmp_path, monkeypatch, args):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    trap = schema / '.bc-agent/scripts/work_index.py'
+    trap.parent.mkdir(parents=True)
+    trap.write_text(f'open("{tmp_path}/executed", "w").close()')
+    (schema / '.bc-agent/work-index.toml').write_text('not valid TOML')
+    work = client / 'work'
+    (work / 'order.md').write_text('1. 025-dashboard-data\n2. 030-waiting\n')
+    assert run(client).returncode == 0
+    before = snapshot(client)
+    plan = schema / 'work/1-ready/1000-api/plan.md'
+    plan.parent.mkdir(parents=True)
+    plan.write_text('# Producer\nBlocked by: nothing\n')
+    for folder, expected in [('1-ready', 'waits-on'), ('3-done/2026-12', 'ready'), ('2-active', 'waits-on')]:
+        destination = schema / 'work' / folder / '1000-api'
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        plan = plan.parent.rename(destination) / 'plan.md'
+        item = external_item(client, *args)
+        assert item['state'] == expected
+        assert item['waits_on'] == item['blockers'] == []
+        assert item['header']['blocked_by'] == 'schema:1000-api, schema:1000-api'
+        assert item['rank'] == item['order'] == 2
+        assert snapshot(client) == before
+        assert run(client, '--check', '--verbose', '--no-history').returncode == 0
+    registry.unlink()
+    assert run(client, '--place').returncode == run(client).returncode == 0
+    assert snapshot(client) == before and not (tmp_path / 'executed').exists()
+
+
+def test_mixed_local_and_qualified_edges_keep_precedence(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    local = client / 'work/1-planned/030-waiting.md'
+    local.write_text('# Client\nBlocked by: 025-dashboard-data, schema:1000-api, client:030-waiting\n')
+    active = client / 'work/2-active/025-dashboard-data/plan.md'
+    active.write_text(ACTIVE.replace('001-base', '001-base, schema:1000-api').replace(
+        'Kind: feature', 'Held by: pi 1234 since 2026-11-25 16:00 UTC'))
+    data = json.loads(run(client, '--json', '--no-history').stdout)
+    waiting, held = data['items'][:2]
+    assert waiting['waits_on'] == waiting['blockers'] == ['025-dashboard-data']
+    assert [edge['status'] for edge in waiting['external_dependencies']] == ['missing', 'cycle']
+    assert held['state'] == 'held' and held['external_dependencies'][0]['status'] == 'missing'
+
+
+@given(st.lists(st.tuples(st.integers(0, 99999), st.text(st.characters(exclude_characters=',:/ ', exclude_categories=('C', 'Z')), min_size=1, max_size=12)),
+                min_size=1, max_size=10))
+def test_declarations_preserve_local_names_and_first_occurrence(values):
+    names = [f'{number:03}-{slug}' for number, slug in values] + ['012-version-1.2', '003-café', '012-c++']
+    names += [f'v2-api:{name}' for name in names
+              if '\\' not in name and name.partition('-')[2] not in ('.', '..')]
+    expected = []
+    for name in names:
+        if name not in expected:
+            expected.append(name)
+    raw = ', '.join(names + names)
+    assert WORK_INDEX.blocker_names(raw) == expected
+    for invalid in [',', ', nothing', ', :001-a', ', api:001-x/..']:
+        with pytest.raises(WORK_INDEX.StageError):
+            WORK_INDEX.blocker_names(raw + invalid)
+
+
+@pytest.mark.parametrize('missing, done', [('002-missing', '001-base'),
+                                           ('schema:002-missing', 'schema:1000-api')])
+def test_duplicate_open_names_keep_their_own_waits(tmp_path, monkeypatch, missing, done):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    (client / 'work/1-planned/030-waiting.md').write_text(f'# Waiting\nBlocked by: {missing}\n')
+    (client / 'work/2-active/030-waiting.md').write_text(f'# Active\nBlocked by: {done}\n')
+    data = json.loads(run(client, '--json', '--no-history').stdout)
+    waiting, active = [item for item in data['items'] if item['name'] == '030-waiting']
+    assert waiting['state'] == 'waits-on'
+    if ':' in missing:
+        assert waiting['external_dependencies'][0]['target'] == missing
+        assert active['external_dependencies'][0]['target'] == done

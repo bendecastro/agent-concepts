@@ -63,9 +63,10 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
 | `history` | creation, lifecycle moves and step ticks, oldest first; Git source and limits below | best-effort |
 | `state` | current disposition, using the precedence below; unlike `folder`, it includes markers and unresolved blockers | stable |
-| `waits_on` | direct `Blocked by:` names of open items, deduplicated in header order | best-effort |
-| `blockers` | all open items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
-| `unblocks` | direct open dependents, sorted by name and excluding the item itself | best-effort |
+| `external_dependencies` | direct qualified references on open items, when present (below) | stable |
+| `waits_on` | direct `Blocked by:` names of open local items, deduplicated in header order | best-effort |
+| `blockers` | all open local items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
+| `unblocks` | direct open local dependents, sorted by name and excluding the item itself | best-effort |
 | `order` | 1-based position among recognized open names in `work/order.md`, or `null` if unlisted, shelved or closed; not the literal list numeral | best-effort |
 | `rank` | 1-based row number in the generated work table, calculated from the working tree; `null` for shelved and closed items, or for all items when the table cannot be calculated (see `warnings`) | best-effort |
 | `progress` | object with `done` (checked) and `total` (all) top-level checkboxes under `## Steps`, as in the table; both `0` with no steps | stable |
@@ -89,6 +90,26 @@ For other open items, including restored drafts, the first match wins:
 5. A ready item → `ready`; otherwise → `draft`.
 
 The graph fields are empty for closed items. `state: "waits-on"` can occur with an empty `waits_on`: dropped and unknown names are visible in `header.blocked_by` but not in the graph, and a missing or empty `Blocked by:` line gives `header.blocked_by: null`. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
+
+## Direct external dependencies
+
+Local queues need no registry. To look up another project's work, manually create `$XDG_STATE_HOME/agent-concepts/projects.json` (default `$HOME/.local/state/agent-concepts/projects.json`) outside the repositories. Replace these examples with absolute checkout roots, not their `work/` directories:
+
+```json
+{"version":1,"projects":{"client":"/projects/client","schema":"/projects/schema"}}
+```
+
+Register each canonical directory once. Keys are lowercase ASCII letters and digits with single internal hyphens. Duplicate keys, aliases and unsupported versions invalidate the registry. The reader neither creates it nor consults repository overrides. It matches the consuming directory, not the `project` display name. A linked checkout can use its registered main checkout's identity after Git verification, but reads its own local queue. With `--no-history`, an unregistered checkout cannot borrow an identity.
+
+For example, write `Blocked by: 012-local, schema:1000-api` in `client` and run `python3 .bc-agent/scripts/work_index.py --json` there. Use exact full names (three or more digits, a hyphen and a slug), not paths or numbers alone. `nothing` stands alone. Both JSON modes preserve the declaration and return distinct qualified references in first-seen order on the open item, for example:
+
+```json
+{"external_dependencies":[{"target":"schema:1000-api","direct":true,"status":"open","path":["client:030-ui","schema:1000-api"],"reason":"Item still open"}]}
+```
+
+`path` starts at the source when its identity is known, otherwise only the target is shown. Display `reason`; branch on `status`. Only `done` (one exact, readable completed item) clears this wait. `open`, `dropped`, `missing`, `ambiguous`, `unavailable` and `cycle` (a qualified self-reference) do not. An unresolved reference changes ready or draft to `waits-on` even with empty local arrays; higher-priority states remain visible. Static checking validates syntax offline. Table order, placement and local graph fields ignore external edges.
+
+Read again after upstream changes: reopening, renaming or deleting the item can restore the wait without a local edit. Treat a qualified header without matching records as unknown, **not** satisfied: older readers of versions 1–3 may lack this additive field. This lookup covers direct declarations only. It reads lifecycle data, not foreign Git history, configuration or scripts, and grants no permission to run work. Unsafe or unsupported layouts and exceeded read limits (50,000 entries, 1 MiB per plan, 16 MiB per project) report `unavailable`.
 
 ## Header lines (`header`)
 

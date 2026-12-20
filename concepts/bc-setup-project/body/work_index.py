@@ -15,7 +15,8 @@ After placement, run without flags to regenerate work/README.md before --check.
 
 Shelved items are open dependencies, listed separately and never ranked or placed.
 Every open item needs `Blocked by:` with full item names (`012-search-ranking`,
-comma-separated) or `nothing`. A `Stage:` line is optional; an unknown stage
+optionally qualified as `project:012-search-ranking`, comma-separated) or
+`nothing`. A `Stage:` line is optional; an unknown stage
 is an error. `Kind:`, `Needs owner:` and `Changes UI:` are optional free text.
 Readiness comes from `1-ready/`; `1-drafts/` is not ready. An item in `1-ready/`
 cannot be `Kind: map` or have `Waiting on owner:` or `Replanning:`. Remove
@@ -83,9 +84,11 @@ import json
 import os
 import posixpath
 import re
+import stat
 import subprocess
 import sys
 from collections import Counter
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
@@ -319,8 +322,22 @@ def split_item_header(text: str) -> tuple[str, str]:
     return text[:end], text[end:]
 
 
+PROJECT_KEY = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+LOCAL_ITEM = re.compile(rf"{ITEM_PREFIX}[^\s/:,]+")
+
+
 def blocker_names(blocked: str | None) -> list[str]:
-    return [] if not blocked or blocked == "nothing" else [b.strip() for b in blocked.split(",") if b.strip()]
+    if not blocked or blocked == "nothing":
+        return []
+    names = list(dict.fromkeys(b.strip() for b in blocked.split(",")))
+    for name in names:
+        key, colon, item = name.rpartition(":")
+        if not LOCAL_ITEM.fullmatch(item):
+            raise StageError("invalid Blocked by declaration")
+        if colon and (not PROJECT_KEY.fullmatch(key) or "\\" in item or not item.isprintable()
+                      or item.partition("-")[2] in (".", "..")):
+            raise StageError("invalid Blocked by declaration")
+    return names
 
 
 def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> dict:
@@ -362,7 +379,10 @@ def read_item(work: Path, folder: str, name: str, stages: tuple[str, ...]) -> di
                          "remove the ready line until bc-draft-to-ready has replanned the item")
     marker = ((", replanning" if replanning else "") + (", waiting on owner" if waiting else "")
               or (", ready for agent" if legacy and ready else ""))
-    blockers = blocker_names(blocked)
+    try:
+        blockers = [b for b in blocker_names(blocked) if ":" not in b]
+    except StageError as error:
+        raise StageError(f"{rel}: {error}") from error
     return {
         "blockers": blockers,
         "stage": stage, "kind": kind, "name": name.removesuffix(".md"), "path": rel, "folder": folder_label(folder),
@@ -1329,7 +1349,180 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
-def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> tuple[str, str] | None:
+def project_registry() -> dict[str, Path]:
+    def unique(pairs):
+        data = dict(pairs)
+        if len(data) != len(pairs):
+            raise ValueError
+        return data
+
+    state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+    if not state.is_absolute():
+        raise ValueError
+    with (state / "agent-concepts/projects.json").open(encoding="utf-8") as file:
+        text = file.read(1048577)
+    if len(text) > 1048576:
+        raise ValueError
+    config = json.loads(text, object_pairs_hook=unique)
+    if (not isinstance(config, dict) or type(config.get("version")) is not int or config["version"] != 1
+            or not isinstance(config.get("projects"), dict)):
+        raise ValueError
+    roots = {}
+    for key, path in config["projects"].items():
+        if not PROJECT_KEY.fullmatch(key) or not isinstance(path, str) or not Path(path).is_absolute():
+            raise ValueError
+        try:
+            roots[key] = Path(path).resolve(strict=True)
+        except (OSError, RuntimeError):
+            continue  # An offline registration cannot identify a checkout.
+    if len(set(roots.values())) != len(roots):
+        raise ValueError
+    return roots
+
+
+def consumer_key(root: Path, roots: dict[str, Path], no_history: bool) -> str | None:
+    direct = next((key for key, path in roots.items() if root == path), None)
+    if no_history or not (root / ".git").is_file():
+        return direct
+    # Only ask Git in the invoking checkout. Environment overrides are not identity evidence.
+    result = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--show-toplevel",
+                             "--git-common-dir", "--git-dir"], cwd=root, capture_output=True, text=True,
+                            env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+    if result.returncode:
+        return direct
+    top, common, admin = map(Path, result.stdout.splitlines())
+    main = next((key for key, path in roots.items() if path / ".git" == common), None)
+    if not main:
+        return direct
+    if (direct or top != root or admin.parent != common / "worktrees" or admin.is_symlink()
+            or (root / ".git").is_symlink() or common.is_symlink()):
+        return None
+    backlink = (admin / "gitdir").read_text().rstrip("\n")
+    return main if (admin / backlink).resolve(strict=True) == root / ".git" else None
+
+
+@contextmanager
+def external_directory(name, parent=None):
+    fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+    try:
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def external_snapshot(root: Path, targets: set[str]) -> dict[str, str]:
+    """Index directory entries, not paths constructed from declarations."""
+    found = {}
+    remaining = 50_000
+    bytes_left = 16 * 1024 * 1024
+
+    def entries_at(fd):
+        nonlocal remaining
+        with os.scandir(fd) as entries:
+            for entry in entries:
+                remaining -= 1
+                if remaining < 0 or entry.is_symlink():
+                    raise ValueError
+                yield entry
+
+    def scan(fd, status, archive=False):
+        for entry in entries_at(fd):
+            directory = entry.is_dir(follow_symlinks=False)
+            if archive and directory and (MONTH.fullmatch(entry.name) or not ITEM_NAME.match(entry.name)):
+                if not MONTH_FOLDER_RE.fullmatch(entry.name):
+                    raise ValueError
+                with external_directory(entry.name, fd) as month:
+                    scan(month, status)
+                continue
+            name = entry.name.removesuffix(".md")
+            if name not in targets:
+                continue
+            if directory and entry.name == name:
+                with external_directory(entry.name, fd) as item:
+                    check_plan(item, "plan.md")
+            elif entry.name.endswith(".md") and entry.is_file(follow_symlinks=False):
+                check_plan(fd, entry.name)
+            else:
+                raise ValueError
+            found[name] = "ambiguous" if name in found else status
+
+    def check_plan(fd, filename):
+        nonlocal bytes_left
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(filename, flags, dir_fd=fd), "rb") as plan:
+            if not stat.S_ISREG(os.fstat(plan.fileno()).st_mode):
+                raise ValueError
+            data = plan.read(1048577)
+            bytes_left -= len(data)
+            if bytes_left < 0 or len(data) > 1048576 or not re.match(r"# [^\s]", data.decode("utf-8")):
+                raise ValueError
+
+    with external_directory(root) as project, external_directory("work", project) as work:
+        stages = {folder: "open" for folder in OPEN_FOLDERS}
+        stages.update({"3-done": "done", "4-dropped": "dropped"})
+        supported = False
+        for entry in entries_at(work):
+            if entry.is_dir(follow_symlinks=False) and re.match(r"[0-9]+-", entry.name) and entry.name not in stages:
+                raise ValueError
+            if entry.name in stages:
+                supported = True
+                status = stages[entry.name]
+                with external_directory(entry.name, work) as stage:
+                    scan(stage, status, status != "open")
+        if not supported:
+            raise ValueError
+    return found
+
+
+EXTERNAL_REASONS = {
+    "done": "Unique completed item", "open": "Item still open", "dropped": "Item dropped",
+    "missing": "Exact item not found", "ambiguous": "Multiple lifecycle records",
+    "unavailable": "Cannot verify registered project or work data", "cycle": "Item depends on itself",
+}
+
+
+def direct_dependencies(work: Path, declarations: list[tuple[dict, list[str]]], no_history: bool) -> dict[str, list[dict]]:
+    targets = {}
+    for _, names in declarations:
+        for name in names:
+            key, colon, item = name.partition(":")
+            if colon:
+                targets.setdefault(key, set()).add(item)
+    if not targets:
+        return {}
+    snapshots = {}
+    consumer = None
+    try:
+        roots = project_registry()
+        consumer = consumer_key(work.resolve().parent, roots, no_history)
+    except (OSError, ValueError, RuntimeError):
+        pass
+    if consumer:
+        for key, wanted in targets.items():
+            if key in roots:
+                try:
+                    root = work.resolve().parent if key == consumer else roots[key]
+                    snapshots[key] = external_snapshot(root, wanted)
+                except (OSError, ValueError):
+                    continue
+    records = {}
+    for record, names in declarations:
+        source = record["name"]
+        for target in names:
+            key, colon, item = target.partition(":")
+            if not colon:
+                continue
+            path = [f"{consumer}:{source}", target] if consumer else [target]
+            status = snapshots[key].get(item, "missing") if key in snapshots else "unavailable"
+            if consumer == key and source == item:
+                status = "cycle"
+            reason = EXTERNAL_REASONS[status] if consumer else "Check projects.json and register this checkout"
+            records.setdefault(record["path"], []).append({"target": target, "direct": True, "status": status,
+                                                   "path": path, "reason": reason})
+    return records
+
+
+def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...], *, no_history: bool = False) -> tuple[str, str] | None:
     open_items = [item for item in items if item["folder"] not in ("done", "dropped")]
     open_names = {item["name"]: item for item in open_items}
     closed = closed_names(work)
@@ -1350,12 +1543,24 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...]) -> tu
                 ranks = {item["name"]: rank for rank, item in enumerate(rows, 1)}
             except (WorkIndexError, OSError, UnicodeDecodeError, RecursionError) as error:
                 ordering_error = ("README.md", str(error))
-    outgoing = {}
+    declarations = []
     for item in open_items:
         raw = item["header"]["blocked_by"]
-        names = list(dict.fromkeys(blocker_names(raw)))
-        outgoing[item["name"]] = names
-        unresolved = raw != "nothing" and (not names or any(name not in done_names for name in names))
+        try:
+            names = blocker_names(raw)
+        except StageError:
+            names = []
+        declarations.append((item, names))
+    external = direct_dependencies(work, declarations, no_history)
+    outgoing = {}
+    for item, names in declarations:
+        name = item["name"]
+        unresolved = item["header"]["blocked_by"] != "nothing" and not names
+        outgoing[name] = [n for n in names if ":" not in n]
+        unresolved |= any(n not in done_names for n in outgoing[name])
+        if edges := external.get(item["path"]):
+            item["external_dependencies"] = edges
+            unresolved |= any(edge["status"] != "done" for edge in edges)
         if item["state"] in ("ready", "draft") and unresolved:
             item["state"] = "waits-on"
     waits, dependents = dependency_maps(outgoing)
@@ -1373,7 +1578,7 @@ def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None
     closeout = policy is not None
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
-    ordering_error = open_work_data(work, items, stages)
+    ordering_error = open_work_data(work, items, stages, no_history=no_history)
     head = branch = None
     if not no_history:
         work_history(work, items)

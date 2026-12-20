@@ -52,3 +52,21 @@ def test_parked_item_is_not_checked(tmp_path, script, header):
     result = check(tmp_path, script, header)
     assert result.returncode == 0, result.stderr
     assert "Dependencies" not in result.stderr
+
+
+@pytest.mark.parametrize('value', [
+    'api-v2:1000-schema', ':001-a', 'api:', 'A:001-a', '-a:001-a', 'a-:001-a',
+    'a_b:001-a', 'a:001', 'a:01-x', 'a:001-', 'a:001-x:y', 'a:001-x/../z',
+    r'a:001-x\z', 'a:001-..', 'a:001-x,', ',a:001-x', 'nothing,a:001-x',
+])
+def test_qualified_blocker_syntax_is_offline(tmp_path, value):
+    script = SCRIPTS[0]
+    check(tmp_path, script, '')
+    work = tmp_path / 'work'
+    (work / '1-planned/001-thing.md').write_text(plan('').replace('nothing', value))
+    result = subprocess.run([sys.executable, str(script), '--check', '--no-history', str(work)],
+                            capture_output=True, text=True)
+    if value == 'api-v2:1000-schema':
+        assert result.returncode == 0, result.stderr
+    else:
+        assert result.returncode == 1 and 'invalid Blocked by' in result.stderr

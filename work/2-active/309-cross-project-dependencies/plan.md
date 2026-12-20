@@ -11,7 +11,10 @@ Planned: bc-draft-to-ready 2026-12-20
 Plan review: Astra reviewer and re-reviewer, approved after explicit state-review prerequisites
 Dependencies: none new
 Who else runs this: A service waiting on a schema project sees the exact missing upstream item. A standalone documentation site with no registry retains its current queue.
+Rounds: 2 blocking reviews, 0 replans
 Planned by: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: One portable dependency declaration for humans and automation → extend the existing index, not a second scheduler or an always-running service.
 Settled:
 - 2026-12-20: Shared local registry, upstream done only, unresolved means blocked. Support mixed edges, transitive and reverse discovery, cycles and dashboard visibility. Resolve before Sequence. Execution is separate.
@@ -26,7 +29,17 @@ See [requirements.md](requirements.md) for stories, state model, interface, clie
 - [x] 1. Review the state model. Blocked by: nothing. Stories: 1–5. Done when an independent reader approves identity, closure, partial results, mixed versions and claim timing against the table. Out of scope: implementation.
   Review: approved by bc-drain-reviewer 2026-12-20
   Gate: pass no code gate needed at 1705cc55 2026-12-20
-- [ ] 2. Resolve a direct external blocker. Blocked by: Review the state model. Stories: 1, 2, 5. Extend the canonical standalone reader, reference and registry example. Done when a two-project CLI fixture moves from waiting to eligible and back without a local edit, wrong and unavailable identities fail closed and local validation, order and checks remain portable. Out of scope: transitive foreign paths and dispatch.
+- [x] 2. Resolve a direct external blocker. Blocked by: Review the state model. Stories: 1, 2, 5. Extend the canonical standalone reader, reference and registry example. Done when a two-project CLI fixture moves from waiting to eligible and back without a local edit, wrong and unavailable identities fail closed and local validation, order and checks remain portable. Out of scope: transitive foreign paths and dispatch.
+  Gate: fail installed-copy equality at 269e6cbc 2026-12-20
+  Gate: pass copy refresh and direct checks at 269e6cbc 2026-12-20
+  Review: changes requested by spec 2026-12-20
+  Review: changes requested by standards 2026-12-20
+  Gate: pass 246 targeted checks at 269e6cbc 2026-12-20
+  Review: changes requested by spec 2026-12-20
+  Review: approved by standards 2026-12-20
+  Gate: pass 67 targeted checks at 269e6cbc 2026-12-20
+  Review: approved by spec 2026-12-20
+  Review: approved by standards 2026-12-20
 - [ ] 3. Explain both directions. Blocked by: Review the state model; Resolve a direct external blocker. Stories: 2, 3, 5. Done when live reads expose mixed paths, cycles and partial coverage, an explicit reverse lookup returns distinct affected items, and the published consumer fixtures prove the dashboard handoff below. Out of scope: edits to other repositories or an execution queue.
 - [ ] 4. Use the same result at planning and claim. Blocked by: Review the state model; Explain both directions. Stories: 1, 4, 5. Update setup/migration, planning, work-sync and delivery consumers as applicable. Done when a fresh install and upgrade agree on authoring, preflight, claim, resume and independent work, and each changed rule holds under its paired scenarios. Refresh this checkout through the supported scaffold path; record relationship impact, status, catalogue and log, run targeted tests and lint. Out of scope: upstream dispatch, release and automatic rewriting of existing items.
 
