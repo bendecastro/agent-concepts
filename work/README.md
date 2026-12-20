@@ -29,6 +29,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
 | 4 | [302-review-loop-stop-on-weaker-models](1-drafts/302-review-loop-stop-on-weaker-models.md) | draft | — | — | in the v0.17.0 stranger test on Haiku 5.5 low, the agent loaded `bc-code-review` but never opened `review-loops.md`, so after two blocking reviews on new seque… | — |
 | 5 | [304-design-interfaces-like-ben](1-drafts/304-design-interfaces-like-ben.md) | draft | — | — | People want to ask “What would Ben think of this interface?” or “Build this using Ben’s design language.” A personal preference should help choose between good… | 0/1 |
+| 6 | [305-project-work-sequence](1-drafts/305-project-work-sequence.md) | draft | — | 306-continue-work-sequence | A priority list cannot express “prepare this batch, deliver it in two sessions, then investigate and act on the findings”. | 0/1 |
+| 7 | [306-continue-work-sequence](1-drafts/306-continue-work-sequence.md) | draft | [305-project-work-sequence](1-drafts/305-project-work-sequence.md) | — | An agent needs to know which work was assigned, when to pick up edits and where to stop without treating a written intention as permission to act. | 0/1 |
 
 - [Ideas](0-ideas.md): 26, no review recorded
 - [Done](3-done/): 216

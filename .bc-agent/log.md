@@ -3542,3 +3542,6 @@ CLI regression RED then GREEN (9 repair cases; 18 targeted checks total). Readin
 
 ## [2026-12-20] ingest | 304-design-interfaces-like-ben
 Filed the approved Selective Generosity interview as a concept draft. An explicit standing preference can opt a user in without changing ordinary design work for everyone else. No concept changed or deployed.
+
+## [2026-12-20] ingest | Project Sequence and continuation
+Filed 305-project-work-sequence for portable project metadata and 306-continue-work-sequence for explicit continuation, session breaks and handoffs. Drafts only.
