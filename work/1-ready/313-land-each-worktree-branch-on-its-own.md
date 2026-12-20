@@ -12,7 +12,7 @@ Dependencies: none new
 Planned by: claude-code · claude-opus-5-5
 Weight: worktree removal stays provable after integration (three leftover worktrees seen once) → one sentence with its why in an existing paragraph of `bc-durable-subagents`; no new check, proof type or pressure test
 State model: none, instruction text only; it adds no stored state, writer or file, and the manifest fields it names (branch tips) are already recorded on receipt
-Plan review: pending
+Plan review: reviewer subagent (Claude Opus 5.5), approved 2026-12-20; its non-blocking notes applied
 Settled:
 - Owner, 2026-12-20: picked proposal 6 of the report.
 - Owner triage, 2026-12-20: keep as one sentence with a reading check; it happened once and cost three leftover worktrees, which does not justify a pressure test. It can land in one batch with 312-closeout-needs-named-before-the-move-to-done.
@@ -31,7 +31,7 @@ Settled:
 
 Agent judgment (2026-12-20, owner away):
 
-- **A recorded squash does not make its branches removable.** Evidence: `concepts/bc-using-git-worktrees/body/SKILL.md` line 63, "Superseded or squash-merged without that proof is unclear: keep it", and line 70, "a squash/rebase label is not proof"; the resolved-pick proof in `bc-safe-runs` line 58 matches one named commit "carrying the same change, differing only where a conflict was resolved", which a commit carrying several branches does not. Adding a squash proof to `bc-safe-runs` would be a new proof type, beyond the owner's "one sentence" triage, so the sentence records the tips for a later explicit discard and leaves the proofs unchanged.
+- **A recorded squash does not make its branches removable.** Evidence: `concepts/bc-using-git-worktrees/body/SKILL.md` line 63, "Superseded or squash-merged without that proof is unclear: keep it", and line 70, "a squash/rebase label is not proof"; the resolved-pick proof in `bc-using-git-worktrees` line 65 (to which `bc-safe-runs` line 58 points) matches one named commit "carrying the same change, differing only where a conflict was resolved", which a commit carrying several branches does not. Adding a squash proof to `bc-safe-runs` would be a new proof type, beyond the owner's "one sentence" triage, so the sentence records the tips for a later explicit discard and leaves the proofs unchanged.
 - **One sentence in `SKILL.md`, not `recovery.md` or `pi.md`.** Evidence: `body/recovery.md` line 9 and `body/pi.md` lines 158–159 already land a single recovered branch as its ordered range ("cherry-pick the ordered range"; "never cherry-pick TIP alone"); the incident was ordinary integration of several completed results, which the Secure-on-receipt paragraph governs.
 - **Reading check, as the owner's triage set it.** The `AGENTS.md` bar for a reading check is a one-sentence rule with one fixed action at a named moment; the squash allowance adds a recorded alternative, not a weighing, and the owner chose the reading check explicitly (`Settled:` above).
 
@@ -44,7 +44,7 @@ Relationships (`concepts/bc-durable-subagents/RELATIONSHIPS.md`):
 
 ## Steps
 
-- [ ] **Land each worktree branch on its own.** Add the sentence and its why from the requirements to the Secure-on-receipt paragraph of `concepts/bc-durable-subagents/body/SKILL.md`. Update the `bc-durable-subagents` → `bc-safe-runs` edge reason in `concepts/relationships.json` and regenerate with `python3 scripts/lint.py --write-relationships`. Records: a design-decision bullet in `concepts/bc-durable-subagents/CONCEPT.md` naming item 313, the private reflection report of 2026-12-20 as provenance, and the edge dispositions above; a dated reading-check note in its `test_status` comment and `tested:` date; `python3 scripts/lint.py --write-status`; one `CHANGELOG.md` `[Unreleased]` `### Changed` line; one `.bc-agent/log.md` entry (`## [<date>] implement | …`). `index.md` needs no change (no new concept, deploy state unchanged).
+- [ ] **Land each worktree branch on its own.** Blocked by: nothing. Add the sentence and its why from the requirements to the Secure-on-receipt paragraph of `concepts/bc-durable-subagents/body/SKILL.md`. Update the `bc-durable-subagents` → `bc-safe-runs` edge reason in `concepts/relationships.json` and regenerate with `python3 scripts/lint.py --write-relationships`. Records: a design-decision bullet in `concepts/bc-durable-subagents/CONCEPT.md` naming item 313, the private reflection report of 2026-12-20 as provenance, and the edge dispositions above; a dated reading-check note in its `test_status` comment and `tested:` date; `python3 scripts/lint.py --write-status`; one `CHANGELOG.md` `[Unreleased]` `### Changed` line; one `.bc-agent/log.md` entry (`## [<date>] implement | …`). `index.md` needs no change (no new concept, deploy state unchanged).
   Done when the sentence is in that paragraph with its why; a reading check is recorded against both `Who else runs this:` cases (a deliberate squash is allowed when recorded with each branch tip, and those worktrees are kept until explicit discard; a harness with no worktrees is outside the paragraph's scope) and against the `bc-safe-runs` proof wording; and `python3 scripts/lint.py` passes.
   Out of scope: a pressure test; a new or changed proof in `bc-safe-runs` or `bc-using-git-worktrees`; edits to `recovery.md`, `pi.md` or the loading skills.
 
