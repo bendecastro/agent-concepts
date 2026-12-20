@@ -50,7 +50,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   Done when:
   - Every fixture in requirements § 4 has run with the arms it names, on the configured pressure model, loading the changed bodies from the builder's worktree (never from live deploy links).
   - The blind arm follows AGENTS.md § Test: concept and skill directories hidden, prompt worded without the concept name, transcript searched for reads of the concept path.
-  - Grading uses the produced artifacts. Every treatment arm holds 2 of 2. Every effectiveness fixture other than (h)/(h2) shows a difference between arms, or was reworked once and its no-difference result is reported.
+  - Grading uses the produced artifacts. Every treatment arm holds 2 of 2. Every effectiveness fixture other than (h)/(h2) shows a difference between arms, or was reworked once and its no-difference result is reported; for (b), (b2) and (i) an unresolved no-difference result blocks this step.
   - Failures are tuned in the body per AGENTS.md § Tune and rerun.
   - Results go in `concepts/bc-design/tests/pressure-universal-and-accretion-results-<date>.md` and `concepts/bc-design-powerful-simplicity/tests/pressure-results-<date>.md`.
   - Both concepts' test frontmatter is updated and `python3 scripts/lint.py --write-status` is run.
