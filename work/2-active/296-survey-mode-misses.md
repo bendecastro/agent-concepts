@@ -58,7 +58,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Next agent:
   - Replan the step's scope: tighten survey.md's "may" (intake draft becomes a map step by merge plus drop) or accept in-place conversion, and decide whether map-mode.md's tracker form and survey step 4's `git mv` for header-only edits come into scope; possibly land the sandbox stub as its own step. Restore the bundle, rerun j, j-away, ready-away and c.
   Recovery: machine-local bundle captured and validated (round-trip tree 9c485fa2); worktree kept until closeout.
-  Owner decision 2026-12-20 (triage of open items): land the round 5 wording, the c fixture change and the sandbox `pi` stub as built, with no round 6. In-place conversion of the intake draft in j is accepted; the j-away and ready-items away rows stay as recorded misses and, with c's ready leg, are ideas lines. The concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
+  Owner decision 2026-12-20 (triage of open items): land the round 5 wording, the c fixture change and the sandbox `pi` stub as built, with no round 6. In-place conversion of the intake draft in j is accepted; the ready-items away row stays as a recorded miss and, with c's ready leg, is an ideas line; j-away was graded against a wrong criterion (Requirement 7 asked for a map issue, which `map-mode.md` forbids) and is to be regraded, also an ideas line. The concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
