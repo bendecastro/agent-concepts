@@ -2989,6 +2989,44 @@ def _migrate_waiting_rule(text: str) -> str:
     return text[:heading.end()] + work + rest[end:]
 
 
+def repair_work_layout(root: Path, archetype: str, date: str, dry_run: bool) -> int:
+    vault = root / ".bc-agent"
+    agents = vault / "AGENTS.md"
+    work = root / "work"
+    index = work / "README.md"
+    drafts, ready = work / "1-drafts", work / "1-ready"
+    if any(path.is_symlink() for path in (vault, agents, work, drafts, ready, index)):
+        print("ERROR: refusing to repair through symlinks.")
+        return 1
+    if vault.exists() and not vault.is_dir():
+        print("ERROR: .bc-agent is not a directory.")
+        return 1
+    if agents.exists():
+        if agents.is_file() and _has_layout_table(agents.read_text(errors="replace")):
+            print(".bc-agent/AGENTS.md already has a role table; nothing changed.")
+            return 0
+        print("ERROR: existing .bc-agent/AGENTS.md needs manual review; nothing changed.")
+        return 1
+    if (work / "1-planned").exists():
+        print("ERROR: legacy work/1-planned exists; see --migrate-work-layout.")
+        return 1
+    text = index.read_text(errors="replace") if index.is_file() else ""
+    start, end = text.find("<!-- work-index:start -->"), text.find("<!-- work-index:end -->")
+    if not (drafts.is_dir() and ready.is_dir() and 0 <= start < end):
+        print("ERROR: expected work/1-drafts/, work/1-ready/ and a marked index in work/README.md.")
+        return 1
+    if dry_run:
+        print("Would create .bc-agent/AGENTS.md only.")
+        return 0
+    targets = visible_targets(root, root.name, date, archetype)
+    content = next(text for path, text, _ in targets if path == agents)
+    vault.mkdir(exist_ok=True)
+    with agents.open("x", encoding="utf-8") as output:
+        output.write(content)
+    print("Created .bc-agent/AGENTS.md. Review the role paths and project rules before draining.")
+    return 0
+
+
 def run_migrate_work_layout(root: Path, apply: bool) -> int:
     from work_index import (LEGACY_READY, READY_LINE, WorkIndexError, closed_item_month, entries,
                             open_item_locations, split_item_header)
@@ -3251,6 +3289,8 @@ def main() -> int:
                     help="code/ops/hybrid: add the GitHub Actions gate workflow even without an existing one")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
     migrations = ap.add_mutually_exclusive_group()
+    migrations.add_argument("--repair-work-layout", action="store_true",
+                            help="restore only missing .bc-agent/AGENTS.md for an indexed split layout")
     migrations.add_argument("--move-glossary", action="store_true",
                             help="move glossary.md to docs/ and update references; preview with --dry-run")
     migrations.add_argument("--migrate-work-layout", action="store_true",
@@ -3272,6 +3312,12 @@ def main() -> int:
     if not root.is_dir():
         print(f"ERROR: root is not a directory: {root}")
         return 1
+    if args.repair_work_layout:
+        if args.apply or args.force or args.force_root or args.add_github_actions or args.allow_earlier_layout:
+            ap.error("--repair-work-layout cannot be combined with other write options")
+        if args.archetype and args.archetype not in VISIBLE_ARCHETYPES:
+            ap.error("--repair-work-layout requires a code, ops or hybrid archetype")
+        return repair_work_layout(root, args.archetype or "code", args.date, args.dry_run)
     if args.move_glossary:
         if args.apply or args.add_github_actions:
             ap.error("--move-glossary does not take --apply or --add-github-actions")
@@ -3281,7 +3327,7 @@ def main() -> int:
             ap.error("choose --dry-run or --apply, not both")
         return run_migrate_work_layout(root, args.apply)
     if args.slug is None:
-        ap.error("--slug is required except with --migrate-work-layout or --move-glossary")
+        ap.error("--slug is required except with --migrate-work-layout, --repair-work-layout or --move-glossary")
     slug = args.slug.strip()
     if not slug or slug != slug.lower() or " " in slug:
         print(f"ERROR: slug must be lower-case kebab with no spaces: {slug!r}")

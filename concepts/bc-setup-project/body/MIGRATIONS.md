@@ -11,6 +11,22 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Restore a missing work role table
+
+When `work/1-drafts/` and `work/1-ready/` exist and `work/README.md` contains the
+`work-index:start` and `work-index:end` markers, restore a missing `.bc-agent/AGENTS.md`
+from the project root without running full setup:
+
+```sh
+python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/scaffold.py" --root "$PWD" --repair-work-layout
+```
+
+Add `--dry-run` to preview or `--archetype ops` or `--archetype hybrid` for those layouts
+(default `code`). This creates only the standard project protocol, including the Where
+things go table. Review the paths and work rules against local conventions before retrying.
+Existing instructions are never replaced: merge a missing table manually if the file exists.
+For `work/1-planned/`, see [Drafts and ready work folders](#drafts-and-ready-work-folders).
+
 ## Shelved work
 
 Arrived in: 0.16.8

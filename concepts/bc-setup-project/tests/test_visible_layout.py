@@ -1176,3 +1176,64 @@ def test_move_glossary_updates_role_and_tracked_links(tmp_path):
     assert _module().parse_where_things_go(agents)['glossary'] == 'docs/glossary.md'
     assert '`../docs/glossary.md`' in (tmp_path / '.bc-agent/references/teach-skill.md').read_text()
     assert '--move-glossary' not in _run(tmp_path, 'hybrid')
+
+
+def test_repair_work_layout_only_restores_missing_instructions(tmp_path):
+    command = [sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--repair-work-layout']
+    agents = tmp_path / '.bc-agent/AGENTS.md'
+    agents.parent.mkdir()
+    (tmp_path / 'AGENTS.md').write_text('Local rules\n')
+    work = tmp_path / 'work'
+    (work / '1-drafts').mkdir(parents=True)
+    (work / '1-ready').mkdir()
+    (work / 'README.md').write_text('<!-- work-index:start -->\n<!-- work-index:end -->\n')
+
+    def snapshot():
+        return {p.relative_to(tmp_path): p.read_bytes() if p.is_file() else None
+                for p in tmp_path.rglob('*')}
+
+    before = snapshot()
+    subprocess.run([*command, '--dry-run'], check=True)
+    assert snapshot() == before
+    subprocess.run(command, check=True)
+    assert '## Where things go\n' in agents.read_text()
+    assert '| work-ready | `work/1-ready/` |' in agents.read_text()
+    assert snapshot() == {**before, Path('.bc-agent/AGENTS.md'): agents.read_bytes()}
+    agents.write_text(agents.read_text() + 'Local amendments\n')
+    repaired = snapshot()
+    subprocess.run(command, check=True)
+    assert snapshot() == repaired
+
+
+@pytest.mark.parametrize('defect', [
+    '1-drafts', '1-ready', '1-planned', 'unmarked', 'reversed', 'symlink', 'custom', 'vault-file',
+])
+def test_repair_work_layout_refuses_unsafe_targets(tmp_path, defect):
+    work = tmp_path / 'work'
+    work.mkdir()
+    for folder in ('1-drafts', '1-ready'):
+        if folder != defect:
+            (work / folder).mkdir()
+    if defect == '1-planned':
+        (work / defect).mkdir()
+    index = '<!-- work-index:start -->\n<!-- work-index:end -->\n'
+    if defect == 'reversed':
+        index = '<!-- work-index:end -->\n' + index
+    (work / 'README.md').write_text('Notes' if defect == 'unmarked' else index)
+    vault = tmp_path / '.bc-agent'
+    if defect == 'symlink':
+        vault.symlink_to(work, target_is_directory=True)
+    elif defect == 'vault-file':
+        vault.write_text('Not a directory')
+    else:
+        vault.mkdir()
+    agents = vault / 'AGENTS.md'
+    if defect == 'custom':
+        agents.write_text('Local rules')
+    result = subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(tmp_path), '--repair-work-layout'],
+                            capture_output=True, text=True)
+    assert result.returncode == 1 and 'ERROR:' in result.stdout
+    if defect == 'custom':
+        assert agents.read_text() == 'Local rules'
+    else:
+        assert not agents.exists()

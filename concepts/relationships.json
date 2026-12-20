@@ -594,9 +594,9 @@
       "to": "bc-setup-project",
       "relation": "hands_off",
       "required": true,
-      "when": "the project still uses the legacy work-planned layout",
+      "when": "the project still uses the legacy work-planned layout or a work-item stop finds a missing protocol in an indexed split layout",
       "source": "concepts/bc-ready-to-done/body/SKILL.md#choose-the-source",
-      "reason": "Stops before choosing a source or claiming anything and directs the owner to the scaffold's --migrate-work-layout mode rather than guessing item readiness."
+      "reason": "Directs the owner to --migrate-work-layout for legacy work or --repair-work-layout for missing instructions, without guessing readiness or repairing during a drain."
     },
     {
       "from": "bc-draft-to-ready",

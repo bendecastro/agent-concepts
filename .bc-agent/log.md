@@ -3535,3 +3535,7 @@ Owner-reviewed (HTML diff, tuicr, Hunk): plain wording for the renamed pipeline 
 
 ## [2026-12-18] deploy | v0.17.0 released
 Tag v0.17.0, npm next then latest (owner option a after a same-model 0.16.8 baseline showed the stranger review-loop miss predates this release). Draft 302 filed for the weaker-model stop rule.
+
+## [2026-12-20] implement | 303 repair a missing work role table
+`bc-setup-project --repair-work-layout` selects only the standard protocol for an indexed split layout. `bc-ready-to-done` reports the command at the missing-protocol stop; no change to source eligibility, claim rules, table format or other consumers.
+CLI regression RED then GREEN (9 repair cases; 18 targeted checks total). Reading check: the diagnostic command matched the migration guide and created only the missing protocol on two successive invocations. Not deployed.
