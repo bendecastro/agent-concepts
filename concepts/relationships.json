@@ -96,9 +96,9 @@
       "to": "bc-ready-to-done",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "generated execution guidance for vault archetypes or shelf moves in visible layouts",
+      "when": "generated execution guidance for vault archetypes or shelf moves and qualified waits in visible layouts",
       "source": "concepts/bc-setup-project/body/scaffold.py",
-      "reason": "Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing."
+      "reason": "Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Visible work-item rules require fresh external clearance through active recovery and closeout. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing."
     },
     {
       "from": "bc-setup-project",
@@ -230,7 +230,7 @@
       "relation": "loads",
       "required": true,
       "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
-      "reason": "Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown."
+      "reason": "Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown. Carries exact external prerequisites or unresolved identity evidence to item planning."
     },
     {
       "from": "bc-draft-to-ready",
@@ -605,7 +605,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-ready-to-done/CONCEPT.md",
-      "reason": "Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. Before publishing or closing out a work-item drain it reads `work_index.py --json --no-history` (each item's `name`, `folder`, `state`, `header.blocked_by`, `waits_on`, `progress`, `steps`, `header.held_by` and `replanning`) to account for every item of the original requested set. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate."
+      "reason": "Excludes work-shelved from pickup and reassesses the target path and ownership before promotion. Resolves work stage folders and the ideas file in the scaffolded table, moves work items under its work-item rules, and on the work-item source uses work-ready for pickup and work-drafts for parking, reads and writes the `Waiting on owner:`, `Replanning:` (distinguishing `decides: owner` vs `decides: agent`), `Plan review:` and `Rounds:` lines and Replan notes, treats a recorded eligible owner delegation as the owner's answer before clearing a decision wait and preserves the readiness bar for promotion via `git mv` and `work_index.py --place`, writes and removes the `Held by:` line, writes the `Built by:` and `Reviewed by:` lines when a step lands, and records the steps' `Review:` and `Gate:` lines in the formats of its work-item rules, with its builder ticking each step and its driver writing the results as the rules' one-writer rule says, pastes a measured `Spent:` line when finishing an item, following the project’s close-out rules when the script is absent or reports `not measured`, omitting the line if they say nothing, and reruns the work index script. Before publishing or closing out a work-item drain it reads `work_index.py --json --no-history` (each item's `name`, `folder`, `state`, `header.blocked_by`, `waits_on`, `progress`, `steps`, `header.held_by` and `replanning`) to account for every item of the original requested set. At stop it uses the optional `--ideas-reminder` line, leaving the due rule to the script. Sibling path coverage in the closeout check neither authorizes landing nor replaces independent integration review or the batch gate. Uses fresh work-index JSON for qualified blockers through claim, recovery and closeout."
     },
     {
       "from": "bc-ready-to-done",
@@ -623,7 +623,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-draft-to-ready/CONCEPT.md",
-      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules."
+      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence."
     },
     {
       "from": "bc-improve-codebase-architecture",
@@ -767,7 +767,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-work-sync/body/SKILL.md",
-      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule."
+      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule. Audits qualified waits using live work-index records, not local arrays."
     },
     {
       "from": "bc-setup-project",
@@ -1098,7 +1098,7 @@
       "required": true,
       "when": "work-item source",
       "source": "concepts/bc-ready-to-done/body/source-work-items.md#eligibility",
-      "reason": "Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining."
+      "reason": "Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining. A published plan can still carry a qualified wait; delivery checks it live."
     },
     {
       "from": "bc-ready-to-done",

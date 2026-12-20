@@ -13,6 +13,8 @@ Before the loop, list `refs/heads/bc-drain-claims/*` on the remote when claim re
 - **Valid marker tip** — treat the ref as free; acquire through the marker path below before adopting/restoring any surviving local work.
 - **Marker-looking but malformed, or unreadable tip** — held/unaccounted: leave it, report it, and skip. Never infer release from the subject alone or guess through missing/mismatched fields or parents.
 
+For recovered active work items, run the [live blocker check](source-work-items.md#live-blocker-check) before disposition. If blocked, preserve claim and evidence rather than releasing an untouched unit.
+
 For remaining held claims, apply these dispositions only with the required claim authorization; otherwise leave them untouched, report and skip. On resume, the same run still holds every claim it took until the batch push succeeds (or local closeout in local-only mode). A unit this run parked or deferred keeps its claim and stays ineligible: do not adopt or restore it on resume. Do not use the untouched disposition for these unpublished claims: a parked or deferred unit can still look ready on the remote.
 
 - **Manifest proves local landing** — keep the completed step and hold its claim through batch closeout. For an unfinished item, apply the worktree or bundle rules to its next unlanded step only. For leftover terminal worktrees under the exact landed copy proof, resume removal only when no agent is still running there, the manifest holds the full release record, and the builder branch tip equals the recorded snapshot with clean status. Use the recorded proof for no-force removal and branch deletion; otherwise keep the worktree and report why.

@@ -18,5 +18,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required.
-  Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown.
+  Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown. Carries exact external prerequisites or unresolved identity evidence to item planning.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)

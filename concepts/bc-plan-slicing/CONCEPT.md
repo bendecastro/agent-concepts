@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-16 Terra low: direct print assessment 1 of 1 run vs blind 0 of 1 (tests/pressure-shelf-split.md); 2026-12-10 Terra low passed both prefactor treatments (../bc-ready-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-draft-to-ready/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-18
+tested: 2026-12-20
 deployed: yes
 ---
 # Concept: bc-plan-slicing
@@ -31,6 +31,8 @@ Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbabl
 
 ## Provenance
 
+- 2026-12-20, item 309 (editor prerequisite incident). Pass exact external prerequisites or unresolved evidence to the planner, not to the local step graph.
+
 - [mattpocock/skills](https://github.com/mattpocock/skills) `captured-skills.md` — original `to-issues` body and template; this discipline is the slicing half of that skill, split out.
 - Matt Pocock upstream `skills/engineering/to-tickets/SKILL.md` at `391a2701dd948f94f56a39f753f8eea9a859c87` — fresh-context sizing and wide-refactor expand–contract exception. https://github.com/mattpocock/skills/blob/391a2701dd948f94f56a39f753f8eea9a859c87/skills/engineering/to-tickets/SKILL.md
 - AI Engineer Workshop 2026 (Matt Pocock) — workshop's `/prd-to-issues` step and the tracer-bullet framing.
@@ -38,6 +40,8 @@ Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbabl
 - `concepts/bc-ready-to-done/body/SKILL.md` — executor lifecycle, review/rework bounds, and recovery contract; its former 200k/300k token gates were removed from current policy on 2026-09-26.
 
 ## Tests
+
+- [Qualified waits, 2026-12-20](../bc-setup-project/tests/pressure-qualified-waits.md): Terra low paired dry runs; planning placeholder corrected on retry. First real use is the live test.
 
 `tests/scenario.md` — verifies vertical (not horizontal) slicing, fresh-context and qualitative drain-lifecycle sizing, the expand–contract exception, finalizing without an approval stop (draft-and-wait only on explicit request), the no-publish / no-touch-parent boundary, and dependency-ordered handback. The 2026-08-17 direct pressure pass exercised the former token-threshold policy; current qualitative-sizing expectations were updated 2026-09-26 and were partly exercised on 2026-11-24, when the removal of the approval quiz passed on Terra low (finalizes without asking; still waits when asked to review first; baseline sliced horizontally). Prior pressure also ran transitively via `bc-to-tickets` (then named `to-issues`) and `bc-draft-to-ready`.
 

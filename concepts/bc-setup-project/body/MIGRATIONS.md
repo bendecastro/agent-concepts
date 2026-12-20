@@ -11,6 +11,22 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Cross-project blockers
+
+Local-only projects need no registry or item conversion. Before writing e.g. `schema:1000-api`:
+
+1. Diff the current scaffold against the installation. With project approval merge `work_index.py`
+   into `.bc-agent/scripts/`, the **Every open item** rule into `.bc-agent/AGENTS.md`, the
+   blocker example into `.bc-agent/templates/work-item.md` and the local-order note into the
+   work README outside generated markers. Preserve customizations. Upgrade consuming clients
+   too: a JSON version number does not prove support.
+2. Follow [External dependencies](work-data.md#external-dependencies) to register canonical
+   roots privately. In a disposable pair check `python3 .bc-agent/scripts/work_index.py --json --no-history`:
+   require the matching direct record and `external_dependencies_complete: true` before trusting
+   `done`; reopen the producer in the fixture and verify the wait returns. Missing support or
+   unavailable evidence blocks affected work, not independent items. Never rewrite existing items
+   automatically or repair a producer from the consumer.
+
 ## Restore a missing work role table
 
 When `work/1-drafts/` and `work/1-ready/` exist and `work/README.md` contains the

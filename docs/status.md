@@ -35,7 +35,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-18 | yes |
-| [bc-draft-to-ready](../concepts/bc-draft-to-ready/CONCEPT.md) | pressure | 2026-12-18 | 2026-12-18 |
+| [bc-draft-to-ready](../concepts/bc-draft-to-ready/CONCEPT.md) | pressure | 2026-12-20 | 2026-12-18 |
 | [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-18 | 2026-12-07 |
 | [bc-executing-plans](../concepts/bc-executing-plans/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-explain-visually](../concepts/bc-explain-visually/CONCEPT.md) | pressure | 2026-12-18 | yes |
@@ -44,7 +44,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-idea-to-draft](../concepts/bc-idea-to-draft/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-10 | 2026-06-21 |
-| [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-12-18 | yes |
+| [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-12-20 | yes |
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-prototype](../concepts/bc-prototype/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-ready-to-done](../concepts/bc-ready-to-done/CONCEPT.md) | pressure | 2026-12-20 | 2026-11-25 |
@@ -59,7 +59,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-to-tickets](../concepts/bc-to-tickets/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-using-git-worktrees](../concepts/bc-using-git-worktrees/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-wiki-maintain](../concepts/bc-wiki-maintain/CONCEPT.md) | pressure | 2026-12-18 | 2026-08-23 |
-| [bc-work-sync](../concepts/bc-work-sync/CONCEPT.md) | pressure | 2026-12-18 | 2026-11-16 |
+| [bc-work-sync](../concepts/bc-work-sync/CONCEPT.md) | pressure | 2026-12-20 | 2026-11-16 |
 | [bc-writing-plans](../concepts/bc-writing-plans/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [herdr](../concepts/herdr/CONCEPT.md) | accuracy | 2026-12-18 | 2026-07-22 |
 

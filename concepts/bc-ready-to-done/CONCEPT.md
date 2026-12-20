@@ -129,6 +129,8 @@ Issue #29 recorded 16 child implementation/review runs totaling about 1.89M chil
 
 ## Provenance
 
+- 2026-12-20, item 309 (editor prerequisite incident). Producer changes need no local edit. Recheck even named and recovered work and retain claims on lost clearance.
+
 - Owner request relayed by the application drain session, 2026-12-13 (work item `258-overlap-pipeline-baseline`).
 
 - Work item `242-owner-run-instructions-survive-compaction`, from the 2026-12-10 drain reflection: decisions with recommendations were treated as blocking after compaction dropped the opening delegation.
@@ -163,6 +165,8 @@ Issue #29 recorded 16 child implementation/review runs totaling about 1.89M chil
 - Owner decision 2026-11-24: every filed item gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule and `Planned:` provenance).
 
 ## Tests
+
+- [Qualified waits, 2026-12-20](../bc-setup-project/tests/pressure-qualified-waits.md): Terra low paired dry runs; planning placeholder corrected on retry. First real use is the live test.
 
 Item 303 reading check (2026-12-20): at the missing-protocol work-item stop, the diagnostic gives the setup command tested in `test_visible_layout.py`. The legacy migration still comes first; an absent table still provides no work source, GitHub eligibility is unchanged, and the drain never runs the repair.
 

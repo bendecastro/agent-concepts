@@ -153,6 +153,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 
 ## Provenance
 
+- 2026-12-20, item 309 (editor prerequisite incident). Fresh and upgraded visible projects use the same qualified blocker rule. A version alone does not establish reader support.
+
 - Owner-approved `228-scaffolded-rules-fit-the-project` requirements from the [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md), group I (2026-12-10).
 
 - Owner-approved `214-plan-around-slow-steps` requirements (2026-12-10): schedule slow steps using observed project timings, without adding telemetry or a benchmark.
@@ -176,6 +178,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
+
+- [Qualified waits, 2026-12-20](tests/pressure-qualified-waits.md): Terra low paired dry runs; planning placeholder corrected on retry. First real use is the live test.
 
 - The [visible-layout regression](tests/test_visible_layout.py) and [work-layout migration regression](tests/test_migrate_work_layout.py) cover the recorded-delegation wording and preserve parked items, the template marker, and local rules.
 

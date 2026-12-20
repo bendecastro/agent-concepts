@@ -11,7 +11,7 @@ Exclude work-shelved before selection, wait reassessment and replanning, even fo
 An item is eligible when all three hold:
 
 - it is in work-ready (`work/1-ready/` by default), with neither `Waiting on owner:` nor `Replanning:`;
-- every item named on its `Blocked by:` line is in work-done;
+- every local blocker is in work-done and the live check below clears every external wait;
 - it is next in pipeline order: the generated table in `work/README.md` (run the project's work index script first so it is current), or the project's order rules when the project has no generated table. Take the first eligible item; never jump an item the order puts ahead of it. Why: an unattended drain has no one to say which item matters more, so the owner's order is the only priority it has.
 
 When the user's request names an item ("build 003-whitespace", "build the item I just planned"), that naming is the order decision for this run: build that item without asking about the order, provided the other two conditions hold. Record the change the project's way in the claim commit — for example move the item to the top of `work/order.md` — and rerun the work index script. Why: the user has already chosen; asking again whether to skip the items ahead stalls a run the user started on purpose.
@@ -20,7 +20,15 @@ Before selection reassess in-scope waits under [Resume](#resume), even with no r
 
 An item already in work-active is either a live claim (see [Claim](#claim)) or interrupted work for the core's resume rules; never start a second run on it.
 
+## Live blocker check
+
+For named and ordinary selection, immediately before **any** claim, on active recovery or resume before further work, at safe checkpoints and at closeout, read the current target checkout again. Compare the unique item name, folder and exact `Blocked by:` declaration with the intended item and fresh `python3 .bc-agent/scripts/work_index.py --json --no-history` output. On drift discard the decision and reassess from source. Local-only work retains its existing checks without a registry.
+
+For a qualified header require `external_dependencies_complete: true`, matching direct `external_dependencies` for every qualified name and all statuses `done`. Missing support or evidence, read failure or any other status blocks even an active item. Record target, witness path, reason and next action (upgrade, restore registration, clarify identity or await completion). Skip before claim; after claim pause at the next safe checkpoint, retaining ownership and evidence for reconciliation. Continue only eligible independent local items in the original scope. Never dispatch, repair or write upstream. Why: neither a claim nor the local table freezes the producer.
+
 ## Claim
+
+Repeat the [live blocker check](#live-blocker-check) immediately before acquiring ownership.
 
 The claim unit is the whole item. Different items may run at the same time, with one active builder per item.
 
@@ -119,7 +127,7 @@ If a later local landing changes files covered by a still-open item's review, ge
 
 Ignore regenerated files such as the work index and, within item files, only step checkbox ticks and the mechanical `Held by:`, `Review:`, `Gate:`, `Rounds:` and `Spent:` updates. Requirements, step text and evidence changes still need review. Why: bookkeeping does not change the scope or substance of the prior review; a gate pass does not restore stale review coverage.
 
-When the last step lands locally, the item stays in work-active and its claim stays held. After the batch gate passes, finish every completed item it covered: record its passing batch `Gate:` line, fill `## Outcome` with what landed (the step commits and validation; a closeout commit cannot cite its own SHA), record spend as described below, remove `Held by:`, and `git mv` it into the work-done month folder `<YYYY-MM>/` (create it when missing). Apply the [review-range rewrite](#review-range-rewrite) before the index check. Regenerate and check the work index; commit the closeout records for the single batch push. Release the claim after publication (or local closeout in local-only mode); release the worktree only with the core's landing proof.
+When the last step lands locally, the item stays in work-active and its claim stays held. After the batch gate passes, repeat the [live blocker check](#live-blocker-check) before closing any item. If a completed item is now blocked, retain the claim and stop batch publication for reconciliation; otherwise finish every completed item the gate covered: record its passing batch `Gate:` line, fill `## Outcome` with what landed (the step commits and validation; a closeout commit cannot cite its own SHA), record spend as described below, remove `Held by:`, and `git mv` it into the work-done month folder `<YYYY-MM>/` (create it when missing). Apply the [review-range rewrite](#review-range-rewrite) before the index check. Regenerate and check the work index; commit the closeout records for the single batch push. Release the claim after publication (or local closeout in local-only mode); release the worktree only with the core's landing proof.
 
 The `Spent:` line comes from the spent script beside the work index script: run `python3 .bc-agent/scripts/work_spent.py <item-name>` in the main checkout and paste the line it prints, unchanged, as the last line of `## Outcome`, for example `Spent: 2h 10m active, 3.4M tokens, $5.20 (estimated; pi 3 sessions, claude-code no files, codex 0 sessions; other tools not counted)`. It estimates the item's active time, tokens and cost from the agent tools' session files; never write or adjust the figures yourself. If the script is absent or prints `Spent: not measured`, follow the project’s close-out rules for that case; if they say nothing, omit the line. Why: your dashboard shows what each item cost, and a guessed figure is worse than none.
 
@@ -127,4 +135,4 @@ The `Spent:` line comes from the spent script beside the work index script: run 
 
 Report, per item: steps landed with commits, the item finished or parked (with its question and where it was filed), any step deferred, and any bounded replanning attempt (independent plan-review result, active/draft hold reason, next action, and remaining blocked items).
 
-For the [original set accounting](SKILL.md#driver-owned-landing), run `python3 .bc-agent/scripts/work_index.py --json --no-history` and read each item's `name`, `folder`, `state` and `header.blocked_by`. Folder `done` is landed; an open item's `progress` and `steps` show its landed steps; state `waits-on` lists the unfinished blockers in `waits_on`; `header.held_by` and `replanning` show a hold. An item still in work-ready with no open blocker and no `Held by:` was never claimed: not reached if the run stopped early, otherwise unaccounted.
+For the [original set accounting](SKILL.md#driver-owned-landing), run `python3 .bc-agent/scripts/work_index.py --json --no-history` and read each item's `name`, `folder`, `state` and `header.blocked_by`. Folder `done` is landed; an open item's `progress` and `steps` show its landed steps; `waits_on` lists only local waits; include [live blocker check](#live-blocker-check) results even for empty arrays and paused active claims alongside any landed steps; `header.held_by` and `replanning` show a hold. An item still in work-ready with no open blocker and no `Held by:` was never claimed: not reached if the run stopped early, otherwise unaccounted.

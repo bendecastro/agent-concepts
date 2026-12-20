@@ -570,3 +570,29 @@ def test_github_actions_flag_rejects_work_layout_migration(tmp_path):
     assert (result.stdout + result.stderr).splitlines() == [
         "ERROR: --add-github-actions does not apply to --migrate-work-layout."]
     assert _tree(root) == before
+
+
+@pytest.mark.parametrize("archetype", ["code", "ops", "hybrid"])
+def test_qualified_wait_upgrade_matches_fresh_workflow(tmp_path, archetype):
+    m = _module()
+    fresh = {path.relative_to(tmp_path).as_posix(): text for path, text, _ in
+             m.visible_targets(tmp_path, "demo", "2026-12-20", archetype)}
+    migration = SCAFFOLD.with_name("MIGRATIONS.md").read_text().split(
+        "## Cross-project blockers", 1)[1].split("\n## ", 1)[0]
+    rules = fresh[".bc-agent/AGENTS.md"]
+    for text in (rules, fresh[".bc-agent/templates/work-item.md"], migration):
+        assert "schema:1000-api" in text
+    for text in (rules, migration):
+        assert "external_dependencies_complete" in text
+        assert "--json --no-history" in text
+    assert "local blockers" in fresh["work/README.md"]
+
+    reader = tmp_path / ".bc-agent/scripts/work_index.py"
+    reader.parent.mkdir(parents=True)
+    agents = tmp_path / ".bc-agent/AGENTS.md"
+    for old_reader in (True, False):
+        for old_rules in (True, False):
+            reader.write_text("# legacy" if old_reader else fresh[".bc-agent/scripts/work_index.py"])
+            agents.write_text("# legacy" if old_rules else rules)
+            notes = m.upgrade_notes(tmp_path, archetype)
+            assert any("#cross-project-blockers" in n for n in notes) == (old_reader or old_rules)

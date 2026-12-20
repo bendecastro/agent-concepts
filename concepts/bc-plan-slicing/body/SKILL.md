@@ -40,7 +40,7 @@ Exception: when the user asked in this request to review the slices before they 
 
 Return the final breakdown in **dependency order** (blockers first), each slice in the template below, so the caller can publish them and fill real "Blocked by" references. Load `bc-safe-runs` and use its `schedule.md` to return one `## Schedule` for the whole breakdown, outside the individual tickets. Do not publish; do not create, close, or modify any parent ticket.
 
-For work items, record facts that affect execution in the item's Notes: call out when an item changes the very tool that builds or gates it, when items share a file, or when a step is slow. Use `Blocked by:` only for real ordering needs. The driver decides the number of drain runs: do not prescribe it or ask the owner for it.
+For work items, record facts that affect execution in the item's Notes: call out when an item changes the very tool that builds or gates it, when items share a file, or when a step is slow. Use `Blocked by:` only for real ordering needs. Pass an external prerequisite to the planner with its exact project key and full item name even if unavailable; flag missing identity evidence rather than inventing it. Keep step ordering local. The driver decides the number of drain runs: do not prescribe it or ask the owner for it.
 
 <ticket-template>
 ## Parent

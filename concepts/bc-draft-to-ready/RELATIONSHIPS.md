@@ -36,7 +36,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-plan-slicing` — required.
-  Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown.
+  Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown. Carries exact external prerequisites or unresolved identity evidence to item planning.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - loads `bc-prd-drafting` — required.
@@ -60,7 +60,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules.
+  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -122,7 +122,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#build-loop)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when work-item source.
-  Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining.
+  Selects only items in work-ready, where bc-draft-to-ready publishes only complete plans, with every step stating its done-criteria and out of scope and no waiting or replan line remaining. A published plan can still carry a qualified wait; delivery checks it live.
   Source: [bc-ready-to-done/body/source-work-items.md](../bc-ready-to-done/body/source-work-items.md#eligibility)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): hands off to this concept — optional, when bounded agent-decided replanning on an in-scope work item.

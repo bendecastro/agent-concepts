@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md)
-tested: 2026-12-18
+tested: 2026-12-20
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync
@@ -29,12 +29,16 @@ All agreed with the owner on 2026-11-16.
 
 ## Provenance
 
+- 2026-12-20, item 309 (editor prerequisite incident). Audit external waits live: static order and local arrays deliberately omit them.
+
 - The 2026-11-16 tidy-up of one of the owner's projects' work pipeline, done with the owner: its `work/README.md` table, its work-index script (ported to bc-setup-project's `body/work_index.py`), the `Stage:` rule in its `.bc-agent/AGENTS.md`, and the owner's decisions about sources, conflicts and the plan gate recorded above.
 - Gate phrasing adapted from [bc-prompting-agents](../bc-prompting-agents/body/SKILL.md) (Scope discipline and Loading is not authorization). The gate deliberately ends the turn on a plan.
 - Work-item rules (status folders, numbering in the main checkout, ideas file) from the scaffold in [bc-setup-project](../bc-setup-project/CONCEPT.md).
 - Ideas review requirements and rationale: owner decision, 2026-12-08 (work item 117).
 
 ## Tests
+
+- [Qualified waits, 2026-12-20](../bc-setup-project/tests/pressure-qualified-waits.md): Terra low paired dry runs; planning placeholder corrected on retry. First real use is the live test.
 
 2026-12-08: [ideas review results](tests/pressure-ideas-review-2026-12-08.md) on Terra low. The updated body passed ideas scenarios 5–7 and regression scenarios 1 and 4 after one wording tune and fixture corrections; the blind baseline passed only the evidence-or-Keep scenario. The review-line placement and count also passed a reading check.
 

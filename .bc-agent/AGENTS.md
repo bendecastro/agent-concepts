@@ -145,8 +145,17 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.
-  `work_index.py` rejects unknown names, dropped blockers, self-blocks and cycles, and never
-  puts an item before what it waits for.
+  Local checks and table order cover local blockers only. For cross-project work, upgrade
+  readers first. Use an established project key and exact item even when offline, e.g.
+  `Blocked by: 012-search-ranking, schema:1000-api`. If either identity is uncertain,
+  keep the evidence and hold for clarification; never guess or publish as unblocked.
+  Run `python3 .bc-agent/scripts/work_index.py --json --no-history` in the registered
+  target checkout at selection, immediately before claim, on resume (including active)
+  and at closeout. Match the current item and declaration. Require matching direct
+  `external_dependencies` for every qualified name, `external_dependencies_complete: true`
+  and only `done` records. Otherwise wait or pause with ownership intact; report the
+  path, reason and next action. Continue independent in-scope work. Never dispatch or
+  write upstream. Why: a producer can reopen without changing this table.
   Why: what each item waits for is written once, on the item, where it changes.
 - **The owner may rank unshelved open items in `work/order.md`**, a numbered list of item names, top
   first (`1. 012-search-ranking`). The table has four tiers: active items, then open blockers

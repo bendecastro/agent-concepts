@@ -1590,8 +1590,17 @@ __WORKTREE_NUMBERING_RULE__
   Why: the pipeline is visible on one page, but even a clean merge can leave the table stale.
 - **Every open item has a `Blocked by:` line** under `Stage:`. It names the items that must
   finish first, by full name (`012-search-ranking`, comma-separated), or `nothing`.
-  `work_index.py` rejects unknown names, dropped blockers, self-blocks and cycles, and never
-  puts an item before what it waits for.
+  Local checks and table order cover local blockers only. For cross-project work, upgrade
+  readers first. Use an established project key and exact item even when offline, e.g.
+  `Blocked by: 012-search-ranking, schema:1000-api`. If either identity is uncertain,
+  keep the evidence and hold for clarification; never guess or publish as unblocked.
+  Run `python3 .bc-agent/scripts/work_index.py --json --no-history` in the registered
+  target checkout at selection, immediately before claim, on resume (including active)
+  and at closeout. Match the current item and declaration. Require matching direct
+  `external_dependencies` for every qualified name, `external_dependencies_complete: true`
+  and only `done` records. Otherwise wait or pause with ownership intact; report the
+  path, reason and next action. Continue independent in-scope work. Never dispatch or
+  write upstream. Why: a producer can reopen without changing this table.
   Why: what each item waits for is written once, on the item, where it changes.
 - **The owner may rank unshelved open items in `work/order.md`**, a numbered list of item names, top
   first (`1. 012-search-ranking`). The table has four tiers: active items, then open blockers
@@ -1847,7 +1856,7 @@ WORK_ITEM = """# <title>
 Why: <the problem or goal, in one or two sentences>
 Done when: <the observable outcome that means this is finished>
 Stage: <one of the stages on the `Stages:` line in .bc-agent/AGENTS.md>
-Blocked by: <full names of the items this waits for, such as 012-search-ranking, or "nothing">
+Blocked by: <comma-separated full names, e.g. 012-search-ranking, schema:1000-api after reader upgrade; or "nothing">
 Issue: <optional issue number; delete the line when there is none>
 Kind: <optional: security, bug, build, architecture, performance, tests, feature, docs, ...; delete the line when unclear>
 Needs owner: <optional: what the owner must decide or do, and when; delete the line when nothing, or once it is settled>
@@ -1900,7 +1909,8 @@ The pipeline of work items. The folder an item sits in is its status:
 - [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
-line. The table below never puts an item before what it waits for, and has four tiers: active
+line. The table orders local blockers only; check external waits live (see the work-item rules).
+It has four tiers: active
 items, then open blockers of active work, then ready items with no open draft blocker, then
 drafts and ready items waiting on drafts; the owner's
 ranking in `order.md`, when present, orders each tier, before `Kind order:`, `Stages:` and the
@@ -2376,6 +2386,9 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
         work_index = vault / "scripts/work_index.py"
         if (roles and "work-shelved" not in roles) or (work_index.is_file() and b"1-shelved" not in work_index.read_bytes()):
             notes.append(f"Refresh the index and work-shelved role before shelving (see {migrations}#shelved-work).")
+        if work_index.is_file() and (b"external_dependencies_complete" not in work_index.read_bytes()
+                or (agents_path.is_file() and "external_dependencies_complete" not in agents_path.read_text(errors="ignore"))):
+            notes.append(f"Before declaring cross-project blockers, upgrade the reader and work-item rules (see {migrations}#cross-project-blockers).")
         work_index_hook = vault / "scripts/work_index_pre_commit.py"
         if work_index.is_file() and (work_index.read_bytes() != WORK_INDEX_SCRIPT.read_bytes()
                 or not work_index_hook.is_file() or work_index_hook.read_bytes() != WORK_INDEX_HOOK.read_bytes()

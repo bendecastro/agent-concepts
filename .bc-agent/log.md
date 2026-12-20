@@ -3571,3 +3571,6 @@ Owner asked to deploy it despite the plan's fixture-i block; marked partial with
 
 ## [2026-12-20] plan | Cross-project prerequisites before Sequence
 Planned 309-cross-project-dependencies after a prose-only prerequisite contradicted an unblocked header. Linked Sequence selection and continuation to live eligibility; captured opt-in execution separately in 310-cross-project-drains for after the downstream drain.
+
+## [2026-12-20] update | Qualified blockers through delivery
+Item 309: aligned scaffold and migration, slicing, planning, sync and live claim/recovery checks. Paired Terra low dry runs caught an invalid draft placeholder; corrected and replayed. No deployment.

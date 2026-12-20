@@ -10,9 +10,10 @@ The pipeline of work items. The folder an item sits in is its status:
 - [`4-dropped/`](4-dropped/): dropped, filed by month with the reason.
 
 Each open item names its stage on a `Stage:` line and the items it waits for on a `Blocked by:`
-line. The table below never puts an item before what it waits for, and has four tiers: active
-items, then planned items an active item waits on, then ready planned items (`Ready for agent:
-yes` with no open needs-plan blocker), then other planned items (`needs plan`); the owner's
+line. The table orders local blockers only; check external waits live (see the work-item rules).
+It has four tiers: active
+items, then open blockers of active work, then ready items with no open draft blocker, then
+drafts and ready items waiting on drafts; the owner's
 ranking in `order.md`, when present, orders each tier, before `Kind order:`, `Stages:` and the
 number (see [.bc-agent/AGENTS.md](../.bc-agent/AGENTS.md#work-items)).
 It is generated: run `python3 .bc-agent/scripts/work_index.py` after changing an item or
@@ -27,7 +28,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
 | 2 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
 | 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
-| 4 | [309-cross-project-dependencies](2-active/309-cross-project-dependencies/plan.md) | active | — | 305-project-work-sequence, 310-cross-project-drains | An editor was marked unblocked even though its producer in another project had not shipped the required data. | 3/4 |
+| 4 | [309-cross-project-dependencies](2-active/309-cross-project-dependencies/plan.md) | active | — | 305-project-work-sequence, 310-cross-project-drains | An editor was marked unblocked even though its producer in another project had not shipped the required data. | 4/4 |
 | 5 | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | ready | — | — | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 6 | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | ready | [309-cross-project-dependencies](2-active/309-cross-project-dependencies/plan.md) | 306-continue-work-sequence | A priority list cannot express “prepare this batch, deliver it in two sessions, then investigate and act on the findings”. | 0/4 |
 | 7 | [306-continue-work-sequence](1-ready/306-continue-work-sequence.md) | ready | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | 310-cross-project-drains | An agent needs to know which work was assigned, when to pick up edits and where to stop without treating a written intention as permission to act. | 0/5 |
