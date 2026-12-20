@@ -5,7 +5,6 @@ Done when: A mixed local and qualified Blocked by line drives fresh eligibility,
 Stage: next
 Blocked by: nothing
 Kind: concept
-Held by: pi 01a293f2 since 2026-12-20 15:21 UTC
 Source: Owner cross-project dependency decisions, 2026-12-20; downstream Sequence editor waiting for 305-project-work-sequence.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Astra reviewer and re-reviewer, approved after explicit state-review prerequisites
@@ -56,6 +55,7 @@ See [requirements.md](requirements.md) for stories, state model, interface, clie
   Gate: pass 3 migration checks at 0a855981 2026-12-20
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
+  Gate: pass scripts/gate at e9093be8 2026-12-20
 
 ## Schedule
 
@@ -70,3 +70,7 @@ See [requirements.md](requirements.md) for stories, state model, interface, clie
 The downstream client handoff in requirements is a separate repository change, not authority to start that repository's drain. Keep the existing editor prerequisite until its checkout and consumers support this contract.
 
 ## Outcome
+
+Independent state review (269e6cbc), direct resolution (54f76fb8), bounded graph and reverse lookup (0a855981), workflow checks and migration (e9093be8). Both review axes approved. Full gate: 1292 passed, 5 skipped. Paired pressure evidence and caveats are in the setup concept's pressure-qualified-waits report. Downstream adoption and cross-project execution remain separate.
+
+Spent: 2h 4m active, 24.7M tokens, $20.72 (estimated; pi 25 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
