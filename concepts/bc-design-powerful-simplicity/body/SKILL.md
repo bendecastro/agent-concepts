@@ -23,7 +23,7 @@ A reader may want the source up front and the full address in Details. For someo
 
 ## 2. Remove before hiding, hide before cluttering
 
-Would the job still be complete without this feature? If so, leave it out, not in a menu. **If it already exists, propose removal; don't remove it unless asked.** Automate mechanical steps that need no judgment. Choose a default for incidental decisions; add a setting only where real users genuinely differ.
+Would the job still be complete without this feature? If so, leave it out, not in a menu. **If it already exists, propose removal; don't remove it unless asked.** A requested redesign may leave out obsolete, duplicate or system-provided controls if the report lists each with its evidence. Never move such a control into an overflow menu instead: name it and propose removal before filling any overflow. Automate mechanical steps that need no judgment. Choose a default for incidental decisions; add a setting only where real users genuinely differ.
 
 ## 3. Power in layers
 
@@ -50,9 +50,9 @@ A small pleasure can earn its place without saving time. It must never delay or 
 | Surface | What gives the work room? |
 |---|---|
 | Desktop | Leave a margin instead of filling it with another pane. |
-| Phone | Open actions on the selected item, within reach, not on a distant bar; keep everyday actions direct and rarer ones one step deeper, with safeguards on destructive steps. |
+| Phone | Open actions on the selected item, within reach, not on a distant bar. Selecting is not the extra step: show everyday actions beside a More control and put rarer ones behind it; keep existing safeguards on destructive steps. |
 | Terminal/CLI | Print the result first; put the trace behind a detail flag. |
-| Voice | Lead with the exception or next event, not a count; summarise the rest and ask whether they want details. |
+| Voice | Answer in the first sentence; if something changed, say it there with its new time. Summarise the rest and, unless they asked for everything, end by offering details. |
 | Dense all-day tool | Keep readings together in stable positions so the eye can return directly. |
 
 ## 8. Where it stops
