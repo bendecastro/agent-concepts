@@ -3,7 +3,7 @@
 Why: In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. The results verdict, the log, `deployed:` and the step tick still said "not redeployed", so both reviewers blocked, and that became 283's third blocking review. Writing the same four records before 282's re-review avoided a repeat.
 Done when: `bc-ready-to-done` § Owner instructions and decisions says what to do when the owner explicitly grants an exception to land or deploy a step whose check did not hold. Before the pre-review gate materializes the review packet (or rerunning that gate), the driver updates the project's records of that step's state, including the follow-up item, and names the exception in the reviewer task. A paired pressure test holds, with the blind arm failing.
 Stage: next
-Rounds: 1 blocking review, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: concept
 Source: self-improve — the self-improve report 2026-12-18-agent-concepts-drain-session-2 (owner's report folder), proposal 2
@@ -14,6 +14,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Weight: one wasted blocking review per owner exception → one sentence at a named moment, worded generically ("the project's records of that state"), plus a pressure test because the agent must judge which records exist
 State model: none, instruction text only
 Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: claude-code · claude-opus-5-5:high
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
@@ -51,6 +52,9 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Restore the bundle onto the current base, find why the away run could not locate CHANGELOG.md/docs/status.md from the fixture's table, fix the sentence or the fixture, rerun a and b with and blind x 2, then fresh spec and standards review.
   Recovery: machine-local bundle captured and validated (round-trip tree 17a8bfdf).
   Owner decision 2026-12-20 (triage of open items): land the round 3 sentence on the recorded evidence (home 2 of 2, away 1 of 2, blind 0 of 4), with no further round. The away bar stays unmet and the concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
+  Review: changes requested by reviewer at d7243bc3..5aed405c 2026-12-20
+  Review: approved by re-reviewer at d7243bc3..1e43d352 2026-12-20
+  Gate: pass scripts/gate at 5aed405c 2026-12-20
 
   Out of scope: changing review-contract.md or the packet's fields; a list of record types.
 
@@ -72,4 +76,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-ready-to-done` § Owner instructions and decisions now says what the driver does when the owner grants an exception for a step whose check did not hold: update the step's records and follow-up before the review packet, rerun the pre-review gate if the packet exists, and name the exception in the reviewer task. Landed on 2026-12-20 as partial by the owner's decision in the triage of open items, on round 3 of 2026-12-18: home 2 of 2 runs, away 1 of 2, blind 0 of 4. The packet-exists branch has a reading check.
+
+Remaining: the away bar is unmet; one run did not find the project's record names (ideas line).

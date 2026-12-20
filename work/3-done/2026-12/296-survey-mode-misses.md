@@ -8,7 +8,7 @@ Why: 282 (planning survey mode) deployed as partial by owner choice on 2026-12-1
 
 Done when: survey.md's map trigger changes so j holds 2 of 2 with blind still failing; c's ready-item leg is reachable or dropped with the reason; d, l1 and l2 hold 2 of 2; the pressure sandbox stops consumers from launching `pi`, with tests; the failing 2026-12-18 runs stay in the results file.
 Stage: next
-Rounds: 0 blocking reviews, 0 replans
+Rounds: 1 blocking review, 0 replans
 Blocked by: nothing
 Kind: concept
 Source: 282-plan-to-pipeline-survey-mode replan 2 round (concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md); owner, 2026-12-18
@@ -19,6 +19,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
 Built by: pi · anthropic/claude-opus-5-5:low
+Reviewed by: claude-code · claude-opus-5-5:high
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
@@ -59,6 +60,9 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Replan the step's scope: tighten survey.md's "may" (intake draft becomes a map step by merge plus drop) or accept in-place conversion, and decide whether map-mode.md's tracker form and survey step 4's `git mv` for header-only edits come into scope; possibly land the sandbox stub as its own step. Restore the bundle, rerun j, j-away, ready-away and c.
   Recovery: machine-local bundle captured and validated (round-trip tree 9c485fa2); worktree kept until closeout.
   Owner decision 2026-12-20 (triage of open items): land the round 5 wording, the c fixture change and the sandbox `pi` stub as built, with no round 6. In-place conversion of the intake draft in j is accepted; the ready-items away row stays as a recorded miss and, with c's ready leg, is an ideas line; j-away was graded against a wrong criterion (Requirement 7 asked for a map issue, which `map-mode.md` forbids) and is to be regraded, also an ideas line. The concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
+  Review: changes requested by reviewer at d7243bc3..5aed405c 2026-12-20
+  Review: approved by re-reviewer at d7243bc3..1e43d352 2026-12-20
+  Gate: pass scripts/gate at 5aed405c 2026-12-20
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
@@ -88,4 +92,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+The survey's map trigger and literal worktree check, the changed c fixture and the pressure sandbox's refusing `pi` stub (20 tests) are on master. Landed on 2026-12-20 as partial by the owner's decision in the triage of open items, on round 5 of 2026-12-18 and with no round 6: d, l1, l2 and h hold; j charts the map in 3 of 3 runs but converts the intake draft in place in 2 (accepted).
+
+Remaining, each an ideas line: j-away was graded against a wrong criterion (it asked for a map issue, which `map-mode.md` forbids) and is to be regraded; a ready item with only a header edit stays in work-ready (survey step 4); c's ready leg no longer separates the arms.

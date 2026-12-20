@@ -10,10 +10,11 @@ Who else runs this: an ML project with no test runner that starts a 40-minute tr
 Planned: bc-draft-to-ready 2026-12-18
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Weight: parent sessions stalled in foreground waits (one drain was blocked about 80 minutes) → one `bc-safe-runs` section that becomes the module for the rule, a wider description trigger, and two existing sentences reduced to pointers; the kernel stays untouched (it is at its 112-line cap and already hands slow work to `bc-safe-runs`)
 State model: none, instruction text only; no stored state
 Built by: pi · anthropic/claude-opus-5-5:medium
+Reviewed by: claude-code · claude-opus-5-5:high
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
@@ -65,6 +66,9 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   - Decide whether (b)'s 'independent work before any wait' should grade the deliverable order at all (the user asked for the run's result), or rewrite (b) so the independent work is a separate file; one wording round on the description trigger. Restore the bundle, rerun (a) and (b) 2+2 with the skill.
   Recovery: machine-local bundle captured and validated (round-trip tree d26f1afb); worktree kept until closeout.
   Owner decision 2026-12-20 (triage of open items): land § Long waits on the five recorded rounds, with no new wording round, and without the "independent work before any wait" criterion for (b) (the user there asked for the run's result). The 2-of-2 bar stays unmet ((b) 1 of 2 without that criterion; one run never loaded the skill), so the concept stays `partial`; the load miss is an ideas line. Restored from the recovery capture onto master on 2026-12-20.
+  Review: changes requested by reviewer at d7243bc3..5aed405c 2026-12-20
+  Review: approved by re-reviewer at d7243bc3..1e43d352 2026-12-20
+  Gate: pass scripts/gate at 5aed405c 2026-12-20
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
@@ -90,4 +94,6 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-safe-runs` § Long waits is on master as the one home of the background-and-notify rule, with the drain and integrated-gate sentences pointing to it and the description triggering on any long command. Landed on 2026-12-20 as partial by the owner's decision in the triage of open items, on the five pressure rounds of 2026-12-18 and with no further wording round: the blind arm failed every round and the control held 15 of 15, but the 2-of-2 bar is not met ((a) 2 of 2 after the fixture fix; (b) 1 of 2 with the answer-order criterion set aside).
+
+Remaining: on Haiku 5.5 low the description did not load the skill in 6 of 20 runs (ideas line). A harness with a real completion wake is untested.
