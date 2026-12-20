@@ -3608,3 +3608,6 @@ Across 17 dry-run pairs the missing-source and pending-ID checks held. Configure
 
 ## [2026-12-20] test | bc-continue-work-sequence rehearsal limits
 The two missing delivery handoffs were a fixture confound: the tester's ban on commits was saved as a project blocker. Labelled the ban as a rehearsal limit in both arms and reran 12 pairs with the body unchanged, plus four pairs (two snapshots in both configured offices) for a saved stop whose obstacle cleared. Positive handoffs, denied, missing-source, opt-in and cleared-stop controls held. Status pass; not deployed.
+
+## [2026-12-20] implement | open work items triage
+Owner-approved triage of the 11 open items: shelved 310-cross-project-drains, dropped 314-owner-instructions-into-packets-from-the-manifest to an ideas line (cost without a failure), cut the pressure tests from 312 and 313 (one-sentence rules, reading checks) and made 307 reuse the 302 replay as its evidence.

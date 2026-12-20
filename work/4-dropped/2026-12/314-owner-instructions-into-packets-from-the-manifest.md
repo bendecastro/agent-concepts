@@ -21,3 +21,4 @@ Settled:
 
 ## Outcome
 
+Dropped 2026-12-20 in the owner's triage of open items: nothing failed, the cost was about 24,000 retyped tokens in one run, and the fix has no known home and is specific to one harness. What remains is one line in `work/0-ideas.md`.
