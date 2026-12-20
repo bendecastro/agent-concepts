@@ -13,6 +13,7 @@ Dependencies: none new; consume the live work-index contract from 309-cross-proj
 Planned by: pi · openai-codex/gpt-6.3-astra:low
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
+Held by: claude-code Issue-306-bcc457 since 2026-12-20 20:08 +00:00
 Weight: Bounded execution across sessions → an explicit continuation skill and guarded checkpoint writes, not a scheduler.
 Settled:
 - 2026-12-20: Reread the Sequence after each step. Apply edits to upcoming work, never silently change the current assignment. Do not start a fresh session automatically.
