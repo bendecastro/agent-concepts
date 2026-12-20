@@ -3,6 +3,7 @@
 Why: In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. Afterwards neither ancestry nor `git cherry` could prove any of them landed, so `bc-safe-runs` rightly refused their removal and three worktrees were left behind.
 Done when: `bc-durable-subagents` tells the integrating parent to land each completed worktree branch as its own merge or cherry-pick, so the removal proof in `bc-safe-runs` holds. It is one sentence with its why, covered by a reading check.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve, private reflection report of 2026-12-20 (simplicity-map session) (proposal 6; the owner's pick, 2026-12-20)

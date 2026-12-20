@@ -26,10 +26,10 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | active | — | 307-companion-file-triggers | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
-| 2 | [307-companion-file-triggers](1-ready/307-companion-file-triggers/plan.md) | ready | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
-| 3 | [311-review-asks-where-a-quietened-warning-goes-silent](1-ready/311-review-asks-where-a-quietened-warning-goes-silent.md) | ready | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
-| 4 | [313-land-each-worktree-branch-on-its-own](1-ready/313-land-each-worktree-branch-on-its-own.md) | ready | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 0/1 |
-| 5 | [312-closeout-needs-named-before-the-move-to-done](1-ready/312-closeout-needs-named-before-the-move-to-done.md) | ready | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 0/2 |
+| 2 | [313-land-each-worktree-branch-on-its-own](2-active/313-land-each-worktree-branch-on-its-own.md) | active | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 0/1 |
+| 3 | [312-closeout-needs-named-before-the-move-to-done](2-active/312-closeout-needs-named-before-the-move-to-done.md) | active | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 0/2 |
+| 4 | [307-companion-file-triggers](1-ready/307-companion-file-triggers/plan.md) | ready | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
+| 5 | [311-review-asks-where-a-quietened-warning-goes-silent](1-ready/311-review-asks-where-a-quietened-warning-goes-silent.md) | ready | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
 | 6 | [308-design-report-slots-and-fair-fixtures](1-drafts/308-design-report-slots-and-fair-fixtures/plan.md) | draft | — | — | item 304 deployed `bc-design` as partial. | 0/3 |
 
 - [Ideas](0-ideas.md): 33, no review recorded

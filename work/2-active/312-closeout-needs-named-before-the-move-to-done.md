@@ -3,6 +3,7 @@
 Why: In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for a `Base:` record, a `Review:`, a `Gate:` and finally an approving review. The item bounced between active and done twice and closed about 110 minutes late.
 Done when: One `--check` run names every closeout record an item lacks and where each goes (an indented line in a step's Notes), including that the latest `Review:` must be an approval; and the map procedure tells the agent to run the closeout check, and start any review or gate it needs, before the map's move to done is committed.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve, private reflection report of 2026-12-20 (simplicity-map session) (proposal 1; the owner's pick, 2026-12-20)
