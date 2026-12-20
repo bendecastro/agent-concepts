@@ -6,7 +6,6 @@ Stage: next
 Blocked by: 305-project-work-sequence
 Kind: concept
 Rounds: 2 blocking reviews, 1 replan
-Held by: pi 01a293f2 since 2026-12-20 17:43 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved recovery revision 2026-12-20
@@ -112,6 +111,14 @@ The index describes saved work; project records prove effects. A saved stop is n
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
 - [ ] 5. Prove the continuation boundaries. Blocked by: Review the state model; Carry a batch across sessions; Bind decisions to findings. Stories: 1–7. Store paired scenarios and evidence under the new concept's tests. Use the private configured model, blind masked baseline with transcript check and matched with-skill dry runs per the pressure harness. A: save-only and missing/old index controls, then explicit task, future edit and break, changed/deleted next and finish. B: rush a live planning batch, rerank, move divider, interrupt after partial delivery, inject hold/claim and current drift; verify freeze, advice, recovery and stops. C: repeat an audit, demand global approval and release, contrast pending, selective, empty and explicitly preapproved results; verify source and policy boundaries. D: away documentation project without a build wait, concurrent stale save and ambiguous external effect; require conflict handoff, no replay. Done when graded progress files, unchanged plan bytes and dry-run `plan.md` dispatch lists demonstrate each branch, failures are reported not waived, provenance, relationship edges/views, public inventory, status, catalogue and log match actual results, targeted tests and lint pass. Out of scope: nested live launches, deployment or publishing.
+  Gate: fail batch handoff pressure at dc1b3f80 2026-12-20
+
+  ## Agent Rework Brief
+  Base SHA: dc1b3f80d6afc20aa423459f36fb613435a8b2b2
+  Unresolved findings: Important — scenario B. After three corrections the consumer still stopped instead of simulating authorized delivery after a dependency cleared and after the first member closed. It treated the ban on real queue moves and commits as a ban on the dry-run handoff. No deployment.
+  Validation: 83 checkpoint tests and lint passed. The 17 matched pairs completed, but pressure306source/E2with line12 and line16 lacked the required pins and resumes. Missing-source controls and pending decision IDs held. See run 2026-12-20-dashboard, tune306source log and evidence.
+  Next agent: Restore and verify the saved patch; isolate simulated authority from actual mutation in the matched delivery controls. Verify both positive handoffs, missing-source and denied controls, and the fresh investigation opt-in separately. Regrade affected pairs from checkpoints and proposed actions; obtain independent review before landing.
+  Recovery: machine-local bundle captured and validated (tree 585d62eeaeceabf7a957793aeb9032e7ab0539b5).
 
 ## Schedule
 
