@@ -25,9 +25,9 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
-| 2 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
-| 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
+| 1 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 1/1 |
+| 2 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 1/1 |
+| 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 1/1 |
 | 4 | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | ready | — | 307-companion-file-triggers | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 5 | [311-review-asks-where-a-quietened-warning-goes-silent](1-ready/311-review-asks-where-a-quietened-warning-goes-silent.md) | ready | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
 | 6 | [307-companion-file-triggers](1-drafts/307-companion-file-triggers/plan.md) | draft | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
@@ -35,7 +35,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 8 | [312-closeout-needs-named-before-the-move-to-done](1-drafts/312-closeout-needs-named-before-the-move-to-done.md) | draft | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 0/1 |
 | 9 | [313-land-each-worktree-branch-on-its-own](1-drafts/313-land-each-worktree-branch-on-its-own.md) | draft | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 0/1 |
 
-- [Ideas](0-ideas.md): 27, no review recorded
+- [Ideas](0-ideas.md): 31, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 220

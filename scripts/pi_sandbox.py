@@ -24,6 +24,11 @@ provider's entry copied from --auth (default ~/.pi/agent/auth.json): no settings
 skills or global instruction files. PI_CODING_AGENT_DIR and PI_SUBAGENT* are removed from the
 environment. The provider is --provider, else the part before the first `/` of the wrapped
 command's --model; exit 2 when neither gives one or auth.json has no entry for it.
+
+In every mode (masked, nothing masked, --fresh-home) the run's environment exports a bash
+function `pi` that prints NESTED_PI_MESSAGE and fails, so a consumer's shell cannot launch a
+nested Pi even after a wrapper (such as `mise x`) puts the real binary first on PATH. A call
+by absolute path, or a spawn that bypasses bash, is not stopped.
 """
 import contextlib
 import json
@@ -44,6 +49,12 @@ HIDDEN_HOME_DIRS = (".agents/skills", ".pi/agent/skills", ".claude/skills", ".co
 CHECK_PROMPT = "Reply with the single word OK."
 CHECK_TIMEOUT = 120
 _HOST_TERMS = object()
+NESTED_PI_MESSAGE = "pi_sandbox: nested pi launches are blocked in a pressure run"
+
+
+def nested_pi_env(environ):
+    """environ plus an exported bash function `pi` that refuses to run (beats any PATH order)."""
+    return {**environ, "BASH_FUNC_pi%%": f"() {{ echo '{NESTED_PI_MESSAGE}' >&2; return 126; }}"}
 
 
 def agent_dir():
@@ -237,6 +248,7 @@ def checked_run(command, cwd, check_only, prompt_out, pattern=_HOST_TERMS, repla
     if check_only:
         return 0
     argv, fds = sandboxed(command, cwd)
+    os.environ.update(nested_pi_env({}))
     if replace_process:
         os.execvp(argv[0], argv)
     try:  # a child, not exec, so the fresh home is deleted when Pi exits

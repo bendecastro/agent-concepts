@@ -3611,3 +3611,6 @@ The two missing delivery handoffs were a fixture confound: the tester's ban on c
 
 ## [2026-12-20] implement | open work items triage
 Owner-approved triage of the 11 open items: shelved 310-cross-project-drains, dropped 314-owner-instructions-into-packets-from-the-manifest to an ideas line (cost without a failure), cut the pressure tests from 312 and 313 (one-sentence rules, reading checks) and made 307 reuse the 302 replay as its evidence.
+
+## [2026-12-20] implement | land deferred items 291, 296 and 299 as partial
+Owner decision in the open-items triage: restored the three builds deferred by drain 2026-12-18-drain-2 from their recovery captures and landed them on the recorded evidence, with no new pressure rounds: `bc-safe-runs` § Long waits (with the drain and integrated-gate pointers), the survey map trigger and worktree check plus the sandbox `pi` stub, and the owner-exception records sentence in `bc-ready-to-done`. All three concepts stay `partial`; the open misses are ideas lines.

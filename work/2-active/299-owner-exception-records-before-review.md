@@ -13,6 +13,7 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Weight: one wasted blocking review per owner exception → one sentence at a named moment, worded generically ("the project's records of that state"), plus a pressure test because the agent must judge which records exist
 State model: none, instruction text only
+Built by: pi · anthropic/claude-opus-5-5:medium
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 2)
 
 ## Requirements
@@ -30,7 +31,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Add the exception-records sentence and its pressure test. Blocked by: nothing. Stories: 1–4.
+- [x] Add the exception-records sentence and its pressure test. Blocked by: nothing. Stories: 1–4.
   Done when:
   - The sentence is in place.
   - Both cases run without and with the skill on the configured pressure model (follow its `if_unavailable` rule and name the model), with the blind arm hidden per AGENTS.md § Test.
@@ -49,6 +50,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Next agent:
   - Restore the bundle onto the current base, find why the away run could not locate CHANGELOG.md/docs/status.md from the fixture's table, fix the sentence or the fixture, rerun a and b with and blind x 2, then fresh spec and standards review.
   Recovery: machine-local bundle captured and validated (round-trip tree 17a8bfdf).
+  Owner decision 2026-12-20 (triage of open items): land the round 3 sentence on the recorded evidence (home 2 of 2, away 1 of 2, blind 0 of 4), with no further round. The away bar stays unmet and the concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
 
   Out of scope: changing review-contract.md or the packet's fields; a list of record types.
 

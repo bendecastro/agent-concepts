@@ -67,8 +67,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
-- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
-  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
+- loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, long checks, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, the long-wait rule, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.

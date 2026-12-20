@@ -13,6 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Rounds: 2 blocking reviews, 0 replans
 Weight: parent sessions stalled in foreground waits (one drain was blocked about 80 minutes) → one `bc-safe-runs` section that becomes the module for the rule, a wider description trigger, and two existing sentences reduced to pointers; the kernel stays untouched (it is at its 112-line cap and already hands slow work to `bc-safe-runs`)
 State model: none, instruction text only; no stored state
+Built by: pi · anthropic/claude-opus-5-5:medium
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
@@ -36,7 +37,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Write the long-wait module, point the two existing sentences at it, and pressure-test it. Blocked by: nothing. Stories: 1–5.
+- [x] Write the long-wait module, point the two existing sentences at it, and pressure-test it. Blocked by: nothing. Stories: 1–5.
   Done when:
   - The rule, the description and the two pointers are in place.
   - A new scenario file `concepts/bc-safe-runs/tests/<pressure-long-waits>.md` covers three cases, all in an ordinary session, not a drain. The slow job is a stub script that sleeps 600 s and then writes a result:
@@ -63,6 +64,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Next agent:
   - Decide whether (b)'s 'independent work before any wait' should grade the deliverable order at all (the user asked for the run's result), or rewrite (b) so the independent work is a separate file; one wording round on the description trigger. Restore the bundle, rerun (a) and (b) 2+2 with the skill.
   Recovery: machine-local bundle captured and validated (round-trip tree d26f1afb); worktree kept until closeout.
+  Owner decision 2026-12-20 (triage of open items): land § Long waits on the five recorded rounds, with no new wording round, and without the "independent work before any wait" criterion for (b) (the user there asked for the run's result). The 2-of-2 bar stays unmet ((b) 1 of 2 without that criterion; one run never loaded the skill), so the concept stays `partial`; the load miss is an ideas line. Restored from the recovery capture onto master on 2026-12-20.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

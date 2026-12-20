@@ -53,8 +53,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
 
-- incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
-  Storage-safe runs, documented invocation (including a gate that offloads its own stages), and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation, and the entry keeps a one-line storage fallback for when the skill is not installed.
+- incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, long waits, worktrees, workers or worktree removal.
+  Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [bc-durable-subagents/body/SKILL.md](../bc-durable-subagents/body/SKILL.md)
 
 - incoming from [bc-executing-plans](../bc-executing-plans/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
@@ -81,8 +81,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#rules)
 
-- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
-  Safe Runs owns the manifest Schedule format and cost sourcing, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, long checks, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
+  Safe Runs owns the manifest Schedule format and cost sourcing, the long-wait rule, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): adapts this concept — required, when visible-layout scaffold writes its full gate invocation guidance.

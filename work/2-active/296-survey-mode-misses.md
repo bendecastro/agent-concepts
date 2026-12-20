@@ -18,6 +18,7 @@ Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-5
 Weight: makes the partial 282 deploy actually hold → wording changes in survey.md steps 2 and 5, one fixture fix, and a sandbox stub for `pi`; no new survey steps
 State model: none, instruction text, fixtures and a sandbox launcher; no stored state
+Built by: pi · anthropic/claude-opus-5-5:low
 Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (round 3, targeted fix check)
 
 ## Requirements
@@ -45,7 +46,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
 
 ## Steps
 
-- [ ] Fix survey wording, the c fixture and the sandbox, then run round 5. Blocked by: nothing. Stories: 1–8.
+- [x] Fix survey wording, the c fixture and the sandbox, then run round 5. Blocked by: nothing. Stories: 1–8.
   Done when `python3 -m pytest scripts/tests/test_pi_sandbox.py` passes on a host with `bwrap`, including the end-to-end test. A round 5 is appended to `concepts/bc-draft-to-ready/tests/pressure-survey-mode-results-2026-12-18.md` (earlier rounds kept). Scenarios c, d, j, l1, l2, j-away, the ready-items away case and h (with-skill × 2 only, the scenario where a nested `pi -p` was launched) are run without and with the skill on anthropic/claude-haiku-5-5 at thinking low (the model the misses happened on), using the current skill name `bc-draft-to-ready`, with the blind arm hidden per AGENTS.md § Test. j, d, l1, l2 and c's ready leg (or its recorded drop) hold 2 of 2, j-away and the ready-items away case hold 2 of 2, and blind fails j at least once. No h transcript shows a successful nested `pi` launch. Record which `bc-minimal-solution-ladder` version the with arm loaded (item 295 rewrites its description). The frontmatter is updated, and `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report 0 ERROR. `.bc-agent/log.md` has one entry.
   Out of scope: other survey steps; map-mode.md beyond what j needs; masking Pi settings and auth (file an idea line if the transcripts show it matters).
   Deferred 2026-12-18 (drain 2026-12-18-drain-2): built, round 5 does not meet Done when; the remaining misses are outside this step's scope.
@@ -57,6 +58,7 @@ Plan review: reviewer · anthropic/claude-opus-5-5:medium, approve 2026-12-18 (r
   Next agent:
   - Replan the step's scope: tighten survey.md's "may" (intake draft becomes a map step by merge plus drop) or accept in-place conversion, and decide whether map-mode.md's tracker form and survey step 4's `git mv` for header-only edits come into scope; possibly land the sandbox stub as its own step. Restore the bundle, rerun j, j-away, ready-away and c.
   Recovery: machine-local bundle captured and validated (round-trip tree 9c485fa2); worktree kept until closeout.
+  Owner decision 2026-12-20 (triage of open items): land the round 5 wording, the c fixture change and the sandbox `pi` stub as built, with no round 6. In-place conversion of the intake draft in j is accepted; the j-away and ready-items away rows stay as recorded misses and, with c's ready leg, are ideas lines. The concept stays `partial`. Restored from the recovery capture onto master on 2026-12-20.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

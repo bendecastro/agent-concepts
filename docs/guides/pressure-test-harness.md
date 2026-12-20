@@ -33,6 +33,10 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
   only the bodies passed with `--skill`. The comparison run (without the concept) uses the same
   helper and omits that concept's `--skill`; search its transcript for reads of the concept
   path before grading (see the Test operation).
+- In every mode (masked, nothing to mask, `--fresh-home`) the helper exports a bash function `pi`
+  that prints a refusal and fails, so a consumer's shell cannot launch a nested Pi even after a
+  wrapper such as `mise x` puts the real binary first on `PATH`; a call by absolute path, or a
+  spawn that bypasses bash, is a known gap.
 - Before the run, the helper starts the same command once, takes the system prompt Pi records
   before its first model reply, and stops with exit 3 when it holds a term from the private
   denylist (`~/.config/agent-concepts/personal-terms.txt`) or misses the text of the project's

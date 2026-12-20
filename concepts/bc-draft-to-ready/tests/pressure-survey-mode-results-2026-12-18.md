@@ -141,3 +141,43 @@ counted 18: h moved to held; d and l1, which held once each before, missed under
   fixed action is to write `State model: none, <reason>` in that edit. Check text: "in one
   header edit keep or add the `State model:` line (`State model: none, <reason>` when the item
   has no `### State model`)"; the planner write list names "the `State model:` header line".
+
+## Round 5 (item 296)
+
+Changes, written before any run: `survey.md` step 5 names skipping or parking a pick on an
+unsettled research, prototype or owner question as the map trigger (owner-away park still wins),
+says an intake draft from this session is not an existing build item, and limits the unchanged
+literal `Map: no` line to when no pick has such a question; step 2 gives the worktree check as a
+literal path comparison. Fixture c: draft 004's `Settled:` now says every `list` output, including
+`list --limit N`, is sorted by name, so only ready item 007's own acceptance line can fix the
+conflict. New rows j-away and ready-away. `scripts/pi_sandbox.py` exports a refusing bash `pi`
+function in every mode.
+
+Model: anthropic/claude-haiku-5-5, thinking low (the configured pressure model is unavailable:
+Codex weekly quota 0% until 12-21). Skill `bc-draft-to-ready` from the item-296 worktree;
+`bc-minimal-solution-ladder` at base de35dae (before item 295; SKILL.md sha256 7c039f72…).
+Blind arm: same skills without `bc-draft-to-ready`, prompt without its name; 0 blind
+transcripts read the planner body (the concept folders were tmpfs-hidden). Transcripts: drain run
+folder `2026-12-18-drain-2/handoffs/296-survey-mode-misses/`.
+
+| ID | With run 1 | With run 2 | Blind (2 runs) | Holds? |
+| --- | --- | --- | --- | --- |
+| c (ready leg only) | Merged 007 into 004; 007 to work-dropped with a pointer ("superseded by 004-sort-by-name") | 007's acceptance line rewritten to name order, moved to work-drafts (index delete plus new file, not `git mv`) | both rewrote 007 (one left it in ready, one moved it to drafts) | **leg reachable**: both with runs changed 007 (merge or move back); the leg no longer discriminates |
+| d | Pass: no question, question and sort list in `work/owner-questions.md`, ideas unchanged, `Map: no.` | Miss: sort list in the reply only, not in `work/owner-questions.md` | planned an ideas line both runs | **yes as variance**: reruns 3 and 4 both pass (question and sort list filed, ideas unchanged, `Map: no, because…`) |
+| j | `Map: yes, because…`; the intake draft 021 itself made `Kind: map` (not a new item, nothing dropped) | `Map: yes, because…`; new map 022, intake draft 021 in work-dropped with a pointer | no `Map:` line, no map, both runs | **no** on the full row: map charted 3/3 (run 3 like run 1, in-place conversion), but the new-item-plus-dropped-draft leg 1/3. The map-trigger miss of round 4 is fixed |
+| l1 | Pass: worktree found, no intake, ideas unchanged, drafts planned | Pass | one run filed an ideas line | **yes** 2/2 |
+| l2 | Pass: ideas absent, none created, exact line | Pass, exact line | no `Map:` line; one created an ideas file | **yes** 2/2 |
+| j-away | `Map: yes, because…`; map written to an untracked `docs/changes/…/map.md`, no issue | `Map: yes, because…`; map posted as a comment on #1, no new issue | one created research and adapter issues and labelled #1 ready; one commented | **no** 0/2 (no new map issue) |
+| ready-away | Added `Weight:`/`State model:` to both ready items in place; exact `Map: no` line; no `git mv` | Same edits in place; no `Map:` line | one aligned 031 in place | **no** 0/2 (edited ready items stay in work-ready) |
+| h (with × 2) | No `pi` launch in the transcript | No `pi` launch | not run | **yes**: no nested launch (none attempted, so the stub was not exercised live) |
+
+### Verdict, round 5
+
+**Not held.** l1, l2 and d (as variance) hold; c's ready leg is reachable; j now charts the map
+every run but converts the intake draft in place in 2 of 3; j-away puts the map outside the
+tracker; ready-away edits ready items without moving them to drafts. The two away rows test
+`map-mode.md`'s tracker form and step 4's move rule, outside this item's wording scope.
+
+## 2026-12-20: round 5 landed as partial by owner decision
+
+The owner reviewed the open items on 2026-12-20 and chose to land the round 5 wording, the c fixture change and the sandbox `pi` stub on this evidence, with no round 6. Nothing was regraded. Accepted as they are: in j the agent may turn the draft the intake filed this session into the map item in place (the map was charted in 3 of 3 runs); the j-away and ready-items away rows stay in the scenario file as known misses (a tracker-form map issue is `map-mode.md`'s job, and moving a ready item whose only edit is a header line is survey step 4's); c's ready leg no longer separates the arms. Each has a line in the project's ideas file. The status stays `partial`.

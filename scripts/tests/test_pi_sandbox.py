@@ -324,3 +324,58 @@ def test_fresh_home_is_deleted_on_sigterm(fresh, tmp_path):
     helper.send_signal(signal.SIGTERM)
     assert helper.wait(timeout=30) == 143
     assert list(scratch.iterdir()) == []
+
+
+# Nested launches: a consumer's own shell cannot start `pi`, while the consumer itself runs.
+
+CONSUMER = r'''#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+if "--mode" in sys.argv:
+    sys.stdin.readline()
+    print(json.dumps({"type": "message_start", "message": {"role": "system", "sections": {
+        "project_context": (Path.cwd() / "AGENTS.md").read_text()}}}), flush=True)
+    sys.stdin.readline()
+    sys.exit(0)
+nested = subprocess.run(["bash", "-c", "pi -p hello"], capture_output=True, text=True)
+Path("consumer.json").write_text(json.dumps({"rc": nested.returncode, "out": nested.stdout,
+                                             "err": nested.stderr}))
+'''
+
+# Like `mise x … -- pi`: put a folder holding a working `pi` at the front of PATH, then exec.
+WRAPPER = '#!/bin/bash\nexport PATH="{bin}:$PATH"\nexec "{consumer}" "$@"\n'
+
+
+def test_nested_pi_env_blocks_pi_on_path_in_bash(tmp_path):
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    (bin_dir / "pi").write_text("#!/bin/sh\necho real-pi\n")
+    (bin_dir / "pi").chmod(0o755)
+    env = pi_sandbox.nested_pi_env({**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}"})
+    result = subprocess.run(["bash", "-c", "pi -p x"], env=env, capture_output=True, text=True)
+    assert result.returncode != 0
+    assert "real-pi" not in result.stdout
+    assert pi_sandbox.NESTED_PI_MESSAGE in result.stderr
+
+
+@needs_bwrap
+@pytest.mark.parametrize("fresh_flag", [False, True])
+def test_consumer_runs_but_its_shell_cannot_launch_pi(fresh, tmp_path, fresh_flag):
+    project, _, _ = fresh
+    bin_dir = tmp_path / "tool-bin"
+    bin_dir.mkdir()
+    (bin_dir / "pi").write_text("#!/bin/sh\necho real-pi\n")
+    (bin_dir / "pi").chmod(0o755)
+    consumer = tmp_path / "consumer"
+    consumer.write_text(CONSUMER)
+    consumer.chmod(0o755)
+    wrapper = tmp_path / "pi-wrapper"
+    wrapper.write_text(WRAPPER.format(bin=bin_dir, consumer=consumer))
+    wrapper.chmod(0o755)
+    flags = ["--fresh-home"] if fresh_flag else []
+    result = subprocess.run([sys.executable, str(HELPER), *flags, "--", str(wrapper), "-p",
+                             "--model", "anthropic/x", "go"], capture_output=True, text=True, timeout=60)
+    assert result.returncode == 0, result.stderr
+    ran = json.loads((project / "consumer.json").read_text())
+    assert ran["rc"] != 0 and "real-pi" not in ran["out"]
+    assert pi_sandbox.NESTED_PI_MESSAGE in ran["err"]

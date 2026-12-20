@@ -1,6 +1,6 @@
 ---
 name: bc-safe-runs
-description: Storage-safe test runs, scratch folders, temporary safety copies, worker memory budgets and worktree removal. Use before running tests, making scratch folders, creating or reviewing temporary safety copies, running a full suite, creating a worktree, launching or resuming workers, launching reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
+description: Storage-safe test runs, waits on long commands, scratch folders, temporary safety copies, worker memory budgets and worktree removal. Use before starting any command you expect to take more than a few minutes (a gate, build or training run) or running a full suite, running tests, making scratch folders, creating or reviewing temporary safety copies, creating a worktree, launching or resuming workers, launching reviewers, or removing a worktree or branch; its packet line goes into every worker or reviewer task.
 ---
 
 # Safe runs
@@ -16,6 +16,14 @@ For a written plan or run manifest, see [the Schedule format](schedule.md).
 - Use the project’s test runner. For pytest, use the guarded runner the project or machine names (otherwise plain `pytest`), with the selected interpreter for uv/venv projects. Leave `--basetemp` unset by default, including in `PYTEST_ADDOPTS` and project addopts. Do not override a guarded runner's temp root: the runner owns temporary storage and retention.
 - Tests and test helpers you write or change delete every temporary file and folder they create, including on failure. Prefer pytest's `tmp_path` for fixtures; for other runners point temp and build output at scratch. When cleanup is uncertain or runs are large or concurrent, measure the project's temp footprint before and after (prefix count or size) and fix any leak. Why: one project leaked about 14,000 folders (2.5 GB), filling a shared temp disk and crashing two agent runs.
 - Run targeted tests while working. Workers and reviewers never run the full suite or full gate, even when a project page says to: the session that integrates runs it once per integrated tree (and once per base where a workflow needs a baseline) and records the command, result and exact tree identity; everyone else reuses that record, and reviewers repro findings with targeted tests. Why: each full run costs minutes, and parallel agents multiply the cost without adding evidence.
+
+## Long waits
+
+- When a command will take longer than a few minutes, or you would otherwise keep checking on it, start it in the background with an exit marker (for example `nohup sh -c '<command> > <log> 2>&1; echo $? > <marker>' &`) and a completion notification where the harness has one (its wake or notify). Then, before any wait, do the independent work: the user's other requests in the same message, then the next task. Do not hold that work back to add the job's result; say the job is still running and where its marker is.
+- If the harness has no notification, wait only once that work is done, with one bounded command on the marker, for example `i=0; while [ ! -f <marker> ] && [ $i -lt <limit> ]; do sleep <n>; i=$((i+1)); done`. GNU `timeout` is not on every platform. Never wait with repeated `sleep` commands, one call after another.
+- A short command runs in the foreground as usual.
+
+Why: a parent session blocked in a wait cannot answer the user or start anything else; one drain sat blocked for about 80 minutes.
 
 ## Scratch folders
 
