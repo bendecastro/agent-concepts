@@ -3,12 +3,12 @@
 Why: A priority list cannot express “prepare this batch, deliver it in two sessions, then investigate and act on the findings”. A dashboard-only plan would exclude text editors and other clients.
 Done when: An optional work/sequence.md describes the same ordered work to people, agents and clients of the public work index. Projects without one keep their existing workflow.
 Stage: next
-Blocked by: nothing
+Blocked by: 309-cross-project-dependencies
 Kind: concept
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
-Plan review: reviewer subagent (Claude Opus 5.5), approved
-Dependencies: none new
+Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
+Dependencies: none new; consume the live work-index contract from 309-cross-project-dependencies.
 Planned by: pi · openai-codex/gpt-6.3-astra:low
 Weight: Shared, inspectable work order → optional Markdown and an additive index projection, no standalone service.
 Settled:
@@ -38,6 +38,8 @@ One optional Markdown document inside the indexed work directory contains ordere
 7. As an existing user, I want ordinary work data and checks to keep working without enabling Sequences.
 
 ### Implementation Decisions
+
+Use the public dependency projection from 309-cross-project-dependencies alongside Sequence data. Batch membership stays local: a foreign blocker changes eligibility only, never rank, membership, plan revision or frozen identity. In step 3 test a mixed batch with no local waits while an external prerequisite changes from open to done and back without a local edit; expose the new reason alongside unchanged selection in both JSON modes.
 
 Document the following v1 interchange in the work-data reference. UTF-8 Markdown, one `sequence` fenced JSON object (exact triple-backtick lines), surrounding prose preserved but not executable. An optional second `progress` fence belongs to continuation, absent means initial state. No YAML dependency, implicit parsing of bullets or shadow database. Example, before execution:
 

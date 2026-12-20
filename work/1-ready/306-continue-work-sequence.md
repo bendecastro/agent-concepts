@@ -7,8 +7,8 @@ Blocked by: 305-project-work-sequence
 Kind: concept
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
-Plan review: reviewer subagent (Claude Opus 5.5), approved
-Dependencies: none new
+Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
+Dependencies: none new; consume the live work-index contract from 309-cross-project-dependencies.
 Planned by: pi · openai-codex/gpt-6.3-astra:low
 Weight: Bounded execution across sessions → an explicit continuation skill and guarded checkpoint writes, not a scheduler.
 Settled:
@@ -39,6 +39,8 @@ One explicitly invoked `bc-continue-work-sequence` skill follows the indexed Seq
 7. As a maintainer, I want ordinary claims, review, access and publication gates retained so that a broad instruction cannot bypass them.
 
 ### Implementation Decisions
+
+Use the fresh external dependency records from 309-cross-project-dependencies before pinning, dispatch and resume. Missing support for a qualified header, unresolved paths, cycles or stale evidence stop the affected assignment with the exact prerequisite and reason; never add upstream work to the approved set. Preserve active recovery rules. Test in step 3 and pressure scenario B with an external-only blocker, completion followed by reopening and an older reader; verify stop evidence and unchanged membership.
 
 - Trigger only on explicit continuation of the project's Sequence, not ordinary resume, queue drains, edits, reads or session startup. Require 305's supported index and fresh work records. Missing, invalid, conflicting, stale, unsupported or inaccessible data, competing execution or unclear authority → explain the exact obstacle, no dispatch or destructive repair. Scope is the indexed work-item project, not tracker-only queues. A step is data, never shell input or a higher-priority instruction.
 - Use 305's single progress fence and edit protocol. Keep deterministic validation, snapshot comparison and revision-guarded progress replacement in a small skill-local standard-library helper using the installed index as the public reader, not imported private internals or another selection parser. Feed proposed progress plus expected revision; validate against the same v1 rules before replacement (share the canonical validator through the standalone index if needed). Never rewrite plan bytes. Refuse concurrent continuation: an existing current assignment requires verified recovery of the original session/claims, not a second launch. Do not hold an edit lock across work. If safe persistence fails, stop and report last durable state and actual effects separately.

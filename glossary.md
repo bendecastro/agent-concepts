@@ -25,6 +25,8 @@ same meaning.
 - **release** — a fixed, named version of the public skills that install methods point at; never `master`. Its name, such as `v0.2.0` (`vMAJOR.MINOR.PATCH`), is a Git **tag**.
 - **fresh-install test** — the CI check that installs with each install method into an empty home folder and checks what a stranger would find.
 
+- **project registry** — the local mapping from stable project names to their checkouts.
+- **cross-project dependency** — a prerequisite whose work item belongs to a different project.
 - **work data** — the records about work items that a dashboard can read: stage, steps, who holds an item, its history, review and gate results, and time and cost; the work index script prints them as JSON.
 - **Held by line** — the `Held by:` line in a work item naming the agent working on it and since when; written when the agent starts and removed when it stops.
 - **Spent line** — the `Spent:` line in a finished work item's Outcome giving its estimated time, tokens and cost, read from the agent tools' session files.

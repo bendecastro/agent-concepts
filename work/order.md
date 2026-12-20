@@ -28,9 +28,11 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 293-offloaded-gate-skips-host-deploy-checks
 6. 296-survey-mode-misses
 6. 302-review-loop-stop-on-weaker-models
+6. 309-cross-project-dependencies
 6. 305-project-work-sequence
 6. 306-continue-work-sequence
 6. 307-companion-file-triggers
 6. 308-design-report-slots-and-fair-fixtures
+6. 310-cross-project-drains
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers

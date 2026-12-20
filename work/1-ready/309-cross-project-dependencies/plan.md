@@ -1,0 +1,42 @@
+# Resolve work dependencies across projects without expanding drain scope
+
+Why: An editor was marked unblocked even though its producer in another project had not shipped the required data. Agents had to compare two queues and read prose to discover the real order.
+Done when: A mixed local and qualified Blocked by line drives fresh eligibility, explains upstream and reverse impact to agents and dashboard clients, and never authorizes foreign work. Offline checks and local ordering remain reproducible.
+Stage: next
+Blocked by: nothing
+Kind: concept
+Source: Owner cross-project dependency decisions, 2026-12-20; downstream Sequence editor waiting for 305-project-work-sequence.
+Planned: bc-draft-to-ready 2026-12-20
+Plan review: Astra reviewer and re-reviewer, approved after explicit state-review prerequisites
+Dependencies: none new
+Who else runs this: A service waiting on a schema project sees the exact missing upstream item. A standalone documentation site with no registry retains its current queue.
+Planned by: pi · openai-codex/gpt-6.3-astra
+Weight: One portable dependency declaration for humans and automation → extend the existing index, not a second scheduler or an always-running service.
+Settled:
+- 2026-12-20: Shared local registry, upstream done only, unresolved means blocked. Support mixed edges, transitive and reverse discovery, cycles and dashboard visibility. Resolve before Sequence. Execution is separate.
+Open questions: none
+
+## Requirements
+
+See [requirements.md](requirements.md) for stories, state model, interface, client handoff and evidence.
+
+## Steps
+
+- [ ] 1. Review the state model. Blocked by: nothing. Stories: 1–5. Done when an independent reader approves identity, closure, partial results, mixed versions and claim timing against the table. Out of scope: implementation.
+- [ ] 2. Resolve a direct external blocker. Blocked by: Review the state model. Stories: 1, 2, 5. Extend the canonical standalone reader, reference and registry example. Done when a two-project CLI fixture moves from waiting to eligible and back without a local edit, wrong and unavailable identities fail closed and local validation, order and checks remain portable. Out of scope: transitive foreign paths and dispatch.
+- [ ] 3. Explain both directions. Blocked by: Review the state model; Resolve a direct external blocker. Stories: 2, 3, 5. Done when live reads expose mixed paths, cycles and partial coverage, an explicit reverse lookup returns distinct affected items, and the published consumer fixtures prove the dashboard handoff below. Out of scope: edits to other repositories or an execution queue.
+- [ ] 4. Use the same result at planning and claim. Blocked by: Review the state model; Explain both directions. Stories: 1, 4, 5. Update setup/migration, planning, work-sync and delivery consumers as applicable. Done when a fresh install and upgrade agree on authoring, preflight, claim, resume and independent work, and each changed rule holds under its paired scenarios. Refresh this checkout through the supported scaffold path; record relationship impact, status, catalogue and log, run targeted tests and lint. Out of scope: upstream dispatch, release and automatic rewriting of existing items.
+
+## Schedule
+
+| Slow step | Runs | Why | Batch | During wait |
+| --- | --- | --- | --- | --- |
+| Independent state review | 1 | before code | all table rows | inventory fixtures |
+| Paired pressure | two per scenario per changed discipline, duration unknown | blind and instructed | isolated fixtures; reuse compatible scenarios | check transcripts and artifacts |
+| Integrated gate (about 7 min) | 1 | integration owner | batch after targeted checks | prepare client evidence |
+
+## Notes
+
+The downstream client handoff in requirements is a separate repository change, not authority to start that repository's drain. Keep the existing editor prerequisite until its checkout and consumers support this contract.
+
+## Outcome

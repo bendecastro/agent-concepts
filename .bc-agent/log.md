@@ -3568,3 +3568,6 @@ Merged item 304 and redeployed bc-design as partial; bc-design-powerful-simplici
 
 ## [2026-12-20] deploy | bc-design-powerful-simplicity by owner exception
 Owner asked to deploy it despite the plan's fixture-i block; marked partial with i/j/k gaps disclosed. Follow-up 308 unchanged.
+
+## [2026-12-20] plan | Cross-project prerequisites before Sequence
+Planned 309-cross-project-dependencies after a prose-only prerequisite contradicted an unblocked header. Linked Sequence selection and continuation to live eligibility; captured opt-in execution separately in 310-cross-project-drains for after the downstream drain.
