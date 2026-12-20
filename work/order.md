@@ -27,5 +27,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 292-drain-closeout-accounts-for-every-named-item
 6. 293-offloaded-gate-skips-host-deploy-checks
 6. 296-survey-mode-misses
+6. 302-review-loop-stop-on-weaker-models
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers
