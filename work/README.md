@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [312-closeout-needs-named-before-the-move-to-done](2-active/312-closeout-needs-named-before-the-move-to-done.md) | active | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 0/2 |
 | 4 | [307-companion-file-triggers](1-ready/307-companion-file-triggers/plan.md) | ready | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
 | 5 | [311-review-asks-where-a-quietened-warning-goes-silent](1-ready/311-review-asks-where-a-quietened-warning-goes-silent.md) | ready | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
-| 6 | [308-design-report-slots-and-fair-fixtures](1-drafts/308-design-report-slots-and-fair-fixtures/plan.md) | draft | — | — | item 304 deployed `bc-design` as partial. | 0/3 |
+| 6 | [308-design-report-slots-and-fair-fixtures](1-ready/308-design-report-slots-and-fair-fixtures/plan.md) | ready | — | — | item 304 deployed `bc-design` as partial. | 0/3 |
 
 - [Ideas](0-ideas.md): 33, no review recorded
 - [Shelved](1-shelved/): 1
