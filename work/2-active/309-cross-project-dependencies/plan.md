@@ -5,6 +5,7 @@ Done when: A mixed local and qualified Blocked by line drives fresh eligibility,
 Stage: next
 Blocked by: nothing
 Kind: concept
+Held by: pi 01a293f2 since 2026-12-20 15:21 UTC
 Source: Owner cross-project dependency decisions, 2026-12-20; downstream Sequence editor waiting for 305-project-work-sequence.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Astra reviewer and re-reviewer, approved after explicit state-review prerequisites
