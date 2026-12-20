@@ -3589,3 +3589,7 @@ Item 306 step 2: added guarded task and break checkpoints and read-only installe
 ## [2026-12-20] implement | Carry named Sequence batches across sessions
 Item 306 step 3: freeze full membership, save split advice and recheck blockers, ownership and per-member effects before named handoffs. Uses the existing reader, planner and drain contracts without changing their authority.
 73 checkpoint tests passed. Pressure planned for step 5, not run; not deployed.
+
+## [2026-12-20] implement | Bind Sequence decisions to findings
+Item 306 step 4: keep review tied to the exact report, require scoped prior consent for automatic acceptance and propose only accepted IDs. No change to reader format or workflow authority.
+11 focused checkpoint tests passed on rerun. Pressure planned for step 5, not run; not deployed.

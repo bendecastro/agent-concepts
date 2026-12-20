@@ -257,8 +257,6 @@ def test_authority_and_diagnosed_next(project):
     refused(project, 'authority', action='resume', owner='confirmed-inactive', effect='outstanding', authorized=False)
     save(project, action='complete', owner='same-run', effect='complete', reason='log')
     refused(project, 'docs: missing or ambiguous member')
-    path.write_bytes(document([dict(TASK, kind='investigate')]))
-    refused(project, 'unsupported')
 
 
 def cli(project, args):
@@ -728,3 +726,137 @@ def test_previous_delivery_reopened_after_break(project):
     (project / 'work' / closed['path']).unlink()
     item(project, INTRO)
     refused(project, '012-intro.*closeout', items=NAMES, members={INDEX: other})
+
+
+AUDIT = dict(id='links', kind='investigate', text='Check links')
+ACT = {'id': 'fix', 'kind': 'act', 'text': 'Apply accepted fixes', 'from': 'links'}
+REPORT = dict(source='links', findings=[dict(id='one', text='Fix'), dict(id='two', text='Release')],
+              evidence='Audit log 17')
+RECOVER = dict(action='complete', owner='confirmed-inactive', effect='complete', reason='Verified log 17')
+
+
+def test_inherited_investigation_stops_for_review(project):
+    edit(project, [AUDIT])
+    pin = save(project)['current']
+    refused(project, 'coordination', **dict(RECOVER, owner=None), report=REPORT)
+    refused(project, 'effect', **dict(RECOVER, effect='unknown'), report=REPORT)
+    question = save(project, action='decision', owner='confirmed-inactive', effect='unknown',
+                    reason='Was audit 17 finished?')
+    assert question['current'] == pin and not question['results']
+    refused(project, 'source', **RECOVER, report=dict(REPORT, source='other'))
+    pending = save(project, **RECOVER, report=REPORT, acceptAll=True)
+    assert pending['current'] == pin and not pending['completed']
+    assert pending['results'] == {'links': dict(findings=REPORT['findings'], evidence='Audit log 17',
+                                               decision='pending', accepted=[])}
+    stop = pending['stop']
+    assert stop['kind'] == 'decision' and stop['at'] == stop['next'] == 'links'
+    assert 'links' in stop['reason'] and 'one' in stop['reason'] and 'two' in stop['reason']
+    refused(project, 'review', action='resume', owner='confirmed-inactive', effect='outstanding')
+    refused(project, 'review', **RECOVER, report=dict(REPORT, evidence='superseded'),
+            review=dict(source='links', result=pending['results']['links'], accepted=['one']))
+
+
+@pytest.mark.parametrize('accepted', [[], ['one'], ['two'], ['one', 'two'], ['two', 'one']])
+def test_scoped_review_across_committed_pending(project, accepted):
+    edit(project, [AUDIT, ACT])
+    save(project)
+    pending = save(project, **RECOVER, report=REPORT)['results']['links']
+    git(project, 'add', 'work/sequence.md')
+    git(project, 'commit', '-qm', 'pending')
+    path = project / 'work/sequence.md'
+    original = path.read_bytes()
+    review = dict(source='links', result=pending, accepted=accepted)
+    proof = dict(RECOVER, reason='Owner response 18')
+    for wrong in [dict(review, source='other'), dict(review, result=dict(pending, evidence='different')),
+                  dict(review, result=dict(pending, findings=pending['findings'][::-1]))]:
+        refused(project, 'review', **proof, review=wrong)
+    done = save(project, **proof, review=review)
+    assert done['results']['links'] == dict(pending, accepted=accepted, decision='reviewed')
+    assert done['stop'] is done['current'] is None
+    assert done['completed'][0]['outcome'] == 'Owner response 18'
+    resolved = path.read_bytes()
+    path.write_bytes(resolved.replace(b'Audit log 17', b'Audit log 19'))
+    refused(project, 'results history diverged')
+    path.write_bytes(resolved)
+    git(project, 'commit', '-qam', 'reviewed')
+    binding = dict(source='links', result=done['results']['links'])
+    save(project, binding=binding)
+    if accepted:
+        proposal = checkpoint(project, request(project, action='resume', owner='same-run',
+                                               effect='outstanding', binding=binding))
+        assert proposal['proposed'] == dict(source='links', ids=accepted)
+    path.write_bytes(original)
+    refused(project, 'completed history diverged')
+
+
+def test_preapproval_only_for_verified_original_step(project):
+    first = dict(AUDIT, acceptAll=True)
+    repeat = dict(AUDIT, id='repeat')
+    edit(project, [first, repeat])
+    approval = dict(step=first, evidence='Owner before audit: message 16')
+    refused(project, 'pre-start')
+    refused(project, 'pre-start', preapproval=dict(approval, step=dict(first, id='repeat')))
+    save(project, preapproval=approval)
+    refused(project, 'pre-start', action='resume', owner='same-run', effect='outstanding')
+    refused(project, 'pre-start', **RECOVER, report=REPORT, preapproval=dict(approval, evidence=' '))
+    refused(project, 'evidence', **dict(RECOVER, reason=' '), report=REPORT, preapproval=approval)
+    done = save(project, **RECOVER, report=REPORT, preapproval=approval)
+    assert done['results']['links'] == dict(findings=REPORT['findings'], evidence=REPORT['evidence'],
+                                            decision='preapproved', accepted=['one', 'two'])
+    assert approval['evidence'] in done['completed'][0]['outcome']
+    save(project)
+    edit(project, [first, dict(repeat, acceptAll=True)])
+    refused(project, 'conflict', **RECOVER, report=dict(REPORT, source='repeat'), preapproval=approval)
+    edit(project, [first, repeat])
+    second = save(project, **RECOVER, report=dict(REPORT, source='repeat'), preapproval=approval)
+    assert second['results']['repeat']['decision'] == 'pending'
+    assert second['results']['repeat']['accepted'] == []
+
+
+@pytest.mark.parametrize('empty', ['no findings', 'none accepted'])
+def test_empty_action_is_evidenced_noop(project, empty):
+    edit(project, [AUDIT, ACT])
+    save(project)
+    report = dict(REPORT, findings=[]) if empty == 'no findings' else REPORT
+    progress = save(project, **RECOVER, report=report)
+    if report['findings']:
+        review = dict(source='links', result=progress['results']['links'], accepted=[])
+        progress = save(project, **RECOVER, review=review)
+    result = progress['results']['links']
+    assert result == dict(findings=report['findings'], evidence=report['evidence'], decision='reviewed', accepted=[])
+    binding = dict(source='links', result=result)
+    assert save(project, binding=binding)['current']['assignment'] == dict(step=ACT, result=result)
+    refused(project, 'no-op', action='resume', owner='same-run', effect='outstanding', binding=binding)
+    done = save(project, **RECOVER, binding=binding)
+    assert 'no-op' in done['completed'][-1]['outcome'] and 'links' in done['completed'][-1]['outcome']
+
+
+def test_interrupted_action_rechecks_source_effect_and_release(project):
+    repeat = dict(AUDIT, id='repeat')
+    edit(project, [AUDIT, repeat, ACT])
+    for step, accepted in [(AUDIT, ['one']), (repeat, ['two'])]:
+        save(project)
+        key = step['id']
+        pending = save(project, **RECOVER, report=dict(REPORT, source=key))['results'][key]
+        results = save(project, **RECOVER, review=dict(source=key, result=pending, accepted=accepted))['results']
+    binding = dict(source='links', result=results['links'])
+    refused(project, 'binding', binding=dict(binding, source='repeat'))
+    refused(project, 'binding', binding=dict(binding, result=results['repeat']))
+    pin = save(project, binding=binding)['current']
+    assert pin['assignment'] == dict(step=ACT, result=results['links'])
+    resume = dict(action='resume', owner='confirmed-inactive', effect='outstanding', binding=binding)
+    refused(project, 'coordination', **dict(resume, owner='possibly-live'))
+    refused(project, 'effect', **dict(resume, effect='unknown'))
+    question = save(project, **dict(resume, action='decision', effect='unknown', reason='Did fix one land?'))
+    assert question['current'] == pin and question['stop']['next'] == 'fix'
+    refused(project, 'authority', **resume, authorized=False)
+    stopped = save(project, **dict(resume, action='blocked', authorized=False, reason='Release denied; ask owner'))
+    assert stopped['current'] == pin and stopped['stop']['at'] == stopped['stop']['next'] == 'fix'
+    stale = dict(binding, result=dict(results['links'], evidence='revised audit'))
+    refused(project, 'binding', **dict(resume, binding=stale))
+    refused(project, 'binding', **RECOVER, binding=stale)
+    response = checkpoint(project, request(project, **resume))
+    assert response['proposed'] == dict(source='links', ids=['one'])
+    assert response['sequence']['progress']['stop'] is None
+    done = save(project, **dict(RECOVER, reason='Verified fix one'), binding=binding)
+    assert done['completed'][-1] == dict(pin, outcome='Verified fix one')

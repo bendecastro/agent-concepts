@@ -157,6 +157,32 @@ def check_batch(root, data, assignment, request):
     return dict(outstanding=outstanding, recover=recover, waiting=waiting)
 
 
+def record_findings(progress, step, request):
+    key = step['id']
+    saved = progress['results'].get(key)
+    if saved:
+        review = request.get('review', {})
+        require('report' not in request and saved['decision'] == 'pending'
+                and isinstance(review, dict) and review.get('source') == key
+                and same(review.get('result'), saved) and 'accepted' in review,
+                f'{key}: review the exact saved report')
+        saved.update(decision='reviewed', accepted=review['accepted'])
+        return
+
+    report = request.get('report', {})
+    require(isinstance(report, dict) and report.get('source') == key, f'{key}: verify report source')
+    findings = report['findings']
+    result = dict(findings=findings, evidence=report['evidence'], decision='reviewed', accepted=[])
+    progress['results'][key] = result
+    ids = [finding['id'] for finding in findings]
+    if step.get('acceptAll'):
+        result.update(decision='preapproved', accepted=ids)
+    elif ids:
+        result['decision'] = 'pending'
+        progress['stop'] = dict(kind='decision', at=key, next=key,
+                                reason=f'{key}: which findings do you accept from {ids}, if any?')
+
+
 def transition(seq, request):
     progress = deepcopy(seq['progress'])
     steps = seq['plan']['steps']
@@ -170,7 +196,8 @@ def transition(seq, request):
         for diagnostic in seq['diagnostics']:
             if diagnostic['id'] == step.get('batch') and (current or action not in ('blocked', 'decision')):
                 raise ValueError(f"{diagnostic['id']}: {diagnostic['message']}")
-        require(step['kind'] in ('task', 'break', 'plan', 'deliver') and not (current and step['kind'] == 'break'),
+        require(step['kind'] in ('task', 'break', 'plan', 'deliver', 'investigate', 'act')
+                and not (current and step['kind'] == 'break'),
                 f"unsupported step: {step['id']} ({step['kind']})")
         if step['kind'] != 'break' and action in ('next', 'resume'):
             require(request.get('authorized') is True, 'verify step authority')
@@ -187,14 +214,37 @@ def transition(seq, request):
         target = remaining[0]['id']
         progress['stop'] = dict(kind=action, at=target, next=target, reason=request['reason'])
         return progress
+    if remaining and step['kind'] == 'act':
+        source_id = step['from']
+        result = progress['results'][source_id]
+        require(same(request.get('binding'), dict(source=source_id, result=result)),
+                f'{source_id}: verify exact action binding')
+        if not result['accepted']:
+            require(action != 'resume', f'{source_id}: complete as a no-op')
+    if remaining and step.get('acceptAll'):
+        approval = request.get('preapproval', {})
+        evidence = approval.get('evidence') if isinstance(approval, dict) else None
+        require(isinstance(evidence, str) and evidence.strip() and same(approval.get('step'), step),
+                f"{step['id']}: verify scoped pre-start approval")
     if current:
         if action == 'resume':
+            require(step['id'] not in progress['results'], 'review the saved findings first')
             require(effect == 'outstanding', 'verify outstanding effect before resume')
             return progress
         require(action == 'complete' and effect == 'complete', 'unverified completion effect')
+        outcome = request['reason']
+        require(isinstance(outcome, str) and outcome.strip(), 'invalid completion evidence')
+        if step['kind'] == 'investigate':
+            record_findings(progress, step, request)
+            if progress['stop']:
+                return progress
+            if step.get('acceptAll'):
+                outcome = f'{outcome}; preapproval: {evidence}'
+        elif step['kind'] == 'act' and not result['accepted']:
+            outcome = f'{outcome}; no-op: nothing accepted from {source_id}'
         if step['kind'] == 'plan':
             progress['suggestions'][step['batch']] = request['suggestion']
-        done.append(dict(current, outcome=request['reason']))
+        done.append(dict(current, outcome=outcome))
         progress['current'] = None
         return progress
     require(action == 'next', 'no current task')
@@ -204,6 +254,8 @@ def transition(seq, request):
                                 reason='No remaining steps', next=None)
         return progress
     record = dict(id=step['id'], assignment=dict(step=step))
+    if step['kind'] == 'act':
+        record['assignment']['result'] = result
     if 'batch' in step:
         key = step['batch']
         names = seq['batches'][key]['items']
@@ -308,7 +360,11 @@ def compare_progress(now, old):
                 'pinned history diverged')
     for field in ('frozen', 'results', 'suggestions'):
         for key, value in old[field].items():
-            require(same(now[field].get(key), value), f'{field} history diverged')
+            latest = now[field].get(key)
+            if (field == 'results' and value['decision'] == 'pending' and latest and
+                    latest['decision'] == 'reviewed' and n < len(now['completed'])):
+                value = dict(value, decision='reviewed', accepted=latest['accepted'])
+            require(same(latest, value), f'{field} history diverged')
     if n == len(now['completed']) and not now['current']:
         require(not old['stop'] or now['stop'], 'lost stop history')
 
@@ -328,6 +384,9 @@ def checkpoint(root, request):
         response = {}
         pin = seq['progress']['current'] or progress['current']
         batch = pin and 'batch' in pin['assignment']
+        if pin and 'result' in pin['assignment'] and request['action'] == 'resume':
+            assignment = pin['assignment']
+            response['proposed'] = dict(source=assignment['step']['from'], ids=assignment['result']['accepted'])
         if batch:
             checked = check_batch(root, data, pin['assignment'], request)
             if request['action'] == 'resume':

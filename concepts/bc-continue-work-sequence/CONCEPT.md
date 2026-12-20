@@ -6,7 +6,7 @@ deployed: no
 ---
 # Concept: bc-continue-work-sequence
 
-Explicit continuation of indexed project tasks and named batches through a session break. The [checkpoint helper](body/checkpoint.py) derives one progress change from the installed reader and revalidates the proposed bytes with it. Run evidence and authorization belong to the caller: neither a local lock nor v1 data authenticates them. No scheduler, work launcher or extra lease.
+Explicit continuation of indexed project tasks, named batches, investigations and accepted actions through a session break. The [checkpoint helper](body/checkpoint.py) derives one progress change from the installed reader and revalidates the proposed bytes with it. Run evidence and authorization belong to the caller: neither a local lock nor v1 data authenticates them. No scheduler, work launcher or extra lease.
 
 ## Provenance
 
@@ -14,8 +14,10 @@ Owner Sequence interview and approved recovery model, 2026-12-20, item 306. Uses
 
 Planning uses [draft-to-ready](../bc-draft-to-ready/body/SKILL.md) through planner closeout; distinct delivery assignments use [named work-item recovery](../bc-ready-to-done/body/source-work-items.md). Only the owning workflow can verify a release or recover a claim. The checkpoint checks per-name attestations against fresh item and dependency data and separates existing claims from proposed new work; it neither persists a second ledger nor runs a workflow.
 
+The installed reader validates result shape and bindings. The helper keeps report evidence unchanged through review and cites the decision in the completion outcome. This lets a committed pending report advance without permitting altered findings or a rewritten resolved result. It cannot verify owner messages or external effects.
+
 ## Tests
 
-[Installed-reader tests](tests/test_checkpoint.py) exercise transitions, protected history, edit order, lock contention, interrupted saves and recovery in temporary projects. Batch cases cover fixed and live selection, blockers, divider edits, advice, interruptions and exact outstanding names. They do not measure instruction following.
+[Installed-reader tests](tests/test_checkpoint.py) exercise transitions, protected history, edit order, lock contention, interrupted saves and recovery in temporary projects. Batch cases cover fixed and live selection, blockers, divider edits, advice, interruptions and exact outstanding names. Investigation cases check committed pending → reviewed history, scoped opt-in, exact proposals, no-ops, interruption and release refusal. They do not measure instruction following.
 
 [Pressure test plan](tests/pressure-plan.md): not run. Deployment waits for the paired runs in item 306 step 5.
