@@ -105,6 +105,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Returns a ready item to work-drafts on a replan stop, leaving an active item in place, and writes the `Replanning:`, `Rounds:` and superseded-step lines and Replan notes under the scaffold's work-item rules.
   Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md)
 
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): depends on this concept's contract — required, when reading and checkpointing a project Sequence.
+  Uses the installed work index for Sequence v1 snapshots, diagnostics and read-only candidate validation.
+  Source: [bc-continue-work-sequence/CONCEPT.md](../bc-continue-work-sequence/CONCEPT.md#provenance)
+
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.
   Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule.
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md)

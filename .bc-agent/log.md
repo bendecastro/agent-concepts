@@ -3581,3 +3581,7 @@ Relationship check: both JSON modes preserve ordinary item, dependency, history 
 
 ## [2026-12-20] test | Sequence name generation
 Generate printable characters directly instead of discarding random Unicode draws. The failing membership seed and three other runs passed without changing the domain or suppressing health checks.
+
+## [2026-12-20] implement | Explicit Sequence task continuation
+Item 306 step 2: added guarded task and break checkpoints and read-only installed candidate validation. Existing setup consumers keep their JSON shape and workflow contracts; candidate projection is opt-in.
+27 checkpoint tests and 82 focused reader and scaffold-copy tests passed. Pressure planned, not run; not deployed.

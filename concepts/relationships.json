@@ -2,6 +2,24 @@
   "schema": 1,
   "edges": [
     {
+      "from": "bc-continue-work-sequence",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "reading and checkpointing a project Sequence",
+      "source": "concepts/bc-continue-work-sequence/CONCEPT.md#provenance",
+      "reason": "Uses the installed work index for Sequence v1 snapshots, diagnostics and read-only candidate validation."
+    },
+    {
+      "from": "bc-continue-work-sequence",
+      "to": "bc-prompting-agents",
+      "relation": "adapts",
+      "required": true,
+      "when": "distinguishing a saved task from authority to act",
+      "source": "concepts/bc-continue-work-sequence/CONCEPT.md#provenance",
+      "reason": "Adapts the loading-versus-authorization and untrusted-input guidance for explicit continuation."
+    },
+    {
       "from": "bc-minimal-solution-ladder",
       "to": "bc-codebase-design",
       "relation": "depends_on_contract",

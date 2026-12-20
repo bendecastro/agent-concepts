@@ -2077,22 +2077,23 @@ def sequence_status(steps, progress, pending):
 MAX_SEQUENCE_BYTES = 2 * 1024**2
 
 
-def read_sequence(path: Path, items=()) -> dict | None:
+def read_sequence(path: Path, items=(), raw=None) -> dict | None:
     """Project optional author data without feeding it into ranking or checks."""
     result = dict(revision=None, planRevision=None, plan=None, progress=None, pending=None,
                   status="invalid", steps=[], batches=None, diagnostics=[])
     try:
-        try:
-            mode = path.lstat().st_mode
-        except FileNotFoundError:
-            return None
-        if not stat.S_ISREG(mode):
-            raise ValueError("expected a regular sequence.md file")
-        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
-        with os.fdopen(os.open(path, flags), "rb") as source:
-            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+        if raw is None:
+            try:
+                mode = path.lstat().st_mode
+            except FileNotFoundError:
+                return None
+            if not stat.S_ISREG(mode):
                 raise ValueError("expected a regular sequence.md file")
-            raw = source.read(MAX_SEQUENCE_BYTES + 1)
+            flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+            with os.fdopen(os.open(path, flags), "rb") as source:
+                if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                    raise ValueError("expected a regular sequence.md file")
+                raw = source.read(MAX_SEQUENCE_BYTES + 1)
         if len(raw) > MAX_SEQUENCE_BYTES:
             raise ValueError("sequence.md exceeds 2 MiB")
         result["revision"] = hashlib.sha256(raw).hexdigest()
@@ -2132,7 +2133,7 @@ def read_sequence(path: Path, items=()) -> dict | None:
     return result
 
 
-def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None, *, no_history: bool = False) -> dict:
+def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None, *, no_history: bool = False, sequence_bytes=None) -> dict:
     closeout = policy is not None
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
     items = [item_data(work, f, n, closeout) for f in sorted(folders, key=lambda f: (f.split("/")[0], f)) for n in entries(work, f)]
@@ -2159,7 +2160,7 @@ def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None
         "warnings": ([{"path": w.path, "message": w.message, "severity": "warning"} for w in warnings]
                      + [{"path": path, "message": message, "severity": "error"} for path, message in errors]),
         "format_version": version,
-        "sequence": read_sequence(work / "sequence.md", items),
+        "sequence": read_sequence(work / "sequence.md", items, sequence_bytes),
         "stages": list(stages), "items": items,
         "ideas": {"count": len(ideas), "items": ideas, "last_reviewed": reviewed.isoformat() if reviewed else None,
                   "review_due": ideas_review_due(len(ideas), reviewed, reviewed_count, date.today())},
@@ -2662,6 +2663,12 @@ def main(argv: list[str]) -> int:
         work = Path(args[2]) if len(args) == 3 else Path(__file__).resolve().parents[2] / "work"
         print(json.dumps(reverse_dependencies(work, args[1], "--no-history" in argv), indent=2))
         return 0
+    candidate = "--sequence-stdin" in argv
+    if candidate:
+        if "--json" not in argv:
+            print("--sequence-stdin requires --json", file=sys.stderr)
+            return 2
+        argv = [arg for arg in argv if arg != "--sequence-stdin"]
     check = "--check" in argv
     no_history = "--no-history" in argv
     place = "--place" in argv and not check
@@ -2675,8 +2682,9 @@ def main(argv: list[str]) -> int:
         project = work.resolve().parent
         if "--json" in argv:
             policy, _, _ = read_work_index_config(project)
-            print(json.dumps(work_data(work, read_stages(project), policy, no_history=no_history),
-                             ensure_ascii=False, indent=2))
+            raw = sys.stdin.buffer.read(MAX_SEQUENCE_BYTES + 1) if candidate else None
+            data = work_data(work, read_stages(project), policy, no_history=no_history, sequence_bytes=raw)
+            print(json.dumps(data["sequence"] if candidate else data, ensure_ascii=False, indent=2))
             return 0
         if place:
             place_owner_order(work, read_stages(project), read_kind_order(project))

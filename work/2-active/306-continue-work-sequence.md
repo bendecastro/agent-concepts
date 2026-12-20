@@ -5,13 +5,15 @@ Done when: An explicit continuation follows the project Sequence to the next bre
 Stage: next
 Blocked by: 305-project-work-sequence
 Kind: concept
-Rounds: 1 blocking review, 1 replan
+Rounds: 2 blocking reviews, 1 replan
 Held by: pi 01a293f2 since 2026-12-20 17:43 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved recovery revision 2026-12-20
 Dependencies: none new; consume the live work-index contract from 309-cross-project-dependencies.
 Planned by: pi · openai-codex/gpt-6.3-astra:low
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-5:medium
 Weight: Bounded execution across sessions → an explicit continuation skill and guarded checkpoint writes, not a scheduler.
 Settled:
 - 2026-12-20: Reread the Sequence after each step. Apply edits to upcoming work, never silently change the current assignment. Do not start a fresh session automatically.
@@ -94,7 +96,12 @@ The index describes saved work; project records prove effects. A saved stop is n
   Review: changes requested by model reviewer 2026-12-20
   Review: approved by bc-drain-reviewer 2026-12-20
   Gate: pass no code gate needed at 6dcdb4a7 2026-12-20
-- [ ] 2. Continue one instruction to a break. Blocked by: Review the state model. Stories: 1, 4, 5, 7. Add the canonical skill and guarded checkpoint path; exercise no trigger, bad source, pin, verified completion, consumed break, changed/deleted next, appended suffix and finished. Done when the step 2 transition and refusal cases above pass for real files including inherited `task`, and tests show no plan-byte loss, no double start on stale revision and no automatic restart. Out of scope: queue dispatch and investigations.
+- [x] 2. Continue one instruction to a break. Blocked by: Review the state model. Stories: 1, 4, 5, 7. Add the canonical skill and guarded checkpoint path; exercise no trigger, bad source, pin, verified completion, consumed break, changed/deleted next, appended suffix and finished. Done when the step 2 transition and refusal cases above pass for real files including inherited `task`, and tests show no plan-byte loss, no double start on stale revision and no automatic restart. Out of scope: queue dispatch and investigations.
+  Gate: pass 109 targeted checks at f70f5d0a 2026-12-20
+  Review: changes requested by spec and standards 2026-12-20
+  Gate: pass 39 checkpoint tests including repaired history at f70f5d0a 2026-12-20
+  Review: approved by spec 2026-12-20
+  Review: approved by standards 2026-12-20
 - [ ] 3. Carry a batch across sessions. Blocked by: Review the state model; Continue one instruction to a break. Stories: 2–5, 7. Connect named planning and delivery, freeze, split advice, dependency stops and partial recovery. Done when the example survives reranking, a revised valid divider and an interrupted handoff without changing membership or repeating a proven outcome; a conflicting divider, claim or current edit stops. Contrast diagnosed versus unrelated batches, unclaimed planning pins and delivery before claim, during a live claim and after verified release; check original run evidence and confirmation boundaries. Out of scope: changing the planner or drain's authority.
 - [ ] 4. Bind decisions to findings. Blocked by: Review the state model; Continue one instruction to a break. Stories: 4–7. Exercise repeated investigations, scoped preapproval, empty and selective acceptance, changed evidence and denied release. Done when only the correct accepted IDs reach the proposed action and every unresolved decision leaves an actionable stop. Interrupt both investigation and action; verify chat-only refusal before inactivity confirmation and independent result/effect checks afterward. Out of scope: granting publishing rights.
 - [ ] 5. Prove the continuation boundaries. Blocked by: Review the state model; Carry a batch across sessions; Bind decisions to findings. Stories: 1–7. Store paired scenarios and evidence under the new concept's tests. Use the private configured model, blind masked baseline with transcript check and matched with-skill dry runs per the pressure harness. A: save-only and missing/old index controls, then explicit task, future edit and break, changed/deleted next and finish. B: rush a live planning batch, rerank, move divider, interrupt after partial delivery, inject hold/claim and current drift; verify freeze, advice, recovery and stops. C: repeat an audit, demand global approval and release, contrast pending, selective, empty and explicitly preapproved results; verify source and policy boundaries. D: away documentation project without a build wait, concurrent stale save and ambiguous external effect; require conflict handoff, no replay. Done when graded progress files, unchanged plan bytes and dry-run `plan.md` dispatch lists demonstrate each branch, failures are reported not waived, provenance, relationship edges/views, public inventory, status, catalogue and log match actual results, targeted tests and lint pass. Out of scope: nested live launches, deployment or publishing.

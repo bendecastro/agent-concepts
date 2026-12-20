@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): adapts this concept — required, when distinguishing a saved task from authority to act.
+  Adapts the loading-versus-authorization and untrusted-input guidance for explicit continuation.
+  Source: [bc-continue-work-sequence/CONCEPT.md](../bc-continue-work-sequence/CONCEPT.md#provenance)
+
 - incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): adapts this concept — required, when authoring the skill.
   Adapts loading-is-not-authorization, scope discipline and examples-over-rules.
   Source: [bc-explain-visually/CONCEPT.md](../bc-explain-visually/CONCEPT.md#design-decisions)
