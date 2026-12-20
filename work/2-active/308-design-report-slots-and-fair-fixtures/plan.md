@@ -38,6 +38,11 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   - `CHECK_ONLY=1` (the runner's `--check-only` pass through `scripts/pi_sandbox.py`) passes for all five fixtures in both arms, and the denylist check in it raises nothing.
   - `python3 scripts/lint.py` reports no ERROR in files this step touched.
   Out of scope: other fixtures; copying v1 versions or old runs into the repository; any body file.
+  Notes:
+  Built by: claude-code · claude-opus-5-5
+  Reviewed by: claude-code · claude-opus-5-5:high
+  Review: approved by reviewer at 56f3ea89..953d2efc 2026-12-20
+  Review notes carried to step 2 (not blocking): the a-v2 and c-v1 `arms.txt` say "git master" where requirements § 5 says step 2's base commit; `run.sh` should print a line when `MODEL` or `THINKING` overrides the config, mask the fixture folder itself, set its exit trap before creating the output folder, and pass `--die-with-parent` so a killed runner leaves no orphan.
 - [ ] **Body changes, fairness audit, paired run and grade.** Blocked by: Fixtures and runner. Stories: requirements § 1, § 2, § 4, § 5, § 6.
   Done when, for the bc-design report lines (requirements § 1):
   - `concepts/bc-design/body/SKILL.md` § Report holds the four required lines beside **Added elements**. They cover the confusable pair, shared actions per layout with before and after values, an existing sticky or overlay control scrolled over the busiest content, and `document.activeElement` after each failure path. Each line accepts a result, "not done" or "not applicable: <reason>".
