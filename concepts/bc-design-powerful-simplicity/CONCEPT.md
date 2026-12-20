@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: not-run
-tested: never
+test_status: fail # 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md)
+tested: 2026-12-20
 deployed: no
 ---
 # Concept: bc-design-powerful-simplicity
@@ -62,4 +62,4 @@ S = [stance sections](body/SKILL.md); D = [bc-design](../bc-design/body/SKILL.md
 
 ## Tests
 
-[Pressure scenarios](tests/scenario.md) planned; no results yet.
+[Pressure scenarios](tests/scenario.md); [results 2026-12-20](tests/pressure-results-2026-12-20.md): holds and beats bc-design alone on critique (d), terminal (e) and arranged panes (g); fails remove-before-hiding (i), phone (j) and voice (k) at low and high thinking. Not deployed; follow-up 308 repairs the unfair fixtures, adds a removal-candidate report line, restores the round-1 voice wording and reruns.

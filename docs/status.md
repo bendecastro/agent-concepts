@@ -15,7 +15,7 @@ Nothing. Every deployed concept has a recorded run.
 
 | concept | kind | test status | tested |
 |---|---|---|---|
-| [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | not-run | never |
+| [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | fail | 2026-12-20 |
 
 ## Deployed with a known gap (39)
 
@@ -32,7 +32,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-12 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-13 | yes |
-| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-10 | yes |
+| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-20 | yes |
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-18 | yes |

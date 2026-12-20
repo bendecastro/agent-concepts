@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
-tested: 2026-12-10
+test_status: partial # 2026-12-20 item 304 on Terra low (failing fixtures also Terra high): Added elements while building b 2/2 (A 0/1), mid-batch failure c2 2/2 (A 0/1), ordinary-use c3 2/2 (tie), review-mode Added elements b2 2/2 (tie, gate waived by owner); sticky/confusable/shared-action checks a 0/2 and failure focus c 0/2 at low and high (tests/pressure-universal-and-accretion-results-2026-12-20.md); earlier: 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
+tested: 2026-12-20
 deployed: yes
 ---
 # Concept: bc-design
@@ -61,6 +61,8 @@ A cross-surface UI design skill for any visible change, from a single control to
 ## Tests
 
 [Pressure scenarios](tests/scenario.md) cover the new contract. [Results](tests/results/README.md), 2026-11-11: the skill made the difference in A, C, H and I; B and G held with it but lacked a clean baseline; E and F did not discriminate. Known gap: D (extension popup in its real host) failed in both variants, and three edits made after the last round are untested.
+
+Item 304, 2026-12-20 ([results](tests/pressure-universal-and-accretion-results-2026-12-20.md)): Added elements (building) and mid-batch failure hold and beat the old body; ordinary-use review and Added elements in review hold but tie. **Known gaps, at Terra low and high:** sticky-control inspection, confusable-pair judgement, per-layout shared actions (fixture a) and focus on a load failure (fixture c). Deployed as partial by owner choice after the advisor council; follow-up 308 adds required report lines.
 
 ## Deploy targets
 

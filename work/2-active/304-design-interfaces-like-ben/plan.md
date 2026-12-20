@@ -51,7 +51,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: deploying; `concepts/public-skills.json` (changes only at deploy).
   Evidence: bc-design-powerful-simplicity contains the nine-section stance, 29 candidate homes with provenance and (d)–(i) including (h2). Loads bc-design; views and status regenerated, index not deployed. Lint: 0 errors.
-- [ ] **Pressure tests.** Blocked by: New concept: bc-design-powerful-simplicity. Stories: requirements § 4.
+- [x] **Pressure tests.** Blocked by: New concept: bc-design-powerful-simplicity. Stories: requirements § 4.
   Done when:
   - Every fixture in requirements § 4 has run with the arms it names, on the configured pressure model, loading the changed bodies from the builder's worktree (never from live deploy links).
   - The blind arm follows AGENTS.md § Test: concept and skill directories hidden, prompt worded without the concept name, transcript searched for reads of the concept path.
