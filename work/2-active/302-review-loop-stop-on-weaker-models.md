@@ -3,6 +3,7 @@
 Why: Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. The feedback checklist offers an implementation step before the reader reaches the stop-rule link.
 Done when: Haiku 5.5 low follows the stop in the stranger review-phase replay, recovering rows 1, 2, 5 and 7 without losing 3, 4 or 6, and `review-loops.md` remains the only home of the rule.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-20 23:06 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 release audit, Stranger end-to-end test (`docs/research/2026-12-18-release-audit-0.17.0.md`); original evidence private to the release run.
