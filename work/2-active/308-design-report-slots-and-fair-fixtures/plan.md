@@ -3,6 +3,7 @@
 Why: item 304 deployed `bc-design` as partial. `bc-design-powerful-simplicity` was merged undeployed and then deployed as partial by owner exception (commit `57c1cbda`). Five fixtures failed at Terra low and high: a, c, i, j and k. Three tuning rounds of added prose moved nothing, and every agent read `principles.md` and still skipped its checks. The one rule that held reliably, the Added elements report, is a required report line. The advisor council (2026-12-20) agreed that the fix is a change of mechanism, not another wording round. It also judged fixtures i, j and k partly unfair.
 Done when: the a and c checks and the stance's removal audit are required report lines. Fixtures i, j and k are repaired, and a model from a different family has audited them for fairness. One paired run (2 B + 1 A per fixture, on the pressure model and thinking in `~/.config/agent-concepts/pressure-test.json`) on a, c, i, j and k is graded. The owner then decides from that result whether the stance stays deployed.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-20 23:21 UTC
 Blocked by: nothing
 Kind: tests
 Source: item 304 results (`concepts/bc-design/tests/pressure-universal-and-accretion-results-2026-12-20.md`, `concepts/bc-design-powerful-simplicity/tests/pressure-results-2026-12-20.md`). The council memo is in the machine-local run folder `2026-12-20-design-skill-build/council/memo.md`.
