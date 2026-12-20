@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Explanation diagrams belong to bc-explain-visually, not product UI design.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- adapts `bc-minimal-solution-ladder` — required, when reporting user-facing additions.
+  Apply the need check to visible and operable elements, with one disposition per addition.
+  Source: [body/SKILL.md](body/SKILL.md#report)
+
 - depends on `bc-setup-project`'s contract — required, when using the default because the project has no design home.
   Only the default design README uses the scaffold template; the project’s established home takes precedence.
   Source: [body/design-framework.md](body/design-framework.md#start-from-the-projects-design-readme)

@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   An addition heavier than its evidence is reported as a Minor labelled judgment call naming the lighter form, unless a project rule makes it binding.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md)
 
+- incoming from [bc-design](../bc-design/RELATIONSHIPS.md): adapts this concept — required, when reporting user-facing additions.
+  Apply the need check to visible and operable elements, with one disposition per addition.
+  Source: [bc-design/body/SKILL.md](../bc-design/body/SKILL.md#report)
+
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when weighing each planned item, and every survey candidate.
   Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)

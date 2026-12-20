@@ -27,7 +27,7 @@ If capture is impossible, say why and report the work **visually unverified**, n
 
 When delegating any visible change, copy the capture rule and screenshot checklist into the worker’s task text, along with the owner’s screenshot if there is one.
 
-When a dedicated UI-designer agent is available, it can run the loop on presentation-only scope and report behavior bugs rather than fix them; the orchestrator opens the final images. For redesigns, when delegation is available and authorized, a fresh independent reviewer sees the brief, checklist and captures, not the designer's reasoning, and returns located defects, no score. Without one, self-critique against the checklist and state that no independent review was done; never call self-critique independent.
+When a dedicated UI-designer agent is available, it can run the loop on presentation-only scope and report behavior bugs rather than fix them; the orchestrator opens the final images. For redesigns, when delegation is available and authorized, a fresh independent reviewer sees the brief, checklist, diff and captures, not the designer's reasoning, and returns located defects, no score. Have the reviewer build the added-elements list below from the diff and captures, not the designer’s account. Without one, self-critique against the checklist and state that no independent review was done; never call self-critique independent.
 
 ## Screenshot checklist
 
@@ -48,3 +48,5 @@ For each image, check the applicable items; capture focus and other states separ
 In a non-interactive run, record each assumed answer in this report.
 
 List each image path, surface/host, dimensions and state, then its written checklist critique and any fixes or remaining defects. State separate interaction/accessibility checks and results, unverified items, and whether visual verification was possible. Give the user enough evidence to inspect the result independently.
+
+**Added elements.** For the user-facing side of `bc-minimal-solution-ladder`, list every addition a person sees or operates (control, label, section, setting, message, flag, badge). Mark each **requested**, **required by something requested** or **neither**. Remove “neither” additions before reporting or leave them out of the change and list them as proposals for approval; in review, flag them without editing. Orientation, accessibility and small pleasures need no efficiency argument.

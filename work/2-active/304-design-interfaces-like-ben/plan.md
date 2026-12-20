@@ -33,7 +33,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: the anti-accretion report (next step); restyling or rewording unrelated principles.
   Evidence: Frame, checklist 3/4/8/9, principles 1–3, 6, 9, 12, 15, 17, 21–25 and both surface guides updated; seven edges accounted for in CONCEPT.md; scenarios (a), (c), (c2), (c3) added. Lint: 0 errors.
-- [ ] **bc-design: anti-accretion report.** Blocked by: bc-design: universal additions. Stories: requirements § 2.
+- [x] **bc-design: anti-accretion report.** Blocked by: bc-design: universal additions. Stories: requirements § 2.
   Done when:
   - SKILL.md § Report requires the added-elements list with the three marks, and "neither" items are removed or listed as proposals.
   - The delegation paragraph tells a reviewer to build the list from the diff and captures.
@@ -41,6 +41,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - Fixtures (b) and (b2) are in `tests/scenario.md`; (b2) ships its seeded diff under `tests/`.
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: changing `bc-minimal-solution-ladder` or `bc-code-review` bodies.
+  Evidence: SKILL.md Report and delegation, ladder adapts edge and regenerated views; Spec overlap in CONCEPT.md; (b) and (b2) with review-additions.diff. Lint: 0 errors.
 - [ ] **New concept: bc-design-powerful-simplicity.** Blocked by: bc-design: anti-accretion report. Stories: requirements § 3.
   Done when:
   - A new concept folder, bc-design-powerful-simplicity, exists under `concepts/` with `CONCEPT.md` (status frontmatter `deployed: no`, provenance citing the research folder and the three schools' primary sources, and the candidate-to-rule table covering E1–E9, C1–C10, A1–A10 with one canonical rule each), `body/SKILL.md` following the memo outline and requirements § 3 items 1–12, and `tests/scenario.md` with fixtures (d)–(i) and (h2).

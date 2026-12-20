@@ -3553,3 +3553,6 @@ Council (three advisors, owner grill between passes) plus a three-school deep di
 
 ## [2026-12-20] implement | 304 general design checks
 Extend bc-design from intent through recovery and sustained use, including read-only surfaces. Four fixtures added; pressure runs pending.
+
+## [2026-12-20] implement | 304 account for user-facing additions
+Require an added-elements list and independent reconstruction from diff and captures. Added builder and seeded reviewer fixtures; pressure runs pending.

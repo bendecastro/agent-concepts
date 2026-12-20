@@ -77,3 +77,5 @@ Deployed 2026-11-11 by `scripts/deploy-local-skills.py`: relative symlinks for t
 - From bc-setup-project (handoff): starter-items.md still points to existing-app.md and new-work.md; inventories need no change of format.
 - From bc-performance-guardrails: its adapted design-page model in design-framework.md is unchanged.
 - From bc-usability-testing: its sorter requests principles for visual or wording findings without copying them; it inherits the additions.
+
+**Added elements (item 304).** Adapt the ladder’s need check rather than require another load. [bc-code-review’s Spec reviewer](../bc-code-review/body/SKILL.md) already flags “behavior not requested” from the diff. Design needs an inventory even for additions with no behaviour (a badge or heading), checked against captures. Keep proposals outside the shipped change; a reviewer flags rather than edits. This adds report evidence, not a change to the routing, page or principle contracts above.
