@@ -1,0 +1,26 @@
+# Name the moment for every must-follow companion file
+
+Why: entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. Pressure runs for item 304 showed this: `bc-design` agents never opened `principles.md` ("as relevant") and missed every rule in it, while the companion links that named a moment were read. A survey on 2026-12-20 found 41 such weak links among 160 (see [survey-2026-12-20.md](survey-2026-12-20.md)). The authoring guidance says "loaded only when needed" but never says to name when.
+Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS.md`) say to link a must-follow companion with its moment ("Before X, read Y"), and the weak links in the skills real work depends on name their moment, with a before/after pressure test on at least one of them showing the file is now read and its rule followed.
+Stage: next
+Blocked by: nothing
+Kind: tests
+Source: item 304 pressure runs; scout survey 2026-12-20
+Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent now opens `mocking.md` before choosing test doubles); a CLI tool repo running `bc-ready-to-done` (the reviewer packet now loads `review-contract.md` when review tiers are assigned).
+
+## Priority (owner, 2026-12-20: fix the ones real work depends on; teach and Obsidian are unimportant)
+
+- **Fix:** `bc-ready-to-done` (`review-contract.md`, 2 links), `bc-tdd` (`tests.md`, `mocking.md`), `bc-security-audit` (`VALIDATION-AND-REPORTING.md`), `bc-work-sync` (`PLAN.md`), `bc-design` (`surfaces.md`; `principles.md` is fixed in item 304), `bc-usability-testing` (`lab.md`).
+- **Ask the owner first:** `bc-seo` (11 reference links).
+- **Skip:** `bc-teach`, `bc-obsidian-markdown`, `bc-obsidian-bases`, `bc-json-canvas`.
+- **No lint check:** the survey's simple pattern flagged 52% false alarms and missed the real `bc-design` case.
+
+## Steps
+
+- [ ] Add the authoring rule to `bc-prompting-agents` and point the `AGENTS.md` progressive-disclosure line at it.
+- [ ] Rewrite the weak links in the "Fix" list using the survey's suggested triggers, checking each against the skill's workflow.
+- [ ] Pressure-test `bc-tdd` (`mocking.md` trigger) before and after; reading check for the rest only where the change is one mechanical sentence.
+
+## Outcome
+
+<Filled when the item is finished or dropped.>
