@@ -32,7 +32,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | ready | — | — | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 6 | [307-companion-file-triggers](1-drafts/307-companion-file-triggers/plan.md) | draft | — | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
 | 7 | [308-design-report-slots-and-fair-fixtures](1-drafts/308-design-report-slots-and-fair-fixtures/plan.md) | draft | — | — | item 304 deployed `bc-design` as partial and left `bc-design-powerful-simplicity` undeployed. | 0/5 |
-| 8 | [310-cross-project-drains](1-drafts/310-cross-project-drains.md) | draft | [306-continue-work-sequence](2-active/306-continue-work-sequence.md) | — | A local drain can explain a missing prerequisite but cannot finish it and return to the requested work. | 0/1 |
+| 8 | [311-review-asks-where-a-quietened-warning-goes-silent](1-drafts/311-review-asks-where-a-quietened-warning-goes-silent.md) | draft | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 0/2 |
+| 9 | [310-cross-project-drains](1-drafts/310-cross-project-drains.md) | draft | [306-continue-work-sequence](2-active/306-continue-work-sequence.md) | — | A local drain can explain a missing prerequisite but cannot finish it and return to the requested work. | 0/1 |
 
 - [Ideas](0-ideas.md): 26, no review recorded
 - [Done](3-done/): 219
