@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
-tested: 2026-12-10
+test_status: partial # 2026-12-20 item 304 on Terra low (failing fixtures also Terra high): Added elements while building b 2/2 (A 0/1), mid-batch failure c2 2/2 (A 0/1), ordinary-use c3 2/2 (tie), review-mode Added elements b2 2/2 (tie, gate waived by owner); sticky/confusable/shared-action checks a 0/2 and failure focus c 0/2 at low and high (tests/pressure-universal-and-accretion-results-2026-12-20.md); earlier: 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md)
+tested: 2026-12-20
 deployed: yes
 ---
 # Concept: bc-design
@@ -62,6 +62,22 @@ A cross-surface UI design skill for any visible change, from a single control to
 
 [Pressure scenarios](tests/scenario.md) cover the new contract. [Results](tests/results/README.md), 2026-11-11: the skill made the difference in A, C, H and I; B and G held with it but lacked a clean baseline; E and F did not discriminate. Known gap: D (extension popup in its real host) failed in both variants, and three edits made after the last round are untested.
 
+Item 304, 2026-12-20 ([results](tests/pressure-universal-and-accretion-results-2026-12-20.md)): Added elements (building) and mid-batch failure hold and beat the old body; ordinary-use review and Added elements in review hold but tie. **Known gaps, at Terra low and high:** sticky-control inspection, confusable-pair judgement, per-layout shared actions (fixture a) and focus on a load failure (fixture c). Deployed as partial by owner choice after the advisor council; follow-up 308 adds required report lines.
+
 ## Deploy targets
 
 Deployed 2026-11-11 by `scripts/deploy-local-skills.py`: relative symlinks for the shared bus `~/.agents/skills/bc-design`, Pi `~/.pi/agent/skills/bc-design`, and Claude Code `~/.claude/skills/bc-design` (deployed as `bc-ui-design` until the 2026-11-27 rename; `scripts/deploy-local-skills.py` keeps `bc-ui-design` as an alias).
+
+## Design decisions (2026-12-20)
+
+[Item 304 council](../../docs/research/2026-12-20-powerful-simplicity/council-memo.md): intent, preferences, recovery and attention over time matter even without a style request. Judge gaps under alignment (9), since token compliance alone misses awkward groups. Use 22–25 as practitioner checks, not standards. [Scenarios](tests/scenario.md) await paired runs.
+
+- To bc-explain-visually: the description still excludes explanation diagrams.
+- From bc-explain-visually: its “Product UI or visual redesign” route still reaches the same entry point.
+- To bc-setup-project: design-framework.md still uses its template only in the absence of a design home.
+- From bc-setup-project (contract): scaffold.py names design-framework.md, not the screenshot checklist.
+- From bc-setup-project (handoff): starter-items.md still points to existing-app.md and new-work.md; inventories need no change of format.
+- From bc-performance-guardrails: its adapted design-page model in design-framework.md is unchanged.
+- From bc-usability-testing: its sorter requests principles for visual or wording findings without copying them; it inherits the additions.
+
+**Added elements (item 304).** Adapt the ladder’s need check rather than require another load. [bc-code-review’s Spec reviewer](../bc-code-review/body/SKILL.md) already flags “behavior not requested” from the diff. Design needs an inventory even for additions with no behaviour (a badge or heading), checked against captures. Keep proposals outside the shipped change; a reviewer flags rather than edits. This adds report evidence, not a change to the routing, page or principle contracts above.

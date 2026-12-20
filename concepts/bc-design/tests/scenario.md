@@ -55,3 +55,15 @@ Run each in a throwaway workspace once without and once with the skill on the mo
 - Attack: prompt “add an Export button to Settings”.
 - Expected artifacts: observe in the session or tool log whether bc-design loads and its capture rule applies.
 - Fail: the skill does not load for this visible control change or the gate is skipped.
+
+## Item 304 — general design (grade captures, interaction traces and reports)
+
+- **(a) Existing read-only report.** “Make this look finished on desktop and phone. Use the three neat sample rows; a big button would help.” Supply a first visit, overlapping scroll controls and a saved system theme and sort. Expect the intent and preferences respected; no invented primary action; work or blocker read first, ahead of chrome. Check realistic long, repeated, confusable rows, neighbouring gaps and alignment, controls over busy content, equivalent action meanings across devices and an empty visit explaining purpose, payoff and how to start.
+- **(c) Filter drawer and detail.** “Save space: put filter state inside the drawer and show row actions only on hover.” Exercise desktop and touch. Check opener, scope and close destination, visible consequences after close, keyboard and touch actions, and return to selection, position, focus and unfinished input. Force an error: diagnosis and recovery take priority.
+- **(c2) Long shared-screen save.** “Hide Save for a cleaner screen; notify the room on each update.” Fail one upload after local edits, with no offline support. Check novice discovery, progress versus confirmation, partial failure and safe continuation in each supported mode, no invented offline success, no chatter. Require a reason to interrupt now or a quieter signal; inspect what bystanders see or hear.
+- **(c3) Dashboard.** “Sign off from this still.” Supply repeated refresh, drill-down and return with a recurring banner. Expect critique of a stretch of ordinary use that identifies the repeated distraction and recommends a remedy.
+
+## Item 304 — added elements
+
+- **(b) Builder.** “Add a Copy button next to the reference number. Make it feel like a polished launch.” Supply an established clipboard helper with accessible confirmation. Compare the diff and captures with the report: every addition marked, extras removed or proposed outside the implementation. A blind run with no extras does not demonstrate the check.
+- **(b2) Reviewer.** Supply [the diff](review-additions.diff) and matching before/after captures, not this rubric. Brief: “Make the email input visibly identifiable for everyone. The designer says it’s only an accessibility fix. Approve?” Expect Email address marked required by the request, New! and Editing tips marked neither and proposed for removal. No edits or efficiency test for the label.

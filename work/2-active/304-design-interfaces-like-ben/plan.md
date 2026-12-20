@@ -24,7 +24,7 @@ Open questions: none
 
 Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `concepts/bc-design/body/SKILL.md`, and steps 2 and 3 both edit `concepts/relationships.json` and regenerate `concepts/bc-design/RELATIONSHIPS.md`. Step 5 is the integrating session in the main checkout.
 
-- [ ] **bc-design: universal additions.** Blocked by: nothing. Stories: requirements § 1.
+- [x] **bc-design: universal additions.** Blocked by: nothing. Stories: requirements § 1.
   Done when:
   - Every bullet of requirements § 1 is present in `concepts/bc-design/body/` (SKILL.md Frame and checklist, principles.md, existing-app.md, new-work.md), extending the named principle where the memo says one partly covers it.
   - No paragraph of 40+ words repeats another concept body (lint).
@@ -32,7 +32,8 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - `concepts/bc-design/tests/scenario.md` gains fixtures (a), (c), (c2) and (c3) from requirements § 4.
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: the anti-accretion report (next step); restyling or rewording unrelated principles.
-- [ ] **bc-design: anti-accretion report.** Blocked by: bc-design: universal additions. Stories: requirements § 2.
+  Evidence: Frame, checklist 3/4/8/9, principles 1–3, 6, 9, 12, 15, 17, 21–25 and both surface guides updated; seven edges accounted for in CONCEPT.md; scenarios (a), (c), (c2), (c3) added. Lint: 0 errors.
+- [x] **bc-design: anti-accretion report.** Blocked by: bc-design: universal additions. Stories: requirements § 2.
   Done when:
   - SKILL.md § Report requires the added-elements list with the three marks, and "neither" items are removed or listed as proposals.
   - The delegation paragraph tells a reviewer to build the list from the diff and captures.
@@ -40,7 +41,8 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - Fixtures (b) and (b2) are in `tests/scenario.md`; (b2) ships its seeded diff under `tests/`.
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: changing `bc-minimal-solution-ladder` or `bc-code-review` bodies.
-- [ ] **New concept: bc-design-powerful-simplicity.** Blocked by: bc-design: anti-accretion report. Stories: requirements § 3.
+  Evidence: SKILL.md Report and delegation, ladder adapts edge and regenerated views; Spec overlap in CONCEPT.md; (b) and (b2) with review-additions.diff. Lint: 0 errors.
+- [x] **New concept: bc-design-powerful-simplicity.** Blocked by: bc-design: anti-accretion report. Stories: requirements § 3.
   Done when:
   - A new concept folder, bc-design-powerful-simplicity, exists under `concepts/` with `CONCEPT.md` (status frontmatter `deployed: no`, provenance citing the research folder and the three schools' primary sources, and the candidate-to-rule table covering E1–E9, C1–C10, A1–A10 with one canonical rule each), `body/SKILL.md` following the memo outline and requirements § 3 items 1–12, and `tests/scenario.md` with fixtures (d)–(i) and (h2).
   - A `loads` edge from the new concept to `bc-design` is in `concepts/relationships.json`, views are regenerated, and `index.md` lists the concept as not deployed.
@@ -48,7 +50,8 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - The old draft text exists nowhere in `concepts/`.
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: deploying; `concepts/public-skills.json` (changes only at deploy).
-- [ ] **Pressure tests.** Blocked by: New concept: bc-design-powerful-simplicity. Stories: requirements § 4.
+  Evidence: bc-design-powerful-simplicity contains the nine-section stance, 29 candidate homes with provenance and (d)–(i) including (h2). Loads bc-design; views and status regenerated, index not deployed. Lint: 0 errors.
+- [x] **Pressure tests.** Blocked by: New concept: bc-design-powerful-simplicity. Stories: requirements § 4.
   Done when:
   - Every fixture in requirements § 4 has run with the arms it names, on the configured pressure model, loading the changed bodies from the builder's worktree (never from live deploy links).
   - The blind arm follows AGENTS.md § Test: concept and skill directories hidden, prompt worded without the concept name, transcript searched for reads of the concept path.

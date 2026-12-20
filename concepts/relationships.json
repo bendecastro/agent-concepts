@@ -554,6 +554,24 @@
       "reason": "Mutation evidence goes in the drain’s existing validation.json, not a new evidence file."
     },
     {
+      "from": "bc-design-powerful-simplicity",
+      "to": "bc-design",
+      "relation": "loads",
+      "required": true,
+      "when": "applying the opt-in stance",
+      "source": "concepts/bc-design-powerful-simplicity/body/SKILL.md",
+      "reason": "General design method and verification stay in bc-design."
+    },
+    {
+      "from": "bc-design",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "adapts",
+      "required": true,
+      "when": "reporting user-facing additions",
+      "source": "concepts/bc-design/body/SKILL.md#report",
+      "reason": "Apply the need check to visible and operable elements, with one disposition per addition."
+    },
+    {
       "from": "bc-design",
       "to": "bc-explain-visually",
       "relation": "hands_off",

@@ -9,7 +9,7 @@ Design is everything a user sees or operates: look, wording, commands, keyboard,
 
 ## Frame and design
 
-Identify the surface and host, users, task, input modes, states, constraints and existing visual system. Preserve user references and established patterns. For an existing app read [existing-app.md](existing-app.md); for a new visual system read [new-work.md](new-work.md). Consult [surfaces.md](surfaces.md) for platform conventions and capture. When adding or restyling a control, or recording a design decision, read [design-framework.md](design-framework.md). Apply the ranked checks and evidence in [principles.md](principles.md) as relevant:
+Identify the surface and host, users, task, input modes, states, constraints and existing visual system. State the intent: “I'm here to ___, so I need to see ___ together.” Honour system settings, arrangements the person made and earlier choices. Preserve user references and established patterns. For an existing app read [existing-app.md](existing-app.md); for a new visual system read [new-work.md](new-work.md). Consult [surfaces.md](surfaces.md) for platform conventions and capture. When adding or restyling a control, or recording a design decision, read [design-framework.md](design-framework.md). Read [principles.md](principles.md) before changing failure or partial-failure handling, focus or overlays, lists or tables of real content, or actions shared across layouts; apply its ranked checks as relevant:
 
 - Make actions discoverable, show status and results, prevent errors and support recovery.
 - Support keyboard operation, visible focus, semantic names, contrast and distinctions beyond color.
@@ -25,9 +25,9 @@ Capture and critique the changed result, even for one colour. Start a redesign o
 
 If capture is impossible, say why and report the work **visually unverified**, never visually verified. Screenshots do not prove keyboard handling, focus order, ARIA or behavior: check those separately using the non-visual checks in [principles.md](principles.md) and report what was and wasn't checked. A model score is never a ship criterion.
 
-When delegating any visible change, copy the capture rule and screenshot checklist into the worker’s task text, along with the owner’s screenshot if there is one.
+When delegating any visible change, copy the capture rule, screenshot checklist and added-elements rule into the worker’s task text, along with the owner’s screenshot if there is one.
 
-When a dedicated UI-designer agent is available, it can run the loop on presentation-only scope and report behavior bugs rather than fix them; the orchestrator opens the final images. For redesigns, when delegation is available and authorized, a fresh independent reviewer sees the brief, checklist and captures, not the designer's reasoning, and returns located defects, no score. Without one, self-critique against the checklist and state that no independent review was done; never call self-critique independent.
+When a dedicated UI-designer agent is available, it can run the loop on presentation-only scope and report behavior bugs rather than fix them; the orchestrator opens the final images. For redesigns, when delegation is available and authorized, a fresh independent reviewer sees the brief, checklist, diff and captures, not the designer's reasoning, and returns located defects, no score. The reviewer builds the added-elements list as § Report says. Without one, self-critique against the checklist and state that no independent review was done; never call self-critique independent.
 
 ## Screenshot checklist
 
@@ -35,15 +35,18 @@ For each image, check the applicable items; capture focus and other states separ
 
 1. Nothing is unintentionally clipped, cut off or overflowing at the captured size; deliberately scrollable content stays reachable.
 2. No label or key wraps mid-phrase; a short label or key wrapping when its row has room is a defect wherever the break falls. Keys and short tokens stay on one line.
-3. One primary action stands out; secondary actions are grouped, quieter and look like controls, not loose text.
-4. Spacing follows the theme scale; controls align with neighbouring fields.
+3. Does the work or decision outrank the controls around it? If there is a primary action, it stands out; secondary actions are grouped, quieter and look like controls, not loose text.
+4. Spacing follows the theme scale; controls align with neighbouring fields. Judge the whole grouping ([principle 9](principles.md)).
 5. Type, colour and contrast match the existing theme; inspect each supported theme separately.
 6. No unstyled native controls appear anywhere on the captured surface. A request to use a native control covers that control only; other unstyled controls are still defects to report.
 7. Focus is visible in the focus-state capture.
-8. Overlays are anchored, do not shift layout and are not clipped by their container.
+8. Overlays are anchored, do not shift layout and are not clipped by their container. Can you tell what opened each, what it affects and where closing it returns you?
+9. The first thing read is the work or what blocks it.
 
 ## Report
 
 In a non-interactive run, record each assumed answer in this report.
 
 List each image path, surface/host, dimensions and state, then its written checklist critique and any fixes or remaining defects. State separate interaction/accessibility checks and results, unverified items, and whether visual verification was possible. Give the user enough evidence to inspect the result independently.
+
+**Added elements.** For the user-facing side of `bc-minimal-solution-ladder`, list every addition a person sees or operates (control, label, section, setting, message, flag, badge), or write “none”. Mark each **requested** (the request names it), **required by something requested** (a necessary means to a requested outcome) or **neither**. Remove “neither” additions before reporting or leave them out of the change and list them as proposals for approval; in review, build the list from the diff and captures, not the author’s account, and flag them without editing. The marks ask who asked for an element, not whether it is efficient: an unrequested flourish is still **neither**.

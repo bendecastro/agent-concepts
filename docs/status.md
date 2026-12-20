@@ -2,7 +2,7 @@
 
 # Status
 
-61 concepts. 0 need testing, 0 not deployed, 39 deployed with a known gap.
+62 concepts. 0 need testing, 1 not deployed, 39 deployed with a known gap.
 
 Source of truth is the frontmatter in each `CONCEPT.md`. Regenerate this page with
 `python3 scripts/lint.py --write-status`; `python3 scripts/lint.py` fails if it is stale.
@@ -11,9 +11,11 @@ Source of truth is the frontmatter in each `CONCEPT.md`. Regenerate this page wi
 
 Nothing. Every deployed concept has a recorded run.
 
-## Not deployed (0)
+## Not deployed (1)
 
-Nothing. Every concept is deployed.
+| concept | kind | test status | tested |
+|---|---|---|---|
+| [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | fail | 2026-12-20 |
 
 ## Deployed with a known gap (39)
 
@@ -30,7 +32,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-12 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-13 | yes |
-| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-10 | yes |
+| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-20 | yes |
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-18 | yes |

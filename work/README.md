@@ -27,11 +27,12 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [299-owner-exception-records-before-review](2-active/299-owner-exception-records-before-review.md) | active | — | — | In drain 2026-12-18 the owner chose to deploy 283 as partial even though a pressure step had not held. | 0/1 |
 | 2 | [291-no-foreground-wait-outside-drains](2-active/291-no-foreground-wait-outside-drains.md) | active | — | — | A private Pi extension refuses foreground sleep or poll loops over five minutes, and steers the agent to a background job with a completion wake instead. | 0/1 |
 | 3 | [296-survey-mode-misses](2-active/296-survey-mode-misses.md) | active | — | — | 282 (planning survey mode) deployed as partial by owner choice on 2026-12-18, after two replans and a review-cap hold. | 0/1 |
-| 4 | [304-design-interfaces-like-ben](2-active/304-design-interfaces-like-ben/plan.md) | active | — | — | People want to ask "What would Ben think of this interface?" or "Build this in Ben's design language", and the owner wants that stance by default for his own w… | 0/5 |
+| 4 | [304-design-interfaces-like-ben](2-active/304-design-interfaces-like-ben/plan.md) | active | — | — | People want to ask "What would Ben think of this interface?" or "Build this in Ben's design language", and the owner wants that stance by default for his own w… | 4/5 |
 | 5 | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | ready | — | — | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 6 | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | ready | — | 306-continue-work-sequence | A priority list cannot express “prepare this batch, deliver it in two sessions, then investigate and act on the findings”. | 0/4 |
 | 7 | [306-continue-work-sequence](1-ready/306-continue-work-sequence.md) | ready | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | — | An agent needs to know which work was assigned, when to pick up edits and where to stop without treating a written intention as permission to act. | 0/5 |
 | 8 | [307-companion-file-triggers](1-drafts/307-companion-file-triggers/plan.md) | draft | — | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
+| 9 | [308-design-report-slots-and-fair-fixtures](1-drafts/308-design-report-slots-and-fair-fixtures/plan.md) | draft | — | — | item 304 deployed `bc-design` as partial and left `bc-design-powerful-simplicity` undeployed. | 0/5 |
 
 - [Ideas](0-ideas.md): 26, no review recorded
 - [Done](3-done/): 216

@@ -3550,3 +3550,12 @@ Filed 305-project-work-sequence for portable project metadata and 306-continue-w
 Independent plan review cleared 302-review-loop-stop-on-weaker-models, 305-project-work-sequence, 306-continue-work-sequence. Published the plans to ready; no implementation or deployment.
 ## [2026-12-20] implement | plan 304 bc-design-powerful-simplicity
 Council (three advisors, owner grill between passes) plus a three-school deep dive replaced the "Selective Generosity" draft; item 304 planned in place as bc-design-powerful-simplicity plus bc-design additions; research filed under docs/research/2026-12-20-powerful-simplicity/. Plan review: 3 rounds, accepted by owner.
+
+## [2026-12-20] implement | 304 general design checks
+Extend bc-design from intent through recovery and sustained use, including read-only surfaces. Four fixtures added; pressure runs pending.
+
+## [2026-12-20] implement | 304 account for user-facing additions
+Require an added-elements list and independent reconstruction from diff and captures. Added builder and seeded reviewer fixtures; pressure runs pending.
+
+## [2026-12-20] implement | 304 powerful simplicity stance
+Added opt-in bc-design-powerful-simplicity, with all 29 candidate homes mapped across the two skills. Scenarios written; not pressure-tested or deployed.
