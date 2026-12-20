@@ -5,7 +5,6 @@ Done when: An optional work/sequence.md describes the same ordered work to peopl
 Stage: next
 Blocked by: 309-cross-project-dependencies
 Kind: concept
-Held by: pi 01a293f2 since 2026-12-20 16:32 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
@@ -124,6 +123,7 @@ The file contains data, not proof of authorization. `seen` acknowledges the plan
   Gate: pass 12 targeted checks including failing seed at 1e8eef29 2026-12-20
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
+  Gate: pass scripts/gate at 41dd0f08 2026-12-20
 
 ## Schedule
 
@@ -137,3 +137,7 @@ The file contains data, not proof of authorization. `seen` acknowledges the plan
 Evidence: owner draft and `.bc-agent/log.md` entry “Project Sequence and continuation”; downstream editor, batch and progress drafts 214–216 in bc-agent-dashboard. Contract home: `concepts/bc-setup-project/body/work-data.md`; canonical `work_index.py` beside it, `concepts/bc-setup-project/tests/test_work_index_json.py`, `scripts/tests/test_lint_scaffold_copies.py`. This changes the index used by this project's own gate; keep the standalone copy in sync. Check `concepts/bc-setup-project/RELATIONSHIPS.md` against the additive key; 306 consumes it. No living PRD present.
 
 ## Outcome
+
+The optional Sequence reader, fixed and live batches, protected progress, and edit protocol passed Spec and Standards review. The v1 reference is in `concepts/bc-setup-project/body/work-data.md`; eight client vectors are in `concepts/bc-setup-project/tests/sequence-v1.json`. After correcting the name generator without relaxing checks, the full gate passed: 1370 passed, 5 skipped. Continuation writes belong to 306-continue-work-sequence.
+
+Spent: 2h 3m active, 26.3M tokens, $20.13 (estimated; pi 22 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
