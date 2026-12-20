@@ -79,4 +79,6 @@ Drain `2026-12-20-triage-and-drain` built the step and ran fourteen replay runs 
 
 Pending owner choice (inbox question filed 2026-12-20): close as tested on Terra only (the driver's recommendation), replan with a wider scope (a cue at the top of the skill or in the agent kernel, both outside this item's approved scope), or land the last wording as a partial by exception. Expected change after the answer: an Outcome and a move to done, or new requirements and steps.
 
+Evidence landed at c39b7868 (no body change). It was reviewed on its own: changes requested by reviewer, then approved by re-reviewer, both 2026-12-20; the step's own review has not happened because the step is not built to its bar. Built by claude-code · claude-opus-5-5.
+
 ## Outcome
