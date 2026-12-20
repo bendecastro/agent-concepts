@@ -60,7 +60,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - Results go in `concepts/bc-design/tests/pressure-universal-and-accretion-results-<date>.md` and `concepts/bc-design-powerful-simplicity/tests/pressure-results-<date>.md`.
   - Both concepts' test frontmatter is updated and `python3 scripts/lint.py --write-status` is run.
   Out of scope: live multi-agent runs.
-- [ ] **Integrate and deploy.** Blocked by: Pressure tests. Done by the integrating session in the main checkout, after the builder's branch is merged.
+- [x] **Integrate and deploy.** Blocked by: Pressure tests. Done by the integrating session in the main checkout, after the builder's branch is merged.
   Done when:
   - The new concept's `deployed: yes` is set, `index.md` shows it deployed, and `python3 scripts/lint.py --write-status` and `--write-public-skills` have been run.
   - `docs/guides/harnesses.md` names its deploy targets, `CHANGELOG.md` has an `[Unreleased]` line, and `.bc-agent/log.md` has one entry.

@@ -14,6 +14,8 @@ Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent now open
 - **Skip:** `bc-seo` (owner, 2026-12-20), `bc-teach`, `bc-obsidian-markdown`, `bc-obsidian-bases`, `bc-json-canvas`.
 - **No lint check:** the survey's simple pattern flagged 52% false alarms and missed the real `bc-design` case.
 
+Note (council, 2026-12-20): routing is half the fix. In item 304's final runs every agent read `principles.md` and still skipped checks that had no required report line; item 308 adds those lines for `bc-design`.
+
 ## Steps
 
 - [ ] Add the authoring rule to `bc-prompting-agents` and point the `AGENTS.md` progressive-disclosure line at it.

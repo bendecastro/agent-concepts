@@ -3559,3 +3559,9 @@ Require an added-elements list and independent reconstruction from diff and capt
 
 ## [2026-12-20] implement | 304 powerful simplicity stance
 Added opt-in bc-design-powerful-simplicity, with all 29 candidate homes mapped across the two skills. Scenarios written; not pressure-tested or deployed.
+
+## [2026-12-20] test | 304 pressure results and ship decision
+bc-design holds Added elements and mid-batch failure (beats old body); a and c checks fail at Terra low and high; b2 ties (gate waived by owner). Stance: d/e/g hold, i/j/k fail; not deployed. Advisor council (Astra, Fable, Neon) recommended report slots and fixture repair over more wording: follow-up 308.
+
+## [2026-12-20] deploy | bc-design item 304 changes
+Merged item 304 and redeployed bc-design as partial; bc-design-powerful-simplicity merged with deployed: no.

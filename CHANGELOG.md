@@ -9,6 +9,14 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- `bc-design` now lists every element it added as requested, required or neither, keeps the user's selection, filters and failures visible across refreshes and partial saves, and checks confusable items, sticky controls and shared actions per layout. Tested as partial: the last three checks and focus on a load failure are still skipped by the pressure-test model.
+
+### Added
+
+- `bc-design-powerful-simplicity`, an opt-in stance (remove before hiding, power in layers). Not deployed: its remove-before-hiding, phone and voice checks have not yet held under test.
+
 ## [0.17.0] - 2026-12-18
 
 ### Renamed
