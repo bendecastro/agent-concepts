@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Write the pipeline table in work/README.md from the open work items.
 
-Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] [--no-history] | --place | --json [--no-history] | --ideas-reminder] [work-dir]
+Usage: python3 .bc-agent/scripts/work_index.py [--check [--verbose] [--no-history] | --place | --json [--no-history] | --reverse project:NNN-name [--no-history] | --ideas-reminder] [work-dir]
 
 --json prints the work data of every item (all lifecycle folders) as one JSON object
 and writes nothing; the bc-setup-project skill's work-data.md lists its fields.
+--reverse prints read-only JSON impact across registered projects, not a dispatch list.
 --json --no-history reads only the working tree and makes no Git calls; --check --no-history
 does the same and reports the closeout evidence check (which needs history) as skipped.
 --place applies --check's missing and wrong-tier item placements to work/order.md
@@ -87,9 +88,10 @@ import re
 import stat
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, deque
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
+from itertools import chain
 from pathlib import Path
 from typing import NamedTuple
 
@@ -1349,7 +1351,7 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
-def project_registry() -> dict[str, Path]:
+def project_registry(offline: set[str]) -> dict[str, Path]:
     def unique(pairs):
         data = dict(pairs)
         if len(data) != len(pairs):
@@ -1374,6 +1376,7 @@ def project_registry() -> dict[str, Path]:
         try:
             roots[key] = Path(path).resolve(strict=True)
         except (OSError, RuntimeError):
+            offline.add(key)
             continue  # An offline registration cannot identify a checkout.
     if len(set(roots.values())) != len(roots):
         raise ValueError
@@ -1410,7 +1413,7 @@ def external_directory(name, parent=None):
         os.close(fd)
 
 
-def external_snapshot(root: Path, targets: set[str]) -> dict[str, str]:
+def external_snapshot(root: Path) -> dict[str, tuple[str, list[str]]]:
     """Index directory entries, not paths constructed from declarations."""
     found = {}
     remaining = 50_000
@@ -1435,16 +1438,25 @@ def external_snapshot(root: Path, targets: set[str]) -> dict[str, str]:
                     scan(month, status)
                 continue
             name = entry.name.removesuffix(".md")
-            if name not in targets:
+            if not ITEM_NAME.match(name):
                 continue
+            if not LOCAL_ITEM.fullmatch(name) or not name.isprintable() or "\\" in name:
+                raise ValueError
             if directory and entry.name == name:
                 with external_directory(entry.name, fd) as item:
-                    check_plan(item, "plan.md")
+                    text = check_plan(item, "plan.md")
             elif entry.name.endswith(".md") and entry.is_file(follow_symlinks=False):
-                check_plan(fd, entry.name)
+                text = check_plan(fd, entry.name)
             else:
                 raise ValueError
-            found[name] = "ambiguous" if name in found else status
+            names = []
+            if status == "open":
+                lines = re.findall(r"^Blocked by:[ \t]*(.*)$", split_item_header(text)[0], re.M)
+                if len(lines) > 1:
+                    raise ValueError
+                if lines:
+                    names = blocker_names(lines[0].strip())
+            found[name] = ("ambiguous", []) if name in found else (status, names)
 
     def check_plan(fd, filename):
         nonlocal bytes_left
@@ -1454,8 +1466,10 @@ def external_snapshot(root: Path, targets: set[str]) -> dict[str, str]:
                 raise ValueError
             data = plan.read(1048577)
             bytes_left -= len(data)
-            if bytes_left < 0 or len(data) > 1048576 or not re.match(r"# [^\s]", data.decode("utf-8")):
+            text = data.decode("utf-8")
+            if bytes_left < 0 or len(data) > 1048576 or not re.match(r"# [^\s]", text):
                 raise ValueError
+            return text
 
     with external_directory(root) as project, external_directory("work", project) as work:
         stages = {folder: "open" for folder in OPEN_FOLDERS}
@@ -1477,48 +1491,194 @@ def external_snapshot(root: Path, targets: set[str]) -> dict[str, str]:
 EXTERNAL_REASONS = {
     "done": "Unique completed item", "open": "Item still open", "dropped": "Item dropped",
     "missing": "Exact item not found", "ambiguous": "Multiple lifecycle records",
-    "unavailable": "Cannot verify registered project or work data", "cycle": "Item depends on itself",
+    "unavailable": "Cannot verify registered project or work data", "cycle": "Dependency cycle",
 }
 
 
-def direct_dependencies(work: Path, declarations: list[tuple[dict, list[str]]], no_history: bool) -> dict[str, list[dict]]:
-    targets = {}
-    for _, names in declarations:
-        for name in names:
-            key, colon, item = name.partition(":")
-            if colon:
-                targets.setdefault(key, set()).add(item)
-    if not targets:
-        return {}
-    snapshots = {}
-    consumer = None
-    try:
-        roots = project_registry()
-        consumer = consumer_key(work.resolve().parent, roots, no_history)
-    except (OSError, ValueError, RuntimeError):
-        pass
-    if consumer:
-        for key, wanted in targets.items():
-            if key in roots:
-                try:
-                    root = work.resolve().parent if key == consumer else roots[key]
-                    snapshots[key] = external_snapshot(root, wanted)
-                except (OSError, ValueError):
-                    continue
-    records = {}
-    for record, names in declarations:
-        source = record["name"]
-        for target in names:
-            key, colon, item = target.partition(":")
-            if not colon:
+class DependencyGraph:
+    def __init__(self, work, no_history):
+        self.roots = {}
+        self.consumer = None
+        self.snapshots = {}
+        self.offline = set()
+        try:
+            roots = project_registry(self.offline)
+            root = work.resolve().parent
+            self.consumer = consumer_key(root, roots, no_history)
+            if self.consumer:
+                roots[self.consumer] = root
+            self.roots = roots
+        except (OSError, ValueError, RuntimeError):
+            pass
+
+    def snapshot(self, key):
+        if key not in self.snapshots:
+            try:
+                self.snapshots[key] = external_snapshot(self.roots[key])
+            except (KeyError, OSError, ValueError, StageError):
+                self.offline.add(key)
+                self.snapshots[key] = None
+        return self.snapshots[key]
+
+    def lookup(self, target):
+        key, name = target.split(":")
+        snapshot = self.snapshot(key)
+        if snapshot is None:
+            return "unavailable", []
+        status, names = snapshot.get(name, ("missing", []))
+        return status, [n if ":" in n else f"{key}:{n}" for n in names]
+
+
+def witnesses(edges, start):
+    """Breadth first: first discovery gives direct edges precedence."""
+    parents = {start: None}
+    queue = deque([start])
+    while queue:
+        node = queue.popleft()
+        for child in edges(node):
+            if child not in parents:
+                parents[child] = node
+                queue.append(child)
+    return parents
+
+
+WITNESS_BUDGET = 32 * 1024 * 1024
+
+
+class WitnessBudget:
+    def __init__(self):
+        self.remaining = WITNESS_BUDGET
+
+    def path(self, nodes):
+        # Charge before retaining each entry, including JSON escapes and indentation.
+        self.remaining -= 256
+        path = []
+        for node in nodes:
+            self.remaining -= 24 + len(json.dumps(node))
+            if self.remaining < 0:
+                return None
+            path.append(node)
+        return path
+
+
+def ancestors(parents, node):
+    while node is not None:
+        yield node
+        node = parents[node]
+
+
+def cycle_paths(edges, start):
+    seen = {start}
+    active = {start: iter(edges[start])}
+    while active:
+        node = next(reversed(active))
+        child = next(active[node], None)
+        if child is None:
+            active.pop(node)
+        elif child in active:
+            yield child, active
+        elif child not in seen:
+            seen.add(child)
+            active[child] = iter(edges[child])
+
+
+def reverse_dependencies(work, target, no_history):
+    graph = DependencyGraph(work, no_history)
+    inverse = {}
+    complete = True
+    for key in sorted(graph.roots):
+        for name, (status, names) in sorted((graph.snapshot(key) or {}).items()):
+            if status == "ambiguous":
+                complete = False
+            if status != "open":
                 continue
-            path = [f"{consumer}:{source}", target] if consumer else [target]
-            status = snapshots[key].get(item, "missing") if key in snapshots else "unavailable"
-            if consumer == key and source == item:
-                status = "cycle"
-            reason = EXTERNAL_REASONS[status] if consumer else "Check projects.json and register this checkout"
-            records.setdefault(record["path"], []).append({"target": target, "direct": True, "status": status,
-                                                   "path": path, "reason": reason})
+            for child in names:
+                dependency = child if ":" in child else f"{key}:{child}"
+                inverse.setdefault(dependency, []).append(f"{key}:{name}")
+    status, _ = graph.lookup(target)
+    parents = witnesses(lambda node: inverse.get(node, []), target)
+    budget = WitnessBudget()
+    direct, indirect = [], []
+    for node, parent in parents.items():
+        if parent is not None:
+            group = direct if parent == target else indirect
+            path = budget.path(ancestors(parents, node))
+            if path is None:
+                complete = False
+                break
+            group.append({"item": node, "path": path})
+    return {"target": target, "status": status, "direct": direct, "indirect": indirect,
+            "complete": complete and not graph.offline and status in ("done", "open"),
+            "unavailable_projects": sorted(graph.offline)}
+
+
+def external_dependencies(work, declarations, no_history):
+    if not any(":" in n for _, names in declarations for n in names):
+        return {}
+    graph = DependencyGraph(work, no_history)
+
+    def qualify(name):
+        return f"{graph.consumer}:{name}" if graph.consumer and ":" not in name else name
+
+    budget = WitnessBudget()
+    local = {qualify(item["name"]): names for item, names in declarations}
+    records = {}
+    for item, names in declarations:
+        start = qualify(item["name"])
+        statuses = {}
+        edges = {}
+
+        # Traverse both states, but retain the shortest witness by item identity.
+        parents = {start: None}
+
+        def expand(state):
+            node, crossed = state
+            if crossed:
+                raw = graph.lookup(node)[1] if statuses[node] == "open" else []
+            else:
+                raw = names if node == start else local.get(node, [])
+            children = []
+            for name in raw:
+                target = qualify(name)
+                external = crossed or ":" in name
+                if external and budget.remaining < 0:
+                    statuses[target] = "unavailable"
+                    return []
+                if external and target not in statuses:
+                    statuses[target] = graph.lookup(target)[0] if graph.consumer else "unavailable"
+                parents.setdefault(target, node)
+                # A qualified self-loop closes here; it does not cross a boundary.
+                children.append((target, crossed if target == node else external))
+            # Cycles concern item identity, not how the item was reached.
+            if node not in edges or not crossed:
+                edges[node] = [child for child, _ in children]
+            return children
+
+        witnesses(expand, (start, False))
+        if not statuses:
+            continue
+        cycles = {}
+        result = []
+        if graph.consumer and budget.remaining >= 0:
+            for target, active in cycle_paths(edges, start):
+                if statuses.get(target) == "open":
+                    path = budget.path(chain(active, (target,)))
+                    if path is None:
+                        break
+                    cycles[target] = path
+                    statuses[target] = "cycle"
+        if budget.remaining >= 0:
+            for target, status in statuses.items():
+                path = cycles.get(target)
+                if path is None:
+                    path = budget.path(ancestors(parents, target) if graph.consumer else (target,))
+                    if path is None:
+                        break
+                    path.reverse()
+                reason = EXTERNAL_REASONS[status] if graph.consumer else "Check projects.json and register this checkout"
+                result.append({"target": target, "direct": target in names, "status": status,
+                               "path": path, "reason": reason})
+        records[item["path"]] = result, budget.remaining >= 0
     return records
 
 
@@ -1551,16 +1711,19 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...], *, no
         except StageError:
             names = []
         declarations.append((item, names))
-    external = direct_dependencies(work, declarations, no_history)
+    external = external_dependencies(work, declarations, no_history)
     outgoing = {}
     for item, names in declarations:
         name = item["name"]
         unresolved = item["header"]["blocked_by"] != "nothing" and not names
         outgoing[name] = [n for n in names if ":" not in n]
         unresolved |= any(n not in done_names for n in outgoing[name])
-        if edges := external.get(item["path"]):
+        if item["path"] in external:
+            edges, complete = external[item["path"]]
             item["external_dependencies"] = edges
-            unresolved |= any(edge["status"] != "done" for edge in edges)
+            item["external_dependencies_complete"] = complete and not any(
+                edge["status"] in ("unavailable", "ambiguous", "missing") for edge in edges)
+            unresolved |= not complete or any(edge["status"] != "done" for edge in edges)
         if item["state"] in ("ready", "draft") and unresolved:
             item["state"] = "waits-on"
     waits, dependents = dependency_maps(outgoing)
@@ -2091,6 +2254,18 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
 
 
 def main(argv: list[str]) -> int:
+    if any(arg.startswith("--reverse") for arg in argv):
+        args = [arg for arg in argv if arg not in ("--json", "--no-history")]
+        try:
+            if (len(args) not in (2, 3) or args[0] != "--reverse" or ":" not in args[1]
+                    or blocker_names(args[1]) != [args[1]] or (len(args) == 3 and args[2].startswith("-"))):
+                raise ValueError
+        except (ValueError, StageError):
+            print("usage: --reverse project:NNN-name [--no-history] [work]", file=sys.stderr)
+            return 2
+        work = Path(args[2]) if len(args) == 3 else Path(__file__).resolve().parents[2] / "work"
+        print(json.dumps(reverse_dependencies(work, args[1], "--no-history" in argv), indent=2))
+        return 0
     check = "--check" in argv
     no_history = "--no-history" in argv
     place = "--place" in argv and not check

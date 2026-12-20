@@ -605,3 +605,213 @@ def test_duplicate_open_names_keep_their_own_waits(tmp_path, monkeypatch, missin
     if ':' in missing:
         assert waiting['external_dependencies'][0]['target'] == missing
         assert active['external_dependencies'][0]['target'] == done
+
+
+@settings(max_examples=70, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.lists(st.tuples(st.integers(0, 4), st.integers(0, 4)), unique=True))
+@example([(0, 4), (0, 1), (1, 4), (4, 3)])
+@example([(0, 1), (1, 2), (1, 3), (2, 3)])
+def test_mixed_graph_oracle(tmp_path, monkeypatch, edges):
+    monkeypatch.setenv('XDG_STATE_HOME', str(tmp_path))
+    registry = tmp_path / 'agent-concepts/projects.json'
+    registry.parent.mkdir(exist_ok=True)
+    roots = {key: str(tmp_path / key) for key in ('client', 'schema')}
+    registry.write_text(json.dumps({'version': 1, 'projects': roots}))
+    nodes = ['client:001-api', 'schema:001-api', 'schema:002-api', 'schema:003-api', 'client:004-api']
+    for i, node in enumerate(nodes):
+        key, name = node.split(':')
+        stage = tmp_path / key / 'work/1-ready'
+        stage.mkdir(parents=True, exist_ok=True)
+        names = [nodes[j].removeprefix(key + ':') for source, j in edges if source == i]
+        (stage / f'{name}.md').write_text('# Plan\nBlocked by: ' + (', '.join(names) or 'nothing') + '\n')
+    closure = set(edges)
+    for k in range(len(nodes)):
+        closure |= {(i, j) for i, a in closure for b, j in closure if a == b == k}
+    items = WORK_INDEX.work_data(tmp_path / 'client/work', ('now',), None, no_history=True)['items']
+    item = next(i for i in items if i['name'] == '001-api')
+    records = item.get('external_dependencies', [])
+    # A client target belongs here only if reachable via some schema node.
+    foreign = {j for i, j in closure if i == 0 and nodes[j].startswith('schema:')}
+    expected = foreign | {j for i, j in closure if i in foreign}
+    assert sorted(r['target'] for r in records) == sorted(nodes[j] for j in expected)
+    assert any(r['status'] == 'cycle' for r in records) == any((j, j) in closure for j in expected)
+    for record in records:
+        j = nodes.index(record['target'])
+        assert record['direct'] == (j in foreign and (0, j) in edges)
+        path = record['path']
+        assert path[0] == nodes[0] and path[-1] == record['target']
+        assert all((nodes.index(a), nodes.index(b)) in edges for a, b in zip(path, path[1:]))
+        assert (path[-1] in path[:-1]) == (record['status'] == 'cycle')
+    for j, target in enumerate(nodes):
+        impact = WORK_INDEX.reverse_dependencies(tmp_path / 'client/work', target, True)
+        assert impact['complete']
+        for direct, group in [(True, 'direct'), (False, 'indirect')]:
+            assert sorted(r['item'] for r in impact[group]) == sorted(
+                nodes[i] for i, end in closure if end == j and i != j and ((i, j) in edges) == direct)
+            for record in impact[group]:
+                path = record['path']
+                assert path[0] == record['item'] and path[-1] == target
+                assert all((nodes.index(a), nodes.index(b)) in edges for a, b in zip(path, path[1:]))
+
+
+@pytest.mark.parametrize('first', [True, False])
+def test_qualified_return_revisits_local_prefix(tmp_path, monkeypatch, first):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    stage = schema / 'work/1-ready'
+    stage.mkdir()
+    (stage / '1000-api.md').write_text('# Producer\nBlocked by: client:002-b\n')
+    local = client / 'work/1-planned'
+    (local / '002-b.md').write_text('# Local\nBlocked by: 003-missing\n')
+    names = ['002-b', 'schema:1000-api']
+    (local / '030-waiting.md').write_text('# Waiting\nBlocked by: ' + ', '.join(names if first else names[::-1]))
+    item = external_item(client, '--no-history')
+    assert not item['external_dependencies_complete']
+    missing = next(r for r in item['external_dependencies'] if r['status'] == 'missing')
+    assert missing['path'] == ['client:030-waiting', 'client:002-b', 'client:003-missing']
+
+
+def test_inherited_cycle_partial_and_reverse(tmp_path, monkeypatch):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    plan = schema / 'work/1-shelved/1000-api.md'
+    plan.parent.mkdir()
+    plan.write_text('# Producer\nBlocked by: client:030-waiting, missing:003-next\n')
+    active = client / 'work/2-active/025-dashboard-data/plan.md'
+    active.write_text(ACTIVE.replace('001-base', '030-waiting').replace(
+        'Kind: feature', 'Held by: pi 1234 since 2026-11-25 16:00 UTC'))
+    (client / 'work/3-done/2026-11/001-base/plan.md').write_text('# Done\nBlocked by: schema:1000-api\n')
+    before = snapshot(tmp_path)
+    data = json.loads(run(client, '--json', '--no-history').stdout)
+    held = next(i for i in data['items'] if i['state'] == 'held')
+    assert not held['external_dependencies_complete']
+    producer, cycle, missing = held['external_dependencies']
+    assert not producer['direct'] and producer['path'] == ['client:025-dashboard-data', 'client:030-waiting', 'schema:1000-api']
+    assert cycle['status'] == 'cycle' and cycle['path'] == producer['path'] + ['client:030-waiting']
+    assert missing['status'] == 'unavailable'
+    query = ('--reverse', 'schema:1000-api', '--no-history')
+    result = run(client, *query)
+    assert result.returncode == 0 and str(tmp_path) not in result.stdout
+    assert run(client, *query).stdout == result.stdout
+    impact = json.loads(result.stdout)
+    assert not impact['complete'] and impact['unavailable_projects'] == ['offline']
+    assert impact['direct'] == [{'item': 'client:030-waiting', 'path': producer['path'][1:]}]
+    assert impact['indirect'] == [{'item': 'client:025-dashboard-data', 'path': producer['path']}]
+    assert snapshot(tmp_path) == before
+    shelf = json.loads(run(client, '--reverse', 'client:030-waiting').stdout)
+    assert 'schema:1000-api' in [item['item'] for item in shelf['direct']]
+    registry.unlink()
+    assert not json.loads(run(client, *query).stdout)['complete']
+
+
+def test_cycle_closes_by_unqualified_local_edge(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    plan = schema / 'work/1-ready/1000-api.md'
+    plan.parent.mkdir()
+    plan.write_text('# Producer\nBlocked by: client:025-dashboard-data\n')
+    (client / 'work/2-active/025-dashboard-data/plan.md').write_text(ACTIVE.replace('001-base', '030-waiting'))
+    records = external_item(client, '--no-history')['external_dependencies']
+    cycle, = [r for r in records if r['status'] == 'cycle']
+    assert cycle['path'] == ['client:030-waiting', 'schema:1000-api', 'client:025-dashboard-data', 'client:030-waiting']
+
+
+def test_shared_witness_budget(tmp_path, monkeypatch):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    config = json.loads(registry.read_text())
+    del config['projects']['offline']
+    registry.write_text(json.dumps(config))
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    stage = client / 'work/1-planned'
+    (stage / '031-other.md').write_text((stage / '030-waiting.md').read_text())
+    for limit in range(0, 901, 100):
+        monkeypatch.setattr(WORK_INDEX, 'WITNESS_BUDGET', limit)
+        items = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items']
+        consumers = [i for i in items if i['name'] in ('030-waiting', '031-other')]
+        # Two short direct witnesses each cost between 300 and 400 bytes.
+        expected = 0 if limit <= 300 else 1 if limit <= 600 else 2
+        assert sum(i['external_dependencies_complete'] for i in consumers) == expected
+        assert sum(len(i['external_dependencies']) for i in consumers) == expected
+        assert sum(i['state'] == 'waits-on' for i in consumers) == 2 - expected
+        impact = WORK_INDEX.reverse_dependencies(client / 'work', 'schema:1000-api', True)
+        assert impact['complete'] == (expected == 2)
+        assert len(impact['direct']) == expected
+
+
+def test_reverse_indirect_witness_budget(tmp_path, monkeypatch):
+    client, schema, registry = external_pair(tmp_path, monkeypatch)
+    config = json.loads(registry.read_text())
+    del config['projects']['offline']
+    registry.write_text(json.dumps(config))
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    (client / 'work/1-planned/031-other.md').write_text('# Other\nBlocked by: 030-waiting\n')
+    monkeypatch.setattr(WORK_INDEX, 'WITNESS_BUDGET', 700)
+    impact = WORK_INDEX.reverse_dependencies(client / 'work', 'schema:1000-api', True)
+    assert not impact['complete'] and not impact['indirect']
+    assert [r['item'] for r in impact['direct']] == ['client:030-waiting']
+
+
+def test_cycle_witness_budget(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    stage = schema / 'work/1-ready'
+    stage.mkdir()
+    (stage / '1000-api.md').write_text('# Producer\nBlocked by: 1000-api\n')
+    # Fits a direct path but not the three-entry cycle witness.
+    monkeypatch.setattr(WORK_INDEX, 'WITNESS_BUDGET', 350)
+    items = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items']
+    item = next(i for i in items if i['name'] == '030-waiting')
+    assert not item['external_dependencies_complete'] and not item['external_dependencies']
+    assert item['state'] == 'waits-on'
+
+
+def test_deep_chain_single_foreign_scan(tmp_path, monkeypatch):
+    import os
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    stage = schema / 'work/1-ready'
+    stage.mkdir()
+    for i in range(1000, 2100):
+        (stage / f'{i}-api.md').write_text(f'# Producer\nBlocked by: {i+1}-api\n')
+    (schema / 'work/3-done/2100-api.md').write_text('# Done\nBlocked by: offline:001-ignore\n')
+    original = os.scandir
+    scans = []
+
+    def count_scan(fd):
+        if isinstance(fd, int) and os.path.samestat(os.fstat(fd), stage.stat()):
+            scans.append(fd)
+        return original(fd)
+
+    monkeypatch.setattr(os, 'scandir', count_scan)
+    item = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items'][0]
+    records = item['external_dependencies']
+    assert len(scans) == 1 and len(records) == 1101
+    assert records[-1]['status'] == 'done' and len(records[-1]['path']) == 1102
+    assert item['external_dependencies_complete']
+
+
+def test_client_fixture_replay(tmp_path, monkeypatch):
+    reference = SCRIPT.with_name('work-data.md').read_text()
+    fixtures = json.loads(reference.split('### Client fixtures')[1].split('```json')[1].split('```')[0])
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    plan = schema / 'work/1-ready/1000-api.md'
+    plan.parent.mkdir()
+    plan.write_text('# Producer\nBlocked by: nothing\n')
+    for case in ('before', 'after', 'before', 'cycle', 'partial'):
+        if case in ('before', 'after'):
+            plan = plan.rename(schema / 'work' / ('3-done' if case == 'after' else '1-ready') / plan.name)
+        else:
+            target = 'client:030-waiting' if case == 'cycle' else 'offline:010-base'
+            plan.write_text(f'# Producer\nBlocked by: {target}\n')
+        item = external_item(client, '--no-history')
+        assert {k: item[k] for k in fixtures[case]} == fixtures[case]
+        if case == 'before':
+            assert item['waits_on'] == [] and 'link' not in item['external_dependencies'][0]
+    legacy = fixtures['legacy']
+    assert legacy['header']['blocked_by'] == item['header']['blocked_by'] and 'external_dependencies' not in legacy
+    assert json.loads(run(client, '--reverse', 'schema:1000-api').stdout) == fixtures['impact']
+
+
+def test_qualified_return_follows_consumer_local_blockers(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    plan = schema / 'work/1-ready/1000-api.md'
+    plan.parent.mkdir()
+    plan.write_text('# Producer\nBlocked by: client:025-dashboard-data\n')
+    records = external_item(client, '--no-history')['external_dependencies']
+    assert records[-1]['path'] == ['client:030-waiting', 'schema:1000-api', 'client:025-dashboard-data', 'client:001-base']
+    assert records[-1]['status'] == 'done' and not records[-1]['direct']

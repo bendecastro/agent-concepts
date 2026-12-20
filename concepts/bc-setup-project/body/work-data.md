@@ -63,7 +63,8 @@ It records the day in the project's ignored `.ideas-review-reminder` and does no
 | `outcome` | the text under `## Outcome`, trimmed; `null` when the section is missing or empty (may still be the template placeholder) | best-effort |
 | `history` | creation, lifecycle moves and step ticks, oldest first; Git source and limits below | best-effort |
 | `state` | current disposition, using the precedence below; unlike `folder`, it includes markers and unresolved blockers | stable |
-| `external_dependencies` | direct qualified references on open items, when present (below) | stable |
+| `external_dependencies` | qualified waits on open items, when present (below) | stable |
+| `external_dependencies_complete` | with those records: false for missing, ambiguous, unavailable or truncated evidence | stable |
 | `waits_on` | direct `Blocked by:` names of open local items, deduplicated in header order | best-effort |
 | `blockers` | all open local items this item waits on directly or transitively, sorted by name and excluding itself | best-effort |
 | `unblocks` | direct open local dependents, sorted by name and excluding the item itself | best-effort |
@@ -91,7 +92,7 @@ For other open items, including restored drafts, the first match wins:
 
 The graph fields are empty for closed items. `state: "waits-on"` can occur with an empty `waits_on`: dropped and unknown names are visible in `header.blocked_by` but not in the graph, and a missing or empty `Blocked by:` line gives `header.blocked_by: null`. `state: "ready"` describes candidacy in the new layout, not whether the item is next to claim; use `rank` for table order.
 
-## Direct external dependencies
+## External dependencies
 
 Local queues need no registry. To look up another project's work, manually create `$XDG_STATE_HOME/agent-concepts/projects.json` (default `$HOME/.local/state/agent-concepts/projects.json`) outside the repositories. Replace these examples with absolute checkout roots, not their `work/` directories:
 
@@ -107,9 +108,44 @@ For example, write `Blocked by: 012-local, schema:1000-api` in `client` and run 
 {"external_dependencies":[{"target":"schema:1000-api","direct":true,"status":"open","path":["client:030-ui","schema:1000-api"],"reason":"Item still open"}]}
 ```
 
-`path` starts at the source when its identity is known, otherwise only the target is shown. Display `reason`; branch on `status`. Only `done` (one exact, readable completed item) clears this wait. `open`, `dropped`, `missing`, `ambiguous`, `unavailable` and `cycle` (a qualified self-reference) do not. An unresolved reference changes ready or draft to `waits-on` even with empty local arrays; higher-priority states remain visible. Static checking validates syntax offline. Table order, placement and local graph fields ignore external edges.
+`path` starts at the source when its identity is known, otherwise only the target is shown. Display `reason`; branch on `status`. Only `done` (one exact, readable completed item) clears this wait. `open`, `dropped`, `missing`, `ambiguous`, `unavailable` and `cycle` (including a qualified self-reference) do not. An unresolved reference changes ready or draft to `waits-on` even with empty local arrays; higher-priority states remain visible. Static checking validates syntax offline. Table order, placement and local graph fields ignore external edges.
 
-Read again after upstream changes: reopening, renaming or deleting the item can restore the wait without a local edit. Treat a qualified header without matching records as unknown, **not** satisfied: older readers of versions 1–3 may lack this additive field. This lookup covers direct declarations only. It reads lifecycle data, not foreign Git history, configuration or scripts, and grants no permission to run work. Unsafe or unsupported layouts and exceeded read limits (50,000 entries, 1 MiB per plan, 16 MiB per project) report `unavailable`.
+Read again after upstream changes: reopening, renaming or deleting the item can restore the wait without a local edit. Treat a qualified header without matching records as unknown, **not** satisfied: older readers of versions 1–3 may lack this additive field. Versions 1–3 can carry the graph extension. Require the completeness flag for graph support; an absent or false flag cannot prove clearance for a qualified wait. The reader uses lifecycle data, not foreign Git history, configuration or scripts, and grants no permission to run work. Unsafe or unsupported layouts and exceeded read limits (50,000 entries, 1 MiB per plan, 16 MiB per project) report `unavailable`.
+
+Follow open blockers, including local steps on either side of a project boundary. Records are breadth first in declaration order, one per distinct target. `direct` means the queried item itself names that qualified target. `path` gives a shortest witness except for cycles: a back edge repeats its ancestor at the end, even if a shorter route also exists. A shared descendant alone is not a cycle. Closed, missing, ambiguous and unavailable items stop that branch. No registry identity means no invented source or intermediate keys.
+
+Each query has a 32 MiB witness allowance, shared across all local consumers in forward mode or both groups in reverse mode. Charge 256 bytes per record plus 24 bytes and the JSON-escaped name length per path entry, including repeated cycle entries. This bounds expansion, not total process memory or response size. On exhaustion, lists may be partial or empty. Affected items have `external_dependencies_complete: false` and cannot become ready; reverse reports `complete: false` even if no project is offline.
+
+### Reverse impact
+
+`python3 .bc-agent/scripts/work_index.py --reverse schema:1000-api [--no-history] [work-dir]` prints JSON only. This query alone scans all registered roots. `status` describes the target. `direct` and `indirect` list distinct open dependants (including held and shelved), not items guaranteed to become ready. Paths run from dependant to target, never through a closed intermediate. Direct wins; the target is excluded. Read `complete` before interpreting an empty list. Offline or unreadable roots appear in `unavailable_projects`; ambiguous records, an invalid registry or a target other than open or done also prevent complete coverage. Coverage is relative to registered projects only.
+
+### Client fixtures
+
+Replay these item projections for `client:030-waiting` with a foreign-only wait. Move the producer to done, then reopen it (expect `before` again). For `cycle` it waits on the client; for `partial` it waits on an offline project. `impact` is the reverse response then. `legacy` is unknown, despite its apparent state.
+
+```json
+{
+  "before": {"state":"waits-on","waits_on":[],"blockers":[],"external_dependencies_complete":true,"external_dependencies":[
+    {"target":"schema:1000-api","direct":true,"status":"open","path":["client:030-waiting","schema:1000-api"],"reason":"Item still open"}]},
+  "after": {"state":"ready","external_dependencies_complete":true,"external_dependencies":[
+    {"target":"schema:1000-api","direct":true,"status":"done","path":["client:030-waiting","schema:1000-api"],"reason":"Unique completed item"}]},
+  "cycle": {"state":"waits-on","external_dependencies":[
+    {"target":"schema:1000-api","direct":true,"status":"open","path":["client:030-waiting","schema:1000-api"],"reason":"Item still open"},
+    {"target":"client:030-waiting","direct":false,"status":"cycle","path":["client:030-waiting","schema:1000-api","client:030-waiting"],"reason":"Dependency cycle"}]},
+  "partial": {"state":"waits-on","external_dependencies_complete":false,"external_dependencies":[
+    {"target":"schema:1000-api","direct":true,"status":"open","path":["client:030-waiting","schema:1000-api"],"reason":"Item still open"},
+    {"target":"offline:010-base","direct":false,"status":"unavailable","path":["client:030-waiting","schema:1000-api","offline:010-base"],"reason":"Cannot verify registered project or work data"}]},
+  "impact": {"target":"schema:1000-api","status":"open","direct":[{"item":"client:030-waiting","path":["client:030-waiting","schema:1000-api"]}],"indirect":[],"complete":false,"unavailable_projects":["offline"]},
+  "legacy": {"state":"ready","header":{"blocked_by":"schema:1000-api, schema:1000-api"},"waits_on":[]}
+}
+```
+
+### Adoption checklist
+
+- Match registered canonical roots, not directory names. Keep visibility preferences separate: hide `schema` and verify `before` still shows a qualified wait without a link. Link only accessible projects, never filesystem paths.
+- At the API boundary validate versions, qualified identities, booleans, status enum, witness endpoints and reason strings. Require matching direct records for qualified declarations. Show unavailable reasons, cycles and incomplete reverse impact; never infer readiness from local array lengths.
+- Refresh the live read on upstream changes even with a cached local queue. Replay the fixtures including reopening and legacy fallback before switching readers. Keep the editor prerequisite until verified adoption. Neither direction authorizes upstream writes.
 
 ## Header lines (`header`)
 

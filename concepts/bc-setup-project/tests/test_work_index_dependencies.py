@@ -70,3 +70,11 @@ def test_qualified_blocker_syntax_is_offline(tmp_path, value):
         assert result.returncode == 0, result.stderr
     else:
         assert result.returncode == 1 and 'invalid Blocked by' in result.stderr
+
+
+@pytest.mark.parametrize('args', [[], ['bad'], ['a:001-a, b:002-b'], ['a:001-a', '--place'], ['a:001-a', 'extra']])
+def test_invalid_reverse_never_generates_readme(tmp_path, args):
+    (tmp_path / 'README.md').write_text(README)
+    result = subprocess.run([sys.executable, SCRIPTS[0], '--reverse', *args, tmp_path], capture_output=True)
+    assert result.returncode and b'--reverse' in result.stderr
+    assert (tmp_path / 'README.md').read_text() == README
