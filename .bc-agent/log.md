@@ -3593,3 +3593,18 @@ Item 306 step 3: freeze full membership, save split advice and recheck blockers,
 ## [2026-12-20] implement | Bind Sequence decisions to findings
 Item 306 step 4: keep review tied to the exact report, require scoped prior consent for automatic acceptance and propose only accepted IDs. No change to reader format or workflow authority.
 11 focused checkpoint tests passed on rerun. Pressure planned for step 5, not run; not deployed.
+
+## [2026-12-20] test | bc-continue-work-sequence
+Paired dry runs found missing durable stops under batch pressure. Recorded the failures and separate controls; no deployment.
+
+## [2026-12-20] test | bc-continue-work-sequence stop replay
+Separated local stop saves from authority to act. Task and batch pressure still failed: missed task, premature pins and incomplete recovery. Kept the original evidence; no deployment.
+
+## [2026-12-20] test | bc-continue-work-sequence authority order
+Checked workflow authority before assignment. Across 13 dry-run pairs the configured policy stops held, but missing-source delivery pins and inconsistent decision handoffs failed. No deployment.
+
+## [2026-12-20] test | bc-continue-work-sequence source and handoff
+Across 17 dry-run pairs the missing-source and pending-ID checks held. Configured partial recovery returned only index, but two authorized delivery controls stopped before simulated handoff. Step 5 still open; 83 checkpoint tests passed, lint passed with warnings. No deployment.
+
+## [2026-12-20] test | bc-continue-work-sequence rehearsal limits
+The two missing delivery handoffs were a fixture confound: the tester's ban on commits was saved as a project blocker. Labelled the ban as a rehearsal limit in both arms and reran 12 pairs with the body unchanged, plus four pairs (two snapshots in both configured offices) for a saved stop whose obstacle cleared. Positive handoffs, denied, missing-source, opt-in and cleared-stop controls held. Status pass; not deployed.

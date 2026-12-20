@@ -15,7 +15,7 @@ Nothing. Every deployed concept has a recorded run.
 
 | concept | kind | test status | tested |
 |---|---|---|---|
-| [bc-continue-work-sequence](../concepts/bc-continue-work-sequence/CONCEPT.md) | pressure | not-run | never |
+| [bc-continue-work-sequence](../concepts/bc-continue-work-sequence/CONCEPT.md) | pressure | pass | 2026-12-20 |
 
 ## Deployed with a known gap (40)
 
