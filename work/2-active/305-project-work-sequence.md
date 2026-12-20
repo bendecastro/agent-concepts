@@ -5,6 +5,7 @@ Done when: An optional work/sequence.md describes the same ordered work to peopl
 Stage: next
 Blocked by: 309-cross-project-dependencies
 Kind: concept
+Held by: pi 01a293f2 since 2026-12-20 16:32 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
