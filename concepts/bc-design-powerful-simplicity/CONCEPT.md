@@ -1,14 +1,14 @@
 ---
 test_kind: pressure
-test_status: fail # 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md)
+test_status: partial # deployed by owner exception 2026-12-20 despite plan's fixture-i block; 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md)
 tested: 2026-12-20
-deployed: no
+deployed: yes
 ---
 # Concept: bc-design-powerful-simplicity
 
 ## What it is
 
-An opt-in way to choose among usable designs for repeat work. [The stance](body/SKILL.md) loads bc-design for method and verification. Intended for shared skill consumers; not deployed.
+An opt-in way to choose among usable designs for repeat work. [The stance](body/SKILL.md) loads bc-design for method and verification. Intended for shared skill consumers; deployed as partial by owner exception.
 
 ## Design decisions (2026-12-20)
 
@@ -62,4 +62,4 @@ S = [stance sections](body/SKILL.md); D = [bc-design](../bc-design/body/SKILL.md
 
 ## Tests
 
-[Pressure scenarios](tests/scenario.md); [results 2026-12-20](tests/pressure-results-2026-12-20.md): holds and beats bc-design alone on critique (d), terminal (e) and arranged panes (g); fails remove-before-hiding (i), phone (j) and voice (k) at low and high thinking. Not deployed; follow-up 308 repairs the unfair fixtures, adds a removal-candidate report line, restores the round-1 voice wording and reruns.
+[Pressure scenarios](tests/scenario.md); [results 2026-12-20](tests/pressure-results-2026-12-20.md): holds and beats bc-design alone on critique (d), terminal (e) and arranged panes (g); fails remove-before-hiding (i), phone (j) and voice (k) at low and high thinking. Deployed by owner exception (2026-12-20) as partial; follow-up 308 repairs the unfair fixtures, adds a removal-candidate report line, restores the round-1 voice wording and reruns.

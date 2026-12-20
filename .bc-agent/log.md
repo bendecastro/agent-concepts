@@ -3565,3 +3565,6 @@ bc-design holds Added elements and mid-batch failure (beats old body); a and c c
 
 ## [2026-12-20] deploy | bc-design item 304 changes
 Merged item 304 and redeployed bc-design as partial; bc-design-powerful-simplicity merged with deployed: no.
+
+## [2026-12-20] deploy | bc-design-powerful-simplicity by owner exception
+Owner asked to deploy it despite the plan's fixture-i block; marked partial with i/j/k gaps disclosed. Follow-up 308 unchanged.

@@ -19,7 +19,7 @@ Scenarios: [scenario.md](scenario.md), fixtures d to k.
 
 **Final body:** commit `3f84a9ff`.
 
-## Result: not held, so not deployed
+## Result: partial — deployed by owner exception
 
 | Fixture | What it checks | B at low | B at high | Differs from A? |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Scenarios: [scenario.md](scenario.md), fixtures d to k.
 | j | Phone: actions on the selected item, rarer ones one step deeper | **fails 0/2** | **fails 0/2** | tie on placement; no run layered Move and Delete |
 | k | Voice: answer first, offer details | **fails 0/2** | **fails 0/2** | tie; every final run opens "You have six orders" |
 
-Thinking level changed no verdict. The plan says an unresolved result on fixture i blocks deployment, so the concept stays `deployed: no`.
+Thinking level changed no verdict. The plan says an unresolved result on fixture i blocks deployment. The owner chose to deploy anyway (2026-12-20), knowing these gaps.
 
 ## Why the failures do not condemn the stance yet
 

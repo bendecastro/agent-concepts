@@ -62,6 +62,9 @@
       "bc-swarm"
     ],
     "bc-design": [],
+    "bc-design-powerful-simplicity": [
+      "bc-design"
+    ],
     "bc-diagnosing-bugs": [
       "bc-safe-runs"
     ],

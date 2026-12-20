@@ -15,7 +15,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Added
 
-- `bc-design-powerful-simplicity`, an opt-in stance (remove before hiding, power in layers). Not deployed: its remove-before-hiding, phone and voice checks have not yet held under test.
+- `bc-design-powerful-simplicity`, an opt-in stance (remove before hiding, power in layers). Tested as partial: its remove-before-hiding, phone and voice checks have not yet held under test.
 
 ## [0.17.0] - 2026-12-18
 
