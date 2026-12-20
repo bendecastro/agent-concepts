@@ -19,4 +19,4 @@ Reject unconsidered attractors: cream (~#F4F1EA) + high-contrast serif + terraco
 
 Images should do narrative work; use appropriate real-looking, in-context imagery when the subject calls for it, with readable crops. If generating images, explore options and select deliberately; don't hotlink without permission. Motion should clarify change or establish atmosphere, not satisfy a quota; honor reduced motion. Use concise product language, not design commentary or filler. Limit typefaces and accents when more would dilute hierarchy, but let the brief and existing system decide.
 
-Inspect the render: is the purpose immediately recognizable, the primary action apparent, each section useful, and every decorative device justified? Would hierarchy survive without shadows? Test behavior separately.
+Inspect the render with [realistic content (22)](principles.md): is the purpose immediately recognizable, any primary action apparent, each section useful, and every decorative device justified? Would hierarchy survive without shadows? Test behavior separately.

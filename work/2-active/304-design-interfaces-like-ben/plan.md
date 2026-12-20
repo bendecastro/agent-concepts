@@ -24,7 +24,7 @@ Open questions: none
 
 Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `concepts/bc-design/body/SKILL.md`, and steps 2 and 3 both edit `concepts/relationships.json` and regenerate `concepts/bc-design/RELATIONSHIPS.md`. Step 5 is the integrating session in the main checkout.
 
-- [ ] **bc-design: universal additions.** Blocked by: nothing. Stories: requirements § 1.
+- [x] **bc-design: universal additions.** Blocked by: nothing. Stories: requirements § 1.
   Done when:
   - Every bullet of requirements § 1 is present in `concepts/bc-design/body/` (SKILL.md Frame and checklist, principles.md, existing-app.md, new-work.md), extending the named principle where the memo says one partly covers it.
   - No paragraph of 40+ words repeats another concept body (lint).
@@ -32,6 +32,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
   - `concepts/bc-design/tests/scenario.md` gains fixtures (a), (c), (c2) and (c3) from requirements § 4.
   - `python3 scripts/lint.py` reports 0 ERROR.
   Out of scope: the anti-accretion report (next step); restyling or rewording unrelated principles.
+  Evidence: Frame, checklist 3/4/8/9, principles 1–3, 6, 9, 12, 15, 17, 21–25 and both surface guides updated; seven edges accounted for in CONCEPT.md; scenarios (a), (c), (c2), (c3) added. Lint: 0 errors.
 - [ ] **bc-design: anti-accretion report.** Blocked by: bc-design: universal additions. Stories: requirements § 2.
   Done when:
   - SKILL.md § Report requires the added-elements list with the three marks, and "neither" items are removed or listed as proposals.

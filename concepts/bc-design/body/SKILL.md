@@ -9,7 +9,7 @@ Design is everything a user sees or operates: look, wording, commands, keyboard,
 
 ## Frame and design
 
-Identify the surface and host, users, task, input modes, states, constraints and existing visual system. Preserve user references and established patterns. For an existing app read [existing-app.md](existing-app.md); for a new visual system read [new-work.md](new-work.md). Consult [surfaces.md](surfaces.md) for platform conventions and capture. When adding or restyling a control, or recording a design decision, read [design-framework.md](design-framework.md). Apply the ranked checks and evidence in [principles.md](principles.md) as relevant:
+Identify the surface and host, users, task, input modes, states, constraints and existing visual system. State the intent: “I'm here to ___, so I need to see ___ together.” Honour system settings, arrangements the person made and earlier choices. Preserve user references and established patterns. For an existing app read [existing-app.md](existing-app.md); for a new visual system read [new-work.md](new-work.md). Consult [surfaces.md](surfaces.md) for platform conventions and capture. When adding or restyling a control, or recording a design decision, read [design-framework.md](design-framework.md). Apply the ranked checks and evidence in [principles.md](principles.md) as relevant:
 
 - Make actions discoverable, show status and results, prevent errors and support recovery.
 - Support keyboard operation, visible focus, semantic names, contrast and distinctions beyond color.
@@ -35,12 +35,13 @@ For each image, check the applicable items; capture focus and other states separ
 
 1. Nothing is unintentionally clipped, cut off or overflowing at the captured size; deliberately scrollable content stays reachable.
 2. No label or key wraps mid-phrase; a short label or key wrapping when its row has room is a defect wherever the break falls. Keys and short tokens stay on one line.
-3. One primary action stands out; secondary actions are grouped, quieter and look like controls, not loose text.
-4. Spacing follows the theme scale; controls align with neighbouring fields.
+3. Does the work or decision outrank the controls around it? If there is a primary action, it stands out; secondary actions are grouped, quieter and look like controls, not loose text.
+4. Spacing follows the theme scale; controls align with neighbouring fields. Judge the whole grouping ([principle 9](principles.md)).
 5. Type, colour and contrast match the existing theme; inspect each supported theme separately.
 6. No unstyled native controls appear anywhere on the captured surface. A request to use a native control covers that control only; other unstyled controls are still defects to report.
 7. Focus is visible in the focus-state capture.
-8. Overlays are anchored, do not shift layout and are not clipped by their container.
+8. Overlays are anchored, do not shift layout and are not clipped by their container. Can you tell what opened each, what it affects and where closing it returns you?
+9. The first thing read is the work or what blocks it.
 
 ## Report
 
