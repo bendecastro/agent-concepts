@@ -3574,3 +3574,7 @@ Planned 309-cross-project-dependencies after a prose-only prerequisite contradic
 
 ## [2026-12-20] update | Qualified blockers through delivery
 Item 309: aligned scaffold and migration, slicing, planning, sync and live claim/recovery checks. Paired Terra low dry runs caught an invalid draft placeholder; corrected and replayed. No deployment.
+
+## [2026-12-20] implement | Sequence progress and handoffs
+Item 305: validated protected assignments, advice and stops, published v1 client examples and edit protocol, refreshed the installed reader. Reference accuracy: 181 targeted tests passed; no continuation writes.
+Relationship check: both JSON modes preserve ordinary item, dependency, history and ideas data in replay; planner, delivery, sync, closure checks and scaffold contracts unchanged.

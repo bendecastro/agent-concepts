@@ -153,6 +153,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 
 ## Provenance
 
+- 2026-12-20: Project Sequence owner decisions and approved work item 305 define the optional [work data](body/work-data.md#optional-authored-run) projection, progress snapshots and edit protocol. Reference accuracy: [client vectors](tests/sequence-v1.json) replayed by `tests/test_work_index_json.py`; no new execution rule.
+
 - 2026-12-20, item 309 (editor prerequisite incident). Fresh and upgraded visible projects use the same qualified blocker rule. A version alone does not establish reader support.
 
 - Owner-approved `228-scaffolded-rules-fit-the-project` requirements from the [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md), group I (2026-12-10).

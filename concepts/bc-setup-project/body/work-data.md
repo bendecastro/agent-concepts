@@ -82,18 +82,50 @@ Without a progress block the reader supplies this initial state. If supplied, us
 {"seen":null,"completed":[],"current":null,"frozen":{},"results":{},"stop":null,"suggestions":{}}
 ```
 
-The reader supports these assignment and result records. It does not write progress, decide findings, authenticate consent or run work. Keep `stop` null and `suggestions` empty; unsupported state is invalid.
+The reader supports these assignment and result records. It does not write progress, decide findings, authenticate consent or run work. All progress fields are required. Compare snapshots as JSON values (array order and types matter, object key order does not); do not add default fields to the authored objects.
 
 - `completed` is an ordered prefix of `{id,assignment,outcome}` records with nonblank evidence in `outcome`. `current` is null or the immediately following `{id,assignment}`. Store the exact step object as `assignment.step`, not just the title. For `plan` and `deliver` include `assignment.batch` (the exact definition object) and `assignment.items` (the full ordered list, not the delivery subset). `frozen` maps each assigned live key, and only those keys, to that same ordered list. Never refresh it from a later rank.
 - `results` maps assigned investigation IDs to `{findings,decision,accepted,evidence}`. `findings` is an array of `{id,text}` with locally unique IDs using the step ID syntax and nonblank text. `evidence` is nonblank text. `accepted` is an array of distinct finding IDs from that result. `pending` permits none and cannot complete; `reviewed` permits any subset including none; `preapproved` requires the original `acceptAll:true` and every finding ID. A completed investigation requires a resolved result. For `act` include that exact source result as `assignment.result`. An empty acceptance implies no action. Recheck evidence independently: a single file cannot detect a consistent rewrite of all copies of history.
+- `suggestions` maps completed planning batch keys to `{groups,reason}`. `groups` is a nonempty ordered array of nonempty arrays of full names. Together they partition the exact assigned membership once each. The order can differ from rank and from the assignment. `reason` is nonblank text. This advice neither edits deliveries nor adds breaks.
+- `stop` is null or `{kind,at,reason,next}`. Use nonblank text for `reason` and step IDs for `at` and `next` (null exceptions below). Never infer progress from either ID.
+  - `blocked` or `decision`: retain `current` if pinned, including a pending investigation and its findings. Both IDs name that assignment, or the first upcoming step if stopped before pinning.
+  - `break`: record the consumed break and its outcome in the completed prefix, clear current and name that last break in `at`. `next` names the first upcoming step or is null at the end. Even a first or last break stops.
+  - `finished`: no current, no remaining steps when recorded; `at` names the last completed step (null for an empty run), `next` is null. An empty remainder without such a record does not imply a finished stop.
+  - When pending, the unassigned suffix may differ. Keep the old hint even if edited, reordered or deleted; it cannot refer back into the completed prefix or override a pin. Compare it with the first uncompleted step on explicit return. An appended suffix does not clear a finished stop. No stop, edit or acknowledgement authorizes automatic resume.
 - The reader limits live preview expansion to 8 MiB per document, charging 32 bytes plus the ASCII-escaped JSON string length for each candidate added, even if a later shortage discards that list. Excess expansion is invalid, not a truncated selection.
 
 For a present file `sequence` has these fields:
 
 - `revision`: lowercase hexadecimal SHA-256 of all file bytes, including prose. `planRevision`: the same hash over only the bytes after the opening sequence line ending and before the first backtick of the closing line. Include all whitespace and the final line ending; do not normalize or reserialize.
 - `plan` and `progress`: the authored plan and supplied or initial progress. `pending` is true if `seen` is null or differs from `planRevision`.
-- `status`: `ready` for a supported plan or `running` with a current assignment. `steps` lists `{id,status}` in authored order (`completed`, `current`, `upcoming`). `batches` maps each key to `{mode,items}` with mode `fixed`, `live` or `frozen` and ordered names or null for an unavailable live preview. `diagnostics` lists `{id,message}` for affected batches without invalidating unrelated steps. Do not use a diagnosed batch until reconciled.
+- `status` in descending precedence: `invalid`, `conflict`, the recorded stop kind, `running` with a current assignment, otherwise `ready`. `steps` lists `{id,status}` in authored order (`completed`, `current`, `upcoming`). `batches` maps each key to `{mode,items}` with mode `fixed`, `live` or `frozen` and ordered names or null for an unavailable live preview. `diagnostics` lists `{id,message}` for affected batches without invalidating unrelated steps. Do not use a diagnosed batch until reconciled.
 - For unreadable, malformed or unsupported input, including a symlink or nonregular file, `status` is `invalid`. Inconsistent saved assignments, bindings or frozen records instead report `conflict`. In either case `diagnostics` contains `{id,message}` entries (`id` may be null). Hashes are null when unavailable. `plan`, `progress`, `pending` and `batches` are null and `steps` is empty. Ordinary item data remains available and JSON still exits successfully.
+
+### Coordinated edits (v1)
+
+Older item readers can ignore `sequence`. An editor needs a supporting reader and a known valid base. A missing key, unknown version, unreadable file or invalid/conflicting state is **not** absence. Do not repair by overwriting, stripping progress or silently converting versions.
+
+1. Save the whole `revision` you read, or explicit absence for creation. Exclusively create the sibling `sequence.md.lock` (create-if-absent, no following links); keep its identity. Any existing lock, even apparently stale, means stop. Never auto-break it.
+2. Under that lock reread the source as a regular file without following symlinks. Check the exact whole hash or continued absence. On any uncertainty or mismatch stop, reload and reconcile. Only an author creates a missing plan. Hold the lock for a single save, never across work.
+3. Validate the candidate against the schema, fresh work data **and prior bytes**. Preserve prose and the other fence byte for byte. Authors edit only the unassigned suffix and unused definitions. Preserve all pinned and completed steps, definitions, membership, bindings and evidence. Continuation changes only progress: pin the next assignment, freeze any live names and acknowledge the validated plan together before acting. Record a verified outcome and clear current together. Keep the old `seen` when checkpointing against a newly edited suffix until it has been reviewed. Never transfer acceptance to changed findings, recycle consumed IDs, discard a result or replay an action to retry a save.
+4. Write all bytes to an exclusively created same-directory temporary file, flush and sync it. Recheck lock identity and source type and whole revision (or absence) immediately before atomic replacement. Verify readback against the intended bytes. On failure report uncertain effects separately and reload, never blindly retry. On every exit remove only your own temporary file and your own still-matching lock.
+
+This serializes cooperating local writers, not distributed copies. A plain editor can race even the final check and rename. Coordinate exclusive access before raw edits. Compare version history and execution evidence to reconcile divergent copies explicitly: a self-consistent rewrite of both snapshots and plan may pass the reader. A saved file proves neither effects nor authority.
+
+### Replayable Sequence examples
+
+[Client vectors](../tests/sequence-v1.json) pair literal UTF-8 `markdown` strings (write without adding a newline) with the full expected `sequence` objects in either JSON mode. For `batch`, index exactly one local item named `025-dashboard-data` and one named `001-base`; current folders and ranks do not matter. Use `sequence.revision` in each named vector as the writer token, not `planRevision`.
+
+| Starting point and order | Expected outcome |
+| --- | --- |
+| Two creates against absence | First installs `before`; second reloads, never replaces. Continuation cannot create. |
+| Author first | On `before`, replace only the plan body with that of `edit`. A pin prepared on `before` is stale. Reload and pin `read` against the new plan hash. Likewise re-preview live batches before pinning. |
+| Pin first | `before` → `pin` changes only progress. Reject an author using the `before` revision even though the plan hash matches. Reload, reapply just the suffix → `edit`. A protected text edit is refused; a raw one gives `drift`. |
+| Edit during work | Completion based on `pin` now fails. Reread `edit`, verify the same assignment, save `done` without losing the suffix. An author still using `edit` must reload again. |
+| Later checkpoints | `decision` retains current until review; `act` binds the reviewed result. `batch` retains frozen names and advice through a break. A stale author must preserve these records on reload. |
+| Busy, stale or replaced lock | Reads still work. Do not write or remove another lock. If identity changes, abort and coordinate recovery. |
+| Short write, raw change before replace or failed verification | Discard incomplete temporary output; abort on changed source. After failed readback do not assume either version won. Inspect disk and history before proceeding. |
+| Partial file or merged histories | Broken fences are invalid; contradictory snapshots conflict. Even a valid-looking merge needs prior versions to detect lost progress; reconcile before either writer resumes. |
 
 ## Ideas (`ideas`)
 

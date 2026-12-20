@@ -1285,3 +1285,167 @@ def test_sequence_preview_budget(tmp_path, capsys, monkeypatch):
     write_run(work, dict(a=query, b=query), [])
     monkeypatch.setattr(WORK_INDEX, 'MAX_PREVIEW_BYTES', 128)
     assert_invalid_sequence(project_run(work, capsys))
+
+
+@settings(max_examples=30, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.permutations(['a', 'b', 'c']), st.integers(0, 2),
+       st.sampled_from(['break', 'blocked', 'decision', 'finished']), st.booleans())
+def test_sequence_handoff(tmp_path_factory, capsys, ids, position, kind, pinned):
+    work = fixture(tmp_path_factory.mktemp('handoff')) / 'work'
+    steps = [dict(id=i, kind='task', text='Same') for i in ids]
+    if kind == 'break':
+        steps[position]['kind'] = 'break'
+    if kind == 'finished':
+        steps = steps[:position + 1]
+    done = position + (kind in ('break', 'finished'))
+    completed = [dict(id=s['id'], assignment=dict(step=s), outcome='checked') for s in steps[:done]]
+    current = None
+    if pinned and done == position:
+        current = dict(id=ids[position], assignment=dict(step=steps[position]))
+    stop = dict(kind=kind, at=ids[position], reason='evidence', next=steps[done]['id'] if done < len(steps) else None)
+    progress = dict(INITIAL, completed=completed, current=current, stop=stop)
+    write_run(work, {}, steps, progress)
+    seq = project_run(work, capsys)
+    assert seq['status'] == kind and seq['progress'] == progress
+    assert seq['steps'] == [dict(id=s['id'], status='completed' if i < done else
+                                'current' if current and i == done else 'upcoming') for i, s in enumerate(steps)]
+    progress['seen'] = seq['planRevision']
+    protected = done + bool(current)
+    revised = steps[:protected] + [dict(id='new', kind='task', text='Added')]
+    write_run(work, {}, revised, progress)
+    seq = project_run(work, capsys)
+    assert seq['pending'] and seq['status'] == kind and seq['progress'] == progress
+    assert [s['id'] for s in seq['steps']] == [s['id'] for s in revised]
+    stop['at'] = 'wrong'
+    write_run(work, {}, steps, progress)
+    assert project_run(work, capsys)['status'] == 'conflict'
+    stop['reason'] = ' '
+    write_run(work, {}, steps, progress)
+    assert_invalid_sequence(project_run(work, capsys))
+
+
+@settings(max_examples=20, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(index_names, st.permutations(range(4)), st.integers(1, 3),
+       st.sampled_from(['missing', 'duplicate', 'empty', 'reason', 'foreign']))
+def test_sequence_advice(tmp_path_factory, capsys, ranked, order, split, mutation):
+    work = fixture(tmp_path_factory.mktemp('advice')) / 'work'
+    ready_names(work, ranked)
+    batch = dict(items=ranked)
+    step = dict(id='prep', kind='plan', batch='docs')
+    record = dict(id='prep', assignment=dict(step=step, batch=batch, items=ranked), outcome='planned')
+    names = [ranked[i] for i in order]
+    groups = [names[:split], names[split:]]
+    advice = dict(groups=groups, reason='Dependencies first')
+    progress = dict(INITIAL, completed=[record], suggestions=dict(docs=advice))
+    write_run(work, dict(docs=batch), [step], progress)
+    seq = project_run(work, capsys)
+    assert seq['status'] == 'ready' and seq['progress'] == progress
+    assert seq['batches'] == dict(docs=dict(mode='fixed', items=ranked))
+    if mutation == 'missing':
+        groups.pop()
+    elif mutation == 'duplicate':
+        groups.append(groups[0])
+    elif mutation == 'empty':
+        groups.append([])
+    elif mutation == 'reason':
+        advice['reason'] = '  '
+    else:
+        progress['suggestions'] = dict(other=advice)
+    write_run(work, dict(docs=batch), [step], progress)
+    expected = 'invalid' if mutation in ('reason', 'empty') else 'conflict'
+    assert project_run(work, capsys)['status'] == expected
+
+
+@pytest.mark.parametrize('bad', [dict(), dict(step={}), dict(step=dict(id='read', kind='task', text=' ')),
+                                  dict(step=dict(id='read', kind='task', text='Read'), extra=True)])
+def test_sequence_malformed_snapshot(tmp_path, capsys, bad):
+    work = fixture(tmp_path) / 'work'
+    progress = dict(INITIAL, current=dict(id='read', assignment=bad))
+    write_run(work, {}, [dict(id='read', kind='task', text='Read')], progress)
+    assert_invalid_sequence(project_run(work, capsys))
+
+
+def test_sequence_stop_boundaries(tmp_path, capsys):
+    work = fixture(tmp_path) / 'work'
+    read = dict(id='read', kind='task', text='Read')
+    pause = dict(id='pause', kind='break')
+    later = dict(id='later', kind='task', text='Next')
+    last = dict(id='last', kind='break')
+    completed = [dict(id=s['id'], assignment=dict(step=s), outcome='checked') for s in (read, pause)]
+    stop = dict(kind='break', at='pause', reason='rest', next='later')
+    progress = dict(INITIAL, completed=completed, stop=stop)
+
+    def project(steps, saved):
+        write_run(work, {}, steps, saved)
+        return project_run(work, capsys)
+
+    original = [read, pause, later, last]
+    progress['seen'] = project(original, progress)['planRevision']
+    for suffix in ([last, later], [], [dict(later, text='Changed')]):
+        seq = project([read, pause, *suffix], progress)
+        assert seq['status'] == 'break' and seq['progress'] == progress and seq['pending']
+    for bad in (dict(stop, next='last'), dict(stop, at='read'), dict(stop, kind='finished')):
+        assert project(original, dict(progress, stop=bad))['status'] == 'conflict'
+    for bad in (dict(stop, next=1), dict(stop, kind='wait'), dict(stop, extra=True), {}, []):
+        assert_invalid_sequence(project(original, dict(progress, stop=bad)))
+    for steps in ([pause, read], [read], [dict(read, text='Changed'), pause], [read, dict(pause, id='new')]):
+        assert project(steps, progress)['status'] == 'conflict'
+    finished = dict(kind='finished', at=None, next=None, reason='empty')
+    assert project([], dict(INITIAL, stop=finished))['status'] == 'finished'
+    assert project([], INITIAL)['status'] == 'ready'
+
+
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_sequence_client_vectors(tmp_path, args):
+    work = fixture(tmp_path) / 'work'
+    vectors = json.loads(Path(__file__).with_name('sequence-v1.json').read_text())
+    _, baseline = sequence_payload(tmp_path, *args)
+    lock = work / 'sequence.md.lock'
+    lock.write_bytes(b'other writer')
+    for name, vector in vectors.items():
+        raw = vector['markdown'].encode()
+        path = work / 'sequence.md'
+        path.write_bytes(raw)
+        seq, ordinary = sequence_payload(tmp_path, *args)
+        assert ordinary == baseline and seq == vector['sequence'], name
+        assert path.read_bytes() == raw and lock.read_bytes() == b'other writer'
+        assert seq['revision'] == hashlib.sha256(raw).hexdigest()
+        assert seq['planRevision'] == hashlib.sha256(raw.split(b'```sequence\n')[1].split(b'```')[0]).hexdigest()
+    before, pin, edit, done = [vectors[k]['sequence'] for k in ('before', 'pin', 'edit', 'done')]
+    assert before['planRevision'] == pin['planRevision'] != edit['planRevision'] == done['planRevision']
+    assert before['revision'] != pin['revision'] and edit['revision'] != done['revision']
+    assert pin['progress'] == edit['progress'] and edit['plan'] == done['plan']
+    assert done['pending'] and not pin['pending'] and edit['pending']
+    assert vectors['drift']['sequence']['status'] == 'conflict'
+    assert vectors['decision']['sequence']['status'] == 'decision'
+    assert vectors['act']['sequence']['status'] == 'running'
+
+
+@pytest.mark.parametrize('vector,path,replacement,status', [
+    ('batch', 'progress.completed.0.outcome', ' ', 'invalid'),
+    ('batch', 'progress.completed.1.id', 'prep', 'conflict'),
+    ('batch', 'progress.completed.0.assignment.batch.live.folder', 'draft', 'conflict'),
+    ('batch', 'progress.completed.0.assignment.batch.live.take', True, 'invalid'),
+    ('batch', 'progress.frozen.docs', ['001-base', '025-dashboard-data'], 'conflict'),
+    ('batch', 'progress.frozen', {}, 'conflict'),
+    ('before', 'progress.frozen', {'extra': ['001-base']}, 'conflict'),
+    ('decision', 'progress.current.id', 'fix', 'conflict'),
+    ('decision', 'progress.stop.at', 'fix', 'conflict'),
+    ('decision', 'progress.current', None, 'conflict'),
+    ('act', 'progress.results.check.decision', 'pending', 'conflict'),
+    ('act', 'progress.results.check.accepted', [], 'conflict'),
+    ('act', 'progress.current.assignment.result.evidence', 'different', 'conflict'),
+    ('act', 'progress.current.assignment.result.findings.0.text', '', 'invalid'),
+])
+def test_sequence_raw_edit(tmp_path, capsys, vector, path, replacement, status):
+    work = fixture(tmp_path) / 'work'
+    data = json.loads(Path(__file__).with_name('sequence-v1.json').read_text())[vector]['sequence']
+    target = data
+    *parts, field = path.split('.')
+    for part in parts:
+        target = target[int(part) if part.isdigit() else part]
+    target[field] = replacement
+    write_run(work, data['plan']['batches'], data['plan']['steps'], data['progress'])
+    seq = project_run(work, capsys)
+    assert seq['status'] == status and seq['diagnostics'] and seq['steps'] == []
+    assert seq['progress'] is None and seq['plan'] is None

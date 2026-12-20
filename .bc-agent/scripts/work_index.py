@@ -1760,6 +1760,40 @@ def member_names(names, *, allow_empty=False):
     return names
 
 
+def check_step(step, number):
+    if not isinstance(step, dict):
+        raise ValueError(f"invalid step {number}")
+    key, kind = step.get("id"), step.get("kind")
+    if not sequence_id(key):
+        raise ValueError(f"invalid id at step {number}")
+    fields = {"id", "kind", "text"}
+    if kind in ("plan", "deliver"):
+        fields.add("batch")
+        batch = step.get("batch")
+        if not sequence_id(batch):
+            raise ValueError(f"unknown batch at {key}")
+        if kind == "deliver":
+            fields.add("items")
+            if "items" in step:
+                member_names(step["items"])
+    elif kind == "investigate":
+        fields.add("acceptAll")
+        if not isinstance(step.get("acceptAll", False), bool):
+            raise ValueError("expected boolean acceptAll")
+    elif kind == "act":
+        fields.add("from")
+        source = step.get("from")
+        if not sequence_id(source):
+            raise ValueError(f"expected earlier investigation at {key}")
+    elif kind not in ("task", "break"):
+        raise ValueError(f"unsupported kind at step {key}")
+    if step.keys() - fields:
+        raise ValueError(f"invalid fields at step {key}")
+    if "text" in step or kind in ("task", "investigate", "act"):
+        require_text(step.get("text"))
+    return key, kind
+
+
 def sequence_steps(plan):
     if not isinstance(plan, dict) or plan.keys() != {"version", "batches", "steps"}:
         raise ValueError("expected a plan with version, batches and steps")
@@ -1770,36 +1804,15 @@ def sequence_steps(plan):
     kinds = {}
     deliveries = {}
     for number, step in enumerate(plan["steps"], 1):
-        if not isinstance(step, dict):
-            raise ValueError(f"invalid step {number}")
-        key, kind = step.get("id"), step.get("kind")
-        if not sequence_id(key) or key in kinds:
-            raise ValueError(f"invalid or repeated id at step {number}")
-        fields = {"id", "kind", "text"}
-        if kind in ("plan", "deliver"):
-            fields.add("batch")
-            batch = step.get("batch")
-            if not sequence_id(batch) or batch not in plan["batches"]:
-                raise ValueError(f"unknown batch at {key}")
-            if kind == "deliver":
-                fields.add("items")
-                part = member_names(step["items"]) if "items" in step else None
-                deliveries.setdefault(batch, []).append(part)
-        elif kind == "investigate":
-            fields.add("acceptAll")
-            if not isinstance(step.get("acceptAll", False), bool):
-                raise ValueError("expected boolean acceptAll")
-        elif kind == "act":
-            fields.add("from")
-            source = step.get("from")
-            if not sequence_id(source) or kinds.get(source) != "investigate":
-                raise ValueError(f"expected earlier investigation at {key}")
-        elif kind not in ("task", "break"):
-            raise ValueError(f"unsupported kind at step {key}")
-        if step.keys() - fields:
-            raise ValueError(f"invalid fields at step {key}")
-        if "text" in step or kind in ("task", "investigate", "act"):
-            require_text(step.get("text"))
+        key, kind = check_step(step, number)
+        if key in kinds:
+            raise ValueError(f"repeated id at step {number}")
+        if "batch" in step and step["batch"] not in plan["batches"]:
+            raise ValueError(f"unknown batch at {key}")
+        if kind == "deliver":
+            deliveries.setdefault(step["batch"], []).append(step.get("items"))
+        if kind == "act" and kinds.get(step["from"]) != "investigate":
+            raise ValueError(f"expected earlier investigation at {key}")
         kinds[key] = kind
     return deliveries
 
@@ -1823,6 +1836,28 @@ def ranked_candidates(items, counts, folder):
     unavailable = {i["name"] for i in rows if not i["rank"] or counts[i["name"]] != 1 or not local_name(i["name"])}
     ranked = [i["name"] for i in sorted(rows, key=lambda item: item["rank"] or 0)]
     return ranked, unavailable
+
+
+def check_definition(key, definition):
+    if not sequence_id(key) or not isinstance(definition, dict):
+        raise ValueError("invalid batch key or definition")
+    excluded = set()
+    if definition.keys() == {"items"}:
+        mode = "fixed"
+        members = member_names(definition["items"])
+        count = len(members)
+    elif definition.keys() == {"live"}:
+        mode = "live"
+        query = definition["live"]
+        if (not isinstance(query, dict) or query.keys() - {"folder", "take", "exclude"}
+                or query.get("folder") not in ("draft", "ready")
+                or type(query.get("take")) is not int or query["take"] < 1):
+            raise ValueError(f"invalid live query for {key}")
+        excluded = set(member_names(query.get("exclude", []), allow_empty=True))
+        count = query["take"]
+    else:
+        raise ValueError(f"expected items or live for {key}")
+    return mode, count, excluded
 
 
 def sequence_batches(definitions, deliveries, items, frozen):
@@ -1852,33 +1887,19 @@ def sequence_batches(definitions, deliveries, items, frozen):
 
     batches, diagnostics = {}, []
     for key, definition in definitions.items():
-        if not sequence_id(key) or not isinstance(definition, dict):
-            raise ValueError("invalid batch key or definition")
-        excluded = set()
-        if definition.keys() == {"items"}:
-            mode = "fixed"
-            members = member_names(definition["items"])
-            count = len(members)
-        elif definition.keys() == {"live"}:
-            mode = "live"
-            query = definition["live"]
-            if (not isinstance(query, dict) or query.keys() - {"folder", "take", "exclude"}
-                    or query.get("folder") not in ("draft", "ready")
-                    or type(query.get("take")) is not int or query["take"] < 1):
-                raise ValueError(f"invalid live query for {key}")
-            excluded = set(member_names(query.get("exclude", []), allow_empty=True))
-            count = query["take"]
+        mode, count, excluded = check_definition(key, definition)
+        if mode == "fixed":
+            members = definition["items"]
+        else:
             if key in frozen:
                 mode = "frozen"
                 members = member_names(frozen[key])
                 if len(members) != count or excluded.intersection(members):
                     raise SequenceConflict("frozen membership contradicts query")
             else:
-                members = preview(query["folder"], count, excluded)
+                members = preview(definition["live"]["folder"], count, excluded)
                 if members is None:
                     diagnostics.append(dict(id=key, message="insufficient uniquely ranked candidates"))
-        else:
-            raise ValueError(f"expected items or live for {key}")
         if mode != "live" and any(counts[name] != 1 for name in members):
             diagnostics.append(dict(id=key, message="missing or ambiguous member"))
         check_partition(deliveries.get(key), members, count, excluded)
@@ -1901,7 +1922,7 @@ def same_snapshot(expected, saved):
     return expected == saved
 
 
-def check_result(result, step, done):
+def check_result(result, *, bound=False):
     if (not isinstance(result, dict) or result.keys() != {"findings", "decision", "accepted", "evidence"}
             or not isinstance(result["findings"], list)):
         raise ValueError("invalid investigation result")
@@ -1915,37 +1936,80 @@ def check_result(result, step, done):
         ids.add(finding["id"])
     accepted, decision = result["accepted"], result["decision"]
     if (not isinstance(accepted, list) or not all(map(sequence_id, accepted))
-            or len(set(accepted)) != len(accepted) or not ids.issuperset(accepted)
+            or len(set(accepted)) != len(accepted) or (not bound and not ids.issuperset(accepted))
             or decision not in ("pending", "reviewed", "preapproved")):
         raise ValueError("invalid decision or accepted findings")
+
+
+def check_decision(result, step, done):
+    decision, accepted = result["decision"], result["accepted"]
     if decision == "pending" and (accepted or done):
         raise SequenceConflict("pending investigation cannot accept or complete")
-    if decision == "preapproved" and (not step.get("acceptAll") or len(accepted) != len(ids)):
+    if decision == "preapproved" and (not step.get("acceptAll") or len(accepted) != len(result["findings"])):
         raise SequenceConflict("preapproval requires scoped opt-in and all findings")
 
 
-def sequence_assignments(plan, progress, batches):
+def check_progress(progress):
+    check_stop(progress["stop"])
+    for field in ("frozen", "results", "suggestions"):
+        if not isinstance(progress[field], dict) or not all(map(sequence_id, progress[field])):
+            raise ValueError(f"invalid {field} map")
+    for names in progress["frozen"].values():
+        member_names(names)
+    for result in progress["results"].values():
+        check_result(result)
+    for advice in progress["suggestions"].values():
+        if (not isinstance(advice, dict) or advice.keys() != {"groups", "reason"}
+                or not isinstance(advice["groups"], list) or not advice["groups"]):
+            raise ValueError("invalid suggestion")
+        require_text(advice["reason"])
+        for group in advice["groups"]:
+            member_names(group)
     completed, current = progress["completed"], progress["current"]
     if not isinstance(completed, list) or current is not None and not isinstance(current, dict):
         raise ValueError("invalid assignment records")
     records = completed + ([current] if current is not None else [])
+    for i, record in enumerate(records):
+        done = i < len(completed)
+        fields = {"id", "assignment", "outcome"} if done else {"id", "assignment"}
+        if not isinstance(record, dict) or record.keys() != fields or not sequence_id(record["id"]):
+            raise ValueError("invalid assignment record")
+        if done:
+            require_text(record["outcome"])
+        saved = record["assignment"]
+        if not isinstance(saved, dict):
+            raise ValueError("invalid assignment")
+        step = saved.get("step")
+        _, kind = check_step(step, i + 1)
+        fields = {"step"}
+        if "batch" in step:
+            fields.update(("batch", "items"))
+            check_definition(step["batch"], saved.get("batch"))
+            member_names(saved.get("items"))
+        elif kind == "act":
+            fields.add("result")
+            check_result(saved.get("result"), bound=True)
+        if saved.keys() != fields:
+            raise ValueError("invalid assignment fields")
+    return records
+
+
+def sequence_assignments(plan, progress, batches, records):
     steps = [dict(id=step["id"], status="upcoming") for step in plan["steps"]]
     if len(records) > len(steps):
         raise SequenceConflict("assignment beyond end of plan")
+    planned = set()
     pinned = set()
     producers = set()
     results = progress["results"]
     for i, record in enumerate(records):
-        done = i < len(completed)
-        fields = {"id", "assignment", "outcome"} if done else {"id", "assignment"}
-        if not isinstance(record, dict) or record.keys() != fields or not isinstance(record["assignment"], dict):
-            raise ValueError("invalid assignment record")
-        if done:
-            require_text(record["outcome"])
+        done = i < len(progress["completed"])
         step = plan["steps"][i]
         expected = dict(step=step)
         if "batch" in step:
             key = step["batch"]
+            if done and step["kind"] == "plan":
+                planned.add(key)
             if batches[key]["mode"] == "live":
                 raise SequenceConflict("assignment lacks frozen membership")
             if batches[key]["mode"] == "frozen":
@@ -1954,7 +2018,7 @@ def sequence_assignments(plan, progress, batches):
         elif step["kind"] == "investigate":
             producers.add(step["id"])
             if step["id"] in results:
-                check_result(results[step["id"]], step, done)
+                check_decision(results[step["id"]], step, done)
             elif done:
                 raise SequenceConflict("completed investigation lacks result")
         elif step["kind"] == "act":
@@ -1967,7 +2031,47 @@ def sequence_assignments(plan, progress, batches):
         raise SequenceConflict("result without an assigned investigation")
     if pinned != progress["frozen"].keys():
         raise SequenceConflict("unassigned frozen batch")
+    for key, advice in progress["suggestions"].items():
+        if key not in planned:
+            raise SequenceConflict("suggestion without completed planning")
+        names = [name for group in advice["groups"] for name in group]
+        if Counter(names) != Counter(batches[key]["items"]):
+            raise SequenceConflict("suggestion must partition assigned membership")
     return steps
+
+
+def check_stop(stop):
+    if stop is None:
+        return
+    if (not isinstance(stop, dict) or stop.keys() != {"kind", "at", "reason", "next"}
+            or stop["kind"] not in ("break", "finished", "blocked", "decision")
+            or not (sequence_id(stop["at"]) or stop["kind"] == "finished" and stop["at"] is None)
+            or stop["next"] is not None and not sequence_id(stop["next"])):
+        raise ValueError("invalid handoff")
+    require_text(stop["reason"])
+
+
+def sequence_status(steps, progress, pending):
+    stop, current = progress["stop"], progress["current"]
+    if stop is None:
+        return "running" if current else "ready"
+    kind, at, hint = stop["kind"], stop["at"], stop["next"]
+    n = len(progress["completed"])
+    expected = steps[n]["id"] if n < len(steps) else None
+    last = steps[n - 1] if n else None
+    # Only the unassigned suffix can have changed since the stop was saved.
+    if hint in {step["id"] for step in steps[:n]} or not pending and hint != expected:
+        raise SequenceConflict("inconsistent resume hint")
+    if kind in ("break", "finished"):
+        if current or at != (last["id"] if last else None):
+            raise SequenceConflict("stop does not match completed prefix")
+        if kind == "break" and (not last or last["kind"] != "break"):
+            raise SequenceConflict("break not consumed")
+        if kind == "finished" and hint is not None:
+            raise SequenceConflict("finished cannot name a next step")
+    elif at != hint or current and current["id"] != at:
+        raise SequenceConflict("stop must resume affected assignment")
+    return kind
 
 
 MAX_SEQUENCE_BYTES = 2 * 1024**2
@@ -2011,14 +2115,15 @@ def read_sequence(path: Path, items=()) -> dict | None:
             seen = saved.get("seen")
             if seen is not None and (not isinstance(seen, str) or not re.fullmatch("[0-9a-f]{64}", seen)):
                 raise ValueError("invalid seen revision")
-            if (saved.keys() != progress.keys() or not isinstance(saved["frozen"], dict)
-                    or not isinstance(saved["results"], dict) or saved["stop"] is not None or saved["suggestions"] != {}):
-                raise ValueError("invalid or unsupported continuation state")
+            if saved.keys() != progress.keys():
+                raise ValueError("invalid progress fields")
             progress = saved
+        records = check_progress(progress)
         batches, diagnostics = sequence_batches(plan["batches"], deliveries, items, progress["frozen"])
-        steps = sequence_assignments(plan, progress, batches)
-        status = "running" if progress["current"] is not None else "ready"
-        result.update(plan=plan, progress=progress, pending=progress["seen"] != result["planRevision"],
+        steps = sequence_assignments(plan, progress, batches, records)
+        pending = progress["seen"] != result["planRevision"]
+        status = sequence_status(plan["steps"], progress, pending)
+        result.update(plan=plan, progress=progress, pending=pending,
                       status=status, steps=steps, batches=batches, diagnostics=diagnostics)
     except SequenceConflict as error:
         result.update(status="conflict", diagnostics=[dict(id=None, message=str(error))])
