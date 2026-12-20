@@ -31,6 +31,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [302-review-loop-stop-on-weaker-models](1-ready/302-review-loop-stop-on-weaker-models.md) | ready | — | — | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 6 | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | ready | — | 306-continue-work-sequence | A priority list cannot express “prepare this batch, deliver it in two sessions, then investigate and act on the findings”. | 0/4 |
 | 7 | [306-continue-work-sequence](1-ready/306-continue-work-sequence.md) | ready | [305-project-work-sequence](1-ready/305-project-work-sequence.md) | — | An agent needs to know which work was assigned, when to pick up edits and where to stop without treating a written intention as permission to act. | 0/5 |
+| 8 | [307-companion-file-triggers](1-drafts/307-companion-file-triggers/plan.md) | draft | — | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 0/3 |
 
 - [Ideas](0-ideas.md): 26, no review recorded
 - [Done](3-done/): 216
