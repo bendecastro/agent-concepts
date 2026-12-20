@@ -3,6 +3,7 @@
 Why: a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. Its fix kept part of the mistake. The next review found it only because its task added one question: list every state where the harm is near while the signal is silent. `bc-code-review` does not ask that question.
 Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to treat a diff that hides, delays, gates or downgrades a warning as a prompt for that enumeration, and a pressure test shows a reviewer who has the clause finds a planted silent-harm state that a reviewer without it misses, with no new blocking finding on a control diff that only quietens noise; or the unchanged skill already finds it and the item is dropped with that evidence.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-20 23:48 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve (owner's reflection report 2026-12-20, proposal 1; owner picked it 2026-12-20; original evidence private)
