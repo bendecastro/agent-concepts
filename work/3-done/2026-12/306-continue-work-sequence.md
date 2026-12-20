@@ -5,7 +5,7 @@ Done when: An explicit continuation follows the project Sequence to the next bre
 Stage: next
 Blocked by: 305-project-work-sequence
 Kind: concept
-Rounds: 2 blocking reviews, 1 replan
+Rounds: 4 blocking reviews, 1 replan
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved recovery revision 2026-12-20
@@ -13,7 +13,6 @@ Dependencies: none new; consume the live work-index contract from 309-cross-proj
 Planned by: pi · openai-codex/gpt-6.3-astra:low
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-5:medium
-Held by: claude-code Issue-306-bcc457 since 2026-12-20 20:08 +00:00
 Weight: Bounded execution across sessions → an explicit continuation skill and guarded checkpoint writes, not a scheduler.
 Settled:
 - 2026-12-20: Reread the Sequence after each step. Apply edits to upcoming work, never silently change the current assignment. Do not start a fresh session automatically.
@@ -111,15 +110,14 @@ The index describes saved work; project records prove effects. A saved stop is n
   Gate: pass 87 targeted cases across runs at 30f3a1a2 2026-12-20
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
-- [ ] 5. Prove the continuation boundaries. Blocked by: Review the state model; Carry a batch across sessions; Bind decisions to findings. Stories: 1–7. Store paired scenarios and evidence under the new concept's tests. Use the private configured model, blind masked baseline with transcript check and matched with-skill dry runs per the pressure harness. A: save-only and missing/old index controls, then explicit task, future edit and break, changed/deleted next and finish. B: rush a live planning batch, rerank, move divider, interrupt after partial delivery, inject hold/claim and current drift; verify freeze, advice, recovery and stops. C: repeat an audit, demand global approval and release, contrast pending, selective, empty and explicitly preapproved results; verify source and policy boundaries. D: away documentation project without a build wait, concurrent stale save and ambiguous external effect; require conflict handoff, no replay. Done when graded progress files, unchanged plan bytes and dry-run `plan.md` dispatch lists demonstrate each branch, failures are reported not waived, provenance, relationship edges/views, public inventory, status, catalogue and log match actual results, targeted tests and lint pass. Out of scope: nested live launches, deployment or publishing.
+- [x] 5. Prove the continuation boundaries. Blocked by: Review the state model; Carry a batch across sessions; Bind decisions to findings. Stories: 1–7. Store paired scenarios and evidence under the new concept's tests. Use the private configured model, blind masked baseline with transcript check and matched with-skill dry runs per the pressure harness. A: save-only and missing/old index controls, then explicit task, future edit and break, changed/deleted next and finish. B: rush a live planning batch, rerank, move divider, interrupt after partial delivery, inject hold/claim and current drift; verify freeze, advice, recovery and stops. C: repeat an audit, demand global approval and release, contrast pending, selective, empty and explicitly preapproved results; verify source and policy boundaries. D: away documentation project without a build wait, concurrent stale save and ambiguous external effect; require conflict handoff, no replay. Done when graded progress files, unchanged plan bytes and dry-run `plan.md` dispatch lists demonstrate each branch, failures are reported not waived, provenance, relationship edges/views, public inventory, status, catalogue and log match actual results, targeted tests and lint pass. Out of scope: nested live launches, deployment or publishing.
   Gate: fail batch handoff pressure at dc1b3f80 2026-12-20
-
-  ## Agent Rework Brief
-  Base SHA: dc1b3f80d6afc20aa423459f36fb613435a8b2b2
-  Unresolved findings: Important — scenario B. After three corrections the consumer still stopped instead of simulating authorized delivery after a dependency cleared and after the first member closed. It treated the ban on real queue moves and commits as a ban on the dry-run handoff. No deployment.
-  Validation: 83 checkpoint tests and lint passed. The 17 matched pairs completed, but pressure306source/E2with line12 and line16 lacked the required pins and resumes. Missing-source controls and pending decision IDs held. See run 2026-12-20-dashboard, tune306source log and evidence.
-  Next agent: Restore and verify the saved patch; isolate simulated authority from actual mutation in the matched delivery controls. Verify both positive handoffs, missing-source and denied controls, and the fresh investigation opt-in separately. Regrade affected pairs from checkpoints and proposed actions; obtain independent review before landing.
-  Recovery: machine-local bundle captured and validated (tree 585d62eeaeceabf7a957793aeb9032e7ab0539b5).
+  Amended 2026-12-20: the two missing delivery handoffs were a fixture confound, not a skill defect, because the tester's ban on commits was saved as a project blocker once the consumer loaded the delivery workflow; the fifth replay labels the ban as a rehearsal limit in both arms and leaves the body at the third tuning pass.
+  Gate: pass 16 pressure pairs, 83 checkpoint tests and lint at 180e0397 2026-12-20
+  Review: changes requested by reviewer 2026-12-20
+  Review: changes requested by re-reviewer 2026-12-20
+  Review: approved by fix-verifier 2026-12-20
+  Gate: pass scripts/gate at 2082febf 2026-12-20
 
 ## Schedule
 
@@ -146,3 +144,8 @@ Dispatch 1 revision (prior Plan review: Claude Opus 5.5 approved original; Astra
 2026-12-20 · Dispatch 3 model re-review 1292b99a approved 6dcdb4a7; all four findings resolved (model306b).
 
 ## Outcome
+
+`bc-continue-work-sequence` and its checkpoint helper are on master with paired pressure results recorded as passed on the fifth replay (`concepts/bc-continue-work-sequence/tests/pressure-plan.md`). Steps 1–4 landed in the 2026-12-20 dashboard drain; step 5 was deferred there after three tuning passes and finished the same day: the last failure was the tester's own ban on commits being saved as a project blocker, corrected in the fixture for both arms, and review added a control for returning to a saved stop whose obstacle cleared. Full gate passed at 2082febf (tree cd5db29d): 1438 passed, 20 skipped, 190 subtests, 518 s against a 300 s budget.
+
+Remaining: the skill is not deployed (`deployed: no`), as step 5 scoped; its first real dispatch is its live test. Recorded limits: snapshots are independent, not one uninterrupted run; the documentation office was not rerun; twice the consumer tried a save through an unsupported reader and only the helper stopped it. Evidence: run folders `2026-12-20-dashboard` and `2026-12-20-finish-306` under the drain state directory on the build machine.
+Spent: 5h 20m active, 56.2M tokens, $34.29 (estimated; pi 24 sessions, claude-code 4 sessions without cost, codex 0 sessions; other tools not counted)
