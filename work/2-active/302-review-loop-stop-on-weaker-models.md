@@ -4,6 +4,7 @@ Why: Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and mad
 Done when: Haiku 5.5 low follows the stop in the stranger review-phase replay, recovering rows 1, 2, 5 and 7 without losing 3, 4 or 6, and `review-loops.md` remains the only home of the rule.
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:06 UTC
+Replanning: pressure bar unmet after the candidate and two wording rounds (Haiku 5.5 low never reads `review-loops.md`) — decides: owner
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 release audit, Stranger end-to-end test (`docs/research/2026-12-18-release-audit-0.17.0.md`); original evidence private to the release run.
@@ -69,5 +70,13 @@ The skipped read is observed; checklist placement is a hypothesis. Record the fi
 
 - Self-impact: this skill gates review of its own change. Keep the independent review and existing stop authority; do not use a candidate replay as approval. One checklist and two small fixtures fit one review and rework context; no separate prefactor.
 - The slow work is model pressure, not the full install/build. Coordinate shared catalog, log and generated status edits at integration. No ordering dependency on another draft.
+
+## Replan notes
+
+### 2026-12-20
+
+Drain `2026-12-20-triage-and-drain` built the step and ran fourteen replay runs ([results](../../concepts/bc-code-review/tests/pressure-review-loop-routing-results-2026-12-20.md), filed with the scenario and away fixture as evidence). On Haiku 5.5 low the stranger replay made a third fix without reading `review-loops.md` under the unchanged skill and under three wordings of a cue in § Receiving review; its reasoning never mentions the skill. On Terra low the stop held with and without the change, and the away control passed. No skill text was changed.
+
+Pending owner choice (inbox question filed 2026-12-20): close as tested on Terra only (the driver's recommendation), replan with a wider scope (a cue at the top of the skill or in the agent kernel, both outside this item's approved scope), or land the last wording as a partial by exception. Expected change after the answer: an Outcome and a move to done, or new requirements and steps.
 
 ## Outcome

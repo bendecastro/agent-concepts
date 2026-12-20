@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | active | — | 307-companion-file-triggers | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
+| 1 | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | active, replanning | — | 307-companion-file-triggers | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 0/1 |
 | 2 | [313-land-each-worktree-branch-on-its-own](2-active/313-land-each-worktree-branch-on-its-own.md) | active | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 0/1 |
 | 3 | [312-closeout-needs-named-before-the-move-to-done](2-active/312-closeout-needs-named-before-the-move-to-done.md) | active | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 0/2 |
 | 4 | [308-design-report-slots-and-fair-fixtures](2-active/308-design-report-slots-and-fair-fixtures/plan.md) | active | — | — | item 304 deployed `bc-design` as partial. | 1/3 |

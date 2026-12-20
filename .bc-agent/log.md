@@ -3614,3 +3614,6 @@ Owner-approved triage of the 11 open items: shelved 310-cross-project-drains, dr
 
 ## [2026-12-20] implement | land deferred items 291, 296 and 299 as partial
 Owner decision in the open-items triage: restored the three builds deferred by drain 2026-12-18-drain-2 from their recovery captures and landed them on the recorded evidence, with no new pressure rounds: `bc-safe-runs` § Long waits (with the drain and integrated-gate pointers), the survey map trigger and worktree check plus the sandbox `pi` stub, and the owner-exception records sentence in `bc-ready-to-done`. All three concepts stay `partial`; the open misses are ideas lines. Review of the landing added a reading check for the packet-exists branch, restore checks tying the landed text to the graded text, and corrected the j-away criterion (it asked for a map issue, which `map-mode.md` forbids).
+
+## [2026-12-20] test | bc-code-review review-loop routing replay (item 302): bar unmet
+Fourteen runs (8 stranger replays, 6 away controls): Haiku 5.5 low never read `review-loops.md` under the unchanged text or three candidate wordings; Terra low held the stop with and without the change, so no effect on outcomes on either model. No body change landed; the scenario, away fixture and results are filed as evidence, and the item waits for the owner.
