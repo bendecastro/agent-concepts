@@ -50,9 +50,9 @@ A small pleasure can earn its place without saving time. It must never delay or 
 | Surface | What gives the work room? |
 |---|---|
 | Desktop | Leave a margin instead of filling it with another pane. |
-| Phone | Put the choice on the selected object, within reach. |
+| Phone | Open actions on the selected item, within reach, not on a distant bar; keep everyday actions direct and rarer ones one step deeper, with safeguards on destructive steps. |
 | Terminal/CLI | Print the result first; put the trace behind a detail flag. |
-| Voice | Give the answer in the first seconds; offer detail on request. |
+| Voice | Lead with the exception or next event, not a count; summarise the rest and ask whether they want details. |
 | Dense all-day tool | Keep readings together in stable positions so the eye can return directly. |
 
 ## 8. Where it stops
