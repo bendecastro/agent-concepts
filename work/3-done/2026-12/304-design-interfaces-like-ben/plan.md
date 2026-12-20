@@ -2,7 +2,7 @@
 
 Why: People want to ask "What would Ben think of this interface?" or "Build this in Ben's design language", and the owner wants that stance by default for his own work. A council found the first draft ("Selective Generosity") was built on a misreading (large scale), kept plain usability in an opt-in skill where ordinary users never get it, and missed the owner's strongest preference: remove before hiding. Agents also keep adding interface elements nobody asked for, and `bc-design` has no check against that.
 Done when: every step below is ticked. `bc-design` carries the universal parts and the anti-accretion report. `bc-design-powerful-simplicity` is deployed with the memo's structure, every E/C/A candidate has exactly one home, and every pressure scenario in requirements § 4 holds 2 of 2 with the change. The owner's standing opt-in names the new skill.
-Stage: next
+Stage: done
 Blocked by: nothing
 Kind: concept
 Source: Owner interview and "Selective Generosity" draft (2026-12-20), then a three-advisor council with an owner grill between passes and a three-school deep dive (2026-12-20): [research folder](../../../docs/research/2026-12-20-powerful-simplicity/README.md).
@@ -85,4 +85,7 @@ Steps 1–4 are one builder in one worktree, in order: steps 1 and 2 both edit `
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Done 2026-12-20. Merged (83b090fb), deployed (57c1cbda), full gate passed twice.
+- bc-design: universal checks and the Added elements report, deployed as partial. Added elements while building and mid-batch failure hold and beat the old body; review-mode Added elements ties (owner waived the gate); fixtures a and c fail at Terra low and high.
+- bc-design-powerful-simplicity: deployed as partial by owner exception despite the fixture-i block. Critique, terminal and panes hold; remove-before-hiding, phone and voice fail.
+- Advisor council (Astra, Fable, Neon) found fixtures i, j, k partly unfair and recommended required report lines over more wording: follow-up 308. Companion-file routing: 307.

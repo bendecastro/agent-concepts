@@ -30,7 +30,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 302-review-loop-stop-on-weaker-models
 6. 305-project-work-sequence
 6. 306-continue-work-sequence
-6. 304-design-interfaces-like-ben
 6. 307-companion-file-triggers
 6. 308-design-report-slots-and-fair-fixtures
 6. 298-land-without-item-conflicts
