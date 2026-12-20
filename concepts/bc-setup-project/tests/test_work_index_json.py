@@ -1,4 +1,6 @@
 """work_index.py --json: the work data a dashboard reads (reference page: body/work-data.md)."""
+import hashlib
+import os
 import importlib.util
 import json
 from pathlib import Path
@@ -179,6 +181,8 @@ def test_json_no_history_never_invokes_git(tmp_path, monkeypatch, capsys):
     fixture(tmp_path)
     path = tmp_path / "work/2-active/025-dashboard-data/plan.md"
     path.write_text(ACTIVE.replace("## Steps", "Held by: pi worker since 2026-11-01 10:00 UTC\n\n## Steps"))
+
+    (tmp_path / "work/sequence.md").write_text(EXAMPLE)
 
     def reject(command, *args, **kwargs):
         raise AssertionError(f"Unexpected subprocess: {command}")
@@ -815,3 +819,204 @@ def test_qualified_return_follows_consumer_local_blockers(tmp_path, monkeypatch)
     records = external_item(client, '--no-history')['external_dependencies']
     assert records[-1]['path'] == ['client:030-waiting', 'schema:1000-api', 'client:025-dashboard-data', 'client:001-base']
     assert records[-1]['status'] == 'done' and not records[-1]['direct']
+
+
+def sequence_payload(root, *args):
+    result = run(root, '--json', *args)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    del data['generated_at']
+    return data.pop('sequence'), data
+
+
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_sequence_absent(tmp_path, args):
+    fixture(tmp_path)
+    before = snapshot(tmp_path)
+    assert sequence_payload(tmp_path, *args)[0] is None
+    assert snapshot(tmp_path) == before
+
+
+INITIAL = dict(seen=None, completed=[], current=None, frozen={}, results={}, stop=None, suggestions={})
+EXAMPLE = '''```sequence
+{"version":1,"batches":{},"steps":[
+  {"id":"read","kind":"task","text":"Read handoffs"},
+  {"id":"pause","kind":"break"}]}
+```
+'''
+
+
+@pytest.mark.parametrize('folder', ['1-planned', '1-drafts', '1-shelved'])
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_sequence_example(tmp_path, folder, args):
+    work = fixture(tmp_path) / 'work'
+    if folder != '1-planned':
+        (work / '1-planned').rename(work / folder)
+    path = work / 'sequence.md'
+    (work / 'sequence.md.lock').touch()
+    absent, baseline = sequence_payload(tmp_path, *args)
+    assert absent is None and not path.exists()
+    for document, status in [(EXAMPLE, 'ready'), ('bad', 'invalid'),
+                             (EXAMPLE.replace('"version":1', '"version":2'), 'invalid')]:
+        path.write_text(document)
+        before = snapshot(tmp_path)
+        seq, data = sequence_payload(tmp_path, *args)
+        assert data == baseline and snapshot(tmp_path) == before
+        assert seq['status'] == status
+        if status == 'ready':
+            assert seq['steps'] == [{'id': key, 'status': 'upcoming'} for key in ('read', 'pause')]
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.lists(st.from_regex('[a-z0-9]+(-[a-z0-9]+)*', fullmatch=True), unique=True, max_size=10),
+       st.data(), st.sampled_from(['\n', '\r\n']), st.sampled_from([None, 0, 2]))
+def test_sequence_round_trip(tmp_path, capsys, names, data, newline, indent):
+    work = fixture(tmp_path) / 'work'
+    path = work / 'sequence.md'
+    path.unlink(missing_ok=True)
+
+    def payload():
+        assert WORK_INDEX.main(['--json', '--no-history', str(work)]) == 0
+        output = json.loads(capsys.readouterr().out)
+        del output['generated_at']
+        return output.pop('sequence'), output
+
+    _, baseline = payload()
+    steps = []
+    for name in names:
+        step = {'id': name, 'kind': data.draw(st.sampled_from(['task', 'break']))}
+        if step['kind'] == 'task' or data.draw(st.booleans()):
+            step['text'] = data.draw(st.text().filter(str.strip))
+        steps.append(step)
+    plan = dict(version=1, batches={}, steps=data.draw(st.permutations(steps))[:data.draw(st.integers(0, len(names)))])
+    content = (json.dumps(plan, ensure_ascii=False, indent=indent) + '\n').replace('\n', newline).encode()
+    digest = hashlib.sha256(content).hexdigest()
+    doc = b'```sequence' + newline.encode() + content + b'```\n'
+    for prefix, seen in [(b'', None), (b'# prose\n', None), (b'# prose\n', digest), (b'', '0' * 64)]:
+        progress = dict(INITIAL, seen=seen)
+        raw = prefix + doc
+        if seen:
+            raw += b'```progress\n' + json.dumps(progress).encode() + b'\n```'
+        path.write_bytes(raw)
+        seq, ordinary = payload()
+        assert ordinary == baseline
+        assert seq == {
+            'revision': hashlib.sha256(raw).hexdigest(), 'planRevision': digest, 'plan': plan,
+            'progress': progress, 'pending': seen != digest, 'status': 'ready', 'diagnostics': [],
+            'steps': [{'id': step['id'], 'status': 'upcoming'} for step in plan['steps']], 'batches': {}}
+
+    # Append a malformed step after a valid prefix; never expose even that prefix.
+    name = max(names, key=len, default='') + '0'
+    bad = data.draw(st.sampled_from([
+        {'id': name + '-', 'kind': 'break'}, {'id': name, 'kind': 'task'},
+        {'id': name, 'kind': 'break', 'text': None}, {'id': name, 'kind': 'unknown'},
+    ]))
+    malformed = dict(plan, steps=[*plan['steps'], bad])
+    path.write_text('```sequence\n' + json.dumps(malformed) + '\n```')
+    seq, ordinary = payload()
+    assert_invalid_sequence(seq)
+    assert ordinary == baseline
+
+
+def assert_invalid_sequence(seq):
+    assert seq['status'] == 'invalid' and seq['steps'] == []
+    assert all(seq[key] is None for key in ('plan', 'progress', 'pending', 'batches'))
+    assert seq['diagnostics'] and all(d['message'] and 'id' in d for d in seq['diagnostics'])
+
+
+@pytest.mark.parametrize('bad', [
+    '', '```progress\n{}\n```', EXAMPLE * 2, EXAMPLE[:-4], EXAMPLE.replace('```', '~~~'),
+    EXAMPLE.replace('```sequence', '```sequence '), EXAMPLE + '```progress\n{}\n```\n' * 2,
+    '```sequence\n[]\n```', '```sequence\n{\n```', EXAMPLE.replace('"pause"', '"read"'),
+    EXAMPLE.replace('"pause"', '"Bad!"'), EXAMPLE.replace('"pause"', '"a--b"'),
+    EXAMPLE.replace('"pause"', '"a","id":"b"'), EXAMPLE.replace('"break"', '"investigate"'),
+    EXAMPLE.replace('"break"', '"break","acceptAll":true'), EXAMPLE.replace('"break"', '[]'),
+    EXAMPLE.replace('Read handoffs', '  '), EXAMPLE.replace('Read handoffs', r'\ud800'),
+    EXAMPLE.replace('"Read handoffs"', 'NaN'), EXAMPLE.replace('"version":1', '"version":true'),
+    EXAMPLE.replace('"version":1', '"version":1.0'), EXAMPLE.replace('{}', '{"later":{}}'),
+    EXAMPLE.replace('"steps"', '"extra":1,"steps"'), EXAMPLE + '```progress\n{}\n```',
+    EXAMPLE + '```progress\n' + json.dumps(dict(INITIAL, current={'id': 'read'})) + '\n```',
+    EXAMPLE + '```progress\n' + json.dumps(dict(INITIAL, seen=False)) + '\n```',
+])
+def test_sequence_invalid(tmp_path, bad):
+    path = fixture(tmp_path) / 'work/sequence.md'
+    path.write_text(bad)
+    seq, data = sequence_payload(tmp_path, '--no-history')
+    assert_invalid_sequence(seq)
+    assert seq['revision'] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert data['items'] and not data['warnings']
+
+
+def test_sequence_unsafe_source(tmp_path, monkeypatch):
+    path = fixture(tmp_path) / 'work/sequence.md'
+    target = tmp_path / 'outside'
+    path.symlink_to(target)
+    assert_invalid_sequence(sequence_payload(tmp_path)[0])
+    target.write_text(EXAMPLE)
+    assert_invalid_sequence(sequence_payload(tmp_path)[0])
+    path.unlink()
+    path.mkdir()
+    assert_invalid_sequence(sequence_payload(tmp_path)[0])
+    path.rmdir()
+    os.mkfifo(path)
+    assert_invalid_sequence(sequence_payload(tmp_path)[0])
+    path.unlink()
+    path.write_bytes(b'\xff' + EXAMPLE.encode())
+    assert_invalid_sequence(sequence_payload(tmp_path)[0])
+    path.write_text(EXAMPLE)
+
+    def deny(*args, **kwargs):
+        raise PermissionError('denied')
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, 'open', deny)
+        assert_invalid_sequence(WORK_INDEX.read_sequence(path))
+
+
+def test_sequence_standalone(tmp_path):
+    root = fixture(tmp_path / 'project')
+    installed = root / '.bc-agent/scripts/work_index.py'
+    installed.parent.mkdir()
+    installed.write_bytes(SCRIPT.read_bytes())
+    launcher = tmp_path / 'index.py'
+    launcher.symlink_to(installed)
+    (tmp_path / 'sequence.md').write_text('wrong directory')
+    assert run(root).returncode == 0
+    before = run(root, '--check', '--no-history')
+    path = root / 'work/sequence.md'
+    path.write_text('broken')
+    after = run(root, '--check', '--no-history')
+    assert (after.returncode, after.stderr) == (before.returncode, before.stderr)
+    assert EXAMPLE in SCRIPT.with_name('work-data.md').read_text()
+    path.write_text(EXAMPLE)
+    for args in [(), ('project/work',), (root / 'work',)]:
+        output = subprocess.check_output([sys.executable, launcher, '--json', '--no-history', *args], cwd=tmp_path)
+        assert json.loads(output)['sequence']['status'] == 'ready'
+
+
+@pytest.mark.skipif(sys.platform != 'linux', reason='Linux address-space budget')
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+@pytest.mark.parametrize('source', ['fence_flood', 'oversized', 'one_over'])
+def test_sequence_read_budget(tmp_path, args, source):
+    path = fixture(tmp_path) / 'work/sequence.md'
+    _, baseline = sequence_payload(tmp_path, *args)
+    if source == 'fence_flood':
+        raw = b'```\n' * 524288
+        path.write_bytes(raw)
+    else:
+        path.write_text(EXAMPLE)
+        with path.open('ab') as stream:
+            stream.truncate(128 * 1024**2 if source == 'oversized' else 2 * 1024**2 + 1)
+    result = subprocess.run(['bash', '-c', 'ulimit -v 65536 && exec "$@"', 'index',
+                             sys.executable, str(SCRIPT), '--json', *args, str(path.parent)],
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    data = json.loads(result.stdout)
+    del data['generated_at']
+    seq = data.pop('sequence')
+    assert_invalid_sequence(seq)
+    if source == 'fence_flood':
+        assert seq['revision'] == hashlib.sha256(raw).hexdigest()
+    else:
+        assert seq['revision'] is None and seq['planRevision'] is None
+    assert data == baseline

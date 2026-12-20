@@ -331,6 +331,18 @@ def test_work_index_preserves_shelf_round_trip_and_negotiates_version(tmp_path, 
     assert [(e['from'], e['to']) for e in events[-2:]] == [('draft', 'shelved'), ('shelved', 'draft')]
     assert [e['commit'] for e in events] == git(tmp_path, 'rev-list', '--reverse', 'HEAD').splitlines()
     assert all(e['author'] == 't' and e['date'] == '2026-11-01T10:00:00Z' for e in events)
+    sequence = tmp_path / 'work/sequence.md'
+    for args, baseline in [((), data), (('--no-history',), snapshot)]:
+        assert baseline.pop('sequence') is None
+        del baseline['generated_at']
+        for version, status in [(1, 'ready'), (2, 'invalid')]:
+            plan = dict(version=version, batches={}, steps=[dict(id='pause', kind='break')])
+            sequence.write_text(f'```sequence\n{json.dumps(plan)}\n```\n')
+            projected = json.loads(index('--json', *args))
+            assert projected.pop('sequence')['status'] == status
+            del projected['generated_at']
+            assert projected == baseline
+    sequence.unlink()
     move('1-drafts', '3-done/2026-11')
     archived = json.loads(index('--json'))
     assert archived['format_version'] == 3 and archived['items'][0]['history'][:-1] == events

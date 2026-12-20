@@ -10,7 +10,10 @@ Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
 Dependencies: none new; consume the live work-index contract from 309-cross-project-dependencies.
+Rounds: 1 blocking reviews, 0 replans
 Planned by: pi · openai-codex/gpt-6.3-astra:low
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: Shared, inspectable work order → optional Markdown and an additive index projection, no standalone service.
 Settled:
 - 2026-12-20: Keep the Sequence separate from item stages and work/order.md. Support individually written steps, named batches, explicit breaks and later steps referring to the results of a particular investigation.
@@ -96,7 +99,13 @@ The file contains data, not proof of authorization. `seen` acknowledges the plan
 - [x] 1. Review the state model. Blocked by: nothing. Stories: 1–7. A fresh independent reviewer checks missing states, reader versions, identity and writer orderings, including raw text edits. Done when the reviewer approves the table. Out of scope: implementation.
   Review: approved by bc-drain-reviewer 2026-12-20
   Gate: pass no code gate needed at 3e08c1e7 2026-12-20
-- [ ] 2. Read an optional authored run. Blocked by: Review the state model. Stories: 1, 6, 7. Extend the canonical standalone index and work-data reference together; cover absent, task/break, malformed and future-version documents through both CLI modes on legacy, split and shelf fixtures. Done when a pasted example projects stable IDs, revisions and diagnostics without changing ranking, history, checks or creating files. Out of scope: batch resolution and execution.
+- [x] 2. Read an optional authored run. Blocked by: Review the state model. Stories: 1, 6, 7. Extend the canonical standalone index and work-data reference together; cover absent, task/break, malformed and future-version documents through both CLI modes on legacy, split and shelf fixtures. Done when a pasted example projects stable IDs, revisions and diagnostics without changing ranking, history, checks or creating files. Out of scope: batch resolution and execution.
+  Gate: pass 136 targeted checks at d1b862fa 2026-12-20
+  Review: changes requested by spec 2026-12-20
+  Review: changes requested by standards 2026-12-20
+  Gate: pass 142 targeted checks at d1b862fa 2026-12-20
+  Review: approved by spec 2026-12-20
+  Review: approved by standards 2026-12-20
 - [ ] 3. Resolve named work and findings. Blocked by: Review the state model; Read an optional authored run. Stories: 2–4. Exercise the full example, repeated investigations, bad links, exclusions, missing ranks, partial partitions, moves and frozen reranks. Done when changes to priority affect only live previews and every act names one valid producer. Out of scope: approving findings.
 - [ ] 4. Distinguish saved from acknowledged. Blocked by: Review the state model; Resolve named work and findings. Stories: 4–7. Project and validate progress, protected snapshots and handoffs; publish edit protocol and before/after fixtures with stale revision examples. Refresh the project scaffold copy via its normal mechanism, check relationship consumers and log/catalogue the change. Done when every state row has CLI evidence or a documented writer trace, examples round-trip, targeted JSON/layout and scaffold-copy tests and lint pass. Out of scope: performing continuation writes.
 

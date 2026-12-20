@@ -20,6 +20,7 @@ Otherwise the layout selects the version. New-layout projects default to version
 | `format_version` | the script (`3` for shelf data; otherwise `2` for new layout or `1` for legacy) | stable |
 | `stages` | the `Stages:` line in `.bc-agent/AGENTS.md` (default `now, next, later, unscheduled`) | stable |
 | `items` | one entry per item file or folder, ordered drafts, legacy planned, ready, shelved, active, done, dropped, then by folder, numeric item number and name | stable |
+| `sequence` | [optional authored run](#optional-authored-run) in the selected work directory | stable |
 | `warnings` | uncollapsed item diagnostics and any ranking failure (below); `[]` when none | stable |
 | `ideas` | idea text and review data from `work/0-ideas.md` | stable |
 | `generated_at` | the time the payload was generated (ISO 8601, UTC) | stable |
@@ -34,6 +35,35 @@ With a `[closeout]` policy, each active item with all steps ticked gets the warn
 For a committed closeout, `--check` reads the step Notes from the same item's current committed archive path and checks them against the original move into done. Commit a correction to those Notes without reopening or changing the order, and give the correction the same review as the original record. Neither uncommitted Notes nor a later tree can prove the earlier closeout. The effective base must precede that closeout and must be the genuine baseline; reachability alone cannot tell the checker which baseline the author intended. For a pending closeout, `--check` still reads working Notes, uses `HEAD` as the endpoint, and rejects uncommitted code changes.
 
 When open items exist but all their `rank` values are `null`, `warnings` includes one ordering error. Its `path` is `README.md` for a table-ordering failure or `0-ideas.md` if the ideas file is missing. The `message` names the reason (for example, an unknown name in `order.md` or a dependency cycle). This diagnostic is available with or without `--no-history`; JSON still prints and exits 0. This is not a full `--check` report: it does not include table drift, order checks that do not prevent ranking, closure checks, or the closeout evidence check.
+
+## Optional authored run
+
+Both JSON modes read `sequence.md` in the selected work directory. A missing `sequence` key means an older reader; `null` means no file. The index never creates, locks or edits it. A sibling lock alone does not prevent reading. Nothing here changes rank, eligibility, history, warnings or `--check`. Text is data, never a command or permission to run.
+
+Paste this into `work/sequence.md`:
+
+```sequence
+{"version":1,"batches":{},"steps":[
+  {"id":"read","kind":"task","text":"Read handoffs"},
+  {"id":"pause","kind":"break"}]}
+```
+
+Use UTF-8 Markdown with LF or CRLF, at most 2 MiB (2,097,152 bytes) including prose and progress. Larger files are invalid with both revisions null: the reader stops before hashing an incomplete source. Writers must treat this as unknown state, not absence, and keep the entire replacement within the limit. Surrounding prose is ignored. Reserve fence lines for exactly one `sequence` block followed optionally by one `progress` block, each opened and closed on lines exactly as above (no indentation, trailing spaces, extra backticks or tilde fences). Each body is a single JSON object. Duplicate keys, extra or missing fields and unknown versions are invalid.
+
+This reader supports integer `version` 1, empty `batches` and an ordered `steps` array (possibly empty). Each step has a unique stable `id` matching `[a-z0-9]+(-[a-z0-9]+)*`, a `kind` of `task` or `break`, and nonblank string `text` (optional for a break). Keep IDs when reordering or editing; do not recycle them. Other kinds, nonempty batches and continuation state beyond acknowledgement are unsupported and reported as invalid, not ignored.
+
+Without a progress block the reader supplies this initial state. If supplied, use this complete object; only `seen` may differ, containing a previously acknowledged plan hash. Acknowledgement does not mark a step complete.
+
+```progress
+{"seen":null,"completed":[],"current":null,"frozen":{},"results":{},"stop":null,"suggestions":{}}
+```
+
+For a present file `sequence` has these fields:
+
+- `revision`: lowercase hexadecimal SHA-256 of all file bytes, including prose. `planRevision`: the same hash over only the bytes after the opening sequence line ending and before the first backtick of the closing line. Include all whitespace and the final line ending; do not normalize or reserialize.
+- `plan` and `progress`: the authored plan and supplied or initial progress. `pending` is true if `seen` is null or differs from `planRevision`.
+- `status`: `ready` for a supported plan. `steps` lists `{id,status}` in authored order, all `upcoming`. `batches` is `{}`. `diagnostics` is `[]`.
+- For unreadable, malformed or unsupported input, including a symlink or nonregular file, `status` is `invalid`. `diagnostics` contains `{id,message}` entries (`id` may be null). Hashes are null when unavailable. `plan`, `progress`, `pending` and `batches` are null and `steps` is empty. Ordinary item data remains available and JSON still exits successfully.
 
 ## Ideas (`ideas`)
 

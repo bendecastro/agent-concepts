@@ -91,7 +91,7 @@ import sys
 from collections import Counter, deque
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
-from itertools import chain
+from itertools import chain, islice
 from pathlib import Path
 from typing import NamedTuple
 
@@ -1351,13 +1351,14 @@ def print_ideas_reminder(work: Path) -> None:
     print(f"{subject} {status}; run /bc-work-sync")
 
 
-def project_registry(offline: set[str]) -> dict[str, Path]:
-    def unique(pairs):
-        data = dict(pairs)
-        if len(data) != len(pairs):
-            raise ValueError
-        return data
+def unique_object(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return data
 
+
+def project_registry(offline: set[str]) -> dict[str, Path]:
     state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
     if not state.is_absolute():
         raise ValueError
@@ -1365,7 +1366,7 @@ def project_registry(offline: set[str]) -> dict[str, Path]:
         text = file.read(1048577)
     if len(text) > 1048576:
         raise ValueError
-    config = json.loads(text, object_pairs_hook=unique)
+    config = json.loads(text, object_pairs_hook=unique_object)
     if (not isinstance(config, dict) or type(config.get("version")) is not int or config["version"] != 1
             or not isinstance(config.get("projects"), dict)):
         raise ValueError
@@ -1737,6 +1738,84 @@ def open_work_data(work: Path, items: list[dict], stages: tuple[str, ...], *, no
     return ordering_error
 
 
+def sequence_steps(plan: dict) -> list[dict]:
+    if not isinstance(plan, dict) or plan.keys() != {"version", "batches", "steps"}:
+        raise ValueError("expected a plan with version, batches and steps")
+    if type(plan["version"]) is not int or plan["version"] != 1:
+        raise ValueError("unsupported sequence version")
+    if plan["batches"] != {} or not isinstance(plan["steps"], list):
+        raise ValueError("expected empty batches and a steps array")
+    ids = set()
+    steps = []
+    for number, step in enumerate(plan["steps"], 1):
+        if not isinstance(step, dict) or step.keys() - {"id", "kind", "text"}:
+            raise ValueError(f"invalid fields at step {number}")
+        key = step.get("id")
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key) or key in ids:
+            raise ValueError(f"invalid or repeated id at step {number}")
+        ids.add(key)
+        if step.get("kind") not in ("task", "break"):
+            raise ValueError(f"unsupported kind at step {key}")
+        if "text" in step or step["kind"] == "task":
+            text = step.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise ValueError(f"expected nonblank text at step {key}")
+            text.encode("utf-8")  # JSON escapes can introduce unpaired surrogates.
+        steps.append({"id": key, "status": "upcoming"})
+    return steps
+
+
+MAX_SEQUENCE_BYTES = 2 * 1024**2
+
+
+def read_sequence(path: Path) -> dict | None:
+    """Project optional author data without feeding it into ranking or checks."""
+    result = dict(revision=None, planRevision=None, plan=None, progress=None, pending=None,
+                  status="invalid", steps=[], batches=None, diagnostics=[])
+    try:
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            return None
+        if not stat.S_ISREG(mode):
+            raise ValueError("expected a regular sequence.md file")
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+        with os.fdopen(os.open(path, flags), "rb") as source:
+            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                raise ValueError("expected a regular sequence.md file")
+            raw = source.read(MAX_SEQUENCE_BYTES + 1)
+        if len(raw) > MAX_SEQUENCE_BYTES:
+            raise ValueError("sequence.md exceeds 2 MiB")
+        result["revision"] = hashlib.sha256(raw).hexdigest()
+        raw.decode("utf-8")
+        matches = re.finditer(rb"(?m)^[ \t]*(?:```|~~~).*?(?:\r?\n|$)", raw)
+        fences = list(islice(matches, 5))
+        labels = [match.group().removesuffix(b"\r\n").removesuffix(b"\n") for match in fences]
+        required = [b"```sequence", b"```"]
+        if labels not in (required, required + [b"```progress", b"```"]):
+            raise ValueError("expected a sequence fence and optional progress fence")
+        content = raw[fences[0].end():fences[1].start()]
+        result["planRevision"] = hashlib.sha256(content).hexdigest()
+        plan = json.loads(content.decode(), object_pairs_hook=unique_object)
+        steps = sequence_steps(plan)
+        progress = dict(seen=None, completed=[], current=None, frozen={}, results={}, stop=None, suggestions={})
+        if len(fences) == 4:
+            saved = json.loads(raw[fences[2].end():fences[3].start()].decode(), object_pairs_hook=unique_object)
+            if not isinstance(saved, dict):
+                raise ValueError("expected a progress object")
+            seen = saved.get("seen")
+            if seen is not None and (not isinstance(seen, str) or not re.fullmatch("[0-9a-f]{64}", seen)):
+                raise ValueError("invalid seen revision")
+            progress["seen"] = seen
+            if saved != progress:
+                raise ValueError("invalid or unsupported continuation state")
+        result.update(plan=plan, progress=progress, pending=progress["seen"] != result["planRevision"],
+                      status="ready", steps=steps, batches={})
+    except (OSError, ValueError, RecursionError) as error:
+        result["diagnostics"].append({"id": None, "message": str(error)})
+    return result
+
+
 def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None, *, no_history: bool = False) -> dict:
     closeout = policy is not None
     folders = list(OPEN_FOLDERS) + archive_folders(work, "3-done") + archive_folders(work, "4-dropped")
@@ -1764,6 +1843,7 @@ def work_data(work: Path, stages: tuple[str, ...], policy: CloseoutPolicy | None
         "warnings": ([{"path": w.path, "message": w.message, "severity": "warning"} for w in warnings]
                      + [{"path": path, "message": message, "severity": "error"} for path, message in errors]),
         "format_version": version,
+        "sequence": read_sequence(work / "sequence.md"),
         "stages": list(stages), "items": items,
         "ideas": {"count": len(ideas), "items": ideas, "last_reviewed": reviewed.isoformat() if reviewed else None,
                   "review_due": ideas_review_due(len(ideas), reviewed, reviewed_count, date.today())},
