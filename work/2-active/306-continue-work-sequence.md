@@ -5,6 +5,8 @@ Done when: An explicit continuation follows the project Sequence to the next bre
 Stage: next
 Blocked by: 305-project-work-sequence
 Kind: concept
+Replanning: clarify crash recovery and v1 stop transitions — decides: agent
+Rounds: 1 blocking review, 1 replan
 Held by: pi 01a293f2 since 2026-12-20 17:43 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
@@ -95,5 +97,9 @@ The index describes saved work; project records prove effects. A saved stop is n
 ## Notes
 
 Evidence: owner draft, 305's public contract in `concepts/bc-setup-project/body/work-data.md` once landed, `concepts/bc-draft-to-ready/body/SKILL.md` steps 7–9, `concepts/bc-ready-to-done/body/SKILL.md` named ready set and `source-work-items.md` resume rules, `docs/guides/pressure-test-harness.md`, downstream bc-agent-dashboard drafts 215–216. Read producer and consumer relationship views before changing contracts; record loads and dependencies in `concepts/relationships.json`. Steps 2–4 share the skill and checkpoint seam. This orchestrates the workflows used to build it; validate on throwaway projects, not the live queue. No living PRD present.
+
+## Replan notes
+
+2026-12-20 · request_id 2026-12-20-dashboard · 306-continue-work-sequence · dispatch 1 planner · original and input 5ddc1bfb2b9eaf6b8ae04e36bca8e42f13748cde, baseline 41dd0f08 (1370 passed, 5 skipped). Step 1 model review blocked once: clarify ownership evidence, stop transitions, lock and batch diagnostics, and divergent copies within Sequence v1. Preserve all seven stories, explicit invocation, no replay, original authority and progress-only writes. No lease or schema change.
 
 ## Outcome
