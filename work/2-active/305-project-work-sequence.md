@@ -10,7 +10,7 @@ Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
 Dependencies: none new; consume the live work-index contract from 309-cross-project-dependencies.
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Planned by: pi · openai-codex/gpt-6.3-astra:low
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · openai-codex/gpt-6.3-astra:medium
@@ -106,7 +106,14 @@ The file contains data, not proof of authorization. `seen` acknowledges the plan
   Gate: pass 142 targeted checks at d1b862fa 2026-12-20
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
-- [ ] 3. Resolve named work and findings. Blocked by: Review the state model; Read an optional authored run. Stories: 2–4. Exercise the full example, repeated investigations, bad links, exclusions, missing ranks, partial partitions, moves and frozen reranks. Done when changes to priority affect only live previews and every act names one valid producer. Out of scope: approving findings.
+- [x] 3. Resolve named work and findings. Blocked by: Review the state model; Read an optional authored run. Stories: 2–4. Exercise the full example, repeated investigations, bad links, exclusions, missing ranks, partial partitions, moves and frozen reranks. Done when changes to priority affect only live previews and every act names one valid producer. Out of scope: approving findings.
+  Gate: pass 155 targeted checks at 1c6eb766 2026-12-20
+  Review: changes requested by spec 2026-12-20
+  Review: approved by standards 2026-12-20
+  Gate: fail generated grammar deadline at 1c6eb766 2026-12-20
+  Gate: pass default grammar and Sequence tests at 1c6eb766 2026-12-20
+  Review: approved by spec 2026-12-20
+  Review: approved by standards 2026-12-20
 - [ ] 4. Distinguish saved from acknowledged. Blocked by: Review the state model; Resolve named work and findings. Stories: 4–7. Project and validate progress, protected snapshots and handoffs; publish edit protocol and before/after fixtures with stale revision examples. Refresh the project scaffold copy via its normal mechanism, check relationship consumers and log/catalogue the change. Done when every state row has CLI evidence or a documented writer trace, examples round-trip, targeted JSON/layout and scaffold-copy tests and lint pass. Out of scope: performing continuation writes.
 
 ## Schedule

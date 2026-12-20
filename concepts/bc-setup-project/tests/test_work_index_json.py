@@ -543,7 +543,23 @@ def test_live_external_wait_does_not_change_static_order(tmp_path, monkeypatch, 
     trap.write_text(f'open("{tmp_path}/executed", "w").close()')
     (schema / '.bc-agent/work-index.toml').write_text('not valid TOML')
     work = client / 'work'
-    (work / 'order.md').write_text('1. 025-dashboard-data\n2. 030-waiting\n')
+    names = ['030-waiting', '031-free']
+    ready_names(work, names)
+    (work / '1-ready/030-waiting.md').write_text('# Client\nBlocked by: schema:1000-api, schema:1000-api\n')
+    (work / '1-planned/030-waiting.md').unlink()
+    (work / 'order.md').write_text('1. 025-dashboard-data\n2. 030-waiting\n3. 031-free\n')
+    query = dict(live=dict(folder='ready', take=2))
+    prep = dict(id='prep', kind='plan', batch='pinned')
+    progress = dict(INITIAL, frozen=dict(pinned=names), current=dict(
+        id='prep', assignment=dict(step=prep, batch=query, items=names)))
+    write_run(work, dict(saved=dict(items=names), later=query, pinned=query), [prep], progress)
+    sequence, baseline = sequence_payload(client, *args)
+    assert sequence['batches'] == dict(saved=dict(mode='fixed', items=names), later=dict(mode='live', items=names),
+                                       pinned=dict(mode='frozen', items=names))
+
+    def ordering(data):
+        return [(i['name'], i['order'], i['rank']) for i in data['items']]
+
     assert run(client).returncode == 0
     before = snapshot(client)
     plan = schema / 'work/1-ready/1000-api/plan.md'
@@ -553,7 +569,14 @@ def test_live_external_wait_does_not_change_static_order(tmp_path, monkeypatch, 
         destination = schema / 'work' / folder / '1000-api'
         destination.parent.mkdir(parents=True, exist_ok=True)
         plan = plan.parent.rename(destination) / 'plan.md'
-        item = external_item(client, *args)
+        seq, data = sequence_payload(client, *args)
+        assert seq == sequence and ordering(data) == ordering(baseline)
+        item = next(i for i in data['items'] if i['name'] == names[0])
+        done = expected == 'ready'
+        assert item['external_dependencies_complete']
+        assert item['external_dependencies'] == [dict(target='schema:1000-api', direct=True,
+            path=['client:030-waiting', 'schema:1000-api'], status='done' if done else 'open',
+            reason='Unique completed item' if done else 'Item still open')]
         assert item['state'] == expected
         assert item['waits_on'] == item['blockers'] == []
         assert item['header']['blocked_by'] == 'schema:1000-api, schema:1000-api'
@@ -1020,3 +1043,245 @@ def test_sequence_read_budget(tmp_path, args, source):
     else:
         assert seq['revision'] is None and seq['planRevision'] is None
     assert data == baseline
+
+
+def write_run(work, batches, steps, progress=None):
+    doc = '```sequence\n' + json.dumps(dict(version=1, batches=batches, steps=steps)) + '\n```\n'
+    if progress is not None:
+        doc += '```progress\n' + json.dumps(progress) + '\n```\n'
+    (work / 'sequence.md').write_text(doc)
+
+
+def project_run(work, capsys):
+    assert WORK_INDEX.main(['--json', '--no-history', str(work)]) == 0
+    return json.loads(capsys.readouterr().out)['sequence']
+
+
+def ready_names(work, names):
+    (work / "2-active/025-dashboard-data/plan.md").write_text(ACTIVE.replace("Ready for agent: yes", ""))
+    ready = work / '1-ready'
+    ready.mkdir(exist_ok=True)
+    for name in names:
+        (ready / f'{name}.md').write_text('# Test\nBlocked by: nothing\n')
+    (work / 'order.md').write_text(''.join(f'{i}. {name}\n' for i, name in enumerate(names, 1)))
+
+
+NAMES = ['012-intro', '018-index', '021-map', '1000-c++']
+
+
+@pytest.mark.parametrize('definition, expected', [
+    (dict(items=['012-readme.md']), ['012-readme.md']),
+    (dict(live=dict(folder='ready', take=1)), ['011-test']),
+])
+def test_sequence_exact_index_names(tmp_path, capsys, definition, expected):
+    work = fixture(tmp_path) / 'work'
+    ready_names(work, ['011-test', '012-readme.md'])
+    write_run(work, dict(batch=definition), [])
+    seq = project_run(work, capsys)
+    assert not seq['diagnostics']
+    assert seq['batches']['batch']['items'] == expected
+
+
+# Generate public names, not filenames. Bias toward extension-like suffixes.
+slug = st.text(st.characters(exclude_characters=' /\\:,').filter(str.isprintable), min_size=1, max_size=16)
+index_name = st.builds('{}-{}{}'.format, st.from_regex(r'[0-9]{3,10}', fullmatch=True), slug, st.sampled_from(['', '.md']))
+occupied = {'001-base', '002-gone', '025-dashboard-data', '030-waiting', '999-new'}
+index_names = st.lists(index_name.filter(lambda name: name not in occupied), min_size=4, max_size=4, unique=True)
+
+
+@settings(max_examples=40, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@example(['000-0.md', '001-0.md', '002-0', '003-0'], [3, 2, 1, 0], 1, [])
+@given(index_names, st.permutations(range(4)), st.integers(0, 2), st.sampled_from([
+    [], [1], ['012'], ['012-'], ['012-a\\b'], ['012-a', '012-a'], ['012-../x'], ['a:012-a']]))
+def test_sequence_membership(tmp_path_factory, capsys, ranked, order, divider, bad):
+    fixed = [ranked[i] for i in order]
+    work = fixture(tmp_path_factory.mktemp('membership')) / 'work'
+    ready_names(work, ranked)
+    batches = dict(saved=dict(items=fixed), next=dict(live=dict(folder='ready', take=2, exclude=[ranked[0]])))
+    steps = [dict(id=f'd{i}', kind='deliver', batch='next', items=[ranked[i]]) for i in (1, 2)]
+    steps.insert(divider, dict(id='pause', kind='break'))
+    write_run(work, batches, steps)
+    seq = project_run(work, capsys)
+    assert seq['status'] == 'ready' and not seq['diagnostics']
+    assert seq['batches'] == dict(saved=dict(mode='fixed', items=fixed), next=dict(mode='live', items=ranked[1:3]))
+    write_run(work, dict(batches, saved=dict(items=bad)), steps)
+    assert_invalid_sequence(project_run(work, capsys))
+    write_run(work, batches, [*steps, dict(id='extra', kind='deliver', batch='next', items=[ranked[1]])])
+    assert_invalid_sequence(project_run(work, capsys))
+
+
+@settings(max_examples=20, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@example(['000-0.md', '001-0', '002-0', '003-0'], '3-done', 1)
+@given(index_names, st.sampled_from(['3-done', '2-active', '1-drafts']), st.integers(0, 2))
+def test_sequence_freeze(tmp_path_factory, capsys, ranked, folder, divider):
+    work = fixture(tmp_path_factory.mktemp('freeze')) / 'work'
+    ready_names(work, ranked)
+    query = dict(live=dict(folder='ready', take=2))
+    batches = dict(fixed=dict(items=ranked[:2]), pinned=query, preview=query)
+    prep = dict(id='prep', kind='plan', batch='pinned')
+    parts = [dict(id=f'd{i}', kind='deliver', batch='pinned', items=[ranked[i]]) for i in range(2)]
+    parts.insert(divider, dict(id='pause', kind='break'))
+    progress = dict(INITIAL, frozen=dict(pinned=ranked[:2]), current=dict(
+        id='prep', assignment=dict(step=prep, batch=query, items=ranked[:2])))
+    write_run(work, batches, [prep, *parts], progress)
+    assert project_run(work, capsys)['status'] == 'running'
+    ready_names(work, ['999-new', *ranked[::-1]])
+    (work / folder).mkdir(exist_ok=True)
+    moved = (work / '1-ready' / (ranked[0] + '.md')).rename(work / folder / (ranked[0] + '.md'))
+    seq = project_run(work, capsys)
+    assert not seq['diagnostics']
+    assert seq['batches'] == dict(fixed=dict(mode='fixed', items=ranked[:2]),
+                                  pinned=dict(mode='frozen', items=ranked[:2]),
+                                  preview=dict(mode='live', items=['999-new', ranked[-1]]))
+    delivery = next(part for part in parts if part['kind'] == 'deliver')
+    revised = [prep, delivery, *[p for p in parts if p != delivery]]
+    progress.update(completed=[dict(progress['current'], outcome='planned')], current=dict(
+        id=delivery['id'], assignment=dict(step=delivery, batch=query, items=ranked[:2])))
+    write_run(work, batches, revised, progress)
+    assert project_run(work, capsys)['status'] == 'running'
+    moved.unlink()
+    seq = project_run(work, capsys)
+    assert {d['id'] for d in seq['diagnostics']} == {'fixed', 'pinned', 'preview'}
+    assert seq['batches']['pinned']['items'] == ranked[:2]
+    progress['current']['assignment']['items'] = ranked[1::-1]
+    write_run(work, batches, revised, progress)
+    assert project_run(work, capsys)['status'] == 'conflict'
+
+
+@settings(max_examples=30, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.lists(st.sampled_from(['a', 'b', 'c']), unique=True), st.booleans(),
+       st.sampled_from(['decision', 'evidence', 'accepted', 'findings', 'id', 'text']))
+def test_sequence_results(tmp_path, capsys, accepted, opted, mutation):
+    work = fixture(tmp_path) / 'work'
+    first = dict(id='one', kind='investigate', text='Check links', acceptAll=opted)
+    second = dict(id='two', kind='investigate', text='Check links')
+    act = {'id': 'fix', 'kind': 'act', 'from': 'one', 'text': 'Plan accepted repairs'}
+    steps = [first, second, act]
+    result = dict(findings=[dict(id=k, text='Fix ' + k) for k in 'abc'], evidence='report',
+                  decision='preapproved' if opted else 'reviewed', accepted=list('abc') if opted else accepted)
+    other = dict(findings=[dict(id='a', text='Different')], evidence='other', decision='reviewed', accepted=[])
+    completed = [dict(id=s['id'], assignment=dict(step=s), outcome='checked') for s in steps[:2]]
+    progress = dict(INITIAL, completed=completed, results=dict(one=result, two=other),
+                    current=dict(id='fix', assignment=dict(step=act, result=result)))
+    write_run(work, {}, steps, progress)
+    seq = project_run(work, capsys)
+    assert seq['status'] == 'running' and seq['progress'] == progress
+    write_run(work, {}, [first, second, {**act, 'from': 'two'}], progress)
+    assert project_run(work, capsys)['status'] == 'conflict'
+    write_run(work, {}, [dict(first, acceptAll=not opted), second, act], progress)
+    assert project_run(work, capsys)['status'] == 'conflict'
+    for wrong in [other, dict(result, findings=other['findings']), dict(result, evidence='changed')]:
+        progress['current']['assignment']['result'] = wrong
+        write_run(work, {}, steps, progress)
+        assert project_run(work, capsys)['status'] == 'conflict'
+    bad = dict(decision='unknown', evidence=' ', accepted=['z'], findings=[*result['findings'], result['findings'][0]],
+               id='BAD', text='')
+    if mutation in ('id', 'text'):
+        result['findings'][0][mutation] = bad[mutation]
+    else:
+        result[mutation] = bad[mutation]
+    progress['current']['assignment']['result'] = result
+    write_run(work, {}, steps, progress)
+    assert_invalid_sequence(project_run(work, capsys))
+
+
+def test_sequence_pending(tmp_path, capsys):
+    work = fixture(tmp_path) / 'work'
+    step = dict(id='check', kind='investigate', text='Check')
+    act = {'id': 'fix', 'kind': 'act', 'from': 'check', 'text': 'Fix'}
+    result = dict(findings=[dict(id='a', text='Repair')], decision='pending', accepted=[], evidence='report')
+    current = dict(id='check', assignment=dict(step=step))
+    progress = dict(INITIAL, current=current, results=dict(check=result))
+    write_run(work, {}, [step, act], progress)
+    assert project_run(work, capsys)['status'] == 'running'
+    progress.update(completed=[dict(current, outcome='done')], current=dict(id='fix', assignment=dict(step=act, result=result)))
+    for decision, ids, opt in [('pending', [], False), ('pending', ['a'], False), ('preapproved', ['a'], False),
+                              ('preapproved', [], True), ('reviewed', ['a', 'a'], False)]:
+        step['acceptAll'] = opt
+        result.update(decision=decision, accepted=ids)
+        write_run(work, {}, [step, act], progress)
+        assert project_run(work, capsys)['status'] in ('invalid', 'conflict')
+
+
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_sequence_published_batch_example(tmp_path, args):
+    work = fixture(tmp_path) / 'work'
+    ready_names(work, NAMES)
+    example = SCRIPT.with_name('work-data.md').read_text().split('```sequence\n')[2].split('```')[0]
+    (work / 'sequence.md').write_text('```sequence\n' + example + '```\n')
+    seq, _ = sequence_payload(tmp_path, *args)
+    assert seq['status'] == 'ready' and not seq['diagnostics']
+    assert seq['batches'] == dict(docs=dict(mode='fixed', items=NAMES[:2]), later=dict(mode='live', items=NAMES[:2]))
+    assert [s['id'] for s in seq['steps']] == ['read', 'prep', 'first', 'pause', 'second', 'links', 'fix', 'finish']
+    # Ambiguity even outside the first N: no trusting a candidate with multiple lifecycle records.
+    duplicate = work / '3-done/1000-c++.md'
+    duplicate.write_text(DONE)
+    seq, _ = sequence_payload(tmp_path, *args)
+    assert seq['status'] == 'ready' and seq['batches']['later']['items'] is None
+    assert [d['id'] for d in seq['diagnostics']] == ['later']
+    duplicate.unlink()
+    (work / '1-ready/012-intro.md').rename(work / '1-ready/012-other.md')
+    seq, data = sequence_payload(tmp_path, *args)
+    assert seq['status'] == 'ready' and data['warnings']
+    assert seq['batches']['docs']['items'] == NAMES[:2] and seq['batches']['later']['items'] is None
+    assert {d['id'] for d in seq['diagnostics']} == {'docs', 'later'}
+
+
+@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.sampled_from(['ready', 'draft']), st.integers(1, 10**30), st.sampled_from([0, -1, 1.5, True, None, '2']),
+       st.sampled_from(['task', 'plan', 'deliver', 'break', 'act']))
+def test_sequence_grammar(tmp_path, capsys, folder, count, bad, kind):
+    work = fixture(tmp_path) / 'work'
+    live = dict(folder=folder, take=count)
+    batches = dict(b=dict(live=live))
+    investigation = dict(id='source', kind='investigate', text='Check')
+    act = {'id': 'fix', 'kind': 'act', 'from': 'source', 'text': 'Fix'}
+    write_run(work, batches, [investigation, act])
+    seq = project_run(work, capsys)
+    assert seq['status'] == 'ready' and seq['batches']['b']['items'] is None
+    assert [d['id'] for d in seq['diagnostics']] == ['b']
+    for query in [dict(live, take=bad), dict(live, folder='active'), dict(live, exclude=[bad]), dict(live, other=0)]:
+        write_run(work, dict(b=dict(live=query)), [])
+        assert_invalid_sequence(WORK_INDEX.read_sequence(work / 'sequence.md'))
+    wrong = dict(id='wrong', kind=kind, text='Wrong', acceptAll=True)
+    if kind in ('plan', 'deliver'):
+        wrong['batch'] = 'b'
+    if kind == 'act':
+        wrong['from'] = 'source'
+    write_run(work, batches, [investigation, wrong])
+    assert_invalid_sequence(WORK_INDEX.read_sequence(work / 'sequence.md'))
+
+
+def test_sequence_grammar_invalid_steps(tmp_path, capsys):
+    work = fixture(tmp_path) / 'work'
+    batches = dict(b=dict(live=dict(folder='ready', take=1)))
+    investigation = dict(id='source', kind='investigate', text='Check')
+    act = {'id': 'fix', 'kind': 'act', 'from': 'source', 'text': 'Fix'}
+    for steps in [[dict(investigation, acceptAll=1)], [act, investigation],
+                  [dict(investigation, kind='task'), act], [act], [dict(act, **{'from': 'fix'})],
+                  [dict(id='prep', kind='plan', batch='missing')]]:
+        write_run(work, batches, steps)
+        assert_invalid_sequence(project_run(work, capsys))
+
+
+def test_sequence_partition_errors(tmp_path, capsys):
+    work = fixture(tmp_path) / 'work'
+    batch = dict(b=dict(items=NAMES[:2]))
+    for parts in [[None, None], [None, NAMES[:1]], [[]], [NAMES[:1]], [NAMES[1:3]], [NAMES[:1], NAMES[:1]]]:
+        steps = [dict(id=str(i), kind='deliver', batch='b') for i in range(len(parts))]
+        for step, part in zip(steps, parts):
+            if part is not None:
+                step['items'] = part
+        write_run(work, batch, steps)
+        assert_invalid_sequence(project_run(work, capsys))
+    write_run(work, dict(b=dict(items=NAMES, live=dict(folder='ready', take=1))), [])
+    assert_invalid_sequence(project_run(work, capsys))
+
+
+def test_sequence_preview_budget(tmp_path, capsys, monkeypatch):
+    work = fixture(tmp_path) / 'work'
+    ready_names(work, NAMES)
+    query = dict(live=dict(folder='ready', take=2))
+    write_run(work, dict(a=query, b=query), [])
+    monkeypatch.setattr(WORK_INDEX, 'MAX_PREVIEW_BYTES', 128)
+    assert_invalid_sequence(project_run(work, capsys))

@@ -50,20 +50,50 @@ Paste this into `work/sequence.md`:
 
 Use UTF-8 Markdown with LF or CRLF, at most 2 MiB (2,097,152 bytes) including prose and progress. Larger files are invalid with both revisions null: the reader stops before hashing an incomplete source. Writers must treat this as unknown state, not absence, and keep the entire replacement within the limit. Surrounding prose is ignored. Reserve fence lines for exactly one `sequence` block followed optionally by one `progress` block, each opened and closed on lines exactly as above (no indentation, trailing spaces, extra backticks or tilde fences). Each body is a single JSON object. Duplicate keys, extra or missing fields and unknown versions are invalid.
 
-This reader supports integer `version` 1, empty `batches` and an ordered `steps` array (possibly empty). Each step has a unique stable `id` matching `[a-z0-9]+(-[a-z0-9]+)*`, a `kind` of `task` or `break`, and nonblank string `text` (optional for a break). Keep IDs when reordering or editing; do not recycle them. Other kinds, nonempty batches and continuation state beyond acknowledgement are unsupported and reported as invalid, not ignored.
+A complete example with named work:
 
-Without a progress block the reader supplies this initial state. If supplied, use this complete object; only `seen` may differ, containing a previously acknowledged plan hash. Acknowledgement does not mark a step complete.
+```sequence
+{"version":1,"batches":{"docs":{"items":["012-intro","018-index"]},"later":{"live":{"folder":"ready","take":2,"exclude":["021-map"]}}},
+ "steps":[
+  {"id":"read","kind":"task","text":"Read handoffs"},
+  {"id":"prep","kind":"plan","batch":"docs"},
+  {"id":"first","kind":"deliver","batch":"docs","items":["012-intro"]},
+  {"id":"pause","kind":"break"},
+  {"id":"second","kind":"deliver","batch":"docs","items":["018-index"]},
+  {"id":"links","kind":"investigate","text":"Check links"},
+  {"id":"fix","kind":"act","from":"links","text":"Plan accepted repairs"},
+  {"id":"finish","kind":"deliver","batch":"later"}]}
+```
+
+Use integer `version` 1, a `batches` object and an ordered `steps` array (both may be empty). Step IDs and batch keys are unique within their own namespace and match `[a-z0-9]+(-[a-z0-9]+)*`. Keep IDs when reordering or editing; do not recycle them. Every step requires `id` and `kind`. Supply nonblank string `text` for `task`, `investigate` and `act`; optional but nonblank elsewhere. The only other fields are:
+
+- `task` and `break`: none. A break does not split a batch implicitly.
+- `plan` and `deliver`: required `batch` key. Plan alone is fine. One delivery without `items` takes the whole batch. Otherwise every delivery has a nonempty `items` list; together they must partition membership without overlaps, outsiders or omissions, even across breaks. A live partition must match the preview, then the frozen list. When preview is unavailable only count, exclusions and distinctness can be checked; revalidate before use.
+- `investigate`: optional boolean `acceptAll`, default false, scoped to this ID only. `act`: required `from` naming an earlier investigation by ID, never by title.
+
+Each batch has exactly one field:
+
+- `items`: ordered, nonempty, distinct local index `name` strings, not paths, filenames, numbers or qualified references. Use at least three ASCII digits, a dash and a nonempty printable suffix without whitespace, slash, backslash, colon or comma. Copy `name` exactly, including a trailing `.md` if present in the index. Fixed membership retains those names and order after moves, closure or reranking. Missing or ambiguous names get a batch diagnostic, never a substitution by number.
+- `live`: object with `folder` (`draft` or `ready`), `take` (positive integer) and optional `exclude` (distinct names as above, may be empty). Filter by folder and exclusion, then take the first N in ascending public rank. Missing ranks, ambiguous candidates or too few names leave the preview null with a batch diagnostic. Never filter by eligibility: check current item state and external dependency evidence separately. A foreign wait cannot change selection. The first assigned plan or delivery freezes the query and full ordered names together, even for a subset. Frozen names behave like fixed names thereafter.
+
+Without a progress block the reader supplies this initial state. If supplied, use this complete object; `seen` is null or a previously acknowledged plan hash. Acknowledgement does not mark a step complete.
 
 ```progress
 {"seen":null,"completed":[],"current":null,"frozen":{},"results":{},"stop":null,"suggestions":{}}
 ```
 
+The reader supports these assignment and result records. It does not write progress, decide findings, authenticate consent or run work. Keep `stop` null and `suggestions` empty; unsupported state is invalid.
+
+- `completed` is an ordered prefix of `{id,assignment,outcome}` records with nonblank evidence in `outcome`. `current` is null or the immediately following `{id,assignment}`. Store the exact step object as `assignment.step`, not just the title. For `plan` and `deliver` include `assignment.batch` (the exact definition object) and `assignment.items` (the full ordered list, not the delivery subset). `frozen` maps each assigned live key, and only those keys, to that same ordered list. Never refresh it from a later rank.
+- `results` maps assigned investigation IDs to `{findings,decision,accepted,evidence}`. `findings` is an array of `{id,text}` with locally unique IDs using the step ID syntax and nonblank text. `evidence` is nonblank text. `accepted` is an array of distinct finding IDs from that result. `pending` permits none and cannot complete; `reviewed` permits any subset including none; `preapproved` requires the original `acceptAll:true` and every finding ID. A completed investigation requires a resolved result. For `act` include that exact source result as `assignment.result`. An empty acceptance implies no action. Recheck evidence independently: a single file cannot detect a consistent rewrite of all copies of history.
+- The reader limits live preview expansion to 8 MiB per document, charging 32 bytes plus the ASCII-escaped JSON string length for each candidate added, even if a later shortage discards that list. Excess expansion is invalid, not a truncated selection.
+
 For a present file `sequence` has these fields:
 
 - `revision`: lowercase hexadecimal SHA-256 of all file bytes, including prose. `planRevision`: the same hash over only the bytes after the opening sequence line ending and before the first backtick of the closing line. Include all whitespace and the final line ending; do not normalize or reserialize.
 - `plan` and `progress`: the authored plan and supplied or initial progress. `pending` is true if `seen` is null or differs from `planRevision`.
-- `status`: `ready` for a supported plan. `steps` lists `{id,status}` in authored order, all `upcoming`. `batches` is `{}`. `diagnostics` is `[]`.
-- For unreadable, malformed or unsupported input, including a symlink or nonregular file, `status` is `invalid`. `diagnostics` contains `{id,message}` entries (`id` may be null). Hashes are null when unavailable. `plan`, `progress`, `pending` and `batches` are null and `steps` is empty. Ordinary item data remains available and JSON still exits successfully.
+- `status`: `ready` for a supported plan or `running` with a current assignment. `steps` lists `{id,status}` in authored order (`completed`, `current`, `upcoming`). `batches` maps each key to `{mode,items}` with mode `fixed`, `live` or `frozen` and ordered names or null for an unavailable live preview. `diagnostics` lists `{id,message}` for affected batches without invalidating unrelated steps. Do not use a diagnosed batch until reconciled.
+- For unreadable, malformed or unsupported input, including a symlink or nonregular file, `status` is `invalid`. Inconsistent saved assignments, bindings or frozen records instead report `conflict`. In either case `diagnostics` contains `{id,message}` entries (`id` may be null). Hashes are null when unavailable. `plan`, `progress`, `pending` and `batches` are null and `steps` is empty. Ordinary item data remains available and JSON still exits successfully.
 
 ## Ideas (`ideas`)
 
