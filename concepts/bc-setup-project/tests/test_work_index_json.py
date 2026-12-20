@@ -1083,7 +1083,7 @@ def test_sequence_exact_index_names(tmp_path, capsys, definition, expected):
 
 
 # Generate public names, not filenames. Bias toward extension-like suffixes.
-slug = st.text(st.characters(exclude_characters=' /\\:,').filter(str.isprintable), min_size=1, max_size=16)
+slug = st.text(st.characters(exclude_characters=' /\\:,', exclude_categories=('C', 'Z')), min_size=1, max_size=16)
 index_name = st.builds('{}-{}{}'.format, st.from_regex(r'[0-9]{3,10}', fullmatch=True), slug, st.sampled_from(['', '.md']))
 occupied = {'001-base', '002-gone', '025-dashboard-data', '030-waiting', '999-new'}
 index_names = st.lists(index_name.filter(lambda name: name not in occupied), min_size=4, max_size=4, unique=True)

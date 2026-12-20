@@ -120,6 +120,10 @@ The file contains data, not proof of authorization. `seen` acknowledges the plan
   Gate: pass 181 targeted checks at 15efd322 2026-12-20
   Review: approved by spec 2026-12-20
   Review: approved by standards 2026-12-20
+  Gate: fail membership generator filtering at 1e8eef29 2026-12-20
+  Gate: pass 12 targeted checks including failing seed at 1e8eef29 2026-12-20
+  Review: approved by spec 2026-12-20
+  Review: approved by standards 2026-12-20
 
 ## Schedule
 

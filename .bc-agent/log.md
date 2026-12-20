@@ -3578,3 +3578,6 @@ Item 309: aligned scaffold and migration, slicing, planning, sync and live claim
 ## [2026-12-20] implement | Sequence progress and handoffs
 Item 305: validated protected assignments, advice and stops, published v1 client examples and edit protocol, refreshed the installed reader. Reference accuracy: 181 targeted tests passed; no continuation writes.
 Relationship check: both JSON modes preserve ordinary item, dependency, history and ideas data in replay; planner, delivery, sync, closure checks and scaffold contracts unchanged.
+
+## [2026-12-20] test | Sequence name generation
+Generate printable characters directly instead of discarding random Unicode draws. The failing membership seed and three other runs passed without changing the domain or suppressing health checks.
