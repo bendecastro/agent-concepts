@@ -5,6 +5,7 @@ Done when: An explicit continuation follows the project Sequence to the next bre
 Stage: next
 Blocked by: 305-project-work-sequence
 Kind: concept
+Held by: pi 01a293f2 since 2026-12-20 17:43 UTC
 Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.
 Planned: bc-draft-to-ready 2026-12-20
 Plan review: Claude Opus 5.5 approved original; Astra reviewer approved dependency amendment
