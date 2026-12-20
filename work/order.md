@@ -28,5 +28,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 293-offloaded-gate-skips-host-deploy-checks
 6. 296-survey-mode-misses
 6. 302-review-loop-stop-on-weaker-models
+6. 304-design-interfaces-like-ben
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers
