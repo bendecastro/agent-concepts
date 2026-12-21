@@ -166,6 +166,7 @@
       "bc-tdd"
     ],
     "bc-tdd": [
+      "bc-codebase-design",
       "bc-safe-runs"
     ],
     "bc-teach": [],

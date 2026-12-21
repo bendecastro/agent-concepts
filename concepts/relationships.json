@@ -341,6 +341,15 @@
     },
     {
       "from": "bc-tdd",
+      "to": "bc-codebase-design",
+      "relation": "loads",
+      "required": true,
+      "when": "planning a change",
+      "source": "concepts/bc-tdd/body/SKILL.md",
+      "reason": "Planning runs bc-codebase-design for the vocabulary and testability checks."
+    },
+    {
+      "from": "bc-tdd",
       "to": "bc-diagnosing-bugs",
       "relation": "hands_off",
       "required": true,

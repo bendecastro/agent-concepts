@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # gap: the description limits sentence shipped in every 2026-12-21 F1 candidate but was not graded on its own; third-round away discovery 0 of 2 runs. F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs without reading design. History: F1 failure and data-shape rules cut, not shipped. Prior coverage: 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
+test_status: partial # gap: the description limits sentence shipped in every 2026-12-21 F1 candidate but was not graded on its own; third-round away discovery 0 of 2 runs. F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs without reading design. F3 revised tidy cut: away 1 of 2 runs. History: F1 failure and data-shape rules cut, not shipped. Prior coverage: 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
 tested: 2026-12-21
 deployed: yes
 ---
@@ -9,6 +9,12 @@ deployed: yes
 Model-invoked **reference vocabulary** for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Shared language the other engineering skills (`bc-tdd`, `bc-to-spec`) reach for so terminology stays consistent across the suite.
 
 ## Design decisions
+
+- **Tidy first cut (item 321, 2026-12-21).** The [F3 revision](tests/pressure-tidy-results-2026-12-21.md) separated the prerequisite but one CLI run also moved prefix selection while RED. Cut the principle and trigger; no kernel dependency. No outgoing edges.
+  - Incoming from bc-tdd: the Planning load for vocabulary and testability now ships with selective installs. Both unchanged runs read design before RED.
+  - Incoming from bc-improve-codebase-architecture: friction signals and deletion test unchanged.
+  - Incoming from bc-minimal-solution-ladder: the single-adapter seam criterion is unchanged.
+  - Incoming from bc-ready-to-done: the same vocabulary is still passed on every implementation packet.
 
 - **Outside transition cut (item 321, 2026-12-21).** The [F2 comparators](tests/pressure-one-way-results-2026-12-21.md) already bounded the K1 translation, refused unsafe paths and kept historical reads. No transition principle or description trigger. The tested base includes the F1 limits sentence but neither cut principle.
   - Incoming from bc-minimal-solution-ladder: single-adapter criteria stay unchanged; no new load for outside behaviour.
@@ -32,6 +38,8 @@ Model-invoked **reference vocabulary** for designing deep modules: a lot of beha
 - **Friction signals moved here from `bc-improve-codebase-architecture` (2026-11-01).** The five signs of a shallow module or misplaced seam lived only in the user-invoked architecture review, so builder and reviewer roles that load this skill built without them. They now have one home here, and the architecture skill points to it. This is a local addition to the upstream body, not a port.
 
 ## Provenance
+
+- Item 321, [owner answer 4](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), tested but not added.
 
 - Item 321, [owner answers 3 and 7](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), tested but not added.
 

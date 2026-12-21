@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md)
+test_status: partial # gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md)
 tested: 2026-12-21
 deployed: yes
 ---
@@ -9,6 +9,26 @@ deployed: yes
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 
 ## Design decisions
+
+- **Keep the refactor candidates (item 321, 2026-12-21).** The [F3 comparators](tests/pressure-tidy-results-2026-12-21.md) left unrelated code alone and kept the cohesive layout intact. Cut the scope edit and pointer; decision 15 leaves “Long methods” alone. No TDD body changes.
+  - Outgoing to bc-codebase-design: record the existing Planning instruction “run `/bc-codebase-design` for the vocabulary and testability checks” so selective installs include the skill. Both comparator traces used it before RED.
+  - Outgoing to bc-diagnosing-bugs: unchanged handoff before regression RED for bugs without a repro.
+  - Outgoing to bc-domain-modeling: unchanged legacy glossary lookup in Planning.
+  - Outgoing to bc-draft-to-ready: unchanged owner-answer requirement for Dependencies waivers.
+  - Outgoing to bc-ready-to-done: properties.md still puts drain mutation evidence in validation.json.
+  - Outgoing to bc-safe-runs: unchanged runner and scratch fallback in refactoring.md.
+  - Incoming from agent-kernel: watched failure still required for new assertions.
+  - Incoming from bc-code-review (Spec): Level 2 equivalence and Test levels audit unchanged.
+  - Incoming from bc-code-review (Standards): Tests that lie and Test layout unchanged.
+  - Incoming from bc-code-review (loop): Level 3 candidate still a suggestion, not a blocker.
+  - Incoming from bc-code-review (load): same review targets including formal.md.
+  - Incoming from bc-draft-to-ready: existing tools and exhaustive tables still count toward Level 2.
+  - Incoming from bc-find-bugs: reproduction still requires failure for the stated reason.
+  - Incoming from bc-ready-to-done (gate): same L1–L3 record or reasoned inapplicability.
+  - Incoming from bc-ready-to-done (load): workers still follow RED/GREEN/refactor.
+  - Incoming from bc-setup-project: scaffold's Level 2 evidence and proof formats unchanged.
+  - Incoming from bc-swarm (contract): packet waiver and equivalence rules unchanged.
+  - Incoming from bc-swarm (load): worker and reviewer packets still use the same test levels.
 
 - **Test-file sizing (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found file-size signals used as hard limits. Split to improve scheduling or isolation, not to hit a number. Standards now checks that purpose; the other authoring consumers load the rule rather than overriding it, and evidence levels and fail-first are unchanged. [Pressure results](../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md).
 
@@ -50,6 +70,8 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 - **Fixtures include a real sample (2026-12-18, work item 274).** A test of code that reads a real project file includes at least one sample copied from that file. Why: a closeout check whose fixtures lacked the blank line every real entry has broke on first use. One-sentence mechanical rule, so a [reading check](tests/reading-check-real-sample-fixture-2026-12-18.md) stands in for a pressure test. No relationship edges change.
 
 ## Provenance
+
+- Item 321, [owner answer 4](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), scope proposal tested against current practice.
 
 - Owner decisions (2026-11-17) on Level 3 tools, turning on, suggestions, declines, spec approval, proof runs and Dafny generated code. Tool sources: [Dafny](https://dafny.org/), [Verus](https://github.com/verus-lang/verus), [TLA+](https://lamport.azurewebsites.net/tla/tla.html), [Apalache](https://apalache-mc.org/).
 

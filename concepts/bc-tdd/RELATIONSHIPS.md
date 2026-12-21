@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-codebase-design` — required, when planning a change.
+  Planning runs bc-codebase-design for the vocabulary and testability checks.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - hands off to `bc-diagnosing-bugs` — required, when bugs without a tight repro.
   Diagnosis belongs to bc-diagnosing-bugs before the regression-test RED/GREEN cycle.
   Source: [body/SKILL.md](body/SKILL.md)

@@ -15,6 +15,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-ready-to-done` runs the work-index check and any project lint on a clean copy of the closeout commit before pushing.
 - `bc-ready-to-done` now passes `bc-codebase-design` on every implementation packet.
 - `bc-codebase-design` clarifies which skill covers visual design, testing and solution size.
+- Installing `bc-tdd` now also installs `bc-codebase-design`, which its Planning step already runs.
 - `bc-self-improve`: a picked proposal that becomes later work is filed as a draft, with its evidence written into the draft, and is no longer planned in the same session. The skill does this filing itself and no longer loads `bc-file-findings`.
 - `bc-code-review`: when a diff hides, delays, gates or downgrades a warning or other signal of a harm, the Spec reviewer lists the states where the harm is near while the signal is now silent or weaker, and blocks on one that signalled before and the spec does not accept.
 - `bc-setup-project` and `bc-draft-to-ready`: one `work_index.py --check` run now names every closeout record an item lacks and where it goes (an indented line in a step's Notes), including that the latest `Review:` must be an approval, and map mode runs that check with a map's move to work-done staged and commits the move only once it passes.

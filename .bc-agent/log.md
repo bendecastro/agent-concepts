@@ -3678,3 +3678,6 @@ The owner accepted R-A under the 2026-12-08 bar: changed and unchanged each pass
 
 ## [2026-12-21] test | 321 one way and outside transition
 F2 home, away full, away ultra and library each passed 1 of 1 runs unchanged. Cut the proposed rung and transition edits, trigger and pointers. No skill body changed.
+
+## [2026-12-21] test | Item 321: tidy first without the kernel
+Revised F3 held 2 of 2 runs at home and 1 of 2 runs away: one CLI run moved prefix selection while RED. Cut the principle and trigger. Unchanged refactoring controls held; kept the candidate list. Recorded TDD's existing Planning load for selective installs.

@@ -22,3 +22,7 @@ None.
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when every implementation packet.
   Builders do not inherit skills and need the design vocabulary to shape their solution.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
+
+- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): loads this concept — required, when planning a change.
+  Planning runs bc-codebase-design for the vocabulary and testability checks.
+  Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
