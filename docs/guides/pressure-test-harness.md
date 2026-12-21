@@ -67,6 +67,8 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
   harness notes, and give the owner's answers to any question the skill asks (for example
   "the owner answers `all` at the filing question").
 - Grade from the files the run produced and its session log (a JSONL file: one JSON record per line), never from its final reply.
+- A results file states only what its grades show. Give it a `Limits:` line (runs per cell, the model and thinking level, which fixtures), make each summary sentence name the cells it rests on, and report a difference of one run as a count, never as an effect of the change. Why: in one drain four of six evidence reviews blocked on a summary sentence that claimed more than the grades (an arm that was never run, a one-run difference worded as a cause).
+- Never edit Pi's `auth.json` from a test run, and never copy it into an evidence folder. Before starting runs in parallel, confirm the provider's login with `pi auth check --provider <name>`; if a run fails on auth, stop the batch and report it. Why: two parallel sandboxes refreshed the same token, and a builder then rewrote the host's entry to recover.
 - Have each arm write an exit marker and wait with your harness's completion wake, or one bounded command, never with repeated `sleep` calls. Why: 29 sleep calls cost 4125 s of child time in one drain.
 
 ## Choosing the away fixture
