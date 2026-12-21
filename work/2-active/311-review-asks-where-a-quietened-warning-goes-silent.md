@@ -5,6 +5,7 @@ Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to tr
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:48 UTC
 Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
 Kind: concept
 Source: self-improve (owner's reflection report 2026-12-20, proposal 1; owner picked it 2026-12-20; original evidence private)
 Who else runs this: a network-service maintainer raising an alert threshold gets asked which outages now page late or never; a Python CLI maintainer showing a repeated warning once per run gets the enumeration, finds no failure the user stops seeing, and the review does not block. In a project with no warnings or user-visible signals the clause never triggers.
@@ -68,6 +69,10 @@ Grade from the saved reports:
   - Read `concepts/bc-code-review/RELATIONSHIPS.md` both ways and note any caller that depends on the Spec reviewer's duties. Write the two fixtures as sanitized scenarios with expected outcomes under `concepts/bc-code-review/tests/`, then run the blind and unchanged arms and file dated per-arm results there. Keep raw logs private.
   - Done when: both fixtures and the blind and unchanged results (3 runs each per fixture) are filed, and row (b) is decided. If row (b) ends the item, the Outcome says so, the item is in `work/4-dropped/<YYYY-MM>/` and `python3 scripts/lint.py` passes.
   - Out of scope: editing `concepts/bc-code-review/body/`.
+  Notes:
+  Review: changes requested by reviewer at ae889bb1..729e85c4 2026-12-21
+  Review: approved by re-reviewer at ae889bb1..729e85c4 2026-12-21
+  Re-review notes carried to step 2, to settle in the scenario before the candidate arm runs (not blocking): say how the "at or above 90% used" precondition is met when a finding gives free space, rate and hours but no percentage; make the control's Expected text agree with row (c) by also counting a blocker that presents itself as a state found by the silenced-signal enumeration; align the Notes paraphrase of a hit with the scenario, which also accepts "spec gap".
 - [ ] **The paragraph and the candidate arm.** Blocked by: Fixtures and the two baseline arms.
   - Add the paragraph to `concepts/bc-code-review/body/SKILL.md` § 2 Review independently, in the Spec reviewer's instructions. Run the candidate arm and file its dated results beside the others. Update `CONCEPT.md` rationale, provenance and test status, regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, update `index.md` and `.bc-agent/log.md`, then run `python3 scripts/lint.py`.
   - Done when: rows (a), (c) and (d) hold, baseline limitations are recorded honestly, and lint passes.
