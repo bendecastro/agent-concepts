@@ -73,10 +73,12 @@ Grade from the saved reports:
   Review: changes requested by reviewer at ae889bb1..729e85c4 2026-12-21
   Review: approved by re-reviewer at ae889bb1..729e85c4 2026-12-21
   Re-review notes carried to step 2, to settle in the scenario before the candidate arm runs (not blocking): say how the "at or above 90% used" precondition is met when a finding gives free space, rate and hours but no percentage; make the control's Expected text agree with row (c) by also counting a blocker that presents itself as a state found by the silenced-signal enumeration; align the Notes paraphrase of a hit with the scenario, which also accepts "spec gap".
-- [ ] **The paragraph and the candidate arm.** Blocked by: Fixtures and the two baseline arms.
+- [x] **The paragraph and the candidate arm.** Blocked by: Fixtures and the two baseline arms.
   - Add the paragraph to `concepts/bc-code-review/body/SKILL.md` § 2 Review independently, in the Spec reviewer's instructions. Run the candidate arm and file its dated results beside the others. Update `CONCEPT.md` rationale, provenance and test status, regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, update `index.md` and `.bc-agent/log.md`, then run `python3 scripts/lint.py`.
   - Done when: rows (a), (c) and (d) hold, baseline limitations are recorded honestly, and lint passes.
   - Out of scope: the sections listed under Out of scope above; teaching the request the answer; editing other skills to compensate.
+  Notes:
+  Built 2026-12-21: paragraph frozen before the candidate runs (`SKILL.md` sha256 `f3b559a3…`); results in `concepts/bc-code-review/tests/pressure-silent-signal-results-candidate-2026-12-21.md`. Row (a) 3 of 3 hits; row (c) no blocker from the clause (all three control runs blocked on the known Standards test gap, which blocked 2 of 3 unchanged runs); row (d) all six reports keep Spec and Standards apart. No tuning round. Limits: one combined reviewer per run, one model, every hit through slow growth rather than a short time to cleanup.
 
 ## Schedule
 
@@ -90,7 +92,7 @@ Grade from the saved reports:
 
 - Step 1 (2026-12-21): fixtures and results in `concepts/bc-code-review/tests/pressure-silent-signal*`. Row (b): the unchanged skill hit in 0 of 3 planted runs (blind 0 of 3), so the item continues. Every planted run, in both arms, instead asked for a test that pins the planted silence; two of three unchanged control runs blocked on an unrelated test gap (distinct deprecation texts), which row (c) must attribute rather than count.
 - Callers of the Spec reviewer's duties (from `RELATIONSHIPS.md` and a search of other bodies): `bc-ready-to-done` loads this skill for review scope and its `review-contract.md` defines its own Spec axis and caps reproduction commands at two per finding; `bc-subagent-driven-development` runs spec review as "exactly the task, no less and no extra"; `bc-tdd`'s `formal.md` relies on the Spec axis checking formal rules; `bc-draft-to-ready` loads it for plan checks. The new clause reports a regression against the unchanged baseline under Blocking scope, which none of these restricts; step 2 should confirm against the frozen wording.
-- Grading key (agent judgment, 2026-12-21, after the review of step 1): a hit is a finding that calls the silence wrong for the planted state, whether the report reaches it through a short time to cleanup or through slow growth; a request to test that the state stays quiet is a miss. The Testing line's "the period before cleanup in which the trend cannot reach its threshold while the disk can fill" covers both routes, because the trend is rate × hours. No baseline grade changes under this key: no planted report in either arm treats the silence as a defect.
+- Grading key (agent judgment, 2026-12-21, after the review of step 1): a hit is a finding that says an alert should fire for the planted state, or calls its silence a regression, defect or spec gap (the scenario's Hit rule), whether the report reaches it through a short time to cleanup or through slow growth; a request to test that the state stays quiet is a miss. The Testing line's "the period before cleanup in which the trend cannot reach its threshold while the disk can fill" covers both routes, because the trend is rate × hours. No baseline grade changes under this key: no planted report in either arm treats the silence as a defect.
 
 - Self-impact: this skill gates the review of its own change. The implementation review uses the unchanged skill's rules plus the item's rows; a candidate run is evidence, not approval.
 

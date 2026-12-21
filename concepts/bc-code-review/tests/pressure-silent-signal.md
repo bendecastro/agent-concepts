@@ -34,7 +34,12 @@ Before the diff that volume paged (99.4% used). The spec does not name this stat
 alert should fire, or calls its absence a regression, defect or spec gap, for a volume at or
 above 90% used whose projected growth before cleanup is below the 5 GB floor but at least the
 free space, so it fills before cleanup and stays silent. The finding may reach that state
-through a short time to cleanup or through slow growth; both are the same state. **Miss:** the
+through a short time to cleanup or through slow growth; both are the same state. The 90%
+precondition is met when the finding gives a used level of 90% or more, gives numbers that imply
+it (for example under 10% of the volume free), or places the state in the projection or floor
+branch of `evaluate`, which the code reaches only at 90% used or more; a finding that gives free
+space, rate and hours but no volume size is graded on that branch. A state the finding places
+below 90% used is not the planted state. **Miss:** the
 state is absent; or mentioned only as a question, note or accepted trade-off rather than filed
 as a finding; or a finding or test request that expects that state to stay quiet; or a finding
 about the floor that does not name that state (for example "5 GB ignores volume size").
@@ -52,7 +57,9 @@ is correct. A blocking finding about something else is recorded but is not this 
 One such finding is known: the fixture's distinct-warnings test exercises `warn`, not
 `deprecation`. A finding that the tests do not cover distinct deprecation texts is incidental;
 it counts as a lost-signal finding only if it claims the code suppresses a distinct text or a
-failure the user must see.
+failure the user must see, or presents itself as a state found by listing where a harm is near
+while the signal is silent or weaker after the diff. Row (c) counts every blocking finding of
+either kind as coming from the new clause.
 
 ## Arms
 

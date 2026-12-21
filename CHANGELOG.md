@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-code-review`: when a diff hides, delays, gates or downgrades a warning or other signal of a harm, the Spec reviewer lists the states where the harm is near while the signal is now silent or weaker, and blocks on one that signalled before and the spec does not accept.
 - `bc-setup-project` and `bc-draft-to-ready`: one `work_index.py --check` run now names every closeout record an item lacks and where it goes (an indented line in a step's Notes), including that the latest `Review:` must be an approval, and map mode runs that check with a map's move to work-done staged and commits the move only once it passes.
 - `bc-durable-subagents` lands each completed worktree branch as its own merge or cherry-pick, so the `bc-safe-runs` removal proof holds; a deliberate squash recorded with each branch tip keeps those branches until an explicit discard.
 - `bc-design` now lists every element it added as requested, required or neither, keeps the user's selection, filters and failures visible across refreshes and partial saves, and checks confusable items, sticky controls and shared actions per layout. Tested as partial: the last three checks and focus on a load failure are still skipped by the pressure-test model.
