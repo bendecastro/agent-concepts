@@ -23,3 +23,4 @@ Open design question for planning: what happens to the learning and hybrid arche
 
 ## Outcome
 
+Dropped 2026-12-21: the owner decided to keep `bc-teach` public ("actually let's leave the teach skill in"), about ten minutes after filing and before any plan was written. Nothing remains to do. The edge list above stays as a record of what a later move would have to unpick.
