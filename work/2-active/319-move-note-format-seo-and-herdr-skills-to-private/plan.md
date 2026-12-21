@@ -34,7 +34,7 @@ Shell names used in the checks:
   Review: approved by bc-drain-reviewer 2026-12-21
   Gate: pass no code gate needed at 43751f9d 2026-12-21
 
-- [ ] Copy the five concepts and their raw sources into the private layer, then redeploy on the build machine
+- [x] Copy the five concepts and their raw sources into the private layer, then redeploy on the build machine
   Blocked by: Review the state model
   Covers: user stories 4, 5, 6
   Who runs it: the integrating session on the build machine, in the main checkout, not a worktree worker: it writes outside this repository, into the git repository that holds `~/.config/agent-concepts` (find it with `readlink -f ~/.config/agent-concepts`). Before writing there, check for live sessions working in that repository, as the owner's instructions require before writing to a repository, and read its `AGENTS.md` (the owner's private note for this item quotes the rules that apply).
@@ -54,8 +54,10 @@ Shell names used in the checks:
     - On the build machine, the link-check loop above prints nothing.
     - `python3 scripts/lint.py` in this repository reports 0 ERROR ("deploy symlink for local concept points outside concepts/" warnings are expected for the four `bc-` names, one per deploy folder, until the public folders go; lint warns only for link names that match a folder in `concepts/`, so the aliases raise none).
   Out of scope: any change to this repository except this item's tick and result lines; changing any skill body; pushing the private repository (its `AGENTS.md` forbids pushing a commit range that touches the agent-concepts folder under rule-based authorization — ask first).
+  Result (driver, 2026-12-21): private commit `adad0bc` (66 paths, all under the five concept folders and the three raw-source folders; not pushed); the four concept folders differ from the public ones only by the four link rewrites; raw-source folders identical; herdr body hash unchanged; the private repository's earlier drift is untouched; deploy printed the override NOTE for the four `bc-` names; the link-check loop printed nothing; lint 0 ERROR. One check differs from its wording: `rg 'states no licence|ships no skill file'` over the private herdr folder still matches two lines of the copied 2026-12-18 results file, which quote the disproved claims as failures; that file is evidence and was copied unedited, and `CONCEPT.md` holds neither phrase (agent decision).
+  Gate: pass no code gate needed at 5f63dfe0 2026-12-21
 
-- [ ] Redeploy on the owner's other machines
+- [x] Redeploy on the owner's other machines
   Blocked by: Copy the five concepts and their raw sources into the private layer, then redeploy on the build machine
   Covers: user story 4
   Who runs it: the integrating session on the build machine, over SSH to each of the owner's other machines, before the next step's deletion commit exists. The owner's private note for this item, if present, lists the machines, their SSH aliases, checkout paths and SHA-256 command; without it, add `Needs owner: list the machines this item must redeploy on` and stop. Requirements decision 10 records why this runs on the owner's machines and why it does not pull.
@@ -67,6 +69,8 @@ Shell names used in the checks:
     - `find -H ~/.claude/skills ~/.pi/agent/skills ~/.agents/skills -maxdepth 1 -name '*sync-conflict*'` prints nothing (the synced skill folder received the same links from several machines; a conflict copy means two writes disagreed).
   If a machine cannot be reached (agent decision by the parent session, 2026-12-21; requirements decision 11): leave this step unticked, record the machine's name, date and error in the owner's private note, and add to the header `Needs owner: one of the owner's machines (named in the owner's private note for this item) could not be reached for the step "Redeploy on the owner's other machines"; on it, run python3 scripts/deploy-local-skills.py from its agent-concepts checkout without pulling, then tell the integrating session to re-run this step's checks`. The next step does not start and nothing is deleted until every machine passes.
   Out of scope: pulling, committing or pushing on the other machines; removing the old alias links (they keep working, pointing at the private bodies; requirements decision 3).
+  Result (driver, 2026-12-21): on both other machines the four body hashes equalled the build machine's before deploying; the deploy ran from each machine's unchanged checkout (`a98891f3`, still clean); the link-check loop and the sync-conflict search printed nothing on both and once more on the build machine.
+  Gate: pass no code gate needed at 5f63dfe0 2026-12-21
 
 - [ ] Remove the five concepts from the public repository
   Blocked by: Redeploy on the owner's other machines
