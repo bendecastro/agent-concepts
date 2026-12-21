@@ -11,10 +11,12 @@ Who else runs this: a Python package maintainer who reflects on a session and pi
 Planned: bc-draft-to-ready 2026-12-21
 Dependencies: none new
 Planned by: claude-code · claude-fable-5-2
+Built by: claude-code · claude-fable-5-2
+Reviewed by: claude-code · claude-opus-5-5:high
 Weight: reflection items stop costing a planning pass before the owner has decided they are worth one → one paragraph rewritten in one skill and one edge removed, with a reading check
 State model: none, instruction text only: filed drafts reuse the header lines the intake already defines and gain a prose section; no writer, transition or stored state changes
 Plan review: none: scope narrowed by the owner to one paragraph and built in the same session, not handed off unattended; the wider plan was approved in round 3 (fix-verifier · claude-opus-5-5, 2026-12-21)
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 3 blocking reviews, 1 replans
 
 ## Requirements
 
@@ -33,6 +35,8 @@ Test: a reading check, because the rule is one fixed action at a named moment (s
   Done when: requirements 1 to 4 hold; the reading check, `CONCEPT.md` record, changelog line and log entry are written; lint reports 0 ERROR and the work index check passes.
   Out of scope: `bc-file-findings`, other callers, a release.
   Notes: Built 2026-12-21 by the driving session in the item's worktree after the wider build was stopped.
+  Review: changes requested by reviewer at 8ecdbf2f..26477887 2026-12-21
+  Review: approved by re-reviewer at 8ecdbf2f..26477887 2026-12-21
 
 ## Evidence for a later keep, merge or drop decision (2026-12-21)
 
