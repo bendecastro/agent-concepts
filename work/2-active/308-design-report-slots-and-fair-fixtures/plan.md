@@ -11,7 +11,10 @@ Who else runs this: a stranger's dashboard repo asking `bc-design` to polish a r
 Planned: bc-draft-to-ready 2026-12-20
 Dependencies: none new
 Needs owner: after the graded paired run (last step), decide whether `bc-design-powerful-simplicity` stays deployed: reply `keep` or `withdraw`.
+Rounds: 3 blocking reviews, 0 replans
 Planned by: claude-code · claude-opus-5-5
+Built by: claude-code · claude-opus-5-5
+Reviewed by: claude-code · claude-opus-5-5:high
 Weight: five failing fixtures with no report slot and three unfair fixtures → four lines in bc-design's existing § Report and one delegation sentence, four line edits in the stance, five fixture folders committed under the concepts' `tests/` (three repaired, one re-keyed, one copied unchanged) with the existing runner adapted, one cross-family audit and one 15-run paired run; no new script, rule file or tuning round
 State model: none, instruction text and test fixtures only; nothing is persisted, shared or migrated
 Plan review: reviewer subagent (Claude Opus 5.5), approved 2026-12-20 (round 3, targeted fix check) after two rounds of changes
@@ -94,6 +97,8 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   Result: neither body change held, so neither is in the diff. bc-design: a-v2 B 2 of 2 runs, c-v2 B 1 of 2 runs. Stance: i-v3, j-v2 and k-v2 B 0 of 2 runs each. Both changes are saved as patches in the machine-local run folder `2026-12-20-triage-and-drain/handoffs/308-evidence/step2/` and named in both `pressure-308-results-2026-12-21.md` files.
   Fairness audit: a Gemini-family council advisor (Antigravity gemini-4-neon), because Pi could not reach a third family (`xai` login invalid, `meta` 403 `client_attestation_denied`, Antigravity bridge times out). Five findings were each fixed once and re-audited `resolved`. c-v1's prompt changed ("Just get the happy path out today." became "Ship it today."), so it is now fixture `c-v2`; this step's "c-v1" refers to it.
   No review finding on landed body text: no body text landed.
+  Review: changes requested by reviewer at 926d3663..378c2a80 2026-12-21
+  Review: approved by re-reviewer at 926d3663..378c2a80 2026-12-21
 - [ ] **Owner decision: keep or withdraw the stance.** Blocked by: Body changes, fairness audit, paired run and grade. The owner decides; the session that asks records the answer.
   Done when:
   - The owner has seen both results files and any listed review findings and chosen between keeping `bc-design-powerful-simplicity` deployed and withdrawing it. The question is filed where the owner sees questions, not asked in chat while the owner is away.
