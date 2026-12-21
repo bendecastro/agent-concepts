@@ -10,7 +10,6 @@ Source: item 304 results (`concepts/bc-design/tests/pressure-universal-and-accre
 Who else runs this: a stranger's dashboard repo asking `bc-design` to polish a report (the report must now state the confusable pair and per-layout actions it exercised); a CLI repo opting into the stance (the report lists removal candidates with evidence).
 Planned: bc-draft-to-ready 2026-12-20
 Dependencies: none new
-Needs owner: after the graded paired run (last step), decide whether `bc-design-powerful-simplicity` stays deployed: reply `keep` or `withdraw`.
 Rounds: 3 blocking reviews, 0 replans
 Planned by: claude-code · claude-opus-5-5
 Built by: claude-code · claude-opus-5-5
@@ -99,7 +98,7 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   No review finding on landed body text: no body text landed.
   Review: changes requested by reviewer at 926d3663..378c2a80 2026-12-21
   Review: approved by re-reviewer at 926d3663..378c2a80 2026-12-21
-- [ ] **Owner decision: keep or withdraw the stance.** Blocked by: Body changes, fairness audit, paired run and grade. The owner decides; the session that asks records the answer.
+- [x] **Owner decision: keep or withdraw the stance.** Blocked by: Body changes, fairness audit, paired run and grade. The owner decides; the session that asks records the answer.
   Done when:
   - The owner has seen both results files and any listed review findings and chosen between keeping `bc-design-powerful-simplicity` deployed and withdrawing it. The question is filed where the owner sees questions, not asked in chat while the owner is away.
   - The answer is recorded in both `CONCEPT.md` files and `.bc-agent/log.md`, and the `Needs owner:` line is removed.
@@ -107,6 +106,7 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   - On keep: `deployed: yes` stays and the frontmatter comment records the owner's choice with its date.
   - The full gate passes again if any file changed.
   Out of scope: further fixture or wording rounds, which would be a new item.
+  Notes: Owner answer 2026-12-21: "the skill should remain deployed" (inbox answer `keep`). Recorded in both `CONCEPT.md` files and the log; `deployed: yes` unchanged. No review record: the step is the owner's decision and its record, with no built change.
 
 ## Schedule
 

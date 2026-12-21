@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [311-review-asks-where-a-quietened-warning-goes-silent](2-active/311-review-asks-where-a-quietened-warning-goes-silent.md) | active | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 2/2 |
 | 4 | [313-land-each-worktree-branch-on-its-own](2-active/313-land-each-worktree-branch-on-its-own.md) | active | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 1/1 |
 | 5 | [312-closeout-needs-named-before-the-move-to-done](2-active/312-closeout-needs-named-before-the-move-to-done.md) | active | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 2/2 |
-| 6 | [308-design-report-slots-and-fair-fixtures](2-active/308-design-report-slots-and-fair-fixtures/plan.md) | active | — | — | item 304 deployed `bc-design` as partial. | 2/3 |
+| 6 | [308-design-report-slots-and-fair-fixtures](2-active/308-design-report-slots-and-fair-fixtures/plan.md) | active | — | — | item 304 deployed `bc-design` as partial. | 3/3 |
 
 - [Ideas](0-ideas.md): 34, no review recorded
 - [Shelved](1-shelved/): 1
