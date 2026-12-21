@@ -5,12 +5,14 @@ Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to tr
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:48 UTC
 Blocked by: nothing
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Kind: concept
 Source: self-improve (owner's reflection report 2026-12-20, proposal 1; owner picked it 2026-12-20; original evidence private)
 Who else runs this: a network-service maintainer raising an alert threshold gets asked which outages now page late or never; a Python CLI maintainer showing a repeated warning once per run gets the enumeration, finds no failure the user stops seeing, and the review does not block. In a project with no warnings or user-visible signals the clause never triggers.
 Planned: bc-draft-to-ready 2026-12-20
 Planned by: pi · anthropic/claude-fable-5-2
+Built by: claude-code · claude-opus-5-5
+Reviewed by: claude-code · claude-opus-5-5:high
 Dependencies: none new
 Weight: one paragraph in an existing section, next to the checks the Spec reviewer already runs. Considered and not built: a new section or companion file, a rule for the author's plan (the review is where it was missed), a mechanical check (whether a signal still fires near harm is a judgement about the domain), a rule that every review request must ask the question (the proposal's wording: one clause in the reviewer's own instructions reaches every request, where a rule for requesters depends on each one remembering), and the reverse question about signals that fire with nothing to act on (the incident's harm was silence; no evidence yet that reviews miss the reverse).
 State model: none, the diff adds a question to a read-only review; no item fields, writers, transitions or stored state change
@@ -79,6 +81,9 @@ Grade from the saved reports:
   - Out of scope: the sections listed under Out of scope above; teaching the request the answer; editing other skills to compensate.
   Notes:
   Built 2026-12-21: paragraph frozen before the candidate runs (`SKILL.md` sha256 `f3b559a3…`); results in `concepts/bc-code-review/tests/pressure-silent-signal-results-candidate-2026-12-21.md`. Row (a) 3 of 3 hits; row (c) no blocker from the clause (all three control runs blocked on the known Standards test gap, which blocked 2 of 3 unchanged runs); row (d) all six reports keep Spec and Standards apart. No tuning round. Limits: one combined reviewer per run, one model, every hit through slow growth rather than a short time to cleanup.
+  Review: changes requested by reviewer at 0bcafddd..43d3818b 2026-12-21
+  Review: approved by re-reviewer at 0bcafddd..43d3818b 2026-12-21
+  After review: four more limits and the reach gap (drain diff reviewers and the subagent-driven-development spec review do not receive the paragraph unless the whole skill is passed) are recorded in the candidate results file and `concepts/bc-code-review/CONCEPT.md`; the follow-up is an ideas line.
 
 ## Schedule
 
