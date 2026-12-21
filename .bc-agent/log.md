@@ -3671,3 +3671,7 @@ Their sources (kepano-obsidian-skills, project-b-seo-agents and seo-primary-sour
 
 ## [2026-12-21] implement | 318 check the committed closeout tree
 H unchanged and A unchanged each passed 2 of 2 runs, so the skill's evidence paragraph and kernel stayed unchanged. `bc-ready-to-done` now checks a clean copy before push. The reading check reproduced the missing-directory link error in the archived closeout commit.
+
+## [2026-12-21] implement | 316 check a child at its missed estimate
+The parent checks for progress before waiting again and preserves stalled work. H1 improved from 0 of 2 runs to 2 of 2 runs; A1 and R-B each passed 2 of 2 runs.
+The owner accepted R-A under the 2026-12-08 bar: changed and unchanged each passed 2 of 2 runs, versus 1 of 2 runs each without further confirmation.

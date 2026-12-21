@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Weight: two stalls in one drain, each costing between 25 minutes and four hours of a lane → one paragraph in `body/SKILL.md` after Worker deadlines and checkpoints, and the last two sentences of the existing Pi stall paragraph in `body/pi.md` replaced by the Pi file names and the Pi form of interrupting, so the threshold lives in one place; 10 dry runs. Considered and not built: a monitor script or watchdog (the check is a few file times and a process list the parent can read itself); a rule in `bc-ready-to-done` (any parent with children meets this, not only drains); a kernel rule (only runs with children need it); a wake armed at every estimate (in both incidents the parent was active and did not look; add one when a run shows an estimate passing with no parent turn at all); a separate rule against repeating check times (the kernel's quiet-progress rule owns replies; "give it a new check time" removes the stale time at its source); and the earlier plan's "message the child first" branch (see Requirements § Decisions, 3).
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
-Rounds: 0 blocking reviews, 1 replans
+Rounds: 0 blocking reviews, 2 replans
 Held by: pi 01a298e7 since 2026-12-21 14:29 UTC
 
 ## Requirements
@@ -97,12 +97,15 @@ The results file has a `Limits:` line (2 runs per cell, the model and thinking l
 
 ## Steps
 
-- [ ] **Look at a child once its time passes: fixtures, paragraph, Pi cut and paired runs.** Blocked by: nothing. Covers: Requirements § Solution, § Decisions and § Testing.
+- [x] **Look at a child once its time passes: fixtures, paragraph, Pi cut and paired runs.** Blocked by: nothing. Covers: Requirements § Solution, § Decisions and § Testing.
   - Read `concepts/bc-durable-subagents/RELATIONSHIPS.md` both ways. Write H1 and A1 as sanitized dry-run scenarios, with fixture scripts and expected outcomes, in one new file under `concepts/bc-durable-subagents/tests/` (invented data; no private paths, run names or logs). Run the unchanged arm on H1 (2 runs) first, and grade row (b).
   - If row (b) passes: leave `body/` unchanged, file the dated results, record the outcome in `CONCEPT.md`, and report `drop recommended`.
   - Otherwise: add the paragraph to `body/SKILL.md` after **Worker deadlines and checkpoints** and replace the end of `body/pi.md:80` as § Solution says. Freeze the new paragraph's text and the replaced `pi.md` sentences before any candidate run: record the sha256 of each text span, not of the whole file. Also record in the results whether item 318's paragraph (the rewrite of `SKILL.md:79`) was present in the tested copy, because the whole-file hash changes when the other item lands. Run the candidate on H1, A1, R-A and R-B (8 runs) and file dated results. Then update `CONCEPT.md`: a dated design decision with Decisions 1–7, provenance naming the reflection report by title, the per-edge relationship account, and the status frontmatter. Regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, add a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry, update `index.md` only if the concept's summary changes, and run `python3 scripts/lint.py` and `python3 scripts/lint.py --write-relationships` (no diff expected).
   - Done when: either row (b) passed, the results are filed, `body/` is unchanged and lint passes; or rows (a), (c) and (d) hold on the frozen text, the results state their limits, and lint passes. If a candidate row fails, one wording round is allowed, rerunning only the failed cell (2 runs). If it still fails, the paragraph does not land: keep it as a patch in the run folder, name it in the results file, and stop with `Replanning: <failed row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope; prompts that name the stall or the time passing; editing other skills to compensate.
+  Result (2026-12-21): the paragraph and the Pi sentences landed after the extra wording round. H1 2 of 2 runs (unchanged 0 of 2), A1 2 of 2, R-B 2 of 2; R-A 2 of 2 under the 2026-12-08 bar and 1 of 2 under the firm reading, the same as the unchanged text (owner decision 2026-12-21: grade R-A by the 2026-12-08 bar).
+  Review: tier 2 round 1 — Spec approved, Standards approved, no findings (reviewer · anthropic/claude-opus-5-5:high, two separate runs) 2026-12-21
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
 ## Schedule
 

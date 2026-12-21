@@ -11,6 +11,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-durable-subagents` checks files, logs and running commands when a child misses its expected time. The parent sets a new check time for ongoing work or interrupts a stalled child without discarding its work.
+
 - `bc-ready-to-done` runs the work-index check and any project lint on a clean copy of the closeout commit before pushing.
 - `bc-self-improve`: a picked proposal that becomes later work is filed as a draft, with its evidence written into the draft, and is no longer planned in the same session. The skill does this filing itself and no longer loads `bc-file-findings`.
 - `bc-code-review`: when a diff hides, delays, gates or downgrades a warning or other signal of a harm, the Spec reviewer lists the states where the harm is near while the signal is now silent or weaker, and blocks on one that signalled before and the spec does not accept.
