@@ -218,6 +218,8 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
 ## Notes
 
+- **Owner suggestion for the Claude Code and Codex steps (2026-12-21, during the drain, quoted in the run manifest `~/.local/state/bc-swarm/2026-12-21-drain-pipeline/manifest.md` § Owner instructions):** "launch some codex and claude instances if needed to check that things actually work in those harnesses. you can even coordinate with the agents in those harnesses after you spawn them if needed." The driver took it up: the look-first steps for Claude Code and Codex and the measuring step use real `claude` and `codex` instances started by the driver or builder, and the driver may talk to those instances to check what a child received and read. This changes how the steps are evidenced, not their acceptance.
+
 - **Later count from one Claude Code run (2026-12-21, after planning; reported by the session that ran it, not re-graded here).** In nine child transcripts, skills listed in the role file were in context in 9 of 9 with no load call. Skills the role file did not list were loaded by 3 of 3 children whose task told them to load them and by 0 of 6 not told. A companion file named only by its path was skipped by at least two reviewers. Step 2's path-line arm is the check of that last point; its paste fallback applies if the arm fails.
 - **Overlap with item 321 (active, not built), which sets the `Blocked by:` line.** Item 321's first build step does the following:
   - rewrites `concepts/bc-ready-to-done/body/SKILL.md:52` (the builder pass list, R11);
