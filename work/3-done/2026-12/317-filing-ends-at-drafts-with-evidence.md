@@ -3,7 +3,6 @@
 Why: `bc-file-findings` files a review's findings and then plans every draft in the same reply. The owner decided on 2026-12-21 that findings should land as drafts and be planned in a later session: items filed at the end of a session are often small, can be merged with later ones, and planning each at once produces many small, fragile items. A draft should carry enough evidence to be kept, merged or dropped without planning or building it.
 Done when: `bc-self-improve` files a picked proposal as a draft with its evidence and does not plan it, and nothing in its body sends a picked proposal to planning.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-21 05:58 UTC
 Blocked by: nothing
 Kind: concept
 Source: owner decision 2026-12-21, in the session that ran the self-improve report 2026-12-21-agent-concepts-triage-drain-session (owner's report folder)
@@ -37,6 +36,7 @@ Test: a reading check, because the rule is one fixed action at a named moment (s
   Notes: Built 2026-12-21 by the driving session in the item's worktree after the wider build was stopped.
   Review: changes requested by reviewer at 8ecdbf2f..26477887 2026-12-21
   Review: approved by re-reviewer at 8ecdbf2f..26477887 2026-12-21
+  Gate: pass scripts/gate at a2d76478 2026-12-21
 
 ## Evidence for a later keep, merge or drop decision (2026-12-21)
 
@@ -67,4 +67,8 @@ Note 2026-12-21: this section was written when the item was filed for every call
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+`bc-self-improve` now files a picked proposal that becomes later work as a draft, with its evidence written into the draft, and does not plan, promote or start it. It does the filing itself and no longer loads `bc-file-findings`. Covered by a reading check; the first real reflection is the live check. Not released.
+
+Not built: the wider plan this item first held (every skill that files findings stopping at drafts), set aside by the owner on 2026-12-21 as more than was wanted; `bc-file-findings` and its other callers still plan what they file, and that skill's description still lists reflection among the reviews it serves.
+
+Spent: 24m active, 10.9M tokens, cost unknown (estimated; pi 0 sessions, claude-code 2 sessions without cost, codex 0 sessions; other tools not counted)

@@ -3644,3 +3644,6 @@ Owner instruction after a session that asserted unchecked counts, times and caus
 
 ## [2026-12-21] implement | bc-self-improve files picked proposals as drafts with evidence and stops (item 317)
 Owner decision, narrowed the same day to this skill only: a reflection lands drafts and does not plan them. The skill files the draft itself; its loads edge to bc-file-findings is removed; other filing skills are unchanged. Reading check filed.
+
+## [2026-12-21] implement | item 317 closed: reflection files drafts and stops
+Full gate passed at a2d76478 (1445 passed, 22 skipped, 206 subtests). The wider every-caller plan was not built.
