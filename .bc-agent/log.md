@@ -3653,3 +3653,6 @@ Three-advisor council, two passes, seven owner answers between them: reshape the
 
 ## [2026-12-21] implement | item 321 planned: reshape of the coding skills
 Planned in place by a two-seat planning council (two passes, then a merge): nine build steps for one builder, each rule gated by a paired pressure test and cut if today's skills already follow it; complete without the kernel; the pipeline hands bc-codebase-design to every builder (owner decision). Plan check: one blocking finding fixed, then approved. No concept body changed; building is a later run.
+
+## [2026-12-21] implement | draft item 322: skills reach the agents that need them
+Three read-only scouts (launch paths, this repository's gaps, 14 days of measured use) found that a listed skill is often not opened and that several pointers, install packs and renamed names leave skills unreachable. Research filed under docs/research/2026-12-21-skill-reach-blind-spots/; draft item 322 carries the evidence. No concept body changed.

@@ -29,6 +29,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 2 | [319-move-note-format-seo-and-herdr-skills-to-private](1-ready/319-move-note-format-seo-and-herdr-skills-to-private/plan.md) | ready | — | — | The public corpus is becoming a software factory anyone can install, and five concepts in it do not help plan, build, review or run software work: `bc-obsidian… | 0/4 |
 | 3 | [316-check-a-child-at-its-missed-estimate](1-drafts/316-check-a-child-at-its-missed-estimate.md) | draft | — | — | In drain 2026-12-20-triage-and-drain a builder ran about 4 h 50 min (launched about 23:40, returned 04:31) on a step estimated far shorter while the driver kep… | 0/2 |
 | 4 | [318-check-your-own-claims-before-stating-them](1-drafts/318-check-your-own-claims-before-stating-them.md) | draft | — | — | The agent kernel's Verification section covers completion claims and other agents' claims, but not the agent's own factual claims (counts, times, causes, what… | 0/1 |
+| 5 | [322-skills-reach-the-agents-that-need-them](1-drafts/322-skills-reach-the-agents-that-need-them.md) | draft | — | — | The skills exist, but many never reach the agent that should use them. | 0/1 |
 
 - [Ideas](0-ideas.md): 33, no review recorded
 - [Shelved](1-shelved/): 1
