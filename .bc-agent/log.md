@@ -3656,3 +3656,6 @@ Planned in place by a two-seat planning council (two passes, then a merge): nine
 
 ## [2026-12-21] implement | draft item 322: skills reach the agents that need them
 Three read-only scouts (launch paths, this repository's gaps, 14 days of measured use) found that a listed skill is often not opened and that several pointers, install packs and renamed names leave skills unreachable. Research filed under docs/research/2026-12-21-skill-reach-blind-spots/; draft item 322 carries the evidence. No concept body changed.
+
+## [2026-12-21] implement | items 316 and 318 planned and moved to ready; item 322 planned
+Items 316 (check a child at its missed estimate) and 318 (check your own claims before stating them) were planned in place, plan-checked and moved to work-ready; 318 gained an away scenario and corrected retry and run-count bookkeeping after two blocking reviews. Item 322 (skills reach the agents that need them) is now a folder with a plan and requirements covering Pi, Claude Code and Codex; its plan check is still pending, so it stays in drafts.
