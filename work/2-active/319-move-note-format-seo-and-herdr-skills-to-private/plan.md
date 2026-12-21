@@ -26,11 +26,13 @@ Shell names used in the checks:
 
 ## Steps
 
-- [ ] Review the state model
+- [x] Review the state model
   Blocked by: nothing
   Covers: user stories 4 and 7
   Done when: an independent reviewer (a fresh agent, not the planner) has checked the table in requirements.md § State model for missing link states, events, orderings and version pairings across the owner's machines (old and new checkout; delivery order of the synced skill folder and the synced private folder), every cell names one outcome, and the reviewer approved it; the `Review:` line is recorded under this step.
   Out of scope: building anything.
+  Review: approved by bc-drain-reviewer 2026-12-21
+  Gate: pass no code gate needed at 43751f9d 2026-12-21
 
 - [ ] Copy the five concepts and their raw sources into the private layer, then redeploy on the build machine
   Blocked by: Review the state model
