@@ -3666,3 +3666,8 @@ Item 322 (skills reach the agents that need them) passed its plan check after on
 ## [2026-12-21] implement | move note-format, SEO and herdr concepts private
 Following 16a87cfb, moved bc-obsidian-markdown, bc-obsidian-bases, bc-json-canvas, bc-seo and herdr to `~/.config/agent-concepts/concepts/` to keep the public skills focused on software work.
 Their sources (kepano-obsidian-skills, project-b-seo-agents and seo-primary-sources) moved to `~/.config/agent-concepts/docs/research/raw/ingested/`.
+## [2026-12-21] test | 316 missed child check withheld
+`bc-durable-subagents` H1 unchanged passed 0 of 2 runs; H1, A1 and R-B candidate each passed 2 of 2 runs. R-A passed 0 of 2 runs both initially and on retry: interruption still depended on another inspection. The stricter R-A grade counted a conditional interrupt as a fail (both retries would likely have passed under the 2026-12-08 bar); unchanged R-A and R-B were not rerun, so these runs do not show that the paragraph made R-A worse. Kept the results, not the body changes, for owner replanning.
+
+## [2026-12-21] implement | 318 check the committed closeout tree
+H unchanged and A unchanged each passed 2 of 2 runs, so the skill's evidence paragraph and kernel stayed unchanged. `bc-ready-to-done` now checks a clean copy before push. The reading check reproduced the missing-directory link error in the archived closeout commit.
