@@ -14,7 +14,8 @@ Weight: two stalls in one drain, each costing between 25 minutes and four hours 
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
 Rounds: 0 blocking reviews, 0 replans
-Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
+Replanning: (d) R-A, the existing stall regression case, held in 0 of 2 runs with the new paragraph and 0 of 2 again after the one allowed wording round (the plans made the interrupt conditional on a further check the scenario cannot supply); unchanged H1 0 of 2, candidate H1, A1 and R-B 2 of 2 each — decides: owner
+Waiting on owner: how to replan (one more wording round for the case where a check cannot be made, change the regression scenario, or drop the item); filed as a blocking question in the owner's question inbox on 2026-12-21. The failed paragraph is `316-failed.patch` under `~/.local/state/bc-swarm/2026-12-21-drain-pipeline/handoffs/316-318-evidence/`; the scenario and results files are recorded under `concepts/bc-durable-subagents/tests/` with item 318's landing.
 
 ## Requirements
 
