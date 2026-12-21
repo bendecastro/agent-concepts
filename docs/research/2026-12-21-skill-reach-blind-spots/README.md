@@ -1,6 +1,6 @@
 # Where skills do not reach the agents that should use them (2026-12-21)
 
-Three read-only scouts looked at one question from three sides: which skills fail to reach the agent that should use them, and why. Nothing was changed by the investigation. The work it led to is [item 322](../../../work/1-drafts/322-skills-reach-the-agents-that-need-them.md).
+Three read-only scouts looked at one question from three sides: which skills fail to reach the agent that should use them, and why. Nothing was changed by the investigation. The work it led to is [item 322](../../../work/1-ready/322-skills-reach-the-agents-that-need-them/plan.md).
 
 | Report | Question | Method |
 | --- | --- | --- |
