@@ -13,7 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-5
 Weight: two stalls in one drain, each costing between 25 minutes and four hours of a lane → one paragraph in `body/SKILL.md` after Worker deadlines and checkpoints, and the last two sentences of the existing Pi stall paragraph in `body/pi.md` replaced by the Pi file names and the Pi form of interrupting, so the threshold lives in one place; 10 dry runs. Considered and not built: a monitor script or watchdog (the check is a few file times and a process list the parent can read itself); a rule in `bc-ready-to-done` (any parent with children meets this, not only drains); a kernel rule (only runs with children need it); a wake armed at every estimate (in both incidents the parent was active and did not look; add one when a run shows an estimate passing with no parent turn at all); a separate rule against repeating check times (the kernel's quiet-progress rule owns replies; "give it a new check time" removes the stale time at its source); and the earlier plan's "message the child first" branch (see Requirements § Decisions, 3).
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
-Rounds: 0 blocking reviews, 0 replans
+Rounds: 0 blocking reviews, 1 replans
 Held by: pi 01a298e7 since 2026-12-21 14:29 UTC
 
 ## Requirements
