@@ -3635,3 +3635,6 @@ Full gate passed at cfb66bf0 (1462 passed, 5 skipped). Closed: 311 (Spec review 
 
 ## [2026-12-21] implement | pressure-test harness guide: honest results and the auth file
 Two lines from the reflection on drain 2026-12-20-triage-and-drain: a results file carries a Limits line and no claim past its grades; a test run never edits the Pi auth file and checks the login before parallel runs. Drafts 315 and 316 filed from the same reflection.
+
+## [2026-12-21] implement | bc-self-improve stop clause reverted; filing split filed as draft 317
+The clause telling bc-file-findings to stop before planning conflicted with that skill (it plans every draft it files) and was reverted after review. The owner chose the proper split for every caller: filing ends at drafts with evidence, planning is a later session. Filed as 317-filing-ends-at-drafts-with-evidence, not planned.
