@@ -9,7 +9,7 @@ Source: owner decision 2026-12-21 17:1x UTC in the drain session (reply "a d" to
 
 ## Evidence
 
-- Approved proposal text, `~/Sync/Automation-reports/agent-reflect/2026-12-16-manicule-planning-grill-session.md` line 11 (owner's private report folder): "check remaining quota before launching four or more children on one provider and split across the configured fallback when it is low". No same-model clause.
+- Approved proposal text, the owner's private self-improve report of 2026-12-16 (planning-grill session), line 11: "check remaining quota before launching four or more children on one provider and split across the configured fallback when it is low". No same-model clause.
 - Applied edit: private config commit `e421608` (2026-12-16 04:48:24 UTC), `pi-subagent-routing` SKILL.md, added "use a fallback route only where it keeps review independence (a check must not run on the model that wrote the work)". The same file already said "Review independence comes from how the reviewer is set up, not from its provider."
 - Model: the session's assistant messages all record `anthropic/claude-fable-5-2` (197 of 197); the clause first appears inside the edit command itself, with no earlier mention in the session.
 - Prior removal: private config commits `a3c8bad` and `39ce046` (2026-10-26), grounded in `docs/research/2026-10-26-cross-provider-code-review/README.md`.
