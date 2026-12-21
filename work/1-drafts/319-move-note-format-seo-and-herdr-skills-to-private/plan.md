@@ -13,15 +13,15 @@ Planned by: claude-code · claude-opus-5-5
 Weight: keeps the public install list to software work, as the owner decided → one chore item that copies, redeploys, then deletes, following the precedents `16a87cfb` (concepts and raw sources moved private) and `ce83128a` (bc-qmd removal); generated files come from the existing `scripts/lint.py --write-*` commands; no script logic changes. Rejected: teaching the deploy script to alias private concepts (a tested script change for four pre-0.2.0 names), and keeping the raw sources public (evidence for concepts no longer here, against the `16a87cfb` precedent).
 State model: requirements.md § State model (deploy links on each of the owner's machines, synced folders, old and new checkouts)
 Plan review: pending
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 
 Requirements, decisions and the evidence for every claim below: [requirements.md](requirements.md). Machine-specific facts (which machines, how to reach them, their checkout paths and versions, the private repository's rules) are in the owner's private note for this item, if present: `~/.config/agent-concepts/docs/item-319-machine-notes.md`. This item names no machine; "the build machine" is the one the integrating session runs on, and "the other machines" are the rest of the owner's machines.
 
 Shell names used in the checks:
 - `PRIV=~/.config/agent-concepts` (the owner's private concepts folder; the git repository that holds it is found with `readlink -f ~/.config/agent-concepts`, and `git -C "$PRIV"` runs inside it).
 - The link check for one skill link: `[ "$(readlink -f <link>)" = "$(readlink -f ~/.config/agent-concepts/concepts/<bc-name>/body)" ]`, where `<bc-name>` is the link's own name, or for an alias the `bc-` name it stands for (`seo` → `bc-seo`, `json-canvas` → `bc-json-canvas`, `obsidian-bases` → `bc-obsidian-bases`, `obsidian-markdown` → `bc-obsidian-markdown`). As a loop over every deploy folder that exists, printing nothing when all links are right:
-  `for d in ~/.agents/skills ~/.claude/skills ~/.pi/agent/skills; do [ -d "$d" ] || continue; for p in bc-seo:bc-seo seo:bc-seo bc-json-canvas:bc-json-canvas json-canvas:bc-json-canvas bc-obsidian-bases:bc-obsidian-bases obsidian-bases:bc-obsidian-bases bc-obsidian-markdown:bc-obsidian-markdown obsidian-markdown:bc-obsidian-markdown; do n=${p%%:*}; c=${p#*:}; [ "$(readlink -f "$d/$n")" = "$(readlink -f ~/.config/agent-concepts/concepts/$c/body)" ] || echo "WRONG $d/$n"; done; done`
-  A missing link prints `WRONG` too, so the loop fails on a deploy that did not run.
+  `for d in ~/.agents/skills ~/.claude/skills ~/.pi/agent/skills; do [ -d "$d" ] || continue; for p in bc-seo:bc-seo seo:bc-seo bc-json-canvas:bc-json-canvas json-canvas:bc-json-canvas bc-obsidian-bases:bc-obsidian-bases obsidian-bases:bc-obsidian-bases bc-obsidian-markdown:bc-obsidian-markdown obsidian-markdown:bc-obsidian-markdown; do n=${p%%:*}; c=${p#*:}; [ "$(readlink -f "$d/$n")" = "$(readlink -f ~/.config/agent-concepts/concepts/$c/body)" ] || echo "WRONG $d/$n"; [ -e "$d/$n/SKILL.md" ] || echo "MISSING $d/$n"; done; done`
+  A missing link prints `WRONG` too, so the loop fails on a deploy that did not run. `MISSING` catches a link whose target has not arrived yet: `readlink -f` prints an empty string for both sides then, and they would compare equal.
 
 ## Steps
 
@@ -98,7 +98,7 @@ Shell names used in the checks:
 | --- | --- | --- | --- | --- |
 | Local full gate, about 7 min (`.bc-agent/AGENTS.md` Step costs) | 1 | Once on the integrated tree after the last step, by the integrating session; the earlier steps change no file the gate reads except lint's deploy-link checks, which their own Done-when lines run | Yes, with any other items landed in the same batch | Write the `.bc-agent/log.md` entry and the item's Outcome draft |
 | CI after the push, 2 min 31 s on Ubuntu (Step costs); the macOS fresh-install job also runs because the push changes install files: unknown | 1 | One push for the batch | Yes, with the batch push | None needed from this item |
-| Sync of the private folder to each of the owner's other machines before step 3 deploys there: unknown | 1 per machine | Step 3 must not deploy before the private copies arrive | No | Start step 4's edits, which do not depend on it; commit step 4 only after step 3 is ticked |
+| Sync of the private folder to each of the owner's other machines before step 3 deploys there: unknown | 1 per machine | Step 3 must not deploy before the private copies arrive | No | Nothing from step 4: it starts only after step 3 is ticked on every machine. Work on other items |
 
 ## Notes
 
