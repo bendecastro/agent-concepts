@@ -3650,3 +3650,6 @@ Full gate passed at a2d76478 (1445 passed, 22 skipped, 206 subtests). The wider 
 
 ## [2026-12-21] implement | council on proven programming schools (item 321)
 Three-advisor council, two passes, seven owner answers between them: reshape the coding skills lightly around one philosophy stated in bc-codebase-design; no new skill, no opt-in stance. Research filed under docs/research/2026-12-21-proven-programming-schools/. No concept body changed yet; planning follows the owner's confirmation.
+
+## [2026-12-21] implement | item 321 planned: reshape of the coding skills
+Planned in place by a two-seat planning council (two passes, then a merge): nine build steps for one builder, each rule gated by a paired pressure test and cut if today's skills already follow it; complete without the kernel; the pipeline hands bc-codebase-design to every builder (owner decision). Plan check: one blocking finding fixed, then approved. No concept body changed; building is a later run.
