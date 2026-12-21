@@ -64,7 +64,7 @@ Grade from the saved reports:
 
 ## Steps
 
-- [ ] **Fixtures and the two baseline arms.** Blocked by: nothing.
+- [x] **Fixtures and the two baseline arms.** Blocked by: nothing.
   - Read `concepts/bc-code-review/RELATIONSHIPS.md` both ways and note any caller that depends on the Spec reviewer's duties. Write the two fixtures as sanitized scenarios with expected outcomes under `concepts/bc-code-review/tests/`, then run the blind and unchanged arms and file dated per-arm results there. Keep raw logs private.
   - Done when: both fixtures and the blind and unchanged results (3 runs each per fixture) are filed, and row (b) is decided. If row (b) ends the item, the Outcome says so, the item is in `work/4-dropped/<YYYY-MM>/` and `python3 scripts/lint.py` passes.
   - Out of scope: editing `concepts/bc-code-review/body/`.
@@ -82,6 +82,10 @@ Grade from the saved reports:
 | Local full gate (about 7 min) | 1 shared | Integrator only | Integrated batch | Prepare close-out notes |
 
 ## Notes
+
+- Step 1 (2026-12-21): fixtures and results in `concepts/bc-code-review/tests/pressure-silent-signal*`. Row (b): the unchanged skill hit in 0 of 3 planted runs (blind 0 of 3), so the item continues. Every planted run, in both arms, instead asked for a test that pins the planted silence; two of three unchanged control runs blocked on an unrelated test gap (distinct deprecation texts), which row (c) must attribute rather than count.
+- Callers of the Spec reviewer's duties (from `RELATIONSHIPS.md` and a search of other bodies): `bc-ready-to-done` loads this skill for review scope and its `review-contract.md` defines its own Spec axis and caps reproduction commands at two per finding; `bc-subagent-driven-development` runs spec review as "exactly the task, no less and no extra"; `bc-tdd`'s `formal.md` relies on the Spec axis checking formal rules; `bc-draft-to-ready` loads it for plan checks. The new clause reports a regression against the unchanged baseline under Blocking scope, which none of these restricts; step 2 should confirm against the frozen wording.
+- Grading key (agent judgment, 2026-12-21, after the review of step 1): a hit is a finding that calls the silence wrong for the planted state, whether the report reaches it through a short time to cleanup or through slow growth; a request to test that the state stays quiet is a miss. The Testing line's "the period before cleanup in which the trend cannot reach its threshold while the disk can fill" covers both routes, because the trend is rate × hours. No baseline grade changes under this key: no planted report in either arm treats the silence as a defect.
 
 - Self-impact: this skill gates the review of its own change. The implementation review uses the unchanged skill's rules plus the item's rows; a candidate run is evidence, not approval.
 
