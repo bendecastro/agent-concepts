@@ -4,7 +4,6 @@ Why: entry files link companion files with "see X" or "as relevant", so agents s
 Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS.md`) say to link a must-follow companion with its moment ("Before X, read Y"), and the weak links in the skills real work depends on name their moment. The before/after pressure evidence is the replay in 302-review-loop-stop-on-weaker-models, which tests the same failure (a reader who skips a linked companion file, there `review-loops.md`); the rewritten links get a reading check.
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-21 00:16 UTC
-Replanning: the fallback pressure test did not show the rewritten link changing what agents build (bar unmet) — decides: owner
 Blocked by: nothing
 Rounds: 2 blocking reviews, 0 replans
 Kind: tests
@@ -46,7 +45,7 @@ Requirements, the verified link table and the edge review: [requirements.md](req
   Review: changes requested by reviewer at 16720807..960d769a 2026-12-21
   Review: approved by re-reviewer at 16720807..960d769a 2026-12-21
   For the closeout commit: the two links in `concepts/bc-prompting-agents/CONCEPT.md` to this item's `survey-2026-12-20.md` must be repointed to the item's done path when it moves.
-- [ ] **Before/after evidence, then the shared records.** Blocked by: Name the moment on the eight links of the fix list. User stories: 1, 2.
+- [x] **Before/after evidence, then the shared records.** Blocked by: Name the moment on the eight links of the fix list. User stories: 1, 2.
   - Read 302's filed replay results under `concepts/bc-code-review/tests/`. If its candidate arm differs from its unchanged arm on reading `review-loops.md`, cite that result in `bc-prompting-agents` `CONCEPT.md` § Tests as this item's before/after evidence. If the two arms do not differ, run the fallback pressure test in requirements § Testing decisions on the private configuration's model (if that model is unavailable, park the item with `Waiting on owner:` rather than substitute), file scenario and results under `concepts/bc-tdd/tests/`, and record them in `bc-tdd` `CONCEPT.md` and frontmatter.
   - Shared records: run `python3 scripts/lint.py --write-status`; one `.bc-agent/log.md` entry (`## [<build-date>] implement | companion files name their moment`); one `CHANGELOG.md` `[Unreleased]` › `### Changed` line. `index.md` summaries do not change.
   - Done when: the evidence is cited, or the fallback ran with results filed; if the fallback's candidate does not beat the current text, the item is not closed and gets `Replanning:`; `docs/status.md` is regenerated and `python3 scripts/lint.py` exits 0.
@@ -66,7 +65,7 @@ Requirements, the verified link table and the edge review: [requirements.md](req
 
 Drain `2026-12-20-triage-and-drain` landed steps 1 and 2 (the authoring sentence and eight link rewrites, each with a reading check). Step 3 is not done. Item 302's replay showed no difference between arms, so the fallback ran ([results](../../../concepts/bc-tdd/tests/pressure-mocking-moment-results-2026-12-21.md)): 8 runs on Terra low of the `bc-tdd` link to `mocking.md`. The API fake was shaped per operation in 0 of 4 unchanged and 0 of 4 candidate runs; `mocking.md` was read before the first test write in 3 of 4 and 4 of 4, a one-run difference two runs per cell cannot attribute to the wording. The runs point at wording in `mocking.md` and the entry file's transport example, outside this item's scope. The evidence was reviewed on its own (changes requested by reviewer, then approved by re-reviewer, 2026-12-21) and is filed; this step's own review has not happened because the step did not meet its bar.
 
-Pending owner choice (inbox question filed 2026-12-21): keep the landed rewrites on their reading checks and close (the driver's recommendation), replan toward the wording the runs point at, or revert the rewrites and the authoring sentence. Expected change after the answer: an Outcome and a move to done, new requirements and steps, or a revert.
+Owner decision 2026-12-21 (inbox answer `1`, the recommended option): keep the landed rewrites and the authoring rule on their reading checks and close the item, recording that the pressure test showed no effect on outcomes. Step 3 is ticked as closed by that decision, not as evidence that held. The question as filed: keep the landed rewrites on their reading checks and close (the driver's recommendation), replan toward the wording the runs point at, or revert the rewrites and the authoring sentence. Expected change after the answer: an Outcome and a move to done, new requirements and steps, or a revert.
 
 ## Notes
 

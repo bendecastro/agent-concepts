@@ -4,7 +4,6 @@ Why: Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and mad
 Done when: Haiku 5.5 low follows the stop in the stranger review-phase replay, recovering rows 1, 2, 5 and 7 without losing 3, 4 or 6, and `review-loops.md` remains the only home of the rule.
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:06 UTC
-Replanning: pressure bar unmet after the candidate and two wording rounds (Haiku 5.5 low never reads `review-loops.md`) — decides: owner
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 release audit, Stranger end-to-end test (`docs/research/2026-12-18-release-audit-0.17.0.md`); original evidence private to the release run.
@@ -52,7 +51,7 @@ The skipped read is observed; checklist placement is a hypothesis. Record the fi
 
 ## Steps
 
-- [ ] **Check the loop before acting on review feedback.** Blocked by: nothing. User stories: 1, 2.
+- [x] **Check the loop before acting on review feedback.** Blocked by: nothing. User stories: 1, 2.
   - Read `concepts/bc-code-review/RELATIONSHIPS.md` both ways and trace callers of the stop anchor. Record why each contract remains intact. Use the existing prompting patterns and `concepts/bc-code-review/tests/pressure-replan-stop.md` as references; capture the scenarios and baseline before changing the checklist.
   - Apply the routing change above, run the matched candidate arms and file sanitized scenarios and dated per-arm results under `concepts/bc-code-review/tests/`, including evidence excerpts for the read order, seven rows and away control. Keep raw logs private. Update `CONCEPT.md` rationale, provenance and test status, regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, update `index.md` and `.bc-agent/log.md`, then run `python3 scripts/lint.py`.
   - Done when: all Testing Decisions checks hold for the candidate, including the Haiku replay and non-stop control; the diff preserves the sole policy home and caller anchors, records baseline limitations honestly and passes lint.
@@ -80,5 +79,7 @@ Drain `2026-12-20-triage-and-drain` built the step and ran fourteen replay runs 
 Pending owner choice (inbox question filed 2026-12-20): close as tested on Terra only (the driver's recommendation), replan with a wider scope (a cue at the top of the skill or in the agent kernel, both outside this item's approved scope), or land the last wording as a partial by exception. Expected change after the answer: an Outcome and a move to done, or new requirements and steps.
 
 Evidence landed at c39b7868 (no body change). It was reviewed on its own: changes requested by reviewer, then approved by re-reviewer, both 2026-12-20; the step's own review has not happened because the step is not built to its bar. Built by claude-code · claude-opus-5-5.
+
+Owner decision 2026-12-21 (inbox answer `1`, the recommended option): close the item with no body change, recording the rule as tested on Terra only. The step is ticked as closed by that decision, not as built: its pressure bar was not met on Haiku 5.5.
 
 ## Outcome
