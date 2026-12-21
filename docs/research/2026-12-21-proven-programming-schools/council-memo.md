@@ -97,3 +97,7 @@ Pass 1 proposals are counted per deduplicated school; "unique" means no other se
 | council-gemini | 0 / 9 | 0 | 0 / 7; none found | Reuse of `bc-tdd`'s existing risk classes instead of a second list; found that `bc-plan-slicing` already owns prefactoring and expand-then-remove transitions. | 2 / 0; 8.7 min; cost and tokens not reported |
 
 Pass 1 leads (Lampson, end-to-end, error-path tests, mutation audit, Beck's rules from council-claude; TigerStyle and data-oriented design from council-gemini) were ordinary pass 1 proposals; end-to-end and the lost-reply line survived, the rest did not. Summed attempt time adds both passes per seat and is not wall time (pass 1 took about six minutes, pass 2 about three).
+
+## After the memo: owner confirmation
+
+The owner confirmed planning all seven answers and added a constraint: the result must not rely on the kernel, because not everyone who uses these skills installs it. The kernel clause for answer 4 may still be added, but each rule, tidy first included, must be complete in a skill for a user without the kernel. See `owner-answers.md`.
