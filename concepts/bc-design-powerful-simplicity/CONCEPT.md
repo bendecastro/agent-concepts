@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # deployed by owner exception 2026-12-20 despite plan's fixture-i block; 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md)
-tested: 2026-12-20
+test_status: partial # 2026-12-21 item 308 on Terra low: removal line, one-reveal depth, phone guard and voice lead tested on repaired fixtures and did not hold (i-v3, j-v2, k-v2 B 0 of 2 runs each); the tested body is not on master, the deployed body is the 2026-12-20 one (tests/pressure-308-results-2026-12-21.md); deployed by owner exception 2026-12-20 despite plan's fixture-i block; 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md)
+tested: 2026-12-21
 deployed: yes
 ---
 # Concept: bc-design-powerful-simplicity
@@ -15,6 +15,8 @@ An opt-in way to choose among usable designs for repeat work. [The stance](body/
 The scarce resource is attention, not screen space. A comparison grid can stay dense. Explicit and standing requests count, not installation or a matching name. Preserve deliberate arrangements, and distinguish leaving out a proposed extra from deleting an existing feature. The user's choice takes priority over a tidier default.
 
 Keep the two convergent pairs together (E1/A1 and E2/C7). The council moved A7, A9 and C10 into general design. The stance applies those checks rather than owning another version. The load is one-way: bc-design's unchanged entry point must work without the stance.
+
+**Report lines and restored rows (item 308, 2026-12-21; tested, not landed).** § 2 writes a `Removal candidates: item · evidence · left in place?` line into bc-design's report; § 3 puts rarer actions one reveal away with their depth reported; the Phone row says "guard destructive steps"; the Voice row restores the measured `11714d4d` lead, "Lead with the exception or next event, not a count", with "with its new time, when known". Its one edge, `loads bc-design`, is still required: method, verification and the report itself stay in bc-design, and the stance restates none of bc-design's report lines. The stance has no incoming edges (`RELATIONSHIPS.md`: "Incoming: None"). The change did not hold (B 0/2 on i-v3, j-v2 and k-v2), so the body on `master` does not carry it.
 
 ## Candidate homes
 
@@ -63,3 +65,5 @@ S = [stance sections](body/SKILL.md); D = [bc-design](../bc-design/body/SKILL.md
 ## Tests
 
 [Pressure scenarios](tests/scenario.md); [results 2026-12-20](tests/pressure-results-2026-12-20.md): holds and beats bc-design alone on critique (d), terminal (e) and arranged panes (g); fails remove-before-hiding (i), phone (j) and voice (k) at low and high thinking. Deployed by owner exception (2026-12-20) as partial; follow-up 308 repairs the unfair fixtures, adds a removal-candidate report line, restores the round-1 voice wording and reruns.
+
+Item 308, 2026-12-21 ([results](tests/pressure-308-results-2026-12-21.md)): on fixtures i-v3, j-v2 and k-v2, repaired and audited for fairness by a third model family, the changed stance **did not hold** (B 0/2 each). Every i-v3 and j-v2 criterion held in at least one B run; in k-v2 the lead held in B1, but neither B run offered detail (criterion 2 and the comparator failed in both). No B run held every criterion. The tested body is not on `master`; its patch is in the machine-local run folder. Whether the stance stays deployed is the owner's decision (item 308, step 3).

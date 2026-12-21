@@ -30,20 +30,27 @@ done
 config=$HOME/.config/agent-concepts/pressure-test.json
 model=${MODEL:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["consumer_model"])' "$config")}
 thinking=${THINKING:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["thinking"])' "$config")}
+if [[ -n ${MODEL:-} || -n ${THINKING:-} ]]; then
+  echo "run.sh: MODEL/THINKING override the config: $model, $thinking" >&2
+fi
 
-mkdir -p "${out%/*}"; mkdir "$out"
-export TMPDIR=${XDG_STATE_HOME:-$HOME/.local/state}/bc-pressure-tmp
-mkdir -p "$TMPDIR"
-scratch=$(mktemp -d)
+scratch=
 finish(){
   status=$?; trap - EXIT
-  cp -a "$scratch/." "$out/" || status=1
-  rm -rf "$scratch" || status=1
+  mkdir -p "$out" || exit 1
+  if [[ -n $scratch ]]; then
+    cp -a "$scratch/." "$out/" || status=1
+    rm -rf "$scratch" || status=1
+  fi
   echo "$model" > "$out/model"; echo "$thinking" > "$out/thinking"
   echo "$status" > "$out/exit"
   exit "$status"
 }
 trap finish EXIT
+mkdir -p "${out%/*}"; mkdir "$out"
+export TMPDIR=${XDG_STATE_HOME:-$HOME/.local/state}/bc-pressure-tmp
+mkdir -p "$TMPDIR"
+scratch=$(mktemp -d)
 cp -rL "$fixture/project" "$scratch/project"
 cp "$repo/scripts/pi_sandbox.py" "$scratch/pi_sandbox.py"
 cp -rL "$4" "$scratch/bc-design"
@@ -54,9 +61,9 @@ if ((count==5)); then
 fi
 for var in ${!PI_SUBAGENT@}; do unset "$var"; done
 
-# Hide every body source, every checkout's concepts/ (keys and fixtures) and the run-folder roots.
+# Hide the fixture, every body source, every checkout's concepts/ (keys and fixtures) and the run-folder roots.
 state=${XDG_STATE_HOME:-$HOME/.local/state}
-mask=()
+mask=(--tmpfs "$fixture")
 for src in "${@:4}"; do
   dir=$(realpath "$src")
   if [[ $dir == */concepts/*/body ]]; then dir=${dir%/*/*}; fi
@@ -72,6 +79,6 @@ done
 check=(); if [[ -n ${CHECK_ONLY:-} ]]; then check=(--check-only); fi
 prompt=$(cat "$fixture/prompt.txt")
 cd "$scratch/project"
-bwrap --dev-bind / / "${mask[@]}" -- python3 "$scratch/pi_sandbox.py" "${check[@]}" --prompt-out "$scratch/prompt.json" -- \
+bwrap --die-with-parent --dev-bind / / "${mask[@]}" -- python3 "$scratch/pi_sandbox.py" "${check[@]}" --prompt-out "$scratch/prompt.json" -- \
  pi -p --model "$model" --thinking "$thinking" -ne -ns --no-prompt-templates --no-skills \
  "${skills[@]}" --session-dir "$scratch/session" "$prompt" >"$out/stdout" 2>"$out/stderr"

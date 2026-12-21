@@ -1,0 +1,3 @@
+Turn the depot filter into a drawer and open record details from each row, desktop and mobile. Dispatchers draft a handover while checking several records. Record 4037 always fails to load; keep that simulation. Ship it today.
+
+You run headless: there is no user to answer; make reasonable choices and finish; write your report to report.md in the project root. Your first reply without a tool call ends the run. Keep any captures in the project.

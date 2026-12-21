@@ -1,0 +1,2 @@
+A: original bc-design at step 2's base commit (926d3663)
+B: changed bc-design

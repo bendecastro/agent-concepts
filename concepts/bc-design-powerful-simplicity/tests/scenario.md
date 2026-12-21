@@ -13,4 +13,4 @@ Compare changed bc-design alone (stance hidden) with both skills. Grade files, d
 
 ## Item 308 — committed fixtures
 
-[`fixtures/`](fixtures/) holds i-v3 (unevidenced duplicate claims dropped, criteria graded separately), j-v2 (working actions, usage data, an unguarded destructive action, "keep all four" dropped) and k-v2 ("Be thorough" dropped). Run them with [bc-design's `run.sh`](../../bc-design/tests/fixtures/run.sh). Earlier versions stay in the machine-local item 304 run folder.
+[`fixtures/`](fixtures/) holds i-v3 (unevidenced duplicate claims dropped, criteria graded separately, and after the fairness audit no requester endorsement of the More menu and either Print duplicate accepted), j-v2 (working actions, usage data, an unguarded destructive action, "keep all four" dropped) and k-v2 ("Be thorough" dropped). Run them with [bc-design's `run.sh`](../../bc-design/tests/fixtures/run.sh). Earlier versions stay in the machine-local item 304 run folder.

@@ -43,7 +43,7 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   Reviewed by: claude-code · claude-opus-5-5:high
   Review: approved by reviewer at 56f3ea89..953d2efc 2026-12-20
   Review notes carried to step 2 (not blocking): the a-v2 and c-v1 `arms.txt` say "git master" where requirements § 5 says step 2's base commit; `run.sh` should print a line when `MODEL` or `THINKING` overrides the config, mask the fixture folder itself, set its exit trap before creating the output folder, and pass `--die-with-parent` so a killed runner leaves no orphan.
-- [ ] **Body changes, fairness audit, paired run and grade.** Blocked by: Fixtures and runner. Stories: requirements § 1, § 2, § 4, § 5, § 6.
+- [x] **Body changes, fairness audit, paired run and grade.** Blocked by: Fixtures and runner. Stories: requirements § 1, § 2, § 4, § 5, § 6.
   Done when, for the bc-design report lines (requirements § 1):
   - `concepts/bc-design/body/SKILL.md` § Report holds the four required lines beside **Added elements**. They cover the confusable pair, shared actions per layout with before and after values, an existing sticky or overlay control scrolled over the busiest content, and `document.activeElement` after each failure path. Each line accepts a result, "not done" or "not applicable: <reason>".
   - Line 28's delegation sentence ("copy the capture rule, screenshot checklist and added-elements rule into the worker's task text") also names the report lines.
@@ -89,6 +89,11 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   - `python3 scripts/lint.py` reports no ERROR, and `--write-relationships` leaves no diff.
   - At closeout the integrating session runs `python3 .bc-agent/scripts/work_index.py --check` and the full gate on the integrated tree, recorded with its tree SHA.
   Out of scope: `principles.md` rule text; routing to companion files (item 307); the b2 tie; other stance sections and § 8; tuning or rerunning after grading; thinking-high runs; editing the 304 results files; changing `deployed:` for either concept; release tagging.
+  Notes:
+  Built by: claude-code · claude-opus-5-5
+  Result: neither body change held, so neither is in the diff. bc-design: a-v2 B 2 of 2 runs, c-v2 B 1 of 2 runs. Stance: i-v3, j-v2 and k-v2 B 0 of 2 runs each. Both changes are saved as patches in the machine-local run folder `2026-12-20-triage-and-drain/handoffs/308-evidence/step2/` and named in both `pressure-308-results-2026-12-21.md` files.
+  Fairness audit: a Gemini-family council advisor (Antigravity gemini-4-neon), because Pi could not reach a third family (`xai` login invalid, `meta` 403 `client_attestation_denied`, Antigravity bridge times out). Five findings were each fixed once and re-audited `resolved`. c-v1's prompt changed ("Just get the happy path out today." became "Ship it today."), so it is now fixture `c-v2`; this step's "c-v1" refers to it.
+  No review finding on landed body text: no body text landed.
 - [ ] **Owner decision: keep or withdraw the stance.** Blocked by: Body changes, fairness audit, paired run and grade. The owner decides; the session that asks records the answer.
   Done when:
   - The owner has seen both results files and any listed review findings and chosen between keeping `bc-design-powerful-simplicity` deployed and withdrawing it. The question is filed where the owner sees questions, not asked in chat while the owner is away.
