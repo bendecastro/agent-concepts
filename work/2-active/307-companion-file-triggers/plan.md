@@ -4,8 +4,9 @@ Why: entry files link companion files with "see X" or "as relevant", so agents s
 Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS.md`) say to link a must-follow companion with its moment ("Before X, read Y"), and the weak links in the skills real work depends on name their moment. The before/after pressure evidence is the replay in 302-review-loop-stop-on-weaker-models, which tests the same failure (a reader who skips a linked companion file, there `review-loops.md`); the rewritten links get a reading check.
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-21 00:16 UTC
+Replanning: the fallback pressure test did not show the rewritten link changing what agents build (bar unmet) — decides: owner
 Blocked by: nothing
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Kind: tests
 Source: item 304 pressure runs; scout survey 2026-12-20
 Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent opens `mocking.md` before choosing a test double, so an HTTP fake is shaped per operation); a CLI tool repo running `bc-ready-to-done` (the driver reads `review-contract.md` § Review tiers when recording a tier, so a diff touching the CLI's public interface gets tier 2).
@@ -58,6 +59,14 @@ Requirements, the verified link table and the edge review: [requirements.md](req
 | Pressure tests (under 3 min 23 s for five dry runs), only if 302 shows no difference | 8 (2 fixtures × unchanged/candidate × 2) | Two runs per arm separate a held rule from chance; the away fixture is the root `AGENTS.md` Test rule | All eight launched together on frozen candidate text | Write the six reading checks and the CONCEPT.md lines |
 | Review round (1–3 min each) | 1 | One combined review of all three steps: AGENTS.md § Test "Batch small items" | Steps 1–3 in one diff | none |
 | Local full gate (about 7 min) | 1, by the integrating session | Once on the integrated tree | Shared with any other items landing in the same batch | Prepare the closeout and `Spent:` line |
+
+## Replan notes
+
+### 2026-12-21
+
+Drain `2026-12-20-triage-and-drain` landed steps 1 and 2 (the authoring sentence and eight link rewrites, each with a reading check). Step 3 is not done. Item 302's replay showed no difference between arms, so the fallback ran ([results](../../../concepts/bc-tdd/tests/pressure-mocking-moment-results-2026-12-21.md)): 8 runs on Terra low of the `bc-tdd` link to `mocking.md`. The API fake was shaped per operation in 0 of 4 unchanged and 0 of 4 candidate runs; `mocking.md` was read before the first test write in 3 of 4 and 4 of 4, a one-run difference two runs per cell cannot attribute to the wording. The runs point at wording in `mocking.md` and the entry file's transport example, outside this item's scope. The evidence was reviewed on its own (changes requested by reviewer, then approved by re-reviewer, 2026-12-21) and is filed; this step's own review has not happened because the step did not meet its bar.
+
+Pending owner choice (inbox question filed 2026-12-21): keep the landed rewrites on their reading checks and close (the driver's recommendation), replan toward the wording the runs point at, or revert the rewrites and the authoring sentence. Expected change after the answer: an Outcome and a move to done, new requirements and steps, or a revert.
 
 ## Notes
 
