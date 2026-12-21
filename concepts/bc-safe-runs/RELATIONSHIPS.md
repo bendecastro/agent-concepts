@@ -54,7 +54,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
 
 - incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, long waits, worktrees, workers or worktree removal.
-  Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed.
+  Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs; landing each completed worktree branch as its own merge or cherry-pick keeps its removal proof possible. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [bc-durable-subagents/body/SKILL.md](../bc-durable-subagents/body/SKILL.md)
 
 - incoming from [bc-executing-plans](../bc-executing-plans/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.

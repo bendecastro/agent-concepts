@@ -32,6 +32,9 @@ release_subject = 'release: version [0-9]+\.[0-9]+\.[0-9]+'
 DAY = "2026-12-08"
 CLOSE_NOW = "close it now: later merges will make its review stale"
 ACTIVE = "2-active/002-new.md"
+APPROVED_REVIEW = re.escape("`Review: approved by <reviewer> at <base>..<commit> <YYYY-MM-DD>`")
+NOTES = re.escape(" on an indented line in the step's Notes")
+APPROVAL = re.escape("the latest Review: must be an approval")
 
 
 def item(*notes: str) -> str:
@@ -838,6 +841,7 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.close("002-new", f"{review} (approve with notes)", gate)
         stderr = self.assertRejects(r"002-new.*malformed Review: line `approved by .*\(approve with notes\)`")
         self.assertNotIn("has no Review: range or Base: record", stderr)
+        self.assertNotIn("has no Review: line", stderr)
 
     def test_tested_markdown_edit_ends_docs_only(self) -> None:
         for tested in ("docs/tested.md", "docs/guide/new-page.md"):
@@ -860,6 +864,98 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.open_item()
         self.close("002-new")
         self.assertRejects(r"002-new.*no Review:.*or Base:")
+
+    # One run names every missing record (item 312)
+
+    def test_one_run_names_every_record_without_a_base(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new")
+        self.assertRejects(r"002-new.*has no Review: range or Base: record.*" + APPROVED_REVIEW + NOTES + r".*" + APPROVAL,
+                           r"002-new.*has no Gate: line, required when the item changes code paths.*" + NOTES)
+
+    def test_one_run_names_every_record_when_review_has_no_range(self) -> None:
+        self.open_item()
+        self.code("two\n")
+        self.close("002-new", f"Review: approved by reviewer {DAY}")
+        self.assertRejects(r"002-new.*has no <base>\.\.<commit> range.*" + APPROVED_REVIEW + NOTES + r".*" + APPROVAL,
+                           r"002-new.*has no Gate: line, required when the item changes code paths.*" + NOTES)
+
+    def test_one_run_names_a_missing_gate_beside_a_malformed_review(self) -> None:
+        self.open_item()
+        final = self.code("two\n")
+        review, _ = self.evidence(final, final)
+        self.close("002-new", f"{review} (approve with notes)")
+        stderr = self.assertRejects(r"002-new.*malformed Review: line",
+                                    r"002-new.*has no Gate: line, required when the item changes code paths.*" + NOTES)
+        self.assertNotIn("has no Review: range or Base: record", stderr)
+        self.assertNotIn("has no Review: line", stderr)
+
+    def test_docs_only_item_with_a_malformed_gate_gets_only_a_conditional_review_demand(self) -> None:
+        self.open_item()
+        self.write("docs/notes.md", "new words\n")
+        self.commit("words")
+        self.close("002-new", f"Base: {self.base[:10]}", "Gate: pass")
+        stderr = self.assertRejects(r"002-new.*malformed Gate: line `pass`",
+                                    r"002-new.*has no Review: line, required when the item changes code paths.*"
+                                    + APPROVED_REVIEW + NOTES + r".*" + APPROVAL)
+        demands = [line for line in stderr.splitlines() if "no Review:" in line]
+        self.assertTrue(all("required when the item changes code paths" in line for line in demands), stderr)
+
+    def test_header_base_is_sent_to_a_steps_notes(self) -> None:
+        # Header abridged from work/3-done/2026-12/306-continue-work-sequence.md, with no dependency and a header Base: line.
+        header = "\n".join((
+            "# Continue a project Sequence up to the next session break", "",
+            "Why: An agent needs to know which work was assigned, when to pick up edits and where to stop without "
+            "treating a written intention as permission to act.",
+            "Done when: An explicit continuation follows the project Sequence to the next break and leaves a handoff, "
+            "or stops earlier for a blocker or required decision.",
+            "Stage: next", "Blocked by: nothing", "Kind: concept", "Rounds: 4 blocking reviews, 1 replan",
+            "Source: Owner Sequence interview and confirmed draft scope, 2026-12-20.",
+            "Planned: bc-draft-to-ready 2026-12-20",
+            "Planned by: pi · openai-codex/gpt-6.3-astra:low",
+            "Weight: Bounded execution across sessions → an explicit continuation skill and guarded checkpoint writes, "
+            "not a scheduler.",
+            f"Base: {self.base}", ""))
+        self.open_item()
+        self.code("two\n")
+        self.write("work/2-active/002-new.md", header + "\n## Steps" + item().split("\n## Steps", 1)[1])
+        self.stage()
+        self.git("mv", "work/2-active/002-new.md", "work/3-done/2026-12/002-new.md")
+        self.commit("close 002-new with a header Base:")
+        self.assertRejects(r"002-new.*has no Review: range or Base: record.*`Base: <commit>`" + NOTES)
+
+    def test_every_record_combination_names_what_it_lacks_in_one_run(self) -> None:
+        # Exhaustive over Review x Gate x Base for an item that changes code paths. Invariant: one --check run
+        # names each of {ranged Review:, approval, passing Gate:} the case lacks and none the case has.
+        reviews = ("absent", "approved", "changes requested", "approved without range")
+        for review_kind in reviews:
+            for gate_kind in ("absent", "passing"):
+                for base_kind in ("absent", "in Notes"):
+                    with self.subTest(review=review_kind, gate=gate_kind, base=base_kind):
+                        self.git("reset", "-q", "--hard", self.base)
+                        self.open_item()
+                        final = self.code("two\n")
+                        review, gate = self.evidence(final, final)
+                        notes = {"absent": [], "approved": [review],
+                                 "changes requested": [review.replace("approved", "changes requested")],
+                                 "approved without range": [f"Review: approved by reviewer {DAY}"]}[review_kind]
+                        notes += [gate] if gate_kind == "passing" else []
+                        notes += [f"Base: {self.base[:10]}"] if base_kind == "in Notes" else []
+                        self.close("002-new", *notes)
+                        if review_kind == "approved" and gate_kind == "passing":
+                            self.assertPasses()
+                            continue
+                        stderr = self.assertRejects(r"002-new")
+                        named = {
+                            "ranged Review": re.search(APPROVED_REVIEW + NOTES, stderr) is not None,
+                            "approval": re.search(APPROVAL + "|latest Review: line is not an approval", stderr) is not None,
+                            "passing Gate": "has no Gate: line" in stderr,
+                        }
+                        lacks = {"ranged Review": review_kind in ("absent", "approved without range"),
+                                 "approval": review_kind != "approved",
+                                 "passing Gate": gate_kind == "absent"}
+                        self.assertEqual(named, lacks, stderr)
 
     # The archive boundary
 

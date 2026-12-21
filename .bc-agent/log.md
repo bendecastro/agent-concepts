@@ -3617,3 +3617,5 @@ Owner decision in the open-items triage: restored the three builds deferred by d
 
 ## [2026-12-20] test | bc-code-review review-loop routing replay (item 302): bar unmet
 Fourteen runs (8 stranger replays, 6 away controls): Haiku 5.5 low never read `review-loops.md` under the unchanged text or three candidate wordings; Terra low held the stop with and without the change, so no effect on outcomes on either model. No body change landed; the scenario, away fixture and results are filed as evidence, and the item waits for the owner.
+## [2026-12-20] implement | closeout records named in one run, map check before done, land each branch (312, 313)
+Item 312: `closeout_errors` names every missing closeout record on its early returns too (conditionally before a base resolves), with the approved `Review:` form and the step's-Notes place; six new tests watched red on the old code. Map mode § Slice runs the check with the move staged and commits only once it passes. Item 313: `bc-durable-subagents` lands each worktree branch as its own merge or cherry-pick so the `bc-safe-runs` removal proof holds. Both sentences reading-checked by the owner's triage choice.

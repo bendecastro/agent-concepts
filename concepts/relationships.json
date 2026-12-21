@@ -659,7 +659,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-draft-to-ready/CONCEPT.md",
-      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence."
+      "reason": "Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence. Map mode runs the project's work-index check with a map's move to work-done staged and commits the move only once the check passes."
     },
     {
       "from": "bc-improve-codebase-architecture",
@@ -1285,7 +1285,7 @@
       "required": true,
       "when": "running tests, making scratch folders, full suites, long waits, worktrees, workers or worktree removal",
       "source": "concepts/bc-durable-subagents/body/SKILL.md",
-      "reason": "Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed."
+      "reason": "Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs; landing each completed worktree branch as its own merge or cherry-pick keeps its removal proof possible. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed."
     },
     {
       "from": "bc-code-review",

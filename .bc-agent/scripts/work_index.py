@@ -2514,20 +2514,28 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         for key in records:
             records[key] += step.get(key, [])
     review, gate, base_record = (latest_record(records[key]) for key in ("review", "gate", "base"))
-    review_form = STEP_RECORDS["review"][3]
+    approved_form = STEP_RECORDS["review"][3].replace("<approved | changes requested>", "approved")
     gate_form = STEP_RECORDS["gate"][3].replace("<pass | fail> <command>", f"pass {policy.full_gate}")
-    gate_hint = f"write `{gate_form}` on an indented line in the step's Notes"
+    place = "on an indented line in the step's Notes"
+    gate_hint = f"write `{gate_form}` {place}"
+    review_hint = f"write `{approved_form}` {place}, not the item header; the latest Review: must be an approval"
+    missing_gate_hint = f"{gate_hint}, not the item header"
+    # Before a base resolves the changed paths are unknown, so name the other records conditionally.
+    code_condition = "required when the item changes code paths"
+    docs_only = f"or, for a docs-only item, write `Base: <commit>` {place}, not the item header"
+    missing_gate = [] if records["gate"] else [f"{label} has no Gate: line, {code_condition}; {missing_gate_hint}"]
+    missing_review = [] if records["review"] else [f"{label} has no Review: line, {code_condition}; {review_hint}"
+                                                   + ("" if records["base"] else f"; {docs_only}")]
     malformed = [f"{label}: malformed {name}: line `{record['text']}`; "
                  + (gate_hint if key == 'gate' else f"write `{form}`")
                  for key, (name, _, fields, form) in STEP_RECORDS.items() for record in records[key] if record[fields[0]] is None]
     if malformed:
-        return malformed
+        return malformed + missing_review + missing_gate
     if review and not review.get("base"):
-        return [f"{label}: `Review: {review['text']}` has no <base>..<commit> range; write `{review_form}`"]
+        return [f"{label}: `Review: {review['text']}` has no <base>..<commit> range; {review_hint}"] + missing_gate
     base_text = review["base"] if review else base_record["commit"] if base_record else None
     if base_text is None:
-        return [f"{label} has no Review: range or Base: record to find its changes; write `{review_form}`, "
-                f"or `Base: <commit>` for a docs-only item"]
+        return [f"{label} has no Review: range or Base: record to find its changes; {review_hint}; {docs_only}"] + missing_gate
     base = git.commit(base_text)
     source = f"Review: {review['text']}" if review else f"Base: {base_record['text']}"
     if base is None:
@@ -2547,9 +2555,9 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
     errors = []
     shown = ", ".join(changed[:5]) + (", …" if len(changed) > 5 else "")
     if review is None:
-        errors.append(f"{label} changes code paths ({shown}) but has no Review: line; write `{review_form}`")
+        errors.append(f"{label} changes code paths ({shown}) but has no Review: line; {review_hint}")
     if changed and gate is None:
-        errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; {gate_hint}")
+        errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; {missing_gate_hint}")
     if review is not None:
         line = f"`Review: {review['text']}`"
         if review["result"] != "approved":
