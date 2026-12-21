@@ -9,7 +9,7 @@ Source: owner instruction 2026-12-21 (quoted in the run manifest, `~/.local/stat
 
 ## Steps
 
-- [ ] Council pass 1: independent reports and questions for the owner.
+- [x] Council pass 1: independent reports and questions for the owner.
 - [ ] Distil the questions, answer what evidence settles, ask the owner the rest (with the teaching each needs).
 - [ ] Council pass 2: cross-examination with all questions and answers.
 - [ ] Memo and research filed under `docs/research/`; follow-up items planned.
