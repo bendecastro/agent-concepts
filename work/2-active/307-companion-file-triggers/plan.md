@@ -3,7 +3,8 @@
 Why: entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. Pressure runs for item 304 showed this: `bc-design` agents never opened `principles.md` ("as relevant") and missed every rule in it, while the companion links that named a moment were read. A survey on 2026-12-20 found 41 such weak links among 160 (see [survey-2026-12-20.md](survey-2026-12-20.md)). The authoring guidance says "loaded only when needed" but never says to name when.
 Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS.md`) say to link a must-follow companion with its moment ("Before X, read Y"), and the weak links in the skills real work depends on name their moment. The before/after pressure evidence is the replay in 302-review-loop-stop-on-weaker-models, which tests the same failure (a reader who skips a linked companion file, there `review-loops.md`); the rewritten links get a reading check.
 Stage: next
-Blocked by: 302-review-loop-stop-on-weaker-models
+Held by: claude-code work-items-scope-review since 2026-12-21 00:16 UTC
+Blocked by: nothing
 Kind: tests
 Source: item 304 pressure runs; scout survey 2026-12-20
 Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent opens `mocking.md` before choosing a test double, so an HTTP fake is shaped per operation); a CLI tool repo running `bc-ready-to-done` (the driver reads `review-contract.md` § Review tiers when recording a tier, so a diff touching the CLI's public interface gets tier 2).
@@ -52,6 +53,7 @@ Requirements, the verified link table and the edge review: [requirements.md](req
 
 ## Notes
 
+- Blocker cleared (agent judgment, drain 2026-12-20-triage-and-drain, 2026-12-21): this item waited on `302-review-loop-stop-on-weaker-models` only for its replay results. Those are filed (`concepts/bc-code-review/tests/pressure-review-loop-routing-results-2026-12-20.md`) although 302 itself is parked for the owner with its bar unmet. They show no difference between the unchanged and candidate arms on reading `review-loops.md`, on either model, so the last step's fallback pressure test applies. Note for that step: in 302's runs Haiku 5.5 low never read the companion file even when the link named its moment.
 - Slicing (agent judgment, 2026-12-20): one batch step for the eight links, not one step per concept. Each rewrite is one sentence and each concept's records are listed in the step; six steps would add six ticks, reviews and gates for eight sentences. Root `AGENTS.md` § Test: "When several ready items are each small … build them in one run and land them together". The rule goes first so the rewrites follow its wording.
 - The three steps land together: the concepts are deployed by symlink, so nothing lands before step 3 has settled the evidence (root `AGENTS.md` Test rule).
 - Survey drift found while planning (agent judgment, 2026-12-20): the `bc-design` `principles.md` row is already fixed by item 304; `bc-tdd` lines 88 and 92 already trigger the anchored sections of `tests.md` and `mocking.md`, which is why the fallback grades a rule only `mocking.md`'s opening holds; the survey's L7 wording would trip the `MOMENT_OWNERS` lint warning.

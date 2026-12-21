@@ -5,7 +5,7 @@ Done when: One `--check` run names every closeout record an item lacks and where
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Kind: concept
 Source: self-improve, private reflection report of 2026-12-20 (simplicity-map session) (proposal 1; the owner's pick, 2026-12-20)
 Who else runs this: a project with no closeout policy file (the messages never show, the map clause is a no-op check); a docs-only project with `Base:` closeouts (the message must say where `Base:` goes).
@@ -91,6 +91,7 @@ Test seams: the public entry point `main(["--check", <work>])` through the exist
 - May land in one batch with `313-land-each-worktree-branch-on-its-own` (owner triage, 2026-12-20): one full gate and one review of the combined diff; each item keeps its own steps and checks.
 - Targeted checks while building: `python3 -m pytest -q concepts/bc-setup-project/tests/test_work_index_closeout.py` (or the machine's guarded pytest runner), `python3 scripts/lint.py`, and `python3 .bc-agent/scripts/work_index.py --check`. Searched for the message texts across the repository: only `work_index.py`, its project copy and `test_work_index_closeout.py` assert them.
 - Residual, not in this item: a docs-only closeout's `Base:` covers every later commit's code (`changed = code(git.changed(base, final))`, line 2539), so a long-lived map can be asked to review and gate other items' code. Filed as a line in `work/0-ideas.md` for the owner to decide how a map should pick its `Base:`.
+- Rounds (2026-12-21): the three blocking reviews are two plan checks (2026-12-20, both corrected in place) and one review of the built change (one missing test assertion).
 
 ## Outcome
 
