@@ -3638,3 +3638,6 @@ Two lines from the reflection on drain 2026-12-20-triage-and-drain: a results fi
 
 ## [2026-12-21] implement | bc-self-improve stop clause reverted; filing split filed as draft 317
 The clause telling bc-file-findings to stop before planning conflicted with that skill (it plans every draft it files) and was reverted after review. The owner chose the proper split for every caller: filing ends at drafts with evidence, planning is a later session. Filed as 317-filing-ends-at-drafts-with-evidence, not planned.
+
+## [2026-12-21] implement | draft 318 filed: check your own claims before stating them
+Owner instruction after a session that asserted unchecked counts, times and causes. Filed with evidence, not planned; an interim line is in the owner's private preferences.

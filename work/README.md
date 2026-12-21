@@ -27,6 +27,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [316-check-a-child-at-its-missed-estimate](1-drafts/316-check-a-child-at-its-missed-estimate.md) | draft | — | — | In drain 2026-12-20-triage-and-drain a builder ran about 4 h 50 min (launched about 23:40, returned 04:31) on a step estimated far shorter while the driver kep… | 0/2 |
 | 2 | [317-filing-ends-at-drafts-with-evidence](1-drafts/317-filing-ends-at-drafts-with-evidence.md) | draft | — | — | `bc-file-findings` files a review's findings and then plans every draft in the same reply. | 0/1 |
+| 3 | [318-check-your-own-claims-before-stating-them](1-drafts/318-check-your-own-claims-before-stating-them.md) | draft | — | — | The agent kernel's Verification section covers completion claims and other agents' claims, but not the agent's own factual claims (counts, times, causes, what… | 0/1 |
 
 - [Ideas](0-ideas.md): 34, no review recorded
 - [Shelved](1-shelved/): 1
