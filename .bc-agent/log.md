@@ -3641,3 +3641,6 @@ The clause telling bc-file-findings to stop before planning conflicted with that
 
 ## [2026-12-21] implement | draft 318 filed: check your own claims before stating them
 Owner instruction after a session that asserted unchecked counts, times and causes. Filed with evidence, not planned; an interim line is in the owner's private preferences.
+
+## [2026-12-21] implement | bc-self-improve files picked proposals as drafts with evidence and stops (item 317)
+Owner decision, narrowed the same day to this skill only: a reflection lands drafts and does not plan them. The skill files the draft itself; its loads edge to bc-file-findings is removed; other filing skills are unchanged. Reading check filed.

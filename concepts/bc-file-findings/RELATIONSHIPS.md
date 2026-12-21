@@ -45,10 +45,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
   Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#handoff-to-the-bc-loop)
 
-- incoming from [bc-self-improve](../bc-self-improve/RELATIONSHIPS.md): loads this concept — optional, when a picked proposal becomes later work in a project with a work pipeline.
-  Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
-  Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#decisions-record)
-
 - incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — required, when filing after the owner picks.
   Filing rules have one home in bc-file-findings.
   Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter)

@@ -11,10 +11,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Judgement-call standards findings are proposed as bc-code-review standards; mechanical ones become checks.
   Source: [body/SKILL.md](body/SKILL.md#every-proposal-names-its-home)
 
-- loads `bc-file-findings` — optional, when a picked proposal becomes later work in a project with a work pipeline.
-  Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
-  Source: [body/SKILL.md](body/SKILL.md#decisions-record)
-
 - hands off to `bc-prompting-agents` — optional.
   A proposal homed in a concept or kernel clause is worded per bc-prompting-agents and pressure-tested before deploy.
   Source: [body/SKILL.md](body/SKILL.md#every-proposal-names-its-home)

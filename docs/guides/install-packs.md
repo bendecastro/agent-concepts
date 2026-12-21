@@ -224,12 +224,6 @@ npx skills add <source> -g -a <agent> -y --skill bc-safe-runs bc-using-git-workt
 npx skills add <source> -g -a <agent> -y --skill bc-security-audit bc-durable-subagents bc-safe-runs bc-using-git-worktrees
 ```
 
-### bc-self-improve
-
-```bash
-npx skills add <source> -g -a <agent> -y --skill bc-self-improve bc-code-review bc-codebase-docs bc-domain-modeling bc-draft-to-ready bc-explain-visually bc-file-findings bc-grilling bc-idea-to-draft bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
-```
-
 ### bc-setup-project
 
 ```bash

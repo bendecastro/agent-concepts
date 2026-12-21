@@ -152,9 +152,7 @@
     "bc-security-audit": [
       "bc-durable-subagents"
     ],
-    "bc-self-improve": [
-      "bc-file-findings"
-    ],
+    "bc-self-improve": [],
     "bc-seo": [],
     "bc-setup-project": [
       "bc-naming-things",

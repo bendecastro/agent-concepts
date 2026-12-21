@@ -19,6 +19,7 @@ Model-invoked module holding how a review's findings become project work once th
 - **Callers keep a one-line fallback,** as `bc-safe-runs`' callers do, so a stranger who installed one skill without the module still files correctly. A change to the module's rules must update those fallbacks.
 - **`bc-council-audit-security` gains the planning handoff only.** It narrows the module: only picked findings are filed, with no work-dropped item or ideas line for unpicked or reviewer-rejected candidates (owner decision 3 of 020-council-later-chains; vulnerability detail must stay in the audit run folder). Uniform rejected/ideas homes for security would be a separate owner decision.
 - **Would-be callers load it conditionally:** `bc-self-improve` when a picked proposal becomes later project work, `bc-prototype` when its verdict becomes project work, `bc-council-challenge-plan` when the owner accepts an objection but wants it handled outside the plan. Their wording at each site is this change's choice; the item named them as callers but did not say where.
+- **2026-12-21: `bc-self-improve` no longer loads this skill.** It files its own drafts and does not plan them (item 317, owner decision). This skill and its other callers are unchanged.
 
 ## Provenance
 
