@@ -3647,3 +3647,6 @@ Owner decision, narrowed the same day to this skill only: a reflection lands dra
 
 ## [2026-12-21] implement | item 317 closed: reflection files drafts and stops
 Full gate passed at a2d76478 (1445 passed, 22 skipped, 206 subtests). The wider every-caller plan was not built.
+
+## [2026-12-21] implement | council on proven programming schools (item 321)
+Three-advisor council, two passes, seven owner answers between them: reshape the coding skills lightly around one philosophy stated in bc-codebase-design; no new skill, no opt-in stance. Research filed under docs/research/2026-12-21-proven-programming-schools/. No concept body changed yet; planning follows the owner's confirmation.

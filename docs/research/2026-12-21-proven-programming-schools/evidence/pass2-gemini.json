@@ -1,0 +1,131 @@
+{
+ "responses": [
+  {
+   "claimId": "D1",
+   "disposition": "refine",
+   "reason": "Yes: reshape the existing coding skills around one philosophy rather than bolting on a sibling skill. Refine the parent's centre to also name data-first/pure-core separation (answer 2, P2) and bounded tidying/transitions (answers 4, 7). State the philosophy once in `bc-codebase-design/body/SKILL.md` (already loaded by `bc-tdd`, `bc-improve-codebase-architecture`, and `bc-minimal-solution-ladder`) and have other skills link there rather than copying prose. Current contradictions to fix: (1) `agent-kernel` forbids expanding scope even when existing shape directly blocks the edit, conflicting with answer 4 and `bc-plan-slicing`'s prefactoring; (2) `bc-tdd/body/refactoring.md` recommends breaking long methods into private helpers without guarding against shallow helper sprawl; (3) `bc-code-review` and `bc-find-bugs` catch swallowed errors, inert guards, and unbounded payloads after the fact while no authoring skill teaches fail-loud contracts or strict boundary parsing upfront.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/agent-kernel/body/AGENT-KERNEL.md: \"Implement exactly what was requested. If you notice adjacent work, mention it as optional; do not silently expand scope.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-plan-slicing/body/SKILL.md: \"Look for **prefactoring** opportunities: \\\"Make the change easy, then make the easy change.\\\"\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/refactoring.md: \"**Long methods** → break into private helpers\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/body/SKILL.md: \"Helpers were extracted for testability, but real bugs hide in how they are called (low locality).\""
+   ]
+  },
+  {
+   "claimId": "D2",
+   "disposition": "accept",
+   "reason": "Make fail-loud inside / friendly at the door a default for all coding work, not stance-only: silent fallbacks and swallowed errors are objective bug sources already hunted by `bc-find-bugs`. Give builders its single home in `bc-codebase-design`, with `bc-code-review` Standards referencing it rather than restating it. Proposed two-sentence rule: \"Validate untrusted inputs and handle expected external I/O failures cleanly at the system boundary with clear errors. Inside trusted code, assert violated invariants and fail loudly rather than swallowing errors or inventing fallback defaults; let a single top-level error boundary or supervisor isolate the failure, surface it, and recover cleanly.\"",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-find-bugs/body/SKILL.md: \"swallowed exceptions, partial failure, wrong fallback, cleanup skipped on error\"",
+    "https://doi.org/10.1109/2.161279",
+    "http://erlang.org/download/armstrong_thesis_2003.pdf"
+   ]
+  },
+  {
+   "claimId": "D3",
+   "disposition": "refine",
+   "reason": "Place strict data shapes in `bc-codebase-design` (data shape is part of the seam), with `bc-naming-things` linking to it. Distinguish product data from throwaway without a recipe using the owner's own rule: parse once at the door into a closed/tagged shape whenever data is persisted, shared across modules/sessions, crosses a trust boundary, or touches money/permissions; stay loose for throwaway prototypes (`bc-prototype`) and one-off scripts. The principle holds in dynamically typed languages (Python dataclasses/enums/validators, JS/TS schemas/tagged unions, constructor checks)—static types merely shift checks to compile time. Explicitly exclude shell scripts (matching `bc-tdd/body/properties.md`: move rule-bearing or persisted-data logic out of shell into a real language).",
+   "sources": [
+    "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/",
+    "https://blog.janestreet.com/effective-ml/",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/properties.md: \"**Shell is out of scope.** If shell code carries a statable rule, move that logic into Python and test it there.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-naming-things/body/SKILL.md: \"Each state covers exactly one state; states partition the lifecycle.\""
+   ]
+  },
+  {
+   "claimId": "D4",
+   "disposition": "refine",
+   "reason": "Reconcile answers 3 and 7 by boundary: *inside* the repository you control, never leave two ways alive—follow the existing pattern or replace it everywhere in the same change (or an expand-contract sequence that ends in removal, as `bc-plan-slicing` already defines). *Across a public or persisted boundary* that people demonstrably rely on (files, CLIs, APIs, configs), protect callers through a bounded transition via a thin boundary adapter with a stated removal condition, then delete the old way—except where the old behavior is unsafe (security or data loss), which breaks cleanly and loudly. And 'one way' is NOT covered by `bc-minimal-solution-ladder` rung 2: rung 2 prevents re-implementing an existing helper (`utils.slugify`), not introducing a second library, config pattern, or error convention alongside an existing one. That conceptual-integrity rule is a genuine gap belonging in `bc-codebase-design`.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-minimal-solution-ladder/body/SKILL.md: \"**Already in this codebase?** A helper, util, type, or pattern that already lives here → use it *directly*.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-plan-slicing/body/SKILL.md: \"use expand–contract instead: first add the new form beside the old; then migrate callers in green batches sized by blast radius; finally remove the old form only after every batch lands.\"",
+    "https://archive.org/details/mythicalmanmonthe00broo"
+   ]
+  },
+  {
+   "claimId": "D5",
+   "disposition": "refine",
+   "reason": "Confirm the conflict: `agent-kernel` forbids expanding scope, so an agent making a direct edit cannot tidy blocking structure without violating it, whereas `bc-plan-slicing` already allows prefactoring for planned slices and `bc-tdd` only allows refactoring after GREEN. Ownership must live as one tight clause in `agent-kernel` (the only place that can relax its own always-on scope rule), while `bc-tdd` keeps post-GREEN refactoring and `bc-plan-slicing` keeps multi-slice prefactoring. Wording with three hard brakes against scope creep: \"If existing code's shape directly blocks the requested change (forcing duplication, an awkward workaround, or an untestable edit), make only the minimal behavior-preserving tidy first as a separate reported step/commit verified by existing tests, then make the change; unrelated cleanup stays optional.\"",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/agent-kernel/body/AGENT-KERNEL.md: \"Implement exactly what was requested. If you notice adjacent work, mention it as optional; do not silently expand scope.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/refactoring.md: \"**Never refactor while any test is RED.**\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-plan-slicing/body/SKILL.md: \"Put prefactoring in its own first slice when several slices need it or it has meaningful verification of its own.\""
+   ]
+  },
+  {
+   "claimId": "D6",
+   "disposition": "refine",
+   "reason": "The warning about correlated single-agent assumptions is right: asking one prompt for 'two designs' often yields a favorite plus a strawman. Force genuine divergence by requiring the two proposals to differ on a named structural axis (which decision is hidden behind the seam, how persisted data is shaped, or where state lives) and state what each makes cheap vs. costly to change; for high-stakes irreversible interfaces or schemas, spawn two independent designers who do not see each other's draft (as unported `DESIGN-IT-TWICE.md` proposed). The planner compares them against simplicity at the seam, reversibility, and testability, surfaces genuine trade-offs to the owner when interactive, and records the losing option in an ADR (`bc-domain-modeling`'s exact costly-to-reverse bar). `bc-prototype` does not cover this (it resolves unclear *product/UI behavior* via throwaway code); `bc-council-*` covers heavy multi-model audits, so lightweight Design It Twice belongs in `bc-codebase-design`.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/CONCEPT.md: \"DESIGN-IT-TWICE.md (parallel sub-agents design the interface several ways, then compare). Left out for now\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-prototype/body/SKILL.md: \"A prototype is throwaway code that answers one design question.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-domain-modeling/body/SKILL.md: \"Write an Architecture Decision Record in the decisions role only when **all three** hold: 1. the decision is costly to reverse\""
+   ]
+  },
+  {
+   "claimId": "D7",
+   "disposition": "refine",
+   "reason": "Do not invent a second 'risky parts' taxonomy: reuse `bc-tdd/body/formal.md`'s existing risk classes (persisted data, money, security/permissions, concurrency/sync, core calculations). Own answer 6 inside `bc-tdd` (via a lean companion file loaded only when a risk class is touched), scoping each check to where it actually has an oracle so we heed the scarce-oracle warning: (1) *Standard on persisted writes/sync/I/O:* interrupt-and-inspect fault simulation (inject crash or I/O error mid-operation behind the seam, assert integrity survives); (2) *Standard when replacing/rewriting existing logic:* old-vs-new differential comparison on shared/generated inputs (skip on greenfield with no reference implementation); (3) *Standard on risky rule-bearing logic:* targeted mutation verification across changed risky branches (diff-scoped mutation tool if present, else 2-3 targeted behavioral mutations beyond single-bug RED); (4) *On demand:* broad module mutation audits stay in `bc-audit-tests-and-ci`; (5) *Opt-in only:* Level 3 exact models/proofs remain unchanged in `bc-tdd/body/formal.md`.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/formal.md: \"A component is in a **risk class** when it holds one of: persisted data that could be lost or corrupted; money; security or permissions; concurrency or sync; a core calculation many parts depend on.\"",
+    "https://sqlite.org/testing.html",
+    "https://doi.org/10.1145/3183519.3183521",
+    "/home/ben/Projects/agent-concepts/concepts/bc-audit-tests-and-ci/body/SKILL.md: \"Opinion, zero mutation kills and shared line coverage are never grounds for deletion\""
+   ]
+  },
+  {
+   "claimId": "D8",
+   "disposition": "accept",
+   "reason": "Both reconciliations fit together cleanly: keep modules deep *inside* (rich logic behind a small seam) and composable *at the seam* by returning plain structured results rather than display strings or intermediate steps (matching P2 and P3). Confirmed directly: neither `bc-codebase-design/body/SKILL.md` nor its `CONCEPT.md` cites Parnas (1972) or change-driven hiding—leaving agents with Ousterhout's shape metric but no criterion for where to cut. Proposed wording for `bc-codebase-design`: \"Choose seams around design decisions likely to change (storage, wire format, external service, policy), not around chronological execution steps. Hide each volatile decision behind one deep interface that returns plain data results rather than step-by-step side effects or display formatting.\"",
+   "sources": [
+    "https://doi.org/10.1145/361598.361623",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/CONCEPT.md: \"Underlying sources: John Ousterhout, *A Philosophy of Software Design* (deep modules); Michael Feathers (seams).\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/body/SKILL.md: \"Return results, don't produce side effects\""
+   ]
+  },
+  {
+   "claimId": "D9",
+   "disposition": "accept",
+   "reason": "Direct evidence from `bc-design-powerful-simplicity/CONCEPT.md` (item 308 failed 0/2 on all three repaired fixtures i-v3, j-v2, k-v2) and `bc-minimal-solution-ladder/CONCEPT.md` (7 rounds to hold) proves memorable prose does not guarantee weak-model compliance. Gate every new or reshaped discipline branch on a paired blind-vs-with-skill test where the baseline actually fails, and drop any clause that doesn't beat blind. Baseline expectations: D2 (fail loud), D3 (strict shapes on multi-state domain data), D4 (one way + bounded compatibility removal), D6 (non-strawman design twice), and D7 (interrupt-save/differential checks) are expected to FAIL blind and earn rules; D5 (tidy first) needs two-sided testing (tidy blocking code vs. ignore unrelated mess); D8 (Parnas + pure core) may pass blind on toy code but fail on multi-step I/O workflows—test on a realistic workflow and cut whatever the baseline already does. Attribution check: in my pass 1 prose I wrote Brooks *No Silver Bullet* as 1986 while the cited IEEE Computer DOI (`10.1109/MC.1987.1663532`) is April 1987 (1986 IFIP conference / 1987 IEEE reprint); all other pass 1 citations and D11 DOIs checked out.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-design-powerful-simplicity/CONCEPT.md: \"on fixtures i-v3, j-v2 and k-v2, repaired and audited for fairness by a third model family, the changed stance **did not hold** (B 0/2 each).\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-minimal-solution-ladder/CONCEPT.md: \"round 7 (item 295, description leads with the suggested-guard case; Haiku 5.5 low, Codex quota out): with-skill a 2/2 (blind 0/2)\"",
+    "https://doi.org/10.1109/MC.1987.1663532"
+   ]
+  },
+  {
+   "claimId": "D10",
+   "disposition": "reject",
+   "reason": "No separate opt-in coding stance. After the owner's 7 answers and widened reshape scope, every chosen rule is already self-scoping (strict shapes for product data vs. loose for scripts; design twice only when costly to reverse; risky checks only on risk classes; tidy only what blocks) and represents broadly defensible craft rather than an aesthetic taste split like `bc-design-powerful-simplicity`. Creating an opt-in stance now adds invocation friction and testing overhead (as item 308 showed) without a clear remaining taste fork for strangers to decline—violating `bc-minimal-solution-ladder` § Any addition, not only code ('an edit to something that exists instead of a new thing'). If a genuine owner-only strictness preference emerges during pressure testing, keep the default public and put the stricter choice in private preferences/overlays per the 2026-12-10 audit decision.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-minimal-solution-ladder/body/SKILL.md: \"Choose the smallest form that pays for itself: often a sentence instead of a mechanism, an edit to something that exists instead of a new thing\"",
+    "/home/ben/Projects/agent-concepts/docs/research/2026-12-10-rigidity-narrowness-audit/README.md: \"public skills carry defaults and the owner's stricter choices live in private preferences or overlays\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-design-powerful-simplicity/CONCEPT.md: \"the changed stance **did not hold** (B 0/2 each).\""
+   ]
+  },
+  {
+   "claimId": "D11",
+   "disposition": "refine",
+   "reason": "Keep four selectively, drop one, and check one under P2's pressure test: (1) **Data first** (Brooks 1975 'show me your tables'; Pike 1989 'Data dominates') — **include** in `bc-codebase-design` alongside strict shapes (A2). (2) **End-to-End Argument** (Saltzer, Reed & Clark 1984) — **include** as one sentence in `bc-codebase-design` (put a check once at the endpoint that can actually complete it, not duplicated across middle layers—directly prevents inert guards). (3) **Beck's Four Rules of Simple Design** (passes tests → reveals intention → no duplication → fewest elements) — **include** as a compact tie-breaker in `bc-minimal-solution-ladder` so 'fewest elements' never beats clarity or correctness. (4) **Functional core / thin shell** (Bernhardt 2012) — **include** by sharpening `bc-codebase-design`'s existing side-effects bullet, subject to baseline pressure testing. (5) **Safe repetition / idempotency after lost reply** (Birrell & Nelson 1984) — **include narrowly** (one line in `bc-draft-to-ready/body/state-model.md` and `bc-tdd`'s risky-part checks for retried I/O/payments/sync, not a general coding rule). (6) **Lampson 1983 'Hints'** — **stay out** as a rule set (too broad/aphoristic; its durable ideas are already covered by our modules, ladder, and error-boundary rules; cite in provenance only if needed).",
+   "sources": [
+    "https://doi.org/10.1145/357401.357402",
+    "https://martinfowler.com/bliki/BeckDesignRules.html",
+    "https://doi.org/10.1145/2080.357392",
+    "https://www.destroyallsoftware.com/talks/boundaries",
+    "https://isthe.com/chongo/tech/comp/c/pike-style.html",
+    "https://doi.org/10.1145/800217.806614"
+   ]
+  }
+ ],
+ "recommendationChanged": {
+  "changed": true,
+  "reason": "Dropped my pass 1 proposal for a separate opt-in coding stance skill (`bc-code-simple-and-strict`). The owner's 7 answers are all self-scoping engineering defaults rather than aesthetic taste choices, he explicitly asked to reshape the existing coding skills around one coherent philosophy, and item 308's 0/2 pressure results on `bc-design-powerful-simplicity` reinforce avoiding an unnecessary extra stance skill."
+ },
+ "outOfScopeFindings": [
+  "`bc-plan-slicing/body/SKILL.md` (not in D1's list of 12) already owns both multi-slice prefactoring ('Make the change easy, then make the easy change') and expand-contract transitions ('add the new form beside the old... remove the old form'); cross-link it with `agent-kernel`'s Tidy First clause and `bc-codebase-design`'s compatibility rule so there is no drift.",
+  "`bc-draft-to-ready/body/state-model.md` (not in D1's list) is the right home for Birrell & Nelson's lost-reply/idempotency check on retries, alongside `bc-tdd`'s risky-part fault checks."
+ ],
+ "newLeads": [],
+ "philosophy": "Build few things, each whole: shape data before code, keep one coherent way per job, separate pure logic from messy outside actions, and hide volatile decisions behind simple seams. Check strictly at the door, fail loudly inside, tidy only what blocks the change, and spend heavy rigor where mistakes are costly. Lineage: Parnas, Brooks, Hickey/Bernhardt.",
+ "structure": "### Reshape map (all 12 skills, zero new top-level skills)\n\n1. **`bc-codebase-design` — Reword/reshape into the single home for the coding philosophy.** Keep `SKILL.md` lean via progressive disclosure (add a companion `design-twice.md` loaded only for costly-to-reverse seams). Owns:\n   - The 1-paragraph philosophy + one-line lineage (never cite schools as arguments).\n   - **Parnas + Pure Core + End-to-End:** cut seams by likely-to-change decisions, not flowchart steps; separate pure data transformations from thin I/O shells; put checks once where they can be complete.\n   - **Answer 1 (Fail loud):** validate/handle external errors cleanly at the door; assert invariants and fail loudly inside; isolate recovery at one top-level handler/supervisor.\n   - **Answer 2 (Strict shapes & data first):** design data shapes before control flow; parse persisted, shared, trust-boundary, or money/permission data into shapes where invalid states cannot exist; stay loose for throwaway scripts/prototypes (shell out of scope).\n   - **Answer 3 (One way):** match existing project patterns or replace them everywhere.\n   - **Answer 5 (Design twice):** for costly-to-reverse seams or persisted schemas, compare two designs varying on a named structural axis (independent designers for high-stakes choices; loser logged via `bc-domain-modeling` ADR).\n   - **Answer 7 (Compatibility):** across public/persisted boundaries people rely on, keep old behavior via a thin boundary adapter with a stated removal condition, then delete—except unsafe behavior, which breaks loudly.\n\n2. **`agent-kernel` — Reword (one clause, stay within 112-line cap).** Single home for **Answer 4 (Tidy first):** relax stay-in-scope only when existing shape directly blocks the requested edit—minimal behavior-preserving tidy first as a separate reported step/commit verified by existing tests; unrelated cleanup stays optional.\n\n3. **`bc-tdd` — Reword + small companion `risky-checks.md`.** Single home for **Answer 6 (Risky checks):** reuse `formal.md`'s existing risk classes (persisted data, money, security/permissions, concurrency/sync, core calculations). Standard on risky parts: interrupt-and-inspect crash/I/O simulation (for persisted/sync/I/O, plus lost-reply idempotency on retried writes), old-vs-new differential check (only when replacing an existing implementation), and targeted branch mutations (diff-scoped tool if installed, else 2-3 targeted behavioral mutations). Exact models stay opt-in in `formal.md`. Also trim `refactoring.md`'s \"Long methods → break into private helpers\" so it doesn't fight deep modules.\n\n4. **`bc-minimal-solution-ladder` — Reword (light).** Add Beck's ordered 4-rule tie-breaker (*passes tests → reveals intention → no duplication → fewest elements*) in § Where this stops / `simplification.md`, and cross-link `bc-codebase-design` for conceptual-integrity 'one way' vs. rung 2 helper reuse.\n\n5. **`bc-code-review` — Reword (light).** Point Standards checks to `bc-codebase-design` for swallowed errors/silent fallbacks, second-way convention drift, and redundant middle-layer checks (no copied rule prose).\n\n6. **`bc-improve-codebase-architecture` — Reword (light).** Include Parnas change-axis friction, braided I/O-in-core, and dual-convention drift in Explore by pointing to `bc-codebase-design`.\n\n7. **`bc-find-bugs` — Keep as is** (optionally one link to `bc-codebase-design`'s fail-loud contract).\n8. **`bc-diagnosing-bugs` — Keep as is.**\n9. **`bc-naming-things` — Keep as is** (already aligns with A2/A3; optional link to `bc-codebase-design`).\n10. **`bc-domain-modeling` — Keep as is** (its 3-part ADR bar already anchors A5's Design-It-Twice trigger and records rejected designs).\n11. **`bc-performance-guardrails` — Keep as is.**\n12. **`bc-codebase-docs` — Keep as is.**\n\n### What is new vs. deliberately omitted\n- **New:** Zero new skills; at most two lazy-loaded companions (`bc-codebase-design/body/design-twice.md`, `bc-tdd/body/risky-checks.md`).\n- **Deliberately omitted:** Any separate opt-in coding stance; GoF/SOLID/Clean-Architecture recipes; structured programming/ADT basics; numeric complexity or line-coverage caps; broad Lampson aphorism lists; school names as rhetorical authority.\n\n### Build and pressure-test order\n1. **Blind baseline probes first** on D2-D8 (including an away-from-home throwaway-script fixture and a multi-step I/O workflow): drop any rule the blind baseline already satisfies.\n2. **Reshape `bc-codebase-design` + `agent-kernel` (A1-A5, A7)**, update `concepts/relationships.json`, and pass paired blind-vs-with-skill pressure tests (including two-sided Tidy First and non-strawman Design It Twice).\n3. **Add `bc-tdd` risky checks (A6) + light alignments** (`bc-minimal-solution-ladder`, `bc-code-review`, `bc-improve-codebase-architecture`, `bc-plan-slicing` cross-link), then run `lint.py` and paired pressure tests on risk-class triggers."
+}

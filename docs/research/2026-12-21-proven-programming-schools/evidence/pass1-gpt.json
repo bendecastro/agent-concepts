@@ -1,0 +1,229 @@
+{
+ "recommendation": "Prioritize two experiments: compare replacements against real prior behavior; interrupt important work and inspect what survives. For architecture, trial a preference: hide the bookkeeping, expose reusable results, preserve the promises people rely on. Do not prescribe more layers or a new skill yet.",
+ "evidence": [
+  {
+   "claim": "The design precedent separates general safety from optional taste. The attempted stance revision failed its tests; copy the distinction, not the assumption that a memorable phrase changes behavior.",
+   "sources": [
+    "concepts/bc-design/body/SKILL.md: “prevent errors and support recovery”",
+    "concepts/bc-design-powerful-simplicity/body/SKILL.md: “Only on explicit or standing opt-in”",
+    " .bc-agent/log.md: “stance i-v3, j-v2, k-v2 B 0 of 2 runs each. Neither body change landed”"
+   ]
+  },
+  {
+   "claim": "There is little room for more generic guidance on testing or minimizing. The opportunity is choosing revealing experiments.",
+   "sources": [
+    "concepts/bc-tdd/body/SKILL.md: “Default to property-based tests on wide input domains”; “plant a bug, watch the property catch it”; “Level 3 — formal verification”",
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md: “Deletion over addition. Boring over clever”",
+    "concepts/bc-code-review/body/SKILL.md: “the invariant must come from the spec”"
+   ]
+  },
+  {
+   "claim": "Keep costs local: use existing reproduction and timing practices, not a mandatory new suite.",
+   "sources": [
+    "concepts/agent-kernel/body/AGENT-KERNEL.md: “Check cheapest first.”",
+    "concepts/bc-performance-guardrails/body/SKILL.md: “Choose a cadence”",
+    "concepts/bc-diagnosing-bugs/body/SKILL.md: “Tighten the loop: faster, sharper, more deterministic.”",
+    "concepts/bc-find-bugs/body/SKILL.md: “only when a reproduction you ran failed for the reason you stated”"
+   ]
+  }
+ ],
+ "assumptions": [
+  {
+   "assumption": "Agents can cut the cost of writing disposable comparison and interruption harnesses enough to justify wider use.",
+   "status": "unverified"
+  },
+  {
+   "assumption": "The owner prefers eliminating unnecessary work to concealing it (docs/research/2026-12-20-powerful-simplicity/owner-answers.md: “i prefer removing over hiding when it's possible”).",
+   "status": "verified"
+  }
+ ],
+ "risks": [
+  "An old program can be wrong. Treat disagreement as a lead, not a verdict.",
+  "Run interruptions and retries on disposable local data, never against live effects.",
+  "A permanent second implementation or compatibility switch can cost more than the change."
+ ],
+ "confidence": {
+  "level": "medium",
+  "reason": "Strong primary evidence of use and some defect discoveries; no direct estimate of marginal agent benefit on this owner's work."
+ },
+ "challengeClaims": [
+  "Asking for a second implementation is not independent evidence if both inherit the same mistaken assumption.",
+  "Human labor was not the only barrier: realistic simulators, independent references and trustworthy examples remain scarce.",
+  "A smaller public surface can make users do more work if it withholds useful results."
+ ],
+ "ownerDecisions": [
+  "How far compatibility should extend beyond explicit promises.",
+  "Whether reusable output is worth supporting before a second use appears."
+ ],
+ "changeMyMind": [
+  "Drop guidance if blind baseline agents already expose the seeded discrepancy or interrupted write, or the intervention mainly adds scaffolding."
+ ],
+ "newLeads": [],
+ "schools": [
+  {
+   "name": "Information hiding by decision",
+   "originAndYear": "David Parnas, 1972",
+   "coreIdea": "Group code by the decision it protects, not the order it runs in.",
+   "trackRecord": "Applied to interchangeable device interfaces in the A-7 avionics project; engineering case, not comparative proof.",
+   "agentGap": "An agent may extract neat processing steps while leaving the same file-format assumption in every step.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Trace one actual format change through callers and tests; see who had to know.",
+   "cost": "Speculating about future changes builds needless wrappers.",
+   "fitWithOwnerTaste": "Excellent; use as a diagnostic, not another abstraction rule.",
+   "existingCoverage": "Mostly covered. concepts/bc-codebase-design/body/SKILL.md: “change, bugs, and verification concentrate in one place”; concepts/bc-improve-codebase-architecture/body/SKILL.md: “confirming each with its deletion test”.",
+   "sources": [
+    "https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html",
+    "https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Parnas_Abstract_Interfaces.pdf"
+   ]
+  },
+  {
+   "name": "Unix filters and composition",
+   "originAndYear": "Ritchie and Thompson, 1974 account",
+   "coreIdea": "Let one tool's answer become another's input; don't build every combination.",
+   "trackRecord": "Original shell filters through today's curl-to-jq workflows.",
+   "agentGap": "A polished display can be the only way to retrieve a result, forcing the next tool to scrape it.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Try one real downstream task without reading display text.",
+   "cost": "A reusable format becomes a promise; splitting a transaction into steps can strand users halfway.",
+   "fitWithOwnerTaste": "Power without another menu. Expose useful answers, not internal steps.",
+   "existingCoverage": "Partial. concepts/bc-codebase-design/body/SKILL.md: “Return results, don't produce side effects”; concepts/bc-minimal-solution-ladder/body/SKILL.md: “No scaffolding ‘for later’” (straight quotes in original).",
+   "sources": [
+    "https://www.cs.cmu.edu/~15712/papers/ritchie74.pdf",
+    "https://jqlang.org/tutorial/"
+   ]
+  },
+  {
+   "name": "Compatibility as a design promise",
+   "originAndYear": "SQLite 3, 2004; Go 1, 2012",
+   "coreIdea": "Define what old work must keep working, not what implementation must survive.",
+   "trackRecord": "SQLite reads old files; Go documents source compatibility exceptions and reports downstream breakage.",
+   "agentGap": "Updating all current callers and fixtures together can conceal broken upgrades.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Run a prior release's saved file or untouched client against the replacement.",
+   "cost": "Old readers, fixtures and migration support persist. Security fixes may preclude continuity.",
+   "fitWithOwnerTaste": "People keep their work while internals simplify.",
+   "existingCoverage": "Partial. concepts/bc-naming-things/body/rename-recipe.md: “Keep the old → new map in **one module**”; concepts/bc-codebase-docs/body/SKILL.md: “one home per fact”; concepts/bc-domain-modeling/body/SKILL.md: “one precise canonical name”. One current term needn't mean rejecting old input.",
+   "sources": [
+    "https://www.sqlite.org/onefile.html",
+    "https://go.dev/doc/go1compat",
+    "https://go.dev/blog/compat"
+   ]
+  },
+  {
+   "name": "Differential testing",
+   "originAndYear": "William McKeeman, 1998",
+   "coreIdea": "Give two implementations the same inputs and investigate disagreements.",
+   "trackRecord": "Csmith project reported over 325 compiler bugs across its testing; SQLite compares database answers across engines.",
+   "agentGap": "Tests derived from the new logic can share its mistakes.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Generate shared valid examples, strip irrelevant differences, shrink surprises. Keep the revealing case, not necessarily the harness.",
+   "cost": "Requires comparable semantics; shared bugs stay invisible.",
+   "fitWithOwnerTaste": "High leverage for replacements, no permanent machinery required.",
+   "existingCoverage": "Partial. concepts/bc-tdd/body/properties.md: “invariants preserved: count, set of keys, total”; comparisons can catch wrong records with unchanged totals.",
+   "sources": [
+    "https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf",
+    "https://www.flux.utah.edu/paper/yang-pldi11/",
+    "https://www.sqlite.org/testing.html"
+   ]
+  },
+  {
+   "name": "Crash recovery by interruption",
+   "originAndYear": "SQLite atomic commit tradition, 2000s",
+   "coreIdea": "Stop a save at vulnerable points, reopen, inspect the user's actual data.",
+   "trackRecord": "SQLite reports subtle recovery bugs found by simulated crashes unlikely to emerge from inspection.",
+   "agentGap": "Testing a returned error is easier than testing a restart where cleanup never ran.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "On a disposable copy, interrupt replacement between writes and check for a complete old or new version where promised.",
+   "cost": "Process termination doesn't simulate all power failures. Accurate storage models are expensive.",
+   "fitWithOwnerTaste": "One trustworthy Save beats a recovery manual.",
+   "existingCoverage": "Partial. concepts/bc-find-bugs/body/SKILL.md: “partial failure” and “data dropped on save/load”; concepts/bc-tdd/body/SKILL.md: “Optional for glue, UI, I/O wiring and config.”",
+   "sources": [
+    "https://www.sqlite.org/atomiccommit.html",
+    "https://www.sqlite.org/testing.html"
+   ]
+  },
+  {
+   "name": "Safe repetition after lost replies",
+   "originAndYear": "Birrell and Nelson, Xerox PARC, 1984",
+   "coreIdea": "Distinguish trying the same order again from ordering a second identical item.",
+   "trackRecord": "PARC remote calls suppressed duplicates; Amazon EC2 uses request identity with limited retention.",
+   "agentGap": "An agent may retry a timeout without asking whether the first action already happened.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Simulate success with a lost reply; retry, then deliberately place a second order. Count actual effects.",
+   "cost": "Identity, retention and coordination cost real work; if no reliable check exists, show uncertainty instead of retrying blindly.",
+   "fitWithOwnerTaste": "Hides bookkeeping, not uncertainty.",
+   "existingCoverage": "Partial. concepts/bc-code-review/body/SKILL.md: “external sends (emails, payments, publishing)”; concepts/bc-find-bugs/body/SKILL.md: “lost or duplicated writes”.",
+   "sources": [
+    "https://birrell.org/andrew/papers/ImplementingRPC.pdf",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+   ]
+  }
+ ],
+ "rejectedSchools": [
+  {
+   "name": "Universal small-tools decomposition",
+   "reason": "Unix demonstrates useful composition, not that every internal processing step deserves a public life. Parnas's decomposition example argues against that inference."
+  },
+  {
+   "name": "Additional property, mutation or proof mandates",
+   "reason": "Already owned by bc-tdd, lines 19–20 quoted above. No new failure demonstrated."
+  }
+ ],
+ "forks": [
+  {
+   "fork": "Expose power or keep one operation",
+   "sides": [
+    "Unix reusable answers",
+    "Parnas hidden decisions"
+   ],
+   "costs": "More promises to maintain versus more future custom requests. Often resolved by exposing results, not steps."
+  },
+  {
+   "fork": "Simplify today or preserve yesterday",
+   "sides": [
+    "Clean break with migration",
+    "Continue accepting old inputs"
+   ],
+   "costs": "Disrupted users versus permanent supporting code."
+  }
+ ],
+ "formProposal": "Trial two short examples under bc-tdd, discoverable from bc-find-bugs. Try one real change trace in bc-improve-codebase-architecture. Leave the kernel alone. Reserve an optional coding stance for a demonstrated preference between equally correct designs. Grade working artifacts, not report lines (AGENTS.md: “grade the artifact the next reader will meet”).",
+ "ownerQuestions": [
+  {
+   "question": "If an update breaks an undocumented habit people demonstrably rely on, who should absorb the inconvenience?",
+   "plainExplanation": "Imagine a spreadsheet imports a report every Monday. Cleaner column names silently break it, even though we never promised those names.",
+   "options": [
+    {
+     "option": "Protect documented promises only; warn and help people switch.",
+     "cost": "People spend time repairing working routines."
+    },
+    {
+     "option": "Protect demonstrated reliance too; offer a transition before retiring it.",
+     "cost": "Extra tests and sometimes two formats for a while."
+    },
+    {
+     "option": "Keep every observed behavior indefinitely.",
+     "cost": "Old mistakes and support costs accumulate."
+    }
+   ],
+   "recommended": "Protect demonstrated reliance with a transition, except where unsafe.",
+   "whyItMatters": "Keeps everyday work simple without making every accident permanent."
+  },
+  {
+   "question": "When a tool already produces a useful answer, should other tools be able to use it from day one?",
+   "plainExplanation": "A spending summary can be just a readable page or also a table another tool can pick up automatically.",
+   "options": [
+    {
+     "option": "Wait for a specific second use.",
+     "cost": "The next automation may need a return visit."
+    },
+    {
+     "option": "If the table already exists inside, offer it alongside the page.",
+     "cost": "A little extra work now and a format to maintain."
+    }
+   ],
+   "recommended": "Offer the existing table for recurring tools; wait for one-off tasks.",
+   "whyItMatters": "This buys power without clutter, but makes a longer-lived promise than a display alone."
+  }
+ ]
+}

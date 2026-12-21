@@ -11,8 +11,9 @@ Source: owner instruction 2026-12-21 (quoted in the run manifest, `~/.local/stat
 
 - [x] Council pass 1: independent reports and questions for the owner.
 - [x] Distil the questions, answer what evidence settles, ask the owner the rest (with the teaching each needs).
-- [ ] Council pass 2: cross-examination with all questions and answers.
-- [ ] Memo and research filed under `docs/research/`; follow-up items planned.
+- [x] Council pass 2: cross-examination with all questions and answers.
+- [x] Memo and research filed under `docs/research/2026-12-21-proven-programming-schools/`.
+- [ ] Owner confirms the memo's scope; then plan the reshape (bc-draft-to-ready).
 
 ## Outcome
 
