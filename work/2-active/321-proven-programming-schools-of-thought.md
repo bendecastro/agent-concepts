@@ -1,0 +1,18 @@
+# Proven programming schools of thought for the coding skills
+
+Why: The design council (item 304) found long-proven design schools and gave the owner an opinionated stance plus better general rules. The owner wants the same for programming and software architecture: time-proven schools an LLM does not follow on its own, including practices that were only too laborious for humans, leaning to principles over recipes.
+Done when: a council has reported, the owner has answered the distilled questions, and the adopted ideas are planned as work items (changes to existing skills, a new skill, an opt-in stance, or a recorded decision to add nothing).
+Stage: now
+Blocked by: nothing
+Kind: concept
+Source: owner instruction 2026-12-21 (quoted in the run manifest, `~/.local/state/bc-swarm/2026-12-21-coding-schools-council/manifest.md`)
+
+## Steps
+
+- [ ] Council pass 1: independent reports and questions for the owner.
+- [ ] Distil the questions, answer what evidence settles, ask the owner the rest (with the teaching each needs).
+- [ ] Council pass 2: cross-examination with all questions and answers.
+- [ ] Memo and research filed under `docs/research/`; follow-up items planned.
+
+## Outcome
+
