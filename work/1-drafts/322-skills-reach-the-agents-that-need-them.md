@@ -1,7 +1,7 @@
 # Skills reach the agents that need them
 
 Why: The skills exist, but many never reach the agent that should use them. Over 14 days of session logs, reviewers were handed the review skill in 180 runs and opened it in 60; workers left `bc-tdd` unopened in 105 of 222 runs; pipeline builders opened any handed skill in 49% of 436 runs. Security audit was opened in 0 of 4,101 sessions, naming in 3. The owner (2026-12-21): "we create all this skills, but we need to make sure they get used", and of this finding: "i feel like this is a huge problem so make sure this gets handled carefully".
-Done when: for each skill a role or workflow depends on, a stranger's install delivers it, the launching text tells the agent to open it at the moment it applies, and a repeat of the 2026-12-21 measurement shows the opened rate has risen for the roles measured below; and lint fails or warns on the pointer forms that today slip through.
+Done when: every role's core skills are in the child's context at launch, for the pipeline's four jobs and for the other skills that launch children, without relying on the child choosing to open a file; a repeat of the 2026-12-21 log scan shows it, on the model family that opened least as well as the one that opened most. The wiring gaps below (install packs, pointer wording, stale names, lint) are secondary cleanup in the same item.
 Stage: next
 Blocked by: nothing
 Kind: concept
@@ -12,6 +12,10 @@ Source: owner request 2026-12-21 (blind-spot investigation), research at docs/re
 - [ ] Plan this item.
 
 ## Evidence for planning (2026-12-21)
+
+**The goal, set by the owner (2026-12-21):** "i just need to make sure subagents apply the freaking skills", and "all we can do is make sure they read it, that's what i meant". The item guarantees delivery: the skill text reaches the agent. Whether the agent then follows it is what each skill's own pressure tests cover. He chose this goal over leaving it to planning, and accepts the token cost.
+
+**First thing to look up:** pi-subagents 0.90.0 documents no setting that puts a skill's text into a child's prompt. Its skills section says "the agent reads the full skill file only when the task matches", and the child prompt carries name, description and location only. The mechanisms it does have: a role's `defaultReads` or a launch's `reads` (prefixes the task with a `[Read from: …]` line, an instruction the child may still skip), the role's `systemPrompt`, and the task text itself. This is from one reading of its `docs/agents.md`; check the current version and its source before choosing. The owner's rule for Pi feature gaps is to search existing packages first. For strangers the lever has to be text this repository ships: the packets that skills write and the pipeline's role profiles.
 
 Full reports: [docs/research/2026-12-21-skill-reach-blind-spots/](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md). Line numbers below were read on 2026-12-21 and will move; recheck each before relying on it.
 
