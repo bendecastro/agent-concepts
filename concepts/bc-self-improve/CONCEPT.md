@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass # 2026-12-10 interactive scope: both final Terra low cases passed, dependent stop kept hard before session reads (tests/pressure-open-report-scope-results-2026-12-10.md); 2026-12-08 entry trim (121): tool-enabled batch (timestamp fallback and synthetic overlay), interactive carry-over and write, single-session and other-harness checks held (tests/pressure-trim-entry-results-2026-12-08.md); earlier 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-21
+tested: 2026-12-18
 deployed: yes
 ---
 # Concept: bc-self-improve
@@ -39,7 +39,6 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 - **Owner specifics in a private overlay.** The body names no owner tool or path; one line tells the agent to read `~/.config/agent-concepts/overlays/bc-self-improve.md` if it exists, which names the owner's session time-report tool and report directory. Why: the repository must work as-is for a stranger (`AGENTS.md` § Conventions), while the owner's agents keep their tool names. Owner decision 2026-11-19.
 - **Report directory:** `BC_AGENT_REFLECT_REPORT_DIR` if set, otherwise the `--report` target's parent if given, otherwise `${XDG_STATE_HOME:-~/.local/state}/bc-agent-reflect/`. The open-report check needs one directory that every run reads and writes. A per-project `./bc-agent-reflect/` would split one cross-project batch history across repositories and drop files into working trees; `${TMPDIR:-/tmp}` (the earlier default) is wiped, losing undecided reports, and disagreed with where the check read. The XDG state directory is per-user, persistent and outside any repository.
 - **Two report-name forms.** Default batch reports are `YYYY-MM-DD-<scope>.md`; a scheduled job may pass a date-only `--report YYYY-MM-DD.md`, which external readers of that directory may rely on. The open-report check matches both by date prefix and excludes the run's own `--report` target, so a same-day rerun does not carry over its own report. The decided/proposals interface (`## Decisions` line; `1. ` items under `## Proposals`) is fixed, and the body now tells the writer to produce it.
-- **Picked proposals are filed as drafts and not planned (owner, 2026-12-21).** The body used to hand each picked proposal to `bc-file-findings`, which plans every draft it files. In the session that prompted this, two proposals were planned at once and both plan checks blocked; one check showed its premise did not hold (the rule would not have prevented the incidents cited). The owner's decision: drafts land with as much evidence as the filing agent can give, and a later session plans, merges or drops them. The body now uses `bc-file-findings`' existing stop (the owner reviews drafts before planning) and lists the evidence each draft carries. `bc-file-findings` is unchanged.
 
 ## Provenance
 
@@ -58,8 +57,6 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 [`tests/pressure-private-overlay.md`](tests/pressure-private-overlay.md) — headless carry-over (old vs new body) and overlay load path (owner vs stranger).
 
 [`tests/pressure-reflect.md`](tests/pressure-reflect.md) — without vs with the body on an anonymised session excerpt.
-
-2026-12-21 [reading check](tests/reading-check-drafts-not-planned-2026-12-21.md): picked proposals are filed as drafts with evidence and not planned; pass. A reading check, not a model run.
 
 ## Deploy
 
