@@ -40,7 +40,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers
 6. 317-filing-ends-at-drafts-with-evidence
+6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 316-check-a-child-at-its-missed-estimate
 6. 318-check-your-own-claims-before-stating-them
 6. 320-move-bc-teach-to-private
-6. 319-move-note-format-seo-and-herdr-skills-to-private

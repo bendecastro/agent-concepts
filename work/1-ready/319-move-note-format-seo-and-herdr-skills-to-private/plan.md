@@ -12,7 +12,7 @@ Dependencies: none new
 Planned by: claude-code · claude-opus-5-5
 Weight: keeps the public install list to software work, as the owner decided → one chore item that copies, redeploys, then deletes, following the precedents `16a87cfb` (concepts and raw sources moved private) and `ce83128a` (bc-qmd removal); generated files come from the existing `scripts/lint.py --write-*` commands; no script logic changes. Rejected: teaching the deploy script to alias private concepts (a tested script change for four pre-0.2.0 names), and keeping the raw sources public (evidence for concepts no longer here, against the `16a87cfb` precedent).
 State model: requirements.md § State model (deploy links on each of the owner's machines, synced folders, old and new checkouts)
-Plan review: pending
+Plan review: reviewer then re-reviewer and fix-verifier (claude-code, fresh contexts), approved 2026-12-21 after two rounds of changes
 Rounds: 2 blocking reviews, 0 replans
 
 Requirements, decisions and the evidence for every claim below: [requirements.md](requirements.md). Machine-specific facts (which machines, how to reach them, their checkout paths and versions, the private repository's rules) are in the owner's private note for this item, if present: `~/.config/agent-concepts/docs/item-319-machine-notes.md`. This item names no machine; "the build machine" is the one the integrating session runs on, and "the other machines" are the rest of the owner's machines.
