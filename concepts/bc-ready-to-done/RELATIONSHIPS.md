@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The driver passes bc-code-review explicitly to a separate bc-drain-reviewer for an independent check before plan handoff on the revised plan diff, with no discretionary skip.
   Source: [body/review-contract.md](body/review-contract.md#independent-plan-check-bounded-replanning)
 
+- loads `bc-codebase-design` — required, when every implementation packet.
+  Builders do not inherit skills and need the design vocabulary to shape their solution.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - loads `bc-codebase-docs` — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.
   Reviewers check source-tree documentation against the diff.
   Source: [body/review-contract.md](body/review-contract.md#independent-scopes)

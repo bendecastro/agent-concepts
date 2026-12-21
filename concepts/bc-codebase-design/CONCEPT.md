@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
-tested: 2026-12-10
+test_status: partial # gap: the description limits sentence shipped in every 2026-12-21 F1 candidate but was not graded on its own; third-round away discovery 0 of 2 runs. History: F1 failure and data-shape rules cut, not shipped. Prior coverage: 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
+tested: 2026-12-21
 deployed: yes
 ---
 # Concept: bc-codebase-design
@@ -9,6 +9,13 @@ deployed: yes
 Model-invoked **reference vocabulary** for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Shared language the other engineering skills (`bc-tdd`, `bc-to-spec`) reach for so terminology stays consistent across the suite.
 
 ## Design decisions
+
+- **Builder reach: failure and data-shape principles cut, job limits kept (item 321, 2026-12-21).** [F1](tests/pressure-failure-and-shapes-results-2026-12-21.md) first round: R1.1, R1.2 and R2.1–2 each held in 0 of 2 runs, R1.3 in 1 of 2. The revision rejected missing state but kept the useful correction private. Second round: R1.1 held in 0 of 2 runs, R1.2 in 1 of 2, R1.3 and R2.1–2 each in 2 of 2. On 2026-12-21 the owner cut the failure principle (R1.1–3) and its trigger and requested a rerun with the data principle alone. In that third round R2.1 and R2.2 each held in 1 of 2 runs: one importer passed dictionaries inward. Cut the data principle and trigger under the owner’s fallback. The comparator already passed R1.4 (no repeat), R1.5 (replay) and R2.3–4 (shell migration) in 1 of 1 runs each. Those cuts stand. Only the job limits remain.
+  - Incoming edges:
+    - bc-ready-to-done now loads this skill on every implementation packet because its workers do not inherit the catalog.
+    - bc-improve-codebase-architecture still uses the unchanged friction signals and deletion test.
+    - bc-minimal-solution-ladder still uses the unchanged concrete variation test for one adapter.
+  - No outgoing edges: description limits distinguish jobs, not loads.
 
 - **Judge a seam on real variation and hidden complexity (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found an adapter count used as a precondition. A named approved second variation can justify a small seam with one adapter today, provided it keeps real complexity out of callers. Existing deletion-test and architecture-exploration consumers retain those invariants. [Pressure results](../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md).
 
@@ -20,11 +27,15 @@ Model-invoked **reference vocabulary** for designing deep modules: a lot of beha
 
 ## Provenance
 
+- Item 321, owner answers 1 and 2 and owner decision R11 (2026-12-21).
+
 - [mattpocock/skills](https://github.com/mattpocock/skills) `captured-skills.md` — verbatim `codebase-design/SKILL.md` (glossary, principles, testability, rejected framings); `DEEPENING.md`/`DESIGN-IT-TWICE.md` noted but not captured in full. https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md
 - Friction-signal list: upstream `improve-codebase-architecture/SKILL.md` Explore step (filed in `pocock-engineering-extensions/`), moved here from the local `bc-improve-codebase-architecture` body.
 - Underlying sources: John Ousterhout, *A Philosophy of Software Design* (deep modules); Michael Feathers (seams).
 
 ## Tests
+
+- [F1 results](tests/pressure-failure-and-shapes-results-2026-12-21.md): gap: the shipped description limits sentence was carried in every F1 candidate but not graded on its own; third-round away discovery held in 0 of 2 runs. History: the proposed failure and shape rules were cut and do not ship.
 
 `tests/accuracy-check.md` — confirms the glossary terms, the deep-vs-shallow framing, the four principles (depth-is-interface, deletion test, interface-is-test-surface, variation as evidence for a seam), the testability rules, and the rejected framings are present and faithful. Accuracy-checked 2026-08-21 **PASS** against the local checklist in `body/SKILL.md` and against live upstream `https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/codebase-design/SKILL.md` (saved `/tmp/mattpocock-codebase-design-SKILL.md`; artifact `/tmp/bc-swarm/2026-08-21-gap-close/cd-acc.md`). The 2026-08-21 upstream check predates item 226. The local adapter criterion passed on Terra low in the [style and judgment fixtures](../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md) and with the [ladder loaded alongside it](tests/pressure-planned-adapter-with-ladder-results-2026-12-10.md). The architecture skill consumes only friction signals and the deletion test, neither of which changed. Condensation vs upstream (not failures): dropped Relationships section and ASCII diagrams; DEEPENING.md / DESIGN-IT-TWICE.md remain documented omissions in this file.
 

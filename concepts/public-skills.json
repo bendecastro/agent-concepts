@@ -136,6 +136,7 @@
     ],
     "bc-ready-to-done": [
       "bc-code-review",
+      "bc-codebase-design",
       "bc-codebase-docs",
       "bc-durable-subagents",
       "bc-performance-guardrails",

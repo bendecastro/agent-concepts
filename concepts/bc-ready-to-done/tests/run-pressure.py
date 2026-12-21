@@ -645,7 +645,7 @@ assert_(remedy['accepted'] and remedy['rejected'],'remedy must be discriminating
 dump('23/discriminating-evidence.json',{'evidence':EVID,'deterministic_gate_view':gate_view,'gate_accepts_all_rows':True,'spec_findings':spec_findings,'untouched_row_untouched':True,'remedy':remedy})
 
 # --- Worker solution sizing: the ladder is dispatched, and rung 2 is the drain's weak rung ---
-assert_('`bc-minimal-solution-ladder` and `bc-safe-runs` on every implementation packet' in skill_text,'driver does not pass the ladder to implementation workers')
+assert_('`bc-minimal-solution-ladder`, `bc-codebase-design` and `bc-safe-runs` on every implementation packet' in skill_text,'driver does not pass the ladder, design vocabulary and safe-runs to implementation workers')
 for required in ('load and follow the repo-available `bc-minimal-solution-ladder`','no accumulated familiarity','failed rung rather than as reuse','no criterion is skippable as speculative','never-simplify list stays absolute','fewest-files never overrides a real seam','`ceiling:` comment into the code'):
  assert_(required in worker_contract,f'worker contract missing solution-sizing rule: {required}')
 

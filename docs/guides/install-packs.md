@@ -179,7 +179,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs b
 ### bc-pipeline-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-ready-to-done bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-ready-to-done bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-plan-slicing
@@ -209,7 +209,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-prototype bc-code-review bc-
 ### bc-ready-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-ready-to-done bc-code-review bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-ready-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-safe-runs

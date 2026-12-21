@@ -1316,6 +1316,15 @@
     },
     {
       "from": "bc-ready-to-done",
+      "to": "bc-codebase-design",
+      "relation": "loads",
+      "required": true,
+      "when": "every implementation packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md",
+      "reason": "Builders do not inherit skills and need the design vocabulary to shape their solution."
+    },
+    {
+      "from": "bc-ready-to-done",
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,

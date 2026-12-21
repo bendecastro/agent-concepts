@@ -18,3 +18,7 @@ None.
 - incoming from [bc-minimal-solution-ladder](../bc-minimal-solution-ladder/RELATIONSHIPS.md): depends on this concept's contract — required, when judging whether one implementation warrants an interface.
   The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam.
   Source: [bc-minimal-solution-ladder/body/SKILL.md](../bc-minimal-solution-ladder/body/SKILL.md)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when every implementation packet.
+  Builders do not inherit skills and need the design vocabulary to shape their solution.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
