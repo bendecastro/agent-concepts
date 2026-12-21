@@ -3662,3 +3662,7 @@ Items 316 (check a child at its missed estimate) and 318 (check your own claims 
 
 ## [2026-12-21] implement | item 322 plan-checked and moved to ready
 Item 322 (skills reach the agents that need them) passed its plan check after one fix round: the probes record where a parent can read a child's tool calls, the review contract gets a rule table, and the unnamed-skill probe arms were dropped (up to 62 runs). It waits on item 321.
+
+## [2026-12-21] implement | move note-format, SEO and herdr concepts private
+Following 16a87cfb, moved bc-obsidian-markdown, bc-obsidian-bases, bc-json-canvas, bc-seo and herdr to `~/.config/agent-concepts/concepts/` to keep the public skills focused on software work.
+Their sources (kepano-obsidian-skills, project-b-seo-agents and seo-primary-sources) moved to `~/.config/agent-concepts/docs/research/raw/ingested/`.

@@ -13,7 +13,7 @@ Planned by: claude-code · claude-opus-5-5
 Weight: keeps the public install list to software work, as the owner decided → one chore item that copies, redeploys, then deletes, following the precedents `16a87cfb` (concepts and raw sources moved private) and `ce83128a` (bc-qmd removal); generated files come from the existing `scripts/lint.py --write-*` commands; no script logic changes. Rejected: teaching the deploy script to alias private concepts (a tested script change for four pre-0.2.0 names), and keeping the raw sources public (evidence for concepts no longer here, against the `16a87cfb` precedent).
 State model: requirements.md § State model (deploy links on each of the owner's machines, synced folders, old and new checkouts)
 Plan review: reviewer then re-reviewer and fix-verifier (claude-code, fresh contexts), approved 2026-12-21 after two rounds of changes
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
 
 Requirements, decisions and the evidence for every claim below: [requirements.md](requirements.md). Machine-specific facts (which machines, how to reach them, their checkout paths and versions, the private repository's rules) are in the owner's private note for this item, if present: `~/.config/agent-concepts/docs/item-319-machine-notes.md`. This item names no machine; "the build machine" is the one the integrating session runs on, and "the other machines" are the rest of the owner's machines.
@@ -72,7 +72,7 @@ Shell names used in the checks:
   Result (driver, 2026-12-21): on both other machines the four body hashes equalled the build machine's before deploying; the deploy ran from each machine's unchanged checkout (`a98891f3`, still clean); the link-check loop and the sync-conflict search printed nothing on both and once more on the build machine.
   Gate: pass no code gate needed at 5f63dfe0 2026-12-21
 
-- [ ] Remove the five concepts from the public repository
+- [x] Remove the five concepts from the public repository
   Blocked by: Redeploy on the owner's other machines
   Covers: user stories 1, 2, 3, 7, 8, 9
   What (anchors and quoted lines in requirements.md § Evidence, question 1):
@@ -98,6 +98,8 @@ Shell names used in the checks:
     - `python3 -m pytest -q scripts/tests/test_deploy_local_skills.py scripts/tests/test_public_skills.py scripts/tests/test_pi_package.py scripts/tests/test_plugin_manifests.py scripts/tests/test_install_packs.py scripts/tests/test_release_check.py scripts/tests/test_lint_skill_documentation.py scripts/tests/test_fresh_install_test.py` passes (or the machine's guarded pytest runner).
     - On the build machine, `python3 scripts/deploy-local-skills.py --dry-run` exits 0 (no "Alias target(s) missing"), and the link-check loop above prints nothing.
   Out of scope: setting the version or cutting a release; README release-tag strings; changing any other concept body; the incidental tool mentions listed in requirements § Out of Scope; historical records.
+  Review: tier 2 round 1 — Standards approved (reviewer · anthropic/claude-opus-5-5:high); Spec changes requested, one important finding (the `bc-seo` status sub-line was left in `index.md`), fixed; round 2 Spec approved on the fix (fix-verifier · anthropic sonnet:medium) 2026-12-21
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low; one-line index fix by the driver
 
 ## Schedule
 

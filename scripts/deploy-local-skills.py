@@ -39,7 +39,7 @@ frontmatter, such as a `model:` pin, is ignored. It never writes to that folder.
 Examples:
   deploy-local-skills.py --dry-run
   deploy-local-skills.py --harness claude
-  deploy-local-skills.py --skip teach --skip seo
+  deploy-local-skills.py --skip teach --skip bc-wiki-maintain
   deploy-local-skills.py --uninstall --dry-run
 """
 
@@ -102,10 +102,7 @@ DEPLOY_ALIASES: dict[str, str] = {
     "guardrails": "bc-performance-guardrails",
     "handoff": "bc-handoff",
     "improve-codebase-architecture": "bc-improve-codebase-architecture",
-    "json-canvas": "bc-json-canvas",
     "minimal-solution-ladder": "bc-minimal-solution-ladder",
-    "obsidian-bases": "bc-obsidian-bases",
-    "obsidian-markdown": "bc-obsidian-markdown",
     "plain-language": "bc-plain-language",
     "plan-slicing": "bc-plan-slicing",
     "prd-drafting": "bc-prd-drafting",
@@ -113,7 +110,6 @@ DEPLOY_ALIASES: dict[str, str] = {
     "prototype": "bc-prototype",
     "research": "bc-research",
     "security-audit": "bc-security-audit",
-    "seo": "bc-seo",
     "show-me": "bc-explain-visually",
     "subagent-driven-development": "bc-subagent-driven-development",
     "tdd": "bc-tdd",

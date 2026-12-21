@@ -108,13 +108,10 @@
     "bc-improve-codebase-architecture": [
       "bc-file-findings"
     ],
-    "bc-json-canvas": [],
     "bc-minimal-solution-ladder": [],
     "bc-naming-things": [
       "bc-domain-modeling"
     ],
-    "bc-obsidian-bases": [],
-    "bc-obsidian-markdown": [],
     "bc-optimize-code": [
       "bc-safe-runs"
     ],
@@ -153,7 +150,6 @@
       "bc-durable-subagents"
     ],
     "bc-self-improve": [],
-    "bc-seo": [],
     "bc-setup-project": [
       "bc-naming-things",
       "bc-teach",

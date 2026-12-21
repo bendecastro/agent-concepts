@@ -21,6 +21,13 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - `bc-design-powerful-simplicity`, an opt-in stance (remove before hiding, power in layers). Tested as partial: its remove-before-hiding, phone and voice checks have not yet held under test.
 
+### Removed
+
+- `bc-seo`: removed from the public skills, which now focus on planning, building, reviewing and running software. Website search advice falls outside that scope. The Pi package and plugins stop shipping it when you update to this release. A copy installed with `npx skills` stays installed without further updates. Remove it with `npx skills remove -g -a <agent> -y --skill bc-seo`.
+- `bc-obsidian-markdown`: removed from the public skills, which now focus on planning, building, reviewing and running software. Obsidian note formats fall outside that scope. For the original skills, see [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills). The Pi package and plugins stop shipping it when you update to this release. A copy installed with `npx skills` stays installed without further updates. Remove it with `npx skills remove -g -a <agent> -y --skill bc-obsidian-markdown`.
+- `bc-obsidian-bases`: removed from the public skills, which now focus on planning, building, reviewing and running software. Obsidian note formats fall outside that scope. For the original skills, see [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills). The Pi package and plugins stop shipping it when you update to this release. A copy installed with `npx skills` stays installed without further updates. Remove it with `npx skills remove -g -a <agent> -y --skill bc-obsidian-bases`.
+- `bc-json-canvas`: removed from the public skills, which now focus on planning, building, reviewing and running software. Obsidian note formats fall outside that scope. For the original skills, see [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills). The Pi package and plugins stop shipping it when you update to this release. A copy installed with `npx skills` stays installed without further updates. Remove it with `npx skills remove -g -a <agent> -y --skill bc-json-canvas`.
+
 ## [0.17.0] - 2026-12-18
 
 ### Renamed

@@ -244,15 +244,11 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-codebase-docs](concepts/bc-codebase-docs/body/SKILL.md) | Keeps a project's documentation true: each fact is written in one place, describes how things are now, and is updated in the same change as the code. | automatically |
 | [bc-plain-language](concepts/bc-plain-language/body/SKILL.md) | Writes or reviews text so the people it is for can find what they need, understand it and act on it. | automatically |
 | [bc-explain-visually](concepts/bc-explain-visually/body/SKILL.md) | Explains how something works with the smallest picture that makes it clear, such as a short diagram. | automatically |
-| [bc-seo](concepts/bc-seo/body/SKILL.md) | Helps a website get found in search engines and AI search. | automatically |
 | [bc-teach](concepts/bc-teach/body/SKILL.md) | Teaches you a subject over many sessions, keeps notes of what you learned, and brings back old material so it sticks. | [`/bc-teach`](docs/guides/workflows.md#bc-teach) |
 | [bc-wiki-maintain](concepts/bc-wiki-maintain/body/SKILL.md) | Keeps a project's agent notes healthy: finds broken or contradicting notes and promotes what is worth keeping, without silently rewriting anything. | [`/bc-wiki-maintain`](docs/guides/workflows.md#bc-wiki-maintain) |
 | [bc-research](concepts/bc-research/body/SKILL.md) | Researches a technical question in trustworthy original sources, such as official documentation, and cites them. | automatically |
 | [bc-prompting-agents](concepts/bc-prompting-agents/body/SKILL.md) | A collection of proven wording for writing instructions to agents, used when writing or improving skills like these. | automatically |
 | [bc-naming-things](concepts/bc-naming-things/body/SKILL.md) | Helps choose clear names for the things in a project and its code. | automatically |
-| [bc-json-canvas](concepts/bc-json-canvas/body/SKILL.md) | Creates and checks visual boards (mind maps, flowcharts) in the `.canvas` format Obsidian uses. | automatically |
-| [bc-obsidian-markdown](concepts/bc-obsidian-markdown/body/SKILL.md) | Writes notes in Obsidian's style of Markdown, with links between notes, embeds and callouts. | automatically |
-| [bc-obsidian-bases](concepts/bc-obsidian-bases/body/SKILL.md) | Creates and checks Obsidian Bases, table-like views over your notes. | automatically |
 
 </details>
 
@@ -440,12 +436,12 @@ npx -y skills add bendecastro/agent-concepts@v0.17.0 -g -a <agent> -y \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
-  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture bc-json-canvas \
-  bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown \
-  bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
+  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
+  bc-minimal-solution-ladder bc-naming-things bc-optimize-code \
+  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
   bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
   bc-prototype bc-ready-to-done bc-research bc-safe-runs bc-security-audit \
-  bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm \
+  bc-self-improve bc-setup-project bc-subagent-driven-development bc-swarm \
   bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop \
   bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync \
   bc-writing-plans
@@ -462,12 +458,12 @@ npx -y skills remove -g -a <agent> -y \
   bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
-  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture bc-json-canvas \
-  bc-minimal-solution-ladder bc-naming-things bc-obsidian-bases bc-obsidian-markdown \
-  bc-optimize-code bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
+  bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
+  bc-minimal-solution-ladder bc-naming-things bc-optimize-code \
+  bc-performance-guardrails bc-pipeline-to-done bc-plain-language \
   bc-plan-slicing bc-plan-to-pipeline bc-prd-drafting bc-prompting-agents \
   bc-prototype bc-ready-to-done bc-research bc-safe-runs bc-security-audit \
-  bc-self-improve bc-seo bc-setup-project bc-subagent-driven-development bc-swarm \
+  bc-self-improve bc-setup-project bc-subagent-driven-development bc-swarm \
   bc-tdd bc-teach bc-to-spec bc-to-tickets bc-triage bc-ui-design bc-unslop \
   bc-usability-testing bc-using-git-worktrees bc-wiki-maintain bc-work-sync \
   bc-writing-plans
@@ -609,4 +605,4 @@ For guidance that cannot be published (infrastructure details, employer process,
 
 This repository is released under the [MIT licence](LICENSE), so you may use, copy and change it freely as long as you keep the copyright notice. It grew out of reading and adapting other people's work: Jesse Vincent's [superpowers](https://github.com/obra/superpowers) (MIT), [Matt Pocock's skills](https://github.com/mattpocock/skills), and published guidance from Anthropic, OpenAI and Google. `docs/research/raw/ingested/CITATIONS.md` indexes the sources.
 
-Concept bodies are rewritten and specialised, not copies of upstream. Where a body could not be written independently, the concept points upstream instead; the public `herdr` concept works this way because upstream states no licence. Some licensed upstream snapshots stay under `docs/research/raw/ingested/` as immutable evidence, under their own terms.
+Concept bodies are rewritten and specialised, not copies of upstream. Some licensed upstream snapshots stay under `docs/research/raw/ingested/` as immutable evidence, under their own terms.
