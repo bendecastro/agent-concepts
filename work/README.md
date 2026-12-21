@@ -30,6 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [318-check-your-own-claims-before-stating-them](2-active/318-check-your-own-claims-before-stating-them.md) | active | — | — | The agent kernel's Verification section covers completion claims and other agents' claims, but not the agent's own factual claims (counts, times, causes, what… | 1/1 |
 | 4 | [319-move-note-format-seo-and-herdr-skills-to-private](2-active/319-move-note-format-seo-and-herdr-skills-to-private/plan.md) | active | — | — | The public corpus is becoming a software factory anyone can install, and five concepts in it do not help plan, build, review or run software work: `bc-obsidian… | 4/4 |
 | 5 | [322-skills-reach-the-agents-that-need-them](1-ready/322-skills-reach-the-agents-that-need-them/plan.md) | ready | [321-proven-programming-schools-of-thought](2-active/321-proven-programming-schools-of-thought/plan.md) | — | The skills exist, but many never reach the agent that should use them. | 0/9 |
+| 6 | [323-applied-proposals-match-what-the-owner-approved](1-drafts/323-applied-proposals-match-what-the-owner-approved.md) | draft | — | — | on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 5 (check quota before a wide launch) and added a clause the proposal did not contain… | — |
 
 - [Ideas](0-ideas.md): 33, no review recorded
 - [Shelved](1-shelved/): 1
