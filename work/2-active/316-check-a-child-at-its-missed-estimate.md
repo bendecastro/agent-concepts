@@ -14,6 +14,7 @@ Weight: two stalls in one drain, each costing between 25 minutes and four hours 
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
 Rounds: 0 blocking reviews, 0 replans
+Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
 
 ## Requirements
 

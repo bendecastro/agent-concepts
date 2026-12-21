@@ -14,6 +14,7 @@ Weight: six incidents in one session, costing several review rounds and owner de
 State model: none, the change is instruction text and one check on an existing commit; no stored state, item fields, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, changes required 2026-12-21 (round 1: no away scenario, fixed); re-reviewer · openai-codex/gpt-6.3-astra:medium, changes required 2026-12-21 (round 2: retry order and run counts, the reviewer's smallest fixes applied); fix-verifier, approve 2026-12-21 (targeted check of those fixes)
 Rounds: 2 blocking reviews, 0 replans
+Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
 
 ## Requirements
 
