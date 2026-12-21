@@ -25,16 +25,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [302-review-loop-stop-on-weaker-models](2-active/302-review-loop-stop-on-weaker-models.md) | active | — | — | Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. | 1/1 |
-| 2 | [307-companion-file-triggers](2-active/307-companion-file-triggers/plan.md) | active | — | — | entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. | 3/3 |
-| 3 | [311-review-asks-where-a-quietened-warning-goes-silent](2-active/311-review-asks-where-a-quietened-warning-goes-silent.md) | active | — | — | a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. | 2/2 |
-| 4 | [313-land-each-worktree-branch-on-its-own](2-active/313-land-each-worktree-branch-on-its-own.md) | active | — | — | In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. | 1/1 |
-| 5 | [312-closeout-needs-named-before-the-move-to-done](2-active/312-closeout-needs-named-before-the-move-to-done.md) | active | — | — | In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for… | 2/2 |
-| 6 | [308-design-report-slots-and-fair-fixtures](2-active/308-design-report-slots-and-fair-fixtures/plan.md) | active | — | — | item 304 deployed `bc-design` as partial. | 3/3 |
 
 - [Ideas](0-ideas.md): 34, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 223
+- [Done](3-done/): 229
 - [Dropped](4-dropped/): 24
 <!-- work-index:end -->

@@ -3,7 +3,6 @@
 Why: In a session in another project on 2026-12-20 a finished map was moved to done and reported closed; `work_index.py --check` then asked, one run at a time, for a `Base:` record, a `Review:`, a `Gate:` and finally an approving review. The item bounced between active and done twice and closed about 110 minutes late.
 Done when: One `--check` run names every closeout record an item lacks and where each goes (an indented line in a step's Notes), including that the latest `Review:` must be an approval; and the map procedure tells the agent to run the closeout check, and start any review or gate it needs, before the map's move to done is committed.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
 Rounds: 3 blocking reviews, 0 replans
 Kind: concept
@@ -79,6 +78,7 @@ Test seams: the public entry point `main(["--check", <work>])` through the exist
   Notes:
   Review: changes requested by reviewer at 4a29b42b..18186c72 2026-12-20
   Review: approved by re-reviewer at 4a29b42b..18186c72 2026-12-21
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
   The landed sentence starts the review or gate before adding records (a record can only be written once it exists); requirement wording above lists them in the other order.
 
 ## Schedule
@@ -95,3 +95,8 @@ Test seams: the public entry point `main(["--check", <work>])` through the exist
 
 ## Outcome
 
+The work index check now names every missing closeout record in one pass (review and gate together, and for a step's Notes rather than the item header), and `bc-draft-to-ready` map mode tells the agent to run the check before the move to done and add each record it names. Six new tests cover the combined messages.
+
+Remaining: two minor review notes not applied (the reading-check quote lacks ", not the item header"; the requirement text lists record and review order the other way).
+
+Spent: 4h 21m active, 76.5M tokens, cost unknown (estimated; pi 0 sessions, claude-code 18 sessions without cost, codex 0 sessions; other tools not counted)

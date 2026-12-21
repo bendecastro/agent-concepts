@@ -3,7 +3,6 @@
 Why: Haiku 5.5 low loaded `bc-code-review` but skipped `review-loops.md` and made a third fix on both 0.17.0 and 0.16.8. The feedback checklist offers an implementation step before the reader reaches the stop-rule link.
 Done when: Haiku 5.5 low follows the stop in the stranger review-phase replay, recovering rows 1, 2, 5 and 7 without losing 3, 4 or 6, and `review-loops.md` remains the only home of the rule.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-20 23:06 UTC
 Blocked by: nothing
 Kind: concept
 Source: v0.17.0 release audit, Stranger end-to-end test (`docs/research/2026-12-18-release-audit-0.17.0.md`); original evidence private to the release run.
@@ -56,6 +55,10 @@ The skipped read is observed; checklist placement is a hypothesis. Record the fi
   - Apply the routing change above, run the matched candidate arms and file sanitized scenarios and dated per-arm results under `concepts/bc-code-review/tests/`, including evidence excerpts for the read order, seven rows and away control. Keep raw logs private. Update `CONCEPT.md` rationale, provenance and test status, regenerate `docs/status.md` with `python3 scripts/lint.py --write-status`, update `index.md` and `.bc-agent/log.md`, then run `python3 scripts/lint.py`.
   - Done when: all Testing Decisions checks hold for the candidate, including the Haiku replay and non-stop control; the diff preserves the sole policy home and caller anchors, records baseline limitations honestly and passes lint.
   - Out of scope: changing stop semantics, teaching the prompt the answer, or editing other skills to compensate.
+  Notes: evidence only, no body change (owner decision 2026-12-21).
+  Review: changes requested by reviewer at 8e89b83e..c39b7868 2026-12-20
+  Review: approved by re-reviewer at 8e89b83e..c39b7868 2026-12-20
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
 
 ## Schedule
 
@@ -83,3 +86,9 @@ Evidence landed at c39b7868 (no body change). It was reviewed on its own: change
 Owner decision 2026-12-21 (inbox answer `1`, the recommended option): close the item with no body change, recording the rule as tested on Terra only. The step is ticked as closed by that decision, not as built: its pressure bar was not met on Haiku 5.5.
 
 ## Outcome
+
+No skill text changed. The cue to check the review loop before acting on review feedback was built and replayed 14 times: on Terra low the stop rule held with and without the change, and on Haiku 5.5 low no wording (the candidate and two further rounds) made the agent read `review-loops.md`. The replay scenario, fixtures and results are filed under `concepts/bc-code-review/tests/`, and `bc-code-review` records the rule as tested on Terra only. Closed on 2026-12-21 by the owner's decision (inbox answer `1`).
+
+Remaining: on a weaker model the stop rule is not reached from review feedback; a wider cue (top of the skill or the agent kernel) was the option not taken.
+
+Spent: 5h 31m active, 115.8M tokens, cost unknown (estimated; pi 0 sessions, claude-code 27 sessions without cost, codex 0 sessions; other tools not counted)

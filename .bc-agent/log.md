@@ -3629,3 +3629,6 @@ Fixtures audited for fairness by a third family (Antigravity gemini-4-neon; five
 
 ## [2026-12-21] deploy | bc-design-powerful-simplicity stays deployed (item 308, owner decision)
 After the repaired fair test (stance lines 0 of 2 on three fixtures; report lines 2 of 2 and 1 of 2) the owner chose to keep the opt-in stance deployed as it is. Neither tested body change landed; both CONCEPT.md files record the choice.
+
+## [2026-12-21] implement | drain 2026-12-20-triage-and-drain closed six items
+Full gate passed at cfb66bf0 (1462 passed, 5 skipped). Closed: 311 (Spec review enumerates silenced signal states), 312 and 313 (closeout check names every missing record; land each worktree branch on its own), and by owner decision 302 (no body change, tested on Terra only), 307 (link rewrites kept, pressure test showed no effect) and 308 (fair fixtures filed, neither body change held, stance stays deployed).

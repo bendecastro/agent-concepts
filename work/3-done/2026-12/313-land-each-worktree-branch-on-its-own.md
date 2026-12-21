@@ -3,7 +3,6 @@
 Why: In a session in another project on 2026-12-20 three worker branches were landed as one combined cherry-pick. Afterwards neither ancestry nor `git cherry` could prove any of them landed, so `bc-safe-runs` rightly refused their removal and three worktrees were left behind.
 Done when: `bc-durable-subagents` tells the integrating parent to land each completed worktree branch as its own merge or cherry-pick, so the removal proof in `bc-safe-runs` holds. It is one sentence with its why, covered by a reading check.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
 Rounds: 0 blocking reviews, 0 replans
 Kind: concept
@@ -54,6 +53,7 @@ Relationships (`concepts/bc-durable-subagents/RELATIONSHIPS.md`):
   Notes:
   Review: changes requested by reviewer at 4a29b42b..18186c72 2026-12-20
   Review: approved by re-reviewer at 4a29b42b..18186c72 2026-12-21
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
   The first review's blocking finding was in the other item of this batch (312); this item's sentence had minor notes only.
 
 ## Schedule
@@ -68,3 +68,6 @@ Relationships (`concepts/bc-durable-subagents/RELATIONSHIPS.md`):
 
 ## Outcome
 
+`bc-durable-subagents` now says to land each completed worktree branch as its own merge or cherry-pick, never several branches in one commit, and allows a deliberate squash only when the manifest records each squashed tip. Covered by a reading check.
+
+Spent: 4h 18m active, 75M tokens, cost unknown (estimated; pi 0 sessions, claude-code 16 sessions without cost, codex 0 sessions; other tools not counted)

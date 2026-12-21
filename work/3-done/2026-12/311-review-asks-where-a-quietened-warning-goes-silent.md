@@ -3,7 +3,6 @@
 Why: a change that hid and downgraded warnings passed an independent two-axis review, reached the owner's desktop and was caught by the owner. Its fix kept part of the mistake. The next review found it only because its task added one question: list every state where the harm is near while the signal is silent. `bc-code-review` does not ask that question.
 Done when: `concepts/bc-code-review/body/SKILL.md` tells the Spec reviewer to treat a diff that hides, delays, gates or downgrades a warning as a prompt for that enumeration, and a pressure test shows a reviewer who has the clause finds a planted silent-harm state that a reviewer without it misses, with no new blocking finding on a control diff that only quietens noise; or the unchanged skill already finds it and the item is dropped with that evidence.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-20 23:48 UTC
 Blocked by: nothing
 Rounds: 2 blocking reviews, 0 replans
 Kind: concept
@@ -83,6 +82,7 @@ Grade from the saved reports:
   Built 2026-12-21: paragraph frozen before the candidate runs (`SKILL.md` sha256 `f3b559a3…`); results in `concepts/bc-code-review/tests/pressure-silent-signal-results-candidate-2026-12-21.md`. Row (a) 3 of 3 hits; row (c) no blocker from the clause (all three control runs blocked on the known Standards test gap, which blocked 2 of 3 unchanged runs); row (d) all six reports keep Spec and Standards apart. No tuning round. Limits: one combined reviewer per run, one model, every hit through slow growth rather than a short time to cleanup.
   Review: changes requested by reviewer at 0bcafddd..43d3818b 2026-12-21
   Review: approved by re-reviewer at 0bcafddd..43d3818b 2026-12-21
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
   After review: four more limits and the reach gap (drain diff reviewers and the subagent-driven-development spec review do not receive the paragraph unless the whole skill is passed) are recorded in the candidate results file and `concepts/bc-code-review/CONCEPT.md`; the follow-up is an ideas line.
 
 ## Schedule
@@ -102,3 +102,9 @@ Grade from the saved reports:
 - Self-impact: this skill gates the review of its own change. The implementation review uses the unchanged skill's rules plus the item's rows; a candidate run is evidence, not approval.
 
 ## Outcome
+
+`bc-code-review` § 2 now tells the Spec reviewer, when a diff hides, delays, gates or downgrades a signal of a harm, to name the harm and list the states where it is present while the signal is absent or weaker; an unaccepted state that signalled before is a regression. On Terra low the candidate filed the planted silent state in 3 of 3 runs (unchanged 0 of 3, blind 0 of 3), and no control run blocked because of the paragraph.
+
+Remaining: reviewers handed only Blocking scope (drain diff reviewers, the subagent-driven-development spec review) do not receive the paragraph; filed as an ideas line.
+
+Spent: 2h 49m active, 42.2M tokens, cost unknown (estimated; pi 0 sessions, claude-code 10 sessions without cost, codex 0 sessions; other tools not counted)

@@ -3,7 +3,6 @@
 Why: item 304 deployed `bc-design` as partial. `bc-design-powerful-simplicity` was merged undeployed and then deployed as partial by owner exception (commit `57c1cbda`). Five fixtures failed at Terra low and high: a, c, i, j and k. Three tuning rounds of added prose moved nothing, and every agent read `principles.md` and still skipped its checks. The one rule that held reliably, the Added elements report, is a required report line. The advisor council (2026-12-20) agreed that the fix is a change of mechanism, not another wording round. It also judged fixtures i, j and k partly unfair.
 Done when: the a and c checks and the stance's removal audit are required report lines. Fixtures i, j and k are repaired, and a model from a different family has audited them for fairness. One paired run (2 B + 1 A per fixture, on the pressure model and thinking in `~/.config/agent-concepts/pressure-test.json`) on a, c, i, j and k is graded. The owner then decides from that result whether the stance stays deployed.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-20 23:21 UTC
 Blocked by: nothing
 Kind: tests
 Source: item 304 results (`concepts/bc-design/tests/pressure-universal-and-accretion-results-2026-12-20.md`, `concepts/bc-design-powerful-simplicity/tests/pressure-results-2026-12-20.md`). The council memo is in the machine-local run folder `2026-12-20-design-skill-build/council/memo.md`.
@@ -98,6 +97,7 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
   No review finding on landed body text: no body text landed.
   Review: changes requested by reviewer at 926d3663..378c2a80 2026-12-21
   Review: approved by re-reviewer at 926d3663..378c2a80 2026-12-21
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
 - [x] **Owner decision: keep or withdraw the stance.** Blocked by: Body changes, fairness audit, paired run and grade. The owner decides; the session that asks records the answer.
   Done when:
   - The owner has seen both results files and any listed review findings and chosen between keeping `bc-design-powerful-simplicity` deployed and withdrawing it. The question is filed where the owner sees questions, not asked in chat while the owner is away.
@@ -124,3 +124,11 @@ Step 1 lands on its own; it changes no deployed body. Step 2 is one builder in o
 - Item 307 (`307-companion-file-triggers`) also plans to edit `concepts/bc-design/body/SKILL.md`: line 12's `surfaces.md` link, not § Report. It is not a blocker. 307 (now in work-ready) also edits the `test_status` comment and `tested:` in `concepts/bc-design/CONCEPT.md` frontmatter, so expect a conflict there at rebase. If 307 lands while step 2's branch is open, rebase before the paired run, so the A arm (base commit) and B arm both carry it.
 - Evidence that stays machine-local: run folder `2026-12-20-design-skill-build` (v1/v2 fixtures, every 304 run, `council/memo.md`, `review-5.md`). This item's runs, audit and grades go in a new machine-local run folder per `bc-durable-subagents`. The results files point to it, as the 304 results do.
 - Old grades are not edited. The 304 results files stay as written, and the new results files say which versions they supersede.
+
+## Outcome
+
+Reusable pressure fixtures and a runner for `bc-design` and `bc-design-powerful-simplicity` are in each concept's `tests/fixtures/`, repaired after a fairness audit by a third model family. On them (15 runs, Terra low) neither proposed body change met its landing rule: the four `bc-design` report lines held 2 of 2 runs on a-v2 and 1 of 2 on c-v2, and the stance lines held 0 of 2 on i-v3, j-v2 and k-v2. Both bodies are unchanged; the tested changes are kept as patches off master and named in the results files. The owner chose on 2026-12-21 to keep `bc-design-powerful-simplicity` deployed.
+
+Remaining: review notes not applied: the error-focus gain crosses a prompt repair, so it may come partly from the fixture; neither results file states that 2 runs per arm is thin evidence; `requirements.md` still says c-v1; both `arms.txt` files name the base commit 926d3663.
+
+Spent: 5h 2m active, 86.4M tokens, cost unknown (estimated; pi 0 sessions, claude-code 16 sessions without cost, codex 0 sessions; other tools not counted)

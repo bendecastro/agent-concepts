@@ -3,7 +3,6 @@
 Why: entry files link companion files with "see X" or "as relevant", so agents skip files whose rules they must follow. Pressure runs for item 304 showed this: `bc-design` agents never opened `principles.md` ("as relevant") and missed every rule in it, while the companion links that named a moment were read. A survey on 2026-12-20 found 41 such weak links among 160 (see [survey-2026-12-20.md](survey-2026-12-20.md)). The authoring guidance says "loaded only when needed" but never says to name when.
 Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS.md`) say to link a must-follow companion with its moment ("Before X, read Y"), and the weak links in the skills real work depends on name their moment. The before/after pressure evidence is the replay in 302-review-loop-stop-on-weaker-models, which tests the same failure (a reader who skips a linked companion file, there `review-loops.md`); the rewritten links get a reading check.
 Stage: next
-Held by: claude-code work-items-scope-review since 2026-12-21 00:16 UTC
 Blocked by: nothing
 Rounds: 2 blocking reviews, 0 replans
 Kind: tests
@@ -50,6 +49,10 @@ Requirements, the verified link table and the edge review: [requirements.md](req
   - Shared records: run `python3 scripts/lint.py --write-status`; one `.bc-agent/log.md` entry (`## [<build-date>] implement | companion files name their moment`); one `CHANGELOG.md` `[Unreleased]` › `### Changed` line. `index.md` summaries do not change.
   - Done when: the evidence is cited, or the fallback ran with results filed; if the fallback's candidate does not beat the current text, the item is not closed and gets `Replanning:`; `docs/status.md` is regenerated and `python3 scripts/lint.py` exits 0.
   - Out of scope: re-running 302's replay; tuning `bc-code-review`; any pressure test other than the fallback.
+  Notes: evidence filed; bar unmet; closed by owner decision 2026-12-21 (see Replan notes).
+  Review: changes requested by reviewer at d780fa53..dd6ffd10 2026-12-21
+  Review: approved by re-reviewer at d780fa53..dd6ffd10 2026-12-21
+  Gate: pass scripts/gate at cfb66bf0 2026-12-21
 
 ## Schedule
 
@@ -77,4 +80,8 @@ Owner decision 2026-12-21 (inbox answer `1`, the recommended option): keep the l
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+`bc-prompting-agents` Context economy now says a companion file is linked with the moment to read it, root `AGENTS.md` points to that rule, and eight links in six skills (`bc-ready-to-done`, `bc-tdd`, `bc-security-audit`, `bc-work-sync`, `bc-design`, `bc-usability-testing`) name their moment, each with a reading check. The before/after evidence did not hold: item 302's replay showed no difference, and the fallback pressure test of the `bc-tdd` link to `mocking.md` (8 runs, Terra low) found the API fake shaped per operation in 0 of 4 runs with either wording. Closed on 2026-12-21 by the owner's decision (inbox answer `1`): the rewrites stay on their reading checks.
+
+Remaining: the runs point at wording in `mocking.md` and the `bc-tdd` entry file's transport example as what steers the fake; not changed here.
+
+Spent: 2h 40m active, 44M tokens, cost unknown (estimated; pi 0 sessions, claude-code 13 sessions without cost, codex 0 sessions; other tools not counted)
