@@ -5,12 +5,15 @@ Done when: `bc-durable-subagents` tells the integrating parent to land each comp
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
 Kind: concept
 Source: self-improve, private reflection report of 2026-12-20 (simplicity-map session) (proposal 6; the owner's pick, 2026-12-20)
 Who else runs this: a project that squashes on purpose (the clause must allow a recorded squash with the per-branch tips noted in the manifest); a harness with no worktrees (clause does not apply).
 Planned: bc-draft-to-ready 2026-12-20
 Dependencies: none new
 Planned by: claude-code · claude-opus-5-5
+Built by: claude-code · claude-opus-5-5
+Reviewed by: claude-code · claude-opus-5-5:high
 Weight: worktree removal stays provable after integration (three leftover worktrees seen once) → one sentence with its why in an existing paragraph of `bc-durable-subagents`; no new check, proof type or pressure test
 State model: none, instruction text only; it adds no stored state, writer or file, and the manifest fields it names (branch tips) are already recorded on receipt
 Plan review: reviewer subagent (Claude Opus 5.5), approved 2026-12-20; its non-blocking notes applied
@@ -48,6 +51,10 @@ Relationships (`concepts/bc-durable-subagents/RELATIONSHIPS.md`):
 - [x] **Land each worktree branch on its own.** Blocked by: nothing. Add the sentence and its why from the requirements to the Secure-on-receipt paragraph of `concepts/bc-durable-subagents/body/SKILL.md`. Update the `bc-durable-subagents` → `bc-safe-runs` edge reason in `concepts/relationships.json` and regenerate with `python3 scripts/lint.py --write-relationships`. Records: a design-decision bullet in `concepts/bc-durable-subagents/CONCEPT.md` naming item 313, the private reflection report of 2026-12-20 as provenance, and the edge dispositions above; a dated reading-check note in its `test_status` comment and `tested:` date; `python3 scripts/lint.py --write-status`; one `CHANGELOG.md` `[Unreleased]` `### Changed` line; one `.bc-agent/log.md` entry (`## [<date>] implement | …`). `index.md` needs no change (no new concept, deploy state unchanged).
   Done when the sentence is in that paragraph with its why; a reading check is recorded against both `Who else runs this:` cases (a deliberate squash is allowed when recorded with each branch tip, and those worktrees are kept until explicit discard; a harness with no worktrees is outside the paragraph's scope) and against the `bc-safe-runs` proof wording; and `python3 scripts/lint.py` passes.
   Out of scope: a pressure test; a new or changed proof in `bc-safe-runs` or `bc-using-git-worktrees`; edits to `recovery.md`, `pi.md` or the loading skills.
+  Notes:
+  Review: changes requested by reviewer at 4a29b42b..18186c72 2026-12-20
+  Review: approved by re-reviewer at 4a29b42b..18186c72 2026-12-21
+  The first review's blocking finding was in the other item of this batch (312); this item's sentence had minor notes only.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

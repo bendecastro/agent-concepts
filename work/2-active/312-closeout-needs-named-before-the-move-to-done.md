@@ -5,12 +5,15 @@ Done when: One `--check` run names every closeout record an item lacks and where
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-20 23:15 UTC
 Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
 Kind: concept
 Source: self-improve, private reflection report of 2026-12-20 (simplicity-map session) (proposal 1; the owner's pick, 2026-12-20)
 Who else runs this: a project with no closeout policy file (the messages never show, the map clause is a no-op check); a docs-only project with `Base:` closeouts (the message must say where `Base:` goes).
 Planned: bc-draft-to-ready 2026-12-20
 Dependencies: none new
 Planned by: claude-code · claude-opus-5-5
+Built by: claude-code · claude-opus-5-5
+Reviewed by: claude-code · claude-opus-5-5:high
 Weight: one `--check` run that names every missing closeout record (prevents the repeated fix-and-rerun loop seen once, about 110 minutes lost) → change the message assembly inside the existing `closeout_errors` plus one sentence in `map-mode.md`; no new check, flag, script or pressure test
 State model: none, the change alters only which messages `closeout_errors` returns for a given set of records in one read-only `--check` run; it adds no stored state, writer or file
 Plan review: reviewer subagent (Claude Opus 5.5), approved 2026-12-20 (round 3, targeted fix check) after two rounds of changes
@@ -68,9 +71,15 @@ Test seams: the public entry point `main(["--check", <work>])` through the exist
   Out of scope: changing which items pass or the order of checks after a base resolves; a fallback base; new flags or `--json` fields; `MIGRATIONS.md` (the documented record formats are unchanged); other messages of `work_index.py`.
   Notes:
   Red then green: `pytest -q concepts/bc-setup-project/tests/test_work_index_closeout.py -k <new tests>` through `concepts/bc-tdd/body/scripts/confirm-red.py` on the unchanged code at 4a29b42b failed 5 of 5 Level 1 tests (`test_one_run_names_every_record_without_a_base`, `test_one_run_names_every_record_when_review_has_no_range`, `test_one_run_names_a_missing_gate_beside_a_malformed_review`, `test_header_base_is_sent_to_a_steps_notes`, `test_docs_only_item_with_a_malformed_gate_gets_only_a_conditional_review_demand`) and 8 of the 16 Level 2 table cases (the 8 the old messages already covered passed); with the change the whole file passes (88 passed, 103 subtests). Review round 1 added `assertNotIn("has no Review: line", …)` to two malformed-`Review:` tests, watched failing against a one-line mutation that reports a malformed review as missing.
+  Review: changes requested by reviewer at 4a29b42b..18186c72 2026-12-20
+  Review: approved by re-reviewer at 4a29b42b..18186c72 2026-12-21
 - [x] **Run the closeout check before a map moves to done.** Blocked by: Name every missing closeout record in one run. Add the one sentence of the requirements, with its why (a map moved to done before its records were complete bounced between active and done twice), to `concepts/bc-draft-to-ready/body/map-mode.md` § Slice, at "Move a map item to work-done". Update the reason of the `bc-draft-to-ready` → `bc-setup-project` `depends_on_contract` edge in `concepts/relationships.json` to name the map closeout check, then `python3 scripts/lint.py --write-relationships`. Account for the other edges in `concepts/bc-draft-to-ready/RELATIONSHIPS.md`: of its 18 incoming edges (from `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-code-review` ×2, `bc-continue-work-sequence`, `bc-council-challenge-plan`, `bc-file-findings`, `bc-find-bugs`, `bc-grilling`, `bc-improve-codebase-architecture`, `bc-ready-to-done` ×5, `bc-setup-project`, `bc-tdd`, `bc-work-sync`), only two touch map mode, `bc-audit-tests-and-ci` (hands linked decisions to map mode) and `bc-setup-project` (sends `Kind: map` items to map mode); neither consumes the map's move to work-done, and the rest concern ordinary plans, plan checks, `Dependencies:` lines or handoffs into planning. Recheck that boundary against the regenerated view and record it in the CONCEPT.md bullet. Records: a design-decision bullet in `concepts/bc-draft-to-ready/CONCEPT.md` naming item 312 and its provenance; a dated reading-check note in its `test_status` comment (one fixed action at a named moment, the owner's triage choice of 2026-12-20) and `tested:` date; `python3 scripts/lint.py --write-status`; one `.bc-agent/log.md` entry (`## [<date>] implement | …`) for the item, written with whichever step lands last.
   Done when the sentence is in § Slice at the move, a reading check is recorded against three cases (no closeout policy: the check passes and the move is committed; docs-only `Base:` closeout: the sentence sends the agent to the check's message, which tells where `Base:` goes; run before the move, the check names nothing for the map, which is why the sentence runs it with the move made), and `python3 scripts/lint.py` passes.
   Out of scope: a pressure test; closeout guidance for non-map items (the Finish an item row of `.bc-agent/AGENTS.md` and `bc-ready-to-done` own that); change-folder maps, which do not move to work-done.
+  Notes:
+  Review: changes requested by reviewer at 4a29b42b..18186c72 2026-12-20
+  Review: approved by re-reviewer at 4a29b42b..18186c72 2026-12-21
+  The landed sentence starts the review or gate before adding records (a record can only be written once it exists); requirement wording above lists them in the other order.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
