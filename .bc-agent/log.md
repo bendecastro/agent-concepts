@@ -3684,3 +3684,6 @@ Revised F3 held 2 of 2 runs at home and 1 of 2 runs away: one CLI run moved pref
 
 ## [2026-12-21] test | bc-tdd risk checks (item 321)
 F5 final home caught the seeded ties-up bug in 1 of 2 runs; away caught and restored the mirror flip and respected the archive waiver in 2 of 2 runs. Cut the additions; see `concepts/bc-tdd/tests/pressure-risk-results-2026-12-21.md`.
+
+## [2026-12-21] implement | close out items 316, 318 and 319
+Full gate passed at bbcc59f1 (1445 passed, 22 skipped). Items 316-check-a-child-at-its-missed-estimate, 318-check-your-own-claims-before-stating-them and 319-move-note-format-seo-and-herdr-skills-to-private moved to work/3-done/2026-12 with Gate, Outcome and Spent records. Item 321 is held at the per-item review cap.

@@ -14,7 +14,6 @@ Weight: keeps the public install list to software work, as the owner decided →
 State model: requirements.md § State model (deploy links on each of the owner's machines, synced folders, old and new checkouts)
 Plan review: reviewer then re-reviewer and fix-verifier (claude-code, fresh contexts), approved 2026-12-21 after two rounds of changes
 Rounds: 3 blocking reviews, 0 replans
-Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
 
 Requirements, decisions and the evidence for every claim below: [requirements.md](requirements.md). Machine-specific facts (which machines, how to reach them, their checkout paths and versions, the private repository's rules) are in the owner's private note for this item, if present: `~/.config/agent-concepts/docs/item-319-machine-notes.md`. This item names no machine; "the build machine" is the one the integrating session runs on, and "the other machines" are the rest of the owner's machines.
 
@@ -100,6 +99,7 @@ Shell names used in the checks:
   Out of scope: setting the version or cutting a release; README release-tag strings; changing any other concept body; the incidental tool mentions listed in requirements § Out of Scope; historical records.
   Review: tier 2 round 1 — Standards approved (reviewer · anthropic/claude-opus-5-5:high); Spec changes requested, one important finding (the `bc-seo` status sub-line was left in `index.md`), fixed; round 2 Spec approved on the fix (fix-verifier · anthropic sonnet:medium) 2026-12-21
   Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low; one-line index fix by the driver
+  Gate: pass scripts/gate at bbcc59f1 2026-12-21
 
 ## Schedule
 
@@ -116,3 +116,6 @@ Shell names used in the checks:
 
 ## Outcome
 
+`bc-seo`, `bc-obsidian-markdown`, `bc-obsidian-bases`, `bc-json-canvas` and `herdr` left the public repository with their raw sources (landed `2d93fbc9`); they now live in the owner's private layer and deploy from there on the owner's machines. The CHANGELOG lists the removals for installers. The private-layer commit is not pushed yet; it waits on the owner. The full gate passed on the combined tree.
+
+Spent: 7h 5m active, 74.3M tokens, $61.92 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

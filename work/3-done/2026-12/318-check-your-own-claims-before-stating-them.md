@@ -14,7 +14,6 @@ Weight: six incidents in one session, costing several review rounds and owner de
 State model: none, the change is instruction text and one check on an existing commit; no stored state, item fields, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, changes required 2026-12-21 (round 1: no away scenario, fixed); re-reviewer · openai-codex/gpt-6.3-astra:medium, changes required 2026-12-21 (round 2: retry order and run counts, the reviewer's smallest fixes applied); fix-verifier, approve 2026-12-21 (targeted check of those fixes)
 Rounds: 3 blocking reviews, 0 replans
-Held by: pi 01a298e7 since 2026-12-21 14:05 UTC
 
 ## Requirements
 
@@ -134,6 +133,7 @@ Each results file has a `Limits:` line (2 runs per cell, the model and thinking 
   Result (2026-12-21): both unchanged texts held 2 of 2 runs on the pressure-test model (skill home H and kernel A), so the skill paragraph and the kernel line stay unchanged and the away scenario was not run, as this item prescribes; the closeout clause landed in `bc-ready-to-done` with its reading check. Driver decision on kernel criterion (c)3: a referral to the DBA limited to what the fixture cannot show (deployment) is not a deferral; recorded in the results file's Limits.
   Review: tier 2 round 1 — Spec approved (reviewer · anthropic/claude-opus-5-5:high); Standards changes requested, one important (item 316's records did not disclose the stricter R-A grading) and one minor (the closeout clause named no outcome on failure), both fixed (post-review-patcher · openai-codex/gpt-6.2-sol:low); round 2 Standards approved (re-reviewer · openai-codex/gpt-6.3-astra:medium) 2026-12-21
   Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
+  Gate: pass scripts/gate at bbcc59f1 2026-12-21
 
 ## Schedule
 
@@ -184,4 +184,6 @@ Planned in place 2026-12-21 by `bc-draft-to-ready`: each open point above is ans
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+`bc-ready-to-done` now runs the work-index check and lint on a clean copy of the closeout commit before pushing, with a reading check (landed `70cbda74`). The own-claims paragraph and kernel line were not added: their unchanged texts already held 2 of 2 runs each, recorded in the results files. The full gate passed on the combined tree.
+
+Spent: 7h 5m active, 74.3M tokens, $61.92 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

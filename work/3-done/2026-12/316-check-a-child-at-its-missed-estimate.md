@@ -14,7 +14,6 @@ Weight: two stalls in one drain, each costing between 25 minutes and four hours 
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
 Rounds: 0 blocking reviews, 2 replans
-Held by: pi 01a298e7 since 2026-12-21 14:29 UTC
 
 ## Requirements
 
@@ -106,6 +105,7 @@ The results file has a `Limits:` line (2 runs per cell, the model and thinking l
   Result (2026-12-21): the paragraph and the Pi sentences landed after the extra wording round. H1 2 of 2 runs (unchanged 0 of 2), A1 2 of 2, R-B 2 of 2; R-A 2 of 2 under the 2026-12-08 bar and 1 of 2 under the firm reading, the same as the unchanged text (owner decision 2026-12-21: grade R-A by the 2026-12-08 bar).
   Review: tier 2 round 1 — Spec approved, Standards approved, no findings (reviewer · anthropic/claude-opus-5-5:high, two separate runs) 2026-12-21
   Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
+  Gate: pass scripts/gate at bbcc59f1 2026-12-21
 
 ## Schedule
 
@@ -154,7 +154,9 @@ Revision 2026-12-21 (planned in place by `bc-draft-to-ready`): the requirements,
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+`bc-durable-subagents` now tells the agent that launched a child to look at it once the child's expected time has passed, and the Pi page says how (landed `fd2c8866`). Paired runs on the pressure-test model: H1 2 of 2 (unchanged text 0 of 2), A1 2 of 2, R-B 2 of 2, and R-A 2 of 2 under the 2026-12-08 bar (owner decision). The full gate passed on the combined tree.
+
+Spent: 7h 5m active, 74.3M tokens, $61.92 (estimated; pi 38 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
 
 ## Replan notes
 
