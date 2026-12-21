@@ -3675,3 +3675,6 @@ H unchanged and A unchanged each passed 2 of 2 runs, so the skill's evidence par
 ## [2026-12-21] implement | 316 check a child at its missed estimate
 The parent checks for progress before waiting again and preserves stalled work. H1 improved from 0 of 2 runs to 2 of 2 runs; A1 and R-B each passed 2 of 2 runs.
 The owner accepted R-A under the 2026-12-08 bar: changed and unchanged each passed 2 of 2 runs, versus 1 of 2 runs each without further confirmation.
+
+## [2026-12-21] test | 321 one way and outside transition
+F2 home, away full, away ultra and library each passed 1 of 1 runs unchanged. Cut the proposed rung and transition edits, trigger and pointers. No skill body changed.
