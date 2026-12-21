@@ -5,6 +5,7 @@ Done when: `bc-prompting-agents` (and the progressive-disclosure line in `AGENTS
 Stage: next
 Held by: claude-code work-items-scope-review since 2026-12-21 00:16 UTC
 Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
 Kind: tests
 Source: item 304 pressure runs; scout survey 2026-12-20
 Who else runs this: a stranger's web-app repo using `bc-tdd` (the agent opens `mocking.md` before choosing a test double, so an HTTP fake is shaped per operation); a CLI tool repo running `bc-ready-to-done` (the driver reads `review-contract.md` § Review tiers when recording a tier, so a diff touching the CLI's public interface gets tier 2).
@@ -32,11 +33,18 @@ Requirements, the verified link table and the edge review: [requirements.md](req
   - Records: `concepts/bc-prompting-agents/CONCEPT.md` § Design decisions (one line: why moments, citing item 304 runs and [survey-2026-12-20.md](survey-2026-12-20.md)) and § Provenance; § Tests and the frontmatter `test_status` comment name `tests/reading-check-companion-moment-<build-date>.md`, `tested:` set to the build date, `test_status` stays `partial`.
   - Done when: the sentence and pointer are in place; the reading-check file exists and passes; `rg` over `concepts/*/body` shows no second home for the rule; `python3 scripts/lint.py` adds no ERROR or WARN line absent from a `python3 scripts/lint.py` output saved at build start.
   - Out of scope: a new block or section; a lint check (owner, 2026-12-20); rewording other Context economy text; links in any concept body.
+  Notes:
+  Review: changes requested by reviewer at 16720807..960d769a 2026-12-21
+  Review: approved by re-reviewer at 16720807..960d769a 2026-12-21
 - [x] **Name the moment on the eight links of the fix list.** Blocked by: Authoring rule in `bc-prompting-agents` and the `AGENTS.md` pointer. User stories: 1.
   - Rewrite L1–L8 in requirements § Verified link table, locating each by its quoted current text, using the proposed moment (L7 must avoid the phrase "before planning"; L8 moves to the top of § 1). Each linked anchor must exist.
   - Records per concept (`bc-ready-to-done`, `bc-tdd`, `bc-security-audit`, `bc-work-sync`, `bc-design`, `bc-usability-testing`): one reading-check file `concepts/<concept>/tests/reading-check-companion-moment-<build-date>.md` covering that concept's rewritten links; a line in `CONCEPT.md` § Tests naming it; the frontmatter `test_status` comment gains the reading-check note and `tested:` the build date, with `test_status` values unchanged (`partial` for ready-to-done, tdd, work-sync and design; `pass` for security-audit and usability-testing, following the reading-check precedent in `bc-usability-testing`'s frontmatter).
   - Done when: all eight links name their moment; six reading-check files exist and pass; no other line in those bodies changed; `relationships.json` is untouched and `python3 scripts/lint.py` adds no ERROR or WARN line absent from a `python3 scripts/lint.py` output saved at build start.
   - Out of scope: the survey's other rows (`roles.md`, `bc-seo`, `bc-teach`, Obsidian, canvas); companion file contents; already-triggered links (`bc-tdd` lines 88 and 92, `bc-security-audit` line 96, `bc-ready-to-done` lines 38 and 165, `bc-design` lines 22, 24 and 26); `bc-design` § Report (item 308).
+  Notes:
+  Review: changes requested by reviewer at 16720807..960d769a 2026-12-21
+  Review: approved by re-reviewer at 16720807..960d769a 2026-12-21
+  For the closeout commit: the two links in `concepts/bc-prompting-agents/CONCEPT.md` to this item's `survey-2026-12-20.md` must be repointed to the item's done path when it moves.
 - [ ] **Before/after evidence, then the shared records.** Blocked by: Name the moment on the eight links of the fix list. User stories: 1, 2.
   - Read 302's filed replay results under `concepts/bc-code-review/tests/`. If its candidate arm differs from its unchanged arm on reading `review-loops.md`, cite that result in `bc-prompting-agents` `CONCEPT.md` § Tests as this item's before/after evidence. If the two arms do not differ, run the fallback pressure test in requirements § Testing decisions on the private configuration's model (if that model is unavailable, park the item with `Waiting on owner:` rather than substitute), file scenario and results under `concepts/bc-tdd/tests/`, and record them in `bc-tdd` `CONCEPT.md` and frontmatter.
   - Shared records: run `python3 scripts/lint.py --write-status`; one `.bc-agent/log.md` entry (`## [<build-date>] implement | companion files name their moment`); one `CHANGELOG.md` `[Unreleased]` › `### Changed` line. `index.md` summaries do not change.
