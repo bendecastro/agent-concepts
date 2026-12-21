@@ -3,6 +3,7 @@
 Why: `bc-file-findings` files a review's findings and then plans every draft in the same reply. The owner decided on 2026-12-21 that findings should land as drafts and be planned in a later session: items filed at the end of a session are often small, can be merged with later ones, and planning each at once produces many small, fragile items. A draft should carry enough evidence to be kept, merged or dropped without planning or building it.
 Done when: `bc-file-findings` ends at committed drafts for every caller, each draft carries the evidence listed below, planning is left to a later `bc-draft-to-ready` session, no caller or other body still says filing includes planning, and a pressure test shows agents stop after filing.
 Stage: next
+Held by: claude-code work-items-scope-review since 2026-12-21 05:58 UTC
 Blocked by: nothing
 Kind: concept
 Source: owner decision 2026-12-21, in the session that ran the self-improve report 2026-12-21-agent-concepts-triage-drain-session (owner's report folder)
