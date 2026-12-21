@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 ladder load before adding a rule: reading check passed (tests/reading-check-weigh-additions-2026-12-18.md)
-tested: 2026-12-10
+test_status: partial # 2026-12-18 ladder load before adding a rule: reading check passed (tests/reading-check-weigh-additions-2026-12-18.md); 2026-12-21 companion links name their moment: reading check passed (tests/reading-check-companion-moment-2026-12-21.md)
+tested: 2026-12-21
 deployed: yes
 ---
 # Concept: bc-prompting-agents
@@ -9,6 +9,8 @@ deployed: yes
 A reference library of proven instruction blocks for authoring agent instructions — concept bodies, AGENTS.md files, system prompts, per-agent configs. Exists so workspace authors adapt eval-tested phrasings instead of inventing instruction language from scratch.
 
 ## Design decisions
+
+- **Companion links name their moment (2026-12-21).** A must-follow companion file is linked with the moment to read it ("Before X, read Y"), appended to Context economy rather than a new block. Why: in item 304's pressure runs `bc-design` readers never opened `principles.md` while it was linked "as relevant", and a [survey](../../work/2-active/307-companion-file-triggers/survey-2026-12-20.md) found 41 such weak links among 160. No lint check (owner, 2026-12-20): the survey's pattern flagged 52% false alarms.
 
 - **Contrastive default-authoring example not adopted (2026-12-10).** The facilities example plus per-rule readback produced both defeasible rules in the code fixture on retry, but the research-vault citation rule still lacked a cost note and its source-count rule did not specify a one-line note. Pressure status remains partial; the earlier tool, plan and overlay results stand. See the [contrastive authoring results](tests/pressure-defaults-with-reasons-results-2026-12-10.md#contrastive-authoring-example-outcomes).
 
@@ -27,6 +29,8 @@ A reference library of proven instruction blocks for authoring agent instruction
 - **Agent-ready work is shaped before execution** — ambiguous requirements should be grilled into durable planning context, then sliced into independently testable vertical tracer bullets with fast feedback loops and documented project runways.
 
 ## Provenance
+
+- Item 304 pressure runs and the [companion-link survey](../../work/2-active/307-companion-file-triggers/survey-2026-12-20.md) — local evidence for the companion-moment sentence in Context economy (2026-12-21).
 
 - [Cloudflare security-audit-skill MIT snapshot](../../docs/research/raw/ingested/cloudflare-security-audit-skill/SOURCE.md) — operating-mode gate and demonstrated-impact/no-severity-for-unconfirmed rules, adapted selectively (2026-11-02).
 
@@ -49,6 +53,8 @@ A reference library of proven instruction blocks for authoring agent instruction
 Per the workspace Spirit (AGENTS.md): this library guides rather than constrains. The "choose the altitude" section is load-bearing — constraining blocks are tools for specific, costly failure modes, not a default posture, and every hard rule carries its why so a more capable future agent can generalize or supersede it correctly.
 
 ## Tests
+
+2026-12-21 [companion-moment reading check](tests/reading-check-companion-moment-2026-12-21.md): the Context economy sentence and the root `AGENTS.md` pointer; pass. A reading check, not a model run.
 
 2026-12-10 [defaults-with-reasons pressure results](tests/pressure-defaults-with-reasons-results-2026-12-10.md): Terra low passed all runtime and overlay fixtures with the rule, including the checkpoint retry. The ordinary and away authoring fixtures still omitted parts of the default/exception/cost-note shape after one wording retry. The hard source-preservation rules held. The house-shape authoring paragraph was therefore not landed (owner choice, 2026-12-10); it is follow-up item `239-house-shape-for-authoring-rules`. The block rewrites, the checkpoint retry wording and the overlay contract shipped.
 

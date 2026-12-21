@@ -48,7 +48,7 @@ The project lists its stages in order on a `Stages:` line in `.bc-agent/AGENTS.m
 
 ## What the plan covers
 
-Look for each of these; [PLAN.md](PLAN.md) gives the plan's format.
+Look for each of these. Before drafting the plan, read [PLAN.md](PLAN.md) for its format.
 
 1. Planned work in the docs with no item: a new item, with its proposed stage and the doc it comes from.
 2. Items whose steps are all checked but which are not in work-done.

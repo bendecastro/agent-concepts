@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md)
-tested: 2026-12-10
+test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
+tested: 2026-12-21
 deployed: yes
 ---
 # Concept: bc-usability-testing
@@ -47,6 +47,8 @@ Agents that build a product rarely use it the way its owner does, so everyday fr
 - [bc-find-bugs](../bc-find-bugs/body/SKILL.md) — confirmed versus suspected split, report-then-file shape.
 
 ## Tests
+
+2026-12-21 (item 307): [reading check](tests/reading-check-companion-moment-2026-12-21.md) for the link to `lab.md` before building or reusing a lab, moved to the top of § 1. Pass; a reading check, not a model run.
 
 [`tests/scenarios.md`](tests/scenarios.md): pressure scenarios attacking the replay (including the lab-cause artefact rule), blind-tester, throwaway-profile, evidence, preflight state/placement, run-label/manual-boundary, and dark HTML report gates. Dry-run pressure test 2026-12-04 on the configured model: all six (A–E, Control) held with the skill, three (B, E, Control) failed without it ([results](tests/results-2026-12-04.md)). Dry-run pressure test 2026-12-07 for item 094 (F–H) on the configured model: all three held with the skill, two (G, H) failed without it and F missed the product-gap rule and tester bounds without it ([results](tests/results-2026-12-07.md)).
 

@@ -23,13 +23,15 @@ Load `bc-durable-subagents` before the first launch: one run folder for the whol
 
 ## 1. Set up a disposable world
 
+Before building or reusing a lab, read [lab.md](lab.md): what a reusable lab holds (frozen build, seeded fixture, upgrade path, tester-only and replayer-only commands, offline media, cleanup, smoke test).
+
 - Drive the **real product build** in its real host (the actual window, panel, popup or terminal at its real size), not an imitation page.
 - Use a throwaway profile or account and a **seeded synthetic fixture**: realistic size, plus edge data — empty items, very long titles and text, missing fields, failed or unreachable content.
 - **Never use the owner's real profile, account or data, and never write to live services.** Why: a tester that deletes, imports or syncs does it for real, and "it's faster with my real profile" is how real data gets damaged.
 - Run hidden or headless where the host allows, so no window takes over the owner's screen.
 - Load `bc-safe-runs` for scratch folders and temp files. Else: make scratch with `mktemp -d` outside `/tmp`. Either way, delete the throwaway profiles and temp files when the pass ends, and say in the report what was removed.
 
-Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state. Before launching any tester, run the lab's preflight smoke check and verify **through the running app** that every promised seeded state appears on the surface where its persona naturally looks (checking raw fixture files or storage records alone is not enough). Fix a stale-format seed or misplaced fixture before dispatch; if the app itself fails to surface a valid state, record a product gap rather than hiding it in the fixture. What a reusable lab holds (frozen build, seeded fixture, upgrade path, tester-only and replayer-only commands, offline media, cleanup, smoke test): [lab.md](lab.md).
+Record the build, host, fixture and how to recreate them in the run folder; the replayer needs the same starting state. Before launching any tester, run the lab's preflight smoke check and verify **through the running app** that every promised seeded state appears on the surface where its persona naturally looks (checking raw fixture files or storage records alone is not enough). Fix a stale-format seed or misplaced fixture before dispatch; if the app itself fails to surface a valid state, record a product gap rather than hiding it in the fixture.
 
 ## 2. Build personas from the product's users
 

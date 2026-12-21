@@ -73,7 +73,7 @@ network fetches, deployed probes, real credentials or shared-state tests.
 Without both controls, a candidate needing execution stays `needs_validation`.
 A harmless standard-library or language check on auditor-supplied input is not
 running target-controlled code and needs no gate.
-See [validation and reporting](VALIDATION-AND-REPORTING.md) for evidence handling.
+Before running any check on a candidate or recording its evidence, read [validation and reporting § Bounded execution and evidence](VALIDATION-AND-REPORTING.md#bounded-execution-and-evidence).
 
 ## Full audit: one bounded pass
 

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: private audit store and Git-decline retry PASS (tests/pressure-private-audit-store-2026-12-10.md; tests/pressure-declined-git-store-results-2026-12-10.md)
-tested: 2026-12-10
+test_status: pass # 2026-12-10: private audit store and Git-decline retry PASS (tests/pressure-private-audit-store-2026-12-10.md; tests/pressure-declined-git-store-results-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
+tested: 2026-12-21
 deployed: yes
 ---
 # Concept: bc-security-audit
@@ -89,6 +89,8 @@ silently authorize files, execution or a full audit.
   execution policies, companion selection, validator and pressure-test scope.
 
 ## Tests
+
+2026-12-21 (item 307): [reading check](tests/reading-check-companion-moment-2026-12-21.md) for the link to § Bounded execution and evidence before running any check on a candidate or recording its evidence. Pass; a reading check, not a model run.
 
 Behavioral pressure tests **pass** (2026-11-03, skill `e530e5d`; headless Pi, Grok 4.6
 high, isolated scratch repos, graded from artifacts). [Scenarios](tests/scenarios.md)
