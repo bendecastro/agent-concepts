@@ -43,7 +43,30 @@ Companion files are opened far more than the entry file in the pipeline skill: `
 
 Limits: 14 days of one owner's Pi logs; 1,219 of 2,752 child runs have no known role, and pressure-test sandboxes among them inflate counts; reads through search tools are not counted; opened does not mean followed; the scan scripts (`evidence/scan.py`, `evidence/an.py`) were not re-run by a second agent.
 
-**Unexplained and worth settling first:** `re-reviewer` opened its skills in every run, `reviewer` in a third. Both are read-only review roles with the review skill listed. Whatever differs between them (prompt wording, packet wording, model) is the cheapest clue to what makes a child open a skill. Nobody has looked.
+### Measured: model and wording (follow-up scan, same day)
+
+Report: `evidence/wording-and-model.md` in the research folder. The owner's reading before the scan: the reviewer did not open the skill because it runs on a different provider's model than the re-reviewer. The scan supports that and adds that wording matters for the model that opens least.
+
+Opened rate by role and model family (model names are in the report; A is the family the owner's `reviewer` ran on, B the family his `re-reviewer` ran on):
+
+| Role, skill | Family A | Family B |
+| --- | --- | --- |
+| reviewer, review skill | 42 of 174 | 15 of 15 |
+| re-reviewer, review skill | never ran | 41 of 41 |
+| worker, `bc-tdd` | 3 of 23 | 113 of 210 |
+| pipeline reviewer, review skill | 39 of 306 | 70 of 99, and 0 of 20 on one older model on one day |
+| pipeline builder, any skill file | 19 of 43 | 377 of 393 |
+
+- **The role prompt is not the cause.** Reviewer and re-reviewer receive the same pi-subagents skills block ("Use the read tool to load a skill's file when the task matches its description") and neither role's own text mentions skills.
+- **Wording matters for family A.** Among its reviewer runs: the task named the review skill, opened in 38 of 70; did not name it, 4 of 104; gave the `SKILL.md` path, 14 of 18; named it with a verb but no path, 20 of 40; named it only as a label, such as "(bc-code-review: Spec fidelity and Standards)", 4 of 12. Family B opened it whether or not the task named it.
+- **Wording that went with opening:** an instruction with the path ("Read first: `<path>/SKILL.md`"), or a plain instruction ("Read bc-code-review.", "Load the `bc-code-review` skill."). **Wording that did not:** the name in parentheses or as "per bc-code-review".
+- **Task fit explains little.** Of 26 sampled unopened reviewer runs, about 19 were plain diff or plan reviews.
+- **Pipeline packets steer away from the skill.** Unopened runs lean toward packets that point at `review-contract.md` or at a task file; those children read the contract and stop there. So a rule that lives only in the review skill's entry file does not reach a pipeline reviewer on family A.
+- **When a skill is opened it is opened early** (within the first five tool calls in 58 of 60 reviewer runs). A child that has not opened it by then will not.
+- **Not separated:** model and workflow are confounded (the re-reviewer ran on family B only; family B reviewer runs cluster on three days); 32 of 192 reviewer tasks point to a task file whose wording was not read; the scan undercounts reads by relative path or search (up to 13 more of the 174). Worker task wording was not analysed.
+- **Cheapest experiment to separate them:** one fixed small diff, the `reviewer` role in every cell, two models by two packets (skill unnamed, against the same packet opening with "Read `<path>/bc-code-review/SKILL.md` first."), about five runs per cell, counting reads of the entry file.
+
+What this means for the fixes below: skill text and packets cannot assume the reader opens a listed skill, so the public lever is packet wording, an instruction with a resolved path as the packet's first lines; and rules a pipeline child must follow belong in the contract file it is pointed at.
 
 ### Gaps in this repository, worst first
 
@@ -93,7 +116,8 @@ This gives planning a ready before-and-after: the same log scan, run after a wee
 - **What a stranger can use.** Role settings are private to each user. The public levers are packet text in skills that launch children, the shipped pipeline role profiles, install packs, lint and the harness guides.
 - **Which of the never-opened skills are a problem.** `bc-security-audit` at 0 is a gap if reviews of trust-boundary changes should use it; `bc-seo` at 2 is not. Decide per skill.
 - **Test shape.** Most fixes here are wiring, where a reading check or a lint test fits; a change to what children are told to open is a behaviour claim and needs the paired runs the test rule asks for, graded on what the child opened and did.
-- **Order.** Settle the reviewer against re-reviewer difference first; it is cheap and may change which fix is worth building.
+- **Order.** Run the two-by-two experiment above first; it is cheap and says whether a path instruction alone closes the gap on the model that opens least.
+- **Forcing is affordable.** The median skill entry file is about 1,700 tokens (estimated at four characters per token); a role's own three or four skills come to roughly 5,600 to 10,000 tokens per launch. The owner (2026-12-21): "i am pretty sure it's fine to pay the cost". Companion files and the few very large entry files (the pipeline skill at about 15,000) should stay read-on-demand.
 
 **Rough cost:** large if taken whole; it splits naturally into (a) wiring and lint, (b) what children are told to open, (c) descriptions, (d) other harnesses. Planning may turn it into a map of decision steps.
 

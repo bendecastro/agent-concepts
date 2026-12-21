@@ -7,6 +7,7 @@ Three read-only scouts looked at one question from three sides: which skills fai
 | [evidence/launch-paths.md](evidence/launch-paths.md) | What does each subagent role get when it is launched? | role files, harness settings, the pi-subagents docs |
 | [evidence/repo-gaps.md](evidence/repo-gaps.md) | Where does this repository itself leave a skill unreachable? | `concepts/relationships.json`, `concepts/public-skills.json`, every concept body, lint |
 | [evidence/measured-use.md](evidence/measured-use.md) | Which skill files were actually opened? | 14 days of Pi session logs: 4,101 session files, 1,349 parent sessions and 2,752 child runs; scripts `evidence/scan.py` and `evidence/an.py` |
+| [evidence/wording-and-model.md](evidence/wording-and-model.md) | Does wording, model or task fit decide whether a child opens its skill? | the same logs, re-scanned with model, role prompt and task text per run (`evidence/scan2.py`, `an2.py`–`an5.py`) |
 
 The reports are captured evidence and describe one owner's machine, including private role names and settings. They are kept unedited.
 
@@ -29,4 +30,4 @@ So a skill reaches an agent only when three things hold: the agent can find the 
 - 1,219 of the 2,752 child runs have no identifiable role; pressure-test sandboxes among them inflate some counts.
 - A read through a search tool is not counted. Opening a skill does not show it was followed.
 - The parent session did not re-run the scan scripts.
-- The reason `re-reviewer` opens its skills every time and `reviewer` does not was not investigated.
+- The follow-up report explains most of the reviewer and re-reviewer difference by model, with wording mattering for the model that opens least; it could not fully separate the two.
