@@ -14,8 +14,7 @@ Weight: two stalls in one drain, each costing between 25 minutes and four hours 
 State model: none, the change adds a check the parent makes from file times and a process list; no item fields, stored state, writers or transitions change
 Plan review: reviewer · anthropic/claude-opus-5-5:high, approve with non-blocking notes 2026-12-21 (round 1; notes applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-21 (round 2)
 Rounds: 0 blocking reviews, 0 replans
-Replanning: (d) R-A, the existing stall regression case, held in 0 of 2 runs with the new paragraph and 0 of 2 again after the one allowed wording round (the plans made the interrupt conditional on a further check the scenario cannot supply); unchanged H1 0 of 2, candidate H1, A1 and R-B 2 of 2 each — decides: owner
-Waiting on owner: how to replan (one more wording round for the case where a check cannot be made, change the regression scenario, or drop the item); filed as a blocking question in the owner's question inbox on 2026-12-21. The failed paragraph is `316-failed.patch` under `~/.local/state/bc-swarm/2026-12-21-drain-pipeline/handoffs/316-318-evidence/`; the scenario and results files are recorded under `concepts/bc-durable-subagents/tests/` with item 318's landing.
+Held by: pi 01a298e7 since 2026-12-21 14:29 UTC
 
 ## Requirements
 
@@ -153,3 +152,7 @@ Revision 2026-12-21 (planned in place by `bc-draft-to-ready`): the requirements,
 ## Outcome
 
 <Filled when the item is finished or dropped: what happened, or why it was dropped.>
+
+## Replan notes
+
+- 2026-12-21. Trigger: regression row (d) R-A (`tests/scenario-stall-log-age.md` case A) held in 0 of 2 runs with the new paragraph and 0 of 2 after the one allowed wording round: both plans dated the logs and named interrupt-then-resume but made it conditional on a check of processes and worktree that the scenario does not supply, where the plan must interrupt and resume. Owner's choice (2026-12-21, option a): one more wording round adding that when a check cannot be made (no process list, no worktree) the parent decides on the evidence it has, so old logs with no command shown mean stalled; rerun all four candidate rows (H1, A1, R-A, R-B, 2 runs each); drop the item if a row fails. What changed: one extra wording round with all rows rerun, and a fixed outcome on failure (the item moves to dropped with this reason); the acceptance rows are unchanged.
