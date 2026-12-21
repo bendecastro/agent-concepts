@@ -25,12 +25,11 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [315-baseline-arm-first-in-pressure-plans](1-drafts/315-baseline-arm-first-in-pressure-plans/plan.md) | draft | — | — | In drain 2026-12-20-triage-and-drain three of four items whose test was a paired pressure run built their change before learning that the unchanged text alread… | 0/2 |
-| 2 | [316-check-a-child-at-its-missed-estimate](1-drafts/316-check-a-child-at-its-missed-estimate.md) | draft | — | — | In drain 2026-12-20-triage-and-drain a builder ran about 4 h 50 min (launched about 23:40, returned 04:31) on a step estimated far shorter while the driver kep… | 0/2 |
+| 1 | [316-check-a-child-at-its-missed-estimate](1-drafts/316-check-a-child-at-its-missed-estimate.md) | draft | — | — | In drain 2026-12-20-triage-and-drain a builder ran about 4 h 50 min (launched about 23:40, returned 04:31) on a step estimated far shorter while the driver kep… | 0/2 |
 
 - [Ideas](0-ideas.md): 34, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 229
-- [Dropped](4-dropped/): 24
+- [Dropped](4-dropped/): 25
 <!-- work-index:end -->

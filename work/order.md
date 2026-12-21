@@ -39,5 +39,4 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 314-owner-instructions-into-packets-from-the-manifest
 6. 298-land-without-item-conflicts
 6. 297-rename-leftovers
-6. 315-baseline-arm-first-in-pressure-plans
 6. 316-check-a-child-at-its-missed-estimate

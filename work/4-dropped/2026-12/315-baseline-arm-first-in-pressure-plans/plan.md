@@ -65,4 +65,4 @@ Cost if built as planned: 18 dry planning runs plus a review round, for one bull
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Dropped by the owner on 2026-12-21, before any build. The independent plan check showed the premise did not hold: a baseline-first step would not clearly have stopped any of the three items the reflection cited (302's own bar was a model on which the unchanged skill failed; 307 and 308 had failing unchanged arms), and stopping when a baseline already meets its target is already held by `bc-optimize-code` and `bc-audit-performance`. The evidence section above has the detail. What remains unaddressed is the real waste in those items: wording changes that did not move the outcome.
