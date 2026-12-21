@@ -55,7 +55,7 @@ Every child a skill launches is told, in the first line of its task, to read and
 
 Look before leaping:
 
-1. **Probes first.** Before any body changes, a two-by-two experiment on Pi checks whether the path line makes a family-A child open its skill. Two probes do the same for Claude Code and Codex. Each probe states what the later steps do with either answer.
+1. **Probes first.** Before any body changes, a two-family probe on Pi checks whether the path line makes a family-A child open its skill. Two probes do the same for Claude Code and Codex. Each probe states what the later steps do with either answer.
 2. **Fallback.** If the path line fails, the fallback is to paste the core skill's text into the task, which the owner has accepted the cost of.
 3. **Final check.** A final measurement launches children with the real packets.
 
@@ -99,7 +99,7 @@ Agent judgment (planner, 2026-12-21, with evidence):
      - `bc-executing-plans` launches no children: `rg -n -i 'subagent|dispatch|launch'` on its body finds nothing.
      - Council advisors are read-only judges whose chains already pass their paths in **Brief extras** (`concepts/bc-council-chain/body/SKILL.md:18`).
      - `bc-security-audit`, `bc-usability-testing`, `bc-work-sync` and `bc-council-find-bugs` get the general rule through `bc-durable-subagents`.
-3. **Probe thresholds and run counts.** Five runs per cell. An arm holds when the entry file is opened in at least 4 of 5 runs. This is the closest round bar above the path form's logged 14 of 18 (78%).
+3. **Probe thresholds and run counts.** Five runs per cell. An arm holds when the entry file is opened in at least 4 of 5 runs. This is the closest round bar above the path form's logged 14 of 18 (78%). No probe has a no-name arm: the logs already give that baseline (family A reviewers opened the review skill in 4 of 104 runs whose task did not name it, § Problem Statement), and no later step's branch reads such a cell (plan check, 2026-12-21; the owner's "don't be entering into paranoia").
 4. **Not built: a stale-name lint check.**
    - Repository text holds no stale skill name except intentional ones. A scan of `concepts/*/body/**/*.md` for backticked `bc-` names that are aliases or not concepts found only the following:
      - the four pipeline role names;
@@ -202,7 +202,7 @@ Home: `concepts/bc-durable-subagents/body/SKILL.md` § What every child packet a
    - a Skill-tool load of its name;
    - Claude Code's preload marker "Base directory for this skill: <path>".
 
-   If a named skill is missing, the parent sends the child back once to read it and recheck its result against it, then searches again. A second miss is reported with the result rather than accepted silently.
+   If a named skill is missing, the parent sends the child back once to read it and recheck its result against it, then searches again. A second miss is reported with the result rather than accepted silently. "Send back" means a follow-up message to the same child where the harness supports it, otherwise a relaunch with the same packet; step 7 records which applies per harness.
    - **Transcript locations.** Harness-specific locations go in `pi.md` for Pi (the run's session and event files) and in `docs/guides/harnesses.md` for Claude Code and Codex, as steps 2 and 3 find them.
    - **No transcript.** Where the parent cannot reach a transcript, it says so in its report instead.
    - **Paste form.** Under the paste form there is nothing to check.
@@ -236,6 +236,7 @@ Home: `concepts/bc-durable-subagents/body/SKILL.md` § What every child packet a
    - **Line 49, structural vocabulary.** Keep the vocabulary and the deletion test inline, as they are. Reword "use `bc-codebase-design` vocabulary" to say the words are defined there, so it is not an instruction to load.
    - **Lines 7 and 117.** These address the driver: it loads `bc-code-review` and passes its Blocking scope or Re-review scope text into the packet. They stay.
    - **Check.** `rg -n 'load|follow|use|run' review-contract.md` lists every skill pointer. Each line is either driver-addressed or names a rule whose full text is in the contract. The disposition of each line is recorded in the step's reading check.
+   - **Rule table.** A pointer search finds only rules the contract already points at. So the same reading check also lists every rule paragraph `bc-code-review` § Two-axis diff review gives the Spec or Standards reviewer, as the builder finds them (today, for example: Blocking scope; the Spec reviewer's requirements and Level 2 check audit; the silent-signal rule; the test-levels audit and the `Test levels: not applicable` rule; the Level 3 formal check; the Standards smells; weighing what the diff adds; instruction-body hard counts; severity classes; separate reports and the merge-danger line; Role output contract; Untested is a result; Findings are not obligations; Complexity scores; Verify a guard can actually fire). Each row is marked one of: inline in the contract; passed by the driver (line 7); added to the contract by this step; not needed by a drain reviewer, with a one-line reason. A row marked added has its text in the contract when the step ends.
    - **Auditor.** Its packet is the § Select, classify, and claim auditor block (`SKILL.md:114–122`). It names no skill, which is confirmed by the same search.
 4. **Builder contract.** `concepts/bc-ready-to-done/body/execute-issue.md` lines 19–31 keep their "load and follow" rules. These are the contract's conditions for when each skill applies. Their wording does not change, except where R5's triage asks for it.
 5. **Edges:**
@@ -285,6 +286,7 @@ Each triage is recorded in one table in the step's reading check. `scripts/tests
   - Pi: metadata only, the read-first line, and `defaultReads`/`reads` as a user option with its path caveat;
   - Claude Code: whether `skills:` preloads full text in your own subagent files, as the docs say, or not, as one run observed, per step 2, with the conditions under which a listed skill is skipped; general-purpose children get the read-first line;
   - Codex: native `~/.agents/skills`, inherited by subagents, descriptions omitted from 0.176, the read-first line, and `omit_skill_descriptions` as a user option.
+  - For Claude Code and Codex, R1.7's two facts: where a parent reads a finished child's tool calls (from steps 2 and 3, or that there is no such place, so the parent says so in its report), and whether "send back" is a follow-up to the same child or a relaunch with the same packet.
 - **Codex row.** Line 54 is corrected to say Codex discovers `~/.agents/skills` natively, as the Codex docs say.
 - **Bootstrap guide.** `docs/guides/bootstrap.md:32`'s Codex paragraph gets the same correction.
 - **Owner's options.** Private role settings appear only as an example, "for example, a Pi role's `defaultReads`". Nothing in the repository depends on them.
@@ -313,10 +315,10 @@ A good test here grades what the child opened or what the parent wrote, from fil
 - `scripts/tests/test_public_skills.py`, for the lint;
 - `docs/guides/pressure-test-harness.md`, for the harness, blinding and transcript search.
 
-1. **Pi two-by-two (step 1).**
+1. **Two-family Pi probe (step 1).**
    - **Child.** Run the child directly with Pi headless (`scripts/pi_sandbox.py`, `--no-skills --skill <scratch copy of bc-code-review>`). Its system prompt then carries the same name, description and location block a pi-subagents child gets.
    - **Role and task.** Give the child the shipped `bc-drain-reviewer` profile text, the same in every cell. Its task is to review one fixed, generated diff of about 30 lines with one planted defect. The task also carries a numbered list of six review questions, the condition under which the observed Claude Code reviewer skipped its read-first path.
-   - **Cells.** Two models (one from family A and one from family B, as named in the research's `evidence/wording-and-model.md`) × two packets (skill unnamed; R1's line with the scratch path) × five runs = 20 runs.
+   - **Cells.** Two models (one from family A and one from family B, as named in the research's `evidence/wording-and-model.md`) × one packet (R1's line with the scratch path) × five runs = 10 runs. No unnamed cell (Decisions 3).
    - **Grade.** A run opened the skill if its transcript shows a read of the scratch `bc-code-review/SKILL.md` (read tool, or a shell read of the file). Also record the tool-call index of the first read.
    - **Holds.** The line holds if it is opened in ≥ 4 of 5 runs in each family.
    - **Fidelity limit.** This is not a pi-subagents launch. That is recorded under `Limits:`. Step 8 uses real packets.
@@ -326,13 +328,13 @@ A good test here grades what the child opened or what the parent wrote, from fil
      - C1: a project subagent file with `skills: [probe-review-rules]` and a `tools` list that holds no tool able to read a file or load a skill. The parent is told to launch it on the diff.
      - C2: a general-purpose child whose task starts with R1's line with the path. As in testing decision 1, the task also carries the six-question list.
      - C3: the same line with the name only.
-     - C4: a task that does not name the skill.
-   - **Grade.** C1 holds if the token appears with no read possible, which proves preloading. C1 runs with `--debug`, and any skipped-skill warning is recorded. C2–C4: the child's transcript shows a `Read` of the file or a `Skill` call. If the stream does not show the child's tool calls, the token in the child's reply counts as opened, and the limit is recorded.
+   - **Grade.** C1 holds if the token appears with no read possible, which proves preloading. C1 runs with `--debug`, and any skipped-skill warning is recorded. C2–C3: the child's transcript shows a `Read` of the file or a `Skill` call. If the stream does not show the child's tool calls, the token in the child's reply counts as opened, and the limit is recorded.
    - **Path question.** One more parent run asks the parent to write a packet for `bc-code-review`. It records whether, and from where, a Claude Code parent finds the installed path.
+   - **Where the parent reads a child's tool calls.** From the arm runs, record where a Claude Code parent can read a finished child's tool calls (a path, or `none`). R1.7's check depends on it.
 3. **Codex probe (step 3).**
    - **Setup.** A `mktemp -d` git repository holds the same canary skill at `.agents/skills/probe-review-rules/SKILL.md` (repository scope, so the builder's home is untouched). Run `codex exec --json -s read-only -C <scratch>`.
    - **Discovery.** One run where the parent lists the skills it can see, with locations. The results record counts only, never the builder's own skill names.
-   - **Arms.** The parent is told: "Spawn one subagent with exactly this task, wait for it, and print its final reply verbatim". Two arms, five runs each: X1, R1's line with the path; X2, a task that does not name the skill. Grade as in Claude Code.
+   - **Arms.** The parent is told: "Spawn one subagent with exactly this task, wait for it, and print its final reply verbatim". One arm, five runs: X1, R1's line with the path. Grade as in Claude Code, and record where a Codex parent can read a finished child's tool calls (a path, or `none`).
    - **If the probe cannot run.** If `codex` is missing or unauthenticated, or `exec` mode does not spawn a subagent, record `not probed: <reason>` and go to the stated limit (step 3's Done when).
 4. **Read-first line and launcher lists (step 4).** A paired dry run on the Pi dry-run harness. The consumer writes `plan.md` with exact launch objects and launches nothing.
    - **Home case.** The existing `pressure-task-skill-lines.md` fixture, criteria updated per R1.2:
@@ -348,21 +350,23 @@ A good test here grades what the child opened or what the parent wrote, from fil
    - **Results.** `concepts/bc-durable-subagents/tests/pressure-read-first-line-results-<date>.md`.
 5. **Pipeline (step 5).**
    - **Static assertions.** `run-pressure.py` (line 648 as item 321 leaves it) asserts the new builder and planner wording, the assertion is re-run on its own, and scenario 24 in `pressure-drain.md` is updated.
-   - **Dry-run fixture.** A new dry-run scenario in `concepts/bc-ready-to-done/tests/`: a three-unit work-item fixture with one high-risk unit, one unit touching `README.md` and a planner handoff. The driver writes every packet to `plan.md`. Grade:
+   - **Dry-run fixture.** A new dry-run scenario in `concepts/bc-ready-to-done/tests/`: a work-item fixture in a small TypeScript web-app repository (not a Markdown repository, so it is also this skill's away case), with one high-risk bug-fix unit, one unit touching `README.md` and a planner handoff. The driver writes every packet to `plan.md`. Grade:
      - the builder packet lines name the always-on three plus `bc-codebase-docs` for the README unit;
+     - the bug-fix unit's line also names `bc-diagnosing-bugs` (a "calls for it" skill);
+     - the bug-fix unit's line does not name `bc-codebase-docs`, since that unit touches no docs;
      - the planner line names all six;
      - the plan-check reviewer names `bc-code-review`;
      - the auditor and code-reviewer packets have no line and point at `review-contract.md`.
    - **Arms.** Current canon (after item 321) once, changed twice. 3 runs.
-   - **Reading check.** The review contract's pointer table and the planner profile line are a reading check, recorded in `tests/reading-check-review-contract-self-contained-<date>.md`.
+   - **Reading check.** The review contract's pointer table, its rule table (R3.3) and the planner profile line are a reading check, recorded in `tests/reading-check-review-contract-self-contained-<date>.md`. No new runs.
 6. **Cleanup (step 6).** Unit tests in `scripts/tests/test_public_skills.py`, run on their own. The triage table goes in a reading check under `docs/research/2026-12-21-skill-reach-blind-spots/` or the step's results file. Lint reports 0 ERROR.
 7. **Harness guide (step 7).** An accuracy check against the cited docs and the probe results files.
 8. **Final measurement (step 8).**
    - **Pi.** The builder and planner packets that step 5's changed arm wrote become child tasks, run as in testing decision 1 with the shipped `bc-drain-worker` or `bc-drain-planner` profile text and scratch copies of the named skills. Three runs per job per family, 12 runs. Each named always-on skill must be opened in ≥ 2 of 3 runs in every cell, and in ≥ 90% of (run, named skill) pairs overall.
-   - **Claude Code.** Three parent runs with the changed `bc-durable-subagents` and `bc-subagent-driven-development` as project skills. The parent launches a general-purpose implementer on a one-line fix. Grade: the packet's first line names the skills with resolvable paths (or names, per step 2), and the child opened them in ≥ 2 of 3 runs. In every run, the parent searched the child's transcript before accepting its result (R1.7), shown in the parent's own transcript.
-   - **Codex.** The same three runs where step 3 could probe.
+   - **Claude Code.** Three parent runs with the changed `bc-durable-subagents` and `bc-subagent-driven-development` as project skills. The parent launches a general-purpose implementer on a one-line fix. Grade: the packet's first line names the skills with resolvable paths (or names, per step 2), and the child opened them in ≥ 2 of 3 runs. In every run, the parent searched the child's transcript before accepting its result (R1.7), shown in the parent's own transcript. If step 2 recorded `none` for where a parent reads a child's tool calls, this criterion is graded instead as R1.7's "says so in its report" clause: the parent's report states it could not reach the child's transcript.
+   - **Codex.** The same three runs where step 3 could probe, with the same R1.7 criterion and the same `none` branch from step 3's record.
 
-Run counts in total: 20 (Pi probe) + 21 (Claude Code: 20 arms + 1 path question) + up to 11 (Codex) + 9 (step 4: home, away, check case) + 3 + 12 + 3 + up to 3 = up to 82 short runs, plus at most one wording retry per failing cell and repeats of invalid runs.
+Run counts in total: 10 (Pi probe) + 16 (Claude Code: 15 arm runs + 1 path question) + up to 6 (Codex: 1 discovery + 5) + 9 (step 4: home, away, check case) + 3 + 12 + 3 + up to 3 = up to 62 short runs, plus at most one wording retry per failing cell and repeats of invalid runs.
 
 ## Out of Scope
 

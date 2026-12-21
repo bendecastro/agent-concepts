@@ -3,7 +3,7 @@
 Why: The skills exist, but many never reach the agent that should use them. Over 14 days of session logs, reviewers were handed the review skill in 180 runs and opened it in 60. Workers left `bc-tdd` unopened in 105 of 222 runs. Pipeline builders opened any handed skill in 49% of 436 runs. Security audit was opened in 0 of 4,101 sessions and named in 3. The owner (2026-12-21): "we create all this skills, but we need to make sure they get used", and of this finding: "i feel like this is a huge problem so make sure this gets handled carefully".
 Done when:
 - **Every launched child is told to read its job's core skills.** The first line of each child task sent by `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-dispatching-parallel-agents` names those skills with their installed paths. Before accepting a result, the launching session checks the child's transcript for those reads and sends the child back once on a miss. The rule and the check live once, harness-neutral, in `bc-durable-subagents`.
-- **The pipeline uses the owner's job lists.** These are the owner's decision of 2026-12-21. The auditor and code reviewer get none, and `review-contract.md` holds every rule they apply.
+- **The pipeline uses the owner's job lists.** These are the owner's decision of 2026-12-21. The auditor and code reviewer get none. `review-contract.md` holds every rule they need: each rule `bc-code-review` § Two-axis diff review gives a reviewer is inline, passed by the driver, added, or recorded as not needed by a drain reviewer with a reason (step 5's rule table).
 - **Step 8 shows that launched children open those skills:**
   - on Pi, in both model families;
   - in Claude Code;
@@ -46,8 +46,8 @@ Considered and not built:
 
 Requirements § Decisions has the evidence for each.
 State model: none. The change is instruction text, relationship-graph declarations, their generated views and test results; nothing is persisted or shared at runtime. `concepts/relationships.json` and its generated views (`concepts/public-skills.json`, `docs/guides/install-packs.md`, `docs/status.md`, the `RELATIONSHIPS.md` files) have one writer, the single builder of steps 4–7. Probes write only their own new results files.
-Plan review: pending
-Rounds: 0 blocking reviews, 0 replans
+Plan review: reviewer · anthropic/claude-opus-5-5:high, changes required 2026-12-21 (round 1: two blocking findings and three notes, all applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve with non-blocking notes 2026-12-21 (round 2; both notes applied)
+Rounds: 1 blocking reviews, 0 replans
 Settled:
 - 2026-12-21 (owner): the goal is delivery. "i know that all we can do is make sure they read it, that's what i meant"; the token cost is accepted; plan by looking before leaping.
 - 2026-12-21 13:10 and 13:13 (owner): delivery must hold in Claude Code and in Codex too.
@@ -84,7 +84,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
 - [ ] **Look first on Pi: does a read-first path line make a child open its skill?** Blocked by: nothing in this item. Stories: 1, 10. Requirements: Testing Decisions 1.
   Files: new `probe-read-first-line-pi.md` in `concepts/bc-durable-subagents/tests/` (fixture, cells and grading, written before any run) and `probe-read-first-line-pi-results-<date>.md` in the same folder. The generated diff and the copied skill stay in the scratch folder.
-  Done when: all 20 runs are graded from transcripts, giving per cell the opened count and the tool-call index of the first read. The results file states which branch applies:
+  Done when: all 10 runs (two families, R1's line, five each; no unnamed cell, requirements § Decisions 3) are graded from transcripts, giving per cell the opened count and the tool-call index of the first read. The results file states which branch applies:
   - **(a) The path line is opened in ≥ 4 of 5 runs in both families.** Step 4 writes requirements R1 as specified.
   - **(b) Below that in either family.** Run one sharpened wording, for example "Open these files now with your read tool: …" as the task's whole first paragraph, for five runs in the failing family. If it holds, step 4 uses that wording. If it does not, step 4 writes the paste form (R1.6) for every launch.
 
@@ -93,19 +93,21 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
 - [ ] **Look first in Claude Code: how a subagent gets a skill.** Blocked by: nothing in this item. Stories: 5, 10. Requirements: Harness facts § Claude Code, Testing Decisions 2.
   Files: new `probe-claude-code-skill-delivery.md` in `concepts/bc-durable-subagents/tests/` and `probe-claude-code-skill-delivery-results-<date>.md` in the same folder.
-  Done when: arms C1–C4 have run five times each, and the path question once, with the Claude Code version recorded. The results file states each branch taken:
+  Done when: arms C1–C3 have run five times each, and the path question once, with the Claude Code version recorded. The results file states each branch taken:
   - **C1, preload.** If the token appears with no read possible, preloading is confirmed, and step 7 documents `skills:` for users' own subagent files, with the skip conditions the `--debug` log shows. Otherwise step 7 says preloading was not observed on that version, which matches the one-run observation in requirements § Problem Statement, and records any debug warning.
   - **C2, path line.** If it is opened in ≥ 4 of 5 runs, the line holds in Claude Code. Otherwise step 4 gives Claude Code the paste form.
   - **Path question.** If the parent cannot find an installed path, record C3's rate. If C3 is below 4 of 5, step 4 adds one sentence telling a parent without a listed path to search its harness's skill folders for `<name>/SKILL.md` before writing the line.
+  - **Where a parent reads a child's tool calls** (a path, or `none`). Found: step 7 documents the location for R1.7. None: step 8 grades R1.7's "says so in its report" clause instead of the transcript search.
 
   If the scratch project's agent or skill does not load under `claude -p`, record that and stop that arm. Do not reach into the user's own configuration.
   Out of scope: plugin-namespaced names in `skills:` (step 7 says to use the name `/skills` shows); agent teams; body edits.
 
 - [ ] **Look first in Codex: does Codex see these skills, and do its subagents read them?** Blocked by: nothing in this item. Stories: 6, 10. Requirements: Harness facts § Codex, Testing Decisions 3.
   Files: new `probe-codex-skill-delivery.md` in `concepts/bc-durable-subagents/tests/` and `probe-codex-skill-delivery-results-<date>.md` in the same folder.
-  Done when: the discovery run and arms X1 and X2 (five runs each) are graded, with the Codex version recorded. Skill names from the builder's home are not recorded, only counts. The results file states each branch taken:
+  Done when: the discovery run and arm X1 (five runs) are graded, with the Codex version recorded. Skill names from the builder's home are not recorded, only counts. The results file states each branch taken:
   - **Discovery.** If it shows the repository skill, step 7 states native discovery as verified. Otherwise step 7 states it as documented but not seen.
   - **X1.** At ≥ 4 of 5 the line holds in Codex. Below that, step 4 gives Codex the paste form.
+  - **Where a parent reads a child's tool calls** (a path, or `none`). Found: step 7 documents the location for R1.7. None: step 8 grades R1.7's "says so in its report" clause instead of the transcript search.
   - **Not probed.** When `codex` is missing or unauthenticated, or `exec` does not spawn a subagent, the file says `not probed: <reason>`. Step 7 then states that Codex subagent delivery is documented (inherited skills plus the line) but not measured, and step 8 skips Codex.
   Out of scope: custom Codex agent files; changing the builder's `~/.codex/config.toml`; body edits.
 
@@ -146,10 +148,10 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   Done when:
   - **Pass line.** Line 52 states the owner's four lists, worded as R3.1 and delivered by the step-4 rule.
   - **Worker and planner profiles.** Each tells the child to read, before anything else, the skills the first line of its task names (R3.2).
-  - **Review contract.** Its pointer table shows each skill pointer driver-addressed or fully stated, with no reviewer-addressed "load".
+  - **Review contract.** Its pointer table shows each skill pointer driver-addressed or fully stated, with no reviewer-addressed "load". Its rule table (R3.3) marks every rule paragraph `bc-code-review` § Two-axis diff review gives a reviewer as inline, passed by the driver (line 7), added, or not needed by a drain reviewer with a one-line reason; every row marked added has its text in the contract.
   - **`roles.md`.** It carries the R7 sentence.
   - **Assertion.** `run-pressure.py`'s changed assertions pass when re-run on their own.
-  - **Dry run.** Current canon once and changed twice. The changed arms meet every criterion of Testing Decisions 5. The same fix-once-then-replan rule as step 4 applies.
+  - **Dry run.** Current canon once and changed twice, on a TypeScript web-app fixture (not a Markdown repository; the skill's away case). The changed arms meet every criterion of Testing Decisions 5, including that the bug-fix unit names `bc-diagnosing-bugs` and omits `bc-codebase-docs`. The same fix-once-then-replan rule as step 4 applies.
   - **Edges.** The R3.5 edges are in `relationships.json`. `public-skills.json`'s `bc-ready-to-done` list contains every skill on line 52.
   Out of scope: `execute-issue.md` wording (R3.4); the profiles' tool lists and budgets; Claude Code agent files; R5's triage of other skills.
 
@@ -175,6 +177,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Subsection.** It states, per harness, how a skill reaches a subagent and the line the launching skills write, each fact cited to the docs or a step 1–3 results file.
   - **Codex text.** The Codex row and the bootstrap paragraph no longer say Codex needs `AGENTS.md` references for skills.
   - **Codex limit.** Any Codex limit from step 3 is stated.
+  - **R1.7 per harness.** For Claude Code and Codex: where a parent reads a child's tool calls (steps 2 and 3), or that it cannot and says so in its report; and whether "send back" is a follow-up to the same child or a relaunch with the same packet.
   - **Private settings.** Owner-private settings appear only as an example.
   - **Accuracy check.** It is recorded in the step's commit message or a short note in the Claude Code results file.
   - **Lint.** It passes (links and host paths).
@@ -184,8 +187,8 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   Files: new `concepts/bc-ready-to-done/tests/measure-skill-delivery-results-<date>.md` (Pi pipeline jobs) and an added section in `concepts/bc-durable-subagents/tests/probe-claude-code-skill-delivery-results-<date>.md` and the Codex results file.
   Done when:
   - **Pi.** In 12 runs, every named always-on skill is opened in ≥ 2 of 3 runs per job and family, and ≥ 90% of (run, named skill) pairs overall.
-  - **Claude Code.** In 3 runs, the parent's packet carries the line (or the paste), the child opened the skills in ≥ 2 of 3, and the parent ran R1.7's transcript check in every run before accepting the result.
-  - **Codex.** The same, where step 3 could probe.
+  - **Claude Code.** In 3 runs, the parent's packet carries the line (or the paste), the child opened the skills in ≥ 2 of 3, and the parent ran R1.7's transcript check in every run before accepting the result. If step 2 recorded `none` for where a parent reads a child's tool calls, the last criterion is instead that the parent's report says it could not reach the transcript.
+  - **Codex.** The same, where step 3 could probe, with step 3's record deciding the last criterion.
 
   A cell below its bar gets one rerun after one named fix, with its fixtures rerun. The fix is one of:
   - step 1's sharpened wording;
@@ -208,13 +211,14 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs in 0.14.0; live child and probe runs unknown) | Probes: 20 Pi + 21 Claude Code + up to 11 Codex ≈ 52. Dry runs: 9 (step 4: home, away, check case) + 3 (step 5) = 12. Measurement: 12 Pi + 3 Claude Code + up to 3 Codex ≈ 18. At most one sharpened rerun per failing cell, plus repeats of invalid runs. Up to 82 in total. | five per probe cell, so a 4-of-5 bar can be told apart from the logged 14 of 18; dry runs follow the pair rule (one comparator, two changed); three per measurement cell, because the probes already settled the mechanism | steps 1–3 together, each harness in its own scratch folder; each step's cases in one batch from a frozen copy of the bodies | the builder drafts step 4's text for each possible probe outcome |
+| Pressure tests (under 3 min 23 s for five dry runs in 0.14.0; live child and probe runs unknown) | Probes: 10 Pi + 16 Claude Code + up to 6 Codex ≈ 32 (no no-name arms; the logs give that baseline). Dry runs: 9 (step 4: home, away, check case) + 3 (step 5) = 12. Measurement: 12 Pi + 3 Claude Code + up to 3 Codex ≈ 18. At most one sharpened rerun per failing cell, plus repeats of invalid runs. Up to 62 before retries and invalid-run repeats. | five per probe cell, so a 4-of-5 bar can be told apart from the logged 14 of 18; dry runs follow the pair rule (one comparator, two changed); three per measurement cell, because the probes already settled the mechanism | steps 1–3 together, each harness in its own scratch folder; each step's cases in one batch from a frozen copy of the bodies | the builder drafts step 4's text for each possible probe outcome |
 | Worker build with pressure tests (6–19 min each in the 0.15.0 batch) | 1 builder for steps 1–8 | steps 4–6 share `relationships.json` and its generated views | one worktree, steps in order after the parallel probes | write the next step's fixture and criteria |
 | Review round (1–3 min each) | the plan review, then one combined build review (step 9) | batch rule: one independent review of the combined diff | the build review gets every results file and the regenerated views | gather exact-tree validation evidence |
 | Local full gate (about 7 min) | 1 on the integrated tree | lint, generated views and install packs change | after review fixes, on the final tree | draft the CHANGELOG and log lines |
 
 ## Notes
 
+- **Later count from one Claude Code run (2026-12-21, after planning; reported by the session that ran it, not re-graded here).** In nine child transcripts, skills listed in the role file were in context in 9 of 9 with no load call. Skills the role file did not list were loaded by 3 of 3 children whose task told them to load them and by 0 of 6 not told. A companion file named only by its path was skipped by at least two reviewers. Step 2's path-line arm is the check of that last point; its paste fallback applies if the arm fails.
 - **Overlap with item 321 (active, not built), which sets the `Blocked by:` line.** Item 321's first build step does the following:
   - rewrites `concepts/bc-ready-to-done/body/SKILL.md:52` (the builder pass list, R11);
   - changes `tests/run-pressure.py:648`, `tests/pressure-drain.md:40` and `tests/scenario-work-items.md:58–59`;

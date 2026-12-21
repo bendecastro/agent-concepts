@@ -3659,3 +3659,6 @@ Three read-only scouts (launch paths, this repository's gaps, 14 days of measure
 
 ## [2026-12-21] implement | items 316 and 318 planned and moved to ready; item 322 planned
 Items 316 (check a child at its missed estimate) and 318 (check your own claims before stating them) were planned in place, plan-checked and moved to work-ready; 318 gained an away scenario and corrected retry and run-count bookkeeping after two blocking reviews. Item 322 (skills reach the agents that need them) is now a folder with a plan and requirements covering Pi, Claude Code and Codex; its plan check is still pending, so it stays in drafts.
+
+## [2026-12-21] implement | item 322 plan-checked and moved to ready
+Item 322 (skills reach the agents that need them) passed its plan check after one fix round: the probes record where a parent can read a child's tool calls, the review contract gets a rule table, and the unnamed-skill probe arms were dropped (up to 62 runs). It waits on item 321.
