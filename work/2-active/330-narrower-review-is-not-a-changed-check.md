@@ -3,6 +3,7 @@
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that a changed check does not rely on a reader spotting sequences, and that a review of part of the same text does not count; and that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The pressure tests in Requirements hold.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 12:51 UTC
 Blocked by: nothing
 Kind: feature
 Source: self-improve
