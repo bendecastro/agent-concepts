@@ -8,6 +8,7 @@ Done when:
 - **The store stays clean.** Writing retires handoffs about the same work; consumed handoffs are pruned after 90 days.
 - **Proven.** The script's table tests, the scaffold tests and the paired pressure tests in Testing Decisions pass; lint reports 0 ERROR; the full gate passes on the integrated tree.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
 Blocked by: nothing
 Kind: feature
 Source: bc-idea-to-draft
