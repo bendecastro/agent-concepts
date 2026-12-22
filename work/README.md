@@ -27,8 +27,9 @@ Write project-specific notes outside the markers; the script keeps them.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [322-skills-reach-the-agents-that-need-them](2-active/322-skills-reach-the-agents-that-need-them/plan.md) | active | — | — | The skills exist, but many never reach the agent that should use them. | 8/9 |
 | 2 | [323-applied-proposals-match-what-the-owner-approved](2-active/323-applied-proposals-match-what-the-owner-approved/plan.md) | active | — | — | on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 5 (check quota before a wide launch) and added a clause the proposal did not contain… | 2/2 |
+| 3 | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | draft | — | — | a fresh session told only "continue" does not look in the project's `.handoffs/active/`, because no kernel or project instruction points there; only `/bc-hando… | 0/1 |
 
-- [Ideas](0-ideas.md): 34, no review recorded
+- [Ideas](0-ideas.md): 33, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 234

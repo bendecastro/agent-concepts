@@ -45,5 +45,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 318-check-your-own-claims-before-stating-them
 6. 322-skills-reach-the-agents-that-need-them
 6. 323-applied-proposals-match-what-the-owner-approved
+6. 324-handoff-pickup-before-pipeline-work
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private

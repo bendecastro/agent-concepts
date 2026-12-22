@@ -44,7 +44,7 @@ For a marked block, run `npx -y agent-concepts@<version> kernel install <file>` 
 
 ### Where the harness names your model
 
-For the `Agent-Model:` trailer on instructions you wrote, use the name the harness gives you. Use `unknown` only if it gives none.
+For the `Agent-Model:` trailer on instructions you wrote, use the name the harness gives you. Use `unknown` for the model part if it gives none.
 
 | Harness | Source | Checked 2026-12-22 |
 | --- | --- | --- |
