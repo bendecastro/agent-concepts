@@ -26,8 +26,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [321-proven-programming-schools-of-thought](2-active/321-proven-programming-schools-of-thought/plan.md) | active | — | 322-skills-reach-the-agents-that-need-them | The design council (item 304) found long-proven design schools and gave the owner an opinionated stance plus better general rules. | 13/14 |
-| 2 | [323-applied-proposals-match-what-the-owner-approved](2-active/323-applied-proposals-match-what-the-owner-approved/plan.md) | active | — | — | on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 5 (check quota before a wide launch) and added a clause the proposal did not contain… | 1/2 |
-| 3 | [322-skills-reach-the-agents-that-need-them](1-ready/322-skills-reach-the-agents-that-need-them/plan.md) | ready | [321-proven-programming-schools-of-thought](2-active/321-proven-programming-schools-of-thought/plan.md) | — | The skills exist, but many never reach the agent that should use them. | 0/9 |
+| 2 | [322-skills-reach-the-agents-that-need-them](2-active/322-skills-reach-the-agents-that-need-them/plan.md) | active | [321-proven-programming-schools-of-thought](2-active/321-proven-programming-schools-of-thought/plan.md) | — | The skills exist, but many never reach the agent that should use them. | 0/9 |
+| 3 | [323-applied-proposals-match-what-the-owner-approved](2-active/323-applied-proposals-match-what-the-owner-approved/plan.md) | active | — | — | on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 5 (check quota before a wide launch) and added a clause the proposal did not contain… | 1/2 |
 
 - [Ideas](0-ideas.md): 33, no review recorded
 - [Shelved](1-shelved/): 1
