@@ -10,6 +10,7 @@ Done when: by default, without the owner asking, a council launched from an owne
 
 A paired pressure test shows these defaults hold.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 15:07 UTC
 Blocked by: 327-public-skills-match-pi-subagents-0-91
 Kind: feature
 Source: owner (2026-12-22)
