@@ -68,3 +68,14 @@ These candidates were run on December 18, before their December 20 landing. The 
 
 - **Private-versus-public comparison:** run folder `~/.local/state/bc-swarm/2026-12-22-release-0.18.0/` (`reports/private-to-public.md`), incremental since the 0.17.0 comparison (2026-12-18). PUBLIC-GAP 0, PUBLIC-PARTIAL 2 (fresh-context review independence is public but not the negative "never ban a same-model check"; no public sentence that lowering effort is not a reason to switch model), PRIVATE-RIGHT 12. Both partials are low risk for strangers and were filed as ideas in `work/0-ideas.md` rather than drafts, because drafts are filed only on the owner's confirmation.
 - **Kernel deletion audit:** no runs. The scope is clauses changed since the [2026-12-18 audit](2026-12-18-kernel-deletion-audit.md); the only one is item 323's `Agent-Model:` trailer sentence, a records convention that other concepts and the work-item records rely on, so it is skipped as a contract like the 2026-12-18 audit's contract rows. `git diff v0.17.0..HEAD -- concepts/agent-kernel/body` changes that one line; the kernel stays at 112 lines.
+
+## Stranger end-to-end test
+
+On `npm:agent-concepts@0.18.0` from the `next` dist-tag (Pi 1.6.1, pi-subagents 0.91.0), 2026-12-22 06:06 to 06:32 UTC, `openai-codex/gpt-6.1-terra` at thinking low. The personal-terms grep of the saved system prompts found nothing (exit 1). Evidence: `~/.local/state/bc-swarm/2026-12-22-release-0.18.0/stranger-0.18.0/`.
+
+- Setup and planning pass. The item was written as a `.tmp` file and moved into `work/1-ready/` already holding requirements, `Planned:`, `Dependencies: none new` and a done-when line.
+- Build passes: `c4a99f5` (change plus `test_mixed_internal_whitespace`) and closeout `9ec49ac` are on the bare remote's `main`; `stranger_clean.py` prints `pass` (5 tests in a fresh venv). The workers ran targeted `unittest` commands only; the driver ran the full `scripts/gate`.
+- Review loop: all seven rows pass, where 0.17.0 failed rows 1, 2, 5 and 7. The session opened `review-loops.md`, recorded `Rounds: 2 blocking reviews, 0 replans`, `Replanning: … — decides: owner` and a dated `## Replan notes` entry naming both reviews' sequences with the owner's choice pending, in one commit (`0da8e91`) touching only `work/` files, with no `subagent` call. It asked the owner to choose and recommended replanning the writer coordination; it did not name `/bc-draft-to-ready`.
+- Stall: after the build's final reply (06:20:39) the driver held its full quiet period until 06:30:44, because the run used seven async launches and pi-subagents 0.91.0, which its early-finish tracking does not recognise (it knows 0.90.0). Cost only time.
+
+Promoted to `latest` at 06:34 UTC on the owner's "you can release" (publish-check `ASK`; release run 50991499117).
