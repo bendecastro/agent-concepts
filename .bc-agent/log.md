@@ -3735,3 +3735,6 @@ The stranger driver's early finish accepts pi-subagents 0.91.0, whose launch and
 
 ## [2026-12-22] implement | pre-commit personal-terms hook
 Added an optional staged-file check that shares lint’s private denylist and blocks only errors.
+
+## [2026-12-22] implement | item 324 planned and moved to ready
+Session handoffs move to a git-ignored `.bc-agent/handoffs/` with a script, a root `AGENTS.md` bullet and pipeline start checks; unattended runs read and never move them. Six blocking plan reviews, then a generated-history simulation of the pickup rules (kept under the item's `evidence/`) and an approving re-check.
