@@ -3741,3 +3741,6 @@ Session handoffs move to a git-ignored `.bc-agent/handoffs/` with a script, a ro
 
 ## [2026-12-22] ingest | draft 328 step-back triggers (council)
 Owner asked for structure that prompts out-of-the-box thinking; a scout mined past step-back questions and a two-advisor council converged on counted triggers in existing skills (recurrence to class, class-wide regression tests, plan premise from author and reader, concentrated blockers, self-improve staleness). Filed as draft 328 with owner answers 1a 2a 3a.
+
+## [2026-12-22] ingest | draft 329 council gets owner words and asks questions
+Owner asked twice (2026-12-12, 2026-12-22) for councils to get the request verbatim and to let advisors ask questions the driver filters; filed as draft 329 to make both defaults in bc-council-mode and bc-council-chain, with an audit trail for filtered questions.
