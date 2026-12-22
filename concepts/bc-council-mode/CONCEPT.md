@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pending (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
+test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
 tested: 2026-12-13
 deployed: yes
 ---
@@ -35,7 +35,7 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Tests
 
-- [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pending.
+- [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.
 
 [Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 

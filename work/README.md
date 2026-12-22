@@ -25,17 +25,15 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [327-public-skills-match-pi-subagents-0-91](2-active/327-public-skills-match-pi-subagents-0-91.md) | active | — | 329-council-gets-owner-words-and-asks-questions | pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine and refuses the old calls. | 0/1 |
-| 2 | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | active, replanning | — | 325-roll-out-session-handoff-scaffold-upgrade | a fresh session told only "continue" does not look in the project's handoff store, because no kernel or project instruction points there; only `/bc-handoff` fi… | 0/6 |
-| 3 | [326-push-only-your-own-commits-beside-another-session](2-active/326-push-only-your-own-commits-beside-another-session.md) | active, replanning | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 0/1 |
-| 4 | [328-step-back-triggers-at-counted-moments](2-active/328-step-back-triggers-at-counted-moments.md) | active | — | — | agents narrow onto the task in front of them, and the owner's open "do we have blindspots?" question is what reliably widens them. | 1/1 |
-| 5 | [330-narrower-review-is-not-a-changed-check](2-active/330-narrower-review-is-not-a-changed-check.md) | active, replanning | — | — | after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". | 0/1 |
-| 6 | [329-council-gets-owner-words-and-asks-questions](1-ready/329-council-gets-owner-words-and-asks-questions.md) | ready | [327-public-skills-match-pi-subagents-0-91](2-active/327-public-skills-match-pi-subagents-0-91.md) | — | in the last two councils, the owner had to tell the driver two things. | 0/1 |
-| 7 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
+| 1 | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | active, replanning | — | 325-roll-out-session-handoff-scaffold-upgrade | a fresh session told only "continue" does not look in the project's handoff store, because no kernel or project instruction points there; only `/bc-handoff` fi… | 0/6 |
+| 2 | [326-push-only-your-own-commits-beside-another-session](2-active/326-push-only-your-own-commits-beside-another-session.md) | active, replanning | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 0/1 |
+| 3 | [330-narrower-review-is-not-a-changed-check](2-active/330-narrower-review-is-not-a-changed-check.md) | active, replanning | — | — | after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". | 0/1 |
+| 4 | [329-council-gets-owner-words-and-asks-questions](1-ready/329-council-gets-owner-words-and-asks-questions.md) | ready | — | — | in the last two councils, the owner had to tell the driver two things. | 0/1 |
+| 5 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
 
-- [Ideas](0-ideas.md): 36, no review recorded
+- [Ideas](0-ideas.md): 41, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 236
+- [Done](3-done/): 238
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

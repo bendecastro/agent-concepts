@@ -3,7 +3,6 @@
 Why: agents narrow onto the task in front of them, and the owner's open "do we have blindspots?" question is what reliably widens them. In every verified past case it surfaced concrete findings the owner adopted: a whole bug class behind three one-at-a-time fixes, a requirement causing most of the review churn, an untested premise. No instruction triggered any of this without the owner asking, except the review stop rule, which only covers plan and review loops.
 Done when: on the second bug of one kind an agent lists the other places and offers one check, without fixing or building either unasked; the fresh plan reader returns the one assumption that would sink the plan and the cheapest test of it, and the planner runs that test when it takes minutes; and the pressure tests in Requirements hold, including a control that stays quiet on unrelated bugs.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-22 12:51 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:low
 Reviewed by: claude-code · anthropic/claude-opus-5-6:high
 Blocked by: nothing
@@ -77,6 +76,7 @@ Everything listed as dropped under Settled; product-level gaps (owner, Q2a); a n
   - Out of scope: everything under Requirements § Out of scope; the kernel; `bc-tdd` and `bc-diagnosing-bugs`.
   Review: approved by reviewer 2026-12-22
   Gate: pass 17 targeted tests and lint at 8314d261 2026-12-22
+  Gate: pass scripts/gate at a1e6ecc7 2026-12-22
 
 ## Schedule
 
@@ -153,3 +153,7 @@ The evidence comes from a scout's search of owner-typed turns in Pi, Antigravity
   - Counted triggers do not reproduce the open, unexpected quality of the owner's question.
 
 ## Outcome
+
+One of the two triggers landed: on the second bug of one kind, `bc-minimal-solution-ladder` has the agent list the other places and offer one check, without fixing or building either unasked (`7baac2ca`, records in `ac2bf8be`). Its three test rows held in 2 of 2 runs each. The other trigger, asking a plan's fresh reader for the assumption that would sink it, is left out because the current text already passed its rows in 8 of 8 runs. The three-hour-test row never ran. Full gate at `a1e6ecc7`: pass.
+
+Spent: 4h 38m active, 51.9M tokens, cost unknown (estimated; pi 0 sessions, claude-code 13 sessions without cost, codex 0 sessions; other tools not counted)

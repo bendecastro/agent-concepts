@@ -3,7 +3,6 @@
 Why: pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine and refuses the old calls. The README installs the package without a version, so strangers get 0.91.0, and this machine has had it since 2026-12-22 09:09 UTC. The council, child-recovery and worker-deadline instructions still show the old calls.
 Done when: no public concept body, README or guide tells an agent to make a pi-subagents call that 0.91.0 refuses; the README and the Pi mechanics page name 0.91.0 as the minimum version; every call form they show has been run on an installed 0.91.0; and one stranger end-to-end run launches its children without a refused call.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:low
 Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
@@ -69,7 +68,7 @@ Support for 0.90; new 0.91 features (`tasks`, missions, schedules); private file
 
 ## Steps
 
-- [ ] **Every pi-subagents call in the public text works on 0.91.0.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+- [x] **Every pi-subagents call in the public text works on 0.91.0.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
   - Search again, edit each place in the table, then state the minimum version and the extended missing-tool stop.
   - Read `RELATIONSHIPS.md` of each changed concept both ways. Every `bc-council-*` chain and every skill that loads `bc-durable-subagents` consumes these calls by pointer; record any that repeats one.
   - The builder writes the probe script and the expected replies. The driver runs the live probe from its own Pi session, because a child has no launch tools. The driver also runs the stranger test, detached, after integration.
@@ -79,6 +78,7 @@ Support for 0.90; new 0.91 features (`tasks`, missions, schedules); private file
   Review: changes requested by standards 2026-12-22
   Review: approved by spec and standards 2026-12-22
   Gate: pass live probe, lint and portability check at 8314d261 2026-12-22
+  Gate: pass scripts/gate at a1e6ecc7 2026-12-22
 
 ## Schedule
 
@@ -118,3 +118,7 @@ Report: `2026-12-22-agent-concepts-drain-release-session.md` in the owner's priv
 - **Overlaps.** Draft `326-push-only-your-own-commits-beside-another-session` (unrelated clause); `bc-durable-subagents` R1.7 wording landed in item 322 (`ec44ba69`) sits near `pi.md:34-44`.
 
 ## Outcome
+
+The council, child-recovery and worker-deadline instructions use the calls pi-subagents 0.91.0 accepts, the README and `pi.md` name 0.91.0 as the minimum with the update command, and an outdated install stops a council the way a missing tool does (`d6e52e89`). A live probe on an installed 0.91.0 accepted every form it could judge and refused the ones the text calls refused; three forms rest on the package's source or documentation, listed in the results file's Limits. The stranger end-to-end run on `a1e6ecc7` passed every graded row, with no subagent call refused. Full gate: 1453 passed, 22 skipped on macOS; the files with Linux-only tests were rerun on Linux on the same tree, 76 passed, 1 skipped.
+
+Spent: 4h 38m active, 51.9M tokens, cost unknown (estimated; pi 0 sessions, claude-code 13 sessions without cost, codex 0 sessions; other tools not counted)

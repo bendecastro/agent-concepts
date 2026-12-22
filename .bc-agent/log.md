@@ -3765,3 +3765,6 @@ Added to bc-minimal-solution-ladder: the second bug of one kind (new text 2 of 2
 
 ## [2026-12-22] implement | item 327: public skills use pi-subagents 0.91.0 calls
 Reworded every old call in five concepts and three guides, added the 0.91.0 minimum and the update command to the README and `pi.md`, and extended the missing-tool stop to an outdated install. Reading check pass; live probe passed after one correction (resume a workflow child by its own run ID); stranger run pending.
+
+## [2026-12-22] test | items 327 and 328 closed
+Full gate and stranger end-to-end run passed at `a1e6ecc7`; every subagent call in the stranger run was accepted on pi-subagents 0.91.0. Items 324, 326 and 330 stay active, each waiting for an owner answer.

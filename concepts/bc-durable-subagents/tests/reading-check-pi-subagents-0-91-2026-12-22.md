@@ -1,6 +1,6 @@
 # Item 327: pi-subagents 0.91.0 calls, 2026-12-22
 
-**Reading check: pass. [Live probe](probe-pi-subagents-0-91-calls-results-2026-12-22.md): passed after one correction. Stranger end-to-end run: pending.**
+**Reading check: pass. [Live probe](probe-pi-subagents-0-91-calls-results-2026-12-22.md): passed after one correction. Stranger end-to-end run: pass, no subagent call refused.**
 
 Compared every changed line in the public text with the item's table and with the installed pi-subagents 0.91.0 package (`package.json` `"version": "0.91.0"`). A reading check covers the extended missing-tool stop because it is one mechanical sentence: one condition, one action.
 
@@ -28,4 +28,4 @@ Ran the item's search again after the edits, then a wider one over the whole rep
 4. **Accepted by 0.91.0 where the text puts it.** `outputSchema` on `runs.all` entries (`bc-council-mode` step 6, `references/pass-contracts.md`), the advice to omit it for external runners (`bc-council-mode` § Roster, `council-prompt.md`), and the launch `skill` list named without a call in `bc-durable-subagents/body/SKILL.md`.
 5. **Not a pi-subagents call.** `scripts/stranger-end-to-end.md`, which lists the versions the stranger driver accepts, and the OpenCode row in `docs/guides/harnesses.md`.
 
-Limits: a reading check against source and documentation; it called one form a match that 0.91.0 refuses. The [live probe results](probe-pi-subagents-0-91-calls-results-2026-12-22.md) settle whether 0.91.0 accepts the forms in the probe's table; their Limits list the few that still rest on source or documentation. Whether a stranger's agent copies the forms correctly is for the stranger end-to-end run, which is pending.
+Limits: a reading check against source and documentation; it called one form a match that 0.91.0 refuses. The [live probe results](probe-pi-subagents-0-91-calls-results-2026-12-22.md) settle whether 0.91.0 accepts the forms in the probe's table; their Limits list the few that still rest on source or documentation. In the stranger end-to-end run (2026-12-22, commit `a1e6ecc7`, pi-subagents 0.91.0, GPT-6.1 Terra low) every subagent call was accepted the first time: 3 `subagent` launches, one with a deadline and a checkpoint, 4 `subagent_wait`, 1 `subagent_resume`, 3 `subagent_agents` and 2 `subagent_project`. That run launched no workflow, so whether a weaker model copies the workflow and council forms correctly is not shown.

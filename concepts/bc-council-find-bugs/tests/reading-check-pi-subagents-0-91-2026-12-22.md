@@ -4,4 +4,4 @@ Reading check: pass. Checked § Reproduction: the one `worker` is a single launc
 
 The source comparison and search hits are in the [shared results](../../bc-durable-subagents/tests/reading-check-pi-subagents-0-91-2026-12-22.md). The [live probe](../../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction.
 
-Limits: a reading check, with no reproduction worker launched. The stranger end-to-end run is pending.
+Limits: a reading check, with no reproduction worker launched. The [stranger end-to-end run](../../bc-durable-subagents/tests/reading-check-pi-subagents-0-91-2026-12-22.md) passed but convenes no council.
