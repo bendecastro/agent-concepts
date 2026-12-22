@@ -83,7 +83,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 - Add a `CHANGELOG.md` `[Unreleased]` line per changed public skill.
 - Pass the step's targeted tests and `python3 scripts/lint.py` with 0 ERROR.
 
-- [ ] **Look first on Pi: does a read-first path line make a child open its skill?** Blocked by: nothing in this item. Stories: 1, 10. Requirements: Testing Decisions 1.
+- [x] **Look first on Pi: does a read-first path line make a child open its skill?** Blocked by: nothing in this item. Stories: 1, 10. Requirements: Testing Decisions 1.
   Files: new `probe-read-first-line-pi.md` in `concepts/bc-durable-subagents/tests/` (fixture, cells and grading, written before any run) and `probe-read-first-line-pi-results-<date>.md` in the same folder. The generated diff and the copied skill stay in the scratch folder.
   Done when: all 10 runs (two families, R1's line, five each; no unnamed cell, requirements § Decisions 3) are graded from transcripts, giving per cell the opened count and the tool-call index of the first read. The results file states which branch applies:
   - **(a) The path line is opened in ≥ 4 of 5 runs in both families.** Step 4 writes requirements R1 as specified.
@@ -91,8 +91,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
   A model from either family that is unavailable is asked of the owner, never substituted (`AGENTS.md` § Test).
   Out of scope: real pi-subagents launches (step 8); any body edit; other skills than `bc-code-review`.
+  Result (2026-12-22): branch (a). The path line was opened at tool call 1 in 5 of 5 runs for `anthropic/claude-opus-5-5` and 5 of 5 for `openai-codex/gpt-6.3-astra` (Pi 1.10.0, direct headless runs; Opus read only the first 40–200 lines). Step 4 keeps R1's line. Results: `concepts/bc-durable-subagents/tests/probe-read-first-line-pi-results-2026-12-22.md`.
+  Review: covered by the combined review (last step).
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
-- [ ] **Look first in Claude Code: how a subagent gets a skill.** Blocked by: nothing in this item. Stories: 5, 10. Requirements: Harness facts § Claude Code, Testing Decisions 2.
+- [x] **Look first in Claude Code: how a subagent gets a skill.** Blocked by: nothing in this item. Stories: 5, 10. Requirements: Harness facts § Claude Code, Testing Decisions 2.
   Files: new `probe-claude-code-skill-delivery.md` in `concepts/bc-durable-subagents/tests/` and `probe-claude-code-skill-delivery-results-<date>.md` in the same folder.
   Done when: arms C1–C3 have run five times each, and the path question once, with the Claude Code version recorded. The results file states each branch taken:
   - **C1, preload.** If the token appears with no read possible, preloading is confirmed, and step 7 documents `skills:` for users' own subagent files, with the skip conditions the `--debug` log shows. Otherwise step 7 says preloading was not observed on that version, which matches the one-run observation in requirements § Problem Statement, and records any debug warning.
@@ -102,8 +105,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
   If the scratch project's agent or skill does not load under `claude -p`, record that and stop that arm. Do not reach into the user's own configuration.
   Out of scope: plugin-namespaced names in `skills:` (step 7 says to use the name `/skills` shows); agent teams; body edits.
+  Result (2026-12-22): Claude Code 2.1.353, real `claude -p`. C1 preload confirmed 5 of 5 runs (debug log “Preloaded skill”, token present, no read call); C2 path line opened at call 1 in 5 of 5; C3 name only loaded via Skill at call 1 in 5 of 5; the parent found the installed path (1 of 1), so no search sentence. Child transcripts: `~/.claude/projects/<encoded-project>/<session-id>/subagents/agent-<agentId>.jsonl`. Results: `concepts/bc-durable-subagents/tests/probe-claude-code-skill-delivery-results-2026-12-22.md`.
+  Review: covered by the combined review (last step).
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
-- [ ] **Look first in Codex: does Codex see these skills, and do its subagents read them?** Blocked by: nothing in this item. Stories: 6, 10. Requirements: Harness facts § Codex, Testing Decisions 3.
+- [x] **Look first in Codex: does Codex see these skills, and do its subagents read them?** Blocked by: nothing in this item. Stories: 6, 10. Requirements: Harness facts § Codex, Testing Decisions 3.
   Files: new `probe-codex-skill-delivery.md` in `concepts/bc-durable-subagents/tests/` and `probe-codex-skill-delivery-results-<date>.md` in the same folder.
   Done when: the discovery run and arm X1 (five runs) are graded, with the Codex version recorded. Skill names from the builder's home are not recorded, only counts. The results file states each branch taken:
   - **Discovery.** If it shows the repository skill, step 7 states native discovery as verified. Otherwise step 7 states it as documented but not seen.
@@ -111,6 +117,9 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Where a parent reads a child's tool calls** (a path, or `none`). Found: step 7 documents the location for R1.7. None: step 8 grades R1.7's "says so in its report" clause instead of the transcript search.
   - **Not probed.** When `codex` is missing or unauthenticated, or `exec` does not spawn a subagent, the file says `not probed: <reason>`. Step 7 then states that Codex subagent delivery is documented (inherited skills plus the line) but not measured, and step 8 skips Codex.
   Out of scope: custom Codex agent files; changing the builder's `~/.codex/config.toml`; body edits.
+  Result (2026-12-22): Codex CLI 0.177.1, real `codex exec`. Discovery showed the repository skill (1 of 1): native discovery verified. X1: all 5 children ran `cat …/SKILL.md` as their first command (5 of 5); 4 of 5 parents then failed with the provider's “Invalid prompt” usage-policy flag, so relay is unmeasured. Child transcripts: `$CODEX_HOME/sessions/YYYY/MM/DD/rollout-<timestamp>-<thread_id>.jsonl`. Results: `concepts/bc-durable-subagents/tests/probe-codex-skill-delivery-results-2026-12-22.md`.
+  Review: covered by the combined review (last step).
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
 - [ ] **Every child task opens with its core skills.** Blocked by: Look first on Pi: does a read-first path line make a child open its skill?; Look first in Claude Code: how a subagent gets a skill.; Look first in Codex: does Codex see these skills, and do its subagents read them?. Stories: 4, 5, 6, 11. Requirements: R1, R2, Testing Decisions 4.
   Files:
