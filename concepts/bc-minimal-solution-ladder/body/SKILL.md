@@ -65,6 +65,17 @@ alone and name the guard as an option with why you did not build it. Why: each
 addition is cheap to justify alone and expensive in aggregate; overengineering
 arrives one reasonable piece at a time.
 
+**The second bug of one kind.** When the bug you are fixing shares its mechanism
+or wrong assumption with one already fixed in this session, fix it, then name
+the mechanism in one sentence, search for its other places and list them with
+`file:line`, and offer one check that would catch the kind. The list and the
+offer belong in the reply, whatever Output says about length. Do not fix places
+outside your task or build the check until the user says so. When one change in
+a shared function fixes them all, make it: that is the root-cause fix above, not
+a sweep. Two bugs with different mechanisms get no sweep. Why: a user who had
+three such bugs fixed one at a time found six more only by asking what they had
+in common.
+
 For a non-code addition, state the lighter form you chose and why; the
 `skipped:` line from Output is optional there.
 

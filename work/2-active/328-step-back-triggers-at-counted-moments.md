@@ -4,6 +4,8 @@ Why: agents narrow onto the task in front of them, and the owner's open "do we h
 Done when: on the second bug of one kind an agent lists the other places and offers one check, without fixing or building either unasked; the fresh plan reader returns the one assumption that would sink the plan and the cheapest test of it, and the planner runs that test when it takes minutes; and the pressure tests in Requirements hold, including a control that stays quiet on unrelated bugs.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-22 12:51 UTC
+Built by: claude-code · anthropic/claude-opus-5-6:low
+Reviewed by: claude-code · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: feature
 Source: council (2026-12-22, owner request)
@@ -20,7 +22,7 @@ Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: in the recorded cases one step back found whole classes of bug and a false premise that only the owner's question had surfaced → one paragraph in `bc-minimal-solution-ladder` and three sentences in `bc-code-review`'s plan check. Rejected: the pieces listed as dropped under Settled (the offered check covers wider tests; the reader's question covers the author's; the other two only track the triggers), and the council's own rejections below.
 State model: none, the change is instruction text; no stored state, writers or transitions change
 Plan review: approved in round 2 (re-reviewer · anthropic/claude-opus-5-6:medium, note applied) and round 3 (fix-verifier · anthropic/claude-sonnet-5-6:medium) 2026-12-22
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 0 blocking reviews, 0 replans
 
 ## Requirements
 
@@ -67,12 +69,14 @@ Everything listed as dropped under Settled; product-level gaps (owner, Q2a); a n
 
 ## Steps
 
-- [ ] **An agent names the kind on the second bug, and a plan's reader names the assumption that would sink it.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+- [x] **An agent names the kind on the second bug, and a plan's reader names the assumption that would sink it.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
   - Write the fixtures and pass criteria under the owning concept's `tests/` (T1 rows in the ladder, T3 rows in `bc-code-review`) before any run. Run the blind and current arms, then edit, freeze each passage (record its sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` of both concepts both ways, and account for `bc-draft-to-ready`, which runs the plan check, and for the skills that load the ladder.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
   - Done when: each trigger's rows hold in 2 of 2 runs on its frozen text, after at most one wording round per trigger (which reruns that trigger's rows), or that trigger is left out with its result recorded; `python3 scripts/lint.py` reports 0 ERROR. If a trigger still fails after its round, it does not land; stop with `Replanning: <row> — decides: owner`, and land the other trigger if it held.
   - Out of scope: everything under Requirements § Out of scope; the kernel; `bc-tdd` and `bc-diagnosing-bugs`.
+  Review: approved by reviewer 2026-12-22
+  Gate: pass 17 targeted tests and lint at 8314d261 2026-12-22
 
 ## Schedule
 

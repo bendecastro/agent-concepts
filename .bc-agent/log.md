@@ -3759,3 +3759,6 @@ The owner cut questions from council chains, which now only pass on the owner's 
 
 ## [2026-12-22] implement | item 329 planned and ready
 The owner approved three fixes from review 4 (no driver view in Pass 2, no quoted earlier message, a sharper question test); the recheck approved them. It waits for 327.
+
+## [2026-12-22] implement | step-back triggers (328)
+Added to bc-minimal-solution-ladder: the second bug of one kind (new text 2 of 2 runs on each of three rows; previous text 0 of 2 on home and on away). Left out of bc-code-review because the previous text passed every run: the plan reader's sinking assumption (8 of 8 runs).

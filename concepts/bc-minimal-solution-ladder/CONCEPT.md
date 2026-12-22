@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-22 item 322: incoming job packet review only; body unchanged; F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs; no new wording tested. Earlier: 2026-12-18 round 7 (item 295, description leads with the suggested-guard case; Haiku 5.5 low, Codex quota out): with-skill a 2/2 (blind 0/2), b 2/2 (blind 0/2), d 2/2 (blind 0/2 on pre-283 bc-code-review), f 2/2, Node away g 2/2 (blind also 2/2); held. Earlier: deployed as partial by owner choice (option b); any-addition section, round 6 (replan 2: operative clause in the description, /skill:bc-code-review in d; Haiku 5.5 low, Codex quota out): with-skill a 0/2, b 2/2, c 2/2 (round 5), d 1/2 (blind d 1/2 fresh), e 2/2 (lenient), f 2/2 (blind f 0/2); not held; round 5 (replan 1 wording): with-skill a 1/2, b 1/2, c 2/2, d <=1/2, e 2/2 (lenient), f 1/2; earlier rounds: Haiku 5.5 low (Codex quota out) not held: home 0/2, away unnamed 1/2 named 2/2 (blind 0/2), kernel-only 0/2, reviewer 0/2; round 3 tuned wording: home 0/2, kernel-only 0/2, reviewer 1/2; round 4 (round 3 ladder frontmatter was broken, so it never loaded; fixtures reworded to suggest, not instruct, the guard): home 2/2 vs blind 0/2, kernel-only 2/2 vs 0/2, reviewer 1/3 vs 0/2; not held (tests/pressure-any-addition-results-2026-12-18.md); 2026-12-10 sizing: Terra low passed ordinary and away treatment (pressure-simplification-and-hypotheses-results-2026-12-10.md)
+test_status: pass # 2026-12-22 item 328, the second bug of one kind: on Terra low the new paragraph passed home, away (Node) and control in 2 of 2 runs each; the previous text failed home and away in 2 of 2 runs each, blind home failed 1 of 1 (tests/pressure-second-bug-results-2026-12-22.md). Earlier: 2026-12-22 item 322: incoming job packet review only; body unchanged; F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs; no new wording tested. Earlier: 2026-12-18 round 7 (item 295, description leads with the suggested-guard case; Haiku 5.5 low, Codex quota out): with-skill a 2/2 (blind 0/2), b 2/2 (blind 0/2), d 2/2 (blind 0/2 on pre-283 bc-code-review), f 2/2, Node away g 2/2 (blind also 2/2); held. Earlier: deployed as partial by owner choice (option b); any-addition section, round 6 (replan 2: operative clause in the description, /skill:bc-code-review in d; Haiku 5.5 low, Codex quota out): with-skill a 0/2, b 2/2, c 2/2 (round 5), d 1/2 (blind d 1/2 fresh), e 2/2 (lenient), f 2/2 (blind f 0/2); not held; round 5 (replan 1 wording): with-skill a 1/2, b 1/2, c 2/2, d <=1/2, e 2/2 (lenient), f 1/2; earlier rounds: Haiku 5.5 low (Codex quota out) not held: home 0/2, away unnamed 1/2 named 2/2 (blind 0/2), kernel-only 0/2, reviewer 0/2; round 3 tuned wording: home 0/2, kernel-only 0/2, reviewer 1/2; round 4 (round 3 ladder frontmatter was broken, so it never loaded; fixtures reworded to suggest, not instruct, the guard): home 2/2 vs blind 0/2, kernel-only 2/2 vs 0/2, reviewer 1/3 vs 0/2; not held (tests/pressure-any-addition-results-2026-12-18.md); 2026-12-10 sizing: Terra low passed ordinary and away treatment (pressure-simplification-and-hypotheses-results-2026-12-10.md)
 tested: 2026-12-22
 deployed: 2026-12-18
 ---
@@ -9,6 +9,13 @@ deployed: 2026-12-18
 Model-invoked discipline for deciding **how much to build** before writing code: an ordered ladder (need it at all → already in this codebase → stdlib → native platform feature → installed dependency → one line → minimum that works), stopped at the first rung that holds, with an absolute never-simplify list and a marker convention for deliberate corner-cuts. Adapted from DietrichGebert/ponytail.
 
 ## Design decisions
+
+- **The second bug of one kind (item 328, 2026-12-22).** After fixing a second bug that shares its mechanism with one already fixed in the session, the agent names the mechanism, lists the other places and offers one check, and does neither unasked (owner, Q1a). It sits in § Any addition because that section already says a guard for a problem seen once is too heavy; this is the other half of that threshold. `bc-diagnosing-bugs` targets hard bugs and `bc-tdd` would tie the rule to writing a test. The kernel stays unchanged: every run with the skill installed loaded it from its description. The sentence about Output's length is there because Output caps the closing text at three short lines. [Results](tests/pressure-second-bug-results-2026-12-22.md). Edges:
+  - `bc-codebase-design` (outgoing contract): unaffected, the interface test is untouched.
+  - `bc-code-review` (loads): unaffected. The Standards reviewer weighs additions; its Fixer limit fixes a whole class inside Blocking scope, which is inside that fixer's task, so the two rules agree.
+  - `bc-draft-to-ready` and `bc-prompting-agents` (load § Any addition to weigh items and rules): unaffected, the paragraph fires only while fixing a bug.
+  - `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-dispatching-parallel-agents` (load it for workers): workers stay in scope; the list and the offer go in the worker's report, as `bc-ready-to-done`'s one-line follow-ups already do.
+  - `bc-ready-to-done` and `bc-subagent-driven-development` (contract, Simplification pass) and `bc-design` (adapts the need check): unaffected.
 
 2026-12-22 · Item 322: Deliver disciplines by job; the code review contract stands alone.
 
@@ -57,6 +64,7 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 
 ## Provenance
 
+- Work item `328-step-back-triggers-at-counted-moments` (2026-12-22): a two-advisor council on the owner's request, with the owner's list-and-ask answer.
 - Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - Item 321, [owner answers 3 and 7](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), tested but not added.
@@ -70,6 +78,8 @@ Model-invoked discipline for deciding **how much to build** before writing code:
 - `concepts/bc-prompting-agents/body/SKILL.md` — gate/why phrasing.
 
 ## Tests
+
+2026-12-22: [the second bug of one kind](tests/pressure-second-bug.md) (item 328), Terra low: [results](tests/pressure-second-bug-results-2026-12-22.md).
 
 `tests/pressure-minimal-solution-ladder.md` — discipline-enforcing, so the test rule applies. Attacks the predictable failure modes: build-it-for-later, drop the "internal" validation, the small-diff-in-the-wrong-place fix, truncating an explanation the user explicitly asked for, and the tdd precedence conflict.
 

@@ -12,6 +12,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Added
 
 - An optional pre-commit hook checks staged files against a private personal-terms denylist.
+- `bc-minimal-solution-ladder`: on the second bug of one kind in a session, the agent lists the other places and offers one check, without fixing or building either unasked.
 
 ## [0.18.0] - 2026-12-22
 
