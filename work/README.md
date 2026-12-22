@@ -25,12 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [327-public-skills-match-pi-subagents-0-91](1-ready/327-public-skills-match-pi-subagents-0-91.md) | ready | — | 329-council-gets-owner-words-and-asks-questions | pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine and refuses the old calls. | 0/1 |
+| 1 | [327-public-skills-match-pi-subagents-0-91](2-active/327-public-skills-match-pi-subagents-0-91.md) | active | — | 329-council-gets-owner-words-and-asks-questions | pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine and refuses the old calls. | 0/1 |
 | 2 | [324-handoff-pickup-before-pipeline-work](1-ready/324-handoff-pickup-before-pipeline-work/plan.md) | ready | — | 325-roll-out-session-handoff-scaffold-upgrade | a fresh session told only "continue" does not look in the project's handoff store, because no kernel or project instruction points there; only `/bc-handoff` fi… | 0/6 |
 | 3 | [326-push-only-your-own-commits-beside-another-session](1-ready/326-push-only-your-own-commits-beside-another-session.md) | ready | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 0/1 |
 | 4 | [328-step-back-triggers-at-counted-moments](1-ready/328-step-back-triggers-at-counted-moments.md) | ready | — | — | agents narrow onto the task in front of them, and the owner's open "do we have blindspots?" question is what reliably widens them. | 0/1 |
 | 5 | [330-narrower-review-is-not-a-changed-check](1-ready/330-narrower-review-is-not-a-changed-check.md) | ready | — | — | after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". | 0/1 |
-| 6 | [329-council-gets-owner-words-and-asks-questions](1-ready/329-council-gets-owner-words-and-asks-questions.md) | ready | [327-public-skills-match-pi-subagents-0-91](1-ready/327-public-skills-match-pi-subagents-0-91.md) | — | in the last two councils, the owner had to tell the driver two things. | 0/1 |
+| 6 | [329-council-gets-owner-words-and-asks-questions](1-ready/329-council-gets-owner-words-and-asks-questions.md) | ready | [327-public-skills-match-pi-subagents-0-91](2-active/327-public-skills-match-pi-subagents-0-91.md) | — | in the last two councils, the owner had to tell the driver two things. | 0/1 |
 | 7 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](1-ready/324-handoff-pickup-before-pipeline-work/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
 
 - [Ideas](0-ideas.md): 36, no review recorded

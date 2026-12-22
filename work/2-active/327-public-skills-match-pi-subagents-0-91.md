@@ -3,6 +3,7 @@
 Why: pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine and refuses the old calls. The README installs the package without a version, so strangers get 0.91.0, and this machine has had it since 2026-12-22 09:09 UTC. The council, child-recovery and worker-deadline instructions still show the old calls.
 Done when: no public concept body, README or guide tells an agent to make a pi-subagents call that 0.91.0 refuses; the README and the Pi mechanics page name 0.91.0 as the minimum version; every call form they show has been run on an installed 0.91.0; and one stranger end-to-end run launches its children without a refused call.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
 Blocked by: nothing
 Kind: bug
 Source: self-improve
