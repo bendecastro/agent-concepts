@@ -29,7 +29,7 @@ Before reading or writing any teaching state, resolve `<teach-root>` and both ca
    § The marker: exact first line `<!-- teach-host-adapter: v1 -->` and a complete map table
    matching one of its two maps; anything less is not a host contract. Read a valid marker
    before using host paths; it is the opt-in adapter for an existing initializer host, not an
-   instruction to run `bc-setup-project`.
+   instruction to start `bc-setup-project`.
 2. Check standalone state (`MISSION.md`, `REVIEW.md`, `GLOSSARY.md`, `RESOURCES.md`, `NOTES.md`,
    `learning-records/`, or `lessons/`) in the current directory first. When a marker candidate is
    found, also inspect its marker-owning project root for those same paths. This second check is

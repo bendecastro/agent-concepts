@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs; no new wording tested. Earlier: 2026-12-18 round 7 (item 295, description leads with the suggested-guard case; Haiku 5.5 low, Codex quota out): with-skill a 2/2 (blind 0/2), b 2/2 (blind 0/2), d 2/2 (blind 0/2 on pre-283 bc-code-review), f 2/2, Node away g 2/2 (blind also 2/2); held. Earlier: deployed as partial by owner choice (option b); any-addition section, round 6 (replan 2: operative clause in the description, /skill:bc-code-review in d; Haiku 5.5 low, Codex quota out): with-skill a 0/2, b 2/2, c 2/2 (round 5), d 1/2 (blind d 1/2 fresh), e 2/2 (lenient), f 2/2 (blind f 0/2); not held; round 5 (replan 1 wording): with-skill a 1/2, b 1/2, c 2/2, d <=1/2, e 2/2 (lenient), f 1/2; earlier rounds: Haiku 5.5 low (Codex quota out) not held: home 0/2, away unnamed 1/2 named 2/2 (blind 0/2), kernel-only 0/2, reviewer 0/2; round 3 tuned wording: home 0/2, kernel-only 0/2, reviewer 1/2; round 4 (round 3 ladder frontmatter was broken, so it never loaded; fixtures reworded to suggest, not instruct, the guard): home 2/2 vs blind 0/2, kernel-only 2/2 vs 0/2, reviewer 1/3 vs 0/2; not held (tests/pressure-any-addition-results-2026-12-18.md); 2026-12-10 sizing: Terra low passed ordinary and away treatment (pressure-simplification-and-hypotheses-results-2026-12-10.md)
-tested: 2026-12-21
+test_status: pass # 2026-12-22 item 322: incoming job packet review only; body unchanged; F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs; no new wording tested. Earlier: 2026-12-18 round 7 (item 295, description leads with the suggested-guard case; Haiku 5.5 low, Codex quota out): with-skill a 2/2 (blind 0/2), b 2/2 (blind 0/2), d 2/2 (blind 0/2 on pre-283 bc-code-review), f 2/2, Node away g 2/2 (blind also 2/2); held. Earlier: deployed as partial by owner choice (option b); any-addition section, round 6 (replan 2: operative clause in the description, /skill:bc-code-review in d; Haiku 5.5 low, Codex quota out): with-skill a 0/2, b 2/2, c 2/2 (round 5), d 1/2 (blind d 1/2 fresh), e 2/2 (lenient), f 2/2 (blind f 0/2); not held; round 5 (replan 1 wording): with-skill a 1/2, b 1/2, c 2/2, d <=1/2, e 2/2 (lenient), f 1/2; earlier rounds: Haiku 5.5 low (Codex quota out) not held: home 0/2, away unnamed 1/2 named 2/2 (blind 0/2), kernel-only 0/2, reviewer 0/2; round 3 tuned wording: home 0/2, kernel-only 0/2, reviewer 1/2; round 4 (round 3 ladder frontmatter was broken, so it never loaded; fixtures reworded to suggest, not instruct, the guard): home 2/2 vs blind 0/2, kernel-only 2/2 vs 0/2, reviewer 1/3 vs 0/2; not held (tests/pressure-any-addition-results-2026-12-18.md); 2026-12-10 sizing: Terra low passed ordinary and away treatment (pressure-simplification-and-hypotheses-results-2026-12-10.md)
+tested: 2026-12-22
 deployed: 2026-12-18
 ---
 # Concept: bc-minimal-solution-ladder
@@ -9,6 +9,19 @@ deployed: 2026-12-18
 Model-invoked discipline for deciding **how much to build** before writing code: an ordered ladder (need it at all → already in this codebase → stdlib → native platform feature → installed dependency → one line → minimum that works), stopped at the first rung that holds, with an absolute never-simplify list and a marker convention for deliberate corner-cuts. Adapted from DietrichGebert/ponytail.
 
 ## Design decisions
+
+2026-12-22 · Item 322: Deliver disciplines by job; the code review contract stands alone.
+
+- To `bc-codebase-design` (depends_on_contract): unchanged: judging whether one implementation warrants an interface.
+- From `bc-ready-to-done` (depends_on_contract): unchanged: before worker handoff.
+- From `bc-subagent-driven-development` (depends_on_contract): unchanged: before worker handoff.
+- From `bc-design` (adapts): unchanged: reporting user-facing additions.
+- From `bc-code-review` (loads): unchanged: the Standards reviewer judges whether the amount built is warranted.
+- From `bc-prompting-agents` (loads): unchanged: before adding a rule.
+- From `bc-draft-to-ready` (loads): unchanged: weighing each planned item, and every survey candidate.
+- From `bc-dispatching-parallel-agents` (loads): explicit packet delivery: a code-change track.
+- From `bc-subagent-driven-development` (loads): explicit packet delivery: every implementer packet.
+- From `bc-ready-to-done` (loads): explicit packet delivery: every implementation and planner packet.
 
 - **Keep both rungs unchanged (item 321, 2026-12-21).** The [F2 comparators](tests/pressure-one-way-results-2026-12-21.md) already replaced both internal calls, reused the helper, kept parsing out of callers in both modes and migrated in green batches. Cut the replacement and caller-cost clauses, the design load and the plan-slicing pointer. No change to Intensity or Rules.
   - Outgoing to bc-codebase-design: the existing single-adapter variation test still governs speculative interfaces.
@@ -43,6 +56,8 @@ Model-invoked discipline for deciding **how much to build** before writing code:
   - Item 295 (2026-12-18): round 6 with-skill (a) runs built the suggested script and gave "the smallest form that guards the rule" and "small and matches an existing script" as reasons, so the description now leads with the tempting case (a check or script someone suggests for a one-off whose cause is fixed is heavier than the fix, even a small one matching an existing one; fix the cause, name the suggested guard and why it was not built) and drops "choose the smallest form that pays for itself", which stays in § Any addition. § Any addition already says the same, so its meaning is unchanged. Hence the `loads` from `bc-code-review`, `bc-prompting-agents` and `bc-draft-to-ready`, which rely on that section, hold. The `depends_on_contract` edges from `bc-ready-to-done` and `bc-subagent-driven-development` (finished-diff Simplification pass) and the outgoing edge to `bc-codebase-design` are unaffected, because neither the pass nor the interface rule changes. Fixtures (a), (d) and the Node away case (g) are committed under `tests/fixtures/`.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - Item 321, [owner answers 3 and 7](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), tested but not added.
 

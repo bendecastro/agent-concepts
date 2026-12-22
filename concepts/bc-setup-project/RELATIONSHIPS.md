@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-draft-to-ready`'s contract — required, when project has a Where things go table.
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)

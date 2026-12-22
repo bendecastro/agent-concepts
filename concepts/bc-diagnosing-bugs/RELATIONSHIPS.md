@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-improve-codebase-architecture`'s contract — required, when bug fixed without a correct test seam.
   Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates.
   Source: [body/SKILL.md](body/SKILL.md)
@@ -18,6 +22,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - depends on `bc-performance-guardrails`'s contract — required, when diagnosing a slowdown before changing code.
   Target agreement and the pre-regression speed fallback live in targets.md.
   Source: [body/SKILL.md](body/SKILL.md#phase-1-—-build-a-feedback-loop)
+
+- loads `bc-performance-guardrails` — optional, when agreeing a slowdown target.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
@@ -28,6 +36,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 ## Incoming
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when bug or performance-regression units.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#jobs)
 
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): hands off to this concept — required, when bugs without a tight repro.
   Diagnosis belongs to bc-diagnosing-bugs before the regression-test RED/GREEN cycle.

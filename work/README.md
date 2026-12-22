@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [322-skills-reach-the-agents-that-need-them](2-active/322-skills-reach-the-agents-that-need-them/plan.md) | active | — | — | The skills exist, but many never reach the agent that should use them. | 3/9 |
+| 1 | [322-skills-reach-the-agents-that-need-them](2-active/322-skills-reach-the-agents-that-need-them/plan.md) | active | — | — | The skills exist, but many never reach the agent that should use them. | 8/9 |
 | 2 | [323-applied-proposals-match-what-the-owner-approved](2-active/323-applied-proposals-match-what-the-owner-approved/plan.md) | active | — | — | on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 5 (check quota before a wide launch) and added a clause the proposal did not contain… | 1/2 |
 
 - [Ideas](0-ideas.md): 33, no review recorded

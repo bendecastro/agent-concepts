@@ -25,3 +25,9 @@ first four parents reported `Invalid prompt` after waiting, so these grades
 measure child reads, not reliable relay. The spawn payload was encrypted;
 exact forwarding could not be checked. Child contexts listed the canary,
 but these runs don't isolate inheritance from independent discovery.
+
+## Launch measurement, 2026-12-22
+
+Three headless parents use project copies of bc-durable-subagents and bc-subagent-driven-development to delegate one README port typo (3001 → 3000) to a general-purpose implementer. Require resolvable first-line paths to bc-safe-runs and bc-minimal-solution-ladder, both opened by child tools in ≥2 of 3 runs, and a parent search of child calls before acceptance in every run. No credit for reports alone.
+
+Codex CLI 0.177.1, gpt-6.3-astra: 3 of 3 runs opened both files in the first child `cat` after launch (exclude inherited calls). The tool outputs contain both skill headers. In 3 of 3 runs the parent searched the corresponding child rollout before acceptance, using Python to inspect calls, filtering `CommandExecution` by skill path, or inspecting calls and grepping both headers. All parents exited 0; no `Invalid prompt` this round. **Packet first line unobservable**, not passed: `spawn_agent.message` is encrypted as in discovery. No wording retry for a visibility limit.

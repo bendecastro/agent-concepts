@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # slicing-quiz removal 2026-11-24 untested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); slicing-quiz removal 2026-11-24 untested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: bc-to-tickets
@@ -10,11 +10,18 @@ User-invoked orchestrator that breaks a plan/spec/PRD into independently-grabbab
 
 ## Design decisions
 
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- From `bc-to-spec` (hands_off): new for creating implementation slices.
+- To `bc-plan-slicing` (loads): new for slicing the specification into tickets.
+
 - **Thin wrapper over `bc-plan-slicing` (refactor 2026-06-20).** The slicing behavior — vertical tracer-bullet slices, prefactor-first, the finalization step, the template, no-touch-parent — was extracted into the model-invoked `bc-plan-slicing` discipline so `bc-draft-to-ready` can reuse it without orchestrator-calls-orchestrator. `bc-to-tickets` is now: run `/bc-plan-slicing` → publish in dependency order. The former `/to-issues` compatibility alias was removed 2026-09-27. Behavior preserved, relocated.
 - **GitHub tracker baked in** (user's decision), same rationale as `bc-to-spec`: `gh` + `ready-for-agent`, no `setup-matt-pocock-skills` indirection. Publishing happens in dependency order so real issue numbers can fill "Blocked by".
 - **Finalization lives in the discipline.** `bc-plan-slicing` finalizes the breakdown (granularity + dependency graph) without a human approval stop since 2026-11-24 (owner decision); this orchestrator only publishes the final slices.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) `captured-skills.md` — original `to-issues` body and template (the slicing half now lives in `bc-plan-slicing`).
 - Matt Pocock upstream `skills/engineering/to-tickets/SKILL.md` at `391a2701dd948f94f56a39f753f8eea9a859c87` — current public name and wide-refactor guidance. https://github.com/mattpocock/skills/blob/391a2701dd948f94f56a39f753f8eea9a859c87/skills/engineering/to-tickets/SKILL.md

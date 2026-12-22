@@ -75,4 +75,4 @@ Write the report to the run directory: per objection, its kind, quoted plan line
 
 ## Hand-off
 
-Run `bc-council-chain`'s cleanup. Then run `/bc-draft-to-ready` on the edited plan in its settled-source mode. Pass it the owner's answers from the grill as settled, so it asks only the questions the plan still leaves open and none the owner has already answered. Why: the owner should never be asked the same question twice.
+Run `bc-council-chain`'s cleanup. Then hand the edited plan to `/bc-draft-to-ready` in its settled-source mode. Pass it the owner's answers from the grill as settled, so it asks only the questions the plan still leaves open and none the owner has already answered. Why: the owner should never be asked the same question twice.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: pass # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: bc-audit-performance
@@ -9,6 +9,16 @@ deployed: yes
 User-invoked performance audit for any project type. It agrees the journeys, workloads and targets with the owner, measures first when the project can run locally, and uses type-specific patterns to explain the measurements and find unreached risks. The ranked report distinguishes Measured from Structural evidence and lists what was not assessed. The audit grills chosen candidates and files them via `bc-file-findings`, with handoffs to `bc-draft-to-ready`, `bc-optimize-code` and `bc-performance-guardrails`.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-safe-runs` (loads): unaffected; before local runs for measurement.
+- To `bc-grilling` (loads): unaffected; after the owner picks candidates to explore.
+- To `bc-file-findings` (loads): unaffected; filing chosen, rejected and remaining candidates.
+- To `bc-optimize-code` (hands_off): unaffected; filing a Hot-path tuning candidate.
+- To `bc-performance-guardrails` (hands_off): unaffected; naming the check per card and closing every filed performance item.
+- To `bc-draft-to-ready` (hands_off): unaffected; planning filed Structural refactor items.
+- From `bc-council-audit-performance` (loads): unaffected; every council performance audit.
 
 - Reader’s theme preference: reading check passed. [Evidence](tests/reading-check-theme-preference-2026-12-10.md).
 
@@ -25,6 +35,8 @@ User-invoked performance audit for any project type. It agrees the journeys, wor
 - **Loads `bc-file-findings` and `bc-grilling` directly rather than copying their rules.** Keeps one canonical home for filing, numbering, work-index checks, and grilling.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Jakob Nielsen, Response Times: The 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/) supplies the fallback human-response limits, not project-specific promises.
 - Motivated by a live multi-surface performance audit (2026-12-07) where O(K^2) per-node checkpointing, O(T x N) unvirtualized secondary views, duplicate startup reads, hash-ignoring polling, and serial background queue contention accumulated despite existing narrow speed guardrails.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run
+tested: 2026-12-22
 deployed: 2026-06-21
 ---
 # Concept: idea to draft
@@ -9,6 +9,17 @@ deployed: 2026-06-21
 The intake station of the bc line: idea → work-drafts (here) → work-ready (`bc-draft-to-ready`) → done (`bc-ready-to-done`). It takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin per idea (draft, keep as idea, needs info, drop, not for the factory), files only what the owner confirms, and never plans or marks work ready. Rejections keep their reason in the project's work-dropped folder (`.bc-agent/out-of-scope/` in projects without a "Where things go" table). Formerly `bc-triage`, which only labelled tracker issues; `/bc-triage` stays as a compatibility alias.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-domain-modeling` (depends_on_contract): unaffected; glossary discovery in legacy projects.
+- To `bc-setup-project` (depends_on_contract): unaffected; project has a Where things go table.
+- To `bc-teach` (depends_on_contract): unaffected; visible-layout hybrid project.
+- To `bc-domain-modeling` (depends_on_contract): unaffected; visible-layout hybrid project.
+- From `bc-setup-project` (hands_off): unaffected; existing codebase with confirmed open GitHub issues and accepted issue triage.
+- From `bc-work-sync` (hands_off): unaffected; the owner approved Promote verdicts in the ideas review.
+- From `bc-draft-to-ready` (loads): unaffected; survey mode, when the request asks to read the ideas, in the main checkout.
+- To `bc-domain-modeling` (loads): new for discovering a legacy glossary.
 
 Owner grill 2026-12-18, source item 285 (`285-idea-to-draft-station`):
 
@@ -29,6 +40,8 @@ Owner grill 2026-12-18, source item 285 (`285-idea-to-draft-station`):
 - **State labels stay canonical but mappable.** The body uses Pocock's five-state vocabulary while allowing repo-local mappings from the bc scaffold.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) — upstream Matt Pocock `bc-triage`, `AGENT-BRIEF.md`, and `OUT-OF-SCOPE.md` captured 2026-06-21.
 - `concepts/bc-ready-to-done/` — Agent Brief requirements are tightened so drainable issues are self-contained.

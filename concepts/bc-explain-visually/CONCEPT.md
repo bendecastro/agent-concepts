@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: bc-explain-visually
@@ -11,6 +11,20 @@ paths work. Supplies the smallest useful visual alongside the words it supports,
 including inside a comprehensive how-it-works document.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-prompting-agents` (adapts): unaffected; authoring the skill.
+- To `agent-kernel` (depends_on_contract): unaffected; any invocation.
+- To `bc-plain-language` (depends_on_contract): unaffected; words around visuals.
+- To `bc-codebase-docs` (depends_on_contract): unaffected; durable source-tree docs.
+- To `bc-unslop` (depends_on_contract): unaffected; shipped wrapping prose.
+- To `bc-improve-codebase-architecture` (depends_on_contract): unaffected; architecture-review reports.
+- To `bc-teach` (depends_on_contract): unaffected; teaching sessions.
+- To `bc-design` (depends_on_contract): unaffected; UI redesign.
+- From `bc-codebase-docs` (loads): unaffected; how-it-works pages.
+- From `bc-design` (hands_off): unaffected; explanation diagrams.
+- To `bc-codebase-docs` (loads): new for placing durable source-tree documentation.
 
 - **Model-invocable, not always-on.** Drop upstream's user-only invocation flag.
   [Issue #12](https://github.com/humanlayer/skills/issues/12) exposes how that flag
@@ -30,6 +44,8 @@ including inside a comprehensive how-it-works document.
   are unchanged, so its existing incoming/outgoing relationships are unaffected.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [HumanLayer snapshot](../../docs/research/raw/humanlayer-show-me/SOURCE.md),
   pinned at `4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329`: bc-explain-visually skill and

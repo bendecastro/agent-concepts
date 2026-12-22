@@ -7,9 +7,13 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- loads `bc-code-review` — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
+- loads `bc-code-review` — required, when every spec, quality and re-review packet's first line; a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
   The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review.
-  Source: [body/SKILL.md](body/SKILL.md#per-task-loop)
+  Source: [body/SKILL.md](body/SKILL.md#implementer-packet-essentials)
+
+- hands off to `bc-dispatching-parallel-agents` — optional, when dispatching independent isolated tasks.
+  The next workflow owns execution, not this skill.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-durable-subagents` — required, when dispatching implementers and reviewers.
   Dispatch uses shared durability, including writer checkpoints and complete read-only replies for review and re-review. The body keeps a standalone fallback; review ordering and formats stay local.
@@ -19,9 +23,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
   Source: [body/SKILL.md](body/SKILL.md#implementer-packet-essentials)
 
+- loads `bc-minimal-solution-ladder` — required, when every implementer packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#implementer-packet-essentials)
+
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
   Storage-safe run and worktree-removal rules have one home in bc-safe-runs (derived from the agent kernel's Storage safety); the body keeps a one-line fallback for when the skill is not installed, which a change to the module's rules must update.
   Source: [body/SKILL.md](body/SKILL.md)
+
+- loads `bc-tdd` — optional, when an implementer task changes behaviour.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#implementer-packet-essentials)
 
 - depends on `bc-writing-plans`'s contract — required, when sharing landing-check evidence with plan workers.
   Workers reuse the plan’s shared landing-check evidence, which may come from a whole-result check other than a full suite.
@@ -29,4 +41,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-None.
+- incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): hands off to this concept — optional, when switching to implementation fan-out.
+  The next workflow owns execution, not this skill.
+  Source: [bc-swarm/body/SKILL.md](../bc-swarm/body/SKILL.md)

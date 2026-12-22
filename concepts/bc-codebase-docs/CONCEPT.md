@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-12-10
+test_status: pass # 2026-12-22 item 322: incoming job packet review only; body unchanged
+tested: 2026-12-22
 deployed: 2026-10-26
 ---
 # Concept: bc-codebase-docs
@@ -13,6 +13,14 @@ half of how DeepSeek Harness keeps documentation truthful, cut to the
 delta over this workspace.
 
 ## Design decisions
+
+2026-12-22 · Item 322: Deliver disciplines by job; the code review contract stands alone.
+
+- From `bc-explain-visually` (loads): adds the placement rules to the visual documentation pack.
+- From `bc-explain-visually` (depends_on_contract): unchanged: durable source-tree docs.
+- To `bc-explain-visually` (loads): unchanged: how-it-works pages.
+- From `bc-ready-to-done` (loads): builder, not reviewer, gets the docs skill.
+- From `bc-code-review` (loads): unchanged: the diff touches a README, docs page, architecture page or contract JSDoc.
 
 - **Named `bc-codebase-docs`, not `dsh-doc-standards`.** The job is a
   corpus (source-tree maintainer docs), not a vendor skill name.
@@ -66,6 +74,8 @@ delta over this workspace.
   `bc-performance-guardrails`.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
   at commit `99f6f02fecdb7dff40c3fbc9470f5907c29f74ca` (MIT).

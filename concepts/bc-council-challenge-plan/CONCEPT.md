@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 post-test edits on Haiku low (Codex quota out): accepted-outside objection filed via bc-file-findings 2/2; shared §6 report additions (seat contributions, record) 0/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 post-test edits on Haiku low (Codex quota out): accepted-outside objection filed via bc-file-findings 2/2; shared §6 report additions (seat contributions, record) 0/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: bc-council-challenge-plan
@@ -9,6 +9,14 @@ deployed: yes
 Challenges a plan or PRD through the advisor council (`bc-council-chain` + `bc-council-mode`) before it is sliced: one scout maps the code the plan names or touches, every advisor attacks the plan sections dealt to it for wrong premises, missing cases, cheaper paths and risky order, advisors attack each other's objections, the owner is grilled (`bc-grilling`) only on the surviving ones, the answers are written into the plan, and `bc-draft-to-ready` then slices it in settled-source mode.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-council-chain` (loads): unaffected; every council plan challenge.
+- To `bc-council-mode` (loads): unaffected; every council plan challenge.
+- To `bc-grilling` (loads): unaffected; every council plan challenge.
+- To `bc-draft-to-ready` (hands_off): unaffected; after the owner's answers are written into the plan.
+- To `bc-file-findings` (loads): unaffected; the owner accepts an objection but wants it handled outside the plan.
 
 - **Loads `bc-file-findings` for objections handled outside the plan (2026-11-28, item 056-file-findings-module).** An objection the owner accepts but defers out of the plan is filed through the module (`Source: council-challenge-plan`) instead of being lost.
 All from the owner-approved [later council chains plan](../../work/3-done/2026-11/020-council-later-chains.md); numbers are that plan's decisions.
@@ -24,6 +32,8 @@ All from the owner-approved [later council chains plan](../../work/3-done/2026-1
 - **Run through without stopping.** Copied from `bc-council-find-bugs`' pressure-test lesson: on a weak consumer a long chain otherwise stops after the map.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Later council chains plan](../../work/3-done/2026-11/020-council-later-chains.md), decisions 5–7 and its Testing section.
 - Composes [bc-council-chain](../bc-council-chain/CONCEPT.md), [bc-council-mode](../bc-council-mode/CONCEPT.md), [bc-grilling](../bc-grilling/CONCEPT.md) and [bc-draft-to-ready](../bc-draft-to-ready/CONCEPT.md); shape copied from [bc-council-find-bugs](../bc-council-find-bugs/CONCEPT.md).

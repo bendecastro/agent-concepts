@@ -47,7 +47,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-brainstorming bc-domain-mode
 ### bc-code-review
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-code-review bc-codebase-design bc-codebase-docs bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-code-review bc-codebase-design bc-codebase-docs bc-domain-modeling bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-codebase-docs
@@ -101,7 +101,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-council-mode bc-durable-suba
 ### bc-delegate-investigation
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-delegate-investigation bc-codebase-design bc-durable-subagents bc-safe-runs bc-swarm bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-delegate-investigation bc-codebase-design bc-domain-modeling bc-durable-subagents bc-safe-runs bc-swarm bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-design-powerful-simplicity
@@ -113,13 +113,13 @@ npx skills add <source> -g -a <agent> -y --skill bc-design-powerful-simplicity b
 ### bc-diagnosing-bugs
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-diagnosing-bugs bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-diagnosing-bugs bc-domain-modeling bc-performance-guardrails bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-dispatching-parallel-agents
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-dispatching-parallel-agents bc-durable-subagents bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-dispatching-parallel-agents bc-code-review bc-codebase-design bc-codebase-docs bc-domain-modeling bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-draft-to-ready
@@ -140,6 +140,12 @@ npx skills add <source> -g -a <agent> -y --skill bc-durable-subagents bc-safe-ru
 npx skills add <source> -g -a <agent> -y --skill bc-executing-plans bc-safe-runs bc-using-git-worktrees
 ```
 
+### bc-explain-visually
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-explain-visually bc-codebase-docs
+```
+
 ### bc-file-findings
 
 ```bash
@@ -156,6 +162,18 @@ npx skills add <source> -g -a <agent> -y --skill bc-find-bugs bc-code-review bc-
 
 ```bash
 npx skills add <source> -g -a <agent> -y --skill bc-finishing-development-branch bc-safe-runs bc-using-git-worktrees
+```
+
+### bc-handoff
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-handoff bc-domain-modeling
+```
+
+### bc-idea-to-draft
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-idea-to-draft bc-domain-modeling
 ```
 
 ### bc-improve-codebase-architecture
@@ -179,13 +197,13 @@ npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs b
 ### bc-pipeline-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-ready-to-done bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-pipeline-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-diagnosing-bugs bc-domain-modeling bc-draft-to-ready bc-durable-subagents bc-explain-visually bc-grilling bc-idea-to-draft bc-minimal-solution-ladder bc-naming-things bc-optimize-code bc-performance-guardrails bc-plan-slicing bc-prd-drafting bc-ready-to-done bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-plan-slicing
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-plan-slicing bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-plan-slicing bc-domain-modeling bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-plan-to-pipeline
@@ -197,7 +215,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-code-rev
 ### bc-prd-drafting
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-prd-drafting bc-codebase-design
+npx skills add <source> -g -a <agent> -y --skill bc-prd-drafting bc-codebase-design bc-domain-modeling
 ```
 
 ### bc-prompting-agents
@@ -215,7 +233,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-prototype bc-code-review bc-
 ### bc-ready-to-done
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-ready-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-performance-guardrails bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-ready-to-done bc-code-review bc-codebase-design bc-codebase-docs bc-diagnosing-bugs bc-domain-modeling bc-draft-to-ready bc-durable-subagents bc-explain-visually bc-grilling bc-idea-to-draft bc-minimal-solution-ladder bc-naming-things bc-optimize-code bc-performance-guardrails bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-safe-runs
@@ -239,31 +257,37 @@ npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-mode
 ### bc-subagent-driven-development
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-subagent-driven-development bc-code-review bc-codebase-design bc-codebase-docs bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-subagent-driven-development bc-code-review bc-codebase-design bc-codebase-docs bc-domain-modeling bc-durable-subagents bc-explain-visually bc-minimal-solution-ladder bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-swarm
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-swarm bc-codebase-design bc-durable-subagents bc-safe-runs bc-tdd bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-swarm bc-codebase-design bc-domain-modeling bc-durable-subagents bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
 ### bc-tdd
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-tdd bc-codebase-design bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-tdd bc-codebase-design bc-domain-modeling bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-to-spec
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-to-spec bc-codebase-design bc-prd-drafting
+npx skills add <source> -g -a <agent> -y --skill bc-to-spec bc-codebase-design bc-domain-modeling bc-prd-drafting
+```
+
+### bc-to-tickets
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-to-tickets bc-domain-modeling bc-plan-slicing bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-triage
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-triage bc-idea-to-draft
+npx skills add <source> -g -a <agent> -y --skill bc-triage bc-domain-modeling bc-idea-to-draft
 ```
 
 ### bc-ui-design

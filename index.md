@@ -123,7 +123,7 @@ The plan→execute lifecycle as composable skills. User-invoked orchestrators co
 ## Tooling
 
 - [docs/status.md](docs/status.md) — generated board: what needs testing, what is undeployed, what passes with a known gap. Regenerate with `python3 scripts/lint.py --write-status`; lint fails while it is stale.
-- [docs/guides/harnesses.md](docs/guides/harnesses.md) — compatibility matrix and deploy/bootstrap rules for Claude Code, Pi, Codex, OpenCode, Grok, Gemini, and manual harnesses.
+- [docs/guides/harnesses.md](docs/guides/harnesses.md) — compatibility matrix, subagent skill delivery and deploy/bootstrap rules for Claude Code, Pi, Codex, OpenCode, Grok, Gemini, and manual harnesses.
 - [docs/guides/pressure-test-harness.md](docs/guides/pressure-test-harness.md) — Pi harness for pressure tests: hiding deployed skills, flags, headless pitfalls, dry runs for skills that launch subagents.
 - [scripts/stranger-end-to-end.md](scripts/stranger-end-to-end.md) — Pi stranger test: `stranger_end_to_end.sh` installs this checkout into a sandbox with no private config and drives setup, planning, the pipeline and a review loop that must stop for replanning over RPC on a generated fixture with a local bare remote.
 - [docs/guides/bootstrap.md](docs/guides/bootstrap.md) — copy/paste session prompts per harness.

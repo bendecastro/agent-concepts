@@ -38,6 +38,7 @@ Do **not** use when failures are likely related, the whole system must be unders
 
 Each agent gets:
 
+- First task line outside Pi: `Before anything else, read and follow these skills: <name> (<path>/SKILL.md), …` On Pi use `Open every one of these files now with your read tool, before anything else, and follow them: <name> (<path>/SKILL.md), …` Resolve installed paths by track: code changes need `bc-safe-runs` and `bc-minimal-solution-ladder`, plus `bc-tdd` for changed behaviour; reviews need `bc-code-review`. For other tracks list only required skills, omitting the line if none apply.
 - Specific scope: one file, subsystem, issue, or question.
 - Goal: what success means.
 - Constraints: files not to touch, no broad refactors, no production changes if diagnostic-only.

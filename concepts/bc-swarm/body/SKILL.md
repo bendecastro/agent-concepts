@@ -45,6 +45,6 @@ Every packet carries the bullets from `bc-durable-subagents`. For code changes, 
 
 `bc-swarm` is for **investigation, analysis, and review** — reconnaissance, reading docs, cross-referencing, independent critique. Fan-out is cheap here because children only read.
 
-For implementation fan-out, stop and use `bc-subagent-driven-development` or `bc-ready-to-done`. They already own worker packets, spec and standards review, worktree isolation, and rework loops. Why: a thinner parallel-implementation path competing with those will lose in ways nobody notices until something is merged.
+For implementation fan-out, stop and hand off to `bc-subagent-driven-development` or `bc-ready-to-done`. They already own worker packets, spec and standards review, worktree isolation, and rework loops. Why: a thinner parallel-implementation path competing with those will lose in ways nobody notices until something is merged.
 
 Harness-specific mechanics, including the concrete dispatch syntax and observed failure modes, live in the `pi.md` file of `bc-durable-subagents`.

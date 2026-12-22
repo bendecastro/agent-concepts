@@ -133,6 +133,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Hands off only the replanning procedure in bc-draft-to-ready to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#bounded-replanning)
 
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when a planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#jobs)
+
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
@@ -140,6 +144,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
   A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md#test-levels)
+
+- incoming from [bc-to-spec](../bc-to-spec/RELATIONSHIPS.md): hands off to this concept — optional, when creating implementation slices.
+  The next workflow owns execution, not this skill.
+  Source: [bc-to-spec/body/SKILL.md](../bc-to-spec/body/SKILL.md)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): hands off to this concept — required, when the approved ideas review promoted work items.
   Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.

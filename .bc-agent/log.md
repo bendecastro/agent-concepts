@@ -3700,3 +3700,21 @@ Summarized depth and design twice. The F7 comparator localized the provider chan
 
 ## [2026-12-22] test | agent-kernel writer attribution (item 323)
 K3 held 1 of 2 runs with each wording. The revised driver used only the builder record once. Neither candidate landed.
+
+## [2026-12-22] implement | 322 · child skill paths
+Core skills first, including defaults; parent checks reads. All three candidate dry-run cases passed twice.
+
+## [2026-12-22] implement | 322 · job-specific packets
+Builder and planner paths, skill-free inline review checks and profile upgrade advice. TypeScript dry run passed twice.
+
+## [2026-12-22] implement | 322 · install pointers
+Triaged 30 references. Installer edges cover inline loads; next steps and mentions no longer look like directives.
+
+## [2026-12-22] implement | 322 · subagent harness guide
+Documented native Codex discovery, role preload, child transcript locations and probe limits.
+
+## [2026-12-22] test | 322 · launched skill reads
+Pi reached 54/54 always-on pairs after sharpening its line for the Opus retry. Claude Code and Codex implementers opened both files and parents searched the transcripts in all three runs each. Codex encrypted the packet text.
+
+## [2026-12-22] test | 322 · launcher forms and parent checks
+All three launchers state both harness forms. Requiring call evidence instead of path counts took Claude Code parent checks from 2 of 3 to 3 of 3; two children returned both skills.

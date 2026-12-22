@@ -11,6 +11,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- hands off to `bc-ready-to-done` — optional, when switching to implementation fan-out.
+  The next workflow owns execution, not this skill.
+  Source: [body/SKILL.md](body/SKILL.md)
+
+- hands off to `bc-subagent-driven-development` — optional, when switching to implementation fan-out.
+  The next workflow owns execution, not this skill.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-tdd`'s contract — required, when worker and review packets for code changes, and parent commits.
   Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit.
   Source: [body/SKILL.md](body/SKILL.md#what-bc-swarm-packets-add)

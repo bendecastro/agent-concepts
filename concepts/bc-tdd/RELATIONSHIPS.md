@@ -19,6 +19,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-draft-to-ready`'s contract — optional, when a work item's Dependencies line records an explicit Level 2 waiver.
   A `Dependencies:` line marked as the owner's answer counts as quoting the owner for a Level 2 waiver; an unmarked line does not. Evidence that already meets Level 2 needs no waiver.
   Source: [body/SKILL.md](body/SKILL.md#test-levels)
@@ -53,6 +57,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Spec and Standards review apply tdd's Test levels, Tests that lie, Test layout and formal.md; the body names the skill instead of linking into its folder.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#2-review-independently)
 
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — optional, when a code track changes behaviour.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet)
+
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required.
   Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
@@ -72,6 +80,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated visible-layout validation page.
   The generated validation page follows tdd’s Level 2 evidence rule, including exhaustive tables or the runner’s own generator, and copies formal.md’s Level 3 on/declined formats.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
+
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — optional, when an implementer task changes behaviour.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials)
 
 - incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): depends on this concept's contract — required, when worker and review packets for code changes, and parent commits.
   Packets may not waive a required tdd level without quoting the owner, but equivalent Level 2 evidence meets that level without a new library or waiver; review packets carry Test levels evidence for the audit.

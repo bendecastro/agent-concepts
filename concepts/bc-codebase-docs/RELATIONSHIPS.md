@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Placement, current-state maintenance and one home per fact remain doc contracts.
   Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
 
+- incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): loads this concept — optional, when placing durable source-tree documentation.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
+
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.
-  Reviewers check source-tree documentation against the diff.
-  Source: [bc-ready-to-done/body/review-contract.md](../bc-ready-to-done/body/review-contract.md#independent-scopes)
+  Builders apply documentation checks in the same change; reviewers have inline checks.
+  Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#build-loop)

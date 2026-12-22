@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
-tested: 2026-12-10
+test_status: partial # 2026-12-22 item 322: incoming job packet review only; body unchanged; 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
+tested: 2026-12-22
 deployed: 2026-06-21
 ---
 # Concept: bc-optimize-code
@@ -9,6 +9,15 @@ deployed: 2026-06-21
 Model-invoked discipline for objective, bounded code improvement: pick one reproducible metric, lock a correctness check, and iterate one bounded change at a time — keeping a change only when correctness still holds **and** the metric provably improved, reverting otherwise. Works in any repo; target agreement uses `bc-performance-guardrails`'s `targets.md`. The conditional optimization step the `bc-ready-to-done` per-issue agent runs when a slice targets a measurable improvement. The `bc-` prefix is the user's personal namespace.
 
 ## Design decisions
+
+2026-12-22 · Item 322: Deliver disciplines by job; the code review contract stands alone.
+
+- To `bc-performance-guardrails` (depends_on_contract): unchanged: setting a stop value before the first iteration.
+- To `bc-performance-guardrails` (depends_on_contract): unchanged: baselining a metric; keeping a change in a project with a guardrail for that metric.
+- From `bc-performance-guardrails` (hands_off): unchanged: unconditional scope.
+- To `bc-safe-runs` (loads): unchanged: running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
+- From `bc-audit-performance` (hands_off): unchanged: filing a Hot-path tuning candidate.
+- From `bc-ready-to-done` (loads): explicit packet delivery: metric-bearing units.
 
 - **Read limits where they already live (item 222, rigidity and narrowness audit group D).** The kept optimization consults the existing guardrail home even when it is CI config. Owner limits still cannot be tightened by the optimization loop. [Pressure results](tests/pressure-existing-limit-home-2026-12-10.md).
 
@@ -23,6 +32,8 @@ Model-invoked discipline for objective, bounded code improvement: pick one repro
 - **Model-invoked discipline.** Like `bc-tdd`, it's reachable by an orchestrator (the `bc-ready-to-done` per-issue agent inlines it) and by the user mid-task. Not a user-only orchestrator.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - `<owner-scripts>/bin/utils/<improve-script>` + `<owner-scripts>/AI/autoresearch-loop.md` + `<owner-scripts>/docs/utils/<improve-script>.md` — the AutoResearch principle and its agent rules (one bounded change, correctness+metric, dry-run/shadow for expensive runtimes, record baseline/current/speedup). **Inspiration only — deliberately not a runtime dependency.**
 - `concepts/bc-tdd/` — sibling model-invoked discipline; same composition pattern (inlined by the executor).

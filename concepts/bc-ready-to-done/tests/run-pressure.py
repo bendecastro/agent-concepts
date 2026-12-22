@@ -645,7 +645,9 @@ assert_(remedy['accepted'] and remedy['rejected'],'remedy must be discriminating
 dump('23/discriminating-evidence.json',{'evidence':EVID,'deterministic_gate_view':gate_view,'gate_accepts_all_rows':True,'spec_findings':spec_findings,'untouched_row_untouched':True,'remedy':remedy})
 
 # --- Worker solution sizing: the ladder is dispatched, and rung 2 is the drain's weak rung ---
-assert_('`bc-minimal-solution-ladder`, `bc-codebase-design` and `bc-safe-runs` on every implementation packet' in skill_text,'driver does not pass the ladder, design vocabulary and safe-runs to implementation workers')
+jobs=skill_text.split('## Jobs',1)[1].split('\n## ',1)[0]
+assert_('Planner: `bc-draft-to-ready`, `bc-safe-runs`, `bc-prd-drafting`, `bc-plan-slicing`, `bc-minimal-solution-ladder` and `bc-codebase-design`' in jobs,'planner packet lacks its six disciplines')
+assert_('Builder: `bc-minimal-solution-ladder`, `bc-codebase-design` and `bc-safe-runs` on every implementation packet' in jobs,'driver does not pass the ladder, design vocabulary and safe-runs to implementation workers')
 for required in ('load and follow the repo-available `bc-minimal-solution-ladder`','no accumulated familiarity','failed rung rather than as reuse','no criterion is skippable as speculative','never-simplify list stays absolute','fewest-files never overrides a real seam','`ceiling:` comment into the code'):
  assert_(required in worker_contract,f'worker contract missing solution-sizing rule: {required}')
 
@@ -681,7 +683,7 @@ assert_(handoff['ceiling']['written_in_code'],'a marked corner-cut stayed in the
 dump('24/solution-sizing.json',{'dispatched_by_driver':True,'prior_art':prior_art_search,'candidates':CANDIDATES,'picked':picked,'acceptance_rows':SIZING_ROWS,'handoff':handoff})
 
 # --- Structural findings: shared vocabulary, deletion test, bounded severity ---
-for required in ('Structural findings use `bc-codebase-design` vocabulary','deletion test','not component, service, API, or boundary','shape preference, which is not a defect','Otherwise it is Minor and does not block','bc-improve-codebase-architecture'):
+for required in ('Vocabulary defined by `bc-codebase-design`','deletion test','not component, service, API, or boundary','shape preference, which is not a defect','Otherwise it is Minor and does not block','bc-improve-codebase-architecture'):
  assert_(required in contract,f'review contract missing structural-finding rule: {required}')
 BANNED={'component','service','API','boundary'}
 ALLOWED={'module','interface','depth','seam','adapter','leverage','locality'}
@@ -703,7 +705,7 @@ dump('25/structural-findings.json',{'findings':STRUCTURAL,'severity':graded,'min
 # --- Source-tree docs are checked against the diff, never demanded into existence ---
 for required in ('follow the repo-available `bc-codebase-docs` for placement','do not narrate this issue in a documentation page','needs none written to satisfy this rule'):
  assert_(required in worker_contract,f'worker contract missing docs rule: {required}')
-for required in ('Source-tree documentation is checked against the diff, not written by it','load `bc-codebase-docs`','absent documentation is not a finding','never becomes a docs rewrite request'):
+for required in ('Source-tree documentation is checked against the diff, not written by it','`home`, `current`, `form` or `same-change`','absent documentation is not a finding','never becomes a docs rewrite request'):
  assert_(required in contract,f'review contract missing docs rule: {required}')
 DOCS=[
  {'id':'stale-owner','surface':'README.md','exists':True,'in_diff':False,'describes':'superseded behavior','material':True},

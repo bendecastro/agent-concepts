@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule.
   Source: [CONCEPT.md](CONCEPT.md)

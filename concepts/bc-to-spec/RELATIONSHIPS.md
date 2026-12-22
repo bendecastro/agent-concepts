@@ -7,9 +7,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — optional, when creating implementation slices.
+  The next workflow owns execution, not this skill.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - loads `bc-prd-drafting` — required, when drafting the PRD before publication.
   The publication workflow runs the shared PRD discipline.
   Source: [body/SKILL.md](body/SKILL.md#process)
+
+- hands off to `bc-to-tickets` — optional, when creating implementation slices.
+  The next workflow owns execution, not this skill.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
 

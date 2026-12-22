@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Placement, current-state maintenance and one home per fact remain doc contracts.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-codebase-docs` — optional, when placing durable source-tree documentation.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-design`'s contract — required, when UI redesign.
   Product UI design is not an explanation sketch.
   Source: [body/SKILL.md](body/SKILL.md)

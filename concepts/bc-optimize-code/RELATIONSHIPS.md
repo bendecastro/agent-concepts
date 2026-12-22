@@ -28,3 +28,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): hands off to this concept — optional.
   measuring.md names bc-optimize-code as the improvement loop that uses the same method; a verified improvement tightens the limit.
   Source: [bc-performance-guardrails/body/measuring.md](../bc-performance-guardrails/body/measuring.md)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when metric-bearing units.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#jobs)

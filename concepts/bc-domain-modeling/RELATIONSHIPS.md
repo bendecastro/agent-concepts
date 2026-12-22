@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
 
+- incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
+
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md)
@@ -33,6 +37,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-handoff/body/SKILL.md](../bc-handoff/body/SKILL.md)
 
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-handoff/body/SKILL.md](../bc-handoff/body/SKILL.md)
+
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
@@ -41,8 +49,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it.
   Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
 
+- incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
+
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
+  Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md)
+
+- incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): loads this concept — optional, when resolving a selected finding with the owner.
+  Install the entry that supplies the requested discipline.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md)
 
 - incoming from [bc-naming-things](../bc-naming-things/RELATIONSHIPS.md): loads this concept — required, when glossary persistence, conflicts or ADR decisions.
@@ -53,16 +69,32 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-plan-slicing/body/SKILL.md](../bc-plan-slicing/body/SKILL.md)
 
+- incoming from [bc-plan-slicing](../bc-plan-slicing/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-plan-slicing/body/SKILL.md](../bc-plan-slicing/body/SKILL.md)
+
 - incoming from [bc-prd-drafting](../bc-prd-drafting/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
+  Source: [bc-prd-drafting/body/SKILL.md](../bc-prd-drafting/body/SKILL.md)
+
+- incoming from [bc-prd-drafting](../bc-prd-drafting/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
   Source: [bc-prd-drafting/body/SKILL.md](../bc-prd-drafting/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
 
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
+
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
+  Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
+
+- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.

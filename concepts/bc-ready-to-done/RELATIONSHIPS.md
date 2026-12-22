@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-code-review`'s contract — required, when writing or changing the independent review contract's Spec and Standards evidence rules.
+  The contract restates bc-code-review § Two-axis diff review rules for skill-free drain reviewers (owner's no-skill decision) and must change with them.
+  Source: [body/review-contract.md](body/review-contract.md#independent-scopes)
+
 - loads `bc-code-review` — required, when assigning review scope, routing blockers or considering rework.
   bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
   Source: [body/SKILL.md](body/SKILL.md#independent-lean-review-and-bounded-rework)
@@ -28,8 +32,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-codebase-docs` — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.
-  Reviewers check source-tree documentation against the diff.
-  Source: [body/review-contract.md](body/review-contract.md#independent-scopes)
+  Builders apply documentation checks in the same change; reviewers have inline checks.
+  Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
+
+- loads `bc-diagnosing-bugs` — optional, when bug or performance-regression units.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
 
 - depends on `bc-draft-to-ready`'s contract — required, when project has a Where things go table.
   Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.
@@ -51,6 +59,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Hands off only the replanning procedure in bc-draft-to-ready to a separate planning child under absent-owner rules, ending at handoff with Plan review: pending so the driver obtains an independent bc-code-review plan check before promotion or resumption.
   Source: [body/SKILL.md](body/SKILL.md#bounded-replanning)
 
+- loads `bc-draft-to-ready` — optional, when a planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
+
 - depends on `bc-durable-subagents`'s contract — required, when checking whether a pending decision can be taken without waiting on the owner.
   The driver rereads recorded owner instructions before waiting. Routine pipeline decisions use the drain-specific evidence rule; children escalate to the driver.
   Source: [body/SKILL.md](body/SKILL.md#owner-instructions-and-decisions)
@@ -67,9 +79,25 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
   Source: [body/execute-issue.md](body/execute-issue.md#review-ready-gate)
 
+- loads `bc-minimal-solution-ladder` — required, when every implementation and planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
+
+- loads `bc-optimize-code` — optional, when metric-bearing units.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
+
 - loads `bc-performance-guardrails` — required, when fixing a performance, size, memory, or structure regression.
   Workers add the check that would have caught the regression or explain why no check can; Spec review verifies the evidence.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
+
+- loads `bc-plan-slicing` — optional, when a planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
+
+- loads `bc-prd-drafting` — optional, when a planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#jobs)
 
 - loads `bc-safe-runs` — required, when writing the pre-baseline manifest, running tests, making scratch folders, full suites, long checks, worktrees, workers, planners or worktree removal; every implementation, planning and plan-check packet.
   Safe Runs owns the manifest Schedule format and cost sourcing, the long-wait rule, as well as storage-safe runs and worktree removal. The body keeps a storage-safety fallback; the builder and planner get the skill explicitly, and worker, planner and reviewer tasks get its packet line.
@@ -112,6 +140,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated execution guidance for vault archetypes or shelf moves and qualified waits in visible layouts.
   Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Visible work-item rules require fresh external clearance through active recovery and closeout. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)
+
+- incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): hands off to this concept — optional, when switching to implementation fan-out.
+  The next workflow owns execution, not this skill.
+  Source: [bc-swarm/body/SKILL.md](../bc-swarm/body/SKILL.md)
 
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): depends on this concept's contract — required, when recording Level 2 fail-first evidence inside a drain.
   Mutation evidence goes in the drain’s existing validation.json, not a new evidence file.

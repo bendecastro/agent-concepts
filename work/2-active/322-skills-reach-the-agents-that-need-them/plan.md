@@ -48,7 +48,7 @@ Considered and not built:
 Requirements § Decisions has the evidence for each.
 State model: none. The change is instruction text, relationship-graph declarations, their generated views and test results; nothing is persisted or shared at runtime. `concepts/relationships.json` and its generated views (`concepts/public-skills.json`, `docs/guides/install-packs.md`, `docs/status.md`, the `RELATIONSHIPS.md` files) have one writer, the single builder of steps 4–7. Probes write only their own new results files.
 Plan review: reviewer · anthropic/claude-opus-5-5:high, changes required 2026-12-21 (round 1: two blocking findings and three notes, all applied); re-reviewer · openai-codex/gpt-6.3-astra:medium, approve with non-blocking notes 2026-12-21 (round 2; both notes applied)
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Settled:
 - 2026-12-21 (owner): the goal is delivery. "i know that all we can do is make sure they read it, that's what i meant"; the token cost is accepted; plan by looking before leaping.
 - 2026-12-21 13:10 and 13:13 (owner): delivery must hold in Claude Code and in Codex too.
@@ -121,7 +121,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   Review: covered by the combined review (last step).
   Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
-- [ ] **Every child task opens with its core skills.** Blocked by: Look first on Pi: does a read-first path line make a child open its skill?; Look first in Claude Code: how a subagent gets a skill.; Look first in Codex: does Codex see these skills, and do its subagents read them?. Stories: 4, 5, 6, 11. Requirements: R1, R2, Testing Decisions 4.
+- [x] **Every child task opens with its core skills.** Blocked by: Look first on Pi: does a read-first path line make a child open its skill?; Look first in Claude Code: how a subagent gets a skill.; Look first in Codex: does Codex see these skills, and do its subagents read them?. Stories: 4, 5, 6, 11. Requirements: R1, R2, Testing Decisions 4.
   Files:
   - `concepts/bc-durable-subagents/body/SKILL.md`, § What every child packet adds (line 81);
   - `concepts/bc-durable-subagents/body/pi.md:42`;
@@ -140,8 +140,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Paired dry run.** It is recorded: home on current canon once and changed twice, away blind once and changed twice, check case blind once and changed twice. Every changed arm meets all criteria, and the current-canon home arm omits the role default, as the old rule says. If a changed arm fails, one wording fix and a rerun of that case are allowed. A second failure stops the step with a `Replanning:` line.
   - **Edges.** The R2 edges are in `relationships.json`, and `public-skills.json` shows the R4 additions for both launchers.
   Out of scope: `bc-ready-to-done` (step 5); `bc-swarm`, council skills and the other launchers (requirements § Decisions 2); the stall paragraph item 316 plans for this skill.
+  Result (2026-12-22): path branch on every harness. Rule and Pi note in `bc-durable-subagents` (SKILL.md § What every child packet adds, pi.md); launcher bullets in `bc-dispatching-parallel-agents`, `bc-subagent-driven-development` and `bc-ready-to-done` state both first-line forms. Dry runs (Terra): home current 0 of 1, changed 2 of 2; Go away blind 0 of 1, changed 2 of 2; check case changed 2 of 2 (blind 1 of 1 also passed, no lift claimed). R1.7's send-back, second-miss and no-transcript clauses and the launcher forms: reading checks. Results: `concepts/bc-durable-subagents/tests/pressure-read-first-line-results-2026-12-22.md`.
+  Review: steps 4–7 Spec + Standards (bc-drain-reviewer · anthropic/claude-opus-5-5:high) changes requested 2026-12-22 (R1.7 branches untested; review contract restated bc-code-review with no edge); fixed and fix-verified (fix-verifier · anthropic/claude-sonnet-5-5:medium, approved). Combined ledger: step 9.
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low (fixes: post-review-patcher · anthropic/claude-opus-5-5, bc-drain-worker · openai-codex/gpt-6.3-astra:low)
 
-- [ ] **The pipeline hands each job the owner's skills at launch.** Blocked by: Every child task opens with its core skills. Stories: 1, 2, 3, 7. Requirements: R3, R4, R7, Testing Decisions 5.
+- [x] **The pipeline hands each job the owner's skills at launch.** Blocked by: Every child task opens with its core skills. Stories: 1, 2, 3, 7. Requirements: R3, R4, R7, Testing Decisions 5.
   Files:
   - `concepts/bc-ready-to-done/body/SKILL.md:52` (§ Jobs; as item 321 leaves it);
   - `body/agents/bc-drain-planner.md:15` and its `copy-of` block at line 19;
@@ -164,8 +167,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Dry run.** Current canon once and changed twice, on a TypeScript web-app fixture (not a Markdown repository; the skill's away case). The changed arms meet every criterion of Testing Decisions 5, including that the bug-fix unit names `bc-diagnosing-bugs` and omits `bc-codebase-docs`. The same fix-once-then-replan rule as step 4 applies.
   - **Edges.** The R3.5 edges are in `relationships.json`. `public-skills.json`'s `bc-ready-to-done` list contains every skill on line 52.
   Out of scope: `execute-issue.md` wording (R3.4); the profiles' tool lists and budgets; Claude Code agent files; R5's triage of other skills.
+  Result (2026-12-22): job lists, worker/planner profile line, self-contained review contract (`depends_on_contract` edge to `bc-code-review`) and roles.md note. TypeScript away dry run: current 0 of 1, changed 2 of 2. Results: `concepts/bc-ready-to-done/tests/pressure-job-skills-results-2026-12-22.md` and the reading check `reading-check-review-contract-self-contained-2026-12-22.md`.
+  Review: steps 4–7 Spec + Standards (bc-drain-reviewer · anthropic/claude-opus-5-5:high) changes requested 2026-12-22 (R1.7 branches untested; review contract restated bc-code-review with no edge); fixed and fix-verified (fix-verifier · anthropic/claude-sonnet-5-5:medium, approved). Combined ledger: step 9.
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low (fixes: post-review-patcher · anthropic/claude-opus-5-5, bc-drain-worker · openai-codex/gpt-6.3-astra:low)
 
-- [ ] **Install packs and pointer lint catch up (secondary cleanup).** Blocked by: The pipeline hands each job the owner's skills at launch. Stories: 7, 8. Requirements: R5, Testing Decisions 6.
+- [x] **Install packs and pointer lint catch up (secondary cleanup).** Blocked by: The pipeline hands each job the owner's skills at launch. Stories: 7, 8. Requirements: R5, Testing Decisions 6.
   Files:
   - `scripts/public_skills.py` lines 22–27 (comment and `_LOAD_REFERENCE`);
   - `scripts/tests/test_public_skills.py`;
@@ -180,8 +186,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Triage.** Every hit is triaged in the table, as a `loads` edge or a rewording.
   - **Lint.** It reports no unlisted-load ERROR, and `concepts/public-skills.json` and `docs/guides/install-packs.md` are regenerated. `bc-to-tickets` lists `bc-plan-slicing`, unless the triage records why the pointer is not a load.
   Out of scope: description fixes; stale-name checks; skills reachable only by description.
+  Result (2026-12-22): load-reference pattern widened (`scripts/public_skills.py`, `test_directives_require_install_edges`); pointer triage across 15 bodies with new loads/hands_off edges (`reading-check-pointer-triage-2026-12-22.md`); install packs and public-skills regenerated.
+  Review: steps 4–7 Spec + Standards (bc-drain-reviewer · anthropic/claude-opus-5-5:high) changes requested 2026-12-22 (R1.7 branches untested; review contract restated bc-code-review with no edge); fixed and fix-verified (fix-verifier · anthropic/claude-sonnet-5-5:medium, approved). Combined ledger: step 9.
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low (fixes: post-review-patcher · anthropic/claude-opus-5-5, bc-drain-worker · openai-codex/gpt-6.3-astra:low)
 
-- [ ] **Harness guide: how each harness gets skills to subagents.** Blocked by: Look first in Claude Code: how a subagent gets a skill.; Look first in Codex: does Codex see these skills, and do its subagents read them?; Install packs and pointer lint catch up (secondary cleanup). Stories: 5, 6. Requirements: R6.
+- [x] **Harness guide: how each harness gets skills to subagents.** Blocked by: Look first in Claude Code: how a subagent gets a skill.; Look first in Codex: does Codex see these skills, and do its subagents read them?; Install packs and pointer lint catch up (secondary cleanup). Stories: 5, 6. Requirements: R6.
   Files: `docs/guides/harnesses.md` (new subsection after § Compatibility matrix; the Codex row at line 54; § Unknowns to resolve at line 122 if a probe left something open); `docs/guides/bootstrap.md:32`; `index.md` and `.bc-agent/log.md` if the deploy or portability text changes.
   Done when:
   - **Subsection.** It states, per harness, how a skill reaches a subagent and the line the launching skills write, each fact cited to the docs or a step 1–3 results file.
@@ -192,8 +201,11 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - **Accuracy check.** It is recorded in the step's commit message or a short note in the Claude Code results file.
   - **Lint.** It passes (links and host paths).
   Out of scope: Gemini and the other harness rows; kernel delivery text.
+  Result (2026-12-22): `docs/guides/harnesses.md` § skills in subagents, Codex row and the bootstrap Codex paragraph; accuracy check in the Claude Code probe results; stale Codex claims in `AGENTS.md` and the guide corrected after review.
+  Review: steps 4–7 Spec + Standards (bc-drain-reviewer · anthropic/claude-opus-5-5:high) changes requested 2026-12-22 (R1.7 branches untested; review contract restated bc-code-review with no edge); fixed and fix-verified (fix-verifier · anthropic/claude-sonnet-5-5:medium, approved). Combined ledger: step 9.
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low (fixes: post-review-patcher · anthropic/claude-opus-5-5, bc-drain-worker · openai-codex/gpt-6.3-astra:low)
 
-- [ ] **Measure: launched children open their skills.** Blocked by: The pipeline hands each job the owner's skills at launch.; Harness guide: how each harness gets skills to subagents. Stories: 1, 2, 5, 6, 10. Requirements: Testing Decisions 8.
+- [x] **Measure: launched children open their skills.** Blocked by: The pipeline hands each job the owner's skills at launch.; Harness guide: how each harness gets skills to subagents. Stories: 1, 2, 5, 6, 10. Requirements: Testing Decisions 8.
   Files: new `concepts/bc-ready-to-done/tests/measure-skill-delivery-results-<date>.md` (Pi pipeline jobs) and an added section in `concepts/bc-durable-subagents/tests/probe-claude-code-skill-delivery-results-<date>.md` and the Codex results file.
   Done when:
   - **Pi.** In 12 runs, every named always-on skill is opened in ≥ 2 of 3 runs per job and family, and ≥ 90% of (run, named skill) pairs overall.
@@ -207,6 +219,9 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 
   The results file records which fix and why. A second miss stops the item with a `Replanning:` line naming the cell.
   Out of scope: the owner's long-run log rescan (requirements § Further Notes); whether children follow the skills.
+  Result (2026-12-22): Pi first round 41 of 54 required pairs (Astra 3 of 3 everywhere, Opus missed); named fix: step 1's sharpened wording on Pi; rerun 54 of 54. Claude Code: children opened ≥ 2 of 3; parent check first 2 of 3 (C2b counted path strings the task already contains) → driver-named fix, one R1.7 clause (look for the read call), rerun parents 3 of 3. Codex: reads 3 of 3, parent checks 3 of 3 (already inspected calls); first-line criterion unobservable (spawn payload encrypted). Results: `concepts/bc-ready-to-done/tests/measure-skill-delivery-results-2026-12-22.md` and the probe results files.
+  Review: step 8 re-review (re-reviewer · openai-codex/gpt-6.3-astra:medium) changes requested 2026-12-22 (launcher forms, Claude Code parent check); fixed and fix-verified (fix-verifier · anthropic/claude-sonnet-5-5:medium, approved).
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
 - [ ] **Combined review and full gate on the integrated change.** Blocked by: Measure: launched children open their skills. Done by the integrating session.
   Done when:
@@ -217,6 +232,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   - The full gate passes once on the integrated tree.
   - `concepts/public-skills.json` still lists every skill on `bc-ready-to-done/body/SKILL.md:52` for `bc-ready-to-done`.
   Out of scope: release.
+  Review (2026-12-22): the combined diff was reviewed in two passes (steps 4–7, then step 8 with the merged fixes), both fixed and fix-verified; after two blocking reviews in a row no third whole review ran (`bc-code-review` review loops). Branch ledger: run folder `reviews/322-combined-ledger.md`. `public-skills.json` lists every non-role skill on `bc-ready-to-done/body/SKILL.md:52` (driver check, none missing). Gate: pending, batch gate.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

@@ -76,6 +76,14 @@ class PublicSkillsTests(unittest.TestCase):
         self.assertIn("alpha", errors[0])
         self.assertIn("beta", errors[0])
 
+    def test_directives_require_install_edges(self):
+        self.concept("beta")
+        self.concept("alpha", "Run `/beta`. Use the `beta` skill. Follow `beta`. Read `beta`. "
+                     "Load and follow the repo-available `beta`.\n")
+        self.write_graph()
+
+        self.assertEqual(len(public_skills.unlisted_load_references(self.root)), 5)
+
     def test_listed_negated_self_and_private_references_pass(self):
         self.concept("alpha", "Load the `beta` skill. Do not load `gamma`. invoke `alpha`. load `hidden`.\n")
         self.concept("beta")

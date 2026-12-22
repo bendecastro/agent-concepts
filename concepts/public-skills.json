@@ -66,11 +66,16 @@
       "bc-design"
     ],
     "bc-diagnosing-bugs": [
+      "bc-domain-modeling",
+      "bc-performance-guardrails",
       "bc-safe-runs"
     ],
     "bc-dispatching-parallel-agents": [
+      "bc-code-review",
       "bc-durable-subagents",
-      "bc-safe-runs"
+      "bc-minimal-solution-ladder",
+      "bc-safe-runs",
+      "bc-tdd"
     ],
     "bc-domain-modeling": [],
     "bc-draft-to-ready": [
@@ -91,7 +96,9 @@
     "bc-executing-plans": [
       "bc-safe-runs"
     ],
-    "bc-explain-visually": [],
+    "bc-explain-visually": [
+      "bc-codebase-docs"
+    ],
     "bc-file-findings": [
       "bc-draft-to-ready"
     ],
@@ -103,10 +110,16 @@
       "bc-safe-runs"
     ],
     "bc-grilling": [],
-    "bc-handoff": [],
-    "bc-idea-to-draft": [],
+    "bc-handoff": [
+      "bc-domain-modeling"
+    ],
+    "bc-idea-to-draft": [
+      "bc-domain-modeling"
+    ],
     "bc-improve-codebase-architecture": [
-      "bc-file-findings"
+      "bc-domain-modeling",
+      "bc-file-findings",
+      "bc-grilling"
     ],
     "bc-minimal-solution-ladder": [],
     "bc-naming-things": [
@@ -121,13 +134,15 @@
     ],
     "bc-plain-language": [],
     "bc-plan-slicing": [
+      "bc-domain-modeling",
       "bc-safe-runs"
     ],
     "bc-plan-to-pipeline": [
       "bc-draft-to-ready"
     ],
     "bc-prd-drafting": [
-      "bc-codebase-design"
+      "bc-codebase-design",
+      "bc-domain-modeling"
     ],
     "bc-prompting-agents": [
       "bc-minimal-solution-ladder"
@@ -140,8 +155,14 @@
       "bc-code-review",
       "bc-codebase-design",
       "bc-codebase-docs",
+      "bc-diagnosing-bugs",
+      "bc-draft-to-ready",
       "bc-durable-subagents",
+      "bc-minimal-solution-ladder",
+      "bc-optimize-code",
       "bc-performance-guardrails",
+      "bc-plan-slicing",
+      "bc-prd-drafting",
       "bc-safe-runs",
       "bc-tdd"
     ],
@@ -154,6 +175,7 @@
     ],
     "bc-self-improve": [],
     "bc-setup-project": [
+      "bc-domain-modeling",
       "bc-naming-things",
       "bc-teach",
       "bc-wiki-maintain"
@@ -161,7 +183,9 @@
     "bc-subagent-driven-development": [
       "bc-code-review",
       "bc-durable-subagents",
-      "bc-safe-runs"
+      "bc-minimal-solution-ladder",
+      "bc-safe-runs",
+      "bc-tdd"
     ],
     "bc-swarm": [
       "bc-durable-subagents",
@@ -169,13 +193,16 @@
     ],
     "bc-tdd": [
       "bc-codebase-design",
+      "bc-domain-modeling",
       "bc-safe-runs"
     ],
     "bc-teach": [],
     "bc-to-spec": [
       "bc-prd-drafting"
     ],
-    "bc-to-tickets": [],
+    "bc-to-tickets": [
+      "bc-plan-slicing"
+    ],
     "bc-triage": [
       "bc-idea-to-draft"
     ],

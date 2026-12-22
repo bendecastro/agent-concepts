@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - loads `bc-safe-runs` — required, when returning the final slice breakdown.
   Safe Runs' schedule.md owns the Schedule format and cost sourcing for the whole breakdown.
   Source: [body/SKILL.md](body/SKILL.md#5-hand-back-the-final-slices)
@@ -20,3 +24,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required.
   Step 1 requests a split assessment for a draft blocked by shelved work. Step 7 slices the PRD; the agent finalizes slices without an approval stop unless the user asked in this request to review the slices first. Step 8 preserves slicing's distinction between Notes and real blockers and persists the single Schedule from the final breakdown. Carries exact external prerequisites or unresolved identity evidence to item planning.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — optional, when a planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#jobs)
+
+- incoming from [bc-to-tickets](../bc-to-tickets/RELATIONSHIPS.md): loads this concept — required, when slicing the specification into tickets.
+  Install the entry that supplies the requested discipline.
+  Source: [bc-to-tickets/body/SKILL.md](../bc-to-tickets/body/SKILL.md)

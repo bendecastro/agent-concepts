@@ -49,7 +49,7 @@ Group one cause across surfaces into one candidate (e.g. shared windowing for li
 Classify the execution path:
 
 - **Structural refactor** — data layout, index, queue boundary or reusable UI primitive. Plan vertical slices through `bc-draft-to-ready`, benchmarked before and after.
-- **Hot-path tuning** — bounded function, component or loop against one metric. Use `bc-optimize-code`: baseline, one change per iteration, keep only verified wins.
+- **Hot-path tuning** — bounded function, component or loop against one metric. Hand off to `bc-optimize-code`: baseline, one change per iteration, keep only verified wins.
 
 ## 3. Present candidates as a visual report
 

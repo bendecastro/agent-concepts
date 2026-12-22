@@ -50,7 +50,7 @@ Dependencies: none new; ask the owner before adding a measuring tool
 
 ## Steps
 
-- [ ] Follow `bc-performance-guardrails`' Setup checks: choose checks for known problems of this stack that have an official source, published guideline or past project bug. Measure the current value before setting each limit and record the source, measure, command and baseline in `docs/guardrails/README.md`. Done when every proposed check has a source and a reproducible current measurement. Out of scope: unsourced checks, invented budgets and performance fixes.
+- [ ] Apply the Setup checks from `bc-performance-guardrails`: choose checks for known problems of this stack that have an official source, published guideline or past project bug. Measure the current value before setting each limit and record the source, measure, command and baseline in `docs/guardrails/README.md`. Done when every proposed check has a source and a reproducible current measurement. Out of scope: unsourced checks, invented budgets and performance fixes.
 - [ ] Run the checks inside `./scripts/gate` and ratchet each at today's measured value. Record how to tighten the limit as the measure improves. Done when the new checks pass at baseline and fail on a controlled regression. Out of scope: optimizing the code or raising a limit to hide a regression; file improvements separately for `bc-optimize-code`.
 
 ## Outcome
@@ -72,7 +72,7 @@ Done when: The owner has reviewed the architecture and recorded which findings, 
 Stage: {{stage}}
 Blocked by: nothing
 Kind: architecture
-Needs owner: Run `/bc-improve-codebase-architecture` when ready to lead the review.
+Needs owner: start with `/bc-improve-codebase-architecture` when ready to lead the review.
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
 
@@ -99,7 +99,7 @@ Done when: The owner has triaged the open issues and recorded their dispositions
 Stage: {{stage}}
 Blocked by: nothing
 Kind: none
-Needs owner: Run `/bc-idea-to-draft` when ready to decide which issues to take forward.
+Needs owner: start with `/bc-idea-to-draft` when ready to decide which issues to take forward.
 Source: bc-setup-project
 Planned: bc-setup-project {{date}}
 
@@ -132,7 +132,7 @@ Dependencies: none new; ask the owner before adding a measuring tool
 
 ## Steps
 
-- [ ] Follow `bc-performance-guardrails`' Setup checks for the planned stack: choose checks for its known problems that have an official source or published guideline, and list each with its source and the command that will measure it in `docs/guardrails/README.md`, marked as having no limit yet. Done when every chosen check has a source and a measuring command. Out of scope: limits, since there is no code yet to measure, and unsourced checks.
+- [ ] Apply the Setup checks from `bc-performance-guardrails` for the planned stack: choose checks for its known problems that have an official source or published guideline, and list each with its source and the command that will measure it in `docs/guardrails/README.md`, marked as having no limit yet. Done when every chosen check has a source and a measuring command. Out of scope: limits, since there is no code yet to measure, and unsourced checks.
 - [ ] Once the project has its first working code, add the checks to `./scripts/gate`, measure today's value and set each limit there. If there is no code yet, leave this step open; it does not block any other item. Done when the checks pass at the measured limit and fail on a controlled regression. Out of scope: optimizing code or raising a limit to hide a regression.
 
 ## Outcome
@@ -160,7 +160,7 @@ Dependencies: none new
 
 ## Steps
 
-- [ ] Follow `bc-design`'s `new-work.md` and `design-framework.md` to record the intended themes, tokens by role and the kinds of control the project will use, on design pages linked under Pages in `docs/design/README.md`. Done when the pages name each theme, token role and control kind, marked as the agent's choice the owner may change. Out of scope: building screens or controls.
+- [ ] Use the files in `bc-design`: `new-work.md` and `design-framework.md` to record the intended themes, tokens by role and the kinds of control the project will use, on design pages linked under Pages in `docs/design/README.md`. Done when the pages name each theme, token role and control kind, marked as the agent's choice the owner may change. Out of scope: building screens or controls.
 - [ ] Once the project has UI or CLI code, add text-search checks for the recorded control rules to the project's own test runner and list them under Checks in `docs/design/README.md`; name the part to reuse and the design-page rule in each failure message. If there is no code yet, leave this step open; it does not block any other item. Done when the checks pass and catch a new violation. Out of scope: visual-only judgments as text rules.
 
 ## Outcome

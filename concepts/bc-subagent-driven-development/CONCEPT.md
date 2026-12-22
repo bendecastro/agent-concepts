@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 post-test branches (safe-runs and durable fallbacks, saved reviewer reports, Commit/Branch records, completion proof, Level 3 stop, simplification pass): Haiku 5.5 low (Codex quota out) dry run 8/8 vs blind 1/8 (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-12-18
+test_status: partial # 2026-12-22 both launcher forms PASS (../bc-durable-subagents/tests/reading-check-launcher-forms-2026-12-22.md); 2026-12-22 Pi sharpened line, SKILL.md SHA-256 50e2fa017a7d2671cfca8b9b2f4056a7f2d03fd7de380b3ffe4e425a6d9c4635 (../bc-ready-to-done/tests/measure-skill-delivery-results-2026-12-22.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: packet reading check; 2026-12-18 post-test branches (safe-runs and durable fallbacks, saved reviewer reports, Commit/Branch records, completion proof, Level 3 stop, simplification pass): Haiku 5.5 low (Codex quota out) dry run 8/8 vs blind 1/8 (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: bc-subagent-driven-development
@@ -9,6 +9,21 @@ deployed: yes
 User-invoked plan execution pattern where a controller dispatches fresh implementer/reviewer agents per task, maintains context, and integrates only after spec and quality review.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions. Other edges accounted for below.
+
+- To `bc-dispatching-parallel-agents` (hands_off): new for dispatching independent isolated tasks.
+- From `bc-swarm` (hands_off): new for switching to implementation fan-out.
+
+2026-12-22 · Item 322: Name core skills before the job so metadata is not mistaken for a read.
+
+- To `bc-minimal-solution-ladder` (depends_on_contract): unchanged: before worker handoff.
+- To `bc-writing-plans` (depends_on_contract): unchanged: sharing landing-check evidence with plan workers.
+- To `bc-safe-runs` (loads): explicit packet delivery: running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
+- To `bc-durable-subagents` (loads): child packets now name required skills even if listed.
+- To `bc-code-review` (loads): explicit packet delivery: a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
+- To `bc-tdd` (loads): explicit packet delivery: an implementer task changes behaviour.
+- To `bc-minimal-solution-ladder` (loads): explicit packet delivery: every implementer packet.
 
 - **Plan-sized landing evidence (2026-12-10).** Workers reuse the plan’s shared landing-check evidence, not necessarily a full suite. Reading check: the `bc-writing-plans` code and docs fixtures both name a shared check, but the docs plan uses a link check and preview.
 
@@ -20,6 +35,8 @@ User-invoked plan execution pattern where a controller dispatches fresh implemen
 - **Harness-neutral templates.** Upstream prompt files are summarized into packet contracts instead of copied verbatim so Pi/Claude/Codex can each use their native subagent mechanism.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [obra/superpowers `skills/bc-subagent-driven-development/SKILL.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-subagent-driven-development/SKILL.md) — fresh subagent per task, status handling, spec-review then quality-review loop.
 - [obra/superpowers `skills/bc-subagent-driven-development/implementer-prompt.md`](https://github.com/obra/superpowers/blob/6fd4507659784c351abbd2bc264c7162cfd386dc/skills/bc-subagent-driven-development/implementer-prompt.md) — implementer packet and status contract.

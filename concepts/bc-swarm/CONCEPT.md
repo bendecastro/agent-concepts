@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 no-new-dependency L2 evidence branch PASS on Haiku low (Codex quota out), blind FAIL (tests/pressure-l2-no-new-dependency-results-2026-12-18.md); earlier: check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 no-new-dependency L2 evidence branch PASS on Haiku low (Codex quota out), blind FAIL (tests/pressure-l2-no-new-dependency-results-2026-12-18.md); earlier: check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS
+tested: 2026-12-22
 deployed: 2026-11-28 # first as bc-delegate-investigation (2026-08-18); old name stays an alias
 ---
 # Concept: bc-swarm
@@ -21,6 +21,14 @@ push: the inversion, the routing decision, keep cases, fan-out width, the
 read-only boundary, and the Test levels packet rules.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-tdd` (depends_on_contract): unaffected; worker and review packets for code changes, and parent commits.
+- To `bc-tdd` (loads): unaffected; worker and review packets for code changes.
+- To `bc-durable-subagents` (loads): unaffected; every launch and every recovery of a prior run.
+- To `bc-ready-to-done` (hands_off): new for switching to implementation fan-out.
+- To `bc-subagent-driven-development` (hands_off): new for switching to implementation fan-out.
 
 - **Swarm packets carry the Level 2 evidence bar (item 227).** The Test levels rule consumes `bc-tdd`’s definition: an exhaustive table or the runner’s generator can satisfy Level 2, so a no-new-dependencies scope is not by itself a waiver or a blocker. An actual waiver still needs the owner’s approval. [Reading check](../bc-tdd/tests/pressure-level-equivalence-results-2026-12-10.md).
 
@@ -171,6 +179,8 @@ read-only boundary, and the Test levels packet rules.
   ergonomics and rejected for consistency.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - **Field incident, 2026-08-18 (primary source).** Five `scout` children
   were dispatched with `async:false` from a Pi session running in a Herdr

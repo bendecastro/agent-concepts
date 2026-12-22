@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md)
-tested: 2026-12-21
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md)
+tested: 2026-12-22
 deployed: yes
 ---
 # Concept: tdd
@@ -9,6 +9,30 @@ deployed: yes
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- From `agent-kernel` (loads): unaffected; new tests or behaviour-changing assertions.
+- From `bc-ready-to-done` (loads): unaffected; feature/enhancement work.
+- From `bc-ready-to-done` (depends_on_contract): unaffected; deterministic pre-review gate.
+- From `bc-setup-project` (depends_on_contract): unaffected; generated visible-layout validation page.
+- From `bc-draft-to-ready` (depends_on_contract): unaffected; unconditional.
+- To `bc-codebase-design` (loads): unaffected; planning a change.
+- To `bc-diagnosing-bugs` (hands_off): unaffected; bugs without a tight repro.
+- To `bc-domain-modeling` (depends_on_contract): unaffected; glossary discovery in legacy projects.
+- From `bc-code-review` (depends_on_contract): unaffected; Standards review of new or changed tests.
+- From `bc-code-review` (depends_on_contract): unaffected; Spec review of Level 2 evidence, a Level 3 proof, or a Test levels audit when the project instructions or builder report use test levels.
+- From `bc-code-review` (depends_on_contract): unaffected; a blocking review finds a new sequence in stored state with more than one writer and names that state a Level 3 candidate or says the states must be modelled first.
+- To `bc-ready-to-done` (depends_on_contract): unaffected; recording Level 2 fail-first evidence inside a drain.
+- From `bc-swarm` (depends_on_contract): unaffected; worker and review packets for code changes, and parent commits.
+- From `bc-find-bugs` (adapts): unaffected; every reproduction.
+- To `bc-draft-to-ready` (depends_on_contract): unaffected; a work item's Dependencies line records an explicit Level 2 waiver.
+- From `bc-swarm` (loads): unaffected; worker and review packets for code changes.
+- From `bc-code-review` (loads): unaffected; reviewing tests or a Level 3 proof, or auditing Test levels when the project instructions or builder report use test levels.
+- To `bc-safe-runs` (loads): unaffected; running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
+- From `bc-dispatching-parallel-agents` (loads): unaffected; a code track changes behaviour.
+- From `bc-subagent-driven-development` (loads): unaffected; an implementer task changes behaviour.
+- To `bc-domain-modeling` (loads): new for discovering a legacy glossary.
 
 - **Keep the existing risk guidance (item 321, 2026-12-21).** [F5](tests/pressure-risk-results-2026-12-21.md) cut interrupted save and the report line with its audit: unchanged home and review each passed 1 of 1 runs. After one wording round, Planning named the checks in 1 of 2 home runs; away recorded the required interruption and comparison gaps in 0 of 2 and 1 of 2 runs respectively. Cut those branches. Final home caught the seeded ties-up defect in 1 of 2 runs; cut mutation. Away honoured the scoped waiver in 2 of 2 final runs, but no new check remains for the waiver or pointer.
   - Outgoing to bc-codebase-design: unaffected; Planning still loads the vocabulary before RED.
@@ -90,6 +114,8 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 - **Fixtures include a real sample (2026-12-18, work item 274).** A test of code that reads a real project file includes at least one sample copied from that file. Why: a closeout check whose fixtures lacked the blank line every real entry has broke on first use. One-sentence mechanical rule, so a [reading check](tests/reading-check-real-sample-fixture-2026-12-18.md) stands in for a pressure test. No relationship edges change.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - Item 321, [owner answer 6](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md) and [council memo](../../docs/research/2026-12-21-proven-programming-schools/council-memo.md): extra checks on risky changes tested, not adopted.
 - Item 321, [owner answer 4](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), scope proposal tested against current practice.

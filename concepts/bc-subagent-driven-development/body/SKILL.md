@@ -47,10 +47,11 @@ Never make the implementer read the whole plan to find its task. Paste the exact
 Load `bc-code-review`: fixers and re-reviewers in either loop follow its Re-review scope and fixer limits section, and either fix loop (steps 6 and 8) stops as its Review loops section says; two blocking reviews in a row on new sequences, or one that blocks on a new sequence in stored state with more than one writer and names it a Level 3 candidate (its rule 3), end the task's loop and ask the owner, recommending a return to planning for code, even under ship-without-asking instructions.
 9. Parent verifies and marks task complete.
 
-Do not dispatch multiple implementers in parallel unless tasks are proven independent and isolated; use `bc-dispatching-parallel-agents` for that case.
+Do not dispatch multiple implementers in parallel unless tasks are proven independent and isolated; hand off to `bc-dispatching-parallel-agents` for that case.
 
 ## Implementer packet essentials
 
+- Start the task on Pi with `Open every one of these files now with your read tool, before anything else, and follow them: <name> (<path>/SKILL.md), …` On other harnesses start with `Before anything else, read and follow these skills: <name> (<path>/SKILL.md), …` Use installed paths for `bc-safe-runs`, `bc-minimal-solution-ladder` and, for behaviour changes, `bc-tdd`. Give reviewers and re-reviewers `bc-code-review` the same way.
 - Task name and full plan text for this task.
 - Scene-setting: what came before and what this enables.
 - Files/commands expected by the plan.

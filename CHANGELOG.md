@@ -11,6 +11,26 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-audit-performance` marks the next workflow as a handoff, not a skill to load.
+- `bc-council-challenge-plan` marks the next workflow as a handoff, not a skill to load.
+- `bc-diagnosing-bugs` includes `bc-performance-guardrails` and `bc-domain-modeling` in its install pack.
+- `bc-draft-to-ready` marks the next workflow as a handoff, not a skill to load.
+- `bc-explain-visually` includes `bc-codebase-docs` in its install pack.
+- `bc-handoff` includes `bc-domain-modeling` in its install pack.
+- `bc-idea-to-draft` includes `bc-domain-modeling` in its install pack.
+- `bc-improve-codebase-architecture` includes `bc-grilling` and `bc-domain-modeling` in its install pack.
+- `bc-plan-slicing` includes `bc-domain-modeling` in its install pack.
+- `bc-prd-drafting` includes `bc-domain-modeling` in its install pack.
+- `bc-setup-project` includes `bc-domain-modeling` in its install pack.
+- `bc-swarm` marks the next workflow as a handoff, not a skill to load.
+- `bc-tdd` includes `bc-domain-modeling` in its install pack.
+- `bc-teach` distinguishes the setup marker from starting setup.
+- `bc-to-spec` marks the next workflow as a handoff, not a skill to load.
+- `bc-to-tickets` includes `bc-plan-slicing` in its install pack.
+- `bc-ready-to-done` gives builders and planners job-specific skills and puts review checks directly in the contract.
+- `bc-durable-subagents` uses a Pi-specific first line and checks child tool calls or preload evidence, not path mentions, before accepting work.
+- `bc-dispatching-parallel-agents` names the skills each code or review track needs.
+- `bc-subagent-driven-development` gives implementers and reviewers first-line skill instructions.
 - `bc-codebase-design` now opens with a summary of interface depth and when to compare two designs.
 - `bc-self-improve` applies only what you picked. Extra conditions or reasons come back as new proposals.
 - `bc-codebase-design` compares two designs on paper before a costly-to-reverse interface or saved-data choice. The same author writes both drafts in sequence. The plan or change report records the losing design and why it lost. We dropped the separate-context rule after an authorized dry run produced drafts “sequentially in this context, not independently”.

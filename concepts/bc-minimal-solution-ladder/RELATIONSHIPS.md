@@ -21,6 +21,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Apply the need check to visible and operable elements, with one disposition per addition.
   Source: [bc-design/body/SKILL.md](../bc-design/body/SKILL.md#report)
 
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — optional, when a code-change track.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet)
+
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when weighing each planned item, and every survey candidate.
   Step 1 applies § Any addition, not only code and records the result as the Weight: line; survey mode applies it to every candidate to shrink, merge or drop items. The rule's one home is the ladder.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
@@ -33,6 +37,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
   Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#review-ready-gate)
 
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when every implementation and planner packet.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#jobs)
+
 - incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): depends on this concept's contract — required, when before worker handoff.
   The worker follows the finished-diff Simplification pass; the integrator does not repeat it.
+  Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials)
+
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when every implementer packet.
+  The first task line directs the child to the installed entry file for this discipline.
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials)

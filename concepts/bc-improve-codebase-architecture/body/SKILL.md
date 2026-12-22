@@ -11,7 +11,7 @@ argument-hint: "[area/folder/problem]"
 
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deeper, more testable, more agent-navigable modules. This is a planning/review tool, not an implementation sprint.
 
-Use `bc-codebase-design` vocabulary exactly: **module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Use domain names from the project's glossary; respect its decision records.
+The `bc-codebase-design` vocabulary is fixed: **module**, **interface**, **depth**, **seam**, **adapter**, **leverage**, **locality**. Use domain names from the project's glossary; respect its decision records.
 
 ## Find the project's paths
 
@@ -80,7 +80,7 @@ If the project has an ideas file, observations you make outside a review, in any
 
 - Before `/bc-draft-to-ready`: use this when the next feature needs an architectural runway before slicing.
 - After `bc-diagnosing-bugs`: use this when a bug fix reveals no correct regression-test seam.
-- A chosen finding becomes a draft with a next action in the project’s work home. Use `/bc-draft-to-ready` for the default scaffolded planning handoff; do not edit production code.
+- A chosen finding becomes a draft with a next action in the project’s work home. The default scaffolded planning handoff is to `/bc-draft-to-ready`; do not edit production code.
 
 Inline how-it-works visuals outside this report → `bc-explain-visually`; this report keeps its own format.
 

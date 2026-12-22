@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: 2026-06-12
 ---
 # Concept: teach
@@ -9,6 +9,19 @@ deployed: 2026-06-12
 A multi-session learning tutor. Turns a dedicated directory into a stateful teaching workspace: mission-grounded lessons taught in conversation, a spaced-repetition review queue, an agent-maintained knowledge wiki compiled from vetted sources, and ADR-style learning records that calibrate difficulty.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- From `bc-setup-project` (adapts): unaffected; learning or hybrid scaffold.
+- From `bc-wiki-maintain` (depends_on_contract): unaffected; teach adapter marker present.
+- To `bc-setup-project` (depends_on_contract): unaffected; valid teach-host-adapter marker.
+- From `bc-explain-visually` (depends_on_contract): unaffected; teaching sessions.
+- From `bc-domain-modeling` (depends_on_contract): unaffected; visible-layout hybrid project.
+- From `bc-idea-to-draft` (depends_on_contract): unaffected; visible-layout hybrid project.
+- From `bc-draft-to-ready` (depends_on_contract): unaffected; visible-layout hybrid project.
+- From `bc-setup-project` (loads): unaffected; learning workspace and the owner wants tutoring records.
+- From `bc-wiki-maintain` (loads): unaffected; teach adapter marker present.
+- From `bc-setup-project` (loads): unaffected; changing the generated teach adapter.
 
 - **Lessons are conversations, not generated quizzes** — the agent grading free recall in real time is a tighter feedback loop than static HTML interactivity, which can ship broken. A clean HTML recap is the default *after* teaching, for the learner to revisit; if HTML is inaccessible or the learner says their plain notes serve, use those notes or leave them in place. The recap choice does not change the review queue, evidence bar or session records (owner decision, 2026-12-10).
 - **Knowledge layer follows Karpathy's LLM-wiki pattern** — immutable `sources/`, agent-owned interlinked `wiki/`, `index.md` + greppable `log.md`, ingest/lint operations, answers filed back. Compiled once, kept current, never re-derived.
@@ -34,6 +47,8 @@ A multi-session learning tutor. Turns a dedicated directory into a stateful teac
   [the bc-setup-project visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md).
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - Matt Pocock's original `bc-teach` skill — source URL unrecorded — Matt Pocock's original teach skill (structure, mission/ZPD/records framing). https://github.com/mattpocock/skills/tree/main/skills/productivity/teach
 - [karpathy-llm-wiki.md](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) — Karpathy's LLM Wiki gist (three layers, index/log, ingest/lint, file-answers-back). https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f

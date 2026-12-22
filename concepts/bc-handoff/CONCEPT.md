@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: 2026-08-21
 ---
 # Concept: handoff
@@ -15,6 +15,12 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-domain-modeling` (depends_on_contract): unaffected; glossary discovery in legacy projects.
+- To `bc-setup-project` (depends_on_contract): unaffected; project has a Where things go table.
+- To `bc-domain-modeling` (loads): new for discovering a legacy glossary.
 
 - **Non-Git store identity (item 222).** A basename alone collides; a full hash of the resolved absolute path keeps names readable without merging unrelated folders. An old waiting handoff is eligible only with an explicit matching project path. [Pressure results](tests/pressure-non-git-store-2026-12-10.md).
 
@@ -148,6 +154,8 @@ user's word.
 **Reading check (work item 090).** The tone line follows [AGENTS.md § Spirit](../../AGENTS.md#spirit): “defaults with reasons” rather than commandments. Read alongside [the writing format](body/writing.md), it leaves Next steps, Decisions and dead ends, and verification evidence intact. Trust means letting the next agent choose how to proceed from those facts, not withholding constraints or loosening the hard rules in subagent task packets; this change applies only to session handoffs.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
 

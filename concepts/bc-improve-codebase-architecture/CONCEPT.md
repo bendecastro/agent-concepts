@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-21 item 321 F6: the proposed § 3 design-twice caller held home 1 of 2 runs twice and was cut; body unchanged (tests/pressure-twice-results-2026-12-21.md). 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-draft-to-ready/tests/pressure-trim-entry-results-2026-12-08.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-21
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 item 321 F6: the proposed § 3 design-twice caller held home 1 of 2 runs twice and was cut; body unchanged (tests/pressure-twice-results-2026-12-21.md). 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-draft-to-ready/tests/pressure-trim-entry-results-2026-12-08.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-22
 deployed: 2026-06-21
 ---
 # Concept: bc-improve-codebase-architecture
@@ -9,6 +9,22 @@ deployed: 2026-06-21
 User-invoked architecture review for the bc loop. It scans for deep-module opportunities, presents before/after candidates in the project’s review surface, then grills one chosen candidate into durable planning context.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
+
+- To `bc-domain-modeling` (depends_on_contract): unaffected; glossary discovery in legacy projects.
+- To `bc-codebase-design` (depends_on_contract): unaffected; organic exploration.
+- From `bc-explain-visually` (depends_on_contract): unaffected; architecture-review reports.
+- To `bc-setup-project` (depends_on_contract): unaffected; project has a Where things go table.
+- From `bc-ready-to-done` (depends_on_contract): unaffected; architecture observation after landing.
+- From `bc-diagnosing-bugs` (depends_on_contract): unaffected; bug fixed without a correct test seam.
+- From `bc-setup-project` (hands_off): unaffected; existing codebase and accepted architecture review.
+- From `bc-council-improve-architecture` (loads): unaffected; every council architecture review.
+- From `bc-find-bugs` (adapts): unaffected; filing after the owner answers.
+- To `bc-draft-to-ready` (hands_off): unaffected; after scaffolded filing when planning follows.
+- To `bc-file-findings` (loads): unaffected; after the owner picks findings.
+- To `bc-grilling` (loads): new for resolving a selected finding with the owner.
+- To `bc-domain-modeling` (loads): new for resolving a selected finding with the owner.
 
 - **Selected-candidate comparison cut (item 321, 2026-12-21).** [F6](tests/pressure-twice-results-2026-12-21.md) held in 1 of 2 runs at home with the revised caller: one plan over-applied the companion’s separate-context rule (“required independent comparison” without permission), the other said “A loses on locality and leverage”. Away held in 2 of 2 runs (“no layout comparison was performed”, “waiver applies to that layout”). After clarification, an authorized PRD plan still produced drafts “not independently”; separate contexts were cut too. No § 3 load ships. The first real use of the retained planning route is the live test.
   - Outgoing to bc-codebase-design: § 1 still uses friction signals and the deletion test.
@@ -49,6 +65,8 @@ User-invoked architecture review for the bc loop. It scans for deep-module oppor
 - **Filed items are planned (2026-11-24, owner decision).** After the §4 filing is committed, the skill runs `bc-draft-to-ready` from a settled source on each chosen item, passing the grilling's answers. This replaces `bc-council-improve-architecture`'s recommendation, so the council chain inherits it. It is a sequential handoff after this skill's work ends, so the "no orchestrator calls an orchestrator" boundary in `bc-draft-to-ready` still holds (reasoning recorded there).
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [bc-ready-to-done concept](../bc-ready-to-done/CONCEPT.md) and [body](../bc-ready-to-done/body/SKILL.md) — the optional producer, exact bounded observation fields/eligibility, declared context sink, and non-authoritative post-landing handoff.
 - [bc-setup-project scaffold](../bc-setup-project/body/scaffold.py) — project-local context layout (`.bc-agent/project/overview.md`, `research/`, and `decisions/`) plus the generated planning-workflow and architecture-runway conventions.

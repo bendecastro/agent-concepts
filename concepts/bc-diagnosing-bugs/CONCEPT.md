@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-22
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs
@@ -9,6 +9,21 @@ deployed: 2026-06-21
 Model-invoked debugging discipline for hard bugs and performance regressions: build a tight red-capable feedback loop, reproduce/minimise, rank falsifiable hypotheses, instrument, fix with regression coverage, and clean up.
 
 ## Design decisions
+
+2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions. Other edges accounted for below.
+
+- To `bc-performance-guardrails` (loads): new for agreeing a slowdown target.
+- To `bc-domain-modeling` (loads): new for discovering a legacy glossary.
+
+2026-12-22 · Item 322: Deliver disciplines by job; the code review contract stands alone.
+
+- From `bc-tdd` (hands_off): unchanged: bugs without a tight repro.
+- To `bc-domain-modeling` (depends_on_contract): unchanged: glossary discovery in legacy projects.
+- To `bc-setup-project` (depends_on_contract): unchanged: project has a Where things go table.
+- To `bc-improve-codebase-architecture` (depends_on_contract): unchanged: bug fixed without a correct test seam.
+- To `bc-performance-guardrails` (depends_on_contract): unchanged: diagnosing a slowdown before changing code.
+- To `bc-safe-runs` (loads): unchanged: running tests, making scratch folders, full suites, worktrees, workers or worktree removal.
+- From `bc-ready-to-done` (loads): explicit packet delivery: bug or performance-regression units.
 
 - **Rank hypotheses to match the evidence (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed range that can encourage padding. Several ranked probes prevent anchoring when evidence is ambiguous; one suffices where the cause is already indicated. The repro gate, performance targets, seam handoff and TDD regression handoff are unchanged. [Pressure results](../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md).
 
@@ -28,6 +43,8 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 - **Storage incidents use the machine's health check (2026-11-19).** The Btrfs line names the machine's storage health check (or `btrfs filesystem usage`) instead of the owner's tool. Why: public repository; the owner's tool is named in the owner's always-loaded instructions, so no overlay is needed. The `df` warning and its Why are unchanged.
 
 ## Provenance
+
+- Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — tentative hypotheses for read-only pre-repro probes.
 

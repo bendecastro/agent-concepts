@@ -1257,8 +1257,8 @@
       "relation": "loads",
       "required": false,
       "when": "the diff touches a README, docs page, architecture page or contract JSDoc",
-      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-scopes",
-      "reason": "Reviewers check source-tree documentation against the diff."
+      "source": "concepts/bc-ready-to-done/body/execute-issue.md#build-loop",
+      "reason": "Builders apply documentation checks in the same change; reviewers have inline checks."
     },
     {
       "from": "bc-code-review",
@@ -1630,12 +1630,21 @@
       "reason": "bc-teach's HOSTING.md is the one home for the marker and path maps the scaffold's adapter text must match."
     },
     {
+      "from": "bc-ready-to-done",
+      "to": "bc-code-review",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "writing or changing the independent review contract's Spec and Standards evidence rules",
+      "source": "concepts/bc-ready-to-done/body/review-contract.md#independent-scopes",
+      "reason": "The contract restates bc-code-review § Two-axis diff review rules for skill-free drain reviewers (owner's no-skill decision) and must change with them."
+    },
+    {
       "from": "bc-subagent-driven-development",
       "to": "bc-code-review",
       "relation": "loads",
       "required": true,
-      "when": "a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
-      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#per-task-loop",
+      "when": "every spec, quality and re-review packet's first line; a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials",
       "reason": "The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review."
     },
     {
@@ -1934,6 +1943,258 @@
       "when": "drafting the PRD before publication",
       "source": "concepts/bc-to-spec/body/SKILL.md#process",
       "reason": "The publication workflow runs the shared PRD discipline."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": false,
+      "when": "a code track changes behaviour",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": false,
+      "when": "a code-change track",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-dispatching-parallel-agents",
+      "to": "bc-code-review",
+      "relation": "loads",
+      "required": false,
+      "when": "a review track",
+      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-tdd",
+      "relation": "loads",
+      "required": false,
+      "when": "an implementer task changes behaviour",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "every implementer packet",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-minimal-solution-ladder",
+      "relation": "loads",
+      "required": true,
+      "when": "every implementation and planner packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-diagnosing-bugs",
+      "relation": "loads",
+      "required": false,
+      "when": "bug or performance-regression units",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-optimize-code",
+      "relation": "loads",
+      "required": false,
+      "when": "metric-bearing units",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-prd-drafting",
+      "relation": "loads",
+      "required": false,
+      "when": "a planner packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-plan-slicing",
+      "relation": "loads",
+      "required": false,
+      "when": "a planner packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-draft-to-ready",
+      "relation": "loads",
+      "required": false,
+      "when": "a planner packet",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md#jobs",
+      "reason": "The first task line directs the child to the installed entry file for this discipline."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-performance-guardrails",
+      "relation": "loads",
+      "required": false,
+      "when": "agreeing a slowdown target",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-diagnosing-bugs",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-diagnosing-bugs/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-explain-visually",
+      "to": "bc-codebase-docs",
+      "relation": "loads",
+      "required": false,
+      "when": "placing durable source-tree documentation",
+      "source": "concepts/bc-explain-visually/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-handoff",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-handoff/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-idea-to-draft",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-idea-to-draft/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-grilling",
+      "relation": "loads",
+      "required": false,
+      "when": "resolving a selected finding with the owner",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "resolving a selected finding with the owner",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-plan-slicing",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-plan-slicing/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-prd-drafting",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-prd-drafting/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-subagent-driven-development",
+      "to": "bc-dispatching-parallel-agents",
+      "relation": "hands_off",
+      "required": false,
+      "when": "dispatching independent isolated tasks",
+      "source": "concepts/bc-subagent-driven-development/body/SKILL.md",
+      "reason": "The next workflow owns execution, not this skill."
+    },
+    {
+      "from": "bc-swarm",
+      "to": "bc-ready-to-done",
+      "relation": "hands_off",
+      "required": false,
+      "when": "switching to implementation fan-out",
+      "source": "concepts/bc-swarm/body/SKILL.md",
+      "reason": "The next workflow owns execution, not this skill."
+    },
+    {
+      "from": "bc-swarm",
+      "to": "bc-subagent-driven-development",
+      "relation": "hands_off",
+      "required": false,
+      "when": "switching to implementation fan-out",
+      "source": "concepts/bc-swarm/body/SKILL.md",
+      "reason": "The next workflow owns execution, not this skill."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "bc-domain-modeling",
+      "relation": "loads",
+      "required": false,
+      "when": "discovering a legacy glossary",
+      "source": "concepts/bc-tdd/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-to-spec",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "creating implementation slices",
+      "source": "concepts/bc-to-spec/body/SKILL.md",
+      "reason": "The next workflow owns execution, not this skill."
+    },
+    {
+      "from": "bc-to-spec",
+      "to": "bc-to-tickets",
+      "relation": "hands_off",
+      "required": false,
+      "when": "creating implementation slices",
+      "source": "concepts/bc-to-spec/body/SKILL.md",
+      "reason": "The next workflow owns execution, not this skill."
+    },
+    {
+      "from": "bc-to-tickets",
+      "to": "bc-plan-slicing",
+      "relation": "loads",
+      "required": true,
+      "when": "slicing the specification into tickets",
+      "source": "concepts/bc-to-tickets/body/SKILL.md",
+      "reason": "Install the entry that supplies the requested discipline."
     }
   ]
 }

@@ -49,9 +49,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): loads this concept — optional, when a review track.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet)
+
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when before handing a final plan to the unattended queue.
   Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when writing or changing the independent review contract's Spec and Standards evidence rules.
+  The contract restates bc-code-review § Two-axis diff review rules for skill-free drain reviewers (owner's no-skill decision) and must change with them.
+  Source: [bc-ready-to-done/body/review-contract.md](../bc-ready-to-done/body/review-contract.md#independent-scopes)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when assigning review scope, routing blockers or considering rework.
   bc-code-review owns blocking scope and repeat coverage, the fixer limit, and the rework stops including the three-cycle cap. The drain applies that scope when assigning the packet and still owns tier, axis invalidation, exact-diff approval, and deferral mechanics; its rework packet carries the fixer limit.
@@ -69,6 +77,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Judgement-call standards findings are proposed as bc-code-review standards; mechanical ones become checks.
   Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#every-proposal-names-its-home)
 
-- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): loads this concept — required, when every spec, quality and re-review packet's first line; a spec or quality review blocks, a fixer or re-reviewer is dispatched, or the fix loop repeats.
   The re-review scope and fixer limit contracts and the review-loop stop rule (failed fix twice; two blocking reviews in a row on new sequences, or one blocking on a new sequence in stored state with more than one writer and naming it a Level 3 candidate, stop for replanning) have one home in bc-code-review.
-  Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#per-task-loop)
+  Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md#implementer-packet-essentials)

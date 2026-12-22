@@ -82,6 +82,14 @@ Why anchors rather than trusting or re-reading: re-reading everything defeats th
 
 ## What every child packet adds
 
+Start the task before `## Owner instructions` with one line for every core skill the child must apply, including role defaults and harness-listed or preloaded skills. On Pi and Codex a listing gives the child a name and leaves it to decide whether to open the skill.
+
+On Pi use `Open every one of these files now with your read tool, before anything else, and follow them: <name> (<path>/SKILL.md), …` Else use `Before anything else, read and follow these skills: <name> (<path>/SKILL.md), …`
+
+Use the installed path in your skill list, the folder you loaded from or a search of the harness's skill folders. Check paths are readable from the child's working directory; use the name alone if unresolved. Leave companions to the entry file's links, interviews and orchestration to the parent. Omit the line if no discipline applies (for example a plain file inventory).
+
+Before accepting the result, search the child's transcript or event log once per named skill for a tool call that reads its path (the path alone also appears in the task), a Skill tool load by name or Claude Code's `Base directory for this skill: <path>` preload marker. If missing, send the child back once to read that skill and recheck the result (follow up with the same child if supported, otherwise relaunch with the same packet); once, because each send-back costs a full child run and a second miss is better reported than looped on. Search again; report a second miss with the result. If you cannot access a transcript, say so in your report.
+
 `bc-dispatching-parallel-agents` defines the packet (scope, goal, constraints, evidence, output contract). Before constructing the task or selecting an output binding, check the child's assigned authority. Use exactly one delivery instruction:
 
 - **Read-only:** `Return your complete report in your final result, in <existing role format>.` The parent or harness saves it. No path-writing or checkpoint instruction in this task.

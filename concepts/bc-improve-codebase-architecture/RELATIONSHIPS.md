@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-domain-modeling` — optional, when resolving a selected finding with the owner.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - hands off to `bc-draft-to-ready` — optional, when after scaffolded filing when planning follows.
   Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
@@ -22,6 +26,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - loads `bc-file-findings` — required, when after the owner picks findings.
   Uses the shared filing rules and the project's existing findings home; the fallback applies the same pick gate and retains scaffold numbering and checks when mapped.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
+
+- loads `bc-grilling` — optional, when resolving a selected finding with the owner.
+  Install the entry that supplies the requested discipline.
+  Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.

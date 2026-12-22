@@ -29,7 +29,7 @@ If Pi doesn't list the skill, use the [one-skill prompt](#prompts-for-using-skil
 
 ### Codex
 
-Codex has the `agent-kernel` delta (a shortened version of the kernel instructions, tailored to that agent) in `~/.codex/AGENTS.md`, its documented global instruction layer. Prefer durable repo-level `AGENTS.md` references for specialized concepts when working inside a repo; manual bootstrap also works.
+Codex has the `agent-kernel` delta (a shortened version of the kernel instructions, tailored to that agent) in `~/.codex/AGENTS.md`, its documented global instruction layer. Codex discovers skills natively in repository `.agents/skills` and user `~/.agents/skills`; no kernel reference is needed. See [Skills in subagents](harnesses.md#skills-in-subagents). Manual bootstrap also works.
 
 Example task frame:
 

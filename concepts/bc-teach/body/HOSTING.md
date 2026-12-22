@@ -16,7 +16,7 @@ prefix-only, missing-row, or altered-map file is incomplete and is not a host co
 infer a host from directory names alone when the marker is absent.
 
 The marker is a thin path adapter, not a generic config framework or a copied teach body. It is
-the opt-in for an existing initializer host, never an instruction to run `bc-setup-project`.
+the opt-in for an existing initializer host, never an instruction to start `bc-setup-project`.
 
 ## Vault host map
 

@@ -7,9 +7,17 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-code-review` — optional, when a review track.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
+
 - loads `bc-durable-subagents` — required, when every parallel dispatch.
   Dispatch uses shared durability, including capture by assigned authority and recover-before-relaunch. The standalone fallback keeps authorized writer checkpoints and has the parent save complete read-only replies.
   Source: [body/SKILL.md](body/SKILL.md)
+
+- loads `bc-minimal-solution-ladder` — optional, when a code-change track.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
 
 - depends on `bc-ready-to-done`'s contract — required, when a packet removes or renames a user-visible name.
   The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
@@ -23,6 +31,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The `Amended` step line and recording the amendment where the decision lives have one home in the scaffold's work-item rules.
   Source: [body/SKILL.md](body/SKILL.md#parent-responsibilities)
 
+- loads `bc-tdd` — optional, when a code track changes behaviour.
+  The first task line directs the child to the installed entry file for this discipline.
+  Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
+
 ## Incoming
 
-None.
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): hands off to this concept — optional, when dispatching independent isolated tasks.
+  The next workflow owns execution, not this skill.
+  Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md)

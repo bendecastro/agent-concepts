@@ -22,4 +22,4 @@ Apply step 7’s plan review before handing off tracker slices. Create slices in
 
 ## Close-out
 
-If the final item path differs from the intended path in the parent’s `Planning artifacts:` pointer, update it. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff only for slice issues that actually have the `ready-for-agent` label: **"Run `/bc-ready-to-done` to execute this queue autonomously."** Otherwise report what blocks handoff.
+If the final item path differs from the intended path in the parent’s `Planning artifacts:` pointer, update it. Report the parent and slice issue numbers. For standalone issues or a linked item in work-ready, recommend the handoff only for slice issues that actually have the `ready-for-agent` label: **"Next: `/bc-ready-to-done` to execute this queue autonomously."** Otherwise report what blocks handoff.
