@@ -4,6 +4,7 @@ Why: on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 
 Done when: (a) `bc-self-improve` applies an approved proposal's text as approved; any clause beyond it goes back to the owner as a new proposal rather than into the edit; (d) an agent commit that changes rules (skills, kernel, preferences, AGENTS files) carries an `Agent-Model: <provider>/<model>` trailer naming the model that wrote it. Both rules hold in their paired pressure tests (requirements § Testing Decisions), `docs/guides/harnesses.md` says where each harness states its model, and lint reports 0 ERROR.
 Stage: next
 Blocked by: nothing
+Held by: pi 01a298e7 since 2026-12-22 03:35 UTC
 Kind: concept
 Source: owner decision 2026-12-21 17:1x UTC in the drain session (reply "a d" to options a–d: a apply as approved, b rejected-rule tombstone check, c fresh review of rule diffs against the approval, d model trailer; b and c not chosen); owner go-ahead 2026-12-22 ("4yes": plan and build it)
 Planned: bc-draft-to-ready 2026-12-22
