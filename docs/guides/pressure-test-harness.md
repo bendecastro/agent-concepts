@@ -88,7 +88,7 @@ A skill whose job is to launch and coordinate subagents (council chains, drains,
 tested as a dry run: the prompt tells the consumer to launch nothing and write `plan.md` stating
 every launch (role, model and thinking, skills, worktree, branch), each brief and relay, the
 formats and rules it applies, and the report and filing it would produce. Give it a fictional
-roster (for example "assume `subagent list` returns `council-alpha`, `council-beta`,
+roster (for example "assume `subagent_agents` returns `council-alpha`, `council-beta`,
 `council-gamma`, `scout`, `worker`, `reviewer`"). Grade numbered criteria, each checkable from
 `plan.md`. The first real run of the skill is its live test; record that in its `CONCEPT.md`.
 

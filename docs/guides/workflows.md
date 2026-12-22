@@ -293,7 +293,7 @@ To add skills to an agent you did not write, including the built-in ones, set `s
 }
 ```
 
-A single run can override this with `skill: "bc-research"`, or turn skills off with `skill: false`. Source: the pi-subagents [agents documentation](https://github.com/nicobailon/pi-subagents/blob/main/docs/agents.md).
+A single `subagent` run can override this with `options: { skill: "bc-research" }`, or turn skills off with `options: { skill: false }`. Source: the pi-subagents [agents documentation](https://github.com/nicobailon/pi-subagents/blob/main/docs/agents.md).
 
 ### Claude Code
 

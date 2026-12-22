@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
+test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pending (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
 tested: 2026-12-13
 deployed: yes
 ---
@@ -9,6 +9,9 @@ deployed: yes
 Model-invoked protocol for a bounded, parent-supervised advisor council on a decision with real tradeoffs: 2–4 read-only `council-*` advisors write independent structured reports, the parent relays curated disputed claims for one cross-examination round (a third only on request), and the parent alone writes the decision memo. Ships with a `/council` prompt for Pi and example advisor profiles.
 
 ## Design decisions
+
+- **Calls for pi-subagents 0.91.0 only (2026-12-22, item `327-public-skills-match-pi-subagents-0-91`; owner chose 0.91 only).** 0.91.0 split `subagent` into several tools and refuses the old shapes, so agent search and the Pass 1 workflow launch use the new ones. The advisor list is searched because a plain list stops at 30 agents. The missing-tool stop also covers an outdated install, recognised by the `action` field on `subagent`: that tool is declared in every session, while a missing `subagent_workflow` can be a setting.
+  Edges: `bc-durable-subagents` (loads) changes in the same diff with the same call forms. `bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-chain`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture` (load this concept) launch and resume through it by pointer; `bc-council-chain` repeats the agent search and the stop, and both change with it, and `bc-council-find-bugs`' own launch changes too. The others repeat no call.
 
 - **Skip advisors that are out of quota (2026-12-22, self-improve pick 2).** The owner had to say that Gemini was out of quota, although the machine's quota check already showed `0% left` for it. § Roster now skips such an advisor and names it in the memo; the private overlay names the quota tool. A one-sentence mechanical rule, so a reading check stands in for a pressure test. Report: `2026-12-22-agent-concepts-handoff-council-session.md` in the owner's private agent-reflect folder, proposal 2.
 - **Credit contributions without ranking the seats.** The [shared report contract](body/contributions.md) uses existing run evidence, keeps independent origins separate from later corrections, and preserves each chain’s privacy and verification rules. The record is a companion to the memo, not a score. Source: owner request in `256-council-seat-contributions`.
@@ -25,10 +28,14 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Provenance
 
+- Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
+
 - `pi-subagents` 0.90.0 (npm; https://github.com/nicobailon/pi-subagents), MIT, © 2026 Nico Bailon — `skills/bc-council-mode/SKILL.md` (sha256 `12d4b7f8e8e1cc1770e85f8c511a690b9f18b23bae3250149602c04ca7575943`), `skills/bc-council-mode/references/pass-contracts.md` (sha256 `f2eb16d989d4396e0fc3147ba2108db08e4e89b9020ab68629a86cb2957836a3`) and `prompts/council.md`. License text kept in [LICENSE-upstream](LICENSE-upstream).
-- [bc-durable-subagents Pi notes](../bc-durable-subagents/body/pi.md) — `options.script` as the reliable fan-out form.
+- [bc-durable-subagents Pi notes](../bc-durable-subagents/body/pi.md) — `subagent_workflow({ script })` as the reliable fan-out form.
 
 ## Tests
+
+- [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pending.
 
 [Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 

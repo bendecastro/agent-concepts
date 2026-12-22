@@ -7,7 +7,7 @@ description: "Shared recipe loaded by bc-council-* chain skills (for example bc-
 
 A `bc-council-<job>` skill runs a parent skill through the advisor council. This file holds the council steps every chain shares. Load `bc-council-mode` with it: that skill says how to brief, launch, relay to and resume advisors, and sets the pass and roster caps. Where this file and the chain are silent, `bc-council-mode` and the chain's parent skill decide.
 
-If the `subagent` tool is missing, stop and tell the user to install `pi-subagents` and restart Pi. If `~/.config/agent-concepts/overlays/bc-council-chain.md` exists, read it: it names this machine's roster, map-scout model and which advisors are sandboxed. Without the overlay, use the roster and routing rules below.
+If the `subagent` tool is missing, stop and tell the user to install `pi-subagents` and restart Pi. If it declares an `action` field, it is older than 0.91.0: stop and ask for `pi update --extensions` and a Pi restart. If `~/.config/agent-concepts/overlays/bc-council-chain.md` exists, read it: it names this machine's roster, map-scout model and which advisors are sandboxed. Without the overlay, use the roster and routing rules below.
 
 ## What a chain must define
 
@@ -24,7 +24,7 @@ A chain names each of these; this recipe leaves them open:
 
 ## 1. Roster: whoever is on the council today
 
-The council changes over time. Never hard-code advisor names in a chain. Run `subagent({ action: "list" })` and take every executable profile whose name starts with `council-`. If the overlay sets a roster, apply it to that list: a named list keeps only those advisors, an exclusion drops the ones it names. Then drop any advisor that `bc-council-mode`'s quota check skips, and name it in the report. Use the result up to the four-advisor cap in `bc-council-mode`. With more than four, ask the user which four. With fewer than two, follow `bc-council-mode`'s fallback and say so in the report. To set up advisors, start from `bc-council-mode`'s example profiles and give each a different model.
+The council changes over time. Never hard-code advisor names in a chain. Run `subagent_agents({ search: "council-" })` and take every executable profile whose name starts with `council-`; search also matches descriptions. If the overlay sets a roster, apply it to that list: a named list keeps only those advisors, an exclusion drops the ones it names. Then drop any advisor that `bc-council-mode`'s quota check skips, and name it in the report. Use the result up to the four-advisor cap in `bc-council-mode`. With more than four, ask the user which four. With fewer than two, follow `bc-council-mode`'s fallback and say so in the report. To set up advisors, start from `bc-council-mode`'s example profiles and give each a different model.
 
 Write every threshold as a share of the roster size N, never as a fixed count. Why: a rule written for three advisors silently breaks when a fourth joins.
 

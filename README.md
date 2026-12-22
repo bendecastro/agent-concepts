@@ -307,7 +307,7 @@ Details and known problems for each agent live in [harnesses.md](docs/guides/har
 <details open>
 <summary><b>Pi</b> — recommended: the only agent that runs every skill</summary>
 
-**Install** — the skills, the agent kernel, and the pipeline's roles from npm, plus [`pi-subagents`](https://www.npmjs.com/package/pi-subagents), which runs the council and pipeline skills:
+**Install** — the skills, the agent kernel, and the pipeline's roles from npm, plus [`pi-subagents`](https://www.npmjs.com/package/pi-subagents) 0.91.0 or later, which runs the council and pipeline skills (`pi update --extensions` updates an older version):
 
 ```bash
 pi install npm:agent-concepts

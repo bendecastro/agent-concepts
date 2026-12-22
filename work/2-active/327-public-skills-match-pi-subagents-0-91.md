@@ -4,6 +4,8 @@ Why: pi-subagents 0.91.0 (2026-12-20) split its one `subagent` tool into nine an
 Done when: no public concept body, README or guide tells an agent to make a pi-subagents call that 0.91.0 refuses; the README and the Pi mechanics page name 0.91.0 as the minimum version; every call form they show has been run on an installed 0.91.0; and one stranger end-to-end run launches its children without a refused call.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
+Built by: claude-code · anthropic/claude-opus-5-6:low
+Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
 Kind: bug
 Source: self-improve
@@ -14,7 +16,7 @@ Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: councils, child recovery and worker deadlines work again on Pi → reword the old calls for 0.91 only and state that minimum version. Rejected: wording that supports both versions (every call shown twice, for a version nobody installs fresh); pinning the README to 0.90.0 (keeps strangers on the old release, and breaks here, where 0.91.0 is installed); a lint check for old call names (seen once; the stranger test already meets a refused call before promotion).
 State model: none, the change is tool names and call shapes in instruction text; no stored state, writers or transitions change
 Plan review: approved in round 3 (fix-verifier · anthropic/claude-sonnet-5-6:medium, one note applied as described) 2026-12-22
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Settled:
 - 2026-12-22 (owner, planning session, answer 1): plan the five picks as listed, this one first, for 0.91 only with the minimum version stated.
 
@@ -74,6 +76,9 @@ Support for 0.90; new 0.91 features (`tasks`, missions, schedules); private file
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
   - Done when: every remaining search hit is in one of the last four groups of § Solution, and the results file lists the groups; every probe call is accepted on 0.91.0 and recorded; the reading check passes; the stranger run shows no call refused for its shape; `python3 scripts/lint.py` reports 0 ERROR.
   - Out of scope: everything under Requirements § Out of scope; rewording rules that are not about a call.
+  Review: changes requested by standards 2026-12-22
+  Review: approved by spec and standards 2026-12-22
+  Gate: pass live probe, lint and portability check at 8314d261 2026-12-22
 
 ## Schedule
 

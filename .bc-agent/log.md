@@ -3762,3 +3762,6 @@ The owner approved three fixes from review 4 (no driver view in Pass 2, no quote
 
 ## [2026-12-22] implement | step-back triggers (328)
 Added to bc-minimal-solution-ladder: the second bug of one kind (new text 2 of 2 runs on each of three rows; previous text 0 of 2 on home and on away). Left out of bc-code-review because the previous text passed every run: the plan reader's sinking assumption (8 of 8 runs).
+
+## [2026-12-22] implement | item 327: public skills use pi-subagents 0.91.0 calls
+Reworded every old call in five concepts and three guides, added the 0.91.0 minimum and the update command to the README and `pi.md`, and extended the missing-tool stop to an outdated install. Reading check pass; live probe passed after one correction (resume a workflow child by its own run ID); stranger run pending.

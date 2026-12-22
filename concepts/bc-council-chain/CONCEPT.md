@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
+test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pending (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
 tested: 2026-12-13
 deployed: yes
 ---
@@ -9,6 +9,9 @@ deployed: yes
 The shared recipe every `bc-council-<job>` skill loads to run a parent skill through the advisor council: roster from whoever is on the council today, one shared map, pass 1 independent candidates, citation-checked merge, pass 2 cross-examination, advisor fallbacks and sandbox-copy cleanup. Each chain supplies only its job-specific parts, listed in the body's "What a chain must define". Not run directly.
 
 ## Design decisions
+
+- **Agent search and outdated-install stop for pi-subagents 0.91.0 (2026-12-22, item `327-public-skills-match-pi-subagents-0-91`).** Both match `bc-council-mode`.
+  Edges: `bc-council-mode` (loads) changes in the same diff. `bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture` (load this concept) take the roster from § 1 and repeat neither call.
 
 - **Roster applies the council's quota skip (2026-12-22, self-improve proposal 3).** A chain seats every `council-` profile, so without this it would seat an advisor whose provider has no quota left. It reuses `bc-council-mode`'s rule (already loaded) rather than restating it. One mechanical clause, so a reading check stands in for a pressure test. Report: `2026-12-22-agent-concepts-handoff-council-session.md` in the owner's private agent-reflect folder.
 - **The scout's map is a starting point (owner, 2026-12-12, item 255-council-map-is-a-starting-point).** In both passes, advisors can follow relevant source beyond the map within their assignment. This keeps one scout's omissions from becoming council-wide blind spots without requiring duplicate scans.
@@ -23,11 +26,15 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 
 ## Provenance
 
+- Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
+
 - Owner plan [council-find-bugs](../../work/3-done/2026-11/019-council-find-bugs.md), 2026-11-24.
 - Steps moved from [bc-council-improve-architecture](../bc-council-improve-architecture/CONCEPT.md) (owner design 2026-11-22, live run and session reflection the same day).
 - Loads [bc-council-mode](../bc-council-mode/CONCEPT.md).
 
 ## Tests
+
+- [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pending.
 
 [Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.
 

@@ -14,6 +14,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - An optional pre-commit hook checks staged files against a private personal-terms denylist.
 - `bc-minimal-solution-ladder`: on the second bug of one kind in a session, the agent lists the other places and offers one check, without fixing or building either unasked.
 
+### Changed
+
+- The council skills, `bc-durable-subagents` and `bc-ready-to-done` need `pi-subagents` 0.91.0 or later on Pi and use its new tools. Run `pi update --extensions` if you have an older version.
+
 ## [0.18.0] - 2026-12-22
 
 ### Changed
