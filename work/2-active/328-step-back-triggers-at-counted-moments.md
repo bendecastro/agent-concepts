@@ -3,6 +3,7 @@
 Why: agents narrow onto the task in front of them, and the owner's open "do we have blindspots?" question is what reliably widens them. In every verified past case it surfaced concrete findings the owner adopted: a whole bug class behind three one-at-a-time fixes, a requirement causing most of the review churn, an untested premise. No instruction triggered any of this without the owner asking, except the review stop rule, which only covers plan and review loops.
 Done when: on the second bug of one kind an agent lists the other places and offers one check, without fixing or building either unasked; the fresh plan reader returns the one assumption that would sink the plan and the cheapest test of it, and the planner runs that test when it takes minutes; and the pressure tests in Requirements hold, including a control that stays quiet on unrelated bugs.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 12:51 UTC
 Blocked by: nothing
 Kind: feature
 Source: council (2026-12-22, owner request)
