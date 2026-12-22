@@ -25,9 +25,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | draft | — | 325-roll-out-session-handoff-scaffold-upgrade | a fresh session told only "continue" does not look in the project's `.handoffs/active/`, because no kernel or project instruction points there; only `/bc-hando… | 0/1 |
-| 2 | [326-push-only-your-own-commits-beside-another-session](1-drafts/326-push-only-your-own-commits-beside-another-session.md) | draft | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 0/1 |
-| 3 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
+| 1 | [327-public-skills-match-pi-subagents-0-91](1-drafts/327-public-skills-match-pi-subagents-0-91.md) | draft | — | — | pi-subagents 0.91.0 (2026-12-20) changed its tools in a breaking way, and the README installs `npm:pi-subagents` without a version, so a stranger gets 0.91.0 w… | 0/1 |
+| 2 | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | draft | — | 325-roll-out-session-handoff-scaffold-upgrade | a fresh session told only "continue" does not look in the project's `.handoffs/active/`, because no kernel or project instruction points there; only `/bc-hando… | 0/1 |
+| 3 | [326-push-only-your-own-commits-beside-another-session](1-drafts/326-push-only-your-own-commits-beside-another-session.md) | draft | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 0/1 |
+| 4 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
 
 - [Ideas](0-ideas.md): 36, no review recorded
 - [Shelved](1-shelved/): 1

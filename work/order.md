@@ -45,6 +45,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 318-check-your-own-claims-before-stating-them
 6. 322-skills-reach-the-agents-that-need-them
 6. 323-applied-proposals-match-what-the-owner-approved
+6. 327-public-skills-match-pi-subagents-0-91
 6. 324-handoff-pickup-before-pipeline-work
 6. 326-push-only-your-own-commits-beside-another-session
 6. 325-roll-out-session-handoff-scaffold-upgrade
