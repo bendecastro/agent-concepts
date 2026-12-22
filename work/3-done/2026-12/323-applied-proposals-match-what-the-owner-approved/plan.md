@@ -4,7 +4,6 @@ Why: on 2026-12-16 a `bc-self-improve` run applied the owner's pick of proposal 
 Done when: (a) `bc-self-improve` applies an approved proposal's text as approved; any clause beyond it goes back to the owner as a new proposal rather than into the edit; (d) an agent commit that changes rules (skills, kernel, preferences, AGENTS files) carries an `Agent-Model: <provider>/<model>` trailer naming the model that wrote it (since owner option a, 2026-12-22: only the committing agent's own text; landing another agent's patch unchanged adds none). Both rules hold in their paired pressure tests (requirements § Testing Decisions), `docs/guides/harnesses.md` says where each harness states its model, and lint reports 0 ERROR.
 Stage: next
 Blocked by: nothing
-Held by: pi 01a298e7 since 2026-12-22 03:35 UTC
 Kind: concept
 Source: owner decision 2026-12-21 17:1x UTC in the drain session (reply "a d" to options a–d: a apply as approved, b rejected-rule tombstone check, c fresh review of rule diffs against the approval, d model trailer; b and c not chosen); owner go-ahead 2026-12-22 ("4yes": plan and build it)
 Planned: bc-draft-to-ready 2026-12-22
@@ -73,6 +72,7 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
   Review: Spec (bc-drain-reviewer · anthropic/claude-opus-5-5:high) approved; Standards (same) approved with S1 important (fallback branch untested → K5 added, fix-verifier · anthropic/claude-sonnet-5-5:medium approved, its minor grading-wording note applied) and S2 minor (requirements stale vs option a → amended by the driver).
   Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
+  Gate: pass scripts/gate at 272cfae0 2026-12-22
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
@@ -87,6 +87,12 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
 - **Concurrent work.** Item 321 (active) may append to `AGENT-KERNEL.md:14` and restage the packages; this item appends to line 51. If 321 lands first, rebase and rerun `python3 scripts/kernel_package.py`. Item 322 (ready) adds a subsection to `docs/guides/harnesses.md`; the sections differ, so only a textual merge is expected.
 - **Private follow-ups for the driver, not build steps:** after landing, add the sentence to the owner's six manual kernel copies. No change is needed to the owner's preferences or the private routing skill (the clause was removed on 2026-12-21).
 - **Follow-up for the owner, not a step:** in Codex the trailer names only the family the base instructions state (`openai/GPT-6`), and in Claude Code a display name (`anthropic/Opus 5.5`), not the configured model ID (requirements R3). The owner's private Codex and Claude Code kernel deltas could state the configured model ID; that is the owner's call, outside this item (plan check rounds 1 and 2, adjacent notes).
+
+## Outcome
+
+Two rules landed. `bc-self-improve` applies an approved proposal's text as approved and sends anything beyond it back to the owner as a new proposal (step 1, e1b30e53). The kernel's "Commit by default" bullet now asks for an `Agent-Model: <provider>/<model>` trailer on commits of agent instructions the agent wrote, named exactly as the harness states it, `unknown` for the model part if nothing names it; landing another agent's patch unchanged adds none (owner option a). Step 2 in b1a5412a, with the harness guide's fallback wording matched in c8c97d7f. The six private manual kernel copies are the owner's to update.
+
+Spent: 4h 28m active, 63.7M tokens, $39.99 (estimated; pi 29 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
 
 ## Evidence
 

@@ -17,7 +17,6 @@ Done when:
 A rerun of the owner's private log scan is a note for the owner, not a condition (see requirements § Further Notes).
 Stage: next
 Blocked by: 321-proven-programming-schools-of-thought
-Held by: pi 01a298e7 since 2026-12-22 03:59 UTC
 Kind: concept
 Source: owner request 2026-12-21 (blind-spot investigation), research at docs/research/2026-12-21-skill-reach-blind-spots/
 Who else runs this:
@@ -234,6 +233,7 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
   Out of scope: release.
   Review (2026-12-22): the combined diff was reviewed in two passes (steps 4–7, then step 8 with the merged fixes), both fixed and fix-verified; after two blocking reviews in a row no third whole review ran (`bc-code-review` review loops). Branch ledger: run folder `reviews/322-combined-ledger.md`. `public-skills.json` lists every non-role skill on `bc-ready-to-done/body/SKILL.md:52` (driver check, none missing). Gate: pending, batch gate.
 
+  Gate: pass scripts/gate at 272cfae0 2026-12-22
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
@@ -282,3 +282,9 @@ Steps 1–3 are probes. They write only new results files and may run in paralle
 - **Requirements home.** The requirements stay in this item. `.bc-agent/AGENTS.md:23` keeps a feature's requirements in its work item; `docs/PRD.md` is product-level.
 - **Left out, one line each:** competing or vague descriptions (gap 9); description-only skills (gap 8); `bc-security-audit` and `bc-performance-guardrails` in `bc-code-review` Standards (gap 7, which waits on 321's rewrite of that paragraph); Gemini; a usage-scan script.
 - **Owner's own follow-up.** A week or two after this lands, rerun the 2026-12-21 scan on his logs, on both model families.
+
+## Outcome
+
+Every launched child now opens its core skills. `bc-durable-subagents` requires a first task line naming each core skill with its installed path (Pi: "Open every one of these files now with your read tool, before anything else, and follow them: …"; elsewhere "Before anything else, read and follow these skills: …"), and the parent checks the child's transcript for the read call before accepting. The three launchers (`bc-dispatching-parallel-agents`, `bc-subagent-driven-development`, `bc-ready-to-done`) state both forms; `bc-ready-to-done` gives each job its skill list, a self-contained review contract and worker/planner profiles that read first-line skills first; the load-reference lint is wider and fifteen bodies' pointers were triaged; the harness guide documents skill delivery per harness. Probes (dde084fc) and steps 4–8 (c7146905). Measured: Pi 54 of 54 required pairs after one named fix, Claude Code and Codex children read their skills and parents checked 3 of 3 (Claude Code after one named fix); Codex's first-line criterion is unobservable (encrypted spawn payload).
+
+Spent: 3h 34m active, 46.8M tokens, $28.96 (estimated; pi 21 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
