@@ -94,6 +94,7 @@ Support for 0.90; new 0.91 features (`tasks`, missions, schedules); private file
 - **This item changes the instructions a Pi drain launches with.** Until it lands, a Pi drain on this machine meets refused calls, so build it first, on its own. A Claude Code session does not use these tools and can build everything except the live probe.
 - Item `329-council-gets-owner-words-and-asks-questions` edits the same council launch steps and waits for this one. `324-handoff-pickup-before-pipeline-work` edits other lines of `bc-ready-to-done/body/SKILL.md`.
 - The Evidence section below is the draft as filed. Its statement that the owner's machine runs 0.90.0 was true when written and is superseded by the Why line.
+- 2026-12-22 (drain): landed at `d6e52e89`; the step stays open until the stranger run passes. The live probe refused the resume with `index: 1` that § Solution and § Testing name, so the text resumes a child of an ended workflow by its own run ID, and that form passed. A child model other than the role's own, the refusal of `model: "luna"`, and `worktree: true` on a single launch rest on the 0.91.0 package, as the results file says.
 
 ## Replan notes
 
