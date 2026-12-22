@@ -27,7 +27,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [324-handoff-pickup-before-pipeline-work](1-drafts/324-handoff-pickup-before-pipeline-work.md) | draft | — | — | a fresh session told only "continue" does not look in the project's `.handoffs/active/`, because no kernel or project instruction points there; only `/bc-hando… | 0/1 |
 
-- [Ideas](0-ideas.md): 33, no review recorded
+- [Ideas](0-ideas.md): 35, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 236
