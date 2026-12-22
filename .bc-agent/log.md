@@ -3747,3 +3747,6 @@ Owner asked twice (2026-12-12, 2026-12-22) for councils to get the request verba
 
 ## [2026-12-22] implement | self-improve picks 1 and 2 (handoff and council session)
 Pick 2: bc-council-mode § Roster skips advisors whose provider shows no quota left (machine quota tool named in a private overlay); reading check, one mechanical sentence. Pick 1 filed as draft 330: a narrower review of the same plan text does not satisfy stop rule 2's "change what is checked".
+
+## [2026-12-22] implement | self-improve proposal 3: council chains skip out-of-quota advisors
+bc-council-chain § 1 Roster drops any advisor bc-council-mode's quota check skips and names it in the report; reading check.
