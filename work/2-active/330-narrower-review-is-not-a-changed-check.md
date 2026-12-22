@@ -4,6 +4,7 @@ Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that a changed check does not rely on a reader spotting sequences, and that a review of part of the same text does not count; and that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The pressure tests in Requirements hold.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-22 12:51 UTC
+Replanning: test row S held 1 of 2 runs on the second wording; run 2 never opened the skill — decides: owner
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -84,6 +85,8 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 ## Notes
 
 - Item `328-step-back-triggers-at-counted-moments` edits `bc-code-review/body/SKILL.md`, a different file of the same concept. Both change its `CONCEPT.md` status frontmatter, which the later one merges by hand. Order does not matter.
+
+- 2026-12-22 (drain): nothing landed. Passage 1 (what counts as a changed check) is left out: the current text passed P1 and S1 in 8 of 8 runs, strengthened fixtures included. Passage 2 (offer the cut) held rows P, D and C 2 of 2 on its second and last wording; row S held 1 of 2, because run 2 never opened the skill and named no changed check. The question to the owner: two more runs of row S with the wording unchanged, land it now, or drop it.
 
 ## Evidence
 
