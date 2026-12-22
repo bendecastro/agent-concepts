@@ -9,7 +9,7 @@ Source: bc-draft-to-ready (owner grill 2026-12-22, Q10)
 Settled:
 - The owner, 2026-12-22 (Q10): the scaffold adds the pieces and prints upgrade notes; rolling it out to the owner's repositories is its own work item, coordinating with whichever sessions are live in each.
 Open questions:
-- Which projects to include beyond those found on omarchy on 2026-12-22 (cv, homeflix, riprap, manicule, bc-agent-dashboard, Scripts, omarchy-agent-quota, omarchy-good-night-theme); beelink and mac are unchecked. For bc-draft-to-ready.
+- Which of the owner's scaffolded projects to include: the list found on one machine on 2026-12-22 is in the planning run's private manifest; the owner's other machines are unchecked. For bc-draft-to-ready.
 
 ## Steps
 
