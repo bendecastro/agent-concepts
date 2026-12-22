@@ -22,7 +22,7 @@ Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: in the recorded cases one step back found whole classes of bug and a false premise that only the owner's question had surfaced → one paragraph in `bc-minimal-solution-ladder` and three sentences in `bc-code-review`'s plan check. Rejected: the pieces listed as dropped under Settled (the offered check covers wider tests; the reader's question covers the author's; the other two only track the triggers), and the council's own rejections below.
 State model: none, the change is instruction text; no stored state, writers or transitions change
 Plan review: approved in round 2 (re-reviewer · anthropic/claude-opus-5-6:medium, note applied) and round 3 (fix-verifier · anthropic/claude-sonnet-5-6:medium) 2026-12-22
-Rounds: 0 blocking reviews, 0 replans
+Rounds: 1 blocking reviews, 0 replans
 
 ## Requirements
 
@@ -91,6 +91,7 @@ Everything listed as dropped under Settled; product-level gaps (owner, Q2a); a n
 - One step, not two: each trigger is a few sentences, and they share one review. Each has its own pass or drop decision, so one failing does not hold the other.
 - Item `330-narrower-review-is-not-a-changed-check` edits `review-loops.md` in the same concept as trigger 2; order does not matter.
 - The council recommendation and planned tests below are kept as filed. Where they list more triggers or tests than Requirements, Requirements wins.
+- 2026-12-22 (drain): the second-bug trigger is in the ladder; its three rows held 2 of 2 runs each on the first wording. The sinking-assumption trigger is left out, as the step allows: the current text passed the reader row and the author row in 4 of 4 runs each, strengthened fixtures included, though one of those reader runs never opened the skill. The three-hour-test row never ran, so that case is unproven.
 
 ## Council recommendation (2026-12-22, two advisors, converged after cross-examination)
 
