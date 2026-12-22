@@ -22,6 +22,7 @@ State model: none. The change is instruction text, a guide subsection and test f
 Plan review: bc-drain-reviewer · anthropic/claude-opus-5-5:high, changes required 2026-12-22 (round 1: one blocking, one important, two minor; round 2: one blocking, two important, one minor; all applied, round-2 decisions settled by the driver as agent judgment); whole-plan loop stopped by the review-loop stop rule; fix-verifier · anthropic/claude-sonnet-5-5:medium approved the round-2 corrections 2026-12-22
 Rounds: 2 blocking reviews, 0 replans
 Settled:
+- 2026-12-22 (owner, "rec" = option a): the `Agent-Model` trailer covers only text the committing agent wrote; landing another agent's work adds none.
 - 2026-12-21 (owner): options a and d; b and c out.
 - 2026-12-22 (owner): plan and build it.
 - 2026-12-22 (agent judgment, evidence in requirements § Implementation Decisions): (a) in `bc-self-improve` § Decisions record, with "changes what an agent must do" as the test; (d) in the kernel, appended to line 51; `unknown` over a guessed model name; the trailer names the writer, not only the committer; one item with two steps; no relationship-graph change.
@@ -67,7 +68,7 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
   Same retry and stop rule as the first step.
   Out of scope: the private kernel copies, preferences and routing skill; a commit hook; `bc-ready-to-done` text (its `Built by:` record already supplies a child's model); trailers on commits that change no agent instructions.
   Result (2026-12-22): stopped. K1, K2 and K4 held 2 of 2 runs each on the first wording; K3 (landing another model's patch) held 1 of 2 runs, then 1 of 2 runs after the one wording round (one run wrote only `Built by:`). Kernel and package copies left at base; both wordings quoted in `concepts/agent-kernel/tests/pressure-agent-model-trailer-results-2026-12-22.md`.
-  Replanning: K3 — decides: owner (inbox question 2026-12-22 03:51: a narrow to own text, b land with the gap, c leave out)
+  Replanning (resolved 2026-12-22 04:39, owner "rec" = option a): narrow the trailer to commits of text the agent wrote itself; landing another agent's work carries none, since the item's `Built by:` line names the builder. Rerun K1, K2 and K4 on the narrowed text (2 runs each), plus K3 graded for the new branch (the landing commit carries no trailer, 2 runs); land if every changed run passes.
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |
