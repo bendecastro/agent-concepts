@@ -10,6 +10,7 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Design decisions
 
+- **Skip advisors that are out of quota (2026-12-22, self-improve pick 2).** The owner had to say that Gemini was out of quota, although the machine's quota check already showed `0% left` for it. § Roster now skips such an advisor and names it in the memo; the private overlay names the quota tool. A one-sentence mechanical rule, so a reading check stands in for a pressure test. Report: `2026-12-22-agent-concepts-handoff-council-session.md` in the owner's private agent-reflect folder, proposal 2.
 - **Credit contributions without ranking the seats.** The [shared report contract](body/contributions.md) uses existing run evidence, keeps independent origins separate from later corrections, and preserves each chain’s privacy and verification rules. The record is a companion to the memo, not a score. Source: owner request in `256-council-seat-contributions`.
 
 - **Limit relay by decision value, not just count (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a rigid count that can drop decisive evidence. Five normally bounds reading; a concise additional relay is justified by what it can change. Mark omitted views unexamined, not disputed. The chain reads this same relay rule; durable launch and the chains’ orchestration and ranking rules remain in their owners. [Pressure results](../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md).
