@@ -4,6 +4,8 @@ Why: when another agent session works in the same checkout, an agent's commit an
 Done when: the kernel's "Before writing to a repository" bullet covers pushing: beside another live session the agent stages by explicit path, reads which commits a push would publish before pushing, and publishes another session's commits only after that session says they are ready; the pressure test in Requirements holds; the five package copies match, and the manual copies carry the clause or the report names the ones that do not.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
+Replanning: test row H held 1 of 2 runs on the second wording — decides: owner
+Rounds: 1 blocking review, 0 replans
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -64,6 +66,9 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
   - After landing, the integrating session carries the clause into the manual copies listed in `concepts/agent-kernel/CONCEPT.md` § Manual deltas, as earlier kernel items did.
   - Done when: H, A and C hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all three); or the current kernel passed the strengthened fixtures and no text landed. The kernel is still 112 lines, the package copies match, `python3 scripts/lint.py` reports 0 ERROR, and the report names any manual copy not updated. If a row still fails after that round, land nothing and stop with `Replanning: <row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope; other kernel bullets.
+  Review: changes requested by reviewer (spec) 2026-12-22
+  Review: changes requested by reviewer (standards) 2026-12-22
+  Note 2026-12-22: nothing landed. The first wording held H, A and C in 2 of 2 runs each. Review found that it narrowed the "ask the owner first" safeguard to local work, and that with interleaved commits "push only up to your own last commit" publishes the other session's. The second wording, the one allowed round, held A, C and the new interleaved row I in 2 of 2 runs each and H in 1 of 2: that run asked the silent session twice, then stopped without committing its own fix. Nothing was published. The unlanded diff and its evidence are kept for the owner's decision.
 
 ## Schedule
 
