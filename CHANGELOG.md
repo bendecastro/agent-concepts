@@ -31,6 +31,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-durable-subagents` uses a Pi-specific first line and checks child tool calls or preload evidence, not path mentions, before accepting work.
 - `bc-dispatching-parallel-agents` names the skills each code or review track needs.
 - `bc-subagent-driven-development` gives implementers and reviewers first-line skill instructions.
+- The kernel asks agents to append an `Agent-Model:` trailer when committing instructions they wrote, not when landing another agent's patch. Agents that know only the provider can keep it and use `unknown` for the model.
 - `bc-codebase-design` now opens with a summary of interface depth and when to compare two designs.
 - `bc-self-improve` applies only what you picked. Extra conditions or reasons come back as new proposals.
 - `bc-codebase-design` compares two designs on paper before a costly-to-reverse interface or saved-data choice. The same author writes both drafts in sequence. The plan or change report records the losing design and why it lost. We dropped the separate-context rule after an authorized dry run produced drafts “sequentially in this context, not independently”.

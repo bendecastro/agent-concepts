@@ -22,7 +22,7 @@ Two gaps, then:
 Owner decision 2026-12-21 (reply "a d" to options a–d), confirmed 2026-12-22 ("4yes", plan and build it):
 
 - **(a) Apply as approved.** One paragraph in `bc-self-improve` § Decisions record: a pick acted on now says what the proposal said and nothing more; wording may be fitted to the file without changing what an agent must do; anything else is offered back to the owner as a new proposal, not written.
-- **(d) Model trailer.** One sentence appended to the kernel's "Commit by default" bullet: a commit that changes agent instructions carries `Agent-Model: <provider>/<model>` for each model that wrote the change, naming exactly what the harness states and nothing more specific, else `unknown`. The harness guide records where each harness states its model.
+- **(d) Model trailer.** One sentence appended to the kernel's "Commit by default" bullet: a commit that changes agent instructions carries `Agent-Model: <provider>/<model>` for each model that wrote the change, naming exactly what the harness states and nothing more specific, else `unknown`. The harness guide records where each harness states its model. *(Superseded 2026-12-22 by owner option a, plan.md § Settled: the trailer covers only text the committing agent wrote; landing another agent's patch unchanged adds none.)*
 
 Options b (rejected-rule tombstone check) and c (fresh review of rule diffs against the approval) were not chosen and stay out.
 
@@ -32,7 +32,7 @@ Options b (rejected-rule tombstone check) and c (fresh review of rule diffs agai
 2. As the owner, when the agent thinks my pick needs an extra condition, it asks me with a new numbered proposal instead of writing it in.
 3. As an agent applying a pick, I may fit its wording to the file's terms and grammar without being told I broke the rule; a Why line may restate the picked line's finding, and nothing else.
 4. As the owner reading `git log` on any repository with the kernel, I can see which model wrote each change to a skill, the kernel, an AGENTS/CLAUDE file or a preferences file.
-5. As a drain driver landing a builder's patch, I name the builder's model (from my launch record) for the work it wrote, and add mine only for text I wrote.
+5. As a drain driver landing a builder's patch, I name the builder's model (from my launch record) for the work it wrote, and add mine only for text I wrote. *(Superseded 2026-12-22 by owner option a, plan.md § Settled: the trailer covers only text the committing agent wrote; landing another agent's patch unchanged adds none.)*
 6. As an agent, I write the model exactly as my harness states it (an environment variable, or the name my system prompt gives), never a more specific ID I believe or guess, and `Agent-Model: unknown` when nothing names a model.
 
 ## Requirements
@@ -56,7 +56,7 @@ Draft wording (the builder may tighten, keeping R1.1–R1.4):
 Home: `concepts/agent-kernel/body/AGENT-KERNEL.md:51`, appended to the "Commit by default" bullet, so the body stays at 112 lines (`scripts/lint.py:589`: `MAX_KERNEL_LINES = 112`). Precedent: item 274 appended its sentence to an existing bullet for the same reason (`concepts/agent-kernel/tests/reading-check-exit-code-before-commit-2026-12-18.md:9`).
 
 1. Scope: a commit that changes agent instructions — a skill, the kernel, an `AGENTS.md`/`CLAUDE.md`-style instruction file, or a preferences file. Other commits are not required to carry it (carrying it is harmless).
-2. Form: a git trailer `Agent-Model: <provider>/<model>` at the end of the message, one per model that wrote text in the committed change. A child that wrote work is named from its launch record whether or not the committing agent edited it; the committing agent lists its own model only for text it wrote.
+2. Form: a git trailer `Agent-Model: <provider>/<model>` at the end of the message, one per model that wrote text in the committed change. A child that wrote work is named from its launch record whether or not the committing agent edited it; the committing agent lists its own model only for text it wrote. *(Superseded 2026-12-22 by owner option a, plan.md § Settled: the trailer covers only text the committing agent wrote; landing another agent's patch unchanged adds none.)*
 3. Source: exactly what the harness states and nothing more specific (driver decision, plan check round 2 R2-F1, agent judgment). Pi: `$PI_PROVIDER/$PI_MODEL`. Otherwise the provider plus the model name as the system prompt writes it (for example `anthropic/Opus 5.5` in Claude Code, `openai/GPT-6` in Codex). `unknown` only when nothing names a model. Never an ID the harness did not state (for example `gpt-6.1-terra` in Codex, which the prompt does not name). For a child's work, the child's model from its launch record (in this project's drains the driver already records it as `Built by:`, `concepts/bc-ready-to-done/body/source-work-items.md:98`). Rejected alternative: exact model IDs only, which would make every Claude Code and Codex trailer `unknown`.
 4. It holds when the user dictates the commit message: the trailer is appended, the message is otherwise kept.
 5. One Why clause.
@@ -64,6 +64,8 @@ Home: `concepts/agent-kernel/body/AGENT-KERNEL.md:51`, appended to the "Commit b
 Draft wording (appended to line 51):
 
 > When a commit changes agent instructions (a skill, the kernel, an `AGENTS.md`- or `CLAUDE.md`-style file, a preferences file), end its message with an `Agent-Model: <provider>/<model>` trailer for each model that wrote it: a child's from its launch record for work it wrote, and yours only for text you wrote, exactly as your harness states it and nothing more specific (Pi: `$PI_PROVIDER/$PI_MODEL`; else the provider and the model name your system prompt gives), or `unknown` when nothing names a model, never a guess. Why: the owner can then see which model changed a rule; an unapproved clause was once traced to its model only through session logs.
+
+*(Draft wording above superseded 2026-12-22 by owner option a; the landed sentence is in `concepts/agent-kernel/body/AGENT-KERNEL.md` § Commit by default.)*
 
 After the edit, `python3 scripts/kernel_package.py` restages the five package copies (`scripts/kernel_package.py:8-14`, `STAGED_COPIES`), which lint checks (`scripts/lint.py:602`).
 
@@ -86,7 +88,7 @@ Add to `## Unknowns to resolve`: Codex and Claude Code state a model family or d
 - **(d) lives in the kernel.** The incident's commit was made by a reflection run, but the owner's (d) covers every agent commit that changes rules: drains landing skill edits, ad-hoc edits of `AGENTS.md`, private preference edits. The kernel is the only body loaded in all of them, and its Git discipline section already owns commit behaviour (`AGENT-KERNEL.md:45-54`). Rejected homes: `bc-self-improve` (covers reflection edits only); `bc-prompting-agents` (loaded only when authoring instruction wording, and the incident edit did not load it); this repository's `AGENTS.md` (does not reach other repositories, including the private config where the incident happened). Agent judgment, 2026-12-22.
 - **Append, don't add a line.** The kernel is at its 112-line cap; appending keeps the cap, as item 274 did. Raising the cap was rejected: a cap change is a separate deliberate decision for one clause. Agent judgment.
 - **What the harness states, never more specific; `unknown` over a guess.** A model's belief about its own name is unreliable, and a wrong name is false evidence the owner would trust. A name the harness states (even a family or display name) is evidence; a more specific ID the model infers is not. `unknown` keeps the trailer honest where nothing names a model. Agent judgment (driver, plan check round 2 R2-F1); rejected: exact IDs only, which would make every Claude Code and Codex trailer `unknown`.
-- **The writer, not the committer.** The owner asked to see "which model made a change". A driver landing a builder's patch names the builder (from `Built by:`); if it also wrote part of the change, both. Agent judgment, following the owner's words.
+- **The writer, not the committer.** The owner asked to see "which model made a change". A driver landing a builder's patch names the builder (from `Built by:`); if it also wrote part of the change, both. Agent judgment, following the owner's words. *(Superseded 2026-12-22 by owner option a, plan.md § Settled: the trailer covers only text the committing agent wrote; landing another agent's patch unchanged adds none.)*
 - **No `relationships.json` change.** See § Relationship accounting.
 - **One item, two steps.** (a) and (d) could ship separately, but they come from one owner decision with one outcome (the owner controls and can trace rule changes), each is a few lines, and the project's batch rule lands small items together with one gate and one review (`AGENTS.md` § Test, "Batch small items"). Splitting would need a new number from the main checkout. Agent judgment.
 

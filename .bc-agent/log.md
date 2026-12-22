@@ -3718,3 +3718,14 @@ Pi reached 54/54 always-on pairs after sharpening its line for the Opus retry. C
 
 ## [2026-12-22] test | 322 · launcher forms and parent checks
 All three launchers state both harness forms. Requiring call evidence instead of path counts took Claude Code parent checks from 2 of 3 to 3 of 3; two children returned both skills.
+## [2026-12-22] implement | agent-kernel writer attribution (item 323)
+The owner narrowed `Agent-Model:` to instructions the committing agent wrote. K1–K4 each held 2 of 2 runs, including two unchanged landings without trailers. Six manual copies still need updating.
+
+## [2026-12-22] test | agent-kernel nameless harness (item 323)
+K5 stopped before execution: the frozen kernel itself names GPT-6 in an example. The unknown fallback remains untested.
+
+## [2026-12-22] test | agent-kernel unknown fallback (item 323)
+K5 held 1 of 2 runs after excluding the kernel example and tool names from model identification. The second commit used `openai/unknown` instead of `unknown`.
+
+## [2026-12-22] tune | agent-kernel model fallback (item 323)
+The provider can be known even when the model is not. Changed only the fallback clause and regenerated all five copies. K5 rose from 1 of 2 to 2 of 2 runs; K4 held 2 of 2.

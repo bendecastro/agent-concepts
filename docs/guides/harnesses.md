@@ -42,6 +42,17 @@ Use a manual instruction source **instead of** the package. A delta is a shorten
 
 For a marked block, run `npx -y agent-concepts@<version> kernel install <file>` (or `kernel remove <file>`), with the version the README's Install section pins (the bin ships from 0.5.1); the npm package's bin runs `packages/agent-kernel/install.py` beside its packaged `AGENT-KERNEL.md`, so it needs Node.js and Python 3.9 or later (not Windows) but no checkout; a missing parent folder is created. From a checkout, run `install.py` directly, keeping it and `AGENT-KERNEL.md` together. The installer appends the block, or prepends it if there is no final newline, leaving other bytes unchanged. Leave marker lines to the installer: malformed or duplicate markers cause it to refuse the edit.
 
+### Where the harness names your model
+
+For the `Agent-Model:` trailer on instructions you wrote, use the name the harness gives you. Use `unknown` only if it gives none.
+
+| Harness | Source | Checked 2026-12-22 |
+| --- | --- | --- |
+| Pi | `$PI_PROVIDER/$PI_MODEL` in each Bash command identifies the selected model, not an upstream router's choice. | Both set on 1.10.0. Documented in `docs/environment-variables.md` on 1.10.0 and 1.11.0, introduced in 0.82.0. |
+| Claude Code | The system prompt says “You are powered by the model named Opus 5.5.” Use `anthropic/Opus 5.5` in that case. | One `claude -p` run on 2.1.353 reported that sentence. No model variable in Bash with Pi variables unset. Whether the prompt also states an exact ID is unchecked. |
+| Codex | The base instructions say “You are Codex, an agent based on GPT-6.” Use `openai/GPT-6`, not the configured ID in `$CODEX_HOME/config.toml`, which `-m` can override. | On 0.177.1, `codex debug prompt-input -c model=gpt-6.1-terra hi` rendered that sentence, not the configured ID. No model variable in the shell. |
+| OpenCode, Grok, Muse and others | Unchecked | — |
+
 ## Compatibility matrix
 
 The shared bus is `~/.agents/skills/`, the folder that several agent programs read. This matrix covers skill discovery, not kernel installation.
@@ -127,6 +138,7 @@ The [launch contract](../../concepts/bc-durable-subagents/body/SKILL.md#what-eve
 
 ## Unknowns to resolve
 
+- Codex and Claude Code give a family or display name in session. How to verify the configured model ID from that name remains open.
 - Whether Gemini has a durable skills directory worth symlink-deploying.
 - Grok/Composer auto-invocation pressure runs for discipline concepts (discovery verified 2026-07-04; gate adherence not yet re-tested on these harnesses).
 - Muse user-rules load was installed 2026-11-02; a live session recap/`git` clash pressure run has not been done.
