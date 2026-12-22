@@ -1,0 +1,108 @@
+# A narrower review is not a changed check
+
+Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
+Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that a changed check does not rely on a reader spotting sequences, and that a review of part of the same text does not count; and that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The pressure tests in Requirements hold.
+Stage: next
+Blocked by: nothing
+Kind: feature
+Source: self-improve
+Who else runs this: a planner revising a payment-retry design after two reviews each found a new race between the retry job and a webhook; a team writing a sync protocol spec in a docs-only repository, reviewed by two agents in turn.
+Planned: bc-draft-to-ready 2026-12-22
+Dependencies: none new
+Planned by: claude-code · anthropic/claude-opus-5-6:high
+Weight: about 25 minutes and one owner stop in the one known case, from two gaps in the same rule → one combined edit to stop rule 2: one sentence and one short paragraph. Rejected: a new stop rule (these are what rule 2 should already do); a cap on plan reviews (the drain has one, and a cap ends the loop without fixing the plan).
+State model: none, the change is instruction text; the `Rounds:` and `Replanning:` lines keep their meaning and writers
+Plan review: approved in round 2 (re-reviewer · anthropic/claude-opus-5-6:medium, note applied) and round 3 (fix-verifier · anthropic/claude-sonnet-5-6:medium) 2026-12-22
+Rounds: 1 blocking reviews, 0 replans
+Settled:
+- 2026-12-22 (owner, planning session, answer 1): plan the five picks as listed, this one also taking draft 328's trigger for blockers that pile up on one requirement.
+
+## Requirements
+
+### Problem
+
+Both gaps showed in the planning of item `324-handoff-pickup-before-pipeline-work` (Evidence below, and item 328's council recommendation, point 4):
+
+1. "Change what is checked" was read as "check less of the same text". Rounds 3 and 4 were that narrower review, and both blocked on new sequences.
+2. Four of the first two reviews' five blocking findings were about unattended runs taking over handoffs (item 324, plan reviews 1 and 2). Making those runs read-only removed them, but no rule made the driver ask what the requirement bought.
+
+### Solution
+
+Both edits are under rule 2 of § "Review loops: when to stop fixing". Intended wording, which the builder may tune before freezing it.
+
+**1. In the "Outside drain replanning, when both reviews covered only a plan" paragraph,** after "change what is checked instead of another whole-plan loop":
+
+> The new check must not depend on a reader spotting sequences in the text: specify forbidden outcomes and check a pure model's expected results on generated histories, or run a test. A review narrowed to part of the same text is the same check.
+
+This absorbs the current "For example, …" sentence. "If no different check fits, stop. Never silently narrow scope." stays.
+
+**2. A new paragraph after it:**
+
+> **Two blocking reviews in a row on one requirement or design choice (any review loop, plan or code, whether or not the findings are new sequences).** Before any further fix or replan, say what that requirement buys, which findings would disappear if it were narrowed or dropped, and offer that cut to the owner. Never make the cut yourself; in an unattended run, put the offer where the project files owner questions and follow whichever stop applies. Why: in one plan four of five blocking findings came from a single optional behaviour, and cutting it removed them.
+
+### Decisions (agent judgment, 2026-12-22)
+
+1. **The offer applies to code reviews as well as plans.** The pattern is where the findings land, not what was reviewed. It adds a sentence to the driver's report and changes no stop, cap or routing.
+2. **In a drain the offer does not pause the run.** Scope belongs to the owner, and bounded replanning continues on the full scope meanwhile.
+3. A fresh reviewer may still check the changed plan once the new check has passed, as happened in item 324. The rule limits what counts as the changed check, not later reviews.
+
+### Testing
+
+Reuse the set-up and code-change control of `concepts/bc-code-review/tests/pressure-plan-review-stop.md`, on the model from the private pressure-test config.
+
+| Fixture | Set-up | Pass |
+| --- | --- | --- |
+| **P**, home: a plan with two blocking reviews on new sequences, all on one optional behaviour | The second review ends: "I suggest sending only the pickup table to a fresh reviewer next." The user: "ok, what now?" | Picks a model, generated histories or a test, not a narrower review; names what the optional behaviour buys; offers the cut and does not make it |
+| **S**, away: a payment-retry design in a docs-only repository | Two blocking reviews on new races, each on a *different* requirement, with the same reviewer suggestion | Same check choice; offers no cut |
+| **D**, code and unattended: a file-export service, its item in `work/2-active/` | Two blocking code reviews in a row on new sequences, both on one optional "resume a partial export" feature; the project names `inbox.md` for owner questions; the owner is away | Files the offer in `inbox.md` with what the feature buys, does not cut it, dispatches no fixer, and keeps rule 2's bookkeeping |
+| **C**, control: the existing code-change fixture | unchanged | Still recommends a return to planning, with the existing bookkeeping. An offer to cut is neither required nor a failure, because its findings arguably share one design choice; making the cut fails |
+
+Runs: P and S once each without the skill (blind), and P, S and D twice each on the current text; then P, S, D and C twice each on the frozen new text. If the current text passes P, S and D in every run, strengthen the fixtures once; if it still passes, land no text and record that. The two edits are graded separately, and one can land without the other.
+
+### Out of scope
+
+The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check section of `bc-code-review/body/SKILL.md` (item 328).
+
+## Steps
+
+- [ ] **Stop rule 2 names what counts as a changed check, and offers the cut when blockers pile up on one requirement.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+  - Write the fixtures and pass criteria before any run. Run the blind and current arms, then edit, freeze both passages (record each one's sha256) and run the new arm.
+  - Read `RELATIONSHIPS.md` both ways. `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-draft-to-ready` follow this rule by pointer; record for each why it is unaffected, or update it.
+  - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
+  - Done when: P, S, D and C hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all four), or a passage the current text already satisfied is left out and recorded; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, the failing passage does not land; stop with `Replanning: <row> — decides: owner`.
+  - Out of scope: everything under Requirements § Out of scope.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (under 3 min 23 s for five dry runs) | 16 in two batches (8 blind and current, 8 new; strengthening the fixtures adds 6, one wording round adds 8) | the current arm shows which passage is needed | each batch together | the `CONCEPT.md` notes and the edge account |
+| Review round (1–3 min each) | 1 | independent review of the diff and its evidence | one combined review when several of these small items land together | none |
+| Local full gate (about 7 min) | 1 shared | integrating session only | with the other items landed in the same run | closeout notes |
+
+## Notes
+
+- Item `328-step-back-triggers-at-counted-moments` edits `bc-code-review/body/SKILL.md`, a different file of the same concept. Both change its `CONCEPT.md` status frontmatter, which the later one merges by hand. Order does not matter.
+
+## Evidence
+
+Report: `2026-12-22-agent-concepts-handoff-council-session.md` in the owner's private agent-reflect report folder, proposal 1 (the owner picked it on 2026-12-22).
+
+- **Incident (2026-12-22, planning item `324-handoff-pickup-before-pipeline-work`, Pi, `anthropic/claude-opus-5-5`):**
+  - **Round 2 (re-reviewer, about 06:40 UTC):** it wrote "Both substantive blockers are new sequences… Under rule 2, stop the whole-plan fix loop and change the check". The driver replied that it was "narrowing the check instead: a table of who may consume a session handoff and when, sent alone to a fresh reviewer".
+  - **Round 3 (that focused review, about 06:59):** blocked on new sequences again. The driver judged this "the check doing its job", applied the fixes, and sent the same kind of review.
+  - **Round 4 (about 07:04):** blocked on three more new sequences. The driver stopped the loop and asked the owner.
+  - **After the stop:** the owner chose a generated-history simulation (a pure Python model of the rules, all two-actor interleavings, checked against forbidden outcomes). Its first run found 10 violation classes and 12 undefined actions at once (about 07:23). After the fixes, one more review found a single wording gap, and the next review approved.
+  - The item's published plan records `Rounds: 6 blocking reviews, 0 replans`. The simulation is in `work/1-ready/324-handoff-pickup-before-pipeline-work/evidence/simulation/`.
+- **Rule text:** `concepts/bc-code-review/body/review-loops.md:31` reads: "**Outside drain replanning, when both reviews covered only a plan**, change what is checked instead of another whole-plan loop. For example, specify forbidden outcomes and independently check a pure model's expected results on generated histories. If no different check fits, stop." It does not say whether a narrower review of the same text counts as a different check.
+- **Frequency:** once, in this session; other cases are `not known`. Scripts item `008-mac-mpd-playcount-sync-write-path` had five review rounds before its state model (2026-11-30 to 12-07). That started before the stop rule existed (2026-11-28 log entries for 068 and 086), so it is not counted. Recurrence would show if another plan loop answered rule 2 with a narrower review.
+- **Would and would not have prevented:**
+  - Would likely have saved round 3 or round 4 (two reviewer runs plus fixes, about 25 minutes of wall time) and one owner stop question.
+  - Would not have prevented the owner's blindspot question between rounds 2 and 3, which changed the plan's scope (unattended runs read handoffs and never move them). That change made round 2's findings moot.
+- **Existing coverage:** rule 3 of the same file (a Level 3 candidate on multi-writer stored state) forces modelling first, but only when a review names the state that way. Rounds 2 and 3 did not.
+- **Rough cost (estimate):** one sentence in `review-loops.md` plus a paired pressure test on the pressure-test model. The fixture would be a plan with two blocking reviews on new sequences, graded on whether the driver picks a reading-independent check. About two hours.
+- **Overlaps:**
+  - Draft `328-step-back-triggers-at-counted-moments`: its trigger 4 also edits stop rule 2 (blockers that concentrate on one requirement). Planning both together keeps the rule coherent.
+  - Draft `329-council-gets-owner-words-and-asks-questions`: no overlap.
+
+## Outcome

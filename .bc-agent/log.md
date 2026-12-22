@@ -3750,3 +3750,6 @@ Pick 2: bc-council-mode § Roster skips advisors whose provider shows no quota l
 
 ## [2026-12-22] implement | self-improve proposal 3: council chains skip out-of-quota advisors
 bc-council-chain § 1 Roster drops any advisor bc-council-mode's quota check skips and names it in the report; reading check.
+
+## [2026-12-22] implement | planned drafts 326, 327, 328 and 330; 329 waits for the owner
+Survey-mode planning. 327 (pi-subagents 0.91 calls), 326 (staging and pushing beside another session), 330 (what counts as a changed check, offer the cut) and 328 (cut to two triggers; its blocker trigger moved to 330) passed independent plan review and are ready. 329 stopped after three blocking reviews on questions from council chains and holds a `Replanning:` line for the owner's choice.
