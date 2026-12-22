@@ -81,6 +81,7 @@ same meaning.
 - **manifest** — the run folder's list of tracks: who does each, where its artifact goes, and what happened to it.
 - **artifact** — the file a subagent writes its result to as it goes; the durable record of that result.
 - **packet** — the written task given to a subagent: scope, goal, limits, evidence wanted and output format.
+- **session handoff** — a document `bc-handoff` writes, on the owner's request, so a later session can continue one piece of work; it waits in the project's `.bc-agent/handoffs/active/` until a session picks it up. _Avoid_: bare "handoff" for this, which other skills use for a builder's report, a subagent's patch or a plan going to the queue.
 - **driver** — the agent that runs a drain: it claims tickets, sends them to workers and reviewers, and does the landing (bc-ready-to-done).
 - **orchestrator** — a skill the owner starts that runs a sequence of other skills, such as bc-draft-to-ready or bc-ready-to-done.
 - **council** — a group of read-only advisors whose findings the parent weighs.
