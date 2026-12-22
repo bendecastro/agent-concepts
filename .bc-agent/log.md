@@ -3738,3 +3738,6 @@ Added an optional staged-file check that shares lint’s private denylist and bl
 
 ## [2026-12-22] implement | item 324 planned and moved to ready
 Session handoffs move to a git-ignored `.bc-agent/handoffs/` with a script, a root `AGENTS.md` bullet and pipeline start checks; unattended runs read and never move them. Six blocking plan reviews, then a generated-history simulation of the pickup rules (kept under the item's `evidence/`) and an approving re-check.
+
+## [2026-12-22] ingest | draft 328 step-back triggers (council)
+Owner asked for structure that prompts out-of-the-box thinking; a scout mined past step-back questions and a two-advisor council converged on counted triggers in existing skills (recurrence to class, class-wide regression tests, plan premise from author and reader, concentrated blockers, self-improve staleness). Filed as draft 328 with owner answers 1a 2a 3a.
