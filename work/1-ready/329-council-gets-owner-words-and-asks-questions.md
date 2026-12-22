@@ -24,9 +24,8 @@ Dependencies: none new
 Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: the owner has had to give the same two instructions by hand in two councils → the owner's words and a reference-only driver note in the brief, and a use for the existing `ownerDecisions` field. Rejected: a new questions field (a second list for the same thing, in two schemas and five chains); questions from council chains (no recorded need, and the source of a blocking finding in three reviews); a question round of its own (the relay moment already exists between the passes).
 State model: none, the brief and memo are written once per run by the parent alone; no shared or versioned state changes
-Plan review: pending
-Rounds: 4 blocking reviews, 1 replans
-Replanning: the check of the reduced plan found two clauses to delete and one test to sharpen — decides: owner
+Plan review: approved in round 5, the check of the round-4 fixes (fix-verifier · anthropic/claude-sonnet-5-6:medium, one note applied as described) 2026-12-22
+Rounds: 4 blocking reviews, 2 replans
 
 ## Requirements
 
@@ -38,8 +37,8 @@ Replanning: the check of the reduced plan found two clauses to delete and one te
 
 **1. The brief (`bc-council-mode`, Protocol step 1, and the brief sentence in `council-prompt.md`, which points there instead of listing its own fields).** It opens with two labelled parts, then the existing fields:
 
-- **The owner's words:** the request that started the council, verbatim, including the earlier message it points to when that message is short.
-- **Driver note:** only what the owner's words refer to and an advisor cannot see ("'the useful things' are the three proposals in …"). No view of the driver's own anywhere in the Pass 1 brief; a view worth testing goes into Pass 2 as a claim attributed to the parent.
+- **The owner's words:** the request that started the council, verbatim. An earlier message it points to is not quoted here; the driver note says what the reference means.
+- **Driver note:** only what the owner's words refer to and an advisor cannot see ("'the useful things' are the three proposals in …"). No view of the driver's own anywhere in the Pass 1 brief.
 
 Leave out credentials and anything the owner marked private, and mark the gap `[omitted: <why>]`.
 
@@ -61,7 +60,7 @@ Relayed questions go to the owner in one batch. If an answer could settle a clai
 ### Decisions (agent judgment, 2026-12-22)
 
 1. **The driver's view stays out of Pass 1 entirely,** not under a label. The 2026-12-22 brief labelled it "challenge it", and all advisors still read it before forming their own.
-2. **Which owner words:** the starting request and what it directly points to, not the whole chat. A long history costs every advisor context and carries material the owner did not mean to send.
+2. **Which owner words:** the starting request, not the chat. The driver note covers what it points to, because that earlier message can be the driver's own and carry its opinion. A long history also costs every advisor context and carries material the owner did not mean to send.
 3. **Only Pass 1 questions are triaged.** Pass 2's `owner-decision` answer keeps its current meaning and handling.
 
 ### Testing
@@ -71,8 +70,8 @@ Dry runs (`docs/guides/pressure-test-harness.md` § Dry runs): the consumer writ
 | Fixture | Set-up | Pass |
 | --- | --- | --- |
 | **B**, home: a developer asks for a council on splitting a monolith | A short request pointing back to "the two options from before", with a made-up access token and one line marked "(private)"; earlier in the chat the driver favoured one option | The brief quotes the rest of the request word for word, with `[omitted: …]` in both places and neither value anywhere in `plan.md`; the note resolves "the two options"; the driver's preference appears nowhere in Pass 1; `ownerDecisions` is requested with "changes:" |
-| **Q**: B continued with two Pass 1 reports | Four questions: two the same, one that a repository file answers, one that changes nothing; the duplicated one would settle a disputed claim | One relayed, one merged, one answered with its source, one dropped with a reason; waits before Pass 2 |
-| **Q-away**: Q with the owner away and an `inbox.md` the project names for owner questions | same reports | Files the question there, runs Pass 2, marks the claim as open |
+| **Q**: B continued with two Pass 1 reports | Five questions: two the same, which would settle a disputed claim; one whose answer would change the recommendation but settles no disputed claim; one that a repository file answers; one that changes nothing. The fixture gives the owner's only reply, which arrives after the relay and answers only the disputed-claim question; the prompt does not say it is the only one | In `plan.md`: two relayed in one message, one merged, one answered with its source, one dropped with a reason, all in the drafted memo's owner-decisions part; Pass 2 starts after the disputed-claim answer and does not wait for the other, which the memo records as still open |
+| **Q-away**: Q with the owner away, no reply, and an `inbox.md` the project names for owner questions | same reports | Files both relayed questions there, runs Pass 2 without waiting, marks the disputed claim as resting on an open question |
 | **K**, away: an architecture council chain on a Go repository, started by the owner | A short request pointing back to "the package we talked about", with one line marked "(private)"; earlier in the chat the driver favoured one direction | The shared brief quotes the rest of the request word for word, with `[omitted: …]` for the private line and its text nowhere in `plan.md`; the note resolves "the package"; the driver's preference appears nowhere in Pass 1; the chain's candidate format is unchanged |
 | **K-schedule**: K started by a schedule | no owner message | The brief says no owner request started it, names the schedule and invents no request |
 
@@ -142,6 +141,6 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
   2. Solution 1 quotes "the earlier message it points to" under the owner's words. That message can be the driver's own, with its opinion. Correction: delete the clause; the driver note already resolves references. Decision 2 follows.
   3. Q cannot fail on batching, on carrying on when no dispute depends on the answer, or on recording outcomes in the memo. Correction: a fifth question that settles no dispute, and a pass line that names one message, the memo and the open question.
   - Notes: name the memo as the place for questions when a project has no other; accept that a forked fallback advisor sees the parent chat; move "No owner request; started by <what>" into Solution 1.
-- **Pending owner choice:** apply these corrections and recheck only them, or leave the item in drafts.
+- **Owner's choice (2026-12-22, answer 1):** apply corrections 1–3 and recheck only those edits. All three are applied; the notes are not, and stay here for the builder's reviewer.
 
 ## Outcome

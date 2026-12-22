@@ -3756,3 +3756,6 @@ Survey-mode planning. 327 (pi-subagents 0.91 calls), 326 (staging and pushing be
 
 ## [2026-12-22] implement | item 329 cut to direct councils
 The owner cut questions from council chains, which now only pass on the owner's words. A fresh review of the smaller plan blocked on three other points, recorded in the item for the owner.
+
+## [2026-12-22] implement | item 329 planned and ready
+The owner approved three fixes from review 4 (no driver view in Pass 2, no quoted earlier message, a sharper question test); the recheck approved them. It waits for 327.
