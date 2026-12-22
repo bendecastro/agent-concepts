@@ -49,7 +49,7 @@ For the `Agent-Model:` trailer on instructions you wrote, use the name the harne
 | Harness | Source | Checked 2026-12-22 |
 | --- | --- | --- |
 | Pi | `$PI_PROVIDER/$PI_MODEL` in each Bash command identifies the selected model, not an upstream router's choice. | Both set on 1.10.0. Documented in `docs/environment-variables.md` on 1.10.0 and 1.11.0, introduced in 0.82.0. |
-| Claude Code | The system prompt says “You are powered by the model named Opus 5.5.” Use `anthropic/Opus 5.5` in that case. | One `claude -p` run on 2.1.353 reported that sentence. No model variable in Bash with Pi variables unset. Whether the prompt also states an exact ID is unchecked. |
+| Claude Code | The system prompt says “You are powered by the model named Opus 5.5. The exact model ID is claude-opus-5-5.” Use the exact ID it states: `anthropic/claude-opus-5-5`. | One `claude -p` run on 2.1.353 reported the display name; a second on 2026-12-22 quoted both sentences. No model variable in Bash with Pi variables unset. |
 | Codex | The base instructions say “You are Codex, an agent based on GPT-6.” Use `openai/GPT-6`, not the configured ID in `$CODEX_HOME/config.toml`, which `-m` can override. | On 0.177.1, `codex debug prompt-input -c model=gpt-6.1-terra hi` rendered that sentence, not the configured ID. No model variable in the shell. |
 | OpenCode, Grok, Muse and others | Unchecked | — |
 
