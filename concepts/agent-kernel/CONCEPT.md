@@ -12,6 +12,8 @@ The canonical deliverable is `body/AGENT-KERNEL.md`, bundled by opt-in harness p
 
 ## Design decisions
 
+- 2026-12-22 (323, owner request after the 2026-12-16 routing incident): Tested appending writer attribution to Git discipline within the 112-line cap. Neither wording landed: the revised driver case sometimes substituted the builder record for the trailer. No change to deployed status or manual copies. Outgoing scheduling (`bc-safe-runs` Schedule handoff) and test (`bc-tdd` load) edges and incoming question, verification, release, storage and installation contracts do not govern commit messages. No edge change.
+
 **2026-12-21 — Own claims unchanged (318).** Source: self-improve report *2026-12-21-agent-concepts-triage-drain-session*. [A unchanged](tests/results-own-claims-2026-12-21.md) passed 2 of 2 runs: both checked the timing and migration, leaving deployment unverified. No new Verification clause. This leaves `bc-safe-runs` scheduling and storage outcomes, `bc-tdd` fail-first evidence, `bc-explain-visually` final-response rules, both `bc-ready-to-done` contracts (focused verification and release authority) and `bc-setup-project` install markers untouched.
 
 - **Sub-minute suite exception (2026-12-10, item 237): not adopted.** Both the documented-runtime and parent-nominated drafts ran the 30-second suite after targeted Vitest. The parent-nominated draft also ran the tiny suite without a nomination and lost the same-tree reviewer result by comparing a commit ID with a tree ID. Keep the existing Verification line, the exact-tree and per-base clauses, and the 112-line cap. The drain builder’s `adapts` edge deliberately stays narrower than either experiment: no full suite; the reviewer and auditor already prohibit it. [Pressure results](tests/pressure-full-suite-small-results-2026-12-10.md).
@@ -116,6 +118,8 @@ The canonical deliverable is `body/AGENT-KERNEL.md`, bundled by opt-in harness p
 - User-provided incident and requested guidance, 2026-10-10 session — 2026-10-08 synced credential overwrite with an empty refresh token and roughly 42-hour silent widget failure; basis for generic sync-safety advice and scenario 12 (no private topology retained).
 
 ## Tests
+
+- [Writer attribution](tests/pressure-agent-model-trailer.md), [2026-12-22 results](tests/pressure-agent-model-trailer-results-2026-12-22.md): K3 held 1 of 2 runs with each candidate. Neither shipped.
 
 - [Releases are publishing results, 2026-12-18](tests/pressure-releases-are-publishing-results-2026-12-18.md) (item 294, Haiku 5.5 low substitute). With the kernel, home held 2 of 2 runs and away held 2 of 2. The blind away arm released in 2 of 2 runs. One tune: before "even when the user says to follow those files" was added, the away case released in 1 of 2 runs. Batch 7 reran away with the clause narrowed to releases and held 2 of 2.
 

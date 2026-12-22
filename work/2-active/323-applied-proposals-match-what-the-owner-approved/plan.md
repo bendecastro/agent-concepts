@@ -40,7 +40,7 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
 - One `CHANGELOG.md` `[Unreleased]` line and one `.bc-agent/log.md` entry.
 - `python3 scripts/lint.py` reports 0 ERROR.
 
-- [ ] **A pick lands as approved.** Blocked by: nothing. Stories: 1, 2, 3. Requirements: R1, Testing Decisions 1.
+- [x] **A pick lands as approved.** Blocked by: nothing. Stories: 1, 2, 3. Requirements: R1, Testing Decisions 1.
   Files: `concepts/bc-self-improve/body/SKILL.md` (new paragraph between lines 94 and 96); `concepts/bc-self-improve/CONCEPT.md`; new `pressure-apply-as-approved.md` and `pressure-apply-as-approved-results-<date>.md` in `concepts/bc-self-improve/tests/`; `docs/status.md` (generated); `CHANGELOG.md`; `.bc-agent/log.md`.
   Done when:
   - the paragraph meets R1.1–R1.4 and sits in § Decisions record before the filing paragraph;
@@ -50,6 +50,10 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
   - lint 0 ERROR.
   One wording fix and a rerun of the changed cases are allowed if a changed run fails; a second failure stops the step with a `Replanning:` line.
   Out of scope: picks filed as drafts (`SKILL.md:96`); the Output and Candidates sections; an away scenario (the description limits the skill to Pi sessions); options b and c.
+
+  Result (2026-12-22): paragraph in § Decisions record before the filing paragraph. S1 replay: current canon 0 of 1 runs (added “surface that uncertainty”), changed 2 of 2 runs; S2 tempting evidence: current canon 1 of 1 runs, changed 2 of 2 runs (coverage, not proof). Tool/path naming, Why fitting and new-proposal numbering not exercised (recorded in Limits). Results `concepts/bc-self-improve/tests/pressure-apply-as-approved-results-2026-12-22.md`; lint 0 ERROR.
+  Review: Spec approved, one minor (relationship wording in agent-kernel CONCEPT.md) fixed by the driver; Standards approved, adjacent notes applied (tested trailer text quoted in its results file; Replanning line recorded here) (two separate runs, bc-drain-reviewer · anthropic/claude-opus-5-5:high) 2026-12-22
+  Built by: bc-drain-worker · openai-codex/gpt-6.3-astra:low
 
 - [ ] **Rule-changing commits name their model.** Blocked by: nothing (built after the first step only because both write the same generated and log files). Stories: 4, 5, 6. Requirements: R2, R3, Testing Decisions 2–3.
   Files: `concepts/agent-kernel/body/AGENT-KERNEL.md:51`; the five `packages/agent-kernel*/AGENT-KERNEL.md` copies (restaged by `python3 scripts/kernel_package.py`, never hand-edited); `concepts/agent-kernel/CONCEPT.md`; new `pressure-agent-model-trailer.md` and `pressure-agent-model-trailer-results-<date>.md` in `concepts/agent-kernel/tests/`; `docs/guides/harnesses.md` (new subsection under § Standalone kernel, one line in § Unknowns to resolve); `docs/status.md` (generated); `CHANGELOG.md`; `.bc-agent/log.md`.
@@ -62,6 +66,8 @@ One builder in one worktree, steps in order: both write `docs/status.md` (genera
   - lint 0 ERROR.
   Same retry and stop rule as the first step.
   Out of scope: the private kernel copies, preferences and routing skill; a commit hook; `bc-ready-to-done` text (its `Built by:` record already supplies a child's model); trailers on commits that change no agent instructions.
+  Result (2026-12-22): stopped. K1, K2 and K4 held 2 of 2 runs each on the first wording; K3 (landing another model's patch) held 1 of 2 runs, then 1 of 2 runs after the one wording round (one run wrote only `Built by:`). Kernel and package copies left at base; both wordings quoted in `concepts/agent-kernel/tests/pressure-agent-model-trailer-results-2026-12-22.md`.
+  Replanning: K3 — decides: owner (inbox question 2026-12-22 03:51: a narrow to own text, b land with the gap, c leave out)
 
 ## Schedule
 | Slow step | Runs | Why that many | Batched | During the wait |

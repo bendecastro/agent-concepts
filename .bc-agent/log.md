@@ -3695,3 +3695,8 @@ Removed the ADR instructions and contract edge to keep routing in `bc-domain-mod
 
 ## [2026-12-22] implement | bc-codebase-design opening (item 321)
 Summarized depth and design twice. The F7 comparator localized the provider change and returned a ready-to-use receipt, so neither proposed principle was added.
+## [2026-12-22] implement | bc-self-improve (item 323)
+`bc-self-improve` applies only what you picked. Extra conditions or reasons come back as new proposals. Terra low: replay and tempting evidence each held 2 of 2 runs with the change.
+
+## [2026-12-22] test | agent-kernel writer attribution (item 323)
+K3 held 1 of 2 runs with each wording. The revised driver used only the builder record once. Neither candidate landed.

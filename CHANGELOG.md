@@ -12,6 +12,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Changed
 
 - `bc-codebase-design` now opens with a summary of interface depth and when to compare two designs.
+- `bc-self-improve` applies only what you picked. Extra conditions or reasons come back as new proposals.
 - `bc-codebase-design` compares two designs on paper before a costly-to-reverse interface or saved-data choice. The same author writes both drafts in sequence. The plan or change report records the losing design and why it lost. We dropped the separate-context rule after an authorized dry run produced drafts “sequentially in this context, not independently”.
 - `bc-prd-drafting` carries that comparison into Implementation Decisions without reopening settled choices.
 - The `bc-prd-drafting` install pack now includes `bc-codebase-design`; the `bc-to-spec` pack includes both.
