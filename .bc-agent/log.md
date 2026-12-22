@@ -3729,3 +3729,6 @@ K5 held 1 of 2 runs after excluding the kernel example and tool names from model
 
 ## [2026-12-22] tune | agent-kernel model fallback (item 323)
 The provider can be known even when the model is not. Changed only the fallback clause and regenerated all five copies. K5 rose from 1 of 2 to 2 of 2 runs; K4 held 2 of 2.
+
+## [2026-12-22] implement | self-improve picks 3 and 4 (drain and release session)
+The stranger driver's early finish accepts pi-subagents 0.91.0, whose launch and notify events replayed as fully tracked from the 0.18.0 release run; the harness guide names `codex debug prompt-input` as the first Codex discovery check. Report: owner's agent-reflect folder, 2026-12-22-agent-concepts-drain-release-session.md.

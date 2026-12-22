@@ -264,6 +264,7 @@ with open("prompts.txt", "w") as prompts:
 
 @pytest.mark.parametrize("version,status,last,has_report,fast", [
     ("0.90.0", "completed", "C", True, True),
+    ("0.91.0", "completed", "C", True, True),
     ("0.90.0", "unsupported", "C", True, False),
     ("0.90.0", "duplicate", "C", True, False),
     ("unknown", "completed", "C", True, False),

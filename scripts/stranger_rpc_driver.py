@@ -41,10 +41,10 @@ def assistant_text(message):
 def supported_install(box):
     # The clean stranger harness installs both packages under the sandbox root.
     try:
-        for package, version in (("cli/node_modules/@earendil-works/pi-coding-agent", "1.6.1"),
-                                 ("home/.pi/agent/npm/node_modules/pi-subagents", "0.90.0")):
+        for package, versions in (("cli/node_modules/@earendil-works/pi-coding-agent", {"1.6.1"}),
+                                  ("home/.pi/agent/npm/node_modules/pi-subagents", {"0.90.0", "0.91.0"})):
             manifest = json.loads((box / package / "package.json").read_text())
-            if not isinstance(manifest, dict) or manifest.get("version") != version:
+            if not isinstance(manifest, dict) or manifest.get("version") not in versions:
                 return False
     except (OSError, ValueError):
         return False
