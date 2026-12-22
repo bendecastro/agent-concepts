@@ -5,7 +5,9 @@ description: Shared vocabulary for designing deep modules. Use when designing or
 
 # Codebase Design
 
-Before settling a costly-to-reverse interface or saved-data layout, read [Design twice](design-twice.md).
+Hide hard work behind a small interface. Before settling a costly-to-reverse interface or saved-data layout, compare two designs: read [Design twice](design-twice.md).
+
+Design twice comes from Ousterhout (2018); judge the code in front of you; never cite a school as an argument.
 
 ## Glossary
 

@@ -3692,3 +3692,6 @@ F6 before ADR clarification: PRD home, no approval and scoped exception each hel
 F6 waiver held 2 of 2 runs. Below-bar held 0 of 2 runs, then 2 of 2 runs after asking what would puzzle a reader. Regression checks: home 2 of 2 runs, project exception 1 of 1 runs. See `concepts/bc-codebase-design/tests/pressure-twice-results-2026-12-21.md`.
 ## [2026-12-22] tune | Design twice (item 321)
 Removed the ADR instructions and contract edge to keep routing in `bc-domain-modeling`. F6 home held 2 of 2 runs; waiver and exception each held 1 of 1 runs. Retired below-bar after 0 of 1 runs: the plan recorded the loser but also proposed a decision record.
+
+## [2026-12-22] implement | bc-codebase-design opening (item 321)
+Summarized depth and design twice. The F7 comparator localized the provider change and returned a ready-to-use receipt, so neither proposed principle was added.

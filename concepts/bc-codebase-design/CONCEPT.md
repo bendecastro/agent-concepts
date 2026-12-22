@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # F6 after the ADR cut: PRD home 2 of 2 runs; waiver and exception each 1 of 1 runs; below-bar 0 of 1 runs under the retired criterion. No standalone description discovery or real ADR filing tested. gap: the description limits sentence shipped in every 2026-12-21 F1 candidate but was not graded on its own; third-round away discovery 0 of 2 runs. F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs without reading design. F3 revised tidy cut: away 1 of 2 runs. History: F1 failure and data-shape rules cut, not shipped. Prior coverage: 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
+test_status: partial # F7 locality and result each passed 1 of 1 runs unchanged; no added principles. Sentinels on the pre-merge opening 2026-12-22 (F1 home, F2 home, F3 away, F5 home, F6 PRD home) each passed 1 of 1 runs. F6 after the ADR cut: PRD home 2 of 2 runs; waiver and exception each 1 of 1 runs; below-bar 0 of 1 runs under the retired criterion. No standalone description discovery or real ADR filing tested. gap: the description limits sentence shipped in every 2026-12-21 F1 candidate but was not graded on its own; third-round away discovery 0 of 2 runs. F2 unchanged: home, away full, away ultra and library each passed 1 of 1 runs without reading design. F3 revised tidy cut: away 1 of 2 runs. History: F1 failure and data-shape rules cut, not shipped. Prior coverage: 2026-12-10 Terra low passed the two-adapter and concrete planned-adapter treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md)
 tested: 2026-12-22
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked **reference vocabulary** for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface. Shared language the other engineering skills (`bc-tdd`, `bc-to-spec`) reach for so terminology stays consistent across the suite.
 
 ## Design decisions
+
+- **Opening (item 321, 2026-12-22).** [F7 and final checks](tests/pressure-locality-results-2026-12-22.md): the unchanged skill kept the provider change in one function and gave the next caller a usable result in 1 of 1 runs. Cut both proposed principles. The opening summarizes depth and design twice, not the proposals that failed or passed without new text. After the combined review the opening's comparison sentence uses the companion's exact trigger (costly-to-reverse interface or saved-data layout) and carries the pointer, so it adds no rule; no rerun (reason in the results file). No description or relationship change: the five incoming contracts listed under Design twice still use the same sections and there are no outgoing edges.
 
 - **Design twice (item 321, 2026-12-21).** Adapted the idea of mattpocock/skills `skills/engineering/codebase-design/DESIGN-IT-TWICE.md` (noted but not captured in full below) and John Ousterhout, *A Philosophy of Software Design*, ch. 11. Different forcing rules and an on-paper comparison replace always-parallel subagents. [F6](tests/pressure-twice-results-2026-12-21.md) retained the PRD caller. On 2026-12-22 we cut ADR routing rather than restate the rule owned by `bc-domain-modeling`. The plan or change report records the losing design and why it lost. Home held 2 of 2 runs; waiver and exception each held 1 of 1 runs. Below-bar held 0 of 1 runs under the retired ADR criterion: the plan recorded the loser but also proposed a decision record.
   - Incoming from bc-prd-drafting: step 2 now loads the comparison before costly choices.
@@ -45,6 +47,8 @@ Model-invoked **reference vocabulary** for designing deep modules: a lot of beha
 - **Friction signals moved here from `bc-improve-codebase-architecture` (2026-11-01).** The five signs of a shallow module or misplaced seam lived only in the user-invoked architecture review, so builder and reviewer roles that load this skill built without them. They now have one home here, and the architecture skill points to it. This is a local addition to the upstream body, not a port.
 
 ## Provenance
+
+- [Item 321 research](../../docs/research/2026-12-21-proven-programming-schools/council-memo.md): design twice comes from Ousterhout (2018, ch. 11), not Brooks. The rejection of depth as a line ratio still stands. Sources behind proposals we did not add: Parnas (1972, information hiding), Brooks (1975, conceptual integrity), Gray (1985) and Armstrong (2003, fail fast), Saltzer, Reed and Clark (1984, end-to-end checks), Birrell and Nelson (1984, lost reply).
 
 - Item 321, [owner answer 4](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md), tested but not added.
 
