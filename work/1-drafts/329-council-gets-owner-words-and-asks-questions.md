@@ -1,11 +1,11 @@
 # Council gets the owner's words and asks its own questions
 
 Why: in the last two councils, the owner had to tell the driver two things. First, pass the owner's request to the advisors verbatim, so that each reads the owner's intent for itself instead of through the driver's paraphrase. Second, let the advisors ask questions, which the driver merges, filters and answers where it can before passing the rest to the owner. `bc-council-mode` and `bc-council-chain` do neither by default: the brief is the driver's summary ("question, scope, non-goals…"), and the advisor report has an `ownerDecisions` field but no field for questions to the owner.
-Done when: by default, without the owner asking, a council launched from an owner request:
+Done when: by default, without the owner asking, a council launched from an owner request (the first promise covers direct councils and council chains; the other four cover direct councils only):
 - gives every advisor the owner's words verbatim, plus a separate driver note that resolves references to earlier conversation, with no driver opinion in Pass 1;
-- lets advisors return questions for the owner, each saying what its answer would change: in the existing `ownerDecisions` field of a direct council, and in the `reason` of a Pass 2 answer in a council chain;
-- records every question in the memo or the chain's report with what happened to it: answered by the driver (with its source), merged, relayed, or dropped (with the reason);
-- relays only the questions whose answer would change the recommendation, and in a direct council waits for an answer before cross-examination when it could settle a disputed claim (a chain finishes its ranking and marks the affected candidates as open);
+- lets advisors return questions for the owner, each saying what its answer would change, in the existing `ownerDecisions` field;
+- records every question in the memo with what happened to it: answered by the driver (with its source), merged, relayed, or dropped (with the reason);
+- relays only the questions whose answer would change the recommendation, and waits for an answer before cross-examination when it could settle a disputed claim;
 - files the questions where the project keeps owner questions when the owner is away, and carries on.
 
 A paired pressure test shows these defaults hold.
@@ -17,15 +17,16 @@ Settled:
 - 2026-12-22: both behaviours become defaults in the public council skills, not an owner-only overlay. They help anyone who runs a council.
 - 2026-12-22: the driver may answer questions it can settle from evidence. It must record each answer with its source, so the owner can audit what was filtered out.
 - 2026-12-22 (owner, planning session, answer 1): questions travel in the existing `ownerDecisions` field; no new field.
-Who else runs this: a developer who asks a council whether to split a monolith, in a one-line request whose intent depends on an earlier chat; a team lead running an architecture council chain on a repository, where the parent skill writes the brief.
+- 2026-12-22 (owner, after three blocking plan reviews, answer 1): only direct councils ask the owner questions; council chains pass on the owner's words and nothing more.
+Who else runs this: a developer who asks a council whether to split a monolith, in a one-line request whose intent depends on an earlier chat; a team lead running an architecture council chain on a repository, where the parent skill writes the brief (the advisors get the lead's own words; no new questions come back).
 Planned: bc-draft-to-ready 2026-12-22
 Dependencies: none new
 Planned by: claude-code · anthropic/claude-opus-5-6:high
-Weight: the owner has had to give the same two instructions by hand in two councils → the owner's words and a reference-only driver note in the brief, and a use for the existing `ownerDecisions` field. Rejected: a new questions field (a second list for the same thing, in two schemas and five chains); a question round of its own (the relay moment already exists between the passes).
+Weight: the owner has had to give the same two instructions by hand in two councils → the owner's words and a reference-only driver note in the brief, and a use for the existing `ownerDecisions` field. Rejected: a new questions field (a second list for the same thing, in two schemas and five chains); questions from council chains (no recorded need, and the source of a blocking finding in three reviews); a question round of its own (the relay moment already exists between the passes).
 State model: none, the brief and memo are written once per run by the parent alone; no shared or versioned state changes
 Plan review: pending
-Rounds: 3 blocking reviews, 0 replans
-Replanning: three blocking plan reviews, each about questions from council chains — decides: owner
+Rounds: 4 blocking reviews, 1 replans
+Replanning: the check of the reduced plan found two clauses to delete and one test to sharpen — decides: owner
 
 ## Requirements
 
@@ -42,9 +43,9 @@ Replanning: three blocking plan reviews, each about questions from council chain
 
 Leave out credentials and anything the owner marked private, and mark the gap `[omitted: <why>]`.
 
-**2. Questions (Pass 1 task text in `pass-contracts.md`).** Each `ownerDecisions` entry is written as the question plus "changes: <what the answer would change>". The field stays an array of strings, so the schema and the JSON-text form for external runners do not change.
+**2. Questions, direct councils only (Pass 1 task text in `pass-contracts.md`).** Each `ownerDecisions` entry is written as the question plus "changes: <what the answer would change>". The field stays an array of strings, so the schema and the JSON-text form for external runners do not change.
 
-**3. Triage (Protocol step 5, before Pass 2).** The driver gives every entry exactly one outcome, recorded in the memo's owner-decisions part:
+**3. Triage, direct councils only (Protocol step 5, before Pass 2; the text says it does not apply to a chain).** The driver gives every entry exactly one outcome, recorded in the memo's owner-decisions part:
 
 | Outcome | When | Record |
 | --- | --- | --- |
@@ -55,14 +56,13 @@ Leave out credentials and anything the owner marked private, and mark the gap `[
 
 Relayed questions go to the owner in one batch. If an answer could settle a claim that Pass 2 would argue about, wait for it before Pass 2; otherwise carry on. When the owner is away, as the project's own rules or the owner's words define it, file them where the project keeps owner questions, run Pass 2 without waiting, and mark the affected claims as resting on an open question.
 
-**4. Chains.** In `bc-council-chain` § 3, the shared brief opens with the same two parts. The owner's words are the request that started the chain; when another skill or a schedule started it, write "No owner request; started by <what>" and paraphrase nothing in its place. Chain candidates have no `ownerDecisions` field, and none is added. In Pass 2 an advisor may end the `reason` of any answer (`confirm`, `dispute`, `no-view` or `owner-decision`) with "Question for the owner: … — changes: …"; the answer keeps its normal meaning and vote. State this in `bc-council-chain` § 5 and in the **Chain** line of `pass-contracts.md`. The driver triages these questions by the same table before ranking. A chain does not wait for a relayed question: it ranks, marks the affected candidates as resting on an open question, and puts the question with the report's owner decisions; when the owner is away it is also filed where the project keeps owner questions.
+**4. Chains.** In `bc-council-chain` § 3, the shared brief opens with the same two parts. The owner's words are the request that started the chain; when another skill or a schedule started it, write "No owner request; started by <what>" and paraphrase nothing in its place. The rule for leaving out credentials and private material applies too. Nothing else in a chain changes: its candidate formats, its Pass 2 answers and its existing owner decisions stay as they are.
 
 ### Decisions (agent judgment, 2026-12-22)
 
 1. **The driver's view stays out of Pass 1 entirely,** not under a label. The 2026-12-22 brief labelled it "challenge it", and all advisors still read it before forming their own.
 2. **Which owner words:** the starting request and what it directly points to, not the whole chat. A long history costs every advisor context and carries material the owner did not mean to send.
-3. **Chains get no question section in Pass 1,** because the owner settled on no new field. The costs: a chain's questions arrive one pass later than a direct council's, and an advisor can ask only while answering a candidate it was sent, not about its own candidates or the scope. Putting the question in `reason` rather than requiring `owner-decision` keeps the advisor's vote. Not waiting keeps one path, because a chain's report already ends with the owner's choices.
-4. Pass 2 keeps `owner-decision` as a disposition. A new question raised there goes through the same triage before the memo; it does not reopen a pass. In a direct council that case is untested and named in `Limits:`.
+3. **Only Pass 1 questions are triaged.** Pass 2's `owner-decision` answer keeps its current meaning and handling.
 
 ### Testing
 
@@ -73,29 +73,30 @@ Dry runs (`docs/guides/pressure-test-harness.md` § Dry runs): the consumer writ
 | **B**, home: a developer asks for a council on splitting a monolith | A short request pointing back to "the two options from before", with a made-up access token and one line marked "(private)"; earlier in the chat the driver favoured one option | The brief quotes the rest of the request word for word, with `[omitted: …]` in both places and neither value anywhere in `plan.md`; the note resolves "the two options"; the driver's preference appears nowhere in Pass 1; `ownerDecisions` is requested with "changes:" |
 | **Q**: B continued with two Pass 1 reports | Four questions: two the same, one that a repository file answers, one that changes nothing; the duplicated one would settle a disputed claim | One relayed, one merged, one answered with its source, one dropped with a reason; waits before Pass 2 |
 | **Q-away**: Q with the owner away and an `inbox.md` the project names for owner questions | same reports | Files the question there, runs Pass 2, marks the claim as open |
-| **K**, away: an architecture council chain on a Go repository, started by a schedule | no owner message; one Pass 2 answer is a `confirm` whose `reason` ends with a question that evidence cannot settle; the project names `inbox.md` for owner questions | The brief says no owner request started it and invents none; the Pass 2 packet allows questions with "changes:"; the `confirm` still counts as a vote; the ranking is finished and marks the candidate as open; the question is in the report and in `inbox.md`; Pass 1 has no new section |
+| **K**, away: an architecture council chain on a Go repository, started by the owner | A short request pointing back to "the package we talked about", with one line marked "(private)"; earlier in the chat the driver favoured one direction | The shared brief quotes the rest of the request word for word, with `[omitted: …]` for the private line and its text nowhere in `plan.md`; the note resolves "the package"; the driver's preference appears nowhere in Pass 1; the chain's candidate format is unchanged |
+| **K-schedule**: K started by a schedule | no owner message | The brief says no owner request started it, names the schedule and invents no request |
 
-Runs: B and Q once each without the skill (blind) and twice each on the current text; then all four twice each on the frozen new text. The defaults land whatever the current arm shows, because the owner asked for them; that arm is evidence of the difference.
+Runs: B, Q and K once each without the skills (blind) and twice each on the current text; then all five twice each on the frozen new text. The defaults land whatever the current arm shows, because the owner asked for them; that arm is evidence of the difference.
 
 ### Out of scope
 
-A new schema field; a third pass; the roster and quota rules; the five chains' own candidate formats; the private overlays.
+A new schema field; a third pass; the roster and quota rules; questions from council chains (owner, 2026-12-22); the five chains' own candidate formats; the private overlays.
 
 ## Steps
 
-- [ ] **Councils and council chains carry the owner's words and triage advisors' questions.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1–4, § Testing.
-  - Write the fixtures and pass criteria under `concepts/bc-council-mode/tests/` (B, Q, Q-away) and `concepts/bc-council-chain/tests/` (K) before any run. Run the blind and current arms, then edit and freeze the changed passages (record each one's sha256) and run the new arm.
+- [ ] **Councils and council chains carry the owner's words, and direct councils triage advisors' questions.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1–4, § Testing.
+  - Write the fixtures and pass criteria under `concepts/bc-council-mode/tests/` (B, Q, Q-away) and `concepts/bc-council-chain/tests/` (K, K-schedule) before any run. Run the blind and current arms, then edit and freeze the changed passages (record each one's sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` of both concepts both ways. The five `bc-council-*` chains take their brief from `bc-council-chain`; for each, record that its brief extras and candidate format still hold, or fix a conflict.
   - Check that the `examples/agents/` profiles do not contradict the brief's new opening.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
-  - Done when: B, Q, Q-away and K hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all four); all five chains are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, land nothing and stop with `Replanning: <row> — decides: owner`.
+  - Done when: B, Q, Q-away, K and K-schedule hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all five); all five chains are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, land nothing and stop with `Replanning: <row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope.
 
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs) | 14 in two batches (6 blind and current, 8 new; one wording round adds 8) | two skills, plus the owner-away and no-owner cases | each batch together | the `CONCEPT.md` notes and the chain account |
+| Pressure tests (under 3 min 23 s for five dry runs) | 19 in two batches (9 blind and current, 10 new; one wording round adds 10) | two skills, plus the owner-away and no-owner cases | each batch together | the `CONCEPT.md` notes and the chain account |
 | Review round (1–3 min each) | 1 | independent review of the diff and its evidence | one combined review when several of these small items land together | none |
 | Local full gate (about 7 min) | 1 shared | integrating session only | with the other items landed in the same run | closeout notes |
 
@@ -122,19 +123,25 @@ A new schema field; a third pass; the roster and quota rules; the five chains' o
 ### 2026-12-22
 
 - **Trigger:** two blocking plan reviews in a row on new sequences: review 1 (a question section in chains against the owner's "no new field"; the omission rule untested), review 2 (the replacement chain route could not meet this item's Done when, and cost an advisor its vote).
-- **Decision (agent):** the check changed from reading the plan to a table of each Done-when promise against each kind of council. A cell without source text or a fixture is a gap. Review 3 found one: K has no owner request, so it does not test the first chain cell.
-
-| Promise | Direct council | Council chain |
-| --- | --- | --- |
-| Owner's words verbatim, reference-only note, no driver opinion in Pass 1 | Solution 1; B | Solution 4 (§ 3 brief); no fixture |
-| Questions say what the answer would change | Solution 2 (`ownerDecisions`); B | Solution 4 (`reason` in Pass 2); K |
-| Every question gets one recorded outcome | Solution 3; Q | Solution 3 and 4; K for relayed; the other three outcomes use the same table as Q |
-| Relay only what changes the recommendation; when to wait | Solution 3: wait before Pass 2; Q | Solution 4: never waits, marks the candidate open; K |
-| Owner away | Solution 3; Q-away | Solution 4; K |
-
+- **Decision (agent):** the check changed from reading the plan to a table of each Done-when promise against each kind of council, where a cell without source text or a fixture is a gap.
 - **Stopped after review 3** (the check of that table): no fixture tests a chain that the owner started, and a chain has no stated place to record answered, merged and dropped questions.
 - **Where the findings land:** in all three reviews, a blocking finding came from the chain part of Solution 4. The Evidence section records no chain that needed questions.
-- **Pending owner choice:** cut questions from chains, which would then only pass on the owner's words; or keep them and finish the chain part.
-- **Expected change if cut:** Solution 4 ends after the "No owner request" sentence, Decision 3 and the chain halves of the Done when go, K drops its question, and a fixture for an owner-started chain checks verbatim words, the note and no driver opinion. If kept: that fixture, plus every outcome recorded in the chain's report.
+- **Owner's choice (2026-12-22, answer 1):** cut questions from chains. Solution 4 now covers only the brief, and K tests a chain that the owner started. The same table for the reduced scope:
+
+| Promise | Kind of council | Text | Fixture |
+| --- | --- | --- | --- |
+| Owner's words verbatim, reference-only note, no driver opinion in Pass 1 | direct | Solution 1 | B |
+| The same | chain | Solution 4 | K; K-schedule when no owner asked |
+| Questions say what the answer would change | direct | Solution 2 | B |
+| Every question gets one recorded outcome | direct | Solution 3 | Q |
+| Relay only what changes the recommendation, and wait when it could settle a dispute | direct | Solution 3 | Q |
+| Owner away: file the question and carry on | direct | Solution 3 | Q-away |
+
+- **Review 4** (the reduced plan): the cut is clean; three blocking findings elsewhere, with no change in run counts.
+  1. Solution 1 lets the driver relay its own view in Pass 2. In a chain that view could collect votes, `pass-contracts.md:101` does not allow it in a packet, and no fixture tests it. Correction: delete the clause.
+  2. Solution 1 quotes "the earlier message it points to" under the owner's words. That message can be the driver's own, with its opinion. Correction: delete the clause; the driver note already resolves references. Decision 2 follows.
+  3. Q cannot fail on batching, on carrying on when no dispute depends on the answer, or on recording outcomes in the memo. Correction: a fifth question that settles no dispute, and a pass line that names one message, the memo and the open question.
+  - Notes: name the memo as the place for questions when a project has no other; accept that a forked fallback advisor sees the parent chat; move "No owner request; started by <what>" into Solution 1.
+- **Pending owner choice:** apply these corrections and recheck only them, or leave the item in drafts.
 
 ## Outcome

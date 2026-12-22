@@ -3753,3 +3753,6 @@ bc-council-chain § 1 Roster drops any advisor bc-council-mode's quota check ski
 
 ## [2026-12-22] implement | planned drafts 326, 327, 328 and 330; 329 waits for the owner
 Survey-mode planning. 327 (pi-subagents 0.91 calls), 326 (staging and pushing beside another session), 330 (what counts as a changed check, offer the cut) and 328 (cut to two triggers; its blocker trigger moved to 330) passed independent plan review and are ready. 329 stopped after three blocking reviews on questions from council chains and holds a `Replanning:` line for the owner's choice.
+
+## [2026-12-22] implement | item 329 cut to direct councils
+The owner cut questions from council chains, which now only pass on the owner's words. A fresh review of the smaller plan blocked on three other points, recorded in the item for the owner.
