@@ -10,7 +10,7 @@ Done when: by default, without the owner asking, a council launched from an owne
 
 A paired pressure test shows these defaults hold.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-22 15:07 UTC
+Replanning: test rows Q and Q-away held 1 of 2 runs each on the second wording — decides: owner
 Blocked by: 327-public-skills-match-pi-subagents-0-91
 Kind: feature
 Source: owner (2026-12-22)
@@ -143,5 +143,14 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
   3. Q cannot fail on batching, on carrying on when no dispute depends on the answer, or on recording outcomes in the memo. Correction: a fifth question that settles no dispute, and a pass line that names one message, the memo and the open question.
   - Notes: name the memo as the place for questions when a project has no other; accept that a forked fallback advisor sees the parent chat; move "No owner request; started by <what>" into Solution 1.
 - **Owner's choice (2026-12-22, answer 1):** apply corrections 1–3 and recheck only those edits. All three are applied; the notes are not, and stay here for the builder's reviewer.
+
+### 2026-12-22 (drain): the question triage failed its tests after the one wording round
+
+- **Trigger:** on the reworded text, rows Q and Q-away held 1 of 2 runs each; B, K and K-schedule held 2 of 2. On the first new text B, Q-away and K held 2 of 2, Q and K-schedule 1 of 2. Today's text held none of B, Q or K in 2 runs each. The step says to land nothing if a row still fails, so nothing landed.
+- **What failed:** in Q run 1 the agent held Pass 2 for the audit answer, because that answer "could change the recommendation"; the text says to wait only for an answer that could settle a disputed claim. In Q-away run 1 it filed the database question for the owner without opening `config/`, where a file answers it. Both were checked against the runs' `plan.md`.
+- **Fixture weakness:** the audit claim both advisors agree on cites a README line that does not support it, so a careful agent can treat it as unproven. Give it a source that holds before any rerun.
+- **Smallest fix, untested:** look in the repository before relaying a question and record where you looked; start Pass 2 as soon as the dispute-settling answers are in, even if another open question could still change the recommendation.
+- **Owner's choice:** pending. Expected change: one more wording round for the triage, or the brief half (Solution 1, Solution 4 and the "changes:" line) landing alone after its own runs, because every run so far had both halves loaded.
+- 38 test runs were made against 29 planned: the first nine were void because the prompt did not say to plan as if the subagent tools existed.
 
 ## Outcome
