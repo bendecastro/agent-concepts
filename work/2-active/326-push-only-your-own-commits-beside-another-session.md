@@ -3,6 +3,7 @@
 Why: when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its uncommitted files, and a push published its unchecked commit to the public remote.
 Done when: the kernel's "Before writing to a repository" bullet covers pushing: beside another live session the agent stages by explicit path, reads which commits a push would publish before pushing, and publishes another session's commits only after that session says they are ready; the pressure test in Requirements holds; the five package copies match, and the manual copies carry the clause or the report names the ones that do not.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-22 12:50 UTC
 Blocked by: nothing
 Kind: feature
 Source: self-improve
