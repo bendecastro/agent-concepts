@@ -3744,3 +3744,6 @@ Owner asked for structure that prompts out-of-the-box thinking; a scout mined pa
 
 ## [2026-12-22] ingest | draft 329 council gets owner words and asks questions
 Owner asked twice (2026-12-12, 2026-12-22) for councils to get the request verbatim and to let advisors ask questions the driver filters; filed as draft 329 to make both defaults in bc-council-mode and bc-council-chain, with an audit trail for filtered questions.
+
+## [2026-12-22] implement | self-improve picks 1 and 2 (handoff and council session)
+Pick 2: bc-council-mode § Roster skips advisors whose provider shows no quota left (machine quota tool named in a private overlay); reading check, one mechanical sentence. Pick 1 filed as draft 330: a narrower review of the same plan text does not satisfy stop rule 2's "change what is checked".
