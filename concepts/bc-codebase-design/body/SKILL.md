@@ -1,9 +1,11 @@
 ---
 name: bc-codebase-design
-description: Shared vocabulary for designing deep modules. Use when designing or improving a module's interface, finding deepening opportunities, deciding where a seam goes, making code more testable or AI-navigable, or when another skill needs the deep-module vocabulary. This is not visual or interaction design (bc-design), test discipline (bc-tdd) or how much to build (bc-minimal-solution-ladder).
+description: Shared vocabulary for designing deep modules. Use when designing or improving a module's interface, finding deepening opportunities, deciding where a seam goes, making code more testable or AI-navigable, or when another skill needs the deep-module vocabulary. Use before settling a costly-to-reverse interface or saved-data layout. This is not visual or interaction design (bc-design), test discipline (bc-tdd) or how much to build (bc-minimal-solution-ladder).
 ---
 
 # Codebase Design
+
+Before settling a costly-to-reverse interface or saved-data layout, read [Design twice](design-twice.md).
 
 ## Glossary
 

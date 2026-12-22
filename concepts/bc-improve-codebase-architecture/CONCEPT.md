@@ -10,6 +10,19 @@ User-invoked architecture review for the bc loop. It scans for deep-module oppor
 
 ## Design decisions
 
+- **Selected-candidate comparison cut (item 321, 2026-12-21).** [F6](tests/pressure-twice-results-2026-12-21.md) held in 1 of 2 runs at home with the revised caller: one plan over-applied the companion’s separate-context rule (“required independent comparison” without permission), the other said “A loses on locality and leverage”. Away held in 2 of 2 runs (“no layout comparison was performed”, “waiver applies to that layout”). After clarification, an authorized PRD plan still produced drafts “not independently”; separate contexts were cut too. No § 3 load ships. The first real use of the retained planning route is the live test.
+  - Outgoing to bc-codebase-design: § 1 still uses friction signals and the deletion test.
+  - Outgoing to bc-domain-modeling: legacy glossary discovery and § 3 decisions unchanged.
+  - Outgoing to bc-draft-to-ready: § 4 planning handoff unchanged.
+  - Outgoing to bc-file-findings: § 4 still uses shared filing after selection.
+  - Outgoing to bc-setup-project: the Where things go lookup is unchanged.
+  - Incoming from bc-council-improve-architecture: the same report, grilling and filing process remains.
+  - Incoming from bc-diagnosing-bugs: the observation line still names module, seam and evidence.
+  - Incoming from bc-explain-visually: the report retains its own format.
+  - Incoming from bc-find-bugs: the report-then-owner filing pattern is unchanged.
+  - Incoming from bc-ready-to-done: the ideas-file observation fields are unchanged.
+  - Incoming from bc-setup-project: interactive review still waits for the owner's pick.
+
 - Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
 
 - **Standalone HTML is the decision-brief default (2026-12-10).** Keep the cited, ranked decision brief and owner pick in reader-requested, accessible or short alternatives; disclose the reason in one line. The bare-project chat fallback and HTML locations are unchanged. The Go approvals [pressure results](tests/pressure-report-format-results-2026-12-10.md) cover both outcomes. The architecture council already calls for the report this skill describes, so it inherits the format without changing its additions.

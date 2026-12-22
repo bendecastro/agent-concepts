@@ -3687,3 +3687,8 @@ F5 final home caught the seeded ties-up bug in 1 of 2 runs; away caught and rest
 
 ## [2026-12-21] implement | close out items 316, 318 and 319
 Full gate passed at bbcc59f1 (1445 passed, 22 skipped). Items 316-check-a-child-at-its-missed-estimate, 318-check-your-own-claims-before-stating-them and 319-move-note-format-seo-and-herdr-skills-to-private moved to work/3-done/2026-12 with Gate, Outcome and Spent records. Item 321 is held at the per-item review cap.
+## [2026-12-21] implement | Design twice from PRD drafting (item 321)
+F6 before ADR clarification: PRD home, no approval and scoped exception each held 2 of 2 runs; away held 1 of 1 runs (regression check). Cut the architecture pointer and separate contexts after their revised home rows each held 1 of 2 runs. Added the PRD and publication install links; without domain modeling the decision stays in the plan or change report.
+F6 waiver held 2 of 2 runs. Below-bar held 0 of 2 runs, then 2 of 2 runs after asking what would puzzle a reader. Regression checks: home 2 of 2 runs, project exception 1 of 1 runs. See `concepts/bc-codebase-design/tests/pressure-twice-results-2026-12-21.md`.
+## [2026-12-22] tune | Design twice (item 321)
+Removed the ADR instructions and contract edge to keep routing in `bc-domain-modeling`. F6 home held 2 of 2 runs; waiver and exception each held 1 of 1 runs. Retired below-bar after 0 of 1 runs: the plan recorded the loser but also proposed a decision record.

@@ -1916,6 +1916,24 @@
       "when": "independent plan check of a plan from bc-draft-to-ready",
       "source": "concepts/bc-code-review/body/SKILL.md#independent-check-before-plan-handoff",
       "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before."
+    },
+    {
+      "from": "bc-prd-drafting",
+      "to": "bc-codebase-design",
+      "relation": "loads",
+      "required": true,
+      "when": "settling a costly-to-reverse interface or saved-data layout",
+      "source": "concepts/bc-prd-drafting/body/SKILL.md#process",
+      "reason": "Step 2 carries the design comparison into Implementation Decisions."
+    },
+    {
+      "from": "bc-to-spec",
+      "to": "bc-prd-drafting",
+      "relation": "loads",
+      "required": true,
+      "when": "drafting the PRD before publication",
+      "source": "concepts/bc-to-spec/body/SKILL.md#process",
+      "reason": "The publication workflow runs the shared PRD discipline."
     }
   ]
 }

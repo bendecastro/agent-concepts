@@ -194,6 +194,12 @@ npx skills add <source> -g -a <agent> -y --skill bc-plan-slicing bc-safe-runs bc
 npx skills add <source> -g -a <agent> -y --skill bc-plan-to-pipeline bc-code-review bc-codebase-design bc-codebase-docs bc-domain-modeling bc-draft-to-ready bc-explain-visually bc-grilling bc-idea-to-draft bc-minimal-solution-ladder bc-naming-things bc-plan-slicing bc-prd-drafting bc-research bc-safe-runs bc-tdd bc-using-git-worktrees
 ```
 
+### bc-prd-drafting
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-prd-drafting bc-codebase-design
+```
+
 ### bc-prompting-agents
 
 ```bash
@@ -246,6 +252,12 @@ npx skills add <source> -g -a <agent> -y --skill bc-swarm bc-codebase-design bc-
 
 ```bash
 npx skills add <source> -g -a <agent> -y --skill bc-tdd bc-codebase-design bc-safe-runs bc-using-git-worktrees
+```
+
+### bc-to-spec
+
+```bash
+npx skills add <source> -g -a <agent> -y --skill bc-to-spec bc-codebase-design bc-prd-drafting
 ```
 
 ### bc-triage

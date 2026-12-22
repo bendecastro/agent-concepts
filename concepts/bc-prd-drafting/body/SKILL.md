@@ -13,7 +13,7 @@ Produce a PRD from what's already been discussed plus the codebase. This is the 
 
 1. **Explore the repo** to understand current state (if you haven't already). Use the project's glossary vocabulary throughout the PRD, and respect any ADRs in the area you're touching.
 
-2. **Sketch the seams** at which you'll test the feature. Prefer existing seams to new ones; use the highest seam possible; the fewer seams the better — the ideal is one. If new seams are needed, propose them at the highest point you can. Put the seams and assumptions in the draft; they are easy to revise there. Ask before drafting only when the choice would change scope, cost or what the user would accept and the user has not already settled it. (Run `/bc-codebase-design` if you need the deep-module / seam vocabulary.)
+2. **Sketch the seams** at which you'll test the feature. Prefer existing seams to new ones; use the highest seam possible; the fewer seams the better — the ideal is one. If new seams are needed, propose them at the highest point you can. Put the seams and assumptions in the draft; they are easy to revise there. Ask before drafting only when the choice would change scope, cost or what the user would accept and the user has not already settled it. Use `bc-codebase-design` for seam vocabulary. Before settling a costly-to-reverse interface or saved-data layout, load `bc-codebase-design` and follow Design twice. Carry the comparison or its existing record into Implementation Decisions; never reopen a settled choice.
 
 3. **Write the PRD** using the template below. Return it to the caller — do not publish it yourself.
 

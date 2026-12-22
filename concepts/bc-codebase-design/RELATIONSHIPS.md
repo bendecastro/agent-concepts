@@ -19,6 +19,10 @@ None.
   The ladder rejects speculative interfaces; bc-codebase-design defines when concrete variation and the complexity it keeps out of callers justify a seam.
   Source: [bc-minimal-solution-ladder/body/SKILL.md](../bc-minimal-solution-ladder/body/SKILL.md)
 
+- incoming from [bc-prd-drafting](../bc-prd-drafting/RELATIONSHIPS.md): loads this concept — required, when settling a costly-to-reverse interface or saved-data layout.
+  Step 2 carries the design comparison into Implementation Decisions.
+  Source: [bc-prd-drafting/body/SKILL.md](../bc-prd-drafting/body/SKILL.md#process)
+
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when every implementation packet.
   Builders do not inherit skills and need the design vocabulary to shape their solution.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)

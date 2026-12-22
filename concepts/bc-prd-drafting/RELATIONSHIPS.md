@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-codebase-design` — required, when settling a costly-to-reverse interface or saved-data layout.
+  Step 2 carries the design comparison into Implementation Decisions.
+  Source: [body/SKILL.md](body/SKILL.md#process)
+
 - depends on `bc-domain-modeling`'s contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
@@ -16,3 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required.
   Step 4 synthesizes the PRD from the grill and the codebase, recording seams and assumptions without a separate confirmation unless the choice changes scope, cost or acceptance.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
+
+- incoming from [bc-to-spec](../bc-to-spec/RELATIONSHIPS.md): loads this concept — required, when drafting the PRD before publication.
+  The publication workflow runs the shared PRD discipline.
+  Source: [bc-to-spec/body/SKILL.md](../bc-to-spec/body/SKILL.md#process)

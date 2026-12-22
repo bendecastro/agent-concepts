@@ -126,7 +126,9 @@
     "bc-plan-to-pipeline": [
       "bc-draft-to-ready"
     ],
-    "bc-prd-drafting": [],
+    "bc-prd-drafting": [
+      "bc-codebase-design"
+    ],
     "bc-prompting-agents": [
       "bc-minimal-solution-ladder"
     ],
@@ -170,7 +172,9 @@
       "bc-safe-runs"
     ],
     "bc-teach": [],
-    "bc-to-spec": [],
+    "bc-to-spec": [
+      "bc-prd-drafting"
+    ],
     "bc-to-tickets": [],
     "bc-triage": [
       "bc-idea-to-draft"
