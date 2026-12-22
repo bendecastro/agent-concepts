@@ -3732,3 +3732,6 @@ The provider can be known even when the model is not. Changed only the fallback 
 
 ## [2026-12-22] implement | self-improve picks 3 and 4 (drain and release session)
 The stranger driver's early finish accepts pi-subagents 0.91.0, whose launch and notify events replayed as fully tracked from the 0.18.0 release run; the harness guide names `codex debug prompt-input` as the first Codex discovery check. Report: owner's agent-reflect folder, 2026-12-22-agent-concepts-drain-release-session.md.
+
+## [2026-12-22] implement | pre-commit personal-terms hook
+Added an optional staged-file check that shares lint’s private denylist and blocks only errors.

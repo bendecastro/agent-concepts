@@ -341,3 +341,6 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 - Inspect `git status` first, stage only your own changes, and commit before finishing.
 - Validation commands: [conventions/validation.md](conventions/validation.md). Git and
   publishing: [conventions/git-and-commit-policy.md](conventions/git-and-commit-policy.md).
+- Optional: from the permanent main checkout, install the staged personal-terms check once
+  for all worktrees. It does nothing without the private denylist:
+  `ln -s "$(git rev-parse --show-toplevel)/scripts/hooks/pre-commit" "$(git rev-parse --git-common-dir)/hooks/pre-commit"`

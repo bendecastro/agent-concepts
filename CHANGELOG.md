@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- An optional pre-commit hook checks staged files against a private personal-terms denylist.
+
 ## [0.18.0] - 2026-12-22
 
 ### Changed

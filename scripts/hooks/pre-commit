@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Check personal terms in the committing worktree's index."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import lint
+
+issues = []
+lint.lint_personal_terms(issues, Path.cwd(), staged_only=True)
+for issue in issues:
+    print(f"{issue.severity}: {issue.message}", file=sys.stderr)
+if any(issue.severity == "ERROR" for issue in issues):
+    print("To bypass deliberately: git commit --no-verify", file=sys.stderr)
+    sys.exit(1)

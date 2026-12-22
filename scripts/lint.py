@@ -1029,7 +1029,8 @@ def lint_kernel_copies(issues: list[Issue]) -> None:
             issues.append(Issue("WARN", f"{label}: bytes differ; re-copy source to runtime"))
 
 
-def lint_personal_terms(issues: list[Issue], root: Path | None = None, *, required: bool = False) -> None:
+def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
+                        required: bool = False, staged_only: bool = False) -> None:
     """Flag owner-personal terms from an optional private denylist in tracked files.
 
     The denylist lives outside the repo because the list itself is personal;
@@ -1074,6 +1075,7 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *, requir
     except re.error as exc:
         issues.append(Issue("WARN", f"personal terms: invalid regex in {display(config)}: {exc}"))
         return
+
     def git(*args):
         return subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=True).stdout
 
@@ -1092,6 +1094,9 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *, requir
                 if mode != "160000":
                     blobs[name] = sha
             tracked = sorted(blobs)
+        elif staged_only:
+            names = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "--ignore-submodules=all", "-z")
+            tracked = os.fsdecode(names).split("\0")
         else:
             tracked = git("ls-files", "-z").decode().split("\0")
     except (subprocess.CalledProcessError, FileNotFoundError):
@@ -1109,9 +1114,12 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *, requir
         }
         severity = "WARN" if (len(parts) > 3 and parts[0] == "concepts" and parts[2] == "body") or name in mixed_results else "ERROR"
         try:
-            data = git("cat-file", "blob", blobs[name]) if required else (root / name).read_bytes()
+            if required or staged_only:
+                data = git("cat-file", "blob", blobs.get(name, f":{name}"))
+            else:
+                data = (root / name).read_bytes()
         except (OSError, subprocess.CalledProcessError):
-            if required:
+            if required or staged_only:
                 issues.append(Issue("ERROR", f"personal terms: cannot read tracked file {name} from git"))
             continue
         if b"\0" in data:
