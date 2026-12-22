@@ -13,7 +13,7 @@ Source: self-improve
 
 ## Evidence
 
-Report: `~/Sync/Automation-reports/agent-reflect/2026-12-22-agent-concepts-drain-release-session.md`, new proposal 6 (owner picked it 2026-12-22).
+Report: `2026-12-22-agent-concepts-drain-release-session.md` in the owner's private agent-reflect report folder, new proposal 6 (owner picked it 2026-12-22).
 
 - **Incident (2026-12-22 06:11 UTC, 0.18.0 release soak).** The stranger end-to-end test installed `npm:agent-concepts@0.18.0` and `npm:pi-subagents` (resolved to 0.91.0; `versions.txt` in the evidence) and ran the build on `openai-codex/gpt-6.1-terra` low. The build's first `subagent` call passed `options: {timeoutMs: 900000, checkpointBeforeDeadlineMs: 120000, artifacts: false}` and was refused: `subagent: unknown options key 'timeoutMs'. Valid options: acceptance, agentContract, …`. The agent retried with `timeoutMs` at the top level and went on; all later launches succeeded. Evidence: `~/.local/state/bc-swarm/2026-12-22-release-0.18.0/stranger-0.18.0/logs/build/rpc.jsonl` (first `tool_execution_end` for `subagent`, `isError: true`). That folder is machine-local and may be gone; the quotes above are the facts.
 - **Cost seen.** The refused call made `scripts/stranger_rpc_driver.py`'s background tracking uncertain, so the driver held its full quiet period: build reply at 06:20:39, next phase at 06:30:44. With the refused call excluded, a replay of the same events through the driver's `BackgroundBuild` finishes early (checked 2026-12-22 after `deeaac0e` made the driver accept 0.91.0). For a stranger the cost is one refused call per launch shape the model copies from the body, and a model that does not recover would stop.

@@ -14,7 +14,7 @@ Who else runs this: a Go service where a Claude Code session and a Codex session
 
 ## Evidence
 
-Report: `~/Sync/Automation-reports/agent-reflect/2026-12-22-agent-concepts-drain-release-session.md`, proposal 2 (owner picked it 2026-12-22).
+Report: `2026-12-22-agent-concepts-drain-release-session.md` in the owner's private agent-reflect report folder, proposal 2 (owner picked it 2026-12-22).
 
 - **Incident 1 (2026-12-22 05:30 UTC, commit `c8c97d7f`).** The drain driver (Pi, `anthropic/claude-opus-5-5`) committed a one-line fix to `docs/guides/harnesses.md` with `git commit -am`. That swept in another live session's uncommitted filing of draft 324 (`work/0-ideas.md`, `work/README.md`, `work/order.md`); the draft file itself was not yet committed, so the batch gate on `c8c97d7f` failed at 05:31 with `ERROR: broken markdown link in work/README.md: 1-drafts/324-handoff-pickup-before-pipeline-work.md` (exit 1). The commit message also misdescribes what the commit contains. The driver knew the other session was live; it switched to explicit-path commits afterwards.
 - **Incident 2 (2026-12-22 about 06:40 UTC).** The driver pushed `master` for its own commits `38d171df` and `eeaa7cc8`. The push also published the other session's `629ee603` (committed 06:38), whose `work/1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md:12` named the owner's private projects and machines. The driver had seen `scripts/lint.py` report those terms as ERROR minutes earlier (then in an uncommitted file), and ran `git log origin/master..HEAD` in the same shell command as the push, so the list printed only after the push. The other session scrubbed the line in `2f98d9f5`; the names stay in the public history.
