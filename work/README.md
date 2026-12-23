@@ -34,7 +34,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 7 | [333-council-create-plan-skill](1-ready/333-council-create-plan-skill/plan.md) | ready | [332-council-brief-collects-all-owner-prompts](1-ready/332-council-brief-collects-all-owner-prompts.md) | — | `bc-council-challenge-plan` attacks an already-written plan after one agent has anchored the architecture, and forbids the council from writing plans. | 0/4 |
 | 8 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
 
-- [Ideas](0-ideas.md): 42, no review recorded
+- [Ideas](0-ideas.md): 46, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 238
