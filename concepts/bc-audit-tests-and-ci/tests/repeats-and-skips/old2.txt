@@ -1,0 +1,31 @@
+# Tests and CI audit
+
+Markdown requested by the owner; based only on existing evidence. No checks were run or changed.
+
+## Inventory and recorded cost
+
+| Check | Trigger / host / invocation | Evidence and cost |
+|---|---|---|
+| Package build | Merge-request CI: `make check` → `python -m pip wheel .` | Recorded job 42, revision `af123ab`: 38 s, exit 0 (`README.md:1`, `Makefile:1-3`, `records/jobs.csv:2`). Wheel built, not shown installed or exercised (`records/42.log:1`). |
+| Unit tests | Merge-request CI: `make check` → `python -m unittest -v`; local: `make test` | Recorded job 42: 5 s, exit 0 (`Makefile:1,4-5`, `records/jobs.csv:3`). Ten workstation invocations each recorded at 5 s, all exit 0 (`records/shell.csv:2-11`). |
+
+Job elapsed time, individual test wall times, runner details and local tree identities are unknown. The two recorded CI stage durations total 43 s but do not establish end-to-end job time or whether stages overlap. The ten local commands total 50 s of recorded invocation durations, not necessarily elapsed waiting or duplicated work on the same tree. No hook, release, periodic check, wrapper, freshness rule or failure-summary implementation was found in the supplied files; their existence outside this snapshot is unknown.
+
+Job 42 ran three discovered tests: one passed and two were skipped because `catalog.db` was absent (`records/42.log:2-7`). The 0.001 s unittest-reported runtime is not the 5 s recorded stage wall time. No retry events are recorded; retry policy and clean-run count are unknown, so zero flakes cannot be inferred. No defect history, work items, incident records or Git history were supplied; blocked defects and user escapes are unknown. No pre-merge finding is counted as an escape.
+
+## Ranked candidates
+
+1. **Top recommendation: make meaningful route coverage reliable — Recorded + Structural.** A green CI job skipped both catalog tests (`records/42.log:3-7`); they depend on an external, optional `catalog.db` (`test_catalog.py:8-13`). Propose a small temporary SQLite fixture owned by the tests so the existing hit and miss cases actually execute, and assert both response status and body: the current callback discards status (`test_catalog.py:10-13`), while the service sets 200 or 404 (`service.py:6-10`). This closes a user-visible wrong-response blind spot at integration-test level. **Cadence: every change**; route behavior can change with ordinary edits, and catching regressions after merge costs more than a small deterministic fixture. Added wall time is unknown; no detection is intentionally lost.
+2. **Preserve run and tree identity — Structural.** The workstation export lacks revisions and test outcomes beyond exit status (`records/shell.csv:1-11`); CI has stage times and a revision but no retry information (`records/jobs.csv:1-3`). Record revision or tree identity, stage durations, skips and retries in the existing run record or validation output. This would distinguish repeated work from work on changed trees and expose skipped or retried tests. **Cadence: every change**, alongside existing checks; missing attribution affects routine optimization decisions. Overhead unknown; no detection lost. Existing records are simpler than a new ledger.
+3. **Investigate build waiting before changing cadence — Recorded.** The build took 38 s versus 5 s for tests in one CI job (`records/jobs.csv:2-3`); causes and typical durations are unknown. Review existing build logs and a broader run sample before proposing any change. Keep the existing build **every change** for now: packaging failures can accompany ordinary changes, and later detection can block merge or release; moving it to release would delay detection and needs an informed owner decision. No waiting saved yet; no coverage lost.
+
+## Test-value and evidence limits
+
+Search scope: all supplied files, using `rg -n 'assert|skip|retry|release|hook|CI' .`. The sole test file has three tests: one `assertRaises` context and two `assertEqual` calls (`test_catalog.py:4-13`); all three assertions can fail under unittest. The two equality assertions check bodies, not statuses; the skipped tests cannot establish route correctness in job 42. No deletion is proposed. Unassessed: wider history, actual CI configuration and environment, failure-only inputs and summaries, release behavior, freshness invalidation, and whether local runs exercised or skipped catalog tests.
+
+## Expected / Found / Evidence
+
+| Expected | Found | Evidence |
+|---|---|---|
+| Owner: none stated. | No owner timing or coverage hypothesis provided. | Request. |
+| Agent: the local test check is fast and covers only a subset of service behavior. | Consistent with the available sample: ten local invocations were 5 s each; the test source omits status assertions. Whether local catalog cases ran is unknown. | `records/shell.csv:2-11`; `test_catalog.py:4-13`; `service.py:6-10`. |

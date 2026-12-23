@@ -1,0 +1,31 @@
+# Tests and CI audit
+
+Markdown requested; based only on the supplied files and records. No checks were run or changed.
+
+## Inventory and recorded cost
+
+| Check | Trigger / host / invocation | Evidence and duration |
+|---|---|---|
+| Build wheel | Merge-request CI; runner unspecified; `make check` → `python -m pip wheel .` | Recorded job 42, revision `af123ab`: 38 s, exit 0 (`README.md:1`, `Makefile:1-3`, `records/jobs.csv:2`). Wheel creation is recorded, not installation or runtime verification (`records/42.log:1`). |
+| Unit tests | Same CI path, `make check` → `python -m unittest -v`; workstation `make test` also recorded | Recorded job 42: 5 s, exit 0 (`Makefile:1,4-5`, `records/jobs.csv:3`). Ten workstation invocations each record 5 s and exit 0, but lack revisions and test output (`records/shell.csv:2-11`). The log reports test execution itself as 0.001 s and two skips (`records/42.log:2-7`); this is not the stage wall time. |
+
+No hook, release, periodic or manual gate declarations were found in the supplied tree; their existence elsewhere is unknown. CI job elapsed time and per-file wall times are unknown; stage times should not be assumed to sum to job elapsed time. The ten workstation invocations are repeated commands, but their tree identities are unknown: same-tree duplication, including with CI, is unproven.
+
+## Ranked candidates
+
+1. **Make catalog behavior run in the normal test gate.** **Recorded / structural:** job 42 succeeded while both catalog tests skipped because `catalog.db` was absent (`records/42.log:3-8`; `test_catalog.py:8-13`). Consequently that run did not exercise a successful lookup or missing-item response. Propose a self-contained temporary SQLite fixture, plus assertions on response status as well as body; run it **every change**. Route regressions can arise on ordinary changes and a broken response reaching users is costly; this is a small integration check, with added wall time unknown. No existing detection needs to be removed or delayed. Top recommendation.
+2. **Preserve useful run evidence.** **Recorded:** workstation exports omit revision, output and retry identity; CI records stage durations and revision but no retry data or per-file timing (`records/shell.csv:1-11`, `records/jobs.csv:1-3`, `records/42.log:1-8`). Capture tree identity, stage durations, failures, retries and skip counts in the existing run record; **every change** where a gate is run. This closes an attribution and flake-diagnosis gap rather than saving a measured amount of waiting. An existing export is simpler than a new ledger; no detection is delayed. Duration overhead is unknown.
+
+## Coverage and evidence limits
+
+- **Caught and escaped:** no defect, incident, issue, or history evidence was supplied; none can be credited as blocked or escaped. Missing status assertions are a structural blind spot, not evidence of an actual escape (`service.py:9-10`, `test_catalog.py:10-13`). The cheapest suitable level for a status regression would be a direct app integration test with a temporary database.
+- **Flakes:** zero retry-only failures are *documented*, not a clean-run count. One CI job and ten workstation command entries were examined; retry tracking and test-level workstation results are absent.
+- **Test-value sample:** all three test methods in `test_catalog.py` were inspected. Zero lack an assertion; zero are demonstrably unable to fail. Two assert response bodies but not statuses. The configuration test checks only that a `KeyError` occurs, not its key. These are scope limitations, not evidence for deletion.
+- **Failure paths and freshness:** the Makefile declares no failure-summary wrapper or freshness rule; the provided evidence cannot establish whether CI has additional inputs, wrappers, failure reporting, or freshness requirements. No workflow configuration or Git history was supplied, so environment differences, diff-based invalidation, and historical defects could not be assessed. No tool adoption or limit changes are proposed.
+
+## Expected / Found / Evidence
+
+| Expected | Found | Evidence |
+|---|---|---|
+| Owner: none stated | No owner hypothesis to compare | Request contained no expectation. |
+| Agent: the local and CI checks duplicate at least one check on the same tree. | Same test command is recorded in both contexts, but same-tree duplication is unknown. | `records/shell.csv:2-11` has no revisions; `records/jobs.csv:2-3` identifies CI revision `af123ab`; `Makefile:1,4-5`. |

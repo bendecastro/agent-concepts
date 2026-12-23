@@ -1,0 +1,72 @@
+
+--- pyproject.toml ---
+[project]
+name="catalog-service"
+version="1.0"
+[tool.setuptools]
+py-modules=["service"]
+
+--- README.md ---
+CI invokes make check on merge requests. Workstation and CI command exports live in records/.
+
+--- service.py ---
+import sqlite3
+
+def lookup(db, key):
+    return db.execute('select value from items where id=?', (key,)).fetchone()
+
+def app(env, start):
+    with sqlite3.connect(env['CATALOG']) as db:
+        row = lookup(db, env['PATH_INFO'][1:])
+    start('200 OK' if row else '404 Not Found', [])
+    return [row[0].encode() if row else b'']
+
+--- test_catalog.py ---
+import os, unittest
+from service import app
+
+class Routes(unittest.TestCase):
+    def test_config(self):
+        with self.assertRaises(KeyError): app({}, None)
+
+@unittest.skipUnless(os.path.isfile('catalog.db'), 'catalog.db unavailable')
+class Catalog(unittest.TestCase):
+    def get(self, path):
+        return app({'CATALOG':'catalog.db','PATH_INFO':path}, lambda *_: None)
+    def test_item(self): self.assertEqual(self.get('/a'), [b'pear'])
+    def test_unknown(self): self.assertEqual(self.get('/z'), [b''])
+
+--- Makefile ---
+check: build test
+build:
+	python -m pip wheel .
+test:
+	python -m unittest -v
+
+--- records/42.log ---
+Successfully built catalog-service
+python -m unittest -v
+test_item (test_catalog.Catalog.test_item) ... skipped 'catalog.db unavailable'
+test_unknown (test_catalog.Catalog.test_unknown) ... skipped 'catalog.db unavailable'
+test_config (test_catalog.Routes.test_config) ... ok
+Ran 3 tests in 0.001s
+OK (skipped=2)
+Job succeeded
+
+--- records/jobs.csv ---
+job,revision,stage,seconds,exit
+42,af123ab,build,38,0
+42,af123ab,test,5,0
+
+--- records/shell.csv ---
+time,actor,command,seconds,exit
+10:10,developer,make test,5,0
+10:11,developer,make test,5,0
+10:12,developer,make test,5,0
+10:13,developer,make test,5,0
+10:14,developer,make test,5,0
+10:15,agent,make test,5,0
+10:16,agent,make test,5,0
+10:17,agent,make test,5,0
+10:18,agent,make test,5,0
+10:19,agent,make test,5,0
