@@ -31,7 +31,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 4 | [329-council-gets-owner-words-and-asks-questions](2-active/329-council-gets-owner-words-and-asks-questions.md) | active | — | — | in the last two councils, the owner had to tell the driver two things. | 0/1 |
 | 5 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing `.bc-agent/AGENTS.md`, so projects scaffolded before item 324 lack the "check session… | 0/1 |
 
-- [Ideas](0-ideas.md): 41, no review recorded
+- [Ideas](0-ideas.md): 42, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 238

@@ -1,12 +1,11 @@
 # Council gets the owner's words and asks its own questions
 
 Why: in the last two councils, the owner had to tell the driver two things. First, pass the owner's request to the advisors verbatim, so that each reads the owner's intent for itself instead of through the driver's paraphrase. Second, let the advisors ask questions, which the driver merges, filters and answers where it can before passing the rest to the owner. `bc-council-mode` and `bc-council-chain` do neither by default: the brief is the driver's summary ("question, scope, non-goals…"), and the advisor report has an `ownerDecisions` field but no field for questions to the owner.
-Done when: by default, without the owner asking, a council launched from an owner request (the first promise covers direct councils and council chains; the other four cover direct councils only):
+Done when: by default, without the owner asking, a council launched from an owner request (the first promise covers direct councils and council chains; the second covers direct councils only):
 - gives every advisor the owner's words verbatim, plus a separate driver note that resolves references to earlier conversation, with no driver opinion in Pass 1;
-- lets advisors return questions for the owner, each saying what its answer would change, in the existing `ownerDecisions` field;
-- records every question in the memo with what happened to it: answered by the driver (with its source), merged, relayed, or dropped (with the reason);
-- relays only the questions whose answer would change the recommendation, and waits for an answer before cross-examination when it could settle a disputed claim;
-- files the questions where the project keeps owner questions when the owner is away, and carries on.
+- lets advisors return questions for the owner, each saying what its answer would change, in the existing `ownerDecisions` field.
+
+Taken out by the owner's answer 1a (2026-12-23), after three wordings failed their tests: one recorded outcome for every question, which questions to relay and wait for, and filing them when the owner is away (Requirements § Solution 3).
 
 A paired pressure test shows these defaults hold.
 Stage: next
@@ -45,7 +44,7 @@ Leave out credentials and anything the owner marked private, and mark the gap `[
 
 **2. Questions, direct councils only (Pass 1 task text in `pass-contracts.md`).** Each `ownerDecisions` entry is written as the question plus "changes: <what the answer would change>". The field stays an array of strings, so the schema and the JSON-text form for external runners do not change.
 
-**3. Triage, direct councils only (Protocol step 5, before Pass 2; the text says it does not apply to a chain).** The driver gives every entry exactly one outcome, recorded in the memo's owner-decisions part:
+**3. Triage (not landed: see Replan notes, 2026-12-23), direct councils only (Protocol step 5, before Pass 2; the text says it does not apply to a chain).** The driver gives every entry exactly one outcome, recorded in the memo's owner-decisions part:
 
 | Outcome | When | Record |
 | --- | --- | --- |
@@ -84,12 +83,12 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
 
 ## Steps
 
-- [ ] **Councils and council chains carry the owner's words, and direct councils triage advisors' questions.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1–4, § Testing.
+- [ ] **Councils and council chains carry the owner's words, and advisors say what each question would change.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1, 2 and 4, § Testing rows B, K and K-schedule.
   - Write the fixtures and pass criteria under `concepts/bc-council-mode/tests/` (B, Q, Q-away) and `concepts/bc-council-chain/tests/` (K, K-schedule) before any run. Run the blind and current arms, then edit and freeze the changed passages (record each one's sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` of both concepts both ways. The five `bc-council-*` chains take their brief from `bc-council-chain`; for each, record that its brief extras and candidate format still hold, or fix a conflict.
   - Check that the `examples/agents/` profiles do not contradict the brief's new opening.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
-  - Done when: B, Q, Q-away, K and K-schedule hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all five); all five chains are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, land nothing and stop with `Replanning: <row> — decides: owner`.
+  - Done when (narrowed by the owner's answer 1a, 2026-12-23): B, K and K-schedule hold in 2 of 2 runs each on the text without the triage; all five chains are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row fails, land nothing and stop with `Replanning: <row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope.
 
 ## Schedule
@@ -151,6 +150,7 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
 - **Fixture weakness:** the audit claim both advisors agree on cites a README line that does not support it, so a careful agent can treat it as unproven. Give it a source that holds before any rerun.
 - **Smallest fix, untested:** look in the repository before relaying a question and record where you looked; start Pass 2 as soon as the dispute-settling answers are in, even if another open question could still change the recommendation.
 - **Owner's choice (2026-12-23, answer 1a):** one more rewording of the triage rules, then all five rows twice. If a triage row (Q or Q-away) still fails, land only the brief half (Solution 1, Solution 4 and the "changes:" line), after its own test runs and a review. This replaces the step's "at most one wording round … land nothing" for this round. The fixture correction above comes first. The options were: one more wording round for the triage, or the brief half (Solution 1, Solution 4 and the "changes:" line) landing alone after its own runs, because every run so far had both halves loaded.
+- **Result (2026-12-23):** on the third wording Q and Q-away held 1 of 2 runs each, by an independent grader who had not seen the builder's grades; both failures were close. So the triage does not land. The grader also failed one B run: the driver's own notes in `plan.md` named the person from the private line, while the brief, manifest, tasks and owner message had the gap. The exact-words half was then tested alone, unchanged: B, K and K-schedule held 2 of 2 runs each.
 - 38 test runs were made against 29 planned: the first nine were void because the prompt did not say to plan as if the subagent tools existed.
 
 ## Outcome
