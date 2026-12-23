@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 post-qmd fallbacks PASS on Haiku low (Codex quota out): cross-vault per-vault reader (blind used grep) and systemctl-unavailable timer skip with no follow-up task (both arms) (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: Shipped wording passed the single better lead and inconclusive lookup on Terra low (tests/pressure-bounded-better-lead-results-2026-12-10.md); 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (search absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
-tested: 2026-12-18
+test_status: partial # 2026-12-23 item 324 step 4: `.bc-agent/handoffs/` accepted and left out of the page scan, four detector CLI tests (tests/test_visible_layout_lint.py; three watched red then green, the fourth red under a planted mutation), no pressure run; 2026-12-18 post-qmd fallbacks PASS on Haiku low (Codex quota out): cross-vault per-vault reader (blind used grep) and systemctl-unavailable timer skip with no follow-up task (both arms) (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: Shipped wording passed the single better lead and inconclusive lookup on Terra low (tests/pressure-bounded-better-lead-results-2026-12-10.md); 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (search absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
+tested: 2026-12-23
 deployed: 2026-08-23
 ---
 # Concept: bc-wiki-maintain
@@ -13,6 +13,18 @@ open questions. A systemd user timer may invoke the same pass headlessly, but au
 weakens its three write-safety gates. The `bc-` prefix is the user's personal namespace.
 
 ## Design decisions
+
+- **Session handoffs are accepted and not scanned (2026-12-23, item `324-handoff-pickup-before-pipeline-work`; [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md)).** In visible mode `agent-mechanics` accepts `.bc-agent/handoffs/`, `bc-handoff`'s private, git-ignored store; the page scan skips that top-level folder in every layout, and still reads a `handoffs/` folder anywhere deeper. Why: the finding's advice, moving the files to a role path, would have put private handoffs in Git, and a stale link in one must not fail a project's lint. Accepted limits:
+  - A session handoff that git tracks gets no lint finding.
+  - A vault's own pages in a top-level `handoffs/` folder are not scanned, so their broken links go unreported.
+
+  Edges:
+  - To `bc-setup-project` (depends_on_contract): affected; the accepted entries gain the scaffold's `.gitignore` as well as `handoffs/`. The table parser copy and the hybrid list are unchanged.
+  - To `bc-teach` (depends_on_contract, loads): unaffected; no teach-owned path is under `handoffs/`.
+  - To `bc-domain-modeling` (depends_on_contract): unaffected; the glossary rule is unchanged.
+  - From `bc-setup-project` (depends_on_contract, linting a scaffolded project): affected; a project that holds session handoffs passes the lint setup runs.
+  - From `bc-setup-project` (depends_on_contract, closed work items, map links and the vault read block; loads, the promotion timer): unaffected; those checks, the link parser, `wiki_search.py` and the timer are unchanged.
+  - To `bc-handoff` (depends_on_contract): missing from the relationship graph. `wiki_lint.py` names that skill's store folder; the edge is owed in the item's step 5.
 
 - **Skipped installation is not queued (item 228).** The [per-vault installer](body/INSTALL-TIMER.md) still owns the confirmation and commands; the setup caller records an unavailable or declined timer once in its journal, not as pending work. The [setup pressure results](../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md) cover both skip paths; the notifier and runner contracts are unchanged.
 
@@ -39,7 +51,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   those and not agent mechanics. Nothing recreates a vault catalog there.
 - **`.bc-agent/` holds agent mechanics only, checked (owner decision 2026-11-12).** In visible
   mode every entry directly under the vault root other than `AGENTS.md`, `map.md`, `log.md`,
-  `conventions/`, `references/`, `templates/` and `scripts/` (bc-setup-project's `work_index.py`, added 2026-11-16) is an `agent-mechanics` error naming where
+  `conventions/`, `references/`, `templates/` and `scripts/` (bc-setup-project's `work_index.py`, added 2026-11-16), and `handoffs/` (added 2026-12-23, see the session-handoffs entry above), is an `agent-mechanics` error naming where
   project knowledge belongs. A hybrid project (table has `teach-workspace`) also may keep the
   teach paths its scaffold writes there (`learning/`, `sources/`, `concepts/`, `sessions/`,
   `questions/`, `index.md`); a test scaffolds a hybrid project and compares the two lists. A
@@ -210,6 +222,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
 
 ## Provenance
 
+- Item `324-handoff-pickup-before-pipeline-work` and [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md), 2026-12-23: where session handoffs live and why they stay out of Git.
 - `work/3-done/2026-11/018-bc-init-agent-visible-layout.md` ("Resolved decisions") and the
   `bc-setup-project` "Where things go" table contract — the visible layout this detector and
   promotion routing now recognize.

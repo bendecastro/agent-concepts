@@ -150,7 +150,10 @@ def _run(root, archetype, *extra, script=SCAFFOLD):
 def test_generated_work_rules_resume_unfinished_active_items_first(tmp_path, archetype):
     _run(tmp_path, archetype)
     rules = ' '.join((tmp_path / '.bc-agent/AGENTS.md').read_text().split())
-    assert 'When told to carry on without a named item, read every item in `work/2-active/` first.' in rules
+    assert ('When told to carry on without a named item, follow **Session handoffs first** in the root '
+            '`AGENTS.md`, then read every item in `work/2-active/`.') in rules
+    assert ('| Start non-trivial work | Follow **Session handoffs first** in the root `AGENTS.md`, '
+            'then read the items in `work/2-active/`') in rules
     assert 'Unfinished active work comes before new items from `work/order.md`.' in rules
     assert 'Before taking an active item, check its `Held by:` line and recent commits for a live holder.' in rules
     assert 'If another agent is still working on it, ask that agent rather than take the item.' in rules
@@ -172,6 +175,23 @@ def test_generated_text_does_not_assume_master(tmp_path, archetype):
     for path in tmp_path.rglob('*'):
         if path.is_file():
             assert not re.search(r'\bmaster\b', path.read_text()), str(path.relative_to(tmp_path))
+
+
+def _with_session_handoffs(source):
+    """Add the intended session-handoff changes (decision 0007) to an older scaffold's vault text."""
+    module = _module()
+    root_line = module.SESSION_HANDOFFS_FIRST.replace('__ACTIVE_WORK__', '.bc-agent/tasks/active.md')
+    pointer = module.ACTIVE[module.ACTIVE.index('## Session handoffs'):]
+    for old, new in (
+        ('        "AGENTS.md": VAULT_AGENTS,\n',
+         '        "AGENTS.md": VAULT_AGENTS,\n        ".gitignore": "handoffs/\\n",\n'),
+        ('agent wiki at `.bc-agent/`.\n\nBefore making',
+         f'agent wiki at `.bc-agent/`.\n\n{root_line}\nBefore making'),
+        ('## Temporary handoff notes\n\n_None right now._\n', pointer),
+    ):
+        assert source.count(old.encode()) == 1, old
+        source = source.replace(old.encode(), new.encode())
+    return source
 
 
 def _base_scaffold(tmp_path):
@@ -204,7 +224,7 @@ def _base_scaffold(tmp_path):
     renamed = re.sub(rb'(`/?|\[)(' + names + rb')(?=[`\]])', rb'\1bc-\2', renamed)
     renamed = re.sub(rb'(concepts/)(' + names + rb')(?=/)', rb'\1bc-\2', renamed)
     renamed = re.sub(rb'the (guardrails|teach|handoff) skill', rb'the bc-\1 skill', renamed)
-    base.write_bytes(renamed)
+    base.write_bytes(_with_session_handoffs(renamed))
     return base
 
 
@@ -241,6 +261,7 @@ def test_vault_executor_defers_publish_authority_to_pipeline_preflight(tmp_path,
 CODE_FILES = {
     'AGENTS.md',
     '.gitignore',
+    '.bc-agent/.gitignore',
     '.bc-agent/AGENTS.md',
     '.bc-agent/map.md',
     '.bc-agent/log.md',
@@ -713,6 +734,9 @@ def test_vault_archetypes_printed_output_matches_base(tmp_path, archetype):
         runs = [_raw(root, archetype, script=script), _raw(root, archetype, script=script),
                 _raw(root, archetype, '--force', script=script)]
         outputs.append([(r.returncode, r.stdout, r.stderr) for r in runs])
+    # The older scaffold has no note for a root file without the session-handoff line.
+    outputs[1] = [(code, ''.join(line for line in out.splitlines(True) if '#session-handoffs)' not in line), err)
+                  for code, out, err in outputs[1]]
     assert outputs[1] == outputs[0]
 
 

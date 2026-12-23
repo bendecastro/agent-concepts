@@ -323,6 +323,41 @@ def test_agent_extras_row_allows_declared_bc_agent_entries(tmp_path):
     assert findings(report, "role-path") == []
 
 
+def test_session_handoffs_folder_is_allowed_while_another_extra_folder_is_not(tmp_path):
+    root = scaffold(tmp_path / "p")
+    write(root / ".bc-agent/handoffs/active/x.md", "# Handoff\n")
+    write(root / ".bc-agent/notes/x.md", "# Note\n")
+    _code, report = lint(root)
+    assert [entry["path"] for entry in report["work_findings"]] == [".bc-agent/notes"]
+
+
+DEAD_LINK_PAGE = "# Page\n\nSee [plan](gone.md).\n"
+
+
+def test_stale_link_in_a_session_handoff_does_not_fail_a_clean_project(tmp_path):
+    root = scaffold(tmp_path / "p")
+    write(root / ".bc-agent/handoffs/active/x.md", DEAD_LINK_PAGE)
+    code, report = lint(root)
+    assert "handoffs/" not in json.dumps(report)
+    assert code == 0
+
+
+def test_vault_page_scan_skips_session_handoffs(tmp_path):
+    root = scaffold(tmp_path / "p", "knowledge")
+    write(root / ".bc-agent/handoffs/active/x.md", DEAD_LINK_PAGE)
+    _code, report = lint(root)
+    assert "handoffs/active/x.md" not in report["missing_index"]
+    assert "handoffs/" not in json.dumps(report)
+
+
+def test_page_scan_still_reads_a_handoffs_folder_elsewhere(tmp_path):
+    root = scaffold(tmp_path / "p")
+    write(root / ".bc-agent/references/handoffs/x.md", DEAD_LINK_PAGE)
+    code, report = lint(root)
+    assert [entry["page"] for entry in report["broken_links"]] == ["references/handoffs/x.md"]
+    assert code == 1
+
+
 def test_vault_layout_keeps_its_folders_without_agent_mechanics_findings(tmp_path):
     root = scaffold(tmp_path / "p", "learning")
     write(root / ".bc-agent/scratch/x.md", "# X\n")

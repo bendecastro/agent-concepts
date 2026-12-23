@@ -390,13 +390,16 @@ def work_findings(project: Path, table: dict[str, str], agents_text: str) -> lis
 
 # `.bc-agent/` holds agent mechanics only (owner decision 2026-11-12, after `bc-prototype`
 # kept writing to a scratch folder the user named). Every other direct entry is an error.
-AGENT_MECHANICS_ENTRIES = {"AGENTS.md", "map.md", "log.md", "conventions", "references", "templates", "scripts"}
+AGENT_MECHANICS_ENTRIES = {"AGENTS.md", ".gitignore", "map.md", "log.md", "conventions", "references", "templates",
+                           "scripts"}
 # Folders a hosted teach workspace owns under `.bc-agent/` (bc-setup-project's
 # teach-workspace row); its index.md catalogs these and nothing else.
 TEACH_OWNED_DIRS = {"learning", "sources", "concepts", "sessions", "questions"}
 # What bc-setup-project's scaffold writes under `.bc-agent/` for the hosted teach workspace of
 # a hybrid project; tests/test_visible_layout_lint.py fails when the scaffold differs.
 HYBRID_TEACH_ENTRIES = TEACH_OWNED_DIRS | {"index.md"}
+# Private, git-ignored session handoffs: written by bc-handoff, not by the scaffold.
+SESSION_HANDOFFS_ENTRY = "handoffs"
 AGENT_EXTRAS_ROLE = "agent-extras"
 TEACH_WORKSPACE_ROLE = "teach-workspace"
 
@@ -425,7 +428,7 @@ def agent_mechanics_findings(project: Path, table: dict[str, str], agents_text: 
     Obsidian settings are retired in this layout, so a leftover one is reported.
     """
     vault = project / ".bc-agent"
-    allowed = AGENT_MECHANICS_ENTRIES | agent_extras(agents_text)
+    allowed = AGENT_MECHANICS_ENTRIES | {SESSION_HANDOFFS_ENTRY} | agent_extras(agents_text)
     if table.get(TEACH_WORKSPACE_ROLE):
         allowed |= HYBRID_TEACH_ENTRIES
     found = []
@@ -447,7 +450,8 @@ def maintenance_report(path: Path, vault: Path) -> bool:
     return len(item.parts) >= 2 and item.parts[0] == "_meta" and item.name.startswith(("lint-", "health-check-", "semantic-consolidation-"))
 
 def ignored_path(path: Path, vault: Path) -> bool:
-    return any(part in SKIP_DIR_NAMES for part in path.relative_to(vault).parts)
+    parts = path.relative_to(vault).parts
+    return parts[0] == SESSION_HANDOFFS_ENTRY or any(part in SKIP_DIR_NAMES for part in parts)
 
 def lint(
     vault: Path,

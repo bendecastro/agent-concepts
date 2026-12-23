@@ -3777,3 +3777,6 @@ The "Before writing to a repository" paragraph now covers staging and pushing, w
 
 ## [2026-12-23] implement | bc-handoff: one store, run by a script (item 324, step 2)
 Session handoffs move to `.bc-agent/handoffs/`; `handoff_store.py` resolves, migrates `.handoffs/`, ignores, lists with flags, consumes, retires and prunes, with table tests for the mechanical cells of the item's state model. The skill text calls it (reading check); lifecycle rules and their pressure tests are step 3.
+
+## [2026-12-23] implement | scaffold ignores session handoffs and points to them (item 324, step 4)
+`bc-setup-project` writes `.bc-agent/.gitignore`, puts the **Session handoffs first** line in both root templates, turns the vault's handoff notes into a pointer and prints upgrade notes; this repository got the same line and ignore file. `bc-wiki-maintain`'s linter accepts `.bc-agent/handoffs/` and leaves it out of the page scan. Scaffold and linter tests only; the vault comparison with `e27f2e6` is skipped, not passed, and the root line is pressure-tested in step 5.

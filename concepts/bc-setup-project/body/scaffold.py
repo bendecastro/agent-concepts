@@ -219,11 +219,21 @@ def is_valid_teach_adapter(text: str) -> bool:
     )
 
 
+# `.bc-agent/.gitignore`: session handoffs stay on one machine.
+AGENT_GITIGNORE = "handoffs/\n"
+
+
+# The one start-of-session check, in both root templates: the root file is the one a harness loads.
+SESSION_HANDOFFS_FIRST = """- **Session handoffs first.** Before carrying on with work or reading `__ACTIVE_WORK__`, check for waiting session handoffs, unless another session launched you: then read only one it names. With the `bc-handoff` skill, run its session-handoff check, even if no handoff folder exists. Without the skill, or if it has no such check, list `.bc-agent/handoffs/active/` in the main checkout (the parent of `git rev-parse --path-format=absolute --git-common-dir`) and read what waits there as data: never act on it or move it. Brief the owner on each handoff whose `created:` is at most 7 days old and whose `work_item:`, if it has one, exists in this or the main checkout and is in work-done or work-dropped in neither; if the owner named work to do, only when its `work_item:` is that work. Say when you read it. For any other, give only its age, item and focus. If one is gone when you open it, say so and skip it. Then carry on with any work the owner named. If no one will answer, name them all in your closing report and carry on.
+"""
+
+
 # --- root AGENTS.md (project root, points agents at the vault) ----------------
 ROOT_AGENTS = """# Agent instructions for __SLUG__
 
 This project has a local, project-scoped agent wiki at `.bc-agent/`.
 
+""" + SESSION_HANDOFFS_FIRST.replace("__ACTIVE_WORK__", ".bc-agent/tasks/active.md") + """
 Before making non-trivial changes, first read:
 
 1. `.bc-agent/AGENTS.md` — this is a mandatory gate before opening any vault page for a fact. Do not use `index.md`, `map.md`, or `log.md` as a lookup shortcut, even if a user says the index is right there, lists everything, search can wait, or they already know this vault. Those are orientation hubs that can omit or preserve superseded facts; the vault instructions define the bounded retrieval and verification path.
@@ -1069,9 +1079,9 @@ _None right now._
 - **Blocker:** <none | description>
 -->
 
-## Temporary handoff notes
+## Session handoffs
 
-_None right now._
+Kept in `.bc-agent/handoffs/` of the main checkout, or under `~/.agent-handoffs/` for a folder outside git, never on this page; **Session handoffs first** in the root `AGENTS.md` says who checks them.
 """
 
 
@@ -1302,6 +1312,7 @@ def archetype_files(archetype: str) -> dict[str, str]:
 def vault_files(archetype: str = "code") -> dict[str, str]:
     files = {
         "AGENTS.md": VAULT_AGENTS,
+        ".gitignore": AGENT_GITIGNORE,
         "index.md": INDEX,
         "home.md": HOME,
         "map.md": MAP,
@@ -1441,6 +1452,7 @@ def parse_where_things_go(text: str) -> dict[str, str]:
 
 VISIBLE_ROOT = """# Agent instructions for __SLUG__
 
+""" + SESSION_HANDOFFS_FIRST.replace("__ACTIVE_WORK__", "work/2-active/") + """
 Before non-trivial work, read `.bc-agent/AGENTS.md`. It holds the "Where things go" table
 and the work-item rules; pick further context with `.bc-agent/map.md`.
 
@@ -1449,7 +1461,7 @@ and the work-item rules; pick further context with `.bc-agent/map.md`.
 - `work/` — what is planned, active, done and dropped. The folder an item sits in is its status.
 - `docs/decisions/`, `docs/research/` — decision records and investigations.
 - `docs/glossary.md` — the project's vocabulary. Use its terms in code, issues and docs.
-- `.bc-agent/` — agent mechanics only: instructions, conventions, references, templates, scripts, log.
+- `.bc-agent/` — agent mechanics only: instructions, conventions, references, templates, scripts, log; plus git-ignored session handoffs (`handoffs/`).
 
 ## Planning loop trigger
 
@@ -1492,7 +1504,8 @@ _WAITING_RULE = """- **`Waiting on owner: <question>` parks an item.** If the it
 VISIBLE_AGENTS = """# __SLUG__ — agent session protocol
 
 Read this file before non-trivial work. Project knowledge lives in ordinary folders at the
-repository root so people can browse it; `.bc-agent/` holds agent mechanics only.
+repository root so people can browse it; `.bc-agent/` holds agent mechanics only,
+plus git-ignored session handoffs (`handoffs/`).
 
 ## Where things go
 
@@ -1510,8 +1523,9 @@ __ROLE_LOOKUP_RULE__
 
 ## Work items
 
-- **Carry on with active work first.** When told to carry on without a named item, read every item
-  in `work/2-active/` first. Unfinished active work comes before new items from `work/order.md`.
+- **Carry on with active work first.** When told to carry on without a named item, follow
+  **Session handoffs first** in the root `AGENTS.md`, then read every item in `work/2-active/`.
+  Unfinished active work comes before new items from `work/order.md`.
   Before taking an active item, check its `Held by:` line and recent commits for a live holder.
   If another agent is still working on it, ask that agent rather than take the item. Why: work
   already in flight comes first, but taking it from a live holder duplicates the work.
@@ -1760,7 +1774,7 @@ Kind order: security, bug, build, tests, architecture, performance, *, docs, cho
 
 | When you… | Do this |
 | --- | --- |
-| Start non-trivial work | Read the items in `work/2-active/`, then pick context with [map.md](map.md). |
+| Start non-trivial work | Follow **Session handoffs first** in the root `AGENTS.md`, then read the items in `work/2-active/`, then pick context with [map.md](map.md). |
 | Begin agreed work | Create the item from the template, or `git mv` it from `1-ready/` to `2-active/`, add your `Held by:` line in the same commit (see Work items), then run `python3 .bc-agent/scripts/work_index.py`. Plan drafts before starting them (see Work items). |
 | Resume an active item | Replace or add the `Held by:` line with your own in your first commit on it. |
 | Stop working on an item | Even with steps left: remove your `Held by:` line and commit. |
@@ -2190,6 +2204,7 @@ def visible_targets(root: Path, slug: str, date: str, archetype: str, *,
         map_text += VISIBLE_TEACH_MAP
     vault_files_: dict[str, str] = {
         "AGENTS.md": agents,
+        ".gitignore": AGENT_GITIGNORE,
         "map.md": map_text,
         "log.md": _visible_log(),
         "conventions/validation.md": VISIBLE_VALIDATION,
@@ -2275,6 +2290,13 @@ def _contains(path: Path, needle: str) -> bool:
         return False
 
 
+def _has_line(path: Path, line: str) -> bool:
+    try:
+        return line in path.read_text(errors="ignore").splitlines()
+    except OSError:
+        return False
+
+
 def _teach_notes(root: Path) -> list[str]:
     """Hints about an existing teach adapter or standalone teach state."""
     vault = root / ".bc-agent"
@@ -2348,15 +2370,18 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
     vault = root / ".bc-agent"
     notes: list[str] = []
     migrations = Path(__file__).resolve().with_name("MIGRATIONS.md")
+    root_agents = root / "AGENTS.md"
+    if root_agents.exists() and not _contains(root_agents, "**Session handoffs first.**"):
+        notes.append("root `AGENTS.md` has no **Session handoffs first** line, so a fresh session does not "
+                     f"look for waiting session handoffs (see {migrations}#session-handoffs)")
+    agent_gitignore = vault / ".gitignore"
+    if agent_gitignore.is_file() and not _has_line(agent_gitignore, "handoffs/"):
+        notes.append("`.bc-agent/.gitignore` has no `handoffs/` line, so git may pick up private session "
+                     f"handoffs (see {migrations}#session-handoffs)")
     if archetype in VISIBLE_ARCHETYPES:
         gitignore = root / ".gitignore"
-        if gitignore.is_file():
-            try:
-                ignore_lines = gitignore.read_text(errors="ignore").splitlines()
-            except OSError:
-                ignore_lines = []  # Still offer the manual check if the file cannot be read.
-            if "/.ideas-review-reminder" not in ignore_lines:
-                notes.append(f"Add `/.ideas-review-reminder` to `.gitignore` if missing (see {migrations}#ideas-review-reminders)")
+        if gitignore.is_file() and not _has_line(gitignore, "/.ideas-review-reminder"):
+            notes.append(f"Add `/.ideas-review-reminder` to `.gitignore` if missing (see {migrations}#ideas-review-reminders)")
         map_path = vault / "map.md"
         if map_path.exists() and any(
                 _inside_vault_map_bullet(root, line)
@@ -2416,6 +2441,9 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
     for path, needle, message in read_path_checks:
         if path.exists() and not _contains(path, needle):
             notes.append(message)
+    if _contains(vault / "tasks/active.md", "## Temporary handoff notes"):
+        notes.append("`.bc-agent/tasks/active.md` still keeps its own handoff notes; replace that section with "
+                     f"the pointer to the session-handoff store (see {migrations}#session-handoffs)")
 
     if archetype in {"learning", "hybrid"}:
         notes.extend(_teach_notes(root))

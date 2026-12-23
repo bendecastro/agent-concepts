@@ -18,7 +18,7 @@ Status: accepted
 
 ## Consequences
 
-- One path to check in every git repository, so the "check session handoffs first" line in a project's `.bc-agent/AGENTS.md` and the pipeline skills is one command.
+- One path to check in every git repository, so the "check session handoffs first" line in a project's root `AGENTS.md` and the pipeline skills is one command.
 - A session handoff does not reach another machine through git. Moving machines means copying the file, as before.
 - `.bc-agent/` gains its first ignored path. A fresh clone of a scaffolded project ignores it at once; a project scaffolded earlier relies on `bc-handoff`'s exclude line until its scaffold is upgraded.
 - Lint skips ignored files, so personal-term checks never see session handoffs.

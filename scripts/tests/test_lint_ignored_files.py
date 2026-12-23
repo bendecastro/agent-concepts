@@ -25,8 +25,8 @@ class IgnoredFilesTests(unittest.TestCase):
         root = patch.object(lint, "ROOT", self.repo)
         root.start()
         self.addCleanup(root.stop)
-        (self.repo / ".gitignore").write_text(".handoffs/\n")
-        for name in (".handoffs/note.md", "kept.md"):
+        (self.repo / ".gitignore").write_text(".bc-agent/handoffs/\n")
+        for name in (".bc-agent/handoffs/note.md", "kept.md"):
             path = self.repo / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("See `scripts/missing.py` and [x](missing.md).\n")

@@ -11,6 +11,29 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Session handoffs
+
+Arrived in: unreleased (after 0.18.0)
+
+Session handoffs (`bc-handoff`) live in `.bc-agent/handoffs/` of the main checkout and are never
+committed. Setup writes a `.bc-agent/.gitignore` for them, and the root `AGENTS.md` tells a fresh
+session to check them before it carries on with work.
+
+Check: this migration applies when the following command fails, or when a learning or knowledge
+vault's `.bc-agent/tasks/active.md` still has a "Temporary handoff notes" section:
+`grep -qxF 'handoffs/' .bc-agent/.gitignore && grep -qF '**Session handoffs first.**' AGENTS.md`
+
+1. Rerun setup with the project's archetype. It creates a missing `.bc-agent/.gitignore`; if the
+   file exists without the line, add `handoffs/` to it by hand.
+2. Copy the **Session handoffs first** line from the root `AGENTS.md` of a fresh scaffold of the
+   same archetype to near the top of the project's own.
+3. In a visible layout, also copy the "Carry on with active work first" rule and the "Start
+   non-trivial work" row from the fresh scaffold's `.bc-agent/AGENTS.md`, keeping local changes.
+4. In a vault, move any notes still in "Temporary handoff notes" to "In flight", then replace that
+   section with the fresh scaffold's "Session handoffs" section.
+5. Leave an old `.handoffs/` folder to `bc-handoff`, which moves it on its next run. Keep a
+   `.handoffs/` line in the root `.gitignore` until that folder is gone.
+
 ## Cross-project blockers
 
 Local-only projects need no registry or item conversion. Before writing e.g. `schema:1000-api`:

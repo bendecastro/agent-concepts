@@ -15,7 +15,7 @@ If `~/.config/agent-concepts/overlays/bc-setup-project.md` exists, read it for t
   `1-shelved/` for work the owner sets aside outside routine planning ([upgrade](MIGRATIONS.md#shelved-work)),
   `1-drafts/` for drafts, `1-ready/` for work an agent can start, `2-active/`, `3-done/<year>-<month>/`, `4-dropped/<year>-<month>/`), decisions and research in
   `docs/decisions/` and `docs/research/`, the vocabulary in `docs/glossary.md`; `.bc-agent/` holds
-  agent mechanics only (instructions, map, log, conventions, references, templates, scripts). Why: people
+  agent mechanics only (instructions, map, log, conventions, references, templates, scripts) and git-ignored session handoffs. Why: people
   browse the repository, not a hidden folder, so knowledge kept out of sight goes stale.
   Project-specific skills and agents go to `.agents/skills/local-<name>/` and
   `.agents/agents/local-<name>.md`, created on first need.
