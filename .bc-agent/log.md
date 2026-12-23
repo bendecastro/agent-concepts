@@ -3795,3 +3795,6 @@ Added to stop rule 2 in `bc-code-review`, only for loops that rule has stopped: 
 
 ## [2026-12-23] deploy | session handoffs moved to `.bc-agent/handoffs/` in this repository (item 324, step 6)
 The old `.handoffs/` store is gone and its three files are intact: two waiting, one consumed. The move was made early and by accident, by a test script started in this checkout. `handoff_store.py list` shows the one from 2026-10-26 as possibly stale and the one from 2026-12-18 as fresh; the plan expected both as possibly stale, but the second is 4 days old, so the 7-day rule is right and the expectation was wrong. The folder is ignored through `.bc-agent/.gitignore`.
+
+## [2026-12-23] deploy | Release 0.19.0
+Tag v0.19.0, npm `next` then `latest`; the stranger end-to-end test passed on the published version (docs/research/2026-12-23-release-audit-0.19.0.md). One planning slip filed as an idea.

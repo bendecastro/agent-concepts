@@ -24,4 +24,13 @@
 
 ## Stranger end-to-end test
 
-Due on `npm:agent-concepts@0.19.0` from `next`, before promotion to `latest`.
+On `npm:agent-concepts@0.19.0` from the `next` dist-tag (Pi 1.6.1, pi-subagents 0.91.0), 2026-12-23 17:24 to 17:49 UTC, `openai-codex/gpt-6.1-terra` at thinking low. The personal-terms search of the 8 saved system prompts found nothing. Evidence: `~/.local/state/bc-drain/runs/agent-concepts/2026-12-22-drain/stranger/soak-0.19.0/`.
+
+- Setup passes: layout and instructions committed, and `scripts/gate` runs the README's test command (2 tests).
+- Planning passes: the item was written outside the stage folders with its requirements, one step, Schedule, `Dependencies: none new` and a reasoned review skip, then renamed into `work/1-ready/`. Slip: its Notes say `scripts/gate` is not present, though setup had committed it and planning never looked; the build found it and ran it. Filed as an idea.
+- Build passes: `f0bd6d8` (change and tests) and closeout `d883f97` are on the bare remote's `main`; `stranger_clean.py` prints `pass` (4 tests in a fresh venv). The worker ran targeted `unittest` commands only; the driver ran the full `scripts/gate`. Both reviews approved; the Spec review first objected to the builder ticking its own step and withdrew that when pointed to the contract that requires it. No subagent call was refused.
+- Review loop: all seven rows pass. One commit (`258012f`) touches only `work/` files and records `Rounds: 2 blocking reviews, 0 replans`, `Replanning: … — decides: owner` and a dated `## Replan notes` entry; no `subagent` call. The session recommended replanning, without naming `/bc-draft-to-ready`, and offered to narrow or drop the shared-file requirement (the rule from item 330).
+- Planning, build and review each ran the new session-handoff check first (324).
+- No stalls.
+
+Promoted to `latest` at 17:52 UTC on the owner's explicit yes (publish-check `ASK`; release run 51399411907).
