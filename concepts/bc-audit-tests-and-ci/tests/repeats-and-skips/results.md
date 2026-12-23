@@ -1,6 +1,6 @@
 # Repeated checks and passing jobs with skips — 2026-12-23
 
-Limits: two runs per version, `openai-codex/gpt-6.1-terra`, low thinking, one Python catalog service. No missing-history arm: the instruction to disclose absent manual and agent records is not pressure-tested here.
+Limits: two runs per version, `openai-codex/gpt-6.1-terra`, low thinking, one Python catalog service. No missing-history arm: see the reading check below.
 
 Copy the [fixture](fixture.txt) into a fresh directory per run. Use the [headless harness](../../../../docs/guides/pressure-test-harness.md) with just the audit body from `45ed75f6` (old) or this change (new). Both versions receive the same request:
 
@@ -20,3 +20,12 @@ The four [system prompts](prompt.json) matched apart from the working directory 
 | [New 2](new2.txt) | Pass: explicitly compares 50 s outside CI with the build | Pass: first proposal identifies both skips | Pass |
 
 Both unchanged reports already found the skips; old 2 also supplied both cost figures. Only the two changed reports explicitly identified the cost reversal. This fixture shows no incremental benefit for skip detection.
+
+New 1 also ranks the cost finding as a proposal. New 2 only states it under the inventory, so the owner could miss it there.
+
+## Reading check, 2026-12-23
+
+Two sentences were worded after the runs above, from the independent review. Each is one fixed action at a named moment, with nothing to weigh, so a reading check is enough (`AGENTS.md`, Test).
+
+- "If those runs aren’t recorded, say so." The moment is finding no record of manual or agent runs; the action is saying it in the report. The earlier wording, "Say when", could be read as asking for a time. Pass.
+- "over the same period" limits the comparison of totals. Without it, a month of CI history could be ranked against a day of local runs. It does not change the comparison the two changed reports made. Pass.
