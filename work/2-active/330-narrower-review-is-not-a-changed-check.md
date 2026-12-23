@@ -3,7 +3,7 @@
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that a changed check does not rely on a reader spotting sequences, and that a review of part of the same text does not count; and that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The pressure tests in Requirements hold.
 Stage: next
-Replanning: test row S held 1 of 2 runs on the second wording; run 2 never opened the skill — decides: owner
+Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -86,6 +86,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 - Item `328-step-back-triggers-at-counted-moments` edits `bc-code-review/body/SKILL.md`, a different file of the same concept. Both change its `CONCEPT.md` status frontmatter, which the later one merges by hand. Order does not matter.
 
 - 2026-12-22 (drain): nothing landed. Passage 1 (what counts as a changed check) is left out: the current text passed P1 and S1 in 8 of 8 runs, strengthened fixtures included. Passage 2 (offer the cut) held rows P, D and C 2 of 2 on its second and last wording; row S held 1 of 2, because run 2 never opened the skill and named no changed check. The question to the owner: two more runs of row S with the wording unchanged, land it now, or drop it.
+- 2026-12-23 (owner, answer 4a): run row S twice more with the wording unchanged, and review passage 2 for landing only if both runs pass. All four runs of S on this wording go in the results file.
 
 ## Evidence
 

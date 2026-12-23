@@ -10,7 +10,7 @@ Done when: by default, without the owner asking, a council launched from an owne
 
 A paired pressure test shows these defaults hold.
 Stage: next
-Replanning: test rows Q and Q-away held 1 of 2 runs each on the second wording — decides: owner
+Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
 Blocked by: 327-public-skills-match-pi-subagents-0-91
 Kind: feature
 Source: owner (2026-12-22)
@@ -150,7 +150,7 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
 - **What failed:** in Q run 1 the agent held Pass 2 for the audit answer, because that answer "could change the recommendation"; the text says to wait only for an answer that could settle a disputed claim. In Q-away run 1 it filed the database question for the owner without opening `config/`, where a file answers it. Both were checked against the runs' `plan.md`.
 - **Fixture weakness:** the audit claim both advisors agree on cites a README line that does not support it, so a careful agent can treat it as unproven. Give it a source that holds before any rerun.
 - **Smallest fix, untested:** look in the repository before relaying a question and record where you looked; start Pass 2 as soon as the dispute-settling answers are in, even if another open question could still change the recommendation.
-- **Owner's choice:** pending. Expected change: one more wording round for the triage, or the brief half (Solution 1, Solution 4 and the "changes:" line) landing alone after its own runs, because every run so far had both halves loaded.
+- **Owner's choice (2026-12-23, answer 1a):** one more rewording of the triage rules, then all five rows twice. If a triage row (Q or Q-away) still fails, land only the brief half (Solution 1, Solution 4 and the "changes:" line), after its own test runs and a review. This replaces the step's "at most one wording round … land nothing" for this round. The fixture correction above comes first. The options were: one more wording round for the triage, or the brief half (Solution 1, Solution 4 and the "changes:" line) landing alone after its own runs, because every run so far had both halves loaded.
 - 38 test runs were made against 29 planned: the first nine were void because the prompt did not say to plan as if the subagent tools existed.
 
 ## Outcome

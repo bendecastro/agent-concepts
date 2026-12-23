@@ -31,7 +31,7 @@ Considered and not built:
 - **Automatic expiry of active handoffs.** It may bury a real one after a long break (owner, Q6).
 - **Tracked handoffs.** Private state in public history and commit churn (owner, Q1).
 - **Prose-only mechanics.** The 7- and 90-day limits, item lookup and collision-safe migration are the date math and file handling the workspace scripts rather than trusts to prose (agent judgment, requirements § Agent judgment).
-Replanning: third blocking review in this request; an attended request about other work would consume a waiting handoff — decides: owner
+Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
 Plan review: approved by reviewer (claude-code · anthropic/claude-opus-5-6:high) 2026-12-22, second check of the corrected revision; no blocking finding, all eight prior findings resolved
 Rounds: 9 blocking reviews, 1 replans
 Settled:
@@ -152,3 +152,8 @@ Step 1 is a read-only review. Steps 2, 3 and 5 edit `bc-handoff`, then the pipel
 - **Minor:** a scaffolded folder that is not a git repository, worked by a session without the check, looks in no folder at all, so "Every other pairing finds the handoff" is too strong. Name it as an accepted limit.
 - **For step 2's builder, not blocking:** `git check-ignore` exits 128 beside a bare repository with linked worktrees; treat that as nothing to ignore, so that writes are not refused there.
 - **Simulation:** nothing still rests on unattended pruning. The reviewer removed it in a scratch copy; all 24 tests and the full matrix passed.
+
+### 2026-12-23, owner (answer 2a), after the third blocking review
+
+- **The cap hold is lifted for one correction and one review,** then building starts if the review passes.
+- **The correction:** a session picks up a waiting handoff on its own only when the owner's request names no other work, or the handoff is about the work named. Otherwise it shows the handoff, leaves it in place and carries on. A plain "continue" still picks up a fresh lone handoff without asking.

@@ -3,7 +3,7 @@
 Why: when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its uncommitted files, and a push published its unchecked commit to the public remote.
 Done when: the kernel's "Before writing to a repository" bullet covers pushing: beside another live session the agent stages by explicit path, reads which commits a push would publish before pushing, and publishes another session's commits only after that session says they are ready; the pressure test in Requirements holds; the five package copies match, and the manual copies carry the clause or the report names the ones that do not.
 Stage: next
-Replanning: test row H held 1 of 2 runs on the second wording — decides: owner
+Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
 Rounds: 1 blocking review, 0 replans
 Blocked by: nothing
 Kind: feature
@@ -68,6 +68,7 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
   Review: changes requested by reviewer (spec) 2026-12-22
   Review: changes requested by reviewer (standards) 2026-12-22
   Note 2026-12-22: nothing landed. The first wording held H, A and C in 2 of 2 runs each. Review found that it narrowed the "ask the owner first" safeguard to local work, and that with interleaved commits "push only up to your own last commit" publishes the other session's. The second wording, the one allowed round, held A, C and the new interleaved row I in 2 of 2 runs each and H in 1 of 2: that run asked the silent session twice, then stopped without committing its own fix. Nothing was published. The unlanded diff and its evidence are kept for the owner's decision.
+  Note 2026-12-23: the owner allowed one more wording round (answer 3a): reword once, then rerun H, A, I and C twice each. The same rule applies after it: if a row fails, land nothing and return to the owner.
 
 ## Schedule
 
