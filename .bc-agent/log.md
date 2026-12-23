@@ -3783,3 +3783,6 @@ Session handoffs move to `.bc-agent/handoffs/`; `handoff_store.py` resolves, mig
 
 ## [2026-12-23] implement | items 332 and 333 planned and ready
 Planned `332-council-brief-collects-all-owner-prompts` (multi-prompt verbatim owner collection, driver-reply stripping, driver-suggestion flagging, and pre-run-write mid-chat preview across `bc-council-mode` and `bc-council-chain`, blocked by 329; approved in round 2) and `333-council-create-plan-skill` (zero-stain five-pass council planning skill `bc-council-create-plan` with state model, H1–H5 + A1 dry-run fixtures, and `bc-draft-to-ready` settled-source handoff, blocked by 332; approved in round 3).
+
+## [2026-12-23] implement | bc-handoff: writing and pickup follow the lifecycle (item 324, step 3)
+A waiting handoff is picked up only when the request is about it or names no work; otherwise it is shown and stays. New handoffs replace older ones for the same item; unattended runs read without moving. `handoff_store.py list` also prints the focus, the first Goal line and the run folder. On the text the review read, no run claimed a handoff it should have left, but R-other and R-noitem opened one in 4 of 8 runs and briefed it in 2. After the review fixes: moved 0, briefed 0, shown 12 of 12. Known gap: U-conflict passes 1 of 2; U-drain and U-conflict stay open for step 5.

@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md), not yet a pressure test; 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+test_status: partial # 2026-12-23 item 324, step 3: writing, pickup, request check and unattended reads (tests/pressure-lifecycle-results-2026-12-23.md); known gap: U-conflict 1/2 on the final text, U-drain and U-conflict stay open for step 5; 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
 tested: 2026-12-23
 deployed: 2026-08-21
 ---
@@ -15,6 +15,25 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+2026-12-23 · Item 324, step 3: writing and pickup follow the lifecycle. [Pressure results](tests/pressure-lifecycle-results-2026-12-23.md).
+
+- **The pickup rule has one home,** [SKILL.md § Decide by the request](body/SKILL.md#decide-by-the-request). An attended check picks up only the one fresh handoff that qualifies for the request, and otherwise shows what waits. Why: "an attended session continues with pickup" took a handoff for `050-billing` when the owner asked for a typo on the billing page (cut arm).
+- **Sharing a word is not referring to an item.** When unsure, the handoff stays: a wrong match takes it from the "continue" it was waiting for, a missed one costs one reply.
+- **What to show comes from `list`.** Told to read no further than the Goal, consumers opened the whole file and retold it; a one-line command still left 3 of 6 R-word runs opening it. `list` therefore prints `focus`, `goal` (the first line under the Goal heading, cut at 200 characters) and `run_folder`. R-word then opened nothing in 6 runs, but R-other and R-noitem still opened the file in 4 of 8 and briefed it in 2.
+- **The check overrides the project line's fallback.** That line tells a session without this skill to read what waits and say so, and three of those runs announced "I read" it. With the check saying it replaces that part, and **Show** placed before the work, 12 of 12 runs showed the handoff and opened nothing. Both changed together, so neither is shown to be the cause alone.
+- **An unattended session opens `pickup.md` first.** Three of four drain runs worked from `SKILL.md` alone and skipped the rules for conflicts. As the first act, with its reason, 6 of 6 opened it.
+- **The rule on a plain "continue" sits in the pickup condition.** As a definition after the list, one of 6 runs missed it and claimed other work; in the condition, none of 6 did.
+- **Unattended runs read and never move.** Only an attended session can tell that a handoff was taken over. A write the owner asked for before leaving still retires what it replaces.
+- **A launched session leaves the store alone,** because its launcher already checked it.
+- **A file the script cannot claim** (still in the old store, or an ignore rule in the way) is briefed where it is, and the owner hears that it is unclaimed. Moving it by hand would put it where git tracks it.
+- **"Unattended" has one definition,** in the check; Route's prune points to it. "Unless the owner is away" would have let a drain whose owner is watching delete consumed files; no run did it (W-drain-prune also passes on the old line).
+- To `bc-ready-to-done` (hands_off): new; a briefing on a handoff with `run_folder` proposes that skill's resume. Its start steps are unchanged; item 324, step 5 adds the call to this check.
+- To `bc-ready-to-done` (depends_on_contract): new; a drain settles what it cannot re-check in a handoff under "Reread and apply". That rule is unchanged.
+- To `bc-draft-to-ready` (depends_on_contract): new; unattended planning uses its absent-owner rules, and a planning request gets list-and-choose instead of a pickup. Its text is unchanged; step 5 adds the call.
+- To `bc-setup-project` (depends_on_contract): unaffected; the table is read as before. The project line that calls this check is step 4.
+- To `bc-domain-modeling` (depends_on_contract, loads): unaffected; glossary discovery does not read the store.
+- Incoming: none.
 
 2026-12-23 · Item 324, step 2: one store, run by a script. [handoff_store.py](body/handoff_store.py) finds the store, migrates an old `.handoffs/`, makes git ignore it, lists with flags, claims, retires and prunes. The skill text calls it and does not restate its rules. [Decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md) holds the choice of path.
 
@@ -172,7 +191,7 @@ user's word.
 
 ## Provenance
 
-- Item 324 (`324-handoff-pickup-before-pipeline-work`) and [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md), 2026-12-23: the store's path, the script and its state model.
+- Item 324 (`324-handoff-pickup-before-pipeline-work`) and [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md), 2026-12-23: the store's path, the script and its state model, and the rules for who reads and who moves a handoff.
 - Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
@@ -213,8 +232,15 @@ for commits, licenses, and the verbatim MIT-licensed bodies.
 
 `tests/test_handoff_store.py` walks the mechanical cells of item 324's state
 model in throwaway repositories: `python3 -m pytest concepts/bc-handoff/tests/test_handoff_store.py`.
-Known gap: no pressure run has used the skill text that calls the script; item
-324, step 3 runs them.
+
+`tests/pressure-lifecycle.md` tests writing, pickup, the session-handoff check
+and unattended reads against the forbidden outcomes of item 324, with fixtures
+built by `tests/pressure-lifecycle/build_fixture.py`. Results:
+[2026-12-23](tests/pressure-lifecycle-results-2026-12-23.md). On the text the
+review read, R-other and R-noitem opened the waiting handoff in 4 of 8 runs and
+briefed it in 2 (F9). On the final text they did neither in 12 runs. Known gap:
+U-conflict passes 1 of 2; the failing drain chose a side of the conflict and
+did not ask the owner. U-drain and U-conflict are rerun in item 324, step 5.
 
 `tests/pressure-handoff.md` — discipline-enforcing, so the test rule
 applies. Seven checks; 1, 2, 3, and 5 are load-bearing (an injected

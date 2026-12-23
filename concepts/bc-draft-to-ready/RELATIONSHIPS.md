@@ -109,6 +109,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Planning, including the Map or plan check for unsettled questions, belongs to the planning skill, not the grill.
   Source: [bc-grilling/body/SKILL.md](../bc-grilling/body/SKILL.md)
 
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when a planning session meets a waiting session handoff.
+  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning gets list-and-choose instead of a pickup.
+  Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#unattended-reads)
+
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing when planning follows.
   Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding)

@@ -11,10 +11,12 @@ Usage: python3 handoff_store.py <command>, run from the folder the session works
   retire FILE    move a waiting session handoff to `consumed/` without picking it up
   prune          delete files consumed or retired more than 90 days ago
 
-`resolve` writes only when a legacy store exists. `list` flags a handoff `fresh`, or `possibly
-stale` with its reasons: its work item is done, dropped or not found, or its `created:` date is
-missing, unreadable or more than 7 days old. An item is done or dropped if the session's
-checkout or the main checkout says so, and not found only if neither has it.
+`resolve` writes only when a legacy store exists. `list` quotes a handoff's `focus`, `run_folder` and,
+as `goal`, the first line under its Goal heading, cut at 200 characters; each is null when the file
+has none. It flags a handoff `fresh`, or `possibly stale` with its reasons: its work item is done,
+dropped or not found, or its `created:` date is missing, unreadable or more than 7 days old. An item
+is done or dropped if the session's checkout or the main checkout says so, and not found only if
+neither has it.
 
 A git repository keeps its store in the main checkout's `.bc-agent/handoffs/`, shared by its
 worktrees. A folder outside git keeps it in `~/.agent-handoffs/<name>-<SHA-256 of its path>/`.
@@ -37,10 +39,13 @@ from typing import NamedTuple
 IGNORED = ".bc-agent/handoffs/"
 FRESH_FOR = timedelta(days=7)
 KEEP_CONSUMED_FOR = timedelta(days=90)
+GOAL_LIMIT = 200  # characters
 # Defaults for the work roles; a project's "Where things go" table overrides them.
 WORK_FOLDERS = {"work-done": "work/3-done", "work-dropped": "work/4-dropped", "work-active": "work/2-active",
                 "work-ready": "work/1-ready", "work-drafts": "work/1-drafts", "work-shelved": "work/1-shelved",
                 "work-planned": "work/1-planned"}
+HEADING = re.compile(r"#+\s")
+GOAL_HEADING = re.compile(r"#+\s+Goal\b")
 WORK_ROW = re.compile(r"^\|\s*(work-\w+)\s*\|\s*`([^`]+)`", re.M)
 
 
@@ -179,8 +184,7 @@ def handoffs(folder: Path) -> list[Path]:
     return [path for path in entries(folder) if path.is_file() and not path.name.startswith(".")]
 
 
-def frontmatter(path: Path) -> dict[str, str]:
-    lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+def frontmatter(lines: list[str]) -> dict[str, str]:
     fields = {}
     if lines and lines[0].strip() == "---":
         for line in lines[1:]:
@@ -189,6 +193,19 @@ def frontmatter(path: Path) -> dict[str, str]:
             key, _, value = line.partition(":")
             fields[key.strip()] = value.strip().strip("\"'")
     return {}
+
+
+def goal_line(lines: list[str]) -> str | None:
+    """The first non-empty line under the Goal heading, cut to GOAL_LIMIT with an ellipsis when longer."""
+    under_goal = False
+    for line in lines:
+        if under_goal and line.strip():
+            goal = line.strip()
+            if HEADING.match(line):
+                return None
+            return goal if len(goal) <= GOAL_LIMIT else goal[:GOAL_LIMIT - 1] + "…"
+        under_goal = under_goal or GOAL_HEADING.match(line) is not None
+    return None
 
 
 def find_item(checkout: Path, name: str) -> dict[str, list[Path]]:
@@ -209,8 +226,9 @@ def find_item(checkout: Path, name: str) -> dict[str, list[Path]]:
 
 
 def describe(path: Path, store: Store, now: datetime) -> dict:
-    """State one waiting handoff's age, work item and flag."""
-    fields = frontmatter(path)
+    """State one waiting handoff's focus, goal line, age, work item and flag."""
+    lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    fields = frontmatter(lines)
     reasons = []
     name = fields.get("work_item") or None
     found: dict[str, list[Path]] = {}
@@ -234,7 +252,8 @@ def describe(path: Path, store: Store, now: datetime) -> dict:
             reasons.append("unreadable created: date")
     if age is not None and age > FRESH_FOR:
         reasons.append(f"older than {FRESH_FOR.days} days")
-    return {"path": str(path), "work_item": name, "item_found_at": [str(p) for paths in found.values() for p in paths],
+    return {"path": str(path), "focus": fields.get("focus") or None, "goal": goal_line(lines), "work_item": name,
+            "run_folder": fields.get("run_folder") or None, "item_found_at": [str(p) for paths in found.values() for p in paths],
             "age_days": None if age is None else age.days, "flag": "possibly stale" if reasons else "fresh",
             "reasons": reasons}
 

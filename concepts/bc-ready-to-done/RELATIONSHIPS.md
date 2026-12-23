@@ -137,6 +137,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)
 
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when a drain reads a session handoff.
+  What a session handoff says that cannot be re-checked, a conflict with the item included, is settled under that skill's Reread and apply rule.
+  Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#unattended-reads)
+
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): hands off to this concept — optional, when a picked-up session handoff names a run folder.
+  The run's manifest holds the live state, so the briefing proposes the drain's resume instead of restating it; the user decides.
+  Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#brief)
+
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when generated execution guidance for vault archetypes or shelf moves and qualified waits in visible layouts.
   Generated claim-before-work guidance delegates absent-ref creation and released-marker reuse to the drain's authorized claim protocol. Visible work-item rules require fresh external clearance through active recovery and closeout. Shelf moves respect outstanding claims and use its clean Git fallback only for unavailable session listing.
   Source: [bc-setup-project/body/scaffold.py](../bc-setup-project/body/scaffold.py)

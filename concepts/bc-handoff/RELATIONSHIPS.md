@@ -15,6 +15,18 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Install the entry that supplies the requested discipline.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-draft-to-ready`'s contract — required, when a planning session meets a waiting session handoff.
+  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning gets list-and-choose instead of a pickup.
+  Source: [body/pickup.md](body/pickup.md#unattended-reads)
+
+- depends on `bc-ready-to-done`'s contract — required, when a drain reads a session handoff.
+  What a session handoff says that cannot be re-checked, a conflict with the item included, is settled under that skill's Reread and apply rule.
+  Source: [body/pickup.md](body/pickup.md#unattended-reads)
+
+- hands off to `bc-ready-to-done` — optional, when a picked-up session handoff names a run folder.
+  The run's manifest holds the live state, so the briefing proposes the drain's resume instead of restating it; the user decides.
+  Source: [body/pickup.md](body/pickup.md#brief)
+
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback.
   Source: [CONCEPT.md](CONCEPT.md)

@@ -304,6 +304,33 @@
       "reason": "Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level."
     },
     {
+      "from": "bc-handoff",
+      "to": "bc-ready-to-done",
+      "relation": "hands_off",
+      "required": false,
+      "when": "a picked-up session handoff names a run folder",
+      "source": "concepts/bc-handoff/body/pickup.md#brief",
+      "reason": "The run's manifest holds the live state, so the briefing proposes the drain's resume instead of restating it; the user decides."
+    },
+    {
+      "from": "bc-handoff",
+      "to": "bc-ready-to-done",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a drain reads a session handoff",
+      "source": "concepts/bc-handoff/body/pickup.md#unattended-reads",
+      "reason": "What a session handoff says that cannot be re-checked, a conflict with the item included, is settled under that skill's Reread and apply rule."
+    },
+    {
+      "from": "bc-handoff",
+      "to": "bc-draft-to-ready",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "a planning session meets a waiting session handoff",
+      "source": "concepts/bc-handoff/body/pickup.md#unattended-reads",
+      "reason": "Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning gets list-and-choose instead of a pickup."
+    },
+    {
       "from": "bc-draft-to-ready",
       "to": "bc-ready-to-done",
       "relation": "hands_off",

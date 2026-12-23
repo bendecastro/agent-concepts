@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import os
 import runpy
@@ -64,13 +65,15 @@ def run(monkeypatch, capsys):
     return call
 
 
-def handoff(folder, name="a.md", *, created="2026-12-23T09:00:00Z", item=None, text="body"):
+def handoff(folder, name="a.md", *, created="2026-12-23T09:00:00Z", item=None, run_folder=None, text="body"):
     folder.mkdir(parents=True, exist_ok=True)
     lines = ["---", 'focus: "search"']
     if created is not None:
         lines.append(f"created: {created}")
     if item:
         lines.append(f"work_item: {item}")
+    if run_folder:
+        lines.append(f"run_folder: {run_folder}")
     path = folder / name
     path.write_text("\n".join([*lines, "---", "", text, ""]), encoding="utf-8")
     return path
@@ -441,7 +444,8 @@ def test_a_handoff_is_fresh_through_exactly_seven_days(repo, store, listed, crea
     path = handoff(store / "active", created=created)
     (repo / ".git/info/exclude").write_text(IGNORE_LINE)
     assert only(listed(repo)) == {
-        "path": str(path), "work_item": None, "item_found_at": [], "age_days": age_days,
+        "path": str(path), "focus": "search", "goal": None, "work_item": None,
+        "run_folder": None, "item_found_at": [], "age_days": age_days,
         "flag": "possibly stale" if reasons else "fresh", "reasons": reasons, "duplicate_of": []}
 
 
@@ -505,6 +509,51 @@ def test_work_folders_follow_the_projects_table(repo, store, listed, ignored):
     closed.parent.mkdir(parents=True)
     place.rename(closed)
     assert only(listed(repo))["reasons"] == ["item done"]
+
+
+def test_the_list_quotes_the_focus_and_only_the_first_line_of_the_goal(repo, store, listed, ignored):
+    handoff(store / "active", text="> guard\n\n## Goal\n\nBlend match with recency.\nSecond line.\n\n## State\n\nStep 1 is done.")
+    entry = only(listed(repo))
+    assert (entry["focus"], entry["goal"]) == ("search", "Blend match with recency.")
+    assert "Second line" not in json.dumps(entry) and "Step 1" not in json.dumps(entry)
+
+
+def test_the_list_names_the_run_folder_so_a_reader_need_not_open_the_handoff(repo, store, listed, ignored):
+    handoff(store / "active", run_folder="~/runs/2026-12-23-shop")
+    assert only(listed(repo))["run_folder"] == "~/runs/2026-12-23-shop"
+
+
+def test_goal_is_the_first_line_under_a_goal_heading_and_null_without_one(repo, store, listed, ignored):
+    starts = ["", "no frontmatter here\n", "---\nfocus: never closed\n"]
+    headings = {"# Goal": True, "## Goal": True, "## Goal and state": True, "Goal": False, "## Goals": False, "## State": False}
+    under = {"Blend.": "Blend.", "\n  \nBlend.\nMore.": "Blend.", "- a step": "- a step", "#7 is the ticket": "#7 is the ticket",
+             "": None, "\n\n": None, "\n## State\n\nStep 1 is done.": None, "### Detail\n\nMore.": None}
+    (store / "active").mkdir(parents=True)
+    expected = {}
+    for number, (start, heading, text) in enumerate(itertools.product(starts, headings, under)):
+        (store / f"active/{number}.md").write_text(f"{start}\n{heading}\n{text}")
+        expected[f"{number}.md"] = (None, under[text] if headings[heading] else None)
+    assert {Path(entry["path"]).name: (entry["focus"], entry["goal"]) for entry in listed(repo)["handoffs"]} == expected
+
+
+def test_a_goal_line_is_cut_at_200_characters_ending_in_an_ellipsis(repo, store, listed, ignored):
+    line = "".join(itertools.islice(itertools.cycle("aé—b7"), 450))
+    lengths = [*range(1, 402), 450]
+    for length in lengths:
+        handoff(store / "active", f"{length}.md", text=f"## Goal\n\n{line[:length]}")
+    goals = {int(Path(entry["path"]).stem): entry["goal"] for entry in listed(repo)["handoffs"]}
+    assert goals == {length: line[:length] if length <= 200 else line[:199] + "…" for length in lengths}
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root reads every file")
+def test_an_unreadable_handoff_stops_the_listing_and_undecodable_bytes_do_not(repo, store, run, listed, ignored):
+    path = handoff(store / "active")
+    path.write_bytes(path.read_bytes() + b"## Goal\nCaf\xe9 page\n")
+    assert only(listed(repo))["goal"] == "Caf\ufffd page"
+    path.chmod(0)
+    code, out, err = run(repo, "list")
+    assert (code, out) == (1, "")
+    assert err.startswith("stopped: ") and str(path) in err
 
 
 def test_only_fresh_handoffs_for_one_item_are_marked_as_duplicates(repo, store, listed, ignored):
