@@ -28,4 +28,4 @@ New 1 also ranks the cost finding as a proposal. New 2 only states it under the 
 Two sentences were worded after the runs above, from the independent review. Each is one fixed action at a named moment, with nothing to weigh, so a reading check is enough (`AGENTS.md`, Test).
 
 - "If those runs aren’t recorded, say so." The moment is finding no record of manual or agent runs; the action is saying it in the report. The earlier wording, "Say when", could be read as asking for a time. Pass.
-- "over the same period" limits the comparison of totals. Without it, a month of CI history could be ranked against a day of local runs. It does not change the comparison the two changed reports made. Pass.
+- "over the same period" limits the comparison of totals. Without it, a month of CI history could be ranked against a day of local runs. The fixture’s CI rows are undated, so whether the two changed reports compared the same period is unknown; no run tested these words. Pass as a reading check only.
