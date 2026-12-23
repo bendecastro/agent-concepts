@@ -3,8 +3,8 @@
 Why: when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its uncommitted files, and a push published its unchecked commit to the public remote.
 Done when: the kernel's "Before writing to a repository" bullet covers pushing: beside another live session the agent stages by explicit path, reads which commits a push would publish before pushing, and publishes another session's commits only after that session says they are ready; the pressure test in Requirements holds; the five package copies match, and the manual copies carry the clause or the report names the ones that do not.
 Stage: next
-Replanning: the third wording passed every test, but its sentence about a silent session gives two answers for a file that session has open; fixing it needs a fourth wording — decides: owner
 Rounds: 2 blocking reviews, 0 replans
+Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -83,6 +83,8 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
 
 - The line reference is from commit `7686ef67`.
 - No other open item edits the kernel body. Item 324 leaves it alone (owner, its Q4).
+
+- 2026-12-23 (owner, after the third wording): delete the condition about files the other session has open, rerun all four tests twice, have it rechecked, and land it if all of that passes.
 
 ## Evidence
 

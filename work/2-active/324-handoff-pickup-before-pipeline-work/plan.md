@@ -8,6 +8,7 @@ Done when:
 - **The store stays clean.** Writing retires handoffs about the same work; consumed handoffs are pruned after 90 days.
 - **Proven.** The script's table tests, the scaffold tests and the paired pressure tests in Testing Decisions pass; lint reports 0 ERROR; the full gate passes on the integrated tree.
 Stage: next
+Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
 Blocked by: nothing
 Kind: feature
 Source: bc-idea-to-draft
@@ -31,7 +32,6 @@ Considered and not built:
 - **Automatic expiry of active handoffs.** It may bury a real one after a long break (owner, Q6).
 - **Tracked handoffs.** Private state in public history and commit churn (owner, Q1).
 - **Prose-only mechanics.** The 7- and 90-day limits, item lookup and collision-safe migration are the date math and file handling the workspace scripts rather than trusts to prose (agent judgment, requirements § Agent judgment).
-Replanning: the one review the owner allowed settled the pickup rule but blocked step 4, which tells a builder to edit a draft that only the driver may edit — decides: owner
 Plan review: approved by reviewer (claude-code · anthropic/claude-opus-5-6:high) 2026-12-22, second check of the corrected revision; no blocking finding, all eight prior findings resolved
 Rounds: 10 blocking reviews, 1 replans
 Settled:
@@ -159,3 +159,4 @@ Step 1 is a read-only review. Steps 2, 3 and 5 edit `bc-handoff`, then the pipel
 - **The correction:** a session picks up a waiting handoff on its own only when the owner's request names no other work, or the handoff is about the work named. Otherwise it shows the handoff, leaves it in place and carries on. A plain "continue" still picks up a fresh lone handoff without asking.
 - **Result (drain, 2026-12-23):** the corrected plan was reviewed once. The pickup rule and both earlier findings are resolved: the reviewer traced all 42 cells of the new request table and each has one outcome. It blocked on step 4, which tells its builder to correct draft 325. Builders may not edit the work folders, and the landing check stops on such a change, so the step could not land. Three minor wording findings: step 5 says "names no item" where the rule says "names no work"; "lone" is defined two ways; F9 reads as forbidding a writer's supersede.
 - **Next action:** take the draft 325 correction out of step 4 and let the driver make it, fix the three wordings, and have only those edits rechecked. The corrected plan is not in this file yet; it waits in the drain's planning worktree.
+- **Owner (2026-12-23):** the driver corrects draft 325 itself, the three wordings get fixed, only those edits are rechecked, and building starts if they pass. The pickup rule is unchanged. Draft 325 is corrected in the commit that adds this line.
