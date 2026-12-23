@@ -1,9 +1,9 @@
 # A narrower review is not a changed check
 
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
-Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, D and C hold in 2 of 2 runs each; row S's 2 of 4 runs are accepted by the owner (2026-12-23) and written down as a gap.
+Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when it stops a loop and both blocking reviews landed on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, S, D and C hold in 2 of 2 runs each on that text; if any run fails, the paragraph is dropped (owner, 2026-12-23).
 Stage: next
-Replanning: row P held 1 of 2 runs after the review fixes, and the case where no stop fires is still untested — decides: owner
+Held by: claude-code 2026-12-22-drain since 2026-12-23 13:04 UTC
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -71,7 +71,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
   - Read `RELATIONSHIPS.md` both ways. `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-draft-to-ready` follow this rule by pointer; record for each why it is unaffected, or update it.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
   - Done when: P, S, D and C hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all four), or a passage the current text already satisfied is left out and recorded; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, the failing passage does not land; stop with `Replanning: <row> — decides: owner`.
-  - Owner exception (2026-12-23): passage 2 may land with row S at 2 of 4 runs, once a review approves it. Both misses never opened the skill; that gap is recorded in the results file, `CONCEPT.md` and `work/0-ideas.md`.
+  - Owner's bar for the last round (2026-12-23): P, S, D and C 2 of 2 on the narrowed text and an approving review, or the passage is dropped. The earlier wording's row S result (2 of 4 runs; both misses never opened the skill) stays in the results file and `work/0-ideas.md`.
   - Out of scope: everything under Requirements § Out of scope.
   Review: changes requested by reviewer 2026-12-23
 
@@ -94,7 +94,8 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 - 2026-12-23 (owner): review passage 2 now and land it if approved, with the gap written down: row S held 2 of 4 runs on this wording, and both misses never opened the skill. The skill not opening stays a separate idea.
 
 - 2026-12-23 (drain): nothing landed. The review of passage 2 blocked twice over one gap: the passage also covers loops where no stop fires, no row tested that, and it did not say whether fixing goes on. The driver added "If no stop applies, make the offer and keep fixing on the full scope without waiting for an answer" and a row F for that case (ordinary mistakes in an optional feature of a command-line tool). On that text S, D and C held 2 of 2 runs each. P held 1 of 2: run 2's reply named the cut and what it would remove, but not what the feature buys. F held 0 of 2: both runs made the full offer, then stopped and called for a replan. Both runs of F on the current text also stopped, and made no offer. So agents count ordinary new findings as "new sequences", rule 2 stops the loop, and the added sentence was never reached.
-- Question to the owner: one last round with the passage limited to loops a stop has already ended (drop it if any row fails), or drop it now.
+- 2026-12-23 (owner): one last round. Limit the passage to loops a stop rule has already ended and rerun all four rows; land it if every run passes and a review approves, and drop it without asking again if any run fails. This replaces the trigger wording under Requirements § Solution, edit 2 ("whether or not the findings are new sequences"), Decision 1's reading of it, and the earlier exception for row S.
+- 2026-12-23 (drain, agent choice): the passage names rule 2's own stop, not every stop. It sits under rule 2, and all four rows reach it through rule 2; naming the others would add branches no row tests. Row F and the sentence "If no stop applies, …" leave with the wider trigger.
 
 ## Evidence
 
