@@ -2,6 +2,7 @@
 
 The dashboard writes this file when the owner reorders open work items; agents finish active items first, then process ready items top first.
 
+1. 334-test-audit-counts-repeats-and-silent-skips
 6. 273-glossary-in-docs
 6. 280-shelve-drafts
 1. 264-bounded-replanning
