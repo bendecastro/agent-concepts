@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- `bc-audit-tests-and-ci` compares each check's total time over the same period, runs started by hand or by agents included, and looks for tests that skip themselves in a passing run.
+
 ## [0.19.0] - 2026-12-23
 
 ### Added
