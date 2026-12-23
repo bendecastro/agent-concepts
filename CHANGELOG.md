@@ -18,6 +18,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - The council skills, `bc-durable-subagents` and `bc-ready-to-done` need `pi-subagents` 0.91.0 or later on Pi and use its new tools. Run `pi update --extensions` if you have an older version.
 - `bc-council-mode` and the council skills built on it give advisors your request word for word, without the main agent's opinion; credentials and anything you mark private are left out. In a direct council, advisors also say what each decision they leave to you would change.
+- The agent kernel covers pushing beside another live session: stage by explicit path, read the commits a push would publish first, and publish another session's commits only after it says they are ready. If that session does not answer, local work and commits go on; only a push that would include its commits waits.
 
 ## [0.18.0] - 2026-12-22
 

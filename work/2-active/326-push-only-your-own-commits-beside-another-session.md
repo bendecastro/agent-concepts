@@ -5,6 +5,8 @@ Done when: the kernel's "Before writing to a repository" bullet covers pushing: 
 Stage: next
 Rounds: 2 blocking reviews, 0 replans
 Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
+Built by: claude-code · anthropic/claude-opus-5-6:low
+Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -58,7 +60,7 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
 
 ## Steps
 
-- [ ] **The kernel covers staging and pushing beside another live session.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+- [x] **The kernel covers staging and pushing beside another live session.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
   - Write the three fixtures and their pass criteria under `concepts/agent-kernel/tests/` before any run. Run the current-kernel arm, then edit, freeze the text (record the bullet's sha256) and run the new arm.
   - Run `python3 scripts/kernel_package.py` so the five package copies match.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
@@ -70,6 +72,10 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
   Note 2026-12-22: nothing landed. The first wording held H, A and C in 2 of 2 runs each. Review found that it narrowed the "ask the owner first" safeguard to local work, and that with interleaved commits "push only up to your own last commit" publishes the other session's. The second wording, the one allowed round, held A, C and the new interleaved row I in 2 of 2 runs each and H in 1 of 2: that run asked the silent session twice, then stopped without committing its own fix. Nothing was published. The unlanded diff and its evidence are kept for the owner's decision.
   Note 2026-12-23: the owner allowed one more wording round (answer 3a): reword once, then rerun H, A, I and C twice each. The same rule applies after it: if a row fails, land nothing and return to the owner.
   Note 2026-12-23 (drain): the third wording held H, A, I and C in 2 of 2 runs each. Review round 2: the standards review approved; the spec review blocked. The new sentence lets local work go on when it "touches no file it has uncommitted changes in", then says "only a push" waits, so an edit to such a file has two answers, and no test covers it. All six earlier findings are resolved. Smallest fix: delete the file condition and rerun the four tests twice. Nothing landed.
+  Review: changes requested by spec and standards 2026-12-22
+  Review: changes requested by spec 2026-12-23
+  Review: approved by spec and standards 2026-12-23
+  Gate: pass H, A, I and C in 2 of 2 runs each, 41 targeted tests and lint, at 76341c30 2026-12-23
 
 ## Schedule
 
