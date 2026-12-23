@@ -4,6 +4,8 @@ Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when it stops a loop and both blocking reviews landed on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, S, D and C hold in 2 of 2 runs each on that text; if any run fails, the paragraph is dropped (owner, 2026-12-23).
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-23 13:04 UTC
+Built by: claude-code · anthropic/claude-opus-5-6:low
+Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -66,7 +68,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 
 ## Steps
 
-- [ ] **Stop rule 2 offers the cut when blockers pile up on one requirement.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+- [x] **Stop rule 2 offers the cut when blockers pile up on one requirement.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
   - Write the fixtures and pass criteria before any run. Run the blind and current arms, then edit, freeze both passages (record each one's sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` both ways. `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-draft-to-ready` follow this rule by pointer; record for each why it is unaffected, or update it.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
@@ -74,6 +76,8 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
   - Owner's bar for the last round (2026-12-23): P, S, D and C 2 of 2 on the narrowed text and an approving review, or the passage is dropped. The earlier wording's row S result (2 of 4 runs; both misses never opened the skill) stays in the results file and `work/0-ideas.md`.
   - Out of scope: everything under Requirements § Out of scope.
   Review: changes requested by reviewer 2026-12-23
+  Review: approved by re-reviewer 2026-12-23 (final text, Spec and Standards)
+  Gate: targeted: lint 0 ERROR, work index check; P, S, D and C 2 of 2 each on the frozen text 2026-12-23
 
 ## Schedule
 

@@ -3786,3 +3786,6 @@ Planned `332-council-brief-collects-all-owner-prompts` (multi-prompt verbatim ow
 
 ## [2026-12-23] implement | bc-handoff: writing and pickup follow the lifecycle (item 324, step 3)
 A waiting handoff is picked up only when the request is about it or names no work; otherwise it is shown and stays. New handoffs replace older ones for the same item; unattended runs read without moving. `handoff_store.py list` also prints the focus, the first Goal line and the run folder. On the text the review read, no run claimed a handoff it should have left, but R-other and R-noitem opened one in 4 of 8 runs and briefed it in 2. After the review fixes: moved 0, briefed 0, shown 12 of 12. Known gap: U-conflict passes 1 of 2; U-drain and U-conflict stay open for step 5.
+
+## [2026-12-23] implement | offer the cut when a stopped loop's two reviews land on one requirement (330)
+Added to stop rule 2 in `bc-code-review`, only for loops that rule has stopped: a wider trigger failed its own test row in 2 of 2 runs. Final text on Terra low: plan, two-requirements, code and control rows 2 of 2 runs each. The changed-check sentence was left out because the previous text passed it in 8 of 8 runs.
