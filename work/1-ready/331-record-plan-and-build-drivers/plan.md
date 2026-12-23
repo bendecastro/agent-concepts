@@ -43,7 +43,7 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   - Out of scope: other template lines on which this repository's copy differs from the scaffold.
 
 - [ ] 4. **Launchers pass their run and planners write it.** Blocked by: Review the state model; Projects carry the lines and the rule. Requirements § Planning side, rows P1–P7.
-  - Files: `concepts/bc-durable-subagents/body/SKILL.md`; `concepts/bc-draft-to-ready/body/{SKILL,map-mode,replanning}.md`.
+  - Files: `concepts/bc-durable-subagents/body/SKILL.md`; `concepts/bc-draft-to-ready/body/SKILL.md`, `concepts/bc-draft-to-ready/body/map-mode.md` and `concepts/bc-draft-to-ready/body/replanning.md`.
   - Write the fixtures and pass criteria before any run, run the current-text arm, then edit, freeze the wording (sha256 of each changed file) and run the new arm.
   - Records: see requirements § Records.
   - Done when: P1–P7 hold in 2 of 2 new-text runs on the frozen text, after at most one wording round (which reruns the failed rows). If a row still fails, stop with `Replanning: <row> — decides: owner`.
