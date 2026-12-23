@@ -3780,3 +3780,6 @@ Session handoffs move to `.bc-agent/handoffs/`; `handoff_store.py` resolves, mig
 
 ## [2026-12-23] implement | scaffold ignores session handoffs and points to them (item 324, step 4)
 `bc-setup-project` writes `.bc-agent/.gitignore`, puts the **Session handoffs first** line in both root templates, turns the vault's handoff notes into a pointer and prints upgrade notes; this repository got the same line and ignore file. `bc-wiki-maintain`'s linter accepts `.bc-agent/handoffs/` and leaves it out of the page scan. Scaffold and linter tests only; the vault comparison with `e27f2e6` is skipped, not passed, and the root line is pressure-tested in step 5.
+
+## [2026-12-23] implement | items 332 and 333 planned and ready
+Planned `332-council-brief-collects-all-owner-prompts` (multi-prompt verbatim owner collection, driver-reply stripping, driver-suggestion flagging, and pre-run-write mid-chat preview across `bc-council-mode` and `bc-council-chain`, blocked by 329; approved in round 2) and `333-council-create-plan-skill` (zero-stain five-pass council planning skill `bc-council-create-plan` with state model, H1–H5 + A1 dry-run fixtures, and `bc-draft-to-ready` settled-source handoff, blocked by 332; approved in round 3).

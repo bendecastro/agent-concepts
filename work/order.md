@@ -52,6 +52,8 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 330-narrower-review-is-not-a-changed-check
 6. 329-council-gets-owner-words-and-asks-questions
 6. 331-record-plan-and-build-drivers
+6. 332-council-brief-collects-all-owner-prompts
+6. 333-council-create-plan-skill
 6. 325-roll-out-session-handoff-scaffold-upgrade
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
