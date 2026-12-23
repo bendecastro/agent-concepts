@@ -66,7 +66,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 
 ## Steps
 
-- [ ] **Stop rule 2 names what counts as a changed check, and offers the cut when blockers pile up on one requirement.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
+- [ ] **Stop rule 2 offers the cut when blockers pile up on one requirement.** Blocked by: nothing. Covers: Requirements § Solution, § Testing.
   - Write the fixtures and pass criteria before any run. Run the blind and current arms, then edit, freeze both passages (record each one's sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` both ways. `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-draft-to-ready` follow this rule by pointer; record for each why it is unaffected, or update it.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
