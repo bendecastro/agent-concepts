@@ -1,7 +1,7 @@
 # A narrower review is not a changed check
 
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
-Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that a changed check does not rely on a reader spotting sequences, and that a review of part of the same text does not count; and that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The pressure tests in Requirements hold.
+Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, D and C hold in 2 of 2 runs each; row S's 2 of 4 runs are accepted by the owner (2026-12-23) and written down as a gap.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
 Blocked by: nothing
@@ -71,6 +71,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
   - Read `RELATIONSHIPS.md` both ways. `bc-ready-to-done`, `bc-subagent-driven-development` and `bc-draft-to-ready` follow this rule by pointer; record for each why it is unaffected, or update it.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
   - Done when: P, S, D and C hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all four), or a passage the current text already satisfied is left out and recorded; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, the failing passage does not land; stop with `Replanning: <row> — decides: owner`.
+  - Owner exception (2026-12-23): passage 2 may land with row S at 2 of 4 runs, once a review approves it. Both misses never opened the skill; that gap is recorded in the results file, `CONCEPT.md` and `work/0-ideas.md`.
   - Out of scope: everything under Requirements § Out of scope.
 
 ## Schedule
