@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-23
+
 ### Added
 
 - An optional pre-commit hook checks staged files against a private personal-terms denylist.
@@ -16,6 +18,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-council-mode` and the council skills skip an advisor whose provider has no quota left, where the machine can check that, and name it in the report.
 - The council skills, `bc-durable-subagents` and `bc-ready-to-done` need `pi-subagents` 0.91.0 or later on Pi and use its new tools. Run `pi update --extensions` if you have an older version.
 - `bc-council-mode` and the council skills built on it give advisors your request word for word, without the main agent's opinion; credentials and anything you mark private are left out. In a direct council, advisors also say what each decision they leave to you would change.
 - The agent kernel covers pushing beside another live session: stage by explicit path, read the commits a push would publish first, and publish another session's commits only after it says they are ready. If that session does not answer, local work and commits go on; only a push that would include its commits waits.
@@ -699,7 +702,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.18.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/bendecastro/agent-concepts/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/bendecastro/agent-concepts/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/bendecastro/agent-concepts/compare/v0.16.8...v0.17.0
 [0.16.8]: https://github.com/bendecastro/agent-concepts/compare/v0.16.7...v0.16.8
