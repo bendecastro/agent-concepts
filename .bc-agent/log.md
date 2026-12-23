@@ -3798,3 +3798,6 @@ The old `.handoffs/` store is gone and its three files are intact: two waiting, 
 
 ## [2026-12-23] deploy | Release 0.19.0
 Tag v0.19.0, npm `next` then `latest`; the stranger end-to-end test passed on the published version (docs/research/2026-12-23-release-audit-0.19.0.md). One planning slip filed as an idea.
+
+## [2026-12-23] implement | Test audit counts repeats and checks for skips (item 334)
+Compare aggregate check costs including manual and agent runs, disclose missing records and verify execution within passing jobs. On the Python service both changed reports identified the cost reversal; one earlier report calculated the total without the comparison. All four found the skips.

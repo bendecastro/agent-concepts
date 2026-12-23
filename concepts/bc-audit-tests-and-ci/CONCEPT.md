@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-23 recorded repeats and skips passed 2/2; absent records not exercised (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-23
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -12,6 +12,8 @@ It proposes changes but never makes them. It works from records across stacks;
 production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Design decisions
+
+- **Count invocations and verify execution.** A stage duration hides how often people and agents run the same check elsewhere. Compare recorded totals, not assumed time saved: runs may overlap or cover different revisions. A passing job proves neither that every test ran nor that a conditional skip fired; check the test outcomes.
 
 - Reader’s theme preference: reading check passed. [Evidence](../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md).
 
@@ -39,6 +41,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Provenance
 
+- Work item 334, *The test audit counts repeats and silent skips* — two findings from a live audit on 2026-12-23 that the prior inventory did not explicitly request.
+
 - [Rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) and work item 227, *Verification sized to the project* — a short orientation may precede the expectations note, but measurement and outcome evidence may not.
 
 - [Test and gate lessons from a browser-extension project](../../docs/research/raw/ingested/long-run-test-and-gate-lessons.md) — sanitized observations behind the gate lessons.
@@ -53,6 +57,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
   progressive disclosure.
 
 ## Tests
+
+- [Repeated checks and passing jobs with skips](tests/repeats-and-skips/results.md): both changed reports identified the cost reversal and skips. Both earlier reports found the skips; one also calculated the workstation total.
 
 - [Orientation replay](tests/scenario.md#project-native-orientation-replay-b-and-c) and [2026-12-10 results](tests/pressure-orientation-results-2026-12-10.md). Terra low used prior expectations with recorded evidence on the origin, and read check declarations before setting expectations and measuring on the away fixture. Both passed with the final wording; neither passed blind.
 - [Gate lesson pressure scenario](tests/pressure-gate-failure-paths-and-freshness.md) and [2026-12-09 results](tests/pressure-gate-failure-paths-and-freshness-results-2026-12-09.md). Terra low passed all four lenses with and blind; no incremental effect shown.
