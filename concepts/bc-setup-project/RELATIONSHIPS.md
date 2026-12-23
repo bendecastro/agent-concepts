@@ -146,7 +146,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-find-bugs/CONCEPT.md](../bc-find-bugs/CONCEPT.md)
 
 - incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback.
+  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback.
   Source: [bc-handoff/CONCEPT.md](../bc-handoff/CONCEPT.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

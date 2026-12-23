@@ -62,40 +62,35 @@ as fact. The user's "yes" is what makes the snapshot a deliberate one.
 
 ## Resolve the store
 
-Do this once, first, on every invocation, and reuse the result. Do not
-re-resolve inside the write or pickup flow.
+[handoff_store.py](handoff_store.py) does the mechanical work on the store: it finds it, keeps
+git from tracking it, and lists and claims what waits there. Its opening comment describes the
+store and each command. Run it from the folder this session works in:
 
 ```sh
-git rev-parse --path-format=absolute --git-common-dir 2>/dev/null
+python3 <this skill's folder>/handoff_store.py resolve
 ```
 
-- **Succeeds** → `<base>` is `<dirname of that>/.handoffs/`. The command
-  returns the *common* git dir, so a linked worktree resolves to the main
-  checkout — which is the point: worktrees get discarded by
-  `bc-finishing-development-branch` and by drain runs, and a handoff stored
-  inside a disposable directory is lost exactly when it was needed.
-- **Fails** (not a repo) → resolve the current folder’s absolute path with
-  symlinks followed. `<base>` is `~/.agent-handoffs/<basename>-<SHA-256>/`,
-  with the basename taken from the resolved folder and the full lowercase hex
-  digest computed from the resolved path bytes (no trailing newline). Use the
-  runtime’s actual home directory, not a path guessed from the username.
-  New handoffs always go here. Also check the old basename-only key for
-  waiting handoffs. Include an old-key file in pickup only if it explicitly
-  records this project folder’s path and that path resolves to the same
-  folder. Otherwise list its filename as possibly from another folder; do not
-  use its contents or move it. Claim a matching legacy file in its own
-  store’s `consumed/`, not the new store.
+Do this once, first, on every invocation, and reuse the store it prints as `<base>`. Do not
+re-resolve inside the write or pickup flow. Pass on to the user any line it prints about a
+migration, and any reason it gives for stopping. If it stops after printing the store, you can
+still list and read what waits there, and a file it names as still waiting in the old store
+counts as active in Route and pickup: read it where it is.
 
 Two subdirectories: `<base>/active/` (waiting) and `<base>/consumed/`
-(picked up). **Location encodes state** — there is no status field, and
-pickup is a `mv`.
+(picked up or retired). **Location encodes state** — there is no status field, and
+pickup is a move.
+
+Outside git, `list` may also name `old_key_files`: waiting handoffs from a store that other
+folders with the same name may share. Include such a file in pickup only if it explicitly
+records this project folder’s path and that path resolves to the same folder. Otherwise list
+its filename as possibly from another folder; do not use its contents or move it.
 
 ## Route
 
 Write for a capable, trusted agent: pass on real constraints and evidence, not defensive instructions for every choice. Why: the workspace’s `AGENTS.md` § Spirit treats agents as capable of applying judgment.
 
 1. **Apply the gate above.** If nothing is travelling, route and stop.
-2. Resolve `<base>`. List `<base>/active/` and eligible legacy handoffs, if outside Git.
+2. Resolve `<base>`, then run `handoff_store.py list` and pass on any `warning` it prints.
 3. **An argument was given** → write, scoped to that focus.
    Load `writing.md`.
 4. **No argument:**

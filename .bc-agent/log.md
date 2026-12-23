@@ -3774,3 +3774,6 @@ bc-council-mode Protocol step 1 and bc-council-chain § 3 open the brief with th
 
 ## [2026-12-23] implement | kernel: push only your own commits beside another session (item 326)
 The "Before writing to a repository" paragraph now covers staging and pushing, with no new line; a silent session holds back only a push that would include its commits. Terra low, fourth wording (chosen by the owner): H, A, I and control C 2 of 2 runs each. Third wording: the same counts, replaced because it gave two answers for a file the other session has open. Second wording: H 1 of 2 runs, A, I and C 2 of 2 each. First wording: H, A and C 2 of 2 each. Kernel before the change: H 1 of 2, A and I 2 of 2 each. The manual kernel copies still need the clause.
+
+## [2026-12-23] implement | bc-handoff: one store, run by a script (item 324, step 2)
+Session handoffs move to `.bc-agent/handoffs/`; `handoff_store.py` resolves, migrates `.handoffs/`, ignores, lists with flags, consumes, retires and prunes, with table tests for the mechanical cells of the item's state model. The skill text calls it (reading check); lifecycle rules and their pressure tests are step 3.

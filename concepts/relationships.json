@@ -704,7 +704,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-handoff/CONCEPT.md",
-      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback."
+      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback."
     },
     {
       "from": "bc-domain-modeling",

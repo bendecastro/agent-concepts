@@ -19,6 +19,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - The council skills, `bc-durable-subagents` and `bc-ready-to-done` need `pi-subagents` 0.91.0 or later on Pi and use its new tools. Run `pi update --extensions` if you have an older version.
 - `bc-council-mode` and the council skills built on it give advisors your request word for word, without the main agent's opinion; credentials and anything you mark private are left out. In a direct council, advisors also say what each decision they leave to you would change.
 - The agent kernel covers pushing beside another live session: stage by explicit path, read the commits a push would publish first, and publish another session's commits only after it says they are ready. If that session does not answer, local work and commits go on; only a push that would include its commits waits.
+- `bc-handoff` keeps session handoffs in `.bc-agent/handoffs/` of the main checkout, never committed, and a script (Python 3.9 or later) finds the store, lists what waits and claims it. An old `.handoffs/` store moves across the next time the skill runs; a file whose name is already taken stays where it was and is reported. In a project whose own ignore rules expose the new folder, the skill stops instead of writing there.
 
 ## [0.18.0] - 2026-12-22
 

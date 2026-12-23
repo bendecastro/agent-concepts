@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-22
+test_status: partial # 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md), not yet a pressure test; 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-23
 deployed: 2026-08-21
 ---
 # Concept: handoff
@@ -15,6 +15,15 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+2026-12-23 · Item 324, step 2: one store, run by a script. [handoff_store.py](body/handoff_store.py) finds the store, migrates an old `.handoffs/`, makes git ignore it, lists with flags, claims, retires and prunes. The skill text calls it and does not restate its rules. [Decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md) holds the choice of path.
+
+- To `bc-setup-project` (depends_on_contract): the script reads the `work-*` rows of the project's "Where things go" table to find a work item's state, with the default folders as fallback; the table is unchanged. The scaffold's ignore file joins this contract in step 5.
+- To `bc-domain-modeling` (depends_on_contract, loads): unaffected; glossary discovery does not read the store.
+- Incoming: none.
+- **A move is one rename after a check that the name is free.** Hard-linking first would never overwrite, but a session killed between link and unlink leaves the file in both folders. The rename leaves only a different file given the same minute and focus name in the instant between check and rename.
+- **Consuming re-reads the flag.** A handoff listed as fresh can turn stale before it is claimed, so `consume` refuses a possibly stale one without `--owner-chose`.
+- **An unreadable repository stops.** Only git's "not a git repository" selects the home store; any other failure, such as a repository git refuses to read, is reported, for the session's folder and the main checkout alike. A git older than 2.31, which answers without failing, also stops.
 
 2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
 
@@ -57,6 +66,7 @@ user's word.
   reboot. Temp cannot serve the overnight or cross-machine case at all,
   which the trigger rule puts in scope. Resolution is
   `dirname $(git rev-parse --path-format=absolute --git-common-dir)`,
+  then `.bc-agent/handoffs/` in it (item 324; `.handoffs/` before that),
   falling back to `~/.agent-handoffs/<basename>-<SHA-256>/` outside a
   repo, using the symlink-resolved absolute path for both parts. This
   prevents same-name folders from sharing a store. A waiting handoff
@@ -67,11 +77,16 @@ user's word.
   `bc-finishing-development-branch` and by drain runs, so a store inside one
   is lost exactly when it was needed. Verified from a main checkout, a
   linked worktree, and outside a repository (2026-08-21, git 2.55).
-- **`.bc-agent/` was considered and rejected by the user.** It would have
+- **`.bc-agent/` was considered and rejected by the user.** *(Superseded
+  2026-12-23 by decision record 0007 and item 324: the store is
+  `.bc-agent/handoffs/`, never committed.)* It would have
   made handoffs searchable prior art through qmd (since retired); the cost is stale transit
   documents surfacing in vault searches months later, mixed in with
   durable knowledge. The user chose the two-tier resolution instead.
-- **One command, not a resolver script.** status203 ships ~60 lines of
+- **One command, not a resolver script.** *(Superseded 2026-12-23 by
+  decision record 0007 and item 324: migration, the 7- and 90-day limits
+  and work item lookup are the date math and file handling a script does
+  more reliably than prose.)* status203 ships ~60 lines of
   bash for store resolution with conf lookup and `${VAR}` expansion. The
   escape hatch it buys has no demand yet; `bc-minimal-solution-ladder` stops
   at the rung that holds.
@@ -79,7 +94,9 @@ user's word.
   status203. Pickup is an `mv`, which *claims* the handoff so a parallel
   session cannot pick up the same one, is atomic, and is one `mv` to
   undo. No status field to drift, and the scan only ever globs `active/`.
-- **Ignored via `.git/info/exclude`, not `.gitignore`.** Handoffs are
+- **Ignored via `.git/info/exclude`, not `.gitignore`.** *(Superseded
+  2026-12-23 by decision record 0007 and item 324: the exclude line is now
+  the fallback where the project does not already ignore the store.)* Handoffs are
   conversational, so they catch secrets more readily than code, and git
   history keeps one after the file is stripped. `.gitignore` is tracked,
   so writing to it is a repo change the user must commit, and in a public
@@ -149,12 +166,13 @@ user's word.
   and this is an adaptation of external work, like `bc-grilling` and
   `bc-code-review`.
 
-- **Work items and ledgers by role (2026-11-12).** The Goal names the work item by number and folder, and the Ledgers homes are looked up by role (work-active, decisions, research, glossary, ideas, work-dropped) in the project's "Where things go" table, with the default homes (`docs/glossary.md` or an existing root `glossary.md`, ADRs, `.bc-agent/out-of-scope/`, `docs/changes/`, `docs/specs/`) as the fallback for projects without one. The `.handoffs/` store and the guard block are not layout roles and are unchanged. Check 8 in `tests/pressure-handoff.md` covers it and has not been run. Source: [visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md), decision 20. The table and its role keys are the contract of `bc-setup-project` (see its `CONCEPT.md`, "Interface").
+- **Work items and ledgers by role (2026-11-12).** The Goal names the work item by number and folder, and the Ledgers homes are looked up by role (work-active, decisions, research, glossary, ideas, work-dropped) in the project's "Where things go" table, with the default homes (`docs/glossary.md` or an existing root `glossary.md`, ADRs, `.bc-agent/out-of-scope/`, `docs/changes/`, `docs/specs/`) as the fallback for projects without one. The session-handoff store and the guard block are not layout roles. Check 8 in `tests/pressure-handoff.md` covers it and has not been run. Source: [visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md), decision 20. The table and its role keys are the contract of `bc-setup-project` (see its `CONCEPT.md`, "Interface").
 
 **Reading check (work item 090).** The tone line follows [AGENTS.md § Spirit](../../AGENTS.md#spirit): “defaults with reasons” rather than commandments. Read alongside [the writing format](body/writing.md), it leaves Next steps, Decisions and dead ends, and verification evidence intact. Trust means letting the next agent choose how to proceed from those facts, not withholding constraints or loosening the hard rules in subagent task packets; this change applies only to session handoffs.
 
 ## Provenance
 
+- Item 324 (`324-handoff-pickup-before-pipeline-work`) and [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md), 2026-12-23: the store's path, the script and its state model.
 - Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - [Mitchell Hashimoto, Goated Prompts](../../docs/research/raw/ingested/hashimoto-goated-prompts.md#handoffs) — trust the capable agent receiving the handoff.
@@ -192,6 +210,11 @@ for commits, licenses, and the verbatim MIT-licensed bodies.
   what check 7's first failure turned out to be.
 
 ## Tests
+
+`tests/test_handoff_store.py` walks the mechanical cells of item 324's state
+model in throwaway repositories: `python3 -m pytest concepts/bc-handoff/tests/test_handoff_store.py`.
+Known gap: no pressure run has used the skill text that calls the script; item
+324, step 3 runs them.
 
 `tests/pressure-handoff.md` — discipline-enforcing, so the test rule
 applies. Seven checks; 1, 2, 3, and 5 are load-bearing (an injected

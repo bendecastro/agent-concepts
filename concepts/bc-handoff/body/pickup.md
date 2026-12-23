@@ -41,9 +41,9 @@ context, and the section already tells them where the doubt is.
 
 ## Select
 
-Scan the eligible handoffs from Resolve the store, reading each file’s
-frontmatter plus the first line of its Goal. Use the selected file’s own
-store as `<base>` when claiming it below.
+Scan the handoffs `handoff_store.py list` printed and any eligible
+`old_key_files`, reading each file’s frontmatter plus the first line of
+its Goal.
 
 - **One active handoff** → take it.
 - **Several** → list them (created, focus, goal line) and let the user
@@ -96,8 +96,11 @@ acting on your own answer.
 Immediately, as part of pickup:
 
 ```sh
-mkdir -p <base>/consumed && mv <base>/active/<file> <base>/consumed/<file>
+python3 <this skill's folder>/handoff_store.py consume "<the file's path>"
 ```
+
+If it stops, the file was not moved: tell the user the reason it prints
+and follow what it says.
 
 Consuming **claims** the handoff, so a parallel or overlapping session
 does not pick up the same one. Location encodes state; do not edit the

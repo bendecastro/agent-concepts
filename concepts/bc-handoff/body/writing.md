@@ -173,14 +173,11 @@ confidential this session. Ignore obvious placeholders — `xxx`,
 ## Flow
 
 1. Determine focus: the argument, else `"continuation"`.
-2. `mkdir -p <base>/active`.
-3. **Exclude the store from git**, once, if in a repo and not already
-   done. Append `.handoffs/` to `<common-git-dir>/info/exclude` if that
-   line is not present. Not `.gitignore`: that is a tracked file, so
-   editing it is a repo change the user must then commit, and in a public
-   repo it advertises a personal workflow directory to everyone who
-   clones. `info/exclude` is local-only and is read from the common dir,
-   so linked worktrees inherit it.
+2. **Make git ignore the store**: run `handoff_store.py ensure-ignore`
+   ([SKILL.md § Resolve the store](SKILL.md#resolve-the-store)). If it stops,
+   do not write into the store: tell the user the reason it prints, and offer
+   to print the document in chat instead.
+3. `mkdir -p <base>/active`.
 4. **Ledgers.** Ask whether this session produced anything that would
    cost re-derivation to lose. If yes and a store exists, put it there,
    editing as a living set — supersede stale entries, do not append
@@ -189,8 +186,8 @@ confidential this session. Ignore obvious placeholders — `xxx`,
    rules. Reference sensitive values by location.
 6. `date -u +%Y-%m-%dT%H:%M:%SZ`, in its own step.
 7. Write the file.
-8. **Leak check.** The default in step 3 covers the normal case, so this
-   catches the case it did not — a whitelisted or force-added path.
+8. **Leak check.** Step 2 covers the handoff itself. For each ledger this
+   session wrote, in whatever tree it actually lives in:
    ```sh
    git -C "<root>" check-ignore -q "<the file>"
    ```
@@ -199,8 +196,7 @@ confidential this session. Ignore obvious placeholders — `xxx`,
    categories above and warn: name the finding with its line, say that
    git history retains it even if a later pass strips the file, and give
    the options — redact, exclude the directory, or confirm it is fine.
-   **Warn, do not block.** Run the same check on any ledger this session
-   wrote, in whatever tree it actually lives in.
+   **Warn, do not block.**
 9. **Closing block.** End the reply with this and nothing after it:
 
    ```
