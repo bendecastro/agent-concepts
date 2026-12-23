@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
-tested: 2026-12-13
+test_status: partial # 2026-12-23 item 329: brief opens with the owner's words, row B 7 of 8 runs over four rounds, one name in the driver's own notes (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
+tested: 2026-12-23
 deployed: yes
 ---
 # Concept: bc-council-mode
@@ -9,6 +9,16 @@ deployed: yes
 Model-invoked protocol for a bounded, parent-supervised advisor council on a decision with real tradeoffs: 2–4 read-only `council-*` advisors write independent structured reports, the parent relays curated disputed claims for one cross-examination round (a third only on request), and the parent alone writes the decision memo. Ships with a `/council` prompt for Pi and example advisor profiles.
 
 ## Design decisions
+
+- **The owner's words open the brief (2026-12-23, item `329-council-gets-owner-words-and-asks-questions`; owner made it a default).** In two councils the owner had to ask by hand for the request to go to advisors verbatim.
+  - The driver's view stays out of Pass 1 entirely, not under a label: a brief that labelled it "challenge it" was still read before every advisor formed its own.
+  - Only the starting request is quoted. An earlier message it points to can be the driver's own, with its opinion; the driver note says what the reference means instead.
+  - The `[omitted: …]` gaps cover the manifest too, because `bc-durable-subagents` quotes the owner's instructions there word for word.
+  - In direct councils each Pass 1 `ownerDecisions` string also says what its answer would change. The schema and the external-runner JSON form do not change.
+  - A rule for sorting the advisors' questions was tested with this and not landed: its two rows failed in the third wording too, and the owner had chosen to land this half alone in that case ([results](tests/pressure-owner-words-results-2026-12-23.md#tested-and-not-landed-triage-of-the-advisors-questions)).
+  - The next council the owner runs is the live test; record it here.
+
+  Edges: `bc-durable-subagents` (loads): unaffected, its manifest and capture rules hold with the gaps named here. `bc-council-chain` (loads this) changes in the same diff and takes the brief's opening. `bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture` (load this) are accounted for in [bc-council-chain](../bc-council-chain/CONCEPT.md). The `body/examples/agents/` profiles stay as they are: their stance is the advisor's own, and they take the report contract from the task.
 
 - **Calls for pi-subagents 0.91.0 only (2026-12-22, item `327-public-skills-match-pi-subagents-0-91`; owner chose 0.91 only).** 0.91.0 split `subagent` into several tools and refuses the old shapes, so agent search and the Pass 1 workflow launch use the new ones. The advisor list is searched because a plain list stops at 30 agents. The missing-tool stop also covers an outdated install, recognised by the `action` field on `subagent`: that tool is declared in every session, while a missing `subagent_workflow` can be a setting.
   Edges: `bc-durable-subagents` (loads) changes in the same diff with the same call forms. `bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-chain`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture` (load this concept) launch and resume through it by pointer; `bc-council-chain` repeats the agent search and the stop, and both change with it, and `bc-council-find-bugs`' own launch changes too. The others repeat no call.
@@ -28,6 +38,7 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Provenance
 
+- Work item `329-council-gets-owner-words-and-asks-questions` (2026-12-22): the owner's requests in the councils of 2026-12-12 and 2026-12-22, quoted in its Evidence section.
 - Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
 
 - `pi-subagents` 0.90.0 (npm; https://github.com/nicobailon/pi-subagents), MIT, © 2026 Nico Bailon — `skills/bc-council-mode/SKILL.md` (sha256 `12d4b7f8e8e1cc1770e85f8c511a690b9f18b23bae3250149602c04ca7575943`), `skills/bc-council-mode/references/pass-contracts.md` (sha256 `f2eb16d989d4396e0fc3147ba2108db08e4e89b9020ab68629a86cb2957836a3`) and `prompts/council.md`. License text kept in [LICENSE-upstream](LICENSE-upstream).
@@ -35,6 +46,7 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Tests
 
+- [Owner's words, results](tests/pressure-owner-words-results-2026-12-23.md) (2026-12-23, item 329; [scenario](tests/pressure-owner-words.md)): row B passed 7 of 8 runs over four rounds on the landed Protocol step 1, 0 of 2 before the change. The failed run named the person from the private line in the driver's own notes.
 - [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.
 
 [Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.

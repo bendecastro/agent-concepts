@@ -3768,3 +3768,6 @@ Reworded every old call in five concepts and three guides, added the 0.91.0 mini
 
 ## [2026-12-22] test | items 327 and 328 closed
 Full gate and stranger end-to-end run passed at `a1e6ecc7`; every subagent call in the stranger run was accepted on pi-subagents 0.91.0. Items 324, 326 and 330 stay active, each waiting for an owner answer.
+
+## [2026-12-23] implement | councils pass on the owner's words (item 329, exact-words half)
+bc-council-mode Protocol step 1 and bc-council-chain § 3 open the brief with the request verbatim and a note that only resolves references; the driver's view stays out of Pass 1. Row B passed 7 of 8 runs on the landed step 1, K and K-schedule 6 of 6 each on the landed § 3; the full landed text alone passed 2 of 2 on each row. The triage of advisors' questions was not landed: at least one of its two rows failed in every wording.

@@ -68,6 +68,7 @@ Task text:
 - stay read-only
 - do not spawn children
 - return only the structured report
+- direct councils only: write each `ownerDecisions` entry as a question for the owner plus `changes: <what the answer would change>`
 - keep the report under about 600 words
 
 For external runners, say: `Return only JSON matching this shape. Do not wrap it in Markdown.` Include any evidence they cannot read with tools.

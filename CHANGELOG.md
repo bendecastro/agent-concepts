@@ -17,6 +17,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Changed
 
 - The council skills, `bc-durable-subagents` and `bc-ready-to-done` need `pi-subagents` 0.91.0 or later on Pi and use its new tools. Run `pi update --extensions` if you have an older version.
+- `bc-council-mode` and the council skills built on it give advisors your request word for word, without the main agent's opinion; credentials and anything you mark private are left out. In a direct council, advisors also say what each decision they leave to you would change.
 
 ## [0.18.0] - 2026-12-22
 

@@ -12,8 +12,8 @@ Before you orchestrate, load the `bc-council-mode` skill and the references it a
 you to read.
 
 Parse the invocation yourself. The flags below are conventions, not runtime
-options. Record a brief with the question, scope, non-goals, evidence targets,
-roster, known advisor context modes, and pass cap. Default `--max-passes` to 2.
+options. Record the brief as the skill's Protocol step 1 describes. Default
+`--max-passes` to 2.
 Clamp it to 2 or 3. If the question is trivial or settled, answer directly instead
 of convening a council.
 

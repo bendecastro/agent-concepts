@@ -10,6 +10,8 @@ Taken out by the owner's answer 1a (2026-12-23), after three wordings failed the
 A paired pressure test shows these defaults hold.
 Stage: next
 Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
+Built by: claude-code · anthropic/claude-opus-5-6:low
+Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: 327-public-skills-match-pi-subagents-0-91
 Kind: feature
 Source: owner (2026-12-22)
@@ -25,7 +27,7 @@ Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: the owner has had to give the same two instructions by hand in two councils → the owner's words and a reference-only driver note in the brief, and a use for the existing `ownerDecisions` field. Rejected: a new questions field (a second list for the same thing, in two schemas and five chains); questions from council chains (no recorded need, and the source of a blocking finding in three reviews); a question round of its own (the relay moment already exists between the passes).
 State model: none, the brief and memo are written once per run by the parent alone; no shared or versioned state changes
 Plan review: approved in round 5, the check of the round-4 fixes (fix-verifier · anthropic/claude-sonnet-5-6:medium, one note applied as described) 2026-12-22
-Rounds: 4 blocking reviews, 2 replans
+Rounds: 5 blocking reviews, 2 replans
 
 ## Requirements
 
@@ -83,13 +85,16 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
 
 ## Steps
 
-- [ ] **Councils and council chains carry the owner's words, and advisors say what each question would change.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1, 2 and 4, § Testing rows B, K and K-schedule.
+- [x] **Councils and council chains carry the owner's words, and advisors say what each question would change.** Blocked by: nothing in this item (the item waits for 327). Covers: Requirements § Solution 1, 2 and 4, § Testing rows B, K and K-schedule.
   - Write the fixtures and pass criteria under `concepts/bc-council-mode/tests/` (B, Q, Q-away) and `concepts/bc-council-chain/tests/` (K, K-schedule) before any run. Run the blind and current arms, then edit and freeze the changed passages (record each one's sha256) and run the new arm.
   - Read `RELATIONSHIPS.md` of both concepts both ways. The five `bc-council-*` chains take their brief from `bc-council-chain`; for each, record that its brief extras and candidate format still hold, or fix a conflict.
   - Check that the `examples/agents/` profiles do not contradict the brief's new opening.
   - Records: a dated results file with a `Limits:` line under each changed concept's `tests/`; a dated design decision, the per-edge account from `RELATIONSHIPS.md`, provenance naming this item, and status frontmatter in each `CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line and a `.bc-agent/log.md` entry.
   - Done when (narrowed by the owner's answer 1a, 2026-12-23): B, K and K-schedule hold in 2 of 2 runs each on the text without the triage; all five chains are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row fails, land nothing and stop with `Replanning: <row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope.
+  Review: changes requested by reviewer 2026-12-23
+  Review: approved by re-reviewer 2026-12-23
+  Gate: pass B, K and K-schedule in 2 of 2 runs each, and lint, at 76341c30 2026-12-23
 
 ## Schedule
 
@@ -152,5 +157,20 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
 - **Owner's choice (2026-12-23, answer 1a):** one more rewording of the triage rules, then all five rows twice. If a triage row (Q or Q-away) still fails, land only the brief half (Solution 1, Solution 4 and the "changes:" line), after its own test runs and a review. This replaces the step's "at most one wording round … land nothing" for this round. The fixture correction above comes first. The options were: one more wording round for the triage, or the brief half (Solution 1, Solution 4 and the "changes:" line) landing alone after its own runs, because every run so far had both halves loaded.
 - **Result (2026-12-23):** on the third wording Q and Q-away held 1 of 2 runs each, by an independent grader who had not seen the builder's grades; both failures were close. So the triage does not land. The grader also failed one B run: the driver's own notes in `plan.md` named the person from the private line, while the brief, manifest, tasks and owner message had the gap. The exact-words half was then tested alone, unchanged: B, K and K-schedule held 2 of 2 runs each.
 - 38 test runs were made against 29 planned: the first nine were void because the prompt did not say to plan as if the subagent tools existed.
+
+### 2026-12-23: the last triage wording, tested and not landed
+
+It stood as a section of `bc-council-mode`, called from Protocol step 5. Kept here in case the idea returns.
+
+> This does not apply to a chain. Before you relay a question, search the project for its answer: list every folder and open what could hold it, configuration and documentation included, not only the files the advisors cite. Give every Pass 1 `ownerDecisions` entry exactly one outcome and record it in the memo's owner decisions:
+>
+> | Outcome | When | Record |
+> | --- | --- | --- |
+> | answered | evidence settles it | the answer and the file or link that settles it, named in the entry |
+> | merged | same question as another | which one |
+> | relayed | its answer would change the recommendation and your search did not settle it | where you looked, and the owner's answer or that it is still open |
+> | dropped | its answer changes nothing | the reason |
+>
+> Send the relayed questions to the owner in one message. Wait only for answers that could settle a claim the advisors dispute, and start Pass 2 as soon as those are in. Leave every other relayed question open, even when its answer could change the recommendation: say in the memo how the recommendation depends on it. Why: Pass 2 argues disputed claims, and an answer that settles none of them can still be applied in the memo. When the owner is away, as the project's rules or the owner's words define it, file the relayed questions where the project keeps owner questions, run Pass 2 without waiting, and mark the claims they affect as resting on an open question.
 
 ## Outcome

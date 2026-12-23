@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
-tested: 2026-12-13
+test_status: partial # 2026-12-23 item 329: brief opens with the owner's words, K and K-schedule 6 of 6 runs each on the landed § 3, four of each six with unlanded question triage loaded in bc-council-mode (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
+tested: 2026-12-23
 deployed: yes
 ---
 # Concept: bc-council-chain
@@ -9,6 +9,14 @@ deployed: yes
 The shared recipe every `bc-council-<job>` skill loads to run a parent skill through the advisor council: roster from whoever is on the council today, one shared map, pass 1 independent candidates, citation-checked merge, pass 2 cross-examination, advisor fallbacks and sandbox-copy cleanup. Each chain supplies only its job-specific parts, listed in the body's "What a chain must define". Not run directly.
 
 ## Design decisions
+
+- **The shared brief opens with the owner's words (2026-12-23, item `329-council-gets-owner-words-and-asks-questions`).** Same two parts and rules as `bc-council-mode` Protocol step 1, taken by pointer. A chain can be started by a skill or a schedule, so it then says so rather than inventing a request. The "changes:" wording for `ownerDecisions` is for direct councils only.
+  Edges: `bc-council-mode` (loads) changes in the same diff. For each chain that loads this recipe, the brief extras follow the new opening and the candidate format is untouched:
+  - `bc-council-audit-performance`: extras are journeys, targets, measurements and paths; no conflict.
+  - `bc-council-audit-security`: extras are the run folder, scope, companions and execution boundary; its fresh reviewers get only the candidate fields, not the brief.
+  - `bc-council-challenge-plan`: extras are the plan path, part list and objection kinds; no conflict.
+  - `bc-council-find-bugs`: extras are the area, hunt name and hunted kinds; no conflict.
+  - `bc-council-improve-architecture`: extras are glossary and decision paths and recorded rejections; this is the chain the pressure test runs.
 
 - **Agent search and outdated-install stop for pi-subagents 0.91.0 (2026-12-22, item `327-public-skills-match-pi-subagents-0-91`).** Both match `bc-council-mode`.
   Edges: `bc-council-mode` (loads) changes in the same diff. `bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture` (load this concept) take the roster from § 1 and repeat neither call.
@@ -26,6 +34,7 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 
 ## Provenance
 
+- Work item `329-council-gets-owner-words-and-asks-questions` (2026-12-22): the owner's requests in the councils of 2026-12-12 and 2026-12-22, quoted in its Evidence section.
 - Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
 
 - Owner plan [council-find-bugs](../../work/3-done/2026-11/019-council-find-bugs.md), 2026-11-24.
@@ -34,6 +43,7 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 
 ## Tests
 
+- [Owner's words, results](tests/pressure-owner-words-results-2026-12-23.md) (2026-12-23, item 329; [scenario](tests/pressure-owner-words.md)): K and K-schedule each passed 6 of 6 runs on the landed § 3. Four of each six also had `bc-council-mode`'s unlanded question triage loaded; the full landed text alone passed 2 of 2 on each row. K passed 0 of 2 before the change.
 - [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.
 
 [Structured and JSON-only replay](../bc-council-mode/tests/pressure-seat-contributions-results-2026-12-12.md#structured-delivery-and-attribution-2026-12-13) checked the shared merge and chain evidence rules.

@@ -42,7 +42,9 @@ Advisors receive the map plus read access to the tree. The map is a starting poi
 
 ## 3. Pass 1: independent candidates
 
-Give every advisor the same brief: the map path, the agreed scope, the chain's brief extras, its focus or stance if the chain deals them, and the chain's candidate format. Tell advisors they may independently follow relevant paths within their assignment, correct the map's omissions or errors, and propose candidates the map missed. Ask them to verify claims against the source and cite `file:line` whether or not a path is on the map. Advisors do not see each other's output in this pass.
+Give every advisor the same brief. It opens with the two parts `bc-council-mode` Protocol step 1 describes, the owner's words and the driver note, under the same rules for credentials and private material (manifest and tasks included) and for your own view. The owner's words are the request that started the chain. When another skill or a schedule started it, write "No owner request; started by <what>" and paraphrase nothing in its place; that starter's text is not the owner's, so keep it out of `## Owner instructions` in the manifest and tasks too.
+
+Then the brief gives the map path, the agreed scope, the chain's brief extras, its focus or stance if the chain deals them, and the chain's candidate format. Tell advisors they may independently follow relevant paths within their assignment, correct the map's omissions or errors, and propose candidates the map missed. Ask them to verify claims against the source and cite `file:line` whether or not a path is on the map. Advisors do not see each other's output in this pass.
 
 ## 4. Merge
 
