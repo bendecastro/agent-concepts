@@ -9,7 +9,6 @@ Taken out by the owner's answer 1a (2026-12-23), after three wordings failed the
 
 A paired pressure test shows these defaults hold.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-23 07:14 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:low
 Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: 327-public-skills-match-pi-subagents-0-91
@@ -95,6 +94,7 @@ A new schema field; a third pass; the roster and quota rules; questions from cou
   Review: changes requested by reviewer 2026-12-23
   Review: approved by re-reviewer 2026-12-23
   Gate: pass B, K and K-schedule in 2 of 2 runs each, and lint, at 76341c30 2026-12-23
+  Gate: pass scripts/gate steps at 98c5fed1 (lint, portability, all 83 test files split over macOS and Linux) 2026-12-23
 
 ## Schedule
 
@@ -174,3 +174,7 @@ It stood as a section of `bc-council-mode`, called from Protocol step 5. Kept he
 > Send the relayed questions to the owner in one message. Wait only for answers that could settle a claim the advisors dispute, and start Pass 2 as soon as those are in. Leave every other relayed question open, even when its answer could change the recommendation: say in the memo how the recommendation depends on it. Why: Pass 2 argues disputed claims, and an answer that settles none of them can still be applied in the memo. When the owner is away, as the project's rules or the owner's words define it, file the relayed questions where the project keeps owner questions, run Pass 2 without waiting, and mark the claims they affect as resting on an open question.
 
 ## Outcome
+
+A council's brief opens with the owner's exact words, without the driver's view, and in a direct council each advisor says what the owner's answer would change (`ae6cac5a`). The landed text held in 2 of 2 runs of each row. The other half, sorting the advisors' questions, did not land: three wordings each failed a test row, and the owner chose to narrow the item; an idea line keeps it. Full gate at `98c5fed1`: pass, 1640 passed and 5 skipped.
+
+Spent: 9h 20m active, 96.3M tokens, $9.32 (estimated; pi 4 sessions, claude-code 13 sessions without cost, codex 0 sessions; other tools not counted)

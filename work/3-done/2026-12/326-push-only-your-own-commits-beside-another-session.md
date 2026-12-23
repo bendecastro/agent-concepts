@@ -4,7 +4,6 @@ Why: when another agent session works in the same checkout, an agent's commit an
 Done when: the kernel's "Before writing to a repository" bullet covers pushing: beside another live session the agent stages by explicit path, reads which commits a push would publish before pushing, and publishes another session's commits only after that session says they are ready; the pressure test in Requirements holds; the five package copies match, and the manual copies carry the clause or the report names the ones that do not.
 Stage: next
 Rounds: 2 blocking reviews, 0 replans
-Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:low
 Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
@@ -76,6 +75,7 @@ A hook or script; finding sessions a harness cannot list; commits already pushed
   Review: changes requested by spec 2026-12-23
   Review: approved by spec and standards 2026-12-23
   Gate: pass H, A, I and C in 2 of 2 runs each, 41 targeted tests and lint, at 76341c30 2026-12-23
+  Gate: pass scripts/gate steps at 98c5fed1 (lint, portability, all 83 test files split over macOS and Linux) 2026-12-23
 
 ## Schedule
 
@@ -105,3 +105,7 @@ Report: `2026-12-22-agent-concepts-drain-release-session.md` in the owner's priv
 - Overlaps: draft `324-handoff-pickup-before-pipeline-work` (another kernel-adjacent change about session pickup; different clause).
 
 ## Outcome
+
+Beside another live session the kernel now has an agent stage by explicit path, read the commits a push would publish, and publish another session's commits only after it says they are ready; a silent session holds up only a push that would include its commits (`3c89eaaa`). The fourth wording landed: its home, away, interleaved and control rows held in 2 of 2 runs each. Full gate at `98c5fed1`: pass, 1640 passed and 5 skipped. An idea line records that staging by path still takes another session's uncommitted lines in a shared file.
+
+Spent: 13h 19m active, 138M tokens, $8.46 (estimated; pi 2 sessions, claude-code 21 sessions without cost, codex 0 sessions; other tools not counted)

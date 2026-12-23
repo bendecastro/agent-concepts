@@ -3,7 +3,6 @@
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when it stops a loop and both blocking reviews landed on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, S, D and C hold in 2 of 2 runs each on that text; if any run fails, the paragraph is dropped (owner, 2026-12-23).
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-23 13:04 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:low
 Reviewed by: claude-code · anthropic/claude-opus-5-6:medium
 Blocked by: nothing
@@ -78,6 +77,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
   Review: changes requested by reviewer 2026-12-23
   Review: approved by re-reviewer 2026-12-23 (final text, Spec and Standards)
   Gate: targeted: lint 0 ERROR, work index check; P, S, D and C 2 of 2 each on the frozen text 2026-12-23
+  Gate: pass scripts/gate steps at 98c5fed1 (lint, portability, all 83 test files split over macOS and Linux) 2026-12-23
 
 ## Schedule
 
@@ -123,3 +123,7 @@ Report: `2026-12-22-agent-concepts-handoff-council-session.md` in the owner's pr
   - Draft `329-council-gets-owner-words-and-asks-questions`: no overlap.
 
 ## Outcome
+
+When stop rule 2 of `bc-code-review` ends a loop and both blocking reviews land on one requirement, the agent says what that requirement buys and offers to narrow or drop it (`4e3d804d`). Plan, two-requirements, code and control rows held in 2 of 2 runs each on the final text. The sentence in this item's title was left out, because the previous text already passed its rows. Full gate at `98c5fed1`: pass, 1640 passed and 5 skipped. An idea line records that agents stop loops too early over ordinary mistakes.
+
+Spent: 13h 21m active, 138.5M tokens, $8.46 (estimated; pi 2 sessions, claude-code 22 sessions without cost, codex 0 sessions; other tools not counted)

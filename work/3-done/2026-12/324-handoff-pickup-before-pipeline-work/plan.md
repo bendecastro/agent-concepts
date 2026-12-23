@@ -8,7 +8,6 @@ Done when:
 - **The store stays clean.** Writing retires handoffs about the same work; consumed handoffs are pruned after 90 days.
 - **Proven.** The script's table tests, the scaffold tests and the paired pressure tests in Testing Decisions pass; lint reports 0 ERROR; the full gate passes on the integrated tree.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
 Built by: claude-code · anthropic/claude-opus-5-6:medium
 Reviewed by: claude-code · anthropic/claude-sonnet-5-6:medium
 Blocked by: nothing
@@ -80,7 +79,9 @@ Step 1 is a read-only review. Steps 2, 3 and 5 edit `bc-handoff`, then the pipel
   Review: changes requested by standards, approved by spec 2026-12-23
   Review: approved by spec and standards 2026-12-23
   Gate: pass handoff-store, install-pack, documentation, Pi package, public-skill and relationship tests, lint and index on the step worktree at 40e8d726 2026-12-23
-- [ ] 6. **Integrate and prove.** Blocked by: Pipelines check session handoffs first. Stories: all. The integrating session runs every fast suite, then the full gate once on the integrated tree; regenerates generated views if parallel steps conflicted on them; updates `index.md`, `.bc-agent/log.md` and the changelog's unreleased section; confirms this repository's two waiting handoffs migrated and now list as possibly stale. Done when the gate passes on the integrated tree and every Done-when line above is matched to its evidence. Out of scope: releasing.
+- [x] 6. **Integrate and prove.** Blocked by: Pipelines check session handoffs first. Stories: all. The integrating session runs every fast suite, then the full gate once on the integrated tree; regenerates generated views if parallel steps conflicted on them; updates `index.md`, `.bc-agent/log.md` and the changelog's unreleased section; confirms this repository's two waiting handoffs migrated and now list as possibly stale. Done when the gate passes on the integrated tree and every Done-when line above is matched to its evidence. Out of scope: releasing.
+  Review: none: records only; the driver compared the handoff listing and the Done-when evidence 2026-12-23
+  Gate: pass scripts/gate steps at 98c5fed1 (lint, portability, all 83 test files split over macOS and Linux) 2026-12-23
 
 ## Notes
 
@@ -101,6 +102,15 @@ Step 1 is a read-only review. Steps 2, 3 and 5 edit `bc-handoff`, then the pipel
 | Local full gate, about 7 min | 1 | once on the integrated tree | all steps | index, log and changelog edits |
 
 ## Outcome
+
+Session handoffs have one home, one script and one check. `af7016a9` added the store in `.bc-agent/handoffs/` and `handoff_store.py`; `329ef156` made the scaffold ignore it and point to it; `40e8d726` changed writing and pickup; `63782368` made drains and planning check it first; `98c5fed1` finished the index and log. Full gate at `98c5fed1`: pass, 1640 passed and 5 skipped.
+
+Evidence per Done-when line: **One home** and **The store stays clean**, `concepts/bc-handoff/tests/test_handoff_store.py` and `concepts/bc-setup-project/tests/test_session_handoffs.py`; **Found first** and **Stale is visible, never followed**, the lifecycle and entry-point results in `concepts/bc-handoff/tests/` (2026-12-23); **Proven**, those plus the gate. This repository's own store moved early, when a test script started in this checkout ran the migration; nothing was lost. Its two waiting handoffs list as one fresh and one possibly stale; step 6 expected both as possibly stale, but the newer one is 4 days old.
+
+Known gaps: a launched builder mentions the store it leaves alone in 1 of 2 runs; no run gave a planner a handoff path, and none recovered a run known only from a listing.
+
+History of the reviews and tests before the build:
+
 - 2026-12-22, discovery pressure test (owner answer 2a; [evidence/discovery-test-results.md](evidence/discovery-test-results.md); 2 runs per arm, the pressure-test model at low thinking, one fixture): told only `continue`, the baseline found the handoff in 1 of 2 runs (the other built the wrong `subtract`), the line in `.bc-agent/AGENTS.md` in 2 of 2, the line in the root `AGENTS.md` in 2 of 2. All six runs read `.bc-agent/AGENTS.md`. Only the root-line runs listed the handoff before looking at work. The counts do not separate the two placements; the line goes in the root file because it is the file the harness loads in every layout, which also makes one upgrade note serve every layout. Both root-line runs moved the handoff to `consumed/` although told no one would answer: step 3 now makes pickup leave it in place when the owner is absent.
 - Plan review round 3 (reviewer · anthropic/claude-opus-5-5:high, 2026-12-22, the narrow model check of requirements § Who reads and who moves): changes required; seven one-clause gaps inside the new model (duplicate pair unread, content that cannot be re-checked, a requested write while away, read points without a fresh listing, handoff paths in reviewer packets, the no-skill harness unattended, leftover pre-1a text) and notes; none a failed fix. Applied; the owner answered the content question (answer 1: evidence under the run's own decision rule, never approval).
 - Plan review round 4 (re-reviewer · openai-codex/gpt-6.3-astra:medium, 2026-12-22): changes required; round-3 B1, B3, B5–B7 resolved; three new sequences (an away planner of several items lists only at start; F8 asks to name handoffs no listing can see; the conflicting-decision test forbids the owner question parking requires) and P2 wording notes. Second blocking review in a row on new sequences after the check had already changed: fixing stopped per `bc-code-review` review-loops rule 2; plan stays pending pending the owner's choice of the next check.
@@ -109,6 +119,8 @@ Step 1 is a read-only review. Steps 2, 3 and 5 edit `bc-handoff`, then the pipel
 - Simulation evidence scope (final check, 2026-12-22): its F1, F2, F7 and F8 results hold by construction of the encoded programs; its evidence is F3–F6 across orderings. Only the pressure tests show agents behave as the programs do.
 - Plan review round 5 (reviewer · anthropic/claude-opus-5-5:high, final check after the simulation): changes required on one failed fix (the no-skill project line still briefed stale handoffs in full) plus notes; applied.
 - Plan review round 6 (re-reviewer · openai-codex/gpt-6.3-astra:medium, targeted re-check): changes required; the no-skill stale rule still let a recent handoff naming a missing item be briefed in full (second attempt; stop rule 1). Owner chose to apply the full condition (item exists outside done and dropped) and re-check once.
+
+Spent: 16h 3m active, 173.9M tokens, $9.32 (estimated; pi 4 sessions, claude-code 28 sessions without cost, codex 0 sessions; other tools not counted)
 
 ## Replan notes
 
