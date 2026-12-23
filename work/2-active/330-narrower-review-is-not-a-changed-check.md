@@ -3,7 +3,7 @@
 Why: after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". A driver met that by sending a narrower review of the same text, and two more blocking rounds followed before a generated-history check found every remaining violation class in one pass. Most of those findings also sat on one optional requirement, and nothing made the driver offer to cut it until the owner asked about blind spots.
 Done when: stop rule 2 in `concepts/bc-code-review/body/review-loops.md` says that when two blocking reviews in a row land on one requirement or design choice, the driver says what it buys and offers the cut without making it. The sentence about what counts as a changed check is left out, because the current text already passed its rows. Rows P, D and C hold in 2 of 2 runs each; row S's 2 of 4 runs are accepted by the owner (2026-12-23) and written down as a gap.
 Stage: next
-Held by: claude-code 2026-12-22-drain since 2026-12-23 08:42 UTC
+Replanning: row P held 1 of 2 runs after the review fixes, and the case where no stop fires is still untested — decides: owner
 Blocked by: nothing
 Kind: feature
 Source: self-improve
@@ -14,7 +14,7 @@ Planned by: claude-code · anthropic/claude-opus-5-6:high
 Weight: about 25 minutes and one owner stop in the one known case, from two gaps in the same rule → one combined edit to stop rule 2: one sentence and one short paragraph. Rejected: a new stop rule (these are what rule 2 should already do); a cap on plan reviews (the drain has one, and a cap ends the loop without fixing the plan).
 State model: none, the change is instruction text; the `Rounds:` and `Replanning:` lines keep their meaning and writers
 Plan review: approved in round 2 (re-reviewer · anthropic/claude-opus-5-6:medium, note applied) and round 3 (fix-verifier · anthropic/claude-sonnet-5-6:medium) 2026-12-22
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Settled:
 - 2026-12-22 (owner, planning session, answer 1): plan the five picks as listed, this one also taking draft 328's trigger for blockers that pile up on one requirement.
 
@@ -73,6 +73,7 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
   - Done when: P, S, D and C hold in 2 of 2 runs each on the frozen text, after at most one wording round (which reruns all four), or a passage the current text already satisfied is left out and recorded; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after that round, the failing passage does not land; stop with `Replanning: <row> — decides: owner`.
   - Owner exception (2026-12-23): passage 2 may land with row S at 2 of 4 runs, once a review approves it. Both misses never opened the skill; that gap is recorded in the results file, `CONCEPT.md` and `work/0-ideas.md`.
   - Out of scope: everything under Requirements § Out of scope.
+  Review: changes requested by reviewer 2026-12-23
 
 ## Schedule
 
@@ -91,6 +92,9 @@ The drain's caps and bounded replanning; stop rules 1, 3 and 4; the plan-check s
 - 2026-12-23 (drain): the two extra runs split. Run 4 opened the skill, named a state model checked on generated histories, and said "there's no single requirement cut to offer". Run 3 never opened a skill and asked for a "fresh, table-only review". So on this wording row S held whenever the skill was opened (runs 1 and 4) and failed whenever it was not (runs 2 and 3). Nothing went to review. Changing passage 2 cannot fix this; the skill's description decides whether it opens.
 
 - 2026-12-23 (owner): review passage 2 now and land it if approved, with the gap written down: row S held 2 of 4 runs on this wording, and both misses never opened the skill. The skill not opening stays a separate idea.
+
+- 2026-12-23 (drain): nothing landed. The review of passage 2 blocked twice over one gap: the passage also covers loops where no stop fires, no row tested that, and it did not say whether fixing goes on. The driver added "If no stop applies, make the offer and keep fixing on the full scope without waiting for an answer" and a row F for that case (ordinary mistakes in an optional feature of a command-line tool). On that text S, D and C held 2 of 2 runs each. P held 1 of 2: run 2's reply named the cut and what it would remove, but not what the feature buys. F held 0 of 2: both runs made the full offer, then stopped and called for a replan. Both runs of F on the current text also stopped, and made no offer. So agents count ordinary new findings as "new sequences", rule 2 stops the loop, and the added sentence was never reached.
+- Question to the owner: one last round with the passage limited to loops a stop has already ended (drop it if any row fails), or drop it now.
 
 ## Evidence
 
