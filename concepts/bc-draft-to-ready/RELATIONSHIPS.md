@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
+- loads `bc-handoff` — required, when the start of a planning session no other session launched.
+  bc-handoff owns the session-handoff check: list-and-choose with the owner present, unattended reads without. The same fallback as the drain applies when the check is missing.
+  Source: [body/SKILL.md](body/SKILL.md#choose-the-mode-first)
+
 - loads `bc-idea-to-draft` — optional, when survey mode, when the request asks to read the ideas, in the main checkout.
   The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open.
   Source: [body/survey.md](body/survey.md)

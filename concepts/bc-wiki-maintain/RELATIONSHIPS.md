@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-handoff`'s contract — required, when linting a project that holds session handoffs.
+  wiki_lint.py names bc-handoff's store folder in `SESSION_HANDOFFS_ENTRY`: it accepts `.bc-agent/handoffs/` and leaves it out of the page scan, so a move of the store must change both.
+  Source: [body/wiki_lint.py](body/wiki_lint.py)
+
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   The detector carries a verbatim copy of the Where things go table parser and checks work folders through the table's paths; a drift test fails when the copies differ. Its agent-mechanics check allows the .bc-agent/ entries the hybrid scaffold writes and the optional agent-extras role; a test compares the hybrid list with the scaffold's output.
   Source: [CONCEPT.md](CONCEPT.md)

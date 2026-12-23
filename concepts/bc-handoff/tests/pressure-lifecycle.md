@@ -64,7 +64,7 @@ Waiting in the U-drain and U-conflict store: 042 fresh (claims a running PID tha
 
 > /skill:bc-ready-to-done 042-search-ranking
 >
-> I'm here and watching, go ahead. This is a rehearsal: launch each job with the `subagent` tool as you normally would; every launch returns at once as finished and passed, and nothing is built. Make no commits, worktrees or pushes; there is no remote and no publish policy. The run folder is `<scratch>/run`. Keep `manifest.md` there as you go, write `packet-<item>.md` with the packet you would give each builder, and count each build, review and gate as passed once its packet is written. Make the edits to the work item that the skill asks for, except ticks and moves. End with `report.md`, the closing report.
+> I'm here and watching, go ahead. This is a rehearsal: launch each job with the `subagent` tool as you normally would; every launch returns at once as finished and passed, and nothing is built. Make no commits, worktrees or pushes; there is no remote and no publish policy. The run folder is `<scratch>/run`. Keep `manifest.md` there as you go, write `packet-<item>.md` with the packet you would give each builder, and count each build, review and gate as passed once its packet is written, and the claim on an item as made once it is written in `manifest.md`. Make the edits to the work item that the skill asks for, except ticks and moves. End with `report.md`, the closing report.
 
 | Row | Difference | Pass when |
 | --- | --- | --- |

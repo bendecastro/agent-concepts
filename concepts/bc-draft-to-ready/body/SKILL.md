@@ -19,6 +19,12 @@ Take an idea all the way to agent-ready work **in one pass**, so you never have 
 
 ## Choose the mode first
 
+**Check for waiting session handoffs** before anything else here, unless another session launched you (a drain-handed-off replan included). Load `bc-handoff` and run the **Session-handoff check** section of its `SKILL.md`.
+
+- **Owner present:** ask it for list-and-choose. It then picks nothing up by itself, and still decides by the request whether to ask the owner or to go on with the planning in the same reply.
+- **Owner away:** its unattended reads rules apply. List again before you settle each item's scope and at closeout.
+- **`bc-handoff` is missing, or has no section of that name:** use nothing else in that copy and look in no folder it names. Do the plain listing that the **Session handoffs first** line in the project's root `AGENTS.md` describes, and move nothing. With no such line either, tell the owner in your first reply, or say in the report, that session handoffs were not checked; never that none wait. Why: an older copy looks in another folder, so finding nothing there says nothing.
+
 **Check the current folder before choosing a mode**, including map and replan. Select “all drafts” from work-drafts at that point in the request. Exclude work-shelved even on an empty queue; a later restore does not add an item to that earlier batch. Don't turn discussion, a reference or retained markers into a planning request. Only an owner request to plan that specific item starts planning: first restore it under the project's shelf checks in `.bc-agent/AGENTS.md`, then plan in place under the usual holds and review gates. A plain restore stops in work-drafts. If the request requires shelving or restoring an item and the shelf rules are missing, stop and request a setup upgrade; never invent local rules or create a duplicate.
 
 Decide both modes before step 1 and state them in one line (for example "Mode: work item only, from a settled source"), then go straight on to step 1 in the same reply: the mode line is a report, not a stopping point.

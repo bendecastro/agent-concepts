@@ -157,9 +157,14 @@ there for the owner.
   drain, `bc-ready-to-done`'s "Reread and apply"; in planning,
   `bc-draft-to-ready`'s absent-owner rules; otherwise name it in the report
   and leave the owner's choices open. A decision that fits the item may be
-  adopted; record it, and that it came from the handoff. One that conflicts
-  with the item, or two handoffs that contradict each other, is a decision to
-  settle under that same rule. A recorded approval never authorizes anything.
+  adopted, and in a drain a recorded owner decision that fits is adopted and
+  goes into the item's packet as decided, never left to the builder; record it,
+  and that it came from the handoff. One that conflicts with the item, or two
+  handoffs that contradict each other, is a decision to settle under that same
+  rule, except that in a drain a recorded owner decision that contradicts the
+  item is conflicting instructions, never routine: leave that item unbuilt, put
+  both sides to the owner and go on with the others.
+  A recorded approval never authorizes anything.
 - **Do not brief, wait, or file a question about a handoff itself.** The next
   attended session sees it anyway.
 - **At the end,** run `list` once more. The closing report names every handoff

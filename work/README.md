@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 331-record-plan-and-build-drivers | a fresh session told only "continue" does not look in the project's handoff store, because no kernel or project instruction points there; only `/bc-handoff` fi… | 4/6 |
+| 1 | [324-handoff-pickup-before-pipeline-work](2-active/324-handoff-pickup-before-pipeline-work/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 331-record-plan-and-build-drivers | a fresh session told only "continue" does not look in the project's handoff store, because no kernel or project instruction points there; only `/bc-handoff` fi… | 5/6 |
 | 2 | [326-push-only-your-own-commits-beside-another-session](2-active/326-push-only-your-own-commits-beside-another-session.md) | active | — | — | when another agent session works in the same checkout, an agent's commit and push can take that session's unfinished work with them: `git commit -am` swept its… | 1/1 |
 | 3 | [330-narrower-review-is-not-a-changed-check](2-active/330-narrower-review-is-not-a-changed-check.md) | active | — | — | after two blocking plan reviews in a row on new sequences, stop rule 2 says to "change what is checked". | 1/1 |
 | 4 | [329-council-gets-owner-words-and-asks-questions](2-active/329-council-gets-owner-words-and-asks-questions.md) | active | — | 332-council-brief-collects-all-owner-prompts | in the last two councils, the owner had to tell the driver two things. | 1/1 |

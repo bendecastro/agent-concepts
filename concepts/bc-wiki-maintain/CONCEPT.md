@@ -16,7 +16,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
 
 - **Session handoffs are accepted and not scanned (2026-12-23, item `324-handoff-pickup-before-pipeline-work`; [decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md)).** In visible mode `agent-mechanics` accepts `.bc-agent/handoffs/`, `bc-handoff`'s private, git-ignored store; the page scan skips that top-level folder in every layout, and still reads a `handoffs/` folder anywhere deeper. Why: the finding's advice, moving the files to a role path, would have put private handoffs in Git, and a stale link in one must not fail a project's lint. Accepted limits:
   - A session handoff that git tracks gets no lint finding.
-  - A vault's own pages in a top-level `handoffs/` folder are not scanned, so their broken links go unreported.
+  - A vault's own pages in a top-level `handoffs/` folder are not scanned, so their broken links go unreported. Wikilinks from other pages to a vault's own top-level `handoffs/` pages are reported as broken.
 
   Edges:
   - To `bc-setup-project` (depends_on_contract): affected; the accepted entries gain the scaffold's `.gitignore` as well as `handoffs/`. The table parser copy and the hybrid list are unchanged.
@@ -24,7 +24,7 @@ weakens its three write-safety gates. The `bc-` prefix is the user's personal na
   - To `bc-domain-modeling` (depends_on_contract): unaffected; the glossary rule is unchanged.
   - From `bc-setup-project` (depends_on_contract, linting a scaffolded project): affected; a project that holds session handoffs passes the lint setup runs.
   - From `bc-setup-project` (depends_on_contract, closed work items, map links and the vault read block; loads, the promotion timer): unaffected; those checks, the link parser, `wiki_search.py` and the timer are unchanged.
-  - To `bc-handoff` (depends_on_contract): missing from the relationship graph. `wiki_lint.py` names that skill's store folder; the edge is owed in the item's step 5.
+  - To `bc-handoff` (depends_on_contract): `wiki_lint.py` names that skill's store folder in `SESSION_HANDOFFS_ENTRY`, so a move of the store must change both.
 
 - **Skipped installation is not queued (item 228).** The [per-vault installer](body/INSTALL-TIMER.md) still owns the confirmation and commands; the setup caller records an unavailable or declined timer once in its journal, not as pending work. The [setup pressure results](../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md) cover both skip paths; the notifier and runner contracts are unchanged.
 

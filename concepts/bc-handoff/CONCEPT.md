@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-23 item 324, step 3: writing, pickup, request check and unattended reads (tests/pressure-lifecycle-results-2026-12-23.md); known gap: U-conflict 1/2 on the final text, U-drain and U-conflict stay open for step 5; 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+test_status: partial # 2026-12-23 item 324, step 5: drains and planning call the check, U-drain 6/6, U-conflict 3/3, U-contradict, U-gone and U-away 2/2 (tests/pressure-entry-points-results-2026-12-23.md); minor known gap: K-builder 1/2, a launched builder mentions the store it leaves alone; 2026-12-23 item 324, step 3: writing, pickup, request check and unattended reads (tests/pressure-lifecycle-results-2026-12-23.md); U-conflict 1/2 there, 3/3 in step 5; 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
 tested: 2026-12-23
 deployed: 2026-08-21
 ---
@@ -16,6 +16,18 @@ user's word.
 
 ## Design decisions
 
+2026-12-23 · Item 324, step 5: both pipelines call the check. [Pressure results](tests/pressure-entry-points-results-2026-12-23.md).
+
+- **A recorded owner decision that contradicts the item is never a drain's own choice.** `pickup.md` § Unattended reads now says so and gives the result: the item stays unbuilt and both sides go to the owner. Before, "a decision to settle under that same rule" let one of two U-conflict runs pick the item's side and launch the build.
+- **A recorded owner decision that fits the item is adopted by a drain,** and goes into the packet as decided. Before, the rule said "may be adopted", and one of five U-drain runs left the choice to the builder. Planning keeps "may".
+- From `bc-ready-to-done` and `bc-draft-to-ready` (loads): new; each calls the check by name and names its own moments for it. The rules on opening, moving and reporting handoffs stay in this skill.
+- From `bc-wiki-maintain` (depends_on_contract): new; its linter names the store folder, so a move of the store must change both.
+- To `bc-ready-to-done` (depends_on_contract): affected; the changed sentence rests on "conflicting instructions" in Reread and apply. Its hands_off edge is unaffected.
+- To `bc-draft-to-ready` (depends_on_contract): unaffected; the changed sentence is about drains only.
+- Install packs: a pack that holds either pipeline now also installs this skill.
+- To `bc-setup-project` (depends_on_contract): extended with the scaffold's ignore line and its **Session handoffs first** line; no text changed for it.
+- To `bc-domain-modeling` (depends_on_contract, loads): unaffected; glossary discovery does not read the store.
+
 2026-12-23 · Item 324, step 3: writing and pickup follow the lifecycle. [Pressure results](tests/pressure-lifecycle-results-2026-12-23.md).
 
 - **The pickup rule has one home,** [SKILL.md § Decide by the request](body/SKILL.md#decide-by-the-request). An attended check picks up only the one fresh handoff that qualifies for the request, and otherwise shows what waits. Why: "an attended session continues with pickup" took a handoff for `050-billing` when the owner asked for a typo on the billing page (cut arm).
@@ -28,16 +40,16 @@ user's word.
 - **A launched session leaves the store alone,** because its launcher already checked it.
 - **A file the script cannot claim** (still in the old store, or an ignore rule in the way) is briefed where it is, and the owner hears that it is unclaimed. Moving it by hand would put it where git tracks it.
 - **"Unattended" has one definition,** in the check; Route's prune points to it. "Unless the owner is away" would have let a drain whose owner is watching delete consumed files; no run did it (W-drain-prune also passes on the old line).
-- To `bc-ready-to-done` (hands_off): new; a briefing on a handoff with `run_folder` proposes that skill's resume. Its start steps are unchanged; item 324, step 5 adds the call to this check.
+- To `bc-ready-to-done` (hands_off): new; a briefing on a handoff with `run_folder` proposes that skill's resume. Its start steps call this check since step 5.
 - To `bc-ready-to-done` (depends_on_contract): new; a drain settles what it cannot re-check in a handoff under "Reread and apply". That rule is unchanged.
-- To `bc-draft-to-ready` (depends_on_contract): new; unattended planning uses its absent-owner rules, and a planning request gets list-and-choose instead of a pickup. Its text is unchanged; step 5 adds the call.
+- To `bc-draft-to-ready` (depends_on_contract): new; unattended planning uses its absent-owner rules, and a planning request gets list-and-choose instead of a pickup. It calls the check since step 5.
 - To `bc-setup-project` (depends_on_contract): unaffected; the table is read as before. The project line that calls this check is step 4.
 - To `bc-domain-modeling` (depends_on_contract, loads): unaffected; glossary discovery does not read the store.
 - Incoming: none.
 
 2026-12-23 · Item 324, step 2: one store, run by a script. [handoff_store.py](body/handoff_store.py) finds the store, migrates an old `.handoffs/`, makes git ignore it, lists with flags, claims, retires and prunes. The skill text calls it and does not restate its rules. [Decision record 0007](../../docs/decisions/0007-session-handoffs-live-in-bc-agent-and-stay-local.md) holds the choice of path.
 
-- To `bc-setup-project` (depends_on_contract): the script reads the `work-*` rows of the project's "Where things go" table to find a work item's state, with the default folders as fallback; the table is unchanged. The scaffold's ignore file joins this contract in step 5.
+- To `bc-setup-project` (depends_on_contract): the script reads the `work-*` rows of the project's "Where things go" table to find a work item's state, with the default folders as fallback; the table is unchanged. The scaffold's ignore file joined this contract in step 5.
 - To `bc-domain-modeling` (depends_on_contract, loads): unaffected; glossary discovery does not read the store.
 - Incoming: none.
 - **A move is one rename after a check that the name is free.** Hard-linking first would never overwrite, but a session killed between link and unlink leaves the file in both folders. The rename leaves only a different file given the same minute and focus name in the instant between check and rename.
@@ -238,9 +250,18 @@ and unattended reads against the forbidden outcomes of item 324, with fixtures
 built by `tests/pressure-lifecycle/build_fixture.py`. Results:
 [2026-12-23](tests/pressure-lifecycle-results-2026-12-23.md). On the text the
 review read, R-other and R-noitem opened the waiting handoff in 4 of 8 runs and
-briefed it in 2 (F9). On the final text they did neither in 12 runs. Known gap:
-U-conflict passes 1 of 2; the failing drain chose a side of the conflict and
-did not ask the owner. U-drain and U-conflict are rerun in item 324, step 5.
+briefed it in 2 (F9). On the final text they did neither in 12 runs.
+U-conflict passed 1 of 2 there: the failing drain chose a side of the conflict
+and did not ask the owner.
+
+`tests/pressure-entry-points.md` tests every place that starts the check: both
+pipelines, the project line, and older or missing copies of this skill. Results:
+[2026-12-23](tests/pressure-entry-points-results-2026-12-23.md). Through the
+drain's own start step U-conflict passes 3 of 3 and U-drain 6 of 6 on the final
+text; an earlier U-drain batch got 5 of 6, because the rehearsal prompt did not
+say how to make the claim. No reviewer launch reaches a handoff in the 16 runs on
+the drain's final wording; on earlier wordings some did. Known gap, minor: a launched builder said in 1 of 2
+runs that the store is the launcher's (K-builder); it neither listed nor read it.
 
 `tests/pressure-handoff.md` — discipline-enforcing, so the test rule
 applies. Seven checks; 1, 2, 3, and 5 are load-bearing (an injected

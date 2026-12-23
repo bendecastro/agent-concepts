@@ -71,6 +71,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The drain uses shared run folder, manifest, async, worker deadline and checkpoint (including fixes), and recovery rules, plus capture of the full reply-only reviewer JSON without a child write demand. It checks open obligations in the durable subagents todo or file before continuing after closeout. Its claims, run artifact root and recovery root stay its own run state, and its resume and landing rules take precedence.
   Source: [body/SKILL.md](body/SKILL.md#owner-instructions-and-decisions)
 
+- loads `bc-handoff` — required, when the preflight, each unit's start or resume, and closeout.
+  bc-handoff owns the session-handoff check and the unattended reads rules. The drain names its own moments and records; without that check it uses the project line's plain listing or reports that none was made.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - depends on `bc-improve-codebase-architecture`'s contract — required, when architecture observation after landing.
   Its ideas-file observation line names module, seam, friction and deletion-test consequence, the fields bc-improve-codebase-architecture parses to seed review candidates.
   Source: [CONCEPT.md](CONCEPT.md)

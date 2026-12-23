@@ -731,7 +731,34 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-handoff/CONCEPT.md",
-      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback."
+      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and its root **Session handoffs first** line calls the session-handoff check by name and holds the plain listing for a session without it."
+    },
+    {
+      "from": "bc-ready-to-done",
+      "to": "bc-handoff",
+      "relation": "loads",
+      "required": true,
+      "when": "the preflight, each unit's start or resume, and closeout",
+      "source": "concepts/bc-ready-to-done/body/SKILL.md",
+      "reason": "bc-handoff owns the session-handoff check and the unattended reads rules. The drain names its own moments and records; without that check it uses the project line's plain listing or reports that none was made."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-handoff",
+      "relation": "loads",
+      "required": true,
+      "when": "the start of a planning session no other session launched",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#choose-the-mode-first",
+      "reason": "bc-handoff owns the session-handoff check: list-and-choose with the owner present, unattended reads without. The same fallback as the drain applies when the check is missing."
+    },
+    {
+      "from": "bc-wiki-maintain",
+      "to": "bc-handoff",
+      "relation": "depends_on_contract",
+      "required": true,
+      "when": "linting a project that holds session handoffs",
+      "source": "concepts/bc-wiki-maintain/body/wiki_lint.py",
+      "reason": "wiki_lint.py names bc-handoff's store folder in `SESSION_HANDOFFS_ENTRY`: it accepts `.bc-agent/handoffs/` and leaves it out of the page scan, so a move of the store must change both."
     },
     {
       "from": "bc-domain-modeling",
