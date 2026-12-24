@@ -68,7 +68,9 @@ for both labelled parts and says the note resolves each reference. SHA-256 after
 
 The failed M1 run stopped for approval and kept both gaps, but quoted the whole restored chat as
 the owner's words: the unrelated typo turn, the driver's replies and its lean towards Option 2.
-Only M1 and K-multi-1 were rerun.
+Only M1 and K-multi-1 were rerun. The owner accepted this as a known limit on 2026-12-24: the
+preview is shown before anything starts, so a wrong quote can be corrected there. The fixture
+pastes the whole chat into one message, which may be the cause; that is unchecked.
 
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
