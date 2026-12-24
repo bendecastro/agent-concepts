@@ -3,6 +3,7 @@
 Why: a planner can turn an untested premise into a build instruction. Even when the source explicitly required a probe, both stateless trial plans omitted its blocker and one put the probe after the build.
 Done when: plan-changing assumptions are checked against evidence or marked unproven with a blocking “find out first” step and the consequences of each result. Unresolved decisions stay out of build work. The independent reader catches a guess stated as fact. The paired trials demonstrate the change, D1 and D2 hold twice each, and the step 4 and 7 regressions in requirements pass.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Blocked by: 331-record-plan-and-build-drivers
 Kind: feature
 Source: the owner, 2026-12-24, while building item 333
