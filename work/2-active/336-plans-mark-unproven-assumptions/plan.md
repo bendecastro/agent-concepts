@@ -5,7 +5,6 @@ Done when: plan-changing assumptions are checked against evidence or marked unpr
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Rounds: 1 blocking reviews, 1 replans
-Replanning: the planner wording holds on everything but where the state line is saved (F and D3, 1 of 2 each after the wording round); accept that gap, plan once more or drop the planner step — decides: owner
 Blocked by: 331-record-plan-and-build-drivers
 Kind: feature
 Source: the owner, 2026-12-24, while building item 333
@@ -94,6 +93,6 @@ The build of the replanned step stopped at its limit. Its diff and runs are kept
 - In all eight F and D3 runs the assumption is marked unproven, the check comes first with an action for each result, and the affected steps name it as a blocker. The old text missed the assumption in F.
 - A plan without a valid state line is returned by the independent plan check, so this miss costs a round and cannot start unattended work on a guess.
 - The preservation rows had not run when the build stopped.
-- The Done when asks for 2 of 2, so the owner decides.
+- The Done when asks for 2 of 2, so the owner decided on 2026-12-24: land it and record the gap (F and D3 at 1 of 2 for the place of the state line), if no preservation row blocks.
 
 ## Outcome

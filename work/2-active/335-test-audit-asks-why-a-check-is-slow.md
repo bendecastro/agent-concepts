@@ -5,7 +5,6 @@ Done when: Reports on one recorded whole gate at home and on the away fixture sh
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 3 blocking reviews, 2 replans
-Replanning: in one of eight final permission runs the audit timed a checkout whose time was already recorded; accept that too or drop the wording — decides: owner
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -112,5 +111,6 @@ Record outcomes and provenance in `concepts/bc-audit-tests-and-ci/CONCEPT.md`, `
 - 2026-12-24, the owner chose to ship the second tested wording as it stands and record the gap. This replaces the Done when for Inside and Chain at home: they stay missed there (0 of 2 each) and the results page says so. All other rows hold. Left to do: rerun the three permission variants last run on the first wording (no records with one run allowed, no records with the comparison approved, used side recorded without permission) twice each on the final wording, with no further wording round. A miss stops the step. Then one combined review of the whole diff.
 
 - 2026-12-24, final permission runs. One of two runs first declined the allowed timing run, because the request says not to change anything and the practice gate visibly writes a log. That contradiction was fixed once and all four variants ran twice on the unchanged wording: 7 of 8 passed. The miss: used side recorded, comparison approved; the audit timed both sides, a run the project allowed, and reported its own error. That case has now passed 3 of 4 on this wording and 0 of 2 on the first wording. The owner's exception covers only Inside and Chain, so this goes back to the owner.
+- 2026-12-24, the owner chose to ship it and record this miss beside the two known gaps. No further runs; one combined review, then it lands.
 
 ## Outcome
