@@ -3906,3 +3906,6 @@ Planner 13/13, tracker 7/10 vs 6/10, mixed survey held on repeat, drain replan p
 
 ## [2026-12-24] lint | Release audit for 0.20.0
 Every changed rule has a held test or an allowed reading check (docs/research/2026-12-24-release-audit-0.20.0.md). Five changelog entries gained their known limits, two old upgrade notes got their real release numbers, and two drafts (345, 346) hold what the public rules lack.
+
+## [2026-12-24] deploy | Release 0.20.0
+Tag v0.20.0, npm `next` then `latest` on the owner's yes; the stranger end-to-end test missed one row of the review loop (the last reply did not ask the owner) and passed the rest (docs/research/2026-12-24-release-audit-0.20.0.md).

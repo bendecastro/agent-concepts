@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [345-kernel-covers-own-claims-and-question-state](1-drafts/345-kernel-covers-own-claims-and-question-state.md) | draft | — | — | two rules the maintainer relies on are only partly in the public kernel. | 0/1 |
 | 4 | [346-safe-runs-covers-rented-machines-and-worker-memory](1-drafts/346-safe-runs-covers-rented-machines-and-worker-memory.md) | draft | — | — | two rules about running work elsewhere are only partly public. | 0/1 |
 
-- [Ideas](0-ideas.md): 54, no review recorded
+- [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 255
