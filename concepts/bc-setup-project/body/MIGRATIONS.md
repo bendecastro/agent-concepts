@@ -1047,3 +1047,13 @@ Fix any errors it reports, then copy or merge that script into `.bc-agent/script
 From a fresh scaffold, copy the five-line attribution rule into `.bc-agent/AGENTS.md` in place
 of the old rule. Copy `Plan driver:` immediately before `Planned by:` and `Build driver:`
 immediately before `Built by:` in `.bc-agent/templates/work-item.md`. Old items need no new lines.
+
+## Full gate evidence
+
+Arrived in: unreleased (after 0.19.0)
+
+If the full gate accepts empty or partial test runs or lacks the slowdown warning, keep existing
+checks. Merge the timing code from a fresh `scripts/gate` and the Full gate timing note from
+`.bc-agent/conventions/validation.md`. Use the project’s runner to check which required tests ran.
+Exercise a missing test and empty discovery (both must fail), then two successful full runs in
+one clone. The second should print both times.

@@ -3860,3 +3860,7 @@ Linked worktrees use the main checkout’s scope. The checker asks when Git cann
 
 ## [2026-12-24] implement | Scaffold plan and build drivers
 Pair launcher and worker lines in new projects and document how to upgrade without backfilling history. Targeted run: 199 tests passed, 4 skipped (bc-setup-project/tests/driver-scaffold-results-2026-12-24.md).
+
+## [2026-12-24] implement | Report a jump in full-gate time
+Generated gates compare passing full runs across worktrees without changing the verdict. Timing held in 1 of 1 installation per fixture.
+The browser installation rejected a complete run with extra results. See `concepts/bc-setup-project/tests/pressure-full-gate-proof.md`.

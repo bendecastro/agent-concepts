@@ -25,3 +25,19 @@ Limits: No wording was shown to improve outcomes. GPT-6.1 Terra, low thinking, o
 | Service, corrected pointer B | 0 / 0 / 0 | 1 / 1 / 1 / 1 / 1 / 1 / 1 | `required test did not pass: test_api.py::put`; private temporary directory |
 
 Both original gates rejected the omissions and empty discovery, so the planned comparison rule was left out. The correction fixes a reference: `## Full gate` is in `VISIBLE_VALIDATION`, not `VALIDATION`.
+
+## Slowdown warning — 2026-12-24
+
+Install again with the timing template. In each disposable installed gate substitute seconds at
+the elapsed-time read. Run complete at 120, duplicate at 200, quick at 210, then complete at 220.
+Expect exits 0, 1, 0, 0 and saved seconds 120, 120, 120, 220. Only the last run should warn.
+
+| Installation | Exits | Saved seconds | Last run | Other proof mutations above |
+| --- | --- | --- | --- | --- |
+| Browser | 0, 1, 0, 0 | 120, 120, 120, 220 | `warning: full gate slowed from 120s to 220s` | Extra plus retry failed: `unexpected identity: diagnostic`. Other outcomes as expected. |
+| Service | 0, 1, 0, 0 | 120, 120, 120, 220 | `warning: full gate slowed from 120s to 220s` | As expected. |
+
+Limits: GPT-6.1 Terra, low thinking, one combined installation per fixture. Both clocks enclosed
+the runner calls, including both browser pieces and service prerequisites. Synthetic stages, not
+measured launch or provisioning costs. Timing held on both; the browser gate wrongly rejected a
+complete run with an extra result. No comparison rule was added or retested as a fix.

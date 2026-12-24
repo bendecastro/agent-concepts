@@ -970,6 +970,139 @@ def test_gate_template_reports_every_failed_stage_and_has_quick_mode(tmp_path):
     assert 'slow' not in quick.stderr
 
 
+@pytest.fixture
+def timed_gate(tmp_path):
+    root = _scaffold(tmp_path, 'code')
+    subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+    gate = root / 'scripts/gate'
+    template = gate.read_text()
+    todo = next(line for line in template.splitlines() if line.startswith('stage todo '))
+
+    def run(seconds="$SECONDS", *args, stage="stage proof 'missing test' true", project=root):
+        script = template.replace(todo, stage).replace('elapsed=$SECONDS', f'elapsed={seconds}')
+        path = project / 'scripts/gate'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(script)
+        path.chmod(0o755)
+        return subprocess.run([str(path), *args], cwd=project, capture_output=True, text=True)
+
+    return root, root / '.git/gate-last-full-seconds', run
+
+
+def test_gate_time_seeds_after_full_success(timed_gate):
+    root, record, run = timed_gate
+    # Ignore only scaffold output, so any new worktree state shows up.
+    (root / '.git/info/exclude').write_text(''.join(f'/{name}\n' for name in sorted(_files(root))
+                                                if not name.startswith('.git/')))
+    result = run(120)
+    assert result.returncode == 0
+    assert record.read_bytes() == b'120\n'
+    assert result.stdout.endswith('Full gate: 120s\nscripts/gate: all stages passed\n')
+    assert not result.stderr
+    assert not subprocess.check_output(['git', 'status', '--porcelain'], cwd=root)
+
+
+def test_gate_time_ignores_inherited_seconds(timed_gate, monkeypatch):
+    _, record, run = timed_gate
+    monkeypatch.setenv('SECONDS', '86400')
+    assert run().returncode == 0
+    assert 0 <= int(record.read_text()) < 86400
+
+
+def test_gate_time_warning_requires_both_thresholds(timed_gate):
+    _, record, run = timed_gate
+    for previous in (0, 8, 239, 240, 241, 487, 700_000_001):
+        boundaries = (previous + 60, (5 * previous + 3) // 4)
+        for current in sorted({b + d for b in boundaries for d in (-1, 0, 1) if b + d >= 0}):
+            record.write_text(f'{previous:09d}\n')
+            result = run(current)
+            assert result.returncode == 0
+            assert f'Full gate: {current}s' in result.stdout
+            assert f'Previous full gate: {previous}s' in result.stdout
+            assert ('warning' in result.stderr) == (current >= max(boundaries)), (previous, current)
+            assert record.read_text() == f'{current}\n'
+
+
+def test_gate_time_only_successful_full_runs_advance_history(timed_gate):
+    root, record, run = timed_gate
+    for prior in (None, b'120\n', b'120\n0\n'):
+        record.unlink(missing_ok=True)
+        if prior is not None:
+            record.write_bytes(prior)
+        for args, stage, status in [
+            (('quick', 'extra'), 'true', 0),
+            ((), "stage proof 'missing test' false", 1),
+            ((), 'exit 130', 130),
+            ((), 'echo "scripts/gate: all stages passed"; exit 0', 0),  # pre-timing gate
+        ]:
+            result = run(300, *args, stage=stage)
+            assert result.returncode == status
+            assert 'Full gate:' not in result.stdout and 'Previous' not in result.stdout
+            assert 'timing' not in result.stderr and 'warning' not in result.stderr
+            assert (record.read_bytes() if record.exists() else None) == prior
+        result = run(220, '')
+        assert result.returncode == 0 and record.read_bytes() == b'220\n'
+        assert ('invalid' in result.stderr) == (prior == b'120\n0\n')
+        assert ('warning' in result.stderr) == (prior == b'120\n')
+        assert ('Previous' in result.stdout) == (prior == b'120\n')
+        assert 'Previous full gate: 220s' in run(120, 'other').stdout
+        assert 'warning' in run(220).stderr
+
+    for bad in (b'', b'1', b'+1\n', b'-1\n', b' 1\n', b'1 \n', b'1\r\n', b'1\n!',
+                b'0\x001\n', b'1234567890\n', '١\n'.encode(), b'a[$(touch injected)]\n'):
+        record.write_bytes(bad)
+        result = run(90)
+        assert result.returncode == 0 and 'invalid' in result.stderr, bad
+        assert 'Previous' not in result.stdout and 'warning' not in result.stderr
+        assert record.read_bytes() == b'90\n' and not (root / 'injected').exists()
+
+
+def test_gate_time_belongs_to_this_clone(timed_gate, tmp_path, monkeypatch):
+    root, record, run = timed_gate
+    assert run(120).returncode == 0
+    for project in (tmp_path / 'not git', root / 'nested'):
+        project.mkdir()
+        result = run(220, project=project)
+        assert result.returncode == 0 and 'Full gate: 220s' in result.stdout
+        assert 'timing unavailable' in result.stderr and 'Previous' not in result.stdout
+        assert record.read_bytes() == b'120\n'
+
+    linked = tmp_path / 'linked tree'
+    subprocess.run(['git', 'worktree', 'add', '--orphan', '-b', 'other', linked], cwd=root, check=True)
+    result = run(220, project=linked)
+    assert 'Previous full gate: 120s' in result.stdout and 'warning' in result.stderr
+    assert record.read_bytes() == b'220\n'
+    clone = tmp_path / 'another clone'
+    subprocess.run(['git', 'clone', root, clone], check=True)
+    monkeypatch.setenv('GIT_DIR', str(root / '.git'))
+    monkeypatch.setenv('GIT_WORK_TREE', str(root))
+    monkeypatch.setenv('GIT_COMMON_DIR', str(root / '.git'))
+    result = run(400, project=clone)
+    assert result.returncode == 0 and 'Previous' not in result.stdout and not result.stderr
+    assert (clone / '.git' / record.name).read_bytes() == b'400\n'
+    assert record.read_bytes() == b'220\n'
+
+
+def test_gate_time_storage_failures_keep_last_success(timed_gate):
+    root, record, run = timed_gate
+    assert run(120).returncode == 0
+    before = set(record.parent.iterdir())
+    for fault in ('head() { return 1; }', 'mktemp() { return 1; }',
+                  "trap '' XFSZ; ulimit -f 0", 'mv() { return 1; }'):
+        result = run(220, stage=fault)
+        assert result.returncode == 0 and 'timing unavailable' in result.stderr, fault
+        assert 'Full gate: 220s' in result.stdout
+        assert ('Previous full gate: 120s' in result.stdout) == (not fault.startswith('head'))
+        assert record.read_bytes() == b'120\n' and set(record.parent.iterdir()) == before
+    assert 'Previous full gate: 120s' in run(220).stdout
+    record.unlink()
+    tracked = root / 'README.md'
+    tracked.write_text('120\n')
+    record.symlink_to(tracked)
+    assert 'timing unavailable' in run(300).stderr
+    assert tracked.read_text() == '120\n'
+
+
 def test_gate_template_rejects_missing_required_inputs_before_stages(tmp_path):
     root = _scaffold(tmp_path, 'code')
     gate = root / 'scripts/gate'

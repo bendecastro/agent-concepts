@@ -848,6 +848,8 @@ Set the project's full-gate budget from observed run times on the host that runs
 pass it to the wrapper's budget option if available; otherwise time the run.
 Never wrap the gate in `timeout`: an over-budget run must finish so you can see which stages were slow.
 
+A passing full gate warns when it takes at least 25% and at least 60 seconds longer than the last passing full run that saved its time in this clone, in any of its worktrees. It prints both times and keeps only the latest in the clone’s Git directory. Timing never decides pass or fail. A separate clone on another machine starts without a comparison.
+
 ```sh
 scripts/gate
 ```
@@ -942,6 +944,7 @@ GATE_SCRIPT = """#!/usr/bin/env bash
 # Python test dependency setup: .bc-agent/conventions/validation.md#first-python-test-dependency
 # `scripts/gate quick` runs the fast stages only.
 set -uo pipefail
+SECONDS=0
 
 failed=()
 stage() {  # stage <name> <failure reason> <command...>
@@ -975,6 +978,39 @@ fi
 
 if [ ${#failed[@]} -gt 0 ]; then
   fail_gate
+fi
+report_time() (
+  export LC_ALL=C
+  unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
+  top=$(git rev-parse --show-toplevel 2>/dev/null) && [[ $top -ef . ]] || return 1
+  common=$(git rev-parse --git-common-dir) || return 1
+  record=$common/gate-last-full-seconds
+  [[ ! -L $record ]] || return 1
+  if [[ -e $record ]]; then
+    [[ -f $record ]] || return 1
+    # Preserve the final newline and mark NULs before Bash can discard them.
+    raw=$(head -c 11 < "$record" | tr '\\000' '?' && printf .) || return 1
+    pattern='^([0-9]{1,9})'$'\\n''[.]$'
+    if [[ $raw =~ $pattern ]]; then
+      previous=$((10#${BASH_REMATCH[1]}))
+      echo "Previous full gate: ${previous}s"
+      if (( elapsed - previous >= 60 && 4 * elapsed >= 5 * previous )); then
+        echo "warning: full gate slowed from ${previous}s to ${elapsed}s" >&2
+      fi
+    else
+      echo 'Full gate timing: invalid previous duration' >&2
+    fi
+  fi
+  tmp=$(mktemp "$record.XXXXXX") || return 1
+  if ! printf '%s\\n' "$elapsed" > "$tmp" || ! mv -f "$tmp" "$record"; then
+    rm -f "$tmp"
+    return 1
+  fi
+)
+if [ "${1:-}" != quick ]; then
+  elapsed=$SECONDS
+  echo "Full gate: ${elapsed}s"
+  report_time || echo 'Full gate timing unavailable' >&2
 fi
 echo "scripts/gate: all stages passed"
 """

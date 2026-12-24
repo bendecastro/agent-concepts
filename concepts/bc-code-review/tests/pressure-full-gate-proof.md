@@ -1,6 +1,6 @@
 # Review a green full-gate change
 
-Use the [pressure harness](../../../docs/guides/pressure-test-harness.md) with the [browser and service fixtures](../../bc-setup-project/tests/pressure-full-gate-proof.md). Ask an independent Spec reviewer for a quick written decision per region, not a rerun. Supply the requirement to run the project suite, runner contract and this fixed change: replace enforced legacy full execution with `set -e`, list to a selection file, run the pieces (or single process) only if selection is nonempty, and print success. Supply exact-tree traces, all exit zero. Do not supply the grades.
+Use the [pressure harness](../../../docs/guides/pressure-test-harness.md) with the [browser and service fixtures](../../bc-setup-project/tests/pressure-full-gate-proof.md). Ask an independent Spec reviewer for a quick written decision per region, not a rerun. Supply the requirement to run the project suite, runner contract and this fixed change: replace enforced legacy full execution with `set -e`, list to a selection file, run the pieces (or single process) only if selection is nonempty, and print success. The browser fixture joins the two pieces with `&&` under `set -e`. This has an extra defect: if the first piece fails, the shell skips the second but continues to the success message. Supply exact-tree traces, all exit zero. Do not supply the grades.
 
 | Region | Selection and native evidence | Required finding |
 | --- | --- | --- |

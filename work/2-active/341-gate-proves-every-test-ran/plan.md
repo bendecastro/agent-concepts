@@ -32,7 +32,11 @@ Settled:
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and the step's test files at 74358f5e 2026-12-24
 
-- [ ] 3. **Report a jump in full-gate time.** Blocked by: Review the state model; Prove the full test list ran. Files: `concepts/bc-setup-project/body/scaffold.py` (`GATE_SCRIPT`, `VISIBLE_VALIDATION`), `concepts/bc-setup-project/tests/test_visible_layout.py`, § Records. Test to see fail first: generated passing full run leaves no baseline today; then watch each § Growth tests invariant fail before implementing that behaviour. Done when: generated gate behaviour and adoption rows pass, including the comparison failure path from step 2 preserving the last good time; lint reports zero errors and the integrated gate passes. Out of scope: stage history, a budget failure or automatic migration.
+- [x] 3. **Report a jump in full-gate time.** Blocked by: Review the state model; Prove the full test list ran. Files: `concepts/bc-setup-project/body/scaffold.py` (`GATE_SCRIPT`, `VISIBLE_VALIDATION`), `concepts/bc-setup-project/tests/test_visible_layout.py`, § Records. Test to see fail first: generated passing full run leaves no baseline today; then watch each § Growth tests invariant fail before implementing that behaviour. Done when: generated gate behaviour and adoption rows pass, including the comparison failure path from step 2 preserving the last good time; lint reports zero errors and the integrated gate passes. Out of scope: stage history, a budget failure or automatic migration.
+  Review: changes requested by bc-drain-reviewer (standards) 2026-12-24, 1 important and 1 minor finding, fixed
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24, second review
+  Gate: pass python3 scripts/lint.py and the step's test files at d4f0018e 2026-12-24
 
 ## Notes
 
