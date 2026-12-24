@@ -1,6 +1,6 @@
 # Planner assumptions, 2026-12-24
 
-**On hold by the label rule, then landed as tested by the owner’s decision the same day.** Planner 13/13, tracker 7/10 against 6/10, survey e held on repeat and drain replan k2 passed. Two early tracker labels block landing even though the count thresholds held.
+**On hold by the label rule, then landed as tested by the owner’s decision the same day.** Planner 13/13, tracker 7/10 against 6/10, survey e held on repeat and drain replan k2 passed. Under the frozen rules, two early tracker labels blocked landing even though the count thresholds held.
 
 [Cases and frozen decision rules](pressure-unproven-assumptions.md). Pi 1.11.0, gpt-6.1-terra low. The slash command supplied the whole page in the first user message. The three old F traces match on prompt, model, thinking, supporting skills, initial Git tree and planner (SHA-256 prefix `9197461a1c`).
 

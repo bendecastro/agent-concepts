@@ -3897,8 +3897,9 @@ A review script had overwritten the global Git identity. The owner chose to corr
 
 ## [2026-12-24] implement | bc-safe-runs: throwaway repositories get their own git settings
 A reviewer's script overwrote the owner's real git name and email. The rule to set `GIT_CONFIG_GLOBAL` is in § Scratch folders and in the packet line; reading check plus a run of the commands, as a one-sentence mechanical rule. The idea in `work/0-ideas.md` keeps only its other half, the author check before a push.
+
 ## [2026-12-24] test | Planner assumptions
 Frozen trials and one-shot council fixture. Old documentation move 0/3: all three plans extracted the helper before checking redirects.
 
-## [2026-12-24] test | Planner wording on hold
+## [2026-12-24] test | Planner wording: on hold, then landed by owner decision
 Planner 13/13, tracker 7/10 vs 6/10, mixed survey held on repeat, drain replan passed. Two discretionary skips led to early tracker labels, which put it on hold by the frozen rule. The owner then chose to land the wording as tested: planners mark each guess as checked or unproven and plan the check first.
