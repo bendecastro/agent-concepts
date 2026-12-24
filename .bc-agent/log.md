@@ -3868,3 +3868,7 @@ The browser installation rejected a complete run with extra results. See `concep
 ## [2026-12-24] test | First-plan driver attribution passes with one accepted gap
 P1/P2 delivered the driver in both initial changed runs but all six tasks credited it as planner. After naming both lines, P1, P2, P3 and unknown effort each passed both runs.
 P4, P6 and P7 passed 2 of 2 runs each. After one wording round P3 and P5 launched passed 2 of 2 runs each; P5 direct passed 1 of 2 runs. Unknown model left an orphan `self`; the owner accepted this gap, which the work index check rejects.
+
+## [2026-12-24] test | Build credits in landing commits
+B1–B6, rework and direct work with an unknown model each passed in 2 of 2 changed runs that read the page. The first final-check attempt skipped the page and missed the exact approval format; excluded and rerun.
+See `concepts/bc-ready-to-done/tests/pressure-landing-headers-results-2026-12-24.md`.

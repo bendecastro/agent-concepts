@@ -9,6 +9,7 @@ Done when:
 - `python3 scripts/lint.py` reports 0 ERROR and the full gate passes on the integrated tree.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Build driver: pi · anthropic/claude-opus-5-6:medium
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: 324-handoff-pickup-before-pipeline-work
@@ -19,7 +20,7 @@ Who else runs this:
 - **A Go library whose queue is GitHub issues, with no `work/` folder.** It has no item header and no `work_index.py`. No driver line is written in an issue, and a planner's packet carries no `Plan driver:` value.
 Planned: bc-draft-to-ready 2026-12-23
 Dependencies: none new
-Rounds: 3 blocking reviews, 0 replans
+Rounds: 4 blocking reviews, 0 replans
 Plan driver: pi · anthropic/claude-opus-5-6:medium
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner can see and filter who directed each item → two optional header lines, one check, and one sentence at each moment that writes them. Rejected: a `Design driver:` line, credits for every step, a log of attempts and session IDs (requirements § Out of scope); a line written by hooks, because only the launching session knows it is delegating.
@@ -63,11 +64,14 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and paired pressure runs, one gap accepted by the owner, 2026-12-24
 
-- [ ] 5. **Landings write all three build lines.** Blocked by: Review the state model; Launchers pass their run and planners write it. Requirements § Build side, rows B1–B6.
+- [x] 5. **Landings write all three build lines.** Blocked by: Review the state model; Launchers pass their run and planners write it. Requirements § Build side, rows B1–B6.
   - Files: `concepts/bc-ready-to-done/body/source-work-items.md`; `concepts/bc-ready-to-done/tests/scenario-landing-headers.md` and its `fixtures/landing-headers/`. Records: requirements § Records.
   - Same order as step 4: criteria, current arm, edit, freeze, new arm.
   - Done when: B1–B6 hold in 2 of 2 new-text runs on the frozen text, with the same one-round limit and stop as step 4; lint reports 0 ERROR; after this step's landing commit, the three build lines match its launch and review records.
   - Out of scope: `Review:`, `Gate:` and `Rounds:` lines, claims and replanning rules.
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Gate: pass python3 scripts/lint.py and paired pressure runs, 2 of 2 on every row, 2026-12-24
 
 - [ ] 6. **Integrate and prove.** Blocked by: Review the state model; Landings write all three build lines. The integrating session regenerates the generated views and runs the full gate once on the integrated tree.
   - Done when: the gate passes; `python3 .bc-agent/scripts/work_index.py --json --no-history` shows five non-null values on this item, and `git log -p` on it shows the planning pair arriving with the filing commit and every build line arriving in a step's landing commit.

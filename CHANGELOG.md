@@ -25,6 +25,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-safe-runs` tells agents not to type zsh-only shorthand such as `${(f)F}`, which Claude Code cannot parse and so stops to ask about, even when the command only reads files.
 - `bc-brainstorming` now shows what one huge job, many tiny jobs and a hung job cost and how long they take in the first proposal when money or waiting matters.
 - `bc-setup-project` now points gate installers to the Full gate instructions in the visible project template instead of the vault template.
+- `bc-ready-to-done` records who launched the builder alongside the builder and reviewer in the landing commit. A final check leaves the last build’s credits intact.
 
 ### Fixed
 

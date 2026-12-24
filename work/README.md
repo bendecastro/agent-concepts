@@ -26,7 +26,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [338-publish-check-knows-linked-worktrees](2-active/338-publish-check-knows-linked-worktrees.md) | active | — | — | a registered linked worktree outside the policy's folder gets a false ASK. | 1/1 |
-| 2 | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 4/6 |
+| 2 | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 5/6 |
 | 3 | [335-test-audit-asks-why-a-check-is-slow](2-active/335-test-audit-asks-why-a-check-is-slow.md) | active, replanning | — | — | A browser-extension audit measured time per check but missed where the gate could save time. | 0/1 |
 | 4 | [336-plans-mark-unproven-assumptions](2-active/336-plans-mark-unproven-assumptions/plan.md) | active | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | — | a planner can turn an untested premise into a build instruction. | 0/2 |
 | 5 | [339-designs-show-three-awkward-cases](2-active/339-designs-show-three-awkward-cases.md) | active | — | — | the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. | 1/1 |
