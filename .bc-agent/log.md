@@ -3807,3 +3807,6 @@ Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask
 
 ## [2026-12-24] implement | the gate can hand its tests to a command the clone configures
 `git config gate.testrunner` names it (for example one that runs the files in pieces on several machines); without it the tests run whole. Why: a whole run took about 520 s.
+
+## [2026-12-24] implement | the gate names the files a configured test command left out
+One `=== file times:` line from any piece used to be enough to pass; now every test file of the gate must be named in one. The review also found untested failure paths in `scripts/tests/test_offload_split.py`; they have tests now.

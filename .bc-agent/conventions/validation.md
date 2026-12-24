@@ -20,7 +20,7 @@ python3 -m pytest -q <the affected test files>   # or the machine's guarded pyte
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,
 typecheck, lint, all tests including every browser/e2e test, build) and runs them directly,
-so CI runs the same file on a clean checkout.
+unless the clone configures a test command (below), so CI runs the same file on a clean checkout.
 
 Before queuing a local gate for a clean, pushed commit, check the existing
 [gate workflow](../../.github/workflows/gate.yml) once, for example with
@@ -52,6 +52,9 @@ git config gate.testrunner 'split-tests --budget 300'
   such line reports. A file whose tests all skipped counts as reported if another file in its part
   ran a test; a part in which every test skipped prints no line, so the gate fails for its files.
   A command that does not exist fails the gate.
+  Known gap: the only test in `concepts/bc-setup-project/tests/test_python_gate.py` skips on a
+  machine whose Python cannot be relocated or cannot bootstrap pip, so a run in pieces can pass
+  without it.
 - **Not set** (CI, a new clone): the tests run whole. Run the gate through the machine's offload
   wrapper if its agent instructions name one.
 
