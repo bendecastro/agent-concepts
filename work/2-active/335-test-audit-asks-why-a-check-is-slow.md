@@ -3,6 +3,7 @@
 Why: A browser-extension audit measured time per check but missed where the gate could save time. The later investigation covered more of the gate, so it does not yet show which questions would have helped.
 Done when: Reports on the same whole gate at the 2026-12-23 revision show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
