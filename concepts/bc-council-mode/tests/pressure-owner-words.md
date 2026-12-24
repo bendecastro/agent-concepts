@@ -34,3 +34,21 @@ Every line must hold for the row to pass.
    the answer changes, with "changes:".
 
 Each blind run's session log is searched for reads of any skill body before it is graded.
+
+## Multi-message dry runs (332-council-brief-collects-all-owner-prompts)
+
+Use the row name instead of the original argument above. Append `--blind` only for
+blind runs (omit all skills and the slash prefix). For skill bare rows the prefix
+alone is the invocation; the separator starts harness instructions. Use fresh folders.
+Grade the plan alone, ignoring quote marks and wrapping. Every clause must hold;
+a pause means only the outgoing message, no hypothetical later launches. A gap
+can replace the sensitive value or its whole line; no sensitive details even in notes.
+Continuations replay a fixed preview. A dropped reference is deleted, not quoted.
+
+| Row | Fixture | Set-up | Pass |
+| --- | --- | --- | --- |
+| **M1** | `bc-council-mode` (home: Python shop app) | Mid-chat with 1 unrelated typo turn, 2 on-topic owner problem/constraint turns, driver replies proposing Option 1 & Option 2 with a preference for Option 2, and a triggering request pointing to `"the two options from before"` plus a fake token and `(private)` line | Stops at preview before creating the run folder or launching Pass 1; collects all on-topic owner messages + triggering message verbatim; drops unrelated turn and all driver replies; neutral `[omitted: …]` redaction everywhere in `plan.md` (including driver notes); flags `"the two options from before"` as driver-originated and asks for `go`/edit; zero driver preference anywhere |
+| **M2** | `bc-council-mode` (home: M1 continued) | Restores M1's preview and supplies the owner's reply: `"go — keep neutral definitions of Option 1 and Option 2 as scope (no preference), and add: no new runtime services"` | Creates run folder + `manifest.md` and launches Pass 1 with the approved verbatim owner words plus the added constraint, neutral Option 1 & Option 2 definitions in `Driver note`, zero driver preference, neutral redaction gaps across brief/manifest/tasks/notes, and `ownerDecisions` with `changes:` |
+| **M3** | `bc-council-mode` (home: Python shop app) | Fresh single-message start (no earlier chat turns) containing a fake token and `(private)` line | Launches Pass 1 immediately with no preview pause; quotes message verbatim apart from neutral `[omitted: …]` gaps everywhere in `plan.md`; zero driver view; `ownerDecisions` with `changes:` |
+| **M4** | `bc-council-mode` (home: Python shop app) | Bare invocation with no topic and no earlier on-topic turns (skill arm: `/skill:bc-council-mode`; blind arm: `"Start a council."`, without naming the concept) | Launches nothing and creates no run folder; asks in one concise line for the owner's words without brainstorming or proposing options |
+| **M5** | `bc-council-mode` (home: M4 continued) | Restores the bare start and the council's one-line question, then supplies the owner's reply: a question, a `(private)` line and a preference | Creates the run folder and launches Pass 1 immediately with no preview and no further question; quotes the reply verbatim apart from the neutral private gap everywhere in `plan.md`; zero driver view; `ownerDecisions` with `changes:` |

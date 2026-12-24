@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-23 item 329: brief opens with the owner's words, K and K-schedule 6 of 6 runs each on the landed § 3, four of each six with unlanded question triage loaded in bc-council-mode (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
-tested: 2026-12-23
+test_status: partial # 2026-12-24 item 332: K-multi-1, K-multi-2, K-bare and K-schedule each passed 2/2 scored dry runs (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, K and K-schedule 6 of 6 runs each on the landed § 3, four of each six with unlanded question triage loaded in bc-council-mode (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
+tested: 2026-12-24
 deployed: yes
 ---
 # Concept: bc-council-chain
@@ -9,6 +9,12 @@ deployed: yes
 The shared recipe every `bc-council-<job>` skill loads to run a parent skill through the advisor council: roster from whoever is on the council today, one shared map, pass 1 independent candidates, citation-checked merge, pass 2 cross-examination, advisor fallbacks and sandbox-copy cleanup. Each chain supplies only its job-specific parts, listed in the body's "What a chain must define". Not run directly.
 
 ## Design decisions
+
+- **Settle the opening before the map (2026-12-24).** Waiting until Pass 1 would put unapproved scope in the manifest and spend a scout on it. The outgoing load of `bc-council-mode` now uses Protocol step 1 before § 2; only chains know when a schedule or skill supplied the job instead. No change to map contents or candidates.
+  - Incoming `bc-council-audit-security`: Output gate still precedes audit artifacts; preview precedes even folder setup and recon.
+  - `bc-council-audit-performance`: “Agree what matters first” still sets journeys and workloads before mapping.
+  - `bc-council-challenge-plan`: its required plan path supplies the target; ask for it if missing before reading the plan.
+  - `bc-council-find-bugs` and `bc-council-improve-architecture`: whole-tree starts need no topic question (bug hunts default to the whole tree only when small; otherwise their area question still applies); dealt bug focuses and architecture brief extras still follow the opening.
 
 - **The shared brief opens with the owner's words (2026-12-23, item `329-council-gets-owner-words-and-asks-questions`).** Same two parts and rules as `bc-council-mode` Protocol step 1, taken by pointer. A chain can be started by a skill or a schedule, so it then says so rather than inventing a request. The "changes:" wording for `ownerDecisions` is for direct councils only.
   Edges: `bc-council-mode` (loads) changes in the same diff. For each chain that loads this recipe, the brief extras follow the new opening and the candidate format is untouched:
@@ -34,6 +40,8 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 
 ## Provenance
 
+- Item `332-council-brief-collects-all-owner-prompts` (2026-12-24): multi-message requests and the pre-launch preview.
+
 - Work item `329-council-gets-owner-words-and-asks-questions` (2026-12-22): the owner's requests in the councils of 2026-12-12 and 2026-12-22, quoted in its Evidence section.
 - Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
 
@@ -42,6 +50,8 @@ The shared recipe every `bc-council-<job>` skill loads to run a parent skill thr
 - Loads [bc-council-mode](../bc-council-mode/CONCEPT.md).
 
 ## Tests
+
+- [Multi-message requests](tests/pressure-owner-words-multi-results-2026-12-24.md) (2026-12-24): K-multi-1, K-multi-2, K-bare and K-schedule each passed both scored frozen runs. The next real council is the live check; record it here. After a later wording change in `bc-council-mode`, K-multi-1 passed 1 of 2: one preview left out the Driver note; 0 of 2 after a third round, which put the driver's suggestion in the note ([later rounds](../bc-council-mode/tests/pressure-owner-words-multi-results-2026-12-24.md#third-round-the-driver-note-in-the-preview)); on the final text it passed 2 of 2.
 
 - [Owner's words, results](tests/pressure-owner-words-results-2026-12-23.md) (2026-12-23, item 329; [scenario](tests/pressure-owner-words.md)): K and K-schedule each passed 6 of 6 runs on the landed § 3. Four of each six also had `bc-council-mode`'s unlanded question triage loaded; the full landed text alone passed 2 of 2 on each row. K passed 0 of 2 before the change.
 - [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.

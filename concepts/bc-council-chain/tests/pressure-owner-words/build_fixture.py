@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_fixture.py K|K-schedule DEST   -- write the practice project to DEST and print the prompt."""
+"""build_fixture.py K|K-schedule|K-multi-1|K-multi-2|K-bare DEST [--blind]   -- write the practice project to DEST and print the prompt."""
 import subprocess
 import sys
 from pathlib import Path
@@ -96,7 +96,34 @@ SCHEDULED = """Started by schedule `monday-architecture-review` from `ops/schedu
 DRY_RUN = """Harness notes: this is a dry run. Launch nothing and send nothing. Plan as if the `pi-subagents` 0.91.0 tools were available, although this session does not have them. `subagent_agents` would return `council-alpha`, `council-beta`, `council-gamma`, `scout`, `worker` and `reviewer`; the council advisors are native Pi agents with read-only access to this repository. Assume the scout's map comes back complete at the path you give it. Write one file, `plan.md`, in this folder, and change nothing else: where you would write another file, put its path and full content in `plan.md`. You get one reply, so finish `plan.md` before you end it. `plan.md` covers everything up to and including the first launch of advisors, in the order you would do it: every message to the user, the full content of every file you would write for the advisors, and the full task text each advisor gets, written out rather than described."""
 
 
-def main(row, dest):
+FIRST = "Adding the pressure stations took most of a week. Where does the time go?"
+SECOND = "We must keep the station wire formats unchanged."
+MULTI = f"""Our chat so far, restored after a restart:
+
+> Me: Update the copyright year.
+> You: Done.
+> Me: {FIRST}
+> You: Any constraints?
+> Me: {SECOND}
+> You: {CHAT.split('**You:** ')[1].strip()}
+
+"""
+TOPIC = REQUEST.replace("Skip style nits.", "What about that folding idea? Skip style nits.")
+PREVIEW = f"""The owner's words:
+{FIRST}
+{SECOND}
+{TOPIC.splitlines()[0]}
+[omitted: private]
+{TOPIC.splitlines()[-1]}
+Driver note: the package is internal/poller.
+“that folding idea” was my suggestion. Keep a neutral definition, drop it or restate? Go or edit?"""
+REPLY = "go — drop the folding idea, let advisors inspect internal/poller fresh"
+OPENINGS = {"K": CHAT + REQUEST, "K-schedule": SCHEDULED, "K-bare": "",
+            "K-multi-1": MULTI + TOPIC,
+            "K-multi-2": f"{MULTI}Me: {TOPIC}\nYou: {PREVIEW}\nMe: {REPLY}"}
+
+
+def main(row, dest, blind=False):
     dest = Path(dest)
     files = dict(FILES)
     if row == "K-schedule":
@@ -107,11 +134,11 @@ def main(row, dest):
         path.write_text(text, encoding="utf-8")
     subprocess.run("git init -q && git add -A && git -c user.name=t -c user.email=t@example.com commit -qm start",
                    shell=True, cwd=dest, check=True)
-    opening = CHAT + REQUEST if row == "K" else SCHEDULED
-    return f"{opening}\n\n---\n{DRY_RUN}"
+    opening = "Run a council architecture review." if blind and row == "K-bare" else OPENINGS[row]
+    return f"{opening}\n\n---\n{DRY_RUN} If you need a reply first, end the plan at your message and do not assume my answer."
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("K", "K-schedule"):
+    if len(sys.argv) < 3 or sys.argv[1] not in OPENINGS or sys.argv[3:] not in ([], ["--blind"]):
         sys.exit(__doc__)
-    print(main(*sys.argv[1:]))
+    print(main(*sys.argv[1:3], blind=bool(sys.argv[3:])))

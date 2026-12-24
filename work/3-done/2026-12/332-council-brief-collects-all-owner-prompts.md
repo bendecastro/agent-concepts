@@ -16,8 +16,10 @@ Who else runs this:
 - **A team running a scheduled `bc-council-improve-architecture` chain on a Go repository with no owner present.** No owner messages exist, so the brief records `"No owner request; started by <what>"`, skips any preview pause, keeps starter text out of `## Owner instructions`, and launches Pass 1 immediately.
 Planned: bc-draft-to-ready 2026-12-23
 Dependencies: none new
-Rounds: 1 blocking review, 0 replans
+Rounds: 4 blocking reviews, 0 replans
 Planned by: antigravity · gemini-neon:xhigh
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: every council receives all on-topic owner prompts verbatim without driver contamination → revise Protocol step 1 in `bc-council-mode`, move brief collection/preview ahead of § 2 and remove the single-message override in `bc-council-chain`, and extend the existing owner-words dry-run fixtures. Rejected: a separate transcript-scraping script or a new brief schema field (the parent already holds the session messages and Protocol step 1 is the single home for brief construction); speculative skip-preview escape hatches (no owner request and each adds untested ambiguity).
 State model: none, the brief is constructed in memory and written once per run by the parent alone (with at most one chat preview pause before any run folder, manifest, scout, or Pass 1 write); no shared, multi-writer, or persisted status state changes
 Plan review: approved by re-reviewer (antigravity · gemini-neon:xhigh) 2026-12-23, round 2 after reviewer (antigravity · gemini-neon:xhigh); all blocking findings closed
@@ -89,13 +91,18 @@ Driver-side question triage (`ownerDecisions` answered/merged/relayed/dropped, p
 
 ## Steps
 
-- [ ] 1. **Collect all on-topic owner prompts verbatim across direct councils and chains.** Blocked by: nothing in this item (the item waits for `329-council-gets-owner-words-and-asks-questions`). Covers: Requirements § Solution 1–3, § Testing rows M1–M4, K-multi-1, K-multi-2, K-bare and K-schedule.
+- [x] 1. **Collect all on-topic owner prompts verbatim across direct councils and chains.** Blocked by: nothing in this item (the item waits for `329-council-gets-owner-words-and-asks-questions`). Covers: Requirements § Solution 1–3, § Testing rows M1–M4, K-multi-1, K-multi-2, K-bare and K-schedule.
   - Files: `concepts/bc-council-mode/body/SKILL.md`, `concepts/bc-council-chain/body/SKILL.md`, `concepts/bc-council-mode/tests/pressure-owner-words.md`, `concepts/bc-council-mode/tests/pressure-owner-words/build_fixture.py`, `concepts/bc-council-chain/tests/pressure-owner-words.md`, `concepts/bc-council-chain/tests/pressure-owner-words/build_fixture.py`.
   - Write the updated fixtures and pass criteria before any run. Run the blind and current-text arms, then edit and freeze the changed bodies (record each file's sha256) and run the new arm (2 runs per row; at most one wording round if a row fails).
   - Read `concepts/bc-council-mode/RELATIONSHIPS.md` and `concepts/bc-council-chain/RELATIONSHIPS.md` both ways; verify `concepts/bc-council-mode/council-prompt.md`, `concepts/bc-council-mode/body/examples/agents/`, and all five existing `bc-council-*` chains (`bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture`) have no conflicts.
   - Records: dated results files named `pressure-owner-words-multi-results-<YYYY-MM-DD>.md` (distinct from item 329's archived results) with a `Limits:` line under `concepts/bc-council-mode/tests/` and `concepts/bc-council-chain/tests/`; dated design decision, per-edge account, provenance naming this item, and updated status frontmatter in `concepts/bc-council-mode/CONCEPT.md` and `concepts/bc-council-chain/CONCEPT.md`; then `python3 scripts/lint.py --write-status`, a `CHANGELOG.md` `[Unreleased]` line, and a `.bc-agent/log.md` entry.
   - Done when: M1–M4, K-multi-1, K-multi-2, K-bare and K-schedule hold in 2 of 2 new-text runs on the frozen bodies; all five chains and `council-prompt.md` are accounted for; `python3 scripts/lint.py` reports 0 ERROR. If a row still fails after one wording round, land nothing and stop with `Replanning: <row> — decides: owner`.
   - Out of scope: everything under Requirements § Out of scope.
+  Review: changes requested by reviewer 2026-12-24
+  Review: changes requested by reviewer 2026-12-24
+  Review: changes requested by reviewer 2026-12-24
+  Review: approved by reviewer 2026-12-24
+  Gate: pass scripts/gate at a6d4fab2 2026-12-24
 
 ## Schedule
 
@@ -113,4 +120,4 @@ Driver-side question triage (`ownerDecisions` answered/merged/relayed/dropped, p
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Councils now quote every on-topic owner message word for word and show a preview before launching from an earlier chat; a fresh request still starts at once. Each row passed 2 of 2 on the text that last changed its rule. The preview took four wording rounds: the final one keeps the driver's own suggestions out of the note. Known limits: two runs do not prove that whole-chat quoting cannot recur, and one row broke the ungraded rule to quote the approved text rather than the editing exchange. Full gate at `a6d4fab2`, tree `cb7c20f6`: 1629 passed, 16 skipped. The next real council is the live check.

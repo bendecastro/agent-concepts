@@ -2249,6 +2249,42 @@
       "when": "slicing the specification into tickets",
       "source": "concepts/bc-to-tickets/body/SKILL.md",
       "reason": "Install the entry that supplies the requested discipline."
+    },
+    {
+      "from": "bc-council-create-plan",
+      "to": "bc-council-mode",
+      "relation": "loads",
+      "required": true,
+      "when": "entry",
+      "source": "concepts/bc-council-create-plan/body/SKILL.md",
+      "reason": "Reuse roster, opening, workflow and attempt capture."
+    },
+    {
+      "from": "bc-council-create-plan",
+      "to": "bc-council-mode",
+      "relation": "adapts",
+      "required": true,
+      "when": "creation",
+      "source": "concepts/bc-council-create-plan/body/SKILL.md",
+      "reason": "Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Pass 2 plans and Pass 3 steals replace newLeads."
+    },
+    {
+      "from": "bc-council-create-plan",
+      "to": "bc-durable-subagents",
+      "relation": "loads",
+      "required": true,
+      "when": "entry",
+      "source": "concepts/bc-council-create-plan/body/SKILL.md",
+      "reason": "Manifest, durable output capture and recovery precede relaunch."
+    },
+    {
+      "from": "bc-council-create-plan",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": true,
+      "when": "the owner has not requested a standalone plan",
+      "source": "concepts/bc-council-create-plan/body/SKILL.md",
+      "reason": "The unified plan, owner words, Q&A and decisions are settled input; investigations stay open."
     }
   ]
 }

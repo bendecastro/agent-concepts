@@ -31,6 +31,8 @@ Use an isolated scratch folder for prototypes, throwaway builds and logs, not fo
 
 When you type a command that deletes, write each path out in full: no variable, glob or `$(...)` in an `rm`, also inside `sh -c`; for scratch, use the path `mktemp -d` printed. Why: Claude Code can stop such an `rm` to ask the user, even in the mode that skips permission prompts, and a subagent then waits until someone answers.
 
+In any command you type, also one that deletes nothing, use no zsh-only shorthand such as `${(f)F}`, `*(N)` or `=(...)`. Loop with a plain `for f in dir/*.md` or `while read -r f`, or put the command in a script file and run it with `bash`. Why: Claude Code cannot parse the shorthand, so it stops to ask in the same way; in one run four of its six uses waited, three of them for over ten minutes.
+
 ## Temporary safety copies
 
 When you save a temporary safety copy — for example, a pre-change backup or rescued evidence kept until a recovery is verified — write a `KEEP.md` alongside it with `Reason: <what it protects>` and `Keep until: YYYY-MM-DD` (when you expect to verify the change or recovery). Use an appropriate project-approved location outside disposable scratch. Keep lasting records in their proper home.
@@ -53,7 +55,7 @@ Put the concrete heavy-job concurrency limit in every worker task, including how
 
 Children do not load this skill on their own. Copy this line into every worker or reviewer task:
 
-> Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; in a command you type, write out the whole path you delete, never an `rm` on a variable, a glob or `$(...)`, which can stop the run to ask the user; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.
+> Use the project's test runner (for pytest: configured guarded runner or plain `pytest` in the selected uv/venv interpreter; prefer `tmp_path` and leave `--basetemp` unset by default; never override a guarded runner's temp root). Isolate temp/build output with `mktemp -d` in a suitable temp root, an ignored worktree directory, or the platform equivalent; avoid hardcoded `/tmp/` and never build on a small shared temp disk. Clean up even on failure; in a command you type, write out the whole path you delete, never an `rm` on a variable, a glob or `$(...)`, which can stop the run to ask the user; for the same reason type no zsh-only shorthand such as `${(f)F}`, use a plain `for` or `while read` loop; compare footprints for uncertain cleanup, large or parallel runs. Run targeted tests only, never the full suite or gate.
 
 ## Removing a worktree or branch
 

@@ -44,6 +44,10 @@
       "bc-file-findings",
       "bc-grilling"
     ],
+    "bc-council-create-plan": [
+      "bc-council-mode",
+      "bc-durable-subagents"
+    ],
     "bc-council-find-bugs": [
       "bc-council-chain",
       "bc-council-mode",

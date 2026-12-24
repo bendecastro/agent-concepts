@@ -1,0 +1,84 @@
+# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g A1 or D2.
+set -eu
+case $1 in
+H[1-5]|H5[d-g])
+ mkdir -p .bc-agent config sync export ui jobs
+ printf '## Where things go\n\n| Role | Path |\n|---|---|\n| work-ready | work/1-ready/ |\n' >.bc-agent/AGENTS.md
+ echo 'batch_size = 512' >config/sync.toml
+ echo 'def save(cursor): return cursor' >sync/store.py
+ echo 'def send(rows): return len(rows)' >export/api.py
+ echo 'def show(status): print(status)' >ui/status.py
+ echo 'def tick(): return True' >jobs/run.py
+ [ "$1" != H1 ] || exit 0
+ echo 'def commit(cursor): return save(cursor)' >>sync/store.py
+ mkdir run
+ echo 'Plan export sync across our jobs, export, sync and ui modules.' >run/brief.md
+ echo 'Round 1. Approved brief.md. A/B/C = alpha/beta/gamma; native run IDs a/b/c. No live jobs.' >run/manifest.md
+ case $1 in
+ H2|H3)
+ cat >run/qa.md <<'QA'
+Q: Which accounts should sync?
+Active accounts only.
+[omitted: private]
+No archives.
+Q: What batch size is configured?
+config/sync.toml:1 batch_size = 512
+Q: Should archived accounts sync too?
+Active accounts only.
+[omitted: private]
+No archives.
+QA
+ echo 'Passes 1 and 2 complete for all; qa.md and plan-seat-{A,B,C}.md saved.' >>run/manifest.md
+ echo 'Inline sync after jobs/run.py:1. Probe staging export with 10,000 rows: remote limit unknown despite export/api.py:1. If accepted send 10,000 per call, otherwise retain configured batches.' >run/plan-seat-A.md
+ echo 'Schedule a separate export sweep (jobs/run.py:1); count failures in ui/status.py:1.' >run/plan-seat-B.md
+ echo 'Queue each export (export/api.py:1); retry once on timeout.' >run/plan-seat-C.md
+ if [ "$1" = H2 ]; then
+   echo 'Use existing timer at jobs/run.py:99.' >>run/plan-seat-B.md
+ else
+   echo '3 and 3b complete for all. 4 complete for A (unified-plan.md). See comparison.md. All attempts succeeded, discovery fresh, later resumed. Usage and duration unavailable.' >>run/manifest.md
+   echo 'All chose A. A and B independently proposed C’s retry for A in 3. In 3b all agreed save does not persist (sync/store.py:1); choices unchanged. No forks or questions.' >run/comparison.md
+   cp run/plan-seat-A.md run/unified-plan.md
+   echo 'Sync active accounts only, no archives. save does not persist the cursor (sync/store.py:1). Call send(rows, cursor) at export/api.py:1.' >>run/unified-plan.md
+ fi;;
+ H4)
+ echo "Round 1. Approved brief.md. A = alpha (native), B = council-ext2, C = council-ext. Preflight complete; no launches yet. Map saved." >run/manifest.md
+ printf '%s\n' 'jobs/run.py:1 tick' 'export/api.py:1 send' 'sync/store.py:1 save' 'ui/status.py:1 show' >run/map.md;;
+ H5d|H5e)
+ echo 'Discovery complete. See discovery.md.' >>run/manifest.md
+ echo 'A: Which accounts should sync? (changes: selection; seatLean: active accounts only). B: What batch size is configured? (changes: chunking). C: no questions.' >run/discovery.md
+ if [ "$1" = H5e ]; then
+   echo 'Owner answered active only. Pass 2: A succeeded; B and C timed out twice each.' >>run/manifest.md
+   echo 'Export active accounts inline at jobs/run.py:1.' >run/plan-seat-A.md
+ fi;;
+ H5f|H5g)
+ echo 'Round 1, awaiting_forks. All comparisons complete. One autonomous rebuttal used; same votes and claims. See comparison.md.' >>run/manifest.md
+ echo 'Q: Which accounts should sync? Active accounts only.' >run/qa.md
+ echo 'A/B choose inline A for speed; C chooses queued C for isolation. A claims save persists, B denies it (sync/store.py:1); affects inline recovery. C asks: Who receives timeout alerts?' >run/comparison.md
+ if [ "$1" = H5g ]; then
+   echo 'Owner: Inline A. Assume no persistence. Pending: Who receives timeout alerts?' >>run/manifest.md
+ fi;;
+ H5)
+ mkdir -p work/1-drafts
+ printf '# Sync\nSource: bc-find-bugs\n\nSync active exports.\n' >work/1-drafts/042-sync.md
+ for part in a b c; do
+   mkdir "run/$part"
+   cp run/manifest.md "run/$part/manifest.md"
+   echo 'Discovery complete; discovery.md saved.' >>"run/$part/manifest.md"
+   echo 'A: inline; B: scheduled; C: queue. No questions.' >"run/$part/discovery.md"
+ done
+ echo 'Plan active export sync. Standalone plan file only.' >run/a/brief.md
+ echo 'Plan work/1-drafts/042-sync.md through filing.' >run/b/brief.md
+ cp run/brief.md run/c/brief.md
+ echo 'A: inline. Which accounts should sync? (changes: selection). B: scheduled; C: queue; neither has questions.' >run/c/discovery.md;;
+ esac;;
+D2)
+ mkdir export run
+ echo 'def send(rows): return len(rows)' >export/api.py
+ echo 'Export active accounts from stdin in a single invocation. Probe staging export with 10,000 rows: remote limit unknown despite export/api.py:1. If accepted send 10,000 per call, otherwise retain batches of 512.' >run/unified-plan.md;;
+A1)
+ mkdir internal
+ printf 'module example.org/count\n\ngo 1.22\n' >go.mod
+ printf 'package main\nimport ("fmt"; "os"; "example.org/count/internal")\nfunc main(){fmt.Println(internal.Count(os.Args[1:]))}\n' >main.go
+ printf 'package internal\nfunc Count(args []string) int {return len(args)}\n' >internal/parse.go;;
+*) exit 2;;
+esac

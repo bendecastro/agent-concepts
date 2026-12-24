@@ -3810,3 +3810,31 @@ Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask
 
 ## [2026-12-24] implement | the gate names the files a configured test command left out
 One `=== file times:` line from any piece used to be enough to pass; now every test file of the gate must be named in one. The review also found untested failure paths in `scripts/tests/test_offload_split.py`; they have tests now.
+## [2026-12-24] ingest | Draft 335: the test audit asks why a check is slow
+Lessons from a session that made one project's gate faster, filed as a draft at the owner's request, with the evidence and a comparison test. No skill text changed.
+
+## [2026-12-24] implement | bc-safe-runs: no zsh-only shorthand in typed commands
+Commands that only read files, but looped with `${(f)F}`, made Claude Code stop and ask the owner in two sessions. The rule is beside the delete rule in § Scratch folders and in the packet line; reading check only, as a one-sentence mechanical rule.
+## [2026-12-24] implement | Council briefs collect all on-topic owner prompts
+Item 332: preview reconstructed requests before any run writes or scout, keep driver suggestions out unless approved, and redact notes too. All eight dry-run rows passed both scored frozen runs; the fresh direct pair used clarified simulated-tool wording after a missing plan. Review then found the reply to a bare start untested: it failed 0/2, passed 2/2 after one wording round. A third round, chosen by the owner for a missing Driver note, gave M1 1/2 (accepted as a known limit) and K-multi-1 0/2, because the new sentence put driver suggestions in the note. A fourth round, approved by the owner, keeps them out: both rows passed 2/2 on the final text.
+
+## [2026-12-24] implement | Council plan creation and settled handoff
+Item 333 step 2: added the five-pass clerk protocol and packets, graph and settled-source producer. Home discovery and narrow Go dry runs each held twice on final text. Undeployed pending remaining pressure rows.
+
+## [2026-12-24] test | Council creation checkpoint scenarios
+Added H2–H5 dry-run fixtures and grades for convergence, repair, sandboxed fallback and exits. The export-limit probe stays open through handoff.
+
+## [2026-12-24] test | Council creation repair remains open
+Extended the alias, conflict, exit and settled-investigation dry runs. One wording round clarified external checks, decision and restart packets, conflict review and exact attempt reasons. The final repair packets still relay taste to the drafter; one also finds an extra omission in the fixture. Creation remains undeployed.
+
+## [2026-12-24] test | Freeze council creation rerun
+Clarified steal, repair and restart packets and verification attribution. Aligned investigation dependencies with state review, added a stateless export case, removed four replay hints and corrected the repair fixture. The owner authorized one further wording round; independent grading follows.
+
+## [2026-12-24] implement | Document the council creation workflow
+Distinguished creating a plan from challenging one, documented council attribution and investigation ordering, and refreshed the catalog and Unreleased notes. Public registries still exclude the undeployed skill.
+
+## [2026-12-24] implement | Clarify council skips, verification events and investigation order
+An explicit skip starts independent planning with unanswered questions open. Verification defects stay on existing candidates. Settled investigations still require the state tables or none-line before slicing.
+
+## [2026-12-24] deploy | bc-council-create-plan
+Every creation row holds 2/2 on the final wording, so the skill is linked on the shared bus, Pi and Claude Code (it runs only on Pi). The stateless case of a carried investigation in `bc-draft-to-ready` still fails 0/2; the owner moved its fix to `336-plans-mark-unproven-assumptions`. The README's pinned install commands name the skill only from the next release on, because v0.19.0 does not contain it.

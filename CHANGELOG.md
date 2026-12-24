@@ -9,10 +9,17 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- `bc-council-create-plan` (Pi only): advisors propose plans independently, ask you to settle tradeoffs, then write and check a single plan. Request a standalone file or continue into `bc-draft-to-ready`.
+
 ### Changed
 
+- `bc-draft-to-ready` now continues planning when a settled plan carries an investigation, instead of stopping at the open question.
+- `bc-council-mode` and `bc-council-chain` now quote every on-topic owner message and pause for approval before launching from earlier chat. Fresh requests still proceed immediately.
 - `bc-audit-tests-and-ci` compares each check's total time over the same period, runs started by hand or by agents included, and looks for tests that skip themselves in a passing run.
 - `bc-safe-runs` tells agents to write out the whole path of what they delete, in the skill and in the line copied into subagent tasks, so an `rm` on a variable does not stop a run to ask for approval.
+- `bc-safe-runs` tells agents not to type zsh-only shorthand such as `${(f)F}`, which Claude Code cannot parse and so stops to ask about, even when the command only reads files.
 
 ## [0.19.0] - 2026-12-23
 

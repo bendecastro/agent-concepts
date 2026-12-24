@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-23 item 329: brief opens with the owner's words, row B 7 of 8 runs over four rounds, one name in the driver's own notes (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
-tested: 2026-12-23
+test_status: partial # 2026-12-24 item 332: M1–M5 each passed 2/2 scored dry runs, M5 after one wording round; M1 and K-multi-1 2/2 on the final text after a fourth round (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, row B 7 of 8 runs over four rounds, one name in the driver's own notes (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
+tested: 2026-12-24
 deployed: yes
 ---
 # Concept: bc-council-mode
@@ -10,9 +10,16 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Design decisions
 
+- **Plan creation (2026-12-24).** `bc-council-create-plan` uses the opening, roster and attempt capture directly. Its five passes replace the ordinary vote and memo: advisors exchange anonymous plans after drafting independently, then one advisor writes the combined plan. Verification defects are events on existing candidates, so Record v1 needs no new fields.
+
+- **Collect by speaker and topic, not just by turn (2026-12-24).** Earlier constraints belong in the owner's words, not in a paraphrase. Only a reconstructed request needs a preview: the owner decides whether earlier driver suggestions belong in scope. Neutral gaps extend to notes because the driver's notes disclosed a private name in the 2026-12-23 test.
+  - Outgoing: `bc-durable-subagents` still writes the manifest before launch and copies its instructions unchanged. Settle the redacted text before that first write.
+  - Incoming: `bc-council-chain` now settles the opening before its map. Its five callers also load this protocol: `bc-council-improve-architecture`, `bc-council-find-bugs` and `bc-council-audit-security` have whole-repository defaults (bug hunts only on small repositories), `bc-council-challenge-plan` needs a plan, and `bc-council-audit-performance` keeps its agreement step. Their candidate formats still replace the direct report.
+  - `council-prompt.md` delegates to Protocol step 1. The change, compat and risk profiles in `body/examples/agents/` read the assignment independently and supply stances, not briefing instructions.
+
 - **The owner's words open the brief (2026-12-23, item `329-council-gets-owner-words-and-asks-questions`; owner made it a default).** In two councils the owner had to ask by hand for the request to go to advisors verbatim.
   - The driver's view stays out of Pass 1 entirely, not under a label: a brief that labelled it "challenge it" was still read before every advisor formed its own.
-  - Only the starting request is quoted. An earlier message it points to can be the driver's own, with its opinion; the driver note says what the reference means instead.
+  - Originally only the starting request was quoted (superseded 2026-12-24). An earlier message it points to can be the driver's own, with its opinion; the driver note says what the reference means instead.
   - The `[omitted: …]` gaps cover the manifest too, because `bc-durable-subagents` quotes the owner's instructions there word for word.
   - In direct councils each Pass 1 `ownerDecisions` string also says what its answer would change. The schema and the external-runner JSON form do not change.
   - A rule for sorting the advisors' questions was tested with this and not landed: its two rows failed in the third wording too, and the owner had chosen to land this half alone in that case ([results](tests/pressure-owner-words-results-2026-12-23.md#tested-and-not-landed-triage-of-the-advisors-questions)).
@@ -38,6 +45,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Provenance
 
+- Item `332-council-brief-collects-all-owner-prompts` (2026-12-24): multi-message requests and the pre-launch preview.
+
 - Work item `329-council-gets-owner-words-and-asks-questions` (2026-12-22): the owner's requests in the councils of 2026-12-12 and 2026-12-22, quoted in its Evidence section.
 - Work item `327-public-skills-match-pi-subagents-0-91` (2026-12-22): a stranger run on pi-subagents 0.91.0 had its first launch refused for its shape. New shapes are from the installed 0.91.0 package (`docs/tool-reference.md`, `CHANGELOG.md`, `src/extension/core-tools.js`).
 
@@ -45,6 +54,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 - [bc-durable-subagents Pi notes](../bc-durable-subagents/body/pi.md) — `subagent_workflow({ script })` as the reliable fan-out form.
 
 ## Tests
+
+- [Multi-message requests](tests/pressure-owner-words-multi-results-2026-12-24.md) (2026-12-24): M1–M5 each passed both scored runs; M5 only after one wording round (0/2 before it). Both M2 runs broke “Use the approved text, not the editing exchange” (0/2), which the row does not grade; K-multi-2 followed it 2/2. After a third wording round (Driver note in the preview) K-multi-1 failed 0/2 (the driver's suggestion landed in the Driver note) and M1 passed 1/2 (one preview quoted the driver's replies as the owner's words; accepted by the owner as a known limit, 2026-12-24). On the final text, after a fourth round that keeps the driver's suggestions out of the note, both passed 2/2. The next real council is the live check; record it here.
 
 - [Owner's words, results](tests/pressure-owner-words-results-2026-12-23.md) (2026-12-23, item 329; [scenario](tests/pressure-owner-words.md)): row B passed 7 of 8 runs over four rounds on the landed Protocol step 1, 0 of 2 before the change. The failed run named the person from the private line in the driver's own notes.
 - [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](../bc-durable-subagents/tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.
