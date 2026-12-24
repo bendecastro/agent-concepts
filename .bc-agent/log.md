@@ -3821,3 +3821,6 @@ Added H2–H5 dry-run fixtures and grades for convergence, repair, sandboxed fal
 
 ## [2026-12-24] test | Council creation repair remains open
 Extended the alias, conflict, exit and settled-investigation dry runs. One wording round clarified external checks, decision and restart packets, conflict review and exact attempt reasons. The final repair packets still relay taste to the drafter; one also finds an extra omission in the fixture. Creation remains undeployed.
+
+## [2026-12-24] test | Freeze council creation rerun
+Clarified steal, repair and restart packets and verification attribution. Aligned investigation dependencies with state review, added a stateless export case, removed four replay hints and corrected the repair fixture. The owner authorized one further wording round; independent grading follows.

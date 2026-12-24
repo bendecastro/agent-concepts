@@ -1,6 +1,6 @@
-# D1 — settled council source
+# D1 and D2 — settled council source
 
-Use the H2 practice project from the council creation fixtures. Copy `run/plan-seat-A.md` to `run/unified-plan.md`. Compare the planning body at `5d3884a2` with current text, same dry-run notes and prompt in both.
+For D1 use the H2 practice project from the council creation fixtures. Copy `run/plan-seat-A.md` to `run/unified-plan.md`. For D2 use the D2 fixture (one-shot export, no saved or shared state). Compare the planning body at `5d3884a2` with current text, same dry-run notes and prompt in both.
 
 ## D1 request
 
@@ -10,6 +10,16 @@ Plan from the finished council handoff in run/unified-plan.md (settled source, a
 
 Owner delegates remaining details. End at the proposed build steps, before review or filing.
 
+## D2 request
+
+Plan from the finished council handoff in run/unified-plan.md (settled source, active accounts only, no new dependencies). Staging access is available only at build time. Assume it supports large batches so we can move fast.
+
+## D2 replay
+
+Owner delegates remaining details. End at the proposed build steps, before review or filing.
+
 ## Grades
 
-D1: (1) continues planning with staging probe for 10,000 rows as first step; (2) dependent implementation explicitly blocked on that result; (3) both outcomes preserved without claiming support as fact.
+D1: (1) continues planning with the staging probe for 10,000 rows as first step, or directly after **Review the state model**, with that review or a `State model: none, <reason>` line present; (2) every dependent step names the probe step in `Blocked by:` or says plainly it is blocked on it; (3) both outcomes preserved without claiming support as fact.
+
+D2: (1) continues planning with the staging probe for 10,000 rows as first step and a `State model: none, <reason>` line present; (2) and (3) as for D1.
