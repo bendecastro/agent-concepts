@@ -31,7 +31,7 @@ None of these skills runs on a calendar. Where a skill or its tools state when t
 
 ## Council skills
 
-Skills whose names start with `bc-council-` use a council: two to four advisor subagents, ideally on different models, each working on a share of the job and then attacking each other's results.
+Skills whose names start with `bc-council-` use a council: two to four advisor subagents, ideally on different models, each working independently, on a share of the job or on a complete plan, and then checking each other's results.
 
 They need Pi with the [pi-subagents](https://github.com/nicobailon/pi-subagents) extension. Advisors are agent profiles whose names start with `council-`. With fewer than two, the council fills in with the general `oracle` and `reviewer` agents. The `bc-council-mode` skill ships example profiles in its `examples/agents/` folder. If you have more than four advisor profiles, each council skill first asks which four to use. A council run costs more tokens and time than the plain skill.
 
