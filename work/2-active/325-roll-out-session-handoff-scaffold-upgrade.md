@@ -6,9 +6,10 @@ Stage: next
 Blocked by: 331-record-plan-and-build-drivers
 Kind: docs
 Source: bc-draft-to-ready (owner grill 2026-12-22, Q10)
-Needs owner: start this item by name once 331 is done; a drain of this repository cannot land commits in other projects
+Held by: pi 2026-12-24-build-325 since 2026-12-24 18:05 UTC
 Settled:
 - The owner, 2026-12-22 (Q10): the scaffold adds the pieces and prints upgrade notes; rolling it out to the owner's repositories is its own work item, coordinating with whichever sessions are live in each.
+- The owner, 2026-12-24: "build 325".
 - The owner, 2026-12-24: the eight projects with commits that week, not the four learning projects; and it waits for 331.
 Planned: bc-draft-to-ready 2026-12-24
 Dependencies: none new
@@ -33,7 +34,10 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
 | Some | Add only the missing ones | Same | Same; keep the other session's text |
 | All | Change nothing; record the commit that has them | Same | Same |
 | A piece is there but locally changed | Merge, keeping the project's own rules | Same | Hold if the two texts disagree |
-| The new index script rejects an existing work item | Do not install it; hold the project and name the item | Same | Same |
+| The new index script rejects an attribution line of an old item, only for its form | Rewrite the line in the accepted form with the same harness, model and effort, and move any extra words to the item's Notes; then install | Same | Same |
+| The new index script rejects an old item for a fact (unclear model, missing outcome) that the old script accepted | Do not install it; hold the project and name the item | Same | Same |
+| Both scripts reject the same item | Install; the failure is not this change's | Same | Same |
+| The project's index script differs from every published version | Merge the driver changes into it by hand and keep its own parts; run both scripts' checks on the result | Same | Hold if its session is changing that script |
 | Committed on a side branch, not on main | Bring it onto main, then check there | Find the commit from the Outcome; do not write it again | Hold; keep the branch |
 
 ## Steps
@@ -56,6 +60,9 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
 Any slow check a project requires before a push runs once there; its time is unknown here.
 
 ## Notes
+
+- State on 2026-12-24 at the start of the build: no project has any of the pieces. Seven have the published index script from 0.19.0, one has its own version of it. The new script rejects ten old items in three projects, all for the form of `Planned by:` (a harness written as a display name, or "corrected by" added to the line); the table's rows for that are new. In one more project both scripts reject the same two items.
+- One project has a live drain landing commits; its part is prepared in a worktree and lands only when that drain agrees or has ended.
 
 - Project names stay out of this public file; the Outcome gives positions in alphabetical order.
 - The plan stays in work-drafts although it is complete: work-ready would let a drain take it, and a drain lands diffs only in its own repository.
