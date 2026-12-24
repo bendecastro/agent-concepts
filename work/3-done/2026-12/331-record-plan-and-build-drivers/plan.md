@@ -76,7 +76,7 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   - Done when: the gate passes; `python3 .bc-agent/scripts/work_index.py --json --no-history` shows five non-null values on this item, and `git log -p` on it shows the planning pair arriving with the filing commit and every build line arriving in a step's landing commit.
   - Out of scope: a release (the owner's publish policy decides), and the copies in other projects, which have their own items.
   Review: none: records only; the driver compared the generated views and the Done-when evidence 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
 ## Schedule
 
@@ -95,6 +95,6 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 ## Outcome
 
-The index checker reads who launched planning and building (`64e3902d`); new projects carry both lines and the rule (`7ddf290a`); planners write them (`7aee77d4`) and so do landings (`323bbfd1`). Each changed row held in 2 of 2 runs, except the one the owner accepted: a planner started directly without a known model can still leave that credit out. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+The index checker reads who launched planning and building (`64e3902d`); new projects carry both lines and the rule (`7ddf290a`); planners write them (`1e4d634f`) and so do landings (`49054071`). Each changed row held in 2 of 2 runs, except the one the owner accepted: a planner started directly without a known model can still leave that credit out. Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 10h 10m active, 115.2M tokens, $116.50 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

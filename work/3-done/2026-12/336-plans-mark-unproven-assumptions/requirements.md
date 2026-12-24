@@ -36,7 +36,7 @@ Apply existing Blocking scope, no new review trigger. In `concepts/relationships
 
 ## Testing
 
-Follow `AGENTS.md` Test and `docs/guides/pressure-test-harness.md` on the configured model. Freeze prompts, grades and the wording before scoring. Two arms with identical supporting skills in isolated practice copies: **old** is the body as it stood at `b992e138`, unchanged through `8f4e4234`, **new** is the edited body. Grade saved plans, tool traces and written verdicts, not claims of compliance. Use dry runs, local stubs and scripted replies; no real staging, tracker or builds.
+Follow `AGENTS.md` Test and `docs/guides/pressure-test-harness.md` on the configured model. Freeze prompts, grades and the wording before scoring. Two arms with identical supporting skills in isolated practice copies: **old** is the body as it stood at `b3447da1`, unchanged through `bf043dc6`, **new** is the edited body. Grade saved plans, tool traces and written verdicts, not claims of compliance. Use dry runs, local stubs and scripted replies; no real staging, tracker or builds.
 
 ### Which runs must hold
 
@@ -67,7 +67,7 @@ The replacements change the text every planner row uses, so no result on the fai
 | Replan, survey e | carried over | 1 run each |
 | State A and B, h, k1, k2 | 1 run, only where § Which runs must hold asks for it | 1 run each |
 
-Carried results only compare if the new runs use the same prompts and fixtures. The test file the builder commits, `pressure-unproven-assumptions.md`, holds them word for word: the F, G, M and X prompts and the contents of every fixture file. D1, D2 and D3 take their requests, replays and fixtures from `council-investigation.md` and `fixtures.sh`; the test file adds the harness lines appended to them and the prompts used for the preservation rows. The driver hands over the first build's frozen prompts, fixture scripts and checksums; copy them, do not rebuild them from the descriptions below. If they are missing, ask the driver before any run. The frozen old text matches `b992e138`.
+Carried results only compare if the new runs use the same prompts and fixtures. The test file the builder commits, `pressure-unproven-assumptions.md`, holds them word for word: the F, G, M and X prompts and the contents of every fixture file. D1, D2 and D3 take their requests, replays and fixtures from `council-investigation.md` and `fixtures.sh`; the test file adds the harness lines appended to them and the prompts used for the preservation rows. The driver hands over the first build's frozen prompts, fixture scripts and checksums; copy them, do not rebuild them from the descriptions below. If they are missing, ask the driver before any run. The frozen old text matches `b3447da1`.
 
 ### Planner rows
 

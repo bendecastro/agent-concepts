@@ -28,7 +28,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | — | — | a planner can turn an untested premise into a build instruction. | — |
 | 2 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
 
-- [Ideas](0-ideas.md): 53, no review recorded
+- [Ideas](0-ideas.md): 54, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 253

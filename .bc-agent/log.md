@@ -3890,4 +3890,7 @@ See `concepts/bc-code-review/tests/pressure-unproven-assumptions-results-2026-12
 `concepts/bc-setup-project/body/MIGRATIONS.md` said the Session handoffs section was unreleased; it shipped in 0.19.0. Seven small findings of today's drain are in `work/0-ideas.md`.
 
 ## [2026-12-24] update | Drain 2026-12-24-drain closed seven items
-331, 335, 336, 338, 339, 340 and 341 are done; full gate passed at `94e91f35`. The planner half of 336 moved to draft `342-planners-mark-and-check-guesses`. The owner accepted recorded test misses in 331, 335 and 340.
+331, 335, 336, 338, 339, 340 and 341 are done; full gate passed at `d249ab70`. The planner half of 336 moved to draft `342-planners-mark-and-check-guesses`. The owner accepted recorded test misses in 331, 335 and 340.
+
+## [2026-12-24] update | Author corrected on eight unpushed commits
+A review script had overwritten the global Git identity. The owner chose to correct the commits before the push; no file content changed, and the commit IDs quoted in today's finished items were updated to the new ones.

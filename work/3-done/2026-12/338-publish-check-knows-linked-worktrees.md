@@ -40,7 +40,7 @@ Observed 2026-12-24 at `b4230ae1`, in one long session (private reflection repor
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and scripts/tests/test_publish_check.py at 64e3902d 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
 ## Requirements
 
@@ -73,6 +73,6 @@ In `scripts/tests/test_publish_check.py`, on real repositories and worktrees, th
 
 ## Outcome
 
-`publish-check.py` applies the main checkout's policy to a linked worktree; a failed Git query asks instead of allowing, and policy changes stay excluded from every checkout (`d4f0018e`). Full gate at `94e91f35`: 2024 passed, 16 skipped.
+`publish-check.py` applies the main checkout's policy to a linked worktree; a failed Git query asks instead of allowing, and policy changes stay excluded from every checkout (`d4f0018e`). Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

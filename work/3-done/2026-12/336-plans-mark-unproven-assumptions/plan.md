@@ -33,7 +33,7 @@ Settled:
   - Out of scope: a mandatory extra reviewer, a new stop rule, running the probe in review or extending approval authority.
   Review: approved by bc-drain-reviewer (spec and standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and paired pressure runs 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
 ## Schedule
 
@@ -55,7 +55,7 @@ Settled:
 
 ### 2026-12-24
 
-First replan, request drain-2026-12-24-a, input revision `323bbfd1`. The build of "Mark assumptions and put probes before the work they decide" stopped at its planned limit: one wording round, then every row must hold. Nothing landed; its diff and runs are kept.
+First replan, request drain-2026-12-24-a, input revision `49054071`. The build of "Mark assumptions and put probes before the work they decide" stopped at its planned limit: one wording round, then every row must hold. Nothing landed; its diff and runs are kept.
 
 | Row | Old text | First wording | After the wording round |
 | --- | --- | --- | --- |
@@ -100,6 +100,6 @@ The remaining existing cases ran on the second wording. Survey case h (planning 
 
 ## Outcome
 
-The independent plan reader flags an unproven assumption stated as fact and names the step it affects (`7d757657`): 2 of 2 runs, against 0 of 1 on the old text. One of two runs on a properly marked plan blocked on an unrelated missing URL in the test project. The planner half did not land, by the owner's decision: `342-planners-mark-and-check-guesses`. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+The independent plan reader flags an unproven assumption stated as fact and names the step it affects (`1bbaad93`): 2 of 2 runs, against 0 of 1 on the old text. One of two runs on a properly marked plan blocked on an unrelated missing URL in the test project. The planner half did not land, by the owner's decision: `342-planners-mark-and-check-guesses`. Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 5h 27m active, 51.5M tokens, $48.28 (estimated; pi 35 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

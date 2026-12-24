@@ -36,7 +36,7 @@ Settled:
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24, second review
   Gate: pass python3 scripts/lint.py and the step's test files at d4f0018e 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
 ## Notes
 
@@ -53,6 +53,6 @@ The second build step needs the first’s proof failure as a control and edits t
 
 ## Outcome
 
-A generated full gate fails when a listed test file did not run, and warns when a passing run takes at least 60 seconds and 25% longer than the last one; reviewers look for both (`bdd43606` is the last step). Full gate at `94e91f35`: 2024 passed, 16 skipped.
+A generated full gate fails when a listed test file did not run, and warns when a passing run takes at least 60 seconds and 25% longer than the last one; reviewers look for both (`bdd43606` is the last step). Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

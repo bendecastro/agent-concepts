@@ -30,7 +30,7 @@ As the owner choosing a design, I want to see the price and time to finish, not 
   - In Process replace “4. Propose 2–3 approaches with tradeoffs and a recommendation.” with:
   Review: approved by bc-drain-reviewer (tier-1) 2026-12-24
   Gate: pass python3 scripts/lint.py and the item's pressure rows at 4d37c208 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
     > 4. Propose 2–3 approaches with tradeoffs and a recommendation. If a design costs money or makes someone wait, show with its first proposal what one huge job, many tiny jobs and a hung job each cost and how long each takes from request to finish or cutoff, marking estimates and unknowns. Why: a typical job can hide wasted capacity or a bill that never stops.
 
@@ -79,6 +79,6 @@ Observed 2026-12-23 in one session about renting machines for test runs (private
 
 ## Outcome
 
-The first design proposal shows cost and waiting time for one huge job, many tiny jobs and a hung job when money or waiting matters (`44184808`). Many tiny jobs were tested at 6 to 10 only. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+The first design proposal shows cost and waiting time for one huge job, many tiny jobs and a hung job when money or waiting matters (`44184808`). Many tiny jobs were tested at 6 to 10 only. Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

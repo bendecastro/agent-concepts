@@ -50,7 +50,7 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and paired pressure runs, one miss accepted by the owner, 2026-12-24
-  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
+  Gate: pass scripts/gate at d249ab70 (2024 passed, 16 skipped) 2026-12-24
 
 ## Schedule
 
@@ -77,7 +77,7 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
 
 ### 2026-12-24
 
-Second replan, request drain-2026-12-24-a, input revision `b992e138`. Three code reviews of "Prove and release one builder copy" blocked in a row, each on a new case of one requirement: "Keep a builder with an unfinished Git operation … even when its status and index look clean" (requirements § Proof and interface, 1). Nothing of the step has landed; its diff is kept.
+Second replan, request drain-2026-12-24-a, input revision `b3447da1`. Three code reviews of "Prove and release one builder copy" blocked in a row, each on a new case of one requirement: "Keep a builder with an unfinished Git operation … even when its status and index look clean" (requirements § Proof and interface, 1). Nothing of the step has landed; its diff is kept.
 
 | Review of the step | Case nobody modelled | Must end in |
 | --- | --- | --- |
@@ -103,6 +103,6 @@ Second replan, request drain-2026-12-24-a, input revision `b992e138`. Three code
 
 ## Outcome
 
-`release-landed-copy.py` proves that a builder's copy is what landed, then removes its worktree and branch, or says why it keeps them (`e6a1b4f8`, 209 tests); the build driver calls it at each landing (`b2021a93`). On the final wording 5 of 6 runs passed. The owner accepted the sixth: a driver told to stop early left a finished copy, losing nothing. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+`release-landed-copy.py` proves that a builder's copy is what landed, then removes its worktree and branch, or says why it keeps them (`4f554704`, 209 tests); the build driver calls it at each landing (`80e5d31a`). On the final wording 5 of 6 runs passed. The owner accepted the sixth: a driver told to stop early left a finished copy, losing nothing. Full gate at `d249ab70`: 2024 passed, 16 skipped.
 
 Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
