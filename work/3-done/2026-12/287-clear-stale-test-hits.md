@@ -11,7 +11,7 @@ Kind: chore
 Source: 269 closeout (landed locally at 7451b7bf) (drain 2026-12-18); driver decision recorded in the run manifest
 Planned: bc-plan-to-pipeline 2026-12-18
 Dependencies: none new
-Planned by: pi · anthropic/claude-opus-5-5 (drain driver)
+Planned by: pi · anthropic/claude-opus-5-5
 Plan review: none: mechanical records of already-landed edits; the drain's diff review checks each claim against git history
 State model: none, dated Markdown records and a regex fix; no stored state or events
 Weight: a release blocked by 19 records → one reading-check file per concept, no new rule

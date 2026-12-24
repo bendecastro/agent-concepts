@@ -10,7 +10,7 @@ Kind: concept
 Source: 287 build handoff (drain 2026-12-18); driver decision recorded in the run manifest
 Planned: bc-plan-to-pipeline 2026-12-18
 Dependencies: none new
-Planned by: pi · anthropic/claude-opus-5-5 (drain driver)
+Planned by: pi · anthropic/claude-opus-5-5
 Plan review: none: the steps follow the existing Test operation in AGENTS.md unchanged; the drain's diff review checks the evidence
 State model: none, dated test records only; no stored state or events
 Weight: a blocked release → the tests the Test rule already requires, scoped to the changed branches, no new rule
