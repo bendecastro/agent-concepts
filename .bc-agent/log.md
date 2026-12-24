@@ -3801,3 +3801,6 @@ Tag v0.19.0, npm `next` then `latest`; the stranger end-to-end test passed on th
 
 ## [2026-12-23] implement | Test audit counts repeats and checks for skips (item 334)
 Compare aggregate check costs including manual and agent runs, disclose missing records and verify execution within passing jobs. On the Python service both changed reports identified the cost reversal; one earlier report calculated the total without the comparison. All four found the skips.
+
+## [2026-12-24] implement | bc-safe-runs: write out the whole path of a delete
+Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask the owner, also with permission prompts off. The rule, which also bans globs to stay simple, is in § Scratch folders and in the packet line; reading check only, as a one-sentence mechanical rule.
