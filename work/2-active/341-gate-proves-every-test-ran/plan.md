@@ -5,6 +5,8 @@ Done when: Setup produces a full gate that checks the expected tests against act
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: feature
 Source: bc-draft-to-ready
@@ -25,7 +27,10 @@ Settled:
   Review: approved by bc-drain-reviewer 2026-12-24
   Gate: pass no code gate needed at 2e0a3cb3 2026-12-24
 
-- [ ] 2. **Prove the full test list ran.** Blocked by: Review the state model. Files: `concepts/bc-setup-project/body/scaffold.py` (`VISIBLE_VALIDATION`, `GATE_SCRIPT` comment), `concepts/bc-setup-project/body/SKILL.md` step 7, `concepts/bc-code-review/body/SKILL.md`, both concepts’ test scenarios and § Records. Test to see fail first: setup and review with the old texts on the partial and empty runs in § Proof tests; inspect the installed gate and review findings. Done when: the same inputs meet both Proof tests rows with the proof candidate (Growth adoption belongs to the next step); `concepts/bc-setup-project/tests/test_visible_layout.py` and `concepts/bc-setup-project/tests/test_python_gate.py` pass and lint reports zero errors. Out of scope: time comparisons, changing this repository’s gate or creating a shared runner.
+- [x] 2. **Prove the full test list ran.** Blocked by: Review the state model. Files: `concepts/bc-setup-project/body/scaffold.py` (`VISIBLE_VALIDATION`, `GATE_SCRIPT` comment), `concepts/bc-setup-project/body/SKILL.md` step 7, `concepts/bc-code-review/body/SKILL.md`, both concepts’ test scenarios and § Records. Test to see fail first: setup and review with the old texts on the partial and empty runs in § Proof tests; inspect the installed gate and review findings. Done when: the same inputs meet both Proof tests rows with the proof candidate (Growth adoption belongs to the next step); `concepts/bc-setup-project/tests/test_visible_layout.py` and `concepts/bc-setup-project/tests/test_python_gate.py` pass and lint reports zero errors. Out of scope: time comparisons, changing this repository’s gate or creating a shared runner.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and the step's test files at 74358f5e 2026-12-24
 
 - [ ] 3. **Report a jump in full-gate time.** Blocked by: Review the state model; Prove the full test list ran. Files: `concepts/bc-setup-project/body/scaffold.py` (`GATE_SCRIPT`, `VISIBLE_VALIDATION`), `concepts/bc-setup-project/tests/test_visible_layout.py`, § Records. Test to see fail first: generated passing full run leaves no baseline today; then watch each § Growth tests invariant fail before implementing that behaviour. Done when: generated gate behaviour and adoption rows pass, including the comparison failure path from step 2 preserving the last good time; lint reports zero errors and the integrated gate passes. Out of scope: stage history, a budget failure or automatic migration.
 

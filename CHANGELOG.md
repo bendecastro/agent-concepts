@@ -21,6 +21,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-safe-runs` tells agents to write out the whole path of what they delete, in the skill and in the line copied into subagent tasks, so an `rm` on a variable does not stop a run to ask for approval.
 - `bc-safe-runs` tells agents not to type zsh-only shorthand such as `${(f)F}`, which Claude Code cannot parse and so stops to ask about, even when the command only reads files.
 - `bc-brainstorming` now shows what one huge job, many tiny jobs and a hung job cost and how long they take in the first proposal when money or waiting matters.
+- `bc-setup-project` now points gate installers to the Full gate instructions in the visible project template instead of the vault template.
 
 ## [0.19.0] - 2026-12-23
 

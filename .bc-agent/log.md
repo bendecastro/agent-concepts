@@ -3847,3 +3847,7 @@ Planned 335, 336, 338, 339 and 340 and moved them to work-ready; split the gate 
 
 ## [2026-12-24] implement | bc-brainstorming shows spend and elapsed time before approval
 The previous proposals missed hangs. Asking for worked totals, including zero, passed 2 of 2 revised runs each for rentals and local imports. The heading control stayed at three lines in 1 of 1 previous and 2 of 2 first-candidate runs.
+
+## [2026-12-24] implement | Point gate setup to the visible validation template
+The original setup and review each caught partial and empty runs on both fixtures, so neither planned rule was added. The corrected pointer passed 2 of 2 installations per fixture.
+The unchanged review gave no explicit control verdict in 1 of 2 browser repeats and 2 of 2 service repeats. See each concept's `tests/pressure-full-gate-proof.md`.
