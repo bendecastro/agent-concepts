@@ -5,7 +5,6 @@ Done when: after the driver records a landing, the bundled `release-landed-copy.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 1 blocking reviews, 1 replans
-Replanning: an old record counts ignored folders, the new helper counts files, so an interrupted old release can never finish — decides: agent
 Blocked by: nothing
 Kind: tooling
 Source: self-improve
@@ -16,7 +15,7 @@ Planned: bc-draft-to-ready 2026-12-24
 Dependencies: none new
 Planned by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: make terminal cleanup repeatable without risking other work → one Git helper behind the existing proof, no landing framework or second manifest.
-Plan review: approved by fix-verifier (pi · anthropic/claude-sonnet-5-6:medium) 2026-12-24, third check, after a reviewer and a re-reviewer (both GPT-6.3 Astra medium); all blocking findings closed
+Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-24, check of the corrected revision, no findings
 
 [Requirements, state model, wording and checks](requirements.md)
 
@@ -59,5 +58,10 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
 ## Replan notes
 
 - 2026-12-24, request drain-2026-12-24-a: the model review at `20eeb98f` blocked (first blocking review in this request). `requirements.md` promises that a full old record resumes to the same removal, but the old text never defined how ignored files are counted, and old drivers counted one entry per ignored folder. A strict per-file count refuses such a record forever, where today's `resume.md` finishes the removal. Next: dispatch plan-340a, a planner, on that revision, to correct this mechanism only; then an independent plan check and a fresh model review.
+- 2026-12-24, plan-340a, the replan of that entry (request drain-2026-12-24-a), agent decision: the ignored count stays in the check's report and the release record, but removal no longer takes or compares it. The only change it alone would catch is an undesignated ignored file appearing or going, and today's rule already lets such files be discarded. The protected-path check, clean status, snapshot tip and both tree IDs still carry the proof. Rejected: accepting either counting method, which adds a second method and catches nothing more.
+  - Changed in `requirements.md`: three State model rows (failed proof, moved branch, full terminal record), the `remove` options, Proof steps 2 and 4, the CLI checks (a new old-record case: count 1, three files in one ignored folder) and step 4 of the replacement rule text. The steps in this plan stand.
+  - The review's side note on a verified move: a resumed driver reads it from Git, as the builder tip at the recorded landed commit. The model and rule text now say so; no new record field.
+  - The earlier plan approval (fix-verifier, pi · anthropic/claude-sonnet-5-6:medium, 2026-12-24, third check) covered the text before this change. `Rounds:` already counted this replan when the item was returned.
+- 2026-12-24: the plan check of that revision approved it and confirmed no comparison of the count is left. Next: a fresh model review of the revised text for the first step.
 
 ## Outcome
