@@ -1,0 +1,72 @@
+# Creation packets
+
+## Transport and recovery
+
+Use council mode's `subagent_workflow` scripts, parallel within each group. Native Pi: `outputSchema` for the return shapes below (object with required named properties except `?`, `string` text, arrays `[]`; return empty lists when none), resume by `runId` after discovery. External: before each launch verify the harness asks before edits; request only plain JSON text matching the shape, no `outputSchema`. If resume unavailable start fresh with original brief, allowed history including own prior output and current packet. Record each attempt separately under the same seat at capture. Disclose degraded roster before launch and any fallback oracle's forked parent chat in limitations; after discovery resume it or start fresh, never fork again.
+
+Use paths in the durable run folder. For a sandbox restricted to the repo, copy just that phase's inputs to `.git/council-<run>/` and send local paths: brief/map, then cleaned Q&A, then anonymous plans and flags, disputed evidence, all drafting inputs, draft and checklist, updated repair and recheck inputs as needed. Refresh for each round. Remove the copy before handoff and on every pause, error, abort or completion; recreate as needed. For tool-less seats embed evidence and full anonymous texts directly; record any unavoidable plan or draft truncation in `limitations` and count that seat's verification only as partial.
+
+Checkpoint phase, round, attempts, versioned artifacts, decisions, pending questions and used rebuttal/repair allowances in `manifest.md`. Owner away at a decision: park there; abort: mark `aborted`. On interruption recover first per durable guidance. Re-ask pending questions before any relaunch; reuse valid current-round outputs, including complete draft or repair, and dispatch only missing work. Never overwrite history or reset a spent allowance on resume.
+
+On failure or timeout log it and retry once fresh. Note remaining gaps in `limitations`. For passes 1–3 proceed with two or more valid results. With zero offer retry or stop, never infer an answer. With one in 1 or 2 show partials and ask to proceed degraded or stop. On authorized single plan copy it verbatim to `unified-plan.md`, label `degraded single-seat fallback`, peer-unverified, skip 3–5 and finish normally. With one comparison offer retry, owner selection from saved plans or stop; retain findings and take a selection through Touch 2 for remaining decisions. Later passes use their specific fallbacks below.
+
+## 1 — discovery
+
+Send each the approved owner words verbatim, factual driver note, scope and repo access, draft path if given and any descriptive map (modules, entry points, callers, helpers and test commands with citations). No other seat's work. Ask: explore without committing; framing at most about 300 words, at most five high-impact questions not answerable from code, stating what branch each changes.
+
+`{framing: string, questions: [{question: string, changes: string, seatLean?: string}]}`
+
+## Touch 1 — two different views
+
+- Owner view: under **Answered from code (override if wrong)** show only purely factual questions answered with verified `file:line` quotes. Group all others by topic, keeping overlapping questions separate: `Seat 1 — <exact question> | changes: ... | seatLean: ...` (if given). No driver advice. Wait for replies in any form unless only code answers remain. Record explicit skips (“draft now”) and overrides verbatim.
+- Shared log: for **every** question use `Q: <exact question>` and its quoted code answer or exact redacted owner reply. Preserve the full reply even when it answers multiple questions. No labels or seat leans. If the owner adopts one, replace the seat reference with `Owner chose: "<exact lean text>"` under that question; strip the rest. Check this actual outgoing log, not just the owner display.
+
+## 2 — blind designs
+
+Send the same full shared log to every seat including those asking nothing, plus the opening and only its own discovery. No peer framing, lean, identity or plan. Put this in each task:
+
+> Return a complete independent plan grounded in `file:line`, without attribution. For each premise code or web reading cannot establish, state the uncertainty and include an explicit investigation step: what to check and which later steps change on which result. Do not write a guess as fact.
+
+`{plan: string}`. Save anonymous markdown separately as `plan-seat-A.md`, `plan-seat-B.md`, etc. Check file existence and line range; attach neutral broken-reference flags separately without editing text.
+
+## 3 — cross-examination
+
+Send **full** anonymous files by path and flags, not summaries. Ask each for the best coherent backbone (self or peer), compatible pieces worth attaching, defects with evidence and effect on spine, irreducible tradeoffs with their cases and only new owner questions exposed by comparison.
+
+`{spineChoice: {plan: string, why: string}, steals: [{source: string, piece: string}], evidencedDefects: [{claim: string, citation: string, impact: string}], ownerForks: [string], followUpQuestions?: [string]}`
+
+Broken sole evidence is unverified, not a dispute. A resolved citation uncontradicted by any other plan or comparison gives a verified fix. For contradictions retain both claims and citations. Label non-spine clashes `open side dispute`; neither these nor verified fixes trigger rebuttal.
+
+### 3b — factual rebuttal
+
+For spine-affecting clashes, even alongside a split or fork, send all seats only disputed facts and citations for one autonomous rebuttal. Return `{facts: [{claim: string, citation: string}], spineChoice: {plan: string, why: string}}` with current choice and one-line reason. Replace votes, not owner decisions. Only agreement of the clashing seats resolves their fact. Preserve verified evidence; a missing answer leaves a gap and unconfirmed vote requiring Touch 2. Carry surviving forks and all comparison follow-ups forward. Apply the entry skill's unanimity test again.
+
+### Touch 2 — awaiting_forks
+
+Show verified facts, unresolved disputes, forks, questions, each case and proposed steals verbatim, no preference. Record replies cumulatively. For unresolved facts offer direct decision or one explicitly authorized extra rebuttal; after it return here with all answers and pending items intact. Confirm conflicts with recorded decisions. A changed vote alone settles no owner choice.
+
+Stay in `awaiting_forks` until every shown tradeoff, unresolved fact and follow-up is answered and a spine is settled (unanimous needs no owner vote; split needs owner choice; hybrid needs named drafter). Ask only for missing parts, even after “approved”. If all spines rejected ask what must change or whether to stop. With new constraints append them to Q&A and restart 2 with fresh seats, never peer-exposed resumes. Keep previous files, use `plan-seat-A-r2.md` etc., refresh sandbox and round in manifest.
+
+## 4 — draft
+
+Send full anonymous plans, shared Q&A and verbatim decisions. Attach this same checklist to drafting, verification and repair:
+
+- Winning spine and owner decisions. Record and exclude explicit rejections first. Binding steals: owner selections plus any proposed independently by at least two seats against the winning spine, even if unmentioned at Touch 2. Integrate or report an evidenced seam contradiction.
+- Remaining single-seat steals verbatim, whether or not Touch 2 ran: integrate each or give a one-line conflict with the spine.
+- Binding investigations from the spine and each integrated steal: retain checks and conditional steps as unknowns. Include verified fixes and open side disputes verbatim with citations, keeping disputes open.
+
+Lead returns `{markdown: string, contradictions: [string]}` read-only. Save markdown exactly. After failed fresh retry use a runner-up endorsing the same spine or ask owner to name a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
+
+## 5 — verify
+
+Send `unified-plan.md` and checklist to every non-author. Return `{dropped: [string], unaddressedCandidates: [string], brokenCitations: [string], seamContradictions: [string], taste: [string]}`. Check every decision, binding steal, verified fix and investigation (including guesses turned into facts); require candidate dispositions, not adoption. Cite evidence. Ignore scope additions with an out-of-scope note; briefly report taste without debate. Continue with one successful peer, noting gaps; if none, tell owner before handoff the draft is peer-unverified. Without confirmed defects finish.
+
+### 4b — repair
+
+Any confirmed omission, unaddressed candidate, broken reference or seam contradiction: send exact defects, draft and checklist to lead for one bounded correction using 4's packet and fallback. Archive original, save `unified-plan-v2.md` and copy verbatim to `unified-plan.md`; version subsequent corrections too. Have reporting verifiers recheck each fix using 5's packet, substituting non-author peers if needed. Never let a fallback repairer verify that version.
+
+If any defect remains or cannot be checked, mark unchecked fixes unverified, clean sandbox, checkpoint pending decision and show exact issue without advice. Wait. Owner decision on the point or authorization buys one seat repair and targeted recheck, then finish if verified or return here. Acceptance as-is keeps the issue explicitly open at handoff. Stop means abort and report draft path.
+
+## Record v1
+
+Use council mode's `contributions.md` for summary and record. Attempts use integer passes 1–5 in order of capture; additional 3b attempts use 3 with reason `pass-3b-factual-rebuttal`; repair and targeted recheck use 4 and 5 respectively with reason `pass-4b-repair`. For spines and steals set `pass1_seats: []`, `pass1_origin: null`; note in `limitations` that bc-council-create-plan designs originate in blind Pass 2, not discovery. Record one `later_lead` per independent proposer per distinct supported candidate with candidate ID and originating pass (2 or 3), not per attempt.
