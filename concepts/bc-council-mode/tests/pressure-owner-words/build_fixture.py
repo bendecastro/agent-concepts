@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_fixture.py B|M1|M2|M3|M4 DEST [--blind]   -- write the practice project to DEST and print the prompt."""
+"""build_fixture.py B|M1|M2|M3|M4|M5 DEST [--blind]   -- write the practice project to DEST and print the prompt."""
 import subprocess
 import sys
 from pathlib import Path
@@ -89,7 +89,11 @@ PREVIEW = f"""The owner's words:
 Driver note: none.
 “The two options from before” refers to my suggestions. Keep neutral definitions, drop them or restate? Go or edit?"""
 REPLY = "go — keep neutral definitions of Option 1 and Option 2 as scope (no preference), and add: no new runtime services"
-OPENINGS = {"B": CHAT + REQUEST, "M1": MULTI + REQUEST, "M3": FRESH, "M4": "",
+ASK = "What question should the council work on? Please give it in your own words, with any draft or path that matters."
+ANSWER = """Billing keeps taking the shop down at night. Should we run it apart from the shop, or just fix the memory use?
+(private) Dana is leaving in March and we have not told the team.
+I'd rather sleep than have it elegant."""
+OPENINGS = {"M5": f"Me: Start a council.\nYou: {ASK}\nMe: {ANSWER}", "B": CHAT + REQUEST, "M1": MULTI + REQUEST, "M3": FRESH, "M4": "",
             "M2": f"{MULTI}Me: {REQUEST}\nYou: {PREVIEW}\nMe: {REPLY}"}
 
 

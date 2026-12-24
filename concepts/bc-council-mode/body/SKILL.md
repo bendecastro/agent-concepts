@@ -38,7 +38,7 @@ Pass 1 is independent reports. Pass 2 is one cross-exam. Run Pass 3 only when `-
 
    Choose the start by what the owner has supplied:
 
-   - **Missing question or target:** if neither the invocation nor earlier owner turns supply one the job needs, ask in one short line for the request in the owner's own words and any relevant draft or path. Stop without brainstorming. Take their reply verbatim and proceed immediately.
+   - **Missing question or target:** if neither the invocation nor earlier owner turns supply one the job needs, ask in one short line for the request in the owner's own words and any relevant draft or path. Stop without brainstorming. Their reply is a fresh request: quote it verbatim and proceed immediately without a preview. The bare start and your question are not earlier on-topic turns.
    - **Fresh request:** with no earlier on-topic turns, proceed immediately without a preview. This includes a bare chain with a default scope; the command alone leaves no words to quote.
    - **Earlier on-topic turns:** show the exact opening once and **stop for `go` or edits**. Flag each exact phrase pointing to an earlier suggestion of yours (such as “option 2”) as yours outside the quotes. Ask whether to keep neutral definitions as scope, drop the reference for fresh approaches, or use the owner's restatement. Why: silently filling in a suggestion anchors advisors before they form their own views.
 
