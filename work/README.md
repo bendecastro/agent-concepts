@@ -25,11 +25,10 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [325-roll-out-session-handoff-scaffold-upgrade](2-active/325-roll-out-session-handoff-scaffold-upgrade.md) | active | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 1/2 |
 
 - [Ideas](0-ideas.md): 54, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 254
+- [Done](3-done/): 255
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

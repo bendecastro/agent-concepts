@@ -6,7 +6,6 @@ Stage: next
 Blocked by: 331-record-plan-and-build-drivers
 Kind: docs
 Source: bc-draft-to-ready (owner grill 2026-12-22, Q10)
-Held by: pi 2026-12-24-build-325 since 2026-12-24 18:05 UTC
 Settled:
 - The owner, 2026-12-22 (Q10): the scaffold adds the pieces and prints upgrade notes; rolling it out to the owner's repositories is its own work item, coordinating with whichever sessions are live in each.
 - The owner, 2026-12-24: "build 325".
@@ -14,6 +13,9 @@ Settled:
 Planned: bc-draft-to-ready 2026-12-24
 Dependencies: none new
 Planned by: pi · anthropic/claude-opus-5-6:low
+Build driver: pi · anthropic/claude-opus-5-6:medium
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: "continue" finds a waiting handoff in the projects in use → two existing migrations applied by hand once per project. Rejected: an upgrade script (eight uses, and every root `AGENTS.md` differs), and all other migrations (report them, do not apply them).
 Plan review: approved by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium) 2026-12-24, second check, after a reviewer (GPT-6.3 Astra medium); all blocking findings closed
 
@@ -45,13 +47,16 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
 ## Steps
 
 - [x] **Review the state model.** Blocked by: 331-record-plan-and-build-drivers (whole item). A fresh reviewer checks the table against 331's migration section as it landed. Done when: approved after any fixes. Out of scope: editing projects.
-- [ ] **Upgrade the eight projects.** Blocked by: Review the state model.
+  Review: approved by bc-drain-reviewer 2026-12-24, second check
+- [x] **Upgrade the eight projects.** Blocked by: Review the state model.
   - Per project: list live sessions and agree files with any session there; if it has uncommitted changes or a live drain, work in a worktree cut from its main branch, and hold the project if its session asks. Then apply the two sections, keep local changes to the rules, and run the project's work-index check and lint if it has them. Commit only these files, ask the publish check about the main checkout, and push only on a match whose conditions hold.
   - One fresh reviewer reads all eight diffs together before any of them reaches a main branch.
   - Work done in a worktree counts only once it is on the project's main branch and the checks pass there. If that would disturb local changes, keep the commit and hold the project.
   - Test to see fail first: record each section's check and the work-index result before the change; a missing piece is reported as missing.
   - Done when: after the change both checks report nothing to do in every project, each of the seven pieces is present or recorded as not applicable with its reason, `git check-ignore -q .bc-agent/handoffs/active/x` succeeds, and `python3 .bc-agent/scripts/work_index.py --check` exits 0 or fails only as it did before the change (compare both outputs).
   - Out of scope: other migrations a rerun of setup reports (list them in the Outcome), the learning projects, and writing driver lines into old items.
+  Review: approved by bc-drain-reviewer 2026-12-24, all eight diffs together, no findings
+  Gate: pass both section checks and the work-index check in all eight projects 2026-12-24 (position 8 fails on the same two old items as before)
 
 ## Schedule
 
@@ -70,3 +75,23 @@ Any slow check a project requires before a push runs once there; its time is unk
 - The plan stays in work-drafts although it is complete: work-ready would let a drain take it, and a drain lands diffs only in its own repository.
 
 ## Outcome
+
+All eight projects have both upgrades on their main branch; none is held.
+
+| Position | Commit | Published |
+| --- | --- | --- |
+| 1 | `b724296` | pushed |
+| 2 | `fa566c2` | no remote; the copies on two other machines get it with that project's next update, made directly between the machines |
+| 3 | `d2de88e` | pushed, by the owner's answer 2026-12-24 |
+| 4 | `7521560` | pushed |
+| 5 | `117a3853ba` | pushed by that project's own session, unchanged, after its review and full gate |
+| 6 | `274d8d7` | pushed, by the owner's answer 2026-12-24 |
+| 7 | `fd4a7a9` | pushed, by the owner's answer 2026-12-24 |
+| 8 | `2a29e2cf` | pushed, by the owner's answer 2026-12-24 |
+
+- All seven pieces are present in seven projects. In position 2 the template lines do not apply: that project has no work-item template.
+- Ten old `Planned by:` lines were rewritten in form only (five, two and three in positions 1, 2 and 5). Position 5 kept its own index-script parts; its 23 script tests pass as before.
+- Position 8's index check still fails on two old items without an Outcome, with the same output as before the change.
+- Other migrations a rerun of setup reports, not applied: closure rules and scripts and cross-project blockers (all but 6 and 7, which report only the blockers); an ignore line for reminders (1 to 5 and 8); a routing row for design and guardrails (1, 3, 4, 5, 8); stages (1, 2, 3, 8); Markdown links in the map (1, 3, 4).
+
+Spent: 35m active, 4.3M tokens, $2.23 (estimated; pi 3 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
