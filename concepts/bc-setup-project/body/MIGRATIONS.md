@@ -1031,3 +1031,19 @@ prints nothing. To adopt it, run
 `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
 `Reviewed by:` rule and template lines from a fresh scaffold into `.bc-agent/AGENTS.md` and
 `.bc-agent/templates/work-item.md`.
+
+## Plan driver and Build driver headers
+
+Arrived in: unreleased
+
+Check: `grep -n "plan_driver" .bc-agent/scripts/work_index.py` prints nothing.
+Before replacing the project's copy, run the new checker from outside the project:
+
+```sh
+python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" --check /path/to/project/work
+```
+
+Fix any errors it reports, then copy or merge that script into `.bc-agent/scripts/work_index.py`.
+From a fresh scaffold, copy the five-line attribution rule into `.bc-agent/AGENTS.md` in place
+of the old rule. Copy `Plan driver:` immediately before `Planned by:` and `Build driver:`
+immediately before `Built by:` in `.bc-agent/templates/work-item.md`. Old items need no new lines.

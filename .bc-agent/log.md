@@ -3857,3 +3857,6 @@ Read plan and build drivers separately from workers. Check five header lines and
 
 ## [2026-12-24] implement | Publish checks follow registered worktrees
 Linked worktrees use the main checkout’s scope. The checker asks when Git cannot verify identity or remotes and excludes the policy from every checkout. Both entry points exercised; 92 tests passed in `scripts/tests/test_publish_check.py`.
+
+## [2026-12-24] implement | Scaffold plan and build drivers
+Pair launcher and worker lines in new projects and document how to upgrade without backfilling history. Targeted run: 199 tests passed, 4 skipped (bc-setup-project/tests/driver-scaffold-results-2026-12-24.md).

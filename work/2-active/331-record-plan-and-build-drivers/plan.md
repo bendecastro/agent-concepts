@@ -43,12 +43,15 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and the work-index test files at 900bad6d 2026-12-24
 
-- [ ] 3. **Projects carry the lines and the rule.** Blocked by: Review the state model; The checker reads the driver lines; 324-handoff-pickup-before-pipeline-work (whole item). Requirements § Rule text, § Template.
+- [x] 3. **Projects carry the lines and the rule.** Blocked by: Review the state model; The checker reads the driver lines; 324-handoff-pickup-before-pipeline-work (whole item). Requirements § Rule text, § Template.
   - Files: `concepts/bc-setup-project/body/scaffold.py` (the attribution rule and `WORK_ITEM`), `concepts/bc-setup-project/body/MIGRATIONS.md`, this repository's `.bc-agent/AGENTS.md` and `.bc-agent/templates/work-item.md`, `scripts/tests/test_setup_work_item_rules.py`. Records: requirements § Records.
   - Test to see fail first: extend `test_agent_header_lines_are_documented_and_templated` so the generated rules name all five lines and the word `self`; `Plan driver` comes directly before `Planned by`, and `Build driver` directly before `Built by`; both new template lines also appear in this repository's template.
   - `MIGRATIONS.md`: one entry at the end, in the style of its "Built by, Planned by, and Reviewed by headers" entry. Give the check (`grep -n "plan_driver" .bc-agent/scripts/work_index.py` prints nothing), then: run the new script's `--check` from outside the project and fix what it rejects, copy or merge the script, copy the rule and the two template lines. Say that old items need no change.
   - Done when: that test and `concepts/bc-setup-project/tests/test_visible_layout.py` pass, and lint reports 0 ERROR.
   - Out of scope: other template lines on which this repository's copy differs from the scaffold.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and the scaffold test files at 9d4e1f9f 2026-12-24
 
 - [ ] 4. **Launchers pass their run and planners write it.** Blocked by: Review the state model; Projects carry the lines and the rule. Requirements § Planning side, rows P1–P7.
   - Files: `concepts/bc-durable-subagents/body/SKILL.md`; `concepts/bc-draft-to-ready/body/SKILL.md`, `concepts/bc-draft-to-ready/body/map-mode.md` and `concepts/bc-draft-to-ready/body/replanning.md`.

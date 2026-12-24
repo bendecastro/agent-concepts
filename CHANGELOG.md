@@ -12,7 +12,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Added
 
 - `bc-council-create-plan` (Pi only): advisors propose plans independently, ask you to settle tradeoffs, then write and check a single plan. Request a standalone file or continue into `bc-draft-to-ready`.
-- `bc-setup-project`: the work index exposes plan and build drivers in JSON, checks all five attribution lines and warns about missing credits on newly planned ready and current-month done items.
+- `bc-setup-project`: the work index exposes plan and build drivers in JSON, checks all five attribution lines and warns about missing credits on newly planned ready and current-month done items. New projects get both driver lines and their writing rules; existing projects can follow the migration guide.
 
 ### Changed
 

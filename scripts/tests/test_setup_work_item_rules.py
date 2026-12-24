@@ -42,14 +42,17 @@ def test_agent_header_lines_are_documented_and_templated(tmp_path):
     )
     rules = " ".join((root / ".bc-agent/AGENTS.md").read_text(encoding="utf-8").split())
     template = (root / ".bc-agent/templates/work-item.md").read_text(encoding="utf-8")
-    assert "`Planned by:`, `Built by:`, and `Reviewed by:`" in rules
-    assert "Planned by:" in template
-    assert "Built by:" in template
-    assert "Reviewed by:" in template
-    lines = [line.split(":", 1)[0] for line in template.splitlines()]
-    planned_by = lines.index("Planned by")
-    assert lines[planned_by + 1:planned_by + 3] == ["Weight", "State model"]
+    for label in ("Plan driver", "Planned by", "Build driver", "Built by", "Reviewed by"):
+        assert f"`{label}:`" in rules
+    assert "`self`" in rules
     repo_template = (ROOT / ".bc-agent/templates/work-item.md").read_text(encoding="utf-8")
-    for name in ("Weight:", "State model:"):
+    for text in (template, repo_template):
+        lines = [line.split(":", 1)[0] for line in text.splitlines()]
+        planned_by = lines.index("Planned by")
+        assert lines[planned_by - 1] == "Plan driver"
+        assert lines[planned_by + 1:planned_by + 3] == ["Weight", "State model"]
+        assert lines[lines.index("Built by") - 1] == "Build driver"
+        assert "Reviewed by" in lines
+    for name in ("Plan driver:", "Weight:", "State model:", "Build driver:"):
         generated = next(line for line in template.splitlines() if line.startswith(name))
         assert generated in repo_template.splitlines()

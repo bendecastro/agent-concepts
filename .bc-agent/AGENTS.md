@@ -290,12 +290,21 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   the item's `Rounds:` line. Reviewers never edit the item.
   Why: two rules that each named a different owner for the same line leave a project with two
   writers or none, and your dashboard then shows a tick or a result nobody vouches for.
-- **`Planned by:`, `Built by:`, and `Reviewed by:` record which agent ran each phase.** Write
-  `<harness> · <model>:<effort>` (for example `pi · anthropic/claude-opus-5-5:low`, omitting any
-  unknown part), for `work_index.py --json` and dashboards. The planner writes `Planned by:`; the
-  session that lands a step (the driver) writes `Built by:` and `Reviewed by:`; builders and
-  reviewers never do.
-  Why: a line with two writers ends up with two values or none, like the tick and results above.
+- **Five header lines record who directed and who did each phase.** `Planned by:`, `Built by:`
+  and `Reviewed by:` name the planner, builder and approving reviewer. `Plan driver:` and
+  `Build driver:` name the sessions that launched the planner and builder, at launch time.
+  Write one run per line: `<harness> · <model>:<effort>` (for example `pi · anthropic/claude-opus-5-5:low`).
+  Omit unknown harness or effort; omit the line if the model is unknown. Use `self` on a driver
+  line only when the agent on the paired line worked directly, without a launcher. Omit `self`
+  if that line is absent. Equal runs still count as two runs when one agent launched another.
+  - **Planning:** the launcher passes its run as `Plan driver:` in the task and adds or corrects
+    that line before promotion. The planner writes both planning lines when first planning the
+    item. A launched planner given no value omits `Plan driver:`. Replans change neither line.
+  - **Building:** the session landing a step replaces all three build lines in the landing commit,
+    removing any it cannot fill. For a launched builder, use the recorded launcher's run even if
+    another session lands the step. Builders and reviewers never write these lines. A step that
+    builds nothing, such as a review or final check, changes none of them.
+  Why: two writers can leave conflicting values, and guessed or stale names credit the wrong agent.
 - **`Plan review:` records whether the plan cleared review before unattended handoff.** The planner
   writes `Plan review: <who, verdict>`, `Plan review: none: <reason>`, or `Plan review: pending`
   in the item header. Pending does not clear promotion.
