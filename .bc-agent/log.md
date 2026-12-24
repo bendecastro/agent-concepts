@@ -3872,3 +3872,6 @@ P4, P6 and P7 passed 2 of 2 runs each. After one wording round P3 and P5 launche
 ## [2026-12-24] test | Build credits in landing commits
 B1–B6, rework and direct work with an unknown model each passed in 2 of 2 changed runs that read the page. The first final-check attempt skipped the page and missed the exact approval format; excluded and rerun.
 See `concepts/bc-ready-to-done/tests/pressure-landing-headers-results-2026-12-24.md`.
+
+## [2026-12-24] implement | bc-ready-to-done checks and releases a landed builder copy
+The standalone command compares two temporary Git trees and removes only a recorded terminal snapshot. It keeps unsaved Git edits, including failed `git add -e` patches, and passed 209 of 209 CLI tests in disposable repositories. Driver instructions and pressure tests follow separately.

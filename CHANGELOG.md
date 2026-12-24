@@ -15,6 +15,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-setup-project`: the work index exposes plan and build drivers in JSON, checks all five attribution lines and warns about missing credits on newly planned ready and current-month done items. New projects get both driver lines and their writing rules; existing projects can follow the migration guide.
 - `bc-setup-project`: new full gates warn when a passing run takes at least 60 seconds and 25% longer than the last passing full run saved in the clone. The warning never fails the gate.
 - `bc-durable-subagents` passes the launcher’s run to first-time work-item planners. `bc-draft-to-ready` records it separately from the planner and preserves both credits on replans.
+- `bc-ready-to-done` now bundles `release-landed-copy.py` to check a reviewed builder copy and remove a recorded terminal snapshot. It requires Git 2.39 or newer, keeps pending operations, saved autostashes and editor drafts such as `ADD_EDIT.patch`, and reports surviving paths, registration and branch separately on removal failure.
 
 ### Changed
 
