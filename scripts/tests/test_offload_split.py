@@ -67,8 +67,20 @@ def test_a_piece_reports_the_time_of_each_file(tmp_path: Path) -> None:
     assert times["a/test_slow.py"] >= 300 > times["b/test_fast.py"]
 
 
-def test_a_piece_in_which_no_test_ran_reports_no_times(tmp_path: Path) -> None:
-    done = piece(tmp_path, {"a/test_skip.py": "import pytest\n@pytest.mark.skip\ndef test_one():\n    pass\n"})
+def test_a_piece_with_a_failing_test_fails(tmp_path: Path) -> None:
+    done = piece(tmp_path, {
+        "a/test_bad.py": "def test_one():\n    assert False\n",
+        "b/test_good.py": "def test_two():\n    pass\n",
+    })
+    assert "1 failed, 1 passed" in done.stdout
+    assert done.returncode != 0
+
+
+@pytest.mark.parametrize("test", [
+    "@pytest.mark.skip\ndef test_one():\n    pass\n", "def test_one():\n    pytest.skip()\n",
+], ids=["marked", "in the test"])
+def test_a_piece_in_which_no_test_ran_reports_no_times(tmp_path: Path, test: str) -> None:
+    done = piece(tmp_path, {"a/test_skip.py": f"import pytest\n{test}"})
     assert done.returncode == 0, done.stdout + done.stderr
     assert file_times(done.stdout) == []
 
@@ -104,7 +116,7 @@ class Gate:
         for tool in ("bash", "git", "dirname", "awk", "grep"):
             (bin / tool).symlink_to(shutil.which(tool))
         (bin / "python3").symlink_to(sys.executable)
-        fakes = {"pytest-fake": 'echo "pytest $*" >>"$CALLS"',
+        fakes = {"pytest-fake": 'echo "pytest $*" >>"$CALLS"\nexit "${PYTEST_EXIT:-0}"',
                  "split-tests": 'echo "split-tests $*" >>"$CALLS"\n'
                                 'printf "%s\\n" "$SPLIT_OUTPUT"\nexit "${SPLIT_EXIT:-0}"'}
         for name, body in fakes.items():
@@ -117,7 +129,7 @@ class Gate:
 
     def run(self, **env: str) -> subprocess.CompletedProcess:
         return subprocess.run(["bash", str(self.root / "scripts" / "gate")], env={**self.env, **env},
-                              capture_output=True, text=True)
+                              capture_output=True, encoding="utf-8", errors="surrogateescape")
 
     def calls(self) -> list[str]:
         return self.log.read_text(encoding="utf-8").splitlines() if self.log.exists() else []
@@ -139,6 +151,19 @@ def test_a_clone_without_the_setting_runs_its_tests_whole(tmp_path: Path) -> Non
     done = gate.run()
     assert done.returncode == 0, done.stderr
     assert gate.calls() == [*CHECKS, f"pytest -q {' '.join(FILES)}"]
+
+
+def test_a_failed_whole_run_fails_the_gate(tmp_path: Path) -> None:
+    gate = Gate(tmp_path, setting=None)
+    assert gate.run(PYTEST_EXIT="1").returncode != 0
+    assert gate.calls()[-1].startswith("pytest ")
+
+
+def test_output_that_is_not_utf8_does_not_fail_the_gate(tmp_path: Path) -> None:
+    # macOS awk stops at such bytes under a UTF-8 locale; other systems pass either way.
+    done = Gate(tmp_path).run(SPLIT_OUTPUT=f"\udcff\udcfe\n{RAN}", LC_ALL="en_US.UTF-8")
+    assert done.returncode == 0, done.stderr
+    assert "\udcff\udcfe" in done.stdout
 
 
 def test_a_setting_that_names_no_command_fails_the_gate(tmp_path: Path) -> None:
