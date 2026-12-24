@@ -3,6 +3,7 @@
 Why: a planner can turn an untested premise into a build instruction. Two wordings of `bc-draft-to-ready` were tried on 2026-12-24. The second fixed that, but its plans from a GitHub-style tracker met all criteria less often than the old text's.
 Done when: a plan marks each assumption that would change a step as checked or unproven and puts a "find out first" step before the work it decides, and the tracker survey case does at least as well as the old text on what this change can affect, over a number of runs fixed before the first one.
 Stage: next
+Held by: pi 2026-12-24-build-325 since 2026-12-24 18:13 UTC
 Blocked by: 336-plans-mark-unproven-assumptions
 Kind: feature
 Source: the owner, 2026-12-24: ship only the reviewer's check of item 336 now; the planner wording goes back to drafts with the results
