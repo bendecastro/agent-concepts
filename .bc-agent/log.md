@@ -3807,3 +3807,6 @@ Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask
 
 ## [2026-12-24] ingest | Draft 335: the test audit asks why a check is slow
 Lessons from a session that made one project's gate faster, filed as a draft at the owner's request, with the evidence and a comparison test. No skill text changed.
+
+## [2026-12-24] implement | bc-safe-runs: no zsh-only shorthand in typed commands
+Commands that only read files, but looped with `${(f)F}`, made Claude Code stop and ask the owner in two sessions. The rule is beside the delete rule in § Scratch folders and in the packet line; reading check only, as a one-sentence mechanical rule.
