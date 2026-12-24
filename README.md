@@ -97,8 +97,8 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 
 **For each idea**
 - `/bc-idea-to-draft` turns a new idea (from chat, ideas file or a GitHub issue) into a draft.
+- `/bc-council-create-plan` for a large or risky idea, having several AI models each design a plan on their own before you settle the trade-offs and one of them writes it up (Pi only).
 - `/bc-draft-to-ready` settles open questions and turns the draft into planned work.
-- `/bc-council-challenge-plan` for a large or risky plan, bringing in several AI models to spot shaky assumptions before anything is built (Pi only).
 - `/bc-ready-to-done` to build while you are away.
 
 **At the end of each session**
@@ -121,15 +121,15 @@ The loop above builds one change at a time. To keep a whole project healthy as a
 
 ```mermaid
 flowchart TD
-    setup["Once<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-setup-project</span>"] --> plan
+    setup["Once, at the start<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-setup-project</span>"] --> idea & issue
     idea(["<span style='font-size:22px;font-weight:bold;padding:6px 14px;display:inline-block;white-space:nowrap'>Your idea</span>"]) --> intake
     issue(["GitHub issue"]) --> intake
     intake["Sort<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-idea-to-draft</span>"] --> drafts[("Drafts")]
     intake -. "#nbsp;keep, park or drop#nbsp;" .-> exits(["Other exits"])
     drafts --> plan
+    drafts -. "#nbsp;large or risky#nbsp;" .-> council["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-council-create-plan</span>"]
+    council -.-> plan
     plan["Plan<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-draft-to-ready</span>"] --> queue[("Ready work")]
-    plan -. "#nbsp;large or risky#nbsp;" .-> challenge["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-council-challenge-plan</span>"]
-    challenge -.-> queue
     queue --> build["Build and review<br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-ready-to-done</span><br/>when you are away"]
     build --> merged(["Merged"])
     merged -- "#nbsp;as the code grows#nbsp;" --> sweep["<span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-improve-codebase-architecture</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-audit-performance</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-audit-tests-and-ci</span><br/><span style='color:dodgerblue;font-weight:bold;font-family:monospace;white-space:nowrap'>/bc-find-bugs</span>"]
