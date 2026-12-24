@@ -47,8 +47,11 @@ git config gate.testrunner 'split-tests --budget 300'
 - **Set:** run `scripts/gate` itself, not through the machine's offload wrapper, even if its agent
   instructions say to wrap full suites. Lint and the portability check run first, then the command
   gets the test files as arguments. It exits non-zero unless every file passed, and prints a
-  `=== file times:` line for each part in which a test ran (`scripts/pytest_file_times.py` prints
-  it); without any such line the gate fails. A command that does not exist fails the gate.
+  `=== file times:` line for each part in which a test ran, with every file of that part
+  (`scripts/pytest_file_times.py` prints it). The gate fails and names each of its files that no
+  such line reports. A file whose tests all skipped counts as reported if another file in its part
+  ran a test; a part in which every test skipped prints no line, so the gate fails for its files.
+  A command that does not exist fails the gate.
 - **Not set** (CI, a new clone): the tests run whole. Run the gate through the machine's offload
   wrapper if its agent instructions name one.
 

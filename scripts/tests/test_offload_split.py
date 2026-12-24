@@ -73,7 +73,14 @@ def test_a_piece_in_which_no_test_ran_reports_no_times(tmp_path: Path) -> None:
     assert file_times(done.stdout) == []
 
 
-RAN = '=== file times: {"scripts/tests/test_a.py": 1}'
+FILES = ["scripts/tests/test_a.py", "scripts/tests/test_b.py"]
+
+
+def times_line(*files: str) -> str:
+    return "=== file times: " + json.dumps(dict.fromkeys(files, 1))
+
+
+RAN = times_line(*FILES)
 
 
 class Gate:
@@ -87,7 +94,8 @@ class Gate:
         for folder in (self.root / "scripts" / "tests", bin):
             folder.mkdir(parents=True)
         shutil.copy(ROOT / "scripts" / "gate", self.root / "scripts" / "gate")
-        (self.root / "scripts" / "tests" / "test_a.py").write_text("", encoding="utf-8")
+        for file in FILES:
+            (self.root / file).write_text("", encoding="utf-8")
         for stage in ("lint.py", "portability-check.py"):
             (self.root / "scripts" / stage).write_text(
                 f"import os, sys\nopen(os.environ['CALLS'], 'a').write('{stage}\\n')\n"
@@ -122,7 +130,7 @@ def test_the_gate_gives_its_files_to_the_configured_command_after_the_cheap_chec
     gate = Gate(tmp_path)
     done = gate.run()
     assert done.returncode == 0, done.stderr
-    assert gate.calls() == [*CHECKS, "split-tests --budget 300 scripts/tests/test_a.py"]
+    assert gate.calls() == [*CHECKS, f"split-tests --budget 300 {' '.join(FILES)}"]
     assert RAN in done.stdout
 
 
@@ -130,7 +138,7 @@ def test_a_clone_without_the_setting_runs_its_tests_whole(tmp_path: Path) -> Non
     gate = Gate(tmp_path, setting=None)
     done = gate.run()
     assert done.returncode == 0, done.stderr
-    assert gate.calls() == [*CHECKS, "pytest -q scripts/tests/test_a.py"]
+    assert gate.calls() == [*CHECKS, f"pytest -q {' '.join(FILES)}"]
 
 
 def test_a_setting_that_names_no_command_fails_the_gate(tmp_path: Path) -> None:
@@ -148,12 +156,35 @@ def test_a_failed_cheap_check_starts_no_tests(tmp_path: Path, check: str) -> Non
     assert not any(call.startswith(("split-tests", "pytest")) for call in gate.calls())
 
 
-# The rule: the gate passes only when the configured command succeeds and some test ran in it.
+# The rule: the gate passes only when the configured command succeeds and reports a time for every file.
 # A split command exits non-zero for a failed, lost or never run piece.
-@pytest.mark.parametrize("output", [RAN, "", "=== file times: nothing ran"], ids=["ran", "silent", "no-times"])
+@pytest.mark.parametrize("output, missing", [
+    (RAN, []), (times_line(FILES[0]), FILES[1:]), ("", FILES), ("=== file times: nothing ran", FILES),
+], ids=["ran", "files left out", "silent", "no-times"])
 @pytest.mark.parametrize("status", [0, 1, 2, 4, 5, 124, 130, 255])
-def test_the_gate_passes_only_a_successful_run_in_which_a_test_ran(tmp_path: Path, status: int, output: str) -> None:
+def test_the_gate_passes_only_a_successful_run_of_every_file(
+        tmp_path: Path, status: int, output: str, missing: list[str]) -> None:
     done = Gate(tmp_path).run(SPLIT_EXIT=str(status), SPLIT_OUTPUT=output)
-    assert (done.returncode == 0) == (status == 0 and output == RAN), done.stderr
-    if status == 0 and output != RAN:
-        assert "no test ran" in done.stderr
+    assert (done.returncode == 0) == (status == 0 and not missing), done.stderr
+    assert unreported(done.stderr) == missing
+
+
+def unreported(stderr: str) -> list[str]:
+    """The files the gate names as left out."""
+    return re.findall(r"^gate: .* reported no time for (.+)$", stderr, re.M)
+
+
+# Names that hold a test file's name, or most of it, but are other files.
+OTHERS = ["old/scripts/tests/test_a.py", "scripts/tests/test_b.py.txt", "scripts/tests/test_b_py"]
+
+
+@pytest.mark.parametrize("reported", [
+    [file for bit, file in enumerate(FILES + OTHERS) if chosen >> bit & 1] for chosen in range(2 ** 5)
+], ids=lambda reported: f"{len(reported)} reported")
+@pytest.mark.parametrize("parts", ["one line", "a line each, twice"])
+def test_the_gate_names_exactly_the_files_without_a_time(tmp_path: Path, reported: list[str], parts: str) -> None:
+    output = times_line(*reported) if parts == "one line" else "\n".join(times_line(file) for file in reported * 2)
+    done = Gate(tmp_path).run(SPLIT_OUTPUT=output)
+    missing = [file for file in FILES if file not in reported]
+    assert unreported(done.stderr) == missing
+    assert (done.returncode == 0) == (not missing)

@@ -21,7 +21,7 @@ if [ "${1:-}" = --list ]; then printf '%s\n' "${tests[@]}"; exit; fi
 # A clone may name its own command for the tests, for example one that runs them in pieces on several
 # machines: `git config gate.testrunner '<command> [<options>]'`. It gets the test files as arguments,
 # exits non-zero unless every one of them passed, and prints a `=== file times:` line for each part
-# in which a test ran (scripts/pytest_file_times.py prints it).
+# in which a test ran, with the time of every file in it (scripts/pytest_file_times.py prints it).
 read -r -a runner <<< "$(git config --get gate.testrunner || true)"
 if [ "${#runner[@]}" -gt 0 ] && ! command -v "${runner[0]}" >/dev/null; then
   echo "gate: git config gate.testrunner names '${runner[0]}', which is not a command here" >&2
@@ -33,7 +33,17 @@ python3 scripts/portability-check.py
 if [ "${#runner[@]}" = 0 ]; then
   exec "${pytest_cmd[@]}" -q "${tests[@]}"
 fi
-"${runner[@]}" "${tests[@]}" | awk '
+# A test file whose exact name no `=== file times:` line reports was left out: fail and name it.
+# The list goes through the environment because macOS awk refuses a newline in -v. LC_ALL=C is for awk
+# only: macOS awk stops at output that is not valid UTF-8.
+"${runner[@]}" "${tests[@]}" | GATE_TESTS="$(printf '%s\n' "${tests[@]}")" LC_ALL=C awk '
   { print }
-  /^=== file times: [{]"/ { ran = 1 }
-  END { if (!ran) { print "gate: no test ran in the configured test command" > "/dev/stderr"; exit 1 } }'
+  /^=== file times: [{]"/ { n = split($0, part, "\""); for (i = 2; i < n; i += 2) timed[part[i]] = 1 }
+  END {
+    n = split(ENVIRON["GATE_TESTS"], test, "\n")
+    for (i = 1; i <= n; i++) if (!(test[i] in timed)) {
+      print "gate: the configured test command reported no time for " test[i] > "/dev/stderr"
+      left_out = 1
+    }
+    exit left_out
+  }'

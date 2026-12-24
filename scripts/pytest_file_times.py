@@ -1,7 +1,8 @@
 """Pytest plugin for a piece of a split run (the split file's entry loads it with `-p`).
 
 It prints one line with the time of each test file, which the offload wrapper records to plan the next
-split. No line means that no test ran, and `scripts/gate` fails a run with no line at all.
+split. No line means that no test ran. `scripts/gate` fails a run in which a file is in no line. A file whose
+tests all skipped is in the line if another file of its piece ran a test.
 """
 import json
 from collections import defaultdict
