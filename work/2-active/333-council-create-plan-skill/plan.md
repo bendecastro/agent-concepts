@@ -16,7 +16,7 @@ Who else runs this:
 - **A developer in a Go or TypeScript repo with no `.bc-agent/` work table and one sandboxed non-resumable external advisor.** Copies the brief, Q&A log, anonymized Pass 2 plans, and unified draft into `.git/council-<run>/` for that seat (cleaned up on every exit), uses plain JSON-text and fresh-context fallback for it, and hands off to `bc-draft-to-ready`'s fallback change folder (`docs/changes/<slug>/`) without assuming `work/1-ready/`.
 Planned: bc-draft-to-ready 2026-12-23
 Dependencies: none new
-Rounds: 3 blocking reviews, 0 replans
+Rounds: 4 blocking reviews, 1 replans
 Planned by: antigravity · gemini-neon:xhigh
 Weight: council-created plans with zero driver stain → one new Pi skill (`bc-council-create-plan`) reusing `bc-council-mode` and handing off to `bc-draft-to-ready` in settled-source mode, plus one handoff-list edit in `bc-draft-to-ready`. Rejected: rewriting `bc-council-challenge-plan` (attacking an existing plan is a distinct job); forcing plan creation into `bc-council-chain` (chain's 2-pass voting recipe forbids mid-run Q&A and full-plan peer exchange); Pass 2 follow-up Q&A side-state (Pass 3 `followUpQuestions` handles post-Pass-2 questions cleanly); shipping a `/council-plan` prompt alias before live runs show need.
 Plan review: approved by fix-verifier (antigravity · gemini-neon:xhigh) 2026-12-23, round 3 after reviewer and re-reviewer (antigravity · gemini-neon:xhigh); all blocking findings closed
@@ -27,8 +27,9 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 ## Steps
 
 - [ ] 1. **Review the state model.** Blocked by: nothing in this item. User stories covered: supports all stories (1–10) by locking workflow transitions before authoring. A fresh independent reviewer, not the planner, checks `requirements.md` § State model for missing states, events, orderings, failure fallbacks, sandbox cleanup paths, and handoff combinations.
-  - Done when: the reviewer approves the state-model tables, or its blocking findings are applied and a re-review approves.
+  - Done when: an executable model of Tables 1 and 2, written by an agent that did not write the tables, reaches none of the forbidden outcomes under Replan notes on every generated history, and no reachable event lacks an outcome.
   Review: changes requested by reviewer 2026-12-24 (6 blocking gaps in the state model; wording fixed by the integrator)
+  Review: changes requested by re-reviewer 2026-12-24 (one failed fix, one new sequence; see Replan notes)
   - Out of scope: authoring the concept body, editing `bc-draft-to-ready`, or running pressure tests.
 
 - [ ] 2. **Author `bc-council-create-plan`, wire handoff and graph, and pass Pass 1–2 and away dry runs.** Blocked by: Review the state model; `332-council-brief-collects-all-owner-prompts` (whole item). User stories covered: 1, 2, 3, 4, 5, 10 (plus narrow-repo scout skip and unanimous convergence). Covers: Requirements § Protocol & Interface Contract, § Testing Decisions rows H1 and A1.
@@ -70,6 +71,15 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 - **Overlap with other open items:** `324-handoff-pickup-before-pipeline-work` and `331-record-plan-and-build-drivers` also edit `concepts/bc-draft-to-ready/body/SKILL.md` and `concepts/relationships.json`. Step 2 locates the settled-source handoff list by quoted text (not line number) and merges cleanly.
 - **Lint note on repeated text:** `scripts/lint.py` rejects 40+ word near-verbatim paragraphs copied from another concept body. Point to `bc-council-mode` for roster, launch, brief, and contributions rather than copying prose, and keep the sandbox-copy wording concise and specific to this workflow's artifacts.
 - **Live test:** the owner's first real run of `/skill:bc-council-create-plan` is its live test; record the outcome in `CONCEPT.md`.
+
+## Replan notes
+
+### 2026-12-24
+
+- **Trigger:** two blocking plan reviews in a row found new sequences, so the review-loop stop rule applies. The second review's two: a partial Touch 2 answer could still launch Pass 4 (must stay in `awaiting_forks` until everything shown is answered), and a steal proposed by two seats was downgraded to a candidate whenever Touch 2 ran (must stay binding).
+- **Driver's decision:** correct both, then change the check instead of reviewing the whole plan again. An independent agent writes a pure model of Tables 1 and 2 and runs it on generated histories.
+- **Forbidden outcomes:** Pass 4 starts with a shown fork, question or unresolved fact unanswered; the driver writes or chooses plan content; a plan's author checks its own version; a corroborated steal is treated as optional; an unmentioned steal, verified fix or owner answer disappears; a second autonomous rebuttal or repair starts; a run ends with a sandbox copy left; a state is reached with no way forward; an owner answer is invented.
+- **Changed:** step 1's Done when, and the requirements cells above. Steps 2 to 4 are unchanged.
 
 ## Outcome
 
