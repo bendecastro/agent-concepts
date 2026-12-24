@@ -3,7 +3,6 @@
 Why: a planner can turn an untested premise into a build instruction. Even when the source explicitly required a probe, both stateless trial plans omitted its blocker and one put the probe after the build.
 Done when: a fresh independent plan reader flags an unproven assumption stated as fact and names the step that depends on it, and leaves a plan that marks it and checks it first alone on that point.
 Stage: next
-Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Rounds: 1 blocking reviews, 1 replans
 Build driver: pi · anthropic/claude-opus-5-6:medium
 Built by: pi · openai-codex/gpt-6.3-astra:low
@@ -34,6 +33,7 @@ Settled:
   - Out of scope: a mandatory extra reviewer, a new stop rule, running the probe in review or extending approval authority.
   Review: approved by bc-drain-reviewer (spec and standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and paired pressure runs 2026-12-24
+  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
 
 ## Schedule
 
@@ -99,3 +99,7 @@ The build of the replanned step stopped at its limit. Its diff and runs are kept
 The remaining existing cases ran on the second wording. Survey case h (planning from tracker issues) held in 0 of 5 runs against 3 of 5 on the old text, so the owner's condition for landing was not met. The owner decided: ship the reviewer's check alone. The planner step, its wording and all results are now `342-planners-mark-and-check-guesses`.
 
 ## Outcome
+
+The independent plan reader flags an unproven assumption stated as fact and names the step it affects (`7d757657`): 2 of 2 runs, against 0 of 1 on the old text. One of two runs on a properly marked plan blocked on an unrelated missing URL in the test project. The planner half did not land, by the owner's decision: `342-planners-mark-and-check-guesses`. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+
+Spent: 5h 27m active, 51.5M tokens, $48.28 (estimated; pi 35 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

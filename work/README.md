@@ -25,19 +25,13 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [338-publish-check-knows-linked-worktrees](2-active/338-publish-check-knows-linked-worktrees.md) | active | — | — | a registered linked worktree outside the policy's folder gets a false ASK. | 1/1 |
-| 2 | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 5/6 |
-| 3 | [335-test-audit-asks-why-a-check-is-slow](2-active/335-test-audit-asks-why-a-check-is-slow.md) | active | — | — | A browser-extension audit measured time per check but missed where the gate could save time. | 1/1 |
-| 4 | [336-plans-mark-unproven-assumptions](2-active/336-plans-mark-unproven-assumptions/plan.md) | active | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | 342-planners-mark-and-check-guesses | a planner can turn an untested premise into a build instruction. | 1/1 |
-| 5 | [339-designs-show-three-awkward-cases](2-active/339-designs-show-three-awkward-cases.md) | active | — | — | the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. | 1/1 |
-| 6 | [341-gate-proves-every-test-ran](2-active/341-gate-proves-every-test-ran/plan.md) | active | — | — | A passing command concealed omitted files and even an empty test list. | 3/3 |
-| 7 | [340-landing-a-step-cleans-up-after-itself](2-active/340-landing-a-step-cleans-up-after-itself/plan.md) | active | — | — | drivers repeat the landing by hand and omit cleanup. | 3/3 |
-| 8 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | [336-plans-mark-unproven-assumptions](2-active/336-plans-mark-unproven-assumptions/plan.md) | — | a planner can turn an untested premise into a build instruction. | — |
-| 9 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
+| 1 | [341-gate-proves-every-test-ran](2-active/341-gate-proves-every-test-ran/plan.md) | active | — | — | A passing command concealed omitted files and even an empty test list. | 3/3 |
+| 2 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | — | — | a planner can turn an untested premise into a build instruction. | — |
+| 3 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
 
-- [Ideas](0-ideas.md): 47, no review recorded
+- [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 246
+- [Done](3-done/): 252
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

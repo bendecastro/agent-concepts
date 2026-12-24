@@ -8,7 +8,6 @@ Done when:
 - this item closes with all five lines, each written at its own moment: the planning pair in the commit that files it, the build lines in step landing commits, none added afterwards;
 - `python3 scripts/lint.py` reports 0 ERROR and the full gate passes on the integrated tree.
 Stage: next
-Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Build driver: pi · anthropic/claude-opus-5-6:medium
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -73,9 +72,11 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Gate: pass python3 scripts/lint.py and paired pressure runs, 2 of 2 on every row, 2026-12-24
 
-- [ ] 6. **Integrate and prove.** Blocked by: Review the state model; Landings write all three build lines. The integrating session regenerates the generated views and runs the full gate once on the integrated tree.
+- [x] 6. **Integrate and prove.** Blocked by: Review the state model; Landings write all three build lines. The integrating session regenerates the generated views and runs the full gate once on the integrated tree.
   - Done when: the gate passes; `python3 .bc-agent/scripts/work_index.py --json --no-history` shows five non-null values on this item, and `git log -p` on it shows the planning pair arriving with the filing commit and every build line arriving in a step's landing commit.
   - Out of scope: a release (the owner's publish policy decides), and the copies in other projects, which have their own items.
+  Review: none: records only; the driver compared the generated views and the Done-when evidence 2026-12-24
+  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
 
 ## Schedule
 
@@ -94,4 +95,6 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+The index checker reads who launched planning and building (`64e3902d`); new projects carry both lines and the rule (`7ddf290a`); planners write them (`7aee77d4`) and so do landings (`323bbfd1`). Each changed row held in 2 of 2 runs, except the one the owner accepted: a planner started directly without a known model can still leave that credit out. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+
+Spent: 10h 10m active, 115.2M tokens, $116.50 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

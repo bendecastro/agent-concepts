@@ -3,7 +3,6 @@
 Why: A passing command concealed omitted files and even an empty test list. A separate change added about eight minutes to a gate before the owner saw its cost.
 Done when: Setup produces a full gate that checks the expected tests against actual execution, and a reviewer catches both omissions without rerunning the suite. A successful full gate warns on a large jump from the last successful full run that saved its time, without dirtying the tree or changing the verdict. The generated gate checks and paired pressure rows in requirements pass.
 Stage: next
-Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 1 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -37,6 +36,7 @@ Settled:
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24, second review
   Gate: pass python3 scripts/lint.py and the step's test files at d4f0018e 2026-12-24
+  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
 
 ## Notes
 
@@ -52,3 +52,7 @@ The second build step needs the first’s proof failure as a control and edits t
 | Local full gate, about 7 min | 1 | Driver on integrated tree | Both steps and compatible items | Check result citations |
 
 ## Outcome
+
+A generated full gate fails when a listed test file did not run, and warns when a passing run takes at least 60 seconds and 25% longer than the last one; reviewers look for both (`bdd43606` is the last step). Full gate at `94e91f35`: 2024 passed, 16 skipped.
+
+Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

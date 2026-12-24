@@ -3,7 +3,6 @@
 Why: the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. A typical job hid waste and a possible unbounded bill.
 Done when: the first proposal of a design that costs money or waiting time shows both cost and elapsed time for one huge job, many tiny jobs and a hang, before the owner prompts for them. Paired pressure tests show the improvement over the old text and no extra work for a cost-free design.
 Stage: next
-Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -31,6 +30,7 @@ As the owner choosing a design, I want to see the price and time to finish, not 
   - In Process replace “4. Propose 2–3 approaches with tradeoffs and a recommendation.” with:
   Review: approved by bc-drain-reviewer (tier-1) 2026-12-24
   Gate: pass python3 scripts/lint.py and the item's pressure rows at 4d37c208 2026-12-24
+  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
 
     > 4. Propose 2–3 approaches with tradeoffs and a recommendation. If a design costs money or makes someone wait, show with its first proposal what one huge job, many tiny jobs and a hung job each cost and how long each takes from request to finish or cutoff, marking estimates and unknowns. Why: a typical job can hide wasted capacity or a bill that never stops.
 
@@ -78,3 +78,7 @@ Observed 2026-12-23 in one session about renting machines for test runs (private
 - **Overlaps:** 336-plans-mark-unproven-assumptions is about guesses in plans; this is about examples shown before a design is approved.
 
 ## Outcome
+
+The first design proposal shows cost and waiting time for one huge job, many tiny jobs and a hung job when money or waiting matters (`44184808`). Many tiny jobs were tested at 6 to 10 only. Full gate at `94e91f35`: 2024 passed, 16 skipped.
+
+Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

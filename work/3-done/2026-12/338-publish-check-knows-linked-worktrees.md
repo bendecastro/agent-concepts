@@ -3,7 +3,6 @@
 Why: a registered linked worktree outside the policy's folder gets a false ASK. Repeated false alarms teach agents to ignore a real refusal. A folder inside scope can also reach the rules when Git cannot identify it.
 Done when: with identical policy, remote, ref, action and changed paths, a registered checkout and its main checkout agree; neither a worktree's location alone nor an unanswered Git query grants permission. Policy changes from any checkout remain excluded.
 Stage: next
-Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 0 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -41,6 +40,7 @@ Observed 2026-12-24 at `b4230ae1`, in one long session (private reflection repor
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and scripts/tests/test_publish_check.py at 64e3902d 2026-12-24
+  Gate: pass scripts/gate at 94e91f35 (2024 passed, 16 skipped) 2026-12-24
 
 ## Requirements
 
@@ -72,3 +72,7 @@ In `scripts/tests/test_publish_check.py`, on real repositories and worktrees, th
 - Records: note the fix, evidence and edge check in `concepts/bc-ready-to-done/CONCEPT.md`, `index.md`, `.bc-agent/log.md` and `CHANGELOG.md` under Unreleased. No changed rule text or pressure row: the configured checker call in `body/publishing-preflight.md` and checker outputs keep their meanings; this is executable coverage. Check `concepts/bc-ready-to-done/RELATIONSHIPS.md` both ways; no new load, handoff or changed caller obligation, so leave `concepts/relationships.json` alone. This changes the drain's own checker: use the installed preflight contract and recheck before publishing; no test grants authority. Coordinate shared records with `340-landing-a-step-cleans-up-after-itself`.
 
 ## Outcome
+
+`publish-check.py` applies the main checkout's policy to a linked worktree; a failed Git query asks instead of allowing, and policy changes stay excluded from every checkout (`d4f0018e`). Full gate at `94e91f35`: 2024 passed, 16 skipped.
+
+Spent: 10h 12m active, 115.6M tokens, $116.61 (estimated; pi 88 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
