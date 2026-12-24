@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [338-publish-check-knows-linked-worktrees](1-ready/338-publish-check-knows-linked-worktrees.md) | ready | — | — | a registered linked worktree outside the policy's folder gets a false ASK. | 0/1 |
+| 1 | [338-publish-check-knows-linked-worktrees](2-active/338-publish-check-knows-linked-worktrees.md) | active | — | — | a registered linked worktree outside the policy's folder gets a false ASK. | 0/1 |
 | 2 | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | ready | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
 | 3 | [335-test-audit-asks-why-a-check-is-slow](1-ready/335-test-audit-asks-why-a-check-is-slow.md) | ready | — | — | A browser-extension audit measured time per check but missed where the gate could save time. | 0/1 |
 | 4 | [336-plans-mark-unproven-assumptions](1-ready/336-plans-mark-unproven-assumptions/plan.md) | ready | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | — | a planner can turn an untested premise into a build instruction. | 0/2 |

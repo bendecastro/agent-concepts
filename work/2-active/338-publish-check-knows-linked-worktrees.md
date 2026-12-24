@@ -3,6 +3,7 @@
 Why: a registered linked worktree outside the policy's folder gets a false ASK. Repeated false alarms teach agents to ignore a real refusal. A folder inside scope can also reach the rules when Git cannot identify it.
 Done when: with identical policy, remote, ref, action and changed paths, a registered checkout and its main checkout agree; neither a worktree's location alone nor an unanswered Git query grants permission. Policy changes from any checkout remain excluded.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: nothing
 Kind: bug
 Source: self-improve
