@@ -41,24 +41,41 @@ def norm(p: str) -> Path:
     return Path(p).expanduser().resolve()
 
 
-def configured_remotes(repo: Path) -> list[str] | None:
-    """Remote names for repo, or None when git cannot answer.
+def git(repo: Path, *args: str) -> str:
+    env = os.environ.copy()
+    for key in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"):
+        env.pop(key, None)
+    result = subprocess.run(
+        ["git", "-C", repo, *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        env=env, timeout=15, check=True,
+    )
+    return os.fsdecode(result.stdout)
 
-    Asks git rather than trusting --remote: a wrong flag value must not be able
-    to make a repo that does have a remote look unpublishable.
-    """
-    try:
-        done = subprocess.run(
-            ["git", "-C", str(repo), "remote"],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            text=True,
-            timeout=15,
-            check=True,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return None
-    return done.stdout.split()
+
+def top_level(folder: Path) -> Path:
+    answer = git(folder, "rev-parse", "--show-toplevel")
+    if not answer.endswith("\n") or not Path(answer).is_absolute():
+        raise ValueError("invalid checkout path")
+    return Path(answer[:-1]).resolve()
+
+
+def checkout_roots(folder: Path) -> list[Path]:
+    top = top_level(folder)
+    records = git(folder, "worktree", "list", "--porcelain", "-z")
+    if not records.endswith("\0\0"):
+        raise ValueError("incomplete worktree list")
+    roots = []
+    for record in records[:-2].split("\0\0"):
+        name, *attributes = record.split("\0")
+        path = Path(name.removeprefix("worktree "))
+        if (not name.startswith("worktree ") or not path.is_absolute() or "bare" in attributes
+                or not any(field.startswith("HEAD ") for field in attributes)):
+            raise ValueError("invalid or bare worktree")
+        roots.append(path.resolve())
+    # Absorbed submodules can list a Git metadata directory instead of a checkout.
+    if top not in roots or top_level(roots[0]) != roots[0]:
+        raise ValueError("unverified checkout")
+    return roots
 
 
 def push_after_commit_clause(policy_text: str) -> str | None:
@@ -82,20 +99,6 @@ def push_after_commit_clause(policy_text: str) -> str | None:
             content = content[1:]
         block.append(content)
     return "\n".join(block)
-
-
-def policy_path_within(repo: Path) -> str | None:
-    """Repo-relative path of the policy file, if it lives inside this repo.
-
-    Self-amendment immunity has to follow the actual file rather than a fixed
-    string: the policy usually sits outside any repository, but a user may sync
-    their config directory through one (via a symlink), in which case pushing
-    that repo could carry a policy change.
-    """
-    try:
-        return str(POLICY.resolve().relative_to(repo))
-    except (ValueError, OSError):
-        return None
 
 
 def main() -> int:
@@ -136,14 +139,32 @@ def main() -> int:
         return 2
 
     policy = yaml.safe_load(policy_text)
-    repo = norm(args.repo)
+    try:
+        folder = norm(args.repo)
+        roots = checkout_roots(folder)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+        print("ASK: cannot verify Git checkout — do not publish")
+        return 2
+    repo = roots[0]
 
-    if configured_remotes(repo) == []:
+    try:
+        remotes = git(folder, "remote")
+    except (OSError, subprocess.SubprocessError):
+        print("ASK: cannot list Git remotes — do not publish")
+        return 2
+    if not remotes:
         print("N/A: repo has no git remote — there is nothing to publish to, so no "
               "publish authorization is needed or granted. Leave the commits local.")
         print("If a remote is added later, this check applies again and denies by default.")
         return 0
 
+    try:
+        policy_path = POLICY.resolve(strict=True)
+    except (OSError, RuntimeError):
+        print("ASK: cannot resolve publish policy — do not publish")
+        return 2
+    own_paths = [policy_path.relative_to(root).as_posix() for root in roots
+                 if policy_path.is_relative_to(root)]
     for rule in policy.get("rules", []):
         scope = rule.get("scope", {})
         paths = [norm(p) for p in scope.get("paths", [])]
@@ -159,9 +180,7 @@ def main() -> int:
         if not isinstance(allowed, list) or args.action not in allowed:
             continue
         excluded = list(rule.get("exclude_changes_under", []))
-        own_path = policy_path_within(repo)
-        if own_path:
-            excluded.append(own_path)
+        excluded.extend(own_paths)
         hits = [f for f in args.changed_file
                 if any(f.startswith(e.rstrip("/") + "/") or f == e.rstrip("/") for e in excluded)]
         if hits:

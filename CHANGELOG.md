@@ -24,6 +24,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-brainstorming` now shows what one huge job, many tiny jobs and a hung job cost and how long they take in the first proposal when money or waiting matters.
 - `bc-setup-project` now points gate installers to the Full gate instructions in the visible project template instead of the vault template.
 
+### Fixed
+
+- `bc-ready-to-done` now checks a linked worktree against its main checkout’s publish rules. A policy edit stays excluded from every checkout, and failed Git queries ask for permission instead of allowing a push.
+
 ## [0.19.0] - 2026-12-23
 
 ### Added

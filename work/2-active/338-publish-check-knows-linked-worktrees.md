@@ -4,6 +4,9 @@ Why: a registered linked worktree outside the policy's folder gets a false ASK. 
 Done when: with identical policy, remote, ref, action and changed paths, a registered checkout and its main checkout agree; neither a worktree's location alone nor an unanswered Git query grants permission. Policy changes from any checkout remain excluded.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: bug
 Source: self-improve
@@ -30,11 +33,14 @@ Observed 2026-12-24 at `b4230ae1`, in one long session (private reflection repor
 
 ## Steps
 
-- [ ] **Match policy scope on the registered main checkout.** Blocked by: nothing.
+- [x] **Match policy scope on the registered main checkout.** Blocked by: nothing.
   - Files: `concepts/bc-ready-to-done/body/scripts/publish-check.py`, `scripts/tests/test_publish_check.py` and records below. One CLI decision covers identity, exclusions and the remote query together; do not land a broader match before immunity.
   - Test to see fail first: a new fixture built on `policy_repo` adds a commit and a real outside `git worktree add` (leave `policy_repo` itself without commits); the bundled CLI currently gives ASK instead of the main path's MATCH. Exercise the forwarding `scripts/publish-check.py` too. Then one RED/GREEN cycle per behaviour below; for existing successes watch a disposable mutation fail. Keep the existing unborn-repository tests green. Use a disposable config and isolated Git environment, local-only origins, and a temporary directory enclosing every fixture with unconditional cleanup even on assertion failure.
   - Done when: observed return code and output agree with Requirements through both entry points; `python3 -m pytest -q scripts/tests/test_publish_check.py` passes, `python3 scripts/lint.py` has no errors and the integrating session's gate passes.
   - Out of scope: enforcing a push, changing rules, finding commits to pass as `--changed-file`, remotes or ref selection, hook installation, agent instructions.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and scripts/tests/test_publish_check.py at 64e3902d 2026-12-24
 
 ## Requirements
 

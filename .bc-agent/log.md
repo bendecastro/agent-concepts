@@ -3854,3 +3854,6 @@ The unchanged review gave no explicit control verdict in 1 of 2 browser repeats 
 
 ## [2026-12-24] implement | Work-index driver attribution
 Read plan and build drivers separately from workers. Check five header lines and warn about missing records without backfilling history. Targeted run: 458 tests passed (bc-setup-project/tests/driver-attribution-results-2026-12-24.md).
+
+## [2026-12-24] implement | Publish checks follow registered worktrees
+Linked worktrees use the main checkout’s scope. The checker asks when Git cannot verify identity or remotes and excludes the policy from every checkout. Both entry points exercised; 92 tests passed in `scripts/tests/test_publish_check.py`.

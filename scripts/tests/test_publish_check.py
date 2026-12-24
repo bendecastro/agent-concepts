@@ -2,9 +2,11 @@
 
 import json
 import os
-from pathlib import Path
+import site
 import subprocess
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from hypothesis import HealthCheck, example, given, settings, strategies as st
@@ -23,16 +25,77 @@ def unknown_action_warning(action):
             "verdict unchanged\n")
 
 
+def git(env, *args):
+    subprocess.run(["git", *args], env=env, check=True, capture_output=True)
+
+
 @pytest.fixture
 def policy_repo(tmp_path):
-    repo = tmp_path / "repo"
-    subprocess.run(["git", "init", "-q", str(repo)], check=True)
-    subprocess.run(["git", "-C", str(repo), "remote", "add", "origin", REMOTE], check=True)
-    config = tmp_path / "config"
-    policy = config / "agent-concepts" / "publish.yaml"
-    policy.parent.mkdir(parents=True)
-    env = {**os.environ, "XDG_CONFIG_HOME": str(config)}
-    return repo, policy, env
+    with TemporaryDirectory(dir=tmp_path) as home:
+        repo = Path(home) / "repo"
+        policy = Path(home) / "config/agent-concepts/publish.yaml"
+        policy.parent.mkdir(parents=True)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(HOME=home, XDG_CONFIG_HOME=str(policy.parents[1]), GIT_CONFIG_NOSYSTEM="1")
+        # Changing HOME must not hide a user-site installation of PyYAML.
+        env["PYTHONUSERBASE"] = site.getuserbase()
+        git(env, "init", "-q", repo)
+        git(env, "-C", repo, "remote", "add", "origin", REMOTE)
+        yield repo, policy, env
+
+
+MATCH = (0, "MATCH: rule 'work' allows git_push here.\n"
+         "Before pushing, verify these conditions yourself (not machine-checkable): none.\n"
+         "PUSH AFTER COMMIT clause from policy:\n"
+         "Could not find the PUSH AFTER COMMIT clause in the policy file; do not infer it.\n", "")
+
+
+def write_policy(policy, scope, **fields):
+    policy.write_text(json.dumps({"rules": [{
+        "id": "work", "scope": {"paths": [str(scope)], "remotes": [REMOTE]},
+        "branches": ["main"], "allow": ["git_push"], **fields,
+    }]}))
+
+
+@pytest.fixture
+def linked(policy_repo):
+    repo, policy, env = policy_repo
+    git(env, "-C", repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+        "commit", "-qm", "initial", "--allow-empty")
+    link = repo.parent / "outside link"
+    git(env, "-C", repo, "worktree", "add", "-qb", "topic", link)
+    write_policy(policy, repo)
+    return link
+
+
+@pytest.fixture(params=[BUNDLED, LEGACY], ids=["bundled", "legacy"])
+def check(request, policy_repo):
+    repo, policy, env = policy_repo
+
+    def run(folder, *args, remote=REMOTE, ref=("--branch", "main")):
+        result = subprocess.run(
+            [sys.executable, request.param, "--repo", folder, "--remote", remote, *ref, *args],
+            env=env, cwd=repo.parent, text=True, capture_output=True,
+        )
+        return result.returncode, result.stdout, result.stderr
+
+    return run
+
+
+def test_main_scope_follows_registered_checkout(check, linked, policy_repo):
+    repo, policy, env = policy_repo
+    detached = repo.parent / "bare\ncheckout "
+    git(env, "-C", repo, "worktree", "add", "-q", "--detach", detached)
+    sub = linked / "sub"
+    sub.mkdir()
+    alias = repo.parent / "alias"
+    alias.symlink_to(sub)
+    for folder in (repo, linked, detached, sub, alias, "alias", "~/alias"):
+        assert check(folder) == MATCH
+    moved = repo.parent / "moved"
+    git(env, "-C", repo, "worktree", "move", linked, moved)
+    assert check(moved) == MATCH
+    assert check(linked) == IDENTITY_ASK
 
 
 @pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
@@ -75,8 +138,8 @@ def test_publish_check(entry_point, tmp_path, policy_repo):
 @pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
 def test_publish_check_distinguishes_missing_policy_from_missing_pyyaml(entry_point, tmp_path, policy_repo):
     repo, policy, env = policy_repo
-    (tmp_path / "yaml.py").write_text('raise ImportError("PyYAML hidden by test")\n', encoding="utf-8")
-    env["PYTHONPATH"] = str(tmp_path)
+    (repo.parent / "yaml.py").write_text('raise ImportError("PyYAML hidden by test")\n', encoding="utf-8")
+    env["PYTHONPATH"] = str(repo.parent)
 
     outcomes = []
     for policy_exists in (False, True):
@@ -220,3 +283,200 @@ def test_publish_check_warns_on_unknown_action_without_changing_verdict(entry_po
         "publishing requires current explicit user instruction; if asking is impossible, do not publish\n",
         unknown_action_warning("git_pushh"),
     )
+
+
+IDENTITY_ASK = (2, "ASK: cannot verify Git checkout — do not publish\n", "")
+
+
+@pytest.mark.parametrize("layout", ["plain", "copied", "bare", "bare-link", "submodule", "submodule-link"])
+def test_unverified_checkout(check, linked, policy_repo, layout):
+    repo, policy, env = policy_repo
+    folder = repo.parent / "candidate"
+    write_policy(policy, repo.parent)
+    if layout in ("plain", "copied"):
+        folder.mkdir()
+        if layout == "copied":
+            (folder / ".git").write_bytes((linked / ".git").read_bytes())
+    elif layout.startswith("bare"):
+        git(env, "clone", "--bare", repo, folder)
+        if layout == "bare-link":
+            git(env, "-C", folder, "worktree", "add", "--detach", repo.parent / "child")
+            folder = repo.parent / "child"
+    else:
+        git(env, "-C", repo, "-c", "protocol.file.allow=always", "submodule", "add", linked, "sub")
+        folder = repo / "sub"
+        write_policy(policy, repo)
+        if layout == "submodule-link":
+            git(env, "-C", folder, "worktree", "add", "--detach", repo.parent / "child")
+            folder = repo.parent / "child"
+    assert check(folder) == IDENTITY_ASK
+
+
+def intercept_git(env, code):
+    # Fault only the external command; keep other Git queries real.
+    home = Path(env["HOME"])
+    (home / "sitecustomize.py").write_text('''
+import os, subprocess
+original = subprocess.run
+def run(argv, **kwargs):
+    if argv[0] == "git":
+        command = argv[3]
+''' + code + '''
+    return original(argv, **kwargs)
+subprocess.run = run
+''')
+    env["PYTHONPATH"] = str(home)
+
+
+@pytest.mark.parametrize("command, fault", [
+    (command, fault) for command in ("rev-parse", "worktree", "remote")
+    for fault in ("exit", "timeout", "missing")
+] + [
+    (command, fault) for command in ("rev-parse", "worktree")
+    for fault in ("empty", "truncated", "invalid")
+])
+def test_failed_git_query(check, policy_repo, command, fault):
+    repo, policy, env = policy_repo
+    write_policy(policy, repo)
+    env.update(COMMAND=command, FAULT=fault)
+    intercept_git(env, r'''
+        if command == os.environ["COMMAND"]:
+            fault = os.environ["FAULT"]
+            if fault == "exit":
+                raise subprocess.CalledProcessError(1, argv)
+            if fault == "timeout":
+                raise subprocess.TimeoutExpired(argv, 15)
+            if fault == "missing":
+                raise FileNotFoundError()
+            result = original(argv, **kwargs)
+            if fault == "empty":
+                result.stdout = b""
+            elif fault == "truncated":
+                result.stdout = result.stdout[:-1]
+            else:
+                result.stdout = (result.stdout.replace(b"worktree ", b"") if command == "worktree"
+                                 else b"repo\n")
+            return result
+''')
+    if command == "remote":
+        assert check(repo) == (2, "ASK: cannot list Git remotes — do not publish\n", "")
+    else:
+        assert check(repo) == IDENTITY_ASK
+
+
+NO_REMOTE = (0, "N/A: repo has no git remote — there is nothing to publish to, so no "
+             "publish authorization is needed or granted. Leave the commits local.\n"
+             "If a remote is added later, this check applies again and denies by default.\n", "")
+
+
+@pytest.mark.parametrize("foreign_remote", [False, True])
+def test_git_environment_cannot_redirect_queries(check, linked, policy_repo, foreign_remote):
+    repo, policy, env = policy_repo
+    other = repo.parent / "foreign"
+    git(env, "init", "-q", other)
+    if foreign_remote:
+        git(env, "-C", other, "remote", "add", "origin", REMOTE)
+        git(env, "-C", repo, "remote", "remove", "origin")
+    variables = {"GIT_DIR": str(other / ".git"), "GIT_WORK_TREE": str(other),
+                 "GIT_COMMON_DIR": str(other / ".git"), "GIT_INDEX_FILE": str(other / ".git/index")}
+    intercept_git(env, '''
+        inherited = kwargs.get("env", os.environ)
+        assert not {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"}.intersection(inherited)
+''')
+    individual = [{k: v} for k, v in variables.items()]
+    for overrides in individual + [variables]:
+        env.update(overrides)
+        assert check(linked) == (NO_REMOTE if foreign_remote else MATCH)
+        for name in overrides:
+            del env[name]
+
+
+def excluded(*paths):
+    return (2, "ASK: rule 'work' matches repo/remote/branch and action, but these changes "
+            f"are excluded from rule-based publishing: {', '.join(paths)} — "
+            "policy changes require current explicit user instruction\n", "")
+
+
+@pytest.mark.parametrize("location", ["main", "link", "sibling", "nested"])
+def test_policy_excluded_across_all_checkouts(check, linked, policy_repo, location):
+    repo, policy, env = policy_repo
+    sibling = (repo if location == "nested" else repo.parent) / "sibling"
+    git(env, "-C", repo, "worktree", "add", "--detach", sibling)
+    roots = {"main": repo, "link": linked, "sibling": sibling}
+    target = roots.get(location, sibling) / "config/publish.yaml"
+    target.parent.mkdir()
+    policy.rename(target)
+    policy.symlink_to(target)
+    paths = ["config/publish.yaml"]
+    if location == "nested":
+        paths.append("sibling/config/publish.yaml")
+    for folder in roots.values():
+        assert check(folder, "--changed-file", "ordinary") == MATCH
+        for path in paths:
+            assert check(folder, "--changed-file", path) == excluded(path)
+
+
+def test_policy_disappears_after_read(check, linked, policy_repo):
+    repo, policy, env = policy_repo
+    intercept_git(env, '''
+        if command == "remote":
+            os.unlink(os.path.join(os.environ["XDG_CONFIG_HOME"], "agent-concepts", "publish.yaml"))
+''')
+    assert check(linked) == (2, "ASK: cannot resolve publish policy — do not publish\n", "")
+
+
+def no_match(kind="branch", name="main", action="git_push"):
+    return (2, f"ASK: no allow rule matches this repo/remote/{kind} {name!r} for action {action!r} — "
+            "publishing requires current explicit user instruction; if asking is impossible, do not publish\n", "")
+
+
+def test_scope_uses_only_main_root(check, linked, policy_repo):
+    repo, policy, env = policy_repo
+    clone = repo.parent / "repo-other"
+    git(env, "clone", repo, clone)
+    git(env, "-C", clone, "remote", "set-url", "origin", REMOTE)
+    nested = repo / "nested"
+    git(env, "clone", repo, nested)
+    for scope, pair, outside in [(repo, MATCH, no_match()), (linked, no_match(), no_match()),
+                                 (repo.parent, MATCH, MATCH)]:
+        write_policy(policy, scope)
+        for folder in (repo, linked, nested):
+            assert check(folder) == pair
+        assert check(clone) == outside
+
+
+# Restore the registration between examples, including on an assertion failure.
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(suffix=st.text(alphabet=" abc.\n\t漢'\\", max_size=20))
+@example(suffix="\n")
+def test_move_refreshes_registration(check, linked, policy_repo, suffix):
+    repo, policy, env = policy_repo
+    moved = repo.parent / ("moved" + suffix)
+    git(env, "-C", repo, "worktree", "move", linked, moved)
+    try:
+        assert check(moved) == MATCH
+    finally:
+        git(env, "-C", repo, "worktree", "move", moved, linked)
+
+
+def test_linked_rule_filters(check, linked, policy_repo):
+    repo, policy, env = policy_repo
+    assert check(linked, ref=("--tag", "main")) == no_match("tag")
+    write_policy(policy, repo, tags=["v*"])
+    assert check(linked) == MATCH
+    assert check(linked, ref=("--tag", "v1")) == MATCH
+    assert check(linked, ref=("--branch", "v1")) == no_match("branch", "v1")
+    assert check(linked, ref=("--tag", "other")) == no_match("tag", "other")
+    assert check(linked, remote="other") == no_match()
+    assert check(linked, "--action", "git_push_tag") == no_match(action="git_push_tag")
+    write_policy(policy, repo, allow="git_push")
+    assert check(linked) == no_match()
+
+
+def test_linked_exclusions_stop_at_first_matching_rule(check, linked, policy_repo):
+    repo, policy, env = policy_repo
+    rule = json.loads(policy.read_text())["rules"][0]
+    policy.write_text(json.dumps({"rules": [dict(rule, exclude_changes_under=["docs/", "file"]), rule]}))
+    assert check(linked, "--changed-file=docs-old") == MATCH
+    assert check(linked, "--changed-file", "file", "--changed-file", "docs/page",
+                 "--changed-file", "docs") == excluded("file", "docs/page", "docs")
