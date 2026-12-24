@@ -4,6 +4,8 @@ Why: a planner can turn an untested premise into a build instruction. Even when 
 Done when: plan-changing assumptions are checked against evidence or marked unproven with a blocking “find out first” step and the consequences of each result. Unresolved decisions stay out of build work. The independent reader catches a guess stated as fact. The paired trials demonstrate the change, D1 and D2 hold twice each, and the step 4 and 7 regressions in requirements pass.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
+Rounds: 0 blocking reviews, 1 replans
+Replanning: the new planner text makes a one-shot export look stateful, so the known failure D2 still fails 0 of 2 after the one wording round — decides: agent
 Blocked by: 331-record-plan-and-build-drivers
 Kind: feature
 Source: the owner, 2026-12-24, while building item 333
@@ -50,5 +52,24 @@ Settled:
 - `331-record-plan-and-build-drivers` also changes `concepts/bc-draft-to-ready/body/SKILL.md`. Find anchors by quoted text after it lands, not by line number; preserve attribution. `333-council-create-plan-skill` is done. Both concepts guide planning or checking this item: freeze the pre-edit versions for comparison; a practice verdict never approves this item.
 - Shared records per step: update the changed concept's `CONCEPT.md` (decision, provenance, test date/status and limits), its `index.md` entry, `.bc-agent/log.md`, `CHANGELOG.md` under Unreleased and generated `docs/status.md` via `python3 scripts/lint.py --write-status`; run `python3 scripts/lint.py` (zero errors). Read both relationship views before editing. Step 1 keeps existing producers, handoffs, loads and marker format; step 2 updates the reader's existing dependency as specified in requirements.
 - Agent decision, 2026-12-24: keep one home and two independently testable outputs, plan then verdict. Cut duplicate rules: `bc-writing-plans` bans placeholders, not named checks; `bc-plan-slicing` allows a verifiable step with blockers; `bc-council-create-plan` already requires the investigation and `bc-council-challenge-plan` attacks wrong premises. No competing format, file-absence rule, new header or check script. `339-designs-show-three-awkward-cases` concerns proposals, not build ordering.
+
+## Replan notes
+
+### 2026-12-24
+
+First replan, request drain-2026-12-24-a, input revision `323bbfd1`. The build of "Mark assumptions and put probes before the work they decide" stopped at its planned limit: one wording round, then every row must hold. Nothing landed; its diff and runs are kept.
+
+| Row | Old text | First wording | After the wording round |
+| --- | --- | --- | --- |
+| F, assumption nobody named | 0/1 | 0/2 | 2/2 |
+| G, checked fact marked | 0/1, marking only | 1/2 | 2/2 |
+| D1, stateful export | 2/2, recorded | 1/2 | 2/2 |
+| D2, one-shot export | 0/2, recorded | 1/2 | 0/2 |
+| M, X, unsettled | 1/1 each | 2/2 each | not rerun |
+
+- D2 now fails for another reason than before: both plans call the export stateful ("may leave partial remote effects") and put a state review first, where the row expects a none-line and the probe. The probe itself was marked and named as a blocker.
+- Open question for the replan: is the plan text unclear about which state counts, or does the row's fixture leave a reasonable reader in doubt? Settle that from the fixture and `state-model.md` before changing words.
+- Second miss, outside the rows: in survey case e the plan marked shared-folder replacement as unproven but wrote it down as a deployment precondition, with no probe before the sync work.
+- The reader step does not depend on this wording and goes on.
 
 ## Outcome
