@@ -4,6 +4,7 @@ Why: A passing command concealed omitted files and even an empty test list. A se
 Done when: Setup produces a full gate that checks the expected tests against actual execution, and a reviewer catches both omissions without rerunning the suite. A successful full gate warns on a large jump from the last successful full run that saved its time, without dirtying the tree or changing the verdict. The generated gate checks and paired pressure rows in requirements pass.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Rounds: 0 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: feature
 Source: bc-draft-to-ready
@@ -20,7 +21,9 @@ Settled:
 
 ## Steps
 
-- [ ] 1. **Review the state model.** Blocked by: nothing. Files: `requirements.md` § State model. Test first: a fresh independent reviewer tries to produce a false pass, an ambiguous previous time or a changed verdict by varying the order of the listed events, including old and new writers. Done when: reviewer approves the table after any fixes. Out of scope: implementation or approval by the planner.
+- [x] 1. **Review the state model.** Blocked by: nothing. Files: `requirements.md` § State model. Test first: a fresh independent reviewer tries to produce a false pass, an ambiguous previous time or a changed verdict by varying the order of the listed events, including old and new writers. Done when: reviewer approves the table after any fixes. Out of scope: implementation or approval by the planner.
+  Review: approved by bc-drain-reviewer 2026-12-24
+  Gate: pass no code gate needed at 2e0a3cb3 2026-12-24
 
 - [ ] 2. **Prove the full test list ran.** Blocked by: Review the state model. Files: `concepts/bc-setup-project/body/scaffold.py` (`VISIBLE_VALIDATION`, `GATE_SCRIPT` comment), `concepts/bc-setup-project/body/SKILL.md` step 7, `concepts/bc-code-review/body/SKILL.md`, both concepts’ test scenarios and § Records. Test to see fail first: setup and review with the old texts on the partial and empty runs in § Proof tests; inspect the installed gate and review findings. Done when: the same inputs meet both Proof tests rows with the proof candidate (Growth adoption belongs to the next step); `concepts/bc-setup-project/tests/test_visible_layout.py` and `concepts/bc-setup-project/tests/test_python_gate.py` pass and lint reports zero errors. Out of scope: time comparisons, changing this repository’s gate or creating a shared runner.
 
