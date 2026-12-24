@@ -3830,3 +3830,6 @@ Distinguished creating a plan from challenging one, documented council attributi
 
 ## [2026-12-24] implement | Clarify council skips, verification events and investigation order
 An explicit skip starts independent planning with unanswered questions open. Verification defects stay on existing candidates. Settled investigations still require the state tables or none-line before slicing.
+
+## [2026-12-24] deploy | bc-council-create-plan
+Every creation row holds 2/2 on the final wording, so the skill is linked on the shared bus, Pi and Claude Code (it runs only on Pi). The stateless case of a carried investigation in `bc-draft-to-ready` still fails 0/2; the owner moved its fix to `336-plans-mark-unproven-assumptions`. The README's pinned install commands name the skill only from the next release on, because v0.19.0 does not contain it.

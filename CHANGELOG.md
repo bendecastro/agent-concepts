@@ -11,7 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Added
 
-- `bc-council-create-plan` (Pi only, not yet deployed): advisors propose plans independently, ask you to settle tradeoffs, then write and check a single plan. Request a standalone file or continue into `bc-draft-to-ready`.
+- `bc-council-create-plan` (Pi only): advisors propose plans independently, ask you to settle tradeoffs, then write and check a single plan. Request a standalone file or continue into `bc-draft-to-ready`.
 
 ### Changed
 

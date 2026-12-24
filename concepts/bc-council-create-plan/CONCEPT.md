@@ -1,8 +1,8 @@
 ---
 test_kind: pressure
-test_status: partial
+test_status: pass
 tested: 2026-12-24
-deployed: no
+deployed: yes
 ---
 # Council plan creation
 
@@ -18,4 +18,4 @@ Owner session 2026-12-23 and investigation decision 2026-12-24; item 333-council
 
 ## Tests
 
-[Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md). First real council remains the live test. Intended target: Pi via shared skill deployment, not yet deployed.
+[Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md). Every creation row held twice on 2026-12-24; six carry over from the set before the last wording change, which does not apply to them. First real council remains the live test. Deployed 2026-12-24 through `scripts/deploy-local-skills.py`; it runs only on Pi.

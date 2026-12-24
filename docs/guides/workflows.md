@@ -135,7 +135,7 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 ### bc-council-create-plan
 
 - **When:** you have an idea or draft and want independent proposals before choosing a design. To test an existing plan instead, use [bc-council-challenge-plan](#bc-council-challenge-plan).
-- **Start:** `/bc-council-create-plan <idea or draft path>` (Pi slash command only, not yet deployed). Needs the council setup above.
+- **Start:** `/bc-council-create-plan <idea or draft path>` (Pi slash command only). Needs the council setup above.
 - **What it asks:** questions the code cannot answer, then any choices the advisors could not settle. You decide tradeoffs; a majority vote cannot decide for you.
 - **What you get:** the advisors compare anonymous plans. One writes the combined plan and the others check it. Ask for a standalone file or let `bc-draft-to-ready` turn it into steps without reopening your answers.
 - **Example:** `/bc-council-create-plan Plan a nightly export of active accounts. Give me a standalone plan.`
