@@ -25,15 +25,14 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [337-gate-tests-run-in-pieces-on-several-machines](2-active/337-gate-tests-run-in-pieces-on-several-machines.md) | active | — | — | the full gate took about 520 s on the owner's machine, almost all of it one pytest run over about 80 independent files. | 1/2 |
-| 2 | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | ready | — | — | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
-| 3 | [335-test-audit-asks-why-a-check-is-slow](1-drafts/335-test-audit-asks-why-a-check-is-slow.md) | draft | — | — | `bc-audit-tests-and-ci` measures how much each check costs and how often it runs, but not why a check is slow or what the whole run waits for. | 0/1 |
-| 4 | [336-plans-mark-unproven-assumptions](1-drafts/336-plans-mark-unproven-assumptions.md) | draft | — | — | the planning skills handle a question the planner knows is open, but not a guess the planner has not noticed. | 0/1 |
-| 5 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
+| 1 | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | ready | — | — | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
+| 2 | [335-test-audit-asks-why-a-check-is-slow](1-drafts/335-test-audit-asks-why-a-check-is-slow.md) | draft | — | — | `bc-audit-tests-and-ci` measures how much each check costs and how often it runs, but not why a check is slow or what the whole run waits for. | 0/1 |
+| 3 | [336-plans-mark-unproven-assumptions](1-drafts/336-plans-mark-unproven-assumptions.md) | draft | — | — | the planning skills handle a question the planner knows is open, but not a guess the planner has not noticed. | 0/1 |
+| 4 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
 
 - [Ideas](0-ideas.md): 47, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 245
+- [Done](3-done/): 246
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->
