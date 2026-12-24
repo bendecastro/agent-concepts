@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-council-mode` and `bc-council-chain` now quote every on-topic owner message and pause for approval before launching from earlier chat. Fresh requests still proceed immediately.
 - `bc-audit-tests-and-ci` compares each check's total time over the same period, runs started by hand or by agents included, and looks for tests that skip themselves in a passing run.
 - `bc-safe-runs` tells agents to write out the whole path of what they delete, in the skill and in the line copied into subagent tasks, so an `rm` on a variable does not stop a run to ask for approval.
 

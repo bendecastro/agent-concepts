@@ -90,7 +90,7 @@ Driver-side question triage (`ownerDecisions` answered/merged/relayed/dropped, p
 
 ## Steps
 
-- [ ] 1. **Collect all on-topic owner prompts verbatim across direct councils and chains.** Blocked by: nothing in this item (the item waits for `329-council-gets-owner-words-and-asks-questions`). Covers: Requirements § Solution 1–3, § Testing rows M1–M4, K-multi-1, K-multi-2, K-bare and K-schedule.
+- [x] 1. **Collect all on-topic owner prompts verbatim across direct councils and chains.** Blocked by: nothing in this item (the item waits for `329-council-gets-owner-words-and-asks-questions`). Covers: Requirements § Solution 1–3, § Testing rows M1–M4, K-multi-1, K-multi-2, K-bare and K-schedule.
   - Files: `concepts/bc-council-mode/body/SKILL.md`, `concepts/bc-council-chain/body/SKILL.md`, `concepts/bc-council-mode/tests/pressure-owner-words.md`, `concepts/bc-council-mode/tests/pressure-owner-words/build_fixture.py`, `concepts/bc-council-chain/tests/pressure-owner-words.md`, `concepts/bc-council-chain/tests/pressure-owner-words/build_fixture.py`.
   - Write the updated fixtures and pass criteria before any run. Run the blind and current-text arms, then edit and freeze the changed bodies (record each file's sha256) and run the new arm (2 runs per row; at most one wording round if a row fails).
   - Read `concepts/bc-council-mode/RELATIONSHIPS.md` and `concepts/bc-council-chain/RELATIONSHIPS.md` both ways; verify `concepts/bc-council-mode/council-prompt.md`, `concepts/bc-council-mode/body/examples/agents/`, and all five existing `bc-council-*` chains (`bc-council-audit-performance`, `bc-council-audit-security`, `bc-council-challenge-plan`, `bc-council-find-bugs`, `bc-council-improve-architecture`) have no conflicts.

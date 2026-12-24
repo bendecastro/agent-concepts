@@ -3807,3 +3807,6 @@ Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask
 
 ## [2026-12-24] ingest | Draft 335: the test audit asks why a check is slow
 Lessons from a session that made one project's gate faster, filed as a draft at the owner's request, with the evidence and a comparison test. No skill text changed.
+
+## [2026-12-24] implement | Council briefs collect all on-topic owner prompts
+Item 332: preview reconstructed requests before any run writes or scout, keep driver suggestions out unless approved, and redact notes too. All eight dry-run rows passed both scored frozen runs; the fresh direct pair used clarified simulated-tool wording after a missing plan.
