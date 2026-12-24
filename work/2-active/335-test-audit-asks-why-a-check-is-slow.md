@@ -4,6 +4,8 @@ Why: A browser-extension audit measured time per check but missed where the gate
 Done when: Reports on the same whole gate at the 2026-12-23 revision show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Rounds: 0 blocking reviews, 1 replans
+Replanning: the named home revision has no gate timings, and the old text already missed the longest chain away from home — decides: agent
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -84,5 +86,9 @@ Record outcomes and provenance in `concepts/bc-audit-tests-and-ci/CONCEPT.md`, `
 | Pressure tests, under 3 min 23 s for five dry runs; the home audits are longer, unknown | 6, plus 8 if Fresh changes | Old once and new twice, at home and away; the four permission variants twice each on the new text | Old runs first, then the rest together | Audit citations and relationship scope |
 | Review round, 1–3 min each | 1 | Independent diff review | Share compatible small edits | Prepare validation summary |
 | Local full gate, about 7 min | 1 | Integrated tree only | Driver shares across batch | Check anonymised excerpts |
+
+## Replan notes
+
+- 2026-12-24, request drain-2026-12-24-a: the builder froze the fixtures and answer key, ran the old text once away from home and stopped. No whole-gate record exists for the last commit of 2026-12-23. The old away report passed Inside, Failure, Fresh and Limits and missed Chain. A search of the project's saved records found one commit of the next morning with a complete, fully timed whole gate, and fresh and used build timings on code-identical trees, so no new measurement is needed. Next: dispatch plan-335a, a planner, to name that evidence and to settle what an away miss means for a clause; then an independent plan check.
 
 ## Outcome
