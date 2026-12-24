@@ -3885,3 +3885,6 @@ Replayed rushed landings and interrupted runs. Terminal removal held in 1 of 2 r
 ## [2026-12-24] update | Independent plan review of unsupported premises
 The remote-limit row passed in 2 of 2 changed runs versus 0 of 1 old run. One changed conditional-plan verdict blocked on a different URL.
 See `concepts/bc-code-review/tests/pressure-unproven-assumptions-results-2026-12-24.md`.
+
+## [2026-12-24] update | Session handoffs migration names its release; drain leftovers noted
+`concepts/bc-setup-project/body/MIGRATIONS.md` said the Session handoffs section was unreleased; it shipped in 0.19.0. Seven small findings of today's drain are in `work/0-ideas.md`.

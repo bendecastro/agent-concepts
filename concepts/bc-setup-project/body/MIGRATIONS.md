@@ -13,7 +13,7 @@ version was unavailable, so check each section.
 
 ## Session handoffs
 
-Arrived in: unreleased (after 0.18.0)
+Arrived in: 0.19.0
 
 Session handoffs (`bc-handoff`) live in `.bc-agent/handoffs/` of the main checkout and are never
 committed. Setup writes a `.bc-agent/.gitignore` for them, and the root `AGENTS.md` tells a fresh
