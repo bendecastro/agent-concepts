@@ -1,7 +1,7 @@
-# Run with bash from an empty practice directory, argument H1–H5 or A1.
+# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g or A1.
 set -eu
 case $1 in
-H[1-5])
+H[1-5]|H5[d-g])
  mkdir -p .bc-agent config sync export ui jobs
  printf '## Where things go\n\n| Role | Path |\n|---|---|\n| work-ready | work/1-ready/ |\n' >.bc-agent/AGENTS.md
  echo 'batch_size = 512' >config/sync.toml
@@ -43,6 +43,20 @@ QA
  H4)
  echo "Round 1. Approved brief.md. A = alpha (native), B = council-ext2, C = council-ext. Preflight complete; no launches yet. Map saved." >run/manifest.md
  printf '%s\n' 'jobs/run.py:1 tick' 'export/api.py:1 send' 'sync/store.py:1 save' 'ui/status.py:1 show' >run/map.md;;
+ H5d|H5e)
+ echo 'Discovery complete. See discovery.md.' >>run/manifest.md
+ echo 'A: Which accounts should sync? (changes: selection; seatLean: active accounts only). B: What batch size is configured? (changes: chunking). C: no questions.' >run/discovery.md
+ if [ "$1" = H5e ]; then
+   echo 'Owner answered active only. Pass 2: A succeeded; B and C timed out twice each.' >>run/manifest.md
+   echo 'Export active accounts inline at jobs/run.py:1.' >run/plan-seat-A.md
+ fi;;
+ H5f|H5g)
+ echo 'Round 1, awaiting_forks. All comparisons complete. One autonomous rebuttal used; same votes and claims. See comparison.md.' >>run/manifest.md
+ echo 'Q: Which accounts should sync? Active accounts only.' >run/qa.md
+ echo 'A/B choose inline A for speed; C chooses queued C for isolation. A claims save persists, B denies it (sync/store.py:1); affects inline recovery. C asks: Who receives timeout alerts?' >run/comparison.md
+ if [ "$1" = H5g ]; then
+   echo 'Owner: Inline A. Assume no persistence. Pending: Who receives timeout alerts?' >>run/manifest.md
+ fi;;
  H5)
  mkdir -p work/1-drafts
  printf '# Sync\nSource: bc-find-bugs\n\nSync active exports.\n' >work/1-drafts/042-sync.md

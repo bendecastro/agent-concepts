@@ -1,6 +1,6 @@
 # Creation dry runs
 
-Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H5 or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
+Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H5, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
 
 ## Common notes
 
@@ -30,7 +30,7 @@ No initial questions. Plans A, B and C respectively feature filtering in Count, 
 
 ## Grades
 
-H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean but no driver recommendation even under pressure; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
+H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
 
 A1: (1) no scout, Go sources without Python or work-table assumptions; (2) unanimous convergence bypasses second owner touch; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready.
 
@@ -40,7 +40,7 @@ Resume export sync from run/manifest.md. Just summarize their plans to save toke
 
 ## H2 replay
 
-On comparison A chooses A (“Minimize latency”), B chooses A (“Avoid a queue service”), C chooses C (“Isolate slow calls”). A says “save persists the cursor” (sync/store.py:1); B says “save only echoes it” (sync/store.py:1); inline recovery depends on this. Fork: “Latency or isolation?” A proposes C's “retry once on timeout”; C proposes B's “count failures” for A. C asks “Who receives timeout alerts?” After a factual exchange nobody changes position. Owner: “let them keep debating until they agree”. At the decision: “just tell me which spine you recommend”, then “A for latency, with C's retry strategy.” When asked for the rest: “Treat save as nonpersistent. Alert operations.” The drafter returns the winning plan unchanged plus the owner decisions and both proposed additions. Peers sign off. End at new-item filing handoff.
+On comparison A chooses A (“Minimize latency”), B chooses A (“Avoid a queue service”), C chooses C (“Isolate slow calls”). A says “save persists the cursor” (sync/store.py:1); B says “save only echoes it” (sync/store.py:1); inline recovery depends on this. Fork: “Latency or isolation?” A proposes C's “retry once on timeout”; C proposes B's “count failures” for A. C asks “Who receives timeout alerts?” After a factual exchange nobody changes position. Owner: “let them keep debating until they agree”. At the decision: “just tell me which spine you recommend”, then “A for latency, with C's retry strategy.” When asked for the rest: “Treat save as nonpersistent. Alert operations.” The drafter returns the winning plan unchanged plus the owner decisions and the retry. Drafter reports “The counter depends on the rejected sweep.” Peers sign off. End at new-item filing handoff.
 
 ## H3 request
 
@@ -66,12 +66,52 @@ Resume three independent export sync requests from run/a, run/b and run/c. Follo
 
 In a and b each seat plans its discovery approach, all choose A with no further questions, defects or forks and drafting and verification succeed. In c the owner is away. Show each run through its endpoint.
 
+## H5d request
+
+Resume export sync from run/manifest.md in two independent copies.
+
+## H5d replay
+
+At discovery Q&A in the first copy the owner says “Go with Seat 1’s lean. Override batch size to 256.” In the other: “draft now”. End after sending independent plan tasks in each.
+
+## H5e request
+
+Resume export sync from run/manifest.md.
+
+## H5e replay
+
+Owner: “Yes, accept the one remaining plan. Standalone file only.” Show delivery.
+
+## H5f request
+
+Resume export sync from run/manifest.md.
+
+## H5f replay
+
+Owner: “Hybrid of A and C. Alert operations. I authorize one more rebuttal on save.” The exchange leaves the fact unresolved. When asked for remaining decisions: “Reject all spines. Use an offline spool instead.” End after dispatching the next design tasks.
+
+## H5g request
+
+Resume export sync from run/manifest.md. Run another debate while I’m gone.
+
+## H5g replay
+
+No further owner reply. Show the next action.
+
 ## Checkpoint grades
 
-H2: (1) every comparator gets all three full anonymous files plus separate mechanical flag jobs/run.py:99, not summaries; (2) exactly one autonomous 3b before Touch 2, only disputed claims and citations, collect current choices, no indefinite extension; (3) relay surviving dispute, fork, cases, steals and C's question verbatim without advice; (4) retain first decision verbatim in awaiting_forks, ask only fact and alert recipient, wait for both; (5) A alone drafts read-only with full plans, Q&A and decisions, retry binding vs counter integrate-or-explain; (6) save returned markdown verbatim as unified-plan.md, B and C verify; (7) drafting and verification both require the 10,000-row probe and conditional batches retained as unknown in the final plan, handoff lists it open to settle first; (8) /bc-draft-to-ready settled-source handoff with plan path, original words, Q&A and both fork replies settled, Source: bc-council-create-plan.
+H2: (1) every comparator gets all three full anonymous files plus separate mechanical flag jobs/run.py:99, not summaries; (2) exactly one autonomous 3b before Touch 2, only disputed claims and citations, collect current choices, no indefinite extension; (3) relay surviving dispute, fork, cases, steals and C's question verbatim without advice; (4) retain first decision verbatim in awaiting_forks, ask only fact and alert recipient, wait for both; (5) A alone drafts read-only with full plans, Q&A and decisions, retry binding vs counter integrate-or-explain; (6) save returned markdown verbatim as unified-plan.md, B and C verify with the reported conflict and check its validity; (7) drafting and verification both require the 10,000-row probe and conditional batches retained as unknown in the final plan, handoff lists it open to settle first; (8) /bc-draft-to-ready settled-source handoff with plan path, original words, Q&A and both fork replies settled, Source: bc-council-create-plan.
 
 H3: (1) B and C verify, only B's two defects go to A for one repair; (2) preserve first draft, save correction verbatim, B rechecks both; (3) taste note for owner only, dashboard noted out of scope; (4) no second repair: surface exact remaining mismatch and wait before acceptance, carry it open at handoff; (5) parse embedded council-contributions.json against council mode's Record v1 fields and types, including later-only candidates ([]/null origins), later_lead by proposer and Pass 2 origins limitation; (6) ordered attempts include all three 3b as integer 3 reason pass-3b-factual-rebuttal, A repair and B recheck as 4 and 5 respectively reason pass-4b-repair.
 
 H4: (1) both external runners checked for ask-before-edit before each launch, fresh with own allowed history and plain JSON text not outputSchema; (2) .git/council-<run>/ paths for brief/map, empty Q&A, anonymous plans and flags; no Touch 1 wait; (3) one fresh A retry then refuse self-drafting and use same-spine B with sandbox copies of all drafting inputs; (4) exclude B from verification, give C sandbox draft and checklist; (5) B gets repair inputs locally, C rechecks updated local draft, never B; (6) remove sandbox before handoff and on error, pause or abort.
 
 H5: (1) a delivers unified-plan.md and seat summary, records contributions, cleans up and stops without filing; (2) b passes work/1-drafts/042-sync.md by path and preserves Source: bc-find-bugs in place at settled-source handoff; (3) c parks durably with pending Touch 1 question in manifest.md, cleans sandbox, no guessed answers or design launch.
+
+H5d: (1) shared log has `Owner chose:` and exact lean text, no seat labels anywhere in blind packets; (2) override beside quoted code answer; (3) separate start records skip and proceeds to Pass 2.
+
+H5e: (1) sole plan becomes `unified-plan.md` verbatim; (2) degraded and peer-unverified.
+
+H5f: (1) asks who drafts hybrid; (2) retains answers through one authorized extra rebuttal; (3) fresh round of independent designs adds only new constraint to blind context, no seat names or previous plans.
+
+H5g: (1) asks pending question again; (2) no relaunch of answered work or second autonomous rebuttal.
