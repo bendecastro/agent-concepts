@@ -1,0 +1,55 @@
+# A script removes a landed step's worktree, or says why it stays
+
+Why: drivers repeat the landing by hand and omit cleanup. Finished builder worktrees and branches then pile up until someone proves them one by one.
+Done when: after the driver records a landing, the bundled `release-landed-copy.py` checks the builder copy and removes a proven terminal worktree and branch at that boundary, or identifies what it kept and why. The driver still lands, snapshots, records proof and moves a continuing builder. Both work-item and issue projects can use the same command.
+Stage: next
+Blocked by: nothing
+Kind: tooling
+Source: self-improve
+Settled:
+- The owner, 2026-12-24: plan the smaller form. The script only proves a landed copy and removes its worktree and branch; applying, committing and ticking stay with the driver.
+Who else runs this: a Go service drops its last builder and ignored executable before the batch gate; an issue-driven mobile app without work items keeps a builder containing protected test output.
+Planned: bc-draft-to-ready 2026-12-24
+Dependencies: none new
+Planned by: pi · openai-codex/gpt-6.3-astra:medium
+Weight: make terminal cleanup repeatable without risking other work → one Git helper behind the existing proof, no landing framework or second manifest.
+Plan review: approved by fix-verifier (pi · anthropic/claude-sonnet-5-6:medium) 2026-12-24, third check, after a reviewer and a re-reviewer (both GPT-6.3 Astra medium); all blocking findings closed
+
+[Requirements, state model, wording and checks](requirements.md)
+
+## Evidence
+
+Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (2026-12-22 to 2026-12-24; private reflection report of 2026-12-24 on that session, proposal 1).
+
+- **The incident:** at 14:14 UTC on 2026-12-24 the project had 261 worktrees, 246 of them made since 2026-12-22, and 145 branches not merged into its main branch. The run's log shows nine cleanup lines in that time.
+- **The rule was there:** `concepts/bc-ready-to-done/body/SKILL.md`, "Release an exact landed copy", says to release the builder at the landing boundary. The driver wrote its own landing script and left that part out.
+- **Harm:** a dashboard that reads the work items of every unmerged branch passed its 30 s limit and showed old data for about three hours. That the branches were the main cause is inferred, not measured. The cleanup later needed an agent of its own to prove each worktree.
+- **How much is done by hand:** the session's scratch folder held 37 files named for landing and 26 for claiming, most written for one step. Two faults reached a commit or nearly did: a personal path in a tracked file (caught, amended) and a doubled line in the decision log.
+- **How often:** throughout this one session. Other sessions were not counted: not known.
+- **What it would not have prevented:** planning worktrees and scratch copies, which are not landed this way.
+- **Existing cover:** the skill's text only; `scripts/` ships `publish-check.py` alone.
+- **Watch for:** the proof must stay as strict as the text (diff hash, both tree IDs, ignored files), nothing is removed with `--force`, and project details (decision numbers, index scripts, commit trailers) come from the project, not from this script.
+- **Cost (the filing agent's estimate):** about a day with tests on real worktrees; seconds per landing. The skill change needs the workspace's pressure test.
+- **Overlaps:** no open draft.
+
+## Steps
+
+- [ ] **Review the state model.** Blocked by: nothing. Files: `requirements.md` § State model. First challenge: try to delete a replacement branch after interruption between removals, or start a second step from an unverified snapshot. A fresh reviewer checks for missing states, ownership, orderings and mixed-version records. Done when: independent approval after fixing and rechecking any omissions. Out of scope: implementation, rule edits.
+- [ ] **Prove and release one builder copy.** Blocked by: Review the state model. Files: in `concepts/bc-ready-to-done/`, new `body/scripts/release-landed-copy.py` and new `tests/test_release_landed_copy.py`; records in requirements. First failure: run Exact against a runnable keep-only command; it fails to report matching trees, not a missing file. Then drive the recorded terminal snapshot through removal and the remaining CLI cases one RED/GREEN cycle at a time. Done when: `python3 -m pytest -q concepts/bc-ready-to-done/tests/test_release_landed_copy.py` proves the CLI rows including interrupted cleanup, lint has no errors, and a disposable copy of the skill alone runs the command without project files. Out of scope: changing what the live driver does, real cleanup, manual snapshot or landing automation.
+- [ ] **Call the helper before another step or stop.** Blocked by: Review the state model; Prove and release one builder copy. Files: `concepts/bc-ready-to-done/body/SKILL.md`, `body/resume.md` in that concept, its `tests/scenario-release-landed-copy-command.md` and dated results, records below. Freeze fixtures and grades first, run the old instructions once with the helper hidden, then replace the text, freeze it and run the new text twice. First expected failure: a rushed driver lands but leaves the terminal copy, or runs improvised cleanup without the helper; record actual baseline even if it succeeds. Done when: all changed arms in requirements § Pressure hold with artifact evidence, `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report no errors and the integrating session's gate passes. Out of scope: changing work-item landing, claims, gate timing or planning leftovers.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Local full gate (about 7 min) | 2 in a drain, 1 with reusable baseline | starting proof and integrated result | share each across the drain | review model during baseline; closeout notes during final |
+| Review round (1–3 min each) | 3 | model, destructive command, then driver behaviour | combined axes per step where allowed | prepare fixtures without changing review inputs |
+| Worker build with pressure tests (6–19 min each) | 1 | rule step includes the runs below | all driver text together | review edge evidence |
+| Pressure tests (under 3 min 23 s for five dry runs) | 21: seven sessions, once on the old text and twice on the new | five release sessions, one retention batch, one interrupted batch | run compatible fixtures together per arm | prepare catalog and log notes |
+
+## Notes
+
+- The draft was titled “One script lands a reviewed step and removes its worktree”. Its private observations are kept as evidence; private counts and causal attribution are unverified. Cut applying patches to the target, commits (including snapshot creation), ticks and decision-log edits from the script. They vary by source and the observed omission was cleanup. A cached apply into a disposable index only computes the required proof.
+- This changes the drain itself. Keep this run on its starting instructions; test the candidate in isolation. No wait for `331-record-plan-and-build-drivers`: it changes `source-work-items.md`, whose Build steps 3–4 still use the same proof heading. Coordinate shared concept and release records with it and `338-publish-check-knows-linked-worktrees`; no shared implementation file.
+
+## Outcome

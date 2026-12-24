@@ -1,18 +1,63 @@
 # Roll out the session-handoff scaffold upgrade to the owner's projects
 
-Why: `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs first" bullet and the `.bc-agent/.gitignore` that ignores `.bc-agent/handoffs/`. Ignoring stays safe through `bc-handoff`'s `.git/info/exclude` fallback, but a bare "continue" in those projects will not look for a waiting session handoff.
-Done when: each of the owner's scaffolded projects on this machine has `.bc-agent/.gitignore` with `handoffs/` and the "Session handoffs first" bullet in its root `AGENTS.md`, committed in that project under its own publish rules; projects on other machines are listed with how to apply the same upgrade.
+Why: `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs first" line and the `.bc-agent/.gitignore` that ignores `.bc-agent/handoffs/`. Ignoring stays safe through `bc-handoff`'s `.git/info/exclude` fallback, but a bare "continue" in those projects does not look for a waiting session handoff. Item 331 adds a second scaffold upgrade; doing both at once changes each project once.
+Done when: in each of the eight projects, the check commands of the two migration sections named below show nothing left to do, and the change is committed there under that project's own publish rules; the Outcome lists each project by position with its commit. A held project is not done: name it and the reason, and leave this item open.
 Stage: next
-Blocked by: 324-handoff-pickup-before-pipeline-work
+Blocked by: 331-record-plan-and-build-drivers
 Kind: docs
 Source: bc-draft-to-ready (owner grill 2026-12-22, Q10)
+Needs owner: start this item by name once 331 is done; a drain of this repository cannot land commits in other projects
 Settled:
 - The owner, 2026-12-22 (Q10): the scaffold adds the pieces and prints upgrade notes; rolling it out to the owner's repositories is its own work item, coordinating with whichever sessions are live in each.
-Open questions:
-- Which of the owner's scaffolded projects to include: the list found on one machine on 2026-12-22 is in the planning run's private manifest; the owner's other machines are unchecked. For bc-draft-to-ready.
+- The owner, 2026-12-24: the eight projects with commits that week, not the four learning projects; and it waits for 331.
+Planned: bc-draft-to-ready 2026-12-24
+Dependencies: none new
+Planned by: pi · anthropic/claude-opus-5-6:low
+Weight: "continue" finds a waiting handoff in the projects in use → two existing migrations applied by hand once per project. Rejected: an upgrade script (eight uses, and every root `AGENTS.md` differs), and all other migrations (report them, do not apply them).
+Plan review: approved by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium) 2026-12-24, second check, after a reviewer (GPT-6.3 Astra medium); all blocking findings closed
+
+## Requirements
+
+- **Which projects:** exactly the eight the owner chose on 2026-12-24. Their names, in alphabetical order, are in the private planning manifest of run `2026-12-24-plan-all-drafts`, § Projects for 325, on `omarchy`. Hold a project that is missing or has moved, and ask; never put another in its place.
+- **What:** two sections of `concepts/bc-setup-project/body/MIGRATIONS.md`: "Session handoffs", and the one 331 adds for the driver lines. Follow each section's own check and steps.
+- **State seen on 2026-12-24:** all eight have a root `AGENTS.md`, none has `.bc-agent/.gitignore`, and none ignores `.bc-agent/handoffs/`.
+- **Other machines:** every scaffolded project found that day on the owner’s two other machines is also on `omarchy`, so nothing is edited there. One of the eight has no git remote on `omarchy`, and its copies elsewhere were at an older commit. How they are updated is unknown: find out, and report it if they are not.
+
+### State model
+
+One project's checkout. Writers: this item, the project's own sessions, and an older or newer scaffold. Check each piece on its own (the line in the root `AGENTS.md`, the ignore file, and each piece 331's section names, such as the work-item template and the index script); one piece being there says nothing about the others.
+
+| Pieces in the project | This item runs alone | Interrupted, then resumed | Another session changes the project meanwhile |
+| --- | --- | --- | --- |
+| None | Add all in one commit | Read the pieces again; finish from what is there | Agree files first; otherwise hold |
+| Some | Add only the missing ones | Same | Same; keep the other session's text |
+| All | Change nothing; record the commit that has them | Same | Same |
+| A piece is there but locally changed | Merge, keeping the project's own rules | Same | Hold if the two texts disagree |
+| The new index script rejects an existing work item | Do not install it; hold the project and name the item | Same | Same |
+| Committed on a side branch, not on main | Bring it onto main, then check there | Find the commit from the Outcome; do not write it again | Hold; keep the branch |
 
 ## Steps
 
-- [ ] 1. needs planning (bc-draft-to-ready)
+- [ ] **Review the state model.** Blocked by: 331-record-plan-and-build-drivers (whole item). A fresh reviewer checks the table against 331's migration section as it landed. Done when: approved after any fixes. Out of scope: editing projects.
+- [ ] **Upgrade the eight projects.** Blocked by: Review the state model.
+  - Per project: list live sessions and agree files with any session there; if it has uncommitted changes or a live drain, work in a worktree cut from its main branch, and hold the project if its session asks. Then apply the two sections, keep local changes to the rules, and run the project's work-index check and lint if it has them. Commit only these files, ask the publish check about the main checkout, and push only on a match whose conditions hold.
+  - One fresh reviewer reads all eight diffs together before any of them reaches a main branch.
+  - Work done in a worktree counts only once it is on the project's main branch and the checks pass there. If that would disturb local changes, keep the commit and hold the project.
+  - Test to see fail first: record each section's check and the work-index result before the change; a missing piece is reported as missing.
+  - Done when: after the change both checks report nothing to do in every project, `git check-ignore -q .bc-agent/handoffs/active/x` succeeds, and `python3 .bc-agent/scripts/work_index.py --check` exits 0 or fails only as it did before the change (compare both outputs).
+  - Out of scope: other migrations a rerun of setup reports (list them in the Outcome), the learning projects, and writing driver lines into old items.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Review round (1–3 min each) | 2 | the table, then small, near-identical diffs | all eight projects | read each project's pieces |
+
+Any slow check a project requires before a push runs once there; its time is unknown here.
+
+## Notes
+
+- Project names stay out of this public file; the Outcome gives positions in alphabetical order.
+- The plan stays in work-drafts although it is complete: work-ready would let a drain take it, and a drain lands diffs only in its own repository.
 
 ## Outcome

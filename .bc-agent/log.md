@@ -3841,3 +3841,6 @@ Every creation row holds 2/2 on the final wording, so the skill is linked on the
 
 ## [2026-12-24] implement | the gate fails when git lists no test files
 With a configured test command an empty list left no file to miss, so the gate passed without a test. It now stops at the list, before any check, also without the setting.
+
+## [2026-12-24] ingest | Plan every open draft
+Planned 335, 336, 338, 339 and 340 and moved them to work-ready; split the gate half of 335 into the new 341. 325 is planned too but stays a draft: it changes other projects, waits for 331 and is started by the owner by name. Independent plan reviews found blocking gaps in six of the seven plans; all are closed.
