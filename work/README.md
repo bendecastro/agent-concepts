@@ -25,9 +25,9 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | ready | — | — | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
-| 2 | [332-council-brief-collects-all-owner-prompts](1-ready/332-council-brief-collects-all-owner-prompts.md) | ready | — | 333-council-create-plan-skill | today `bc-council-mode` Protocol step 1 (and `bc-council-chain` § 3) quotes only the single triggering message as the owner's words. | 0/1 |
-| 3 | [333-council-create-plan-skill](1-ready/333-council-create-plan-skill/plan.md) | ready | [332-council-brief-collects-all-owner-prompts](1-ready/332-council-brief-collects-all-owner-prompts.md) | — | `bc-council-challenge-plan` attacks an already-written plan after one agent has anchored the architecture, and forbids the council from writing plans. | 0/4 |
+| 1 | [332-council-brief-collects-all-owner-prompts](2-active/332-council-brief-collects-all-owner-prompts.md) | active | — | 333-council-create-plan-skill | today `bc-council-mode` Protocol step 1 (and `bc-council-chain` § 3) quotes only the single triggering message as the owner's words. | 0/1 |
+| 2 | [333-council-create-plan-skill](2-active/333-council-create-plan-skill/plan.md) | active | [332-council-brief-collects-all-owner-prompts](2-active/332-council-brief-collects-all-owner-prompts.md) | — | `bc-council-challenge-plan` attacks an already-written plan after one agent has anchored the architecture, and forbids the council from writing plans. | 0/4 |
+| 3 | [331-record-plan-and-build-drivers](1-ready/331-record-plan-and-build-drivers/plan.md) | ready | — | — | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
 | 4 | [335-test-audit-asks-why-a-check-is-slow](1-drafts/335-test-audit-asks-why-a-check-is-slow.md) | draft | — | — | `bc-audit-tests-and-ci` measures how much each check costs and how often it runs, but not why a check is slow or what the whole run waits for. | 0/1 |
 | 5 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
 
