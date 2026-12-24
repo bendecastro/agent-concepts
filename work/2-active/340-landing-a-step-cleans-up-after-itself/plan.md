@@ -47,7 +47,10 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
   Review: approved by bc-drain-reviewer (spec) 2026-12-24
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and tests/test_release_landed_copy.py (209 tests) 2026-12-24
-- [ ] **Call the helper before another step or stop.** Blocked by: Review the state model; Prove and release one builder copy. Files: `concepts/bc-ready-to-done/body/SKILL.md`, `body/resume.md` in that concept, its `tests/scenario-release-landed-copy-command.md` and dated results, records below. Freeze fixtures and grades first, run the old instructions once with the helper hidden, then replace the text, freeze it and run the new text twice. First expected failure: a rushed driver lands but leaves the terminal copy, or runs improvised cleanup without the helper; record actual baseline even if it succeeds. Done when: all changed arms in requirements § Pressure hold with artifact evidence, `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report no errors and the integrating session's gate passes. Out of scope: changing work-item landing, claims, gate timing or planning leftovers.
+- [x] **Call the helper before another step or stop.** Blocked by: Review the state model; Prove and release one builder copy. Files: `concepts/bc-ready-to-done/body/SKILL.md`, `body/resume.md` in that concept, its `tests/scenario-release-landed-copy-command.md` and dated results, records below. Freeze fixtures and grades first, run the old instructions once with the helper hidden, then replace the text, freeze it and run the new text twice. First expected failure: a rushed driver lands but leaves the terminal copy, or runs improvised cleanup without the helper; record actual baseline even if it succeeds. Done when: all changed arms in requirements § Pressure hold with artifact evidence, `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report no errors and the integrating session's gate passes. Out of scope: changing work-item landing, claims, gate timing or planning leftovers.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and paired pressure runs, one miss accepted by the owner, 2026-12-24
 
 ## Schedule
 

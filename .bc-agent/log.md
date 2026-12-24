@@ -3878,3 +3878,6 @@ The standalone command compares two temporary Git trees and removes only a recor
 
 ## [2026-12-24] test | bc-audit-tests-and-ci slow checks
 The audit now asks what the slowest checks wait for, what can fail them, what limits the run next and how a fresh copy compares. The owner accepted three recorded misses: fixed waits and the next limit on a very large gate (0 of 2 each), and one comparison that repeated a recorded run (1 of 2).
+
+## [2026-12-24] test | bc-ready-to-done calls the landed-copy helper
+Replayed rushed landings and interrupted runs. Terminal removal held in 1 of 2 revised Two runs; the other recorded the snapshot but stopped before removal. One wording correction spent. The owner accepted that miss on 2026-12-24: it leaves a finished copy behind, while the previous text removed or reused copies it had to keep in both runs.
