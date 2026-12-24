@@ -25,6 +25,8 @@ and `bc-ready-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
 
+**2026-12-24 — Planning attribution contract (`331-record-plan-and-build-drivers`).** The new edge to `bc-setup-project` concerns the launcher's run, not the planner's: `Plan driver:` takes one run in the work index format. The packet instruction and its pressure test belong to step 4. No other edge changes: run storage, recovery and existing packet consumers are unchanged.
+
 **2026-12-22 — `pi.md` is for pi-subagents 0.91.0 or later (item `327-public-skills-match-pi-subagents-0-91`).** The owner chose 0.91 only: showing two versions doubles every call for a version nobody installs fresh. The old `options.timeoutMs` shape was refused in a stranger run. Reading 0.91.0's source also corrected two facts: background runs in an interactive session have no default deadline, and a workflow's own ID cannot be interrupted, so a stalled workflow child is interrupted by its own run ID. The error for that last case advises stopping, which would make the run impossible to resume, so the text warns against it.
 
 2026-12-22, after the [live probe](tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md): a child of an ended workflow is resumed by its own run ID, because 0.91.0 refused the documented form (the workflow's ID with `index`). The text also names the sign to wait for, `State: paused`, and the case with nothing to resume, because the probe's first resumes failed on both.

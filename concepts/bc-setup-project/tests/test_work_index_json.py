@@ -45,7 +45,7 @@ def fixture(root):
         "work/0-ideas.md": "# Ideas\n",
         ".bc-agent/AGENTS.md": AGENTS,
         "work/2-active/025-dashboard-data/plan.md": ACTIVE,
-        "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\nBuilt by: pi · anthropic/claude-opus-5-5:low\nPlanned by: antigravity · Gemini 4 Neon (High)\nReviewed by: codex · openai-codex/gpt-6.1-terra:high\n",
+        "work/1-planned/030-waiting.md": "# Waiting\n\nWhy: w.\nBlocked by: nothing\nWaiting on owner: which colour?\nNeeds owner: approve the colours once drafted.\nChanges UI: new colour picker in settings.\nPlan driver: self\nBuild driver: pi · anthropic/claude-opus-5-6:medium\nBuilt by: pi · anthropic/claude-opus-5-5:low\nPlanned by: antigravity · gemini-4-neon:high\nReviewed by: codex · openai-codex/gpt-6.1-terra:high\n",
         "work/3-done/2026-11/001-base/plan.md": DONE,
         "work/4-dropped/2026-11/002-gone.md": "# Gone\n\nWhy: g.\n\n## Outcome\n\nNot needed.\n",
     }
@@ -82,6 +82,7 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
             "blocked_by": "001-base", "kind": "feature", "needs_owner": None, "changes_ui": None, "source": "bc-plan-to-pipeline",
             "planned": "bc-plan-to-pipeline 2026-11-25", "ready_for_agent": "yes", "waiting_on_owner": None,
             "replanning": None, "rounds": None, "held_by": None,
+            "plan_driver": None, "build_driver": None,
             "built_by": None, "planned_by": None, "reviewed_by": None, "issue": None, "extra": {},
         },
         "steps": [
@@ -101,8 +102,10 @@ def test_json_prints_every_item_with_header_steps_and_outcome(tmp_path):
     assert data["items"][0]["header"]["waiting_on_owner"] == "which colour?"
     assert data["items"][0]["header"]["needs_owner"] == "approve the colours once drafted."
     assert data["items"][0]["header"]["changes_ui"] == "new colour picker in settings."
+    assert data["items"][0]["header"]["plan_driver"] == "self"
+    assert data["items"][0]["header"]["build_driver"] == "pi · anthropic/claude-opus-5-6:medium"
     assert data["items"][0]["header"]["built_by"] == "pi · anthropic/claude-opus-5-5:low"
-    assert data["items"][0]["header"]["planned_by"] == "antigravity · Gemini 4 Neon (High)"
+    assert data["items"][0]["header"]["planned_by"] == "antigravity · gemini-4-neon:high"
     assert data["items"][0]["header"]["reviewed_by"] == "codex · openai-codex/gpt-6.1-terra:high"
 
 
@@ -1449,3 +1452,24 @@ def test_sequence_raw_edit(tmp_path, capsys, vector, path, replacement, status):
     seq = project_run(work, capsys)
     assert seq['status'] == status and seq['diagnostics'] and seq['steps'] == []
     assert seq['progress'] is None and seq['plan'] is None
+
+
+def test_attribution_uses_first_header_value_only(tmp_path):
+    fixture(tmp_path)
+    labels = ("Plan driver", "Planned by", "Build driver", "Built by", "Reviewed by")
+    expected = {}
+    for label in labels:
+        for lines, value in ((f"## Notes\n{label}: bad value", None), (f"{label}:  \n", None),
+                             (f"{label}: Model\n{label}: other", "Model"),
+                             (f"{label}: Model \n## Notes\n{label}: bad value", "Model")):
+            name = f"{100 + len(expected)}-sample"
+            (tmp_path / f"work/2-active/{name}.md").write_text(f"# Sample\n{lines}\n")
+            expected[name] = {key: value if key == label else None for key in labels}
+    data = json.loads(run(tmp_path, "--json", "--no-history").stdout)
+    for sample in data["items"]:
+        if sample["name"] in expected:
+            header = sample["header"]
+            assert header["extra"] == {}
+            for label, value in expected.pop(sample["name"]).items():
+                assert header[label.lower().replace(" ", "_")] == value
+    assert not expected

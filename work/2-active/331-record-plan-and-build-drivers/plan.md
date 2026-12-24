@@ -9,6 +9,8 @@ Done when:
 - `python3 scripts/lint.py` reports 0 ERROR and the full gate passes on the integrated tree.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: 324-handoff-pickup-before-pipeline-work
 Kind: feature
 Source: bc-draft-to-ready
@@ -31,12 +33,15 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: approved by bc-drain-reviewer 2026-12-24
   Gate: pass no code gate needed at fbd0e34b 2026-12-24
 
-- [ ] 2. **The checker reads the driver lines.** Blocked by: Review the state model. Requirements § Checker, § This repository's malformed lines.
+- [x] 2. **The checker reads the driver lines.** Blocked by: Review the state model. Requirements § Checker, § This repository's malformed lines.
   - Files: `concepts/bc-setup-project/body/work_index.py`, its byte-identical copy `.bc-agent/scripts/work_index.py` (lint compares them), and `concepts/bc-setup-project/body/work-data.md`. Records: requirements § Records.
   - Tests to see fail first, in `concepts/bc-setup-project/tests/`: the rows of requirements § Checker tests, in `test_work_index.py`, `test_work_index_json.py` and `test_work_index_replanning.py`.
   - Before this step's builder starts, the driver corrects items 287, 288 and 321 (requirements § This repository's malformed lines) in its own commit. The corrected lines also pass today's script, so this order never breaks `--check`. The builder edits nothing in `work/` except this step's tick and the regenerated index. Why: a builder's diff may not change anything else in the work folders, and the landing check stops on one that does.
   - Done when: the new tests fail on the old script and pass on the new one; every `test_work_index*.py` file passes; `python3 .bc-agent/scripts/work_index.py --check` exits 0 here; `python3 scripts/lint.py` reports 0 ERROR.
   - Out of scope: any rule or template text; `format_version` (new fields do not change it, `work-data.md:8`); an error for repeated lines.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and the work-index test files at 900bad6d 2026-12-24
 
 - [ ] 3. **Projects carry the lines and the rule.** Blocked by: Review the state model; The checker reads the driver lines; 324-handoff-pickup-before-pipeline-work (whole item). Requirements § Rule text, § Template.
   - Files: `concepts/bc-setup-project/body/scaffold.py` (the attribution rule and `WORK_ITEM`), `concepts/bc-setup-project/body/MIGRATIONS.md`, this repository's `.bc-agent/AGENTS.md` and `.bc-agent/templates/work-item.md`, `scripts/tests/test_setup_work_item_rules.py`. Records: requirements § Records.

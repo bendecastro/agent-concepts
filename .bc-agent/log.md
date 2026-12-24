@@ -3851,3 +3851,6 @@ The previous proposals missed hangs. Asking for worked totals, including zero, p
 ## [2026-12-24] implement | Point gate setup to the visible validation template
 The original setup and review each caught partial and empty runs on both fixtures, so neither planned rule was added. The corrected pointer passed 2 of 2 installations per fixture.
 The unchanged review gave no explicit control verdict in 1 of 2 browser repeats and 2 of 2 service repeats. See each concept's `tests/pressure-full-gate-proof.md`.
+
+## [2026-12-24] implement | Work-index driver attribution
+Read plan and build drivers separately from workers. Check five header lines and warn about missing records without backfilling history. Targeted run: 458 tests passed (bc-setup-project/tests/driver-attribution-results-2026-12-24.md).

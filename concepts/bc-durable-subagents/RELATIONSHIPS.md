@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe runs, documented invocation (including a gate that offloads its own stages), long waits and worktree-removal rules have one home in bc-safe-runs; landing each completed worktree branch as its own merge or cherry-pick keeps its removal proof possible. The integrated-tree guide delegates invocation and the gate wait, and the entry keeps a one-line storage fallback for when the skill is not installed.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- depends on `bc-setup-project`'s contract — required, when launching a planner for a work item.
+  The planner packet's `Plan driver:` value uses the work-item checker's single-run format for the launching session.
+  Source: [CONCEPT.md](CONCEPT.md#design-decisions)
+
 ## Incoming
 
 - incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): loads this concept — required, when entry.

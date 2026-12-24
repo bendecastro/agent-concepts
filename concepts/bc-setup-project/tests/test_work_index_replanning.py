@@ -1,6 +1,7 @@
 """work_index.py `Replanning:` and `Rounds:` lines: Folder column state, the ready-line error, and --json fields."""
-from datetime import date
+from datetime import date, timedelta
 import json
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -127,3 +128,96 @@ def test_json_warnings_are_uncollapsed_and_keep_item_paths_without_history(tmp_p
         assert f"malformed {'Built by' if w['path'] == archived else 'Rounds'}: line" in w["message"]
         assert w["path"] not in w["message"]
     assert result.stderr == ""
+
+
+def test_attribution_errors_match_json_and_ignore_body_examples(tmp_path):
+    pairs = {"Plan driver": "Planned by", "Build driver": "Built by"}
+    files, errors = {}, {}
+
+    def case(lines, *bad):
+        path = f"2-active/{len(files):03d}-item.md"
+        files[f"work/{path}"] = plan(*lines)
+        if bad:
+            errors[path] = set(bad)
+
+    for label in (*pairs, *pairs.values(), "Reviewed by"):
+        case([f"## Notes\n{label}: bad value"])
+        case([f"{label}: model", f"{label}: bad value"], label)
+        for value in ("pi · self", "self:low", "pi · self:low"):
+            case([f"{label}: {value}"], label)
+        if label not in pairs:
+            case([f"{label}: self"], label)
+            continue
+        pair = pairs[label]
+        for credit in ("self", "pi · myself:low"):
+            case([f"{label}: {credit}", f"{pair}: pi · myself:low"])
+        case([f"{label}: self", f"{pair}: "], label, pair)
+        wrong = "Built by" if pair == "Planned by" else "Planned by"
+        for other in ("", f"{wrong}: model", f"## Notes\n{pair}: model"):
+            case([f"{label}: self", other], label)
+    fixture(tmp_path, files)
+    assert run(tmp_path).returncode == 0
+    check = run(tmp_path, "--check")
+    assert check.returncode == 1
+    result = run(tmp_path, "--json", "--no-history")
+    assert result.returncode == 0
+    for warning in json.loads(result.stdout)["warnings"]:
+        path, message = warning["path"], warning["message"]
+        label = message.removeprefix("malformed ").split(":")[0]
+        errors[path].remove(label)
+        assert warning["severity"] == "error" and f"malformed {label}:" in message
+        assert f"{path}: {message}" in check.stderr
+        if label in pairs:
+            assert all(word in message for word in ("self", "<model>", pairs[label]))
+    assert not any(errors.values())
+
+
+def test_missing_attribution_only_warns_for_new_ready_and_current_done(tmp_path):
+    start = date.fromisoformat(runpy.run_path(str(SCRIPT))["ATTRIBUTION_REQUIRED_FROM"])
+    month = date.today().strftime("%Y-%m")
+    done = f"3-done/{month}"
+    labels = ("Plan driver", "Planned by", "Build driver", "Built by", "Reviewed by")
+    files, expected = {}, {}
+    for folder in ("1-ready", done, "1-drafts", "1-shelved", "2-active", f"4-dropped/{month}", "3-done/2000-01"):
+        required = labels if folder == done else labels[:2]
+        for day in (None, -1, 0, 1):
+            for mask in range(1 << len(required)):
+                path = f"{folder}/{len(files):03d}-item.md"
+                present = [label for i, label in enumerate(required) if mask & (1 << i)]
+                lines = [f"{label}: model" for label in present]
+                if day is not None:
+                    lines.append(f"Planned: planner {start + timedelta(days=day)}")
+                files[f"work/{path}"] = plan("Dependencies: none new", *lines) + "Closed.\n"
+                if folder in ("1-ready", done) and day in (0, 1) and len(present) < len(required):
+                    expected[path] = set(required) - set(present)
+    files[f"work/{done}/999-map.md"] = plan("Kind: map", f"Planned: planner {start}") + "Closed.\n"
+    fixture(tmp_path, files)
+    assert run(tmp_path).returncode == 0
+    result = run(tmp_path, "--check", "--verbose")
+    assert result.returncode == 0, result.stderr
+    for line in result.stderr.splitlines():
+        if "missing attribution" in line:
+            path = line.split()[2]
+            assert {label for label in labels if label in line} == expected.pop(path)
+    assert not expected
+    assert json.loads(run(tmp_path, "--json", "--no-history").stdout)["warnings"] == []
+
+
+def test_missing_attribution_groups_mixed_legacy_ready_items(tmp_path):
+    start = runpy.run_path(str(SCRIPT))["ATTRIBUTION_REQUIRED_FROM"]
+    lines = (f"Planned: planner {start}", "Dependencies: none new", "Ready for agent: yes")
+    fixture(tmp_path, {"work/1-planned/001-one.md": plan(*lines, "Plan driver: model"),
+                       "work/1-planned/002-two.md": plan(*lines, "Planned by: model"),
+                       "work/2-active/003-three.md": plan(*lines),
+                       "work/1-planned/004-four.md": plan(*lines[:-1], "Ready for agent: no")})
+    for count, args in ((3, ()), (1, ()), (4, ("--verbose",))):
+        if count == 1:
+            (tmp_path / "work/1-planned/004-four.md").write_text(plan(*lines))
+        assert run(tmp_path).returncode == 0
+        result = run(tmp_path, "--check", *args)
+        assert result.returncode == 0, result.stderr
+        warnings = [line for line in result.stderr.splitlines() if "missing attribution" in line]
+        assert len(warnings) == count
+        if count == 1:
+            assert all(word in warnings[0] for word in ("001-one", "002-two", "003-three", "004-four",
+                                                       "Plan driver", "Planned by", "record", "leave"))

@@ -28,7 +28,7 @@ Otherwise the layout selects the version. New-layout projects default to version
 | `head` | full SHA of the checked-out Git commit, or `null` when unavailable or skipped; working-tree fields can include uncommitted changes | best-effort |
 | `branch` | current Git branch name, or `null` on a detached HEAD, outside Git, or with `--no-history` | best-effort |
 
-Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
+Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Plan driver:`, `Planned by:`, `Build driver:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
 
 With a `[closeout]` policy, each active item with all steps ticked gets the warning `close it now: later merges will make its review stale` if its latest `Review:` is approved and its end commit is an ancestor of or equal to a commit recorded as `Gate: pass <policy.full_gate>` in any item's step Notes. `--check` prints this warning once per covered item without collapsing it. `--no-history` skips it; `--check --no-history` also makes no Git calls and prints that the closeout evidence check was skipped.
 
@@ -243,7 +243,7 @@ Replay these item projections for `client:030-waiting` with a foreign-only wait.
 
 ## Header lines (`header`)
 
-Except for `extra`, each value is the text after the label on its line, trimmed, or `null` when the line is absent or empty. The values are the raw text, not validated; the non-JSON run of the script and `--check` validate open items.
+Except for `extra`, each value is the text after the label on its line, trimmed, or `null` when the line is absent or empty. Values stay raw even when diagnostics report an error. For the five attribution lines, only the first value before the first `## ` heading supplies the field. An empty line is malformed even though its value is `null`.
 
 | Field | Line | Reliability |
 |---|---|---|
@@ -261,9 +261,11 @@ Except for `extra`, each value is the text after the label on its line, trimmed,
 | `replanning` | `Replanning:` (the raw line; parsed in the item's `replanning` field) | best-effort |
 | `rounds` | `Rounds:` (the raw line; parsed in the item's `rounds` field) | best-effort |
 | `held_by` | `Held by:` (the raw line; parsed in the item's `held_by` field) | best-effort |
-| `built_by` | `Built by:` (`<harness> · <model>:<effort>`) | best-effort |
-| `planned_by` | `Planned by:` (`<harness> · <model>:<effort>`) | best-effort |
-| `reviewed_by` | `Reviewed by:` (`<harness> · <model>:<effort>`) | best-effort |
+| `plan_driver` | `Plan driver:` (run or `self` with `Planned by:`) | best-effort |
+| `planned_by` | `Planned by:` (run) | best-effort |
+| `build_driver` | `Build driver:` (run or `self` with `Built by:`) | best-effort |
+| `built_by` | `Built by:` (run) | best-effort |
+| `reviewed_by` | `Reviewed by:` (run) | best-effort |
 | `issue` | `Issue:` in the header block, as written (for example `#123`) | best-effort |
 | `extra` | object of unrecognized `Label: value` lines between the title and first `## ` heading; labels as written, first trimmed value per label, `{}` if none; excludes known header labels such as `Issue:` and `Dependencies:` | best-effort |
 
@@ -280,7 +282,7 @@ Except for `extra`, each value is the text after the label on its line, trimmed,
 
 ## Replanning and Rounds (`replanning`, `rounds`)
 
-`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (singular counts also parse; an omitted replan count means zero, and a trailing period or note in parentheses or square brackets is accepted). `--check` checks `Rounds:`, `Built by:`, and `Reviewed by:` in open items and both archives for the current month. The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
+`Replanning: <reason> — decides: owner|agent` marks an item whose plan is being redone; ready items move to drafts, while active items stay active, and the non-JSON run rejects this line in `1-ready/`. `Rounds: <n> blocking reviews, <m> replans` counts the item's blocking reviews and replans, cumulative across replans (singular counts also parse; an omitted replan count means zero, and a trailing period or note in parentheses or square brackets is accepted). `--check` and `--json` check `Rounds:`, `Plan driver:`, `Planned by:`, `Build driver:`, `Built by:`, and `Reviewed by:` in open items and both archives for the current month. Each attribution line names one run (`[<harness> · ]<model>[:<effort>]`); `self` means direct work, not a model. Only `--check` warns about missing attribution. Regenerating the index alone does not validate attribution. The project's `.bc-agent/AGENTS.md` work-item rules say who writes them and when.
 
 | Field | Source | Reliability |
 |---|---|---|
