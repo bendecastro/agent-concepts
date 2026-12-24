@@ -3,6 +3,7 @@
 Why: the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. A typical job hid waste and a possible unbounded bill.
 Done when: the first proposal of a design that costs money or waiting time shows both cost and elapsed time for one huge job, many tiny jobs and a hang, before the owner prompts for them. Paired pressure tests show the improvement over the old text and no extra work for a cost-free design.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: nothing
 Kind: concept
 Source: self-improve
