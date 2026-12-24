@@ -30,7 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [335-test-audit-asks-why-a-check-is-slow](2-active/335-test-audit-asks-why-a-check-is-slow.md) | active | — | — | A browser-extension audit measured time per check but missed where the gate could save time. | 0/1 |
 | 4 | [339-designs-show-three-awkward-cases](2-active/339-designs-show-three-awkward-cases.md) | active | — | — | the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. | 0/1 |
 | 5 | [341-gate-proves-every-test-ran](2-active/341-gate-proves-every-test-ran/plan.md) | active | — | — | A passing command concealed omitted files and even an empty test list. | 1/3 |
-| 6 | [340-landing-a-step-cleans-up-after-itself](2-active/340-landing-a-step-cleans-up-after-itself/plan.md) | active | — | — | drivers repeat the landing by hand and omit cleanup. | 0/3 |
+| 6 | [340-landing-a-step-cleans-up-after-itself](2-active/340-landing-a-step-cleans-up-after-itself/plan.md) | active, replanning | — | — | drivers repeat the landing by hand and omit cleanup. | 0/3 |
 | 7 | [336-plans-mark-unproven-assumptions](1-ready/336-plans-mark-unproven-assumptions/plan.md) | ready | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | — | a planner can turn an untested premise into a build instruction. | 0/2 |
 | 8 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
 

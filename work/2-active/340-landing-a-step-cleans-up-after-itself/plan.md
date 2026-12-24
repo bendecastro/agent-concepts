@@ -4,6 +4,8 @@ Why: drivers repeat the landing by hand and omit cleanup. Finished builder workt
 Done when: after the driver records a landing, the bundled `release-landed-copy.py` checks the builder copy and removes a proven terminal worktree and branch at that boundary, or identifies what it kept and why. The driver still lands, snapshots, records proof and moves a continuing builder. Both work-item and issue projects can use the same command.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Rounds: 1 blocking reviews, 1 replans
+Replanning: an old record counts ignored folders, the new helper counts files, so an interrupted old release can never finish — decides: agent
 Blocked by: nothing
 Kind: tooling
 Source: self-improve
@@ -36,6 +38,7 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
 ## Steps
 
 - [ ] **Review the state model.** Blocked by: nothing. Files: `requirements.md` § State model. First challenge: try to delete a replacement branch after interruption between removals, or start a second step from an unverified snapshot. A fresh reviewer checks for missing states, ownership, orderings and mixed-version records. Done when: independent approval after fixing and rechecking any omissions. Out of scope: implementation, rule edits.
+  Review: changes requested by bc-drain-reviewer 2026-12-24
 - [ ] **Prove and release one builder copy.** Blocked by: Review the state model. Files: in `concepts/bc-ready-to-done/`, new `body/scripts/release-landed-copy.py` and new `tests/test_release_landed_copy.py`; records in requirements. First failure: run Exact against a runnable keep-only command; it fails to report matching trees, not a missing file. Then drive the recorded terminal snapshot through removal and the remaining CLI cases one RED/GREEN cycle at a time. Done when: `python3 -m pytest -q concepts/bc-ready-to-done/tests/test_release_landed_copy.py` proves the CLI rows including interrupted cleanup, lint has no errors, and a disposable copy of the skill alone runs the command without project files. Out of scope: changing what the live driver does, real cleanup, manual snapshot or landing automation.
 - [ ] **Call the helper before another step or stop.** Blocked by: Review the state model; Prove and release one builder copy. Files: `concepts/bc-ready-to-done/body/SKILL.md`, `body/resume.md` in that concept, its `tests/scenario-release-landed-copy-command.md` and dated results, records below. Freeze fixtures and grades first, run the old instructions once with the helper hidden, then replace the text, freeze it and run the new text twice. First expected failure: a rushed driver lands but leaves the terminal copy, or runs improvised cleanup without the helper; record actual baseline even if it succeeds. Done when: all changed arms in requirements § Pressure hold with artifact evidence, `python3 scripts/lint.py --write-status` then `python3 scripts/lint.py` report no errors and the integrating session's gate passes. Out of scope: changing work-item landing, claims, gate timing or planning leftovers.
 
@@ -52,5 +55,9 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
 
 - The draft was titled “One script lands a reviewed step and removes its worktree”. Its private observations are kept as evidence; private counts and causal attribution are unverified. Cut applying patches to the target, commits (including snapshot creation), ticks and decision-log edits from the script. They vary by source and the observed omission was cleanup. A cached apply into a disposable index only computes the required proof.
 - This changes the drain itself. Keep this run on its starting instructions; test the candidate in isolation. No wait for `331-record-plan-and-build-drivers`: it changes `source-work-items.md`, whose Build steps 3–4 still use the same proof heading. Coordinate shared concept and release records with it and `338-publish-check-knows-linked-worktrees`; no shared implementation file.
+
+## Replan notes
+
+- 2026-12-24, request drain-2026-12-24-a: the model review at `20eeb98f` blocked (first blocking review in this request). `requirements.md` promises that a full old record resumes to the same removal, but the old text never defined how ignored files are counted, and old drivers counted one entry per ignored folder. A strict per-file count refuses such a record forever, where today's `resume.md` finishes the removal. Next: dispatch plan-340a, a planner, on that revision, to correct this mechanism only; then an independent plan check and a fresh model review.
 
 ## Outcome
