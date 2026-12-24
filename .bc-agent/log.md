@@ -3816,3 +3816,6 @@ Item 332: preview reconstructed requests before any run writes or scout, keep dr
 
 ## [2026-12-24] implement | Council plan creation and settled handoff
 Item 333 step 2: added the five-pass clerk protocol and packets, graph and settled-source producer. Home discovery and narrow Go dry runs each held twice on final text. Undeployed pending remaining pressure rows.
+
+## [2026-12-24] test | Council creation checkpoint scenarios
+Added H2–H5 dry-run fixtures and grades for convergence, repair, sandboxed fallback and exits. The export-limit probe stays open through handoff.
