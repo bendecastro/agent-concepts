@@ -55,6 +55,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 332-council-brief-collects-all-owner-prompts
 6. 333-council-create-plan-skill
 6. 335-test-audit-asks-why-a-check-is-slow
+6. 336-plans-mark-unproven-assumptions
 6. 325-roll-out-session-handoff-scaffold-upgrade
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
