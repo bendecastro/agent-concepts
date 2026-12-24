@@ -29,6 +29,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
+- incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): adapts this concept — required, when creation.
+  Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Pass 2 plans and Pass 3 steals replace newLeads.
+  Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
+
+- incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): loads this concept — required, when entry.
+  Reuse roster, opening, workflow and attempt capture.
+  Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
+
 - incoming from [bc-council-find-bugs](../bc-council-find-bugs/RELATIONSHIPS.md): loads this concept — required, when every council bug hunt.
   Briefing, launch, relay, resume and the pass cap have one home in bc-council-mode.
   Source: [bc-council-find-bugs/body/SKILL.md](../bc-council-find-bugs/body/SKILL.md)

@@ -101,6 +101,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Slicing runs in bc-draft-to-ready's settled-source mode with the grill answers passed as settled; depends on that mode's name and its open-questions-only grill.
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
+- incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): hands off to this concept — required, when the owner has not requested a standalone plan.
+  The unified plan, owner words, Q&A and decisions are settled input; investigations stay open.
+  Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
+
 - incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): loads this concept — required, when after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning.
   Runs bc-draft-to-ready in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
