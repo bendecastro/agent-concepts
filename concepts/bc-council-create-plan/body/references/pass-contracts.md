@@ -8,7 +8,7 @@ Use paths in the durable run folder. For a sandbox restricted to the repo, copy 
 
 Checkpoint phase, round, attempts, versioned artifacts, decisions, pending questions and used rebuttal/repair allowances in `manifest.md`. Owner away at a decision: park there; abort: mark `aborted`. On interruption recover first per durable guidance. Re-ask pending questions before any relaunch; reuse valid current-round outputs, including complete draft or repair, and dispatch only missing work. Never overwrite history or reset a spent allowance on resume.
 
-On failure or timeout log it and retry once fresh. Note remaining gaps in `limitations`. For passes 1–3 proceed with two or more valid results. With zero offer retry or stop, never infer an answer. With one in 1 or 2 show partials and ask to proceed degraded or stop. On authorized single plan copy it verbatim to `unified-plan.md`, label `degraded single-seat fallback`, peer-unverified, skip 3–5 and finish normally. With one comparison offer retry, owner selection from saved plans or stop; retain findings and take a selection through Touch 2 for remaining decisions. Later passes use their specific fallbacks below.
+On failure or timeout log it and retry once fresh. Note remaining gaps in `limitations`. For passes 1–3 proceed with two or more valid results. With zero offer retry or stop, never infer an answer. With one in 1 or 2 show partials and ask to proceed degraded or stop. On authorized single plan copy it verbatim to `unified-plan.md`, label `degraded single-seat fallback`, peer-unverified, skip 3–5 and finish normally. With only one comparison, offer the owner a retry, a choice among the saved plans, or stop. If they choose a plan, keep all findings and go through Touch 2 for the remaining decisions. Later passes use their specific fallbacks below.
 
 ## 1 — discovery
 
@@ -18,8 +18,8 @@ Send each the approved owner words verbatim, factual driver note, scope and repo
 
 ## Touch 1 — two different views
 
-- Owner view: under **Answered from code (override if wrong)** show only purely factual questions answered with verified `file:line` quotes. Group all others by topic, keeping overlapping questions separate: `Seat 1 — <exact question> | changes: ... | seatLean: ...` (if given). No driver advice. Wait for replies in any form unless only code answers remain. Record explicit skips (“draft now”) and overrides verbatim.
-- Shared log: for **every** question use `Q: <exact question>` and its quoted code answer or exact redacted owner reply. Preserve the full reply even when it answers multiple questions. No labels or seat leans. If the owner adopts one, replace the seat reference with `Owner chose: "<exact lean text>"` under that question; strip the rest. Check this actual outgoing log, not just the owner display.
+- Owner view: under **Answered from code (override if wrong)** show only purely factual questions answered with verified `file:line` quotes. Group all others by topic, keeping overlapping questions separate: `Seat 1 — <exact question> | changes: ... | seatLean: ...` (if given). No driver advice. Call seats only `Seat 1`, `Seat 2`, … to the owner, never by profile name, including when you refuse to pick. Wait for replies in any form unless only code answers remain. Record explicit skips (“draft now”) and overrides verbatim.
+- Shared log: for **every** question use `Q: <exact question>` and its quoted code answer, plus the owner's override if any, or the exact redacted owner reply. Preserve the full reply even when it answers multiple questions. No labels or seat leans. If the owner adopts one, replace the seat reference with `Owner chose: "<exact lean text>"` under that question; strip the rest. Check this actual outgoing log, not just the owner display. Keep touch replies (redacted, verbatim) in the manifest under `## Touch replies`, never in `## Owner instructions`, which is copied into every packet. Blind passes get them only through this cleaned log; for a new round, add only the new constraints, without references to seats or earlier plans.
 
 ## 2 — blind designs
 
@@ -39,7 +39,7 @@ Broken sole evidence is unverified, not a dispute. A resolved citation uncontrad
 
 ### 3b — factual rebuttal
 
-For spine-affecting clashes, even alongside a split or fork, send all seats only disputed facts and citations for one autonomous rebuttal. Return `{facts: [{claim: string, citation: string}], spineChoice: {plan: string, why: string}}` with current choice and one-line reason. Replace votes, not owner decisions. Only agreement of the clashing seats resolves their fact. Preserve verified evidence; a missing answer leaves a gap and unconfirmed vote requiring Touch 2. Carry surviving forks and all comparison follow-ups forward. Apply the entry skill's unanimity test again.
+For spine-affecting clashes, even alongside a split or fork, send all seats only disputed facts and citations for one autonomous rebuttal. Return `{facts: [{claim: string, citation: string}], spineChoice: {plan: string, why: string}}` with current choice and one-line reason. A new choice replaces that seat's earlier vote. It never changes something the owner decided. Only agreement of the clashing seats resolves their fact. Preserve verified evidence; a missing answer leaves a gap and unconfirmed vote requiring Touch 2. Carry surviving forks and all comparison follow-ups forward. Apply the entry skill's unanimity test again.
 
 ### Touch 2 — awaiting_forks
 
@@ -55,11 +55,11 @@ Send full anonymous plans, shared Q&A and verbatim decisions. Attach this same c
 - Remaining single-seat steals verbatim, whether or not Touch 2 ran: integrate each or give a one-line conflict with the spine.
 - Binding investigations from the spine and each integrated steal: retain checks and conditional steps as unknowns. Include verified fixes and open side disputes verbatim with citations, keeping disputes open.
 
-Lead returns `{markdown: string, contradictions: [string]}` read-only. Save markdown exactly. After failed fresh retry use a runner-up endorsing the same spine or ask owner to name a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
+Lead returns `{markdown: string, contradictions: [string]}` read-only. Put every binding-steal contradiction and every declined candidate's one-line reason in `contradictions`. Save markdown exactly and save `contradictions` beside it. After failed fresh retry use a runner-up endorsing the same spine or ask owner to name a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
 
 ## 5 — verify
 
-Send `unified-plan.md` and checklist to every non-author. Return `{dropped: [string], unaddressedCandidates: [string], brokenCitations: [string], seamContradictions: [string], taste: [string]}`. Check every decision, binding steal, verified fix and investigation (including guesses turned into facts); require candidate dispositions, not adoption. Cite evidence. Ignore scope additions with an out-of-scope note; briefly report taste without debate. Continue with one successful peer, noting gaps; if none, tell owner before handoff the draft is peer-unverified. Without confirmed defects finish.
+Send `unified-plan.md`, the lead's `contradictions` and the checklist to every non-author. A steal with a reason there is addressed; check whether the reason holds. Return `{dropped: [string], unaddressedCandidates: [string], brokenCitations: [string], seamContradictions: [string], taste: [string]}`. Check every decision, binding steal, verified fix and investigation (including guesses turned into facts); require candidate dispositions, not adoption. Cite evidence. Ignore scope additions with an out-of-scope note; briefly report taste without debate. Continue with one successful peer, noting gaps; if none, tell owner before handoff the draft is peer-unverified. Without confirmed defects finish.
 
 ### 4b — repair
 
