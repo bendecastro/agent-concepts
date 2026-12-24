@@ -39,12 +39,12 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
 | The new index script rejects an old item for a fact (unclear model, missing outcome) that the old script accepted | Do not install it; hold the project and name the item | Same | Same |
 | The old text a step replaces or inserts beside is absent | Add the whole attribution rule where that project keeps its work-item rules, and all five attribution lines to an existing template. No template: create none and record that piece as not applicable | Same | Same as Some |
 | Both scripts reject the same item | Install; the failure is not this change's | Same | Same |
-| The project's index script differs from every published version | Merge the driver changes into it by hand and keep its own parts; run both scripts' checks and the project's own index-script tests on the result: the tests pass as they did before | Same | Hold if its session is changing that script |
+| The project's index script differs from every published version | Merge the driver changes into it by hand and keep its own parts; run both scripts' checks and the project's own index-script tests on the result: the tests pass as they did before. Judge old items by the merged script: an error only the published one gives, because it lacks the project's own parts, is neither fixed nor a reason to hold | Same | Hold if its session is changing that script |
 | Committed on a side branch, not on main | Bring it onto main, then check there | Find the commit from the Outcome; do not write it again | Hold; keep the branch |
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: 331-record-plan-and-build-drivers (whole item). A fresh reviewer checks the table against 331's migration section as it landed. Done when: approved after any fixes. Out of scope: editing projects.
+- [x] **Review the state model.** Blocked by: 331-record-plan-and-build-drivers (whole item). A fresh reviewer checks the table against 331's migration section as it landed. Done when: approved after any fixes. Out of scope: editing projects.
 - [ ] **Upgrade the eight projects.** Blocked by: Review the state model.
   - Per project: list live sessions and agree files with any session there; if it has uncommitted changes or a live drain, work in a worktree cut from its main branch, and hold the project if its session asks. Then apply the two sections, keep local changes to the rules, and run the project's work-index check and lint if it has them. Commit only these files, ask the publish check about the main checkout, and push only on a match whose conditions hold.
   - One fresh reviewer reads all eight diffs together before any of them reaches a main branch.
@@ -63,7 +63,7 @@ Any slow check a project requires before a push runs once there; its time is unk
 
 ## Notes
 
-- State on 2026-12-24 at the start of the build: no project has any of the pieces. Seven have the published index script from 0.19.0, one has its own version of it. The new script rejects ten old items in three projects, all for the form of `Planned by:` (a harness written as a display name, a model written as a display name with the effort in brackets, or "corrected by" added to the line; three of the ten are in the project whose check takes 47 seconds); the table's rows for that are new. In one more project both scripts reject the same two items.
+- State on 2026-12-24 at the start of the build: no project has any of the pieces. Seven have the published index script from 0.19.0, one has its own version of it. The new script rejects ten old items in three projects, all for the form of `Planned by:` (a harness written as a display name, a model written as a display name with the effort in brackets, or "corrected by" added to the line; three of the ten are in the project whose check takes 47 seconds); the table's rows for that are new. The published script also rejects five done items in the project with its own version, on review evidence; that project's version accepts them. In one more project both scripts reject the same two items.
 - One project has a live drain landing commits; its part is prepared in a worktree and lands only when that drain agrees or has ended.
 
 - Project names stay out of this public file; the Outcome gives positions in alphabetical order.

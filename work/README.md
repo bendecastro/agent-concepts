@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [325-roll-out-session-handoff-scaffold-upgrade](2-active/325-roll-out-session-handoff-scaffold-upgrade.md) | active | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
+| 1 | [325-roll-out-session-handoff-scaffold-upgrade](2-active/325-roll-out-session-handoff-scaffold-upgrade.md) | active | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 1/2 |
 | 2 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | — | — | a planner can turn an untested premise into a build instruction. | — |
 
 - [Ideas](0-ideas.md): 54, no review recorded
