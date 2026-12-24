@@ -3864,3 +3864,7 @@ Pair launcher and worker lines in new projects and document how to upgrade witho
 ## [2026-12-24] implement | Report a jump in full-gate time
 Generated gates compare passing full runs across worktrees without changing the verdict. Timing held in 1 of 1 installation per fixture.
 The browser installation rejected a complete run with extra results. See `concepts/bc-setup-project/tests/pressure-full-gate-proof.md`.
+
+## [2026-12-24] test | First-plan driver attribution passes with one accepted gap
+P1/P2 delivered the driver in both initial changed runs but all six tasks credited it as planner. After naming both lines, P1, P2, P3 and unknown effort each passed both runs.
+P4, P6 and P7 passed 2 of 2 runs each. After one wording round P3 and P5 launched passed 2 of 2 runs each; P5 direct passed 1 of 2 runs. Unknown model left an orphan `self`; the owner accepted this gap, which the work index check rejects.

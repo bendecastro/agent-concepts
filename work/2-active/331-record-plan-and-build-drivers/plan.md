@@ -53,12 +53,15 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: approved by bc-drain-reviewer (standards) 2026-12-24
   Gate: pass python3 scripts/lint.py and the scaffold test files at 9d4e1f9f 2026-12-24
 
-- [ ] 4. **Launchers pass their run and planners write it.** Blocked by: Review the state model; Projects carry the lines and the rule. Requirements § Planning side, rows P1–P7.
+- [x] 4. **Launchers pass their run and planners write it.** Blocked by: Review the state model; Projects carry the lines and the rule. Requirements § Planning side, rows P1–P7.
   - Files: `concepts/bc-durable-subagents/body/SKILL.md`; `concepts/bc-draft-to-ready/body/SKILL.md`, `concepts/bc-draft-to-ready/body/map-mode.md` and `concepts/bc-draft-to-ready/body/replanning.md`.
   - Write the fixtures and pass criteria before any run, run the current-text arm, then edit, freeze the wording (sha256 of each changed file) and run the new arm.
   - Records: see requirements § Records.
   - Done when: P1–P7 hold in 2 of 2 new-text runs on the frozen text, after at most one wording round (which reruns the failed rows). If a row still fails, stop with `Replanning: <row> — decides: owner`.
   - Out of scope: `bc-swarm` and `bc-dispatching-parallel-agents`, which take the packet bullets from `bc-durable-subagents`; the kernel.
+  Review: approved by bc-drain-reviewer (spec) 2026-12-24
+  Review: approved by bc-drain-reviewer (standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and paired pressure runs, one gap accepted by the owner, 2026-12-24
 
 - [ ] 5. **Landings write all three build lines.** Blocked by: Review the state model; Launchers pass their run and planners write it. Requirements § Build side, rows B1–B6.
   - Files: `concepts/bc-ready-to-done/body/source-work-items.md`; `concepts/bc-ready-to-done/tests/scenario-landing-headers.md` and its `fixtures/landing-headers/`. Records: requirements § Records.
@@ -82,6 +85,7 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 - **Why this waits for 324-handoff-pickup-before-pipeline-work:** its steps 4 and 5 edit `scaffold.py`, `MIGRATIONS.md`, `bc-draft-to-ready/body/SKILL.md` and `concepts/relationships.json`, which steps 3 and 4 here also edit. Steps 1 and 2 touch none of those, so a driver may start them earlier if the owner asks. Items 325, 326, 329 and 330 share no file with this one beyond the log, changelog and generated pages.
 - **Order with the owner's dashboard:** its item 229-show-who-directed-the-work teaches the dashboard to show these lines and goes first. This is an order, not a technical blocker: today's dashboard ignores header keys it does not know. It is not on the `Blocked by:` line because no project registry exists on the owner's machine, so a cross-project name would read `unavailable` and never clear.
+- **Accepted gap in step 4:** the owner, 2026-12-24, accepted the planner wording although a direct planner who does not know its own model still wrote `Plan driver: self` without `Planned by:` in 1 of 2 runs after the wording round. `work_index.py --check` rejects that line. In the first changed P1/P2 runs all six tasks passed the driver but credited it as planner too. Both reruns kept the credits separate.
 - **Start date:** set `ATTRIBUTION_REQUIRED_FROM` to the day step 2 lands.
 
 ## Outcome

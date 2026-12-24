@@ -14,6 +14,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-council-create-plan` (Pi only): advisors propose plans independently, ask you to settle tradeoffs, then write and check a single plan. Request a standalone file or continue into `bc-draft-to-ready`.
 - `bc-setup-project`: the work index exposes plan and build drivers in JSON, checks all five attribution lines and warns about missing credits on newly planned ready and current-month done items. New projects get both driver lines and their writing rules; existing projects can follow the migration guide.
 - `bc-setup-project`: new full gates warn when a passing run takes at least 60 seconds and 25% longer than the last passing full run saved in the clone. The warning never fails the gate.
+- `bc-durable-subagents` passes the launcher’s run to first-time work-item planners. `bc-draft-to-ready` records it separately from the planner and preserves both credits on replans.
 
 ### Changed
 

@@ -105,6 +105,12 @@ Then add the shared bullets and the applicable scoped worker bullets:
   authority to exercise a grant of choice. If you hit a decision, return it with evidence and
   your recommended option (as `BLOCKED_NEEDS_HUMAN` with that recommendation where the workflow
   uses that status); only the parent applies a grant.
+- Skip `Plan driver:` entirely for reviews, replans and projects without work items
+  (including issue-only queues). For first plans and map slices, put your launch run
+  in the task: `Plan driver: <harness> · <model>:<effort>`. Omit unknown harness or
+  effort; omit the line if your model is unknown. Tell the planner: copy that line
+  to each item's `Plan driver:`; `Planned by:` is your own run as planner.
+  Why: the planner cannot infer who launched it.
 - If you are a worktree worker: immediately after each commit, append to the artifact
   `Commit: <full 40-hex SHA> <subject>` and `Branch: <exact branch>` on their own,
   start-of-line records. If you made no commit, write `Commit: none` and `Branch: none`.
