@@ -46,12 +46,17 @@ and says the bare start and the question are not earlier turns. SHA-256 after it
 | M5 reply to the question | 0/2 | 2/2 |
 | M1 preview | 2/2 | 2/2 |
 | M4 missing topic | 2/2 | 2/2 |
-| K-multi-1 chain preview | 2/2 | 2/2 |
+| K-multi-1 chain preview | 2/2 | 1/2 |
+
+The failed K-multi-1 run stopped for approval correctly but showed no Driver note, so the preview
+never said that “the package we talked about” is `internal/poller`. Both M5 passes copied the
+harness notes into the manifest and tasks, not the brief.
 
 M2, M3, K-multi-2, K-bare and K-schedule were not rerun: the changed sentences only cover a
 reply to that question.
 
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
-The scored M3 frozen runs used the clarified note; blind, current and the other rows used
-the original. No live dispatch tested.
+The scored M3 frozen runs used the clarified note; blind, current and the other first-round rows used
+the original. M5 and the second-round M1 and M4 runs also used the clarified note; K-multi-1, on
+the chain's Go fixture, used the original. M5 had no blind or current arm. No live dispatch tested.
