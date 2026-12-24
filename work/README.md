@@ -25,13 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [341-gate-proves-every-test-ran](2-active/341-gate-proves-every-test-ran/plan.md) | active | — | — | A passing command concealed omitted files and even an empty test list. | 3/3 |
-| 2 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | — | — | a planner can turn an untested premise into a build instruction. | — |
-| 3 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
+| 1 | [342-planners-mark-and-check-guesses](1-drafts/342-planners-mark-and-check-guesses/plan.md) | draft | — | — | a planner can turn an untested premise into a build instruction. | — |
+| 2 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/2 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 252
+- [Done](3-done/): 253
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->
