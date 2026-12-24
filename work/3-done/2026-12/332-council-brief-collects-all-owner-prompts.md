@@ -23,7 +23,6 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: every council receives all on-topic owner prompts verbatim without driver contamination → revise Protocol step 1 in `bc-council-mode`, move brief collection/preview ahead of § 2 and remove the single-message override in `bc-council-chain`, and extend the existing owner-words dry-run fixtures. Rejected: a separate transcript-scraping script or a new brief schema field (the parent already holds the session messages and Protocol step 1 is the single home for brief construction); speculative skip-preview escape hatches (no owner request and each adds untested ambiguity).
 State model: none, the brief is constructed in memory and written once per run by the parent alone (with at most one chat preview pause before any run folder, manifest, scout, or Pass 1 write); no shared, multi-writer, or persisted status state changes
 Plan review: approved by re-reviewer (antigravity · gemini-neon:xhigh) 2026-12-23, round 2 after reviewer (antigravity · gemini-neon:xhigh); all blocking findings closed
-Held by: pi 01a2a7bc since 2026-12-24 11:12 +00:00
 
 ## Requirements
 

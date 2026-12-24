@@ -22,7 +22,6 @@ Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: council-created plans with zero driver stain → one new Pi skill (`bc-council-create-plan`) reusing `bc-council-mode` and handing off to `bc-draft-to-ready` in settled-source mode, plus one handoff-list edit in `bc-draft-to-ready`. Rejected: rewriting `bc-council-challenge-plan` (attacking an existing plan is a distinct job); forcing plan creation into `bc-council-chain` (chain's 2-pass voting recipe forbids mid-run Q&A and full-plan peer exchange); Pass 2 follow-up Q&A side-state (Pass 3 `followUpQuestions` handles post-Pass-2 questions cleanly); shipping a `/council-plan` prompt alias before live runs show need.
 Plan review: approved by fix-verifier (antigravity · gemini-neon:xhigh) 2026-12-23, round 3 after reviewer and re-reviewer (antigravity · gemini-neon:xhigh); all blocking findings closed
-Held by: pi 01a2a7bc since 2026-12-24 11:12 +00:00
 
 Requirements, state model and tests: [requirements.md](requirements.md).
 
