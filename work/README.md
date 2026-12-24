@@ -26,7 +26,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [338-publish-check-knows-linked-worktrees](2-active/338-publish-check-knows-linked-worktrees.md) | active | — | — | a registered linked worktree outside the policy's folder gets a false ASK. | 0/1 |
-| 2 | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 0/6 |
+| 2 | [331-record-plan-and-build-drivers](2-active/331-record-plan-and-build-drivers/plan.md) | active | — | 325-roll-out-session-handoff-scaffold-upgrade, 336-plans-mark-unproven-assumptions | a work item names the agent that wrote the plan and the one that wrote the code, but not the session that launched them. | 1/6 |
 | 3 | [335-test-audit-asks-why-a-check-is-slow](2-active/335-test-audit-asks-why-a-check-is-slow.md) | active | — | — | A browser-extension audit measured time per check but missed where the gate could save time. | 0/1 |
 | 4 | [339-designs-show-three-awkward-cases](2-active/339-designs-show-three-awkward-cases.md) | active | — | — | the owner had to supply examples one at a time to see how long paid jobs would take and what they would cost. | 0/1 |
 | 5 | [341-gate-proves-every-test-ran](2-active/341-gate-proves-every-test-ran/plan.md) | active | — | — | A passing command concealed omitted files and even an empty test list. | 1/3 |

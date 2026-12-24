@@ -27,7 +27,9 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 ## Steps
 
-- [ ] 1. **Review the state model.** Blocked by: nothing in this item. A fresh reviewer, not the planner, checks requirements § State model for missing states, events, orderings and old/new version pairs. Done when the reviewer approves the tables, or its blocking findings are applied and a re-review approves. Out of scope: the rule wording, the checker's code.
+- [x] 1. **Review the state model.** Blocked by: nothing in this item. A fresh reviewer, not the planner, checks requirements § State model for missing states, events, orderings and old/new version pairs. Done when the reviewer approves the tables, or its blocking findings are applied and a re-review approves. Out of scope: the rule wording, the checker's code.
+  Review: approved by bc-drain-reviewer 2026-12-24
+  Gate: pass no code gate needed at fbd0e34b 2026-12-24
 
 - [ ] 2. **The checker reads the driver lines.** Blocked by: Review the state model. Requirements § Checker, § This repository's malformed lines.
   - Files: `concepts/bc-setup-project/body/work_index.py`, its byte-identical copy `.bc-agent/scripts/work_index.py` (lint compares them), and `concepts/bc-setup-project/body/work-data.md`. Records: requirements § Records.
