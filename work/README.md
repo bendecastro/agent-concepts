@@ -25,6 +25,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [343-publish-check-finds-its-own-yaml-reader](1-drafts/343-publish-check-finds-its-own-yaml-reader.md) | draft | — | — | `publish-check.py` needs PyYAML. | 0/1 |
+| 2 | [344-redesigns-start-from-the-real-screen](1-drafts/344-redesigns-start-from-the-real-screen.md) | draft | — | — | an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. | 0/1 |
 
 - [Ideas](0-ideas.md): 54, no review recorded
 - [Shelved](1-shelved/): 1
