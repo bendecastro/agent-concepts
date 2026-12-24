@@ -3827,3 +3827,6 @@ Clarified steal, repair and restart packets and verification attribution. Aligne
 
 ## [2026-12-24] implement | Document the council creation workflow
 Distinguished creating a plan from challenging one, documented council attribution and investigation ordering, and refreshed the catalog and Unreleased notes. Public registries still exclude the undeployed skill.
+
+## [2026-12-24] implement | Clarify council skips, verification events and investigation order
+An explicit skip starts independent planning with unanswered questions open. Verification defects stay on existing candidates. Settled investigations still require the state tables or none-line before slicing.
