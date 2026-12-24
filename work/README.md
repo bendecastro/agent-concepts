@@ -30,7 +30,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [335-test-audit-asks-why-a-check-is-slow](1-drafts/335-test-audit-asks-why-a-check-is-slow.md) | draft | — | — | `bc-audit-tests-and-ci` measures how much each check costs and how often it runs, but not why a check is slow or what the whole run waits for. | 0/1 |
 | 4 | [336-plans-mark-unproven-assumptions](1-drafts/336-plans-mark-unproven-assumptions.md) | draft | — | — | the planning skills handle a question the planner knows is open, but not a guess the planner has not noticed. | 0/1 |
 | 5 | [339-designs-show-three-awkward-cases](1-drafts/339-designs-show-three-awkward-cases.md) | draft | — | — | an agent showed designs for paid, shared machines that worked for the usual job. | 0/1 |
-| 6 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
+| 6 | [340-landing-a-step-cleans-up-after-itself](1-drafts/340-landing-a-step-cleans-up-after-itself.md) | draft | — | — | a drain lands dozens of steps, and each landing is a dozen commands typed or scripted by hand. | 0/1 |
+| 7 | [325-roll-out-session-handoff-scaffold-upgrade](1-drafts/325-roll-out-session-handoff-scaffold-upgrade.md) | draft | — | — | `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs f… | 0/1 |
 
 - [Ideas](0-ideas.md): 47, no review recorded
 - [Shelved](1-shelved/): 1
