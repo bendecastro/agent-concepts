@@ -14,8 +14,11 @@ read -r -a pytest_cmd <<< "${PYTEST_CMD:-python3 -m pytest}"
 # purpose (skills train on them), so they are never collected here. The split file at the
 # repository root names the same files; scripts/tests/test_offload_split.py fails when the two lists differ.
 # A read loop, not mapfile: macOS ships bash 3.2, which has no mapfile.
+# The list is read first, because bash drops the exit code of a `< <(...)`; grep fails on an empty list.
+listed="$(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')" ||
+  { echo "gate: git listed no test files, or failed" >&2; exit 1; }
 tests=()
-while IFS= read -r test; do tests+=("$test"); done < <(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')
+while IFS= read -r test; do tests+=("$test"); done <<< "$listed"
 if [ "${1:-}" = --list ]; then printf '%s\n' "${tests[@]}"; exit; fi
 
 # A clone may name its own command for the tests, for example one that runs them in pieces on several

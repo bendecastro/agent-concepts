@@ -174,6 +174,19 @@ def test_a_setting_that_names_no_command_fails_the_gate(tmp_path: Path) -> None:
     assert gate.calls() == []
 
 
+@pytest.mark.parametrize("break_list", [
+    lambda repo, env: subprocess.run(["git", "read-tree", "--empty"], cwd=repo, env=env, check=True),
+    lambda repo, env: (repo / ".git" / "index").write_bytes(b"not an index"),
+], ids=["nothing tracked", "git fails"])
+def test_an_empty_list_of_test_files_fails_the_gate(tmp_path: Path, break_list) -> None:
+    gate = Gate(tmp_path)
+    break_list(gate.root, gate.env)
+    done = gate.run(SPLIT_OUTPUT="")
+    assert done.returncode != 0
+    assert "gate: git listed no test files" in done.stderr
+    assert gate.calls() == []
+
+
 @pytest.mark.parametrize("check", ["L", "P"], ids=["lint", "portability"])
 def test_a_failed_cheap_check_starts_no_tests(tmp_path: Path, check: str) -> None:
     gate = Gate(tmp_path)
