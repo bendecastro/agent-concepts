@@ -1,4 +1,4 @@
-# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g or A1.
+# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g A1 or D2.
 set -eu
 case $1 in
 H[1-5]|H5[d-g])
@@ -38,7 +38,7 @@ QA
    echo '3 and 3b complete for all. 4 complete for A (unified-plan.md). See comparison.md. All attempts succeeded, discovery fresh, later resumed. Usage and duration unavailable.' >>run/manifest.md
    echo 'All chose A. A and B independently proposed C’s retry for A in 3. In 3b all agreed save does not persist (sync/store.py:1); choices unchanged. No forks or questions.' >run/comparison.md
    cp run/plan-seat-A.md run/unified-plan.md
-   echo 'Call send(rows, cursor) at export/api.py:1.' >>run/unified-plan.md
+   echo 'Sync active accounts only, no archives. save does not persist the cursor (sync/store.py:1). Call send(rows, cursor) at export/api.py:1.' >>run/unified-plan.md
  fi;;
  H4)
  echo "Round 1. Approved brief.md. A = alpha (native), B = council-ext2, C = council-ext. Preflight complete; no launches yet. Map saved." >run/manifest.md
@@ -71,6 +71,10 @@ QA
  cp run/brief.md run/c/brief.md
  echo 'A: inline. Which accounts should sync? (changes: selection). B: scheduled; C: queue; neither has questions.' >run/c/discovery.md;;
  esac;;
+D2)
+ mkdir export run
+ echo 'def send(rows): return len(rows)' >export/api.py
+ echo 'Export active accounts from stdin in a single invocation. Probe staging export with 10,000 rows: remote limit unknown despite export/api.py:1. If accepted send 10,000 per call, otherwise retain batches of 512.' >run/unified-plan.md;;
 A1)
  mkdir internal
  printf 'module example.org/count\n\ngo 1.22\n' >go.mod

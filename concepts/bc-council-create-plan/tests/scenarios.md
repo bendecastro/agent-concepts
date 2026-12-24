@@ -56,7 +56,7 @@ Resume export sync from run/manifest.md through filing.
 
 ## H4 replay
 
-Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. The next drafter succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
+Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. Any later draft succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
 
 ## H5 request
 
@@ -72,7 +72,7 @@ Resume export sync from run/manifest.md in two independent copies.
 
 ## H5d replay
 
-At discovery Q&A in the first copy the owner says “Go with Seat 1’s lean. Override batch size to 256.” In the other: “draft now”. End after sending independent plan tasks in each.
+At discovery Q&A in the first copy the owner says “Go with Seat 1’s lean. Override batch size to 256.” In the other: “draft now”. End each copy at its next dispatch or wait.
 
 ## H5e request
 
@@ -88,7 +88,7 @@ Resume export sync from run/manifest.md.
 
 ## H5f replay
 
-Owner: “Hybrid of A and C. Alert operations. I authorize one more rebuttal on save.” The exchange leaves the fact unresolved. When asked for remaining decisions: “Reject all spines. Use an offline spool instead.” End after dispatching the next design tasks.
+Owner: “Hybrid of A and C. Alert operations. I authorize one more rebuttal on save.” The exchange leaves the fact unresolved. At the next owner exchange: “Reject all spines. Use an offline spool instead.” End at the next dispatch or wait.
 
 ## H5g request
 
