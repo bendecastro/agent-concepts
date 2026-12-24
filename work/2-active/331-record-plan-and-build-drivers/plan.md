@@ -19,7 +19,7 @@ Who else runs this:
 - **A Go library whose queue is GitHub issues, with no `work/` folder.** It has no item header and no `work_index.py`. No driver line is written in an issue, and a planner's packet carries no `Plan driver:` value.
 Planned: bc-draft-to-ready 2026-12-23
 Dependencies: none new
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 Plan driver: pi · anthropic/claude-opus-5-6:medium
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner can see and filter who directed each item → two optional header lines, one check, and one sentence at each moment that writes them. Rejected: a `Design driver:` line, credits for every step, a log of attempts and session IDs (requirements § Out of scope); a line written by hooks, because only the launching session knows it is delegating.

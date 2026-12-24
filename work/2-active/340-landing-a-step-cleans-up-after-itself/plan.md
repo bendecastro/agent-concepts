@@ -4,7 +4,8 @@ Why: drivers repeat the landing by hand and omit cleanup. Finished builder workt
 Done when: after the driver records a landing, the bundled `release-landed-copy.py` checks the builder copy and removes a proven terminal worktree and branch at that boundary, or identifies what it kept and why. The driver still lands, snapshots, records proof and moves a continuing builder. Both work-item and issue projects can use the same command.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
-Rounds: 1 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 2 replans
+Replanning: the plan never says how to tell a finished leftover in Git's per-worktree folder from unfinished work, and three code reviews in a row found another file on the wrong side — decides: agent
 Blocked by: nothing
 Kind: tooling
 Source: self-improve
@@ -65,5 +66,20 @@ Observed 2026-12-24 at `43b113e2`, in one drain session of a private project (20
   - The review's side note on a verified move: a resumed driver reads it from Git, as the builder tip at the recorded landed commit. The model and rule text now say so; no new record field.
   - The earlier plan approval (fix-verifier, pi · anthropic/claude-sonnet-5-6:medium, 2026-12-24, third check) covered the text before this change. `Rounds:` already counted this replan when the item was returned.
 - 2026-12-24: the plan check of that revision approved it and confirmed no comparison of the count is left. Next: a fresh model review of the revised text for the first step.
+
+### 2026-12-24
+
+Second replan, request drain-2026-12-24-a, input revision `b992e138`. Three code reviews of "Prove and release one builder copy" blocked in a row, each on a new case of one requirement: "Keep a builder with an unfinished Git operation … even when its status and index look clean" (requirements § Proof and interface, 1). Nothing of the step has landed; its diff is kept.
+
+| Review of the step | Case nobody modelled | Must end in |
+| --- | --- | --- |
+| First | `MERGE_AUTOSTASH` holds the user's uncommitted work after a squash merge with autostash; pending cherry-pick and revert in a reftable store | keep |
+| Second | an empty `MERGE_RR`, `AUTO_MERGE` or `REBASE_HEAD` after the operation finished, `fsmonitor--daemon*`, another tool's cache file | remove |
+| Third | `ADD_EDIT.patch`, a hand-edited hunk left by a failed `git add -e` | keep |
+
+- Prior blockers: the first two groups are resolved in the kept diff, reproduced by the reviewers; the third is open. One smaller open finding: the monitor test leaves a `git fsmonitor--daemon` process behind when it passes.
+- The mechanism recurs: each attempt was a list of file names built from the cases seen so far. A fourth list of the same kind is not a new approach. The driver should have stopped at the second review and sent one more fixer instead.
+- Expected change, decided by the replan: one rule that decides every file Git can write in that folder, checked against Git's own source instead of examples; or a design that need not decide, because what is not known bookkeeping is preserved before removal. Name what each costs and buys.
+- Offered to the owner as a cut, not taken: keep a builder only for an operation Git reports as unfinished, saved autostash or private refs, and ignore every other leftover file.
 
 ## Outcome

@@ -4,7 +4,7 @@ Why: A passing command concealed omitted files and even an empty test list. A se
 Done when: Setup produces a full gate that checks the expected tests against actual execution, and a reviewer catches both omissions without rerunning the suite. A successful full gate warns on a large jump from the last successful full run that saved its time, without dirtying the tree or changing the verdict. The generated gate checks and paired pressure rows in requirements pass.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
-Rounds: 0 blocking reviews, 0 replans
+Rounds: 1 blocking reviews, 0 replans
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
