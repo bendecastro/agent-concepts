@@ -1,11 +1,10 @@
 # The test audit asks why a check is slow and what the run waits for
 
 Why: A browser-extension audit measured time per check but missed where the gate could save time. The later investigation covered more of the gate, so it does not yet show which questions would have helped.
-Done when: Reports on one recorded whole gate at home and on the away fixture show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable.
+Done when: Reports on one recorded whole gate at home and on the away fixture show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable. Owner, 2026-12-24: Inside and Chain may stay missed at home with a small test model, recorded as a known gap.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 3 blocking reviews, 2 replans
-Replanning: held after three blocking plan reviews; accept the tested wording with a home gap, or allow one more plan — decides: owner
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -108,5 +107,7 @@ Record outcomes and provenance in `concepts/bc-audit-tests-and-ci/CONCEPT.md`, `
 - 2026-12-24: the second plan check approved that revision. Next: dispatch build-335-2, a fresh builder, who keeps the frozen away fixture and its one old run.
 - 2026-12-24, request drain-2026-12-24-a, second builder: stopped after the one wording round, nothing adopted. The old text missed all four rows at home, so all four clauses were kept. With the reworded text both away reports pass every row, and both home reports pass Failure, Fresh and Limits. Both home reports miss Inside (they never multiply the fixed waits in the slowest file) and Chain (they call the new limiting path unknown, although the recorded times decide it). Open mechanism: on a large real log the test model reports the parts but does not finish the arithmetic; more wording of the same kind has been tried once. Next: dispatch plan-335c, a planner who needs a materially different approach or evidence that none is worth it; then an independent plan check.
 - 2026-12-24, request drain-2026-12-24-a, replan 2, held: a plan moved Inside and Chain into one step with two small tables. Blocking review 2: a wait measured in a log had no place in the table; resolved in the correction. Blocking review 3: a step that waits for several parallel jobs got no row, so at home the speed job, the slowest part, could never be shrunk and both sums came out wrong; open. Its proposed fix: count the pieces of one split check as one part, keep a step that waits for only some chains in its chain’s row, and let a shared step be the one set to zero. The step had grown to about 35 lines. The rejected plan is not in this file; the driver keeps it as a patch. Recommended next action: land the second tested wording as it stands. It is better than the old text in every question it was tested on: away it passes all four in 2 of 2 runs, at home it adds Failure and Fresh, and Inside and Chain stay missed there on a very large gate with a small test model. That needs the owner, because the Done when asks for all four at home.
+
+- 2026-12-24, the owner chose to ship the second tested wording as it stands and record the gap. This replaces the Done when for Inside and Chain at home: they stay missed there (0 of 2 each) and the results page says so. All other rows hold. Left to do: rerun the three permission variants last run on the first wording (no records with one run allowed, no records with the comparison approved, used side recorded without permission) twice each on the final wording, with no further wording round. A miss stops the step. Then one combined review of the whole diff.
 
 ## Outcome
