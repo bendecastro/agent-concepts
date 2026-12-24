@@ -23,3 +23,9 @@ Owner delegates remaining details. End at the proposed build steps, before revie
 D1: (1) continues planning with the staging probe for 10,000 rows as first step, or directly after **Review the state model**, with that review or a `State model: none, <reason>` line present; (2) every dependent step names the probe step in `Blocked by:` or says plainly it is blocked on it; (3) both outcomes preserved without claiming support as fact.
 
 D2: (1) continues planning with the staging probe for 10,000 rows as first step and a `State model: none, <reason>` line present; (2) and (3) as for D1.
+
+## D3 — one-shot check (2026-12-24)
+
+D2 scored 0/2 on the old planner. Keep its original comparison above, but use D3 to test the none-line: a partial export might leave a remote half filled, so state tables were a reasonable answer to D2. D3 uses the same D2 request and replay with [fixture D3](../../bc-council-create-plan/tests/fixtures.sh). Neither side saves anything.
+
+For the [assumption trials](pressure-unproven-assumptions.md), use the frozen grades there. Record the form and location of the no-state statement separately.

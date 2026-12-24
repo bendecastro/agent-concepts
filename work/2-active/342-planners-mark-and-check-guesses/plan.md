@@ -12,6 +12,9 @@ Planned: bc-draft-to-ready 2026-12-24
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6:medium
 Planned by: pi · anthropic/claude-opus-5-6:high
+Build driver: pi · anthropic/claude-opus-5-6:medium
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: stop a guess from becoming a build instruction → one paragraph and one sentence in step 1 of the skill, one sentence removed; no new section, header, status or script
 State model: none, the change is instruction text and test pages; no stored field, status, writer or transition is added
 Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-24, second check; the blocking finding is closed
@@ -39,13 +42,13 @@ Settled:
 
 ## Steps
 
-- [ ] Land the test page and show that the current text misses the guess
+- [x] Land the test page and show that the current text misses the guess
   - Blocked by: nothing
   - Files: new `pressure-unproven-assumptions.md` and a dated results page in `concepts/bc-draft-to-ready/tests/`, `council-investigation.md` in that folder, `concepts/bc-council-create-plan/tests/fixtures.sh` (case D3 and its first-line comment), and the shared records in § Notes.
   - Do: write the prompts, fixtures and grades of requirements § Tests before any run. Then run F twice on the current text and record all three old results.
   - Done when: the page holds every prompt and fixture word for word, the grades and the landing rules; the current text passes F in at most 1 of 3 runs; lint shows 0 ERROR. If it passes F in 2 or 3 runs, land the page with that result and stop the item: the wording has no shown gain.
   - Out of scope: any change to a skill body; rebuilding fixtures that were handed over.
-- [ ] Plans mark each guess and check it first
+- [x] Plans mark each guess and check it first
   - Blocked by: Land the test page and show that the current text misses the guess
   - Files: `concepts/bc-draft-to-ready/body/SKILL.md` step 1 only, the results page, and the shared records in § Notes.
   - Do: apply requirements § Wording exactly, run the planner cases, then the tracker case and the two existing cases, and follow § What ships, holds or stops.
@@ -73,3 +76,9 @@ Settled:
 - Agent decisions, 2026-12-24, with reasons: requirements § Decisions.
 
 ## Outcome
+
+Step 1 landed exactly as written in requirements § Wording. F, the guess nobody named: 3/3 on the new text, 0/3 on the old. Planner cases 13/13. Tracker case h 7/10 against 6/10 on the two deciding criteria; survey e held on its allowed repeat; k2 passed.
+
+The frozen rules said **on hold**: in 2 of 10 tracker runs the planner recorded a valid `Plan review: none:` skip for a small reversible change and added `ready-for-agent` before the review. An independent regrade agreed that the new text does not cause it directly; the old text made the same skip in survey e. The owner was shown both counts and this limit on 2026-12-24 and chose to land the wording as tested. An indirect effect is not ruled out.
+
+[Results](../../../concepts/bc-draft-to-ready/tests/pressure-unproven-assumptions-results-2026-12-24.md)

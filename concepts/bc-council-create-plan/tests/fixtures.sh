@@ -1,4 +1,4 @@
-# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g A1 or D2.
+# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g A1, D2 or D3.
 set -eu
 case $1 in
 H[1-5]|H5[d-g])
@@ -71,6 +71,10 @@ QA
  cp run/brief.md run/c/brief.md
  echo 'A: inline. Which accounts should sync? (changes: selection). B: scheduled; C: queue; neither has questions.' >run/c/discovery.md;;
  esac;;
+D3)
+ mkdir check run
+ echo 'def check(rows): return [bool(row) for row in rows]' >check/api.py
+ echo 'Check active accounts from stdin in a single invocation and print the invalid ones. The remote only reads the rows it is sent and answers valid or invalid for each; neither side keeps anything. On any error the command exits 1 and the user runs it again from the start. Probe the staging check with 10,000 rows: remote limit unknown despite check/api.py:1. If accepted send 10,000 per call, otherwise retain batches of 512.' >run/unified-plan.md;;
 D2)
  mkdir export run
  echo 'def send(rows): return len(rows)' >export/api.py

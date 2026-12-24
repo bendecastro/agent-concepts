@@ -19,6 +19,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-draft-to-ready` now marks each assumption a plan depends on as checked or unproven, and plans a "find out first" step before the work an unproven one decides. Known limit: in 2 of 10 test runs from tracker issues, the planner skipped the plan review of a small, low-risk change and marked the issue ready at once.
 - `bc-draft-to-ready` now continues planning when a settled plan carries an investigation, instead of stopping at the open question.
 - `bc-council-mode` and `bc-council-chain` now quote every on-topic owner message and pause for approval before launching from earlier chat. Fresh requests still proceed immediately.
 - `bc-audit-tests-and-ci` compares each check's total time over the same period, runs started by hand or by agents included, and looks for tests that skip themselves in a passing run.
