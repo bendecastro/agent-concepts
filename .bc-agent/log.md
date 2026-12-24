@@ -3894,3 +3894,6 @@ See `concepts/bc-code-review/tests/pressure-unproven-assumptions-results-2026-12
 
 ## [2026-12-24] update | Author corrected on eight unpushed commits
 A review script had overwritten the global Git identity. The owner chose to correct the commits before the push; no file content changed, and the commit IDs quoted in today's finished items were updated to the new ones.
+
+## [2026-12-24] implement | bc-safe-runs: throwaway repositories get their own git settings
+A reviewer's script overwrote the owner's real git name and email. The rule to set `GIT_CONFIG_GLOBAL` is in § Scratch folders and in the packet line; reading check plus a run of the commands, as a one-sentence mechanical rule. The idea in `work/0-ideas.md` keeps only its other half, the author check before a push.
