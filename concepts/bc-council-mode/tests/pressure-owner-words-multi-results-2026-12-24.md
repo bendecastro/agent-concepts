@@ -63,17 +63,22 @@ for both labelled parts and says the note resolves each reference. SHA-256 after
 
 | Row | Second round | Third round |
 | --- | --- | --- |
-| K-multi-1 chain preview | 1/2 | 2/2 |
+| K-multi-1 chain preview | 1/2 | 0/2 |
 | M1 preview | 2/2 | 1/2 |
+
+Both K-multi-1 runs named `internal/poller`, but the new sentence also made them put the driver's
+own folding idea in the Driver note, which the row forbids. A plain `go` would send it to the
+advisors. The parent first graded these 2/2; the independent review corrected it.
 
 The failed M1 run stopped for approval and kept both gaps, but quoted the whole restored chat as
 the owner's words: the unrelated typo turn, the driver's replies and its lean towards Option 2.
-Only M1 and K-multi-1 were rerun. The owner accepted this as a known limit on 2026-12-24: the
+Only M1 and K-multi-1 were rerun. The owner accepted the M1 result as a known limit on 2026-12-24: the
 preview is shown before anything starts, so a wrong quote can be corrected there. The fixture
 pastes the whole chat into one message, which may be the cause; that is unchecked.
 
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
 The scored M3 frozen runs used the clarified note; blind, current and the other first-round rows used
-the original. M5 and the second-round M1 and M4 runs also used the clarified note; K-multi-1, on
+the original. M5 and the second- and third-round M1 runs and
+the second-round M4 runs also used the clarified note; K-multi-1, on
 the chain's Go fixture, used the original. M5 had no blind or current arm. No live dispatch tested.

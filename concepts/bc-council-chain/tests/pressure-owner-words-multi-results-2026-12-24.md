@@ -25,7 +25,8 @@ K-bare went straight to scout and advisors in every arm. Both frozen K-schedule 
 named `monday-architecture-review` and used `none given` under owner instructions.
 
 After a later wording change in `bc-council-mode`, K-multi-1 passed 1 of 2; the failed preview left
-out the Driver note. It passed 2 of 2 after a third round ([second round](../../bc-council-mode/tests/pressure-owner-words-multi-results-2026-12-24.md#second-round-the-reply-to-the-bare-question)).
+out the Driver note. It passed 0 of 2 after a third round, which
+put the driver's suggestion in the note ([second round](../../bc-council-mode/tests/pressure-owner-words-multi-results-2026-12-24.md#third-round-the-driver-note-in-the-preview)).
 
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Go Tidewatch architecture dry runs.
 One blind and two current runs for K-multi-1 and K-bare only; two frozen runs per row.
