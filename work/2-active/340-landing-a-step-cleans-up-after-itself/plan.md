@@ -3,6 +3,7 @@
 Why: drivers repeat the landing by hand and omit cleanup. Finished builder worktrees and branches then pile up until someone proves them one by one.
 Done when: after the driver records a landing, the bundled `release-landed-copy.py` checks the builder copy and removes a proven terminal worktree and branch at that boundary, or identifies what it kept and why. The driver still lands, snapshots, records proof and moves a continuing builder. Both work-item and issue projects can use the same command.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: nothing
 Kind: tooling
 Source: self-improve
