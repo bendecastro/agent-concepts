@@ -1,7 +1,7 @@
 # Roll out the session-handoff scaffold upgrade to the owner's projects
 
 Why: `bc-setup-project` only adds missing files and never rewrites an existing root `AGENTS.md`, so projects scaffolded before item 324 lack its "Session handoffs first" line and the `.bc-agent/.gitignore` that ignores `.bc-agent/handoffs/`. Ignoring stays safe through `bc-handoff`'s `.git/info/exclude` fallback, but a bare "continue" in those projects does not look for a waiting session handoff. Item 331 adds a second scaffold upgrade; doing both at once changes each project once.
-Done when: in each of the eight projects, the check commands of the two migration sections named below show nothing left to do, and the change is committed there under that project's own publish rules; the Outcome lists each project by position with its commit. A held project is not done: name it and the reason, and leave this item open.
+Done when: in each of the eight projects, the check commands of the two migration sections named below show nothing left to do, each of the seven pieces is present or recorded in the Outcome as not applicable with its reason, and the change is committed there under that project's own publish rules; the Outcome lists each project by position with its commit. A held project is not done: name it and the reason, and leave this item open.
 Stage: next
 Blocked by: 331-record-plan-and-build-drivers
 Kind: docs
@@ -20,7 +20,8 @@ Plan review: approved by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium) 2
 ## Requirements
 
 - **Which projects:** exactly the eight the owner chose on 2026-12-24. Their names, in alphabetical order, are in the private planning manifest of run `2026-12-24-plan-all-drafts`, § Projects for 325, on `omarchy`. Hold a project that is missing or has moved, and ask; never put another in its place.
-- **What:** two sections of `concepts/bc-setup-project/body/MIGRATIONS.md`: "Session handoffs", and the one 331 adds for the driver lines. Follow each section's own check and steps.
+- **What:** two sections of `concepts/bc-setup-project/body/MIGRATIONS.md`: "Session handoffs", and the one 331 adds for the driver lines. Follow each section's own check and steps, except: do not rerun setup in a project (it would also create gates, workflows and pages nobody asked for). Create `.bc-agent/.gitignore` by hand with the line `handoffs/`, and take the other texts from a fresh scaffold of the same archetype in a scratch folder.
+- **Seven pieces** per project, because the two check commands see only the first three: (1) the `handoffs/` ignore line; (2) the **Session handoffs first** line in the root `AGENTS.md`; (3) the index script that reads the driver lines; (4) the "Carry on with active work first" rule with its handoff pointer; (5) the "Start non-trivial work" row with its handoff pointer; (6) the five-line attribution rule; (7) the attribution lines in the work-item template.
 - **State seen on 2026-12-24:** all eight have a root `AGENTS.md`, none has `.bc-agent/.gitignore`, and none ignores `.bc-agent/handoffs/`.
 - **Other machines:** every scaffolded project found that day on the owner’s two other machines is also on `omarchy`, so nothing is edited there. One of the eight has no git remote on `omarchy`, and its copies elsewhere were at an older commit. How they are updated is unknown: find out, and report it if they are not.
 
@@ -36,8 +37,9 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
 | A piece is there but locally changed | Merge, keeping the project's own rules | Same | Hold if the two texts disagree |
 | The new index script rejects an attribution line of an old item, only for its form | Rewrite the line in the accepted form with the same harness, model and effort, and move any extra words to the item's Notes; then install | Same | Same |
 | The new index script rejects an old item for a fact (unclear model, missing outcome) that the old script accepted | Do not install it; hold the project and name the item | Same | Same |
+| The old text a step replaces or inserts beside is absent | Add the whole attribution rule where that project keeps its work-item rules, and all five attribution lines to an existing template. No template: create none and record that piece as not applicable | Same | Same as Some |
 | Both scripts reject the same item | Install; the failure is not this change's | Same | Same |
-| The project's index script differs from every published version | Merge the driver changes into it by hand and keep its own parts; run both scripts' checks on the result | Same | Hold if its session is changing that script |
+| The project's index script differs from every published version | Merge the driver changes into it by hand and keep its own parts; run both scripts' checks and the project's own index-script tests on the result: the tests pass as they did before | Same | Hold if its session is changing that script |
 | Committed on a side branch, not on main | Bring it onto main, then check there | Find the commit from the Outcome; do not write it again | Hold; keep the branch |
 
 ## Steps
@@ -48,7 +50,7 @@ One project's checkout. Writers: this item, the project's own sessions, and an o
   - One fresh reviewer reads all eight diffs together before any of them reaches a main branch.
   - Work done in a worktree counts only once it is on the project's main branch and the checks pass there. If that would disturb local changes, keep the commit and hold the project.
   - Test to see fail first: record each section's check and the work-index result before the change; a missing piece is reported as missing.
-  - Done when: after the change both checks report nothing to do in every project, `git check-ignore -q .bc-agent/handoffs/active/x` succeeds, and `python3 .bc-agent/scripts/work_index.py --check` exits 0 or fails only as it did before the change (compare both outputs).
+  - Done when: after the change both checks report nothing to do in every project, each of the seven pieces is present or recorded as not applicable with its reason, `git check-ignore -q .bc-agent/handoffs/active/x` succeeds, and `python3 .bc-agent/scripts/work_index.py --check` exits 0 or fails only as it did before the change (compare both outputs).
   - Out of scope: other migrations a rerun of setup reports (list them in the Outcome), the learning projects, and writing driver lines into old items.
 
 ## Schedule
@@ -61,7 +63,7 @@ Any slow check a project requires before a push runs once there; its time is unk
 
 ## Notes
 
-- State on 2026-12-24 at the start of the build: no project has any of the pieces. Seven have the published index script from 0.19.0, one has its own version of it. The new script rejects ten old items in three projects, all for the form of `Planned by:` (a harness written as a display name, or "corrected by" added to the line); the table's rows for that are new. In one more project both scripts reject the same two items.
+- State on 2026-12-24 at the start of the build: no project has any of the pieces. Seven have the published index script from 0.19.0, one has its own version of it. The new script rejects ten old items in three projects, all for the form of `Planned by:` (a harness written as a display name, a model written as a display name with the effort in brackets, or "corrected by" added to the line; three of the ten are in the project whose check takes 47 seconds); the table's rows for that are new. In one more project both scripts reject the same two items.
 - One project has a live drain landing commits; its part is prepared in a worktree and lands only when that drain agrees or has ended.
 
 - Project names stay out of this public file; the Outcome gives positions in alphabetical order.
