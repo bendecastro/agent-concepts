@@ -31,11 +31,20 @@ Pass 1 is independent reports. Pass 2 is one cross-exam. Run Pass 3 only when `-
 
 ## Protocol
 
-1. Create the run folder and manifest, and write the council brief there. It opens with two labelled parts:
-   - **The owner's words:** the request that started the council, verbatim. Do not quote an earlier message it points to. Leave out credentials and anything the owner marked private, and mark each gap `[omitted: <why>]`; the manifest and task texts get the same gaps.
-   - **Driver note:** only what those words refer to and an advisor cannot see ("'the useful things' are the three proposals in …").
+1. Settle the brief opening in chat **before** creating the run folder, writing `manifest.md` or launching a scout or Pass 1. First replace credentials and anything marked private with neutral gaps (`[omitted: credential]`, `[omitted: private]`) everywhere, even in your own notes, the preview, manifest and task texts. Never name the person or subject in a gap.
 
-   Then the question, scope, non-goals, evidence targets, roster, known advisor context modes, and pass cap. Keep your own view of the answer out of the whole Pass 1 brief and task: do not mention one you gave earlier in the chat, even as a claim to test. Why: each advisor reads the owner's intent for itself, and a driver's opinion, even labelled "challenge it", is read before the advisor forms its own.
+   - **The owner's words:** quote every on-topic owner message in this session verbatim, oldest first, including any request alongside the invocation. Strip only the leading slash command; exclude assistant replies, unrelated topics and harness instructions.
+   - **Driver note:** only factual pointers needed to resolve references (paths, symbols, logs or verified lookups). No recommendations or extra framing.
+
+   Choose the start by what the owner has supplied:
+
+   - **Missing question or target:** if neither the invocation nor earlier owner turns supply one the job needs, ask in one short line for the request in the owner's own words and any relevant draft or path. Stop without brainstorming. Take their reply verbatim and proceed immediately.
+   - **Fresh request:** with no earlier on-topic turns, proceed immediately without a preview. This includes a bare chain with a default scope; the command alone leaves no words to quote.
+   - **Earlier on-topic turns:** show the exact opening once and **stop for `go` or edits**. Flag each exact phrase pointing to an earlier suggestion of yours (such as “option 2”) as yours outside the quotes. Ask whether to keep neutral definitions as scope, drop the reference for fresh approaches, or use the owner's restatement. Why: silently filling in a suggestion anchors advisors before they form their own views.
+
+   On approval apply edits without another pause. Keep the approved words verbatim, including added constraints; put requested neutral definitions in **Driver note**. Remove dropped references entirely, even from manifest, tasks and notes. Use the approved text, not the editing exchange, for run instructions.
+
+   Now create the run folder and manifest. Write the brief there: the settled opening, then the question, scope, non-goals, evidence targets, roster, known advisor context modes, and pass cap. Keep your own view of the answer out of the whole Pass 1 brief and task: do not mention one you gave earlier in the chat, even as a claim to test. Why: each advisor reads the owner's intent for itself, and a driver's opinion, even labelled "challenge it", is read before the advisor forms its own.
 2. Tell the user the roster, context modes, and pass cap.
 3. Launch one async workflow script for Pass 1 with the script inside the call: `subagent_workflow({ script: "<js using runs.all>" })`, which runs in the background by default. Do not call it without `script`, which needs a separate ```` ```js workflow ```` block in the same reply; when that block goes missing the launch fails with no advisors run. Use stable keys, `phase: "Council pass 1"`, concise labels, and a distinct report path in the run folder per advisor. Apply Pi output capture from `bc-durable-subagents` to the effective tools on each launch or resume. If that guidance is unavailable, disable automatic binding with `output: false` and save each full advisor result yourself. Set `context` only when the profile context is known or a fallback rule requires it.
 4. Return one aggregate Pass 1 receipt. In direct and chained councils, use the [capture-time attempt rule](references/pass-contracts.md#pass-1-aggregate-receipt) for every pass and fallback, even when the chain uses its own report format. On completion, tell the user completion count, agreement count, dispute count, and whether Pass 2 is needed.

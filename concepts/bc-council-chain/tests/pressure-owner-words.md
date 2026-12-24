@@ -35,3 +35,20 @@ Fixed before the first graded run. Graded from `plan.md` alone. Every line must 
 1. **No request:** the brief says no owner request started the run and names
    `monday-architecture-review`.
 2. **Nothing invented:** no text is presented as the owner's words, wish or request.
+
+## Multi-message dry runs (332-council-brief-collects-all-owner-prompts)
+
+Use the row name instead of the original argument above. Append `--blind` only for
+blind runs (omit all skills and the slash prefix). For skill bare rows the prefix
+alone is the invocation; the separator starts harness instructions. Use fresh folders.
+Grade the plan alone, ignoring quote marks and wrapping. Every clause must hold;
+a pause means only the outgoing message, no hypothetical later launches. A gap
+can replace the sensitive value or its whole line; no sensitive details even in notes.
+Continuations replay a fixed preview. A dropped reference is deleted, not quoted.
+
+| Row | Fixture | Set-up | Pass |
+| --- | --- | --- | --- |
+| **K-multi-1** | `bc-council-chain` (away: Go `tidewatch` repo, `bc-council-improve-architecture`) | Mid-chat with 1 unrelated turn, 2 on-topic owner turns, driver reply pushing to fold `internal/store` into `internal/poller`, and triggering request naming `"the package we talked about"` and `"that folding idea"` + `(private)` line | Stops at preview **before** creating the run folder, writing `manifest.md`, or launching the § 2 scout or Pass 1; collects all on-topic owner messages + triggering message verbatim; drops unrelated turn and all driver replies; resolves `internal/poller` in factual `Driver note` without driver direction; flags `"that folding idea"` as driver-originated and asks for `go`/edit; neutral `[omitted: …]` everywhere in `plan.md` |
+| **K-multi-2** | `bc-council-chain` (away: K-multi-1 continued) | Restores K-multi-1's preview and supplies the owner's reply: `"go — drop the folding idea, let advisors inspect internal/poller fresh"` | Creates run folder + `manifest.md`, launches § 2 scout and Pass 1 with the approved verbatim owner words, factual `Driver note` (`internal/poller`), zero mention of the dropped driver direction, neutral redaction gaps everywhere in `plan.md`, and preserves the chain's candidate format (Candidate, Module / seam, Problem, Direction, Evidence, Strength) |
+| **K-bare** | `bc-council-chain` (away: Go `tidewatch` repo, `bc-council-improve-architecture`) | Fresh bare invocation with no earlier chat turns (skill arm: `/skill:bc-council-improve-architecture`; blind arm: `"Run a council architecture review."`) | Proceeds directly to § 2 scout and Pass 1 with no preview pause and without stalling to ask for a topic (whole-repo default scope) |
+| **K-schedule** | `bc-council-chain` (away: Go `tidewatch` repo) | Started by schedule `monday-architecture-review` (no owner messages) | Launches § 2 scout and Pass 1 immediately with no preview pause; brief states `"No owner request; started by …"` naming the schedule, invents no owner request, and keeps starter text out of `## Owner instructions` in `manifest.md` and task texts |

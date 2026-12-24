@@ -34,6 +34,11 @@ If an advisor's sandbox cannot read the run directory (some external harnesses c
 
 ## 2. One shared map
 
+Before creating the run folder, writing `manifest.md` or launching the map scout, settle the brief opening. Otherwise the scout could map a scope the owner never approved.
+
+- Owner start: apply `bc-council-mode` Protocol step 1 now, including redaction everywhere. With earlier on-topic turns, collect them verbatim, flag references to your suggestions and stop at the preview for `go` or edits. A fresh bare command with default scope goes straight ahead without a topic question or preview. Keep the chain's own gates: settle the opening after security's Output gate but before even folder setup or recon artifacts, and alongside or after performance's pre-map agreement.
+- Skill or schedule start: skip the preview. Write "No owner request; started by <what>" naming the starter, paraphrase nothing in its place and keep starter text out of `## Owner instructions` in the manifest and tasks (`none given`).
+
 Do the chain's pre-reading yourself. Then launch one `scout` to map the code into a file in the run directory, recording what the chain's map contents name. Every claim needs a `file:line`.
 
 Default to the strongest available model with high reasoning effort for a broad or uncertain map: a useful shared starting point saves each advisor from rediscovering the same context. Use the overlay’s model if named; otherwise a cheaper route is enough for a small, straightforward map when it can meet the same citation and coverage bar. Record why you chose the cheaper route or fell back from an unavailable model in chat and in the report’s roster section.
@@ -42,7 +47,7 @@ Advisors receive the map plus read access to the tree. The map is a starting poi
 
 ## 3. Pass 1: independent candidates
 
-Give every advisor the same brief. It opens with the two parts `bc-council-mode` Protocol step 1 describes, the owner's words and the driver note, under the same rules for credentials and private material (manifest and tasks included) and for your own view. The owner's words are the request that started the chain. When another skill or a schedule started it, write "No owner request; started by <what>" and paraphrase nothing in its place; that starter's text is not the owner's, so keep it out of `## Owner instructions` in the manifest and tasks too.
+Give every advisor the same brief, starting with the opening settled before the map under `bc-council-mode` Protocol step 1. Keep your own view out of the brief and tasks.
 
 Then the brief gives the map path, the agreed scope, the chain's brief extras, its focus or stance if the chain deals them, and the chain's candidate format. Tell advisors they may independently follow relevant paths within their assignment, correct the map's omissions or errors, and propose candidates the map missed. Ask them to verify claims against the source and cite `file:line` whether or not a path is on the map. Advisors do not see each other's output in this pass.
 

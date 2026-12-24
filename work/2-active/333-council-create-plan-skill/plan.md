@@ -26,10 +26,11 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 ## Steps
 
-- [ ] 1. **Review the state model.** Blocked by: nothing in this item. User stories covered: supports all stories (1–10) by locking workflow transitions before authoring. A fresh independent reviewer, not the planner, checks `requirements.md` § State model for missing states, events, orderings, failure fallbacks, sandbox cleanup paths, and handoff combinations.
+- [x] 1. **Review the state model.** Blocked by: nothing in this item. User stories covered: supports all stories (1–10) by locking workflow transitions before authoring. A fresh independent reviewer, not the planner, checks `requirements.md` § State model for missing states, events, orderings, failure fallbacks, sandbox cleanup paths, and handoff combinations.
   - Done when: an executable model of Tables 1 and 2, written by an agent that did not write the tables, reaches none of the forbidden outcomes under Replan notes on every generated history, and no reachable event lacks an outcome.
   Review: changes requested by reviewer 2026-12-24 (6 blocking gaps in the state model; wording fixed by the integrator)
   Review: changes requested by re-reviewer 2026-12-24 (one failed fix, one new sequence; see Replan notes)
+  Review: approved by worker (executable model) 2026-12-24 (326,748 generated histories, 41,444 states, 16 of 16 seeded faults caught, no forbidden outcome; it first found four gaps, now fixed)
   - Out of scope: authoring the concept body, editing `bc-draft-to-ready`, or running pressure tests.
 
 - [ ] 2. **Author `bc-council-create-plan`, wire handoff and graph, and pass Pass 1–2 and away dry runs.** Blocked by: Review the state model; `332-council-brief-collects-all-owner-prompts` (whole item). User stories covered: 1, 2, 3, 4, 5, 10 (plus narrow-repo scout skip and unanimous convergence). Covers: Requirements § Protocol & Interface Contract, § Testing Decisions rows H1 and A1.
