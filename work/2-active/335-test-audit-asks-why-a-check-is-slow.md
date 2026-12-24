@@ -5,6 +5,7 @@ Done when: Reports on one recorded whole gate at home and on the away fixture sh
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Rounds: 1 blocking reviews, 1 replans
+Replanning: both final home reports miss Inside and Chain after the one wording round — decides: agent
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -105,5 +106,6 @@ Record outcomes and provenance in `concepts/bc-audit-tests-and-ci/CONCEPT.md`, `
 - 2026-12-24, request drain-2026-12-24-a: the builder froze the fixtures and answer key, ran the old text once away from home and stopped. No whole-gate record exists for the last commit of 2026-12-23. The old away report passed Inside, Failure, Fresh and Limits and missed Chain. A search of the project's saved records found one commit of the next morning with a complete, fully timed whole gate, and fresh and used build timings on code-identical trees, so no new measurement is needed. Changed: home is that commit; Fresh is graded on the build pairs with the whole gate unknown; an old miss in either fixture keeps a clause, which replaces the stop on an away miss; graded times have a tolerance. Scope, clause wording and the away fixture are unchanged. Next: an independent plan check.
 - 2026-12-24, request drain-2026-12-24-a, plan check of that revision: one blocking finding (blocking review 1). A clause restored in the wording round has no old miss, so the step's Done when could not be met truthfully. Open mechanism: the restored clause. Next: dispatch plan-335b, a planner correcting only that; then a second independent plan check. Changed: Done when now accepts a clause restored after a recorded miss in a new run, a restore reruns both fixtures, and a row that still fails after the one round stops the step with `Replanning:`.
 - 2026-12-24: the second plan check approved that revision. Next: dispatch build-335-2, a fresh builder, who keeps the frozen away fixture and its one old run.
+- 2026-12-24, request drain-2026-12-24-a, second builder: stopped after the one wording round, nothing adopted. The old text missed all four rows at home, so all four clauses were kept. With the reworded text both away reports pass every row, and both home reports pass Failure, Fresh and Limits. Both home reports miss Inside (they never multiply the fixed waits in the slowest file) and Chain (they call the new limiting path unknown, although the recorded times decide it). Open mechanism: on a large real log the test model reports the parts but does not finish the arithmetic; more wording of the same kind has been tried once. Next: dispatch plan-335c, a planner who needs a materially different approach or evidence that none is worth it; then an independent plan check.
 
 ## Outcome
