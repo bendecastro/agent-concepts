@@ -114,7 +114,7 @@ If both exist, reconcile them by hand. Normal setup keeps the root file.
 
 ## Remove the retired global search from the vault read path
 
-Arrived in: unreleased (after 0.16.0); removal dated 2026-12-13
+Arrived in: 0.16.7; removal dated 2026-12-13
 
 Check: the vault read-path block in `.bc-agent/AGENTS.md` still tells readers to use a
 global search collection, or `.bc-agent/references/agent-skills.md` still lists such
@@ -167,7 +167,7 @@ stay in place. Setup has no automatic in-place upgrade for these clauses.
 
 ## Waiting on owner under an explicit grant
 
-Arrived in: unreleased (after 0.16.0)
+Arrived in: 0.16.1
 
 Check: `grep -qF 'explicit grant of choice quoted in the run manifest' .bc-agent/AGENTS.md`.
 If the check fails in a project already using drafts and ready folders, hand-merge the
@@ -1034,7 +1034,7 @@ prints nothing. To adopt it, run
 
 ## Plan driver and Build driver headers
 
-Arrived in: unreleased
+Arrived in: 0.20.0
 
 Check: `grep -n "plan_driver" .bc-agent/scripts/work_index.py` prints nothing.
 Before replacing the project's copy, run the new checker from outside the project:
@@ -1050,7 +1050,7 @@ immediately before `Built by:` in `.bc-agent/templates/work-item.md`. Old items 
 
 ## Full gate evidence
 
-Arrived in: unreleased (after 0.19.0)
+Arrived in: 0.20.0
 
 If the full gate accepts empty or partial test runs or lacks the slowdown warning, keep existing
 checks. Merge the timing code from a fresh `scripts/gate` and the Full gate timing note from

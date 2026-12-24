@@ -3903,3 +3903,6 @@ Frozen trials and one-shot council fixture. Old documentation move 0/3: all thre
 
 ## [2026-12-24] test | Planner wording: on hold, then landed by owner decision
 Planner 13/13, tracker 7/10 vs 6/10, mixed survey held on repeat, drain replan passed. Two discretionary skips led to early tracker labels, which put it on hold by the frozen rule. The owner then chose to land the wording as tested: planners mark each guess as checked or unproven and plan the check first.
+
+## [2026-12-24] lint | Release audit for 0.20.0
+Every changed rule has a held test or an allowed reading check (docs/research/2026-12-24-release-audit-0.20.0.md). Five changelog entries gained their known limits, two old upgrade notes got their real release numbers, and two drafts (345, 346) hold what the public rules lack.
