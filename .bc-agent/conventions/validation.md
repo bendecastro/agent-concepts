@@ -32,10 +32,28 @@ rather than queue a duplicate when the schedule permits. Investigate failures; i
 is unavailable or not equivalent, run the gate locally. Never skip mandatory local,
 machine-specific or pre-push checks.
 
-For a local run, start it in the background with a wake, through
-the machine's offload wrapper if its agent instructions name one. This project's target is 300 s:
-pass it to the wrapper's budget option if available; otherwise time the run. Never wrap the gate in `timeout`:
-an over-budget run must finish so you can see which stages were slow.
+For a local run, start it in the background with a wake. This project's target is 300 s.
+Never wrap the gate in `timeout`: an over-budget run must finish so you can see which stages were
+slow.
+
+A clone may name its own command for the tests, for example one that runs them in pieces on several
+machines. Check with `git config --get gate.testrunner`. Set, it looks like this (`split-tests` is a
+made-up command):
+
+```sh
+git config gate.testrunner 'split-tests --budget 300'
+```
+
+- **Set:** run `scripts/gate` itself, not through the machine's offload wrapper, even if its agent
+  instructions say to wrap full suites. Lint and the portability check run first, then the command
+  gets the test files as arguments. It exits non-zero unless every file passed, and prints a
+  `=== file times:` line for each part in which a test ran (`scripts/pytest_file_times.py` prints
+  it); without any such line the gate fails. A command that does not exist fails the gate.
+- **Not set** (CI, a new clone): the tests run whole. Run the gate through the machine's offload
+  wrapper if its agent instructions name one.
+
+Pass the target to a budget option of the configured command or the wrapper if there is one;
+otherwise time the run.
 
 ```sh
 scripts/gate

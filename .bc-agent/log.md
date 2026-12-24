@@ -3804,3 +3804,6 @@ Compare aggregate check costs including manual and agent runs, disclose missing 
 
 ## [2026-12-24] implement | bc-safe-runs: write out the whole path of a delete
 Subagents' `rm` commands on a variable or `$(...)` made Claude Code stop and ask the owner, also with permission prompts off. The rule, which also bans globs to stay simple, is in § Scratch folders and in the packet line; reading check only, as a one-sentence mechanical rule.
+
+## [2026-12-24] implement | the gate can hand its tests to a command the clone configures
+`git config gate.testrunner` names it (for example one that runs the files in pieces on several machines); without it the tests run whole. Why: a whole run took about 520 s.
