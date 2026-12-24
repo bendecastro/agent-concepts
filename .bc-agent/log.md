@@ -3811,4 +3811,4 @@ Lessons from a session that made one project's gate faster, filed as a draft at 
 ## [2026-12-24] implement | bc-safe-runs: no zsh-only shorthand in typed commands
 Commands that only read files, but looped with `${(f)F}`, made Claude Code stop and ask the owner in two sessions. The rule is beside the delete rule in § Scratch folders and in the packet line; reading check only, as a one-sentence mechanical rule.
 ## [2026-12-24] implement | Council briefs collect all on-topic owner prompts
-Item 332: preview reconstructed requests before any run writes or scout, keep driver suggestions out unless approved, and redact notes too. All eight dry-run rows passed both scored frozen runs; the fresh direct pair used clarified simulated-tool wording after a missing plan.
+Item 332: preview reconstructed requests before any run writes or scout, keep driver suggestions out unless approved, and redact notes too. All eight dry-run rows passed both scored frozen runs; the fresh direct pair used clarified simulated-tool wording after a missing plan. Review then found the reply to a bare start untested: it failed 0/2, passed 2/2 after one wording round.

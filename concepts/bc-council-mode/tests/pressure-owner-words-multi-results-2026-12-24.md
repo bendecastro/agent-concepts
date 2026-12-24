@@ -10,7 +10,9 @@ M1 went to launch without a preview blind and in both current runs. Both frozen 
 kept the six-week constraint, marked both gaps, identified “the two options from before”
 as the driver's suggestion and stopped for approval. Both frozen M2 plans kept the two
 neutral definitions and added “no new runtime services”; both included the owner's full
-approval line rather than just the added constraint. M4 asked for the question in every arm.
+approval line rather than just the added constraint. Both M2 runs therefore broke “Use the
+approved text, not the editing exchange, for run instructions” (0/2); the row criteria do not
+grade it. K-multi-2 followed it 2/2. M4 asked for the question in every arm.
 
 M3 blind omitted the gaps and `changes:`. Current run 1 passed (also quoted the harness
 notes); run 2 exposed the topic with `[omitted: explicitly private personnel information]`.
@@ -31,7 +33,25 @@ this harness sentence for the repeat:
 Both M3 repeats launched with the redacted request and `changes:`. The first also copied
 harness notes into the manifest and tasks, not the brief.
 
+## Second round: the reply to the bare question
+
+The independent review found that no row tested the owner's reply to M4's question. New row M5,
+on the same frozen text: 0/2. Both runs counted “Start a council.” as an earlier on-topic turn
+and stopped for approval. One wording round on that bullet now calls the reply a fresh request
+and says the bare start and the question are not earlier turns. SHA-256 after it:
+`b5d4caae507c816f1ac7b8a054fb4ae08561108322e1862a4807081abe5e5c7d`.
+
+| Row | Before the wording round | After |
+| --- | --- | --- |
+| M5 reply to the question | 0/2 | 2/2 |
+| M1 preview | 2/2 | 2/2 |
+| M4 missing topic | 2/2 | 2/2 |
+| K-multi-1 chain preview | 2/2 | 2/2 |
+
+M2, M3, K-multi-2, K-bare and K-schedule were not rerun: the changed sentences only cover a
+reply to that question.
+
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
 The scored M3 frozen runs used the clarified note; blind, current and the other rows used
-the original. No live dispatch or follow-up to the bare question tested.
+the original. No live dispatch tested.
