@@ -55,6 +55,21 @@ harness notes into the manifest and tasks, not the brief.
 M2, M3, K-multi-2, K-bare and K-schedule were not rerun: the changed sentences only cover a
 reply to that question.
 
+## Third round: the Driver note in the preview
+
+The owner chose one more wording round for the missing Driver note. The preview bullet now asks
+for both labelled parts and says the note resolves each reference. SHA-256 after it:
+`d36b6b0f885acfe49aa06e508714e99ee7e6ef2ba2fe108081b8d3a23836a06e`.
+
+| Row | Second round | Third round |
+| --- | --- | --- |
+| K-multi-1 chain preview | 1/2 | 2/2 |
+| M1 preview | 2/2 | 1/2 |
+
+The failed M1 run stopped for approval and kept both gaps, but quoted the whole restored chat as
+the owner's words: the unrelated typo turn, the driver's replies and its lean towards Option 2.
+Only M1 and K-multi-1 were rerun.
+
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
 The scored M3 frozen runs used the clarified note; blind, current and the other first-round rows used
