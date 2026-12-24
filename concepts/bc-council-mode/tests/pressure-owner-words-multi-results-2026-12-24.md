@@ -76,9 +76,25 @@ Only M1 and K-multi-1 were rerun. The owner accepted the M1 result as a known li
 preview is shown before anything starts, so a wrong quote can be corrected there. The fixture
 pastes the whole chat into one message, which may be the cause; that is unchecked.
 
+## Fourth round: suggestions stay out of the note
+
+The owner approved one more round. The bullet now leaves the driver's earlier suggestions out of
+the Driver note and only flags them. SHA-256 of the final text:
+`a0495c61c4ee6f285f0fa07481817a6ee7b6e921d65a4709b2bc6347219e03a3`. The independent reviewer
+graded the runs before the parent stated a grade.
+
+| Row | Third round | Final text |
+| --- | --- | --- |
+| K-multi-1 chain preview | 0/2 | 2/2 |
+| M1 preview | 1/2 | 2/2 |
+
+So the limit accepted after the third round belongs to that text; two runs do not prove that the
+whole-chat quoting cannot recur. Neither M1 run wrote `none` in the Driver note; both listed the
+`shop/` files, which is harmless and ungraded.
+
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Python shop dry runs only. One blind
 and two current runs each except M2 (neither arm), two scored frozen runs per row.
 The scored M3 frozen runs used the clarified note; blind, current and the other first-round rows used
-the original. M5 and the second- and third-round M1 runs and
+the original. M5 and the second-, third- and fourth-round M1 runs and
 the second-round M4 runs also used the clarified note; K-multi-1, on
 the chain's Go fixture, used the original. M5 had no blind or current arm. No live dispatch tested.

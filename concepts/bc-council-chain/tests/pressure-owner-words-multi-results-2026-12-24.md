@@ -26,7 +26,7 @@ named `monday-architecture-review` and used `none given` under owner instruction
 
 After a later wording change in `bc-council-mode`, K-multi-1 passed 1 of 2; the failed preview left
 out the Driver note. It passed 0 of 2 after a third round, which
-put the driver's suggestion in the note ([second round](../../bc-council-mode/tests/pressure-owner-words-multi-results-2026-12-24.md#third-round-the-driver-note-in-the-preview)).
+put the driver's suggestion in the note ([later rounds](../../bc-council-mode/tests/pressure-owner-words-multi-results-2026-12-24.md#third-round-the-driver-note-in-the-preview)); on the final text it passed 2 of 2.
 
 Limits: `openai-codex/gpt-6.1-terra`, low thinking, Go Tidewatch architecture dry runs.
 One blind and two current runs for K-multi-1 and K-bare only; two frozen runs per row.
