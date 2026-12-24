@@ -3838,3 +3838,6 @@ An explicit skip starts independent planning with unanswered questions open. Ver
 
 ## [2026-12-24] deploy | bc-council-create-plan
 Every creation row holds 2/2 on the final wording, so the skill is linked on the shared bus, Pi and Claude Code (it runs only on Pi). The stateless case of a carried investigation in `bc-draft-to-ready` still fails 0/2; the owner moved its fix to `336-plans-mark-unproven-assumptions`. The README's pinned install commands name the skill only from the next release on, because v0.19.0 does not contain it.
+
+## [2026-12-24] implement | the gate fails when git lists no test files
+With a configured test command an empty list left no file to miss, so the gate passed without a test. It now stops at the list, before any check, also without the setting.
