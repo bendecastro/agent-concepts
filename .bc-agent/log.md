@@ -3818,3 +3818,6 @@ Item 333 step 2: added the five-pass clerk protocol and packets, graph and settl
 
 ## [2026-12-24] test | Council creation checkpoint scenarios
 Added H2–H5 dry-run fixtures and grades for convergence, repair, sandboxed fallback and exits. The export-limit probe stays open through handoff.
+
+## [2026-12-24] test | Council creation repair remains open
+Extended the alias, conflict, exit and settled-investigation dry runs. One wording round clarified external checks, decision and restart packets, conflict review and exact attempt reasons. The final repair packets still relay taste to the drafter; one also finds an extra omission in the fixture. Creation remains undeployed.
