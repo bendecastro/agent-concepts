@@ -16,8 +16,10 @@ Who else runs this:
 - **A developer in a Go or TypeScript repo with no `.bc-agent/` work table and one sandboxed non-resumable external advisor.** Copies the brief, Q&A log, anonymized Pass 2 plans, and unified draft into `.git/council-<run>/` for that seat (cleaned up on every exit), uses plain JSON-text and fresh-context fallback for it, and hands off to `bc-draft-to-ready`'s fallback change folder (`docs/changes/<slug>/`) without assuming `work/1-ready/`.
 Planned: bc-draft-to-ready 2026-12-23
 Dependencies: none new
-Rounds: 4 blocking reviews, 1 replans
+Rounds: 7 blocking reviews, 1 replans
 Planned by: antigravity · gemini-neon:xhigh
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: council-created plans with zero driver stain → one new Pi skill (`bc-council-create-plan`) reusing `bc-council-mode` and handing off to `bc-draft-to-ready` in settled-source mode, plus one handoff-list edit in `bc-draft-to-ready`. Rejected: rewriting `bc-council-challenge-plan` (attacking an existing plan is a distinct job); forcing plan creation into `bc-council-chain` (chain's 2-pass voting recipe forbids mid-run Q&A and full-plan peer exchange); Pass 2 follow-up Q&A side-state (Pass 3 `followUpQuestions` handles post-Pass-2 questions cleanly); shipping a `/council-plan` prompt alias before live runs show need.
 Plan review: approved by fix-verifier (antigravity · gemini-neon:xhigh) 2026-12-23, round 3 after reviewer and re-reviewer (antigravity · gemini-neon:xhigh); all blocking findings closed
 Held by: pi 01a2a7bc since 2026-12-24 11:12 +00:00
@@ -57,9 +59,10 @@ Requirements, state model and tests: [requirements.md](requirements.md).
   Review: changes requested by reviewers 2026-12-24 (second wording round: H3 1/2, H5d 1/2, D1 and D2 0/2)
   Review: approved by reviewers 2026-12-24 for every creation row (third round, 2/2 each); D2 of `bc-draft-to-ready` fails 0/2 and moves to `336-plans-mark-unproven-assumptions` by the owner's choice
 
-- [ ] 4. **Integrate and prove.** Blocked by: Review the state model; Verify Pass 3–5 convergence, repair, fallbacks and exits, and mark ready for deploy. User stories covered: verifies all stories (1–10) on the integrated main checkout. The integrating session runs `python3 scripts/deploy-local-skills.py` on the main checkout (linking the new skill on the shared bus, Pi, and Claude Code), runs `python3 scripts/lint.py` (confirming 0 ERROR and no missing-symlink warning), and runs the project's full gate once on the integrated tree.
+- [x] 4. **Integrate and prove.** Blocked by: Review the state model; Verify Pass 3–5 convergence, repair, fallbacks and exits, and mark ready for deploy. User stories covered: verifies all stories (1–10) on the integrated main checkout. The integrating session runs `python3 scripts/deploy-local-skills.py` on the main checkout (linking the new skill on the shared bus, Pi, and Claude Code), runs `python3 scripts/lint.py` (confirming 0 ERROR and no missing-symlink warning), and runs the project's full gate once on the integrated tree.
   - Done when: the deployed relative symlinks resolve to the new skill body, `python3 scripts/lint.py` reports 0 ERROR on the main checkout, and the full gate passes on the integrated tree.
   - Out of scope: releasing or tagging npm/GitHub packages (the owner's publish policy decides).
+  Gate: pass scripts/gate at a6d4fab2 2026-12-24
 
 ## Schedule
 
@@ -87,4 +90,4 @@ Requirements, state model and tests: [requirements.md](requirements.md).
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+`bc-council-create-plan` is linked on the shared bus, Pi and Claude Code, and runs only on Pi. All six creation rows (H1 to H5, A1) held 2 of 2; six of the ten graded cases carry over from the set before the last wording change, which a reviewer found does not apply to them. It took three wording rounds, two of them approved by the owner beyond the planned one. `bc-draft-to-ready` now keeps planning when a settled plan carries an investigation step. With saved state that held 2 of 2; without saved state it failed 0 of 2, and the owner moved that fix to `336-plans-mark-unproven-assumptions`. Full gate at `a6d4fab2`, tree `cb7c20f6`: 1629 passed, 16 skipped. No live council has run yet.

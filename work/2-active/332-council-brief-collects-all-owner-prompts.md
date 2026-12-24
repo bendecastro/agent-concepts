@@ -103,6 +103,7 @@ Driver-side question triage (`ownerDecisions` answered/merged/relayed/dropped, p
   Review: changes requested by reviewer 2026-12-24
   Review: changes requested by reviewer 2026-12-24
   Review: approved by reviewer 2026-12-24
+  Gate: pass scripts/gate at a6d4fab2 2026-12-24
 
 ## Schedule
 
@@ -120,4 +121,4 @@ Driver-side question triage (`ownerDecisions` answered/merged/relayed/dropped, p
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Councils now quote every on-topic owner message word for word and show a preview before launching from an earlier chat; a fresh request still starts at once. Each row passed 2 of 2 on the text that last changed its rule. The preview took four wording rounds: the final one keeps the driver's own suggestions out of the note. Known limits: two runs do not prove that whole-chat quoting cannot recur, and one row broke the ungraded rule to quote the approved text rather than the editing exchange. Full gate at `a6d4fab2`, tree `cb7c20f6`: 1629 passed, 16 skipped. The next real council is the live check.
