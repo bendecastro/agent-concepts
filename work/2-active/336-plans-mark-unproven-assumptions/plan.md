@@ -5,6 +5,7 @@ Done when: plan-changing assumptions are checked against evidence or marked unpr
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Rounds: 1 blocking reviews, 1 replans
+Replanning: the planner wording holds on everything but where the state line is saved (F and D3, 1 of 2 each after the wording round); accept that gap, plan once more or drop the planner step — decides: owner
 Blocked by: 331-record-plan-and-build-drivers
 Kind: feature
 Source: the owner, 2026-12-24, while building item 333
@@ -78,5 +79,21 @@ First replan, request drain-2026-12-24-a, input revision `323bbfd1`. The build o
 - **Survey case e: no miss.** Both recorded plans make sync reject an incomplete or malformed file without changing local data or publishing a partial merge. Whether the folder delivers complete files therefore changes no step, and stating the reliance as a limit is honest. No probe is needed, so there is no added rule or grade; e runs once as a preservation row. The first version of this replan called it a miss; the independent plan check corrected that.
 - Rejected: narrowing the rule so that remote effects do not count (it would also drop reviews that partial exports need); accepting either marker in D2 as the main row (then no council case shows the none-line); telling the planner in the fixture that there is no shared state (gives away the answer).
 - All rows run again on the new text; results on the old text carry over (requirements § Which planner results carry over). The reader step is unchanged.
+
+### 2026-12-24, second build
+
+The build of the replanned step stopped at its limit. Its diff and runs are kept; nothing landed. New text, before and after the wording round (step 4 only):
+
+| Row | First | After the wording round |
+| --- | --- | --- |
+| D1, G, M, X | 2/2 each | 2/2 each |
+| D3, one-shot check | 1/2 | 1/2 |
+| F, assumption nobody named | 0/2 | 1/2 |
+
+- Every miss is about the `State model: none` line: saved in a loose note instead of `prd.md` (F), or written inside a paragraph instead of on its own line (D3). The one old run of D3 has the same miss.
+- In all eight F and D3 runs the assumption is marked unproven, the check comes first with an action for each result, and the affected steps name it as a blocker. The old text missed the assumption in F.
+- A plan without a valid state line is returned by the independent plan check, so this miss costs a round and cannot start unattended work on a guess.
+- The preservation rows had not run when the build stopped.
+- The Done when asks for 2 of 2, so the owner decides.
 
 ## Outcome
