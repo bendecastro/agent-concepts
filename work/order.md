@@ -58,6 +58,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 339-designs-show-three-awkward-cases
 6. 341-gate-proves-every-test-ran
 6. 340-landing-a-step-cleans-up-after-itself
+6. 342-planners-mark-and-check-guesses
 6. 325-roll-out-session-handoff-scaffold-upgrade
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private

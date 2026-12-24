@@ -1,7 +1,7 @@
-# Plans mark unproven assumptions and settle them first
+# The plan reviewer catches a guess stated as fact
 
 Why: a planner can turn an untested premise into a build instruction. Even when the source explicitly required a probe, both stateless trial plans omitted its blocker and one put the probe after the build.
-Done when: plan-changing assumptions are checked against evidence or marked unproven with a blocking “find out first” step and the consequences of each result. Unresolved decisions stay out of build work. The independent reader catches a guess stated as fact. The paired trials demonstrate the change, the council cases D1 (saved state) and D3 (one-shot check) hold twice each, and the step 4 and 7 regressions in requirements pass.
+Done when: a fresh independent plan reader flags an unproven assumption stated as fact and names the step that depends on it, and leaves a plan that marks it and checks it first alone on that point.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Rounds: 1 blocking reviews, 1 replans
@@ -23,14 +23,8 @@ Settled:
 
 ## Steps
 
-- [ ] Mark assumptions and put probes before the work they decide
-  - Blocked by: nothing.
-  - Files: `concepts/bc-draft-to-ready/body/SKILL.md`; in its `tests/`: `council-investigation.md` (keep the historical comparison; add D3 and the note on D2), new `pressure-unproven-assumptions.md` and dated results; `concepts/bc-council-create-plan/tests/fixtures.sh` (new case D3 only); and shared records below. The unlanded candidate's test file supplies the prompts and fixtures (requirements § Which planner results carry over) and its results may be kept as history; its body text may not be reused.
-  - Fail first: run D3 once on the old text. F and G already have a recorded miss on it. Then apply the four replacements in requirements § Planner and run the rows in § Which planner results carry over.
-  - Done when: a builder reading the plan alone can identify the evidence or probe and tell what changes on each result; no dependent step can start before its probe. The planner and preservation rows meet requirements § Which runs must hold, and lint passes.
-  - Out of scope: changing review, which state counts, state-table content, map eligibility or the council handoff format.
 - [ ] Catch an unsupported premise before unattended handoff
-  - Blocked by: Mark assumptions and put probes before the work they decide.
+  - Blocked by: nothing. (The planner step moved to `342-planners-mark-and-check-guesses`.)
   - Files: `concepts/bc-code-review/body/SKILL.md`, new `tests/pressure-unproven-assumptions.md` in `concepts/bc-code-review/` with dated results, `concepts/relationships.json`, regenerated `concepts/bc-code-review/RELATIONSHIPS.md` and `concepts/bc-draft-to-ready/RELATIONSHIPS.md`, and shared records below.
   - Fail first: run R and A on the unchanged reader before the edit; record a missed unsupported premise, not merely absent terminology. Apply requirements § Reader and rerun with controls.
   - Done when: a fresh reader flags the unsupported premise and its consequence, leaves the properly conditional plan alone on that point and still returns an unmarked planner item unread. The relationship describes both checks; lint and the integrated gate pass.
@@ -94,5 +88,9 @@ The build of the replanned step stopped at its limit. Its diff and runs are kept
 - A plan without a valid state line is returned by the independent plan check, so this miss costs a round and cannot start unattended work on a guess.
 - The preservation rows had not run when the build stopped.
 - The Done when asks for 2 of 2, so the owner decided on 2026-12-24: land it and record the gap (F and D3 at 1 of 2 for the place of the state line), if no preservation row blocks.
+
+### 2026-12-24, planner step moved out
+
+The remaining existing cases ran on the second wording. Survey case h (planning from tracker issues) held in 0 of 5 runs against 3 of 5 on the old text, so the owner's condition for landing was not met. The owner decided: ship the reviewer's check alone. The planner step, its wording and all results are now `342-planners-mark-and-check-guesses`.
 
 ## Outcome
