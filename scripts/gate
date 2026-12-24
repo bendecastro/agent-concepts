@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Full gate: every check the integrated tree must pass, run directly (no offload wrapper here) so
-# CI runs this file unchanged. Agents run it through the machine's offload wrapper if its agent
-# instructions name one.
+# Full gate: every check the integrated tree must pass, run directly so CI runs this file unchanged.
+# A clone may configure its own command for the tests (git config gate.testrunner, below).
+# Without one, agents run this file through the machine's offload wrapper if its agent instructions
+# name one.
 # Stages and owners: .bc-agent/conventions/validation.md
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,11 +10,30 @@ cd "$(dirname "$0")/.."
 # PYTEST_CMD: set it to the machine's guarded pytest runner when its agent instructions name one.
 read -r -a pytest_cmd <<< "${PYTEST_CMD:-python3 -m pytest}"
 
-python3 scripts/lint.py
-python3 scripts/portability-check.py
 # Real tests only: the practice projects under find-bugs and bc-council-challenge-plan fail on
-# purpose (skills train on them), so they are never collected here.
+# purpose (skills train on them), so they are never collected here. The split file at the
+# repository root names the same files; scripts/tests/test_offload_split.py fails when the two lists differ.
 # A read loop, not mapfile: macOS ships bash 3.2, which has no mapfile.
 tests=()
 while IFS= read -r test; do tests+=("$test"); done < <(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')
-"${pytest_cmd[@]}" -q "${tests[@]}"
+if [ "${1:-}" = --list ]; then printf '%s\n' "${tests[@]}"; exit; fi
+
+# A clone may name its own command for the tests, for example one that runs them in pieces on several
+# machines: `git config gate.testrunner '<command> [<options>]'`. It gets the test files as arguments,
+# exits non-zero unless every one of them passed, and prints a `=== file times:` line for each part
+# in which a test ran (scripts/pytest_file_times.py prints it).
+read -r -a runner <<< "$(git config --get gate.testrunner || true)"
+if [ "${#runner[@]}" -gt 0 ] && ! command -v "${runner[0]}" >/dev/null; then
+  echo "gate: git config gate.testrunner names '${runner[0]}', which is not a command here" >&2
+  exit 1
+fi
+
+python3 scripts/lint.py
+python3 scripts/portability-check.py
+if [ "${#runner[@]}" = 0 ]; then
+  exec "${pytest_cmd[@]}" -q "${tests[@]}"
+fi
+"${runner[@]}" "${tests[@]}" | awk '
+  { print }
+  /^=== file times: [{]"/ { ran = 1 }
+  END { if (!ran) { print "gate: no test ran in the configured test command" > "/dev/stderr"; exit 1 } }'

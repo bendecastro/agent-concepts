@@ -1,0 +1,8 @@
+# The gate's tests, which the offload wrapper cuts into pieces for every free machine
+# (scripts/gate; .bc-agent/conventions/validation.md). A split runs only the files listed here, so
+# scripts/tests/test_offload_split.py fails when this list differs from `scripts/gate --list`.
+# `*` stays inside one folder, so the practice projects are not matched.
+# The plugin prints each file's time, which the wrapper records to plan the next run.
+gate: scripts/tests/test_*.py concepts/*/tests/test_*.py :: ${PYTEST_CMD:-python3 -m pytest} -q -p scripts.pytest_file_times --rootdir=. {}
+# Files whose tests skip without bubblewrap or Linux: a piece with one never goes to another system.
+linux: scripts/tests/test_pi_sandbox.py scripts/tests/test_stranger_sandbox.py concepts/bc-setup-project/tests/test_work_index_json.py
