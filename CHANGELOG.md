@@ -29,6 +29,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-ready-to-done` records who launched the builder alongside the builder and reviewer in the landing commit. A final check leaves the last build’s credits intact.
 - `bc-audit-tests-and-ci` now asks what the slowest checks spend their time on, what can make them fail, what limits the run once the slowest part is fixed, and how a fresh copy compares with a used one. With a small model it still missed fixed waits and the next limit on a very large gate, and once timed a copy whose time was already recorded; [results](concepts/bc-audit-tests-and-ci/tests/pressure-slow-checks-results-2026-12-24.md).
 - `bc-ready-to-done` calls the landed-copy helper right after a landing, before another step or stop. Known gap: in one of two test runs on the final wording, a driver told to stop early still left its finished copy behind. On resume it keeps interrupted moves, incomplete records and orphan branches rather than reconstructing permission to delete them.
+- Before unattended handoff, `bc-code-review` flags unsupported assumptions stated as facts and names the step that would change if they were wrong.
 
 ### Fixed
 

@@ -1987,7 +1987,7 @@
       "required": true,
       "when": "independent plan check of a plan from bc-draft-to-ready",
       "source": "concepts/bc-code-review/body/SKILL.md#independent-check-before-plan-handoff",
-      "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before."
+      "reason": "Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans skip that marker check. The reader then checks for unproven assumptions presented as facts that affect the plan."
     },
     {
       "from": "bc-prd-drafting",

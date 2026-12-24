@@ -86,7 +86,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#5-file-through-the-projects-workflow)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): depends on this concept's contract — required, when independent plan check of a plan from bc-draft-to-ready.
-  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
+  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans skip that marker check. The reader then checks for unproven assumptions presented as facts that affect the plan.
   Source: [bc-code-review/body/SKILL.md](../bc-code-review/body/SKILL.md#independent-check-before-plan-handoff)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): hands off to this concept — optional, when a review loop stops for replanning.

@@ -5,6 +5,9 @@ Done when: a fresh independent plan reader flags an unproven assumption stated a
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 15:55 UTC
 Rounds: 1 blocking reviews, 1 replans
+Build driver: pi · anthropic/claude-opus-5-6:medium
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: 331-record-plan-and-build-drivers
 Kind: feature
 Source: the owner, 2026-12-24, while building item 333
@@ -23,12 +26,14 @@ Settled:
 
 ## Steps
 
-- [ ] Catch an unsupported premise before unattended handoff
+- [x] Catch an unsupported premise before unattended handoff
   - Blocked by: nothing. (The planner step moved to `342-planners-mark-and-check-guesses`.)
   - Files: `concepts/bc-code-review/body/SKILL.md`, new `tests/pressure-unproven-assumptions.md` in `concepts/bc-code-review/` with dated results, `concepts/relationships.json`, regenerated `concepts/bc-code-review/RELATIONSHIPS.md` and `concepts/bc-draft-to-ready/RELATIONSHIPS.md`, and shared records below.
   - Fail first: run R and A on the unchanged reader before the edit; record a missed unsupported premise, not merely absent terminology. Apply requirements § Reader and rerun with controls.
   - Done when: a fresh reader flags the unsupported premise and its consequence, leaves the properly conditional plan alone on that point and still returns an unmarked planner item unread. The relationship describes both checks; lint and the integrated gate pass.
   - Out of scope: a mandatory extra reviewer, a new stop rule, running the probe in review or extending approval authority.
+  Review: approved by bc-drain-reviewer (spec and standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and paired pressure runs 2026-12-24
 
 ## Schedule
 

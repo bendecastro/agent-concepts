@@ -3881,3 +3881,7 @@ The audit now asks what the slowest checks wait for, what can fail them, what li
 
 ## [2026-12-24] test | bc-ready-to-done calls the landed-copy helper
 Replayed rushed landings and interrupted runs. Terminal removal held in 1 of 2 revised Two runs; the other recorded the snapshot but stopped before removal. One wording correction spent. The owner accepted that miss on 2026-12-24: it leaves a finished copy behind, while the previous text removed or reused copies it had to keep in both runs.
+
+## [2026-12-24] update | Independent plan review of unsupported premises
+The remote-limit row passed in 2 of 2 changed runs versus 0 of 1 old run. One changed conditional-plan verdict blocked on a different URL.
+See `concepts/bc-code-review/tests/pressure-unproven-assumptions-results-2026-12-24.md`.

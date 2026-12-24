@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)
 
 - depends on `bc-draft-to-ready`'s contract — required, when independent plan check of a plan from bc-draft-to-ready.
-  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans are checked as before.
+  Returns unread a plan with neither state tables nor a State model: none line when the request names bc-draft-to-ready or its old name bc-plan-to-pipeline (fresh plans and tracker slices) or the item carries Planned: bc-draft-to-ready or the older Planned: bc-plan-to-pipeline (replans and drain checks); other plans skip that marker check. The reader then checks for unproven assumptions presented as facts that affect the plan.
   Source: [body/SKILL.md](body/SKILL.md#independent-check-before-plan-handoff)
 
 - hands off to `bc-draft-to-ready` — optional, when a review loop stops for replanning.
