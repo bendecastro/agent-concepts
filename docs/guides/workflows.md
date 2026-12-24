@@ -22,7 +22,7 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 |---|---|
 | Once per project | [bc-setup-project](#bc-setup-project) |
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
-| At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-idea-to-draft](#bc-idea-to-draft) when you have new ideas or issues to sort; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
+| At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-create-plan](#bc-council-create-plan) before you have a plan; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-idea-to-draft](#bc-idea-to-draft) when you have new ideas or issues to sort; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
 | When work is ready and you want it built while you are away | [bc-ready-to-done](#bc-ready-to-done) |
 | When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
@@ -31,7 +31,7 @@ None of these skills runs on a calendar. Where a skill or its tools state when t
 
 ## Council skills
 
-Skills whose names start with `bc-council-` run another skill through a council: two to four advisor subagents, ideally on different models, each working on a share of the job and then attacking each other's results.
+Skills whose names start with `bc-council-` use a council: two to four advisor subagents, ideally on different models, each working on a share of the job and then attacking each other's results.
 
 They need Pi with the [pi-subagents](https://github.com/nicobailon/pi-subagents) extension. Advisors are agent profiles whose names start with `council-`. With fewer than two, the council fills in with the general `oracle` and `reviewer` agents. The `bc-council-mode` skill ships example profiles in its `examples/agents/` folder. If you have more than four advisor profiles, each council skill first asks which four to use. A council run costs more tokens and time than the plain skill.
 
@@ -131,6 +131,14 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 - **What it asks:** which of its numbered proposals to act on. If an earlier report is still undecided, it shows that one first.
 - **What you get:** a list ordered by cost, each item naming what went wrong, the evidence in the session log, and a change that would prevent it: a new check, a review rule, a pointer in an instruction file, a cheaper tool call. It changes nothing until you pick. Batch mode also writes a report file and records what you decided.
 - **Example:** after a session spent rerunning a slow test suite, `/bc-self-improve` proposes running only the affected tests while working, with the timestamps that show the wasted time.
+
+### bc-council-create-plan
+
+- **When:** you have an idea or draft and want independent proposals before choosing a design. To test an existing plan instead, use [bc-council-challenge-plan](#bc-council-challenge-plan).
+- **Start:** `/bc-council-create-plan <idea or draft path>` (Pi slash command only, not yet deployed). Needs the council setup above.
+- **What it asks:** questions the code cannot answer, then any choices the advisors could not settle. You decide tradeoffs; a majority vote cannot decide for you.
+- **What you get:** the advisors compare anonymous plans. One writes the combined plan and the others check it. Ask for a standalone file or let `bc-draft-to-ready` turn it into steps without reopening your answers.
+- **Example:** `/bc-council-create-plan Plan a nightly export of active accounts. Give me a standalone plan.`
 
 ### bc-council-challenge-plan
 

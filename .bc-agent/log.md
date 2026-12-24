@@ -3824,3 +3824,6 @@ Extended the alias, conflict, exit and settled-investigation dry runs. One wordi
 
 ## [2026-12-24] test | Freeze council creation rerun
 Clarified steal, repair and restart packets and verification attribution. Aligned investigation dependencies with state review, added a stateless export case, removed four replay hints and corrected the repair fixture. The owner authorized one further wording round; independent grading follows.
+
+## [2026-12-24] implement | Document the council creation workflow
+Distinguished creating a plan from challenging one, documented council attribution and investigation ordering, and refreshed the catalog and Unreleased notes. Public registries still exclude the undeployed skill.

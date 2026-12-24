@@ -10,6 +10,8 @@ Model-invoked protocol for a bounded, parent-supervised advisor council on a dec
 
 ## Design decisions
 
+- **Plan creation (2026-12-24).** `bc-council-create-plan` uses the opening, roster and attempt capture directly. Its five passes replace the ordinary vote and memo: advisors exchange anonymous plans after drafting independently, then one advisor writes the combined plan. Verification defects are events on existing candidates, so Record v1 needs no new fields.
+
 - **Collect by speaker and topic, not just by turn (2026-12-24).** Earlier constraints belong in the owner's words, not in a paraphrase. Only a reconstructed request needs a preview: the owner decides whether earlier driver suggestions belong in scope. Neutral gaps extend to notes because the driver's notes disclosed a private name in the 2026-12-23 test.
   - Outgoing: `bc-durable-subagents` still writes the manifest before launch and copies its instructions unchanged. Settle the redacted text before that first write.
   - Incoming: `bc-council-chain` now settles the opening before its map. Its five callers also load this protocol: `bc-council-improve-architecture`, `bc-council-find-bugs` and `bc-council-audit-security` have whole-repository defaults (bug hunts only on small repositories), `bc-council-challenge-plan` needs a plan, and `bc-council-audit-performance` keeps its agreement step. Their candidate formats still replace the direct report.
