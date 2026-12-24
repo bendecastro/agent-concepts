@@ -19,8 +19,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Grilling resolves cadence and coverage trade-offs before filing.
   Source: [body/SKILL.md](body/SKILL.md#4-grill-chosen-candidates)
 
-- loads `bc-safe-runs` — required, when before timing a normal project check without recorded durations.
-  The existing run-safety contract applies to the single timing run.
+- loads `bc-safe-runs` — required, when before timing missing check durations.
+  Run safety applies to the normal run and any permitted fresh/used comparison.
   Source: [body/SKILL.md](body/SKILL.md#1-explore-the-records)
 
 - hands off to `bc-setup-project` — required, when the project has no checks.

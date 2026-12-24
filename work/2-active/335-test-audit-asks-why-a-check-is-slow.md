@@ -4,7 +4,10 @@ Why: A browser-extension audit measured time per check but missed where the gate
 Done when: Reports on one recorded whole gate at home and on the away fixture show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable. Owner, 2026-12-24: Inside and Chain may stay missed at home with a small test model, recorded as a known gap.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
-Rounds: 3 blocking reviews, 2 replans
+Rounds: 4 blocking reviews, 2 replans
+Build driver: pi · anthropic/claude-opus-5-6:medium
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -83,7 +86,9 @@ Limits of this evidence:
 
 ## Steps
 
-- [ ] 1. **Find what the whole gate waits for.** Blocked by: nothing. Files: audit body above, new `tests/pressure-slow-checks.md` in that concept and dated results, records below. Test to see fail first: score the unchanged text’s home and away reports against Inside, Failure, Chain and Fresh before editing. Done when: each kept clause has a recorded old miss at home or away, or was restored after a recorded miss in a new run, each clause still dropped at the end has old passes in both, every final new run passes every row in both fixtures, lint reports zero errors and the integrated gate passes. Out of scope: changing the audited project, a profiler or new report format, gate implementation.
+- [x] 1. **Find what the whole gate waits for.** Blocked by: nothing. Files: audit body above, new `tests/pressure-slow-checks.md` in that concept and dated results, records below. Test to see fail first: score the unchanged text’s home and away reports against Inside, Failure, Chain and Fresh before editing. Done when: each kept clause has a recorded old miss at home or away, or was restored after a recorded miss in a new run, each clause still dropped at the end has old passes in both, every final new run passes every row in both fixtures, lint reports zero errors and the integrated gate passes. Out of scope: changing the audited project, a profiler or new report format, gate implementation.
+  Review: approved by bc-drain-reviewer (spec and standards) 2026-12-24
+  Gate: pass python3 scripts/lint.py and paired pressure runs, three misses accepted by the owner, 2026-12-24
 
 ## Notes
 

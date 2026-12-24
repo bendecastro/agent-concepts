@@ -1904,9 +1904,9 @@
       "to": "bc-safe-runs",
       "relation": "loads",
       "required": true,
-      "when": "before timing a normal project check without recorded durations",
+      "when": "before timing missing check durations",
       "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#1-explore-the-records",
-      "reason": "The existing run-safety contract applies to the single timing run."
+      "reason": "Run safety applies to the normal run and any permitted fresh/used comparison."
     },
     {
       "from": "bc-audit-tests-and-ci",

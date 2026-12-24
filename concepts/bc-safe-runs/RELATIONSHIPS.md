@@ -29,8 +29,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Storage-safe scratch and measurement rules have one home in bc-safe-runs.
   Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#1-explore-measure-then-read)
 
-- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when before timing a normal project check without recorded durations.
-  The existing run-safety contract applies to the single timing run.
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): loads this concept — required, when before timing missing check durations.
+  Run safety applies to the normal run and any permitted fresh/used comparison.
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#1-explore-the-records)
 
 - incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): loads this concept — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.

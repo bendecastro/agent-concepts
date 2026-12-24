@@ -3875,3 +3875,6 @@ See `concepts/bc-ready-to-done/tests/pressure-landing-headers-results-2026-12-24
 
 ## [2026-12-24] implement | bc-ready-to-done checks and releases a landed builder copy
 The standalone command compares two temporary Git trees and removes only a recorded terminal snapshot. It keeps unsaved Git edits, including failed `git add -e` patches, and passed 209 of 209 CLI tests in disposable repositories. Driver instructions and pressure tests follow separately.
+
+## [2026-12-24] test | bc-audit-tests-and-ci slow checks
+The audit now asks what the slowest checks wait for, what can fail them, what limits the run next and how a fresh copy compares. The owner accepted three recorded misses: fixed waits and the next limit on a very large gate (0 of 2 each), and one comparison that repeated a recorded run (1 of 2).
