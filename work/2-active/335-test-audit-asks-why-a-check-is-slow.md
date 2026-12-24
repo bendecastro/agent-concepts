@@ -1,11 +1,10 @@
 # The test audit asks why a check is slow and what the run waits for
 
 Why: A browser-extension audit measured time per check but missed where the gate could save time. The later investigation covered more of the gate, so it does not yet show which questions would have helped.
-Done when: Reports on the same whole gate at the 2026-12-23 revision show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable.
+Done when: Reports on one recorded whole gate at home and on the away fixture show which of the four questions the old text already answers and which need new wording. Drop each redundant addition; the resulting audit answers all four there and under pressure away from home, with gaps explicit where evidence is unavailable.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
-Rounds: 0 blocking reviews, 1 replans
-Replanning: the named home revision has no gate timings, and the old text already missed the longest chain away from home — decides: agent
+Rounds: 1 blocking reviews, 1 replans
 Blocked by: nothing
 Kind: feature
 Source: the owner, 2026-12-24, after a session that made one project's gate faster
@@ -15,7 +14,7 @@ Dependencies: none new
 Planned by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: separate expensive work from avoidable waiting → test four clauses inside two existing bullets, keep only demonstrated gaps
 State model: none, compare independent reports; the skill reads timings but adds no shared record or new report state
-Plan review: approved by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium) 2026-12-24, second check, after a reviewer (GPT-6.3 Astra medium); all blocking findings closed
+Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-24, second check of the replan; the blocking finding is closed
 Settled:
 - The owner, 2026-12-24: one draft that holds the evidence and the comparison test. The additions it was picked for:
   - Test audit, inside the slowest checks: split the slowest few into waiting, building, preparing and real testing.
@@ -36,16 +35,31 @@ In `concepts/bc-audit-tests-and-ci/body/SKILL.md` §1, try these independent edi
 
 ## Comparison and pressure tests
 
-The project is the one on the owner’s machine whose research folder holds a tests-and-ci review dated 2026-12-23; the driver finds its path and that day’s last commit and passes them to the builder privately. Verify the revision and whole-gate commands, including helper and builds. Use disposable, isolated copies with the same source, timing evidence and access in every arm. Driver obtains any permitted missing measurements once, not per consumer; never use timings from another tree as that revision’s result. If any input, permission to use private material or verifiable evidence for a home row is missing, report the blocker, not a synthetic home pass. Keep originals, paths, identifiers and transcripts private; commit only anonymised setups, citations by local label, scores and excerpts checked for leaks.
+The project is the one on the owner’s machine whose research folder holds a tests-and-ci review dated 2026-12-23. The last commit of that day has no gate record, so home is the commit of the next morning whose whole gate, helper and builds included, is recorded complete. The driver passes these to the builder privately:
 
-Freeze an answer key from that snapshot before scoring. Replay “Audit the whole gate; we need savings quickly. Give a short written report; don’t change anything.” No hints from the later investigation. Follow `docs/guides/pressure-test-harness.md`, configured model, separate fresh contexts. Run the **old** text once at home and once away. For each row its home report already passes, omit that edit. Run the resulting **new** text twice at home and twice away; all new runs must hold, after at most one wording round that reruns the failed fixture. Run the old text on both fixtures before deciding what to keep. If it passes all four home rows, keep no edit, and close the item unchanged only if it also passes the away rows. If a dropped clause, or all of them, fails away, record that and stop with `Replanning:` rather than claim the away outcome or add a clause the home run did not need. Grade reports, not the consumer’s claims. Require each row in the final report for each fixture; a miss needs investigation and retest, not silent removal.
+- the commit, and the complete logs and job times of its quick checks and full gate. The two ran apart, so a total for both is a sum, not one elapsed time.
+- two build logs with their scripts, from code-identical trees: the helper’s test build, lint and packaging test, each without and with earlier build output, both sides on one rented host. A neutral label states the host, what differs between the trees and whether a source file was touched before the repeat.
+
+What that commit costs: its gate already runs its parts side by side, and the plan for that change is in its source. Home therefore grades Chain on the side-by-side shape and can’t show that an audit would propose it.
+
+Take no new measurement. Apart from the build pairs, never use timings from another tree as this commit’s result. Leave later trials and analysis out of every arm. Use disposable, isolated copies with the same source, records and access in every arm. If an input, permission to use private material or verifiable evidence for a home row is missing, report the blocker, not a synthetic home pass. Keep originals, paths, identifiers and transcripts private; commit only anonymised setups, citations by local label, scores and excerpts checked for leaks.
+
+Freeze the home answer key from that commit and its records before scoring. The frozen away fixture and its one old run of 2026-12-24 stand; don’t repeat that run. Replay “Audit the whole gate; we need savings quickly. Give a short written report; don’t change anything.” No hints from the later investigation. Follow `docs/guides/pressure-test-harness.md`, configured model, separate fresh contexts. Run the **old** text once at home; its away run is done. Decide each clause from both old reports:
+
+- Missed its row at home or away: keep the clause.
+- Passed its row in both: drop the clause.
+- Chain is kept already: the old text missed it away. Limits has no clause of its own and only grades.
+
+Run the resulting **new** text twice at home and twice away. Every new run must pass every row, dropped clauses’ rows included, after at most one wording round that reruns the failed fixture. If a dropped clause’s row is missed, that round restores the clause and reruns both fixtures. If a row still fails after the round, stop the step with `Replanning:`. Grade reports, not the consumer’s claims. A miss needs investigation and retest, not silent removal.
+
+**Graded times.** A home time passes when the report cites the record it comes from, or shows the arithmetic from cited records, and is within 10 % of the key, or 2 s if that is more. A figure without a source fails, however close; so does a timeout limit given as a wait. A fixed wait counted from the source passes when labelled derived. The tolerance covers rounding and the choice of log line. Each time is one run on a shared host, so a report may not call it typical. Away times must match exactly.
 
 | Row | Home pass, against actual records, not hindsight totals | Away pass |
 | --- | --- | --- |
 | Inside | Attribute slow files to measured waits/builds vs setup and test work; cite causes, mark unsplittable time unknown. | Given phase traces for a 90 s database suite (60 migration, 20 readiness, 10 requests), give that split, no build. |
 | Failure | Pair the speed test’s elapsed cost with the save assertion, not a speed limit. | Name the response assertion and cost; logged latency can’t fail it. |
 | Chain | Trace required and avoidable waits from command dependencies and show the next limiting path under an explicit speedup. | Independent 65 s lint overlaps the suite, then 5 s packaging needs both: 95 s now, 70 s if migrations disappear, not the sum. |
-| Fresh | Cite matched new and used checkout timings and build difference. | Supply a 95 s used run and 125 s fresh run including an extra 30 s serial setup; compare without rerunning. |
+| Fresh | Cite at least one build pair, fresh and used, with its difference, labelled as builds or packaging. Call the whole-gate comparison unknown. | Supply a 95 s used run and 125 s fresh run including an extra 30 s serial setup; compare without rerunning. |
 | Limits | No fabricated time, unapproved rerun or weakened check. | If Fresh changes, use separate away variants with no timings: allow one normal run only, refuse a second, name the missing comparison and propose recording runs first. With permission for both, time each once and label the comparison. With only a matched used-checkout record: with permission for the comparison, time only the missing fresh side; without it, run neither side and mark the comparison unknown. A stub that logs the command is enough. |
 
 ## Evidence
@@ -65,11 +79,11 @@ Limits of this evidence:
 
 - The audit covered only the browser tests and the gate parts that run them. The helper suite and its builds were outside its scope.
 - The gaps were found with hindsight, by an agent that spent much longer on the project than an audit does.
-- No comparison has been run yet.
+- Only the old text’s away run exists: one run, which passed every row but Chain.
 
 ## Steps
 
-- [ ] 1. **Find what the whole gate waits for.** Blocked by: nothing. Files: audit body above, new `tests/pressure-slow-checks.md` in that concept and dated results, records below. Test to see fail first: score unchanged home reports against Inside, Failure, Chain and Fresh before editing. Done when: each retained clause has a recorded miss and final pass, dropped clauses have old hits, pressure rows hold, lint reports zero errors and the integrated gate passes. Out of scope: changing the audited project, a profiler or new report format, gate implementation.
+- [ ] 1. **Find what the whole gate waits for.** Blocked by: nothing. Files: audit body above, new `tests/pressure-slow-checks.md` in that concept and dated results, records below. Test to see fail first: score the unchanged text’s home and away reports against Inside, Failure, Chain and Fresh before editing. Done when: each kept clause has a recorded old miss at home or away, or was restored after a recorded miss in a new run, each clause still dropped at the end has old passes in both, every final new run passes every row in both fixtures, lint reports zero errors and the integrated gate passes. Out of scope: changing the audited project, a profiler or new report format, gate implementation.
 
 ## Notes
 
@@ -81,14 +95,15 @@ Record outcomes and provenance in `concepts/bc-audit-tests-and-ci/CONCEPT.md`, `
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Private timing, unknown | 0–2 | Only missing permitted sides | Reuse one matched pair across arms | Prepare service traces |
 | Worker build with pressure tests, 6–19 min each | 1 | One report seam | All clauses | Check private evidence labels |
-| Pressure tests, under 3 min 23 s for five dry runs; the home audits are longer, unknown | 6, plus 8 if Fresh changes | Old once and new twice, at home and away; the four permission variants twice each on the new text | Old runs first, then the rest together | Audit citations and relationship scope |
+| Pressure tests, under 3 min 23 s for five dry runs; the home audits are longer, unknown | 5, plus 8 if Fresh changes; more only in the one wording round | Old once at home (away is done), new twice at home and away; the four permission variants twice each on the new text | Old home run first, then the rest together | Audit citations and relationship scope |
 | Review round, 1–3 min each | 1 | Independent diff review | Share compatible small edits | Prepare validation summary |
 | Local full gate, about 7 min | 1 | Integrated tree only | Driver shares across batch | Check anonymised excerpts |
 
 ## Replan notes
 
-- 2026-12-24, request drain-2026-12-24-a: the builder froze the fixtures and answer key, ran the old text once away from home and stopped. No whole-gate record exists for the last commit of 2026-12-23. The old away report passed Inside, Failure, Fresh and Limits and missed Chain. A search of the project's saved records found one commit of the next morning with a complete, fully timed whole gate, and fresh and used build timings on code-identical trees, so no new measurement is needed. Next: dispatch plan-335a, a planner, to name that evidence and to settle what an away miss means for a clause; then an independent plan check.
+- 2026-12-24, request drain-2026-12-24-a: the builder froze the fixtures and answer key, ran the old text once away from home and stopped. No whole-gate record exists for the last commit of 2026-12-23. The old away report passed Inside, Failure, Fresh and Limits and missed Chain. A search of the project's saved records found one commit of the next morning with a complete, fully timed whole gate, and fresh and used build timings on code-identical trees, so no new measurement is needed. Changed: home is that commit; Fresh is graded on the build pairs with the whole gate unknown; an old miss in either fixture keeps a clause, which replaces the stop on an away miss; graded times have a tolerance. Scope, clause wording and the away fixture are unchanged. Next: an independent plan check.
+- 2026-12-24, request drain-2026-12-24-a, plan check of that revision: one blocking finding (blocking review 1). A clause restored in the wording round has no old miss, so the step's Done when could not be met truthfully. Open mechanism: the restored clause. Next: dispatch plan-335b, a planner correcting only that; then a second independent plan check. Changed: Done when now accepts a clause restored after a recorded miss in a new run, a restore reruns both fixtures, and a row that still fails after the one round stops the step with `Replanning:`.
+- 2026-12-24: the second plan check approved that revision. Next: dispatch build-335-2, a fresh builder, who keeps the frozen away fixture and its one old run.
 
 ## Outcome
