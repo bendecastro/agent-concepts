@@ -3844,3 +3844,6 @@ With a configured test command an empty list left no file to miss, so the gate p
 
 ## [2026-12-24] ingest | Plan every open draft
 Planned 335, 336, 338, 339 and 340 and moved them to work-ready; split the gate half of 335 into the new 341. 325 is planned too but stays a draft: it changes other projects, waits for 331 and is started by the owner by name. Independent plan reviews found blocking gaps in six of the seven plans; all are closed.
+
+## [2026-12-24] implement | bc-brainstorming shows spend and elapsed time before approval
+The previous proposals missed hangs. Asking for worked totals, including zero, passed 2 of 2 revised runs each for rentals and local imports. The heading control stayed at three lines in 1 of 1 previous and 2 of 2 first-candidate runs.

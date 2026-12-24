@@ -18,7 +18,7 @@ Do not use to block clearly specified small edits, bug fixes with a tight repro,
 1. Explore current project context: docs, relevant files, recent decisions.
 2. If the request contains multiple independent subsystems, stop and decompose before detailed questioning.
 3. Ask clarifying questions one at a time. Prefer multiple choice when useful.
-4. Propose 2–3 approaches with tradeoffs and a recommendation.
+4. Propose 2–3 approaches with tradeoffs and a recommendation. If a design costs money or makes someone wait, include three worked examples in the first proposal: one huge job, a specific number of tiny jobs together and a hung job. For each, give total spend (even zero) and total time from request to finish or cutoff, marking estimates, unknowns and unbounded totals. Why: a typical job can hide wasted capacity or a bill that never stops.
 5. Present the design in appropriately sized sections: architecture, components, data flow/state, edge cases/errors, testing.
    Apply `bc-naming-things` when choosing domain or public code names in the design.
 6. Get user approval or revisions.

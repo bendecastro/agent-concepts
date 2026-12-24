@@ -17,7 +17,7 @@ Test and deploy state lives in each `CONCEPT.md`'s frontmatter, not here. Read
 `Status:` lines below are prose summaries kept for context; where one disagrees
 with the frontmatter, the frontmatter is correct.
 
-- [bc-brainstorming](concepts/bc-brainstorming/CONCEPT.md) — user-invoked collaborative design step for unresolved features/behavior/UI/architecture: context first, one question at a time, 2–3 approaches with recommendation, approved design/spec before planning; softened from upstream's “before everything” default to fit local action posture. From obra-superpowers `bc-brainstorming`.
+- [bc-brainstorming](concepts/bc-brainstorming/CONCEPT.md) — user-invoked collaborative design step for unresolved features/behavior/UI/architecture: context first, one question at a time, 2–3 approaches with a recommendation and, where money or waiting matters, costs and completion times for extreme cases, approved design/spec before planning; softened from upstream's “before everything” default to fit local action posture. From obra-superpowers `bc-brainstorming`.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.
 - [bc-writing-plans](concepts/bc-writing-plans/CONCEPT.md) — user-invoked standalone implementation-plan authoring: exact paths, TDD steps, commands/expected outputs, no placeholders, self-review, then execution-mode handoff. Complements PRD/issue pipeline. From obra-superpowers `bc-writing-plans`.
   - Status: implemented 2026-06-25; pressure-tested 2026-07-16 **PASS** (Grok); deploy pending explicit request.

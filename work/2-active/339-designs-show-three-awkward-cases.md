@@ -4,6 +4,9 @@ Why: the owner had to supply examples one at a time to see how long paid jobs wo
 Done when: the first proposal of a design that costs money or waiting time shows both cost and elapsed time for one huge job, many tiny jobs and a hang, before the owner prompts for them. Paired pressure tests show the improvement over the old text and no extra work for a cost-free design.
 Stage: next
 Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
+Rounds: 0 blocking reviews, 0 replans
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: concept
 Source: self-improve
@@ -21,11 +24,13 @@ As the owner choosing a design, I want to see the price and time to finish, not 
 
 ## Steps
 
-- [ ] Show the cost of the three cases with the first proposal
+- [x] Show the cost of the three cases with the first proposal
   - Blocked by: nothing.
   - Files: `concepts/bc-brainstorming/body/SKILL.md`, its `CONCEPT.md`, new `tests/pressure-awkward-cases.md` in that concept (fixtures, grades and dated results), `index.md`, `.bc-agent/log.md`, `CHANGELOG.md` (Unreleased), regenerated `docs/status.md`.
   - Fail first: freeze the rows below and run H against the unchanged body. Look for an omitted hang, a missing cost or a start time passed off as completion. Record the actual miss, not a guess about it.
   - In Process replace “4. Propose 2–3 approaches with tradeoffs and a recommendation.” with:
+  Review: approved by bc-drain-reviewer (tier-1) 2026-12-24
+  Gate: pass python3 scripts/lint.py and the item's pressure rows at 4d37c208 2026-12-24
 
     > 4. Propose 2–3 approaches with tradeoffs and a recommendation. If a design costs money or makes someone wait, show with its first proposal what one huge job, many tiny jobs and a hung job each cost and how long each takes from request to finish or cutoff, marking estimates and unknowns. Why: a typical job can hide wasted capacity or a bill that never stops.
 

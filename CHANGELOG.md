@@ -20,6 +20,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-audit-tests-and-ci` compares each check's total time over the same period, runs started by hand or by agents included, and looks for tests that skip themselves in a passing run.
 - `bc-safe-runs` tells agents to write out the whole path of what they delete, in the skill and in the line copied into subagent tasks, so an `rm` on a variable does not stop a run to ask for approval.
 - `bc-safe-runs` tells agents not to type zsh-only shorthand such as `${(f)F}`, which Claude Code cannot parse and so stops to ask about, even when the command only reads files.
+- `bc-brainstorming` now shows what one huge job, many tiny jobs and a hung job cost and how long they take in the first proposal when money or waiting matters.
 
 ## [0.19.0] - 2026-12-23
 
