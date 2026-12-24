@@ -3,6 +3,7 @@
 Why: A passing command concealed omitted files and even an empty test list. A separate change added about eight minutes to a gate before the owner saw its cost.
 Done when: Setup produces a full gate that checks the expected tests against actual execution, and a reviewer catches both omissions without rerunning the suite. A successful full gate warns on a large jump from the last successful full run that saved its time, without dirtying the tree or changing the verdict. The generated gate checks and paired pressure rows in requirements pass.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: nothing
 Kind: feature
 Source: bc-draft-to-ready
