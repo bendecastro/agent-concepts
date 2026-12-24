@@ -8,6 +8,7 @@ Done when:
 - this item closes with all five lines, each written at its own moment: the planning pair in the commit that files it, the build lines in step landing commits, none added afterwards;
 - `python3 scripts/lint.py` reports 0 ERROR and the full gate passes on the integrated tree.
 Stage: next
+Held by: pi 2026-12-24-drain since 2026-12-24 14:45 UTC
 Blocked by: 324-handoff-pickup-before-pipeline-work
 Kind: feature
 Source: bc-draft-to-ready
