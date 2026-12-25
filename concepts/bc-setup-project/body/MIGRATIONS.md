@@ -177,7 +177,7 @@ not a layout change.
 
 ## Close-now warning for gate-covered items
 
-Arrived in: 0.16.0 (unreleased)
+Arrived in: 0.16.0
 
 Check: refresh if `grep -qF 'def close_now_warnings(' .bc-agent/scripts/work_index.py` fails.
 Compare the local script with this release's [work_index.py](work_index.py). If it has no

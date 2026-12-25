@@ -114,10 +114,11 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
    main checkout with that commit checked out:
    `STRANGER_SOURCE=pack EVIDENCE=<new dir> MODEL=<provider/id> THINKING=<effort> scripts/stranger_end_to_end.sh`.
    It installs what `npm pack` of the commit would publish. Go on to the tag only when the gate
-   is green and the stranger test passed. Tag exactly the tested commit; record it and
-   the result in the release audit in a later commit. If a check is missed, fix it on `master` and repeat steps
-   5 and 6 with the same version number, or ask the owner whether to release with the miss
-   recorded. Why: run after publishing, this test failed 0.14.0, 0.16.1 and 0.16.3 when they were
+   is green and the stranger test passed. The test writes
+   that commit to `<EVIDENCE>/installed-revision.txt`; steps 7 and 11 use it. Record it and the
+   result in the release audit in a later commit. If a check is missed, fix it on `master` and
+   repeat steps 5 and 6 with the same version number, or ask the owner whether to release with
+   the miss recorded. Why: run after publishing, this test failed 0.14.0, 0.16.1 and 0.16.3 when they were
    already on npm, and each fix cost another version.
 
    Start it detached, not inside a worktree worker. Estimate from the last comparable run’s
@@ -130,7 +131,8 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
 
 ## Tag and push
 
-7. Tag the commit tested in step 6: `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH"`.
+7. Tag the commit tested in step 6, by its hash, because `master` may have moved since:
+   `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH" "$(cat <EVIDENCE>/installed-revision.txt)"`.
 8. Before pushing the tag, run this from the repository root:
 
    ```sh

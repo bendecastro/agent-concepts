@@ -15,13 +15,15 @@ Amended 2026-11-27: the Pi package is also published to npm as `agent-concepts` 
 
 Amended 2026-11-27: each tag publishes to npm's `next` dist-tag; `latest`, which the unpinned install follows, moves to it only after the stranger end-to-end test passes on the published version, and a bad release is withdrawn by moving `latest` back and deprecating it (steps in `docs/guides/releasing.md`). Why: agents release without asking and the Pi package loads the agent kernel into every session, so without a soak one bad release would reach every stranger at once.
 
+Amended 2026-12-25: the stranger end-to-end test runs on the release commit before the tag, and `latest` moves after a check that the published version has the tested contents and installs. Why: run after publishing, the test failed 0.14.0, 0.16.1 and 0.16.3 when they were already on npm.
+
 ## Consequences
 
 - Daily pushes do not reach users; a release is a deliberate step.
 - Someone has to cut releases; a release that waits too long leaves users on old skills.
 - Plugin and package descriptions carry the version and must match the tag.
 - npm holds a copy of each release; a published version cannot be replaced, so a broken one is withdrawn (`latest` moved back, the version deprecated) and fixed by the next patch release.
-- A release reaches npm users only after the soak: someone has to run the stranger test and promote it, or it stays on `next`.
+- A release reaches npm users only after someone checks the published version and promotes it, or it stays on `next`.
 
 ## Alternatives considered
 
