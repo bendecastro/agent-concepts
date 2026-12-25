@@ -30,6 +30,10 @@ needs no checkout of this repository. The install and verify commands for it liv
 promotion timer install in [../INSTALL-TIMER.md](../INSTALL-TIMER.md); every runner service names
 it in `OnFailure=`, so without it a failed run notifies nobody.
 
+In the examples, set `wiki_skill_dir` to the installed folder holding `SKILL.md` and `runner/`.
+The default is `~/.agents/skills/bc-wiki-maintain`. For another location, change `ExecStart=`
+in each copied service, including the notifier, to use the absolute path to its script there.
+
 ## Lint all configured vaults (detection only)
 
 The separate `bc-wiki-lint.service` runs `run-lint.sh` against a list of vault roots. It is
@@ -51,19 +55,19 @@ the service working directory:
 /absolute/path/to/project-c/agent/wiki
 ```
 
-Install the lint-only timer after editing the copied service's two placeholders:
+Install the lint-only timer after checking the copied service paths:
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
+wiki_skill_dir="$HOME/.agents/skills/bc-wiki-maintain"
 unit_dir="$HOME/.config/systemd/user"
 list_file="$HOME/.config/agent-concepts/wiki-lint-vaults.txt"
 mkdir -p "$(dirname "$list_file")"
 $EDITOR "$list_file"
-install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-lint.service" \
+install -Dm644 "$wiki_skill_dir/runner/bc-wiki-lint.service" \
   "$unit_dir/bc-wiki-lint.service"
-install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-lint.timer" \
+install -Dm644 "$wiki_skill_dir/runner/bc-wiki-lint.timer" \
   "$unit_dir/bc-wiki-lint.timer"
-$EDITOR "$unit_dir/bc-wiki-lint.service"  # set AGENT_CONCEPTS and VAULT_LIST
+$EDITOR "$unit_dir/bc-wiki-lint.service"  # check ExecStart and VAULT_LIST
 systemd-analyze --user verify "$unit_dir/bc-wiki-lint.service"
 systemd-analyze --user verify "$unit_dir/bc-wiki-lint.timer"
 systemctl --user daemon-reload
@@ -85,9 +89,9 @@ returned zero; it does **not** mean the vaults have no advisory findings. To run
 manually without installing a timer:
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
+wiki_skill_dir="$HOME/.agents/skills/bc-wiki-maintain"
 export VAULT_LIST="$HOME/.config/agent-concepts/wiki-lint-vaults.txt"
-"$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/run-lint.sh"
+"$wiki_skill_dir/runner/run-lint.sh"
 ```
 
 To disable only the lint-all timer:
@@ -140,18 +144,18 @@ Install the all-vault timer after review; this only copies templates and does no
 by itself:
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
+wiki_skill_dir="$HOME/.agents/skills/bc-wiki-maintain"
 unit_dir="$HOME/.config/systemd/user"
 list_file="$HOME/.config/agent-concepts/wiki-promotion-vaults.txt"
 mkdir -p "$(dirname "$list_file")"
 $EDITOR "$list_file"
-install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-maintain-all.service" \
+install -Dm644 "$wiki_skill_dir/runner/bc-wiki-maintain-all.service" \
   "$unit_dir/bc-wiki-maintain-all.service"
-install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-maintain-all.timer" \
+install -Dm644 "$wiki_skill_dir/runner/bc-wiki-maintain-all.timer" \
   "$unit_dir/bc-wiki-maintain-all.timer"
-install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-notify@.service" \
+install -Dm644 "$wiki_skill_dir/runner/bc-wiki-notify@.service" \
   "$unit_dir/bc-wiki-notify@.service"
-$EDITOR "$unit_dir/bc-wiki-maintain-all.service"  # set AGENT_CONCEPTS, VAULT_LIST, and PI_BIN
+$EDITOR "$unit_dir/bc-wiki-maintain-all.service"  # check ExecStart, VAULT_LIST, and PI_BIN
 systemd-analyze --user verify "$unit_dir/bc-wiki-maintain-all.service"
 systemd-analyze --user verify "$unit_dir/bc-wiki-maintain-all.timer"
 systemd-analyze --user verify "$unit_dir/bc-wiki-notify@.service"
@@ -193,11 +197,11 @@ not part of this design. Disable every per-vault promotion timer before enabling
 
 ### Ordered migration
 
-Set the checkout and unit/list locations first. These are placeholders; use the values appropriate
+Set the skill and unit/list locations first. These are placeholders; use the values appropriate
 for the machine where the templates will be installed.
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
+wiki_skill_dir="$HOME/.agents/skills/bc-wiki-maintain"
 unit_dir="$HOME/.config/systemd/user"
 list_file="$HOME/.config/agent-concepts/wiki-promotion-vaults.txt"
 ```
@@ -263,15 +267,15 @@ list_file="$HOME/.config/agent-concepts/wiki-promotion-vaults.txt"
    comments are ignored, and `~`/`~/` entries are expanded by `run-promotion-all.sh`.
 
 4. **Install and verify the batch units.** Copy the batch service, timer, and the notifier it
-   references. Do not symlink the templates. Edit the copied service's `AGENT_CONCEPTS`,
-   `VAULT_LIST`, and `PI_BIN` values. The notifier needs no edit.
+   references. Do not symlink the templates. Set `VAULT_LIST` and `PI_BIN` in the service.
+   Outside the default skill directory, edit `ExecStart=` in both the service and notifier.
 
    ```bash
-   install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-maintain-all.service" \
+   install -Dm644 "$wiki_skill_dir/runner/bc-wiki-maintain-all.service" \
      "$unit_dir/bc-wiki-maintain-all.service"
-   install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-maintain-all.timer" \
+   install -Dm644 "$wiki_skill_dir/runner/bc-wiki-maintain-all.timer" \
      "$unit_dir/bc-wiki-maintain-all.timer"
-   install -Dm644 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/bc-wiki-notify@.service" \
+   install -Dm644 "$wiki_skill_dir/runner/bc-wiki-notify@.service" \
      "$unit_dir/bc-wiki-notify@.service"
    $EDITOR "$unit_dir/bc-wiki-maintain-all.service"
    systemd-analyze --user verify "$unit_dir/bc-wiki-maintain-all.service"
@@ -307,10 +311,10 @@ per vault that has work. Set the same inputs as the copied service and run it be
 schedule:
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
+wiki_skill_dir="$HOME/.agents/skills/bc-wiki-maintain"
 export VAULT_LIST="$HOME/.config/agent-concepts/wiki-promotion-vaults.txt"
 export PI_BIN="$HOME/.local/bin/pi"
-"$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/run-promotion-all.sh"
+"$wiki_skill_dir/runner/run-promotion-all.sh"
 ```
 
 A healthy run prints one `=== wiki promotion: ... ===` header per list entry, continues through
@@ -475,7 +479,7 @@ The verified headless command is Pi 0.84.2 with the installed Luna model:
 ```bash
 pi --print --no-session --approve \
   --model openai-codex/gpt-5.6-luna:max --thinking max \
-  --skill "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/SKILL.md" \
+  --skill "$wiki_skill_dir/SKILL.md" \
   "<promotion prompt>"
 ```
 

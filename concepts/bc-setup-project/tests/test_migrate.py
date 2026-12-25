@@ -596,3 +596,73 @@ def test_qualified_wait_upgrade_matches_fresh_workflow(tmp_path, archetype):
             agents.write_text("# legacy" if old_rules else rules)
             notes = m.upgrade_notes(tmp_path, archetype)
             assert any("#cross-project-blockers" in n for n in notes) == (old_reader or old_rules)
+
+
+@pytest.mark.parametrize('state', ['old', 'new', 'edited-old', 'edited-new', 'mixed', 'changed-ending'])
+def test_planning_page_migration(tmp_path, state):
+    root = _vault_repo(tmp_path)
+    rel = '.bc-agent/conventions/planning-workflow.md'
+    page = root / rel
+    old = (Path(__file__).parent / 'fixtures/before-installed-paths/planning.txt').read_bytes()
+    new = page.read_bytes()
+    content = {'old': old, 'new': new, 'edited-old': old.replace(b'grill', b'Grill', 1),
+               'edited-new': new.replace(b'grill', b'Grill', 1),
+               'changed-ending': old.replace(b'\n', b'\r\n', 1),
+               'mixed': old.replace(b'## Planning intent trigger',
+                                    new.splitlines()[6] + b'\n## Planning intent trigger')}[state]
+    if content != new:
+        page.write_bytes(content)
+        _commit_all(root)
+    delete = state in ('old', 'new')
+    for flags in ((), ('--apply',)):
+        result = _migrate(root, 'code', *flags)
+        assert result.returncode == 0, result.stdout
+        section = 'DELETE' if delete else 'NEEDS JUDGMENT'
+        assert any(rel in line for line in _sections(result.stdout)[section]), result.stdout
+        if not flags:
+            assert not _git(root, 'status', '--porcelain')
+        if flags and delete:
+            assert not page.exists()
+        else:
+            assert page.read_bytes() == content
+    for committed in (False, True):
+        if committed:
+            _commit_all(root, 'migrated')
+        before = _tree(root)
+        again = _migrate(root, 'code', '--apply')
+        assert again.returncode == 1 and _tree(root) == before
+        assert ('already migrated' if committed else 'uncommitted changes') in again.stdout
+        assert (not page.exists() if delete else page.read_bytes() == content)
+
+
+@pytest.mark.parametrize('state', ['missing', 'identical', 'filled'])
+def test_hybrid_migration_preserves_existing_skill_map_and_teach_pages(tmp_path, state):
+    root = _vault_repo(tmp_path, 'hybrid')
+    fresh = tmp_path / 'fresh'
+    fresh.mkdir()
+    subprocess.run([sys.executable, str(SCAFFOLD), '--root', str(fresh), '--slug', 'demo',
+                    '--date', '2026-01-02', '--archetype', 'hybrid'], check=True)
+    pages = ['.bc-agent/' + rel for rel in ('references/agent-skills.md', 'references/teach-skill.md',
+                                            'learning/plan.md', 'learning/review.md', 'references/teach-resources.md')]
+    expected = {rel: (fresh / rel).read_text() for rel in pages}
+    if state == 'missing':
+        (root / '.bc-agent/learning/plan.md').unlink()
+    else:
+        if state == 'filled':
+            expected = {rel: text + '\nStudy tides; review on Monday with the coastal atlas.\n'
+                        for rel, text in expected.items()}
+        _write(root, expected)
+    _commit_all(root)
+    for flags in ((), ('--apply',)):
+        result = _migrate(root, 'hybrid', *flags)
+        assert result.returncode == 0, result.stdout
+        sections = _sections(result.stdout)
+        for rel in pages:
+            assert (rel in sections['CREATE']) == (state == 'missing')
+            assert (rel in sections['KEPT (review by hand)']) == (state == 'filled')
+            if not flags and state == 'missing':
+                assert not (root / rel).exists()
+            else:
+                assert (root / rel).read_bytes() == expected[rel].encode()
+        if not flags:
+            assert not _git(root, 'status', '--porcelain')

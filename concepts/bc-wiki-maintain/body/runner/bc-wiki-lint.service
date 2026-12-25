@@ -1,4 +1,4 @@
-# TEMPLATE — edit the Environment= paths before installing.
+# TEMPLATE — check ExecStart and environment paths before installing.
 # Copy this file; do not symlink it. Local paths should not be overwritten when
 # this repository updates.
 
@@ -10,12 +10,9 @@ OnFailure=bc-wiki-notify@%n.service
 [Service]
 Type=oneshot
 SyslogIdentifier=bc-wiki-lint
-# EDIT: your checkout of the agent-concepts workspace.
-WorkingDirectory=%h/path/to/agent-concepts
-Environment=AGENT_CONCEPTS=%h/path/to/agent-concepts
 # EDIT: one vault path per line; blank lines and # comments are ignored.
 Environment=VAULT_LIST=%h/.config/agent-concepts/wiki-lint-vaults.txt
-ExecStart=/usr/bin/bash -c 'exec "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/run-lint.sh"'
+ExecStart=%h/.agents/skills/bc-wiki-maintain/runner/run-lint.sh
 TimeoutStartSec=15min
 StandardOutput=journal
 StandardError=journal

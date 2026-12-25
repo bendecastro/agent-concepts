@@ -3948,3 +3948,7 @@ Filed the [install audit](../docs/research/2026-12-25-skills-without-kernel/READ
 
 ## [2026-12-25] test | Durable fixes: what the skills give without the kernel
 Graded [155 sessions](../concepts/bc-ready-to-done/tests/durable-fixes-skills-only-2026-12-25.md), 132 of them new. The grounds for the ladder limit and the diagnosis change hold. These are baselines, not gains; the driver's Park text stays undecided.
+
+## [2026-12-25] implement | Installed skill paths and setup compatibility
+Replaced checkout paths in skill commands, wiki units and six setup pages. Migration recognizes untouched old planning pages; edited pages stay for review.
+[First-policy proposals](../concepts/bc-setup-project/tests/installed-paths-2026-12-25.md) matched in 2 of 2 revised runs without a checkout and 0 of 2 previous runs without it. Pi, Claude Code and Codex each ran the installed setup help command.

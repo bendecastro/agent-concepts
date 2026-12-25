@@ -9,7 +9,7 @@ A guardrail is a limit on how fast, small, lean or well-structured a project mus
 
 ## Start from the project's guardrails page
 
-Read the project's existing home for targets, budgets and checks first, whether that is documentation, CI config or a benchmark config. Only when no home exists, default to `docs/guardrails/README.md`: copy `GUARDRAILS_README` from `bc-setup-project`'s `body/scaffold.py`; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Who chooses a limit, Where a rule lives, How to measure, Targets, Budgets and Checks. By default give the initial template its own commit so it is distinguishable from the limits and checks added next; follow the project's commit practice instead when it differs. Then add the setup checks in [Setup checks](#setup-checks).
+Read the project's existing home for targets, budgets and checks first, whether that is documentation, CI config or a benchmark config. Only when no home exists, default to `docs/guardrails/README.md`: copy `GUARDRAILS_README` from `bc-setup-project`'s `scaffold.py`; do not run the scaffold just for this. Without `bc-setup-project`, write the sections Who chooses a limit, Where a rule lives, How to measure, Targets, Budgets and Checks. By default give the initial template its own commit so it is distinguishable from the limits and checks added next; follow the project's commit practice instead when it differs. Then add the setup checks in [Setup checks](#setup-checks).
 
 Run checks through the project's existing validation entry point (CI job, make target, benchmark command or gate script); add no separate runner. Keep design-consistency rules in the project's design home (default: `docs/design/README.md`); link there rather than copying them.
 

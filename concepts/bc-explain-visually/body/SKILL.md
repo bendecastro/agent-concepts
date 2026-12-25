@@ -164,4 +164,4 @@ needs to understand the mechanism and its limits.
 - Product UI or visual redesign → `bc-design`.
 
 Adapted from HumanLayer / Dex Horthy's MIT `bc-explain-visually` skill.
-Copyright (c) 2026 HumanLayer; [MIT notice](../../../docs/research/raw/humanlayer-show-me/LICENSE).
+Copyright (c) 2026 HumanLayer; [MIT notice](HumanLayer-LICENSE).

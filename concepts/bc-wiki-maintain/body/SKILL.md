@@ -84,8 +84,8 @@ prints a bounded list of paths, and creates no index or cache. Distill the task 
 meaningful content keywords**; do not paste the user's whole question. The benchmark recorded
 17/20 misses for full-sentence searches against the retired hybrid search (Wilson 95% CI
 `[0.64, 0.95]`) versus 5/20 for the same questions phrased as keywords (CI `[0.11, 0.47]`); see
-[`tests/retrieval-results.md`](../tests/retrieval-results.md) and its reproduced finding in
-[`tests/retrieval-results-round2.md`](../tests/retrieval-results-round2.md). Query shape is the
+`retrieval-results.md` and `retrieval-results-round2.md` in the source repository’s
+`concepts/bc-wiki-maintain/tests/`. Query shape is the
 safe conclusion; the small sample does **not** prove one retriever is more accurate.
 
 Run this from the directory containing the vault's `AGENTS.md`. The script is next to this

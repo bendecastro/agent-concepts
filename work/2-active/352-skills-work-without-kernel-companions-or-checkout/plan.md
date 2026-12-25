@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 3 blocking reviews, 0 replans
+Rounds: 5 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -122,7 +122,13 @@ The order below is the build order.
   - Run the tests for each type even if no kernel gap was found.
   - Done when: each skill installed alone finishes its advertised job, or stops and names an install that supplies what is missing; each pack contains every file its normal path requires; and every install named in a message was run in a clean home and contained the named file.
   - Out of scope: full companion behaviour when the companion is absent; the shared files.
-- [ ] **Fix repository-folder paths**
+- [x] **Fix repository-folder paths**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25 (round 2 and 3)
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25 (round 2)
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25 (round 3)
+  - Landed before the kernel and companion steps: it edits no relationship, pack or status file, which was the reason for the order.
   - Blocked by: Review the state model; Audit all 58 skills; Fix missing companions.
   - Covers: No repository copy, Existing project.
   - Keep these rows in their own section of the audit and their own commits, so they do not swell the kernel work. Every confirmed row outside the shared files is fixed here; none is deferred to another item.

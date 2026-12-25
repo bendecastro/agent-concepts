@@ -62,8 +62,7 @@ a generic configuration framework, or a migration command. `bc-setup-project` ow
 host schema and orientation; `bc-teach` owns the mapped pedagogy, evidence, and spaced
 review state.
 
-Read the canonical teach instructions and formats from
-`<agent-concepts>/concepts/bc-teach/body/`. Resolve those paths against this vault root.
+Read `SKILL.md` and the formats in the installed `bc-teach` skill. Resolve those paths against this vault root.
 Do not invoke `bc-setup-project` from `bc-teach`, move standalone files, or create a second
 learning/knowledge home. If a standalone teach workspace and this host both contain
 state, stop and ask the user which home to use; preserve the standalone home by default.
@@ -620,7 +619,7 @@ Date: __DATE__
 
 This project is wired for the full loop. Use the `bc-` orchestrators with this repo-local
 adapter so planning persistence lands in `.bc-agent/` instead of generic
-`docs/glossary.md` / `docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop.
+`docs/glossary.md` / `docs/adr/` files.
 
 ## Planning intent trigger
 
@@ -1204,9 +1203,7 @@ AGENT_SKILLS = """# Agent Skill Map
 
 Date: __DATE__
 
-The bc loop skills are canonical in `$AGENT_CONCEPTS/concepts/<skill>/body/SKILL.md`
-and are normally deployed into `~/.pi/agent/skills/<skill>` and `~/.agents/skills/<skill>`
-via symlink. Do not vendor/copy their bodies into this repo; use this page as the repo-local
+Read `SKILL.md` in each installed bc loop skill. Do not vendor/copy their bodies into this repo; use this page as the repo-local
 map so agents know what to invoke.
 
 ## Planning/execution loop
@@ -1311,8 +1308,8 @@ def archetype_files(archetype: str) -> dict[str, str]:
         }
     if archetype == "learning":
         return common | {
-            "learning/plan.md": "# Mission: TODO\n\nThis is the hosted mission surface for `bc-teach`; the skill owns its pedagogy and keeps the mission concrete. Use `<agent-concepts>/concepts/bc-teach/body/MISSION-FORMAT.md` for the format.\n\n## Why\n\nTODO.\n\n## Success looks like\n\n- TODO.\n\n## Constraints\n\n- TODO.\n\n## Out of scope\n\n- TODO.\n\nThe hosted review queue lives at `learning/review.md`; do not create a second `REVIEW.md`.\n",
-            "learning/review.md": "# Review Queue\n\nThe `bc-teach` skill owns this spaced-repetition queue. Use `<agent-concepts>/concepts/bc-teach/body/REVIEW-FORMAT.md` and its `due.py` script; keep review state here rather than in `questions/` or a root `REVIEW.md`.\n",
+            "learning/plan.md": "# Mission: TODO\n\nThis is the hosted mission surface for `bc-teach`; the skill owns its pedagogy and keeps the mission concrete. Use `MISSION-FORMAT.md` in the installed `bc-teach` skill for the format.\n\n## Why\n\nTODO.\n\n## Success looks like\n\n- TODO.\n\n## Constraints\n\n- TODO.\n\n## Out of scope\n\n- TODO.\n\nThe hosted review queue lives at `learning/review.md`; do not create a second `REVIEW.md`.\n",
+            "learning/review.md": "# Review Queue\n\nThe `bc-teach` skill owns this spaced-repetition queue. Use `REVIEW-FORMAT.md` in the installed `bc-teach` skill and its `due.py` script; keep review state here rather than in `questions/` or a root `REVIEW.md`.\n",
             "learning/notes.md": "# Teach Notes\n\nThe `bc-teach` skill owns learner preferences and session notes here. This is the hosted counterpart of standalone `NOTES.md`; do not create a duplicate root notes file.\n",
             "learning/records/.gitkeep": "",
             "sources/README.md": "# Sources\n\nImmutable raw source material for the hosted `bc-teach` knowledge layer. The `bc-teach` skill owns ingestion and citations; preserve source files once saved.\n",
@@ -1320,7 +1317,7 @@ def archetype_files(archetype: str) -> dict[str, str]:
             "questions/README.md": "# Questions\n\nOpen questions only. Teach review prompts and scheduling belong in `learning/review.md`; all learning evidence belongs in `learning/records/`.\n",
             "sessions/README.md": "# Sessions\n\nThe existing shared directory for dated tutoring/session notes and lesson artifacts from `bc-teach`. Do not create `learning/sessions/`.\n",
             "references/teach-skill.md": TEACH_ADAPTER,
-            "references/teach-resources.md": "# Teach Resources\n\nThe hosted resource catalog for `bc-teach`. Use `<agent-concepts>/concepts/bc-teach/body/RESOURCES-FORMAT.md`; raw material belongs in the existing `sources/` directory.\n",
+            "references/teach-resources.md": "# Teach Resources\n\nThe hosted resource catalog for `bc-teach`. Use `RESOURCES-FORMAT.md` in the installed `bc-teach` skill; raw material belongs in the existing `sources/` directory.\n",
             "templates/learning-session.md": "# YYYY-MM-DD — Session\n\n## Goal\n\nTODO.\n\n## What changed\n\nTODO.\n\n## Misconceptions / review items\n\nTODO.\n\n## Next\n\nTODO.\n",
         }
     if archetype == "knowledge":
@@ -2565,7 +2562,15 @@ RULE_OLD_AGENTS = ("replaced by the generated version; diff the old one (`git sh
 # Earlier-layout vault folders whose files move unchanged; components only where the archetype has them.
 _MIGRATE_MOVERS = {"decisions": "docs/decisions", "research": "docs/research"}
 _MIGRATE_OPS_MOVERS = {"components": "docs/components"}
-_MIGRATE_GENERATED = {"conventions/planning-workflow.md": PLANNING_WORKFLOW, "templates/plan.md": TPL_PLAN}
+# Before setup used installed skills, the planning page linked to a checkout.
+_MIGRATE_GENERATED = {
+    "conventions/planning-workflow.md": (
+        PLANNING_WORKFLOW,
+        PLANNING_WORKFLOW.replace("`docs/adr/` files.",
+                                  "`docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop."),
+    ),
+    "templates/plan.md": (TPL_PLAN,),
+}
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
@@ -2812,8 +2817,11 @@ def plan_migration(root: Path, slug: str, date: str, archetype: str, *,
             elif top in {"scratch", "out-of-scope"}:
                 judge(vault_prefix + top, path, RULE_UNRECOGNISED)
             elif rel in _MIGRATE_GENERATED:
-                text = (root / path).read_text(errors="ignore")
-                if _matches_generated(text, _MIGRATE_GENERATED[rel], slug):
+                # Do not discard edits (invalid bytes or line endings) when accepting a second version.
+                file = root / path
+                text = (file.read_bytes().decode(errors="replace") if rel == "conventions/planning-workflow.md"
+                        else file.read_text(errors="ignore"))
+                if any(_matches_generated(text, template, slug) for template in _MIGRATE_GENERATED[rel]):
                     plan.deletes.append(path)
                 else:
                     judge(path, path, RULE_GENERATED_EDITED)

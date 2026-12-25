@@ -163,7 +163,7 @@ again before that work starts.
 
 ## Route
 
-Write for a capable, trusted agent: pass on real constraints and evidence, not defensive instructions for every choice. Why: the workspace’s `AGENTS.md` § Spirit treats agents as capable of applying judgment.
+Write for a capable, trusted agent: pass on real constraints and evidence, not defensive instructions for every choice. Why: the next agent may see a better way to meet those constraints.
 
 1. **Apply the gate above.** If nothing is travelling, route and stop.
 2. Resolve `<base>`, then run `handoff_store.py list` and pass on any `warning` it prints.

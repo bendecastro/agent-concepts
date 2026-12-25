@@ -86,7 +86,7 @@ comments are ignored, and a leading `~` expands to your home directory:
 ```
 
 Install the `bc-wiki-lint.service` and `bc-wiki-lint.timer` templates from
-[`body/runner/`](body/runner/), edit their `AGENT_CONCEPTS` and `VAULT_LIST` placeholders, then
+[`body/runner/`](body/runner/), check their `ExecStart=` path and `VAULT_LIST`, then
 enable the timer. The timer runs the read-only detector for every listed vault at its scheduled
 time and prints a separate report for each one. It continues after a bad path or failed detector,
 then returns nonzero if any vault failed. Advisory findings — orphan pages, missing index entries,

@@ -51,7 +51,7 @@ Use step IDs, never titles or the latest audit. Local finding IDs can repeat. Tr
 
 ## Checkpoint interface
 
-From the project root run `python3 "$AGENT_CONCEPTS/concepts/bc-continue-work-sequence/body/checkpoint.py" "$PWD"` with one JSON object on stdin. Supply data via a JSON encoder, never interpolate plan text into a command. These inputs are attestations from the checks above, not values to infer from the plan:
+From the project root run `python3 "<skill-dir>/checkpoint.py" "$PWD"` with one JSON object on stdin. Supply data via a JSON encoder, never interpolate plan text into a command. These inputs are attestations from the checks above, not values to infer from the plan:
 
 - `main` (independently verified absolute root), `branch` (target name), `explicit:true` (this run was requested), `revision` (fresh whole-file hash), `verified` (entire corroborated v1 progress object, not a blind echo of whatever is now on disk), `action` as above.
 - For any non-break assignment at `next` or `resume`, `authorized:true` only after the authority checks. For a pending empty remainder, `emptyConfirmed:true` only after checking intent.

@@ -321,6 +321,20 @@ def test_visible_scaffold_generates_exact_file_list(tmp_path, archetype, expecte
     assert _files(_scaffold(tmp_path, archetype)) == expected
 
 
+# Only these substitutions are expected in the six generated pages.
+INSTALLED_PATHS = (
+    (b'Read the canonical teach instructions and formats from\n`<agent-concepts>/concepts/bc-teach/body/`.',
+     b'Read `SKILL.md` and the formats in the installed `bc-teach` skill.'),
+    (b'The bc loop skills are canonical in `$AGENT_CONCEPTS/concepts/<skill>/body/SKILL.md`\n'
+     b'and are normally deployed into `~/.pi/agent/skills/<skill>` and `~/.agents/skills/<skill>`\nvia symlink.',
+     b'Read `SKILL.md` in each installed bc loop skill.'),
+    (b'`docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop.', b'`docs/adr/` files.'),
+    *((b'`<agent-concepts>/concepts/bc-teach/body/' + name + b'-FORMAT.md`',
+       b'`' + name + b'-FORMAT.md` in the installed `bc-teach` skill')
+      for name in (b'MISSION', b'REVIEW', b'RESOURCES')),
+)
+
+
 @pytest.mark.parametrize('archetype', ['learning', 'knowledge'])
 def test_vault_archetypes_output_is_byte_identical_to_base(tmp_path, archetype):
     base = _base_scaffold(tmp_path)
@@ -331,7 +345,10 @@ def test_vault_archetypes_output_is_byte_identical_to_base(tmp_path, archetype):
     _run(new, archetype)
     assert _files(new) == _files(old)
     for rel in _files(old):
-        assert (new / rel).read_bytes() == (old / rel).read_bytes(), rel
+        expected = (old / rel).read_bytes()
+        for previous, installed in INSTALLED_PATHS:
+            expected = expected.replace(previous, installed)
+        assert (new / rel).read_bytes() == expected, rel
 
 
 CODE_ROLES = {
@@ -1394,3 +1411,103 @@ def test_repair_work_layout_refuses_unsafe_targets(tmp_path, defect):
         assert agents.read_text() == 'Local rules'
     else:
         assert not agents.exists()
+
+
+@pytest.mark.parametrize('kind', ['learning', 'knowledge', 'code', 'ops', 'hybrid', 'hybrid-root'])
+def test_fresh_setup_needs_no_checkout(tmp_path, kind):
+    if kind == 'hybrid-root':
+        (tmp_path / 'glossary.md').write_text('terms')
+    _run(tmp_path, kind.removesuffix('-root'))
+    for rel in _files(tmp_path):
+        text = (tmp_path / rel).read_text()
+        assert '<agent-concepts>' not in text, rel
+        assert '$AGENT_CONCEPTS' not in re.sub(r'\$\{AGENT_CONCEPTS:\+[^}]*}', '', text), rel
+
+
+FROZEN = Path(__file__).parent / 'fixtures/before-installed-paths'
+ADAPTER = '.bc-agent/references/teach-skill.md'
+PLANNING = '.bc-agent/conventions/planning-workflow.md'
+
+
+@pytest.mark.parametrize('kind', ['learning', 'hybrid', 'hybrid-root'])
+def test_adapter_compatibility(tmp_path, kind):
+    archetype = kind.removesuffix('-root')
+    if kind == 'hybrid-root':
+        (tmp_path / 'glossary.md').write_text('terms')
+    _run(tmp_path, archetype)
+    page = tmp_path / ADAPTER
+    old, new = (FROZEN / f'{kind}.txt').read_bytes(), page.read_bytes()
+    assert old.replace(*INSTALLED_PATHS[0]) == new
+    for text, valid in [(old, True), (new, True), (b'!' + new, False),
+                        (new.replace(b'| Mission |', b'| Missions |'), False)]:
+        page.write_bytes(text)
+        assert ('not the explicit v1 teach adapter' in _run(tmp_path, archetype)) == (not valid)
+        assert page.read_bytes() == text
+
+
+@pytest.mark.parametrize('version', ['old', 'new'])
+def test_move_glossary_preserves_adapter_version(tmp_path, version):
+    (tmp_path / 'glossary.md').write_text('terms')
+    _run(tmp_path, 'hybrid')
+    page = tmp_path / ADAPTER
+    if version == 'old':
+        page.write_bytes((FROZEN / 'hybrid-root.txt').read_bytes())
+        expected = (FROZEN / 'hybrid.txt').read_bytes()
+    else:
+        expected = (_scaffold(tmp_path, 'hybrid') / ADAPTER).read_bytes()
+    before = _snapshot(tmp_path)
+    _run(tmp_path, 'hybrid', '--move-glossary', '--dry-run')
+    assert _snapshot(tmp_path) == before
+    _run(tmp_path, 'hybrid', '--move-glossary')
+    assert page.read_bytes() == expected
+    assert 'not the explicit v1 teach adapter' not in _run(tmp_path, 'hybrid')
+
+
+@pytest.mark.parametrize('kind, earlier', [('learning', False), ('knowledge', False),
+                                          *((k, e) for k in VISIBLE for e in (False, True))])
+@pytest.mark.parametrize('state', ['missing', 'old', 'new', 'edited'])
+@pytest.mark.parametrize('force', [False, True])
+def test_rerun_project_pages(tmp_path, kind, earlier, state, force):
+    fresh = _scaffold(tmp_path, kind)
+    root = tmp_path / 'project'
+    root.mkdir()
+    pages = ['.bc-agent/references/agent-skills.md']
+    if kind in ('learning', 'hybrid'):
+        pages += [ADAPTER, '.bc-agent/learning/plan.md', '.bc-agent/learning/review.md',
+                  '.bc-agent/references/teach-resources.md']
+    if kind not in VISIBLE:
+        pages.append(PLANNING)
+    generated = {rel: (fresh / rel).read_bytes() for rel in pages}
+    if earlier:
+        pages.append(PLANNING)
+        generated[PLANNING] = (_scaffold(tmp_path, 'learning') / PLANNING).read_bytes()
+        _write(root, {'.bc-agent/tasks/active.md': 'earlier layout\n'})
+    original = {}
+    if state != 'missing':
+        for rel in pages:
+            data = generated[rel]
+            if state == 'old':
+                for previous, installed in INSTALLED_PATHS:
+                    data = data.replace(installed, previous)
+                assert data != generated[rel]
+            elif state == 'edited':
+                data += b'Local work\n'
+            original[rel] = data
+            (root / rel).parent.mkdir(exist_ok=True, parents=True)
+            (root / rel).write_bytes(data)
+    flags = ['--force'] if force else []
+    if earlier:
+        before = _snapshot(root)
+        result = _raw(root, kind, *flags)
+        assert result.returncode == 1 and 'nothing was written' in result.stdout
+        assert _snapshot(root) == before
+        flags.append('--allow-earlier-layout')
+    _run(root, kind, *flags)
+    if kind in VISIBLE:
+        page = root / PLANNING
+        assert (page.read_bytes() if page.exists() else None) == original.get(PLANNING)
+    for rel in pages:
+        if earlier and rel == PLANNING:
+            continue
+        expected = original if original and not force else generated
+        assert (root / rel).read_bytes() == expected[rel]

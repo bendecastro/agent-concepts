@@ -95,12 +95,11 @@ The prefix is consistent so `grep "^## \[" .bc-agent/log.md | tail -5` shows rec
 ## Conventions
 
 - **Nothing in this repository may assume one person's machine.** It is public and installable, so
-  a path only the author has is a bug. Two mechanisms, chosen by context:
-  - `$AGENT_CONCEPTS/...` in anything a **shell executes** — commands inside deployed skill
-    bodies, scripts. The shell expands it at runtime.
-  - `<agent-concepts>/...` in anything a **human reads and pastes** — `docs/guides/bootstrap.md`,
-    `docs/guides/harnesses.md`. An environment variable would not expand in a chat window; a placeholder
-    tells the reader to substitute.
+  a path only the author has is a bug. An installed skill need not come with a checkout.
+  - Use `<skill-dir>` for the folder containing the loaded `SKILL.md`. Find other skills by
+    installed sibling lookup (as in `bc-setup-project`); in generated pages name the skill and file.
+  - Reserve `$AGENT_CONCEPTS` for optional contributor overrides or work that explicitly requires
+    a checkout. In instructions to paste into chat, use `<agent-concepts>` for that checkout.
   `scripts/lint.py` checks inline repo-relative paths, so a stale reference is caught
   mechanically.
 - **Only what a stranger can copy and use as-is.** The owner's machines, personal paths,

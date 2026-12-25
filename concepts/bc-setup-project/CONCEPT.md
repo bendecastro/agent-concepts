@@ -5,6 +5,7 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-24: driver attribution reader, 458 tests passed (tests/driver-attribution-results-2026-12-24.md).
 # 2026-12-24: driver scaffolding, 199 tests passed, 4 skipped (tests/driver-scaffold-results-2026-12-24.md).
 # 2026-12-25: order check names `--place`, 244 tests passed, 6 skipped (tests/work-index-place-message-results-2026-12-25.md).
+# 2026-12-25: first-policy proposal held in 2 of 2 runs without a checkout (tests/installed-paths-2026-12-25.md).
 tested: 2026-12-25
 deployed: 2026-06-21
 ---
@@ -13,6 +14,13 @@ deployed: 2026-06-21
 User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible layout (work items in `work/`, decisions and research in `docs/`, `docs/glossary.md`, agent mechanics in `.bc-agent/`); learning and knowledge keep the `.bc-agent/` vault. Hybrid adds the paths the hosted `bc-teach` adapter maps. The visible layout has deterministic tests but has not yet been pressure-tested with a consuming agent.
 
 ## Design decisions
+
+- **Installed paths (2026-12-25).** Migration accepts the planning page with or without the old
+  pipeline link, not a loose prefix. `tests/test_teach_adapter.py` checks the maps against
+  `bc-teach`’s hosting contract. Only the instruction source changed, not the marker or maps.
+  The [first-policy trial and compatibility checks](tests/installed-paths-2026-12-25.md) cover
+  setup without a checkout. The sample follows [the public schema](../../policies/publish.example.yaml);
+  it supplies no authorization. The executor still checks the user’s policy.
 
 - **Full-gate slowdown (2026-12-24, `341-gate-proves-every-test-ran`).** The owner asked for a report when the gate gets much slower. Keep only the last saved passing full duration in the common Git directory so a fresh worktree has a comparison. The 60-second and 25% thresholds filter small changes on short and long runs respectively. They are not a budget, and a jump across branches does not identify a cause. [Installation replay](tests/pressure-full-gate-proof.md#slowdown-warning--2026-12-24).
 - **Full-gate evidence (2026-12-24).** The original text caught both false passes on both fixtures, so we left out the planned comparison rule. Point gate installers to `VISIBLE_VALIDATION`: the vault `VALIDATION` has no Full gate section. Keep runner-specific checks in the project, not a generic scaffold stage. The existing safe-runs invocation and TDD contracts, work data and other relationship triggers are unchanged.

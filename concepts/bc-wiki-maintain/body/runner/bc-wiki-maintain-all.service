@@ -1,4 +1,4 @@
-# TEMPLATE — edit the three Environment= paths below before installing.
+# TEMPLATE — check ExecStart and environment paths before installing.
 # Copy this into ~/.config/systemd/user/ rather than symlinking it, so your local
 # paths are not overwritten when this repository updates.
 
@@ -12,14 +12,11 @@ OnFailure=bc-wiki-notify@%n.service
 [Service]
 Type=oneshot
 SyslogIdentifier=bc-wiki-maintain-all
-# EDIT: your checkout of the agent-concepts workspace.
-WorkingDirectory=%h/path/to/agent-concepts
-Environment=AGENT_CONCEPTS=%h/path/to/agent-concepts
 # Deliberately separate from the read-only lint list; this list authorises writes.
 Environment=VAULT_LIST=%h/.config/agent-concepts/wiki-promotion-vaults.txt
 # EDIT: the agent CLI used for the promotion passes.
 Environment=PI_BIN=%h/.local/bin/pi
-ExecStart=/usr/bin/bash -c 'exec "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/runner/run-promotion-all.sh"'
+ExecStart=%h/.agents/skills/bc-wiki-maintain/runner/run-promotion-all.sh
 # Eight serial runs at the single-vault 30min limit, plus an hour for overhead.
 TimeoutStartSec=5h
 StandardOutput=journal

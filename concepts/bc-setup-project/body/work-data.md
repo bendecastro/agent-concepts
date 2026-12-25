@@ -116,7 +116,7 @@ This serializes cooperating local writers, not distributed copies. A plain edito
 
 ### Replayable Sequence examples
 
-[Client vectors](../tests/sequence-v1.json) pair literal UTF-8 `markdown` strings (write without adding a newline) with the full expected `sequence` objects in either JSON mode. For `batch`, index exactly one local item named `025-dashboard-data` and one named `001-base`; current folders and ranks do not matter. Use `sequence.revision` in each named vector as the writer token, not `planRevision`.
+The client vectors (`concepts/bc-setup-project/tests/sequence-v1.json` in the agent-concepts repository) pair literal UTF-8 `markdown` strings (write without adding a newline) with the full expected `sequence` objects in either JSON mode. For `batch`, index exactly one local item named `025-dashboard-data` and one named `001-base`; current folders and ranks do not matter. Use `sequence.revision` in each named vector as the writer token, not `planRevision`.
 
 | Starting point and order | Expected outcome |
 | --- | --- |

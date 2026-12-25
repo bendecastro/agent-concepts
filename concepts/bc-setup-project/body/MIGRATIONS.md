@@ -4,6 +4,10 @@ This file holds procedures for an existing initialized vault. It is a human-faci
 an injected agent instruction. The scaffold remains additive: it creates the new form for a new
 vault and reports a manual upgrade note for an existing one, but it does not rewrite live files without an explicit migration.
 
+Replace `<skill-dir>` with the folder containing this guide and the installed `bc-setup-project`
+`SKILL.md`. For wiki commands, set `wiki_skill_dir` using the sibling lookup before step 9 in
+[SKILL.md](SKILL.md). These commands require `bc-wiki-maintain`.
+
 ## Which migrations may apply?
 
 Read `.bc-agent/.scaffold-version` for the agent-concepts version used to create the project.
@@ -57,7 +61,7 @@ When `work/1-drafts/` and `work/1-ready/` exist and `work/README.md` contains th
 from the project root without running full setup:
 
 ```sh
-python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/scaffold.py" --root "$PWD" --repair-work-layout
+python3 "<skill-dir>/scaffold.py" --root "$PWD" --repair-work-layout
 ```
 
 Add `--dry-run` to preview or `--archetype ops` or `--archetype hybrid` for those layouts
@@ -76,7 +80,7 @@ This tests the local script, not reader compatibility. No adoption step shelves 
 1. For `1-planned/`, first follow [Drafts and ready work folders](#drafts-and-ready-work-folders).
    This creates an empty shelf. For an existing visible layout, compare local customizations
    with a fresh scaffold. Merge custom checks by hand; for an unmodified script use
-   `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
+   `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
    Do not use blanket `--force`.
 2. Keep `work/1-shelved/.gitkeep` tracked (repeat setup creates missing files). Merge the
    `work-shelved` row and shelf move rules from the fresh scaffold into `.bc-agent/AGENTS.md` and the
@@ -182,7 +186,7 @@ Arrived in: 0.16.0
 Check: refresh if `grep -qF 'def close_now_warnings(' .bc-agent/scripts/work_index.py` fails.
 Compare the local script with this release's [work_index.py](work_index.py). If it has no
 project-specific changes, run
-`cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+`cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 Otherwise merge the changes into the local copy. No other files or settings need to change.
 
 ## Work data JSON ordering errors
@@ -194,7 +198,7 @@ fails. For an existing visible-layout project:
 
 1. Compare the local script with this release's [work_index.py](work_index.py). If the local
    copy has no project-specific changes, run
-   `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+   `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
    Otherwise merge the changes into the local copy without losing its project-specific checks.
 2. Run `python3 .bc-agent/scripts/work_index.py --check`. If you consume [work data](work-data.md),
    `--json` now explains why open items have no rank in its `warnings` array, with or without
@@ -210,7 +214,7 @@ For an existing visible-layout project:
 
 1. Compare the local script with this release's [work_index.py](work_index.py). If the local
    copy has no project-specific changes, run
-   `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+   `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
    Otherwise merge the changes into the local copy without losing its project-specific checks.
 2. Update the Work items section of `.bc-agent/AGENTS.md` from a fresh scaffold, preserving
    local rules. Item numbers now have three or more digits (`012-…`, `1000-…`); existing
@@ -290,7 +294,7 @@ that check your own project's behaviour through it.
 Run the preview:
 
 ```sh
-python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/scaffold.py" --migrate-work-layout --root "$PWD"
+python3 "<skill-dir>/scaffold.py" --migrate-work-layout --root "$PWD"
 ```
 
 A legacy item marked `Ready for agent: yes` moves to `work/1-ready/`; every other item moves to
@@ -425,8 +429,8 @@ procedure, including the rule for each judgment class, is in
   generated files the project already has under "kept, review by hand".
 - Deletes only `.gitkeep` files in moved folders, `scratch/` and `out-of-scope/` holding nothing
   else, and `conventions/planning-workflow.md` and `templates/plan.md` when they equal the current
-  generator's text for any date. Earlier generator versions differ, so in practice those two
-  usually land in the judgment list.
+  generator's text for any date. The planning page also matches the previous text with the
+  checkout link to the pipeline guide. Other versions and edits are listed for judgment.
 - Rewrites relative Markdown links (inline and reference definitions, outside code fences and
   inline code) in every tracked `.md` file whose target moved, and links inside moved files.
   A folder link is rewritten only when the whole folder moved. Link labels are not changed.
@@ -533,7 +537,6 @@ working tree. Replace the example value below with the selected entry; do not ru
 while the repository has unrelated changes.
 
 ```bash
-export AGENT_CONCEPTS="$HOME/path/to/agent-concepts"
 vault="$HOME/path/to/your/project/.bc-agent"  # replace with one lint-list entry
 repo_root="$(git -C "$vault" rev-parse --show-toplevel)"
 vault_prefix="$(git -C "$vault" rev-parse --show-prefix)"
@@ -551,7 +554,7 @@ vault directory.
    ```bash
    before="$(mktemp)"
    before_status=0
-   python3 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/wiki_lint.py" \
+   python3 "$wiki_skill_dir/wiki_lint.py" \
      "$vault" --json >"$before" || before_status=$?
    (( before_status == 0 || before_status == 1 )) || exit "$before_status"
    python3 - "$before" <<'PY'
@@ -586,7 +589,7 @@ vault directory.
    ```bash
    after="$(mktemp)"
    after_status=0
-   python3 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/wiki_lint.py" \
+   python3 "$wiki_skill_dir/wiki_lint.py" \
      "$vault" --json >"$after" || after_status=$?
    (( after_status == 0 || after_status == 1 )) || exit "$after_status"
    python3 - "$before" "$after" <<'PY'
@@ -657,7 +660,7 @@ items section of `.bc-agent/AGENTS.md`, "run the index" in three Keep-it-current
 1. First run the scaffold with `--dry-run`: an additive re-run recreates any scaffold file the
    project deleted on purpose. Then re-run (`scaffold.py --root <project> --archetype <archetype>`).
    It creates the script and `work/README.md` when missing and leaves existing files alone. To
-   refresh just the script, run `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
+   refresh just the script, run `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
    `--force` also refreshes it, along with every other `.bc-agent/` file.
 2. In `.bc-agent/AGENTS.md`, add the project's stages in order on a `Stages:` line in the Work
    items section (default `now, next, later, unscheduled`), the `Stage:` rule and the
@@ -685,9 +688,9 @@ with `#`, `Waits on` and `Unblocks` columns. The generated `.bc-agent/AGENTS.md`
 before creating an item; one item, one deliverable). To adopt it in an existing visible-layout
 project:
 
-1. Copy the script: `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
-   Its tests live in the concept (`tests/test_work_index.py`); a project that keeps its own copy
-   of tests for the script updates them in the same change.
+1. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
+   The source repository has `concepts/bc-setup-project/tests/test_work_index.py`. If your project
+   keeps its own tests for the script, update them in the same change.
 2. Add `Blocked by: <full names of the items this waits for, such as 012-search-ranking, or "nothing">`
    under `Stage:` in `.bc-agent/templates/work-item.md`.
 3. In the Work items section of `.bc-agent/AGENTS.md`, copy the four rules from a fresh scaffold,
@@ -716,7 +719,7 @@ names (month folders included) are skipped unless an open item has the name; an 
 repeated name is an error. The tiers apply with or without the file, so blockers of active items
 can move up even in a project with no `order.md`. To adopt it in an existing project:
 
-1. Copy the script: `cp "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" .bc-agent/scripts/`.
+1. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 2. Optionally copy the `work/order.md` rule from a fresh scaffold's `.bc-agent/AGENTS.md` into the
    Work items section, and replace any older summary of the table order in the `Stage:` and
    `Blocked by:` rules and in `work/README.md` with the fresh scaffold's wording (three tiers;
@@ -778,7 +781,7 @@ tools' session files, and the Work items rules in `.bc-agent/AGENTS.md` tell age
 lines: `Held by:` while an agent works on an item, `Review:` and `Gate:` in a step's Notes, and
 `Spent:` at the end of a finished item's Outcome. To adopt it in an existing project:
 
-1. Copy both scripts: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/{work_index,work_spent}.py .bc-agent/scripts/`.
+1. Copy both scripts: `cp "<skill-dir>"/{work_index,work_spent}.py .bc-agent/scripts/`.
    A scaffold re-run (`--dry-run` first) creates a missing `work_spent.py` only before the work layout exists; otherwise copy it as shown above. The re-run leaves an existing
    `work_index.py` alone; `--force` refreshes existing copies of both scripts, along with the other scaffolded `.bc-agent/` files.
 2. In `.bc-agent/AGENTS.md`, copy the `Held by:`, `Review:`/`Gate:` and `Spent:` rules from the
@@ -804,7 +807,7 @@ need an owner decision or action before or during its build; it is removed once 
    scaffold, below the `Kind:` rule.
 2. Copy the `Needs owner:` line from a fresh scaffold's `.bc-agent/templates/work-item.md` into the
    project's template, below `Kind:`.
-3. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+3. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 4. Add the line to any open item that already needs an owner decision or action.
 
 Without step 3 the line is still written and read from the item file; only the JSON lacks it.
@@ -823,7 +826,7 @@ existing project:
    scaffold, below the `Needs owner:` rule.
 2. Copy the `Changes UI:` line from a fresh scaffold's `.bc-agent/templates/work-item.md` into the
    project's template, below `Needs owner:`.
-3. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+3. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 4. Add the line to any open item whose build changes what users see.
 
 Without step 3 the line is still written and read from the item file; only the JSON lacks it.
@@ -886,7 +889,7 @@ the project's `.bc-agent/templates/work-item.md` lacks a `Dependencies:` line. T
 
 1. Copy the `Dependencies:` line from a fresh scaffold's `.bc-agent/templates/work-item.md` into
    the project's template, below `Ready for agent:`.
-2. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+2. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 3. Add the line to each ready item planned on or after 2026-11-28, and when you next plan an
    older ready item.
 
@@ -910,7 +913,7 @@ and `rounds`. Check: the project's `.bc-agent/AGENTS.md` lacks the sentence star
    items section of a fresh scaffold, below the `Waiting on owner:` rule.
 2. Copy the `Replanning:` and `Rounds:` lines from a fresh scaffold's
    `.bc-agent/templates/work-item.md` into the project's template, below `Waiting on owner:`.
-3. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+3. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 4. Optionally copy the `Replanning:` sentence from a fresh scaffold's `work/README.md` intro.
 
 Without step 3 the lines are still written and read from the item files; only the table marker,
@@ -968,7 +971,7 @@ Arrived in: 0.8.0
 
 Since 2026-12-06 `work_index.py` uses four hard tiers (active, blockers of active, `ready` planned items with `Ready for agent: yes` and no open needs-plan blocker, and `needs plan` planned items) and replaces the flat `Top kinds:` line with a `Kind order:` ladder (`security, bug, build, tests, architecture, performance, *, docs, chore, polish`; legacy `Top kinds:` still works as a two-band fallback). Placement inside each tier is soft (`Replanning:` first in `needs plan`, then `Kind order:`, then `Stages:`), and `--check` flags missing items and items on the wrong side of the ready/needs-plan boundary with exact placement instructions. Check: `grep -n "^Top kinds:" .bc-agent/AGENTS.md` prints a line, or `.bc-agent/scripts/work_index.py` lacks `read_kind_order`. To adopt it:
 
-1. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+1. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 2. In `.bc-agent/AGENTS.md`, replace `Top kinds: …` with `Kind order: security, bug, build, tests, architecture, performance, *, docs, chore, polish` (or your project's ladder) and update the two `work/order.md` rules in Work items from a fresh scaffold.
 3. Optionally update the `work/README.md` intro sentence from three tiers to four tiers.
 4. Run `python3 .bc-agent/scripts/work_index.py --place`, then regenerate with `python3 .bc-agent/scripts/work_index.py`.
@@ -1004,7 +1007,7 @@ without reordering other entries. Apply this migration if either check finds an 
 
 To adopt it:
 
-1. Copy the script: `cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/`.
+1. Copy the script: `cp "<skill-dir>/work_index.py" .bc-agent/scripts/`.
 2. In `.bc-agent/AGENTS.md`, replace the “Never reorder `work/order.md`” rule in Work items with the rule from a fresh scaffold.
 
 ## Kind: map items are never built
@@ -1028,7 +1031,7 @@ under `header`, and Work items rules + `work-item.md` document `Planned by:`, `B
 `Reviewed by:` (`<harness> · <model>:<effort>`). Check:
 `grep -n "built_by" .bc-agent/scripts/work_index.py` or `grep -n "Built by:" .bc-agent/AGENTS.md`
 prints nothing. To adopt it, run
-`cp "$AGENT_CONCEPTS"/concepts/bc-setup-project/body/work_index.py .bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
+`cp "<skill-dir>/work_index.py" .bc-agent/scripts/` and copy the `Planned by:` / `Built by:` /
 `Reviewed by:` rule and template lines from a fresh scaffold into `.bc-agent/AGENTS.md` and
 `.bc-agent/templates/work-item.md`.
 
@@ -1040,7 +1043,7 @@ Check: `grep -n "plan_driver" .bc-agent/scripts/work_index.py` prints nothing.
 Before replacing the project's copy, run the new checker from outside the project:
 
 ```sh
-python3 "$AGENT_CONCEPTS/concepts/bc-setup-project/body/work_index.py" --check /path/to/project/work
+python3 "<skill-dir>/work_index.py" --check /path/to/project/work
 ```
 
 Fix any errors it reports, then copy or merge that script into `.bc-agent/scripts/work_index.py`.

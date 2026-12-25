@@ -48,8 +48,7 @@ Archetypes:
   `.bc-agent/references/teach-skill.md` is an explicit thin adapter for the existing
   standalone `bc-teach` skill. The marker, its vault and hybrid path maps and the paths a
   hosted workspace never creates have one home, the `bc-teach` skill's `HOSTING.md`; load it
-  before changing the adapter text in `scaffold.py`, and keep the two in step
-  (`tests/test_teach_adapter.py` fails when they disagree). The adapter points
+  before changing the adapter text in `scaffold.py`, and keep the two in step. The adapter points
   at teach; it does not copy pedagogy, auto-run initialization, or migrate standalone files.
   A host choice alone never migrates state; teach's separate explicit migration operation is
   destructive and verifies every destination before deleting standalone originals. `questions/`
@@ -121,7 +120,7 @@ Archetypes:
 
 7. **Fill validation and layout from recon; apply upgrade notes.** For an existing code, ops or hybrid project, read [existing-project-validation.md](existing-project-validation.md). For any gate installation, including a gate-only request, read `GATE_SCRIPT` and the Full gate section of `VISIBLE_VALIDATION` in [scaffold.py](scaffold.py) and adapt that template. In the summary, name the failed input or condition; a stage name, “check failed” or an exit status alone is not a reason. On a new project the stub stays red until the first real test or build command lands; never turn it green with a no-op.
 
-8. **Wire publish authorization (offer).** `/bc-ready-to-done` needs this repo authorized in `publish.yaml` for AFK push. Detect the remote (`git remote get-url origin`). Draft a repo-specific allow rule following the existing publish-policy schema, with `paths`/`remotes` filled from this repo. Show it to the user and **offer to append it** to `~/.config/agent-concepts/publish.yaml` after they confirm. Never push that change (self-amendment immunity) — leave the user to push it. If they decline, record a line in `work/0-ideas.md` for the visible layout, or `tasks/parking-lot.md` for legacy learning/knowledge vaults.
+8. **Wire publish authorization (offer).** `/bc-ready-to-done` needs this repo authorized in `publish.yaml` for AFK push. Detect the remote (`git remote get-url origin`). Draft a rule for this repo and branch. Use the existing schema or, for a first policy, fill in `version: 1`, `default: deny` and `rules: [{id: push, scope: {paths: ["<absolute root>"], remotes: ["<origin>"]}, branches: ["<branch>"], allow: [git_push], when: [after_agent_commit, only_agent_authored_changes]}]` on separate lines. Show it to the user and **offer to append it** to `~/.config/agent-concepts/publish.yaml` after they confirm. Never push that change (self-amendment immunity) — leave the user to push it. If they decline, record a line in `work/0-ideas.md` for the visible layout, or `tasks/parking-lot.md` for legacy learning/knowledge vaults.
 
 For step 9, `wiki_lint.py`, `INSTALL-TIMER.md` and `runner/` sit next to the installed `bc-wiki-maintain`
 `SKILL.md`. It loads only by command, so it is not in your skills list; find it from `<dir>`, the
