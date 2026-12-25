@@ -13,6 +13,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - `bc-durable-subagents`: when an instruction of yours holds a date or time limit, the driver also keeps an obligation for it and reminds you while there is time to act. Tested in dry runs only.
 
+### Changed
+
+- `bc-durable-subagents`: the example Pi tool-call limits for `scout` and `reviewer` are now 120 (wrap up) and 150 (stop), up from 100/110 and 45/50. The old reviewer limit cut normal reviews short. If you copied the example into your `settings.json`, copy it again.
+
 ### Fixed
 
 - `bc-setup-project`: when `work/order.md` misses an item or lists it in the wrong tier, `work_index.py --check` now names the command that fixes it, `work_index.py --place`. Hand edits had duplicated lines.
