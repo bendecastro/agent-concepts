@@ -3999,3 +3999,6 @@ The drain's rule was found not to cover ordinary use, which is untested.
 
 ## [2026-12-25] lint | Skill bodies that need the kernel or a checkout
 `lint.py` now fails on a public skill body that points at the kernel or uses a checkout path, unless the line gives a reason. A third candidate, files named from skills outside the pack, was [rejected](../docs/research/2026-12-25-skills-without-kernel/README.md#which-lint-checks-earned-their-place): it could not tell gaps from correct references. One leftover checkout path in setup's migration guide was corrected; its `--qmd-entry` option no longer exists and needs its own fix.
+
+## [2026-12-25] test | Reading checks for 0.21.0 path changes
+`bc-continue-work-sequence`, `bc-design`, `bc-handoff` and `bc-wiki-maintain` changed only paths or a reason; the changed commands ran from installed copies without a checkout.
