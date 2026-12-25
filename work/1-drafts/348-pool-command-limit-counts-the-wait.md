@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: 14 of 271 runs killed, about 20 minutes lost in one drain → one bullet and a clause in the packet line. Rejected: working out a limit from queue length (nothing to read in most pools), a change to a pool tool (not in this repository)
 State model: none, one number an agent passes with a command
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 

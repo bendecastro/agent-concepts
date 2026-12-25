@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: two suspected gaps → propose dropping the first on a baseline already recorded; for the second, run the unchanged kernel first and add 58 bytes only if it misses. Rejected: a line about claims in the kernel (no failing run), a new bullet or a longer reason for the question rule
 State model: none, only the wording of a question changes; no stored state and no new permission to go on or to wait
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 

@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: advisors cannot tell the owner's own thinking from an accepted recommendation → two labels and one opening line in the log rule that exists. Rejected: labels on the owner's choices between plans (see Notes), a field in the machine-readable record
 State model: none, one clerk writes a label into one text file; no script reads it, and `Owner chose:` in an older run's log keeps its meaning
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 

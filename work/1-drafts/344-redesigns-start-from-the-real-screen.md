@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: one approved redesign of a screen nobody used → rewrite the existing baseline sentence and add one question and one privacy limit. Rejected: a usage check before every design change (small changes already have the capture rule), a new section, a rule about made-up data in mockups (339-designs-show-three-awkward-cases covers examples)
 State model: none, only the order of an agent's first actions changes; captures keep their folder and names
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 

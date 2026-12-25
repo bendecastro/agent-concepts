@@ -12,7 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: a check that never answers on one machine → when the import fails, one `uv` child reads the YAML and the script goes on as before. Rejected: restarting the whole script under `uv` (prints the unknown-action warning twice, needs a guard against restarting again, and `uv`'s own exit code 2 looks like "ASK"); a YAML reader of our own; a second policy format
 State model: none, one process reads one file and prints an answer; the child holds nothing and exits
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 

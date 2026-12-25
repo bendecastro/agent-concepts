@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: 3 of 8 steps came back for a test that could not fail → one bullet in the builder's existing gate and a few words in what it returns. Rejected: a second mutation rule (`bc-tdd` owns how to break a test), a mutation tool, a new check by the driver
 State model: none, one more list in a handoff text; no field that a script reads
-Plan review: pending
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
 
 ## Requirements
 
