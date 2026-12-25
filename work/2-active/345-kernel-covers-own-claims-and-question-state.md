@@ -2,7 +2,9 @@
 
 Why: two rules the maintainer relies on are only partly in the public kernel. A stranger's agent may state a guessed count, time or cause as fact, and may ask a question without saying whether work goes on meanwhile.
 Done when: each rule is in the kernel with a held pressure test, or is dropped with the baseline run that shows agents already follow it; the kernel stays within `MAX_KERNEL_BYTES`.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: docs
 Source: private-versus-public comparison for 0.20.0

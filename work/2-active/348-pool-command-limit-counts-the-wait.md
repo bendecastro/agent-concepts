@@ -2,7 +2,9 @@
 
 Why: a time limit on a command sent to a machine pool also counts the wait for a machine. A limit that is too short kills the run before it starts, and it loses its place.
 Done when: `concepts/bc-safe-runs/body/SKILL.md` says to give a pool command a limit of at least 5 minutes, because the limit also counts the wait and a killed run loses its place, with a held pressure test or an allowed reading check.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: docs
 Source: self-improve

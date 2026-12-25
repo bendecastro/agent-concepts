@@ -2,7 +2,9 @@
 
 Why: `publish-check.py` needs PyYAML. Where `python3` has none, it answers "ASK" to every question, also for a push that a rule covers. The agent then has to know the `uv` command by heart, or learns to look past "ASK".
 Done when: on a machine without PyYAML but with `uv`, a plain `python3 scripts/publish-check.py …` gives the same answer, output and exit code as one with PyYAML; without `uv`, or when `uv` cannot supply it, the answer stays "ASK" with exit code 2 and names the command to run.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: bug
 Source: self-improve

@@ -2,7 +2,9 @@
 
 Why: two rules about running work elsewhere are only partly public. A stranger's agent could copy private code to a rented machine without asking, or fill a small computer with worker processes because the tests run somewhere else.
 Done when: both rules are in `bc-safe-runs`, or in the skill that owns them, each with a held pressure test or an allowed reading check.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: docs
 Source: private-versus-public comparison for 0.20.0

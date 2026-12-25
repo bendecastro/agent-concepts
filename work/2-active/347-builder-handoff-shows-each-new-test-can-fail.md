@@ -2,7 +2,9 @@
 
 Why: a builder can hand in a test that passes whatever the code does. The reviewer then finds it, and it costs a rework and another review.
 Done when: the handoff in `concepts/bc-ready-to-done/body/execute-issue.md` lists, for each new test, the break tried and the test that failed, with a held pressure test.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: docs
 Source: self-improve

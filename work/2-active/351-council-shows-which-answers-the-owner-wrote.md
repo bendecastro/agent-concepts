@@ -2,7 +2,9 @@
 
 Why: in a plan council the owner can answer a question by accepting an advisor's recommendation. The advisors then can't tell that answer from one the owner worked out alone, and the owner wants them to weigh the two differently.
 Done when: the questions-and-answers log in `bc-council-create-plan` labels every answer as either the owner's own words or an accepted recommendation, says once what the labels mean, still names no seat, and the changed rule has a held pressure test.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: concept
 Source: owner request

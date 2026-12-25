@@ -2,7 +2,9 @@
 
 Why: an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. The real screen had nothing to show, because the owner no longer used what it reports on.
 Done when: before `bc-design` draws a new version of an existing screen, the agent has run the current one where the owner uses it and saved that output as the baseline; if it shows no real data, the agent asks whether it is still used. A paired pressure test shows the new text produces both where the old text does not.
-Stage: next
+Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Blocked by: nothing
 Kind: concept
 Source: self-improve
