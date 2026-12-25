@@ -4008,3 +4008,6 @@ The drain's rule was found not to cover ordinary use, which is untested.
 
 ## [2026-12-25] close | Items 350 and 352
 The kernel limit counts bytes, and the skills work without the kernel, companions or a checkout, apart from the rows in drafts 354 to 359. Full gate green at `f0f79904`.
+
+## [2026-12-25] release | Prepare 0.21.0
+Version, changelog, README pins and the [release audit](../docs/research/2026-12-25-release-audit-0.21.0.md). The stranger test runs before the tag.

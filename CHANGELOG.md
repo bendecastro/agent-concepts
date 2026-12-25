@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-25
+
 ### Added
 
 - `bc-durable-subagents`: when an instruction of yours holds a date or time limit, the driver also keeps an obligation for it and reminds you while there is time to act. Tested in dry runs only.
@@ -772,7 +774,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.20.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/bendecastro/agent-concepts/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bendecastro/agent-concepts/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/bendecastro/agent-concepts/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/bendecastro/agent-concepts/compare/v0.17.0...v0.18.0
