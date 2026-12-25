@@ -30,3 +30,4 @@ The rewrite before it also missed Broken output from elsewhere and Mid-task evid
 - [ ] needs planning
 
 ## Outcome
+- The [2026-12-25 deletion audit](../../docs/research/2026-12-25-kernel-deletion-audit.md) found one clause to cut, “Answer every question” (23 bytes), and left it in because this rule was held. Make the cut here and lower the byte limit by 23, even if the owner decides the kernel need not carry the rule.

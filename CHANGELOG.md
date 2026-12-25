@@ -18,7 +18,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Changed
 
 - The README and the install-packs page now say what one skill, a pack, all skills and the kernel each give you.
-- `bc-durable-subagents`: the example Pi tool-call limits for `scout` and `reviewer` are now 120 (wrap up) and 150 (stop), up from 100/110 and 45/50. The old reviewer limit cut normal reviews short. If you copied the example into your `settings.json`, copy it again.
+- `bc-durable-subagents`: the example Pi tool-call limits for `scout` and `reviewer` are now 120 (wrap up) and 150 (stop), up from 100/110 and 45/50. The old reviewer limit cut normal reviews short. The example now also blocks `bash` after the limit; before, a role could go on reading through the shell. If you copied the example into your `settings.json`, copy it again.
 - `bc-ready-to-done`: the shipped `bc-drain-auditor` and `bc-drain-reviewer` roles now wrap up at 120 tool calls and stop after 150, up from 10 and 12. The old limit was below what a normal drain review uses. If you keep your own copies of these roles, update their `toolBudget` line.
 
 ### Fixed
