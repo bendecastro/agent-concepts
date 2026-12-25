@@ -29,6 +29,8 @@ Write project-specific notes outside the markers; the script keeps them.
 | 2 | [344-redesigns-start-from-the-real-screen](1-drafts/344-redesigns-start-from-the-real-screen.md) | draft | — | — | an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. | 0/1 |
 | 3 | [345-kernel-covers-own-claims-and-question-state](1-drafts/345-kernel-covers-own-claims-and-question-state.md) | draft | — | — | two rules the maintainer relies on are only partly in the public kernel. | 0/1 |
 | 4 | [346-safe-runs-covers-rented-machines-and-worker-memory](1-drafts/346-safe-runs-covers-rented-machines-and-worker-memory.md) | draft | — | — | two rules about running work elsewhere are only partly public. | 0/1 |
+| 5 | [347-builder-handoff-shows-each-new-test-can-fail](1-drafts/347-builder-handoff-shows-each-new-test-can-fail.md) | draft | — | — | a builder can hand in a test that passes whatever the code does. | 0/1 |
+| 6 | [348-pool-command-limit-counts-the-wait](1-drafts/348-pool-command-limit-counts-the-wait.md) | draft | — | — | a time limit on a command sent to a machine pool also counts the wait for a machine. | 0/1 |
 
 - [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
