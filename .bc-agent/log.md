@@ -3955,3 +3955,6 @@ Replaced checkout paths in skill commands, wiki units and six setup pages. Migra
 
 ## [2026-12-25] implement | Two follow-ups from the skills-without-kernel trials
 Drafts 354 (tracker posts nobody asked for; the first test's prompt was itself a filing request) and 355 (lessons about an installed skill need a lasting home).
+
+## [2026-12-25] implement | Follow-up: plan execution and pushing
+Draft 356: the corrected wording for `bc-executing-plans` still pushed in 1 of 3 runs, so its old text stays.
