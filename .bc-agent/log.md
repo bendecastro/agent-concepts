@@ -3939,3 +3939,6 @@ Recorded the independently reviewed replan, matched comparisons without the kern
 
 ## [2026-12-25] implement | Plan: skills work without the kernel, companions or checkout
 Filed `352-skills-work-without-kernel-companions-or-checkout` as ready: audit all 58 skills for the three things a user may lack, fix confirmed gaps, then guidance, install docs and narrow lint checks. Its last three steps wait for one named step of `349-durable-fixes-by-default`, as both plans record.
+
+## [2026-12-25] test | Durable fixes: kernel held
+Neither rewrite qualified. Both final no-skill handbook runs duplicated the deadline, both local runs edited the batch, and scenario 13a missed the race. Recorded the trials and left the kernel, copies and budget unchanged.

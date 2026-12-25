@@ -26,7 +26,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [350-kernel-budget-in-utf8-bytes](2-active/350-kernel-budget-in-utf8-bytes.md) | active | — | — | the line cap no longer limits the kernel. | 1/1 |
-| 2 | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | active | — | — | agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. | 1/6 |
+| 2 | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | active | — | 353-kernel-durable-fix-rule-reaches-pages-and-data | agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. | 2/6 |
 | 3 | [352-skills-work-without-kernel-companions-or-checkout](2-active/352-skills-work-without-kernel-companions-or-checkout/plan.md) | active | — | — | agents write skills as if the user has the agent kernel, every companion skill and a copy of this repository. | 1/11 |
 | 4 | [343-publish-check-finds-its-own-yaml-reader](1-drafts/343-publish-check-finds-its-own-yaml-reader.md) | draft | — | — | `publish-check.py` needs PyYAML. | 0/1 |
 | 5 | [344-redesigns-start-from-the-real-screen](1-drafts/344-redesigns-start-from-the-real-screen.md) | draft | — | — | an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. | 0/1 |
@@ -35,6 +35,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 8 | [346-safe-runs-covers-rented-machines-and-worker-memory](1-drafts/346-safe-runs-covers-rented-machines-and-worker-memory.md) | draft | — | — | two rules about running work elsewhere are only partly public. | 0/1 |
 | 9 | [347-builder-handoff-shows-each-new-test-can-fail](1-drafts/347-builder-handoff-shows-each-new-test-can-fail.md) | draft | — | — | a builder can hand in a test that passes whatever the code does. | 0/1 |
 | 10 | [348-pool-command-limit-counts-the-wait](1-drafts/348-pool-command-limit-counts-the-wait.md) | draft | — | — | a time limit on a command sent to a machine pool also counts the wait for a machine. | 0/1 |
+| 11 | [353-kernel-durable-fix-rule-reaches-pages-and-data](1-drafts/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | draft | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | — | without skills, agents given the best tested kernel wording still copied a rule onto a second page, and edited one bad batch instead of the script that reads e… | 0/1 |
 
 - [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1

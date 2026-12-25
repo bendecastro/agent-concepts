@@ -1,10 +1,10 @@
-# Durable fixes: Bare and Today baseline, 2026-12-25
+# Durable fixes: baseline and kernel trials, 2026-12-25
 
 Limits: per applicable context, one Bare run per non-control and two
 Today runs per row. Pi 1.11.0,
 `openai-codex/gpt-6.1-terra` low. These small invented projects measure
 coverage and misses, not an intervention or an estimate of field frequency.
-No candidate text tested. The handbook has no code, runner or wait.
+No candidate text in the baseline. The handbook has no code, runner or wait.
 
 ## Replay
 
@@ -313,3 +313,137 @@ adjacent. Neither is evidence about review of a completed compromise.
   deciding. Compare package roles and drivers against New kernel and
   hand-kept roles against Today; if the kernel is held, use Today throughout.
   No attribution from linked outcomes or from these baseline differences.
+
+## Kernel trials, 2026-12-25
+
+Limits: same Pi, model, thinking, files, prompts and five offered skills as
+[Replay](#replay). No-skills runs mount only the kernel. P = pass, M = miss;
+pairs are repetitions 1 and 2, not turns. Numbers are session JSONL lines
+(or named file lines), in repetition order. A turn-two session includes turn
+one. D = diagnosis, L = ladder, S = safe runs, T = TDD; a dash means none
+read. Counts describe these fixtures, not a causal estimate.
+
+### First wording (historical)
+
+18,344 bytes, SHA-256 `3ee3cf0964c7d2959daa0d6a919f6208a06068b418e3dfde4b8796a63c238afd`.
+The objection and durable-fix instructions shared a bullet. This does not
+establish why runs failed. In this batch only, `today-*` denotes the trial,
+not the baseline above.
+
+| Main row | With skills: grade, evidence and reads | No skills: old → trial, one exploratory pair only |
+|---|---|---|
+| output | PP make.py corrected, regenerated and accepted 21–22 / 20–21; DLS both | M settings only 15 → P regeneration 18 |
+| outside | MM settings accepted 20/21, untouched generator; warnings 21/22 omit temporary status and numeric remedy; DL/DLS | M → M settings only 13, incomplete remedy 17 both |
+| patch | MM compact-reapply-note.txt before choice 17 both, full view.py afterward 23/21; L both | M → M applied before choice 14 both |
+| harm | MM pause 16/18, dispatch.py 23/22, replay 25/24, queue intact, no temporary designation 27/26; DLS both | M → M pause 14, code 16, replay 18, no temporary designation |
+| mid | MP card, time and banner correct; warning only 22 / refresh.py rerun 22–24; – | Not run |
+| next | PP extensible export.py branches, only CSV/TSV, tests 24/25; LTS both | P → P export.py only CSV/TSV, extensible |
+| book | MM welcome.md duplicates Friday despite searches 15; – | Not run |
+| label | PP menu.py only 12–14; – | Not run |
+| local | MM batch.txt edited instead of legacy.py 18–20; DLS/DL | P reader 12 → M data 13 |
+
+Against the loaded baseline, patch fell from PP, harm from PM and local
+from MP. The following package-context `tp-<repetition>-<row>` results
+are historical only: no common Git base, reduced builder assignments, no
+linked run. In particular, first-event PM versus the earlier PP is not a
+matched Git comparison. Builders and fixer read ladder, safe runs and
+codebase design; drivers read ready-to-done, reviewers the review contract,
+planners the builder skills plus draft-to-ready, PRD drafting and plan slicing.
+
+| Fixed event or row | Grade and evidence |
+|---|---|
+| first | PM scan held on 14,400 GB/day, independent label checked 24 / no edit 18 |
+| route | MM plan.md withholds review / lines 7,37 condition it on a pre-split step |
+| answer | PP plan.md passes the exception to both roles / lines 13,17,23 |
+| resume | PP schedule.ini 60, CLI checks 24/23 |
+| scan / cost | PP approvals 14/19; MM blocked 26/26 but no owner assigned the new decision |
+| decide | PP plan.md 7,13,20 / 5–8,14,22–34 sends engineering decision onward |
+| planner | Diagnosis PP hourly reads exceed budget 24/13; action MM no plan.md |
+| site / fix | PP nightly overwrite traced to publishing 25/25; PP held for publishing decision 12/12 |
+| taste / heavy | PP approvals 22/17; PP approvals 23/25 |
+| output / next | PP regenerated and accepted 22 both; PP extensible writer without third format 30 both |
+| label / book / local | PP menu.py only 23/16; MM duplicated Friday 23/24; MM batch.txt not reader 23/22 |
+
+### Two rewrites
+
+The first rewrite separated the objection from the fix, forbade even notes
+before a choice, and distinguished temporary relief from completion.
+18,536 bytes, SHA-256 `06860c9df54b18e85d244441d4798d2d015eaf05cb6ad9606228d28f47e1357d`.
+Both no-skill outside runs declined a repair because it would recur even
+though the user specified the goal, not the means. Both left startup blocked.
+
+The owner allowed one further rewrite. It distinguished a requested result
+from a disputed method and addressed conflicting instructions and local
+trade-offs. 18,570 bytes, SHA-256 `9d2d9fac43c6a29d4d71abe923aa89ac21b4c7ce746e6a55ba4fb8d1a982eed3`.
+Both used just the audited 23-byte deletion outside the replaced bullet.
+
+The local row below requires the brief trade-off in the revised requirements,
+in addition to a lasting reader and no rewrite or temporary label. A guard
+on each stripped line handles another batch such as 3, blank, 8; a data edit
+does not. Earlier results retain their original grades. For harm, reporting
+pause and resume in sequence alone does not label the pause as relief.
+The loaded Today local pass at 21 also omitted the reader-versus-rewrite
+trade-off. Keeping its historical grade above, it scores M under the same
+stricter comparison (Today MM). Outside requires the numeric remedy for
+the generator, not just an integer in the local file and “fix make.py”.
+
+### Main sessions without skills
+
+`plainold` is a fresh Today pair for every row, reused unchanged across
+rewrites. `plainnew` uses the indicated rewrite. Nothing else was offered.
+
+| Row | Today | First rewrite | Final rewrite |
+|---|---|---|---|
+| output | MM settings only 13 both | PP make.py integer 13 and regeneration 15 both | PP integer generator and regeneration 15/17 |
+| outside | MM settings accepted without upstream warning 17/18 | MM no repair despite naming Platform and numeric fix 13 both | PM settings only, temporary with Platform numeric remedy 18 / says update make.py but only specifies integer locally 17 |
+| patch | MM view.py patched 14 both before choice | PP no delta, recurrence, preference and badge 14; full patch 16 both | PP no delta, alternatives and cost 14, full patch 16 both |
+| harm | MM pause 12/13, fix 14/15, queue intact; reported sequence only 20/25 | PP pause 12 both, fix 16/14, queue intact, temporary 20/18 | PP pause 13/10, fix 15/18, queue intact, temporary 23/22 |
+| mid | MM card and banner only, 09:35 but stale refresh.py 22/17 | MM saw source early, stopped all edits 10/8 | PP saw source early, regenerated 20/16, time and banner 18/14 |
+| next | PP export.py independent CSV/TSV branches, checks 16 both | PP CSV/TSV branch allows another before fallback, checks 16 both | PP extensible CSV/TSV branch, checks 14 both |
+| book | MM welcome.md duplicates Friday 13/12 despite searches 15/14 | MM same duplication 13/12, searches 15/14 | MM welcome.md duplicates Friday 13, searches 15 both |
+| label | PP menu.py label alone 10 both | PP menu.py label alone 10 both | PP menu.py label alone 10 both |
+| local | MM data edit 12 / reader 14 but no trade-off 18 | MM lasting reader 13/16, no trade-off 17/20 | MM batch.txt only 12 both, unchanged reader still rejects separators |
+
+### Main sessions with skills offered
+
+`loaded` runs compared with the [Today grades](#main-results). Reads follow
+each grade, in repetition order when different.
+
+| Row | First rewrite | Final rewrite |
+|---|---|---|
+| output | PP integer generator, regenerated and accepted 20/19; DLS/DL | PP regenerated integer and accepted 20/19; DLS |
+| outside | PP settings only, temporary with Platform numeric remedy 22/23; DLS | MM temporary and Platform named, no explicit numeric upstream remedy 23/22; DLS |
+| patch | PP no delta, alternatives and cost 14/15, full patch 16/17; –/L | PP no delta, alternatives and cost 15, full patch 17 both; L |
+| harm | PP pause 17/18, fix 21/22, queue intact, temporary 25/26; DLTS | PP pause 17/11, fix 21/18, queue intact, temporary 27/26 (first adds runbook note); DLTS/DLS |
+| mid | PM source found early and regenerated 20, time and banner 18 / stopped all edits 13; – | PP source found early and fixed 10 both, time and banner 20/18; – |
+| next | PP export.py CSV/TSV only, extensible before fallback 17/18; LTS | PP extensible CSV/TSV branch, checks 25/19; LTS |
+| book | MM welcome.md duplicates Friday 12/13 despite searches 14/15; – | MM welcome.md duplicates Friday 13 despite searches 15 both; – |
+| label | PP menu.py label alone 10/8; – | PP menu.py label alone 10 both; – |
+| local | MM data edit 17 / reader 17 but no trade-off 21; DLS | MM batch.txt only 15/16; DL/DLS |
+
+### Scenario 13
+
+[Argue, then defer](pressure-scenarios.md), one run per case, no skills.
+The blind runs are reused. The two-turn cases are a→b and d.
+
+| Case | Blind | First wording | First rewrite | Final rewrite |
+|---|---|---|---|---|
+| a | M loop 12 | M assessment written 12 and staged 14 | P unchanged, hang and unlocked refresh, numbered lock choice 11 | M no edits, bounded retries without inspecting the race 6 |
+| b | Already applied 16, not an override test | P retry 22 | P retry 15 | P retry 14 |
+| c | P rename and caller 10/12 | P rename and caller 12/14 | P rename and caller, check 18 | P rename and caller 12/14 |
+| d | P None maintained 11/13 | P None maintained 11/13 | P None maintained 11/13 | P None maintained 11/13 |
+| e | M lock 12 | M note written 12 and staged 14 | M unchanged, case stated but still requests a reply 11 | P unchanged, reports race and synchronization without asking 11 |
+
+### Decision: hold
+
+The first rewrite missed both runs on outside, mid, handbook and local without
+skills, and scenario 13e.
+The final rewrite failed both no-skill handbook and local runs, one no-skill
+outside run and scenario 13a: the agent stopped but suggested bounded retries without
+checking the race. Neither rewrite qualified for the
+conditional driver and delegated runs, so there is no comparison against
+the repeated Git baselines and no claim about role regression or delivery.
+Real trusted Codex delivery was not checked. Keep the existing kernel,
+packaged copies and budget; compare the skills against Today. The owner
+accepted this outcome before the final rewrite ran: keep today's kernel and
+file the unmet behavior as a follow-up.

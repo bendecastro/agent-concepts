@@ -65,6 +65,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 342-planners-mark-and-check-guesses
 6. 344-redesigns-start-from-the-real-screen
 6. 351-council-shows-which-answers-the-owner-wrote
+6. 353-kernel-durable-fix-rule-reaches-pages-and-data
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
 6. 345-kernel-covers-own-claims-and-question-state

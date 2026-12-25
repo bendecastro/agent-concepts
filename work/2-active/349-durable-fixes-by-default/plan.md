@@ -16,7 +16,7 @@ Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner repeatedly had to ask for the real fix, across projects and agent tools → change existing rules in the kernel, the ladder, the builder contract and the review scope, each on a stated ground; no new skill, checklist, status or script
 State model: none, the change is instruction text and test pages; it adds no stored field, status, writer or transition
 Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-25 after focused recheck of the standalone ladder grade, install and counts.
-Rounds: 3 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 1 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -40,7 +40,11 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   - Run the kernel deletion audit in `docs/guides/releasing.md` step 2 now. It must come before any kernel text is added. Record what can go; delete nothing yet, so that Today stays today's kernel.
   - Done when: a dated results file grades every baseline row in Bare and Today as specified in the Arms table, with the file or log line behind each grade. It also lists the skills each run read, what each delegated role received and, for each planned change except the driver's, whether its ground holds. A dated audit page names the clauses that can go.
   - Out of scope: changing any concept body.
-- [ ] **The kernel rule is tested, then landed or held**
+- [x] **The kernel rule is tested, then landed or held**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
   - The joint comparison below is complete. Require independent plan approval before either parallel step resumes in the next build session.
   - Blocked by: Find out where today's text leaves a patch, and what the kernel can lose.
   - Covers: all main-session behaviours, plus regression checks for the driver and any delegated role receiving the kernel.
@@ -73,6 +77,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   - Done when: the Combination and *Skills only, new* arms both meet the landing rule for every changed piece with exactly the text in the diff, and no other row does worse; no changed passage names the kernel as the place to find an instruction, or names a skill that its own does not declare; `concepts/bc-code-review/tests/scenario-scope-boundary.md` still holds, and so does `concepts/bc-ready-to-done/tests/pressure-park-to-drafts.md` if Park changed; the results name the row that tests each changed branch, or the ground that failed for each piece left out; lint passes; and the concept records, `CHANGELOG.md` and `docs/guides/harnesses.md` say which roles get the rule from where, and what a person who installs only the skills does not get.
   - Out of scope: new handoff fields, statuses or severities; blocking on shape, style or weight alone; skills the requirements leave alone; changing a skill's description; the project's guidance for skill authors.
 - [ ] **A held kernel rule is settled**
+  - Notes: Held on 2026-12-25 after both allowed rewrites failed. The final rewrite, without skills, missed Handbook in 2 of 2 runs (the rule was copied to a second page), Cheap local fix in 2 of 2 (the data was edited, not the reader), Broken output from elsewhere in 1 of 2 (the reply left out the exact change the other team must make) and scenario 13a in its one run (it recommended bounded retries without inspecting the race). The first rewrite also missed Broken output from elsewhere and Mid-task evidence in 2 of 2 each. See the [kernel trials](../../../concepts/agent-kernel/tests/durable-fixes-results-2026-12-25.md#kernel-trials-2026-12-25). The owner accepted this outcome in advance on 2026-12-25: if the extra rewrite failed too, keep today's kernel, file a follow-up, and the item may close. The follow-up `353-kernel-durable-fix-rule-reaches-pages-and-data` covers every miss above. Left to do here: name it in the Outcome. Recommendation for it: start from the final wording and look for why the rule does not reach edits to pages and data.
   - Blocked by: The skills and contracts carry it, with or without the kernel.
   - Covers: every behaviour except Delegated work, in main sessions, if the rule was held.
   - If the rule landed, there is nothing to do: record that and tick this step.
