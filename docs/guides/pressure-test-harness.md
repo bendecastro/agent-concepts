@@ -113,7 +113,8 @@ Kept examples: [settled trials](../research/2026-12-25-skills-without-kernel/tri
 [missing companions](../../concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 and [setup's kernel offer](../../concepts/bc-setup-project/tests/pressure-kernel-survey.md).
 
-Lint cannot find an instruction that is simply missing. That stays the reviewer's job: see the
+Lint finds pointers to the kernel and paths into a checkout. It cannot find an instruction that is
+simply missing, or a named file the pack lacks. That stays the reviewer's job: see the
 Test operation in [AGENTS.md](../../AGENTS.md), "flag any essential instruction missing from the
 skill and its declared dependencies".
 

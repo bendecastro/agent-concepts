@@ -187,7 +187,8 @@ The order below is the build order.
   - Align the kernel-delivery wording in `docs/guides/harnesses.md` with what 349 landed. Do not write a competing explanation.
   - Done when: every remaining row for these files is fixed or cleared on the landed text, and changed rules meet the landing rule.
   - Out of scope: building, claiming or editing 349; reopening its rules or wording; its kernel, delivery and copy steps.
-- [ ] **Add the lint checks that earned their place**
+- [x] **Add the lint checks that earned their place**
+  - Review: approved by bc-drain-reviewer Spec and Standards 2026-12-25
   - Blocked by: Review the state model; Teach authors; Fix the files shared with the durable-fixes item. Each check scans every public skill, including the shared files, so it can pass only once they are fixed.
   - Covers: Author.
   - Choose from the three candidates in the requirements.

@@ -2569,7 +2569,7 @@ _MIGRATE_GENERATED = {
     "conventions/planning-workflow.md": (
         PLANNING_WORKFLOW,
         PLANNING_WORKFLOW.replace("`docs/adr/` files.",
-                                  "`docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop."),
+                                  "`docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop."),  # standalone-allow: recognizes old pages
     ),
     "templates/plan.md": (TPL_PLAN,),
 }

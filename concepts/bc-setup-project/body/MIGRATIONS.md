@@ -463,7 +463,7 @@ that holds the synced qmd collections file:
   the collections file:
 
   ```bash
-  python3 "$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body/wiki_lint.py" "<repo>/.bc-agent" --qmd-entry <slug>
+  python3 "$wiki_skill_dir/wiki_lint.py" "<repo>/.bc-agent" --qmd-entry <slug>
   ```
 
   If the project already has a `<slug>` collection rooted at `.bc-agent/`, keep it (the setup

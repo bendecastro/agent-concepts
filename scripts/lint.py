@@ -299,6 +299,39 @@ def lint_cross_concept_links(issues: list[Issue], root: Path | None = None) -> N
                 ))
 
 
+# A user can install one skill without the kernel, and no install includes a checkout.
+STANDALONE_ALLOW = re.compile(r"(?:<!--|#)\s*standalone-allow:\s*(?!-->)\S")
+CHECKOUT_PATH = re.compile(r"""(?:\$AGENT_CONCEPTS|\$\{AGENT_CONCEPTS\}|<agent-concepts>)["']?/""")
+OPTIONAL_CHECKOUT = re.compile(r"\$\{AGENT_CONCEPTS:\+[^}]*\}")
+
+
+def lint_standalone_skills(issues: list[Issue], root: Path | None = None) -> None:
+    """Flag public skill bodies that point at the kernel or need a repository checkout."""
+    root = root or ROOT
+    kernel = root / "concepts/agent-kernel/body/AGENT-KERNEL.md"
+    sections = re.findall(r"^## (.+?)\s*$", read(kernel), re.M) if kernel.is_file() else []
+    # ceiling: a section counts only straight after the word "kernel" on one line; add other word orders if they recur.
+    pointer = re.compile("|".join(["agent-kernel", *(rf"\bkernel(?:['’]s)? {re.escape(s)}\b" for s in sections)]))
+    for name in public_skills.public_skills(root):
+        for path in sorted((root / "concepts" / name / "body").rglob("*")):
+            if not path.is_file() or "__pycache__" in path.parts:
+                continue
+            text = read(path)
+            prose = text
+            if path.suffix == ".md":
+                prose = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group().count("\n"), text, flags=re.S)
+            for number, (line, visible) in enumerate(zip(text.split("\n"), prose.split("\n")), 1):
+                if STANDALONE_ALLOW.search(line):
+                    continue
+                where = f"{path.relative_to(root)}:{number}"
+                if match := pointer.search(visible):
+                    issues.append(Issue("ERROR", f"{where}: points at the kernel ({match.group()!r}), which the user may "
+                                                 "not have; write the rule out, or add <!-- standalone-allow: reason -->"))
+                if CHECKOUT_PATH.search(OPTIONAL_CHECKOUT.sub("", line)):
+                    issues.append(Issue("ERROR", f"{where}: needs a repository checkout; use <skill-dir> or the sibling "
+                                                 "lookup, or add <!-- standalone-allow: reason -->"))
+
+
 def lint_concepts(issues: list[Issue], index: str) -> None:
     concept_dirs = {p.name for p in (ROOT / "concepts").iterdir() if p.is_dir()} if (ROOT / "concepts").exists() else set()
     indexed = concept_names_from_index(index)
@@ -1343,6 +1376,7 @@ def main() -> int:
     lint_links(issues)
     lint_inline_paths(issues)
     lint_cross_concept_links(issues)
+    lint_standalone_skills(issues)
     lint_repeated_text(issues, ROOT)
     lint_concepts(issues, index)
     lint_skill_documentation(issues)

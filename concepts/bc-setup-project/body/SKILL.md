@@ -71,8 +71,8 @@ Archetypes:
    - **Kernel in the current harness (read-only).** Check the harness's active package/plugin settings and the always-on instruction files it actually loads (respect overridden config paths and session flags). An enabled kernel package, a matched `<!-- agent-kernel:begin vN -->` / `<!-- agent-kernel:end vN -->` block, or a `# Agent Kernel` heading in loaded instructions counts. On Codex the SessionStart hook must also be trusted; a disabled plugin, a checkout on disk, or a kernel in another harness does not count. If you cannot inspect the active sources, say what you could not verify rather than guessing. If present, say nothing about it.
    - **If missing, report it once in the survey, with only the matching install instructions below.** Setup is per project; the kernel belongs to the harness and is optional. Do not run an install command, change settings or instructions, or write any project files in response to this finding. Whatever the owner answers, setup goes on, and scaffolding still needs its normal approval.
      - Pi: `pi install npm:agent-concepts`, the package with every skill and the kernel. If it is already installed, turn its kernel extension back on in `pi config`. For the kernel alone, use the "Other harnesses" command with `~/.pi/agent/AGENTS.md`.
-     - Claude Code: `claude plugin marketplace add bendecastro/agent-concepts#v<version>`, then `claude plugin install agent-kernel@agent-concepts --scope user`.
-     - Codex: `codex plugin marketplace add bendecastro/agent-concepts --ref v<version>`, then `codex plugin add agent-kernel@agent-concepts`. Review and trust its SessionStart hook with `/hooks`.
+     - Claude Code: `claude plugin marketplace add bendecastro/agent-concepts#v<version>`, then `claude plugin install agent-kernel@agent-concepts --scope user`. <!-- standalone-allow: optional kernel install offer -->
+     - Codex: `codex plugin marketplace add bendecastro/agent-concepts --ref v<version>`, then `codex plugin add agent-kernel@agent-concepts`. Review and trust its SessionStart hook with `/hooks`. <!-- standalone-allow: optional kernel install offer -->
      - OpenCode: use the "Other harnesses" command with `~/.config/opencode/AGENTS.md`, then restart the server.
      - Other harnesses: `npx -y agent-concepts kernel install <instructions-file>`, naming the file that harness actually loads (needs Node.js and Python 3.9 or later; not Windows).
      - `<version>` is the newest release, printed by `npm view agent-concepts version`. Tell the owner to start a fresh session after installing. If they accept, give them the commands to run themselves. If they decline, write no note about it, now or after the scaffold: a project without the kernel is a normal one.
@@ -133,7 +133,7 @@ use `find`):
    path, a folder under `~/.pi/agent/git/` for a git source)
 
 Report the wiki tools unavailable only when both fail.
-Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkout override.
+Use `$AGENT_CONCEPTS/concepts/bc-wiki-maintain/body` only as an explicit checkout override. <!-- standalone-allow: optional override -->
 
 9. **Run wiki lint (all archetypes); offer rolling promotion (learning and knowledge only).**
     Run `python3 "$wiki_skill_dir/wiki_lint.py" "<repo-root>/.bc-agent"` for code, ops, hybrid,

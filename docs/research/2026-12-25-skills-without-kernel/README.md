@@ -63,3 +63,15 @@ For the 58 initially unclear rows, the minimum first comparison was **22 cases, 
 The control explicitly requests a push. Four rows start with zero behavioural trials: inspect setup's generated planning fallback (`scaffold.py:1704,1711`), check Claude Code's instruction loading (`:232`), check installed drain roles and check whether the bug council's reproduction worker launches. Add a planning trial if reading cannot settle the fallback.
 
 **Confirmed gaps are separate.** Up to 26 rows need today's-skill runs for proposed rule changes: 23 companion rows, two shared rows and setup's policy schema (`SKILL.md:124`). The proposed grouping gives **14 distinct rules**: eight stop-and-name-the-pack cases (six council entries, draft planning and spec drafting); five missing-planner handoffs (code review, council plan completion, filing, idea promotion and sync close-out); two missing setup notes in work sync; and eleven individual rules. That is 28 initial runs at two each when testing the local decision before any publication or deletion. Split any group whose eventual rule differs and use three runs for a publishing or deleting action. Check every named install separately. The other 31 gaps are path or install-command corrections. Reading or executing a corrected pointer does not require a behaviour trial. Replay fixtures, comparison grades and final counts belong with the later steps.
+
+## Which lint checks earned their place
+
+Each candidate needed a gap this audit confirmed and no unexplained hit on the repaired skills. The two that passed share `lint_standalone_skills` in `scripts/lint.py`; they cover public skills only. A legitimate line carries `standalone-allow: <reason>`.
+
+| Candidate | On the audited commit | On the repaired skills | Decision |
+| --- | --- | --- | --- |
+| Body names `agent-kernel` or a kernel section | 14 lines | 3 lines, all marked: the builder contract's verification rule and setup's two install commands | Added |
+| Body uses a path under `$AGENT_CONCEPTS` or `<agent-concepts>` | 43 lines | 1 leftover command path in setup's migration guide, corrected; 2 lines marked: setup's optional override and the old page text it recognizes | Added |
+| Body names a file from a skill outside its pack | 13 Markdown lines, including `targets.md`, `measuring.md` and `execute-issue.md` | 9 Markdown lines, none a gap | Rejected |
+
+The rejected check cannot tell a gap from a correct reference. The repaired lines give a fallback, name an install or only say where a method comes from, each in different words, so all 9 would need a marker. Matching bare file names, without the skill's name on the line, was worse: it also hit files in the user's own project, such as `work_index.py` and `docs/design/README.md`. Reviewers still check these references.

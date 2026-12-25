@@ -29,6 +29,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - Setup pages, migration commands, wiki timers and the TDD replay command now use installed
   skills without a contributor checkout. Setup can propose a first publish policy and still
   recognizes untouched planning pages with the old checkout link.
+- Lint now fails when a public skill points at the optional kernel or needs a repository checkout
+  to find a file, unless that line gives a reason.
 - `bc-setup-project` no longer writes a note when you decline the optional kernel, and its kernel
   install commands work without a copy of this repository. Notes already in your files stay.
 - A skill installed without the skills it builds on now finishes its job or tells you what to
