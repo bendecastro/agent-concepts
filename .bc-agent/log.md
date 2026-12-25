@@ -3964,3 +3964,6 @@ Added the three `bc-to-tickets` runs that created issues after a request for loc
 
 ## [2026-12-25] test | Skills without the kernel: open questions
 The [trials and inspections](../docs/research/2026-12-25-skills-without-kernel/trials-2026-12-25.md) routed 58 findings after 174 graded runs: 38 gaps, 18 with no gap shown and 2 separate defects. Branch finishing pushed in 3 of 3 initial runs and 0 of 3 kernel runs. No skill text changed.
+
+## [2026-12-25] implement | Tracker-posting draft names two confirmed gaps
+Draft 354 now carries the settled counts for `bc-draft-to-ready` and `bc-optimize-code`, and says why the tried limit is not a starting point.
