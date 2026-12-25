@@ -3933,3 +3933,6 @@ Recorded Bare and Today grades in `concepts/agent-kernel/tests/durable-fixes-res
 
 ## [2026-12-25] implement | Skills without the kernel
 Clarified that skills must deliver their advertised behavior with only declared dependencies. Review checks for missing instructions; changes relying on shared behavior need a test without the kernel because a default install can mask the gap.
+
+## [2026-12-25] implement | Durable-fixes plan and independence handoff
+Recorded the independently reviewed replan, matched comparisons without the kernel, and the shared landing order with the companion audit. Implementation remains paused for a fresh session.

@@ -7,7 +7,6 @@ Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
-Held by: pi 01a2ac85 since 2026-12-25 10:26 UTC
 Blocked by: nothing
 Kind: tests
 Source: bc-grilling
@@ -68,6 +67,8 @@ Checked at `cfb5b131`:
 | Local full gate (about 7 min) | 1 | Integrated tree | Other small ready items | Prepare the closeout |
 
 ## Notes
+
+- 2026-12-25: independent integration review approved the budget through the durable-fixes baseline at `89f2d2fa`. Recheck on the final integrated tree before batch closeout. The active claim carries across the planning handoff.
 
 - Agent's choice, open to change: after an audit the budget falls by the bytes deleted. The guide's current "lower the cap to the new count" would remove the owner's spare 231 bytes at the next audit, even one that deletes nothing.
 - `349-durable-fixes-by-default` is planned separately; neither item waits for the other. Whichever lands second rechecks the budget against the integrated kernel, using the limit then in force. If that kernel is over 18,600 bytes, do not raise this budget to make it fit.
