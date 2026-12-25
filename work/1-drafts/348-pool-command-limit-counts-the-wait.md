@@ -45,6 +45,7 @@ Observed 2026-12-25 in one drain of bc-agent-dashboard (70 children, 06:50 to 08
   - Blocked by: nothing.
   - Files: `concepts/bc-safe-runs/body/SKILL.md`, its `CONCEPT.md`, new `tests/reading-check-pool-time-limit-<date>.md`, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - **Reading check, no pressure test.** The rule is one fixed action at a named moment with a fixed number and nothing to weigh, as `AGENTS.md` § Test requires. Work through: a 12-second test sent to a pool (5 minutes); a 20-minute build sent to a pool (more than 5 minutes, started in the background as § Long waits says); the same test run on this computer (no rule); a child that got only the packet line (5 minutes).
+  - Account for every edge in `RELATIONSHIPS.md`. Decided now: the one-line fallback `Load `bc-safe-runs`. Else: …` in 15 bodies stays as it is. It covers only test storage and suite safety when this skill is missing, and a missed time limit costs a rerun, not safety. Record that reason in `CONCEPT.md`.
   - Check that § Long waits does not contradict it: that section goes by how long a command takes, this one sets when it may be killed.
   - Done when: both places have the text, the four cases give the results above, and `python3 scripts/lint.py` passes.
   - Out of scope: limits for commands that run on this computer, any particular pool's own settings.

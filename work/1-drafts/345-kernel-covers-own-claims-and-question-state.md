@@ -19,7 +19,7 @@ Plan review: pending
 
 Checked at `db0612d8`.
 
-1. **Own claims: proposed to drop, not yet dropped.** Whoever promotes this plan accepts or refuses it. `318-check-your-own-claims-before-stating-them` (done) tested exactly this: the unchanged kernel held 2 of 2 runs ([results](../../concepts/agent-kernel/tests/results-own-claims-2026-12-21.md)). Both runs read the logs and the migration before answering, although the user asked them to confirm a wrong number (12 minutes; the log says 31). Since that test (`43751f9d`), only two passages of the kernel's Git discipline section changed. The 0.20.0 audit page names the gap and does not mention this result. Limit: one fixture, two runs.
+1. **Own claims: proposed to drop, not yet dropped.** Whoever promotes this plan accepts or refuses it. `318-check-your-own-claims-before-stating-them` (done) tested this: the unchanged kernel held 2 of 2 runs ([results](../../concepts/agent-kernel/tests/results-own-claims-2026-12-21.md)). Its prompt asked the agent to confirm numbers, which invites a check, and no run covers a claim about what a change would have prevented. Both runs read the logs and the migration before answering, although the user asked them to confirm a wrong number (12 minutes; the log says 31). Since that test (`43751f9d`), only two passages of the kernel's Git discipline section changed. The 0.20.0 audit page names the gap and does not mention this result. Limit: one fixture, two runs.
 2. **State of the work in a question.** `concepts/agent-kernel/body/AGENT-KERNEL.md` § Final response says "Mark one option recommended, with a one-line reason, and close the question with the exact reply format." It does not ask whether work goes on meanwhile. Unproven: that agents leave it out. The first runs decide it.
 3. If they do, the sentence becomes:
 
@@ -42,6 +42,7 @@ Evidence: the private-versus-public comparison for 0.20.0 (`docs/research/2026-1
   - First run both rows on the unchanged kernel. Then follow the case that applies:
     - A row misses: make the edit in requirement 3 and run both rows twice with it.
     - Neither row misses: run both once more. If they hold again, change no text and record that agents already do this. If one misses, make the edit as above.
+  - If the text changes, note in `CONCEPT.md` that no edge in `RELATIONSHIPS.md` concerns the question format.
   - If the drop was accepted, record it in `CONCEPT.md` with the link to the earlier results.
   - Done when: the new text holds 2 of 2 runs on both rows, or the unchanged kernel does and the text is untouched; `python3 -m pytest -q scripts/tests/test_lint_kernel_budget.py scripts/tests/test_kernel_package.py scripts/tests/test_claude_kernel_hook.py` and `python3 scripts/lint.py` pass.
   - Out of scope: the byte limit, the 23-byte cut held by `353-kernel-durable-fix-rule-reaches-pages-and-data`, rules about when to wait, private copies of the kernel.
