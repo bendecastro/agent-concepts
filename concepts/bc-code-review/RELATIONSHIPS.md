@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when addressing review comments.
+  The skill replies to reviewers only when the user asked it to.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-codebase-docs` — optional, when the diff touches a README, docs page, architecture page or contract JSDoc.
   The standards reviewer flags stale or change-narrating docs.
   Source: [body/SKILL.md](body/SKILL.md#2-review-independently)

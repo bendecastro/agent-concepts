@@ -11,9 +11,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
   Source: [body/execute-issue.md](body/execute-issue.md#build-loop)
 
-- depends on `agent-kernel`'s contract — required, when the release step.
-  The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them
-  Source: [body/SKILL.md](body/SKILL.md)
+- adapts `agent-kernel` — optional, when the release step.
+  The release step says itself that a release is publishing, so project instructions cannot authorize one.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
 
 - depends on `bc-code-review`'s contract — required, when writing or changing the independent review contract's Spec and Standards evidence rules.
   The contract restates bc-code-review § Two-axis diff review rules for skill-free drain reviewers (owner's no-skill decision) and must change with them.

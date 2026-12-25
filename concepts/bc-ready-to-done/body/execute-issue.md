@@ -28,7 +28,8 @@ For metric-bearing work only, load and follow `bc-optimize-code` after GREEN: es
 
 When the change alters behavior that a README, an existing `docs/` page, an architecture page, or contract-stating JSDoc already describes, update that owning page in the same diff and follow the repo-available `bc-codebase-docs` for placement. Do not invent a new `docs/` tree, do not restate a contract that already has a home, and do not narrate this issue in a documentation page — the acceptance matrix records what the slice did, and a docs page that narrates a change is stale the moment the next one lands. A repository that keeps no documentation for this surface needs none written to satisfy this rule.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+<!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 Run targeted checks and record exact commands, outcomes, failing IDs, raw-log paths and baseline deltas. With `baseline: pending`, mark any claim that a failure is pre-existing as provisional; do not wait for or run the baseline. Follow the driver's resource schedule for conflicting checks. Full validation belongs to the driver. Why: raw evidence can travel before its attribution is known.
 

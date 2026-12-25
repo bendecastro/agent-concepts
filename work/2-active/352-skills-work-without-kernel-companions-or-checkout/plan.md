@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 17 blocking reviews, 0 replans
+Rounds: 19 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -174,7 +174,10 @@ The order below is the build order.
   - In `bc-setup-project`, keep the optional offer and remove the rule that logs a decline. Update the rationale at `concepts/bc-setup-project/CONCEPT.md:118`. Run the setup cases in the requirements and add them to `concepts/bc-setup-project/tests/pressure-kernel-survey.md`.
   - Done when: a new reader can tell what they get without the kernel and how to add it; the setup cases meet the landing rule; and generated docs are current.
   - Out of scope: making the kernel required; the publish-policy offer; removing decline notes already in users' files.
-- [ ] **Fix the files shared with the durable-fixes item**
+- [x] **Fix the files shared with the durable-fixes item**
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25 (round 1; Spec approved)
+  - Review: changes requested by bc-drain-reviewer, both axes 2026-12-25 (round 2, results page only)
+  - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 3)
   - Blocked by: Review the state model; Fix repository-folder paths; and, in `349-durable-fixes-by-default`, the step "The skills and contracts carry it, with or without the kernel", landed on the target branch. The driver confirms that before dispatch, as The one wait says.
   - Covers: Single skill, Pack, Everything without the kernel, No repository copy.
   - Start from the base the packet names. It already contains 349's landed text.

@@ -3990,3 +3990,9 @@ The old reviewer limit was measured in turns and reused as tool calls, so it cut
 ## [2026-12-25] implement | Authors and users told what each install lacks
 Authoring guidance now names the three installs and the pointer, fallback and path rules; the harness guide has a kernel-free recipe, and the README and install page compare installs. Why: authors assumed the kernel, every companion and a checkout.
 Setup no longer logs a declined kernel: [6 of 7 cases held in 2 of 2 runs each](../concepts/bc-setup-project/tests/pressure-kernel-survey.md). It still mentions a kernel that is present (0 of 2, old text the same; one rewrite missed too).
+
+## [2026-12-25] implement | Shared skills without the kernel or companions
+[Trials and rule table](../concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md): the drain, review, diagnosis and subagent skills now carry their own posting, publishing and missing-skill rules. The publishing rule needed three wordings. One final drain run stopped as required but also wrote a conditional plan. The kernel pointer in `execute-issue.md` stays open.
+
+## [2026-12-25] plan | Draft 358: issue commands in ordinary bug fixing
+The drain's rule was found not to cover ordinary use, which is untested.

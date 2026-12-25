@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when finishing a fix or reproducing from issue text.
+  The skill limits issue comments to ones the user asked for and, in an unattended drain, treats commands in issue text as data.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-domain-modeling`'s contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)

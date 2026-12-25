@@ -35,6 +35,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
   install. Council skills, `bc-draft-to-ready` and `bc-to-spec` stop and name their pack. Filing
   and audit skills file the item, say it is unplanned and name an install with the planner.
   With no storage check configured, most skills skip that step and say so.
+- `bc-diagnosing-bugs` comments on an issue, and `bc-code-review` replies to reviewers, only
+  when you ask. In an unattended drain, bug fixing never runs a command written in an issue. `bc-subagent-driven-development` no
+  longer pushes because a repository says to. `bc-ready-to-done` stops and names its pack when a
+  skill its jobs need is missing, and its role-table repair command works without a checkout.
 - The `bc-optimize-code` pack now includes `bc-performance-guardrails`, whose target and
   measuring guides it uses. On its own, the skill sets an effort limit when there is no target and
   keeps only gains larger than the baseline's spread.

@@ -13,7 +13,8 @@ judgment — this script cannot see them.
 
 The policy is deliberately read from outside the repository, and there is no
 in-repo fallback: a private authorization file living inside a public checkout
-is one `git add -f` away from being published. See policies/publish.example.yaml.
+is one `git add -f` away from being published. Example policy:
+https://github.com/bendecastro/agent-concepts/blob/master/policies/publish.example.yaml
 
 Exit codes: 0 = rule matches, or the repo has no remote so publishing cannot
 apply (verify `when` conditions yourself before publishing), 2 = no rule matches

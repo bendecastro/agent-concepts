@@ -26,7 +26,7 @@ For implementation and other review loops, apply these stops:
    - keep landed steps ticked, and mark a step whose result is now invalid as superseded;
    - update the `Rounds: <n> blocking reviews, <m> replans` header as in rule 4.
 
-   In the drain, send agent returns through its bounded replanning procedure, not another fixer. Preserve owner stops and defer/cap precedence. Outside that procedure, recommend `/bc-draft-to-ready` on the item for code; ask the owner where required by the calling workflow or a reserved decision. Only a fresh explicit post-stop owner instruction can reopen fixing, never override a cap. A standalone reviewer reports the trigger and next action only; no edits, planning dispatch or build.
+   In the drain, send agent returns through its bounded replanning procedure, not another fixer. Preserve owner stops and defer/cap precedence. Outside that procedure, recommend `/bc-draft-to-ready` on the item for code (not installed: also tell the user to install the Agent Concepts `bc-draft-to-ready` pack); ask the owner where required by the calling workflow or a reserved decision. Only a fresh explicit post-stop owner instruction can reopen fixing, never override a cap. A standalone reviewer reports the trigger and next action only; no edits, planning dispatch or build.
 
    **Outside drain replanning, when both reviews covered only a plan**, change what is checked instead of another whole-plan loop. For example, specify forbidden outcomes and independently check a pure model’s expected results on generated histories. If no different check fits, stop. Never silently narrow scope. Why: each whole-plan rewrite can introduce its own new sequences.
 

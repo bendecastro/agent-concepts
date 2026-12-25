@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-22
+test_status: partial # 2026-12-25 without kernel or companions, Terra low: comments only when asked 3/3, old 0/3; issue commands not run in drain runs 3/3, old 1/2 (../bc-ready-to-done/tests/standalone-shared-2026-12-25.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-minimal-solution-ladder/tests/pressure-simplification-and-hypotheses-results-2026-12-10.md); 2026-12-10 Terra low parked the vague ticket and probed the production-only fault without a fix, with and blind; cache speculation (attack 1) passed with, failed blind (tests/pressure-production-only-probe-results-2026-12-10.md); older cleanup and performance branches not rerun; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-25
 deployed: 2026-06-21
 ---
 # Concept: bc-diagnosing-bugs
@@ -76,3 +76,7 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · Without the kernel, it comments on an issue only when the user asked, and in an unattended drain it treats commands in issue text as data. Ordinary interactive use has no such rule and was not tested. [Checks](../bc-ready-to-done/tests/standalone-shared-2026-12-25.md).

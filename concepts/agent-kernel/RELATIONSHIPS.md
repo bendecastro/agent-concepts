@@ -17,6 +17,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-code-review](../bc-code-review/RELATIONSHIPS.md): adapts this concept — optional, when addressing review comments.
+  The skill replies to reviewers only when the user asked it to.
+  Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md#standalone-use)
+
+- incoming from [bc-diagnosing-bugs](../bc-diagnosing-bugs/RELATIONSHIPS.md): adapts this concept — optional, when finishing a fix or reproducing from issue text.
+  The skill limits issue comments to ones the user asked for and, in an unattended drain, treats commands in issue text as data.
+  Source: [bc-diagnosing-bugs/CONCEPT.md](../bc-diagnosing-bugs/CONCEPT.md#standalone-use)
+
 - incoming from [bc-domain-modeling](../bc-domain-modeling/RELATIONSHIPS.md): adapts this concept — optional, when modeling unattended.
   Record an unanswered term conflict in the project, not only in chat.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md#standalone-use)
@@ -37,9 +45,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
   Source: [bc-ready-to-done/body/execute-issue.md](../bc-ready-to-done/body/execute-issue.md#build-loop)
 
-- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when the release step.
-  The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them
-  Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): adapts this concept — optional, when the release step.
+  The release step says itself that a release is publishing, so project instructions cannot authorize one.
+  Source: [bc-ready-to-done/CONCEPT.md](../bc-ready-to-done/CONCEPT.md#standalone-use)
 
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): adapts this concept — optional, when running checks.
   Safe Runs states the isolation, cleanup and shared-suite rules itself, including runner defaults and the packet line.
@@ -48,6 +56,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — optional, when surveying the current harness for the kernel.
   Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself.
   Source: [bc-setup-project/CONCEPT.md](../bc-setup-project/CONCEPT.md#standalone-use)
+
+- incoming from [bc-subagent-driven-development](../bc-subagent-driven-development/RELATIONSHIPS.md): adapts this concept — optional, when completing the plan.
+  The skill says who can authorize a push, a pull request or a release.
+  Source: [bc-subagent-driven-development/CONCEPT.md](../bc-subagent-driven-development/CONCEPT.md#standalone-use)
 
 - incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): adapts this concept — optional, when planning unattended.
   Record the interface decision in the work, not only in chat.
