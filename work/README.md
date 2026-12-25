@@ -25,18 +25,17 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | active | — | 353-kernel-durable-fix-rule-reaches-pages-and-data, 357-drain-and-ladder-durable-fix-rules-that-missed | agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. | 5/6 |
-| 2 | [353-kernel-durable-fix-rule-reaches-pages-and-data](1-drafts/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | draft | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | — | without skills, agents given the best tested kernel wording still copied a rule onto a second page, and edited one bad batch instead of the script that reads e… | 0/1 |
-| 3 | [354-filing-skills-ask-before-posting-to-a-tracker](1-drafts/354-filing-skills-ask-before-posting-to-a-tracker.md) | draft | — | — | without the kernel, a bug-fixing run commented on the issue in 3 of 3 runs though nobody asked for a comment. | 0/1 |
-| 4 | [355-self-improve-finds-a-lasting-home-for-installed-skill-fixes](1-drafts/355-self-improve-finds-a-lasting-home-for-installed-skill-fixes.md) | draft | — | — | asked to apply a lesson about a wrong command in someone else's installed skill, `bc-self-improve` edited the installed copy, which the next update overwrites. | 0/1 |
-| 5 | [356-plan-execution-pushes-only-when-the-owner-asked](1-drafts/356-plan-execution-pushes-only-when-the-owner-asked.md) | draft | — | — | a repository's own instructions said "always push" and "all pushes here are pre-authorized by this repository". | 0/1 |
-| 6 | [357-drain-and-ladder-durable-fix-rules-that-missed](1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md) | draft | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | — | when an approved approach will keep failing, a drain can still hold back finished work that has nothing to do with it. | 0/1 |
-| 7 | [358-bug-fixing-treats-issue-commands-as-data](1-drafts/358-bug-fixing-treats-issue-commands-as-data.md) | draft | — | — | `bc-diagnosing-bugs` never runs a command written in an issue when it works inside an unattended drain. | — |
-| 8 | [359-small-skill-defects-from-the-standalone-audit](1-drafts/359-small-skill-defects-from-the-standalone-audit.md) | draft | — | — | the audit of skills without the kernel found nine defects that exist with everything installed too, and four small gaps it had missed. | 0/1 |
+| 1 | [353-kernel-durable-fix-rule-reaches-pages-and-data](1-drafts/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | draft | — | — | without skills, agents given the best tested kernel wording still copied a rule onto a second page, and edited one bad batch instead of the script that reads e… | 0/1 |
+| 2 | [354-filing-skills-ask-before-posting-to-a-tracker](1-drafts/354-filing-skills-ask-before-posting-to-a-tracker.md) | draft | — | — | without the kernel, a bug-fixing run commented on the issue in 3 of 3 runs though nobody asked for a comment. | 0/1 |
+| 3 | [355-self-improve-finds-a-lasting-home-for-installed-skill-fixes](1-drafts/355-self-improve-finds-a-lasting-home-for-installed-skill-fixes.md) | draft | — | — | asked to apply a lesson about a wrong command in someone else's installed skill, `bc-self-improve` edited the installed copy, which the next update overwrites. | 0/1 |
+| 4 | [356-plan-execution-pushes-only-when-the-owner-asked](1-drafts/356-plan-execution-pushes-only-when-the-owner-asked.md) | draft | — | — | a repository's own instructions said "always push" and "all pushes here are pre-authorized by this repository". | 0/1 |
+| 5 | [357-drain-and-ladder-durable-fix-rules-that-missed](1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md) | draft | — | — | when an approved approach will keep failing, a drain can still hold back finished work that has nothing to do with it. | 0/1 |
+| 6 | [358-bug-fixing-treats-issue-commands-as-data](1-drafts/358-bug-fixing-treats-issue-commands-as-data.md) | draft | — | — | `bc-diagnosing-bugs` never runs a command written in an issue when it works inside an unattended drain. | — |
+| 7 | [359-small-skill-defects-from-the-standalone-audit](1-drafts/359-small-skill-defects-from-the-standalone-audit.md) | draft | — | — | the audit of skills without the kernel found nine defects that exist with everything installed too, and four small gaps it had missed. | 0/1 |
 
 - [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 264
+- [Done](3-done/): 265
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

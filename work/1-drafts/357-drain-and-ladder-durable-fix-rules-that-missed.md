@@ -31,6 +31,7 @@ Today's text has the same problem: before the Park change, one drain run made th
 - Start with the diagnosis sentence: find out why it crowds out the end of a temporary pause, then retry it alone. It needs no drain change.
 - Test the ladder's cases one at a time. The bullet that worked in a group did not work alone.
 - `353-kernel-durable-fix-rule-reaches-pages-and-data` covers the same page and data misses in the kernel. Plan them together.
+- Left over from `349-durable-fixes-by-default`: once OpenCode and Grok are signed in, check that a fresh session in each quotes the `BLOCKED` sentence of `bc-subagent-driven-development`.
 
 ## Steps
 

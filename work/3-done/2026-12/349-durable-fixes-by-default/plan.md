@@ -3,7 +3,6 @@
 Why: agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. They should ask this of their own fixes, of plans they are handed and of the owner's requests, without overbuilding.
 Done when: the kernel rule and each justified skill change have landed with their practice rows held on the exact landed text and no control worse than before; each changed skill also does its job without the kernel, with only the skills it declares; each maintained copy is shown to reach its agent with that text; and any settled outcome still unmet has its owner's acceptance and a named follow-up.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 14:35 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-grilling
@@ -95,7 +94,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   - A rule that lands now meets the kernel step's landed criteria, has its own run of the Combination arm, then goes to the delivery step. If its wording changed, rerun the New kernel arm too. The *Skills only* arms have no kernel, so they are not repeated.
   - Done when: the rule has landed, or its owner has accepted the miss and the Outcome names the follow-up.
   - Out of scope: raising a limit without the owner's answer.
-- [ ] **The maintained copies carry the tested text**
+- [x] **The maintained copies carry the tested text** (OpenCode and Grok unchecked, accepted by the owner 2026-12-25)
   - Blocked by: A held kernel rule is settled.
   - Covers: reach in the sessions and roles people use.
   - The integrating session does this; a builder in a worktree cannot see these files. It is separate from publishing: it needs the landed text, not a push or a release.
@@ -169,3 +168,9 @@ Owner decisions after council challenge: the owner chose the individual recommen
 ## Outcome
 
 The kernel is unchanged: its new rule missed after both allowed rewrites, and the owner accepted that in advance. The follow-up is `353-kernel-durable-fix-rule-reaches-pages-and-data`. The skill and contract wording that missed is in `357-drain-and-ladder-durable-fix-rules-that-missed`.
+
+What landed: a delegated implementer returns `BLOCKED` before applying a choice the evidence shows will miss its goal (`bc-subagent-driven-development`), and the drain reviewer blocks work whose operational evidence shows that the approved goal will fail. Both held their test rows with and without the kernel. [Results](../../../concepts/bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md).
+
+Fresh sessions in Claude Code, Codex, Pi and Muse load the text. OpenCode and Grok were not signed in; the owner accepted them unchecked on 2026-12-25. The check is noted in 357, to run when they are.
+
+Spent: 26h 22m active, 397.6M tokens, $363.62 (estimated; pi 135 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

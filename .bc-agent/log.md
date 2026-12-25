@@ -4040,4 +4040,4 @@ Items 346 and 348. The agent asks before code or money goes to another company (
 Landed in `fd938e0c` after one combined review (two rounds) and one full gate: 2167 passed, 16 skipped. What item 345's test rows still miss went into draft 353. No release.
 
 ## [2026-12-25] test | Durable-fix texts load in fresh sessions
-Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain reviewer launches with its new sentences. OpenCode and Grok are unchecked, so item 349 stays open for the maintainer.
+Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain reviewer launches with its new sentences. OpenCode and Grok were not signed in; the maintainer accepted that, and item 349 is closed. The check is noted in draft 357.
