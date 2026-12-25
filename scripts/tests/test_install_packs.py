@@ -72,6 +72,17 @@ def test_document_shows_single_skill_command_before_full_install(tmp_path):
     assert "npx skills add <source> -g -a <agent> -y --skill <skill>" in intro
 
 
+def test_document_says_what_each_install_gives_before_the_commands(tmp_path):
+    write_listing(tmp_path, {"bc-a": ["bc-b"], "bc-b": []})
+
+    intro = install_packs.render_doc(tmp_path).split("## All public skills", 1)[0]
+
+    for install in ("One skill", "A pack", "All public skills", "The kernel"):
+        assert f"- **{install}**" in intro
+    assert "../../README.md#optional-agent-kernel" in intro
+    assert "none of these commands installs it" in intro
+
+
 names = st.sampled_from([f"bc-{n}" for n in "abcdefgh"])
 
 

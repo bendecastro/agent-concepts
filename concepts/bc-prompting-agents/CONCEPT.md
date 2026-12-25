@@ -54,6 +54,8 @@ Per the workspace Spirit (AGENTS.md): this library guides rather than constrains
 
 ## Tests
 
+2026-12-25 [single-skill reader reading check](tests/reading-check-single-skill-reader-2026-12-25.md): the note that a pointer needs the declared pack or a fallback; pass. A reading check, not a model run.
+
 2026-12-21 [companion-moment reading check](tests/reading-check-companion-moment-2026-12-21.md): the Context economy sentence and the root `AGENTS.md` pointer; pass. A reading check, not a model run. Reader-side check of the rule (non-discriminating): the `bc-tdd` [mocking.md link pressure test](../bc-tdd/tests/pressure-mocking-moment-results-2026-12-21.md) (Terra low, 8 runs) found the moment-named link read before the first test write in 4 of 4 runs against 3 of 4 for "See mocking.md", and no change in the fake either arm wrote (bar unmet); item 302's replay found no difference.
 
 2026-12-10 [defaults-with-reasons pressure results](tests/pressure-defaults-with-reasons-results-2026-12-10.md): Terra low passed all runtime and overlay fixtures with the rule, including the checkpoint retry. The ordinary and away authoring fixtures still omitted parts of the default/exception/cost-note shape after one wording retry. The hard source-preservation rules held. The house-shape authoring paragraph was therefore not landed (owner choice, 2026-12-10); it is follow-up item `239-house-shape-for-authoring-rules`. The block rewrites, the checkpoint retry wording and the overlay contract shipped.

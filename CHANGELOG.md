@@ -15,6 +15,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- The README and the install-packs page now say what one skill, a pack, all skills and the kernel each give you.
 - `bc-durable-subagents`: the example Pi tool-call limits for `scout` and `reviewer` are now 120 (wrap up) and 150 (stop), up from 100/110 and 45/50. The old reviewer limit cut normal reviews short. If you copied the example into your `settings.json`, copy it again.
 - `bc-ready-to-done`: the shipped `bc-drain-auditor` and `bc-drain-reviewer` roles now wrap up at 120 tool calls and stop after 150, up from 10 and 12. The old limit was below what a normal drain review uses. If you keep your own copies of these roles, update their `toolBudget` line.
 
@@ -28,6 +29,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - Setup pages, migration commands, wiki timers and the TDD replay command now use installed
   skills without a contributor checkout. Setup can propose a first publish policy and still
   recognizes untouched planning pages with the old checkout link.
+- `bc-setup-project` no longer writes a note when you decline the optional kernel, and its kernel
+  install commands work without a copy of this repository. Notes already in your files stay.
 - A skill installed without the skills it builds on now finishes its job or tells you what to
   install. Council skills, `bc-draft-to-ready` and `bc-to-spec` stop and name their pack. Filing
   and audit skills file the item, say it is unplanned and name an install with the planner.

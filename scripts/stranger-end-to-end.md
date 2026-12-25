@@ -2,6 +2,8 @@
 
 This test runs the whole loop the way a stranger meets it: install the skills into a fresh Pi home with no private configuration and none of the author's own tools, set up a generated sample repository, plan one change, build and land it with the pipeline, then push a review loop that should stop. It complements `fresh_install_test.py`, which checks installation only.
 
+Every session runs with the agent kernel and all the skills installed. A pass says nothing about one skill, a pack or all skills without the kernel; test those with [Testing without the kernel](../docs/guides/pressure-test-harness.md#testing-without-the-kernel-single-skill-or-pack).
+
 Needs: x86-64 Linux with a merged `/usr`, `bwrap`, Git, Python 3.11+ with venv and ensurepip, Node and npm in `/usr/bin`, network access to npm, and a Pi login for the model's provider.
 
 ```bash

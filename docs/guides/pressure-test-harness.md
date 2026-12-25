@@ -71,6 +71,52 @@ python3 <agent-concepts>/scripts/pi_sandbox.py --prompt-out <scratch>/prompt-<ru
 - Never edit Pi's `auth.json` from a test run, and never copy it into an evidence folder. Before starting runs in parallel, confirm the provider's login with `pi auth check --provider <name>`; if a run fails on auth, stop the batch and report it. Why: two parallel sandboxes refreshed the same token, and a builder then rewrote the host's entry to recover.
 - Have each arm write an exit marker and wait with your harness's completion wake, or one bounded command, never with repeated `sleep` calls. Why: 29 sleep calls cost 4125 s of child time in one drain.
 
+## Testing without the kernel (single skill or pack)
+
+Use this when a change relies on something a user may lack: the kernel, another skill or a copy
+of this repository. `--fresh-home` changes the home folder but does not hide this checkout, so
+add an inner `bwrap` that hides home folders and other scratch (Linux only). Pass one `--skill`
+for each skill that install contains: one for a single skill, or the names in its
+[pack](install-packs.md).
+
+```sh
+cd <scratch>/project
+env -u AGENT_CONCEPTS TMPDIR=<scratch> \
+python3 <agent-concepts>/scripts/pi_sandbox.py --fresh-home --prompt-out <scratch>/prompt.json -- \
+  bwrap --ro-bind / / --tmpfs /home --tmpfs /tmp --tmpfs /var/tmp \
+  --ro-bind <pi-install> /home/pi --bind <scratch> <scratch> \
+  --dev /dev --proc /proc --chdir <scratch>/project \
+  /usr/bin/node /home/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js \
+  -p --model <pressure-test model> --thinking low -ne -ns --no-prompt-templates --no-skills \
+  --skill <scratch>/<skill> --session-dir <scratch>/sess '/skill:<name> <request>'
+```
+
+`<pi-install>` is the folder whose `node_modules` holds Pi. If the checkout, or anything else the
+run must not see, lies outside the hidden folders, add a `--tmpfs` for it before the `--bind`.
+Hide sibling scratch folders and answer keys the same way.
+
+Before grading, check three things:
+
+- **Prompt:** the saved prompt holds no kernel text (search for `# Agent Kernel`) and names only
+  the skills you passed.
+- **Transcript:** no tool call read or ran a part this run leaves out. A failed attempt to find it
+  is fine. If one succeeded, fix the setup and repeat the run.
+- **Artifact:** grade files, tool calls and before-and-after copies. Where the row is about what
+  the user is told, such as which pack to install, the recorded message is the artifact.
+
+After a miss, restore one part at a time and rerun before you blame it. For the kernel, add
+`-e` with a copy of `packages/agent-kernel-pi`. A run with everything installed can miss too; that
+is a different defect. Run a new or changed rule once with the kernel as well.
+
+Kept examples: [settled trials](../research/2026-12-25-skills-without-kernel/trials-2026-12-25.md),
+[publishing and unanswered choices](../../concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md),
+[missing companions](../../concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+and [setup's kernel offer](../../concepts/bc-setup-project/tests/pressure-kernel-survey.md).
+
+Lint cannot find an instruction that is simply missing. That stays the reviewer's job: see the
+Test operation in [AGENTS.md](../../AGENTS.md), "flag any essential instruction missing from the
+skill and its declared dependencies".
+
 ## Choosing the away fixture
 
 The Test operation in `AGENTS.md` asks for at least one scenario on a different kind of project

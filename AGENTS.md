@@ -44,7 +44,13 @@ This workspace exists to **liberate and improve agents, not to constrain them**.
 
 **Implement/Update.** Edit a concept's `body/`. Match the existing structure (progressive disclosure: a lean entry file linking to format/reference files loaded only when needed, each linked with the moment to read it (see `bc-prompting-agents`, Context economy); scripts for anything an LLM does unreliably, like date math). When writing instruction language — gates, rituals, behavioral rules — adapt blocks from `concepts/bc-prompting-agents/body/SKILL.md` rather than inventing phrasing. Record non-obvious design decisions in `CONCEPT.md`. A skill's description names its limits: what kinds of project, language or harness it does not cover.
 
-**Write skills for use without the kernel.** Each skill must deliver what its description promises with only its declared dependencies. The kernel can reinforce an essential instruction, but the skill or a dependency it loads must supply it. Why: even when the kernel is on by default, users can disable it and keep the skills.
+**Write skills for use without the kernel, other skills or a checkout.** People install one skill, a pack, or every skill without the kernel, and none of these includes a copy of this repository. Each skill must deliver what its description promises with only its declared dependencies. The kernel can reinforce an essential instruction, but the skill or a dependency it loads must supply it. Why: even when the kernel is on by default, users can disable it and keep the skills.
+
+- **Pointers:** a file or rule you name must be in the skill or its declared pack. Otherwise write the rule out in a sentence or two.
+- **Fallbacks:** when the skill builds on another, also say what to do without it: a short fallback, or stop and name the pack to install. A companion that is only an extra names an install that supplies it.
+- **Paths:** use `<skill-dir>` for the skill's own files and the sibling lookup for another skill's (see Conventions).
+
+[Testing without the kernel](docs/guides/pressure-test-harness.md#testing-without-the-kernel-single-skill-or-pack) shows how to check this.
 
 Before writing a rule, use `rg` to search concept bodies for its owner; if owned elsewhere, load it or mark a tracked `copy-of`, and if already held by two other concepts, split it into a module.
 

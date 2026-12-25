@@ -37,6 +37,8 @@ When designing a skill suite rather than a single prompt, keep workflows small a
   monolithic process frameworks. The user keeps control while the agent gains discipline.
 ```
 
+A skill's reader may have only that skill. A pointer to another skill's file or rule works for them only if the declared pack includes it, or the text beside it carries a short fallback.
+
 ### Loading is not authorization
 
 Adapt this mode gate when a broad auto-trigger description can load a costly workflow:

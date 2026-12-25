@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 15 blocking reviews, 0 replans
+Rounds: 17 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -155,13 +155,17 @@ The order below is the build order.
   - `test_vault_archetypes_output_is_byte_identical_to_base` in `concepts/bc-setup-project/tests/test_visible_layout.py` compares learning and knowledge output with an old commit, so normalize the intended change there: all six pages for learning, and the planning page and skill map for knowledge. It does not compare hybrid output; the fresh-setup test in the requirements covers that.
   - Done when: each changed command runs, or prints its intended message, from an installed skill folder with `AGENT_CONCEPTS` unset, then with a valid explicit override where one is supported; a fresh setup of every project kind writes no checkout-only path; the state-model tests listed in the requirements pass, and the frozen planning-page test was seen failing without the old-text match; and the other scaffold tests pass.
   - Out of scope: redesigning setup or the wiki runner; rewriting pages already in users' projects; recognizing planning pages older than the frozen one; changing the teach adapter's marker or path map; the shared files.
-- [ ] **Teach authors**
+- [x] **Teach authors**
+  - Review: changes requested by bc-drain-reviewer Spec and Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 2)
   - Blocked by: Review the state model; Fix repository-folder paths.
   - Covers: Author.
   - Update the guidance as the requirements say. Lint checks come later, in their own step.
   - Done when: the three guidance changes are in place, `scripts/stranger-end-to-end.md` says it always runs with the kernel, the reading check for `bc-prompting-agents` is filed, and lint passes.
   - Out of scope: new lint checks; `bc-draft-to-ready`; `bc-code-review`; a kernel-free release test.
-- [ ] **Tell users what each install gives them**
+- [x] **Tell users what each install gives them**
+  - Review: changes requested by bc-drain-reviewer Spec and Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 2)
   - Blocked by: Review the state model; Fix repository-folder paths.
   - Covers: Choosing an install, Kernel user.
   - In `README.md`, near the optional-kernel section, add a small comparison: one skill, a pack, all skills, and any of these with the kernel. Say that the kernel adds behaviour in sessions where no skill runs. Promise nothing the audit did not show, or that still depends on the shared files.

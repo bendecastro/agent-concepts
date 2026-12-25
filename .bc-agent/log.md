@@ -3986,3 +3986,7 @@ The old reviewer limit was measured in turns and reused as tool calls, so it cut
 
 ## [2026-12-25] implement | Skills installed without their companions
 [Trials and rule table](../concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md): each skill outside the shared files now has a fallback or names an install that has the missing part. An approved work-sync plan is also filed when the owner has since left. The shared storage line in five files of the drain, review, diagnosis and subagent skills waits for the shared-files step.
+
+## [2026-12-25] implement | Authors and users told what each install lacks
+Authoring guidance now names the three installs and the pointer, fallback and path rules; the harness guide has a kernel-free recipe, and the README and install page compare installs. Why: authors assumed the kernel, every companion and a checkout.
+Setup no longer logs a declined kernel: [6 of 7 cases held in 2 of 2 runs each](../concepts/bc-setup-project/tests/pressure-kernel-survey.md). It still mentions a kernel that is present (0 of 2, old text the same; one rewrite missed too).

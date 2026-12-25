@@ -414,7 +414,7 @@ codex plugin remove agent-concepts@agent-concepts && \
 
 Use the [`skills` command-line tool](https://github.com/vercel-labs/skills) through `npx`, which comes with [Node.js](https://nodejs.org) and downloads and runs a tool in one step. `-g` installs for you in every project; `-y` skips the prompts. Skills land in `~/.agents/skills/`, which Codex and Pi also read, so they show up there too, and removing them for one agent leaves them in place for the others.
 
-You can install a single skill if it has no dependencies. A pack bundles the skills for one workflow. See [the install commands for single skills and packs](docs/guides/install-packs.md).
+You can install one skill, a pack (one skill plus every skill it needs) or all of them. See [what each install gives you](#what-each-install-gives-you) and [the commands for single skills and packs](docs/guides/install-packs.md).
 
 Pick your `<agent>` id (or look up another id in [the `skills` agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)) and kernel instructions path:
 
@@ -527,6 +527,27 @@ The script makes symlinks (shortcuts pointing to a folder). Its options:
 A symlink pointing to a skill this checkout does not own is reported and left alone. The links are relative so the checkout can live anywhere, and concepts whose `CONCEPT.md` says `deployed: no` are skipped.
 
 </details>
+
+<br>
+
+### What each install gives you
+
+| You install | What you get |
+|---|---|
+| One skill | That skill's instructions and files. A skill with no dependencies is complete on its own. Most others fall back to a shorter method, or stop and name the pack to install. |
+| A [pack](docs/guides/install-packs.md) | One skill plus every skill it needs. |
+| All public skills | Every skill, so each one finds the others. The council skills still run only in Pi. |
+| Any of these, plus the [kernel](#optional-agent-kernel) | The same skills, plus rules that apply in every session, including those where no skill runs. |
+
+The skills are meant to work without the kernel. Known gaps from our tests, where a skill published something nobody had asked for:
+
+- `bc-executing-plans` pushed a branch because the repository's own instructions said to. With the kernel it did not.
+- `bc-draft-to-ready` created a GitHub issue when asked only for the next step. With the kernel it did not.
+- `bc-optimize-code` posted its result as an issue comment. The kernel did not reliably stop this.
+
+If your agent can push or post to your repository, tell it to ask first, or require approval for `git push` and `gh`.
+
+`npx skills` never installs the kernel. The Pi, Claude Code and Codex installs include it, and [the next section](#optional-agent-kernel) shows how to add or remove it.
 
 <br>
 
