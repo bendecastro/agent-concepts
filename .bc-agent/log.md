@@ -3912,3 +3912,6 @@ Tag v0.20.0, npm `next` then `latest` on the owner's yes; the stranger end-to-en
 
 ## [2026-12-25] implement | Four fixes from the 2026-12-24 session reflection
 The stranger end-to-end test now runs on the release commit before the tag (releasing.md step 6), and step 11 checks that npm serves the same contents and installs; both ways checked on 0.20.0. The work-index check names `--place`; the release check rejects every `Arrived in:` line that still says unreleased. Why: the test failed three versions after they were on npm, a hand edit broke the priority list, and 0.19.0 shipped four stale markers.
+
+## [2026-12-25] test | Review count before another fix: tested, not added
+A 2026-12-24 drain sent a third fix after two blocking reviews in a row had each found a new sequence. A draft rule in `bc-ready-to-done` (list the reviews and mark each finding before dispatching a fixer) was replayed on gpt-6.1-terra low: the current text already stopped in 10 of 10 graded stop runs, and the new wording labelled its own control wrongly in 3 of 3. Left out; look again if a drain passes the stop a second time.
