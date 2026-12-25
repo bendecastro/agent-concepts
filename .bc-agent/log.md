@@ -3945,3 +3945,6 @@ Neither rewrite qualified. Both final no-skill handbook runs duplicated the dead
 
 ## [2026-12-25] test | Skills without the kernel, companions or checkout
 Filed the [install audit](../docs/research/2026-12-25-skills-without-kernel/README.md). The check covered 8,526 of 8,526 skill–clause pairs and 164 of 164 body files. The 58 unclear rows await checks, not repairs on assumption.
+
+## [2026-12-25] test | Durable fixes: what the skills give without the kernel
+Graded [155 sessions](../concepts/bc-ready-to-done/tests/durable-fixes-skills-only-2026-12-25.md), 132 of them new. The grounds for the ladder limit and the diagnosis change hold. These are baselines, not gains; the driver's Park text stays undecided.

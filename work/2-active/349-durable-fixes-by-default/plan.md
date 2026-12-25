@@ -16,7 +16,7 @@ Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner repeatedly had to ask for the real fix, across projects and agent tools → change existing rules in the kernel, the ladder, the builder contract and the review scope, each on a stated ground; no new skill, checklist, status or script
 State model: none, the change is instruction text and test pages; it adds no stored field, status, writer or transition
 Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-25 after focused recheck of the standalone ladder grade, install and counts.
-Rounds: 4 blocking reviews, 1 replans
+Rounds: 5 blocking reviews, 1 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -57,7 +57,11 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   - Done when landed: the New kernel arm meets the landing rule, driver rows included; `wc -c concepts/agent-kernel/body/AGENT-KERNEL.md` shows at most 18,577 and meets any stricter live limit; `scripts/tests/test_lint_kernel_budget.py` passes; scenario 13 in `concepts/agent-kernel/tests/pressure-scenarios.md`, which covers the clause being changed, still holds; the diff does not pack unrelated requirements into existing lines; `scripts/tests/test_claude_kernel_hook.py`, `scripts/tests/test_codex_kernel_hook.py` and lint pass; check real packaged kernel delivery separately from the Codex protocol test; and `CONCEPT.md`, `CHANGELOG.md` and the status page record the change and what the runs do and do not show.
   - Out of scope: raising the size limit; a checklist or report line; hand-kept copies.
   - Notes: The first wording was tried on 2026-12-25 and did not land (18,344 bytes, SHA-256 `3ee3cf0964c7d2959daa0d6a919f6208a06068b418e3dfde4b8796a63c238afd`). Against Today, Reapplied patch, Harm in progress, the Cheap local fix control and the package builder's first Handoff event did worse. In scenario 13 the agent wrote files before the user chose. One wording round is left, and the replan does not add another. The run folder keeps the graded runs and an untested 18,540-byte draft. The two kernels were also run once each without skills; they support no gain. Reuse old-kernel comparisons only for identical inputs, exposure and grades. Record both trials in the results.
-- [ ] **See what the skills give without the kernel today**
+- [x] **See what the skills give without the kernel today**
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
   - The same joint-review prerequisite applies before this step starts.
   - Blocked by: Find out where today's text leaves a patch, and what the kernel can lose.
   - Covers: main sessions, drivers and the in-order Handoff with skills only.
