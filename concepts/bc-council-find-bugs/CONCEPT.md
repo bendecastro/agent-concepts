@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-18 post-test edits on Haiku low (Codex quota out): worker skill list 2/2 (blind 0/1); safe-runs packet line stated but not copied 2/2; shared §6 seat contributions/record partial 2/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run
-tested: 2026-12-18
+test_status: partial # 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-18 post-test edits on Haiku low (Codex quota out): worker skill list 2/2 (blind 0/1); safe-runs packet line stated but not copied 2/2; shared §6 seat contributions/record partial 2/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria; earlier live attempt stopped early in 6 of 7 runs; plan-every-item handoff inherited from bc-find-bugs, which passed 3/3 on Terra low 2026-11-24 (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md); this chain not run; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-council-find-bugs
@@ -45,3 +45,7 @@ All from the owner-approved [council bug hunt plan](../../work/3-done/2026-11/01
 ## Deploy targets
 
 Not deployed. When deployed: the shared skill bus via `scripts/deploy-local-skills.py`.
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

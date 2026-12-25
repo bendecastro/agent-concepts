@@ -197,7 +197,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-naming-things bc-domain-mode
 ### bc-optimize-code
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-optimize-code bc-performance-guardrails bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-pipeline-to-done

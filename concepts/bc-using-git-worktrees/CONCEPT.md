@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 exact-copy proof delegation exercised in the pipeline fixtures; Exact and Resume removed without force using recorded snapshots (bc-ready-to-done/tests/pressure-landed-copy-release-results-2026-12-10.md); 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-10 exact-copy proof delegation exercised in the pipeline fixtures; Exact and Resume removed without force using recorded snapshots (bc-ready-to-done/tests/pressure-landed-copy-release-results-2026-12-10.md); 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-using-git-worktrees
@@ -37,3 +37,7 @@ Deployed to the shared bus, Pi, and Claude Code by `scripts/deploy-local-skills.
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

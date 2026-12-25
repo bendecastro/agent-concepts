@@ -131,6 +131,7 @@
       "bc-domain-modeling"
     ],
     "bc-optimize-code": [
+      "bc-performance-guardrails",
       "bc-safe-runs"
     ],
     "bc-performance-guardrails": [],

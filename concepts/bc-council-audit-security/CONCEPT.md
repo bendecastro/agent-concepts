@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: Git-decline and no-pipeline filing dry run PASS after one gate wording retry (../bc-security-audit/tests/pressure-declined-git-store-results-2026-12-10.md); dry run 2/2 on Terra low after one body fix: plan.md met all 12 criteria (2026-11-24); filing contract (criterion 11) re-run 2026-11-28 on Haiku low 2/2 (tests/results-2026-11-28.md); no live run yet; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-18
+test_status: pass # 2026-12-10: Git-decline and no-pipeline filing dry run PASS after one gate wording retry (../bc-security-audit/tests/pressure-declined-git-store-results-2026-12-10.md); dry run 2/2 on Terra low after one body fix: plan.md met all 12 criteria (2026-11-24); filing contract (criterion 11) re-run 2026-11-28 on Haiku low 2/2 (tests/results-2026-11-28.md); no live run yet; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-council-audit-security
@@ -40,3 +40,7 @@ From the owner-decided plan [Two more council chains](../../work/3-done/2026-11/
 ## Deploy targets
 
 Not deployed. When deployed: the shared skill bus via `scripts/deploy-local-skills.py`.
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

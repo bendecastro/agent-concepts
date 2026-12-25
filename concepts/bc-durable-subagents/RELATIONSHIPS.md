@@ -50,7 +50,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-subagent-driven-development/body/SKILL.md](../bc-subagent-driven-development/body/SKILL.md)
 
 - incoming from [bc-swarm](../bc-swarm/RELATIONSHIPS.md): loads this concept — required, when every launch and every recovery of a prior run.
-  Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture.
+  Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have their home in bc-durable-subagents; bc-swarm keeps the delegate-by-default posture and a short fallback for installs without it (run folder, manifest fields, one artifact per child, recovery), which a change to those rules must update.
   Source: [bc-swarm/body/SKILL.md](../bc-swarm/body/SKILL.md)
 
 - incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): loads this concept — required, when before the first tester launch.

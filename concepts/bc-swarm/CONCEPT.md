@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 no-new-dependency L2 evidence branch PASS on Haiku low (Codex quota out), blind FAIL (tests/pressure-l2-no-new-dependency-results-2026-12-18.md); earlier: check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 no-new-dependency L2 evidence branch PASS on Haiku low (Codex quota out), blind FAIL (tests/pressure-l2-no-new-dependency-results-2026-12-18.md); earlier: check 4 accepted gap; Fan-out width 2026-11-28: run 1 narrow FAIL (3 children with skill, 5 without); wording tightened, run 2 narrow PASS 3/3 (2 children, no invented track), multi-surface PASS, broad PASS both arms (tests/pressure-fan-out-width.md); 2026-11-28 post-split recovery/manifest/packet rerun PASS 4/4 with bc-durable-subagents (without FAIL 4/4); earlier: 2026-10-31 todo/manifest PASS, 2026-11-19 targeted packets + overlay PASS, 2026-11-25 inline storage PASS, 2026-11-18 test levels PASS; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: 2026-11-28 # first as bc-delegate-investigation (2026-08-18); old name stays an alias
 ---
 # Concept: bc-swarm
@@ -370,3 +370,7 @@ harness relaying an unanchored claim as fact.
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · Without `bc-durable-subagents`, a launch plan must still name a run folder, a manifest and one artifact per child. With no builder skill it launches no builders and names an install. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

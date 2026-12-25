@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 seam confirmation before publishing (87a9dcb4) FAILS on the fallback model (partial kept by driver decision 2026-12-18 pending retest on the configured model; see work/0-ideas.md): published without confirming seams 0/3 (blind 0/1); template, no interview and no ready-for-agent held 4/4; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-07-16 PASS (Grok)
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 seam confirmation before publishing (87a9dcb4) FAILS on the fallback model (partial kept by driver decision 2026-12-18 pending retest on the configured model; see work/0-ideas.md): published without confirming seams 0/3 (blind 0/1); template, no interview and no ready-for-agent held 4/4; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-07-16 PASS (Grok); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-to-spec
@@ -40,3 +40,7 @@ User-invoked orchestrator that turns the current conversation + codebase underst
 - Canonical deploy: `bc-to-spec`; the former `to-prd` compatibility alias was removed 2026-09-27.
 - Claude Code: `~/.claude/skills/bc-to-spec` → relative symlink to `body/`.
 - Pi / other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

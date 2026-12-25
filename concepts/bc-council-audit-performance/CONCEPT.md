@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # Terra low: 2/2 dry-run regressions pass after one map-brief tune; live end-to-end council run pending
-tested: 2026-12-13
+test_status: pass # Terra low: 2/2 dry-run regressions pass after one map-brief tune; live end-to-end council run pending; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-council-audit-performance
@@ -33,3 +33,7 @@ Runs `bc-audit-performance` through the advisor council (`bc-council-mode` via `
 ## Deploy targets
 
 Deployed 2026-12-07 to the shared skill bus via `scripts/deploy-local-skills.py` (`~/.agents/skills/bc-council-audit-performance`, `~/.pi/agent/skills/bc-council-audit-performance`, and `~/.claude/skills/bc-council-audit-performance`).
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

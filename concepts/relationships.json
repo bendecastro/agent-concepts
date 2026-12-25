@@ -1327,11 +1327,11 @@
     {
       "from": "bc-optimize-code",
       "to": "bc-performance-guardrails",
-      "relation": "depends_on_contract",
+      "relation": "loads",
       "required": true,
       "when": "setting a stop value before the first iteration",
       "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
-      "reason": "Target agreement and the no-stop-value budget fallback live in targets.md."
+      "reason": "targets.md owns target agreement and the no-target fallback; the body keeps a short one for an install without it."
     },
     {
       "from": "bc-optimize-code",
@@ -1340,7 +1340,7 @@
       "required": false,
       "when": "baselining a metric; keeping a change in a project with a guardrail for that metric",
       "source": "concepts/bc-optimize-code/body/SKILL.md#before-you-touch-code",
-      "reason": "Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home."
+      "reason": "Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home. Without that skill the body has its own short noise rule, which a change to measuring.md must update."
     },
     {
       "from": "bc-performance-guardrails",
@@ -1609,7 +1609,7 @@
       "required": true,
       "when": "every launch and every recovery of a prior run",
       "source": "concepts/bc-swarm/body/SKILL.md",
-      "reason": "Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture."
+      "reason": "Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have their home in bc-durable-subagents; bc-swarm keeps the delegate-by-default posture and a short fallback for installs without it (run folder, manifest fields, one artifact per child, recovery), which a change to those rules must update."
     },
     {
       "from": "bc-council-mode",
@@ -1812,11 +1812,11 @@
     {
       "from": "bc-dispatching-parallel-agents",
       "to": "bc-ready-to-done",
-      "relation": "depends_on_contract",
-      "required": true,
+      "relation": "adapts",
+      "required": false,
       "when": "a packet removes or renames a user-visible name",
-      "source": "concepts/bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet",
-      "reason": "The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it."
+      "source": "concepts/bc-dispatching-parallel-agents/CONCEPT.md#standalone-use",
+      "reason": "The packet states a short form of the removal check in the drain's builder contract, execute-issue.md, so a dispatch install needs no drain; a change to that check must be weighed here."
     },
     {
       "from": "bc-dispatching-parallel-agents",

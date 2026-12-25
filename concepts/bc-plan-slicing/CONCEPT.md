@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-16 Terra low: direct print assessment 1 of 1 run vs blind 0 of 1 (tests/pressure-shelf-split.md); 2026-12-10 Terra low passed both prefactor treatments (../bc-ready-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-draft-to-ready/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-16 Terra low: direct print assessment 1 of 1 run vs blind 0 of 1 (tests/pressure-shelf-split.md); 2026-12-10 Terra low passed both prefactor treatments (../bc-ready-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-draft-to-ready/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-plan-slicing
@@ -63,3 +63,7 @@ Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbabl
 
 - Claude Code: `~/.claude/skills/bc-plan-slicing` → relative symlink to `body/`.
 - Pi / other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.
+
+## Standalone use
+
+2026-12-25 · The prototype-snippet exception is written out instead of pointing at `bc-prd-drafting`, which is outside the pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

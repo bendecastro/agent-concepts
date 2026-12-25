@@ -47,7 +47,7 @@ For work items, record facts that affect execution in the item's Notes: call out
 A reference to the parent ticket (e.g. `#42`), if the source was an existing ticket — otherwise omit.
 
 ## What to build
-A concise description of this vertical slice — the end-to-end behavior, not layer-by-layer implementation. Avoid file paths or code snippets (they go stale). Prototype-snippet exception as in `bc-prd-drafting`.
+A concise description of this vertical slice — the end-to-end behavior, not layer-by-layer implementation. Avoid file paths or code snippets (they go stale). Exception: a prototype snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape); inline just that part and note it came from a prototype.
 
 ## Acceptance criteria
 - [ ] Criterion 1

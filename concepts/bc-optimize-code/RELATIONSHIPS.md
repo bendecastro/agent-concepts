@@ -8,11 +8,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - depends on `bc-performance-guardrails`'s contract — optional, when baselining a metric; keeping a change in a project with a guardrail for that metric.
-  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home.
+  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home. Without that skill the body has its own short noise rule, which a change to measuring.md must update.
   Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)
 
-- depends on `bc-performance-guardrails`'s contract — required, when setting a stop value before the first iteration.
-  Target agreement and the no-stop-value budget fallback live in targets.md.
+- loads `bc-performance-guardrails` — required, when setting a stop value before the first iteration.
+  targets.md owns target agreement and the no-target fallback; the body keeps a short one for an install without it.
   Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)
 
 - loads `bc-safe-runs` — required, when running tests, making scratch folders, full suites, worktrees, workers or worktree removal.

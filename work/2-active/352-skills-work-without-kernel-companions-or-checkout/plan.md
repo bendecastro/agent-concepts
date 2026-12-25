@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 12 blocking reviews, 0 replans
+Rounds: 15 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -123,7 +123,11 @@ The order below is the build order.
   - Run lint on each new rule. If it shares 40 or more words with the kernel, shorten it. If the restatement is deliberate, put `<!-- repeated-text-allow: agent-kernel — <reason> -->` before it, as `concepts/bc-safe-runs/body/SKILL.md:14` does. Add that kernel case to `docs/guides/modularity-scan-brief.md`, which already describes the marker in general.
   - Done when: no edited passage uses the kernel as the source of an instruction; each new rule meets the landing rule; and concept records, status and changelog are updated.
   - Out of scope: the kernel itself; the shared files; weakening the duplicate-text check; copying general session behaviour into skills.
-- [ ] **Fix missing companions**
+- [x] **Fix missing companions**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25 (round 1 and 2)
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25 (round 1)
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25 (round 2)
+  - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 3)
   - Blocked by: Review the state model; Fix kernel pointers and kernel gaps (both write the generated relationship files).
   - Covers: Single skill, Pack.
   - Give each row one of the four companion types in the requirements. The type decides the fix and the tests.

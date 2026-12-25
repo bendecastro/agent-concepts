@@ -1699,6 +1699,8 @@ __WORKTREE_NUMBERING_RULE__
 - **One item, one deliverable.** Split an item that holds several deliverables that could ship
   and be used separately. Why: a large item's later parts block nothing but still hide behind its first.
 - **Plan a draft before starting it.** Run `bc-draft-to-ready` on it from a settled source.
+  If that skill is not installed, leave the item in drafts, say it is unplanned and tell the user
+  to install the Agent Concepts `bc-draft-to-ready` pack.
   The planner writes `Planned: bc-draft-to-ready <date>` under `Source:` once it has requirements
   and sliced `## Steps`. `work_index.py --check` warns about a ready item without that line.
   When the owner is away or the run is a drain and a question stays open, file it where the owner

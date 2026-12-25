@@ -89,6 +89,6 @@ If the owner is away or asked you not to wait, file nothing: no item, label, com
 
 ## Make it ready
 
-When the owner says "make #42 ready" or similar, hand it to `bc-draft-to-ready` with the issue or item as its named source. Do not label it `ready-for-agent` and do not write an Agent Brief for it here: only the planning station marks work ready, after its plan check.
+When the owner says "make #42 ready" or similar, hand it to `bc-draft-to-ready` with the issue or item as its named source. If it is not installed, leave the draft as it is, say so and tell the user to install the Agent Concepts `bc-draft-to-ready` pack. Do not label it `ready-for-agent` and do not write an Agent Brief for it here: only the planning station marks work ready, after its plan check.
 
 For glossary discovery in legacy projects, follow `bc-domain-modeling`’s legacy glossary rule.

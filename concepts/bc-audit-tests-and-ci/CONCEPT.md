@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-24
+test_status: partial # 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -79,3 +79,7 @@ neither held blind ([branch results](tests/results-2026-12-08-branches.md)).
 ## Deploy targets
 
 Deployed 2026-12-08 with `scripts/deploy-local-skills.py` (the shared skill bus) from the integrating checkout.
+
+## Standalone use
+
+2026-12-25 · Without the filing or planning skill it leaves items unplanned, says so and names an install. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

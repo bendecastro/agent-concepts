@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # roster, agreement and citation rules held (2026-11-22, 2026-11-24); full live review never pressure-tested end to end; Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind/hand-off lines not run; plan-every-item change 2026-11-24 (recommend paragraph removed; hand-off via parent skill) not run (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md covers bc-find-bugs only)
-tested: 2026-12-12
+test_status: partial # roster, agreement and citation rules held (2026-11-22, 2026-11-24); full live review never pressure-tested end to end; Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind/hand-off lines not run; plan-every-item change 2026-11-24 (recommend paragraph removed; hand-off via parent skill) not run (bc-draft-to-ready/tests/pressure-plan-every-item-results-2026-11-24.md covers bc-find-bugs only); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-council-improve-architecture
@@ -38,3 +38,7 @@ Runs `bc-improve-codebase-architecture` through the advisor council (`bc-council
 ## Deploy targets
 
 `scripts/deploy-local-skills.py`: `~/.agents/skills/`, `~/.pi/agent/skills/`, `~/.claude/skills/` (relative symlinks to `body/`).
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

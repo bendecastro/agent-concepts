@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun
-tested: 2026-12-10
+test_status: partial # 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-executing-plans
@@ -40,3 +40,7 @@ Deployed to the shared bus, Pi, and Claude Code by `scripts/deploy-local-skills.
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

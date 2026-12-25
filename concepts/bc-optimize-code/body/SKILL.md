@@ -9,15 +9,16 @@ Improve code along a measurable axis (speed, output size, memory, allocations, A
 
 **The core idea:** the *check* owns truth; you propose *bounded* changes; a change survives only if it proves **both** that correctness still holds **and** that the chosen metric improved enough to justify it. Anything else gets reverted.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+<!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 Run the full suite once, for landing, not on each iteration. Why: repeated experiments multiply temporary storage.
 
 ## Before you touch code
 
-1. **Name one metric.** A single, objective, reproducible number (median wall-time on a fixed input, output bytes, peak RSS, allocation count, request count, …). **If you cannot name an objective metric, STOP — do not optimize blind.** Say so and return; "looks cleaner/faster" is not a metric. Set the stop value using `bc-performance-guardrails`'s `targets.md` (Agree the target before changing code).
+1. **Name one metric.** A single, objective, reproducible number (median wall-time on a fixed input, output bytes, peak RSS, allocation count, request count, …). **If you cannot name an objective metric, STOP — do not optimize blind.** Say so and return; "looks cleaner/faster" is not a metric. Set the stop value using `bc-performance-guardrails`'s `targets.md` (Agree the target before changing code). Not installed: ask once what value is good enough; with no answer, go on, but write down before the first edit that there is no target and how many iterations you will try.
 2. **Lock correctness.** Identify the check that must keep passing — the project's tests, or if they're thin, a concrete check you can re-run (output count, content hash, golden output, a regression test). **Fix any correctness bug first**, then establish the baseline against the corrected code.
-3. **Baseline it.** Measure the metric on a fixed, representative input, enough runs to be stable (take a median; watch for noise). Measure and judge noise the way the `bc-performance-guardrails` skill's `measuring.md` says, so a kept win means the same as a guardrail limit. Write the number down. If the runtime is dominated by external tools, paid APIs, GPUs, or large model files, build a **dry-run / shadow** measurement first so iterations stay cheap and deterministic.
+3. **Baseline it.** Measure the metric on a fixed, representative input, enough runs to be stable (take a median; watch for noise). Measure and judge noise the way the `bc-performance-guardrails` skill's `measuring.md` says, so a kept win means the same as a guardrail limit. Not installed: a size or count that repeats exactly needs one run. Otherwise run the unchanged baseline at least 10 times, write down its median and its spread (slowest minus fastest), and keep a change only when its median gain, over as many runs, is larger than that spread. Write the number down. If the runtime is dominated by external tools, paid APIs, GPUs, or large model files, build a **dry-run / shadow** measurement first so iterations stay cheap and deterministic.
 
 ## The loop — one bounded change per iteration
 

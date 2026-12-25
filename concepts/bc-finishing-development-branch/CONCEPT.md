@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 safe-runs fallback (31bad32a, e4255a05): storage stop on unknown held 1/1 (blind 0/1); temp output outside /tmp held when the build ran (1/1) but 2/3 runs skipped the project's packaging check; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); 2026-12-03 reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run
+test_status: partial # 2026-12-18 safe-runs fallback (31bad32a, e4255a05): storage stop on unknown held 1/1 (blind 0/1); temp output outside /tmp held when the build ran (1/1) but 2/3 runs skipped the project's packaging check; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); 2026-12-03 reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 tested: 2026-12-25
 deployed: yes
 ---
@@ -48,3 +48,5 @@ Deployed to the shared bus, Pi, and Claude Code by `scripts/deploy-local-skills.
 ## Standalone use
 
 2026-12-25 · The skill checks user authority and saves an unanswered choice locally. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).
+
+2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

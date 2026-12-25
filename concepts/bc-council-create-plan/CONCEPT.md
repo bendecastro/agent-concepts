@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass
-tested: 2026-12-24
+test_status: pass # 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Council plan creation
@@ -19,3 +19,7 @@ Owner session 2026-12-23 and investigation decision 2026-12-24; item 333-council
 ## Tests
 
 [Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md). Every creation row held twice on 2026-12-24; six carry over from the set before the last wording change, which does not apply to them. First real council remains the live test. Deployed 2026-12-24 through `scripts/deploy-local-skills.py`; it runs only on Pi.
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. Without the planner it files nothing and reports the plan path. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

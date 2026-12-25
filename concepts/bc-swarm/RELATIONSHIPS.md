@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-durable-subagents` — required, when every launch and every recovery of a prior run.
-  Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have one home in bc-durable-subagents; bc-swarm keeps only the delegate-by-default posture.
+  Run folder, manifest, async fan-out, artifacts with Commit/Branch records, durability packet bullets and recover-before-relaunch have their home in bc-durable-subagents; bc-swarm keeps the delegate-by-default posture and a short fallback for installs without it (run folder, manifest fields, one artifact per child, recovery), which a change to those rules must update.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-ready-to-done` — optional, when switching to implementation fan-out.

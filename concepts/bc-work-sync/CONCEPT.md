@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
+test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 tested: 2026-12-25
 deployed: 2026-11-16
 ---
@@ -66,3 +66,5 @@ Deployed 2026-11-16 with `scripts/deploy-local-skills.py` (`~/.agents/skills`, `
 ## Standalone use
 
 2026-12-25 · Before publishing, list the commits the push would send and hold any that are not from this sync; a policy match does not cover them. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).
+
+2026-12-25 · Without the intake skill, approved ideas are written from the project’s template. With it, an approved plan is filed even if the owner has since left; the intake’s “owner away” rule had stopped that in some runs. Pointers to setup and the planner name the install. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

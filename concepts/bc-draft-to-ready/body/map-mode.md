@@ -22,7 +22,7 @@ Then `## Steps` in the work item or `map.md`. Each step is one decision, typed:
 
 - **grilling** — a conversation with the owner (`bc-grilling` + `bc-domain-modeling`) about intent, authority or a choice they reserved. Only the owner's words resolve it; never answer for them. An owner calling a point open does not make it theirs.
 - **research** — a fact outside this repository a decision waits on (`bc-research`).
-- **prototype** — a rough artifact to react to when "how should it look or behave" is the question. `/bc-prototype` is user-invoked: give the owner the command with the step's question and record its verdict.
+- **prototype** — a rough artifact to react to when "how should it look or behave" is the question. `/bc-prototype` is user-invoked: give the owner the command with the step's question and record its verdict. If it is not installed, name the Agent Concepts `bc-prototype` pack, or let any rough throwaway artifact answer the question.
 - **task** — work that must happen before a decision can be made (access, a sign-up, data to look at). Do it if you can; otherwise hand the owner a precise checklist. Its answer records what was done and the facts later steps need.
 
 A step exists only when its question can be stated sharply now, even if it is blocked; otherwise it stays in Not yet specified. Write each step as its type, its question, and its blockers (by step title). The last step is always **Slice**, blocked by every other step.

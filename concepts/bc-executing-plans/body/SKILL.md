@@ -7,7 +7,8 @@ description: Use when the user provides or selects a written implementation plan
 
 Execute written plans deliberately: review the plan, verify preconditions, complete each task, and stop instead of guessing when the plan is wrong.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+<!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 Run the plan's targeted checks per task and its one shared whole-result check at landing, using the project's own checks. Inspect the landing output; generating a preview or dry run is not the same as checking its result. Capture the before-change baseline only if the plan needs a comparison. Why: verify the combined result without repeating that check for every task.
 

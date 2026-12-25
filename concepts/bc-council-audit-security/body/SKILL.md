@@ -7,7 +7,7 @@ argument-hint: "[scope] [--max-verify N]"
 
 # Council security audit
 
-This skill joins three skills and copies none. Load all three before starting:
+This skill joins three skills and copies none. If any is not installed, stop: name what is missing and tell the user to install the Agent Concepts `bc-council-audit-security` pack. Load all three before starting:
 
 - `bc-council-chain`: the council steps every chain shares (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and the parts a chain must define.
 - `bc-security-audit`: the full-audit workflow, its Output gate, execution boundary, recon note and coverage ledger, fresh verification, JSON records, validator and report.

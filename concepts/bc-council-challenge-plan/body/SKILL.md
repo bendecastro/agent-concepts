@@ -7,7 +7,7 @@ argument-hint: "<plan or PRD path>"
 
 # Council plan challenge
 
-This skill joins four skills and copies none. Load all four before starting:
+This skill joins four skills and copies none. If any is not installed, stop: name what is missing and tell the user to install the Agent Concepts `bc-council-challenge-plan` pack. Load all four before starting:
 
 - `bc-council-chain`: the council steps every chain shares (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and the parts a chain must define.
 - `bc-council-mode`: how to brief, launch, relay to and resume advisors, and the pass cap.

@@ -7,7 +7,7 @@ description: Use when there are two or more independent investigations, reviews,
 
 Dispatch one fresh agent per independent problem domain. Parallelism is useful only when the domains do not depend on each other and agents will not edit or rely on the same mutable state.
 
-Load `bc-safe-runs` when available. Apply its **Worker memory budget** before launching or resuming workers, including after an automatic resume, and carry any resulting host limit into their briefs. Without the skill, if the parent or workers will run memory-heavy jobs on this host, check available memory and running jobs yourself. Run at most one local heavy job at a time across the parent and all workers, and put the shared limit and how to wait for the slot in every brief. If there is insufficient or unclear headroom, defer the heavy jobs until capacity is verified; the missing skill alone is not a reason to defer dispatch. When there are no local heavy jobs, record `no local heavy jobs`. Storage fallback: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+Load `bc-safe-runs` when available. Apply its **Worker memory budget** before launching or resuming workers, including after an automatic resume, and carry any resulting host limit into their briefs. Without the skill, if the parent or workers will run memory-heavy jobs on this host, check available memory and running jobs yourself. Run at most one local heavy job at a time across the parent and all workers, and put the shared limit and how to wait for the slot in every brief. If there is insufficient or unclear headroom, defer the heavy jobs until capacity is verified; the missing skill alone is not a reason to defer dispatch. When there are no local heavy jobs, record `no local heavy jobs`. Storage fallback: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 Load `bc-durable-subagents` before the first launch. Else: before launching, write a run folder that survives a reboot and `manifest.md` (key → artifact path → role → model + thinking → task), state its path in chat, and reserve a distinct artifact per child; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions.
 
@@ -15,7 +15,7 @@ In this fallback, when building each task and choosing its output, check the chi
 
 Before the first launch, default to one `## Schedule` in the run manifest using `schedule.md` from `bc-safe-runs`, so dispatch and integration waits are visible early. For a short dispatch (such as two quick scouts), omit the Schedule if writing it would cost more than the waits it could save; record why in the manifest.
 
-Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: parallel checks multiply disk use.
+Put the `bc-safe-runs` packet line in every worker or reviewer task. Else write in each: targeted tests only, never the full suite; temp and build output in its own `mktemp -d` folder, deleted at the end, also on failure. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: parallel checks multiply disk use.
 
 ## Use when
 
@@ -38,13 +38,13 @@ Do **not** use when failures are likely related, the whole system must be unders
 
 Each agent gets:
 
-- First task line outside Pi: `Before anything else, read and follow these skills: <name> (<path>/SKILL.md), …` On Pi use `Open every one of these files now with your read tool, before anything else, and follow them: <name> (<path>/SKILL.md), …` Resolve installed paths by track: code changes need `bc-safe-runs` and `bc-minimal-solution-ladder`, plus `bc-tdd` for changed behaviour; reviews need `bc-code-review`. For other tracks list only required skills, omitting the line if none apply.
+- First task line outside Pi: `Before anything else, read and follow these skills: <name> (<path>/SKILL.md), …` On Pi use `Open every one of these files now with your read tool, before anything else, and follow them: <name> (<path>/SKILL.md), …` Resolve installed paths by track: code changes need `bc-safe-runs` and `bc-minimal-solution-ladder`, plus `bc-tdd` for changed behaviour; reviews need `bc-code-review`. For other tracks list only required skills. Name only installed skills, omitting the line if none apply.
 - Specific scope: one file, subsystem, issue, or question.
 - Goal: what success means.
 - Constraints: files not to touch, no broad refactors, no production changes if diagnostic-only.
 - Evidence to inspect: error messages, paths, commands, relevant snippets.
 - Output contract: root cause, changed files, tests run, residual risks.
-- When the task removes or renames a user-visible name: the removal check from `bc-ready-to-done`'s builder contract (`execute-issue.md`, Build loop), copied into the packet.
+- When the task removes or renames a user-visible name: tell the worker to search the project's test folders for each old name, run every file that matches, update the tests that still use it, and report the search and the runs.
 
 Bad: “Fix all tests.”
 Good: “Diagnose the three failures in `tests/abort.test.ts`; determine timing bug vs assertion drift; do not change unrelated tests; return root cause, patch summary, and verification command/output.”

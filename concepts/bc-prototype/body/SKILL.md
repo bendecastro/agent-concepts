@@ -26,7 +26,8 @@ If ambiguous and the user is not reachable, choose the branch that matches the s
 6. **Surface state.** Print/render relevant state after each action or variant switch.
 7. **Delete or absorb.** When the question is answered, either delete the prototype or fold the validated decision into real work.
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+<!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 ## Handoff to the bc loop
 

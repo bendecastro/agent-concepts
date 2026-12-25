@@ -79,7 +79,7 @@ Run `bc-grilling` on open constraints (scale, compatibility, store resets, trade
 
 ## 5. File every finding (projects with the table)
 
-Load `bc-file-findings` and follow it. Chosen findings become items in work-drafts with `Kind: performance` and `Source: audit-performance`, citing the report and carrying the grilling outcomes. Every filed item embeds all three stages:
+Load `bc-file-findings` and follow it. If it is not installed, file by the project’s own work-item rules, leave the items unplanned, say so and tell the user to install the Agent Concepts `bc-audit-performance` pack. Chosen findings become items in work-drafts with `Kind: performance` and `Source: audit-performance`, citing the report and carrying the grilling outcomes. Every filed item embeds all three stages:
 
 1. **Benchmark first** — build a repeatable workload and record a baseline before changing production code. If the baseline already meets the journey's target at the largest size, stop, record the measurement, and move the item to work-dropped (archive placement per the project's work-item rules) with that measurement as the reason.
 2. **Implement** — sliced design steps for Structural refactor or an explicit `bc-optimize-code` measured loop for Hot-path tuning.

@@ -28,6 +28,13 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - Setup pages, migration commands, wiki timers and the TDD replay command now use installed
   skills without a contributor checkout. Setup can propose a first publish policy and still
   recognizes untouched planning pages with the old checkout link.
+- A skill installed without the skills it builds on now finishes its job or tells you what to
+  install. Council skills, `bc-draft-to-ready` and `bc-to-spec` stop and name their pack. Filing
+  and audit skills file the item, say it is unplanned and name an install with the planner.
+  With no storage check configured, most skills skip that step and say so.
+- The `bc-optimize-code` pack now includes `bc-performance-guardrails`, whose target and
+  measuring guides it uses. On its own, the skill sets an effort limit when there is no target and
+  keeps only gains larger than the baseline's spread.
 - An implementer in subagent-driven work stops before applying a choice the evidence shows
   will miss its goal. The drain reviewer role in the Pi package blocks harm that will
   keep coming back, even when the listed checks pass; reviewers in other harnesses do not have this rule.

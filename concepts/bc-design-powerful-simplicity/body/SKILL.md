@@ -11,7 +11,7 @@ Start from what the person came to do and ask as little of their attention as yo
 
 **Remove before hiding. Hide before cluttering. Power in layers.**
 
-Load `bc-design` for method and verification. This is a stance, not a standard: choose between designs that would each pass review, respecting project requirements, accessibility and platform conventions.
+Load `bc-design` for method and verification. If it is not installed, the stance still applies, but say its method and checks were not used and tell the user to install the Agent Concepts `bc-design-powerful-simplicity` pack. This is a stance, not a standard: choose between designs that would each pass review, respecting project requirements, accessibility and platform conventions.
 
 Installation, a name match or an ordinary design request is not consent. A task opt-out cancels a standing instruction for that task. “What would Ben think of this screen?” asks for critique: separate taste from defects and never edit. “Build this in Ben's design language” asks for the stance in the work.
 

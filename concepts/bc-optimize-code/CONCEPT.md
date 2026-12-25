@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: incoming job packet review only; body unchanged; 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: incoming job packet review only; body unchanged; 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: 2026-06-21
 ---
 # Concept: bc-optimize-code
@@ -55,3 +55,7 @@ Model-invoked discipline for objective, bounded code improvement: pick one repro
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · `bc-performance-guardrails` joins the pack, because `targets.md` and `measuring.md` were in no documented install of this skill. Installed alone, the skill sets an effort limit when there is no target and judges a gain against the baseline spread. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

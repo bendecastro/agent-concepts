@@ -15,7 +15,7 @@ argument-hint: "What are we planning? (nothing: survey drafts and ready items an
 
 # Plan to Pipeline
 
-Take an idea all the way to agent-ready work **in one pass**, so you never have to remember the order of the planning skills. This is the planning front of the loop. Work lands in the project's work pipeline (a work item), in an issue tracker, or both; the autonomous executor `/bc-ready-to-done` builds tracker issues labelled `ready-for-agent` and work items in work-ready (`work/1-ready/` by default).
+Take an idea all the way to agent-ready work **in one pass**, so you never have to remember the order of the planning skills. If `bc-prd-drafting`, `bc-plan-slicing` or `bc-code-review` is not installed, stop: name what is missing and tell the user to install the Agent Concepts `bc-draft-to-ready` pack. This is the planning front of the loop. Work lands in the project's work pipeline (a work item), in an issue tracker, or both; the autonomous executor `/bc-ready-to-done` builds tracker issues labelled `ready-for-agent` and work items in work-ready (`work/1-ready/` by default).
 
 ## Choose the mode first
 

@@ -48,7 +48,8 @@ Rank candidates by the strength of the quoted evidence.
 
 ## 3. Reproduce
 
-Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
+<!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
+Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
 In Git, default to a separate worktree on a new branch (`git worktree add -b find-bugs/<hunt-name> <path>`). Without Git, work in a sandbox copy and keep the reproduction as a patch file outside the owner's folder. Never write reproductions in the owner's checkout. Why: the branch or patch is what the findings point at, and the owner's files stay untouched.
 
@@ -75,7 +76,7 @@ Write the report as Markdown, `find-bugs-report.md` at the root of the hunt work
 
 ## 5. File (after the owner answers)
 
-Load `bc-file-findings` and file as it says. Else: wait for the owner's pick (an answer in the invoking message is the pick); chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the reason, the rest → ideas lines, numbered only from the main checkout, then `work_index.py --place`, `work_index.py` to regenerate the table, and `work_index.py --check`; then plan each filed item with `bc-draft-to-ready` in the same reply; without a project work pipeline, file nothing and say so.
+Load `bc-file-findings` and file as it says. Else: wait for the owner's pick (an answer in the invoking message is the pick); chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the reason, the rest → ideas lines, numbered only from the main checkout, then `work_index.py --place`, `work_index.py` to regenerate the table, and `work_index.py --check`; then plan each filed item with `bc-draft-to-ready` in the same reply (not installed: leave the items unplanned, say so and tell the user to install the Agent Concepts `bc-find-bugs` pack); without a project work pipeline, file nothing and say so.
 
 What this hunt supplies to it:
 

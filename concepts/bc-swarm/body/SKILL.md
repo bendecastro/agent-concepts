@@ -7,7 +7,7 @@ description: Aggressively delegate investigation, analysis, and review to parall
 
 Go wide. While this skill is active, delegating is the default and **keeping** work is what needs a reason.
 
-Load `bc-durable-subagents` and follow it for every launch and every recovery: run folder, manifest, async fan-out, artifacts, packet bullets, recovery before relaunch. Its recovery rule runs before the routing decision below.
+Load `bc-durable-subagents` and follow it for every launch and every recovery: run folder, manifest, async fan-out, artifacts, packet bullets, recovery before relaunch. If it is not installed, a launch, or a plan for one, is ready only when it names a run folder that survives a reboot, the `manifest.md` in it (key → artifact path → role → model + thinking → task) and a distinct artifact per child. Write the manifest before the first launch and state the folder in chat; after an interruption, check those before relaunching only what is missing. Its recovery rule runs before the routing decision below.
 
 It composes `bc-dispatching-parallel-agents`, which owns how to split work, what goes in a packet, and the parent's integration duties. Read that for *how to split*. This skill covers *how hard to push*.
 
@@ -45,6 +45,6 @@ Every packet carries the bullets from `bc-durable-subagents`. For code changes, 
 
 `bc-swarm` is for **investigation, analysis, and review** — reconnaissance, reading docs, cross-referencing, independent critique. Fan-out is cheap here because children only read.
 
-For implementation fan-out, stop and hand off to `bc-subagent-driven-development` or `bc-ready-to-done`. They already own worker packets, spec and standards review, worktree isolation, and rework loops. Why: a thinner parallel-implementation path competing with those will lose in ways nobody notices until something is merged.
+For implementation fan-out, stop and hand off to `bc-subagent-driven-development` or `bc-ready-to-done`. If neither is installed, launch no builders: say so, tell the user to install the Agent Concepts `bc-subagent-driven-development` pack, and offer to build it in this session. They already own worker packets, spec and standards review, worktree isolation, and rework loops. Why: a thinner parallel-implementation path competing with those will lose in ways nobody notices until something is merged.
 
 Harness-specific mechanics, including the concrete dispatch syntax and observed failure modes, live in the `pi.md` file of `bc-durable-subagents`.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: 2026-06-21
 ---
 # Concept: idea to draft
@@ -59,3 +59,7 @@ Owner grill 2026-12-18, source item 285 (`285-idea-to-draft-station`):
 - Pi: `~/.agents/skills/bc-idea-to-draft` and `~/.pi/agent/skills/bc-idea-to-draft` → relative symlinks to `body/`, with the same aliases.
 - Distributed installs: the stub `skills/bc-triage/SKILL.md` loads `bc-idea-to-draft`.
 - Other harnesses: manual bootstrap until tested.
+
+## Standalone use
+
+2026-12-25 · Without the planner the draft stays as it is and the user is told what to install. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

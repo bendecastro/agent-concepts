@@ -3983,3 +3983,6 @@ The old reviewer limit was measured in turns and reused as tool calls, so it cut
 
 ## [2026-12-25] test | Review fixes for the 120/150 limits
 `pi.md` now describes the example values instead of telling the reader how to choose a budget, so no untested rule is added. The drain's role block passed on 120/150 and failed on 10/12 (concepts/bc-ready-to-done/tests/reading-check-reviewer-bounds-2026-12-25.md), and its pressure scenario names the new limits. The next check in `run-pressure.py` has been stale since 2026-12-22 and is not fixed here.
+
+## [2026-12-25] implement | Skills installed without their companions
+[Trials and rule table](../concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md): each skill outside the shared files now has a fallback or names an install that has the missing part. An approved work-sync plan is also filed when the owner has since left. The shared storage line in five files of the drain, review, diagnosis and subagent skills waits for the shared-files step.

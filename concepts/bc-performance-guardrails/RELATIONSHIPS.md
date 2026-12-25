@@ -38,11 +38,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
 
 - incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — optional, when baselining a metric; keeping a change in a project with a guardrail for that metric.
-  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home.
+  Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home. Without that skill the body has its own short noise rule, which a change to measuring.md must update.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)
 
-- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): depends on this concept's contract — required, when setting a stop value before the first iteration.
-  Target agreement and the no-stop-value budget fallback live in targets.md.
+- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): loads this concept — required, when setting a stop value before the first iteration.
+  targets.md owns target agreement and the no-target fallback; the body keeps a short one for an install without it.
   Source: [bc-optimize-code/body/SKILL.md](../bc-optimize-code/body/SKILL.md#before-you-touch-code)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when fixing a performance, size, memory, or structure regression.

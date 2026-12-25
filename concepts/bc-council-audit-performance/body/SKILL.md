@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Council performance audit
 
-This skill joins three skills and copies none. Load all three before starting:
+This skill joins three skills and copies none. If any is not installed, stop: name what is missing and tell the user to install the Agent Concepts `bc-council-audit-performance` pack. Load all three before starting:
 
 - `bc-council-chain`: shared council steps (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and what a chain must supply.
 - `bc-audit-performance`: journey targets, local measurement, general categories and type-specific lenses, evidence tiers, visual HTML report, grilling, and filing.

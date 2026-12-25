@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-18
+test_status: partial # 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: 2026-06-21
 ---
 # Concept: prototype
@@ -38,3 +38,7 @@ User-invoked throwaway exploration step for design uncertainty: build a small ru
 - Claude Code: `~/.claude/skills/bc-prototype` → relative symlink to `body/` (deployed 2026-06-21).
 - Pi: `~/.agents/skills/bc-prototype` and `~/.pi/agent/skills/bc-prototype` → relative symlinks to `body/` (deployed 2026-06-21).
 - Other harnesses: manual bootstrap until tested.
+
+## Standalone use
+
+2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

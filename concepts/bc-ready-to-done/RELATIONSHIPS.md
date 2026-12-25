@@ -133,9 +133,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Preserves the original request, claims, recovery and delivery gates.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#batch-checks)
 
-- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): depends on this concept's contract — required, when a packet removes or renames a user-visible name.
-  The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
-  Source: [bc-dispatching-parallel-agents/body/SKILL.md](../bc-dispatching-parallel-agents/body/SKILL.md#prompt-packet)
+- incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): adapts this concept — optional, when a packet removes or renames a user-visible name.
+  The packet states a short form of the removal check in the drain's builder contract, execute-issue.md, so a dispatch install needs no drain; a change to that check must be weighed here.
+  Source: [bc-dispatching-parallel-agents/CONCEPT.md](../bc-dispatching-parallel-agents/CONCEPT.md#standalone-use)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): hands off to this concept — optional, when close-out published a supported drain queue.
   Close-out recommends the drain for work-ready items or the supported GitHub issue queue; the user decides. A fallback change folder is planning-only.

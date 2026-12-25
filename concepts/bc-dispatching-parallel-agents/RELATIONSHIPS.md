@@ -19,9 +19,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The first task line directs the child to the installed entry file for this discipline.
   Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
 
-- depends on `bc-ready-to-done`'s contract — required, when a packet removes or renames a user-visible name.
-  The removal check (search the test folders for each old name and run the matches) has one home in the drain's builder contract, execute-issue.md; packets copy it.
-  Source: [body/SKILL.md](body/SKILL.md#prompt-packet)
+- adapts `bc-ready-to-done` — optional, when a packet removes or renames a user-visible name.
+  The packet states a short form of the removal check in the drain's builder contract, execute-issue.md, so a dispatch install needs no drain; a change to that check must be weighed here.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
 
 - loads `bc-safe-runs` — required, when writing the pre-launch manifest when a Schedule is needed, running tests, making scratch folders, full suites, worktrees, launching or resuming workers (including automatic resume), or worktree removal.
   Safe Runs owns the pre-launch Schedule format, the storage and worktree-removal rules, and the local heavy-job budget. Dispatch carries any applicable limit into worker briefs; without the skill it retains the storage fallback and checks headroom for one shared local heavy-job slot.

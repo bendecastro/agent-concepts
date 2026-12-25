@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 post-test edits on Haiku low (Codex quota out): accepted-outside objection filed via bc-file-findings 2/2; shared §6 report additions (seat contributions, record) 0/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 post-test edits on Haiku low (Codex quota out): accepted-outside objection filed via bc-file-findings 2/2; shared §6 report additions (seat contributions, record) 0/2, follow-up needed (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: dry run 2/2 on Terra low: plan.md met all 11 criteria, 4/4 planted holes; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-council-challenge-plan
@@ -45,3 +45,7 @@ All from the owner-approved [later council chains plan](../../work/3-done/2026-1
 ## Deploy targets
 
 Not deployed. When deployed: the shared skill bus via `scripts/deploy-local-skills.py`.
+
+## Standalone use
+
+2026-12-25 · Without its companions the skill stops and names its pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

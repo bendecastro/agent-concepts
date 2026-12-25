@@ -5,7 +5,7 @@ description: "Run bc-improve-codebase-architecture through the advisor council: 
 
 # Council architecture review
 
-This skill joins three skills and copies none. Load all three before starting:
+This skill joins three skills and copies none. If any is not installed, stop: name what is missing and tell the user to install the Agent Concepts `bc-council-improve-architecture` pack. Load all three before starting:
 
 - `bc-council-chain`: the council steps every chain shares (roster, shared map, pass 1, merge, pass 2, fallbacks, cleanup) and the parts a chain must define.
 - `bc-improve-codebase-architecture`: inputs to read, candidate card fields, the visual report, grilling, and where chosen, rejected and remaining items are filed.
