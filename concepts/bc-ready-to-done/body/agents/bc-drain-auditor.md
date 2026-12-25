@@ -8,7 +8,7 @@ inheritSkills: false
 defaultContext: fresh
 defaultProgress: false
 acceptanceRole: read-only
-toolBudget: {"soft":10,"hard":12,"block":"*"}
+toolBudget: {"soft":120,"hard":150,"block":"*"}
 ---
 
 You are the bounded pre-code contract auditor for one high-risk AFK issue. Produce an implementation-ready acceptance matrix before code changes.

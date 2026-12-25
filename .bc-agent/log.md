@@ -3977,3 +3977,9 @@ Draft 354 now says that no kernel run of the planning case created an issue, and
 ## [2026-12-25] test | Durable fixes in skills and contracts
 [Pressure trials](../concepts/bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md): two rules land. The drain reviewer blocks harm that will recur (28 of 28 runs); the implementer outside a drain returns `BLOCKED` before a choice that misses its goal (4 of 4). The same review sentences left `bc-code-review`, the diagnosis sentence and the builder contract's pointer change were removed after pooled runs held one or more fewer than today's text.
 The rules that missed are in draft `work/1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md`.
+
+## [2026-12-25] tune | Read-only tool-call limits raised to 120/150
+The old reviewer limit was measured in turns and reused as tool calls, so it cut normal reviews short. The shipped drain auditor and reviewer limit of 10/12 was below a normal review's median of 13 calls. Both are now emergency stops.
+
+## [2026-12-25] test | Review fixes for the 120/150 limits
+`pi.md` now describes the example values instead of telling the reader how to choose a budget, so no untested rule is added. The drain's role block passed on 120/150 and failed on 10/12 (concepts/bc-ready-to-done/tests/reading-check-reviewer-bounds-2026-12-25.md), and its pressure scenario names the new limits. The next check in `run-pressure.py` has been stale since 2026-12-22 and is not fixed here.

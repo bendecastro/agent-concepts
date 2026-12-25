@@ -13,6 +13,11 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - `bc-durable-subagents`: when an instruction of yours holds a date or time limit, the driver also keeps an obligation for it and reminds you while there is time to act. Tested in dry runs only.
 
+### Changed
+
+- `bc-durable-subagents`: the example Pi tool-call limits for `scout` and `reviewer` are now 120 (wrap up) and 150 (stop), up from 100/110 and 45/50. The old reviewer limit cut normal reviews short. If you copied the example into your `settings.json`, copy it again.
+- `bc-ready-to-done`: the shipped `bc-drain-auditor` and `bc-drain-reviewer` roles now wrap up at 120 tool calls and stop after 150, up from 10 and 12. The old limit was below what a normal drain review uses. If you keep your own copies of these roles, update their `toolBudget` line.
+
 ### Fixed
 
 - Branch finishing no longer treats a project's instructions as permission to publish.

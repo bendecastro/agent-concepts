@@ -326,7 +326,7 @@ for name in role_names:
  assert_('glossary.md' not in rt and 'load all skills' not in rt.lower(),f'{name} inherits generic context')
  budget=next((line.removeprefix('toolBudget: ') for line in rt.split('\n---',1)[0].splitlines() if line.startswith('toolBudget: ')),None)
  budget=json.loads(budget) if budget is not None else None
- expected_budget=None if name in {'bc-drain-worker','bc-drain-planner'} else {'soft':10,'hard':12,'block':'*'}
+ expected_budget=None if name in {'bc-drain-worker','bc-drain-planner'} else {'soft':120,'hard':150,'block':'*'}
  assert_(budget==expected_budget,f'{name} has the wrong profile tool budget')
  role_audit[name]={'path':str(rp),'minimal':True,'replace_system_prompt':True,'inherit_project_context':False,'inherit_skills':False,'generic_plan_progress_reads':False,'tool_budget':budget}
 skill_text=issue_skill_text()
