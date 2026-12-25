@@ -4005,3 +4005,6 @@ The drain's rule was found not to cover ordinary use, which is untested.
 
 ## [2026-12-25] audit | Final state of the skills-without-kernel rows
 [Final state](../docs/research/2026-12-25-skills-without-kernel/README.md#final-state): of 143 rows, 126 are fixed, 1 is fine and 16 are open in drafts, nine of them other defects now in draft 359. One of the 16 is new: `bc-to-tickets` created issues in 3 of 3 runs that asked only for local drafts, which the audit had marked fine.
+
+## [2026-12-25] close | Items 350 and 352
+The kernel limit counts bytes, and the skills work without the kernel, companions or a checkout, apart from the rows in drafts 354 to 359. Full gate green at `f0f79904`.

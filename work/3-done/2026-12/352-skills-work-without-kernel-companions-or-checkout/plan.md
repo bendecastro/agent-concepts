@@ -3,7 +3,6 @@
 Why: agents write skills as if the user has the agent kernel, every companion skill and a copy of this repository. People can install one skill, a pack, or everything without the kernel, and then some instructions point at nothing.
 Done when: all 58 skill bodies have a recorded result for each of the three things a user may lack; every confirmed gap is fixed, and each changed rule has been tested without the missing part under the landing rule; no body relies on the kernel for an instruction it needs; the authoring guidance and install docs say what each kind of install gets; and lint catches the kinds of gap it can catch reliably.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 14:35 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-council-create-plan
@@ -194,7 +193,7 @@ The order below is the build order.
   - Choose from the three candidates in the requirements.
   - Done when: each chosen check was watched failing on the original text and passes on the finished tree; each rejected check has a recorded reason; the guidance names the checks that exist; and lint passes.
   - Out of scope: any check beyond the three candidates; checks that claim to find silent gaps.
-- [ ] **Check the combined result**
+- [x] **Check the combined result**
   - Review: changes requested by bc-drain-reviewer, both axes 2026-12-25 (round 1, records only; the reading of the whole change approved)
   - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 2)
   - Blocked by: every step above.
@@ -238,4 +237,12 @@ Add the new lint test file to the second command.
 
 ## Outcome
 
-<Filled when the item is finished or dropped.>
+Of 143 audited gaps, broken pointers and other defects, 126 are fixed, 1 was fine and 16 are open in drafts ([final state](../../../docs/research/2026-12-25-skills-without-kernel/README.md#final-state)). Two lint checks now catch kernel pointers and checkout paths, and the README says what each install gives. Full gate at `f0f79904`: 2137 passed, 16 skipped.
+
+- **Can still publish unasked:** `bc-draft-to-ready`, `bc-optimize-code` and `bc-to-tickets` post to a tracker (354), and `bc-executing-plans` pushes when a repository says to (356). The README warns about all four.
+- **Also open:** fixes to installed skills can be lost (355), one kernel pointer stays (357), an ordinary bug fix has no rule about commands in an issue (358, untested), and small defects (359).
+- **Accepted misses:** setup mentions a kernel that is already present (0 of 2); `bc-swarm` with its pack did not offer to build in the session (0 of 1); one of two final drain runs also wrote a plan for after the install; one of three with the kernel stopped on another check first.
+- **Thin evidence:** only one of seven runs reached the role-table repair command, though it works when run directly.
+- **More rewrites than planned:** completion and the drain stop took two each; the owner allowed the second in advance.
+
+Spent: 11h 51m active, 235.7M tokens, $207.02 (estimated; pi 77 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
