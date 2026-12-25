@@ -3928,5 +3928,5 @@ Planned a comparison of current guidance, a revised kernel and targeted skill ch
 ## [2026-12-25] lint | Count kernel bytes instead of lines
 The kernel grew without adding lines. Lint checks the owner's 18,600-byte UTF-8 budget, and the release guide subtracts bytes pruned by the deletion audit so it preserves spare capacity.
 
-## [2026-12-25] tune | bc-durable-subagents: example tool-call limits raised to 120/150
-The old reviewer limit was measured in turns and reused as tool calls, so it cut normal reviews short. The shipped `bc-drain-auditor` and `bc-drain-reviewer` profiles still say 10/12 and were not changed here.
+## [2026-12-25] tune | Read-only tool-call limits raised to 120/150
+The old reviewer limit was measured in turns and reused as tool calls, so it cut normal reviews short. The shipped drain auditor and reviewer limit of 10/12 was below a normal review's median of 13 calls. Both are now emergency stops.
