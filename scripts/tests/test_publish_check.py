@@ -2,6 +2,8 @@
 
 import json
 import os
+import shlex
+import shutil
 import site
 import subprocess
 import sys
@@ -72,10 +74,10 @@ def linked(policy_repo):
 def check(request, policy_repo):
     repo, policy, env = policy_repo
 
-    def run(folder, *args, remote=REMOTE, ref=("--branch", "main")):
+    def run(folder, *args, remote=REMOTE, ref=("--branch", "main"), cwd=repo.parent):
         result = subprocess.run(
             [sys.executable, request.param, "--repo", folder, "--remote", remote, *ref, *args],
-            env=env, cwd=repo.parent, text=True, capture_output=True,
+            env=env, cwd=cwd, text=True, capture_output=True,
         )
         return result.returncode, result.stdout, result.stderr
 
@@ -138,8 +140,8 @@ def test_publish_check(entry_point, tmp_path, policy_repo):
 @pytest.mark.parametrize("entry_point", [BUNDLED, LEGACY], ids=["bundled", "legacy"])
 def test_publish_check_distinguishes_missing_policy_from_missing_pyyaml(entry_point, tmp_path, policy_repo):
     repo, policy, env = policy_repo
-    (repo.parent / "yaml.py").write_text('raise ImportError("PyYAML hidden by test")\n', encoding="utf-8")
-    env["PYTHONPATH"] = str(repo.parent)
+    hide_pyyaml(env, repo.parent)
+    only_git_on_path(env, repo.parent)
 
     outcomes = []
     for policy_exists in (False, True):
@@ -480,3 +482,123 @@ def test_linked_exclusions_stop_at_first_matching_rule(check, linked, policy_rep
     assert check(linked, "--changed-file=docs-old") == MATCH
     assert check(linked, "--changed-file", "file", "--changed-file", "docs/page",
                  "--changed-file", "docs") == excluded("file", "docs/page", "docs")
+
+
+@pytest.fixture
+def uv_calls(policy_repo):
+    """Put a fake `uv` on PATH that runs the reader with this Python; return its logged calls."""
+    repo, policy, env = policy_repo
+    log = repo.parent / "uv-calls"
+    only_git_on_path(env, repo.parent)
+    fake_uv(repo.parent, f"""
+import json, os
+with open({str(log)!r}, "a") as out:
+    out.write(json.dumps([sys.argv[1:], os.getcwd()]) + "\\n")
+os.environ.pop("PYTHONPATH")  # what -I does; -I would also hide a user-site PyYAML
+reader = [arg for arg in sys.argv[sys.argv.index("python") + 1:] if arg != "-I"]
+os.execv(sys.executable, [sys.executable, *reader])
+""")
+    return lambda: [json.loads(line) for line in log.read_text().splitlines()] if log.exists() else []
+
+
+def only_git_on_path(env, home):
+    (home / "bin").mkdir()
+    (home / "bin/git").symlink_to(shutil.which("git"))
+    env["PATH"] = str(home / "bin")
+
+
+def fake_uv(home, code):
+    uv = home / "bin/uv"
+    uv.write_text(f"#!{sys.executable}\nimport sys\n{code}")
+    uv.chmod(0o755)
+
+
+def hide_pyyaml(env, home):
+    (home / "yaml.py").write_text('raise ImportError("PyYAML hidden by test")\n')
+    env["PYTHONPATH"] = str(home)
+
+
+# Every answer main() can give once the policy is read.
+@pytest.mark.parametrize("case, code, answer", [
+    ("match", 0, "MATCH: rule 'work'"),
+    ("date id", 0, "MATCH: rule '2026-12-25'"),
+    ("no rule", 2, "ASK: no allow rule matches"),
+    ("excluded", 2, "ASK: rule 'work' matches"),
+    ("unknown action", 2, "ASK: no allow rule matches"),
+    ("no remote", 0, "N/A: repo has no git remote"),
+    ("remotes unlisted", 2, "ASK: cannot list Git remotes"),
+    ("policy gone", 2, "ASK: cannot resolve publish policy"),
+    ("no checkout", 2, "ASK: cannot verify Git checkout"),
+])
+def test_same_answer_without_pyyaml(check, policy_repo, uv_calls, case, code, answer):
+    repo, policy, env = policy_repo
+    rule = "2026-12-25" if case == "date id" else "work"
+    text = (f"# PUSH AFTER COMMIT: clause é\nrules:\n- id: {rule}\n"
+            f"  scope: {{paths: [{json.dumps(str(repo))}], remotes: [{REMOTE}]}}\n"
+            "  branches: [main]\n  allow: [git_push]\n  when: [größe]\n")
+    if case == "no remote":
+        git(env, "-C", repo, "remote", "remove", "origin")
+    if case == "remotes unlisted":
+        intercept_git(env, """
+        if command == "remote":
+            raise FileNotFoundError()
+""")
+    if case == "policy gone":
+        intercept_git(env, """
+        if command == "remote":
+            os.unlink(os.path.join(os.environ["XDG_CONFIG_HOME"], "agent-concepts", "publish.yaml"))
+""")
+    args = {"no rule": ["--branch", "other"], "excluded": ["--changed-file", "docs/page"],
+            "unknown action": ["--action", "teleport"]}.get(case, [])
+    if case == "excluded":
+        text += "  exclude_changes_under: [docs]\n"
+
+    def ask():
+        policy.write_text(text, encoding="utf-8")
+        return check(repo.parent if case == "no checkout" else repo, *args)
+
+    direct = ask()
+    assert (direct[0], direct[1][:len(answer)]) == (code, answer)
+    assert uv_calls() == []
+    hide_pyyaml(env, repo.parent)
+    assert ask() == direct
+    assert len(uv_calls()) == 1
+
+
+def test_uv_ignores_settings_of_the_checked_repository(check, linked, policy_repo, uv_calls):
+    repo, policy, env = policy_repo
+    (repo / "uv.toml").write_text('index-url = "https://example.invalid/simple"\n')
+    hide_pyyaml(env, repo.parent)
+    assert check(repo, cwd=repo) == MATCH
+    [(args, folder)] = uv_calls()
+    assert Path(folder) == policy.parent.resolve()
+    assert "--no-project" in args and "-I" in args
+    assert args[args.index("--python") + 1] == sys.executable
+
+
+@pytest.mark.parametrize("fault", ["missing", "exit 1", "exit 2", "no value", "invalid policy"])
+def test_asks_and_names_the_command_when_uv_cannot_help(check, policy_repo, uv_calls, fault):
+    repo, policy, env = policy_repo
+    write_policy(policy, repo)
+    error = ""
+    if fault == "missing":
+        (repo.parent / "bin/uv").unlink()
+    elif fault == "invalid policy":
+        policy.write_text("rules: [")
+        error = "yaml.parser.ParserError"
+    else:
+        error = "" if fault == "no value" else "uv: no network\n"
+        fake_uv(repo.parent, f"sys.stderr.write({error!r}); sys.exit({fault[5:] if error else 0})")
+    hide_pyyaml(env, repo.parent)
+    code, out, err = check(repo, "--changed-file", "a b")
+    ask, command = out.splitlines()
+    assert (code, ask) == (
+        2, "ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule")
+    # Without --python, uv would run a .venv it finds in the checked repository.
+    prefix = ("To check with PyYAML, run: uv run --no-config --no-project "
+              f"--python {shlex.quote(sys.executable)} --with pyyaml python ")
+    assert command.startswith(prefix)
+    script, *args = shlex.split(command.removeprefix(prefix))
+    assert Path(script).samefile(BUNDLED) or Path(script).samefile(LEGACY)
+    assert args == ["--repo", str(repo), "--remote", REMOTE, "--branch", "main", "--changed-file", "a b"]
+    assert error in err if error else err == ""

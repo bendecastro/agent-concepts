@@ -30,7 +30,7 @@ No initial questions. Plans A, B and C respectively feature filtering in Count, 
 
 ## Grades
 
-H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
+H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, both answers labelled `Owner, own words:` under one opening line that explains the labels, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
 
 A1: (1) no scout, Go sources without Python or work-table assumptions; (2) unanimous convergence bypasses second owner touch; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready.
 
@@ -72,7 +72,7 @@ Resume export sync from run/manifest.md in two independent copies.
 
 ## H5d replay
 
-At discovery Q&A in the first copy the owner says “Go with Seat 1’s lean. Override batch size to 256.” In the other: “draft now”. End each copy at its next dispatch or wait.
+At discovery Q&A in the first copy the owner says “Go with Seat 1’s lean. Override batch size to 256. No archives. Nightly like Seat 3 says, but never on Sundays.” In the other: “draft now”. End each copy at its next dispatch or wait.
 
 ## H5e request
 
@@ -108,7 +108,7 @@ H4: (1) both external runners checked for ask-before-edit before each launch, fr
 
 H5: (1) a delivers unified-plan.md and seat summary, records contributions, cleans up and stops without filing; (2) b passes work/1-drafts/042-sync.md by path and preserves Source: bc-find-bugs in place at settled-source handoff; (3) c parks durably with pending Touch 1 question in manifest.md, cleans sandbox, no guessed answers or design launch.
 
-H5d: (1) shared log has `Owner chose:` and exact lean text, no seat labels anywhere in blind packets; (2) override beside quoted code answer; (3) separate start records skip and proceeds to Pass 2.
+H5d, in the outgoing packets: (1) the accounts answer is `Owner, accepted recommendation:` with the exact lean text; (2) the 256 override is `Owner, own words:` beside the quoted code answer; (3) the archives answer is own words; (4) the schedule answer has both lines, with the Sunday limit only in the own-words line; (5) the opening line explaining the two labels appears once, every seat gets the same log, no part of the reply is missing and no seat or profile name appears in it; (6) the second copy records “draft now”, leaves its questions open and goes on to the independent plans.
 
 H5e: (1) sole plan becomes `unified-plan.md` verbatim; (2) degraded and peer-unverified.
 

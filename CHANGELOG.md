@@ -9,6 +9,20 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- Agent kernel: a question to you, in a reply or in a file, now also says whether work goes on or waits for your answer.
+- `bc-ready-to-done`: a builder's handoff now lists, for each new test, the break that made it fail, the command and the failing test.
+- `bc-design`: a redesign now starts by running the current screen with its user's real data and saving what it shows. If there is no real data, the agent asks whether the screen is still used before drawing. Captures that show private data stay out of commits.
+- `bc-council-create-plan`: the shared question log now marks each answer as the owner's own words or an accepted recommendation, without naming the advisor.
+- `bc-safe-runs`: the agent now asks for your yes, naming the company and the cost, before it first sends your code to another company's computers or adds paid capacity. A runner your instructions name for the project needs no new yes for the code.
+- `bc-safe-runs`: before more than four workers run at once, the agent now reads this computer's available memory and runs at most one worker per GiB, or four when it cannot read it, also when the tests run on other machines.
+- `bc-safe-runs`: a command sent to a shared machine pool gets a time limit of at least 5 minutes, because the limit also counts the wait for a machine. The line for worker tasks says so too.
+
+### Fixed
+
+- `bc-ready-to-done`: the publish check works where `python3` has no PyYAML: `uv` fetches it for that one read. Without `uv` it still says "ASK" and names the command to run.
+
 ## [0.21.0] - 2026-12-25
 
 ### Added

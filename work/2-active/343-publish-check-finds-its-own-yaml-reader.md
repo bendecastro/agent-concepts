@@ -30,7 +30,7 @@ Checked at `db0612d8`.
 2. When the import fails and `uv` is on `PATH`, one child reads the policy text from standard input and returns the parsed value. The rest of `main()` runs unchanged on it. Answer, standard output, standard error and exit code are the same as with PyYAML, also for a policy holding an unquoted date. One exception: a policy that is not valid YAML makes the child fail, so requirement 3 applies; with PyYAML the error trace stays as it is.
    - Run `uv run -q --no-project --python <sys.executable> --with pyyaml python -I -c <reader>`, with the folder of the policy file as working folder and a time limit of 60 s.
    - Return the value with `pickle`. JSON would turn dates into errors or text. The child is our own code, so reading its output adds no new trust.
-3. When `uv` is missing, fails or takes too long: exit code 2, the present "ASK" line first, then one line with the command to run: `uv run --no-config --no-project --with pyyaml python <script> <the same arguments>`, quoted for a shell. If the child wrote an error, pass it on to standard error.
+3. When `uv` is missing, fails or takes too long: exit code 2, the present "ASK" line first, then one line with the command to run: `uv run --no-config --no-project --python <sys.executable> --with pyyaml python <script> <the same arguments>` (`--python` added after review: without it a `.venv` in the checked repository answered), quoted for a shell. If the child wrote an error, pass it on to standard error.
 4. The missing-policy and unreadable-policy answers still come before any of this.
 
 ## Evidence

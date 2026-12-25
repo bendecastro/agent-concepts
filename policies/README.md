@@ -60,7 +60,7 @@ protection holds even when the config directory is synced through a git repo by 
 
 ## Checking a rule
 
-Run `scripts/publish-check.py` from the installed skill directory, or use the same path from the repository root as shown here. Both entry points use the same checker. The checker needs Python 3, Git and PyYAML.
+Run `scripts/publish-check.py` from the installed skill directory, or use the same path from the repository root as shown here. Both entry points use the same checker. The checker needs Python 3, Git, and PyYAML or `uv` to fetch it.
 
 ```bash
 python3 scripts/publish-check.py \

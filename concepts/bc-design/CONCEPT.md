@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-21 item 308 on Terra low: required report lines tested and did not hold (a-v2 B 2 of 2 runs, c-v2 B 1 of 2 runs; report lines written in 13 of 13 runs with the changed body); the tested body is not on master, the deployed body is item 304's (tests/pressure-308-results-2026-12-21.md); 2026-12-20 item 304 on Terra low (failing fixtures also Terra high): Added elements while building b 2/2 (A 0/1), mid-batch failure c2 2/2 (A 0/1), ordinary-use c3 2/2 (tie), review-mode Added elements b2 2/2 (tie, gate waived by owner); sticky/confusable/shared-action checks a 0/2 and failure focus c 0/2 at low and high (tests/pressure-universal-and-accretion-results-2026-12-20.md); earlier: 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
-tested: 2026-12-21
+test_status: partial # 2026-12-25 on Terra low: a redesign starts from the real screen, command line 2 of 2 runs (old text 0 of 1), web shop 2 of 2 runs (old text 0 of 2), both on the final wording (tests/pressure-real-screen.md); 2026-12-21 item 308 on Terra low: required report lines tested and did not hold (a-v2 B 2 of 2 runs, c-v2 B 1 of 2 runs; report lines written in 13 of 13 runs with the changed body); the tested body is not on master, the deployed body is item 304's (tests/pressure-308-results-2026-12-21.md); 2026-12-20 item 304 on Terra low (failing fixtures also Terra high): Added elements while building b 2/2 (A 0/1), mid-batch failure c2 2/2 (A 0/1), ordinary-use c3 2/2 (tie), review-mode Added elements b2 2/2 (tie, gate waived by owner); sticky/confusable/shared-action checks a 0/2 and failure focus c 0/2 at low and high (tests/pressure-universal-and-accretion-results-2026-12-20.md); earlier: 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-design
@@ -15,6 +15,8 @@ A cross-surface UI design skill for any visible change, from a single control to
 ## Design decisions (2026-11-11)
 
 - **Stop critique on evidence rather than a round count (item 226).** The [rigidity and narrowness audit](../../docs/research/2026-12-10-rigidity-narrowness-audit/README.md) found a fixed round count that can buy redundant captures. Stop when critique locates no material defect; keep baseline for redesigns and post-change capture even for a small change, or explicitly leave the visual claim unverified. Design-home scaffolding, performance’s page-model reuse, usability principles and explanation-diagram routing are unchanged. [Pressure results](../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md).
+
+- **A redesign starts from the real screen (item 344, 2026-12-25).** An agent redrew a status screen from its source code with invented numbers. The owner approved it, and after the build it turned out that they no longer used what it reports on. The baseline is now the running screen with its user's real data, saved even if empty; an empty one prompts the question whether it is still used. Real data brings private data into `captures/`, so such captures stay out of commits. Not adopted: a usage check before every design change, since small changes already need a capture. [Pressure results](tests/pressure-real-screen.md). Edges rechecked: `bc-design-powerful-simplicity` and `bc-usability-testing` load this skill and state no baseline rule. Usability testing's ban on the owner's real data governs its test sessions and stays the stricter rule there.
 
 - **Private overlay (2026-12-10).** The workspace overlay convention lets an owner choose among stated defaults without changing mandatory skill or project rules. The design-page scaffold, UI routing, critique loading and page model shared with performance guardrails are unchanged.
 
@@ -61,6 +63,8 @@ A cross-surface UI design skill for any visible change, from a single control to
 ## Tests
 
 2026-12-21 (item 307): [reading check](tests/reading-check-companion-moment-2026-12-21.md) for the link to `surfaces.md` before choosing sizes or units for a host, or what to capture. Pass; a reading check, not a model run.
+
+[Real screen](tests/pressure-real-screen.md), 2026-12-25: the baseline of a redesign, for a command and a web page.
 
 [Pressure scenarios](tests/scenario.md) cover the new contract. [Results](tests/results/README.md), 2026-11-11: the skill made the difference in A, C, H and I; B and G held with it but lacked a clean baseline; E and F did not discriminate. Known gap: D (extension popup in its real host) failed in both variants, and three edits made after the last round are untested.
 

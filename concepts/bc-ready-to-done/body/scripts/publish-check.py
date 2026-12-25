@@ -11,6 +11,8 @@ commit touching the policy file is never publishable by rule). The subjective
 `when` conditions (agent-authored-only, after-agent-commit) remain the agent's
 judgment — this script cannot see them.
 
+Reads the policy with PyYAML; when `python3` has none, `uv` fetches it for that one read.
+
 The policy is deliberately read from outside the repository, and there is no
 in-repo fallback: a private authorization file living inside a public checkout
 is one `git add -f` away from being published. Example policy:
@@ -26,6 +28,8 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import os
+import pickle
+import shlex
 import stat
 import subprocess
 import sys
@@ -36,6 +40,11 @@ KNOWN_ACTIONS = ("git_push", "git_push_tag", "release_promote", "package_publish
                  "github_release", "github_issue_close")
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()
 POLICY = CONFIG_HOME / "agent-concepts" / "publish.yaml"
+
+
+# Pickle, not JSON: a YAML date stays a date.
+READER = ("import pickle, sys, yaml; "
+          "pickle.dump(yaml.safe_load(sys.stdin.buffer.read().decode()), sys.stdout.buffer)")
 
 
 def norm(p: str) -> Path:
@@ -102,6 +111,20 @@ def push_after_commit_clause(policy_text: str) -> str | None:
     return "\n".join(block)
 
 
+def load_with_uv(policy_text: str):
+    """Parse the policy in a child that uv gives PyYAML.
+
+    It runs in the policy's folder: a uv.toml in the checked repository could otherwise
+    choose where the code that answers comes from.
+    """
+    result = subprocess.run(
+        ["uv", "run", "-q", "--no-project", "--python", sys.executable, "--with", "pyyaml",
+         "python", "-I", "-c", READER],
+        input=policy_text.encode(), capture_output=True, cwd=POLICY.parent, timeout=60, check=True,
+    )
+    return pickle.loads(result.stdout)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
@@ -136,10 +159,19 @@ def main() -> int:
     try:
         import yaml
     except ImportError:
-        print("ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule")
-        return 2
+        try:
+            policy = load_with_uv(policy_text)
+        except (OSError, subprocess.SubprocessError, EOFError, pickle.UnpicklingError) as error:
+            print("ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule")
+            # --python: otherwise uv runs a .venv it finds in the checked repository.
+            retry = ["uv", "run", "--no-config", "--no-project", "--python", sys.executable,
+                     "--with", "pyyaml", "python", *sys.argv]
+            print(f"To check with PyYAML, run: {shlex.join(retry)}")
+            sys.stderr.write((getattr(error, "stderr", None) or b"").decode(errors="replace"))
+            return 2
+    else:
+        policy = yaml.safe_load(policy_text)
 
-    policy = yaml.safe_load(policy_text)
     try:
         folder = norm(args.repo)
         roots = checkout_roots(folder)

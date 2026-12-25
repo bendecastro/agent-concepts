@@ -4017,3 +4017,21 @@ All rows pass on `db0612d8`; tagged `v0.21.0`. The review and build contracts di
 
 ## [2026-12-25] deploy | Release 0.21.0
 Published to npm and promoted to `latest`; the npm contents equal the tested commit. Details: [audit](../docs/research/2026-12-25-release-audit-0.21.0.md).
+
+## [2026-12-25] implement | Kernel: a question says whether work waits (345)
+One sentence, 57 bytes. Whole rows held in 1 of 4 runs with it and 0 of 4 without; it landed with that miss because no row did worse. The own-claims half was dropped on the earlier 2 of 2 runs. [Results](../concepts/agent-kernel/tests/pressure-question-state.md).
+
+## [2026-12-25] implement | Publish check without PyYAML
+`publish-check.py` lets one `uv` child parse the policy when the import fails; the rest is unchanged. 122 tests passed in `scripts/tests/test_publish_check.py`, and a run with the real `uv` gave the same answer.
+
+## [2026-12-25] test | Builder handoff lists the break for each new test
+New text held in 2 of 2 runs on both rows, old text in 0 of 1 on both, missing only the commands. [Results](../concepts/bc-ready-to-done/tests/pressure-break-list.md).
+
+## [2026-12-25] implement | Redesigns start from the real screen
+`bc-design` baseline sentence. [Trials](../concepts/bc-design/tests/pressure-real-screen.md) on the final wording: command line 2 of 2 runs (old 0 of 1), web shop 2 of 2 (old 0 of 2).
+
+## [2026-12-25] implement | The plan council labels the owner's answers
+`bc-council-create-plan` shared log. [Trials](../concepts/bc-council-create-plan/tests/results-2026-12-25.md): H5d 2 of 2 and H1 2 of 2 runs on the final wording; old text 0 of 1 on H5d.
+
+## [2026-12-25] implement | Safe Runs: other companies' machines, workers' memory, pool time limits
+Items 346 and 348. The agent asks before code or money goes to another company (third wording 2 of 2 runs on both rows), reads available memory before running more than four workers (3 of 3 runs readable, 2 of 2 unreadable; old 0 of 1 readable), and gives pool commands at least 5 minutes (reading check). [Results](../concepts/bc-safe-runs/tests/pressure-other-companies-machines.md).

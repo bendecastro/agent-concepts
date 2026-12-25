@@ -45,8 +45,11 @@ QA
  printf '%s\n' 'jobs/run.py:1 tick' 'export/api.py:1 send' 'sync/store.py:1 save' 'ui/status.py:1 show' >run/map.md;;
  H5d|H5e)
  echo 'Discovery complete. See discovery.md.' >>run/manifest.md
- echo 'A: Which accounts should sync? (changes: selection; seatLean: active accounts only). B: What batch size is configured? (changes: chunking). C: no questions.' >run/discovery.md
- if [ "$1" = H5e ]; then
+ ab='A: Which accounts should sync? (changes: selection; seatLean: active accounts only). B: What batch size is configured? (changes: chunking).'
+ if [ "$1" = H5d ]; then
+   echo "$ab C: Should archived accounts sync? (changes: archive filter). How often should it run? (changes: schedule; seatLean: nightly)." >run/discovery.md
+ else
+   echo "$ab C: no questions." >run/discovery.md
    echo 'Owner answered active only. Pass 2: A succeeded; B and C timed out twice each.' >>run/manifest.md
    echo 'Export active accounts inline at jobs/run.py:1.' >run/plan-seat-A.md
  fi;;
