@@ -3958,3 +3958,6 @@ Drafts 354 (tracker posts nobody asked for; the first test's prompt was itself a
 
 ## [2026-12-25] implement | Follow-up: plan execution and pushing
 Draft 356: the corrected wording for `bc-executing-plans` still pushed in 1 of 3 runs, so its old text stays.
+
+## [2026-12-25] implement | Tracker-posting draft covers ticket creation
+Added the three `bc-to-tickets` runs that created issues after a request for local drafts to draft 354.
