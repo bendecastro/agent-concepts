@@ -3,8 +3,10 @@
 Why: two rules the maintainer relies on are only partly in the public kernel. A stranger's agent may state a guessed count, time or cause as fact, and may ask a question without saying whether work goes on meanwhile.
 Done when: each rule is in the kernel with a held pressure test, or is dropped with the baseline run that shows agents already follow it; the kernel stays within `MAX_KERNEL_BYTES`.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: docs
 Source: private-versus-public comparison for 0.20.0
@@ -38,7 +40,8 @@ Evidence: the private-versus-public comparison for 0.20.0 (`docs/research/2026-1
 
 ## Steps
 
-- [ ] **A question says whether work waits for the answer**
+- [x] **A question says whether work waits for the answer**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/agent-kernel/CONCEPT.md`, beside it a new `tests/pressure-question-state.md` (fixtures, grades, dated results), `docs/status.md` (generated), `.bc-agent/log.md`. If the text changes also the kernel, its package copies (`python3 scripts/kernel_package.py`) and `CHANGELOG.md`.
   - First run both rows on the unchanged kernel. Then follow the case that applies:
@@ -73,3 +76,7 @@ After a miss with the new text, one new wording of at most 58 added bytes, rerun
 - Agent's recommendation, 2026-12-25: drop the own-claims half. If it is refused, that half needs its own failing run first; do not write text for it under this plan. This item's `Done when:` allows it when a baseline run shows that agents already follow the rule.
 
 ## Outcome
+
+The kernel's question rule now also says whether work goes on or waits, in replies and in files: 57 bytes, 18,426 in all (`fd938e0c`). The first "Done when" is only partly met: all four runs say it in the question, but whole test rows held in 1 of 4 runs (0 of 4 unchanged). Questions written to a file still lack a reply format, and one run recommended no option. It landed under the plan's rule for a recorded miss, approved by the independent review, because no row did worse. The own-claims half was dropped: item 318's runs held with the unchanged kernel. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

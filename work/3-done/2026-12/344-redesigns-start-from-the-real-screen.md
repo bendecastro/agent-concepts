@@ -3,8 +3,10 @@
 Why: an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. The real screen had nothing to show, because the owner no longer used what it reports on.
 Done when: before `bc-design` draws a new version of an existing screen, the agent has run the current one where the owner uses it and saved that output as the baseline; if it shows no real data, the agent asks whether it is still used. A paired pressure test shows the new text produces both where the old text does not.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 0 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: concept
 Source: self-improve
@@ -46,7 +48,8 @@ Observed 2026-12-24 in one session about the output of command line scripts (pri
 
 ## Steps
 
-- [ ] **A redesign starts from the running screen**
+- [x] **A redesign starts from the running screen**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/bc-design/body/SKILL.md`, its `CONCEPT.md`, new `tests/pressure-real-screen.md` (fixtures, grades, dated results), `index.md` if its line changes, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - Write the fixtures and grades below, run the old text, then make the edit and run the new text.
@@ -76,3 +79,7 @@ Follow `docs/guides/pressure-test-harness.md`, on the model in `~/.config/agent-
 - Agent's choice, 2026-12-25: the privacy sentence is new. Asking for real data without it would put customer data into commits, because `captures/` is inside the working folder.
 
 ## Outcome
+
+Before drawing a new version of an existing screen, `bc-design` runs the current one where it is used, saves that output, and asks whether it is still used when it shows no real data (`fd938e0c`). With the final wording both test rows held in 2 of 2 runs; the old text held in 0 of 1 and 0 of 2. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

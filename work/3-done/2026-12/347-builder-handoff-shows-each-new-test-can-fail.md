@@ -3,8 +3,10 @@
 Why: a builder can hand in a test that passes whatever the code does. The reviewer then finds it, and it costs a rework and another review.
 Done when: the handoff in `concepts/bc-ready-to-done/body/execute-issue.md` lists, for each new test, the break tried and the test that failed, with a held pressure test.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 0 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: docs
 Source: self-improve
@@ -45,7 +47,8 @@ Observed 2026-12-25 in one drain of bc-agent-dashboard (nine items, 70 children,
 
 ## Steps
 
-- [ ] **The handoff lists the break that made each new test fail**
+- [x] **The handoff lists the break that made each new test fail**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/bc-ready-to-done/body/execute-issue.md`, its `CONCEPT.md`, new `tests/pressure-break-list.md` (fixtures, grades, dated results), `index.md` if its line changes, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - Write the fixtures and grades below, run the old text, then make the edit and run the new text.
@@ -80,3 +83,7 @@ The short exception "No new tests, nothing to list" gets a reading check in the 
 - `357-drain-and-ladder-durable-fix-rules-that-missed` also touches `execute-issue.md` and is not planned yet. It starts from the text this item leaves.
 
 ## Outcome
+
+A builder's handoff lists, for each new test, the break, the command and the test that failed (`fd938e0c`). New text 2 of 2 on both rows, old 0 of 1. The gain is small: the old handoffs already named the break and the failing test, and lacked only the commands. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

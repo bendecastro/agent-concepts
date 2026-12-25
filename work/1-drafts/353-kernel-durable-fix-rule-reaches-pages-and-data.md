@@ -23,7 +23,8 @@ The rewrite before it also missed Broken output from elsewhere and Mid-task evid
 
 - Start from the final wording. First find out why it does not reach edits to pages and data; do not only reword it again.
 - The skill changes in `349-durable-fixes-by-default` may already cover most users. Check what remains for a session with the kernel and no skills before spending trials.
-- The kernel has about 230 spare bytes. Raising the budget needs the owner and test results.
+- The kernel has 174 spare bytes (18,426 of 18,600). Raising the budget needs the owner and test results.
+- Left over from `345-kernel-covers-own-claims-and-question-state`: questions written to a file lack a reply format in all six Service runs, and three of six Handbook runs with new text or old recommend nothing or ask before working. See the [results](../../concepts/agent-kernel/tests/pressure-question-state.md) before editing the question rule again.
 
 ## Steps
 

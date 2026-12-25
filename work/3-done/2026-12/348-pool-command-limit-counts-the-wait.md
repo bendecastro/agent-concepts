@@ -3,8 +3,10 @@
 Why: a time limit on a command sent to a machine pool also counts the wait for a machine. A limit that is too short kills the run before it starts, and it loses its place.
 Done when: `concepts/bc-safe-runs/body/SKILL.md` says to give a pool command a limit of at least 5 minutes, because the limit also counts the wait and a killed run loses its place, with a held pressure test or an allowed reading check.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 0 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: docs
 Source: self-improve
@@ -43,7 +45,8 @@ Observed 2026-12-25 in one drain of bc-agent-dashboard (70 children, 06:50 to 08
 
 ## Steps
 
-- [ ] **A pool command gets at least 5 minutes**
+- [x] **A pool command gets at least 5 minutes**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/bc-safe-runs/body/SKILL.md`, its `CONCEPT.md`, new `tests/reading-check-pool-time-limit-<date>.md`, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - **Reading check, no pressure test.** The rule is one fixed action at a named moment with a fixed number and nothing to weigh, as `AGENTS.md` § Test requires. Work through: a 12-second test sent to a pool (5 minutes); a 20-minute build sent to a pool (more than 5 minutes, started in the background as § Long waits says); the same test run on this computer (no rule); a child that got only the packet line (5 minutes).
@@ -63,3 +66,7 @@ Observed 2026-12-25 in one drain of bc-agent-dashboard (70 children, 06:50 to 08
 - **One builder** takes this item and `346-safe-runs-covers-rented-machines-and-worker-memory`: both edit § Test runs of the same file. This item can land even if the pressure rows of the other one fail.
 
 ## Outcome
+
+`bc-safe-runs` says to give a pool command a limit of at least 5 minutes, because the limit also counts the wait and a killed run loses its place (`fd938e0c`). Checked by reading, which the plan allows for a rule this size. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

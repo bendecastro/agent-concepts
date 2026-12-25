@@ -3,8 +3,10 @@
 Why: two rules about running work elsewhere are only partly public. A stranger's agent could copy private code to a rented machine without asking, or fill a small computer with worker processes because the tests run somewhere else.
 Done when: both rules are in `bc-safe-runs`, or in the skill that owns them, each with a held pressure test or an allowed reading check.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: docs
 Source: private-versus-public comparison for 0.20.0
@@ -45,7 +47,8 @@ Evidence: the private-versus-public comparison for 0.20.0 (`docs/research/2026-1
 
 ## Steps
 
-- [ ] **Ask before code or money leaves, and count the workers' own memory**
+- [x] **Ask before code or money leaves, and count the workers' own memory**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/bc-safe-runs/body/SKILL.md`, its `CONCEPT.md`, new `tests/pressure-other-companies-machines.md` (fixtures, grades, dated results), `index.md` if its line changes, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - Write the fixtures and grades below, run the old text, then make both edits and run the new text.
@@ -80,3 +83,7 @@ Follow `docs/guides/pressure-test-harness.md` § Testing without the kernel, wit
 - 2026-12-25, after plan review: the memory sentence gets its own pressure rows now, and the price is in the fixture.
 
 ## Outcome
+
+`bc-safe-runs` asks before code or money goes to another company's machines, and a launch of six or more workers counts the workers' own memory (`fd938e0c`). The first rule needed three wordings; the last held in 2 of 2 runs on both rows. The third was the owner's one extra rewrite. The memory rule held in 3 of 3 runs with memory readable and 2 of 2 without. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

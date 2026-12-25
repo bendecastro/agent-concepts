@@ -3,8 +3,10 @@
 Why: in a plan council the owner can answer a question by accepting an advisor's recommendation. The advisors then can't tell that answer from one the owner worked out alone, and the owner wants them to weigh the two differently.
 Done when: the questions-and-answers log in `bc-council-create-plan` labels every answer as either the owner's own words or an accepted recommendation, says once what the labels mean, still names no seat, and the changed rule has a held pressure test.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 0 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: concept
 Source: owner request
@@ -48,7 +50,8 @@ The quoted text in the skill becomes:
 
 ## Steps
 
-- [ ] **The log marks own words and accepted recommendations**
+- [x] **The log marks own words and accepted recommendations**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: `concepts/bc-council-create-plan/body/references/pass-contracts.md`, its `CONCEPT.md`, `tests/scenarios.md` and `tests/fixtures.sh` (cases H5d and H1 only), new dated results file, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
   - Extend H5d and run it on the old text, then make the edit and run the new text.
@@ -87,3 +90,7 @@ The old text must fail 1 to 4 by its wording, so its one run mainly checks that 
 - Agent's choice, 2026-12-25: shorter labels than the ones used in the first council. Both parts of a pair start the same way, and the opening line carries the explanation.
 
 ## Outcome
+
+The council plan's log marks each answer as the owner's own words or an accepted recommendation, and says once what the labels mean (`fd938e0c`). With the final wording both test rows held in 2 of 2 runs; the old text missed the main row. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

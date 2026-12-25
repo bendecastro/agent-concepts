@@ -3,8 +3,10 @@
 Why: `publish-check.py` needs PyYAML. Where `python3` has none, it answers "ASK" to every question, also for a push that a rule covers. The agent then has to know the `uv` command by heart, or learns to look past "ASK".
 Done when: on a machine without PyYAML but with `uv`, a plain `python3 scripts/publish-check.py …` gives the same answer, output and exit code as one with PyYAML; without `uv`, or when `uv` cannot supply it, the answer stays "ASK" with exit code 2 and names the command to run.
 Stage: now
-Held by: pi 01a2ad9a since 2026-12-25 19:37 UTC
+Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Blocked by: nothing
 Kind: bug
 Source: self-improve
@@ -55,7 +57,8 @@ Observed 2026-12-24 at `3276ff2d`, in one session on a Mac (private reflection r
 
 ## Steps
 
-- [ ] **The check reads the policy without PyYAML**
+- [x] **The check reads the policy without PyYAML**
+  - Review: approved by bc-drain-reviewer (Spec and Standards) 2026-12-25, one combined review of the seven items
   - Blocked by: nothing.
   - Files: the bundled `publish-check.py`, `scripts/tests/test_publish_check.py`, `policies/README.md` § Checking a rule ("needs Python 3, Git and PyYAML" becomes PyYAML, or `uv` to fetch it), `concepts/bc-ready-to-done/CONCEPT.md`, `CHANGELOG.md`, `.bc-agent/log.md`.
   - Tests use a fake `uv` on `PATH` that logs its arguments and working folder and runs the reader with the test's own Python; no test uses the network. Watch each fail first:
@@ -81,3 +84,7 @@ Observed 2026-12-24 at `3276ff2d`, in one session on a Mac (private reflection r
 - The 60 s limit has no test of its own; it uses the same failure path as a `uv` that exits 1.
 
 ## Outcome
+
+Without PyYAML the check now reads the policy through one `uv` child and answers as it does with PyYAML. Without a working `uv` it says ASK, exits 2 and prints the command to run (`fd938e0c`). Review found that the first form of that command let a `.venv` in the checked repository print a false MATCH; it now names the Python to use, and the forged repository gets ASK. Full gate at `fd938e0c`: 2167 passed, 16 skipped.
+
+Spent: 2h 59m active, 21.7M tokens, $20.59 (estimated; pi 9 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
