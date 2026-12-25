@@ -3930,3 +3930,6 @@ The kernel grew without adding lines. Lint checks the owner's 18,600-byte UTF-8 
 
 ## [2026-12-25] test | Durable fixes by default: baseline and kernel deletion audit
 Recorded Bare and Today grades in `concepts/agent-kernel/tests/durable-fixes-results-2026-12-25.md`. Only package launches delivered the kernel to delegated roles. The dated deletion audit identifies room without changing instructions or limits.
+
+## [2026-12-25] implement | Skills without the kernel
+Clarified that skills must deliver their advertised behavior with only declared dependencies. Review checks for missing instructions; changes relying on shared behavior need a test without the kernel because a default install can mask the gap.
