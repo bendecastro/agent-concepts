@@ -7,6 +7,25 @@ Blocked by: nothing
 Kind: docs
 Source: self-improve
 Who else runs this: a web app whose tests go through a shared offload runner: a test that takes seconds still gets 5 minutes. A small library tested on the developer's own computer: no pool, so the rule does not apply.
+Planned: bc-draft-to-ready 2026-12-25
+Dependencies: none new
+Plan driver: pi · anthropic/claude-opus-5-6
+Planned by: pi · anthropic/claude-opus-5-6:high
+Weight: 14 of 271 runs killed, about 20 minutes lost in one drain → one bullet and a clause in the packet line. Rejected: working out a limit from queue length (nothing to read in most pools), a change to a pool tool (not in this repository)
+State model: none, one number an agent passes with a command
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
+
+## Requirements
+
+Checked at `db0612d8`: `concepts/bc-safe-runs/body/SKILL.md` names a runner that sends work elsewhere in § Test runs and § Worker memory budget, and says nothing about time limits on its commands. The runs that were killed belonged to child agents, and the skill says "Children do not load this skill on their own", so the rule must also be in § Packet line.
+
+1. Add this bullet to § Test runs, after the ones about where tests run:
+
+   > - Give every command you send to a shared machine pool or queue a time limit of at least 5 minutes, also when it normally takes seconds. Why: the limit also counts the wait for a machine, and a killed run loses its place.
+
+2. In § Packet line, after "Run targeted tests only, never the full suite or gate", add:
+
+   > ; give every command sent to a shared machine pool a time limit of at least 5 minutes, because the wait for a machine counts too
 
 ## Evidence
 
@@ -22,6 +41,23 @@ Observed 2026-12-25 in one drain of bc-agent-dashboard (70 children, 06:50 to 08
 
 ## Steps
 
-- [ ] needs planning
+- [ ] **A pool command gets at least 5 minutes**
+  - Blocked by: nothing.
+  - Files: `concepts/bc-safe-runs/body/SKILL.md`, its `CONCEPT.md`, new `tests/reading-check-pool-time-limit-<date>.md`, `docs/status.md` (generated), `CHANGELOG.md`, `.bc-agent/log.md`.
+  - **Reading check, no pressure test.** The rule is one fixed action at a named moment with a fixed number and nothing to weigh, as `AGENTS.md` § Test requires. Work through: a 12-second test sent to a pool (5 minutes); a 20-minute build sent to a pool (more than 5 minutes, started in the background as § Long waits says); the same test run on this computer (no rule); a child that got only the packet line (5 minutes).
+  - Account for every edge in `RELATIONSHIPS.md`. Decided now: the one-line fallback `Load `bc-safe-runs`. Else: …` in 15 bodies stays as it is. It covers only test storage and suite safety when this skill is missing, and a missed time limit costs a rerun, not safety. Record that reason in `CONCEPT.md`.
+  - Check that § Long waits does not contradict it: that section goes by how long a command takes, this one sets when it may be killed.
+  - Done when: both places have the text, the four cases give the results above, and `python3 scripts/lint.py` passes.
+  - Out of scope: limits for commands that run on this computer, any particular pool's own settings.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Local full gate (about 7 min) | 1 | Integrated tree | Shared with the six other items planned on 2026-12-25, as is one independent review of the combined diff | Review |
+
+## Notes
+
+- **One builder** takes this item and `346-safe-runs-covers-rented-machines-and-worker-memory`: both edit § Test runs of the same file. This item can land even if the pressure rows of the other one fail.
 
 ## Outcome

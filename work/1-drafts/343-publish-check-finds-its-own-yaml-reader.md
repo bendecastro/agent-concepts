@@ -6,6 +6,30 @@ Stage: next
 Blocked by: nothing
 Kind: bug
 Source: self-improve
+Planned: bc-draft-to-ready 2026-12-25
+Dependencies: none new
+Plan driver: pi · anthropic/claude-opus-5-6
+Planned by: pi · anthropic/claude-opus-5-6:high
+Weight: a check that never answers on one machine → when the import fails, one `uv` child reads the YAML and the script goes on as before. Rejected: restarting the whole script under `uv` (prints the unknown-action warning twice, needs a guard against restarting again, and `uv`'s own exit code 2 looks like "ASK"); a YAML reader of our own; a second policy format
+State model: none, one process reads one file and prints an answer; the child holds nothing and exits
+Plan review: approved 2026-12-25 by reviewer (pi · anthropic/claude-opus-5-6:medium)
+
+## Requirements
+
+Checked at `db0612d8`.
+
+- Checked: `concepts/bc-ready-to-done/body/scripts/publish-check.py` line 137 has `import yaml`, and its `except ImportError:` prints "ASK: PyYAML unavailable, cannot evaluate policy — treat as no matching rule" and returns 2. `scripts/publish-check.py` only runs that file, so one change covers both ways in.
+- Checked: with a Python 3.14 that has no PyYAML and an empty `uv` cache, `uv` 0.9.18 fetched PyYAML and read a policy in 1.4 s.
+- Checked: `--no-project` is not enough. `uv` still read an `uv.toml` in the current folder and tried the package index named there. A `.python-version` file there changed which Python it looked for. The check runs inside repositories written by others, so such a file could choose the code that answers "may I push?". The policy's own folder is safe from this: `POLICY` is always `agent-concepts/publish.yaml` in the user's config folder.
+- Checked: a policy that is not valid YAML ends today in a Python error trace and exit code 1, not in "ASK".
+- Unproven: the Homebrew Python on the owner's Mac behaves the same. No step depends on it.
+
+1. PyYAML is used directly when it imports. Then `uv` is never called.
+2. When the import fails and `uv` is on `PATH`, one child reads the policy text from standard input and returns the parsed value. The rest of `main()` runs unchanged on it. Answer, standard output, standard error and exit code are the same as with PyYAML, also for a policy holding an unquoted date. One exception: a policy that is not valid YAML makes the child fail, so requirement 3 applies; with PyYAML the error trace stays as it is.
+   - Run `uv run -q --no-project --python <sys.executable> --with pyyaml python -I -c <reader>`, with the folder of the policy file as working folder and a time limit of 60 s.
+   - Return the value with `pickle`. JSON would turn dates into errors or text. The child is our own code, so reading its output adds no new trust.
+3. When `uv` is missing, fails or takes too long: exit code 2, the present "ASK" line first, then one line with the command to run: `uv run --no-config --no-project --with pyyaml python <script> <the same arguments>`, quoted for a shell. If the child wrote an error, pass it on to standard error.
+4. The missing-policy and unreadable-policy answers still come before any of this.
 
 ## Evidence
 
@@ -29,6 +53,29 @@ Observed 2026-12-24 at `3276ff2d`, in one session on a Mac (private reflection r
 
 ## Steps
 
-- [ ] needs planning
+- [ ] **The check reads the policy without PyYAML**
+  - Blocked by: nothing.
+  - Files: the bundled `publish-check.py`, `scripts/tests/test_publish_check.py`, `policies/README.md` § Checking a rule ("needs Python 3, Git and PyYAML" becomes PyYAML, or `uv` to fetch it), `concepts/bc-ready-to-done/CONCEPT.md`, `CHANGELOG.md`, `.bc-agent/log.md`.
+  - Tests use a fake `uv` on `PATH` that logs its arguments and working folder and runs the reader with the test's own Python; no test uses the network. Watch each fail first:
+    - For every answer `main()` can give after the import (match, no rule, excluded change, no remote, unverifiable checkout, unknown action, a rule whose `id` is an unquoted date), code, output and error text equal those of a run with PyYAML. This table is the Level 2 evidence.
+    - `uv` is called exactly once without PyYAML, and never with it.
+    - The logged working folder is the policy's folder when the check starts in a repository that holds an `uv.toml`, and `--python` names the running Python.
+    - No `uv`, a `uv` that exits 1 or 2, and a policy that is not valid YAML each give "ASK", the command and exit code 2.
+  - `test_publish_check_distinguishes_missing_policy_from_missing_pyyaml` must now also hide `uv`, or it fails on machines that have it.
+  - Then once by hand with the real `uv`, from a virtual environment without PyYAML, inside a throwaway repository whose `uv.toml` names an index that does not exist: the answer equals the one with PyYAML. Record command and output in the handoff.
+  - Done when: `python3 -m pytest -q scripts/tests/test_publish_check.py` and `python3 scripts/lint.py` pass, and the handoff holds each watched failure and the run with the real `uv`.
+  - Out of scope: the policy format, the rules it decides, the planned push hook, installing PyYAML or `uv`.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Local full gate (about 7 min) | 1 | Integrated tree | Shared with the six other items planned on 2026-12-25, as is one independent review of the combined diff | Review |
+
+## Notes
+
+- **One builder** takes this item and `347-builder-handoff-shows-each-new-test-can-fail`: both change `bc-ready-to-done`. No pressure test here, because no instruction text changes.
+- Agent's choice, 2026-12-25: fetching PyYAML with `uv` without asking, as this item's `Done when:` already says. The command the owner types today does the same.
+- The 60 s limit has no test of its own; it uses the same failure path as a `uv` that exits 1.
 
 ## Outcome
