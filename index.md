@@ -162,6 +162,7 @@ Plans are work items under `work/`; [work/README.md](work/README.md) lists the o
 
 Research reports and source evidence live under [docs/research/](docs/research/README.md). The top-level `docs/research/raw/` directory is the to-ingest inbox; `docs/research/raw/ingested/` holds sources whose ideas have been taken up (even partially — picking a couple of ideas counts).
 
+- [Skills without the kernel](docs/research/2026-12-25-skills-without-kernel/README.md) — what breaks when a skill lacks the kernel, a companion or the source checkout.
 - [Stranger end-to-end test](docs/research/2026-11-27-stranger-end-to-end/README.md) — first live Pi stranger run: setup and planning pass, the build stopped choosing between work items and GitHub issues (planning and build ran without project instructions, so that stall is unconfirmed); stalls filed as work items.
 - [cross-provider-code-review.md](docs/research/2026-10-26-cross-provider-code-review/README.md) — research report: whether a fresh code reviewer must come from a different model provider. Answer: second-order hedge; executed checks, withheld builder reasoning, reviewer capability, and a second independent review matter more. Two researcher reports under `evidence/`.
 - [iso-24495-1-operationalization.md](docs/research/2026-08-17-iso-24495-1-operationalization/README.md) — research report on ISO 24495-1 operationalization and related bc-plain-language standards.

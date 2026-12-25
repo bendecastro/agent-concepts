@@ -3942,3 +3942,6 @@ Filed `352-skills-work-without-kernel-companions-or-checkout` as ready: audit al
 
 ## [2026-12-25] test | Durable fixes: kernel held
 Neither rewrite qualified. Both final no-skill handbook runs duplicated the deadline, both local runs edited the batch, and scenario 13a missed the race. Recorded the trials and left the kernel, copies and budget unchanged.
+
+## [2026-12-25] test | Skills without the kernel, companions or checkout
+Filed the [install audit](../docs/research/2026-12-25-skills-without-kernel/README.md). The check covered 8,526 of 8,526 skill–clause pairs and 164 of 164 body files. The 58 unclear rows await checks, not repairs on assumption.

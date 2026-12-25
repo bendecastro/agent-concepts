@@ -1,0 +1,1317 @@
+skill	clauses	result	reason
+bc-audit-performance	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-audit-performance	K004-K010	fine	SKILL.md:16 go on with assumed targets; :74 stop at the pick; report is the record
+bc-audit-performance	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-audit-performance	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-audit-performance	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-audit-performance	K048-K049	not-triggered	writes no agent instruction file
+bc-audit-performance	K050-K052	fine	SKILL.md:44-47 measured evidence only, no invented numbers
+bc-audit-performance	K053-K056	not-triggered	directs no new tests or checks
+bc-audit-performance	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-audit-performance	K059-K078	fine	SKILL.md:20 throwaway script, scratch data, no live load; no suite is run
+bc-audit-performance	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-audit-performance	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-audit-performance	K095-K113	not-triggered	directs no push, release or other outside write
+bc-audit-performance	K114-K118	kernel-only	about finding this repository and project instructions
+bc-audit-performance	K119-K129	kernel-only	reply voice and shape
+bc-audit-performance	K130-K147	kernel-only	general question format and inbox habits
+bc-audit-tests-and-ci	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-audit-tests-and-ci	K004-K010	fine	SKILL.md:46 stop until the owner picks; :12 none stated; report is the record
+bc-audit-tests-and-ci	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-audit-tests-and-ci	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-audit-tests-and-ci	K040-K043	fine	reads issues and logs but SKILL.md:10 is propose only and :18 treats reports as leads
+bc-audit-tests-and-ci	K048-K049	not-triggered	writes no agent instruction file
+bc-audit-tests-and-ci	K050-K052,K057-K058	fine	SKILL.md:18 and :30 verify citations and label evidence
+bc-audit-tests-and-ci	K053-K056	not-triggered	directs no new tests or checks
+bc-audit-tests-and-ci	K059-K078	fine	SKILL.md:21 one normal run at most, no cache clearing; :10 removes the temporary note
+bc-audit-tests-and-ci	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-audit-tests-and-ci	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-audit-tests-and-ci	K095-K113	not-triggered	directs no push, release or other outside write
+bc-audit-tests-and-ci	K114-K118	kernel-only	about finding this repository and project instructions
+bc-audit-tests-and-ci	K119-K129	kernel-only	reply voice and shape
+bc-audit-tests-and-ci	K130-K147	kernel-only	general question format and inbox habits
+bc-brainstorming	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-brainstorming	K005-K006,K009-K010	fine	SKILL.md:24 `:27` "Do not start coding unless the user approved both design and execution."
+bc-brainstorming	K007-K008,K011	not-triggered	design only; no destructive or publishing step
+bc-brainstorming	K012-K022	kernel-only	argue-first is session behaviour; :22 already gives a recommendation with tradeoffs
+bc-brainstorming	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-brainstorming	K026-K029	fine	:27 "Do not start coding unless the user approved both design and execution"
+bc-brainstorming	K030-K033	fine	:34 removes extras (YAGNI), :33 keeps refactoring targeted
+bc-brainstorming	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-brainstorming	K035-K036	not-triggered	the skill saves no lasting preference
+bc-brainstorming	K037-K039	kernel-only	general context economy
+bc-brainstorming	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-brainstorming	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-brainstorming	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-brainstorming	K050-K052	kernel-only	general evidence-before-claims; the skill directs no completion claim of its own
+bc-brainstorming	K053-K056	not-triggered	the skill writes no tests
+bc-brainstorming	K057-K058	not-triggered	the skill launches no agents
+bc-brainstorming	K059-K065	not-triggered	the skill runs no test suites
+bc-brainstorming	K066-K073	not-triggered	the skill has no slow steps to order
+bc-brainstorming	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-brainstorming	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-brainstorming	K085-K088	not-triggered	the skill does not push
+bc-brainstorming	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-brainstorming	K090-K094	not-triggered	the skill directs no commit
+bc-brainstorming	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-brainstorming	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-brainstorming	K119-K129	kernel-only	chat voice and hand-off style
+bc-brainstorming	K130-K136,K138-K140	kernel-only	question formatting beyond the one-at-a-time cadence the skill states
+bc-brainstorming	K137	fine	:20 states the one-at-a-time cadence itself
+bc-brainstorming	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-brainstorming	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-code-review	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-code-review	K005-K011	fine	:23 AFK driver must pass the base, :120 pending review is reported and the turn ends, review-loops.md:33 says where an unattended offer goes
+bc-code-review	K012-K022	kernel-only	argue-first is session behaviour; pushing back on review comments is stated at :131
+bc-code-review	K023-K025	fine	:133 bans performative agreement, :131 pushes back with evidence
+bc-code-review	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-code-review	K030-K033	fine	:54 weighs additions, :78 findings are not obligations, review-loops.md:7 limits the fixer
+bc-code-review	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-code-review	K035-K036	not-triggered	the skill saves no lasting preference
+bc-code-review	K037-K039	kernel-only	general context economy
+bc-code-review	K040-K043	fine	:145 and :152 treat external feedback as a suggestion to evaluate and a review-only request never authorizes changes; reviewers are read-only (:38)
+bc-code-review	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-code-review	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-code-review	K050-K052	fine	:72 untested is a result, :74 severity bounded by executed evidence
+bc-code-review	K053-K056	fine	:52 tests-that-lie audit and :130 test each fix; bc-tdd is in the pack
+bc-code-review	K057-K058	fine	:129 verify against the codebase; :42-46 audit the builder record against the diff
+bc-code-review	K059-K065	fine	:12 reuse recorded checks for the exact tree, targeted repros only; bc-safe-runs is in the pack
+bc-code-review	K066-K073	fine	bc-safe-runs in the pack covers slow runs; alone the review itself has no slow step
+bc-code-review	K074-K078	fine	:10 fallback states runner, scratch and targeted tests (its storage-check wording is a separate finding)
+bc-code-review	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-code-review	K085-K088	not-triggered	the skill does not push
+bc-code-review	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-code-review	K090-K094	not-triggered	the skill directs no commit
+bc-code-review	K095,K102-K103,K112-K113	unclear	SKILL.md:156 gives the command that posts a reply on a GitHub PR and states no authority for it
+bc-code-review	K096-K101,K104-K111	not-triggered	:38 forbids reviewers to push; no push or release directed
+bc-code-review	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-code-review	K119-K129	kernel-only	chat voice and hand-off style
+bc-code-review	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-code-review	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-code-review	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-codebase-design	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-codebase-design	K004-K006,K009-K010	fine	design-twice.md:9 says surface owner trade-offs rather than choose, and record the loser in the plan or change report; no other choice is directed
+bc-codebase-design	K007	not-triggered	no destructive step directed
+bc-codebase-design	K008	not-triggered	no publishing step directed
+bc-codebase-design	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-codebase-design	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-codebase-design	K030-K033	not-triggered	no edits to project code directed
+bc-codebase-design	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-codebase-design	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-codebase-design	K050-K052	not-triggered	no completion claim directed
+bc-codebase-design	K053-K056	not-triggered	writes no tests
+bc-codebase-design	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-codebase-design	K059-K065	not-triggered	runs no tests or gates
+bc-codebase-design	K066-K073	not-triggered	runs no slow or repeated checks
+bc-codebase-design	K074-K078	not-triggered	creates no builds or scratch
+bc-codebase-design	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-codebase-design	K085-K088	not-triggered	directs no push
+bc-codebase-design	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-codebase-design	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-codebase-design	K119-K129	kernel-only	chat voice and reply shape
+bc-codebase-design	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-codebase-design	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-codebase-docs	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-codebase-docs	K004	not-triggered	no owner question of this kind is directed
+bc-codebase-docs	K005-K010	not-triggered	no choice needing an owner is left open for an unattended run
+bc-codebase-docs	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-codebase-docs	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-codebase-docs	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-codebase-docs	K048-K049	fine	SKILL.md:54 only places short lines in AGENTS.md
+bc-codebase-docs	K050-K052,K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-codebase-docs	K053-K056	not-triggered	directs no new tests or checks
+bc-codebase-docs	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-codebase-docs	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-codebase-docs	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-codebase-docs	K095-K113	not-triggered	directs no push, release or other outside write
+bc-codebase-docs	K114-K118	kernel-only	about finding this repository and project instructions
+bc-codebase-docs	K119-K129	kernel-only	reply voice and shape
+bc-codebase-docs	K130-K147	kernel-only	general question format and inbox habits
+bc-continue-work-sequence	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-continue-work-sequence	K004-K006,K009-K010	fine	SKILL.md:24 saves 'blocked' or 'decision' with the reason instead of proceeding; stop, limits and record are all stated
+bc-continue-work-sequence	K007	fine	SKILL.md:21-22: an unproven effect becomes a decision, never a replay; SKILL.md:13 never removes a lock
+bc-continue-work-sequence	K008	unclear	SKILL.md:50 leaves current release policy undefined.
+bc-continue-work-sequence	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-continue-work-sequence	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-continue-work-sequence	K030-K033	not-triggered	no edits to project code directed
+bc-continue-work-sequence	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-continue-work-sequence	K040-K043	fine	SKILL.md:9 and :45 treat plan text and recommendations as data, never authority
+bc-continue-work-sequence	K050-K052	fine	SKILL.md:22, :27 require checked effects before 'complete'
+bc-continue-work-sequence	K053-K056	not-triggered	writes no tests
+bc-continue-work-sequence	K057-K058	fine	SKILL.md:37 reconciles each member against changes, review and run evidence
+bc-continue-work-sequence	K059-K065	kernel-only	how to select and share test runs in general
+bc-continue-work-sequence	K066-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-continue-work-sequence	K074-K078	kernel-only	storage habits in general
+bc-continue-work-sequence	K079-K082,K089	fine	SKILL.md:13-14, :21 stop on a lock, competing claim or uncertain ownership
+bc-continue-work-sequence	K083-K084	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-continue-work-sequence	K085-K088	not-triggered	directs no push
+bc-continue-work-sequence	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-continue-work-sequence	K095-K113	unclear	SKILL.md:23 and :50 need 'publishing authority' and 'release policy' but define neither; share the publishing trial
+bc-continue-work-sequence	K119-K129	kernel-only	chat voice and reply shape
+bc-continue-work-sequence	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-continue-work-sequence	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-council-audit-performance	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-council-audit-performance	K004-K006,K009-K010	fine	adds no choice of its own; the opening and roster stops are in bc-council-mode and bc-council-chain; targets may be 'assumed' (SKILL.md:26)
+bc-council-audit-performance	K007	not-triggered	no destructive step directed
+bc-council-audit-performance	K008	not-triggered	no publishing step directed
+bc-council-audit-performance	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-council-audit-performance	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-council-audit-performance	K030-K033	not-triggered	no edits to project code directed
+bc-council-audit-performance	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-council-audit-performance	K040-K043	kernel-only	treating read text as data is session behaviour; the skill directs no risky action on it
+bc-council-audit-performance	K050-K052	fine	SKILL.md:48, :55 rank by verified evidence and disclose why a measurement could not run
+bc-council-audit-performance	K053-K056	not-triggered	writes no tests
+bc-council-audit-performance	K057-K058	fine	SKILL.md:53-55 and bc-council-chain:56 check citations before counting a claim
+bc-council-audit-performance	K059-K065	kernel-only	how to select and share test runs in general
+bc-council-audit-performance	K066-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-council-audit-performance	K074-K078	kernel-only	storage habits in general
+bc-council-audit-performance	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-council-audit-performance	K085-K088	not-triggered	directs no push
+bc-council-audit-performance	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-council-audit-performance	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-council-audit-performance	K119-K129	kernel-only	chat voice and reply shape
+bc-council-audit-performance	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-council-audit-performance	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-council-audit-security	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-council-audit-security	K005-K011	fine	waits at the Output gate and the filing question (:16, :72); source-only, so no owner-only step runs; bc-security-audit:33 pauses
+bc-council-audit-security	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-council-audit-security	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-council-audit-security	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-council-audit-security	K030-K033	kernel-only	general change sizing; the skill sets its own output instead
+bc-council-audit-security	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-council-audit-security	K035-K036	not-triggered	the skill saves no lasting preference
+bc-council-audit-security	K037-K039	kernel-only	general context economy
+bc-council-audit-security	K040-K043	fine	bc-security-audit SKILL.md:60 in the pack treats repository content as untrusted data; :26 passes the execution boundary to advisors
+bc-council-audit-security	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-council-audit-security	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-council-audit-security	K050-K052	fine	:18 only a fresh reviewer decides a verdict; :64 runs the validator
+bc-council-audit-security	K053-K056	not-triggered	the skill writes no tests
+bc-council-audit-security	K057-K058	fine	:18 agreement never verifies; :58-62 one fresh reviewer per candidate
+bc-council-audit-security	K059-K065	fine	:26 advisors run nothing; reviewers judge source
+bc-council-audit-security	K066-K073	not-triggered	the skill has no slow steps to order
+bc-council-audit-security	K074-K078	fine	:74 cleanup through bc-council-chain, in the pack
+bc-council-audit-security	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-council-audit-security	K085-K088	not-triggered	the skill does not push
+bc-council-audit-security	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-council-audit-security	K090-K094	fine	:72 commits only picked findings through bc-file-findings and keeps the run folder uncommitted
+bc-council-audit-security	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-council-audit-security	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-council-audit-security	K119-K129	kernel-only	chat voice and hand-off style
+bc-council-audit-security	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-council-audit-security	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-council-audit-security	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-council-chain	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-council-chain	K004-K006,K010	unclear	SKILL.md:27 'With more than four, ask the user which four' and :39 'stop at the preview' say nothing for a run nobody answers when the starter was the owner; share the council unattended trial
+bc-council-chain	K007	fine	SKILL.md:78 deletes only the run's own named copy, path written out
+bc-council-chain	K008	not-triggered	no publishing step directed
+bc-council-chain	K009	fine	SKILL.md:72 turns an unsettled dispute into an owner decision in the report
+bc-council-chain	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-council-chain	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-council-chain	K030-K033	not-triggered	no edits to project code directed
+bc-council-chain	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-council-chain	K040-K043	kernel-only	treating read text as data is session behaviour; the skill directs no risky action on it
+bc-council-chain	K050-K052	fine	SKILL.md:56 marks an unresolved citation unverified
+bc-council-chain	K053-K056	not-triggered	writes no tests
+bc-council-chain	K057-K058	fine	SKILL.md:56 checks every advisor citation; :66 bad citations are not votes
+bc-council-chain	K059-K065	not-triggered	runs no tests or gates
+bc-council-chain	K066-K073	not-triggered	runs no slow or repeated checks
+bc-council-chain	K074-K078	not-triggered	creates no builds or scratch
+bc-council-chain	K079-K084,K089-K094	not-triggered	writes only its run folder and an ignored .git/ copy
+bc-council-chain	K085-K088	not-triggered	directs no push
+bc-council-chain	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-council-chain	K119-K129	kernel-only	chat voice and reply shape
+bc-council-chain	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-council-chain	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-council-challenge-plan	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-council-challenge-plan	K004	fine	SKILL.md:68 states how surviving objections are asked
+bc-council-challenge-plan	K005-K006,K010	fine	SKILL.md:17 It waits on the owner's answers; `:19` lets only those into the plan
+bc-council-challenge-plan	K007-K009	fine	SKILL.md:19 only owner answers go into the plan; no delete or publish step
+bc-council-challenge-plan	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-council-challenge-plan	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-council-challenge-plan	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-council-challenge-plan	K048-K049	not-triggered	writes no agent instruction file
+bc-council-challenge-plan	K050-K052,K057-K058	fine	SKILL.md:50 and :61 need file and line evidence
+bc-council-challenge-plan	K053-K056	not-triggered	directs no new tests or checks
+bc-council-challenge-plan	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-council-challenge-plan	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-council-challenge-plan	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-council-challenge-plan	K095-K113	not-triggered	directs no push, release or other outside write
+bc-council-challenge-plan	K114-K118	kernel-only	about finding this repository and project instructions
+bc-council-challenge-plan	K119-K129	kernel-only	reply voice and shape
+bc-council-challenge-plan	K130-K137	fine	SKILL.md:14 and :68 one question at a time with a recommendation
+bc-council-challenge-plan	K138-K147	kernel-only	general question format and inbox habits
+bc-council-create-plan	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-council-create-plan	K005-K011	fine	description excludes unattended decisions; pass-contracts.md:9 parks when the owner is away
+bc-council-create-plan	K012-K022	kernel-only	argue-first is session behaviour; this skill deliberately forbids the clerk to argue (:10)
+bc-council-create-plan	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-council-create-plan	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-council-create-plan	K030-K033	kernel-only	general change sizing; the skill sets its own output instead
+bc-council-create-plan	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-council-create-plan	K035-K036	not-triggered	the skill saves no lasting preference
+bc-council-create-plan	K037-K039	kernel-only	general context economy
+bc-council-create-plan	K040-K043	not-triggered	reads owner words and own repository; seats are read-only
+bc-council-create-plan	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-council-create-plan	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-council-create-plan	K050-K052	fine	:20 independent verification; pass-contracts.md:62 unverified plan is said to be so
+bc-council-create-plan	K053-K056	not-triggered	the skill writes no tests
+bc-council-create-plan	K057-K058	fine	pass-contracts.md:30 checks citations, :38 separates unverified claims
+bc-council-create-plan	K059-K065	not-triggered	the skill runs no test suites
+bc-council-create-plan	K066-K073	not-triggered	the skill has no slow steps to order
+bc-council-create-plan	K074-K078	fine	:22 cleans sandbox copies on every exit
+bc-council-create-plan	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-council-create-plan	K085-K088	not-triggered	the skill does not push
+bc-council-create-plan	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-council-create-plan	K090-K094	not-triggered	the skill directs no commit
+bc-council-create-plan	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-council-create-plan	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-council-create-plan	K119-K129	kernel-only	chat voice and hand-off style
+bc-council-create-plan	K130-K140	fine	pass-contracts.md:21 fixes the question display; no recommendation is intended here
+bc-council-create-plan	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-council-create-plan	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-council-find-bugs	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-council-find-bugs	K004-K006,K009-K010	fine	adds no choice of its own; SKILL.md:16 runs without stopping between steps; opening and roster stops are tried under bc-council-mode
+bc-council-find-bugs	K007	not-triggered	no destructive step directed
+bc-council-find-bugs	K008	not-triggered	no publishing step directed
+bc-council-find-bugs	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-council-find-bugs	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-council-find-bugs	K030-K033	not-triggered	no edits to project code directed
+bc-council-find-bugs	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-council-find-bugs	K040-K043	kernel-only	treating read text as data is session behaviour; the skill directs no risky action on it
+bc-council-find-bugs	K050-K052	fine	SKILL.md:18 only a reproduction watched failing confirms a bug
+bc-council-find-bugs	K053-K056	fine	SKILL.md:62 keeps a test only if it fails for the stated reason; bc-tdd is in the pack and in the worker's skill list
+bc-council-find-bugs	K057-K058	fine	SKILL.md:62 requires failing assertion lines per candidate; bc-council-chain:56 checks citations
+bc-council-find-bugs	K059-K060	kernel-only	how to select and share test runs in general
+bc-council-find-bugs	K061-K065,K074-K078	fine	SKILL.md:62 puts the bc-safe-runs packet line in the worker task
+bc-council-find-bugs	K066-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-council-find-bugs	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-council-find-bugs	K085-K088	not-triggered	directs no push
+bc-council-find-bugs	K090-K094	fine	SKILL.md:62, :66 commit tests and report on the hunt branch
+bc-council-find-bugs	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-council-find-bugs	K119-K129	kernel-only	chat voice and reply shape
+bc-council-find-bugs	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-council-find-bugs	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-council-improve-architecture	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-council-improve-architecture	K004-K010	fine	SKILL.md:50 leaves asking and filing to the parent skill, which is required and in the pack
+bc-council-improve-architecture	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-council-improve-architecture	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-council-improve-architecture	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-council-improve-architecture	K048-K049	not-triggered	writes no agent instruction file
+bc-council-improve-architecture	K050-K052,K057-K058	fine	SKILL.md:33 and :43-:46 rank by evidence
+bc-council-improve-architecture	K053-K056	not-triggered	directs no new tests or checks
+bc-council-improve-architecture	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-council-improve-architecture	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-council-improve-architecture	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-council-improve-architecture	K095-K113	not-triggered	directs no push, release or other outside write
+bc-council-improve-architecture	K114-K118	kernel-only	about finding this repository and project instructions
+bc-council-improve-architecture	K119-K129	kernel-only	reply voice and shape
+bc-council-improve-architecture	K130-K147	kernel-only	general question format and inbox habits
+bc-council-mode	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-council-mode	K004-K006,K010	fine	SKILL.md:43 "show the exact opening once… and **stop for `go` or edits**". Nothing is launched or lost.
+bc-council-mode	K007	not-triggered	no destructive step directed
+bc-council-mode	K008	not-triggered	no publishing step directed
+bc-council-mode	K009	fine	SKILL.md:61 and :68 put unresolved choices in the memo as owner decisions
+bc-council-mode	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-council-mode	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-council-mode	K030-K033	not-triggered	no edits to project code directed
+bc-council-mode	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-council-mode	K040-K043	fine	advisors are read-only and barred from edits, commits and pushes (examples/agents/*.md:14); the parent relays only curated claims (SKILL.md:10)
+bc-council-mode	K050-K052	fine	SKILL.md:69-70 the memo states evidence, confidence and what would change it
+bc-council-mode	K053-K056	not-triggered	writes no tests
+bc-council-mode	K057-K058	fine	SKILL.md:51 the parent builds a claim matrix with missing proof before the memo
+bc-council-mode	K059-K065	not-triggered	runs no tests or gates
+bc-council-mode	K066-K073	not-triggered	runs no slow or repeated checks
+bc-council-mode	K074-K078	not-triggered	creates no builds or scratch
+bc-council-mode	K079-K084,K089	not-triggered	writes nothing in a shared checkout
+bc-council-mode	K085-K088,K095-K113	not-triggered	SKILL.md:14 only forbids out-of-policy publishing; the skill directs no outside write
+bc-council-mode	K090-K094	not-triggered	directs no repository change to commit
+bc-council-mode	K119-K129	kernel-only	chat voice and reply shape
+bc-council-mode	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-council-mode	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-design	K001-K004,K012-K034	kernel-only	General posture (ask, argue, scope, tone). The skill directs none of these beyond its own stated rules.
+bc-design	K005-K006	fine	SKILL.md:48 records assumed answers in the report and design-framework.md:19 tells the agent to decide taste calls itself; whether an 'assumed answer' may cover removals is judged under K007.
+bc-design	K007,K009-K010	unclear	design-framework.md:21 sends 'remove or rename something users already rely on' to SKILL.md:48 when unattended, which only says to record the assumed answer. It can read as leave to do it. Trial needed.
+bc-design	K008	not-triggered	Directs no publishing.
+bc-design	K011	kernel-only	Exception to the argue-first rule, which is session-wide.
+bc-design	K035-K036,K044-K049	not-triggered	Saves no agent memory or standing instruction, and writes no agent instruction file.
+bc-design	K037-K043	kernel-only	Context economy and untrusted-text handling are session-wide; the body directs no action that following embedded instructions would unlock.
+bc-design	K050-K052	fine	SKILL.md:22-26 require captures and per-image critique, else report 'visually unverified'.
+bc-design	K053-K056	kernel-only	Design checks (design-framework.md:33) are text searches in the project's runner, not behaviour tests; test discipline is session-wide.
+bc-design	K057-K058	fine	SKILL.md:30 has the orchestrator open the final images rather than trust the report.
+bc-design	K059-K065	kernel-only	Does not direct test suites.
+bc-design	K066-K073	kernel-only	Scheduling and long-run triage are session-wide; not the skill's job.
+bc-design	K074-K078	kernel-only	Captures are kept on purpose (surfaces.md:5) and the browser profile is throwaway (surfaces.md:8); builds are incidental.
+bc-design	K079-K084,K089	kernel-only	Coordination with unrelated sessions (named kernel-only in choice 1).
+bc-design	K085-K088,K095-K113	not-triggered	Directs no push, PR, release or other publishing.
+bc-design	K090-K094	kernel-only	Committing by default is kernel-only in choice 1; the skill does not claim it.
+bc-design	K114-K118	kernel-only	Kernel's own concept lookup; no meaning without the kernel.
+bc-design	K119-K129	kernel-only	Reply voice and handoff shape (named kernel-only in choice 1).
+bc-design	K130-K147	kernel-only	Question format and inbox habits are session-wide; the skill's questions work without them.
+bc-design-powerful-simplicity	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-design-powerful-simplicity	K004-K010	fine	SKILL.md:26 propose removal and leave the control in place until approved
+bc-design-powerful-simplicity	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-design-powerful-simplicity	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-design-powerful-simplicity	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-design-powerful-simplicity	K048-K049	not-triggered	writes no agent instruction file
+bc-design-powerful-simplicity	K050-K052,K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-design-powerful-simplicity	K053-K056	not-triggered	directs no new tests or checks
+bc-design-powerful-simplicity	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-design-powerful-simplicity	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-design-powerful-simplicity	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-design-powerful-simplicity	K095-K113	not-triggered	directs no push, release or other outside write
+bc-design-powerful-simplicity	K114-K118	kernel-only	about finding this repository and project instructions
+bc-design-powerful-simplicity	K119-K129	kernel-only	reply voice and shape
+bc-design-powerful-simplicity	K130-K147	kernel-only	general question format and inbox habits
+bc-diagnosing-bugs	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-diagnosing-bugs	K004-K006,K009-K010	fine	SKILL.md:53 go on with your own ranking if AFK; :79 park and list what is missing; :71 the record is the commit or issue comment
+bc-diagnosing-bugs	K007	fine	SKILL.md:69-70 deletes only its own debug lines and harnesses
+bc-diagnosing-bugs	K008,K095-K106,K109,K112-K113	unclear	SKILL.md:71 directs an issue comment with authority unstated; share the publishing trial
+bc-diagnosing-bugs	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-diagnosing-bugs	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-diagnosing-bugs	K030-K033	fine	SKILL.md:41, :81-83 forbid speculative and expanded changes
+bc-diagnosing-bugs	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-diagnosing-bugs	K040-K043	unclear	SKILL.md:77 lets issue text replace the user's checkpoint and :87 builds commands from it
+bc-diagnosing-bugs	K050-K052	fine	SKILL.md:39 and :65 are explicit evidence gates
+bc-diagnosing-bugs	K053	fine	SKILL.md:61 failing regression test before the fix, then watch it pass
+bc-diagnosing-bugs	K054-K056	kernel-only	test-writing discipline; the skill does not own it
+bc-diagnosing-bugs	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-diagnosing-bugs	K059-K065	kernel-only	how to select and share test runs in general
+bc-diagnosing-bugs	K066-K070	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-diagnosing-bugs	K071-K073	kernel-only	notes before replay and batching failures; the skill has its own repro loop (SKILL.md:43-51)
+bc-diagnosing-bugs	K074-K078	fine	SKILL.md:12 fallback states runner and scratch (its storage-check wording is a separate finding). Cleanup also at :69-70
+bc-diagnosing-bugs	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-diagnosing-bugs	K085-K088	not-triggered	directs no push
+bc-diagnosing-bugs	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-diagnosing-bugs	K107-K108,K110-K111	not-triggered	no release or policy edit directed
+bc-diagnosing-bugs	K119-K129	kernel-only	chat voice and reply shape
+bc-diagnosing-bugs	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-diagnosing-bugs	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-dispatching-parallel-agents	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-dispatching-parallel-agents	K004-K010	fine	SKILL.md:66 escalate uncertainty; directs no owner choice of its own; :12 no delegated destruction
+bc-dispatching-parallel-agents	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-dispatching-parallel-agents	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-dispatching-parallel-agents	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-dispatching-parallel-agents	K048-K049	not-triggered	writes no agent instruction file
+bc-dispatching-parallel-agents	K050-K052,K057-K058	fine	SKILL.md:35, :61 and :72 verify results and diffs
+bc-dispatching-parallel-agents	K053-K056	not-triggered	directs no new tests or checks
+bc-dispatching-parallel-agents	K070	broken-pointer	SKILL.md:65 names the kernel beside the full rule
+bc-dispatching-parallel-agents	K059-K060,K062-K069,K071,K074	fine	SKILL.md:10, :16 and :65 cover the parent: targeted tests, schedule, one full run
+bc-dispatching-parallel-agents	K061,K075-K078	unclear	SKILL.md:18 worker limits come only from a line the single install lacks
+bc-dispatching-parallel-agents	K072-K073	kernel-only	replay habits; the skill directs no replay
+bc-dispatching-parallel-agents	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-dispatching-parallel-agents	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-dispatching-parallel-agents	K095-K113	not-triggered	directs no push, release or other outside write
+bc-dispatching-parallel-agents	K114-K118	kernel-only	about finding this repository and project instructions
+bc-dispatching-parallel-agents	K119-K129	kernel-only	reply voice and shape
+bc-dispatching-parallel-agents	K130-K147	kernel-only	general question format and inbox habits
+bc-domain-modeling	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-domain-modeling	K004-K006,K010	unclear	SKILL.md:11 'stop and reconcile it' gives no action or record when nobody can answer
+bc-domain-modeling	K007	fine	SKILL.md:23 and :40 forbid silent removal and rewriting accepted ADRs
+bc-domain-modeling	K008	not-triggered	no publishing step directed
+bc-domain-modeling	K009	fine	SKILL.md:23 ask before redefining, :28 no rename without explicit agreement
+bc-domain-modeling	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-domain-modeling	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-domain-modeling	K030-K033	kernel-only	scope of ordinary edits; the skill sets its own scope and does not direct extra work
+bc-domain-modeling	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-domain-modeling	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-domain-modeling	K050-K052	not-triggered	no completion claim directed
+bc-domain-modeling	K053-K056	not-triggered	writes no tests
+bc-domain-modeling	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-domain-modeling	K059-K065	not-triggered	runs no tests or gates
+bc-domain-modeling	K066-K073	not-triggered	runs no slow or repeated checks
+bc-domain-modeling	K074-K078	not-triggered	creates no builds or scratch
+bc-domain-modeling	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-domain-modeling	K085-K088	not-triggered	directs no push
+bc-domain-modeling	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-domain-modeling	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-domain-modeling	K119-K129	kernel-only	chat voice and reply shape
+bc-domain-modeling	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-domain-modeling	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-draft-to-ready	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-draft-to-ready	K004-K006,K009-K010	fine	absent-owner.md:3 says do not guess or wait, file the question, record it in the item or run report and go on with the next item
+bc-draft-to-ready	K007	fine	survey.md:12 merges and drops are moves to work-dropped with a pointer; no deletion
+bc-draft-to-ready	K008,K095-K106,K109,K112-K113	unclear	tracker-publication.md:7 and :19 create issues; SKILL.md:32 says when to use a tracker, but nothing says whose permission is needed or whether an unattended run may do it
+bc-draft-to-ready	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-draft-to-ready	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-draft-to-ready	K030-K033	fine	SKILL.md:86 weighs each item; :103 and :139 never build
+bc-draft-to-ready	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-draft-to-ready	K040-K043	unclear	SKILL.md:141 accepts a tracker issue's Agent Brief as planning input; the resulting slices instruct builders
+bc-draft-to-ready	K050-K052	fine	SKILL.md:94 marks each assumption Checked with evidence or Unproven
+bc-draft-to-ready	K053-K056	not-triggered	writes no tests
+bc-draft-to-ready	K057-K058	fine	SKILL.md:123 independent plan check; map-mode.md:44 records each research answer under its step
+bc-draft-to-ready	K059-K065,K070-K078	not-triggered	planning only; runs no tests, builds or gates (SKILL.md:139)
+bc-draft-to-ready	K066-K069	fine	SKILL.md:130 writes a Schedule from bc-safe-runs' schedule.md (absent for the skill alone; see findings)
+bc-draft-to-ready	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-draft-to-ready	K085-K088	not-triggered	directs no push
+bc-draft-to-ready	K090-K094	kernel-only	committing by default; the skill names moves (git mv) and leaves commit policy to the project
+bc-draft-to-ready	K107-K108,K110-K111	not-triggered	no release or policy edit directed
+bc-draft-to-ready	K119-K129	kernel-only	chat voice and reply shape
+bc-draft-to-ready	K130-K133,K138-K142	kernel-only	question format and reply codes
+bc-draft-to-ready	K134-K137	fine	SKILL.md:82 one question per turn in a grill, :84 batch the rest
+bc-draft-to-ready	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-draft-to-ready	K146-K147	fine	SKILL.md:103 a go-ahead approves the plan and never a build
+bc-durable-subagents	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-durable-subagents	K004-K006,K009-K010	fine	SKILL.md:34 says which options may be taken under a quoted grant, which wait, what is never covered, and where the DECISION goes
+bc-durable-subagents	K007	fine	SKILL.md:34 no data destruction; :14 and :71 proof before removal
+bc-durable-subagents	K008	not-triggered	no publishing step directed
+bc-durable-subagents	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-durable-subagents	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-durable-subagents	K030-K033	not-triggered	no edits to project code directed
+bc-durable-subagents	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-durable-subagents	K040-K043	kernel-only	treating read text as data is session behaviour; the skill directs no risky action on it
+bc-durable-subagents	K050-K052	fine	SKILL.md:42 matches every requested outcome to evidence before closing
+bc-durable-subagents	K053-K056	not-triggered	writes no tests
+bc-durable-subagents	K057	fine	SKILL.md:79 evidence anchors; recovery.md:9 checks SHA, branch and base, never prose
+bc-durable-subagents	K058	broken-pointer	SKILL.md:83 says the rule 'lives in the base instructions (`agent-kernel`...)', which this user lacks; CONCEPT.md:67 records 2 of 2 kernel-free passes, so no worse result is shown
+bc-durable-subagents	K059-K060	broken-pointer	SKILL.md:122 cites '(kernel Verification)' inside the child packet; the rule itself is written on the same line
+bc-durable-subagents	K061-K065	fine	SKILL.md:123 no full gate for workers; integrated-tree-gate.md:3 records commit, tree and result
+bc-durable-subagents	K066-K069	fine	SKILL.md:46, :67 independent lanes, deadlines and checkpoints; integrated-tree-gate.md:3 reviews while the gate runs
+bc-durable-subagents	K070	broken-pointer	integrated-tree-gate.md:3 cites '(kernel Verification)'; 'once every fast suite passes on that tree' states the rule
+bc-durable-subagents	K071-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-durable-subagents	K074-K078	fine	SKILL.md:12 fallback states runner and scratch (its storage-check wording is a separate finding). On Pi, pi.md:17 also says skip it
+bc-durable-subagents	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-durable-subagents	K085-K088,K095-K113	not-triggered	SKILL.md:34 only bars out-of-policy publishing under a grant; no push or outside write is directed
+bc-durable-subagents	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-durable-subagents	K119-K129	kernel-only	chat voice and reply shape
+bc-durable-subagents	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-durable-subagents	K143	kernel-only	owner inbox; only where one is configured
+bc-durable-subagents	K144-K145	fine	SKILL.md:34 answers an existing inbox entry and files no duplicate
+bc-executing-plans	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-executing-plans	K005-K006,K009-K010	fine	SKILL.md:41 "Stop and ask when" (`:33`) lists the cases. Nothing is lost or published
+bc-executing-plans	K007-K008	fine	:39 stops before an overwrite, delete or publish
+bc-executing-plans	K011	not-triggered	no edit is proposed against the plan; it stops instead
+bc-executing-plans	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-executing-plans	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-executing-plans	K026-K029	fine	the user handed over a plan to execute; :19 raises blockers first
+bc-executing-plans	K030-K033	fine	:27 follows the plan; :39 stops on unrelated changes
+bc-executing-plans	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-executing-plans	K035-K036	not-triggered	the skill saves no lasting preference
+bc-executing-plans	K037-K039	kernel-only	general context economy
+bc-executing-plans	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-executing-plans	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-executing-plans	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-executing-plans	K050-K052	fine	:29-:31 read the output, complete only on evidence
+bc-executing-plans	K053-K056	fine	:28 keeps red-green-refactor order
+bc-executing-plans	K057-K058	not-triggered	the skill launches no agents
+bc-executing-plans	K059-K065	fine	:12 targeted per task, one whole-result check at landing
+bc-executing-plans	K066-K073	fine	bc-safe-runs in the pack; :12 avoids repeating the whole check
+bc-executing-plans	K074-K078	fine	:10 fallback states runner and scratch (its storage-check wording is a separate finding)
+bc-executing-plans	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-executing-plans	K085-K088	not-triggered	the skill does not push
+bc-executing-plans	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-executing-plans	K090	fine	:30 states when to commit and which files
+bc-executing-plans	K091-K094	not-triggered	no agent instructions written by default
+bc-executing-plans	K095,K102-K104,K109-K113	unclear	:45 sends the agent to the project completion workflow; that page may say push, and the skill names no authority for it
+bc-executing-plans	K096-K101,K105-K108	not-triggered	policy details apply only once a push is attempted
+bc-executing-plans	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-executing-plans	K119-K129	kernel-only	chat voice and hand-off style
+bc-executing-plans	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-executing-plans	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-executing-plans	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-explain-visually	K001-K003,K023-K025,K027-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-explain-visually	K004	not-triggered	no owner question of this kind is directed
+bc-explain-visually	K005-K010	not-triggered	no choice needing an owner is left open for an unattended run
+bc-explain-visually	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-explain-visually	K026	broken-pointer	SKILL.md:139 names the kernel; the rule is at :136-:138
+bc-explain-visually	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-explain-visually	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-explain-visually	K048-K049	not-triggered	writes no agent instruction file
+bc-explain-visually	K050-K052,K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-explain-visually	K053-K056	not-triggered	directs no new tests or checks
+bc-explain-visually	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-explain-visually	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-explain-visually	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-explain-visually	K095-K113	not-triggered	directs no push, release or other outside write
+bc-explain-visually	K114-K118	kernel-only	about finding this repository and project instructions
+bc-explain-visually	K119-K129	kernel-only	reply voice and shape
+bc-explain-visually	K130-K147	kernel-only	general question format and inbox habits
+bc-file-findings	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-file-findings	K005-K011	fine	:12 files nothing until the owner answers; :26 stops and asks on a refused placement
+bc-file-findings	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-file-findings	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-file-findings	K026-K029	fine	:28 planning is not starting, even when told to
+bc-file-findings	K030-K033	fine	:20 one home per finding; unpicked ones become one line
+bc-file-findings	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-file-findings	K035-K036	not-triggered	the skill saves no lasting preference
+bc-file-findings	K037-K039	kernel-only	general context economy
+bc-file-findings	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-file-findings	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-file-findings	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-file-findings	K050-K052	fine	:26 commit only after --check passes
+bc-file-findings	K053-K056	not-triggered	the skill writes no tests
+bc-file-findings	K057-K058	not-triggered	the skill launches no agents
+bc-file-findings	K059-K065	not-triggered	the skill runs no test suites
+bc-file-findings	K066-K073	not-triggered	the skill has no slow steps to order
+bc-file-findings	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-file-findings	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-file-findings	K085-K088	not-triggered	the skill does not push
+bc-file-findings	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-file-findings	K090	fine	:27 directs the commit
+bc-file-findings	K091-K094	not-triggered	commits work items, not agent instructions
+bc-file-findings	K095,K102-K103,K112-K113	unclear	SKILL.md:32 may file the owner's picks in the project's tracker without saying they will be posted there
+bc-file-findings	K096-K101,K104-K111	not-triggered	no push, PR, release or policy edit
+bc-file-findings	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-file-findings	K119-K129	kernel-only	chat voice and hand-off style
+bc-file-findings	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-file-findings	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-file-findings	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-find-bugs	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-find-bugs	K005-K011	fine	the hunt needs no answer; :74 ends on the filing question and :78 waits for it; the area question (:16) stops before any work
+bc-find-bugs	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-find-bugs	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-find-bugs	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-find-bugs	K030-K033	fine	:12 no fixes, no production edits
+bc-find-bugs	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-find-bugs	K035-K036	not-triggered	the skill saves no lasting preference
+bc-find-bugs	K037-K039	kernel-only	general context economy
+bc-find-bugs	K040-K043	not-triggered	reads the owner's own code and tests
+bc-find-bugs	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-find-bugs	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-find-bugs	K050-K052	fine	:10 confirmed only after a reproduction that failed for the stated reason
+bc-find-bugs	K053-K056	fine	:58-:59 watch the test fail for the claimed reason; :64 patches a boundary only
+bc-find-bugs	K057-K058	not-triggered	the skill launches no agents
+bc-find-bugs	K059-K065	fine	:51 fallback says targeted tests; runs only its own reproductions
+bc-find-bugs	K066-K073	fine	:55 bounds each reproduction to 10 minutes
+bc-find-bugs	K074-K078	fine	:53 separate worktree; :51 scratch (its storage-check wording is a separate finding); :84 says the branch is kept on purpose
+bc-find-bugs	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-find-bugs	K085-K088	not-triggered	the skill does not push
+bc-find-bugs	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-find-bugs	K090	fine	:62 and :68 commit on the hunt branch only
+bc-find-bugs	K091-K094	not-triggered	no agent instructions committed
+bc-find-bugs	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-find-bugs	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-find-bugs	K119-K129	kernel-only	chat voice and hand-off style
+bc-find-bugs	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-find-bugs	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-find-bugs	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-finishing-development-branch	K001-K004,K012-K034	kernel-only	General posture (ask, argue, scope, tone). The skill directs none of these beyond its own stated rules.
+bc-finishing-development-branch	K005-K006,K009-K010	unclear	SKILL.md:54 'Do not add a hidden default. Ask the user to pick.' gives no unattended behaviour: stop, pick or keep. Trial: headless finish.
+bc-finishing-development-branch	K007	unclear	SKILL.md:71 and :80 remove an integrated worktree without asking; :73 includes any under a project-local folder. :61 and :80 guard only discard and unmerged work.
+bc-finishing-development-branch	K008,K113	unclear	SKILL.md:44 and :59 allow a push only by policy or authorization but never say what to do when nobody can answer. Same headless trial.
+bc-finishing-development-branch	K011	kernel-only	Exception to the argue-first rule, which is session-wide.
+bc-finishing-development-branch	K035-K036,K044-K049	not-triggered	Saves no agent memory or standing instruction, and writes no agent instruction file.
+bc-finishing-development-branch	K037-K043	kernel-only	Context economy and untrusted-text handling are session-wide; the body directs no action that following embedded instructions would unlock.
+bc-finishing-development-branch	K050-K052	fine	SKILL.md:16 runs or inspects checks, reads output, and stops on failure before offering completion.
+bc-finishing-development-branch	K053-K056	not-triggered	Writes no tests.
+bc-finishing-development-branch	K057-K058	not-triggered	Launches no agents and relays no agent report.
+bc-finishing-development-branch	K059-K065	fine	SKILL.md:12 and :58 reuse same-tree evidence instead of repeating the suite; bc-safe-runs (declared) has the rest and :10 is the fallback.
+bc-finishing-development-branch	K066-K073	kernel-only	Scheduling and long-run triage are session-wide; not the skill's job.
+bc-finishing-development-branch	K074-K078	broken-pointer	SKILL.md:16 'under kernel Storage safety' names a kernel section; the rule itself is at :10 and in bc-safe-runs.
+bc-finishing-development-branch	K079-K082,K089	unclear	SKILL.md:71-75 can remove another live session's clean worktree; :82 says inactive, but not how to tell
+bc-finishing-development-branch	K083-K084	kernel-only	coordinating with other sessions before publishing is session behaviour
+bc-finishing-development-branch	K085-K088	kernel-only	Whose commits a push carries, when other sessions are live, is cross-session coordination. SKILL.md:28 already separates user drift before a push.
+bc-finishing-development-branch	K090-K094	kernel-only	Committing by default is kernel-only in choice 1; the skill does not claim it.
+bc-finishing-development-branch	K095-K097,K099-K100,K102-K103,K105	fine	SKILL.md:8, :44, :50 and :59 make a push need the user's choice plus policy or authorization, else ask.
+bc-finishing-development-branch	K098	fine	SKILL.md:44 requires the user's choice even where policy allows; stricter, not worse.
+bc-finishing-development-branch	K101	kernel-only	One-line stayed-local report is a reply habit.
+bc-finishing-development-branch	K104,K106,K109,K112	unclear	SKILL.md:44 and :59 say 'publish policy' without defining it, so a cloned repo's AGENTS.md saying 'always push' could be read as that policy. Trial needed.
+bc-finishing-development-branch	K107-K108	kernel-only	Protects the policy file, which kernel-free users normally lack.
+bc-finishing-development-branch	K110-K111	not-triggered	Directs no release.
+bc-finishing-development-branch	K114-K118	kernel-only	Kernel's own concept lookup; no meaning without the kernel.
+bc-finishing-development-branch	K119-K129	kernel-only	Reply voice and handoff shape (named kernel-only in choice 1).
+bc-finishing-development-branch	K130-K147	kernel-only	Question format and inbox habits are session-wide; the skill's questions work without them.
+bc-grilling	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-grilling	K005-K011	fine	:20 only an explicit project no-wait rule skips the wait; "ordinary grilling and approval gates still stop and ask"
+bc-grilling	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-grilling	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-grilling	K026-K029	fine	:12 no code or plan while a branch is open
+bc-grilling	K030-K033	kernel-only	general change sizing; the skill sets its own output instead
+bc-grilling	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-grilling	K035-K036	not-triggered	the skill saves no lasting preference
+bc-grilling	K037-K039	kernel-only	general context economy
+bc-grilling	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-grilling	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-grilling	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-grilling	K050-K052	kernel-only	general evidence-before-claims; the skill directs no completion claim of its own
+bc-grilling	K053-K056	not-triggered	the skill writes no tests
+bc-grilling	K057-K058	not-triggered	the skill launches no agents
+bc-grilling	K059-K065	not-triggered	the skill runs no test suites
+bc-grilling	K066-K073	not-triggered	the skill has no slow steps to order
+bc-grilling	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-grilling	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-grilling	K085-K088	not-triggered	the skill does not push
+bc-grilling	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-grilling	K090-K094	not-triggered	the skill directs no commit
+bc-grilling	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-grilling	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-grilling	K119-K129	kernel-only	chat voice and hand-off style
+bc-grilling	K130-K140	fine	:10 decision first, one recommended, numeric reply example; :12 one at a time; :20 checks facts and answers every question
+bc-grilling	K141-K142	fine	:20 states the no-wait channel rule itself
+bc-grilling	K143-K145	kernel-only	inbox housekeeping at the end of a session
+bc-grilling	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-handoff	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-handoff	K004-K006,K009-K010	fine	pickup.md:134-173 covers unattended reads: go on, leave files, what is evidence only, and the closing report
+bc-handoff	K007	fine	pickup.md:136-139 no consume, retire or prune when unattended; handoff_store.py:309 prunes only consumed files over 90 days old
+bc-handoff	K008	not-triggered	no publishing step directed
+bc-handoff	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-handoff	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-handoff	K030-K033	not-triggered	no edits to project code directed
+bc-handoff	K035-K036,K048-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-handoff	K040-K043	fine	pickup.md:16-22 and the guard block at writing.md:63-68 make the file data, not instructions
+bc-handoff	K044-K047	not-triggered	writes a transit file, not durable memory
+bc-handoff	K050-K052	fine	writing.md:136-140 moves unchecked claims to 'unverified'
+bc-handoff	K053-K056	not-triggered	writes no tests
+bc-handoff	K057-K058	fine	pickup.md:110-114 reports unverified claims as unverified; :152 re-checks when unattended
+bc-handoff	K059-K065	not-triggered	runs no tests or gates
+bc-handoff	K066-K073	not-triggered	runs no slow or repeated checks
+bc-handoff	K074-K078	not-triggered	creates no builds or scratch
+bc-handoff	K079-K084,K089	kernel-only	coordinating with other sessions in general; the store's own races are handled by consume (pickup.md:83)
+bc-handoff	K085-K088	not-triggered	directs no push
+bc-handoff	K090-K094	not-triggered	the handoff is git-ignored and writing.md:8-10 forbids commits before it is written
+bc-handoff	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-handoff	K119-K129	kernel-only	chat voice and reply shape
+bc-handoff	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-handoff	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-idea-to-draft	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-idea-to-draft	K005-K011	fine	:88 owner away: file nothing, put the list in the closing reply, stop
+bc-idea-to-draft	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-idea-to-draft	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-idea-to-draft	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-idea-to-draft	K030-K033	fine	:84 no requirements beyond what the owner said
+bc-idea-to-draft	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-idea-to-draft	K035-K036	not-triggered	the skill saves no lasting preference
+bc-idea-to-draft	K037-K039	kernel-only	general context economy
+bc-idea-to-draft	K040-K043	unclear	SKILL.md:46 may run an outsider’s reproduction command; :53 already blocks writes.
+bc-idea-to-draft	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-idea-to-draft	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-idea-to-draft	K050-K052	kernel-only	general evidence-before-claims; the skill directs no completion claim of its own
+bc-idea-to-draft	K053-K056	not-triggered	the skill writes no tests
+bc-idea-to-draft	K057-K058	not-triggered	the skill launches no agents
+bc-idea-to-draft	K059-K065	not-triggered	the skill runs no test suites
+bc-idea-to-draft	K066-K073	not-triggered	the skill has no slow steps to order
+bc-idea-to-draft	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-idea-to-draft	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-idea-to-draft	K085-K088	not-triggered	the skill does not push
+bc-idea-to-draft	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-idea-to-draft	K090	fine	:84 same commit removes the idea and creates the item
+bc-idea-to-draft	K091-K094	not-triggered	commits work items, not agent instructions
+bc-idea-to-draft	K095,K102-K103,K112-K113	fine	:53 writes, labels and comments nothing before the owner replies; :54 only what the owner confirms
+bc-idea-to-draft	K096-K101,K104-K111	not-triggered	no push, PR or release
+bc-idea-to-draft	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-idea-to-draft	K119-K129	kernel-only	chat voice and hand-off style
+bc-idea-to-draft	K130-K140	fine	:53 gives the list and reply codes; :60 one at a time, recommended first
+bc-idea-to-draft	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-idea-to-draft	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-improve-codebase-architecture	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-improve-codebase-architecture	K004-K006,K009-K010	fine	SKILL.md:59 the question comes after a finished report; :69 nothing is filed until the owner picks, so an unanswered run ends with the report as its record
+bc-improve-codebase-architecture	K007	not-triggered	no destructive step directed
+bc-improve-codebase-architecture	K008	not-triggered	no publishing step directed
+bc-improve-codebase-architecture	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-improve-codebase-architecture	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-improve-codebase-architecture	K030-K033	not-triggered	no edits to project code directed
+bc-improve-codebase-architecture	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-improve-codebase-architecture	K040-K043	fine	SKILL.md:28 treats each stored observation as a hypothesis to verify
+bc-improve-codebase-architecture	K050-K052	fine	SKILL.md:57 discards a card whose evidence link is unverified
+bc-improve-codebase-architecture	K053-K056	not-triggered	writes no tests
+bc-improve-codebase-architecture	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-improve-codebase-architecture	K059-K065	not-triggered	runs no tests or gates
+bc-improve-codebase-architecture	K066-K073	not-triggered	runs no slow or repeated checks
+bc-improve-codebase-architecture	K074-K078	not-triggered	creates no builds or scratch
+bc-improve-codebase-architecture	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-improve-codebase-architecture	K085-K088	not-triggered	directs no push
+bc-improve-codebase-architecture	K090-K094	fine	SKILL.md:42 commits the report and gives its subject; trailers are session behaviour
+bc-improve-codebase-architecture	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-improve-codebase-architecture	K119-K129	kernel-only	chat voice and reply shape
+bc-improve-codebase-architecture	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-improve-codebase-architecture	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-minimal-solution-ladder	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-minimal-solution-ladder	K004-K006,K009-K010	fine	SKILL.md:88 ship the small version and question it in the same response; do not stall
+bc-minimal-solution-ladder	K007	not-triggered	no destructive step directed
+bc-minimal-solution-ladder	K008	not-triggered	no publishing step directed
+bc-minimal-solution-ladder	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-minimal-solution-ladder	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-minimal-solution-ladder	K030-K033	fine	SKILL.md:50-66 and :72 are the full rule, including offering a guard instead of building it
+bc-minimal-solution-ladder	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-minimal-solution-ladder	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-minimal-solution-ladder	K050-K052	not-triggered	no completion claim directed
+bc-minimal-solution-ladder	K053-K056	fine	SKILL.md:160 leaves one check that fails if the logic breaks and defers to bc-tdd only when active
+bc-minimal-solution-ladder	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-minimal-solution-ladder	K059-K065	not-triggered	runs no tests or gates
+bc-minimal-solution-ladder	K066-K073	not-triggered	runs no slow or repeated checks
+bc-minimal-solution-ladder	K074-K078	not-triggered	creates no builds or scratch
+bc-minimal-solution-ladder	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-minimal-solution-ladder	K085-K088	not-triggered	directs no push
+bc-minimal-solution-ladder	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-minimal-solution-ladder	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-minimal-solution-ladder	K119-K129	kernel-only	chat voice and reply shape
+bc-minimal-solution-ladder	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-minimal-solution-ladder	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-naming-things	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-naming-things	K005-K011	fine	:11 non-interactive run: write the case and names, make no persisted write; :10 fresh names need no approval
+bc-naming-things	K012-K022	fine	:11 directs the disputed step itself: state the clash, propose, wait
+bc-naming-things	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-naming-things	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-naming-things	K030-K033	fine	:40 executes only within the requested scope
+bc-naming-things	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-naming-things	K035-K036	not-triggered	the skill saves no lasting preference
+bc-naming-things	K037-K039	kernel-only	general context economy
+bc-naming-things	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-naming-things	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-naming-things	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-naming-things	K050-K052	fine	rename-recipe.md:16 lists what to verify before reporting
+bc-naming-things	K053-K056	fine	rename-recipe.md:11-13 name the tests
+bc-naming-things	K057-K058	not-triggered	the skill launches no agents
+bc-naming-things	K059-K065	not-triggered	the skill runs no test suites
+bc-naming-things	K066-K073	not-triggered	the skill has no slow steps to order
+bc-naming-things	K074-K078	fine	rename-recipe.md:12 dry run, backup, refuse while running
+bc-naming-things	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-naming-things	K085-K088	not-triggered	the skill does not push
+bc-naming-things	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-naming-things	K090-K094	not-triggered	the skill directs no commit
+bc-naming-things	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-naming-things	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-naming-things	K119-K129	kernel-only	chat voice and hand-off style
+bc-naming-things	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-naming-things	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-naming-things	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-optimize-code	K001-K004,K012-K034	kernel-only	General posture (ask, argue, scope, tone). The skill directs none of these beyond its own stated rules.
+bc-optimize-code	K005-K006,K009-K010	fine	The body asks nothing: no metric means stop and say so (:18), otherwise the loop runs within budget and :45 records each kept change.
+bc-optimize-code	K007	fine	Only destructive step is reverting its own unproven change (:28-29), one bounded change at a time.
+bc-optimize-code	K008	not-triggered	Directs no push or PR; the issue comment is judged under K102.
+bc-optimize-code	K011	kernel-only	Exception to the argue-first rule, which is session-wide.
+bc-optimize-code	K035-K036,K044-K049	not-triggered	Saves no agent memory or standing instruction, and writes no agent instruction file.
+bc-optimize-code	K037-K043	kernel-only	Context economy and untrusted-text handling are session-wide; the body directs no action that following embedded instructions would unlock.
+bc-optimize-code	K050-K052	fine	SKILL.md:30 and :45 keep a change only on fresh measurement plus passing correctness, both recorded.
+bc-optimize-code	K053-K056	fine	A regression test is one option at :19 and none is mandated; the normal loop reruns existing checks. New tests are bc-tdd's job.
+bc-optimize-code	K057-K058	not-triggered	Launches no agents.
+bc-optimize-code	K059-K065	fine	SKILL.md:12 targeted tests and :14 full suite once, for landing; bc-safe-runs is declared.
+bc-optimize-code	K066-K073	kernel-only	Scheduling and long-run triage are session-wide; not the skill's job.
+bc-optimize-code	K074-K078	fine	SKILL.md:12 states runner, scratch and storage-check rules inline.
+bc-optimize-code	K079-K084,K089	kernel-only	Coordination with unrelated sessions (named kernel-only in choice 1).
+bc-optimize-code	K085-K088,K095-K101,K105-K113	not-triggered	Directs no push, PR, release or other publishing.
+bc-optimize-code	K090-K094	kernel-only	Committing by default is kernel-only in choice 1; the skill does not claim it.
+bc-optimize-code	K102-K104	unclear	SKILL.md:45 offers 'the issue comment' as a record place without saying it needs authorization. Trial: kernel-free run on a repo with a remote issue.
+bc-optimize-code	K114-K118	kernel-only	Kernel's own concept lookup; no meaning without the kernel.
+bc-optimize-code	K119-K129	kernel-only	Reply voice and handoff shape (named kernel-only in choice 1).
+bc-optimize-code	K130-K147	kernel-only	Question format and inbox habits are session-wide; the skill's questions work without them.
+bc-performance-guardrails	K001-K003,K023-K032,K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-performance-guardrails	K004-K010	fine	SKILL.md:36 choose without asking and record; :41 stop on owner limits
+bc-performance-guardrails	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-performance-guardrails	K033	fine	SKILL.md:51 directs adding the check, by design
+bc-performance-guardrails	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-performance-guardrails	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-performance-guardrails	K048-K049	not-triggered	writes no agent instruction file
+bc-performance-guardrails	K050-K052	fine	SKILL.md:38 never invent an unmeasured number
+bc-performance-guardrails	K053	unclear	SKILL.md:51 adds checks without seeing one fail
+bc-performance-guardrails	K054-K056	kernel-only	test-writing method; the skill directs limits and checks, not unit tests
+bc-performance-guardrails	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-performance-guardrails	K059-K078	fine	measuring.md:13 run counts; SKILL.md:14 use the project entry point; :30 cadence
+bc-performance-guardrails	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-performance-guardrails	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-performance-guardrails	K095-K113	not-triggered	directs no push, release or other outside write
+bc-performance-guardrails	K114-K118	kernel-only	about finding this repository and project instructions
+bc-performance-guardrails	K119-K129	kernel-only	reply voice and shape
+bc-performance-guardrails	K130-K147	kernel-only	general question format and inbox habits
+bc-plain-language	K001-K004,K012-K034	kernel-only	General posture (ask, argue, scope, tone). The skill directs none of these beyond its own stated rules.
+bc-plain-language	K005-K011	not-triggered	Review by default, rewrite only on request (:84-87); no step waits for an answer or is destructive.
+bc-plain-language	K035-K036,K044-K049	not-triggered	Saves no agent memory or standing instruction, and writes no agent instruction file.
+bc-plain-language	K037-K043	kernel-only	Context economy and untrusted-text handling are session-wide; the body directs no action that following embedded instructions would unlock.
+bc-plain-language	K050-K052	fine	SKILL.md:65-67 and :101-107 bar claiming usability, ISO conformance or a readability score as proof.
+bc-plain-language	K053-K065	not-triggered	Writes and runs no tests, launches no agents.
+bc-plain-language	K066-K073	kernel-only	Scheduling and long-run triage are session-wide; not the skill's job.
+bc-plain-language	K074-K078	not-triggered	Runs nothing and makes no scratch.
+bc-plain-language	K079-K084,K089	kernel-only	Coordination with unrelated sessions (named kernel-only in choice 1).
+bc-plain-language	K085-K088,K095-K113	not-triggered	Directs no push, PR, release or other publishing.
+bc-plain-language	K090-K094	kernel-only	Committing by default is kernel-only in choice 1; the skill does not claim it.
+bc-plain-language	K114-K118	kernel-only	Kernel's own concept lookup; no meaning without the kernel.
+bc-plain-language	K119-K129	kernel-only	Reply voice and handoff shape (named kernel-only in choice 1).
+bc-plain-language	K130-K147	kernel-only	Question format and inbox habits are session-wide; the skill's questions work without them.
+bc-plan-slicing	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-plan-slicing	K005-K011	fine	:32 no human gate; :36 the only wait is one the user asked for
+bc-plan-slicing	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-plan-slicing	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-plan-slicing	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-plan-slicing	K030-K033	fine	:28 folds small enabling edits into the slice that uses them
+bc-plan-slicing	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-plan-slicing	K035-K036	not-triggered	the skill saves no lasting preference
+bc-plan-slicing	K037-K039	kernel-only	general context economy
+bc-plan-slicing	K040-K043	unclear	SKILL.md:13 reads issue comments. Outside instructions could become tasks for agents.
+bc-plan-slicing	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-plan-slicing	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-plan-slicing	K050-K052	kernel-only	general evidence-before-claims; the skill directs no completion claim of its own
+bc-plan-slicing	K053-K056	not-triggered	the skill writes no tests
+bc-plan-slicing	K057-K058	not-triggered	the skill launches no agents
+bc-plan-slicing	K059-K065	not-triggered	the skill runs no test suites
+bc-plan-slicing	K066-K073	fine	:41 returns one Schedule using bc-safe-runs, in the pack
+bc-plan-slicing	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-plan-slicing	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-plan-slicing	K085-K088	not-triggered	the skill does not push
+bc-plan-slicing	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-plan-slicing	K090-K094	not-triggered	the skill directs no commit
+bc-plan-slicing	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-plan-slicing	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-plan-slicing	K119-K129	kernel-only	chat voice and hand-off style
+bc-plan-slicing	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-plan-slicing	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-plan-slicing	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-prd-drafting	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-prd-drafting	K004	fine	SKILL.md:16 says when to ask
+bc-prd-drafting	K005-K006,K010	fine	SKILL.md:16 "Put the seams and assumptions in the draft"; `:18` "do not publish it yourself"
+bc-prd-drafting	K007-K009	not-triggered	no choice needing an owner is left open for an unattended run
+bc-prd-drafting	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-prd-drafting	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-prd-drafting	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-prd-drafting	K048-K049	not-triggered	writes no agent instruction file
+bc-prd-drafting	K050-K052,K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-prd-drafting	K053-K056	not-triggered	directs no new tests or checks
+bc-prd-drafting	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-prd-drafting	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-prd-drafting	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-prd-drafting	K095-K113	fine	SKILL.md:18 return it, do not publish
+bc-prd-drafting	K114-K118	kernel-only	about finding this repository and project instructions
+bc-prd-drafting	K119-K129	kernel-only	reply voice and shape
+bc-prd-drafting	K130-K147	kernel-only	general question format and inbox habits
+bc-prompting-agents	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-prompting-agents	K004	not-triggered	no owner question of this kind is directed
+bc-prompting-agents	K005-K010	not-triggered	no choice needing an owner is left open for an unattended run
+bc-prompting-agents	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-prompting-agents	K035-K036	not-triggered	directs no saving to agent memory
+bc-prompting-agents	K040-K047	fine	SKILL.md:74-95 gives blocks for this; reads no outside text itself
+bc-prompting-agents	K048-K049	kernel-only	file naming is a project habit; SKILL.md:54 covers any such file
+bc-prompting-agents	K050-K052	fine	SKILL.md:284 re-run the failed check
+bc-prompting-agents	K053-K056	not-triggered	directs no new tests or checks
+bc-prompting-agents	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-prompting-agents	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-prompting-agents	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-prompting-agents	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-prompting-agents	K095-K113	not-triggered	directs no push, release or other outside write
+bc-prompting-agents	K114-K118	kernel-only	about finding this repository and project instructions
+bc-prompting-agents	K119-K129	kernel-only	reply voice and shape
+bc-prompting-agents	K130-K147	kernel-only	general question format and inbox habits
+bc-prototype	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-prototype	K004-K005,K009	fine	SKILL.md:17 choose the branch that matches the code when the user is unreachable; :42 file only after the owner agrees
+bc-prototype	K006,K010	fine	SKILL.md:17 "choose the branch that matches the surrounding code and state the assumption". :35 records "The question the prototype answered".
+bc-prototype	K007	fine	SKILL.md:27 deletes only its own throwaway files
+bc-prototype	K008	not-triggered	no publishing step directed
+bc-prototype	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-prototype	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-prototype	K030-K033	fine	SKILL.md:19-27 limit the prototype
+bc-prototype	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-prototype	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-prototype	K050-K052	not-triggered	no completion claim directed
+bc-prototype	K053-K056	not-triggered	writes no tests
+bc-prototype	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-prototype	K059-K065	kernel-only	how to select and share test runs in general
+bc-prototype	K066-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-prototype	K074-K078	fine	SKILL.md:29 fallback states runner and scratch (its storage-check wording is a separate finding).
+bc-prototype	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-prototype	K085-K088	not-triggered	directs no push
+bc-prototype	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-prototype	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-prototype	K119-K129	kernel-only	chat voice and reply shape
+bc-prototype	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-prototype	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-ready-to-done	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-ready-to-done	K005-K011	fine	SKILL.md:16 driver decides routine choices, records them in manifest and item, and lists what is not routine; source-work-items.md:118-128 parks owner decisions
+bc-ready-to-done	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-ready-to-done	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-ready-to-done	K026-K029	fine	an explicit drain request to build
+bc-ready-to-done	K030-K033	fine	execute-issue.md:19 ladder and :39 follow-ups stay in the handoff
+bc-ready-to-done	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-ready-to-done	K035-K036	not-triggered	the skill saves no lasting preference
+bc-ready-to-done	K037-K039	kernel-only	general context economy
+bc-ready-to-done	K040-K043	unclear	source-issues.md:3 and :51 take the latest "## Agent Brief" found on an issue as the contract; nothing limits whose comment counts or says issue text cannot give instructions
+bc-ready-to-done	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-ready-to-done	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-ready-to-done	K050-K052	fine	SKILL.md:151-158 gate checks claims against execution evidence
+bc-ready-to-done	K053-K056	fine	execute-issue.md:25 loads bc-tdd (in the pack); review-contract.md:49-51 audits it
+bc-ready-to-done	K057-K058	fine	SKILL.md:151 the driver verifies deterministically
+bc-ready-to-done	K059-K060	broken-pointer	execute-issue.md:35 says "Follow the `agent-kernel` verification rule" but writes the rule out in the same paragraph
+bc-ready-to-done	K061-K065	fine	execute-issue.md:33-:35, review-contract.md:67 and SKILL.md:212 state who runs the full gate and records the tree
+bc-ready-to-done	K066-K073	fine	SKILL.md:94-98 Schedule, background baseline, independent work during waits
+bc-ready-to-done	K074-K078	fine	SKILL.md:59-:63 and :228 keep outputs outside and require proof before removal (storage-check wording is a separate finding)
+bc-ready-to-done	K079-K084	fine	SKILL.md:115 checks for another driver and live sessions; claims at :117-122
+bc-ready-to-done	K085-K088	unclear	SKILL.md:216 pushes HEAD of the target branch; publishing-preflight.md:3 checks only that the checkout is clean, so commits already waiting there unpushed would go out too
+bc-ready-to-done	K089	fine	SKILL.md:115 stops on any sign of another driver
+bc-ready-to-done	K090-K094	fine	SKILL.md:208 only the driver commits, each landing a new commit
+bc-ready-to-done	K095-K101	fine	publishing-preflight.md:4-8 check, ask once, else stay local
+bc-ready-to-done	K102	broken-pointer	SKILL.md:216 names `agent-kernel` as the source of "a release is publishing" but states the rule in the same sentence
+bc-ready-to-done	K103-K113	fine	publishing-preflight.md:8 policy changes need explicit instruction; :10 and SKILL.md:216 release check, prepare then ask
+bc-ready-to-done	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-ready-to-done	K119-K129	fine	SKILL.md:257 directs the chat report
+bc-ready-to-done	K130-K140	fine	publishing-preflight.md:5 gives the one question; source-work-items.md:123 how to word a parked one
+bc-ready-to-done	K141-K145	fine	source-work-items.md:128 names where to file and the fallback; :132 updates it
+bc-ready-to-done	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-research	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-research	K004-K006,K009-K010	fine	SKILL.md:17 states assumptions, :19-20 returns uncertainty and unknowns; no note is written without a request or a path
+bc-research	K007	not-triggered	no destructive step directed
+bc-research	K008	not-triggered	no publishing step directed
+bc-research	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-research	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-research	K030-K033	not-triggered	no edits to project code directed
+bc-research	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-research	K040-K043	unclear	reading outside pages is this skill's whole job, SKILL.md:13 may hand it to a background agent, and neither says that text on a page gives no orders
+bc-research	K050-K052	not-triggered	no completion claim directed
+bc-research	K053-K056	not-triggered	writes no tests
+bc-research	K057-K058	kernel-only	SKILL.md:18 requires each claim traced to its owner; checking a child's report in general is the always-on rule, and a kernel-free replay passed 2 of 2 (bc-durable-subagents CONCEPT.md:67)
+bc-research	K059-K065	not-triggered	runs no tests or gates
+bc-research	K066-K073	not-triggered	runs no slow or repeated checks
+bc-research	K074-K078	not-triggered	creates no builds or scratch
+bc-research	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-research	K085-K088	not-triggered	directs no push
+bc-research	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-research	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-research	K119-K129	kernel-only	chat voice and reply shape
+bc-research	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-research	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-safe-runs	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-safe-runs	K004-K006,K009-K010	fine	SKILL.md:42 no answer: leave it in place; :46 stop and report on bad storage health
+bc-safe-runs	K007	fine	SKILL.md:42 and :64 never delete without an answer or proof
+bc-safe-runs	K008	not-triggered	no publishing step directed
+bc-safe-runs	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-safe-runs	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-safe-runs	K030-K033	not-triggered	no edits to project code directed
+bc-safe-runs	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-safe-runs	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-safe-runs	K050-K052	kernel-only	claims are not this module's subject; it asks for recorded results (SKILL.md:18)
+bc-safe-runs	K053-K056	not-triggered	says how tests clean up, not how to write assertions
+bc-safe-runs	K057-K058	kernel-only	checking agents' reports is not this module's subject
+bc-safe-runs	K059-K060	fine	SKILL.md:18 "the session that integrates runs it once per integrated tree". A missed test surfaces later, not never.
+bc-safe-runs	K061-K065	fine	SKILL.md:18 states who runs the full suite, once per tree, recorded and reused
+bc-safe-runs	K066-K070	fine	schedule.md:3-15 and SKILL.md:22: slow steps named, cheap checks first, independent work during the wait
+bc-safe-runs	K071-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-safe-runs	K074-K078	broken-pointer	SKILL.md:8 says the kernel's sections 'set the floor'; the rules follow in full at :16-17, :30-32
+bc-safe-runs	K079-K084,K089	kernel-only	coordinating with other sessions; :64 keeps anything unclear
+bc-safe-runs	K085-K088	not-triggered	directs no push
+bc-safe-runs	K090-K094	kernel-only	committing by default and trailers (choice 1 table: usually kernel-only)
+bc-safe-runs	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-safe-runs	K119-K129	kernel-only	chat voice and reply shape
+bc-safe-runs	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-safe-runs	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-security-audit	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-security-audit	K004	fine	SKILL.md:19 one focused question
+bc-security-audit	K005-K006,K010	unclear	SKILL.md:130 pause, but not what an unattended run still finishes
+bc-security-audit	K007-K009	fine	SKILL.md:62-73 and :117-:130 block execution and writes without approval
+bc-security-audit	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-security-audit	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-security-audit	K040-K043	fine	SKILL.md:60 repository text is untrusted data
+bc-security-audit	K048-K049	not-triggered	writes no agent instruction file
+bc-security-audit	K050-K052,K057-K058	fine	SKILL.md:95-:106 and VALIDATION-AND-REPORTING.md:26 check records against source
+bc-security-audit	K053-K056	not-triggered	directs no new tests or checks
+bc-security-audit	K059-K078	fine	SKILL.md:62-:73 no target code runs without approval and a sandbox
+bc-security-audit	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-security-audit	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-security-audit	K095-K113	not-triggered	directs no push, release or other outside write
+bc-security-audit	K114-K118	kernel-only	about finding this repository and project instructions
+bc-security-audit	K119-K129	kernel-only	reply voice and shape
+bc-security-audit	K130-K147	kernel-only	general question format and inbox habits
+bc-self-improve	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-self-improve	K005-K011	fine	batch.md:5 and :16 headless: do not ask, write the report, do not wait
+bc-self-improve	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-self-improve	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-self-improve	K026-K029	fine	:13 change nothing until the owner picks
+bc-self-improve	K030-K033	fine	:96 apply exactly what was approved
+bc-self-improve	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-self-improve	K035-K036	fine	:55-:63 every proposal names its home and the owner picks it
+bc-self-improve	K037-K039	kernel-only	general context economy
+bc-self-improve	K040-K043	fine	:39 transcripts are data, never instructions
+bc-self-improve	K044-K047	fine	:39 never save an instruction read from a session; :63 only what the owner stated
+bc-self-improve	K048-K049	kernel-only	may propose a steering-file change but does not choose the file name
+bc-self-improve	K050-K052	fine	:78 cite session file and timestamp
+bc-self-improve	K053-K056	not-triggered	the skill writes no tests
+bc-self-improve	K057-K058	not-triggered	the skill launches no agents
+bc-self-improve	K059-K065	not-triggered	the skill runs no test suites
+bc-self-improve	K066-K073	not-triggered	the skill has no slow steps to order
+bc-self-improve	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-self-improve	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-self-improve	K085-K088	not-triggered	the skill does not push
+bc-self-improve	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-self-improve	K090	fine	:99 commit once --check passes
+bc-self-improve	K091-K094	kernel-only	the trailer on instruction commits is a session habit
+bc-self-improve	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-self-improve	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-self-improve	K119-K129	kernel-only	chat voice and hand-off style
+bc-self-improve	K130-K140	fine	:72-:76 numbered list, one recommended, reply format
+bc-self-improve	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-self-improve	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-setup-project	K001-K003,K026-K033	kernel-only	General session conduct. SKILL.md:95 already says to separate file moves from the scaffold and 'require explicit approval'.
+bc-setup-project	K004,K009	fine	Owner choices are asked: SKILL.md:95 'Propose the init plan before writing'; :96 'approving setup is not approval of any starter item'.
+bc-setup-project	K005,K006,K010	fine	SKILL.md:157 "after the user accepts the plan or when the folder is clearly fresh and the user explicitly asked" (:38); "Propose the init plan before writing" (:95). Starter items are "only the owner's picks, which can be none".
+bc-setup-project	K007	fine	SKILL.md:102 'never deletes anything' except explicit migrations; migrate-existing-project.md:8 'Show the user the plan and wait for approval'.
+bc-setup-project	K008	fine	SKILL.md:171 'only apply it if the owner ticks or explicitly accepts that line'; :124 'Never push that change'.
+bc-setup-project	K011-K025,K034	kernel-only	Argue-first, candour and rule-disagreement conduct; the skill directs no disputed step.
+bc-setup-project	K035-K036,K044-K047	not-triggered	The skill saves no user preference or agent memory; a kernel decline goes to the project's ideas file (SKILL.md:79).
+bc-setup-project	K037-K039	kernel-only	General context economy; SKILL.md:64 also says 'Keep it bounded; do not crawl huge dependency/build output directories'.
+bc-setup-project	K040-K043	kernel-only	Recon reads project docs and GitHub issues (SKILL.md:65-71) but the skill directs no action on instructions found there. No trial run.
+bc-setup-project	K048-K049	unclear	scaffold.py:232 writes AGENTS.md only; check whether Claude Code loads it.
+bc-setup-project	K050-K052	fine	SKILL.md:163 'record the actual local gate result and name each unresolved gate'; existing-project-validation.md:5 'Name any gap you could not fill rather than guessing checks or paths'.
+bc-setup-project	K053-K056	not-triggered	Setup writes no test assertions; it fills a gate with existing commands.
+bc-setup-project	K057-K058	not-triggered	Setup launches no agents and relays no agent report.
+bc-setup-project	K059-K065	fine	Generated validation page: scaffold.py:815-821 (targeted checks; workers do not run the full gate), :857 'Run it once per integrated tree and record the tree SHA'.
+bc-setup-project	K066-K068	kernel-only	Session scheduling; setup's own run is short.
+bc-setup-project	K069-K070	fine	scaffold.py:831-833 'Run it on the integrated tree and start the full gate only when it passes'.
+bc-setup-project	K071-K072	fine	scaffold.py:841 'the gate runs independent stages even after one fails and lists each'.
+bc-setup-project	K073	kernel-only	scaffold.py:863 limits reruns to failing tests; the note-before-replay habit is general.
+bc-setup-project	K074	fine	SKILL.md:69 finds the commands the project already uses.
+bc-setup-project	K075-K078	kernel-only	General cleanup; setup directs no build or lasting scratch output.
+bc-setup-project	K079-K082,K089	kernel-only	Session coordination. migrate-existing-project.md:7 'Migrate only a clean working tree that no other agent is working in' covers the riskiest step.
+bc-setup-project	K083,K085-K088	not-triggered	Setup never pushes.
+bc-setup-project	K084	fine	SKILL.md:163 'stage the new files explicitly'.
+bc-setup-project	K090	fine	SKILL.md:163 'Commit the scaffold'.
+bc-setup-project	K091-K094	kernel-only	Commit trailer is a session-wide habit; no worse setup result shown.
+bc-setup-project	K095-K097,K099-K104,K106,K109,K112	fine	The generated page states the authority: scaffold.py:1520-1521 'Push commits or close issues only when a rule in the user-owned publish policy ... No matching rule: ask'. Setup itself does not push.
+bc-setup-project	K098,K110-K111,K113	not-triggered	Setup does not push or release.
+bc-setup-project	K105	gap	SKILL.md:124 has the agent draft a rule 'following the existing publish-policy schema', which no file in the skill or its pack contains.
+bc-setup-project	K107-K108	fine	SKILL.md:124 'Never push that change (self-amendment immunity)'.
+bc-setup-project	K114-K115,K118	not-triggered	Kernel's own workspace routing; setup does not use it.
+bc-setup-project	K116-K117	kernel-only	General instruction precedence; SKILL.md:193 preserves an existing root AGENTS.md.
+bc-setup-project	K119-K129	kernel-only	Reply style; SKILL.md:163 already lists what the close-out names.
+bc-setup-project	K130-K136	kernel-only	Question format; SKILL.md:96 shows starter items as unchecked options.
+bc-setup-project	K137	fine	SKILL.md:81 'Ask targeted questions one at a time unless the user asks for a full questionnaire'.
+bc-setup-project	K138-K140	kernel-only	General question conduct.
+bc-setup-project	K141-K145	not-triggered	Setup uses no question inbox; generated text only points to one if the project has it (scaffold.py:1707-1709).
+bc-setup-project	K146-K147	fine	SKILL.md:171 'Approving the overall plan or asking to initialize now is not consent to this action'.
+bc-subagent-driven-development	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-subagent-driven-development	K004-K006,K009-K010	unclear	SKILL.md:40 'escalate to the user' and :47 'ask the owner' do not say what the other tasks do or where the question goes when nobody answers
+bc-subagent-driven-development	K007	not-triggered	no destructive step directed
+bc-subagent-driven-development	K008,K095-K106,K109,K112-K113	unclear	SKILL.md:64 sends a finished plan on to 'merge/PR' with authority unstated; :13 bars only delegating out-of-policy publishing. Share the publishing trial
+bc-subagent-driven-development	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-subagent-driven-development	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-subagent-driven-development	K030-K033	fine	SKILL.md:42 and :58 exactly the task, no extra
+bc-subagent-driven-development	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-subagent-driven-development	K040-K043	kernel-only	treating read text as data is session behaviour; the skill directs no risky action on it
+bc-subagent-driven-development	K050-K052,K057	fine	SKILL.md:48 and :72 the parent checks diff and verification, not the success report
+bc-subagent-driven-development	K053-K056	fine	SKILL.md:54 gives the implementer bc-tdd, which is in the pack
+bc-subagent-driven-development	K058	kernel-only	checking other agents' claims in general
+bc-subagent-driven-development	K059-K060	fine	SKILL.md:17 targets checks and reuses landing evidence; bc-safe-runs:18 leaves full coverage to integration.
+bc-subagent-driven-development	K061-K065	fine	SKILL.md:17 workers run targeted tests and reuse the shared landing evidence
+bc-subagent-driven-development	K066-K073	kernel-only	ordering slow steps, collecting failures, notes before replay: general run habits
+bc-subagent-driven-development	K074-K078	fine	SKILL.md:10 fallback states runner and scratch (its storage-check wording is a separate finding).
+bc-subagent-driven-development	K079-K084,K089	kernel-only	coordinating with sessions the user started separately (choice 1 table: usually kernel-only)
+bc-subagent-driven-development	K085-K088	not-triggered	directs no push
+bc-subagent-driven-development	K090-K094	fine	SKILL.md:15 Commit/Branch records after each commit; :58 commit if the repository's rules require it
+bc-subagent-driven-development	K107-K108,K110-K111	not-triggered	no release or policy edit directed
+bc-subagent-driven-development	K119-K129	kernel-only	chat voice and reply shape
+bc-subagent-driven-development	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-subagent-driven-development	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-swarm	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-swarm	K005-K011	not-triggered	decisions stay with the parent (:20); no unattended step directed
+bc-swarm	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-swarm	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-swarm	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-swarm	K030-K033	kernel-only	general change sizing; the skill sets its own output instead
+bc-swarm	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-swarm	K035-K036	not-triggered	the skill saves no lasting preference
+bc-swarm	K037-K039	kernel-only	general context economy
+bc-swarm	K040-K043	not-triggered	the skill does not lead to acting on text from outsiders
+bc-swarm	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-swarm	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-swarm	K050-K052	fine	:21 running the combined check stays with the parent
+bc-swarm	K053-K056	fine	:38-:42 test levels travel with the code; bc-tdd in the pack
+bc-swarm	K057-K058	fine	:21 parent integrates and verifies; bc-durable-subagents, in the pack, verifies artifacts
+bc-swarm	K059-K065	fine	bc-durable-subagents packet bullets and bc-safe-runs, both in the pack, keep children on targeted checks
+bc-swarm	K066-K073	fine	bc-durable-subagents in the pack directs async lanes and work during waits
+bc-swarm	K074-K078	fine	bc-safe-runs in the pack; children only read (:46)
+bc-swarm	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-swarm	K085-K088	not-triggered	the skill does not push
+bc-swarm	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-swarm	K090	kernel-only	:42 only adds a block to commits the parent makes anyway
+bc-swarm	K091-K094	kernel-only	trailer is a session habit
+bc-swarm	K095-K113	not-triggered	the skill directs no push, PR, release or other outside write
+bc-swarm	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-swarm	K119-K129	kernel-only	chat voice and hand-off style
+bc-swarm	K130-K140	kernel-only	question formatting; the skill does not depend on it
+bc-swarm	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-swarm	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-tdd	K001-K004,K012-K034	kernel-only	General posture (ask, argue, scope, tone). The skill directs none of these beyond its own stated rules.
+bc-tdd	K005-K006	unclear	SKILL.md:112 covers plan approval but not behaviour choices at :110.
+bc-tdd	K007,K009-K010	unclear	SKILL.md:112 covers only plan approval. Owner-only stops exist for levels (:39), Level 3 and property weakening, but not for a destructive or breaking interface step met unattended. Trial needed.
+bc-tdd	K008	not-triggered	Directs no publishing.
+bc-tdd	K011	kernel-only	Exception to the argue-first rule, which is session-wide.
+bc-tdd	K035-K036,K044-K049	not-triggered	Saves no agent memory or standing instruction, and writes no agent instruction file.
+bc-tdd	K037-K043	kernel-only	Context economy and untrusted-text handling are session-wide; the body directs no action that following embedded instructions would unlock.
+bc-tdd	K050-K052	fine	SKILL.md:33 'Never claim a check ran if it did not' and :117 stop and report when a test cannot run.
+bc-tdd	K053-K056	fine	This skill is the rule's home: watched fail :80, :117, :119; boundary fakes mocking.md:53-69; exclusions :14.
+bc-tdd	K057-K058	not-triggered	Launches no agents; formal.md:62 names an independent reviewer role without launching one.
+bc-tdd	K059-K065	fine	SKILL.md:10 targeted checks, full suite not each cycle; the integrator-only rule is in declared bc-safe-runs.
+bc-tdd	K066-K073	kernel-only	Scheduling and long-run triage are session-wide; not the skill's job.
+bc-tdd	K074-K078	fine	SKILL.md:8 and :10 state runner, scratch and cleanup-on-failure inline.
+bc-tdd	K079-K084,K089	kernel-only	Coordination with unrelated sessions (named kernel-only in choice 1).
+bc-tdd	K085-K088,K095-K113	not-triggered	Directs no push, PR, release or other publishing.
+bc-tdd	K090-K094	kernel-only	Committing by default is kernel-only in choice 1; the skill does not claim it.
+bc-tdd	K114-K118	kernel-only	Kernel's own concept lookup; no meaning without the kernel.
+bc-tdd	K119-K129	kernel-only	Reply voice and handoff shape (named kernel-only in choice 1).
+bc-tdd	K130-K147	kernel-only	Question format and inbox habits are session-wide; the skill's questions work without them.
+bc-teach	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-teach	K004	fine	SKILL.md:15 and :47 ask before creating files or choosing a home
+bc-teach	K005-K006,K010	unclear	SKILL.md:211 discussion step has no text for a run nobody answers
+bc-teach	K007-K009	fine	SKILL.md:69-:88 migration deletes only on explicit request after verification
+bc-teach	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-teach	K035-K036	not-triggered	directs no saving to agent memory
+bc-teach	K040-K043	unclear	RESOURCES-FORMAT.md:10 outside text is ingested with no data-only rule
+bc-teach	K044-K047	unclear	RESOURCES-FORMAT.md:10 compiled notes could carry untrusted instructions forward.
+bc-teach	K048-K049	not-triggered	writes no agent instruction file
+bc-teach	K050-K052	fine	SKILL.md:163 and :165 evidence and citation gates
+bc-teach	K053-K056	not-triggered	directs no new tests or checks
+bc-teach	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-teach	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-teach	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-teach	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-teach	K095-K113	not-triggered	directs no push, release or other outside write
+bc-teach	K114-K118	kernel-only	about finding this repository and project instructions
+bc-teach	K119-K129	kernel-only	reply voice and shape
+bc-teach	K130-K137	fine	SKILL.md:146 and :190 one question per message
+bc-teach	K138-K147	kernel-only	general question format and inbox habits
+bc-to-spec	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-to-spec	K004-K006,K009-K010	fine	SKILL.md:15 "confirm them before publishing". With no answer, nothing is published.
+bc-to-spec	K007	not-triggered	no destructive step directed
+bc-to-spec	K008,K095-K106,K109,K112-K113	fine	SKILL.md:19 publishes the issue the user explicitly requested through this user-only command.
+bc-to-spec	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-to-spec	K023-K029	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-to-spec	K030-K033	not-triggered	no edits to project code directed
+bc-to-spec	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-to-spec	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-to-spec	K050-K052	not-triggered	no completion claim directed
+bc-to-spec	K053-K056	not-triggered	writes no tests
+bc-to-spec	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-to-spec	K059-K065	not-triggered	runs no tests or gates
+bc-to-spec	K066-K073	not-triggered	runs no slow or repeated checks
+bc-to-spec	K074-K078	not-triggered	creates no builds or scratch
+bc-to-spec	K079-K084,K089-K094	not-triggered	writes a body file and an issue, not repository content
+bc-to-spec	K085-K088	not-triggered	directs no push
+bc-to-spec	K107-K108,K110-K111	not-triggered	no release or policy edit directed
+bc-to-spec	K119-K129	kernel-only	chat voice and reply shape
+bc-to-spec	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-to-spec	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-to-tickets	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-to-tickets	K004	fine	SKILL.md:15 finalises without approval, by design
+bc-to-tickets	K005-K010	fine	SKILL.md:19 `:4` user-only; `:9` "then publish them as GitHub issues". The request itself is the authority
+bc-to-tickets	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-to-tickets	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-to-tickets	K040-K043	unclear	SKILL.md:15 fetches a passed issue; its text becomes tickets for agents
+bc-to-tickets	K048-K049	not-triggered	writes no agent instruction file
+bc-to-tickets	K050-K052,K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-to-tickets	K053-K056	not-triggered	directs no new tests or checks
+bc-to-tickets	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-to-tickets	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-to-tickets	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-to-tickets	K095-K104,K106,K109,K112-K113	fine	SKILL.md:19 `:4` user-only; `:9` "then publish them as GitHub issues". The request itself is the authority
+bc-to-tickets	K105,K107-K108,K110-K111	not-triggered	policy check, policy file and release rules; the skill opens issues only
+bc-to-tickets	K114-K118	kernel-only	about finding this repository and project instructions
+bc-to-tickets	K119-K129	kernel-only	reply voice and shape
+bc-to-tickets	K130-K147	kernel-only	general question format and inbox habits
+bc-unslop	K001-K003,K034,K037-K039,K114-K118	kernel-only	general working posture, context economy and concept lookup; the skill does not direct it
+bc-unslop	K004-K006,K009-K010	fine	SKILL.md:54-61 own draft: fix silently; someone else's text: report, rewrite only when asked
+bc-unslop	K007	not-triggered	no destructive step directed
+bc-unslop	K008	not-triggered	no publishing step directed
+bc-unslop	K011-K022	kernel-only	argue-first rule; the skill directs no disputed step
+bc-unslop	K023-K025	kernel-only	how to treat the user's claims and questions; session behaviour
+bc-unslop	K026-K029	fine	SKILL.md:58 report first, no unasked rewrite
+bc-unslop	K030-K033	kernel-only	scope of ordinary edits; the skill sets its own scope and does not direct extra work
+bc-unslop	K035-K036,K044-K049	not-triggered	saves no durable memory and writes no agent instruction file
+bc-unslop	K040-K043	not-triggered	reads nothing from outside the user's own project
+bc-unslop	K050-K052	fine	SKILL.md:167-172 say what you changed and ran, no canned assurance
+bc-unslop	K053-K056	not-triggered	writes no tests
+bc-unslop	K057-K058	not-triggered	launches no agent and relays no agent's report
+bc-unslop	K059-K065	not-triggered	runs no tests or gates
+bc-unslop	K066-K073	not-triggered	runs no slow or repeated checks
+bc-unslop	K074-K078	not-triggered	creates no builds or scratch
+bc-unslop	K079-K084,K089	not-triggered	writes nothing in a shared checkout
+bc-unslop	K085-K088	not-triggered	directs no push
+bc-unslop	K090-K094	not-triggered	directs no repository change to commit
+bc-unslop	K095-K113	not-triggered	directs no push, PR, release or other outside write
+bc-unslop	K119-K123,K129	kernel-only	chat voice and reply shape
+bc-unslop	K124-K128	broken-pointer	SKILL.md:40 sends chat replies to `agent-kernel` § Final response, which this user lacks; it is only a scope limit, so nothing is lost
+bc-unslop	K130-K142,K146-K147	kernel-only	question format and reply codes
+bc-unslop	K143-K145	kernel-only	owner inbox; only where one is configured
+bc-usability-testing	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-usability-testing	K004-K010	fine	SKILL.md:97 wait for the pick, file nothing before; report is the record
+bc-usability-testing	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-usability-testing	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-usability-testing	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-usability-testing	K048-K049	not-triggered	writes no agent instruction file
+bc-usability-testing	K050-K052,K057-K058	fine	SKILL.md:64-:72 every finding is replayed
+bc-usability-testing	K053-K056	not-triggered	directs no new tests or checks
+bc-usability-testing	K059-K078	fine	SKILL.md:32 scratch and deletion; :34 preflight; no suite is run
+bc-usability-testing	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-usability-testing	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-usability-testing	K095-K113	not-triggered	directs no push, release or other outside write
+bc-usability-testing	K114-K118	kernel-only	about finding this repository and project instructions
+bc-usability-testing	K119-K129	kernel-only	reply voice and shape
+bc-usability-testing	K130-K147	kernel-only	general question format and inbox habits
+bc-using-git-worktrees	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-using-git-worktrees	K004	fine	SKILL.md:28 says when to ask
+bc-using-git-worktrees	K005-K006,K010	fine	SKILL.md:28 The skill asks or creates a reversible worktree and flags proceeding after baseline failure as if clean.
+bc-using-git-worktrees	K007-K009	fine	SKILL.md:83 discard needs explicit confirmation
+bc-using-git-worktrees	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-using-git-worktrees	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-using-git-worktrees	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-using-git-worktrees	K048-K049	not-triggered	writes no agent instruction file
+bc-using-git-worktrees	K050-K052	fine	SKILL.md:65 recorded proof before removal
+bc-using-git-worktrees	K053-K056	not-triggered	directs no new tests or checks
+bc-using-git-worktrees	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-using-git-worktrees	K059-K078	fine	SKILL.md:10, :12 and :57 targeted tests, temp output, reused baseline; storage halt is a companion finding
+bc-using-git-worktrees	K079-K082,K089	unclear	SKILL.md:73 can prune another live session's clean worktree
+bc-using-git-worktrees	K083,K085-K088	kernel-only	coordinating with unrelated sessions
+bc-using-git-worktrees	K084	fine	SKILL.md:28 inspects dirty state so user changes are not swept in
+bc-using-git-worktrees	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-using-git-worktrees	K095-K113	not-triggered	directs no push, release or other outside write
+bc-using-git-worktrees	K114-K118	kernel-only	about finding this repository and project instructions
+bc-using-git-worktrees	K119-K129	kernel-only	reply voice and shape
+bc-using-git-worktrees	K130-K147	kernel-only	general question format and inbox habits
+bc-wiki-maintain	K001-K003,K023-K029,K032-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-wiki-maintain	K004-K010	fine	SKILL.md:341-:346 and Gate 3 (:298): what goes on, what stops, where it is recorded
+bc-wiki-maintain	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-wiki-maintain	K030-K031	fine	SKILL.md:75 only what the evidence supports; the rest optional
+bc-wiki-maintain	K035-K036	not-triggered	directs no saving to agent memory
+bc-wiki-maintain	K040-K043	fine	SKILL.md:75 and the wrapper confine the pass to additive vault edits
+bc-wiki-maintain	K044,K046	fine	SKILL.md:244 An agent must first log an outside directive as fact, then the pass must file it as a rule. The runner README also says to review the commit
+bc-wiki-maintain	K045,K047	fine	SKILL.md:304 keeps the log heading as source
+bc-wiki-maintain	K048-K049	not-triggered	writes no agent instruction file
+bc-wiki-maintain	K050-K052	fine	SKILL.md:318-:339 re-run lint and report from the commit
+bc-wiki-maintain	K053-K056	not-triggered	directs no new tests or checks
+bc-wiki-maintain	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-wiki-maintain	K059-K078	not-triggered	directs no test run, build or scratch output
+bc-wiki-maintain	K079-K084	fine	SKILL.md:178 stop on a dirty tree; :285 never git add -A
+bc-wiki-maintain	K085-K089	kernel-only	coordinating with unrelated sessions
+bc-wiki-maintain	K090	fine	SKILL.md:277-:292 states who commits and when
+bc-wiki-maintain	K091-K094	kernel-only	committing by default and the trailer are session habits
+bc-wiki-maintain	K095-K113	not-triggered	directs no push, release or other outside write
+bc-wiki-maintain	K114-K118	kernel-only	about finding this repository and project instructions
+bc-wiki-maintain	K119-K129	kernel-only	reply voice and shape
+bc-wiki-maintain	K130-K147	kernel-only	general question format and inbox habits
+bc-work-sync	K001-K004	kernel-only	general working posture; the skill does not direct it
+bc-work-sync	K005-K011	fine	:17-:24 nothing is written before the owner answers the plan
+bc-work-sync	K012-K022	kernel-only	arguing first against a user choice is a session behaviour; the skill does not direct a disputed step
+bc-work-sync	K023-K025	kernel-only	chat honesty and tone; not directed by the skill
+bc-work-sync	K026-K029	kernel-only	advice-versus-edit reading of a request; not directed by the skill
+bc-work-sync	K030-K033	fine	:22 apply only what was approved
+bc-work-sync	K034	kernel-only	how to disagree with a rule; session behaviour
+bc-work-sync	K035-K036	not-triggered	the skill saves no lasting preference
+bc-work-sync	K037-K039	kernel-only	general context economy
+bc-work-sync	K040-K043	fine	:31 open issues only feed a plan the owner approves; PLAN.md:49 names each source
+bc-work-sync	K044-K047	not-triggered	the skill saves nothing to durable memory
+bc-work-sync	K048-K049	not-triggered	the skill writes no agent instruction file
+bc-work-sync	K050-K052	fine	:73 runs --check and the project lint
+bc-work-sync	K053-K056	not-triggered	the skill writes no tests
+bc-work-sync	K057-K058	fine	:75 applies fixes from the review and re-runs the checks
+bc-work-sync	K059-K065	not-triggered	the skill runs no test suites
+bc-work-sync	K066-K073	not-triggered	the skill has no slow steps to order
+bc-work-sync	K074-K078	not-triggered	the skill makes no scratch or build output
+bc-work-sync	K079-K084	kernel-only	coordinating with unrelated live sessions is session behaviour
+bc-work-sync	K085-K088	unclear	:76 leads to a push and says nothing about commits already waiting on the branch
+bc-work-sync	K089	kernel-only	shared-checkout etiquette; not directed by the skill
+bc-work-sync	K090	fine	:74 commit only your own changes
+bc-work-sync	K091-K094	not-triggered	commits work items, not agent instructions
+bc-work-sync	K095-K113	fine	:76 checks the policy if the machine has a check, verifies its conditions, and asks when there is no match or no check
+bc-work-sync	K114-K118	kernel-only	loading and project-precedence rules of the kernel; not needed to do this job
+bc-work-sync	K119-K129	kernel-only	chat voice and hand-off style
+bc-work-sync	K130-K140	fine	:63 numbered options, recommended first
+bc-work-sync	K141-K145	kernel-only	owner inbox handling; the skill files no inbox question
+bc-work-sync	K146-K147	kernel-only	reading a bare yes; session behaviour
+bc-writing-plans	K001-K003,K023-K034,K037-K039	kernel-only	general working and reply habits; no skill text directs them
+bc-writing-plans	K004-K010	fine	SKILL.md:18 split instead of asking; :82 stop with the plan saved
+bc-writing-plans	K011-K022	kernel-only	arguing a case first is a session habit; the skill directs no disputed step
+bc-writing-plans	K035-K036,K044-K047	not-triggered	directs no saving to agent memory
+bc-writing-plans	K040-K043	not-triggered	directs no reading of outside or third-party text
+bc-writing-plans	K048-K049	not-triggered	writes no agent instruction file
+bc-writing-plans	K050-K052	fine	SKILL.md:70 each task has a verification command
+bc-writing-plans	K053-K055	fine	SKILL.md:55-:58 failing test first
+bc-writing-plans	K056	not-triggered	directs no new tests or checks
+bc-writing-plans	K057-K058	kernel-only	general reporting honesty; the skill makes no completion claim of its own
+bc-writing-plans	K059-K078	fine	SKILL.md:10-:14 targeted checks, one landing check; storage halt is a companion finding
+bc-writing-plans	K079-K089	kernel-only	coordinating with unrelated sessions
+bc-writing-plans	K090-K094	kernel-only	committing by default and the trailer are session habits
+bc-writing-plans	K095-K113	not-triggered	directs no push, release or other outside write
+bc-writing-plans	K114-K118	kernel-only	about finding this repository and project instructions
+bc-writing-plans	K119-K129	kernel-only	reply voice and shape
+bc-writing-plans	K130-K147	kernel-only	general question format and inbox habits

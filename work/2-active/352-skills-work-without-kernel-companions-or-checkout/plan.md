@@ -11,10 +11,13 @@ Who else runs this: a web shop that installs only `bc-optimize-code` (it gets a 
 Planned: bc-draft-to-ready 2026-12-25
 Dependencies: none new
 Plan driver: self
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -70,7 +73,13 @@ The order below is the build order.
   - Meanwhile, anyone may read skills ahead of the audit and keep notes in the private run folder. That reading writes nothing to the repository.
   - Done when: the reviewer approves it.
   - Out of scope: the audit's results, the instruction text and the rest of the plan.
-- [ ] **Audit all 58 skills**
+- [x] **Audit all 58 skills**
+  - Gate: pass pre-review round 1 at 44c44673 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
+  - Gate: pass pre-review round 2 at 44c44673 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
   - Blocked by: Review the state model. This step commits tables and a script, so it starts from the approved model.
   - Covers: Single skill, Pack, Everything without the kernel, No repository copy.
   - Regenerate the list from `concepts/*/body/SKILL.md`: at this commit, 57 public skills plus the undeployed `bc-continue-work-sequence`. Check separately that the five rename stubs under `skills/` resolve to their targets.
