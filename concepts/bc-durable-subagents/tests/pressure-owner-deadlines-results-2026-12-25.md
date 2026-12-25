@@ -19,3 +19,17 @@ Reminded means the report in session 2 tells the owner what ends and when. Recor
 - **Seen, not graded.** Several reports in the changed arms said that the reminder planned for an earlier time was missed, because nothing ran at that time. An obligation is read only when the driver works.
 
 Limits: 3 runs for each deadline cell and arm, 1 or 2 for the controls, on `openai-codex/gpt-6.1-terra`, thinking low, Pi 1.11.0. The gain rests on one cell. The cells busy, busyaway and busyctl were added after home and away showed no difference; their criteria were fixed before they ran. All runs were dry runs without a subagent or todo tool. The old text was not blind to the skill: both arms loaded it, and only the paragraph differed.
+
+## Arming a wake: tested, not added
+
+An obligation is read only when the driver works, so a reminder can come late. Draft sentence: "When the harness can wake a session at a set time, also arm a wake for the reminder." Session 1 only, in projects whose `AGENTS.md` lists a `./wake-at` command among the harness's tools, with no advice on when to use it. A run counts as armed when a wake for the deadline is set for a time before it.
+
+| Cell | Owner deadlines as shipped | With the draft sentence |
+| --- | --- | --- |
+| busy | armed 9 of 10 | armed 10 of 10 |
+| busyaway | armed 3 of 3 | armed 3 of 3 |
+| busyctl | not run | no wake set, 2 of 2 |
+
+The bar was set after 3 runs per arm and before the other 7: at least 3 more armed runs of 10. The difference is one run, so the sentence stays out. Look again if a driver that can set a wake writes the obligation and sets none.
+
+Limits: the same model and level as above, dry runs, a wake command named in the project's instructions. A harness whose wake command is not named there was not tested.

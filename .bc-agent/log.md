@@ -3918,3 +3918,6 @@ A 2026-12-24 drain sent a third fix after two blocking reviews in a row had each
 
 ## [2026-12-25] implement | bc-durable-subagents: owner deadlines get a reminder
 From a session reflection (owner's pick): an owner's "it expires in 2 days" stayed a quote and no reminder came. New paragraph "Owner deadlines". Replay on gpt-6.1-terra low: in the cell that rebuilds the incident the owner was reminded in 0 of 3 runs before and 3 of 3 after; the three easier cells passed with both texts. Known limit: an obligation is read only when the driver works.
+
+## [2026-12-25] test | Wake for an owner's deadline: tested, not added
+Owner's pick from the same reflection. With "Owner deadlines" and a wake command named in the project, gpt-6.1-terra low set a wake in 9 of 10 runs without the draft sentence and 10 of 10 with it, under the bar of 3 more runs. Left out; look again if a driver that can set a wake sets none.

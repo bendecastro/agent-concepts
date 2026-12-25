@@ -25,7 +25,7 @@ and `bc-ready-to-done` load it too, each with a one-line fallback.
 
 ## Design decisions
 
-**2026-12-25 — Owner deadlines.** The owner picked this from a session reflection. "Exactly one open obligation" covers the pointer to the owner's instructions, and its trigger is waiting on the owner, so a time limit inside a quote had no trigger of its own. The paragraph gives it one. In the [replay](tests/pressure-owner-deadlines-results-2026-12-25.md) only the cell that rebuilds the incident changed; the easier cells already passed. The fallback for callers without this skill is unchanged.
+**2026-12-25 — Owner deadlines.** The owner picked this from a session reflection. "Exactly one open obligation" covers the pointer to the owner's instructions, and its trigger is waiting on the owner, so a time limit inside a quote had no trigger of its own. The paragraph gives it one. In the [replay](tests/pressure-owner-deadlines-results-2026-12-25.md) only the cell that rebuilds the incident changed; the easier cells already passed. The fallback for callers without this skill is unchanged. A further sentence, to arm a wake for the reminder, was tested and left out: drivers with the shipped text already did so in 9 of 10 runs.
 
 [Edge check](RELATIONSHIPS.md): swarm, council, parallel dispatch and the drain load this skill and get the paragraph. It grants nothing and changes no packet, so the contracts on owner decisions, reproduction and planning attribution are unaffected.
 
