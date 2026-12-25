@@ -3,6 +3,7 @@
 Why: agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. They should ask this of their own fixes, of plans they are handed and of the owner's requests, without overbuilding.
 Done when: the kernel rule and each justified skill change have landed with their practice rows held on the exact landed text and no control worse than before; each maintained copy is shown to reach its agent with that text; and any settled outcome still unmet has its owner's acceptance and a named follow-up.
 Stage: now
+Held by: pi 01a2ac85 since 2026-12-25 10:26 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-grilling

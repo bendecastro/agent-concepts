@@ -25,8 +25,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [350-kernel-budget-in-utf8-bytes](1-ready/350-kernel-budget-in-utf8-bytes.md) | ready | — | — | the line cap no longer limits the kernel. | 0/1 |
-| 2 | [349-durable-fixes-by-default](1-ready/349-durable-fixes-by-default/plan.md) | ready | — | — | agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. | 0/5 |
+| 1 | [350-kernel-budget-in-utf8-bytes](2-active/350-kernel-budget-in-utf8-bytes.md) | active | — | — | the line cap no longer limits the kernel. | 0/1 |
+| 2 | [349-durable-fixes-by-default](2-active/349-durable-fixes-by-default/plan.md) | active | — | — | agents often settle for a change that clears today's symptom and leaves its cause in place, until the owner asks for a proper fix. | 0/5 |
 | 3 | [343-publish-check-finds-its-own-yaml-reader](1-drafts/343-publish-check-finds-its-own-yaml-reader.md) | draft | — | — | `publish-check.py` needs PyYAML. | 0/1 |
 | 4 | [344-redesigns-start-from-the-real-screen](1-drafts/344-redesigns-start-from-the-real-screen.md) | draft | — | — | an agent redesigned a status screen from its source code and showed the owner a picture with made-up numbers. | 0/1 |
 | 5 | [345-kernel-covers-own-claims-and-question-state](1-drafts/345-kernel-covers-own-claims-and-question-state.md) | draft | — | — | two rules the maintainer relies on are only partly in the public kernel. | 0/1 |
