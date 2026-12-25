@@ -3915,3 +3915,6 @@ The stranger end-to-end test now runs on the release commit before the tag (rele
 
 ## [2026-12-25] test | Review count before another fix: tested, not added
 A 2026-12-24 drain sent a third fix after two blocking reviews in a row had each found a new sequence. A draft rule in `bc-ready-to-done` (list the reviews and mark each finding before dispatching a fixer) was replayed on gpt-6.1-terra low: the current text already stopped in 10 of 10 graded stop runs, and the new wording labelled its own control wrongly in 3 of 3. Left out; look again if a drain passes the stop a second time.
+
+## [2026-12-25] implement | bc-durable-subagents: owner deadlines get a reminder
+From a session reflection (owner's pick): an owner's "it expires in 2 days" stayed a quote and no reminder came. New paragraph "Owner deadlines". Replay on gpt-6.1-terra low: in the cell that rebuilds the incident the owner was reminded in 0 of 3 runs before and 3 of 3 after; the three easier cells passed with both texts. Known limit: an obligation is read only when the driver works.

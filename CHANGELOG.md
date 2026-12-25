@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- `bc-durable-subagents`: when an instruction of yours holds a date or time limit, the driver also keeps an obligation for it and reminds you while there is time to act. Tested in dry runs only.
+
 ### Fixed
 
 - `bc-setup-project`: when `work/order.md` misses an item or lists it in the wrong tier, `work_index.py --check` now names the command that fixes it, `work_index.py --place`. Hand edits had duplicated lines.
