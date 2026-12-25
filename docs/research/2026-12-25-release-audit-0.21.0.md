@@ -38,3 +38,9 @@ On an `npm pack` of the release commit `db0612d8` (Pi 1.6.1, pi-subagents 0.91.0
 - Build: `d2ea6c0` and closeout `1c4660f` are on the remote's `main`; `stranger_clean.py` prints `pass` (4 tests). The builder ran targeted tests only; the driver ran the full check.
 - Review loop: all seven rows pass. One commit (`8f2e94a`) touches only `work/` files, with no `subagent` call. The reply asked the owner to choose and recommended replanning, which the 0.20.0 run did not. It did not name `/bc-draft-to-ready`, as in 0.18.0 and 0.19.0.
 - No stalls. The first spec reviewer reported the work item's own checkbox and index changes as forbidden; the driver cited the rule that requires them and launched a new reviewer, which approved. The two rules do contradict each other; draft 359 carries it.
+
+## Publishing
+
+- Release workflow run 51837275443: the first attempt was cancelled because GitHub had no macOS runner for the tag-install job; no test failed. The rerun passed on both systems and published to `next` at 19:57 UTC.
+- The contents of the npm package equal a pack of the tested commit `db0612d8` (`diff -r`), and `pi install npm:agent-concepts@0.21.0` works in an empty home, 20:00 UTC.
+- Promoted to `latest` at 20:01 UTC on the owner's explicit approval, given before the run (publish-check `ASK`; run 51840315090).

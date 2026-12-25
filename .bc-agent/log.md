@@ -4014,3 +4014,6 @@ Version, changelog, README pins and the [release audit](../docs/research/2026-12
 
 ## [2026-12-25] test | 0.21.0 end-to-end test
 All rows pass on `db0612d8`; tagged `v0.21.0`. The review and build contracts disagree about work-folder ticks, now in draft 359.
+
+## [2026-12-25] deploy | Release 0.21.0
+Published to npm and promoted to `latest`; the npm contents equal the tested commit. Details: [audit](../docs/research/2026-12-25-release-audit-0.21.0.md).
