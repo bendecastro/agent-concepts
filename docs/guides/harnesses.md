@@ -8,6 +8,12 @@ The `bc-ready-to-done` body includes the [publish checker](../../policies/README
 
 Strangers install the Pi package from npm as `npm:agent-concepts`, unpinned, which follows the `latest` dist-tag, so `pi update --extensions` moves them to each release once it is promoted from `next` (see [releasing.md](releasing.md)); Pi skips pinned specs (`npm:agent-concepts@<version>` or `git:…@<tag>`) on update, so pinning stays an option. The tarball ships only package.json `files` (the public skill bodies with the pipeline roles inside, and `packages/agent-kernel-pi/`), plus README and LICENSE. Pi 1.6 accepts a local `.tgz` path in `pi install` but loads no skills from it, so the fresh-install test's `pi-npm` method installs the unpacked tarball folder instead. The fresh-install test's `claude-kernel` and `codex-kernel` methods install the `agent-kernel` plugin from the same marketplace (the release tag under `--ref`) and run the installed SessionStart hooks, without a model call, to check they deliver `concepts/agent-kernel/body/AGENT-KERNEL.md` (and, for Codex, that each hook stays within its declared `additionalContextLimit`). Codex trust through `/hooks` needs an interactive session and is not exercised.
 
+### Which durable-fix checks reach the agent?
+
+`bc-subagent-driven-development` gives its implementer a blocked return for an approach that misses the goal. The reviewer role that the Pi package ships for `bc-ready-to-done` (`bc-drain-reviewer`) blocks harm that operational evidence shows will recur. Neither needs the kernel. The reviewer rule lives only in that role: a drain in another harness, a role you configured in its place, and an older copy in `~/.pi/agent/agents/` do not get it. The drain builder and driver do not have a new rule for splitting disputed work.
+
+Installing skills alone gives no session-wide pause before a disputed edit, temporary-relief label or reminder to revisit an earlier fix. A skill must actually run. The [trials](../../concepts/bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md) show what landed and what missed.
+
 ## Standalone kernel
 
 The kernel is a small Markdown file for instructions that load in every session.

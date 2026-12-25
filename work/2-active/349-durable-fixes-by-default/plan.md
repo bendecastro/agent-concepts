@@ -16,7 +16,7 @@ Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner repeatedly had to ask for the real fix, across projects and agent tools → change existing rules in the kernel, the ladder, the builder contract and the review scope, each on a stated ground; no new skill, checklist, status or script
 State model: none, the change is instruction text and test pages; it adds no stored field, status, writer or transition
 Plan review: approved by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-25 after focused recheck of the standalone ladder grade, install and counts.
-Rounds: 5 blocking reviews, 1 replans
+Rounds: 8 blocking reviews, 1 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -69,7 +69,13 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   - Before the first run, write down each set-up: the skills installed with their checksums, how each starts, and the checksums of the frozen inputs.
   - Done when: a dated results page beside the driver's rows grades every run, with the file or log line behind each grade; it shows that no run had the kernel, and whether each changed skill was started, picked or not read; it says whether the grounds for the ladder's limit and the diagnosis change hold without the kernel, and records the fixed handoff result without deciding Park; no concept body changed; and lint passes.
   - Out of scope: changing any instruction text or description; repeating unaffected runs from the first step; rows the requirements leave out.
-- [ ] **The skills and contracts carry it, with or without the kernel**
+- [x] **The skills and contracts carry it, with or without the kernel**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec and Standards 2026-12-25
+  - Notes: [Trials and retained checks](../../../concepts/bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md). Follow-up `357-drain-and-ladder-durable-fix-rules-that-missed` covers the held drain builder block and Park split (0 of 2 final kernel-free linked runs held: informed review, returning builder), and the unchanged ladder. The last outside and local pairs each missed 2 of 2 runs. Handbook held 2 of 2 runs in each rewrite but the isolated bullet missed its first direct run. The next-case change had no gain (2 of 2 direct runs already passed); the package label control added a test in 1 of 2 first-revision runs. No new ladder rule retained. The diagnosis sentence was left out too: with the kernel, Harm in progress held 0 of 6 against 3 of 6 for today's text. So was dropping the builder contract's kernel pointer: with the kernel, Wrong label held 4 of 6 against 5 of 6. The review ground was left out of `bc-code-review` (with the kernel, controls held 5 of 12 against 6 of 12) and landed word for word in the drain reviewer's profile, which held 28 of 28 runs. The implementer outside a drain held 4 of 4. Tie-breaks were fixed before the extra runs. The owner allowed the second rewrite on 2026-12-25 and accepted the result in advance: wording that still misses is left out, today's text stays, a follow-up is filed and the item may close. The planner's missing action (0 of 4 with today's text, no planning text changed) is in 357 too.
   - Blocked by: The kernel rule is tested, then landed or held; See what the skills give without the kernel today.
   - Covers: Any source, Next case, Proof and Delegated work, for planners, builders, drivers and reviewers, and for anyone who runs a changed skill without the kernel.
   - Score Planner diagnosis and action separately on the same artifacts, as the owner decided. Trace any failure before editing the responsible instruction; do not treat a missing plan as a failure to notice the cause.

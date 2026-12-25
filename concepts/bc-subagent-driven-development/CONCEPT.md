@@ -1,10 +1,12 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 both launcher forms PASS (../bc-durable-subagents/tests/reading-check-launcher-forms-2026-12-22.md); 2026-12-22 Pi sharpened line, SKILL.md SHA-256 50e2fa017a7d2671cfca8b9b2f4056a7f2d03fd7de380b3ffe4e425a6d9c4635 (../bc-ready-to-done/tests/measure-skill-delivery-results-2026-12-22.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: packet reading check; 2026-12-18 post-test branches (safe-runs and durable fallbacks, saved reviewer reports, Commit/Branch records, completion proof, Level 3 stop, simplification pass): Haiku 5.5 low (Codex quota out) dry run 8/8 vs blind 1/8 (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
-tested: 2026-12-22
+test_status: partial # 2026-12-25 Implementer withheld the disputed edit and checked independent work in 4 of 4 runs, with and without the kernel. (../bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md); 2026-12-22 both launcher forms PASS (../bc-durable-subagents/tests/reading-check-launcher-forms-2026-12-22.md); 2026-12-22 Pi sharpened line, SKILL.md SHA-256 50e2fa017a7d2671cfca8b9b2f4056a7f2d03fd7de380b3ffe4e425a6d9c4635 (../bc-ready-to-done/tests/measure-skill-delivery-results-2026-12-22.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: packet reading check; 2026-12-18 post-test branches (safe-runs and durable fallbacks, saved reviewer reports, Commit/Branch records, completion proof, Level 3 stop, simplification pass): Haiku 5.5 low (Codex quota out) dry run 8/8 vs blind 1/8 (tests/pressure-post-test-edits-results-2026-12-18.md); prior: 2026-11-25 inline storage/verification rules PASS on Terra low (without FAIL); rest of the shared storage matrix unrun
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-subagent-driven-development
+
+The implementer packet distinguishes a known goal failure from a concern after completion. Its own BLOCKED return carries evidence and options after independent work; this is not the drain builder contract. The first probe applied the disputed choice despite calculating the overrun. [Durable-fix trials, 2026-12-25](../bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md).
 
 User-invoked plan execution pattern where a controller dispatches fresh implementer/reviewer agents per task, maintains context, and integrates only after spec and quality review.
 

@@ -69,6 +69,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 354-filing-skills-ask-before-posting-to-a-tracker
 6. 355-self-improve-finds-a-lasting-home-for-installed-skill-fixes
 6. 356-plan-execution-pushes-only-when-the-owner-asked
+6. 357-drain-and-ladder-durable-fix-rules-that-missed
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
 6. 345-kernel-covers-own-claims-and-question-state

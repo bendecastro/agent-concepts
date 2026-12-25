@@ -3973,3 +3973,7 @@ Draft 354 now carries the settled counts for `bc-draft-to-ready` and `bc-optimiz
 
 ## [2026-12-25] implement | Draft 354 kernel counts corrected
 Draft 354 now says that no kernel run of the planning case created an issue, and that two of three optimizing runs still posted.
+
+## [2026-12-25] test | Durable fixes in skills and contracts
+[Pressure trials](../concepts/bc-ready-to-done/tests/durable-fixes-skills-results-2026-12-25.md): two rules land. The drain reviewer blocks harm that will recur (28 of 28 runs); the implementer outside a drain returns `BLOCKED` before a choice that misses its goal (4 of 4). The same review sentences left `bc-code-review`, the diagnosis sentence and the builder contract's pointer change were removed after pooled runs held one or more fewer than today's text.
+The rules that missed are in draft `work/1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md`.

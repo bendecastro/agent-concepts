@@ -23,7 +23,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - Setup pages, migration commands, wiki timers and the TDD replay command now use installed
   skills without a contributor checkout. Setup can propose a first publish policy and still
   recognizes untouched planning pages with the old checkout link.
-
+- An implementer in subagent-driven work stops before applying a choice the evidence shows
+  will miss its goal. The drain reviewer role in the Pi package blocks harm that will
+  keep coming back, even when the listed checks pass; reviewers in other harnesses do not have this rule.
 - `bc-setup-project`: when `work/order.md` misses an item or lists it in the wrong tier, `work_index.py --check` now names the command that fixes it, `work_index.py --place`. Hand edits had duplicated lines.
 
 ## [0.20.0] - 2026-12-24

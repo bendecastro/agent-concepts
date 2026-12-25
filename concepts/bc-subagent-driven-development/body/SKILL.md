@@ -57,7 +57,7 @@ Do not dispatch multiple implementers in parallel unless tasks are proven indepe
 - Files/commands expected by the plan.
 - Constraints: do not broaden scope, ask when unclear, commit if repo rules require.
 - Before handoff, follow `bc-minimal-solution-ladder`’s Simplification pass on your own finished diff.
-- Report format: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`; include files changed, tests run, evidence, concerns.
+- Report format: `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`; include files changed, tests run, evidence, concerns. Use `BLOCKED`, not `DONE_WITH_CONCERNS`, before applying a choice the evidence shows will miss its goal: finish and check independent work only, then send the decision with evidence and options. Why: the listed checks may still pass.
 
 ## Completion
 
