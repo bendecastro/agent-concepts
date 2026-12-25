@@ -3970,3 +3970,6 @@ Draft 354 now carries the settled counts for `bc-draft-to-ready` and `bc-optimiz
 
 ## [2026-12-25] test | Standalone skill decisions
 [Branch finishing](../concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md) kept publication local in 3 of 3 runs without the kernel, and work sync held an unrelated commit in 6 of 6. Plan execution stays out: its corrected text still pushed in 1 of 3 runs. Two confirmed tracker gaps stay open (draft 354); their case was never run with the tried wording.
+
+## [2026-12-25] implement | Draft 354 kernel counts corrected
+Draft 354 now says that no kernel run of the planning case created an issue, and that two of three optimizing runs still posted.
