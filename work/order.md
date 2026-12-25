@@ -60,6 +60,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 340-landing-a-step-cleans-up-after-itself
 6. 350-kernel-budget-in-utf8-bytes
 6. 349-durable-fixes-by-default
+6. 352-skills-work-without-kernel-companions-or-checkout
 6. 343-publish-check-finds-its-own-yaml-reader
 6. 342-planners-mark-and-check-guesses
 6. 344-redesigns-start-from-the-real-screen

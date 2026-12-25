@@ -3936,3 +3936,6 @@ Clarified that skills must deliver their advertised behavior with only declared 
 
 ## [2026-12-25] implement | Durable-fixes plan and independence handoff
 Recorded the independently reviewed replan, matched comparisons without the kernel, and the shared landing order with the companion audit. Implementation remains paused for a fresh session.
+
+## [2026-12-25] implement | Plan: skills work without the kernel, companions or checkout
+Filed `352-skills-work-without-kernel-companions-or-checkout` as ready: audit all 58 skills for the three things a user may lack, fix confirmed gaps, then guidance, install docs and narrow lint checks. Its last three steps wait for one named step of `349-durable-fixes-by-default`, as both plans record.
