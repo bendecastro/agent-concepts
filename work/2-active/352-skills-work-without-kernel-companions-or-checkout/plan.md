@@ -3,6 +3,7 @@
 Why: agents write skills as if the user has the agent kernel, every companion skill and a copy of this repository. People can install one skill, a pack, or everything without the kernel, and then some instructions point at nothing.
 Done when: all 58 skill bodies have a recorded result for each of the three things a user may lack; every confirmed gap is fixed, and each changed rule has been tested without the missing part under the landing rule; no body relies on the kernel for an instruction it needs; the authoring guidance and install docs say what each kind of install gets; and lint catches the kinds of gap it can catch reliably.
 Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 14:35 UTC
 Blocked by: nothing
 Kind: concept
 Source: bc-council-create-plan

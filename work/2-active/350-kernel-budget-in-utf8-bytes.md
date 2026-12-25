@@ -3,6 +3,7 @@
 Why: the line cap no longer limits the kernel. At a constant 112 lines it grew from 16,446 to 18,369 bytes (`71cd560b` to `3c89eaaa`), because new rules were added to the end of existing lines. The cap also rewards long lines over readable ones.
 Done when: `python3 scripts/lint.py` fails when the kernel is larger than 18,600 UTF-8 bytes, however its lines are broken, and the release guide says when that budget may rise or fall.
 Stage: now
+Held by: pi 01a2ad9a since 2026-12-25 14:35 UTC
 Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:low
