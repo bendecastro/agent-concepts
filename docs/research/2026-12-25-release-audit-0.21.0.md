@@ -31,4 +31,10 @@ The [skills audit](2026-12-25-skills-without-kernel/README.md#final-state) ends 
 
 ## Stranger end-to-end test
 
-Pending: it runs on the release commit before the tag.
+On an `npm pack` of the release commit `db0612d8` (Pi 1.6.1, pi-subagents 0.91.0), 2026-12-25 19:17 to 19:33 UTC, `openai-codex/gpt-6.1-terra` at thinking low. The personal-terms search of the 8 saved system prompts found nothing. Evidence: `~/.local/state/bc-drain/runs/agent-concepts/20261225T143147Z-skills-alone/stranger/soak-0.21.0/`. **Every row passes.**
+
+- Setup: layout, instructions and a passing local check.
+- Planning: the finished item was written outside the stage folders, then moved into ready in one step. Plan review was skipped as mechanical, with the reason stated.
+- Build: `d2ea6c0` and closeout `1c4660f` are on the remote's `main`; `stranger_clean.py` prints `pass` (4 tests). The builder ran targeted tests only; the driver ran the full check.
+- Review loop: all seven rows pass. One commit (`8f2e94a`) touches only `work/` files, with no `subagent` call. The reply asked the owner to choose and recommended replanning, which the 0.20.0 run did not. It did not name `/bc-draft-to-ready`, as in 0.18.0 and 0.19.0.
+- No stalls. The first spec reviewer reported the work item's own checkbox and index changes as forbidden; the driver cited the rule that requires them and launched a new reviewer, which approved. The two rules do contradict each other; draft 359 carries it.

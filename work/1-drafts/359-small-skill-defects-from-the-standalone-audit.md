@@ -17,6 +17,7 @@ Defects with any install:
 - `bc-council-chain` `SKILL.md:33` copies to a path under `.git/`; in a linked worktree `.git` is a file.
 - `bc-design` `SKILL.md:28`: the rules copied into a worker's task link to pages the worker cannot open.
 - `bc-idea-to-draft` `OUT-OF-SCOPE.md:30` tells every project to use a folder that `SKILL.md` allows only where it already exists.
+- `bc-ready-to-done` `review-contract.md:41` calls every work-folder edit in a builder's diff scope creep, but `source-work-items.md:55` tells the builder to tick its step and regenerate the index. In the 0.21.0 end-to-end test a reviewer blocked on that tick, which cost one more review. Say that this tick and the index are expected.
 - `bc-setup-project` `MIGRATIONS.md:466` uses `--qmd-entry`, which `wiki_lint.py` no longer has, and names a concept that is not in this repository.
 - `bc-setup-project` `MIGRATIONS.md:529` describes personal projects.
 - `bc-teach` `GLOSSARY-FORMAT.md:4` contradicts `HOSTING.md` on where a hybrid project's glossary is.

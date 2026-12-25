@@ -4011,3 +4011,6 @@ The kernel limit counts bytes, and the skills work without the kernel, companion
 
 ## [2026-12-25] release | Prepare 0.21.0
 Version, changelog, README pins and the [release audit](../docs/research/2026-12-25-release-audit-0.21.0.md). The stranger test runs before the tag. Review found rule changes missing from the audit page; they are now listed, with a new reading check for the example limits.
+
+## [2026-12-25] test | 0.21.0 end-to-end test
+All rows pass on `db0612d8`; tagged `v0.21.0`. The review and build contracts disagree about work-folder ticks, now in draft 359.
