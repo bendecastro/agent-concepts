@@ -51,7 +51,7 @@ tested. See the concept's `## Tests` section for what is missing.
 | [bc-prd-drafting](../concepts/bc-prd-drafting/CONCEPT.md) | pressure | 2026-12-22 | yes |
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | pressure | 2026-12-21 | yes |
 | [bc-prototype](../concepts/bc-prototype/CONCEPT.md) | pressure | 2026-12-18 | 2026-06-21 |
-| [bc-ready-to-done](../concepts/bc-ready-to-done/CONCEPT.md) | pressure | 2026-12-24 | 2026-11-25 |
+| [bc-ready-to-done](../concepts/bc-ready-to-done/CONCEPT.md) | pressure | 2026-12-25 | 2026-11-25 |
 | [bc-research](../concepts/bc-research/CONCEPT.md) | pressure | 2026-12-10 | yes |
 | [bc-safe-runs](../concepts/bc-safe-runs/CONCEPT.md) | pressure | 2026-12-18 | yes |
 | [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-25 | 2026-06-21 |

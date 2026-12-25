@@ -3930,3 +3930,6 @@ The kernel grew without adding lines. Lint checks the owner's 18,600-byte UTF-8 
 
 ## [2026-12-25] tune | Read-only tool-call limits raised to 120/150
 The old reviewer limit was measured in turns and reused as tool calls, so it cut normal reviews short. The shipped drain auditor and reviewer limit of 10/12 was below a normal review's median of 13 calls. Both are now emergency stops.
+
+## [2026-12-25] test | Review fixes for the 120/150 limits
+`pi.md` now describes the example values instead of telling the reader how to choose a budget, so no untested rule is added. The drain's role block passed on 120/150 and failed on 10/12 (concepts/bc-ready-to-done/tests/reading-check-reviewer-bounds-2026-12-25.md), and its pressure scenario names the new limits. The next check in `run-pressure.py` has been stale since 2026-12-22 and is not fixed here.
