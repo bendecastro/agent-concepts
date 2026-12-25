@@ -3952,3 +3952,6 @@ Graded [155 sessions](../concepts/bc-ready-to-done/tests/durable-fixes-skills-on
 ## [2026-12-25] implement | Installed skill paths and setup compatibility
 Replaced checkout paths in skill commands, wiki units and six setup pages. Migration recognizes untouched old planning pages; edited pages stay for review.
 [First-policy proposals](../concepts/bc-setup-project/tests/installed-paths-2026-12-25.md) matched in 2 of 2 revised runs without a checkout and 0 of 2 previous runs without it. Pi, Claude Code and Codex each ran the installed setup help command.
+
+## [2026-12-25] implement | Two follow-ups from the skills-without-kernel trials
+Drafts 354 (tracker posts nobody asked for; the first test's prompt was itself a filing request) and 355 (lessons about an installed skill need a lasting home).
