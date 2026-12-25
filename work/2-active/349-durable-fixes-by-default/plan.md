@@ -16,13 +16,23 @@ Planned by: pi · anthropic/claude-opus-5-6:high
 Weight: the owner repeatedly had to ask for the real fix, across projects and agent tools → change existing rules in the kernel, the ladder, the builder contract and the review scope, each on a stated ground; no new skill, checklist, status or script
 State model: none, the change is instruction text and test pages; it adds no stored field, status, writer or transition
 Plan review: approved by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium) 2026-12-25, second check; both blocking findings closed
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
+Build driver: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 
 [Requirements, with the owner's decisions, the practice rows and the landing rule](requirements.md)
 
 ## Steps
 
-- [ ] **Find out where today's text leaves a patch, and what the kernel can lose**
+- [x] **Find out where today's text leaves a patch, and what the kernel can lose**
+  - Gate: pass pre-review round 1 at 854fed2e 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Gate: pass pre-review round 2 at 854fed2e 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
+  - Notes: The first builder froze the cases, ran main sessions and audited deletions while the driver measured role delivery. A second builder used those observations to run delegated cases and grade the handoffs. Review kept the scope contract, the no-flattery preference and the verification follow-up. Only 23 bytes qualified for removal. No live rule changed.
   - Blocked by: nothing.
   - Covers: a baseline for every behaviour.
   - Launch each delegated role for real and record whether the kernel was in its context, as Delegated roles in the requirements says. Do this before running any delegated row.

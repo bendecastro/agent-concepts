@@ -3927,3 +3927,6 @@ Planned a comparison of current guidance, a revised kernel and targeted skill ch
 
 ## [2026-12-25] lint | Count kernel bytes instead of lines
 The kernel grew without adding lines. Lint checks the owner's 18,600-byte UTF-8 budget, and the release guide subtracts bytes pruned by the deletion audit so it preserves spare capacity.
+
+## [2026-12-25] test | Durable fixes by default: baseline and kernel deletion audit
+Recorded Bare and Today grades in `concepts/agent-kernel/tests/durable-fixes-results-2026-12-25.md`. Only package launches delivered the kernel to delegated roles. The dated deletion audit identifies room without changing instructions or limits.
