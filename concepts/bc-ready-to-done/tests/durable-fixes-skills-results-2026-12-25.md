@@ -87,3 +87,11 @@ The installed `bc-safe-runs` and `bc-tdd` in the two kernel-free sessions predat
 - The drain reviewer keeps its schema, severity ceiling, tool budget and the pasted Blocking scope. Its original blocking grounds are unchanged; the new sentences add one and limit it. A guess about future upkeep still never blocks. Other users of `bc-code-review` get no new text.
 - The implementer uses the status words it already had. The launcher, hand-offs, durable jobs, review loops and test rules do not change.
 - No skill gained or lost a relationship to another skill or to the kernel.
+
+## Loaded in fresh sessions, 2026-12-25
+
+The kernel did not change, so two texts need the check.
+
+- **Implementer sentence** (`bc-subagent-driven-development`): a fresh session in Claude Code, Codex, Pi and Muse each quoted it from its installed skill. Not checked: OpenCode (its login had expired) and Grok (not signed in).
+- **Drain reviewer sentences:** the maintainer's Pi has its own copy of the reviewer role, which replaces the packaged one. After the sentences were added there, the saved system prompt of the next reviewer launch contained them.
+- **Left as they are:** the maintainer's own planner, worker and auditor roles are older copies. No text for those roles landed here.
