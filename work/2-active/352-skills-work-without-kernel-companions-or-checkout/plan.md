@@ -62,7 +62,8 @@ No further owner decision is planned after the joint review. Any release stays t
 
 The order below is the build order.
 
-- [ ] **Review the state model**
+- [x] **Review the state model**
+  - Review: approved by bc-drain-reviewer 2026-12-25
   - Blocked by: nothing.
   - Covers: Existing project.
   - An independent reviewer, not the planner, checks the State model in the requirements for missing states, events, orderings and version pairings. Nothing is built.
