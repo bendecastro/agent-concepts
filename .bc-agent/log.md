@@ -3921,3 +3921,6 @@ From a session reflection (owner's pick): an owner's "it expires in 2 days" stay
 
 ## [2026-12-25] test | Wake for an owner's deadline: tested, not added
 Owner's pick from the same reflection. With "Owner deadlines" and a wake command named in the project, gpt-6.1-terra low set a wake in 9 of 10 runs without the draft sentence and 10 of 10 with it, under the bar of 3 more runs. Left out; look again if a driver that can set a wake sets none.
+
+## [2026-12-25] ingest | Durable fixes and the kernel’s byte budget
+Planned a comparison of current guidance, a revised kernel and targeted skill changes against past workarounds and cases where a local fix suffices. Planned a separate 18,600-byte UTF-8 limit because the kernel grew while its line count stayed flat. No change to live instructions or lint yet.
