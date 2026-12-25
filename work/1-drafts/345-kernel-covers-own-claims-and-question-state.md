@@ -1,7 +1,7 @@
 # The kernel covers an agent's own claims and says what a question waits for
 
 Why: two rules the maintainer relies on are only partly in the public kernel. A stranger's agent may state a guessed count, time or cause as fact, and may ask a question without saying whether work goes on meanwhile.
-Done when: each rule is in the kernel with a held pressure test, or is dropped with the baseline run that shows agents already follow it; the kernel stays within `MAX_KERNEL_LINES`.
+Done when: each rule is in the kernel with a held pressure test, or is dropped with the baseline run that shows agents already follow it; the kernel stays within `MAX_KERNEL_BYTES`.
 Stage: next
 Blocked by: nothing
 Kind: docs

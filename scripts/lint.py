@@ -585,18 +585,19 @@ def lint_relationships(issues: list[Issue]) -> None:
     lint_moment_triggers(issues, edges)
 
 
-# Post-audit length of the always-loaded kernel body; see agent-kernel CONCEPT.md.
-MAX_KERNEL_LINES = 112
+# Owner's UTF-8 byte budget for the always-loaded kernel; see agent-kernel CONCEPT.md.
+MAX_KERNEL_BYTES = 18_600
 
 
 def lint_kernel_budget(issues: list[Issue], root: Path | None = None) -> None:
-    """Fail when the kernel body grows past MAX_KERNEL_LINES: new text must displace old text."""
+    """Count the kernel's raw bytes, including every byte of each line ending."""
     path = (root or ROOT) / "concepts/agent-kernel/body/AGENT-KERNEL.md"
-    count = len(path.read_text(encoding="utf-8").splitlines())
-    if count > MAX_KERNEL_LINES:
-        issues.append(Issue("ERROR", f"concepts/agent-kernel/body/AGENT-KERNEL.md has {count} lines, over the "
-                                     f"cap {MAX_KERNEL_LINES}; delete a clause or raise MAX_KERNEL_LINES "
-                                     "with a reason in concepts/agent-kernel/CONCEPT.md"))
+    count = len(path.read_bytes())
+    if count > MAX_KERNEL_BYTES:
+        issues.append(Issue("ERROR", f"concepts/agent-kernel/body/AGENT-KERNEL.md has {count} bytes, "
+                                     f"over the budget of {MAX_KERNEL_BYTES} bytes; shorten or delete text first. "
+                                     "Raising the budget requires the owner's consent and test results in "
+                                     "concepts/agent-kernel/CONCEPT.md showing that the added text improves behaviour."))
 
 
 def lint_kernel_package(issues: list[Issue]) -> None:

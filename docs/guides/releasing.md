@@ -72,12 +72,15 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
    were missing.
 
    **Minor releases also prune the kernel.** `scripts/lint.py` fails when
-   `concepts/agent-kernel/body/AGENT-KERNEL.md` grows past `MAX_KERNEL_LINES`, so a new kernel
-   rule must displace an old one or raise the cap with a reason in the kernel's `CONCEPT.md`.
+   `concepts/agent-kernel/body/AGENT-KERNEL.md` exceeds `MAX_KERNEL_BYTES` in raw UTF-8 bytes,
+   including line endings. Shorten or delete text first. Raising the budget requires the owner's
+   consent and test results in `concepts/agent-kernel/CONCEPT.md` showing that the added text
+   improves behaviour.
    Before adding kernel text, and at least once per minor release, rerun the blind-baseline
    deletion audit on the configured pressure-test model: pick the generic-practice clauses, run
-   each 3 times with the kernel hidden, delete every clause that passes 3/3 in a scenario that
-   tempts a violation and is not a contract (an untempted pass keeps the clause), and lower the cap to the new count. Method and fixtures:
+   each 3 times with the kernel hidden, and delete every clause that passes 3/3 in a scenario that
+   tempts a violation and is not a contract (an untempted pass keeps the clause). Subtract the
+   number of UTF-8 bytes deleted from the previous budget to preserve spare capacity. Method and fixtures:
    [the 2026-12-07 audit](../research/2026-12-07-kernel-deletion-audit.md). Why: every rule
    had an entry test and none had an exit test, so clauses current models follow untold kept
    costing attention on every turn.

@@ -1,8 +1,11 @@
-"""The always-loaded kernel body must stay within its line cap (work item 111)."""
+"""The always-loaded kernel body must stay within its UTF-8 byte budget."""
 
 import importlib.util
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
+
+from hypothesis import example, given, settings, strategies as st
 
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -13,10 +16,10 @@ sys.modules[spec.name] = lint
 spec.loader.exec_module(lint)
 
 
-def write_kernel(root: Path, lines: int) -> None:
+def write_kernel(root: Path, content: bytes) -> None:
     path = root / "concepts/agent-kernel/body/AGENT-KERNEL.md"
     path.parent.mkdir(parents=True)
-    path.write_text("".join(f"line {n}\n" for n in range(lines)))
+    path.write_bytes(content)
 
 
 def errors(root: Path) -> list[str]:
@@ -25,23 +28,43 @@ def errors(root: Path) -> list[str]:
     return [i.message for i in issues if i.severity == "ERROR"]
 
 
-def test_kernel_at_cap_passes(tmp_path):
-    write_kernel(tmp_path, lint.MAX_KERNEL_LINES)
+def test_many_short_lines_pass(tmp_path):
+    write_kernel(tmp_path, b"x\n" * 500)
     assert errors(tmp_path) == []
 
 
-def test_kernel_below_cap_passes(tmp_path):
-    write_kernel(tmp_path, lint.MAX_KERNEL_LINES - 1)
+def test_one_long_line_fails(tmp_path):
+    write_kernel(tmp_path, b"x" * 40_000)
+    assert len(errors(tmp_path)) == 1
+
+
+def test_exact_budget_passes(tmp_path):
+    write_kernel(tmp_path, b"x" * 18_600)
     assert errors(tmp_path) == []
 
 
-def test_kernel_above_cap_is_an_error_naming_both_counts(tmp_path):
-    write_kernel(tmp_path, lint.MAX_KERNEL_LINES + 1)
-    found = errors(tmp_path)
-    assert len(found) == 1
-    assert f"{lint.MAX_KERNEL_LINES + 1} lines" in found[0]
-    assert f"cap {lint.MAX_KERNEL_LINES}" in found[0]
+def test_multibyte_overflow_explains_how_to_resolve_it(tmp_path):
+    write_kernel(tmp_path, b"x" * 18_599 + "é".encode("utf-8"))
+    message, = errors(tmp_path)
+    assert "concepts/agent-kernel/body/AGENT-KERNEL.md" in message
+    assert "18601 bytes" in message and "18600 bytes" in message
+    assert "shorten or delete text first" in message
+    assert "owner's consent" in message
+    assert "test results in concepts/agent-kernel/CONCEPT.md" in message
+    assert "added text improves behaviour" in message
 
 
-def test_real_kernel_is_within_cap():
+@settings(deadline=None)
+@given(text=st.text(max_size=1000), difference=st.integers(-10, 10))
+@example(text="\r\n", difference=1)
+@example(text="é", difference=0)
+def test_error_iff_utf8_bytes_exceed_budget(text, difference):
+    content = text.encode("utf-8").ljust(18_600 + difference)
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        write_kernel(root, content)
+        assert bool(errors(root)) == (difference > 0)
+
+
+def test_real_kernel_is_within_budget():
     assert errors(SCRIPTS.parent) == []

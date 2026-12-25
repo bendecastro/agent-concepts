@@ -3,6 +3,10 @@
 Why: the line cap no longer limits the kernel. At a constant 112 lines it grew from 16,446 to 18,369 bytes (`71cd560b` to `3c89eaaa`), because new rules were added to the end of existing lines. The cap also rewards long lines over readable ones.
 Done when: `python3 scripts/lint.py` fails when the kernel is larger than 18,600 UTF-8 bytes, however its lines are broken, and the release guide says when that budget may rise or fall.
 Stage: now
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Held by: pi 01a2ac85 since 2026-12-25 10:26 UTC
 Blocked by: nothing
 Kind: tests
@@ -32,7 +36,14 @@ Checked at `cfb5b131`:
 
 ## Steps
 
-- [ ] **Lint limits the kernel by bytes**
+- [x] **Lint limits the kernel by bytes**
+  - Gate: pass pre-review round 1 at 854fed2e 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Gate: pass pre-review round 2 at 854fed2e 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
+  - Budget and Claude hook tests: 8 passed. After removing the file-writing property’s timing deadline, all 6 budget tests passed again. The driver updated the open draft’s budget reference.
   - Blocked by: nothing.
   - Covers: requirements 1 to 4.
   - In `scripts/lint.py`, replace `MAX_KERNEL_LINES` with `MAX_KERNEL_BYTES = 18_600`, count `path.read_bytes()`, and reword the comment, docstring and error. Keep the function `lint_kernel_budget` and its place in the lint run.

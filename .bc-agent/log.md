@@ -3924,3 +3924,6 @@ Owner's pick from the same reflection. With "Owner deadlines" and a wake command
 
 ## [2026-12-25] ingest | Durable fixes and the kernel’s byte budget
 Planned a comparison of current guidance, a revised kernel and targeted skill changes against past workarounds and cases where a local fix suffices. Planned a separate 18,600-byte UTF-8 limit because the kernel grew while its line count stayed flat. No change to live instructions or lint yet.
+
+## [2026-12-25] lint | Count kernel bytes instead of lines
+The kernel grew without adding lines. Lint checks the owner's 18,600-byte UTF-8 budget, and the release guide subtracts bytes pruned by the deletion audit so it preserves spare capacity.
