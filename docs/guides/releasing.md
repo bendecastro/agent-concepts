@@ -96,7 +96,7 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
    description's version differs from the tag, `CHANGELOG.md` has no entry for it, or the
    README's Install section does not name the tag or still names another one, does not show
    the unpinned `pi install npm:agent-concepts`, or pins `npm:agent-concepts@` or `npx -y agent-concepts@` to another version.
-   It rejects `Arrived in: unreleased` markers in staged concept bodies.
+   It rejects any `Arrived in:` line that still says `unreleased` in staged concept bodies.
    It fails, with or without a tag, on `stale test: <concept> body changed <date> after tested
    <date>`: a commit touched that concept's `body/` on a later day than its `tested:` date and
    its `tests/` holds no results (or `reading-check`) Markdown file dated on or after the body
@@ -109,11 +109,28 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
    changes first: it scans the staged snapshot from git (the bytes step 6 commits) and fails when a
    tracked file differs from it. CI has no private list and explicitly uses `--no-personal-terms`; strangers without
    a list may use the same opt-out. Run `python3 scripts/lint.py` too (0 ERROR).
-6. Commit and push these changes, and wait for the `gate` run on that commit to be green.
+6. Commit and push these changes. While the `gate` run on that commit goes, run the
+   [stranger end-to-end test](../../scripts/stranger-end-to-end.md) on the same commit, from the
+   main checkout with that commit checked out:
+   `STRANGER_SOURCE=pack EVIDENCE=<new dir> MODEL=<provider/id> THINKING=<effort> scripts/stranger_end_to_end.sh`.
+   It installs what `npm pack` of the commit would publish. Go on to the tag only when the gate
+   is green and the stranger test passed. Tag exactly the tested commit; record it and
+   the result in the release audit in a later commit. If a check is missed, fix it on `master` and repeat steps
+   5 and 6 with the same version number, or ask the owner whether to release with the miss
+   recorded. Why: run after publishing, this test failed 0.14.0, 0.16.1 and 0.16.3 when they were
+   already on npm, and each fix cost another version.
+
+   Start it detached, not inside a worktree worker. Estimate from the last comparable run’s
+   console log: `== setup`, `== plan`, `== build`, `== review` and `== done` give UTC phase
+   boundaries. If a phase overruns, revise the estimate using the remaining phases. After a
+   driver change, flag the first estimate as uncertain rather than assuming the old timing still
+   holds. Without a comparable log, allow roughly 30 minutes. Before waiting on it, check that
+   its log shows `== setup`; a run that stops at once (for example on an existing `EVIDENCE`
+   folder) waits for nothing. Grade it from its evidence files as that page says.
 
 ## Tag and push
 
-7. Tag the released commit: `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH"`.
+7. Tag the commit tested in step 6: `git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH"`.
 8. Before pushing the tag, run this from the repository root:
 
    ```sh
@@ -142,26 +159,32 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
     version; someone may already have installed the broken tag. A version on npm cannot be
     replaced either.
 
-## Soak on `next`, then promote
+## Check `next`, then promote
 
 A new version reaches people who installed from npm only when `latest` moves to it. Why:
 the Pi package loads the agent kernel into every session,
 so a bad version on `latest` reaches every stranger at their next update.
 
-11. Run the [stranger end-to-end test](../../scripts/stranger-end-to-end.md) against the
-    version as published:
-    `STRANGER_SOURCE=npm STRANGER_VERSION=MAJOR.MINOR.PATCH EVIDENCE=<new dir> MODEL=<provider/id> THINKING=<effort> scripts/stranger_end_to_end.sh`.
-    Start it detached from the main checkout, not inside a worktree worker.
-    Estimate from the last comparable run’s console log: `== setup`, `== plan`,
-    `== build`, `== review` and `== done` give UTC phase boundaries. Count the wait
-    for the npm tarball before setup separately, and allow time for promotion after
-    the test. If a phase overruns, revise the estimate using the remaining phases.
-    After a driver change, flag the first estimate as uncertain rather than assuming
-    the old timing still holds. Without a comparable log, allow roughly 30 minutes
-    for the test alone.
-    Before waiting on it, check that its log shows `== setup`; a run that
-    stops at once (for example on an existing `EVIDENCE` folder) waits for nothing. Grade it from its evidence files as that page says, and record the
-    result in the release audit.
+11. Check that the version on npm is what step 6 tested, and that it installs. From the
+    repository root, once `npm view agent-concepts@next version` prints the new version:
+
+    ```sh
+    (
+    set -eu
+    version=MAJOR.MINOR.PATCH; tested=<commit from step 6>
+    t=$(mktemp -d); trap 'rm -rf "$t"' EXIT; mkdir "$t"/src "$t"/tested "$t"/npm "$t"/home
+    git archive "$tested" | tar -x -C "$t/src"
+    (cd "$t/src" && npm pack --silent --pack-destination "$t/tested")
+    (cd "$t/npm" && npm pack --silent "agent-concepts@$version")
+    for d in tested npm; do tar -xzf "$t/$d"/*.tgz -C "$t/$d"; done
+    diff -r "$t/tested/package" "$t/npm/package"
+    HOME="$t/home" PI_CODING_AGENT_DIR="$t/home/.pi/agent" pi install "npm:agent-concepts@$version"
+    echo "same contents, installs"
+    )
+    ```
+
+    npm can take several minutes to serve a new tarball; if the download fails with a 404, try
+    again. Any difference is a failure (step 13). Record the result in the release audit.
 12. If it passed, check the promotion for the same release tag:
 
     ```sh
@@ -195,7 +218,7 @@ withdrawn, not removed. Do the steps in this order:
    `Withdrawn <date>: <what is wrong>; use v<good>.` (`gh release edit v<bad> --notes-file <file>`).
 4. In `CHANGELOG.md`, add a line under the bad version's heading:
    `**Withdrawn** <date>: <what is wrong>; use [<good>].`
-5. Fix the problem on `master` and release the next patch through the soak above.
+5. Fix the problem on `master` and release the next patch through the steps above.
 
 Moving `latest` back does not downgrade anyone. Pi and npm update only to a higher version, so
 people who already updated stay on the bad version until the fixed patch reaches `latest`. To

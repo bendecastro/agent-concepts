@@ -387,7 +387,7 @@ def test_property_applying_check_placement_yields_passing_order(tmp_path_factory
     # Apply the reported add/move instructions in order
     cur = list(listed)
     for err in errors:
-        m = re.match(r"^order\.md lists (\S+) in the wrong tier .*; move it (.+), and move no other line$", err)
+        m = re.match(r"^order\.md lists (\S+) in the wrong tier .*; move it (.+), and move no other line: run `work_index.py --place`$", err)
         if m:
             cur.remove(m.group(1))
     for err in errors:

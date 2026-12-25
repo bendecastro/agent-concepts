@@ -632,6 +632,8 @@ def test_check_fails_while_order_file_omits_an_open_item(tmp_path):
     assert result.returncode == 1
     assert "order.md does not list 003-new; add it directly above 002-b" in result.stderr
     assert "order.md does not list 004-solo; add it at the bottom" in result.stderr
+    missing = [line for line in result.stderr.splitlines() if "order.md does not list" in line]
+    assert len(missing) == 2 and all("run `work_index.py --place`" in line for line in missing), missing
 
 
 def test_check_fails_while_an_item_is_listed_above_an_item_it_waits_on(tmp_path):

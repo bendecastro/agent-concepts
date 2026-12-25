@@ -320,7 +320,7 @@ The council skills run only in Pi, through `pi-subagents`; other install methods
 <details>
 <summary>Try a release early, or stay on one release</summary>
 
-`pi install npm:agent-concepts` installs the release on npm's `latest` tag, and `pi update --extensions` moves you to each new one. A new release goes first to the `next` tag and moves to `latest` after it passes an end-to-end test; to try it before then, install `pi install npm:agent-concepts@next`, which `pi update --extensions` keeps on `next`. To stay on one release instead, name its version (updates then skip it): `pi install npm:agent-concepts@0.20.0`, or from GitHub by tag, `pi install git:github.com/bendecastro/agent-concepts@v0.20.0`.
+`pi install npm:agent-concepts` installs the release on npm's `latest` tag, and `pi update --extensions` moves you to each new one. A new release passes an end-to-end test before it is published, goes first to the `next` tag, and moves to `latest` after an install check; to try it before then, install `pi install npm:agent-concepts@next`, which `pi update --extensions` keeps on `next`. To stay on one release instead, name its version (updates then skip it): `pi install npm:agent-concepts@0.20.0`, or from GitHub by tag, `pi install git:github.com/bendecastro/agent-concepts@v0.20.0`.
 
 </details>
 

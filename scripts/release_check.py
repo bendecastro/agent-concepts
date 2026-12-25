@@ -139,16 +139,16 @@ def previous_release_problems(root: Path, tag: str) -> list[str]:
 
 
 def unreleased_migration_problems(root: Path, tag: str) -> list[str]:
-    marker = "Arrived in: unreleased"
     result = subprocess.run(
-        ["git", "grep", "--cached", "--no-color", "--no-column", "-anEz", "-e", f"^{marker}\r?$",
+        ["git", "grep", "--cached", "--no-color", "--no-column", "-anEz", "-e", "^Arrived in:.*unreleased",
          "--", ":(top,glob)concepts/*/body/**"],
         cwd=root, text=True, errors="replace", capture_output=True,
     )
     if result.returncode not in (0, 1):  # git grep exits 1 when no lines match.
         return [f"cannot scan staged concept bodies for migration markers: {result.stderr.strip()}"]
-    return [f"{path}:{line}: replace `{marker}` with `Arrived in: {tag[1:]}`"
-            for path, line in re.findall(r"([^\0]+)\0(\d+)\0[^\n]*\n", result.stdout)]
+    return [f"{path}:{line}: `{marker}` still says unreleased; "
+            f"name the release it arrived in ({tag[1:]} if it is new in this one)"
+            for path, line, marker in re.findall(r"([^\0]+)\0(\d+)\0([^\r\n]*)\r?\n", result.stdout)]
 
 
 def classify_scan(issues) -> tuple[list[str], list[str]]:

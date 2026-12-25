@@ -109,7 +109,9 @@ class ReleaseCheckTests(unittest.TestCase):
             file = self.root / path
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_bytes(newline.join(["# Migration"] * leading_lines + [
-                "Arrived in: unreleased", "Arrived in: 1.2.3", "Example: Arrived in: unreleased", "",
+                "Arrived in: unreleased", "Arrived in: 1.2.3", "Example: Arrived in: unreleased",
+                "Arrived in: unreleased (after 1.2.0); removal dated 2026-01-02",
+                "Arrived in: 1.2.0 (unreleased)", "",
             ]).encode())
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
         subprocess.run(["git", "add", "concepts"], cwd=self.root, check=True)
@@ -120,8 +122,14 @@ class ReleaseCheckTests(unittest.TestCase):
         with redirect_stdout(output):
             self.assertEqual(release_check.main(["--no-personal-terms", "v1.2.3"], self.root), 1)
         self.assertEqual(output.getvalue().splitlines(), [
-            f"release check: {path}:{leading_lines + 1}: replace `Arrived in: unreleased` with `Arrived in: 1.2.3`"
+            f"release check: {path}:{leading_lines + 1 + offset}: `{marker}` still says unreleased; "
+            "name the release it arrived in (1.2.3 if it is new in this one)"
             for path in paths
+            for offset, marker in (
+                (0, "Arrived in: unreleased"),
+                (3, "Arrived in: unreleased (after 1.2.0); removal dated 2026-01-02"),
+                (4, "Arrived in: 1.2.0 (unreleased)"),
+            )
         ])
         subprocess.run(["git", "add", "--", *paths], cwd=self.root, check=True)
         (self.root / paths[0]).write_text("Arrived in: unreleased\n", encoding="utf-8")

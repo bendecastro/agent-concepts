@@ -101,4 +101,4 @@ rules:
   #   tags: ["v*"]
   #   when:
   #     - The gate is green on the tagged commit.
-  #     - For release_promote only, the stranger end-to-end test passed for this release on next.
+  #     - For release_promote only, the stranger end-to-end test passed on the release commit and the version on next has the same contents.

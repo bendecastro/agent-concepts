@@ -3,8 +3,8 @@
 # then set up, plan and build a generated fixture repository, and stop a review loop. See stranger-end-to-end.md.
 # Usage: EVIDENCE=/abs/new/dir [MODEL=provider/id THINKING=low] scripts/stranger_end_to_end.sh
 # Optional: STRANGER_AUTH (Pi auth.json to copy the MODEL provider's credential from);
-# STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the README's npm:agent-concepts);
-# STRANGER_SOURCE=npm STRANGER_VERSION=X.Y.Z installs that published version from npm (the release soak, releasing.md).
+# STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the release test, releasing.md step 6);
+# STRANGER_SOURCE=npm STRANGER_VERSION=X.Y.Z installs that published version from npm.
 # STRANGER_NPM_WAIT_SECONDS sets the tarball wait limit (default 600 seconds).
 # Runs about 30 minutes: start it detached from the main checkout with a completion wake, not inside a
 # subagent worktree, whose timeout removes the directory mid-run.

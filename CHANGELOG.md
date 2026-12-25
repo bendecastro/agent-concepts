@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Fixed
+
+- `bc-setup-project`: when `work/order.md` misses an item or lists it in the wrong tier, `work_index.py --check` now names the command that fixes it, `work_index.py --place`. Hand edits had duplicated lines.
+
 ## [0.20.0] - 2026-12-24
 
 ### Added

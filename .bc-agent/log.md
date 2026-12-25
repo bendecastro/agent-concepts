@@ -3909,3 +3909,6 @@ Every changed rule has a held test or an allowed reading check (docs/research/20
 
 ## [2026-12-24] deploy | Release 0.20.0
 Tag v0.20.0, npm `next` then `latest` on the owner's yes; the stranger end-to-end test missed one row of the review loop (the last reply did not ask the owner) and passed the rest (docs/research/2026-12-24-release-audit-0.20.0.md).
+
+## [2026-12-25] implement | Four fixes from the 2026-12-24 session reflection
+The stranger end-to-end test now runs on the release commit before the tag (releasing.md step 6), and step 11 checks that npm serves the same contents and installs; both ways checked on 0.20.0. The work-index check names `--place`; the release check rejects every `Arrived in:` line that still says unreleased. Why: the test failed three versions after they were on npm, a hand edit broke the priority list, and 0.19.0 shipped four stale markers.

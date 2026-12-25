@@ -812,10 +812,10 @@ def owner_order_plan(work: Path, text: str, stages: tuple[str, ...],
             where = f"directly below {anchor}"
         placed.insert(at, n)
         if n in missing:
-            diagnostic = f"order.md does not list {n}; add it {where}, and move no other line (the owner sets this order)"
+            diagnostic = f"order.md does not list {n}; add it {where}, and move no other line (the owner sets this order): run `work_index.py --place`, never edit by hand"
         else:
             label = ("active", "an open blocker of active work", "ready", "draft tier")[tiers[n]]
-            diagnostic = f"order.md lists {n} in the wrong tier (it is {label}); move it {where}, and move no other line"
+            diagnostic = f"order.md lists {n} in the wrong tier (it is {label}); move it {where}, and move no other line: run `work_index.py --place`"
         placements.append(OrderPlacement(n, anchor, before, where, diagnostic))
     for n in listed:
         for b in listed:

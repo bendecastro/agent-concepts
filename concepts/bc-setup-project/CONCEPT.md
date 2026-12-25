@@ -4,7 +4,8 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-24: slowdown warning held in 1 of 1 installation per fixture; browser rejected extra results (tests/pressure-full-gate-proof.md).
 # 2026-12-24: driver attribution reader, 458 tests passed (tests/driver-attribution-results-2026-12-24.md).
 # 2026-12-24: driver scaffolding, 199 tests passed, 4 skipped (tests/driver-scaffold-results-2026-12-24.md).
-tested: 2026-12-24
+# 2026-12-25: order check names `--place`, 244 tests passed, 6 skipped (tests/work-index-place-message-results-2026-12-25.md).
+tested: 2026-12-25
 deployed: 2026-06-21
 ---
 # Concept: bc-setup-project

@@ -3,7 +3,7 @@
 # `npm pack` makes from this checkout). Then publishes that version to npm as agent-concepts on
 # the `next` dist-tag; `latest`, which unpinned installs follow, does not move.
 # Run by hand (workflow_dispatch), the set-latest job points `latest` at a version: `promote`
-# after the stranger end-to-end test passed on the version on `next`, `rollback` to move it back
+# after the version on `next` was checked against the tested commit, `rollback` to move it back
 # to an earlier good version. Steps: docs/guides/releasing.md.
 name: release
 on:
