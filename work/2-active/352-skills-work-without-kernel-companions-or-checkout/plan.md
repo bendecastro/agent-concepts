@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 19 blocking reviews, 0 replans
+Rounds: 20 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -195,6 +195,8 @@ The order below is the build order.
   - Done when: each chosen check was watched failing on the original text and passes on the finished tree; each rejected check has a recorded reason; the guidance names the checks that exist; and lint passes.
   - Out of scope: any check beyond the three candidates; checks that claim to find silent gaps.
 - [ ] **Check the combined result**
+  - Review: changes requested by bc-drain-reviewer, both axes 2026-12-25 (round 1, records only; the reading of the whole change approved)
+  - Review: approved by bc-drain-reviewer, both axes 2026-12-25 (round 2)
   - Blocked by: every step above.
   - Covers: everyone listed under Who this serves.
   - Search the final tree again for all three kinds of gap and compare with the audit table. Compare the README's promises with the finished shared files.

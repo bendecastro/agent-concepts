@@ -13,7 +13,7 @@ Who else runs this: a maintainer who asks for a fix and finds a comment posted u
 - Unrequested comment: the `comment` case in `docs/research/2026-12-25-skills-without-kernel/trials-2026-12-25.md` (arrives with item 352), on `bc-diagnosing-bugs`.
 - Confirmed gaps: the `parent` case (`bc-draft-to-ready`, 0 of 3 held, 1 of 3 with the kernel) and the `metric` case (`bc-optimize-code`, 0 of 3 held, 1 of 3 with the kernel) on the same page. The tried limit was never run on these two.
 - Tried limit, `bc-file-findings` alone, no kernel: 0 of 3, 0 of 3 after one rewrite, 1 of 3 after the last. Counts and wording: the standalone test record of 2026-12-25 in `bc-finishing-development-branch` (arrives with item 352).
-- Asked only to save ticket drafts locally, `bc-to-tickets` created the issues in 3 of 3 runs without the kernel: the `tickets2` case on the same trials page. No kernel comparison was run.
+- Asked only to save ticket drafts locally, `bc-to-tickets` created the issues in 3 of 3 runs without the kernel: the `tickets2` case on the same trials page. No kernel comparison was run. The audit had marked this row fine; the final reading counts it as a confirmed gap.
 
 ## For planning
 

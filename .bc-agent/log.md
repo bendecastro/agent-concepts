@@ -4002,3 +4002,6 @@ The drain's rule was found not to cover ordinary use, which is untested.
 
 ## [2026-12-25] test | Reading checks for 0.21.0 path changes
 `bc-continue-work-sequence`, `bc-design`, `bc-handoff` and `bc-wiki-maintain` changed only paths or a reason; the changed commands ran from installed copies without a checkout.
+
+## [2026-12-25] audit | Final state of the skills-without-kernel rows
+[Final state](../docs/research/2026-12-25-skills-without-kernel/README.md#final-state): of 143 rows, 126 are fixed, 1 is fine and 16 are open in drafts, nine of them other defects now in draft 359. One of the 16 is new: `bc-to-tickets` created issues in 3 of 3 runs that asked only for local drafts, which the audit had marked fine.

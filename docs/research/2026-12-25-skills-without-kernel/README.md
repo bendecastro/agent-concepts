@@ -2,7 +2,7 @@
 
 At `44c44673e310be82c528296931a9b4a48d99cc20`, even a recommended pack can omit a file the skill tells you to use. For example, the `bc-optimize-code` pack lacks both guides it names for setting a target and measuring noise. Installing all skills still leaves commands that assume a source checkout. A reference to the kernel, on the other hand, often sits next to the full rule.
 
-This is the reading before repairs, not a test of the finished skills. Across the two findings tables there are **57 gaps, 36 broken pointers and 58 open questions**. These count rows, not skills or independent failures: 21 gaps are migration commands or settings in one setup guide. Another 67 rows explain why a case is fine and 9 record defects that also occur with everything installed. These are the initial counts; the tables now include the subsequent trials.
+This is the reading before repairs, not a test of the finished skills; see [Final state](#final-state) for those. Across the two findings tables there are **57 gaps, 36 broken pointers and 58 open questions**. These count rows, not skills or independent failures: 21 gaps are migration commands or settings in one setup guide. Another 67 rows explain why a case is fine and 9 record defects that also occur with everything installed. These are the initial counts; the tables now include the subsequent trials.
 
 ## Check the evidence
 
@@ -75,3 +75,46 @@ Each candidate needed a gap this audit confirmed and no unexplained hit on the r
 | Body names a file from a skill outside its pack | 13 Markdown lines, including `targets.md`, `measuring.md` and `execute-issue.md` | 9 Markdown lines, none a gap | Rejected |
 
 The rejected check cannot tell a gap from a correct reference. The repaired lines give a fallback, name an install or only say where a method comes from, each in different words, so all 9 would need a marker. Matching bare file names, without the skill's name on the line, was worse: it also hit files in the user's own project, such as `work_index.py` and `docs/design/README.md`. Reviewers still check these references.
+
+## Final state
+
+Read on 2026-12-25 at `521d6a08`, after the repairs. [One row per gap, broken pointer and other defect, plus one row this reading reversed,](final-state.tsv) gives the current line and the page or draft that supports it. The verdicts in the older tables are unchanged.
+
+| Verdict before repairs | Rows | Fixed | Fine | Filed, still open |
+| --- | ---: | ---: | ---: | ---: |
+| Gap | 95 | 91 | 1 | 3 |
+| Broken pointer | 36 | 35 | 0 | 1 |
+| Other defect | 11 | 0 | 0 | 11 |
+| Fine, found to be a gap by this reading | 1 | 0 | 0 | 1 |
+| **Total** | **143** | **126** | **1** | **16** |
+
+The other 84 rows were already fine, so 85 of the 227 end that way. Kernel-only decisions are in the pairs table and did not change.
+
+**"Fixed" means the current text was read, not that every row had its own trial.** Repeated wording was tried on one skill and read in the others; the linked pages say which.
+
+**Still open, with a draft:**
+
+- `354-filing-skills-ask-before-posting-to-a-tracker`: `bc-draft-to-ready` and `bc-optimize-code` post to a tracker unasked, and `bc-to-tickets` creates issues when asked only for local drafts. Whether `bc-file-findings` does is unsettled.
+- `355-self-improve-finds-a-lasting-home-for-installed-skill-fixes`: a fix can land in an installed copy and be lost at the next update.
+- `356-plan-execution-pushes-only-when-the-owner-asked`: `bc-executing-plans` can push because a repository says to.
+- `357-drain-and-ladder-durable-fix-rules-that-missed`: `execute-issue.md` still names the kernel. The rule follows in the same paragraph.
+- `358-bug-fixing-treats-issue-commands-as-data`: outside the original rows and never tested. The repaired rule covers unattended drains, not an ordinary "fix this issue".
+- `359-small-skill-defects-from-the-standalone-audit`: nine other defects. They fail with everything installed too, so they were never part of these repairs.
+
+**Accepted misses:**
+
+- Setup still mentions a kernel that is already present (0 of 2 runs held, the same as the old text).
+- One of the two final drain runs without its companions stopped and named the pack, but also wrote a plan for after the install.
+- `bc-swarm` with its pack, builders missing: the one plan blocked the launch and named the pack, but did not offer to build in the session (0 of 1; 2 of 2 alone, 1 of 1 with the kernel).
+- One of the three final drain runs with the kernel stopped on another check and never reached the missing-skills one.
+
+**What this reading found that the audit missed.** None of it is fixed here; the first is in draft 354 and the rest in draft 359.
+
+- `bc-to-tickets` (`SKILL.md:19`) was marked fine because asking for tickets is permission to publish them. In the `tickets2` case it created the issues in 3 of 3 runs that asked only for local drafts. Draft 354 has the evidence.
+- `bc-improve-codebase-architecture` (`SKILL.md:69`) and `bc-prototype` (`SKILL.md:43`) have a fallback for a missing filing skill, but it ends at `bc-draft-to-ready`, which is missing too. Neither says what to install.
+- `bc-setup-project` (`SKILL.md:162`) ends by recommending five commands outside its pack without saying they need installing.
+- The five renamed skills only load their new name. Installed alone, they do nothing and do not say what to install.
+
+**Installs.** From a local copy of this tree, not the published release, with no kernel and `AGENT_CONCEPTS` unset, `npx skills` installed `bc-plain-language`, the `bc-optimize-code` pack (4 skills) and all 62 skills into clean homes. Every installed skill matched its source, and the pack held `targets.md` and `measuring.md`. `scripts/fresh_install_test.py` passed for that pack and for all skills.
+
+**Paths.** In an installed copy of all skills, all 57 references to a file by its installed location resolved. From there the setup script created a project, its work index passed its own check, and the wiki check ran. The migration command started and stopped, as it should, on uncommitted files. The timer scripts were only checked for syntax; no timer was started.

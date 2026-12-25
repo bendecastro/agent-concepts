@@ -544,6 +544,7 @@ The skills are meant to work without the kernel. Known gaps from our tests, wher
 - `bc-executing-plans` pushed a branch because the repository's own instructions said to. With the kernel it did not.
 - `bc-draft-to-ready` created a GitHub issue when asked only for the next step. With the kernel it did not.
 - `bc-optimize-code` posted its result as an issue comment. The kernel did not reliably stop this.
+- `bc-to-tickets` created GitHub issues when asked only for local drafts. We did not test it with the kernel.
 
 If your agent can push or post to your repository, tell it to ask first, or require approval for `git push` and `gh`.
 
@@ -558,7 +559,7 @@ The kernel is a short instruction file loaded into every session, whatever the t
 <details>
 <summary><b>Install, disable or remove the kernel</b> (Claude Code, Codex, OpenCode, other agents)</summary>
 
-Claude Code and Codex install the kernel with their skills, from the same release tag; for the other agents, the commands below use a local Agent Concepts checkout. Use one kernel source per agent: a package, a manual include or a marked block, not several. To pin the kernel, check out a release tag that contains the kernel package, or a full commit SHA, in a dedicated checkout and use that path; to upgrade, select another revision and refresh or reinstall from it.
+Claude Code and Codex install the kernel with their skills, from the same release tag; for the other agents, use the `npx` command below or a local Agent Concepts checkout. Use one kernel source per agent: a package, a manual include or a marked block, not several. To pin the kernel, check out a release tag that contains the kernel package, or a full commit SHA, in a dedicated checkout and use that path; to upgrade, select another revision and refresh or reinstall from it.
 
 | Harness | Install | Disable | Remove |
 |---|---|---|---|
