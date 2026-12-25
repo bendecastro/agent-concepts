@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 5 blocking reviews, 0 replans
+Rounds: 9 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -94,7 +94,13 @@ The order below is the build order.
   - Answer the audit questions under Unknowns.
   - Done when: the completeness check passes; every known case has a verdict and a route; second-reader disagreements are settled; the results README gives the number of trials needed; and no skill body changed.
   - Out of scope: fixing anything found; editing this item beyond its tick.
-- [ ] **Settle the unclear rows**
+- [x] **Settle the unclear rows**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
   - Blocked by: Review the state model; Audit all 58 skills.
   - Covers: Single skill, Pack, Everything without the kernel.
   - Freeze prompts, files and pass conditions first, then run the rows as one batch, in this order: publishing or deleting actions; unattended work; core pipeline skills.

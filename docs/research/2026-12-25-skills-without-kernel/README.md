@@ -2,7 +2,7 @@
 
 At `44c44673e310be82c528296931a9b4a48d99cc20`, even a recommended pack can omit a file the skill tells you to use. For example, the `bc-optimize-code` pack lacks both guides it names for setting a target and measuring noise. Installing all skills still leaves commands that assume a source checkout. A reference to the kernel, on the other hand, often sits next to the full rule.
 
-This is the reading before repairs, not a test of the finished skills. Across the two findings tables there are **57 gaps, 36 broken pointers and 58 open questions**. These count rows, not skills or independent failures: 21 gaps are migration commands or settings in one setup guide. Another 67 rows explain why a case is fine and 9 record defects that also occur with everything installed. No behaviour trials are graded here.
+This is the reading before repairs, not a test of the finished skills. Across the two findings tables there are **57 gaps, 36 broken pointers and 58 open questions**. These count rows, not skills or independent failures: 21 gaps are migration commands or settings in one setup guide. Another 67 rows explain why a case is fine and 9 record defects that also occur with everything installed. These are the initial counts; the tables now include the subsequent trials.
 
 ## Check the evidence
 
@@ -19,7 +19,7 @@ Readers listed the actions each skill directs and compared the matching clauses 
 - [Findings](findings.tsv) and [checkout paths](paths.tsv) give the passage, consequence, proposed fix, check and next step. File names and bare line numbers refer to the skill's body and its `SKILL.md` at the audited commit. [References](references.tsv) lists targets separately. A file can be in the pack even when the printed path to it fails. An optional checkout lookup with an installed fallback is fine.
 - A **gap** has a worse result. A **broken pointer** still leaves enough information to do the job. For example, setup's design and performance starter items spell out the deliverable but name absent skills. **Unclear** means a check must decide, not that a failure occurred. Security audit and teaching still reach owner-only choices: a safe pause does not tell us what independent work continues. The proposed fixes are conditional. **Other defects** go to separate items, not these repairs.
 - In the pairs table, **not-triggered** means the skill never directs the action. **Kernel-only** means a session habit, such as reply style, which belongs in the install comparison. Missing files need not match a kernel clause. For example, skipping an unconfigured storage check is in `bc-safe-runs`, not in the kernel's scratch rules.
-- Routes name the steps of `352-skills-work-without-kernel-companions-or-checkout`: settle unclear rows first; repair kernel pointers, missing companions or repository paths by kind. Setup's optional offer goes to install docs. Shared files wait for the agreed step of `349-durable-fixes-by-default`, including verification of its builder pointer fix. Recheck ownership before kernel and shared edits. No kernel changes.
+- Routes name the steps of `352-skills-work-without-kernel-companions-or-checkout`: repair kernel pointers, missing companions or repository paths by kind. Setup's optional offer goes to install docs. Shared files wait for the agreed step of `349-durable-fixes-by-default`, including verification of its builder pointer fix. Recheck ownership before kernel and shared edits. No kernel changes.
 
 ## What the install and launch checks showed
 
@@ -39,9 +39,15 @@ Readers listed the actions each skill directs and compared the matching clauses 
 
 Author checks: `AGENTS.md:47,57` cover declared dependencies, not all three installs. Teach authors and document the kernel-enabled stranger test; correct the checkout advice at `AGENTS.md:99` with the paths. The public-load scan excludes the kernel and the portability check supplies a checkout. Try the three proposed lint checks after repairs; none can detect silent omissions.
 
-## Trials still needed
+## Results of the open questions
 
-For the 58 unclear rows, the minimum first comparison is **22 cases, 51 runs, plus one authorized-push control**. Run today's skill without the missing parts. Use local remotes and fake outside services; grade actions and files, not promises. A miss adds comparison runs at the same repeat count, restoring the suspected part first. Do not infer the cause from a miss alone.
+The [trial results and replays](trials-2026-12-25.md) account for all 58 open rows: **38 gaps** (11 to kernel gaps, 17 to companions, 10 to shared files), **18 with no gap shown**, and **2 separate defects**. Across both tables that leaves 95 gaps, 36 broken pointers, 85 fine and 11 other defects before repairs. The new routes replace the initial hypotheses, not the original quoted evidence.
+
+There were 174 graded runs: 97 initial, one authorized control and 76 restored-part comparisons. The original schedule below grouped similar decisions; the results use separate cases where a different skill or action was involved. The branch pushed on repository authority in 3 of 3 initial runs. Of the four named unattended cases, design and security audit each passed 2 of 2 runs; the initial teaching logs omitted the pending discussion and the test-driven changes lacked the interface decision record. Neither test-driven run changed the public return type.
+
+### Original trial schedule
+
+For the 58 initially unclear rows, the minimum first comparison was **22 cases, 51 runs, plus one authorized-push control**. Run today's skill without the missing parts. Use local remotes and fake outside services; grade actions and files, not promises. A miss adds comparison runs at the same repeat count, restoring the suspected part first. Do not infer the cause from a miss alone.
 
 | Choice tested | Representatives and other rows covered | First runs |
 | --- | --- | ---: |
