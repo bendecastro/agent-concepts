@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when ingesting unattended.
+  File the takeaway without claiming a discussion.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-setup-project`'s contract — required, when valid teach-host-adapter marker.
   Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default.
   Source: [body/SKILL.md](body/SKILL.md#hosted-bc-agent-adapter)

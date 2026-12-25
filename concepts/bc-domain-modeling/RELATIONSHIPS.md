@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when modeling unattended.
+  Record an unanswered term conflict in the project, not only in chat.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves glossary and decisions in the scaffolded table, with its earlier paths as fallback.
   Source: [CONCEPT.md](CONCEPT.md)

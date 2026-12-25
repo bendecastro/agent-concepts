@@ -7,9 +7,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- depends on `agent-kernel`'s contract — required, when surveying the current harness for the kernel.
-  The read-only survey uses the kernel's opt-in install contract and marked-block signature; setup does not load the kernel.
-  Source: [body/SKILL.md](body/SKILL.md#process)
+- depends on `agent-kernel`'s contract — optional, when surveying the current harness for the kernel.
+  Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
 
 - depends on `bc-design`'s contract — required, when visible-layout scaffold writes docs/design/README.md.
   The generated design README names bc-design's design-framework.md as its method and restates only the project-facing summary.

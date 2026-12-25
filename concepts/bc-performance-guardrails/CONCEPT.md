@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass # 2026-12-10: existing guardrail home and single-commit seed dry run PASS (tests/pressure-existing-guardrail-home-2026-12-10.md; tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-09 gate lesson: Terra low passed with; blind did not interleave repeated samples or mark non-comparability at startup (tests/pressure-compare-gate-timing-miss-results-2026-12-09.md); prior: Terra low: cadence and three regressions held; blind held one of four; 2026-12-10 release audit: existing-CI cap ratchet held on Terra low and native check rejected the 9-row mutation (tests/pressure-existing-ci-cap-results-2026-12-10.md).
-tested: 2026-12-10
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: guardrails
@@ -58,3 +58,7 @@ One method for every guardrail in a project: performance budgets (limits on time
 ## Deploy targets
 
 Deployed 2026-11-25 by `scripts/deploy-local-skills.py`: relative symlinks `~/.agents/skills/bc-performance-guardrails`, `~/.pi/agent/skills/bc-performance-guardrails` and `~/.claude/skills/bc-performance-guardrails`, after the pressure test held.
+
+## Standalone use
+
+2026-12-25 · The check must reject the regression before it is trusted. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

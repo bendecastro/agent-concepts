@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when publishing a sync.
+  Read the commits a push would send and hold any that are not from the sync.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - hands off to `bc-draft-to-ready` — required, when the approved ideas review promoted work items.
   Hands approved Promote lines to bc-idea-to-draft, then names the planner as the owner's next command to plan those existing items in place; it never invokes the planner itself.
   Source: [body/SKILL.md](body/SKILL.md#after-the-owner-approves)

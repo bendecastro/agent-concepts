@@ -73,7 +73,7 @@ The fallback does not change the owner-approval gate.
 2. Run `python3 .bc-agent/scripts/work_index.py --place` for the new items, regenerate with `python3 .bc-agent/scripts/work_index.py`, then run `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.
 3. Commit only your own changes, with a subject naming the sync.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.
-5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
+5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. List the commits the push would send (`git log @{u}..`); if any is not from this sync and the owner has not approved sending it, do not push: name it and ask. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
 
 In the close-out, name `/bc-draft-to-ready` as the owner's next command for promoted items; do not run it.
 

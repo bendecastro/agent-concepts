@@ -11,7 +11,7 @@ Any skill that launches subagents loads this one. It covers how not to lose the 
 
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check; stop on critical/unknown/unavailable.
 
-Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: children do not inherit the kernel, and retained worktrees consume storage.
+Put the `bc-safe-runs` packet line in every worker or reviewer task. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` (ancestor or patch-equivalent) and record that proof. Why: children may lack the parent’s instructions, and retained worktrees consume storage.
 
 ## Recovery rule — before anything else
 
@@ -80,7 +80,7 @@ Aggressive delegation buys speed by making the parent's context deliberately thi
 
 Why anchors rather than trusting or re-reading: re-reading everything defeats the delegation, trusting everything scales confabulation with fan-out, and an anchor makes a spot-check cheap and constant per claim.
 
-**The other half — not repeating an unverified claim as fact — is an always-on verification rule, not a swarm rule.** It lives in the base instructions (`agent-kernel`, under Verification) because it has to fire when nothing about the task looks like a fan-out: someone hands you a report, you are only asked to summarize, and the source was never yours to begin with. Tested 2026-08-18: stating it here did not make it fire; stating it in always-on context did. Do not re-add a copy of it to this skill — a duplicate that cannot fire only launders the obligation.
+**The other half — not repeating an unverified claim as fact — is an always-on verification rule, not a swarm rule.** It belongs in always-on instructions because it has to fire when nothing about the task looks like a fan-out: someone hands you a report, you are only asked to summarize, and the source was never yours to begin with. Tested 2026-08-18: stating it here did not make it fire; stating it in always-on context did. Do not re-add a copy of it to this skill — a duplicate that cannot fire only launders the obligation.
 
 ## What every child packet adds
 
@@ -119,7 +119,7 @@ Then add the shared bullets and the applicable scoped worker bullets:
   The returned summary is not the only copy of those records.
 - For implementation/testing: include the bc-safe-runs packet line verbatim.
   Run only these targeted checks: <test files or IDs, typecheck, lint>,
-  plus tests found by searching for what your change affects (kernel Verification); say what you searched.
+  plus tests found by searching for what your change affects; say what you searched.
   No browser/e2e tests and no full gate; the parent runs it on the integrated tree.
   Why: fresh workers must not multiply full suites or unmanaged test roots.
 ```

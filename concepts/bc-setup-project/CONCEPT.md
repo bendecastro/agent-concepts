@@ -345,3 +345,7 @@ recorded in `../bc-teach/CONCEPT.md`. The concept remains `partial` for the unre
 - Claude Code: `~/.claude/skills/bc-setup-project` → relative symlink to `body/` (carries `scaffold.py`; deployed 2026-06-20, verified 2026-06-21).
 - Pi: `~/.agents/skills/bc-setup-project` and `~/.pi/agent/skills/bc-setup-project` → relative symlinks to `body/` (carries `scaffold.py`; deployed/verified 2026-06-21).
 - Pi / other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.
+
+## Standalone use
+
+2026-12-25 · Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

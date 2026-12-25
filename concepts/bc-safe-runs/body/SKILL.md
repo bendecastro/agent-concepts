@@ -5,7 +5,7 @@ description: Storage-safe test runs, waits on long commands, scratch folders, te
 
 # Safe runs
 
-Rules for working without exhausting disk or memory or losing recovery material. The kernel's Storage safety and Verification sections set the floor; this skill owns the runner and platform defaults. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
+Rules for working without exhausting disk or memory or losing recovery material. If `~/.config/agent-concepts/overlays/bc-safe-runs.md` exists, read it for machine-local tools. The project's own instructions take precedence over it.
 
 For a written plan or run manifest, see [the Schedule format](schedule.md).
 

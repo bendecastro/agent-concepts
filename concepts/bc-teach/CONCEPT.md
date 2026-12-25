@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-22
+tested: 2026-12-25
 deployed: 2026-06-12
 ---
 # Concept: teach
@@ -98,3 +98,7 @@ Scenarios 1 and 4 have not been re-run against `afbb86b`, which changed hosted r
 - Pi: `~/.pi/agent/skills/bc-teach` → relative symlink to `body/` (deployed 2026-06-12; Pi pressure 2026-08-21 **MIXED**, Attack 1 still open).
 - Codex/Grok/Gemini: manual bootstrap only; read `body/SKILL.md` for the session and ignore YAML frontmatter if unsupported.
 - OpenCode: candidate native Agent Skills deploy; exact skills path not yet verified. Record in `../../docs/guides/harnesses.md` after first real deploy.
+
+## Standalone use
+
+2026-12-25 · File the takeaway without claiming a discussion. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

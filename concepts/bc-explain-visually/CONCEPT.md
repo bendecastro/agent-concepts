@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-22
+test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 reading check: kernel pointers removed (../bc-finishing-development-branch/tests/standalone-2026-12-25.md)
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: bc-explain-visually
@@ -68,3 +68,7 @@ test rule applies before deployment.
 Deployed 2026-11-04 (owner choice: deploy before the trigger checks) via
 `scripts/deploy-local-skills.py`: shared bus (`~/.agents/skills/`), Pi and Claude Code.
 Checks 2 and 6 and description-only discovery remain unrun.
+
+## Standalone use
+
+2026-12-25 · The skill states the no-edit boundary itself. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

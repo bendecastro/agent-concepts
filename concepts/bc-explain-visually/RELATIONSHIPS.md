@@ -7,9 +7,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- depends on `agent-kernel`'s contract — required, when any invocation.
-  Informational questions do not authorize edits; final-response rules remain kernel-owned.
-  Source: [body/SKILL.md](body/SKILL.md)
+- adapts `agent-kernel` — optional, when answering an informational question.
+  The skill states the no-edit boundary itself.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
 
 - depends on `bc-codebase-docs`'s contract — required, when durable source-tree docs.
   Placement, current-state maintenance and one home per fact remain doc contracts.

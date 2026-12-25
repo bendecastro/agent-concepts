@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when planning unattended.
+  Record the interface decision in the work, not only in chat.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-codebase-design` — required, when planning a change.
   Planning runs bc-codebase-design for the vocabulary and testability checks.
   Source: [body/SKILL.md](body/SKILL.md)

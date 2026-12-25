@@ -17,7 +17,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 Planned by: pi · anthropic/claude-opus-5-6:medium
 Weight: a repeated authoring blind spot → one full reading, tests only where reading cannot decide, small fixes, and at most three narrow lint checks; no new skill, no kernel change, no second release test
 Plan review: re-reviewer · openai-codex/gpt-6.3-astra:medium, approve 2026-12-25 (after a first review by reviewer · anthropic/claude-opus-5-6:high)
-Rounds: 9 blocking reviews, 0 replans
+Rounds: 12 blocking reviews, 0 replans
 
 [Requirements, with the owner's decisions, state model, known cases, audit method and test method](requirements.md)
 
@@ -109,7 +109,13 @@ The order below is the build order.
   - Remove answers from prompts. `concepts/bc-design/tests/fixtures/a-v2/prompt.txt:3` and the `c-v2` copy say "make reasonable choices and finish", which supplies the rule being tested. Make a new fixture without those words. Leave the old ones, because recorded results cite them.
   - Done when: no row is unclear; each result cites its artifact; and at least one replayable example is kept for each kind of confirmed gap.
   - Out of scope: changing instruction text; trials of rows that reading already settled.
-- [ ] **Fix kernel pointers and kernel gaps**
+- [x] **Fix kernel pointers and kernel gaps**
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Standards 2026-12-25
+  - Review: changes requested by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Spec 2026-12-25
+  - Review: approved by bc-drain-reviewer Standards 2026-12-25
+  - Notes: Three rows stay open by the owner's allowance: `bc-executing-plans` line 45 (356-plan-execution-pushes-only-when-the-owner-asked) and the tracker rows of `bc-draft-to-ready` and `bc-optimize-code` (354-filing-skills-ask-before-posting-to-a-tracker).
   - Blocked by: Review the state model; Settle the unclear rows.
   - Covers: Single skill, Pack, Everything without the kernel, Kernel user.
   - Cover every affected skill except the shared files in the split table.

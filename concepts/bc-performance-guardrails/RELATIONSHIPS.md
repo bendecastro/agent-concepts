@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when adding a regression check.
+  The check must reject the regression before it is trusted.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - adapts `bc-design` — required.
   Copies design-framework.md's page model (read the project page first, copy the scaffold text when missing, agent's choice the owner may change, page line in the same commit) for limits and checks; design-consistency checks stay on the design page.
   Source: [CONCEPT.md](CONCEPT.md#design-decisions-2026-11-25)

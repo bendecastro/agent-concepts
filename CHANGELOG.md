@@ -15,6 +15,11 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- Branch finishing no longer treats a project's instructions as permission to publish.
+  Without the optional kernel, skills also explain where to record an unanswered branch
+  choice, an interface decision, a term conflict or a deferred learning discussion, and
+  how to verify a new regression check. Work sync holds a push that would also send
+  commits from other work, unless the owner approved sending them.
 - Setup pages, migration commands, wiki timers and the TDD replay command now use installed
   skills without a contributor checkout. Setup can propose a first publish policy and still
   recognizes untouched planning pages with the old checkout link.

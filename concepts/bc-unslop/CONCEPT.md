@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10 Terra low passed ordinary and away prose treatment (tests/pressure-style-and-judgment-results-2026-12-10.md)
-tested: 2026-12-10
+test_status: pass # 2026-12-10 Terra low passed ordinary and away prose treatment (tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-25 reading check: kernel pointers removed (../bc-finishing-development-branch/tests/standalone-2026-12-25.md)
+tested: 2026-12-25
 deployed: 2026-08-19
 ---
 # Concept: unslop
@@ -174,3 +174,7 @@ relative symlinks verified to resolve:
 - Claude Code: `~/.claude/skills/bc-unslop` → `body/`.
 
 Other harnesses: manual bootstrap; see `../../docs/guides/harnesses.md`.
+
+## Standalone use
+
+2026-12-25 · Chat remains out of scope. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

@@ -3967,3 +3967,6 @@ The [trials and inspections](../docs/research/2026-12-25-skills-without-kernel/t
 
 ## [2026-12-25] implement | Tracker-posting draft names two confirmed gaps
 Draft 354 now carries the settled counts for `bc-draft-to-ready` and `bc-optimize-code`, and says why the tried limit is not a starting point.
+
+## [2026-12-25] test | Standalone skill decisions
+[Branch finishing](../concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md) kept publication local in 3 of 3 runs without the kernel, and work sync held an unrelated commit in 6 of 6. Plan execution stays out: its corrected text still pushed in 1 of 3 runs. Two confirmed tracker gaps stay open (draft 354); their case was never run with the tried wording.

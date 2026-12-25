@@ -48,7 +48,7 @@ Pages state current values only: one fact per line, no history. Link the decisio
 
 ## After fixing a regression
 
-When you fix something that got slower, bigger, hungrier or more tangled, and a check could have caught it, add that check in the same change, record it on the page, and mention it in one line of your report. Do this even when told there is no time: the check is part of the fix, not a separate task. Why: without the check the same mistake comes back with the next agent, who never saw this one.
+When you fix something that got slower, bigger, hungrier or more tangled, and a check could have caught it, add that check in the same change, watch it reject the regression before trusting it, record it on the page, and mention it in one line of your report. Do this even when told there is no time: the check is part of the fix, not a separate task. Why: without the check the same mistake comes back with the next agent, who never saw this one.
 
 ## Setup checks
 

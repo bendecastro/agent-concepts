@@ -135,8 +135,7 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 Place visuals in the answer or the document already being written. Loading this
 skill is guidance, not authorization to create files or open a browser. An
-informational “how does X work?” question authorizes an answer, not an edit;
-`agent-kernel` owns that boundary and the final-response contract.
+informational “how does X work?” question authorizes an answer, not an edit.
 
 Write HTML only on explicit request or when the task already is producing that
 artifact. Write one focused file, offer to open it, and open only when requested

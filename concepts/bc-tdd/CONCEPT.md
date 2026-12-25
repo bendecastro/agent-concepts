@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md)
-tested: 2026-12-22
+tested: 2026-12-25
 deployed: yes
 ---
 # Concept: tdd
@@ -164,3 +164,7 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 ## Storage safety contract
 
 2026-10-27 owner-approved Btrfs ENOSPC prevention update: consume the kernel Storage safety contract; tooling/threshold authority is `<owner-scripts>/docs/disk-management/storage-prevention.md`. New storage pressure scenarios are authored, not run; historical test/deploy dates above do not certify this revision. See [shared scenarios](../agent-kernel/tests/storage-safety.md).
+
+## Standalone use
+
+2026-12-25 · Record the interface decision in the work, not only in chat. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

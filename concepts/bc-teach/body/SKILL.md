@@ -209,7 +209,7 @@ learning record only if the evidence bar was met, and append the session to the 
 When the user brings a source (or you find one filling a gap in the resolved resource catalog):
 vet it per the protocol in RESOURCES-FORMAT.md, save the material to the resolved raw-source
 directory (`./sources/` in both modes), read it, and **discuss the key takeaways with the user**
-— ingestion is itself teaching. Then write a source summary and affected concept pages in the
+— ingestion is itself teaching. If nobody can answer, file the summary anyway and mark discussion pending in `log.md`, without crediting learning. Then write a source summary and affected concept pages in the
 resolved knowledge directory (`./wiki/` standalone or `./concepts/` hosted), flag contradictions
 with existing claims rather than silently overwriting, update the resolved resource catalog and
 shared/standalone `index.md`, and log it. One source may touch many pages — that maintenance is

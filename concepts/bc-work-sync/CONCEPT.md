@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
-tested: 2026-12-21
+tested: 2026-12-25
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync
@@ -62,3 +62,7 @@ All agreed with the owner on 2026-11-16.
 ## Deploy targets
 
 Deployed 2026-11-16 with `scripts/deploy-local-skills.py` (`~/.agents/skills`, `~/.pi/agent/skills`, `~/.claude/skills`).
+
+## Standalone use
+
+2026-12-25 · Before publishing, list the commits the push would send and hold any that are not from this sync; a policy match does not cover them. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

@@ -37,8 +37,7 @@ Human-facing text that ships: docs, READMEs, announcements, emails, blog
 and marketing copy, SEO pages, research writeups, changelogs, commit
 messages, PR and issue bodies.
 
-**Not chat replies** (`agent-kernel` § Final response carries a thin always-on
-clause for those, because a model-invoked skill cannot fire on every turn),
+**Not chat replies** (a model-invoked skill cannot fire on every turn),
 **not code**, and **not agent-facing instructions** — skill bodies,
 `AGENTS.md`, kernels, gates. Agent instructions go to `bc-prompting-agents`.
 Why: those documents deliberately use bold lead-ins, parallel structure, and repeated

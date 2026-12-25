@@ -5,6 +5,8 @@ Personal terms: lint errors or warns on hits from an optional private `~/.config
 
 ## Concepts
 
+[Standalone checks, 2026-12-25](concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md): publication, unattended work and regression checks.
+
 - [bc-security-audit](concepts/bc-security-audit/CONCEPT.md) — guidance by default; explicit source-focused audit with invariant hunting, fresh refutation, evidence-capped verdicts and repo-local ignored reports. Validator unit tests pass; 4 pressure scenarios pass (2026-11-03); deployed to shared bus + Pi + Claude.
 
 - [bc-naming-things](concepts/bc-naming-things/CONCEPT.md) — model-invoked naming criteria for domain and public code names grounded in project conventions and language idioms: chooses fresh undictated names without pausing, pauses before the first persisted write when a user-dictated name clashes with the glossary or embeds mutable spellings in IDs/hashes, records domain terms (not ordinary public symbols) through `bc-domain-modeling` and keeps an audit/rename recipe in `rename-recipe.md`. Pressure-tested 2026-12-07 PASS (Case G 3/3 WITH vs 0/3 WITHOUT + Case H fresh-name control PASS on Terra low; Cases A–F unrun); deployed 2026-12-07.

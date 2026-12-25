@@ -17,9 +17,21 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): depends on this concept's contract — required, when any invocation.
-  Informational questions do not authorize edits; final-response rules remain kernel-owned.
-  Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
+- incoming from [bc-domain-modeling](../bc-domain-modeling/RELATIONSHIPS.md): adapts this concept — optional, when modeling unattended.
+  Record an unanswered term conflict in the project, not only in chat.
+  Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md#standalone-use)
+
+- incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): adapts this concept — optional, when answering an informational question.
+  The skill states the no-edit boundary itself.
+  Source: [bc-explain-visually/CONCEPT.md](../bc-explain-visually/CONCEPT.md#standalone-use)
+
+- incoming from [bc-finishing-development-branch](../bc-finishing-development-branch/RELATIONSHIPS.md): adapts this concept — optional, when offering completion choices.
+  The skill checks user authority and saves an unanswered choice locally.
+  Source: [bc-finishing-development-branch/CONCEPT.md](../bc-finishing-development-branch/CONCEPT.md#standalone-use)
+
+- incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): adapts this concept — optional, when adding a regression check.
+  The check must reject the regression before it is trusted.
+  Source: [bc-performance-guardrails/CONCEPT.md](../bc-performance-guardrails/CONCEPT.md#standalone-use)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): adapts this concept — required, when selecting focused builder verification.
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
@@ -29,10 +41,22 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The release step relies on the kernel naming release actions as publishing, so project instructions cannot authorize them
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
 
-- incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — required, when any invocation.
-  The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line.
-  Source: [bc-safe-runs/body/SKILL.md](../bc-safe-runs/body/SKILL.md)
+- incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): adapts this concept — optional, when running checks.
+  Safe Runs states the isolation, cleanup and shared-suite rules itself, including runner defaults and the packet line.
+  Source: [bc-safe-runs/CONCEPT.md](../bc-safe-runs/CONCEPT.md#standalone-use)
 
-- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — required, when surveying the current harness for the kernel.
-  The read-only survey uses the kernel's opt-in install contract and marked-block signature; setup does not load the kernel.
-  Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md#process)
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): depends on this concept's contract — optional, when surveying the current harness for the kernel.
+  Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself.
+  Source: [bc-setup-project/CONCEPT.md](../bc-setup-project/CONCEPT.md#standalone-use)
+
+- incoming from [bc-tdd](../bc-tdd/RELATIONSHIPS.md): adapts this concept — optional, when planning unattended.
+  Record the interface decision in the work, not only in chat.
+  Source: [bc-tdd/CONCEPT.md](../bc-tdd/CONCEPT.md#standalone-use)
+
+- incoming from [bc-teach](../bc-teach/RELATIONSHIPS.md): adapts this concept — optional, when ingesting unattended.
+  File the takeaway without claiming a discussion.
+  Source: [bc-teach/CONCEPT.md](../bc-teach/CONCEPT.md#standalone-use)
+
+- incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): adapts this concept — optional, when publishing a sync.
+  Read the commits a push would send and hold any that are not from the sync.
+  Source: [bc-work-sync/CONCEPT.md](../bc-work-sync/CONCEPT.md#standalone-use)

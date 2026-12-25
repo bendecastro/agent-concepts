@@ -40,3 +40,7 @@ A deliberate restatement that cannot be an exact copy carries
 `<!-- repeated-text-allow: <other-concept> — <reason> -->` on its own line before
 the paragraph; it excuses only the pair with the named concept, and a marker with
 no reason or naming a concept that shares no repeated text is an error.
+
+For example, `bc-safe-runs` must work without the optional kernel. Its Test runs
+section marks the deliberate restatement with `repeated-text-allow: agent-kernel`
+and explains why. Shorten shared wording first; the marker is for overlap that remains.

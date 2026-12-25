@@ -207,3 +207,7 @@ Pi task-skill lines: [scenario](tests/pressure-task-skill-lines.md) and [results
 ## Deploy targets
 
 Deployed 2026-12-07 via `scripts/deploy-local-skills.py` from the main checkout after integration: shared bus `~/.agents/skills/bc-durable-subagents`, Pi `~/.pi/agent/skills/bc-durable-subagents` and Claude Code `~/.claude/skills/bc-durable-subagents`, each a relative symlink to `body/`; also shipped in the npm package through `concepts/public-skills.json`. Other harnesses: manual bootstrap; see `../../docs/guides/harnesses.md`.
+
+## Standalone use
+
+2026-12-25 · Packet rules still apply whether children receive the parent’s instructions or not. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).

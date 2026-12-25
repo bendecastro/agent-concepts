@@ -7,9 +7,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
-- depends on `agent-kernel`'s contract — required, when any invocation.
-  The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line.
-  Source: [body/SKILL.md](body/SKILL.md)
+- adapts `agent-kernel` — optional, when running checks.
+  Safe Runs states the isolation, cleanup and shared-suite rules itself, including runner defaults and the packet line.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
 
 - depends on `bc-setup-project`'s contract — optional, when a project has a Step costs table.
   Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table.

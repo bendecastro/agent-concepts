@@ -8,7 +8,7 @@ description: Actively build and sharpen a project's domain model — challenge t
 Actively build and refine the project's domain model. This runs *during* design and grilling — it is not passive note-taking after the fact. A shared language is the payoff: consistent terms make variables, functions, and files self-consistent, make the codebase easier for an agent to navigate, and cut the tokens everyone spends decoding jargon.
 
 ## Challenge the language
-When the user — or the code — uses a vague or conflicting term, surface the discrepancy *immediately* and propose one precise canonical name. If the glossary already defines a term one way and the user means another, stop and reconcile it rather than letting both meanings run.
+When the user — or the code — uses a vague or conflicting term, surface the discrepancy *immediately* and propose one precise canonical name. If the glossary already defines a term one way and the user means another, stop and reconcile it rather than letting both meanings run. If nobody can answer, leave the defined term as it is and record the conflict with your proposed resolution in a project note, not just in chat.
 
 ## Stress-test with scenarios
 Don't accept abstract relationships at face value. Invent concrete edge cases to probe concept boundaries until the meaning is forced to be precise.

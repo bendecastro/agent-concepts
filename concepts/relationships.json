@@ -2,6 +2,51 @@
   "schema": 1,
   "edges": [
     {
+      "from": "bc-domain-modeling",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "modeling unattended",
+      "source": "concepts/bc-domain-modeling/CONCEPT.md#standalone-use",
+      "reason": "Record an unanswered term conflict in the project, not only in chat."
+    },
+    {
+      "from": "bc-tdd",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "planning unattended",
+      "source": "concepts/bc-tdd/CONCEPT.md#standalone-use",
+      "reason": "Record the interface decision in the work, not only in chat."
+    },
+    {
+      "from": "bc-teach",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "ingesting unattended",
+      "source": "concepts/bc-teach/CONCEPT.md#standalone-use",
+      "reason": "File the takeaway without claiming a discussion."
+    },
+    {
+      "from": "bc-performance-guardrails",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "adding a regression check",
+      "source": "concepts/bc-performance-guardrails/CONCEPT.md#standalone-use",
+      "reason": "The check must reject the regression before it is trusted."
+    },
+    {
+      "from": "bc-finishing-development-branch",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "offering completion choices",
+      "source": "concepts/bc-finishing-development-branch/CONCEPT.md#standalone-use",
+      "reason": "The skill checks user authority and saves an unanswered choice locally."
+    },
+    {
       "from": "bc-continue-work-sequence",
       "to": "bc-draft-to-ready",
       "relation": "loads",
@@ -122,10 +167,10 @@
       "from": "bc-setup-project",
       "to": "agent-kernel",
       "relation": "depends_on_contract",
-      "required": true,
+      "required": false,
       "when": "surveying the current harness for the kernel",
-      "source": "concepts/bc-setup-project/body/SKILL.md#process",
-      "reason": "The read-only survey uses the kernel's opt-in install contract and marked-block signature; setup does not load the kernel."
+      "source": "concepts/bc-setup-project/CONCEPT.md#standalone-use",
+      "reason": "Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself."
     },
     {
       "from": "bc-setup-project",
@@ -520,11 +565,11 @@
     {
       "from": "bc-explain-visually",
       "to": "agent-kernel",
-      "relation": "depends_on_contract",
-      "required": true,
-      "when": "any invocation",
-      "source": "concepts/bc-explain-visually/body/SKILL.md",
-      "reason": "Informational questions do not authorize edits; final-response rules remain kernel-owned."
+      "relation": "adapts",
+      "required": false,
+      "when": "answering an informational question",
+      "source": "concepts/bc-explain-visually/CONCEPT.md#standalone-use",
+      "reason": "The skill states the no-edit boundary itself."
     },
     {
       "from": "bc-explain-visually",
@@ -858,6 +903,15 @@
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-wiki-maintain/body/SKILL.md",
       "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it."
+    },
+    {
+      "from": "bc-work-sync",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing a sync",
+      "source": "concepts/bc-work-sync/CONCEPT.md#standalone-use",
+      "reason": "Read the commits a push would send and hold any that are not from the sync."
     },
     {
       "from": "bc-work-sync",
@@ -1533,11 +1587,11 @@
     {
       "from": "bc-safe-runs",
       "to": "agent-kernel",
-      "relation": "depends_on_contract",
-      "required": true,
-      "when": "any invocation",
-      "source": "concepts/bc-safe-runs/body/SKILL.md",
-      "reason": "The kernel sets the outcomes for isolated scratch, cleanup and shared full-suite evidence. Safe Runs owns the runner-specific and platform-specific defaults and the packet line."
+      "relation": "adapts",
+      "required": false,
+      "when": "running checks",
+      "source": "concepts/bc-safe-runs/CONCEPT.md#standalone-use",
+      "reason": "Safe Runs states the isolation, cleanup and shared-suite rules itself, including runner defaults and the packet line."
     },
     {
       "from": "bc-safe-runs",
