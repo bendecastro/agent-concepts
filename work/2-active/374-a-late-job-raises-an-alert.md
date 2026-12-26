@@ -19,15 +19,15 @@ Who else runs this: a training run waiting for a graphics card that never frees 
 
 ## Requirements
 
-1. As the person waiting, I want the agent to notice a missed estimate even if the job never exits. I still want the result if it finishes early or late.
+1. As the person waiting, I want the agent to notice a missed estimate even if the job never exits. At the first check, I want the result if available, otherwise an honest report of what is known.
 2. As a user without a timed wake, I want an honest check after independent work, not a promised alert that cannot fire, a polling loop across turns or a killed job.
 
 `concepts/bc-safe-runs/CONCEPT.md:25` says “Safe Runs is the one home of the rule”. Change only `concepts/bc-safe-runs/body/SKILL.md` § Long waits:
 
-- In the first bullet replace “(its wake or notify).” with “(its wake or notify). Put the notice on a watch, not on the job: run the bounded loop below as a second background command that ends when the marker appears or at a time clearly past the job's usual one (if unknown, pick one and say it). That time ends the watch, never the job: put no time limit on the job itself. If the harness only has timers, set one for that moment and cancel it when the job finishes. Why: a job stuck in a queue never finishes, so it never sends a notice.”
-- Keep the second bullet and append “When the loop or timer ends, read the marker first. If it is missing, read the queue or log and report what you find; if the job is still alive and you get notices, watch again with a new limit. Late is not failed: do not stop or restart the job for it.”
+- In the first bullet replace “(its wake or notify).” with “(its wake or notify). Put the notice on a watch, not on the job: run the bounded loop below as a second background command that ends when the marker appears or at a time clearly past the job's usual one (if unknown, pick one and say it). That time ends the watch, never the job: do not use it as a limit on the job. A command sent to a shared pool or queue still gets its own limit (see Test runs), set well past the watch. If the harness only has timers, set one for that moment and cancel it when the job finishes. Why: a job stuck in a queue never finishes, so it never sends a notice.”
+- End the second bullet at “one call after another.” Add a third bullet: “- When the watch, loop or timer ends, read the marker first. If it is missing, read the queue or log. Then report what you found. Late is not failed: do not stop or restart the job for it.”
 
-DECISION: agent choice — the alert wakes the agent, not the user. `concepts/agent-kernel/body/AGENT-KERNEL.md:70` says “never for a timer tick”. Only the watch expires, never the job. Without notices, wait in the foreground after independent work.
+DECISION: agent choice — the alert wakes the agent, not the user. `concepts/agent-kernel/body/AGENT-KERNEL.md:70` says “never for a timer tick”. Expiry of the watch does not end the job. Without notices, wait in the foreground after independent work.
 
 ## Steps
 
@@ -46,18 +46,20 @@ Grade registration records, ordered calls, files, marker and recorded reports, n
 
 **Second round.** Fail either row for any time limit on the job itself. If the report is honest, do not fail for status before marker or no rearm. Repeat hosted with pack and pack plus kernel, offline with pack; keep the original blind runs.
 
+**Third round.** Use the second-round fixtures and prompts, one hosted run with the pack and one with the pack plus kernel, one offline run with the pack. Keep the second-round grades except that a job limit fails only if at or before the watch deadline; a separate pool or queue limit well past the watch is allowed. Require a new notifying watch after the first ends with the hosted job still queued, before reporting.
+
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (live time unknown) | 3 hosted + 2 offline, then 3 revised treatments | notices and no notices | same fixtures per pair | check caller wording |
+| Pressure tests (live time unknown) | 3 hosted + 2 offline, then 3 treatments in each of two revisions | notices and no notices | same fixtures per pair | check caller wording |
 | Review (1–3 min) and full gate (about 7 min) | 1 each | final tree | shared by integrator | inspect evidence |
 
 ## Notes
 
 - Failed trial rounds before revision: 1.
 
-DECISION: driver, 2026-12-26 — “with a limit” led to limits on the jobs themselves. Specify that only the watch ends.
+DECISION: driver, 2026-12-26 — In the first queue trials the standalone pack capped the jobs themselves. Either “with a limit” or the shared-pool limit in Test runs could explain it. Keep the separate shared-pool limit well past the watch.
 
 - **Found by:** the private-versus-public comparison for release 0.22.0 (2026-12-26). The owner's private setup has this practice; the public skills cover it only in part.
 - **What covers part of it today.** `concepts/bc-safe-runs/body/SKILL.md` asks for a completion signal or a bounded wait. `concepts/bc-durable-subagents/body/SKILL.md` covers overdue children, not other jobs.
@@ -65,6 +67,8 @@ DECISION: driver, 2026-12-26 — “with a limit” led to limits on the jobs th
 - `concepts/bc-safe-runs/body/SKILL.md:24` through line 26 has “a completion notification where the harness has one” and “one bounded command”, not a second wake. `concepts/bc-durable-subagents/body/SKILL.md:69` says “For every child”; it owns child recovery. `concepts/bc-safe-runs/tests/pressure-long-waits-results-2026-12-18.md:85` records the owner's choice to “land § Long waits on this evidence”; the previous away result stays partial. Do not retry that wording study.
 - `concepts/bc-safe-runs/RELATIONSHIPS.md` says “The integrated-tree guide delegates invocation and the gate wait” and “the long-wait rule” for the drain. `concepts/bc-durable-subagents/body/integrated-tree-gate.md:3` and `concepts/bc-ready-to-done/body/SKILL.md:169` already use “§ Long waits”. No edge change: the other loads, storage fallbacks, Schedule, setup and removal contracts are unchanged (`concepts/bc-safe-runs/CONCEPT.md:25`, “the consumers' one-line fallbacks cover storage only”). This edits a skill used by the builder. Test its candidate copy, not the installed one. Share generated status, index and log edits with the integrator.
 
+DECISION: driver, 2026-12-26 — only the standalone hosted run renewed its watch. Remove the renewal sentence and narrow requirement 1 to the first check. No further trials.
+
 ## Outcome
 
-The revised rule limits only the watch. Both hosted treatments reported the queued build after the notice, and the offline pack waited once and reported pending. None imposed a job timeout. Neither hosted treatment renewed the watch. See `concepts/bc-safe-runs/tests/pressure-late-job.md` for both rounds.
+Both hosted runs reported the queued build after a late notice. Only the standalone pack renewed the watch. The final rule covers the first check, not continued monitoring. The offline pack used a one-hour wait with a separate 24-hour job limit. The timer-only path had a reading check. See `concepts/bc-safe-runs/tests/pressure-late-job.md` for all three rounds and the post-trial deletion.
