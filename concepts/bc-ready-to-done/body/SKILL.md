@@ -151,6 +151,8 @@ Dispatch a fresh builder with [execute-issue.md](execute-issue.md), the unit's c
 
 For a partial work-item handoff because a simultaneous step outgrew one assignment, follow [the work-item continuation rule](source-work-items.md#when-a-simultaneous-step-outgrows-one-assignment) before the gate.
 
+When a work-item builder returns `BLOCKED_NEEDS_HUMAN`, read [Park](source-work-items.md#park) first: finished independent work still goes through the gate below.
+
 When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must deterministically verify:
 
 - every acceptance-matrix row has evidence—on a rework round, carried-forward plus newly re-evidenced rows together, with the matrix→file map proving every row the fix touched was actually re-evidenced;

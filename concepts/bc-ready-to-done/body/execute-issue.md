@@ -12,6 +12,8 @@ If the packet contains an unresolved product choice, unavailable access/resource
 
 `BLOCKED_NEEDS_HUMAN #<n> <exact decision/access/environment evidence>`
 
+Before implementing even an approved approach, check it against the goal and operating evidence, not just acceptance. If it demonstrably misses the goal or recurrence costs far more than removing the cause, leave that part undone and return `BLOCKED_NEEDS_HUMAN` to the driver with the trace or calculation, who decides, the question and options. Finish, check and report independent work for separate review first. An informed compromise stands: implement it fully unless new evidence changes the decision. Why: a passing check can hide a recurring failure.
+
 Do not use `BLOCKED_NEEDS_HUMAN` for ordinary test failures, reviewer findings, incomplete implementation, or other agent-fixable engineering work. Report those precisely so the driver can rework or defer them without losing the diff.
 
 ## Build loop
@@ -43,7 +45,7 @@ Add only the dependencies the issue or item names. A dependency is any library, 
 
 **For an assigned part of a split step**, finish only your part. If other parts remain, return an unticked, unstaged partial handoff with changes, checks and remaining work, even on success. Only the builder completing the whole step uses the review-ready gate.
 
-**When a simultaneous work-item step outgrows one assignment**, stop at a verified point and return a partial handoff, not `READY_FOR_REVIEW` or `BLOCKED_NEEDS_HUMAN`. Leave the diff uncommitted and unstaged and the step unticked. Report the verified changes with check results, why you stopped, and what remains. Propose an ordered division of the remaining work into individually worker-sized assignments: name what each owns and how to verify its part. Do not give the entire remainder to one fresh worker as a single assignment. The step's acceptance stays unchanged; the driver decides the split and writes the step notes.
+**When size alone makes a simultaneous work-item step outgrow one assignment**, stop at a verified point and return a partial handoff, not `READY_FOR_REVIEW` or `BLOCKED_NEEDS_HUMAN`. Leave the diff uncommitted and unstaged and the step unticked. Report the verified changes with check results, why you stopped, and what remains. Propose an ordered division of the remaining work into individually worker-sized assignments: name what each owns and how to verify its part. Do not give the entire remainder to one fresh worker as a single assignment. The step's acceptance stays unchanged; the driver decides the split and writes the step notes.
 
 ## Review-ready gate
 
@@ -79,4 +81,4 @@ Evidence for rows that are neither implicated nor touched carries forward unchan
 
 Return the same `READY_FOR_REVIEW` form with finding dispositions, plus the rows you re-evidenced and the rows you carried forward.
 
-If a finding cannot be fixed because it exposes a real product decision, unavailable access/resource, ambiguous contract, or irreparable environment failure, return `BLOCKED_NEEDS_HUMAN` with exact evidence. Otherwise, even if a fix attempt fails, return the current diff and precise fixable failure; the driver decides whether another bounded rework cycle or `REWORK_DEFERRED` is appropriate. Never discard, reset, land, or mutate GitHub state yourself.
+Apply the blocked return under Inputs to findings too, including a failed approved approach. Otherwise, even if a fix attempt fails, return the current diff and precise fixable failure; the driver decides whether another bounded rework cycle or `REWORK_DEFERRED` is appropriate. Never discard, reset, land, or mutate GitHub state yourself.

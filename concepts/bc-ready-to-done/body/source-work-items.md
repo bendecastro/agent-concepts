@@ -117,7 +117,11 @@ Replace only the range on that line, add an indented `Review note: reviewed as <
 
 ## Park
 
-Before parking a decision (`HUMAN_BLOCKED`), follow [Reread and apply](SKILL.md#owner-instructions-and-decisions). If the driver settles it, record it and continue without writing `Waiting on owner:` or parking the item. If the item still needs an owner decision, park it in one commit. A decision that blocks only a later step does not stop the steps before it: claim the item, build and land those steps, and park when the build reaches the blocked step. Why: landed steps are useful work the owner's answer does not change. To park:
+Before parking a decision (`HUMAN_BLOCKED`), follow [Reread and apply](SKILL.md#owner-instructions-and-decisions). If the driver settles it, record it and continue without writing `Waiting on owner:` or parking the item. If evidence contradicts an owner-approved method, send that choice to the owner now with options and evidence; don't replace it yourself. Give the next builder and reviewer the resolved contract with the answer and reason, keeping the driver’s own preflight and landing duties separate. Hold only dependent work.
+
+Once the builder has stopped, the driver moves the finished part and its acceptance, word for word, into its own step before the disputed one. If the diff touches the disputed part, preserve it and hold. Before review, commit the split separately on target, noting under the disputed step the question, when it was sent, and 'do not build until answered'. Why: a restart after landing must still see the wait. Give the reviewer the split text, then gate, review and land the existing diff as that new step. Tell the reviewer that for this split only, the driver ticks the step and regenerates the index on target after approval.
+
+Do the same for independent later steps before parking the remainder in one commit. Recheck for an answer first; if it arrived, record it and continue instead. Why: the answer cannot change that work. To park:
 
 - `git mv` it from work-active to work-drafts;
 - add the line `Waiting on owner: <question>`, phrased so the owner can answer it: the decision first, the options (as [Owner instructions and decisions](SKILL.md#owner-instructions-and-decisions) allows) and what each leads to, then the evidence;
@@ -131,7 +135,7 @@ File the question where the owner sees questions: the project's or machine's ins
 
 On resume, [reassess](SKILL.md#owner-instructions-and-decisions) even waits without recommendations. Record the actual owner answer or supported agent decision beside the affected step or requirements, update the inbox and clear only the settled `Waiting on owner:`. Never overwrite an owner reservation.
 
-For a parked draft only, if the plan meets the planner's readiness bar (including no `Replanning:`), `git mv` it from work-drafts to work-ready; otherwise leave it in drafts for planning. Keep active items in place and verify the original claim. Clearing a wait does not remove `Replanning:` or authorize replanning. Re-place it in the order when promoted, run the work index script and commit. The item resumes at its first unticked step when eligible again.
+For a parked draft only, if the plan meets the planner's readiness bar (including no `Replanning:`), `git mv` it from work-drafts to work-ready; otherwise leave it in drafts for planning. Keep active items in place and verify the original claim. Clearing a wait does not remove `Replanning:` or authorize replanning. Re-place it in the order when promoted, run the work index script and commit. The item resumes at its first unticked step when eligible again. A noted, unanswered question on that step means go to [Park](#park), never dispatch.
 
 ## Finish
 
