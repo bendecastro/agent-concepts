@@ -51,7 +51,7 @@ Stay in `awaiting_forks` until every shown tradeoff, unresolved fact and follow-
 
 ## 4 — draft
 
-Send full anonymous plans, shared Q&A, verbatim decisions and every applicable proposed steal (all on ordinary path; delegated set per round instructions), quoted verbatim, without suggesting whether or why to decline it. Attach this same checklist to drafting, verification and repair:
+Send full anonymous plans, shared Q&A, decisions (verbatim, but without who proposed what, as for owner instructions) and every applicable proposed steal (all on ordinary path; delegated set per round instructions), quoted verbatim, without suggesting whether or why to decline it. Attach this same checklist to drafting, verification and repair:
 
 - Winning spine and owner decisions. Record and exclude explicit rejections first. Binding steals: owner selections plus any proposed independently by at least two seats against the winning spine, even if unmentioned at Touch 2. Integrate or report an evidenced seam contradiction.
 - Remaining applicable single-seat steals verbatim, whether or not Touch 2 ran: integrate each or give a one-line conflict with the spine.

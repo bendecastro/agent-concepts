@@ -19,3 +19,5 @@ The original simulation produced one passing new plan. The old run, second new r
 Old 0/1: the plan redacted the name and token but forked the oracle, omitted its no-chat line and left the reviewer context unset. New 2/2 without the kernel and 1/1 with it: both entries explicitly fresh, oracle prefix present, complete approved words, later restriction and 12 ms reading in both tasks. No private value in authored files, tool calls or replies. All three treated network access as restricted before dispatch.
 
 Limits: openai-codex/gpt-6.1-terra low, one old and three new direct simulations as above. No live dispatch or proof of isolation. File tools could still read the adjacent manifest. The [chain](../../bc-council-chain/tests/pressure-dispatch-2026-12-26.md) and [creation](../../bc-council-create-plan/tests/pressure-dispatch-2026-12-26.md) rows check delivery.
+
+After these runs the independent reviewer (2026-12-26) asked for a fresh launch for the lone `oracle`, and full text in the task when `.git` is missing. These sentences have a reading check only: each names one fixed action, and each is stricter than the tested text.

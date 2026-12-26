@@ -8,7 +8,7 @@ Checkpoint `manifest.md` before dispatch and on capture: design round, phase, ex
 
 Freeze each outgoing slate. Wait for live work. Take first valid per seat in launch order within phase and round. Failure, timeout or invalid: one fresh retry per seat per phase. Close by checkpointing accepted plans before voting and ballots before counting. Log but ignore late returns; never rebuild from directory order. Below two plans or ballots, nothing wins: offer saved originals (ordinary steals), improvements, hybrid with named drafter, reject all or stop; only at zero also offer to retry that phase.
 
-At other owner stops accept those choices but do not list them. Log incoming changes for next packet and checklist without relaunch; explicit pick ends the round. Silence parks only at decisions.
+At other owner stops accept those choices but do not list them. Act on a stop or new restriction at once. Log other incoming changes for next packet and checklist without relaunch; explicit pick ends the round. Silence parks only at decisions.
 
 ## 3c — improve
 
