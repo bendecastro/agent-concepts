@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - adapts `bc-council-mode` — required, when creation.
-  Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Plans (2, 6) and steals (3, 7) replace newLeads. One delegated improvement and vote may use a fresh tie decider (8), not a seat and outside the four-advisor cap.
+  Five conditional passes replace the two-pass cap. Peers see anonymous plans from 3; a seat drafts. Plans (2, 6) and steals (3, 9, 7) replace newLeads. A split can require another original vote (9), one shared-base improvement and vote per run (6, 7), and a fresh nonvoting decider per persistent tie (8) outside the four-advisor cap.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-council-mode` — required, when entry.

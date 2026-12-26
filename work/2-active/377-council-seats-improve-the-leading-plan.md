@@ -246,7 +246,7 @@ In `CONCEPT.md:9,11,17,21,25` retire “Only the owner can buy”, “Choices be
   - Blocked by: nothing. Stories: 1–3.
   - Done when an independent reviewer approves both tables after tracing legacy waits, partial quorums, stop/pick races, two ties, version authors and append recovery.
   - Out of scope: self-approval, code or executable model.
-- [ ] **Replace the owner ballot with a shared leading plan**
+- [x] **Replace the owner ballot with a shared leading plan**
   - Blocked by: Review the state model. Stories: 1–3.
   - Done when the three replacements, relationship reason, scenario seeds and numbered grades above are in place, the three body files together hold no more than the current 3,670 words, and a trace from A/A/C through a C leader and alpha win carries one checklist through non-author verification and a private close. Check no old offer or base-count tiebreak survives in live instructions.
   - Out of scope: shared schema, other skills, private installation, deploying, live councils or choosing the trial outcome.

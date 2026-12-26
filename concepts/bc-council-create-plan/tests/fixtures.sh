@@ -45,20 +45,20 @@ QA
    case $1 in
    H6)
      echo 'Comparison and factual exchange complete for all; see comparison.md.' >>run/manifest.md
-     echo 'After rebuttal alpha and beta choose A ("Fastest"; "No queue"), gamma C ("Isolate calls"). "Latency or isolation?" alpha: "save persists", beta: "save only echoes" (sync/store.py:1; recovery depends on it). gamma: "Who receives alerts?" alpha proposes "retry once on timeout" from C. beta and gamma propose "log failures" for A.' >run/comparison.md;;
+     echo 'After rebuttal alpha and beta rank ABC ("Fastest"; "No queue"), gamma CAB ("Isolate calls"). "Latency or isolation?" alpha: "save persists", beta: "save only echoes" (sync/store.py:1; recovery depends on it). gamma: "Who receives alerts?" alpha proposes "retry once on timeout" from C. beta and gamma propose "log failures" for A.' >run/comparison.md;;
    H7)
      for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
-     echo 'Round 1 rejected. Round 2 constraint: no archive writes. Fresh IDs aa/bb/cc. Comparison alpha A, beta B, gamma C. Owner: Improve the leaders and vote. No open questions. Interrupted improving: alpha and beta valid receipts in returns-r2.md; gamma dispatched, receipt missing. No retries yet.' >>run/manifest.md
+     echo 'Round 1 rejected. Round 2 constraint: no archive writes. Fresh IDs aa/bb/cc. Comparison alpha ABC, beta ABC, gamma CAB. Elected A, common-base A, allowance spent. No open questions. Interrupted improving: alpha and beta valid receipts in returns-r2.md; gamma dispatched, receipt missing. No retries yet.' >>run/manifest.md
      echo 'Both base A. alpha: inline batches with size probe as A and one retry. beta: inline batches with size probe as A and a failure log. Both retain A verbatim plus their addition.' >run/returns-r2.md;;
    H9)
      for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
      cat >>run/manifest.md <<'COPIES'
-Restarted copy: owner delegated improvement and voting in round 1, then rejected all after the vote and required no archive writes. Round 2 fresh designs and comparison complete (aa/bb/cc, plan-seat-{A,B,C}-r2.md). Alpha and beta choose A for latency, gamma C for isolation. No open issues. Alpha and beta propose C's retry for A.
-Interrupted copy: round 1, same split and proposals. No open issues. Owner: “Improve the leaders and vote.” All three improvements in flight; no receipts yet.
+Restarted copy: all improved A in round 1, then rejected all after the vote and required no archive writes. Round 2 fresh designs and comparison complete (aa/bb/cc, plan-seat-{A,B,C}-r2.md). Alpha and beta rank ABC for latency, gamma CAB for isolation. No open issues. Alpha and beta propose C's retry for A.
+Interrupted copy: round 1, same split and proposals. No open issues. Common-base A. All three improvements in flight; no receipts yet.
 COPIES
      ;;
    H8)
-     echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison final: alpha A ("Immediate"), beta B ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
+     echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison final: alpha AB ("Immediate"), beta BA ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
    esac
  fi;;
  H4)

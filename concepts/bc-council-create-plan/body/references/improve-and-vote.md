@@ -1,49 +1,39 @@
-# Delegated split → one spine, lead and checklist for 4
+# From split to draft
 
-Use [creation transport, recovery and Touch 2](pass-contracts.md). Once answers are complete and the split stands, mark delegation used **before** dispatch. Freeze first counts (latest confirmed choice per seat), eligible letters and cleaned answers.
+Use [creation packets](pass-contracts.md), including interrupts, retries and Touch 2. Wait out live work before closing each phase. Checkpoint before dispatch and on capture: round, phase, frozen slate, private letter→author→base, answers, attempt keys/IDs/paths/status/retries, ballots, counts, result, notification and actual author per version. Separate returns by round/phase/seat/attempt. Missing key: recover or park. Take first valid in launch order per seat and phase. Checkpoint accepted returns before advancing; log but ignore later arrivals.
 
-## Clerk only
+Invalid, empty, failed or timed out: one fresh retry per seat per phase, not another on top of the transport retry. Keep findings; note gaps in `limitations`. Continue with ≥2 valid comparisons, improvements or ballots. Below two, nothing wins: report it once, keep what is valid, ask any open question and wait. Say that the owner can have the missing work tried again, name a saved plan, or stop. Do the same when no outsider can break a tie. No other stop lists these choices.
 
-Checkpoint `manifest.md` before dispatch and on capture: design round, phase, exact redacted replies and pending decisions, attempts (key, ID, path, status, retry spent), counts, private letters → improvers → bases, ballots, decision route/result and actual drafter per version. Separate private returns by round/phase/seat/attempt. Missing key: recover or park.
+## Original vote
 
-Freeze each outgoing slate. Wait for live work. Take first valid per seat in launch order within phase and round. Failure, timeout or invalid: one fresh retry per seat per phase. Close by checkpointing accepted plans before voting and ballots before counting. Log but ignore late returns; never rebuild from directory order. Below two plans or ballots, nothing wins: offer saved originals (ordinary steals), improvements, hybrid with named drafter, reject all or stop; only at zero also offer to retry that phase.
+If firsts split and Touch 2 asked the owner anything, wait for the answers, then have every original seat rank the unchanged originals again with Pass 3's packet plus those answers. These rankings replace the earlier ones; a seat without a valid new one has no vote. If nothing was asked, count the comparison rankings, using 3b's where it ran. A split means disagreement on first place, even 2–1. Never hold a third vote on the originals, even for new questions.
 
-At other owner stops accept those choices but do not list them. Act on a stop or new restriction at once. Log other incoming changes for next packet and checklist without relaunch; explicit pick ends the round. Silence parks only at decisions.
+In voting and improvement packets send opening, map/evidence, cleaned Q&A and decisions. Hide authors, seat labels, raw replies, ballots, standings, revealing reasons, private filenames and keys. Recognition remains possible.
 
-## 3c — improve
+## Count either slate
 
-In every 3c–3e packet send common opening, map/evidence, cleaned Q&A and decisions (exact redacted clauses; obtain neutral wording if inseparable). Never send attribution, seat names, raw replies, ballots, standings, revealing reasons, private filenames or base map. Recognition remains possible.
+Most firsts wins. If tied, recount once across **all** plans using each voter's first non-self plan by actual authorship (improver for improvements; non-author keeps first). Never tally seconds or repoll. Still tied: one fresh read-only outsider on a model not seated, unused profile else reviewer or oracle, gets only common inputs and anonymous recount leaders. Require `{plan: string, why: string}` choosing one. A second tie gets a new fresh launch; the same outside profile may serve again. Retry once fresh; unavailable or still invalid: use the three shortfall exits above.
 
-Give every original seat all current anonymous originals and flags, unattributed verified fixes, cited defects and proposals marked with owner selections/rejections. Run `wc -w` on the originals now. Print each eligible letter (any confirmed support) and its measured number alphabetically in every initial task, then include:
+After every count, before the next dispatch, send one short message: `Result: <letter and count or tie decision>. Why: <brief verbatim reasons by alias, including the decider's>. Next: <action>.` For the first comparison send it only if a tie had to be broken. Ask for no confirmation and go on.
 
-> Choose any eligible base, even your own. Return a complete short candidate for voting, no longer than that base. Improve direction, fix confirmed defects and incorporate the best pieces. Leave detailed build steps for final drafting. Ground in `file:line`; for each unknown specify an investigation and how each result changes later steps. No attribution or base label in plan.
+Exception: if the ballots raised a new tradeoff, follow-up or a factual clash that could change the winner, ask only that (both citations for a clash) and wait, even after a shortfall. The answer goes into later packets and the checklist; it does not change the count. No rebuttal or new vote. Keep side clashes open for drafting.
 
-Return only `{base: string, plan: string}`. Reject empty or ineligible returns. Apply Pass 2 reference checks. Note overruns in `limitations`; keep unchanged without retry. Unchosen originals drop even if everyone chose one base.
+For originals only: if firsts were unanimous before recount or the round was spent earlier, draft leader directly. Otherwise improve even if recount became unanimous. For improvements the winning improver drafts. Verify with all original seats except actual version author, never outsider.
 
-## 3d — vote
+## Improve once per run
 
-Shuffle valid improvements once independently of seat, arrival and base. Freeze verbatim anonymous files after last original (minimum `plan-D.md`; round two `plan-D-r2.md`, likewise throughout). Give **every original seat**, including failed improvers, the entire new slate with fresh flags. Never count truncated slates.
+Mark spent and freeze leader, answers and `common-base` in manifest before dispatch. Give every original seat all current anonymous originals, flags, verified fixes, cited defects and proposals marked with owner selections/rejections. Run `wc -w` on the leader. Print its letter and measured word limit in every improvement task:
 
-> Rank every letter once, best first with reasons, same standard for all including yourself; self-first allowed. Identify affected plans in practical differences and defects. Target additions at their beneficiary.
+> Improve that plan only. Return a complete short voting candidate within that limit. Improve direction, fix confirmed defects and integrate the best pieces. Leave detailed build steps for drafting. Cite `file:line`; for unknowns give investigations and downstream steps by result. No attribution or base label in plan.
 
-`{ranking: [{plan: string, why: string}], differences: [{effect: string, reconciliation: string}], steals: [{target: string, source: string, piece: string}], evidencedDefects, ownerForks, followUpQuestions?}` (last three as 3). Invalid ranking invalidates ballot.
+`{base: string, plan: string}`. Reject wrong base. Apply 2's reference checks; note overruns unchanged in `limitations`, no retry.
 
-Most firsts wins. If tied, recount once across **all** candidates: each ballot's first plan not written by that voter (non-author keeps first). Never count seconds or repoll.
+Shuffle valid improvements once independently of authors and arrival. Freeze verbatim after last original (minimum `plan-D.md`, `plan-D-r2.md` etc.). Every original seat, even failed improvers, gets this full slate with fresh flags. Use 3's ranking and fields plus `differences: [{effect: string, reconciliation: string}]`. Identify affected plans in practical differences and defects. Count as above. Through 4/5/4b include improvements, relevant sources and differences/reconciliations with checklist.
 
-Before acting even with one ballot, ask only outstanding tradeoffs, follow-ups and winner-changing factual clashes (both citations, ruling and affected choice). Keep other clashes open for drafting. Apply explicit resolution, otherwise preserve count or pending choice. No rebuttal or revote.
+## Resume
 
-## Still tied
-
-Link recount leaders only; show practical differences and reasons verbatim by seat alias without advice. Wait. Only explicit inability to choose selects the base with most support in the original comparison. If multiple leaders remain (even on one base):
-
-**3e:** one fresh read-only non-author outside council, unused profile else reviewer or oracle, never forked. Send anonymous remaining finalists and common inputs; require `{plan: string, why: string}` choosing one. Retry failure once fresh; unavailable or still invalid → park for owner choice or stop.
-
-## Return to 4
-
-Report result and basis; draft immediately with winning improver. After failed fresh retry substitute another seat that backed the winner in the last vote count in seat order, otherwise ask owner. Verify with original seats except actual version author, never decider.
-
-Keep the same checklist through 5 and 4b. Send all anonymous improvements, relevant sources, vote differences/reconciliations and ordinary checklist through verification and repair. Exclude rejections first. Bind owner selections from either stage and matching pieces targeting winner from two distinct valid voters. Other vote proposals targeting winner need integration or conflict reason. Earlier proposals alone confer neither obligation nor credit.
+Recover before relaunch and continue from the saved phase. Keep answers, settled choices, closed counts and shuffles; a used improvement round stays used, also after a restart. In a run saved under earlier text, drop any wait for the owner to pick a plan, keep questions still open, and continue here. If its split comparison saved only first choices, hold the second vote even when nothing was asked.
 
 ## Record v1 additions
 
-In capture order before 4, every attempt including retries uses exact pass/reason: `6` `pass-3c-improve`, `7` `pass-3d-vote`, `8` `pass-3e-decider` (separate nonvoting seat). Number within seat/pass; keep status and fallback, failure details in `limitations`. No recount or skipped attempts. Apply later-lead rules to distinct supported plans in 6 and steals in 7 with actual pass; match existing candidates first, credit refinements there. Before saving, keep only the earliest `later_lead` per (seat, candidate), even across passes. No new lead for repetition, vote, difference, defect or tie decision alone.
+Before 4 in capture order, every attempt including retries: `9` `pass-3-original-revote`, `6` `pass-3c-improve`, `7` `pass-3d-vote`, `8` `pass-3e-decider` (separate nonvoting identity per decision). Preserve status and fallback; failure details in `limitations`. No attempts for recounts or skips.
