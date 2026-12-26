@@ -4089,3 +4089,6 @@ The kernel now looks for what causes a problem before fixing it, and makes its c
 
 ## [2026-12-26] implement | Test upgrades between releases
 The fresh-install test compares every skill file after installing the checkout over a changed copy, so an upgrade that does nothing now fails. The README tells `npx skills` users to install again over the old release instead of removing first.
+
+## [2026-12-26] implement | The test audit says what stays when a slow check moves
+Two of four wordings from an advisor council landed: name what still runs on every change with a product fault it must catch, and record when stages start, end and wait. The other two made no difference in three sample projects.

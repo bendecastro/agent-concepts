@@ -51,10 +51,18 @@ Two sample projects, neither of them a browser project, at least one with hosted
 
 ## Steps
 
-- [ ] **Apply the edits that make a difference.** Blocked by: nothing. Build the sample projects, measure today's text, then the two edited texts, and keep only what the rule above allows. Done when: the skill carries the surviving edits within 150 added words, the scenarios and all counts are in the concept's `tests/`, and an independent reviewer approves.
+- [x] **Apply the edits that make a difference.** Blocked by: nothing. Build the sample projects, measure today's text, then the two edited texts, and keep only what the rule above allows. Done when: the skill carries the surviving edits within 150 added words, the scenarios and all counts are in the concept's `tests/`, and an independent reviewer approves.
 
 ## Notes
 
 - 2026-12-26: the session that runs the origin project ran the council; this item owns the edit, the tests and the landing.
 
 ## Outcome
+
+Edits 1 and 3 landed, 37 words net. Edits 2 and 4 were dropped: today's text, and even a run without the skill, already found the check that never ran, the release built on another commit and the retry that hides a failure. No text caught both ways an old pass can cover the wrong code.
+
+- Kept a cheap everyday check for the slow fault: 2 of 6 reports before, 6 of 6 after.
+- Asked for proof with a product fault: 0 of 9 before, 9 of 9 after.
+- Asked for a run record with starts, ends or waits: 0 of 3 before, 3 of 3 after.
+
+Every planted row matched or beat the old text in nine runs of the exact final wording. One detail outside those rows got weaker: only one of three final reports on the Python project added up its two short sleeps, against three of three before. All three final reports on the hosted project worked out its sleep loop. Results: `concepts/bc-audit-tests-and-ci/tests/pressure-everyday-stand-in-results-2026-12-26.md`.

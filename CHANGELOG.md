@@ -12,6 +12,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Changed
 
 - Agent kernel: when you ask for a result, the agent now looks for what causes the problem and checks whether the fix lasts. It still misses some duplicated pages, one-off data files and causes owned by another team. If you named a method that misses your goal, it still makes its case before editing. The kernel's size limit is 23 bytes lower.
+- `bc-audit-tests-and-ci`: before proposing to run a slow check less often, the audit now says what can still run on every change and names a product fault that check must catch. It also asks for run records that show when each stage starts, ends and waits.
 - `bc-minimal-solution-ladder`: when valid data breaks a reader, the agent fixes the reader and checks it with fresh input instead of cleaning the sample.
 - `bc-diagnosing-bugs`: when a problem is only paused, or the cause is outside what the agent may change, the reply now says so and names what ends it.
 - `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 everyday stand-in and run record: final text 9 runs on 3 projects, every planted row at or above the old text; one unplanted timing detail weaker, no text caught both pass-identity faults (tests/pressure-everyday-stand-in-results-2026-12-26.md); 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -40,7 +40,11 @@ production monitoring is outside scope, and no checks means a setup handoff.
   pick; the shared filing and planning skills own their respective contracts.
   [Record locations](body/record-locations.md) are hints, not required tools.
 
+- **Say what stays before moving a slow check (2026-12-26).** A slow check moved to release leaves its fault unseen until then, though a small version often catches the same fault. The replacement must be shown to catch a named product fault, because a test can also be made to fail by editing the test itself. Rules about false passes and about tracing one failure were tried and dropped: reports already found those problems without them.
+
 ## Provenance
+
+- Work item 362, *The test audit learns from moving slow checks to release*. Lessons from one browser-extension project, judged against other projects by an advisor council on 2026-12-26.
 
 - Work item 335, *The test audit asks why a check is slow and what the run waits for*. On 2026-12-24 the owner accepted two known gaps on a very large gate and one repeated timing.
 
@@ -60,6 +64,8 @@ production monitoring is outside scope, and no checks means a setup handoff.
   progressive disclosure.
 
 ## Tests
+
+[Everyday stand-in, 2026-12-26](tests/pressure-everyday-stand-in-results-2026-12-26.md) ([scenario](tests/pressure-everyday-stand-in.md)): on three projects outside the browser, reports that kept a cheap check for the slow fault went from 2 to 6 of 6, and reports that named a product fault the everyday check must catch went from 0 to 3 of 3. No text caught both ways an old pass can cover the wrong code.
 
 [Slow checks, 2026-12-24](tests/pressure-slow-checks-results-2026-12-24.md): both service reports answered all four questions. Both browser extension reports missed fixed waits and the next limiting path. After clarifying the call log, one of two approved comparisons repeated a recorded run. The project had allowed that run and the report named the mistake. The owner accepted all three misses.
 
