@@ -11,6 +11,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.
+- `bc-wiki-maintain`: set `PROMOTION_MODEL` to choose the Pi model for vault promotion. Without it, the model and thinking level stay as they were.
 - Agent kernel: a question to you, in a reply or in a file, now also says whether work goes on or waits for your answer.
 - `bc-ready-to-done`: a builder's handoff now lists, for each new test, the break that made it fail, the command and the failing test.
 - `bc-design`: a redesign now starts by running the current screen with its user's real data and saving what it shows. If there is no real data, the agent asks whether the screen is still used before drawing. Captures that show private data stay out of commits.

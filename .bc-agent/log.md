@@ -4059,3 +4059,6 @@ Both work index copies check extra folders without opening notes. Possible work 
 
 ## [2026-12-26] implement | Release only the saved planning snapshot
 Safe Runs and Git Worktrees now use the same proof for a planning worktree and its branch. The driver checks the binary patch before removal and deletes only the recorded tip.
+
+## [2026-12-26] implement | Standalone handoffs, setup advice and promotion model
+Design briefs carry usable references, sync reviewers get the approvals, and delegated builders can record test plans in handoffs. Setup and renamed skills name the pack to install. Vault promotion accepts a chosen model; 47 targeted tests passed.
