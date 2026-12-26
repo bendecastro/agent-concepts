@@ -52,6 +52,15 @@ def foreign_skill(tmp_path, name=NAME):
     return folder
 
 
+def test_skip_skill_omits_all_its_aliases_but_skip_alias_only_omits_that_name(deploy, run):
+    run("--skip", "bc-tdd", "--skip", "guardrails", "--skip", "bc-design", "--skip", "ui-design")
+
+    for folder in (deploy.GLOBAL_SKILLS, deploy.PI_SKILLS, deploy.CLAUDE_SKILLS):
+        names = {link.name for link in folder.iterdir()}
+        assert not names & {"bc-tdd", "tdd", "guardrails", "bc-design", "ui-design", "bc-ui-design"}
+        assert {"bc-performance-guardrails", "bc-guardrails"} <= names
+
+
 def test_foreign_symlink_with_a_concept_name_is_kept(deploy, run, tmp_path):
     foreign = foreign_skill(tmp_path)
     link = deploy.GLOBAL_SKILLS / NAME

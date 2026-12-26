@@ -4047,3 +4047,5 @@ Item 360 adds one optional improvement and vote before drafting, with durable co
 
 ## [2026-12-26] implement | Work estimates count nested Pi sessions
 Both copies of `work_spent.py` follow Pi parent files to a direct match. The regression checks that all six reading orders count the root, child and grandchild once each.
+## [2026-12-26] implement | Install instructions match what installs
+Checked both README commands against the public skill list, corrected Pi and council instructions, and clarified guardrail timing and pressure-test gaps. The contributor installer skips old names with their skill and explains which links uninstall removes.
