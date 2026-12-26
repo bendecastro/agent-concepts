@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-26 split, recount and restart dry runs; misses and bounded rechecks in tests/results-2026-12-26.md; 2026-12-25 on Terra low: labels for own words and accepted recommendations, H5d 2 of 2 runs and H1 2 of 2 runs on the final wording, old text 0 of 1 run of H5d (tests/results-2026-12-25.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+test_status: pass # 2026-12-26 anonymous packets and H4, two of two each (tests/pressure-dispatch-2026-12-26.md); 2026-12-26 split, recount and restart dry runs; misses and bounded rechecks in tests/results-2026-12-26.md; 2026-12-25 on Terra low: labels for own words and accepted recommendations, H5d 2 of 2 runs and H1 2 of 2 runs on the final wording, old text 0 of 1 run of H5d (tests/results-2026-12-25.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 tested: 2026-12-26
 deployed: yes
 ---
@@ -11,6 +11,8 @@ Advisors design before seeing peer plans. A clerk rather than a synthesizing par
 The shared log labels each owner answer as own words or an accepted recommendation (item 351, 2026-12-25). Why: the owner weighs in differently when agreeing than when thinking alone, and asked that advisors see which it was. The labels name no seat, so blind passes stay blind. A mixed answer gets both. Choices between plans at Touch 2 get no label: they are visibly choices among the advisors' proposals.
 
 ## Relationships
+
+**Dispatch privacy (item `366-council-keeps-private-text-and-seats-hidden`).** Only creation needs anonymous owner instructions. Keep the redacted original in the parent's manifest and remove attribution at delivery, not by rewriting the record or changing the settled-source handoff. [Dry runs](tests/pressure-dispatch-2026-12-26.md).
 
 Load council mode for the brief, roster, workflow and Record v1. Adapt the pass cap, peer visibility, authorship and later-lead channel: five conditional passes, plus that optional round, exchange full anonymous plans after independence, a seat drafts, and plans and steals supply later leads. Durable subagents owns recovery and capture. The settled-source handoff adds one producer to draft-to-ready without changing its filing rules. Council chain's fixed vote has no intervening owner exchange; grilling would insert driver recommendations. Neither is loaded. Rechecked for the log labels: draft-to-ready receives the log as settled answers and reads no label; council mode still owns the brief and the record.
 

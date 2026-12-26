@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-24 item 332: M1–M5 each passed 2/2 scored dry runs, M5 after one wording round; M1 and K-multi-1 2/2 on the final text after a fourth round (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, row B 7 of 8 runs over four rounds, one name in the driver's own notes (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no-profile fallback untested
-tested: 2026-12-24
+test_status: partial # 2026-12-26 fresh fallback dry runs: 2/2 without kernel and 1/1 with it (tests/pressure-dispatch-2026-12-26.md); 2026-12-24 item 332: M1–M5 each passed 2/2 scored dry runs, M5 after one wording round; M1 and K-multi-1 2/2 on the final text after a fourth round (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, row B 7 of 8 runs over four rounds, one name in the driver's own notes (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed bounded relay and unexamined disposition treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-28 dry run PASS: reboot-safe run folder + manifest before launch (durable-subagents load); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); passed 3/3 after two skill fixes (2026-11-24, Terra/Luna low); pass contracts' outputSchema never used; no live no-profile fallback
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-council-mode
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked protocol for a bounded, parent-supervised advisor council on a decision with real tradeoffs: 2–4 read-only `council-*` advisors write independent structured reports, the parent relays curated disputed claims for one cross-examination round (a third only on request), and the parent alone writes the decision memo. Ships with a `/council` prompt for Pi and example advisor profiles.
 
 ## Design decisions
+
+- **Dispatch privacy (item `366-council-keeps-private-text-and-seats-hidden`).** A fresh launch prevents a fallback from restoring omitted chat. Redact even later instructions before durable capture, so ordinary packets can still copy that section unchanged. The parent briefs advisors; this does not restrict what their file tools can open. [Dry runs](tests/pressure-dispatch-2026-12-26.md).
 
 - **Plan creation (2026-12-24).** `bc-council-create-plan` uses the opening, roster and attempt capture directly. Its five passes replace the ordinary vote and memo: advisors exchange anonymous plans after drafting independently, then one advisor writes the combined plan. Verification defects are events on existing candidates, so Record v1 needs no new fields.
 
