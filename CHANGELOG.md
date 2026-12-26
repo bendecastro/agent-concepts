@@ -23,6 +23,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-self-improve`: fixes to an installed skill now go to its editable source, a project rule or a report you can send, never to a copy the next update replaces.
+- `bc-executing-plans`: a project's instructions or completion workflow no longer count as your permission to push, open a PR or release. A push or PR written in the plan itself does, and asking for a PR includes pushing its branch.
 - `bc-safe-runs` and `bc-using-git-worktrees`: before removing a planning worktree with leftovers, the agent now checks that the saved patch can be used, and keeps the branch if it has moved.
 - `bc-setup-project`: cross-project waits and reverse impact now work beside numbered folders of notes, unless an entry could hide a work item or the scan cannot finish.
 - `bc-setup-project`: work estimates now include Pi sessions started by a subagent’s own subagents, at any depth.

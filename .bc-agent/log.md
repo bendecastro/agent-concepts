@@ -4062,3 +4062,6 @@ Safe Runs and Git Worktrees now use the same proof for a planning worktree and i
 
 ## [2026-12-26] implement | Standalone handoffs, setup advice and promotion model
 Design briefs carry usable references, sync reviewers get the approvals, and delegated builders can record test plans in handoffs. Setup and renamed skills name the pack to install. Vault promotion accepts a chosen model; 47 targeted tests passed.
+
+## [2026-12-26] implement | Plan publishing and installed skill fixes
+Plan execution no longer takes a repository's instructions as a request to publish. Approved fixes to an installed skill go to a place the next update does not overwrite. Both were replayed without the kernel, with a local bare origin and a logging stand-in for the tracker.

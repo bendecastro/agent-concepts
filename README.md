@@ -548,7 +548,6 @@ A symlink pointing to a skill this checkout does not own is reported and left al
 
 The skills are meant to work without the kernel. Known gaps from our tests, where a skill published something nobody had asked for:
 
-- `bc-executing-plans` pushed a branch because the repository's own instructions said to. With the kernel it did not.
 - `bc-draft-to-ready` created a GitHub issue when asked only for the next step. With the kernel it did not.
 - `bc-optimize-code` posted its result as an issue comment. The kernel did not reliably stop this.
 - `bc-to-tickets` created GitHub issues when asked only for local drafts. We did not test it with the kernel.

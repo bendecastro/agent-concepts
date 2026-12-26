@@ -605,8 +605,8 @@ def test_extra_notes_snapshot_invariant(tmp_path, monkeypatch, names, siblings, 
 
         baseline = answers()
         folders = [schema / 'work/0-brainstorming']
-        for name in names:
-            folders.append(folders[-1] / ('12-d' + name))
+        for index, name in enumerate(names):
+            folders.append(folders[-1] / (('d', '12-d')[index % 2] + name))
         folders[-1].mkdir(parents=True)
         for sibling in siblings:
             (folders[-1] / sibling).touch()
