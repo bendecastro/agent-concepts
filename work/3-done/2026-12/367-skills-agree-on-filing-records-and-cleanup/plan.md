@@ -4,9 +4,12 @@ Why: four pairs of skill rules give opposite answers, so what an agent does depe
 Done when: each case has one rule, its callers agree, and the paired runs in [Requirements](requirements.md) show both the action and its limit.
 Stage: now
 Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: bug
 Source: repository report 2026-12-26
-Held by: pi 01a2b2c7 since 2026-12-26 15:17 UTC
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
@@ -21,19 +24,19 @@ Who else runs this: a service team whose owner signs off after approving a sync 
   Done when: the reviewer approves the outcomes for missing, mixed and interrupted evidence and either order of the writers.
   Out of scope: implementation, a model runner or treating plan review as this check.
 
-- [ ] **File confirmed promotions.** Blocked by: Review the state model. Story 1. Apply F in `concepts/bc-idea-to-draft/body/SKILL.md` and `concepts/bc-work-sync/body/PLAN.md`.
+- [x] **File confirmed promotions.** Blocked by: Review the state model. Story 1. Apply F in `concepts/bc-idea-to-draft/body/SKILL.md` and `concepts/bc-work-sync/body/PLAN.md`.
   Done when: F−/F+ leave proposals unfiled and promote only approved lines, each removed in its draft's commit.
   Out of scope: changing tracker permissions, the missing-intake fallback, numbering, or planning drafts.
 
-- [ ] **Use one decisions folder.** Blocked by: Review the state model. Story 2. Apply D in `concepts/bc-domain-modeling/body/SKILL.md`, `concepts/bc-idea-to-draft/body/SKILL.md`, `concepts/bc-draft-to-ready/body/SKILL.md` and `concepts/relationships.json`.
+- [x] **Use one decisions folder.** Blocked by: Review the state model. Story 2. Apply D in `concepts/bc-domain-modeling/body/SKILL.md`, `concepts/bc-idea-to-draft/body/SKILL.md`, `concepts/bc-draft-to-ready/body/SKILL.md` and `concepts/relationships.json`.
   Done when: D−/D+ show both readers and the writer using one history; regenerated views pass lint.
   Out of scope: moving existing records, glossary and plan locations, or lowering the ADR bar.
 
-- [ ] **Search without a bundled helper.** Blocked by: Review the state model. Story 3. Apply S in `concepts/bc-idea-to-draft/body/SKILL.md` and correct the matching “where a vault is present” at `concepts/bc-idea-to-draft/CONCEPT.md:38`.
+- [x] **Search without a bundled helper.** Blocked by: Review the state model. Story 3. Apply S in `concepts/bc-idea-to-draft/body/SKILL.md` and correct the matching “where a vault is present” at `concepts/bc-idea-to-draft/CONCEPT.md:38`.
   Done when: S−/S+ find and verify the planted implementation with and without a working vault helper; neither reads the entire vault.
   Out of scope: adding a wiki dependency, installing tools or changing the vault search implementation.
 
-- [ ] **Release only the saved planning snapshot.** Blocked by: Review the state model. Story 4. Apply C in `concepts/bc-safe-runs/body/SKILL.md` and `concepts/bc-using-git-worktrees/body/SKILL.md`.
+- [x] **Release only the saved planning snapshot.** Blocked by: Review the state model. Story 4. Apply C in `concepts/bc-safe-runs/body/SKILL.md` and `concepts/bc-using-git-worktrees/body/SKILL.md`.
   Done when: C−/C+ keep unproved work and release only the saved pair, with a recoverable patch recorded before removal.
   Out of scope: builder or claim cleanup, new proof types, force-removing worktrees, real cleanup or changing retention.
 
@@ -52,3 +55,7 @@ Each build includes [tests and edge checks](requirements.md#testing-decisions). 
 | Integrated local gate (about 7 min) | 1 | Integration session only | Share across the batch | Prepare closeout evidence |
 
 ## Outcome
+
+The skills now agree on where confirmed ideas are filed, on one decisions folder, on searching without a bundled helper, and on removing only the saved planning snapshot (`f80f176f`, `9cbcc72c`). All pressure runs held on the final wording. Full gate at `447a5594`: 2215 passed, 15 skipped.
+
+Spent: 4h 35m active, 73M tokens, $60.41 (estimated; pi 19 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

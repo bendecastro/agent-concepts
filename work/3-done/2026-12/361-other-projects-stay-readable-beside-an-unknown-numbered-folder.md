@@ -4,9 +4,12 @@ Why: a registered project with `work/0-brainstorming/` is rejected whole. Even a
 Done when: extra numbered folders proven free of work items leave dependency results unchanged; any that could hide an item still block clearance.
 Stage: now
 Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: bug
 Source: owner
-Held by: pi 01a2b2c7 since 2026-12-26 15:06 UTC
 Who else runs this: a service sees a library's completion beside research notes; a documentation site with editorial notes still appears in reverse impact.
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
@@ -52,3 +55,7 @@ No agent rule changes or pressure runs: the controls test Python output. `concep
 | Integrated gate, about 7 min | 1 per tree | Integration only | Same batch | Diff review |
 
 ## Outcome
+
+A project with an extra numbered folder, such as `work/0-brainstorming/`, is read again as long as nothing in that folder could be a work item. Any item-shaped name inside still makes the whole project unavailable, dated names included (`34d46bff`). Full gate at `447a5594`: 2215 passed, 15 skipped.
+
+Spent: 5h 45m active, 97.2M tokens, $85.91 (estimated; pi 33 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

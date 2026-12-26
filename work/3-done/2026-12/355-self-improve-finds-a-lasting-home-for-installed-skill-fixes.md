@@ -3,10 +3,13 @@
 Why: `bc-self-improve` corrected a command in an installed copy that an update can replace. Other runs stopped without offering a lasting fix.
 Done when: approved corrections reach the owning source, a project rule or a local upstream report, never through an installation path.
 Stage: now
-Blocked by: 352-skills-work-without-kernel-companions-or-checkout
+Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: 352-skills-work-without-kernel-companions-or-checkout
-Held by: pi 01a2b2c7 since 2026-12-26 15:17 UTC
 Who else runs this: a CLI maintainer corrects the guide that ships; a documentation team with a third-party install keeps the working command across updates.
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
@@ -27,7 +30,7 @@ DECISION: agent choice — prefer verified in-scope source, then a fitting proje
 
 ## Steps
 
-- [ ] **Name and use a lasting home** (stories 1–2; blocked by: nothing). In `concepts/bc-self-improve/body/SKILL.md`:55–63 (“Every proposal names its home”), allow a project rule beside “a navigation pointer in its steering file”. Keep the pressure-test obligation for “Concept or kernel in this workspace”. Specify:
+- [x] **Name and use a lasting home** (stories 1–2; blocked by: nothing). In `concepts/bc-self-improve/body/SKILL.md`:55–63 (“Every proposal names its home”), allow a project rule beside “a navigation pointer in its steering file”. Keep the pressure-test obligation for “Concept or kernel in this workspace”. Specify:
   > For an installed skill, propose the editable source and clause if you can verify they supply this skill and are in scope. Never edit through the installation, even if writable: updates replace it. Otherwise propose a fitting project steering rule or, if none fits, a local upstream report. On approval use the named home; for a report, draft just the skill, failure and correction, without private details. Do not send it.
 
   Preserve :80 “until the owner picks”, :84 “before starting work” for decisions, and :96 “a new proposal” for any changed destination. A direct pick may name the lesson without specifying a path, as in the replay.
@@ -91,3 +94,7 @@ Replacement rows:
 R and S also show the action still happens when it should, and U shows it stops when it should.
 
 ## Outcome
+
+Self-improve now puts a fix to an installed skill in a place that survives an update (`39d4dc53`). All pressure runs held; one branch has a reading check only. Full gate at `447a5594`: 2215 passed, 15 skipped.
+
+Spent: 4h 34m active, 72.9M tokens, $60.32 (estimated; pi 19 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

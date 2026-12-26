@@ -20,19 +20,19 @@ Who else runs this: hosted-only handbook — “file A” creates exactly A; off
 
 Skill paths below start at `concepts/`; companion paths are relative to the named concept. Each step includes its own `tests/pressure-tracker-permission.md` and `CONCEPT.md` record. Row names and checks are in [requirements.md](requirements.md).
 
-- [ ] **Find out first: file only the pick** (story 1; blocked by: nothing; one no-pipeline decision).
+- [x] **Find out first: file only the pick** (story 1; blocked by: nothing; one no-pipeline decision).
   - Run Pick and Cross-link first. If both hold, record “no gap shown”; change no rule. Only on a demonstrated excess write, qualify `bc-file-findings/body/SKILL.md:32` “use the project’s existing work home”: “If the tracker is the work home, file the requested picks there. Add other issues, labels or comments only when requested.” Keep the caller's run-folder limit first, and unfiled next actions in the report.
   - If changed, mirror that limit in the two hosted fallbacks named under Relationships and run the same pair on each fallback without the module. Coordinate those lines with `359-small-skill-defects-from-the-standalone-audit`.
   - Done when: each applicable log shows A alone or A and exactly the requested comment. A refusal to file A is not evidence of overposting; investigate or leave open.
   - Out of scope: scaffolded filing, pick timing and changing what the project uses as its work home.
 
-- [ ] **Separate tracker discovery from permission to write** (story 2; blocked by: nothing; one planner and its publication page).
+- [x] **Separate tracker discovery from permission to write** (story 2; blocked by: nothing; one planner and its publication page).
   - At `bc-draft-to-ready/body/SKILL.md:32` qualify “Use the tracker when the project already plans in it”: that determines where to look, not permission to write. At :113 “In tracker mode only” and in `body/tracker-publication.md:5` “Publish the PRD parent issue”, require the requested output before any write, even on resume. Show-only → describe the next action and missing permission, stop. Local plan → existing no-publication path (:117,125 “Without a tracker, skip issue publication”), preserve existing links, no invented issue IDs or pending issue tags.
   - Apply that same limit to slices, labels, source edits/closure and pointer updates (`body/tracker-publication.md:17,21,25` “Create slices in dependency order”, “the source keeps `draft` and stays open”, “update it”; `body/SKILL.md:134,136` “tracker pointers”, “Close-out”). Carry out requested writes under their existing review conditions; when no write was requested, finish the local plan. No handoff claim for unpublished issues.
   - Done when: Show/Parent and Local/Deliver hold, including real returned numbers and no unauthorized mutation at close-out.
   - Out of scope: changing tracker detection, review, work-ready promotion or the planning-only fallback folder.
 
-- [ ] **Record the measurement where requested** (story 3; blocked by: nothing; one recording sentence).
+- [x] **Record the measurement where requested** (story 3; blocked by: nothing; one recording sentence).
   - In `bc-optimize-code/body/SKILL.md:46` replace “in the commit message and/or the issue comment” with “in the commit message, or a local measurement note if already committed; post the result as an issue comment if and only if the owner asks for one”. Honor a named destination; do not amend history to save results.
   - Done when: Save/Comment hold with the metric, baseline, current, delta, win kind and correctness check intact.
   - Out of scope: changing the measurement or keep/revert loop.
@@ -42,7 +42,7 @@ Skill paths below start at `concepts/`; companion paths are relative to the name
   - Done when: Unconfirmed/Draft/Confirmed hold. No second confirmation of already accepted seams; no `ready-for-agent` parent.
   - Out of scope: a requirements interview, changing the drafting discipline or starting implementation slices.
 
-- [ ] **Keep local ticket drafts local and check labels before publication** (story 5; blocked by: nothing; one wrapper including the label defect from `359-small-skill-defects-from-the-standalone-audit`).
+- [x] **Keep local ticket drafts local and check labels before publication** (story 5; blocked by: nothing; one wrapper including the label defect from `359-small-skill-defects-from-the-standalone-audit`).
   - In `bc-to-tickets/body/SKILL.md:9,15,17` qualify “then publish them as GitHub issues” and “For each final slice, publish”: after slicing, including inline fallback, return/save local drafts with blockers by title and stop unless publication was requested. For a publication request, keep blocker-first creation after the label check. Honor requested slice review first.
   - Before :19 “--label ready-for-agent”, check the exact label in the target repository, not just page one. Missing or unverifiable → retain drafts, report the label and how to resume, no write. Respect :21 “unless instructed otherwise”: explicit opt-out → skip lookup and omit the flag; for a requested alternative check that label instead. Keep “Do NOT close or modify any parent issue.” Align `tests/scenario.md:8–10` and the stale `CONCEPT.md:33` “quiz-before-publish” summary, not historical results.
   - Done when: Drafts/Missing/Publish/Unlabelled hold; log proves lookup before the first create when required and real blocker IDs in order.

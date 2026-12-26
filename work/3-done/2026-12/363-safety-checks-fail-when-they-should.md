@@ -4,9 +4,12 @@ Why: the 2026-12-26 repository report reproduced checks that pass on a broken in
 Done when: each broken input under Requirements makes its check fail, and page regeneration never writes or deletes outside the repository.
 Stage: now
 Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: bug
 Source: repository report 2026-12-26
-Held by: pi 01a2b2c7 since 2026-12-26 14:57 UTC
 Planned: directly by the driver 2026-12-26
 Dependencies: none new
 Plan driver: self
@@ -33,3 +36,7 @@ Out of scope: deploy, README and work scripts.
 - [x] **Each broken input fails its check**. Done when: a test for each requirement fails on the old code for the reason it names and passes on the new code; lint and the affected tests pass.
 
 ## Outcome
+
+The safety checks named above now fail on each broken input, and page regeneration stays inside the repository (`33edef9e`, `0148e0f5`). Each new test was seen failing on the old code first. The review found one missed name pattern, which is fixed. Full gate at `447a5594`: 2215 passed, 15 skipped.
+
+Spent: 7h 3m active, 121.7M tokens, $110.35 (estimated; pi 37 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

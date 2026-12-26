@@ -4,9 +4,12 @@ Why: a fork can restore chat redacted from a brief. Copying later instructions c
 Done when: advisors, fallbacks and tie-breakers receive only permitted inputs, including in linked worktrees, or the parent reports a delivery gap. The parent keeps the complete redacted record.
 Stage: now
 Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: security
 Source: repository report 2026-12-26
-Held by: pi 01a2b2c7 since 2026-12-26 15:13 UTC
 Who else runs this: a contract team can withhold customer details; a CLI maintainer in a linked worktree can brief a sandboxed fallback.
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
@@ -74,3 +77,7 @@ At most two wording rewrites, rerunning the affected rows. If a miss remains, ke
 Replaces the council line of `359-small-skill-defects-from-the-standalone-audit`. Accepted gap: a seat with file tools can still open the run's `manifest.md` beside the files it is given, as today; name it in the Outcome.
 
 ## Outcome
+
+Council seats start without the parent's chat, private text is removed from later instructions, and the plan council no longer tells seats who proposed what (`d129bc01`). All 11 scored dry runs passed. Accepted gap: a seat that can read files could open the run's `manifest.md`, which keeps the full redacted words. The review's four small wording fixes landed afterwards with a reading check only. Full gate at `447a5594`: 2215 passed, 15 skipped.
+
+Spent: 4h 48m active, 78.6M tokens, $66.17 (estimated; pi 25 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

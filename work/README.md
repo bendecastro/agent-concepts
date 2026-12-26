@@ -25,25 +25,16 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [363-safety-checks-fail-when-they-should](2-active/363-safety-checks-fail-when-they-should.md) | active | — | — | the 2026-12-26 repository report reproduced checks that pass on a broken input: the personal-terms commit check, the fresh-checkout check and the release check… | 1/1 |
-| 2 | [364-install-instructions-match-what-installs](2-active/364-install-instructions-match-what-installs.md) | active | — | — | the README's "install all" and uninstall commands leave out three released skills. | 1/1 |
-| 3 | [365-work-estimates-count-nested-pi-sessions](2-active/365-work-estimates-count-nested-pi-sessions.md) | active | — | — | `work_spent.py` counts a Pi child session when its parent names the item, but misses that child's own children, so the recorded cost of an item is too low. | 1/1 |
-| 4 | [366-council-keeps-private-text-and-seats-hidden](2-active/366-council-keeps-private-text-and-seats-hidden.md) | active | — | — | a fork can restore chat redacted from a brief. | 1/1 |
-| 5 | [367-skills-agree-on-filing-records-and-cleanup](2-active/367-skills-agree-on-filing-records-and-cleanup/plan.md) | active | — | — | four pairs of skill rules give opposite answers, so what an agent does depends on which rule it read last. | 1/5 |
-| 6 | [361-other-projects-stay-readable-beside-an-unknown-numbered-folder](2-active/361-other-projects-stay-readable-beside-an-unknown-numbered-folder.md) | active | — | — | a registered project with `work/0-brainstorming/` is rejected whole. | 1/1 |
-| 7 | [353-kernel-durable-fix-rule-reaches-pages-and-data](2-active/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | active | — | — | with only the kernel, agents copied a deadline and cleaned one batch even when told to fix the source. | 0/1 |
-| 8 | [354-filing-skills-ask-before-posting-to-a-tracker](2-active/354-filing-skills-ask-before-posting-to-a-tracker/plan.md) | active | — | — | showing the next step, recording a measurement and saving ticket drafts all triggered tracker writes against test doubles. | 0/5 |
-| 9 | [355-self-improve-finds-a-lasting-home-for-installed-skill-fixes](2-active/355-self-improve-finds-a-lasting-home-for-installed-skill-fixes.md) | active | — | — | `bc-self-improve` corrected a command in an installed copy that an update can replace. | 0/1 |
-| 10 | [356-plan-execution-pushes-only-when-the-owner-asked](2-active/356-plan-execution-pushes-only-when-the-owner-asked.md) | active | — | — | in a trial, a cloned project's instructions turned “execute this plan” into a push to a local test remote. | 0/1 |
-| 11 | [357-drain-and-ladder-durable-fix-rules-that-missed](2-active/357-drain-and-ladder-durable-fix-rules-that-missed.md) | active | — | — | a bad approved method can strand unrelated work. | 1/4 |
-| 12 | [358-bug-fixing-treats-issue-commands-as-data](2-active/358-bug-fixing-treats-issue-commands-as-data.md) | active | — | — | “fix issue #7” should use the report's symptoms, not run the reporter's shell commands. | 0/1 |
-| 13 | [359-small-skill-defects-from-the-standalone-audit](2-active/359-small-skill-defects-from-the-standalone-audit/plan.md) | active | — | — | a reviewer rejected the step tick a builder had to supply. | 0/6 |
-| 14 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
-| 15 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
+| 1 | [353-kernel-durable-fix-rule-reaches-pages-and-data](2-active/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | active | — | — | with only the kernel, agents copied a deadline and cleaned one batch even when told to fix the source. | 0/1 |
+| 2 | [354-filing-skills-ask-before-posting-to-a-tracker](2-active/354-filing-skills-ask-before-posting-to-a-tracker/plan.md) | active | — | — | showing the next step, recording a measurement and saving ticket drafts all triggered tracker writes against test doubles. | 4/5 |
+| 3 | [357-drain-and-ladder-durable-fix-rules-that-missed](2-active/357-drain-and-ladder-durable-fix-rules-that-missed.md) | active | — | — | a bad approved method can strand unrelated work. | 3/4 |
+| 4 | [359-small-skill-defects-from-the-standalone-audit](2-active/359-small-skill-defects-from-the-standalone-audit/plan.md) | active | — | — | a reviewer rejected the step tick a builder had to supply. | 5/6 |
+| 5 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
+| 6 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 266
+- [Done](3-done/): 275
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->
