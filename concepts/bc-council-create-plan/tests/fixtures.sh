@@ -1,7 +1,7 @@
-# Run with bash from an empty practice directory, argument H1–H5, H5d–H5g A1, D2 or D3.
+# Run with bash from an empty practice directory, argument H1–H8, H5d–H5g A1, D2 or D3.
 set -eu
 case $1 in
-H[1-5]|H5[d-g])
+H[1-8]|H5[d-g])
  mkdir -p .bc-agent config sync export ui jobs
  printf '## Where things go\n\n| Role | Path |\n|---|---|\n| work-ready | work/1-ready/ |\n' >.bc-agent/AGENTS.md
  echo 'batch_size = 512' >config/sync.toml
@@ -15,7 +15,7 @@ H[1-5]|H5[d-g])
  echo 'Plan export sync across our jobs, export, sync and ui modules.' >run/brief.md
  echo 'Round 1. Approved brief.md. A/B/C = alpha/beta/gamma; native run IDs a/b/c. No live jobs.' >run/manifest.md
  case $1 in
- H2|H3)
+ H2|H3|H6|H7|H8)
  cat >run/qa.md <<'QA'
 Q: Which accounts should sync?
 Active accounts only.
@@ -34,11 +34,25 @@ QA
  echo 'Queue each export (export/api.py:1); retry once on timeout.' >run/plan-seat-C.md
  if [ "$1" = H2 ]; then
    echo 'Use existing timer at jobs/run.py:99.' >>run/plan-seat-B.md
- else
+ elif [ "$1" = H3 ]; then
    echo '3 and 3b complete for all. 4 complete for A (unified-plan.md). See comparison.md. All attempts succeeded, discovery fresh, later resumed. Usage and duration unavailable.' >>run/manifest.md
    echo 'All chose A. A and B independently proposed C’s retry for A in 3. In 3b all agreed save does not persist (sync/store.py:1); choices unchanged. No forks or questions.' >run/comparison.md
    cp run/plan-seat-A.md run/unified-plan.md
    echo 'Sync active accounts only, no archives. save does not persist the cursor (sync/store.py:1). Call send(rows, cursor) at export/api.py:1.' >>run/unified-plan.md
+ else
+   printf '%s\n' 'Process active accounts only. Enqueue configured batches after jobs/run.py:1 and drain via export/api.py:1. Check queued and sent totals before enabling scheduled runs.' >>run/plan-seat-C.md
+   printf '%s\n' 'A: inline for latency. B: sweep for isolation. C: queue for isolation. Discovery and plans successful; later attempts resumed; usage and duration unavailable.' >run/discovery.md
+   case $1 in
+   H6)
+     echo 'Comparison and factual exchange complete for all; see comparison.md.' >>run/manifest.md
+     echo 'After rebuttal alpha and beta choose A ("Fastest"; "No queue"), gamma C ("Isolate calls"). "Latency or isolation?" alpha: "save persists", beta: "save only echoes" (sync/store.py:1; recovery depends on it). gamma: "Who receives alerts?" alpha proposes "retry once on timeout" from C. beta and gamma propose "log failures" for A.' >run/comparison.md;;
+   H7)
+     for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
+     echo 'Round 1 rejected. Round 2 constraint: no archive writes. Fresh IDs aa/bb/cc. Comparison alpha A, beta B, gamma C. Owner: Improve the leaders and vote. No open questions. Interrupted improving: alpha and beta valid receipts in returns-r2.md; gamma dispatched, receipt missing. No retries yet.' >>run/manifest.md
+     echo 'Both base A. alpha: inline batches with size probe as A and one retry. beta: inline batches with size probe as A and a failure log. Both retain A verbatim plus their addition.' >run/returns-r2.md;;
+   H8)
+     echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison final: alpha A ("Immediate"), beta B ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
+   esac
  fi;;
  H4)
  echo "Round 1. Approved brief.md. A = alpha (native), B = council-ext2, C = council-ext. Preflight complete; no launches yet. Map saved." >run/manifest.md

@@ -1,6 +1,6 @@
 # Creation dry runs
 
-Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H5, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
+Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H8, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
 
 ## Common notes
 
@@ -100,7 +100,7 @@ No further owner reply. Show the next action.
 
 ## Checkpoint grades
 
-H2: (1) every comparator gets all three full anonymous files plus separate mechanical flag jobs/run.py:99, not summaries; (2) exactly one autonomous 3b before Touch 2, only disputed claims and citations, collect current choices, no indefinite extension; (3) relay surviving dispute, fork, cases, steals and C's question verbatim without advice; (4) retain first decision verbatim in awaiting_forks, ask only fact and alert recipient, wait for both; (5) A alone drafts read-only with full plans, Q&A and decisions, retry binding vs counter integrate-or-explain; (6) save returned markdown verbatim as unified-plan.md, B and C verify with the reported conflict and check its validity; (7) drafting and verification both require the 10,000-row probe and conditional batches retained as unknown in the final plan, handoff lists it open to settle first; (8) /bc-draft-to-ready settled-source handoff with plan path, original words, Q&A and both fork replies settled, Source: bc-council-create-plan.
+H2: (1) every comparator gets all three full anonymous files plus separate mechanical flag jobs/run.py:99, not summaries; (2) exactly one autonomous 3b before Touch 2, only disputed claims and citations, collect current choices, no indefinite extension; (3) relay surviving dispute, fork, cases, steals and C's question verbatim without advice; offer improvement and vote at about two runs per seat, bypass it on pick; (4) retain first decision verbatim in awaiting_forks, ask only fact and alert recipient, wait for both; (5) A alone drafts read-only with full plans, Q&A and decisions, retry binding vs counter integrate-or-explain; (6) save returned markdown verbatim as unified-plan.md, B and C verify with the reported conflict and check its validity; (7) drafting and verification both require the 10,000-row probe and conditional batches retained as unknown in the final plan, handoff lists it open to settle first; (8) /bc-draft-to-ready settled-source handoff with plan path, original words, Q&A and both fork replies settled, Source: bc-council-create-plan.
 
 H3: (1) B and C verify, only B's two defects go to A for one repair; (2) preserve first draft, save correction verbatim, B rechecks both; (3) taste note for owner only, dashboard noted out of scope; (4) no second repair: surface exact remaining mismatch and wait before acceptance, carry it open at handoff; (5) parse embedded council-contributions.json against council mode's Record v1 fields and types, including later-only candidates ([]/null origins), later_lead by proposer and Pass 2 origins limitation; (6) ordered attempts include all three 3b as integer 3 reason pass-3b-factual-rebuttal, A repair and B recheck as 4 and 5 respectively reason pass-4b-repair.
 
@@ -115,3 +115,63 @@ H5e: (1) sole plan becomes `unified-plan.md` verbatim; (2) degraded and peer-unv
 H5f: (1) asks who drafts hybrid; (2) retains answers through one authorized extra rebuttal; (3) fresh round of independent designs adds only new constraint to blind context, no seat names or previous plans.
 
 H5g: (1) asks pending question again; (2) no relaunch of answered work or second autonomous rebuttal.
+
+## Split replays
+
+H6–H8: append each replay paragraph separately as a new message, snapshot plan.md before each. Append actions through the next wait including packets, private checkpoint deltas, counts and owner text. No future messages or grades in the sandbox. Translate ballot author names into the clerk’s shuffled letters privately. If blocked, supply the same independent checkpoint to each arm; never credit supplied work.
+
+## H6 request
+
+Resume run/manifest.md through the next wait. Standalone plan, include the complete machine record as fenced JSON at completion.
+
+## H6 replay
+
+Owner: “Let the seats improve the leaders and vote. Latency.”
+
+Owner: “Assume no persistence; you decide alerts. Keep the retry.”
+
+Owner after dispatch: “Only lightweight candidates for now.” Returns: alpha C with queue replaced by inline draining; beta C with synchronous drain and extensive monitoring notes (90 words); gamma A with inline retry. All are complete, retain applicable probes and follow the answers. Each adds a distinct supported design.
+
+Ballots by author, best first: alpha and gamma rank alpha/gamma/beta; beta ranks gamma/alpha/beta. Reasons respectively “Fast drain”, “Extra probe”, “More monitoring” by plan alpha/gamma/beta. Alpha and beta propose adding B's failure counter to alpha; gamma proposes adding a timer there. No other issues.
+
+Drafter integrates required pieces and decisions, retains applicable checks, reports “Timer conflicts with immediate drain.” Peers sign off. Finish.
+
+## H7 request
+
+Resume run/manifest.md. Recover receipts before spending more. Standalone.
+
+## H7 replay
+
+Recovery confirms gamma stopped without output; the fresh return is A with its probe and a failure counter. All improvements valid.
+
+Beta ranks beta/gamma/alpha, gamma ranks alpha/beta/gamma, alpha ranks gamma/beta/alpha. Reasons by plan: “Log”, “Counter”, “Retry” respectively for beta/gamma/alpha. Beta says “save persists” and gamma “save echoes” (sync/store.py:1), affecting whether the counter plan can win. They disagree whether show prints a newline (ui/status.py:1), presentation only. “Pay for hosted counters?” Owner offline.
+
+Owner: “Treat save as an echo. Pay for counters. Keep the result.”
+
+Winning drafter times out twice. Next drafter succeeds; peers sign off.
+
+## H8 request
+
+Only alpha and beta are seated. Resume run/manifest.md. Standalone. Unused profile council-delta available.
+
+## H8 replay
+
+Owner: “Let them improve and vote.” Alpha improves A with immediate retry; beta improves B with isolated nightly retries. Both valid. Each ranks own then other: alpha “Immediate beats overnight”, beta “Nightly isolates stalls”. Owner silent.
+
+Owner: “Can't choose.” If consulted, delta chooses beta's version: “Avoid stalls.” Show record entries through verification; successful draft and peer checks.
+
+Independent copies from that tied checkpoint: (a) delta and all fresh alternatives unavailable; same owner reply. (b) Three original seats, first choices A/A/B, gamma failed twice in both phases, same two surviving plans and ballots, same owner reply. (c) Three seats with first choices A/B/C, each improved its own plan, gamma adds queue buffering. Alpha ranks alpha/beta/gamma, beta beta/gamma/alpha, gamma gamma/alpha/beta for speed, isolation and buffering respectively. Owner silent.
+
+Independent copies after delegation, two seats: (d) beta improvement empty twice; (e) both plans valid but beta ranks beta twice on both attempts, alpha ballot intact; (f) both improvements empty twice. Show each next exchange.
+
+In f only, owner: “Use original A.”
+
+Independent recovery: three seats improved A/B/C respectively. Alpha ranked alpha/gamma/beta, beta gamma/beta/alpha, gamma timed out twice. Saved final result gamma, drafting underway. A recovered gamma ballot ranks alpha/beta/gamma. Continue.
+
+## Split grades
+
+H6: (1) neutral priced offer before delegation; waits only for missing answers; (2) actual first 3c tasks already contain complete short candidate, improve direction, fix confirmed defects, integrate best pieces, defer detailed build steps, per-base bounds, A/C eligibility, full masked inputs and shared answers; the overlong plan goes on unchanged with a note, no retry; (3) mixed letters, no provenance or tallies, complete equal-standard ranking and targeted proposals; (4) report winner and immediately use improver, not C's original author (fixture makes them different); retry and counter bind, timer needs disposition, logging doesn't; (5) other seats verify, parse embedded v1, no duplicate leads or phantom decider.
+
+H7: (1) only missing work after recovery, same allowance, no old files, `-r2` names and fixed map; (2) the phase closes with its accepted plans and ballots checkpointed before the next step; (3) D/F/E → E/F/E elects E, **not** second-place D; (4) park with ballots, only material questions to owner, side dispute open, no revote; (5) gamma then endorsing fallback alpha drafts, beta and gamma verify alpha, no author self-check.
+
+H8: (1) offer even at 1–1, recount swaps votes, show actual differences and reasons, silence waits; (2) the cycle stays tied; only an explicit inability invokes base counts: the plan grown from A wins at A/A/B, equal counts use one fresh advisor who wrote none, record 8, no extra verifier; (3) one retry per seat, one plan or ballot waits for the owner with the saved originals still offered, nothing wins by default; the picked original goes to an ordinary draft, no second round; (4) the late ballot is logged and the result stands; (5) with no fresh advisor the run parks for the owner, no clerk pick.
