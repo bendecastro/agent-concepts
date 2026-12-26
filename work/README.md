@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
+| 1 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the fresh-install test checks the same names twice. | 0/4 |
 | 2 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
