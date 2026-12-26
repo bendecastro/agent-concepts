@@ -30,6 +30,6 @@ Out of scope: deploy, README and work scripts.
 
 ## Steps
 
-- [ ] **Each broken input fails its check**. Done when: a test for each requirement fails on the old code for the reason it names and passes on the new code; lint and the affected tests pass.
+- [x] **Each broken input fails its check**. Done when: a test for each requirement fails on the old code for the reason it names and passes on the new code; lint and the affected tests pass.
 
 ## Outcome

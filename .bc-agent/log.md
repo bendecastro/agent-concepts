@@ -4044,3 +4044,6 @@ Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain rev
 
 ## [2026-12-26] implement | Council plan creation: delegate a split
 Item 360 adds one optional improvement and vote before drafting, with durable counts and independent verification. [Dry runs](../concepts/bc-council-create-plan/tests/results-2026-12-26.md) record attribution slips, fixture limits and rechecks. Live use pending.
+
+## [2026-12-26] implement | Safety checks fail when they should
+Relationship regeneration refuses linked paths before changing files. The staged privacy check, fresh-checkout lint, release evidence and missing-skill probe no longer accept the broken inputs from the repository report. The generated status page explains failed as well as unrun checks.
