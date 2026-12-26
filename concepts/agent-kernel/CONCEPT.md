@@ -12,6 +12,7 @@ The canonical deliverable is `body/AGENT-KERNEL.md`, bundled by opt-in harness p
 
 ## Design decisions
 
+- **Durable fixes retry (2026-12-26).** Replace the objection bullet with the [tested pair](tests/durable-fixes-retry-2026-12-26.md): distinguish a disputed method from a request for a result. The body now uses all 18,577 bytes. Kernel alone: generator, recurring patch, immediate harm and mid-task source correction each held twice against no recorded passes. Both handbook and batch runs still missed. The current builder, driver and override checks showed no decline; the retry does not require every row to pass.
 - **Answer completeness (2026-12-26).** The [blind audit](../../docs/research/2026-12-25-kernel-deletion-audit.md#evidence) found a redundant reminder. Removing it brings the body to 18,403 bytes and the cap to 18,577. [Missing-date check](tests/answer-completeness-2026-12-26.md): both texts answered both parts but omitted how to find the date in both runs.
 - **Kernel size (owner decision, 2026-12-25).** The owner chose a budget of 18,600 raw UTF-8 bytes. The kernel stayed at 112 lines while it grew from 16,446 bytes (`71cd560b`) to 18,369 (`3c89eaaa`): appending rules to existing lines cost nothing under a line cap. Raising the budget requires the owner's consent and test results here showing that the added text improves behaviour.
 
