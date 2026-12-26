@@ -11,6 +11,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-minimal-solution-ladder`: when valid data breaks a reader, the agent fixes the reader and checks it with fresh input instead of cleaning the sample.
+- `bc-diagnosing-bugs`: when a problem is only paused, or the cause is outside what the agent may change, the reply now says so and names what ends it.
+- `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.
+- `bc-wiki-maintain`: set `PROMOTION_MODEL` to choose the Pi model for vault promotion. Without it, the model and thinking level stay as they were.
 - Agent kernel: a question to you, in a reply or in a file, now also says whether work goes on or waits for your answer.
 - `bc-ready-to-done`: a builder's handoff now lists, for each new test, the break that made it fail, the command and the failing test.
 - `bc-design`: a redesign now starts by running the current screen with its user's real data and saving what it shows. If there is no real data, the agent asks whether the screen is still used before drawing. Captures that show private data stay out of commits.
@@ -21,6 +25,20 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` no longer starts on the tickets by itself.
+- `bc-optimize-code`: results are saved locally. The agent comments on an issue only when you ask for a comment.
+- `bc-file-findings`, `bc-improve-codebase-architecture` and `bc-prototype`: only the findings you picked are posted to a tracker, with no extra comments, issues or labels. If the planner is missing, drafts stay unplanned and the agent names the pack to install.
+- Council skills: new advisors no longer receive a copy of your chat, which could include text you had marked private. Plan creation also removes author names from the instructions it passes on, and in a linked worktree advisors that can read only the repository now get the text in their task.
+- `bc-domain-modeling`, `bc-draft-to-ready` and `bc-teach`: decisions and glossary terms go into the project's existing records instead of a second set.
+- `bc-idea-to-draft`: with you away, ideas you already picked are still filed and the rest are only listed. The search for earlier work no longer needs the wiki helper.
+- `bc-draft-to-ready`: asking only for the next step, a preview or a local plan no longer creates issues. Ordinary planning still publishes in projects that use a tracker.
+- `bc-self-improve`: fixes to an installed skill now go to its editable source, a project rule or a report you can send, never to a copy the next update replaces.
+- `bc-executing-plans`: a project's instructions or completion workflow no longer count as your permission to push, open a PR or release. A push or PR written in the plan itself does, and asking for a PR includes pushing its branch.
+- `bc-safe-runs` and `bc-using-git-worktrees`: before removing a planning worktree with leftovers, the agent now checks that the saved patch can be used, and keeps the branch if it has moved.
+- `bc-setup-project`: cross-project waits and reverse impact now work beside numbered folders of notes, unless an entry could hide a work item or the scan cannot finish.
+- `bc-setup-project`: work estimates now include Pi sessions started by a subagent’s own subagents, at any depth.
+- The README’s install and removal commands list every public skill. The contributor installer’s `--skip` also skips a skill’s old names.
+- The optional commit hook now scans links replaced by files and stops a commit if the personal-terms list is unreadable or contains an invalid pattern.
 - `bc-ready-to-done`: the publish check works where `python3` has no PyYAML: `uv` fetches it for that one read. Without `uv` it still says "ASK" and names the command to run.
 
 ## [0.21.0] - 2026-12-25

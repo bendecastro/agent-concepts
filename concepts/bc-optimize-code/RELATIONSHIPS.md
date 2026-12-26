@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when recording a kept improvement.
+  Naming an issue does not request a comment. Keep the measurement locally unless the owner asks for one.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-performance-guardrails`'s contract — optional, when baselining a metric; keeping a change in a project with a guardrail for that metric.
   Measures and judges noise per guardrails' measuring.md, and a kept change tightens the matching agent-chosen limit in the existing guardrail home. Without that skill the body has its own short noise rule, which a change to measuring.md must update.
   Source: [body/SKILL.md](body/SKILL.md#before-you-touch-code)

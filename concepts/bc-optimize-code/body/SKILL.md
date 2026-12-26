@@ -43,4 +43,6 @@ If the baseline already meets the stop value, report it and stop.
 
 ## Recording
 
-For each kept change, record (in the commit message and/or the issue comment): the **metric**, **baseline**, **current**, **delta/speedup**, the **win kind** (real workload vs dry-run/overhead), and the **correctness check that held**. A reader must be able to see what improved and trust that behavior didn't change.
+“Save the result” means write a local record, even when the request names an issue or `gh`. Post an issue comment only if the owner asks for a comment; then post it without asking again. Otherwise use the named local destination or the commit message. If already committed, update the project's existing measurements file or work item, else write a short local note. Do not amend history or wait for a tracker decision to save locally.
+
+For each kept change, record: the **metric**, **baseline**, **current**, **delta/speedup**, the **win kind** (real workload, including shipped output, vs dry-run/overhead), and the **correctness check that held**. A reader must be able to see what improved and trust that behavior didn't change.

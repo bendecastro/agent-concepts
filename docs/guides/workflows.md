@@ -2,11 +2,11 @@
 
 This page is for people who have installed these skills and want to know which ones to run, when, and what each run gives back. It covers the workflows you start yourself. The skills that steer an agent's everyday work, such as test-driven development, load on their own and are listed in [index.md](../../index.md).
 
-The planning loop (`/bc-setup-project`, `/bc-draft-to-ready`, `/bc-ready-to-done`) has its own page: [pipeline.md](pipeline.md).
+For project setup, planning and building, see [the planning loop](pipeline.md).
 
 ## How to start a skill
 
-Type a slash command with the skill's name, for example `/bc-find-bugs src/billing`. In Pi the form is `/skill:bc-find-bugs src/billing`. Text after the name is the skill's argument.
+Type a slash command with the skill's name, for example `/bc-find-bugs src/billing`. In Pi, put `skill:` in front: `/skill:bc-find-bugs src/billing`. This guide writes the short form. Text after the name is the skill's argument.
 
 Some skills also start when you ask for them by name or describe the job ("diagnose this crash", "swarm this"). Others start only from the slash command, because they write reports or files you should ask for on purpose. The entries below say which.
 
@@ -33,7 +33,9 @@ None of these skills runs on a calendar. Where a skill or its tools state when t
 
 Skills whose names start with `bc-council-` use a council: two to four advisor subagents, ideally on different models, each working independently, on a share of the job or on a complete plan, and then checking each other's results.
 
-They need Pi with the [pi-subagents](https://github.com/nicobailon/pi-subagents) extension. Advisors are agent profiles whose names start with `council-`. With fewer than two, the council fills in with the general `oracle` and `reviewer` agents. The `bc-council-mode` skill ships example profiles in its `examples/agents/` folder. If you have more than four advisor profiles, each council skill first asks which four to use. A council run costs more tokens and time than the plain skill.
+Council skills need Pi with the [pi-subagents](https://github.com/nicobailon/pi-subagents) extension. After the [Pi install](../../README.md#pi), type `/skill:bc-council-mode` followed by your question. The `/council` prompt bundled with `pi-subagents` 0.91.0 runs its own instructions, not this skill.
+
+Advisors are agent profiles whose names start with `council-`. With fewer than two, the council fills in with the general `oracle` and `reviewer` agents. The `bc-council-mode` skill ships example profiles in its `examples/agents/` folder. If more than four advisors qualify, councils that use `bc-council-chain` ask which four to use. `bc-council-mode` and `bc-council-create-plan` can choose advisors without asking. A council run costs more tokens and time than the plain skill.
 
 ## How the skills test code
 

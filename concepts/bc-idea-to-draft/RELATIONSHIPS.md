@@ -12,7 +12,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; the intake points to it.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-domain-modeling` — optional, when discovering a legacy glossary.
@@ -24,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-teach`'s contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

@@ -16,7 +16,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-teach`'s contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
@@ -30,7 +30,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-diagnosing-bugs/body/SKILL.md](../bc-diagnosing-bugs/body/SKILL.md)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; planning points to it.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required.
@@ -50,7 +50,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; the intake points to it.
   Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): loads this concept — optional, when discovering a legacy glossary.
@@ -102,5 +102,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-tdd/body/SKILL.md](../bc-tdd/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; maintenance points to it.
   Source: [bc-wiki-maintain/body/SKILL.md](../bc-wiki-maintain/body/SKILL.md)

@@ -22,7 +22,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-council-audit-security/body/SKILL.md](../bc-council-audit-security/body/SKILL.md)
 
 - incoming from [bc-council-chain](../bc-council-chain/RELATIONSHIPS.md): loads this concept — required, when every chain run.
-  Briefing, launch, relay, resume and the pass and roster caps have one home in bc-council-mode.
+  Briefing, sandbox delivery, launch, relay, resume and the pass and roster caps have one home in bc-council-mode.
   Source: [bc-council-chain/body/SKILL.md](../bc-council-chain/body/SKILL.md)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): loads this concept — required, when every council plan challenge.
@@ -34,7 +34,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
 
 - incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): loads this concept — required, when entry.
-  Reuse roster, opening, workflow and attempt capture.
+  Reuse roster, opening, sandbox delivery, workflow and attempt capture.
   Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
 
 - incoming from [bc-council-find-bugs](../bc-council-find-bugs/RELATIONSHIPS.md): loads this concept — required, when every council bug hunt.

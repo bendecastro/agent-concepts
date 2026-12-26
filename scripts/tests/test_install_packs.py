@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import pytest
 from hypothesis import given, strategies as st
 
 
@@ -62,6 +63,15 @@ class InstallPacksTests(unittest.TestCase):
 
         write_listing(self.root, {"bc-a": [], "bc-b": []})
         self.assertIn("stale", install_packs.check_doc(self.root)[0])
+
+
+@pytest.mark.parametrize("action", ["add", "remove"])
+def test_readme_all_skills_commands_match_public_listing(action):
+    """Repository lint: neither copyable command may omit or add a skill."""
+    root = SCRIPTS.parent
+    readme = (root / "README.md").read_text(encoding="utf-8").replace("\\\n", "")
+    command, = (line for line in readme.splitlines() if line.startswith(f"npx -y skills {action} "))
+    assert sorted(command.split("--skill ", 1)[1].split()) == sorted(install_packs.load_listing(root))
 
 
 def test_document_shows_single_skill_command_before_full_install(tmp_path):

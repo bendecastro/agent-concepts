@@ -47,6 +47,10 @@ editing, grep every caller of the function you are about to touch. The lazy fix
 than a guard in every caller — and patching only the path the ticket names
 leaves every sibling caller still broken.
 
+**A reader failing on valid data is a bug, even for one batch.** Fix the
+reader, not the sample, and check it with fresh input. Cleaning the sample
+only hides the failure until the next batch.
+
 ## Any addition, not only code
 
 Weigh every addition against what it buys. Before you add code, a rule, a

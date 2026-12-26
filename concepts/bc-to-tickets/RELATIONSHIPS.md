@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when publishing ticket slices.
+  Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-plan-slicing` — required, when slicing the specification into tickets.
   Install the entry that supplies the requested discipline.
   Source: [body/SKILL.md](body/SKILL.md)

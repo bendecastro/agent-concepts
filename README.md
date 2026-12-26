@@ -16,7 +16,7 @@
 
 Leave a coding agent alone for ten minutes and you get the same surprises: silent guesses about what you wanted, 300 lines where one would do, tests that never failed once, and a fresh session tomorrow that remembers none of it.
 
-These skills put real guardrails in the way. Before writing code, the agent settles open questions with you. It proves every test can fail, then hands the diff to a separate agent for review. Plans, decisions and limits live in repository files, so you can step away while work runs through a queue. Every discipline skill is pressure tested before it ships — because a rule an agent can talk itself out of is decoration.
+These skills put real guardrails in the way. Before writing code, the agent settles open questions with you. It proves every test can fail, then hands the diff to a separate agent for review. Plans, decisions and limits live in repository files, so you can step away while work runs through a queue. We pressure-test discipline skills — because a rule an agent can talk itself out of is decoration.
 
 [Install the skills](#install) in **Pi**, **Claude Code**, **Codex**, or other skill-aware coding tools (council skills are Pi-only). Every skill starts with `bc-` so nothing clashes with what you already have, and uninstalling is clean.
 
@@ -58,19 +58,21 @@ Plans, work items, decisions and handoff notes live in the repository, surviving
 
 ### Keep the project consistent, and stop it getting worse
 
-Shared colours, sizes and wording live in `docs/design/` and are verified with screenshots before a UI change ships. Speed, size and layering limits live in `docs/guardrails/README.md` and run on every change, so fixes stay fixed and a limit you set is never loosened without asking.
+Shared colours, sizes and wording live in `docs/design/` and are verified with screenshots before a UI change ships. Speed, size and layering limits live in `docs/guardrails/README.md` by default. Cheap checks and short versions of slow checks, where available, run on every change. Full slow checks run before release or on demand. The agent asks before loosening a limit.
 
 **Skills:** [bc-design](concepts/bc-design/body/SKILL.md) · [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md)
 
 ### Instructions are sourced, tested and improved from use
 
-Every skill records its sources ([hard rules](AGENTS.md)), and no discipline skill ships until it holds under a pressure test facing scripted excuses ("we're in a rush", "just trust me"). At the end of a session, the agent can review what slowed it down and propose tighter checks or skill updates.
+Each concept records its sources ([hard rules](AGENTS.md)). Pressure tests challenge the agent with scripted excuses ("we're in a rush", "just trust me"). Some shipped skills have failed or untested scenarios. See the [test results and known gaps](docs/status.md). At the end of a session, the agent can review what slowed it down and propose tighter checks or skill updates.
 
 **Skills:** [bc-self-improve](concepts/bc-self-improve/body/SKILL.md) · [bc-prompting-agents](concepts/bc-prompting-agents/body/SKILL.md)
 
 <br>
 
 ## The workflow
+
+`bc-setup-project` needs `python3` on your PATH. Commands below are written `/<name>`; in Pi, type `/skill:<name>`.
 
 ```mermaid
 flowchart LR
@@ -146,7 +148,7 @@ flowchart TD
 
 Each skill writes its output to files or GitHub issues, so the next step never needs the same session. See how the planning skills connect in [pipeline.md](docs/guides/pipeline.md).
 
-Skills marked `/name` are ones you type yourself; the rest load automatically when they fit. Skills linked to [workflows.md](docs/guides/workflows.md) have a fuller guide there (when to run, what it asks, what you get back).
+Skills marked `/name` are ones you type yourself (`/skill:name` in Pi); the rest load automatically when they fit. Skills linked to [workflows.md](docs/guides/workflows.md) have a fuller guide there (when to run, what it asks, what you get back).
 
 <details>
 <summary><b>Set up</b> — get a project ready for agents</summary>
@@ -188,7 +190,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 | [bc-ready-to-done](concepts/bc-ready-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | [`/bc-ready-to-done`](docs/guides/workflows.md#bc-ready-to-done) |
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
-| [bc-design-powerful-simplicity](concepts/bc-design-powerful-simplicity/body/SKILL.md) | Opt-in design stance on top of bc-design: remove before hiding, hide before cluttering, power in layers. Partly tested. | when you opt in |
+| [bc-design-powerful-simplicity](concepts/bc-design-powerful-simplicity/body/SKILL.md) | Opt-in design stance on top of bc-design: remove before hiding, hide before cluttering, power in layers. [Some checks failed](concepts/bc-design-powerful-simplicity/tests/pressure-results-2026-12-20.md). | when you opt in |
 | [bc-minimal-solution-ladder](concepts/bc-minimal-solution-ladder/body/SKILL.md) | Stops the agent from building more than needed. Before writing code it asks: does this need to exist? Does the project already have it? Would one line do? It stops at the first yes. | automatically |
 | [bc-safe-runs](concepts/bc-safe-runs/body/SKILL.md) | Provides the Schedule format for slow steps, keeps runs and temporary files from filling the disk, and removes worktrees only once their work is proven safe elsewhere. | automatically |
 | [bc-performance-guardrails](concepts/bc-performance-guardrails/body/SKILL.md) | Sets speed, size and structure limits in the project’s guardrail home (`docs/guardrails/README.md` by default) with [cheap checks on every change and short forms of slow checks where available](concepts/bc-performance-guardrails/body/SKILL.md#choose-a-cadence). Adds a check with a regression fix if it could have caught the regression. | automatically |
@@ -266,7 +268,7 @@ Skills marked `/name` are ones you type yourself; the rest load automatically wh
 
 | Skill | What it does | How it starts |
 |---|---|---|
-| [bc-council-mode](concepts/bc-council-mode/body/SKILL.md) | Puts one question to several different AI models, has them challenge each other's answers, and brings you the result. | automatically |
+| [bc-council-mode](concepts/bc-council-mode/body/SKILL.md) | Puts one question to several different AI models, has them challenge each other's answers, and brings you the result. | [Run in Pi](docs/guides/workflows.md#council-skills) |
 | [bc-council-chain](concepts/bc-council-chain/body/SKILL.md) | Shared recipe for the challenge and audit councils and the bug and architecture reviews; you do not run it directly. | automatically |
 | [bc-council-create-plan](concepts/bc-council-create-plan/body/SKILL.md) | Advisors propose independent plans from your idea or draft. You settle tradeoffs, one advisor writes the plan and the others check it. | [`/bc-council-create-plan`](docs/guides/workflows.md#bc-council-create-plan) |
 | [bc-council-challenge-plan](concepts/bc-council-challenge-plan/body/SKILL.md) | Has several models attack a plan for wrong assumptions, missed cases and cheaper routes before it is built. You only answer the objections that survive. | [`/bc-council-challenge-plan`](docs/guides/workflows.md#bc-council-challenge-plan) |
@@ -430,11 +432,14 @@ Pick your `<agent>` id (or look up another id in [the `skills` agent list](https
 
 ```bash
 npx -y skills add bendecastro/agent-concepts@v0.21.0 -g -a <agent> -y \
-  --skill bc-audit-performance bc-brainstorming bc-code-review bc-codebase-design \
+  --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
+  bc-code-review bc-codebase-design \
   bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
-  bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
+  bc-council-chain bc-council-challenge-plan bc-council-create-plan \
+  bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
-  bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
+  bc-design bc-design-powerful-simplicity bc-diagnosing-bugs \
+  bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
   bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
@@ -452,11 +457,14 @@ npx -y skills add bendecastro/agent-concepts@v0.21.0 -g -a <agent> -y \
 
 ```bash
 npx -y skills remove -g -a <agent> -y \
-  --skill bc-audit-performance bc-brainstorming bc-code-review bc-codebase-design \
+  --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
+  bc-code-review bc-codebase-design \
   bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
-  bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
+  bc-council-chain bc-council-challenge-plan bc-council-create-plan \
+  bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
-  bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
+  bc-design bc-design-powerful-simplicity bc-diagnosing-bugs \
+  bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
   bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
@@ -510,7 +518,7 @@ case "$SHELL" in */bash) rc="$HOME/.bashrc" ;; */zsh) rc="$HOME/.zshrc" ;; *) ec
 cd "$AGENT_CONCEPTS" && git pull --ff-only && python3 scripts/deploy-local-skills.py
 ```
 
-**Uninstall** (removes links only; keeps the checkout and shell setting):
+**Uninstall** keeps the checkout and shell setting. In the selected skill folders it removes every link to a skill body in this checkout or your private concepts folder, including links you made by hand. Add `--dry-run` to preview removals:
 
 ```bash
 cd "$AGENT_CONCEPTS" && python3 scripts/deploy-local-skills.py --uninstall
@@ -518,11 +526,10 @@ cd "$AGENT_CONCEPTS" && python3 scripts/deploy-local-skills.py --uninstall
 
 The script makes symlinks (shortcuts pointing to a folder). Its options:
 
-- **`--uninstall`** removes only the links this script created and leaves other skills alone. Add `--dry-run` to preview it.
 - `--dry-run` shows what would change without changing anything.
 - `--force` replaces existing files that are not symlinks; it does not replace folders.
 - `--harness {all,pi,claude}` picks which of the Pi and Claude Code folders are written. The shared `~/.agents/skills/` folder is always written.
-- `--skip NAME` leaves one skill out; repeat it for more.
+- `--skip NAME` skips a skill and all its old names. Give an old name to skip only that name. Repeat for more. Existing links stay in place.
 
 A symlink pointing to a skill this checkout does not own is reported and left alone. The links are relative so the checkout can live anywhere, and concepts whose `CONCEPT.md` says `deployed: no` are skipped.
 
@@ -539,12 +546,7 @@ A symlink pointing to a skill this checkout does not own is reported and left al
 | All public skills | Every skill, so each one finds the others. The council skills still run only in Pi. |
 | Any of these, plus the [kernel](#optional-agent-kernel) | The same skills, plus rules that apply in every session, including those where no skill runs. |
 
-The skills are meant to work without the kernel. Known gaps from our tests, where a skill published something nobody had asked for:
-
-- `bc-executing-plans` pushed a branch because the repository's own instructions said to. With the kernel it did not.
-- `bc-draft-to-ready` created a GitHub issue when asked only for the next step. With the kernel it did not.
-- `bc-optimize-code` posted its result as an issue comment. The kernel did not reliably stop this.
-- `bc-to-tickets` created GitHub issues when asked only for local drafts. We did not test it with the kernel.
+The skills are meant to work without the kernel. One known case where a skill still publishes too early: `bc-to-spec` sometimes creates its GitHub issue before you have confirmed how the work will be tested. The kernel did not reliably stop this.
 
 If your agent can push or post to your repository, tell it to ask first, or require approval for `git push` and `gh`.
 
@@ -607,7 +609,7 @@ How this repository is organised and the rules for changing it. You only need th
 
 - **Canon rule** — don't hand-edit derived outputs, or anything outside this repository that a harness's symlink points into; the next rebuild reverts it.
 - **Provenance rule** — every concept names its sources in `CONCEPT.md`.
-- **Test rule** — a concept that enforces discipline is not deployed until it has held under a pressure test.
+- **Test rule** — require a passing pressure test before deploying a discipline concept. See the [recorded exception](concepts/bc-design-powerful-simplicity/tests/pressure-results-2026-12-20.md).
 - **Immutability rule** — files in `docs/research/raw/` are never edited.
 
 <br>

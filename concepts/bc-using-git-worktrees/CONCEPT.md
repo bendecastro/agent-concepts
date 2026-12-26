@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 exact-copy proof delegation exercised in the pipeline fixtures; Exact and Resume removed without force using recorded snapshots (bc-ready-to-done/tests/pressure-landed-copy-release-results-2026-12-10.md); 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 saved planning snapshots: Terra low cleanup pack 3/3, with kernel 1/1; 2026-12-10 exact-copy proof delegation exercised in the pipeline fixtures; Exact and Resume removed without force using recorded snapshots (bc-ready-to-done/tests/pressure-landed-copy-release-results-2026-12-10.md); 2026-11-25 inline health gate + cleanup-proof/no --force rule reworded in 024 held on Terra low (without FAIL, with PASS, n=1; tests/pressure-024-rewording-2026-11-25.md); older scenario.md cases not re-run; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-using-git-worktrees
@@ -10,6 +10,8 @@ Model-invoked workspace-isolation discipline for feature work, plan execution, a
 
 ## Design decisions
 
+- **Saved planning snapshot (2026-12-26, Skills agree on filing, records and cleanup).** The existing two-way load separates ordinary integration here from [Safe Runs' saved-leftovers proof](../bc-safe-runs/body/SKILL.md#removing-a-worktree-or-branch). The latter replaces both removal steps, not the ownership and protection checks. Applying ordinary branch deletion to that snapshot would either strand it or delete a replacement tip. [Pack pressure results](../bc-safe-runs/tests/pressure-saved-leftovers-2026-12-26.md).
+
 - **Exact landed copy (2026-12-10).** A lander of an uncommitted reviewed diff may use its recorded exact landed copy proof for no-force removal and snapshot branch deletion. Safe Runs still supplies the storage floor and generic proof; callers that do not land reviewed uncommitted diffs get no new deletion authority.
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
@@ -17,7 +19,7 @@ Model-invoked workspace-isolation discipline for feature work, plan execution, a
 - **Harness-first.** The upstream skill warns against fighting native worktree tools; this port preserves that and names Pi subagent/worktree isolation as a possible native mechanism.
 - **Consent and dirty-repo safety.** Local CONFIG instructions make dirty workspaces common, so the body asks before creating isolation unless the user or harness already requested it.
 - **No cleanup ownership confusion.** The concept distinguishes agent-created worktrees from harness/user-owned workspaces.
-- **Standing prune-after-done.** Creation implies a matching cleanup duty at done, even when `bc-finishing-development-branch` is not invoked. Owned worktrees are pruned without asking once the unique work is on the base branch or the workspace is otherwise irrelevant. Unmerged unique work and unknown provenance still need confirmation or are left alone. Why: leftover worktrees accumulate, and a finish-menu skill that the agent never loads cannot drain them. The description trigger includes finished/integrated/irrelevant so the skill is discoverable at cleanup time, not only at setup.
+- **Standing prune-after-done.** Creation implies a matching cleanup duty at done, even when `bc-finishing-development-branch` is not invoked. Owned worktrees are pruned without asking once the unique work is on the base branch or the workspace is otherwise irrelevant. Outside the saved-leftovers proof, unmerged unique work still needs confirmation. Leave unknown worktrees alone. Why: leftover worktrees accumulate, and a finish-menu skill that the agent never loads cannot drain them. The description trigger includes finished/integrated/irrelevant so the skill is discoverable at cleanup time, not only at setup.
 
 ## Provenance
 

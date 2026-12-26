@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; maintenance points to it.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-handoff`'s contract — required, when linting a project that holds session handoffs.

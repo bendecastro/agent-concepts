@@ -1,4 +1,5 @@
 """work_index.py --json: the work data a dashboard reads (reference page: body/work-data.md)."""
+from contextlib import contextmanager
 import hashlib
 import os
 import importlib.util
@@ -6,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 from hypothesis import HealthCheck, example, given, settings, strategies as st
 import pytest
@@ -395,7 +397,7 @@ def test_json_includes_issue_and_unknown_header_lines_but_not_known_labels_or_bo
     assert waiting["header"]["issue"] is None and waiting["header"]["extra"] == {}
 
 
-def external_pair(tmp_path, monkeypatch):
+def external_pair(tmp_path, monkeypatch, *, offline=True):
     monkeypatch.setenv('XDG_STATE_HOME', str(tmp_path))
     client = fixture(tmp_path / 'client')
     (client / 'work/1-planned/030-waiting.md').write_text(
@@ -404,15 +406,17 @@ def external_pair(tmp_path, monkeypatch):
     (schema / 'work/3-done').mkdir(parents=True)
     registry = tmp_path / 'agent-concepts/projects.json'
     registry.parent.mkdir()
-    registry.write_text(json.dumps({'version': 1, 'projects': {'client': str(client), 'schema': str(schema),
-                                                               'offline': str(tmp_path / 'missing')}}))
+    projects = {'client': str(client), 'schema': str(schema)}
+    if offline:
+        projects['offline'] = str(tmp_path / 'missing')
+    registry.write_text(json.dumps({'version': 1, 'projects': projects}))
     return client, schema, registry
 
 
 def external_item(client, *args):
     result = run(client, '--json', *args)
     assert result.returncode == 0, result.stderr
-    assert str(client.parent) not in result.stdout
+    assert str(client.parent) not in result.stdout and 'private.bin' not in result.stdout
     return next(i for i in json.loads(result.stdout)['items'] if i['name'] == '030-waiting')
 
 
@@ -509,6 +513,156 @@ def test_linked_checkout_uses_local_items_only_after_identity_proof(tmp_path, mo
     assert not (tmp_path / 'invoked').exists()
 
 
+def add_extra_notes(work):
+    notes = work / '0-brainstorming/done'
+    notes.mkdir(parents=True)
+    (notes / 'notes.md').write_text(DONE)
+    (notes / 'private.bin').write_bytes(b'\xff')
+
+
+@pytest.mark.parametrize('args', [(), ('--no-history',)])
+def test_extra_notes_leave_live_wait_unchanged(tmp_path, monkeypatch, args):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    work = schema / 'work'
+    plan = work / '3-done/1000-api.md'
+    plan.write_text(DONE)
+    clean = external_item(client, *args)
+    (work / '5-pending').mkdir()
+    add_extra_notes(work)
+    (work / '2-active').mkdir()
+    for status in ('done', 'open', 'missing'):
+        if status == 'open':
+            plan = plan.rename(work / '2-active/1000-api.md')
+        elif status == 'missing':
+            plan.unlink()
+        before = snapshot(tmp_path)
+        item = external_item(client, *args)
+        assert snapshot(tmp_path) == before
+        assert item['external_dependencies'][0]['status'] == status
+        assert item['external_dependencies_complete'] == (status != 'missing')
+        assert item['state'] == ('ready' if status == 'done' else 'waits-on')
+        for field in ('rank', 'waits_on', 'blockers'):
+            assert item[field] == clean[field]
+
+
+def test_extra_notes_are_not_opened(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    add_extra_notes(schema / 'work')
+    original = os.open
+
+    def guard(name, flags, **kwargs):
+        assert Path(name).name not in ('notes.md', 'private.bin')
+        return original(name, flags, **kwargs)
+
+    monkeypatch.setattr(os, 'open', guard)
+    item = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items'][0]
+    assert item['state'] == 'ready'
+
+
+def test_extra_notes_reverse_impact_recovers(tmp_path, monkeypatch):
+    client, schema, _ = external_pair(tmp_path, monkeypatch, offline=False)
+    (schema / 'work/3-done/1000-api.md').write_text(DONE)
+    for project in (client, schema):
+        notes = project / 'work/0-brainstorming'
+        notes.mkdir()
+        (notes / 'private.bin').write_bytes(b'\xff')
+
+    def check(offline=None):
+        before = snapshot(tmp_path)
+        result = run(client, '--reverse', 'schema:1000-api', '--no-history')
+        assert snapshot(tmp_path) == before
+        assert result.returncode == 0, result.stderr
+        assert str(tmp_path) not in result.stdout and 'private.bin' not in result.stdout
+        impact = json.loads(result.stdout)
+        assert impact['complete'] == (offline is None)
+        assert impact['unavailable_projects'] == ([offline] if offline else [])
+        assert impact['status'] == ('unavailable' if offline == 'schema' else 'done')
+        assert [r['item'] for r in impact['direct']] == ([] if offline == 'client' else ['client:030-waiting'])
+        assert not impact['indirect']
+
+    check()
+    for project in (client, schema):
+        candidate = project / 'work/0-brainstorming/1000-api.md'
+        candidate.write_text(DONE)
+        check(project.name)
+        candidate.unlink()
+        check()
+
+
+@settings(max_examples=30, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(st.lists(st.text('abc012.-', max_size=10), min_size=1, max_size=6),
+       st.permutations(('notes', '.hidden', 'draft')), st.integers(0, 6), st.integers(100, 999999))
+def test_extra_notes_snapshot_invariant(tmp_path, monkeypatch, names, siblings, depth, number):
+    with TemporaryDirectory(dir=tmp_path) as root:
+        client, schema, _ = external_pair(Path(root), monkeypatch, offline=False)
+        (schema / 'work/3-done/1000-api.md').write_text(DONE)
+
+        def answers():
+            work = client / 'work'
+            item = WORK_INDEX.work_data(work, ('now',), None, no_history=True)['items'][0]
+            return item, WORK_INDEX.reverse_dependencies(work, 'schema:1000-api', True)
+
+        baseline = answers()
+        folders = [schema / 'work/0-brainstorming']
+        for index, name in enumerate(names):
+            folders.append(folders[-1] / (('d', '12-d')[index % 2] + name))
+        folders[-1].mkdir(parents=True)
+        for sibling in siblings:
+            (folders[-1] / sibling).touch()
+        assert answers() == baseline
+        (folders[depth % len(folders)] / f'{number}-candidate').touch()
+        item, impact = answers()
+        assert item['external_dependencies'][0]['status'] == 'unavailable'
+        assert impact['status'] == 'unavailable' and not impact['complete']
+
+
+@pytest.mark.parametrize('bad', [
+    'done/1000-api', '123-', '2026-12-26-idea.md', '.old/1000-api.md', 'root',
+    'link', 'fifo', 'scan', 'recursion', 'budget', 'no-stage',
+])
+def test_extra_folder_cannot_hide_work(tmp_path, monkeypatch, bad):
+    client, schema, _ = external_pair(tmp_path, monkeypatch)
+    stage = schema / 'work/3-done'
+    notes = schema / 'work' / ('123-other' if bad == 'root' else '0-brainstorming')
+    notes.mkdir()
+    if bad == 'no-stage':
+        stage.rmdir()
+    else:
+        (stage / '1000-api.md').write_text(DONE)
+    if bad == 'link':
+        (notes / 'link').symlink_to(stage)
+    elif bad == 'fifo':
+        os.mkfifo(notes / 'pipe')
+    elif bad in ('scan', 'recursion', 'budget'):
+        (notes / 'memo').touch()
+        (stage / 'memo').touch()
+        scandir = os.scandir
+
+        @contextmanager
+        def scan(fd):
+            with scandir(fd) as entries:
+                if isinstance(fd, int) and os.path.samestat(os.fstat(fd), notes.stat()):
+                    if bad == 'scan':
+                        raise OSError
+                    if bad == 'recursion':
+                        raise RecursionError
+                if bad == 'budget' and isinstance(fd, int):
+                    yield (e for e in entries for _ in range(25000 if e.name == 'memo' else 1))
+                else:
+                    yield entries
+
+        monkeypatch.setattr(os, 'scandir', scan)
+    elif bad == 'done/1000-api':
+        (notes / bad).mkdir(parents=True)
+    elif bad not in ('root', 'no-stage'):
+        (notes / bad).parent.mkdir(exist_ok=True)
+        (notes / bad).touch()
+    item = WORK_INDEX.work_data(client / 'work', ('now',), None, no_history=True)['items'][0]
+    assert item['external_dependencies'][0]['status'] == 'unavailable'
+    assert not item['external_dependencies_complete'] and item['state'] == 'waits-on'
+
+
 @pytest.mark.parametrize('bad', ['work', '3-done', '2026-11', '1000-api', 'plan.md',
                                  'missing', 'invalid', 'oversize', 'unsupported', 'unfiled', 'invalid-month'])
 def test_unsafe_snapshot_cannot_clear_wait(tmp_path, monkeypatch, bad):
@@ -524,6 +678,7 @@ def test_unsafe_snapshot_cannot_clear_wait(tmp_path, monkeypatch, bad):
         plan.write_text(DONE + 'a' * 1048576)
     elif bad == 'unsupported':
         (schema / 'work/5-pending').mkdir()
+        (schema / 'work/5-pending/1000-api.md').write_text(DONE)
     elif bad == 'unfiled':
         archive = schema / 'work/4-dropped/unfiled'
         archive.mkdir(parents=True)
@@ -536,6 +691,7 @@ def test_unsafe_snapshot_cannot_clear_wait(tmp_path, monkeypatch, bad):
         path.symlink_to(escaped)
     item = external_item(client, '--no-history')
     assert item['state'] == 'waits-on' and item['external_dependencies'][0]['status'] == 'unavailable'
+    assert not item['external_dependencies_complete']
 
 
 @pytest.mark.parametrize('args', [(), ('--no-history',)])
@@ -744,10 +900,7 @@ def test_cycle_closes_by_unqualified_local_edge(tmp_path, monkeypatch):
 
 
 def test_shared_witness_budget(tmp_path, monkeypatch):
-    client, schema, registry = external_pair(tmp_path, monkeypatch)
-    config = json.loads(registry.read_text())
-    del config['projects']['offline']
-    registry.write_text(json.dumps(config))
+    client, schema, _ = external_pair(tmp_path, monkeypatch, offline=False)
     (schema / 'work/3-done/1000-api.md').write_text(DONE)
     stage = client / 'work/1-planned'
     (stage / '031-other.md').write_text((stage / '030-waiting.md').read_text())
@@ -766,10 +919,7 @@ def test_shared_witness_budget(tmp_path, monkeypatch):
 
 
 def test_reverse_indirect_witness_budget(tmp_path, monkeypatch):
-    client, schema, registry = external_pair(tmp_path, monkeypatch)
-    config = json.loads(registry.read_text())
-    del config['projects']['offline']
-    registry.write_text(json.dumps(config))
+    client, schema, _ = external_pair(tmp_path, monkeypatch, offline=False)
     (schema / 'work/3-done/1000-api.md').write_text(DONE)
     (client / 'work/1-planned/031-other.md').write_text('# Other\nBlocked by: 030-waiting\n')
     monkeypatch.setattr(WORK_INDEX, 'WITNESS_BUDGET', 700)

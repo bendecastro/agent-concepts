@@ -7,7 +7,7 @@ commit touching `concepts/<name>/body/`, so rebases and cherry-picks keep the or
 Known false negative: `--amend` or a squash can keep an earlier author date. This is a freshness
 signal, not proof a test passed; same-day and uncommitted changes are not detected.
 
-Evidence that clears a finding: a Markdown file under the concept's own `tests/` whose path below
+Evidence that clears a finding: a tracked regular Markdown file under the concept's own `tests/` whose path below
 `tests/` contains `results` or `reading-check` and whose filename holds a valid ISO date on or
 after the body date (rerun suffixes and dated files in results directories count).
 """
@@ -38,9 +38,11 @@ def _tested_day(concept_md: Path) -> date | None:
     return _day(found.group(1)) if found else None
 
 
-def _latest_result(tests: Path) -> date | None:
+def _latest_result(tests: Path, tracked: set[Path]) -> date | None:
     days = []
     for path in tests.rglob("*.md"):
+        if path not in tracked or path.is_symlink() or not path.is_file():
+            continue
         below = path.relative_to(tests).as_posix()
         if "results" in below or "reading-check" in below:
             days += [d for d in map(_day, FILE_DATE.findall(path.name)) if d]
@@ -94,12 +96,19 @@ def problems(root: Path) -> list[str]:
     body_days, error = _body_days(root)
     if error:
         return [error]
+    if not body_days:
+        return []
+    index = _git(root, "ls-files", "--stage", "-z", "--", ":(glob)concepts/*/tests/**/*.md")
+    if index.returncode:
+        return [f"cannot list tracked test evidence: {index.stderr.strip()}"]
+    tracked = {root / entry.split("\t", 1)[1] for entry in index.stdout.split("\0")
+               if entry.startswith(("100644 ", "100755 "))}
     found = []
     for name, tested_day in tested.items():
         body_day = body_days.get(name)
         if body_day is None or body_day <= tested_day:
             continue
-        result = _latest_result(concepts / name / "tests")
+        result = _latest_result(concepts / name / "tests", tracked)
         if result is None or result < body_day:
             found.append(f"stale test: {name} body changed {body_day} after tested {tested_day}; "
                          f"add a results file dated {body_day} or later under concepts/{name}/tests/")

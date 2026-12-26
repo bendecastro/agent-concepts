@@ -1,10 +1,12 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: tdd
+
+[Standalone audit, 2026-12-26](tests/standalone-handoff-2026-12-26.md) (reading check): A builder barred from commits and extra files can still leave the plan in the recorded handoff.
 
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 

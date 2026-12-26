@@ -7,12 +7,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when publishing a plan in a tracker.
+  A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
   Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-domain-modeling`'s contract — required, when visible-layout hybrid project.
-  The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it.
+  The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; planning points to it.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-domain-modeling` — required.
@@ -72,7 +76,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-teach`'s contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming
@@ -122,8 +126,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#unattended-reads)
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing when planning follows.
-  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding)
+
+- incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing without the shared filer, if the planner is installed.
+  The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned.
+  Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#handoff-to-the-bc-loop)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.

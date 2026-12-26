@@ -1,5 +1,7 @@
 # The plan→execute loop
 
+Type `/bc-draft-to-ready` to start planning. In Pi, put `skill:` in front of every skill name here: `/skill:bc-draft-to-ready`.
+
 Use `/bc-draft-to-ready` to turn an idea into ready work. Build it in a normal session or use `/bc-ready-to-done` to build the queue while you're away.
 
 **Before you run the build pipeline:** You need a Git repository with worktrees, ready work items or GitHub issues, and a tool that can launch [fresh agents in auditor, builder, planner and reviewer roles](#what-the-pipeline-needs). The pipeline lands changes on the target branch. It can keep commits local or push directly to that branch if authorized. It does not open pull requests.
@@ -15,9 +17,9 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
    │
   drafts: `work/1-drafts/`
    │
-   ├──► /prototype (optional evidence for state/UI uncertainty)
+   ├──► /bc-prototype (optional evidence for state/UI uncertainty)
    │
-   ├──► /improve-codebase-architecture (optional architectural runway)
+   ├──► /bc-improve-codebase-architecture (optional architectural runway)
    │
    ▼   /bc-draft-to-ready   ── interactive planning (human in the loop) ──┐
    │     grilling ─► bc-domain-modeling ─► bc-prd-drafting ─► [publish PRD issue] │
@@ -32,7 +34,7 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
    │
    ▼   /bc-ready-to-done ── unattended execution (AFK) ──┐
    │     loop: claim next ready item or issue                         │
-   │       └► fresh worker: tdd OR bc-diagnosing-bugs ─► validate        │
+   │       └► fresh worker: bc-tdd OR bc-diagnosing-bugs ─► validate        │
    │            └► deterministic gate ─► tiered review                │
    │                 (tier 1: combined; tier 2: Spec + Standards axes)
    │                 └► same-worktree rework/re-review (up to 3 cycles)
@@ -89,7 +91,7 @@ The skills name a few machine tools a project may have configured. None is requi
 
 **Building — attended (the standard way).** Open a session and tell the agent to continue the work. It follows the project's work rules in `.bc-agent/AGENTS.md`: it reads the active items and checks for a live holder before resuming unfinished work. Then it takes the next item in pipeline order and ticks the steps as they land, using your own agent, skills and checks. It asks you when something is unclear.
 
-**Building — unattended, `/bc-ready-to-done`** (AFK, for when you are away; old names `/bc-pipeline-to-done` and `/bc-drain-issues` still work). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
+**Building — unattended, `/bc-ready-to-done`** (AFK, for when you are away; old name `/bc-pipeline-to-done` still works). It builds the same queue from one of two sources: work items in `work/1-ready/` whose blockers are done, or GitHub issues labelled `ready-for-agent`. A linked draft cannot start from an issue either. For a legacy `work/1-planned/` project, run `scaffold.py --migrate-work-layout` from `bc-setup-project` before draining. Because nobody is there to answer questions, it replaces the owner with checking, so it costs more tokens and takes longer than the same work done attended.
 
 - **Claim.** The driver claims each unit before any work starts so two drivers cannot build the same thing: a no-force `bc-drain-claims/issue-<n>` or `bc-drain-claims/item-<slug>` branch on the remote recorded at publishing preflight. A work item is claimed whole; one builder works through its steps in order and ticks each as it lands. With no Git remote, only one driver may run, the committed move of the item to `work/2-active/` is the claim, and the run commits locally without pushing.
 - **Audit and build.** High-risk units get a read-only audit first. A **fresh builder** then builds the unit test-first (or runs `bc-diagnosing-bugs` for bugs) in its own worktree; it cannot commit, push, or change the issue or work item. Performance, size, memory and structure fixes follow the [builder's guardrails rule](../../concepts/bc-ready-to-done/body/execute-issue.md#build-loop).

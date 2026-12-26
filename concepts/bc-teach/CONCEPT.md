@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 reading check (tests/reading-check-hosted-glossary.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both lesson-recap fixtures pass; hybrid glossary map remains outside this run; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-26
 deployed: 2026-06-12
 ---
 # Concept: teach
@@ -9,6 +9,8 @@ deployed: 2026-06-12
 A multi-session learning tutor. Turns a dedicated directory into a stateful teaching workspace: mission-grounded lessons taught in conversation, a spaced-repetition review queue, an agent-maintained knowledge wiki compiled from vetted sources, and ADR-style learning records that calibrate difficulty.
 
 ## Design decisions
+
+2026-12-26 · The adapter determines both where a hosted term goes and which format to use; the standalone template would split a shared vocabulary. [Reading check](tests/reading-check-hosted-glossary.md).
 
 2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
 

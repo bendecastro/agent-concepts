@@ -1,0 +1,4 @@
+# Setup and migration guidance — reading checks, 2026-12-26
+
+- `MIGRATIONS.md`: followed both search references to “Remove the retired global search from the vault read path”. `bc-wiki-maintain`'s `wiki_lint.py` accepts `--json` or `--verify-classify FILE`, not registration. Arrival versions, project agents and the visible-layout promotion no-op remain. Map edits use current non-comment lint entries and existing in-vault pages only; outside paths stay code. The comparison still rejects unequal broken or ambiguous counts and increased orphans. Restore, inspect classification and rerun before continuing. No migration run.
+- `SKILL.md` closeout: the `bc-setup-project` install in `docs/guides/install-packs.md` brings domain modeling, naming, teach and wiki maintenance. None of `bc-idea-to-draft`, `bc-draft-to-ready`, `bc-prototype`, `bc-improve-codebase-architecture` or `bc-ready-to-done` is included. Each has a same-named pack there. Advice only; no install or load.

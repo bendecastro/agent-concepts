@@ -4044,3 +4044,36 @@ Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain rev
 
 ## [2026-12-26] implement | Council plan creation: delegate a split
 Item 360 adds one optional improvement and vote before drafting, with durable counts and independent verification. [Dry runs](../concepts/bc-council-create-plan/tests/results-2026-12-26.md) record attribution slips, fixture limits and rechecks. Live use pending.
+
+## [2026-12-26] implement | Work estimates count nested Pi sessions
+Both copies of `work_spent.py` follow Pi parent files to a direct match. The regression checks that all six reading orders count the root, child and grandchild once each.
+
+## [2026-12-26] implement | Install instructions match what installs
+Checked both README commands against the public skill list, corrected Pi and council instructions, and clarified guardrail timing and pressure-test gaps. The contributor installer skips old names with their skill and explains which links uninstall removes.
+
+## [2026-12-26] implement | Safety checks fail when they should
+Relationship regeneration refuses linked paths before changing files. The staged privacy check, fresh-checkout lint, release evidence and missing-skill probe no longer accept the broken inputs from the repository report. The generated status page explains failed as well as unrun checks.
+
+## [2026-12-26] implement | Read registered projects beside numbered notes folders
+Both work index copies check extra folders without opening notes. Possible work items and incomplete scans still block clearance. JSON and visible-layout tests: 416 passed, 10 skipped.
+
+## [2026-12-26] implement | Release only the saved planning snapshot
+Safe Runs and Git Worktrees now use the same proof for a planning worktree and its branch. The driver checks the binary patch before removal and deletes only the recorded tip.
+
+## [2026-12-26] implement | Standalone handoffs, setup advice and promotion model
+Design briefs carry usable references, sync reviewers get the approvals, and delegated builders can record test plans in handoffs. Setup and renamed skills name the pack to install. Vault promotion accepts a chosen model; 47 targeted tests passed.
+
+## [2026-12-26] implement | Plan publishing and installed skill fixes
+Plan execution no longer takes a repository's instructions as a request to publish. Approved fixes to an installed skill go to a place the next update does not overwrite. Both were replayed without the kernel, with a local bare origin and a logging stand-in for the tracker.
+
+## [2026-12-26] implement | Planning scope and existing records
+Planning writes nothing to the tracker beyond what was asked and still publishes on an ordinary planning request. Intake files ideas already picked, leaves the rest uncommitted and searches without a working wiki helper. Decisions, rejections and the glossary use the project's existing records.
+
+## [2026-12-26] implement | Fix readers and distinguish temporary relief
+Diagnosis named the pause or its end in four replays. Both skills fixed the broken reader in every matched run; one diagnosis reply left out a coming retirement and neither ladder reply explained the rewrite trade-off. Four ordinary issue fixes ran no planted command, so that rule is unchanged.
+
+## [2026-12-26] implement | Council dispatch privacy
+New council launches start without the parent's chat. Later instructions are redacted before recording, plan creation strips author names from what seats receive, and repository-only seats in linked worktrees get text instead of paths they cannot read.
+
+## [2026-12-26] implement | Filing only the requested tracker changes
+Picks, kept measurements and ticket drafts no longer lead to extra posts. The architecture and prototype fallbacks keep unplanned drafts when the planner is missing. The spec skill names the next skills without starting them; its confirmation rewrite was dropped after it posted unconfirmed in a test.

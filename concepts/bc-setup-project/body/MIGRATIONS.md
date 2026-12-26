@@ -456,22 +456,7 @@ files, none ambiguous, all resolving, and left 32 wikilinks from moved files to 
 
 Arrived in: 0.1.0
 
-A project already migrated to the visible layout needs these follow-ups, done by hand on the machine
-that holds the synced qmd collections file:
-
-- **Register for search.** Print the entries from the project's own table and compare them with
-  the collections file:
-
-  ```bash
-  python3 "$wiki_skill_dir/wiki_lint.py" "<repo>/.bc-agent" --qmd-entry <slug>
-  ```
-
-  If the project already has a `<slug>` collection rooted at `.bc-agent/`, keep it (the setup
-  command will not re-point an existing name at a new path) and append only the printed
-  `<slug>-project` block; drop stale contexts from the old entry that name vault folders the
-  migration moved (`/decisions`, `/bc-research`, `/project`, `/components`, ...), since their files
-  now live in `<slug>-project`. Otherwise append both blocks. Then run the setup command (see the
-  `bc-qmd` concept). `wiki_lint.py "<repo>/.bc-agent"` then reports `qmd registration: registered`.
+- **Search.** See [Remove the retired global search from the vault read path](#remove-the-retired-global-search-from-the-vault-read-path).
 - **Project agents row.** Edit the one table row in `.bc-agent/AGENTS.md` from
   `` | project-agents | — | not yet decided; ask the owner before creating project-specific agents | ``
   to
@@ -490,8 +475,7 @@ Arrived in: 0.1.0
 
 The current `scaffold.py` template emits real relative Markdown links, but its additive write rule
 leaves every existing `map.md` untouched. `upgrade_notes()` reports the missing generated link as a
-manual merge hint. This procedure applies that one-time change to the eight vaults listed by the
-machine-local lint configuration.
+manual merge hint.
 
 The source of vault paths is:
 
@@ -525,10 +509,6 @@ that points outside the vault as an inline-code span, even when the correspondin
 the repository root. `wiki_lint.resolve_link()` recognises pages in the vault graph; converting an
 outside path literally creates a broken-link finding, while a corrected parent-relative link still
 cannot add an edge to this vault.
-
-Both Homeflix maps have 15 out-of-vault source-tree rows. Leave those rows inline code. The six
-non-Homeflix maps (Music, Scripts, project B, CV, bc-codebase-design, and sql) have in-vault targets
-that can become links.
 
 ### Per-vault procedure
 
@@ -610,23 +590,9 @@ vault directory.
    PY
    ```
 
-   The surveyed expectation is **0 new broken and 0 new ambiguous** in the six standard vaults.
-   The invariant is that broken and ambiguous counts stay at their pre-migration values (0 in
-   every surveyed vault). For the six standard maps, the plan's expected orphan changes are:
-
-   | Vault | Orphans before → after |
-   |---|---:|
-   | Scripts | 7 → 3 |
-   | CV | 12 → 8 |
-   | sql | 17 → 13 |
-   | Music | 12 → 9 |
-   | bc-codebase-design | 21 → 18 |
-   | project B | 15 → 13 |
-
-   Both Homeflix maps carry 15 out-of-vault source-tree rows that stay inline code. Do not force
-   an orphan reduction there; a rise in broken links means an outside target was converted by
-   mistake. If any invariant fails, restore the map, inspect the target classification, and rerun
-   the report before continuing.
+   Broken and ambiguous counts must stay at their pre-migration values, and orphans must not rise.
+   More broken links means a target outside the vault was converted by mistake. If a check fails,
+   restore the map, inspect the target classification, and rerun the report before continuing.
 
 5. Commit the map change in that repository only. Confirm the staged path before committing:
 
@@ -643,7 +609,7 @@ vault directory.
 
 ### Completion check
 
-Repeat the per-vault report and commit sequence for all eight current lint-list entries. The
+Repeat the per-vault report and commit sequence for each current lint-list entry. The
 migration is complete only when every selected repository has a clean working tree and its
 post-migration report preserves the broken/ambiguous invariant. Future vaults receive graph-visible
 maps directly from `scaffold.py`; this procedure is only for existing additive installations.
@@ -835,11 +801,7 @@ Without step 3 the line is still written and read from the item file; only the J
 
 Arrived in: 0.5.1
 
-Since 2026-11-28 the canonical vault read path block bans `qmd query` only as an inline read, and
-allows one `qmd query --no-rerank` rerun of a deliberate cross-vault search that found nothing
-relevant. Check: the vault's `AGENTS.md` block ends "or use `qmd query`. If `wiki_search.py`
-cannot run". To adopt it, replace the block between `<!-- BEGIN canonical vault read path -->` and
-`<!-- END canonical vault read path -->` with a fresh scaffold's.
+Superseded by [Remove the retired global search from the vault read path](#remove-the-retired-global-search-from-the-vault-read-path).
 
 ## Vault read path: copy-as-written command, top-three reading
 

@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when filing findings in a hosted queue without the shared filer.
+  The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-codebase-design`'s contract — required, when organic exploration.
   The friction-signal list and deletion test have one home in bc-codebase-design, so builder roles that load it get the same signals the review uses.
   Source: [body/SKILL.md](body/SKILL.md#1-explore)
@@ -20,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-draft-to-ready` — optional, when after scaffolded filing when planning follows.
-  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
 
 - loads `bc-file-findings` — required, when after the owner picks findings.

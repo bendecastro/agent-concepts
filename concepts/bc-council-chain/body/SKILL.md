@@ -30,7 +30,7 @@ Write every threshold as a share of the roster size N, never as a fixed count. W
 
 Before launching an advisor that runs through an external agent harness, check that its permission mode asks before edits: the harness's native tools are outside the read-only profile.
 
-If an advisor's sandbox cannot read the run directory (some external harnesses can read only the tree under their working folder), copy the map and brief to `.git/council-<run-dir name>/` inside that tree (git ignores it) and give that advisor those paths; step 6 deletes the copy. Why: in the first live run such an advisor was refused twice and needed three launches, about 30 minutes.
+If an advisor's sandbox cannot read the run directory, deliver the map and brief as `bc-council-mode`'s Delivery paragraph says; step 6 deletes any copy. Why: in the first live run such an advisor was refused twice and needed three launches, about 30 minutes.
 
 ## 2. One shared map
 
@@ -75,4 +75,4 @@ Then rank by the chain's verdict rule, using the original roster size N for any 
 
 Produce the chain's report, showing each candidate's refinements under the advisor's name, with a short roster section: advisors, passes run, fallbacks. Follow the seat contributions and record reference in `bc-council-mode`’s Memo section at this report step, using the chain’s output rules. Then follow the chain's filing steps.
 
-When the run ends, delete any `.git/council-<run-dir name>/` copy made for a sandboxed advisor (`rm -r .git/council-<run-dir name>/`).
+When the run ends, delete any `.git/council-<run-dir name>/` copy made for a sandboxed advisor (`rm -r .git/council-<run-dir name>/`). If none was made, delete nothing.

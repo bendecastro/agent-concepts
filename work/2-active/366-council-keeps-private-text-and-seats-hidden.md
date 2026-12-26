@@ -67,7 +67,7 @@ At most two wording rewrites, rerunning the affected rows. If a miss remains, ke
 
 ## Steps
 
-- [ ] **Deliver only permitted council inputs.** Done when: the edits above are in, every row holds on the final wording, scenarios and results are in the three concepts' `tests/`, their `CONCEPT.md`, `index.md` and `.bc-agent/log.md` are current, and `python3 scripts/lint.py` passes after `--write-relationships` and `--write-status`. Out of scope: ranking, the record format, general durability rules, harness permissions, deployment.
+- [x] **Deliver only permitted council inputs.** Done when: the edits above are in, every row holds on the final wording, scenarios and results are in the three concepts' `tests/`, their `CONCEPT.md`, `index.md` and `.bc-agent/log.md` are current, and `python3 scripts/lint.py` passes after `--write-relationships` and `--write-status`. Out of scope: ranking, the record format, general durability rules, harness permissions, deployment.
 
 ## Notes
 

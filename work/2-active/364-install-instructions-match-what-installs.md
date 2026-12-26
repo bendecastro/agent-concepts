@@ -31,6 +31,6 @@ Out of scope: skill bodies, `scripts/lint.py`, and testing an upgrade between re
 
 ## Steps
 
-- [ ] **Instructions and the skip option match a public install**. Done when: the list check fails on the old README and passes on the new one; the skip test fails on the old script and passes; each other requirement is met and quoted in the handoff.
+- [x] **Instructions and the skip option match a public install**. Done when: the list check fails on the old README and passes on the new one; the skip test fails on the old script and passes; each other requirement is met and quoted in the handoff.
 
 ## Outcome

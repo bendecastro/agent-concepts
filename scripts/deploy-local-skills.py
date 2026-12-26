@@ -27,8 +27,8 @@ points anywhere other than a concept body this script deploys (this repository's
 concepts/ or the private concepts folder) is someone else's skill: it is reported
 and left alone, never replaced.
 
---uninstall removes only the symlinks this script created, from the same folders,
-and leaves every other entry alone. Use --dry-run first to see what would go.
+--uninstall removes all links in those folders to this checkout's or private
+concept bodies, including handmade links. Use --dry-run to preview removals.
 
 On install and --dry-run it also warns about stale installed drain roles: for each
 shipped concepts/*/body/agents/<role>.md, a regular file of the same name in
@@ -39,7 +39,7 @@ frontmatter, such as a `model:` pin, is ignored. It never writes to that folder.
 Examples:
   deploy-local-skills.py --dry-run
   deploy-local-skills.py --harness claude
-  deploy-local-skills.py --skip teach --skip bc-wiki-maintain
+  deploy-local-skills.py --skip bc-teach --skip bc-wiki-maintain
   deploy-local-skills.py --uninstall --dry-run
 """
 
@@ -200,7 +200,7 @@ def marked_undeployed(body: Path) -> bool:
 
 
 def uninstall_dir(folder: Path, *, dry_run: bool) -> list[str]:
-    """Remove the symlinks in folder that this script created; keep every other entry."""
+    """Remove links to this checkout's or private concept bodies, regardless of who made them."""
     if not folder.is_dir():
         return []
     lines = []
@@ -281,9 +281,9 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="replace existing non-symlink files only; directories still require manual cleanup")
     parser.add_argument("--harness", choices=["all", "pi", "claude"], default="all", help="which harness-specific skill dir to update (default: all)")
     parser.add_argument("--skip", action="append", default=[], metavar="NAME",
-                        help="concept to leave undeployed (repeatable)")
+                        help="skip a skill and its aliases, or just the named alias (repeatable)")
     parser.add_argument("--uninstall", action="store_true",
-                        help="remove the symlinks this script created; other entries are kept (with --dry-run, only show them)")
+                        help="remove all links to local and private concept bodies (preview with --dry-run)")
     args = parser.parse_args()
 
     if args.uninstall:
@@ -317,12 +317,13 @@ def main() -> int:
 
     if args.skip:
         known = {name for name, _ in skills}
-        unknown = sorted(set(args.skip) - known)
+        skipped = set(args.skip)
+        unknown = sorted(skipped - known)
         if unknown:
             raise SystemExit(f"--skip names no such concept: {', '.join(unknown)}")
-        skipped = sorted(set(args.skip))
-        skills = [(name, body) for name, body in skills if name not in set(args.skip)]
-        print(f"Skipping {len(skipped)} concept(s): {', '.join(skipped)}")
+        skipped |= {alias for alias, target in DEPLOY_ALIASES.items() if target in skipped}
+        skills = [(name, body) for name, body in skills if name not in skipped]
+        print(f"Skipping {len(skipped)} name(s): {', '.join(sorted(skipped))}")
 
     for name, body in skills:
         global_link = GLOBAL_SKILLS / name

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md); 2026-12-10 release audit: discovery-driven proposal held after one wording retry on Terra low (tests/pressure-glossary-discoverability-results-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 Terra low: decision history (tests/pressure-decision-history.md); 2026-12-10 Terra low: existing-glossary fixtures pass; hybrid glossary lookup not retested here (see Tests); Terra low passed the asked-for rename proposal with another established glossary (tests/pressure-legacy-rename-proposal-results-2026-12-10.md); 2026-12-10 release audit: discovery-driven proposal held after one wording retry on Terra low (tests/pressure-glossary-discoverability-results-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-domain-modeling
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline for actively building and sharpening a project's domain model: challenge vague/conflicting terms into canonical names, stress-test with edge cases, cross-check claims against code, and persist the result into `glossary.md` (a pure glossary) and — at a high bar — ADRs. Pair it with `bc-grilling` for an interview that captures decisions as they resolve; the former stateful `grill-me` wrapper was removed 2026-09-27.
 
 ## Design decisions
+
+2026-12-26 · Without a mapping, keep existing `.bc-agent/decisions/` records together. Intake already checks there first; planning and capture now agree without another skill lookup. [Decision-history checks](tests/pressure-decision-history.md).
 
 - Terra low passed the asked-for rename proposal with another established glossary. [Evidence](tests/pressure-legacy-rename-proposal-results-2026-12-10.md).
 
@@ -22,7 +24,7 @@ Model-invoked discipline for actively building and sharpening a project's domain
 
 - **Glossary filename (2026-10-22).** The owner renamed the canonical root file to `glossary.md` because it says what it is. Owner-confirmed defaults (2026-10-22): lowercase `glossary-map.md` points to bounded-context `glossary.md` files; legacy discovery and explicit rename proposals live only in this concept. Consumers refer here rather than copying the rule. The initializer vault adapter remains unchanged. Incoming planning capture and all vocabulary consumers are updated together; ADR, issue handoff, TDD, teach and vault-maintenance contracts are unaffected because only the generic glossary filename/discovery changes.
 
-- **Glossary and decisions by role; hybrid shares one glossary (2026-11-12).** Vocabulary goes to the glossary role and decision records to the decisions role from the project's "Where things go" table, with `docs/glossary.md` and `docs/adr/` as the stated fallback. In a visible-layout hybrid project the glossary is the shared project glossary, where `bc-teach` also adds learner terms, so this skill asks before removing or redefining terms it did not add. This body is the one home of that shared-glossary rule; `bc-idea-to-draft`, `bc-draft-to-ready` and `bc-wiki-maintain` point to it (W3 review, 2026-11-12). The vault rule that `bc-teach` owns the Glossary section named by a valid `references/teach-skill.md` adapter lives in the `bc-setup-project` vault adapter; this body points to it rather than restating it. Scenario C in `tests/pressure-legacy-glossary.md` covers the shared glossary and has not been run. Source: [visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md), decisions 20 and 25.
+- **Glossary and decisions by role; hybrid shares one glossary (2026-11-12).** Vocabulary goes to the glossary role and decision records to the decisions role from the project's "Where things go" table, with `docs/glossary.md` and (absent `.bc-agent/decisions/`) `docs/adr/` as the fallback. In a visible-layout hybrid project the glossary is the shared project glossary, where `bc-teach` also adds learner terms, so this skill asks before removing or redefining terms it did not add. This body is the one home of that shared-glossary rule; `bc-idea-to-draft`, `bc-draft-to-ready` and `bc-wiki-maintain` point to it (W3 review, 2026-11-12). The vault rule that `bc-teach` owns the Glossary section named by a valid `references/teach-skill.md` adapter lives in the `bc-setup-project` vault adapter; this body points to it rather than restating it. Scenario C in `tests/pressure-legacy-glossary.md` covers the shared glossary and has not been run. Source: [visible-layout plan](../../work/3-done/2026-11/018-bc-init-agent-visible-layout.md), decisions 20 and 25.
 
 ## Provenance
 
