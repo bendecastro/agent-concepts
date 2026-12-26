@@ -75,6 +75,9 @@ The fallback does not change the owner-approval gate.
 4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available). Give either reviewer the diff, approved plan and answers, relevant sources, project rules and check results. Ask for mismatches with the approvals, lost or duplicated work and item, link or index errors, with locations and evidence, or explicit clearance. Apply the fixes, re-run step 2 and commit them.
 5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. List the commits the push would send (`git log @{u}..`); if any is not from this sync and the owner has not approved sending it, do not push: name it and ask. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
 
+<!-- copy-of: bc-finishing-development-branch#4-execute-safely -->
+Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing, name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
+
 In the close-out, name `/bc-draft-to-ready` as the owner's next command for promoted items (not installed: also tell the user to install the Agent Concepts `bc-draft-to-ready` pack); do not run it.
 
 A project scaffolded before the work index has no `.bc-agent/scripts/work_index.py`: see the "Work index" note in bc-setup-project's `MIGRATIONS.md`, and propose adopting it in the plan rather than doing it unasked (not installed: propose installing the Agent Concepts `bc-setup-project` pack first).
