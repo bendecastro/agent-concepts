@@ -239,7 +239,7 @@ class ReleaseCheckTests(unittest.TestCase):
     @given(st.sampled_from(("```", "~~~")), st.integers(0, 3), st.integers(0, 3))
     @example("```", 2, 2)
     def test_removed_entries_ignore_fences_with_independent_indentation(self, fence, opening, closing):
-        changelog = ("### Removed\n" + " " * opening + fence + "md\n- `bc-old`: example.\n"
+        changelog = ("### Removed\n" + " " * opening + fence + "md\n  " + fence + "js\n- `bc-old`: example.\n"
                      + " " * closing + fence + "\n- `bc-other`: removed.\n")
         self.assertEqual(release_check.removed_skill_problems({"bc-old", "bc-other"}, set(), changelog),
                          ["skill `bc-old` disappeared without an alias or CHANGELOG Removed entry"])

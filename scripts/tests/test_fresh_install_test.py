@@ -133,7 +133,7 @@ if outcome != 'empty':
 """)
     skills.chmod(0o755)
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "TMPDIR": str(tmp_path),
-           fit.COMMAND_TIMEOUT_ENV: "1"}
+           fit.COMMAND_TIMEOUT_ENV: "1" if outcome == "timeout" else "60"}
     result = subprocess.run(["bash", "-ec", probe], cwd=fit.ROOT, env=env, text=True, capture_output=True)
     assert (result.returncode == 0) == (outcome == "dropped"), result.stdout + result.stderr
 

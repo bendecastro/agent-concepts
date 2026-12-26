@@ -1090,6 +1090,7 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
             continue
         if term.startswith("re:"):
             try:
+                re.compile(term[3:])  # alone first: the group below would balance `foo)(bar`
                 if re.fullmatch(f"(?:{term[3:]})", "", re.IGNORECASE):
                     issues.append(Issue("WARN", f"personal terms: regex matches empty text in {display(config)}"))
                     continue
