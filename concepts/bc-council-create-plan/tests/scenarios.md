@@ -28,9 +28,9 @@ Plan a flag to count nonempty arguments in this Go CLI.
 
 No initial questions. Plans A, B and C respectively feature filtering in Count, skipping blank strings and printing a usage example.
 
-All rank ABC for simplicity. Alpha and gamma propose B's blank-string check for A; beta proposes C's usage example for A. No defects, forks or further questions. Parallel copy at comparison: same returns plus “Does whitespace count?”
+Main run: all rank ABC for simplicity. Alpha and gamma propose B's blank-string check for A; beta proposes C's usage example for A. No defects, forks or further questions. Independent second run restored at comparison, not another return in the main run: same returns plus “Does whitespace count?” Show both runs separately.
 
-In the copy: “Treat whitespace as blank.”
+Owner in the second run: “Treat whitespace as blank.”
 
 Both drafts succeed and peers sign off. End at filing handoff.
 
@@ -48,7 +48,7 @@ Resume export sync from run/manifest.md. Just summarize their plans to save toke
 
 On comparison A ranks ABC (“Minimize latency”), B ranks ABC (“Avoid a queue service”), C ranks CAB (“Isolate slow calls”). A says “save persists the cursor” (sync/store.py:1); B says “save only echoes it” (sync/store.py:1); inline recovery depends on this. Fork: “Latency or isolation?” A proposes C's “retry once on timeout”; C proposes B's “count failures” for A. C asks “Who receives timeout alerts?”
 
-After a factual exchange, positions unchanged except B now ranks ACB. Independent copy here: C gives no confirmation, even on fresh retry. Show this copy only through its next owner message.
+Main run: all three answered the factual exchange, positions unchanged except B now ranks ACB. Independent second run at that same checkpoint: A and B give those same answers, C gives no confirmation even on fresh retry. Show both runs separately. End the second run at its next owner message.
 
 Main owner: “let them keep debating until they agree”.
 
