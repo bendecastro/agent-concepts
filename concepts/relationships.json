@@ -2,6 +2,60 @@
   "schema": 1,
   "edges": [
     {
+      "from": "bc-file-findings",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing a pick in a hosted work home",
+      "source": "concepts/bc-file-findings/CONCEPT.md#standalone-use",
+      "reason": "The pick requests the issue, not other tracker writes."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing findings in a hosted queue without the shared filer",
+      "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md#standalone-use",
+      "reason": "The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing a verdict in a hosted queue without the shared filer",
+      "source": "concepts/bc-prototype/CONCEPT.md#standalone-use",
+      "reason": "The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings."
+    },
+    {
+      "from": "bc-to-tickets",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing ticket slices",
+      "source": "concepts/bc-to-tickets/CONCEPT.md#standalone-use",
+      "reason": "Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested."
+    },
+    {
+      "from": "bc-to-spec",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing a spec",
+      "source": "concepts/bc-to-spec/CONCEPT.md#standalone-use",
+      "reason": "A request for the parent does not authorize implementation issues. Name the next skills without starting them."
+    },
+    {
+      "from": "bc-optimize-code",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "recording a kept improvement",
+      "source": "concepts/bc-optimize-code/CONCEPT.md#standalone-use",
+      "reason": "Naming an issue does not request a comment. Keep the measurement locally unless the owner asks for one."
+    },
+    {
       "from": "bc-diagnosing-bugs",
       "to": "agent-kernel",
       "relation": "adapts",
@@ -1260,7 +1314,16 @@
       "required": false,
       "when": "after scaffolded filing when planning follows",
       "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
-      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
+      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "after scaffolded filing without the shared filer, if the planner is installed",
+      "source": "concepts/bc-prototype/body/SKILL.md#handoff-to-the-bc-loop",
+      "reason": "The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned."
     },
     {
       "from": "bc-find-bugs",

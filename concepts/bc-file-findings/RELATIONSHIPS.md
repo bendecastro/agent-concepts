@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when filing a pick in a hosted work home.
+  The pick requests the issue, not other tracker writes.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-draft-to-ready` — required, when after a scaffolded filing commits the durable drafts, unless the user explicitly asks to review drafts before planning.
   Runs bc-draft-to-ready in the same reply from a settled source on each draft, passing the owner's pick and caller's evidence as settled.
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)

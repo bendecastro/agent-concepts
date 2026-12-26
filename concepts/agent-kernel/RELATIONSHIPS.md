@@ -41,13 +41,29 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The skill states the no-edit boundary itself.
   Source: [bc-explain-visually/CONCEPT.md](../bc-explain-visually/CONCEPT.md#standalone-use)
 
+- incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): adapts this concept — optional, when filing a pick in a hosted work home.
+  The pick requests the issue, not other tracker writes.
+  Source: [bc-file-findings/CONCEPT.md](../bc-file-findings/CONCEPT.md#standalone-use)
+
 - incoming from [bc-finishing-development-branch](../bc-finishing-development-branch/RELATIONSHIPS.md): adapts this concept — optional, when offering completion choices.
   The skill checks user authority and saves an unanswered choice locally.
   Source: [bc-finishing-development-branch/CONCEPT.md](../bc-finishing-development-branch/CONCEPT.md#standalone-use)
 
+- incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): adapts this concept — optional, when filing findings in a hosted queue without the shared filer.
+  The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
+  Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md#standalone-use)
+
+- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): adapts this concept — optional, when recording a kept improvement.
+  Naming an issue does not request a comment. Keep the measurement locally unless the owner asks for one.
+  Source: [bc-optimize-code/CONCEPT.md](../bc-optimize-code/CONCEPT.md#standalone-use)
+
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): adapts this concept — optional, when adding a regression check.
   The check must reject the regression before it is trusted.
   Source: [bc-performance-guardrails/CONCEPT.md](../bc-performance-guardrails/CONCEPT.md#standalone-use)
+
+- incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): adapts this concept — optional, when filing a verdict in a hosted queue without the shared filer.
+  The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
+  Source: [bc-prototype/CONCEPT.md](../bc-prototype/CONCEPT.md#standalone-use)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): adapts this concept — required, when selecting focused builder verification.
   Builder checks follow the kernel's affected-surface selection and directory-wide discovery stays excluded.
@@ -76,6 +92,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-teach](../bc-teach/RELATIONSHIPS.md): adapts this concept — optional, when ingesting unattended.
   File the takeaway without claiming a discussion.
   Source: [bc-teach/CONCEPT.md](../bc-teach/CONCEPT.md#standalone-use)
+
+- incoming from [bc-to-spec](../bc-to-spec/RELATIONSHIPS.md): adapts this concept — optional, when publishing a spec.
+  A request for the parent does not authorize implementation issues. Name the next skills without starting them.
+  Source: [bc-to-spec/CONCEPT.md](../bc-to-spec/CONCEPT.md#standalone-use)
+
+- incoming from [bc-to-tickets](../bc-to-tickets/RELATIONSHIPS.md): adapts this concept — optional, when publishing ticket slices.
+  Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested.
+  Source: [bc-to-tickets/CONCEPT.md](../bc-to-tickets/CONCEPT.md#standalone-use)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): adapts this concept — optional, when publishing a sync.
   Read the commits a push would send and hold any that are not from the sync.
