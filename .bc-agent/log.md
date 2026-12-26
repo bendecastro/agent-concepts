@@ -4056,3 +4056,6 @@ Relationship regeneration refuses linked paths before changing files. The staged
 
 ## [2026-12-26] implement | Read registered projects beside numbered notes folders
 Both work index copies check extra folders without opening notes. Possible work items and incomplete scans still block clearance. JSON and visible-layout tests: 416 passed, 10 skipped.
+
+## [2026-12-26] implement | Release only the saved planning snapshot
+Safe Runs and Git Worktrees now use the same proof for a planning worktree and its branch. The driver checks the binary patch before removal and deletes only the recorded tip.
