@@ -570,6 +570,26 @@ None.
         self.assertEqual(first_bytes, second_bytes)
         self.assertEqual(relationships.check_views(root, edges), [])
 
+    def test_write_views_rejects_links_before_any_change(self):
+        for name in ('target', 'extra'):
+            for folder in (True, False):
+                with self.subTest(name=name, folder=folder):
+                    root = self.workspace(('source',))
+                    concept = root / 'concepts' / name
+                    outside = root / 'outside'
+                    outside.mkdir()
+                    file = outside / 'RELATIONSHIPS.md'
+                    file.write_text('keep')
+                    if folder:
+                        concept.symlink_to(outside, target_is_directory=True)
+                    else:
+                        concept.mkdir()
+                        (concept / file.name).symlink_to(file)
+                    with self.assertRaisesRegex(ValueError, f'concepts/{name}'):
+                        relationships.write_views(root, self.view_edges())
+                    self.assertEqual(file.read_text(), 'keep')
+                    self.assertFalse((root / 'concepts/source' / file.name).exists())
+
     def test_write_views_removes_extra_view(self) -> None:
         root = self.workspace()
         extra = root / "concepts" / "orphan"

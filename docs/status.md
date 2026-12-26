@@ -19,8 +19,8 @@ Nothing. Every deployed concept has a recorded run.
 
 ## Deployed with a known gap (41)
 
-Passing overall, but each names a check that was never run or a target never
-tested. See the concept's `## Tests` section for what is missing.
+`partial` means at least one check failed or was never run.
+See the concept's `## Tests` section for details.
 
 | concept | kind | tested | deployed |
 |---|---|---|---|

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -103,6 +104,38 @@ def test_each_printed_command_is_stamped_with_the_time(tmp_path, capsys):
     box = fit.Sandbox(tmp_path, "stamp")
     box.run(sys.executable, "-c", "pass")
     assert re.match(r"\d\d:\d\d:\d\d  \$ " + re.escape(sys.executable) + r" -c pass\n", capsys.readouterr().out)
+
+
+@pytest.mark.parametrize("outcome", ["dropped", "extra", "empty", "setup", "timeout"])
+def test_negative_install_step_accepts_only_the_dropped_skill(tmp_path, outcome):
+    import yaml
+
+    workflow = yaml.safe_load((fit.ROOT / ".github/workflows/gate.yml").read_text())
+    steps = workflow["jobs"]["fresh-install"]["steps"]
+    [probe] = [step["run"] for step in steps if "--drop-needed" in step.get("run", "")]
+    skills = tmp_path / "skills"
+    skills.write_text(f"""#!{sys.executable}
+import sys, time
+from pathlib import Path
+outcome = {outcome!r}
+if outcome == 'setup':
+    sys.exit(1)
+if outcome == 'timeout':
+    time.sleep(10)
+names = sys.argv[sys.argv.index('--skill') + 1:]
+if outcome == 'extra':
+    names.append('unexpected')
+if outcome != 'empty':
+    for name in names:
+        folder = Path.home() / '.agents/skills' / name
+        folder.mkdir(parents=True)
+        (folder / 'SKILL.md').touch()
+""")
+    skills.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "TMPDIR": str(tmp_path),
+           fit.COMMAND_TIMEOUT_ENV: "1"}
+    result = subprocess.run(["bash", "-ec", probe], cwd=fit.ROOT, env=env, text=True, capture_output=True)
+    assert (result.returncode == 0) == (outcome == "dropped"), result.stdout + result.stderr
 
 
 def test_npx_pack_alias_completes_without_the_unrelated_helper(tmp_path, monkeypatch):

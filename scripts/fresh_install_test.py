@@ -21,7 +21,8 @@ workflow's checkout is the tag, so that is the tarball the release publishes.
 
 No logins, API keys or model calls. The agent CLIs come from PATH; each workflow chooses their
 versions. `--drop-needed SKILL` installs the pack without one of its needed skills, to show the
-check fails when a needed skill is missing. `--ref REF` installs from the GitHub repository at
+check fails when a needed skill is missing. With `--method npx-pack` alone, exit 3 means the
+only discrepancy after install was the omitted skill. `--ref REF` installs from GitHub at
 that tag or commit instead of the local checkout, the way a stranger installs a release; the
 expected skill lists still come from the local checkout, so check out the same ref first.
 
@@ -124,6 +125,10 @@ COMMAND_TIMEOUT_ENV = "FRESH_INSTALL_COMMAND_TIMEOUT"
 
 class CheckFailed(Exception):
     pass
+
+
+class DroppedSkillMissing(CheckFailed):
+    """The negative probe caught exactly the intended list difference."""
 
 
 def install_sources(ref: str | None) -> dict[str, list[str]]:
@@ -531,10 +536,11 @@ class NpxSkills:
         self.box.run("skills", "remove", "-g", "-a", NPX_AGENT, "-y", *names)
 
 
-def check_listed(label: str, expected: set[str], listed: dict[str, Path]):
+def check_listed(label: str, expected: set[str], listed: dict[str, Path], drop: str | None = None):
     problems = list_problems(expected, set(listed))
     if problems:
-        raise CheckFailed(f"{label}: installed skills differ from the expected list: " + "; ".join(problems))
+        failure = DroppedSkillMissing if drop in expected and listed.keys() == expected - {drop} else CheckFailed
+        raise failure(f"{label}: installed skills differ from the expected list: " + "; ".join(problems))
     print(f"  ok: {label}: {len(listed)} skills listed, as expected", flush=True)
 
 
@@ -565,7 +571,7 @@ def run_method(method: str, scratch: Path, listing: dict[str, list[str]], pack: 
     if method.endswith("-kernel"):
         agent.check_kernel()
     listed = agent.listed()
-    check_listed("after install", expected, listed)
+    check_listed("after install", expected, listed, drop if method == "npx-pack" else None)
     if PUBLISH_SKILL in listed:
         checker = agent.helper(listed, PUBLISH_SKILL, PUBLISH_RELPATH)
         if not checker.is_file():
@@ -607,6 +613,8 @@ def main(argv: list[str] | None = None) -> int:
                 run_method(method, scratch, listing, args.pack, args.drop_needed, args.ref)
             except CheckFailed as exc:
                 print(f"FAIL {method}: {exc}", flush=True)
+                if isinstance(exc, DroppedSkillMissing) and args.method == ["npx-pack"]:
+                    return 3
                 failures.append(method)
     finally:
         if not args.keep:

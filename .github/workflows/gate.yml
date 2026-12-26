@@ -75,4 +75,7 @@ jobs:
           skills@1.9.0
       - run: python3 scripts/fresh_install_test.py
       # A pack installed without one of its needed skills must fail the check.
-      - run: "! python3 scripts/fresh_install_test.py --method npx-pack --drop-needed bc-tdd"
+      - run: |
+          status=0
+          python3 scripts/fresh_install_test.py --method npx-pack --drop-needed bc-tdd || status=$?
+          test "$status" -eq 3  # only the deliberately omitted skill was missing

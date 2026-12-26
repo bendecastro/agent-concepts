@@ -6,11 +6,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lint
+import release_check
 
 issues = []
 lint.lint_personal_terms(issues, Path.cwd(), staged_only=True)
 for issue in issues:
     print(f"{issue.severity}: {issue.message}", file=sys.stderr)
-if any(issue.severity == "ERROR" for issue in issues):
+_, problems = release_check.classify_scan(issues)
+if problems:
     print("To bypass deliberately: git commit --no-verify", file=sys.stderr)
     sys.exit(1)

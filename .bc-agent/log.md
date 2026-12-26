@@ -4050,3 +4050,6 @@ Both copies of `work_spent.py` follow Pi parent files to a direct match. The reg
 
 ## [2026-12-26] implement | Install instructions match what installs
 Checked both README commands against the public skill list, corrected Pi and council instructions, and clarified guardrail timing and pressure-test gaps. The contributor installer skips old names with their skill and explains which links uninstall removes.
+
+## [2026-12-26] implement | Safety checks fail when they should
+Relationship regeneration refuses linked paths before changing files. The staged privacy check, fresh-checkout lint, release evidence and missing-skill probe no longer accept the broken inputs from the repository report. The generated status page explains failed as well as unrun checks.

@@ -83,6 +83,33 @@ class BodyFreshnessTests(unittest.TestCase):
                          [f"stale test: a body changed {DAY[2]} after tested {DAY[1]}; "
                           f"add a results file dated {DAY[2]} or later under concepts/a/tests/"])
 
+    def test_only_tracked_regular_files_clear_stale_tests(self):
+        cases = list(itertools.product(("regular", "link", "absent"), ("regular", "link", "directory", "missing")))
+        for indexed, working in cases:
+            name = f'{indexed}-{working}'
+            self.repo.concept(name, DAY[1])
+            self.repo.write(f'concepts/{name}/body/SKILL.md')
+        self.repo.commit(DAY[2])
+        for indexed, working in cases:
+            path = self.root / f'concepts/{indexed}-{working}/tests/results-{DAY[3]}.md'
+            path.parent.mkdir()
+            if indexed != 'absent':
+                if indexed == 'regular':
+                    path.write_text('result')
+                else:
+                    path.symlink_to('../CONCEPT.md')
+                self.repo.git('add', str(path))
+                path.unlink()
+            if working == 'directory':
+                path.mkdir()
+            elif working == 'link':
+                path.symlink_to('../CONCEPT.md')
+            elif working == 'regular':
+                path.write_text('result')
+        self.assertEqual(self.stale_names(), {
+            f'{i}-{w}' for i, w in cases
+            if (i, w) != ('regular', 'regular')})
+
     def test_comparison_table(self):
         """Every body date × evidence case, in one repository and one history walk.
 
@@ -219,7 +246,7 @@ class BodyFreshnessTests(unittest.TestCase):
                 (tests / f"results{prefix}2026-01-05{suffix}.md").write_text("x\n", encoding="utf-8")
                 counted = not prefix[-1:].isdigit() and not suffix[:1].isdigit()
                 expected = date(2026, 1, 5) if counted else None
-                self.assertEqual(body_freshness._latest_result(tests), expected)
+                self.assertEqual(body_freshness._latest_result(tests, set(tests.iterdir())), expected)
 
     def test_two_digit_suffixed_results_file_does_not_clear_a_body_change(self):
         self.repo.concept("a", DAY[1])

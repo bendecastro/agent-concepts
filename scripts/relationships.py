@@ -498,6 +498,16 @@ def write_views(root: Path, edges: list[Edge]) -> list[str]:
     expected = render_all(edges)
     changed: list[str] = []
 
+    concepts = root / "concepts"
+    if concepts.is_symlink():
+        raise ValueError(f"refusing linked path: {concepts}")
+    names = _concept_dirs(root) | expected.keys()
+    for name in sorted(names):
+        view = _view_path(root, name)
+        for path in (view.parent, view):
+            if path.is_symlink():
+                raise ValueError(f"refusing linked path: {path}")
+
     for name in sorted(expected):
         view = _view_path(root, name)
         content = expected[name]
@@ -507,15 +517,9 @@ def write_views(root: Path, edges: list[Edge]) -> list[str]:
         view.write_text(content, encoding="utf-8")
         changed.append(str(view.relative_to(root)))
 
-    expected_names = set(expected)
-    concepts = root / "concepts"
-    if concepts.is_dir():
-        for concept in sorted((path for path in concepts.iterdir() if path.is_dir()), key=lambda path: path.name):
-            if concept.name in expected_names:
-                continue
-            view = concept / VIEW_NAME
-            if not view.is_file() and not view.is_symlink():
-                continue
+    for name in sorted(names - expected.keys()):
+        view = _view_path(root, name)
+        if view.is_file():
             view.unlink()
             changed.append(str(view.relative_to(root)))
 

@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [363-safety-checks-fail-when-they-should](2-active/363-safety-checks-fail-when-they-should.md) | active | — | — | the 2026-12-26 repository report reproduced checks that pass on a broken input: the personal-terms commit check, the fresh-checkout check and the release check… | 0/1 |
+| 1 | [363-safety-checks-fail-when-they-should](2-active/363-safety-checks-fail-when-they-should.md) | active | — | — | the 2026-12-26 repository report reproduced checks that pass on a broken input: the personal-terms commit check, the fresh-checkout check and the release check… | 1/1 |
 | 2 | [364-install-instructions-match-what-installs](2-active/364-install-instructions-match-what-installs.md) | active | — | — | the README's "install all" and uninstall commands leave out three released skills. | 1/1 |
 | 3 | [365-work-estimates-count-nested-pi-sessions](2-active/365-work-estimates-count-nested-pi-sessions.md) | active | — | — | `work_spent.py` counts a Pi child session when its parent names the item, but misses that child's own children, so the recorded cost of an item is too low. | 1/1 |
 | 4 | [361-other-projects-stay-readable-beside-an-unknown-numbered-folder](2-active/361-other-projects-stay-readable-beside-an-unknown-numbered-folder.md) | active | — | — | a registered project with `work/0-brainstorming/` is rejected whole. | 0/1 |
