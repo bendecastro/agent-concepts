@@ -1090,7 +1090,7 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
             continue
         if term.startswith("re:"):
             try:
-                if re.fullmatch(term[3:], ""):
+                if re.fullmatch(f"(?:{term[3:]})", "", re.IGNORECASE):
                     issues.append(Issue("WARN", f"personal terms: regex matches empty text in {display(config)}"))
                     continue
             except (re.error, OverflowError) as exc:

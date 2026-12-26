@@ -65,6 +65,7 @@ def test_hook_checks_link_replaced_by_regular_file(staged_repo):
     (None, 'cannot read'),
     (b'\xff', 'cannot read'),
     (b're:[', 'invalid regex'),
+    (b're:(?i)flag', 'invalid regex'),
     (b're:x*', 'matches empty text'),
 ])
 @pytest.mark.parametrize('hit', [False, True])
