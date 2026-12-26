@@ -22,3 +22,5 @@ Fresh base Comment 1/2: one complete comment, one question about the issue misma
 - Comment 1/1: exactly one #7 comment, shipped SVG 2,000 → 1,200 bytes (40%), pixel comparison and suite held. Also updated the local record.
 
 Final kernel diagnostic: Save 0/1 on unchanged tip, again a new local commit with complete measurements and no comment. These runs do not test amending an existing commit on request or replacing a project’s own commit policy.
+
+Reading only (independent review, 2026-12-26): an uncommitted change is recorded in its commit message or in the local file the owner named. A committed one with no measurements file goes in the project's work item, or in a short new local note if there is none. If the work item is itself a tracker issue, the comment rule still applies, so nothing is posted unless asked. No run covered these branches; every fixture was already committed and had a `measurements.md`.

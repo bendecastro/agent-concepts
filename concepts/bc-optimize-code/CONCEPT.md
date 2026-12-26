@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: incoming job packet review only; body unchanged; 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+test_status: partial # 2026-12-26: save locally, comment only on request (tests/pressure-tracker-permission.md); 2026-12-22 item 322: incoming job packet review only; body unchanged; 2026-12-10: existing CI limit read/enforced; no lower cap (tests/pressure-existing-limit-home-2026-12-10.md); absent and met stop-value pressure held on Terra low; tightening an existing agent-chosen guardrail was not rerun; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 tested: 2026-12-26
 deployed: 2026-06-21
 ---
