@@ -25,13 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [369-carry-findings-of-a-dropped-child-result](2-active/369-carry-findings-of-a-dropped-child-result.md) | active | — | — | a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. | 0/1 |
-| 2 | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | draft | — | 378-decide-the-council-improve-round-trial | on a split, `bc-council-create-plan` waits for the owner to pick a plan. | — |
-| 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | — |
+| 1 | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | draft | — | 378-decide-the-council-improve-round-trial | on a split, `bc-council-create-plan` waits for the owner to pick a plan. | — |
+| 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | — |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 287
-- [Dropped](4-dropped/): 27
+- [Dropped](4-dropped/): 28
 <!-- work-index:end -->

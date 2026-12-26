@@ -4119,3 +4119,6 @@ Typical lint time fell from 10.6 s to 4.2 s with equal findings in five pairs. O
 
 ## [2026-12-26] implement | Handoff moves survive a macOS race
 The full gate caught it on a Mac: rename reports EINVAL, not ENOENT, when another session takes the last file and removes its folder. A failed rename now counts as claimed only when the file is gone.
+
+## [2026-12-26] lint | Dropped item 369, findings of a dropped child result
+The owner dropped it: seen once, and two wordings failed their trials. It reopens if a checked finding is lost this way again.

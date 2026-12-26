@@ -74,4 +74,11 @@ Observed 2026-12-26 at `f4f92bb2`, in a session of the owner's configuration rep
 
 ## Outcome
 
-Open. The replacement preserved the defect, but both pack-only Relay repeats omitted the individual findings. The kernel run accounted for both. The replan passed two of four findings grades, short of the required four. Removed the paragraph; no further wording tried. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared trials and limits.
+Dropped by the owner on 2026-12-26. The loss was seen once, and agents did not follow the rule reliably.
+
+- **First wording** (list the findings a dropped result backed with evidence): missed in both Relay runs that had it, where a whole review is dropped, as did the run without it. When a draft was replaced, the bug was kept with and without the rule, so that case showed no gain.
+- **Second wording** (one manifest line per finding): passed two of four findings grades, short of the required four. The replacement and the kernel run passed; both pack-only Relay repeats left the findings out.
+
+Both wordings are under Requirements above. The paragraph was removed, so `bc-durable-subagents` has no rule for this. Trials and limits: [pressure-child-handoffs.md](../../../concepts/bc-durable-subagents/tests/pressure-child-handoffs.md).
+
+Reopen if a checked finding is lost this way again. An untried approach: the child lists its proven findings at the top of its report.
