@@ -139,7 +139,7 @@ In a fix-and-re-review loop, read [review-loops.md](review-loops.md#re-review-sc
 
 ## Review loops: when to stop fixing
 
-When deciding whether to fix or stop after a blocking review, read [review-loops.md](review-loops.md#review-loops-when-to-stop-fixing) first.
+Before you say whether to fix, resume, replan or stop after a blocking review, or what a clean model run proves, open [review-loops.md](review-loops.md#review-loops-when-to-stop-fixing). The rule is only there, not on this page.
 
 ## External reviewer skepticism
 

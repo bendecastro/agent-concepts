@@ -9,6 +9,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Changed
+
+- `bc-code-review`: before relying on a clean event-order model, check what actually happened in each run and ask someone else to compare the final model with the plan for missing events, including interruptions inside a step.
+
 ## [0.22.0] - 2026-12-26
 
 ### Added
