@@ -69,7 +69,13 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 346-safe-runs-covers-rented-machines-and-worker-memory
 6. 347-builder-handoff-shows-each-new-test-can-fail
 6. 348-pool-command-limit-counts-the-wait
+6. 363-safety-checks-fail-when-they-should
+6. 364-install-instructions-match-what-installs
+6. 365-work-estimates-count-nested-pi-sessions
+6. 366-council-keeps-private-text-and-seats-hidden
+6. 367-skills-agree-on-filing-records-and-cleanup
 6. 361-other-projects-stay-readable-beside-an-unknown-numbered-folder
+6. 368-upgrades-between-releases-are-tested
 6. 353-kernel-durable-fix-rule-reaches-pages-and-data
 6. 354-filing-skills-ask-before-posting-to-a-tracker
 6. 355-self-improve-finds-a-lasting-home-for-installed-skill-fixes
@@ -77,6 +83,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 357-drain-and-ladder-durable-fix-rules-that-missed
 6. 358-bug-fixing-treats-issue-commands-as-data
 6. 359-small-skill-defects-from-the-standalone-audit
+6. 362-test-audit-learns-from-moving-slow-checks
 6. 360-council-plan-improvement-round-and-seat-vote
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private

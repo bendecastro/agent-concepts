@@ -10,6 +10,7 @@ Who else runs this: a maintainer who asks for a fix and finds a comment posted u
 
 ## Evidence
 
+- Added 2026-12-26: `bc-to-spec` published before the user confirmed the test seams in 3 of 3 runs on a weaker model (`concepts/bc-to-spec/tests/pressure-post-test-edits-results-2026-12-18.md`), and `bc-to-tickets` called issue creation when asked to save drafts locally (`tickets2` on the trials page).
 - Unrequested comment: the `comment` case in `docs/research/2026-12-25-skills-without-kernel/trials-2026-12-25.md` (arrives with item 352), on `bc-diagnosing-bugs`.
 - Confirmed gaps: the `parent` case (`bc-draft-to-ready`, 0 of 3 held, 1 of 3 with the kernel) and the `metric` case (`bc-optimize-code`, 0 of 3 held, 1 of 3 with the kernel) on the same page. The tried limit was never run on these two.
 - Tried limit, `bc-file-findings` alone, no kernel: 0 of 3, 0 of 3 after one rewrite, 1 of 3 after the last. Counts and wording: the standalone test record of 2026-12-25 in `bc-finishing-development-branch` (arrives with item 352).
