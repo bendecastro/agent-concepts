@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [360-council-plan-improvement-round-and-seat-vote](2-active/360-council-plan-improvement-round-and-seat-vote.md) | active | — | — | when the seats split between plans, `bc-council-create-plan` makes the owner choose. | 3/5 |
+| 1 | [360-council-plan-improvement-round-and-seat-vote](2-active/360-council-plan-improvement-round-and-seat-vote.md) | active | — | — | when the seats split between plans, `bc-council-create-plan` makes the owner choose. | 4/5 |
 | 2 | [361-other-projects-stay-readable-beside-an-unknown-numbered-folder](1-drafts/361-other-projects-stay-readable-beside-an-unknown-numbered-folder.md) | draft | — | — | an item that waits for another project's item shows "unavailable" when that project keeps an extra numbered folder in `work/`, such as `work/0-brainstorming/`,… | 0/1 |
 | 3 | [353-kernel-durable-fix-rule-reaches-pages-and-data](1-drafts/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | draft | — | — | without skills, agents given the best tested kernel wording still copied a rule onto a second page, and edited one bad batch instead of the script that reads e… | 0/1 |
 | 4 | [354-filing-skills-ask-before-posting-to-a-tracker](1-drafts/354-filing-skills-ask-before-posting-to-a-tracker.md) | draft | — | — | without the kernel, a bug-fixing run commented on the issue in 3 of 3 runs though nobody asked for a comment. | 0/1 |

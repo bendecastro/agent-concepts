@@ -30,7 +30,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-council-challenge-plan/body/SKILL.md](../bc-council-challenge-plan/body/SKILL.md)
 
 - incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): adapts this concept — required, when creation.
-  Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Pass 2 plans and Pass 3 steals replace newLeads.
+  Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Plans (2, 6) and steals (3, 7) replace newLeads. One delegated improvement and vote may use a fresh tie decider (8), not a seat and outside the four-advisor cap.
   Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)
 
 - incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): loads this concept — required, when entry.

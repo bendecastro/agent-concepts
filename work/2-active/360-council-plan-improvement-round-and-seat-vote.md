@@ -137,7 +137,7 @@ Compare **pre-change text** vs proposed on H6–H8: expect old to fail H6.1's of
   - Blocked by: nothing. Stories: 1–3.
   - Done when a fresh independent reviewer approves the table after tracing changed votes, failed and late returns, both owner reply orders, old checkpoints and resume before/after each count.
   - Out of scope: implementation, executable model or self-approval.
-- [ ] Add the optional round to council plan creation
+- [x] Add the optional round to council plan creation
   - Blocked by: Review the state model. Stories: 1–3.
   - Done when the branch, scenario grades and relationship changes above are in place, an ordinary pick bypasses the new file, and a trace from split to fallback verification has one winner and one writer per artifact. Check generated views and `python3 scripts/lint.py`.
   - Out of scope: shared council changes, new roles, scripts, live launches, automatic adoption or additional rounds.
