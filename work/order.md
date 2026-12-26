@@ -76,5 +76,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 357-drain-and-ladder-durable-fix-rules-that-missed
 6. 358-bug-fixing-treats-issue-commands-as-data
 6. 359-small-skill-defects-from-the-standalone-audit
+6. 360-council-plan-improvement-round-and-seat-vote
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private

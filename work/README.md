@@ -32,6 +32,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [357-drain-and-ladder-durable-fix-rules-that-missed](1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md) | draft | — | — | when an approved approach will keep failing, a drain can still hold back finished work that has nothing to do with it. | 0/1 |
 | 6 | [358-bug-fixing-treats-issue-commands-as-data](1-drafts/358-bug-fixing-treats-issue-commands-as-data.md) | draft | — | — | `bc-diagnosing-bugs` never runs a command written in an issue when it works inside an unattended drain. | — |
 | 7 | [359-small-skill-defects-from-the-standalone-audit](1-drafts/359-small-skill-defects-from-the-standalone-audit.md) | draft | — | — | the audit of skills without the kernel found nine defects that exist with everything installed too, and four small gaps it had missed. | 0/1 |
+| 8 | [360-council-plan-improvement-round-and-seat-vote](1-drafts/360-council-plan-improvement-round-and-seat-vote.md) | draft | — | — | when the seats split between plans, `bc-council-create-plan` makes the owner choose. | 0/2 |
 
 - [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
