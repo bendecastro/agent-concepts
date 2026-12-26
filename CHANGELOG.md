@@ -9,6 +9,12 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-26
+
+### Added
+
+- `bc-council-create-plan`: when the advisors stay split on a plan, you can now ask them for one improvement round and a vote on it. Without your say-so they never decide for you. Tested in dry runs only.
+
 ### Changed
 
 - Agent kernel: when you ask for a result, the agent now looks for what causes the problem and checks whether the fix lasts. It still misses some duplicated pages, one-off data files and causes owned by another team. If you named a method that misses your goal, it still makes its case before editing. The kernel's size limit is 23 bytes lower.
@@ -18,8 +24,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.
 - `bc-wiki-maintain`: set `PROMOTION_MODEL` to choose the Pi model for vault promotion. Without it, the model and thinking level stay as they were.
 - Agent kernel: a question to you, in a reply or in a file, now also says whether work goes on or waits for your answer.
-- `bc-ready-to-done`: a builder's handoff now lists, for each new test, the break that made it fail, the command and the failing test.
-- `bc-design`: a redesign now starts by running the current screen with its user's real data and saving what it shows. If there is no real data, the agent asks whether the screen is still used before drawing. Captures that show private data stay out of commits.
+- `bc-ready-to-done`: a builder's handoff now lists, for each new test or changed assertion, the break that made it fail, the command and the failing test.
+- `bc-design`: a redesign now starts by running the current screen with its user's real data and saving what it shows, or uses the screenshot you gave it. If there is no real data, the agent asks whether the screen is still used before drawing. Captures that show private data stay out of commits.
 - `bc-council-create-plan`: the shared question log now marks each answer as the owner's own words or an accepted recommendation, without naming the advisor.
 - `bc-safe-runs`: the agent now asks for your yes, naming the company and the cost, before it first sends your code to another company's computers or adds paid capacity. A runner your instructions name for the project needs no new yes for the code.
 - `bc-safe-runs`: before more than four workers run at once, the agent now reads this computer's available memory and runs at most one worker per GiB, or four when it cannot read it, also when the tests run on other machines.
@@ -810,7 +816,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bendecastro/agent-concepts/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bendecastro/agent-concepts/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/bendecastro/agent-concepts/compare/v0.18.0...v0.19.0

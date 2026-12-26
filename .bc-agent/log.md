@@ -4092,3 +4092,6 @@ The fresh-install test compares every skill file after installing the checkout o
 
 ## [2026-12-26] implement | The test audit says what stays when a slow check moves
 Two of four wordings from an advisor council landed: name what still runs on every change with a product fault it must catch, and record when stages start, end and wait. The other two made no difference in three sample projects.
+
+## [2026-12-26] deploy | Prepare release 0.22.0
+Version, changelog and README pins moved to 0.22.0. The release audit is written alongside; tag and npm follow the stranger test.

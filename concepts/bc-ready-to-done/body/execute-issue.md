@@ -58,14 +58,14 @@ Before handoff:
 - ensure no file is staged and no unrelated artifact is present;
 - write requested validation evidence outside the project worktree.
 - include the Test levels record from the `bc-tdd` skill (section Test levels): non-empty L1, L2 and L3 lines when test-first applies, or `Test levels: not applicable: <reason>` otherwise. A full block remains valid. The short form does not replace targeted validation.
-- for each new test or changed assertion, list with your commands/results the break, its command and the test that failed on it: the failing run from before the code existed, if it failed for the reason in the test's name, otherwise a break of that rule in a disposable copy. No new tests, nothing to list. Why: a test that passes whatever the code does otherwise surfaces only at review and costs a rework round.
+- for each new test or changed assertion, list with your commands/results the break, its command and the test that failed on it: the failing run from before the code existed, if it failed for the reason in the test's name, otherwise a break of that rule in a disposable copy. No new test and no changed assertion, nothing to list. Why: a test that passes whatever the code does otherwise surfaces only at review and costs a rework round.
 - write any status line or log entry that summarizes test results (for example a concept's `test_status` or a `.bc-agent/log.md` line) last, copying each count from the results table and naming its unit ("2 of 3 runs", "5 of 5 checks in one run"), even when the packet supplies a draft. Why: summaries written ahead of their table claimed more than it showed in 4 of 10 items of one drain.
 
 Return:
 
 `READY_FOR_REVIEW #<n> <base-sha> <targeted-validation-summary>`
 
-Include the Test levels record, a compact changed-file list, criterion-to-evidence mapping, commands/results (with the break list for new tests), baseline delta, any fixable concern, and any one-line follow-ups. Do not include a long implementation narrative.
+Include the Test levels record, a compact changed-file list, criterion-to-evidence mapping, commands/results (with the break list), baseline delta, any fixable concern, and any one-line follow-ups. Do not include a long implementation narrative.
 
 ## Rework assignment
 
