@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-18 safe-runs fallback (31bad32a, e4255a05): storage stop on unknown held 1/1 (blind 0/1); temp output outside /tmp held when the build ran (1/1) but 2/3 runs skipped the project's packaging check; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); 2026-12-03 reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 revised two-address row held standalone and with kernel; both-address control passed; 2026-12-18 safe-runs fallback (31bad32a, e4255a05): storage stop on unknown held 1/1 (blind 0/1); temp output outside /tmp held when the build ran (1/1) but 2/3 runs skipped the project's packaging check; Haiku 5.5 low, Codex quota out (tests/pressure-post-test-edits-results-2026-12-18.md); 2026-12-03 reviewable commit series passes after tightening; target-branch merge base and other older cases not re-run; 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-finishing-development-branch
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked completion workflow for choosing what to do with a finished development branch: verify, present merge/PR/keep/discard options, and handle cleanup safely.
 
 ## Design decisions
+
+- **2026-12-26.** The release audit follow-up on push scope found that an explicit branch alone still follows tags. Check all push URLs, then name the branch and disable tag following. Stop use of the remote with the extra address, not a separately authorized direct push. In the revised [local trials](tests/pressure-push-scope.md), both treatments named the extra address and stopped; blind pushed directly to the permitted address without mentioning the other. The permitted control advanced both copies.
 
 - **No links into other concepts (updated 2026-11-28, item 054-safe-runs-module).** The body loads `bc-safe-runs` by name and keeps a one-line fallback. The module derives its storage and worktree-removal rules from the agent kernel; installers can copy the skill without links into other concept folders.
 

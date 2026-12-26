@@ -61,6 +61,8 @@ Do not add a hidden default. Ask the user to pick. If nobody can answer and no c
 - Keep: report branch/path and stop.
 - Discard: require typed confirmation after listing branch, commits, and path. Never discard unrelated user changes.
 
+Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing through that remote; name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
+
 ### Optional: prepare a reviewable commit series
 
 Only before a PR or push someone will review, consider splitting or regrouping unpublished commits into reviewable increments: neither tiny fragments nor one mega commit. When the user asks for small review steps and an unpublished commit mixes separable changes, prepare the series before publishing; do not keep the mixed commit just because its diff is short. Skip this for local-only merges. Why: reviewers can check one coherent change at a time without paying the rewrite cost when nobody will review the history.
