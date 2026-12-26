@@ -1444,6 +1444,16 @@ def external_snapshot(root: Path) -> dict[str, tuple[str, list[str]]]:
                     raise ValueError
                 yield entry
 
+    def check_extra(entry, parent):
+        if ITEM_NAME.match(entry.name):
+            raise ValueError
+        if entry.is_dir(follow_symlinks=False):
+            with external_directory(entry.name, parent) as folder:
+                for child in entries_at(folder):
+                    check_extra(child, folder)
+        elif not entry.is_file(follow_symlinks=False):
+            raise ValueError
+
     def scan(fd, status, archive=False):
         for entry in entries_at(fd):
             directory = entry.is_dir(follow_symlinks=False)
@@ -1493,7 +1503,7 @@ def external_snapshot(root: Path) -> dict[str, tuple[str, list[str]]]:
         supported = False
         for entry in entries_at(work):
             if entry.is_dir(follow_symlinks=False) and re.match(r"[0-9]+-", entry.name) and entry.name not in stages:
-                raise ValueError
+                check_extra(entry, work)
             if entry.name in stages:
                 supported = True
                 status = stages[entry.name]
@@ -1531,7 +1541,7 @@ class DependencyGraph:
         if key not in self.snapshots:
             try:
                 self.snapshots[key] = external_snapshot(self.roots[key])
-            except (KeyError, OSError, ValueError, StageError):
+            except (KeyError, OSError, ValueError, StageError, RecursionError):
                 self.offline.add(key)
                 self.snapshots[key] = None
         return self.snapshots[key]

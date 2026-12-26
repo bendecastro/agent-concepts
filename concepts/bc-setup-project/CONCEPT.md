@@ -16,6 +16,8 @@ User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible lay
 
 ## Design decisions
 
+- **Notes beside work stages (2026-12-26).** Rejecting every extra numbered folder hid real completions; ignoring one could hide a reopened copy. Both dependency queries now check names and file types without reading notes. Even dates can begin item names. The [JSON tests](tests/test_work_index_json.py) caught both blanket refusal and skipping the folder, and verified recovery after removing a suspect entry. With `test_visible_layout.py`: 416 passed, 10 skipped. The published clearance rule and the planning, delivery and sync checks stay the same.
+
 - **Installed paths (2026-12-25).** Migration accepts the planning page with or without the old
   pipeline link, not a loose prefix. `tests/test_teach_adapter.py` checks the maps against
   `bc-teach`’s hosting contract. Only the instruction source changed, not the marker or maps.

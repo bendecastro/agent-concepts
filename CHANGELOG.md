@@ -21,6 +21,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-setup-project`: cross-project waits and reverse impact now work beside numbered folders of notes, unless an entry could hide a work item or the scan cannot finish.
+
 - `bc-setup-project`: work estimates now include Pi sessions started by a subagent’s own subagents, at any depth.
 - The README’s install and removal commands list every public skill. The contributor installer’s `--skip` also skips a skill’s old names.
 - `bc-ready-to-done`: the publish check works where `python3` has no PyYAML: `uv` fetches it for that one read. Without `uv` it still says "ASK" and names the command to run.

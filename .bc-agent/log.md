@@ -4050,3 +4050,6 @@ Both copies of `work_spent.py` follow Pi parent files to a direct match. The reg
 
 ## [2026-12-26] implement | Install instructions match what installs
 Checked both README commands against the public skill list, corrected Pi and council instructions, and clarified guardrail timing and pressure-test gaps. The contributor installer skips old names with their skill and explains which links uninstall removes.
+
+## [2026-12-26] implement | Read registered projects beside numbered notes folders
+Both work index copies check extra folders without opening notes. Possible work items and incomplete scans still block clearance. JSON and visible-layout tests: 416 passed, 10 skipped.
