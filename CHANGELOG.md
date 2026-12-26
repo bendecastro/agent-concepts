@@ -23,6 +23,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-domain-modeling`, `bc-draft-to-ready` and `bc-teach`: decisions and glossary terms go into the project's existing records instead of a second set.
+- `bc-idea-to-draft`: with you away, ideas you already picked are still filed and the rest are only listed. The search for earlier work no longer needs the wiki helper.
+- `bc-draft-to-ready`: asking only for the next step, a preview or a local plan no longer creates issues. Ordinary planning still publishes in projects that use a tracker.
 - `bc-self-improve`: fixes to an installed skill now go to its editable source, a project rule or a report you can send, never to a copy the next update replaces.
 - `bc-executing-plans`: a project's instructions or completion workflow no longer count as your permission to push, open a PR or release. A push or PR written in the plan itself does, and asking for a PR includes pushing its branch.
 - `bc-safe-runs` and `bc-using-git-worktrees`: before removing a planning worktree with leftovers, the agent now checks that the saved patch can be used, and keeps the branch if it has moved.

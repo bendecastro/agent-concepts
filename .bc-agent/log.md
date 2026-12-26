@@ -4065,3 +4065,6 @@ Design briefs carry usable references, sync reviewers get the approvals, and del
 
 ## [2026-12-26] implement | Plan publishing and installed skill fixes
 Plan execution no longer takes a repository's instructions as a request to publish. Approved fixes to an installed skill go to a place the next update does not overwrite. Both were replayed without the kernel, with a local bare origin and a logging stand-in for the tracker.
+
+## [2026-12-26] implement | Planning scope and existing records
+Planning writes nothing to the tracker beyond what was asked and still publishes on an ordinary planning request. Intake files ideas already picked, leaves the rest uncommitted and searches without a working wiki helper. Decisions, rejections and the glossary use the project's existing records.

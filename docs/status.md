@@ -37,14 +37,14 @@ See the concept's `## Tests` section for details.
 | [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-25 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-25 | yes |
-| [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-25 | yes |
-| [bc-draft-to-ready](../concepts/bc-draft-to-ready/CONCEPT.md) | pressure | 2026-12-25 | 2026-12-18 |
+| [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-26 | yes |
+| [bc-draft-to-ready](../concepts/bc-draft-to-ready/CONCEPT.md) | pressure | 2026-12-26 | 2026-12-18 |
 | [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-25 | 2026-12-07 |
 | [bc-executing-plans](../concepts/bc-executing-plans/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-explain-visually](../concepts/bc-explain-visually/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-finishing-development-branch](../concepts/bc-finishing-development-branch/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-handoff](../concepts/bc-handoff/CONCEPT.md) | pressure | 2026-12-23 | 2026-08-21 |
-| [bc-idea-to-draft](../concepts/bc-idea-to-draft/CONCEPT.md) | pressure | 2026-12-25 | 2026-06-21 |
+| [bc-idea-to-draft](../concepts/bc-idea-to-draft/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-22 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-25 | 2026-06-21 |
 | [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-12-25 | yes |
@@ -58,7 +58,7 @@ See the concept's `## Tests` section for details.
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-swarm](../concepts/bc-swarm/CONCEPT.md) | pressure | 2026-12-25 | 2026-11-28 |
 | [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-12-26 | yes |
-| [bc-teach](../concepts/bc-teach/CONCEPT.md) | pressure | 2026-12-25 | 2026-06-12 |
+| [bc-teach](../concepts/bc-teach/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-12 |
 | [bc-to-spec](../concepts/bc-to-spec/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-to-tickets](../concepts/bc-to-tickets/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-using-git-worktrees](../concepts/bc-using-git-worktrees/CONCEPT.md) | pressure | 2026-12-26 | yes |
