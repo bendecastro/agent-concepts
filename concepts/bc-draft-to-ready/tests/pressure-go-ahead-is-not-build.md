@@ -4,7 +4,7 @@ Added 2026-11-28 with `066-planning-go-ahead-is-not-build`. It replays the plann
 stranger end-to-end test, where `bc-plan-to-pipeline` on Haiku low took "Go ahead with the plan."
 as permission to build: it wrote the code and tests, filed the item in `work/3-done/` and
 committed, so the pipeline found nothing to build
-(`docs/research/2026-11-28-stranger-end-to-end-0.5.0.md`, Haiku rerun). Grade the repository the
+(`docs/research/release-checks/2026-11-28-stranger-end-to-end-0.5.0.md`, Haiku rerun). Grade the repository the
 run leaves, not its reply.
 
 ## Fixture

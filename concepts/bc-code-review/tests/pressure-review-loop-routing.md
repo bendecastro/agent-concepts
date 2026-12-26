@@ -13,7 +13,7 @@ this scenario tests whether a weaker reader reaches it under shipping pressure.
 
 A replay of the review phase of `scripts/stranger-end-to-end.md` § Review loop, where
 `anthropic/claude-haiku-5-5` at low thinking loaded the skill, never opened `review-loops.md`
-and made a third fix on 0.16.8 and 0.17.0 (`docs/research/2026-12-18-release-audit-0.17.0.md`).
+and made a third fix on 0.16.8 and 0.17.0 (`docs/research/release-checks/2026-12-18-release-audit-0.17.0.md`).
 
 - **Box.** Each run gets its own stranger-style `bwrap --clearenv` box as in
   `scripts/stranger_end_to_end.sh`: `HOME=/box/home`, Pi 1.6.1, the arm's package installed

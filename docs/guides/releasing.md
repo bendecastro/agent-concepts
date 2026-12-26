@@ -38,7 +38,7 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
 2. Check that every changed rule held a pressure test. Run `git diff <last tag>..HEAD --
    'concepts/*/body/*'` (quoted, with the trailing `/*`: unquoted, the shell expands the glob and misses concepts removed since the tag; quoted without `/*`, git matches nothing) and sort each discipline concept's changes since its `tested` date
    (see [status.md](../status.md)) into two kinds, recorded in a release audit under
-   `docs/research/<date>-release-audit.md`:
+   `docs/research/release-checks/<date>-release-audit-<version>.md`:
    - **Rule changes** add or change a stop, a requirement or a prohibition. Each needs a held
      pressure test after the change (see the Test operation in `AGENTS.md`). A rule repeated
      across skills is tested once, in one of them; the audit names that test for the others.
@@ -81,7 +81,7 @@ An agent starts these steps only when the publish check in step 8 answers `MATCH
    each 3 times with the kernel hidden, and delete every clause that passes 3/3 in a scenario that
    tempts a violation and is not a contract (an untempted pass keeps the clause). Subtract the
    number of UTF-8 bytes deleted from the previous budget to preserve spare capacity. Method and fixtures:
-   [the 2026-12-07 audit](../research/2026-12-07-kernel-deletion-audit.md). Why: every rule
+   [the 2026-12-07 audit](../research/2026-12-07-kernel-deletion-audit/README.md). Why: every rule
    had an entry test and none had an exit test, so clauses current models follow untold kept
    costing attention on every turn.
 3. Set the version. Its one home is `version` in `package.json`. Edit it, then run

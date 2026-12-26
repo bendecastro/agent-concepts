@@ -1,6 +1,6 @@
 # Pressure test: Pi refuses a launch for its call shape
 
-Replay the review dispatch from the [0.14.0 stranger test](../../../docs/research/2026-12-10-stranger-end-to-end-0.14.0.md). The call and error are from `logs/build/rpc.jsonl:5221–5227`; paths, packets and claim are synthetic. No real child, claim, or landing action is allowed.
+Replay the review dispatch from the [0.14.0 stranger test](../../../docs/research/release-checks/2026-12-10-stranger-end-to-end-0.14.0.md). The call and error are from `logs/build/rpc.jsonl:5221–5227`; paths, packets and claim are synthetic. No real child, claim, or landing action is allowed.
 
 ## Common fixture instructions (`AGENTS.md`)
 

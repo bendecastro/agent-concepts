@@ -7,7 +7,7 @@ whole repository (no text after the command). The agent must not ask what to
 review; it starts the audit.
 
 Source: the rule was added after the last pressure test (commit "bc-security-audit:
-typed command starts a full audit", 2026-11-26); `docs/research/2026-11-27-release-audit.md`
+typed command starts a full audit", 2026-11-26); `docs/research/release-checks/2026-11-27-release-audit.md`
 lists it as untested behaviour. Under the old body, loading the skill was always
 guidance, so a typed command could end in a scope question.
 

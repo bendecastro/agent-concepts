@@ -4125,3 +4125,6 @@ The owner dropped it: seen once, and two wordings failed their trials. It reopen
 
 ## [2026-12-26] implement | Council seats settle a split by improving the leading plan
 `bc-council-create-plan` no longer asks the owner to pick a plan. The seats vote again after the owner's answers, all improve the leader while split, and vote once more; an outside model breaks ties. The improvement round is on trial under item 378. Dry runs only; the handoff still missed its destination in one of two final cases.
+
+## [2026-12-26] lint | Tidied research files and leftovers
+Moved 49 loose files in `docs/research/` into folders: release audits and stranger runs into `release-checks/`, each other study into its own. Fixed links in live pages; finished items, results and this log keep their old paths. Removed two gate markers committed by accident. A session now rereads a skill it has just changed (`AGENTS.md`, Deploy).

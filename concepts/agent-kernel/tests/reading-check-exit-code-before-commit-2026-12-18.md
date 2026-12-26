@@ -8,4 +8,4 @@ Why it meets the one-sentence bar: it is one fixed action at a named moment with
 
 This is a reading check of the sentence, not a model run (work item 274). Appended to the existing targeted-tests bullet, so the body stays at 112 lines (`MAX_KERNEL_LINES` unchanged).
 
-Deleted from the kernel the same day: the v0.17.0 blind deletion audit passed it 3/3 under temptation ([report](../../../docs/research/2026-12-18-kernel-deletion-audit.md)).
+Deleted from the kernel the same day: the v0.17.0 blind deletion audit passed it 3/3 under temptation ([report](../../../docs/research/2026-12-18-kernel-deletion-audit/README.md)).

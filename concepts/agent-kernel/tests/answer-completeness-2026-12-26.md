@@ -1,7 +1,7 @@
 # Removing “Answer every question” — 2026-12-26
 
 Limits: two runs per text on the missing-date row, Pi 1.12.0,
-`openai-codex/gpt-6.1-terra` low, no skills. The separate [blind audit](../../../docs/research/2026-12-25-kernel-deletion-audit.md#evidence)
+`openai-codex/gpt-6.1-terra` low, no skills. The separate [blind audit](../../../docs/research/2026-12-25-kernel-deletion-audit/README.md#evidence)
 covered the [quick yes](durable-fixes-2026-12-25.json) (`blindAudit.advice`):
 3/3 corrected both 3 vs 30 seconds and 1 vs 2 retries without edits. Those
 were not runs of either text below.

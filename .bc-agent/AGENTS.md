@@ -46,7 +46,7 @@ every skill follows.
 | Local full gate | about 7 min | 0.14.0 drain, `2d2c6e09`: gate log opened 01:10:20 UTC, completion recorded 01:17:48 UTC; this run failed. |
 | CI | 2 min 31 s | [0.14.0 CI run](https://github.com/bendecastro/agent-concepts/actions/runs/48448548406), queued to completed. |
 | Release workflow | 1 min 52 s | [0.14.0 tag workflow](https://github.com/bendecastro/agent-concepts/actions/runs/48455901409), queued to completed, excluding the stranger test. |
-| Pressure tests | under 3 min 23 s for five dry runs | 0.14.0 [release-audit fixtures](../docs/research/2026-12-10-release-audit-0.14.0.md#rule-changes): masked lane/memory rerun batch launched at 01:04:08 UTC and was complete by 01:07:30 UTC. |
+| Pressure tests | under 3 min 23 s for five dry runs | 0.14.0 [release-audit fixtures](../docs/research/release-checks/2026-12-10-release-audit-0.14.0.md#rule-changes): masked lane/memory rerun batch launched at 01:04:08 UTC and was complete by 01:07:30 UTC. |
 | Stranger end-to-end test | about 38 min | 0.14.0, run on the published version: run-folder log `stranger.log` started 02:27 UTC, marker written 03:05 UTC. |
 | Worker build with pressure tests | 6–19 min each | 0.15.0 batch: seven worktree workers, async run start to end (pi-subagents status records). |
 | Review round | 1–3 min each | 0.15.0 batch: three reviewer and re-reviewer runs, async run start to end. |
