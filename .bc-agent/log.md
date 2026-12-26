@@ -4041,3 +4041,6 @@ Landed in `fd938e0c` after one combined review (two rounds) and one full gate: 2
 
 ## [2026-12-25] test | Durable-fix texts load in fresh sessions
 Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain reviewer launches with its new sentences. OpenCode and Grok were not signed in; the maintainer accepted that, and item 349 is closed. The check is noted in draft 357.
+
+## [2026-12-26] implement | Council plan creation: delegate a split
+Item 360 adds one optional improvement and vote before drafting, with durable counts and independent verification. [Dry runs](../concepts/bc-council-create-plan/tests/results-2026-12-26.md) record attribution slips, fixture limits and rechecks. Live use pending.

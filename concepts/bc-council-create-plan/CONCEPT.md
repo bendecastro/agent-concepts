@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-25 on Terra low: labels for own words and accepted recommendations, H5d 2 of 2 runs and H1 2 of 2 runs on the final wording, old text 0 of 1 run of H5d (tests/results-2026-12-25.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: pass # 2026-12-26 split, recount and restart dry runs; misses and bounded rechecks in tests/results-2026-12-26.md; 2026-12-25 on Terra low: labels for own words and accepted recommendations, H5d 2 of 2 runs and H1 2 of 2 runs on the final wording, old text 0 of 1 run of H5d (tests/results-2026-12-25.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Council plan creation
@@ -20,7 +20,7 @@ Item 360-council-plan-improvement-round-and-seat-vote records the owner’s deci
 
 ## Tests
 
-[Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md) and [the log labels](tests/results-2026-12-25.md). Every creation row held twice on 2026-12-24; six carry over from the set before the last wording change, which does not apply to them. First real council remains the live test. Deployed 2026-12-24 through `scripts/deploy-local-skills.py`; it runs only on Pi.
+[Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md) and [the log labels](tests/results-2026-12-25.md). Every creation row held twice on 2026-12-24; six carry over from the set before the last wording change, which does not apply to them. [Split, recount and restart results](tests/results-2026-12-26.md) include the independent misses and fixture limits. First real use of the optional round remains its live test. Deployed 2026-12-24 through `scripts/deploy-local-skills.py`; it runs only on Pi.
 
 ## Standalone use
 
