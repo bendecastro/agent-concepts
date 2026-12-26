@@ -4053,3 +4053,5 @@ Checked both README commands against the public skill list, corrected Pi and cou
 
 ## [2026-12-26] implement | Safety checks fail when they should
 Relationship regeneration refuses linked paths before changing files. The staged privacy check, fresh-checkout lint, release evidence and missing-skill probe no longer accept the broken inputs from the repository report. The generated status page explains failed as well as unrun checks.
+## [2026-12-26] implement | Read registered projects beside numbered notes folders
+Both work index copies check extra folders without opening notes. Possible work items and incomplete scans still block clearance. JSON and visible-layout tests: 416 passed, 10 skipped.
