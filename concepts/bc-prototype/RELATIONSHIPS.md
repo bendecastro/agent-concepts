@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-draft-to-ready` — optional, when after scaffolded filing without the shared filer, if the planner is installed.
+  The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned.
+  Source: [body/SKILL.md](body/SKILL.md#handoff-to-the-bc-loop)
+
 - loads `bc-file-findings` — optional, when the verdict becomes project work.
   Shared rules locate the project's findings home, wait for the pick, and file durable drafts with next actions. The caller supplies Kind, Source and contents; any explicit scaffolded fallback retains its own numbering, index checks and planning requirements.
   Source: [body/SKILL.md](body/SKILL.md#handoff-to-the-bc-loop)

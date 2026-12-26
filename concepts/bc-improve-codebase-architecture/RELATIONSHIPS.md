@@ -20,7 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-draft-to-ready` — optional, when after scaffolded filing when planning follows.
-  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [body/SKILL.md](body/SKILL.md#4-record-every-finding)
 
 - loads `bc-file-findings` — required, when after the owner picks findings.

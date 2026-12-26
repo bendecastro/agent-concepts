@@ -1242,7 +1242,16 @@
       "required": false,
       "when": "after scaffolded filing when planning follows",
       "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding",
-      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
+      "reason": "Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "bc-draft-to-ready",
+      "relation": "hands_off",
+      "required": false,
+      "when": "after scaffolded filing without the shared filer, if the planner is installed",
+      "source": "concepts/bc-prototype/body/SKILL.md#handoff-to-the-bc-loop",
+      "reason": "The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned."
     },
     {
       "from": "bc-find-bugs",

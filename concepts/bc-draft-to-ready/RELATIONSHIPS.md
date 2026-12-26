@@ -122,8 +122,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#unattended-reads)
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing when planning follows.
-  Shared filing normally plans directly after the drafts, and the scaffolded fallback still plans directly. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
+  Shared filing normally plans directly after the drafts, and the scaffolded fallback plans directly when the planner is installed. Either handoff passes settled grilling answers; bc-council-improve-architecture borrows this filing route.
   Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#4-record-every-finding)
+
+- incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing without the shared filer, if the planner is installed.
+  The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned.
+  Source: [bc-prototype/body/SKILL.md](../bc-prototype/body/SKILL.md#handoff-to-the-bc-loop)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Skips an issue linked to work-shelved or work-drafts instead of running the interactive planner; issue labels do not bypass the item's readiness.

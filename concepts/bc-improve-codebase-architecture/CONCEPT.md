@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 item 321 F6: the proposed § 3 design-twice caller held home 1 of 2 runs twice and was cut; body unchanged (tests/pressure-twice-results-2026-12-21.md). 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-draft-to-ready/tests/pressure-trim-entry-results-2026-12-08.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-22
+test_status: partial # 2026-12-26: missing planner reading check (tests/reading-missing-planner.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 item 321 F6: the proposed § 3 design-twice caller held home 1 of 2 runs twice and was cut; body unchanged (tests/pressure-twice-results-2026-12-21.md). 2026-12-10: both report-format fixtures pass (see Tests); legacy load and bare chat report PASS (tests/pressure-legacy-report-surface-2026-12-10.md); 2026-12-08 entry trim: strict default bound and no legacy load with a table PASS 3/3 each on Terra low (tests/pressure-trim-entry-results-2026-12-08.md); Kind line rides on the bc-setup-project placement rule (tested 2026-11-24); this skill's Kind line not run; 2026-12-08 C1 producer handoff filed and planned from the settled review but combined the filing and planning commits (../bc-draft-to-ready/tests/pressure-trim-entry-results-2026-12-08.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-26
 deployed: 2026-06-21
 ---
 # Concept: bc-improve-codebase-architecture
@@ -90,3 +90,7 @@ The 2026-11-12 visible-layout change is **not yet pressure-tested**: the routing
 - Claude Code: `~/.claude/skills/bc-improve-codebase-architecture` → relative symlink to `body/` (deployed 2026-06-21).
 - Pi: `~/.agents/skills/bc-improve-codebase-architecture` and `~/.pi/agent/skills/bc-improve-codebase-architecture` → relative symlinks to `body/` (deployed 2026-06-21).
 - Other harnesses: manual bootstrap until tested.
+
+## Standalone use
+
+2026-12-26 · When filing without `bc-file-findings`, match its missing-planner fallback: a checked draft preserves the decision, but is not a plan. [Reading check](tests/reading-missing-planner.md).
