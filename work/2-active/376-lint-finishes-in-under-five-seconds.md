@@ -68,4 +68,8 @@ Observed 2026-12-26 at `db7426f4`. Report: `2026-12-26-repo-report-and-release-0
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Implemented the per-file literal filter and moved relative path calculation out of the line loop. The ordered-match property failed when special-letter handling or regex fallback was removed. All four targeted files passed (85 tests and 4 subtests in 17.26 s), including the staged hit hidden by clean working bytes.
+
+With the work index regenerated, stdout, stderr and exit code matched the base with the configured list, without a list and in all four planted states (15, 15, 2 and 2 hits; exits 1, 1, 0 and 1). The two error runs changed the overlapping winner as expected.
+
+Only quiet timing remains open. Python 3.14.10, 121 entries, base → candidate seconds (one-minute load before → after): 10.908 → 5.725 (3.50 → 3.83), 7.379 → 3.954 (3.83 → 3.55), 9.068 → 3.418 (3.55 → 3.58). Median ratio 1.905, one candidate over 5 s. A profile still put personal terms first (4.321 of 10.319 s). After profiling: 6.262 → 7.077 (3.34 → 3.29), 5.713 → 4.620 (3.29 → 3.09), 6.476 → 6.365 (3.09 → 3.23). Median ratio 1.017. Neither set meets both targets.

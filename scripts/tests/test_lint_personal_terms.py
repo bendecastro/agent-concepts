@@ -2,6 +2,7 @@
 
 import importlib.util
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -148,6 +149,36 @@ class PersonalTermsTests(unittest.TestCase):
         self.assertIn("log.md:2", issues[0].message)
         self.assertIn("FakeHost", issues[0].message)
         self.assertNotIn("secretthing", issues[0].message)
+
+    def test_ordered_matches_equal_full_scan(self):
+        self.track("a.md", "")
+        terms = st.sampled_from(("Fake", "fake-42", "a+b", "~/path", "i", "s", "k", "café", "�",
+                                 "re:^fake-[0-9]+$", "re:fake-[0-9]", "re:(ab)"))
+        chunks = st.sampled_from(("FAKE", "fake-42", "a+b", "~/Path", "CAFÉ", "ab", "İ", "ı", "ſ", "K",
+                                  "_", "é", "0", ".", " ", "\n", "\r", "\u2028")).map(str.encode)
+
+        @given(st.lists(terms, min_size=1, max_size=8),
+               st.lists(chunks | st.binary(max_size=4), max_size=20).map(b"".join))
+        @example(["i"], "İ".encode())
+        @example(["i"], "ı".encode())
+        @example(["s"], "ſ".encode())
+        @example(["k"], "K".encode())
+        @example(["Fake", "fake-42", "re:fake-[0-9]+"], b"FAKE-42 fake-42")
+        @example(["absent", "re:^fake-[0-9]+$"], b"first\nfake-42")
+        @example(["absent", "café", "�"], b"\xff CAF\xc3\x89")
+        @example(["a+b"], b"\xff A+B")
+        @example(["absent"], b"clean")
+        def compare(entries, data):
+            self.deny("\n".join(entries))
+            (self.repo / "a.md").write_bytes(data)
+            alternatives = [t[3:] if t.startswith("re:") else re.escape(t) for t in entries]
+            pattern = re.compile(r"(?<!\w)(?:" + "|".join(alternatives) + r")(?!\w)", re.IGNORECASE)
+            lines = [] if b"\0" in data else data.decode(errors="replace").splitlines()
+            expected = [("ERROR", f"personal term in a.md:{n}: {m.group()!r}")
+                        for n, line in enumerate(lines, 1) for m in pattern.finditer(line)]
+            self.assertEqual([(i.severity, i.message) for i in self.check()], expected)
+
+        compare()
 
     def test_word_boundaries(self):
         self.deny("fakehost\n~/Fake\n$HOME/Fake\n")
