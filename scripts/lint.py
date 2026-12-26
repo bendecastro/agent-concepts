@@ -534,8 +534,8 @@ def render_status_doc() -> str:
     lines += [f"## Deployed with a known gap ({len(gaps)})", ""]
     if gaps:
         lines += [
-            "Passing overall, but each names a check that was never run or a target never",
-            "tested. See the concept's `## Tests` section for what is missing.",
+            "`partial` means at least one check failed or was never run.",
+            "See the concept's `## Tests` section for details.",
             "",
             "| concept | kind | tested | deployed |",
             "|---|---|---|---|",
