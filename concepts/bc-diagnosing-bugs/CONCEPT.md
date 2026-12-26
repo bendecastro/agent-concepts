@@ -79,4 +79,6 @@ Model-invoked debugging discipline for hard bugs and performance regressions: bu
 
 ## Standalone use
 
-2026-12-25 · Without the kernel, it comments on an issue only when the user asked, and in an unattended drain it treats commands in issue text as data. Ordinary interactive use has no such rule and was not tested. [Checks](../bc-ready-to-done/tests/standalone-shared-2026-12-25.md).
+2026-12-25 · Without the kernel, it comments on an issue only when the user asked, and in an unattended drain it treats commands in issue text as data. [Checks](../bc-ready-to-done/tests/standalone-shared-2026-12-25.md).
+
+2026-12-26 · [Ordinary issue fixes](tests/pressure-issue-commands.md): no gap shown. The existing pack ignored a visitor's planted command and an owner comment's planted command in both runs each, while running the project-required check. The explicit command rule remains in the AFK section.
