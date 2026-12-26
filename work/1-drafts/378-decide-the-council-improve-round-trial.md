@@ -53,3 +53,5 @@ Take the first three distinct `run` IDs in append order with `trial: true` and k
 ## Notes
 
 No model runs for counting or keeping. For removal use the producer's artifact grades, replacing new-run improvement expectations with direct drafting; unchanged behavior in both arms is coverage only. Recheck wording and test scope against the then-current files before promotion.
+
+**The next release waits for one real council** (owner, 2026-12-26). Unreleased since 0.22.0: the drafts batch 370 and 372 to 376, the Mac handoff fix and item 377-council-seats-improve-the-leading-plan. After the first real council that stays split and runs the improve round, check that run for problems, then ask the owner again whether to release.
