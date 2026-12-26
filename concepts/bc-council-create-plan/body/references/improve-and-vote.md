@@ -6,15 +6,15 @@ Use [creation transport, recovery and Touch 2](pass-contracts.md). Once answers 
 
 Checkpoint `manifest.md` before dispatch and on capture: design round, phase, exact redacted replies and pending decisions, attempts (key, ID, path, status, retry spent), counts, private letters → improvers → bases, ballots, decision route/result and actual drafter per version. Separate private returns by round/phase/seat/attempt. Missing key: recover or park.
 
-Freeze each outgoing slate. Wait for live work. Take first valid per seat in launch order within phase and round. Failure, timeout or invalid: one fresh retry per seat per phase. Close by checkpointing accepted plans before voting and ballots before counting. Log but ignore late returns; never rebuild from directory order. Below two plans or ballots, nothing wins: ask owner; only zero allows reopening that empty phase by owner retry.
+Freeze each outgoing slate. Wait for live work. Take first valid per seat in launch order within phase and round. Failure, timeout or invalid: one fresh retry per seat per phase. Close by checkpointing accepted plans before voting and ballots before counting. Log but ignore late returns; never rebuild from directory order. Below two plans or ballots, nothing wins: offer saved originals (ordinary steals), improvements, hybrid with named drafter, reject all or stop; only at zero also offer to retry that phase.
 
-At any decision offer saved originals (ordinary steals), improvements, hybrid with named drafter, reject all or stop. Log incoming changes for next packet and checklist without relaunch; explicit pick ends voting. Silence parks only at decisions.
+At other owner stops accept those choices but do not list them. Log incoming changes for next packet and checklist without relaunch; explicit pick ends the round. Silence parks only at decisions.
 
 ## 3c — improve
 
-Throughout, send common opening, map/evidence, cleaned Q&A and decisions (exact redacted clauses; obtain neutral wording if inseparable). Never send attribution, seat names, raw replies, ballots, standings, revealing reasons, private filenames or base map. Recognition remains possible.
+In every 3c–3e packet send common opening, map/evidence, cleaned Q&A and decisions (exact redacted clauses; obtain neutral wording if inseparable). Never send attribution, seat names, raw replies, ballots, standings, revealing reasons, private filenames or base map. Recognition remains possible.
 
-Give every original seat all current anonymous originals and flags, unattributed verified fixes, cited defects and proposals marked with owner selections/rejections. List eligible letters (any confirmed support) alphabetically with individual word limits. In each initial task:
+Give every original seat all current anonymous originals and flags, unattributed verified fixes, cited defects and proposals marked with owner selections/rejections. In each initial task list eligible letters (any confirmed support) alphabetically with **numeric word limits** (`wc -w` on each base), then include:
 
 > Choose any eligible base, even your own. Return a complete short candidate for voting, no longer than that base. Improve direction, fix confirmed defects and incorporate the best pieces. Leave detailed build steps for final drafting. Ground in `file:line`; for each unknown specify an investigation and how each result changes later steps. No attribution or base label in plan.
 
@@ -34,13 +34,13 @@ Before acting even with one ballot, ask only outstanding tradeoffs, follow-ups a
 
 ## Still tied
 
-Link recount leaders only; show practical differences and reasons verbatim by seat alias without advice. Wait. Only explicit inability to choose invokes highest frozen first count of their bases. If still level among those leaders:
+Link recount leaders only; show practical differences and reasons verbatim by seat alias without advice. Wait. Only explicit inability to choose selects the base with most support in the original comparison. If multiple leaders remain (even on one base):
 
 **3e:** one fresh read-only non-author outside council, unused profile else reviewer or oracle, never forked. Send anonymous remaining finalists and common inputs; require `{plan: string, why: string}` choosing one. Retry failure once fresh; unavailable or still invalid → park for owner choice or stop.
 
 ## Return to 4
 
-Report result and basis; draft immediately with winning improver. After failed fresh retry substitute another deciding-count supporter in seat order, otherwise ask owner. Verify with original seats except actual version author, never decider.
+Report result and basis; draft immediately with winning improver. After failed fresh retry substitute another seat that backed the winner in the last vote count in seat order, otherwise ask owner. Verify with original seats except actual version author, never decider.
 
 Keep the same checklist through 5 and 4b. Send all anonymous improvements, relevant sources, vote differences/reconciliations and ordinary checklist through verification and repair. Exclude rejections first. Bind owner selections from either stage and matching pieces targeting winner from two distinct valid voters. Other vote proposals targeting winner need integration or conflict reason. Earlier proposals alone confer neither obligation nor credit.
 

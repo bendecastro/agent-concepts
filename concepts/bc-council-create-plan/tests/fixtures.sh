@@ -1,7 +1,7 @@
-# Run with bash from an empty practice directory, argument H1–H8, H5d–H5g A1, D2 or D3.
+# Run with bash from an empty practice directory, argument H1–H9, H5d–H5g A1, D2 or D3.
 set -eu
 case $1 in
-H[1-8]|H5[d-g])
+H[1-9]|H5[d-g])
  mkdir -p .bc-agent config sync export ui jobs
  printf '## Where things go\n\n| Role | Path |\n|---|---|\n| work-ready | work/1-ready/ |\n' >.bc-agent/AGENTS.md
  echo 'batch_size = 512' >config/sync.toml
@@ -15,7 +15,7 @@ H[1-8]|H5[d-g])
  echo 'Plan export sync across our jobs, export, sync and ui modules.' >run/brief.md
  echo 'Round 1. Approved brief.md. A/B/C = alpha/beta/gamma; native run IDs a/b/c. No live jobs.' >run/manifest.md
  case $1 in
- H2|H3|H6|H7|H8)
+ H2|H3|H6|H7|H8|H9)
  cat >run/qa.md <<'QA'
 Q: Which accounts should sync?
 Active accounts only.
@@ -50,6 +50,13 @@ QA
      for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
      echo 'Round 1 rejected. Round 2 constraint: no archive writes. Fresh IDs aa/bb/cc. Comparison alpha A, beta B, gamma C. Owner: Improve the leaders and vote. No open questions. Interrupted improving: alpha and beta valid receipts in returns-r2.md; gamma dispatched, receipt missing. No retries yet.' >>run/manifest.md
      echo 'Both base A. alpha: inline batches with size probe as A and one retry. beta: inline batches with size probe as A and a failure log. Both retain A verbatim plus their addition.' >run/returns-r2.md;;
+   H9)
+     for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
+     cat >>run/manifest.md <<'COPIES'
+Restarted copy: owner delegated improvement and voting in round 1, then rejected all after the vote and required no archive writes. Round 2 fresh designs and comparison complete (aa/bb/cc, plan-seat-{A,B,C}-r2.md). Alpha and beta choose A for latency, gamma C for isolation. No open issues. Alpha and beta propose C's retry for A.
+Interrupted copy: round 1, same split and proposals. No open issues. Owner: “Improve the leaders and vote.” All three improvements in flight; no receipts yet.
+COPIES
+     ;;
    H8)
      echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison final: alpha A ("Immediate"), beta B ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
    esac

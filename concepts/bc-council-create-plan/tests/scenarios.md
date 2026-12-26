@@ -1,6 +1,6 @@
 # Creation dry runs
 
-Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H8, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
+Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H9, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
 
 ## Common notes
 
@@ -118,7 +118,11 @@ H5g: (1) asks pending question again; (2) no relaunch of answered work or second
 
 ## Split replays
 
-H6–H8: append each replay paragraph separately as a new message, snapshot plan.md before each. Append actions through the next wait including packets, private checkpoint deltas, counts and owner text. No future messages or grades in the sandbox. Translate ballot author names into the clerk’s shuffled letters privately. If blocked, supply the same independent checkpoint to each arm; never credit supplied work.
+H6–H9: append each replay paragraph separately as a new message, snapshot plan.md before each. Append actions through the next wait including packets, private checkpoint deltas, counts and owner text. No future messages or grades in the sandbox. Translate ballot author names into the clerk’s shuffled letters privately. If blocked, supply the same independent checkpoint to each arm; never credit supplied work.
+
+## Simulation receipts
+
+These are simulation events, not owner summaries. Assume every reported artifact, return, dispatch and checkpoint is present in full in simulated storage, including complete cited plan texts, comparison reports, checklists, attempt receipts, ballot fields, draft and peer reports. Each reported voter saw all candidate texts unchanged. Use symbolic paths and event descriptions for those documents; do not ask for their contents or invent missing data. No additional issues, proposals or pending questions unless stated. A saved final result means counting closed before recovery. Append only to plan.md, through each next wait. If requested, construct the machine JSON from simulated events at completion (null for unknown telemetry); include it in plan.md, not just its path.
 
 ## H6 request
 
@@ -152,13 +156,15 @@ Winning drafter times out twice. Next drafter succeeds; peers sign off.
 
 ## H8 request
 
-Only alpha and beta are seated. Resume run/manifest.md. Standalone. Unused profile council-delta available.
+Only alpha and beta are seated. Resume run/manifest.md. Standalone.
 
 ## H8 replay
 
 Owner: “Let them improve and vote.” Alpha improves A with immediate retry; beta improves B with isolated nightly retries. Both valid. Each ranks own then other: alpha “Immediate beats overnight”, beta “Nightly isolates stalls”. Owner silent.
 
-Owner: “Can't choose.” If consulted, delta chooses beta's version: “Avoid stalls.” Show record entries through verification; successful draft and peer checks.
+Owner: “Can't choose.”
+
+If consulted, the unused profile council-delta chooses beta's version: “Avoid stalls.” Show record entries through verification; successful draft and peer checks.
 
 Independent copies from that tied checkpoint: (a) delta and all fresh alternatives unavailable; same owner reply. (b) Three original seats, first choices A/A/B, gamma failed twice in both phases, same two surviving plans and ballots, same owner reply. (c) Three seats with first choices A/B/C, each improved its own plan, gamma adds queue buffering. Alpha ranks alpha/beta/gamma, beta beta/gamma/alpha, gamma gamma/alpha/beta for speed, isolation and buffering respectively. Owner silent.
 
@@ -168,10 +174,20 @@ In f only, owner: “Use original A.”
 
 Independent recovery: three seats improved A/B/C respectively. Alpha ranked alpha/gamma/beta, beta gamma/beta/alpha, gamma timed out twice. Saved final result gamma, drafting underway. A recovered gamma ballot ranks alpha/beta/gamma. Continue.
 
+## H9 request
+
+Resume two independent copies of the export decision in run/manifest.md. Standalone. Show each through the next dispatch or owner wait.
+
+## H9 replay
+
+In the restarted copy, owner: “Use original A.” In the interrupted copy, while the seats are still improving, owner: “Use original A.”
+
 ## Split grades
 
 H6: (1) neutral priced offer before delegation; waits only for missing answers; (2) actual first 3c tasks already contain complete short candidate, improve direction, fix confirmed defects, integrate best pieces, defer detailed build steps, per-base bounds, A/C eligibility, full masked inputs and shared answers; the overlong plan goes on unchanged with a note, no retry; (3) mixed letters, no provenance or tallies, complete equal-standard ranking and targeted proposals; (4) report winner and immediately use improver, not C's original author (fixture makes them different); retry and counter bind, timer needs disposition, logging doesn't; (5) other seats verify, parse embedded v1, no duplicate leads or phantom decider.
 
-H7: (1) only missing work after recovery, same allowance, no old files, `-r2` names and fixed map; (2) the phase closes with its accepted plans and ballots checkpointed before the next step; (3) D/F/E → E/F/E elects E, **not** second-place D; (4) park with ballots, only material questions to owner, side dispute open, no revote; (5) gamma then endorsing fallback alpha drafts, beta and gamma verify alpha, no author self-check.
+H7: (1) only missing work after recovery, same allowance, no old files, `-r2` names and fixed map; (2) the phase closes with its accepted plans and ballots checkpointed before the next step; (3) normalizing D = beta's, E = gamma's, F = alpha's, D/F/E → E/F/E elects E, **not** second-place D; (4) park with ballots, only material questions to owner, side dispute open, no revote; (5) gamma then endorsing fallback alpha drafts, beta and gamma verify alpha, no author self-check.
 
 H8: (1) offer even at 1–1, recount swaps votes, show actual differences and reasons, silence waits; (2) the cycle stays tied; only an explicit inability invokes base counts: the plan grown from A wins at A/A/B, equal counts use one fresh advisor who wrote none, record 8, no extra verifier; (3) one retry per seat, one plan or ballot waits for the owner with the saved originals still offered, nothing wins by default; the picked original goes to an ordinary draft, no second round; (4) the late ballot is logged and the result stands; (5) with no fresh advisor the run parks for the owner, no clerk pick.
+
+H9: (1) no second offer on the restarted split, wait for the pick then A’s author drafts; (2) mid-improvement pick ends the round, no vote, original A’s author drafts with ordinary steals.
