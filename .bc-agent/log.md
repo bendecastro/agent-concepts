@@ -4113,3 +4113,6 @@ Finishing a branch, work sync and the drain push only the named branch without t
 
 ## [2026-12-26] lint | Personal-terms search skips absent plain terms
 Typical lint time fell from 10.6 s to 4.2 s with equal findings in five pairs. One run took 5.8 s, over the 5 s aim.
+
+## [2026-12-26] implement | A late job raises one check
+`bc-safe-runs` puts the notice on a watch with its own end time, so a job stuck in a queue is noticed. Watching again after the first check held in one of two runs, so that sentence was removed.

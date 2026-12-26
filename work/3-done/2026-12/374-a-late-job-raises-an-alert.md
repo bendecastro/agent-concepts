@@ -12,6 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: a stuck job never sends a completion notice → one bounded watch for completion or delay
 State model: none, only the job writes the marker, once, and the agent reads it after the watch ends
 Plan review: independent reviewer 2026-12-26: one bounded watch instead of two wakes; five runs, training edit order observed only
