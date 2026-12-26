@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when publishing a spec.
+  A request for the parent does not authorize implementation issues. Name the next skills without starting them.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - hands off to `bc-draft-to-ready` — optional, when creating implementation slices.
   The next workflow owns execution, not this skill.
   Source: [body/SKILL.md](body/SKILL.md)

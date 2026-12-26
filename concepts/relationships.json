@@ -38,6 +38,15 @@
       "reason": "Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested."
     },
     {
+      "from": "bc-to-spec",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing a spec",
+      "source": "concepts/bc-to-spec/CONCEPT.md#standalone-use",
+      "reason": "A request for the parent does not authorize implementation issues. Name the next skills without starting them."
+    },
+    {
       "from": "bc-diagnosing-bugs",
       "to": "agent-kernel",
       "relation": "adapts",

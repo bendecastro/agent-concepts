@@ -81,6 +81,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   File the takeaway without claiming a discussion.
   Source: [bc-teach/CONCEPT.md](../bc-teach/CONCEPT.md#standalone-use)
 
+- incoming from [bc-to-spec](../bc-to-spec/RELATIONSHIPS.md): adapts this concept — optional, when publishing a spec.
+  A request for the parent does not authorize implementation issues. Name the next skills without starting them.
+  Source: [bc-to-spec/CONCEPT.md](../bc-to-spec/CONCEPT.md#standalone-use)
+
 - incoming from [bc-to-tickets](../bc-to-tickets/RELATIONSHIPS.md): adapts this concept — optional, when publishing ticket slices.
   Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested.
   Source: [bc-to-tickets/CONCEPT.md](../bc-to-tickets/CONCEPT.md#standalone-use)
