@@ -13,6 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: avoid reporting a test that cannot fail as proof → qualify one example, reuse an independent reader
 State model: none, the change judges evidence in one review; it writes no model, status or shared record
 Rounds: 0 blocking reviews, 1 replans

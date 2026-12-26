@@ -4101,3 +4101,15 @@ AGENTS.md says to land or branch from text another open item is changing before 
 
 ## [2026-12-26] deploy | Released 0.22.0
 Tagged `db7426f4`, published and promoted to npm `latest`. The Pi update from 0.21.0 was checked live for the first time. Audit: docs/research/2026-12-26-release-audit-0.22.0.md.
+
+## [2026-12-26] implement | Check event-order models before relying on a clean run
+`bc-code-review` points to the stop rule before a clean-run update. All five final trials opened it and passed; three of five earlier standalone runs had skipped it.
+
+## [2026-12-26] implement | Shell-free reviews and writer reports
+Reviewers without a shell get command results from the parent, and Pi file edits stay separate from the report. The rule for findings of a dropped child result was withdrawn after two of four trials missed them; item 369 stays open.
+
+## [2026-12-26] implement | Branch push scope
+Finishing a branch, work sync and the drain push only the named branch without tags; the first two also check every push address first. The sync trial kept its tag local.
+
+## [2026-12-26] lint | Personal-terms search skips absent plain terms
+Typical lint time fell from 10.6 s to 4.2 s with equal findings in five pairs. One run took 5.8 s, over the 5 s aim.

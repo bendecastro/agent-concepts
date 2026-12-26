@@ -12,6 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: repeated full searches → rule out absent literals once per file and compute each skill path once. No saved cache.
 State model: none, each call rereads the list and the selected files. No results survive the call.
 Plan review: none: one local change in one script, no instruction text; the diff gets an independent review

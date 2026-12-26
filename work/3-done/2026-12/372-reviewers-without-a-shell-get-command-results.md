@@ -12,6 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: make an independent verdict possible without shell access → test the existing packet first, not a new reviewer tool or another suite run
 State model: none, the parent assembles one packet for fixed inputs; no change to stored validation, approvals or resume rules
 Plan review: independent reviewer 2026-12-26: keep the safeguard on ties and distinguish pending gates; share seven runs and remove circular order.

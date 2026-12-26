@@ -12,6 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: keep requested edits when the harness names a report → clarify the existing writer packet and Pi switch, not another output channel
 State model: none, one launch decision on an existing binding; the checkpoint writer, files, handoff format and recovery order stay the same
 Plan review: independent reviewer 2026-12-26: disable binding for file edits and test one writer plus reply capture; share seven runs and remove circular order.

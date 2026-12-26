@@ -12,6 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Weight: an approved branch can carry other refs or reach another address → an address check and an exact push command at the two ordinary push steps, no new checker
 State model: none, check each invocation afresh; no saved approval or change to Git's ref update protocol
 Plan review: independent reviewer 2026-12-26: check addresses and narrow the command instead of previewing; six runs and a drain flag reading check
