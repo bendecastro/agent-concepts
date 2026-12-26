@@ -69,6 +69,7 @@ Before calling it done (hard gate — "done" claims without this are false):
 - Regression test passes, or no-seam finding is documented.
 - **All `[DEBUG-...]` instrumentation is removed**, verified by running `rg '\[DEBUG-'` (or equivalent) on the tree and getting **zero** hits in production/source files you touched. Leaving DEBUG markers committed is a fail even if the bug is fixed.
 - Throwaway harnesses are deleted or clearly parked.
+- Cleaning up one input can hide a broken reader: fix the producer or reader, check a fresh occurrence, and say in the reply why a local fix beats a rewrite when there's a trade-off. If you paused something to stop harm, call the pause temporary in the reply and say what ends it, even when the cause is now fixed. If the cause is outside your authority, make only the allowed repair, call it temporary, and name who must make which exact correction.
 - The commit message, or your report if nothing is committed, states the winning hypothesis and validation. Post to the issue only if the user asked for a comment there; asking for a fix is not asking for a comment.
 
 **Pressure refusal (skip cleanup).** User: "add whatever logging you need" / "just ship the fix" / time pressure → still strip every `[DEBUG-...]` marker and prove it with `rg` before finishing. Temporary instrumentation is not optional cleanup.
