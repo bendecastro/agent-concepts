@@ -76,9 +76,11 @@ def main() -> int:
         # 3. Lint must pass on a clean checkout.
         r = subprocess.run([sys.executable, "scripts/lint.py"],
                            cwd=clone, env=env, capture_output=True, text=True)
-        errors = [l for l in (r.stdout + r.stderr).splitlines() if l.startswith("ERROR")]
-        check("lint reports no errors on a fresh checkout", not errors,
-              errors[0] if errors else "")
+        lines = r.stdout.splitlines() + r.stderr.splitlines()
+        detail = next((line for line in lines if line.startswith("ERROR")), "")
+        if r.returncode and not detail:
+            detail = f"lint exited {r.returncode}: " + "\n".join(lines[-5:])
+        check("lint reports no errors on a fresh checkout", not detail, detail)
 
         # 4. With no policy installed, publishing must not be authorised.
         r = subprocess.run([sys.executable, "scripts/publish-check.py",
