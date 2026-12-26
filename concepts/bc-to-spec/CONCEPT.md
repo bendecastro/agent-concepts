@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26: standalone tracker checks and failed confirmation rewrites (tests/pressure-tracker-permission.md); earlier Haiku miss (tests/pressure-post-test-edits-results-2026-12-18.md)
+test_status: pass # 2026-12-26: test seam confirmation with and without kernel, draft, accepted seams and waiver (tests/pressure-tracker-permission.md)
 tested: 2026-12-26
 deployed: yes
 ---
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked orchestrator that turns the current conversation + codebase understanding into the project’s PRD-format spec and publishes it as a **GitHub parent issue**. No interview — pure synthesis of what's already been discussed; resolve vague scope with `bc-grilling` + `bc-domain-modeling` first. The parent PRD is a coordination artifact; `ready-for-agent` is reserved for implementation slices.
 
 ## Design decisions
+
+- **Confirm at publication, not during drafting.** The shared drafting skill proposes tests; only this wrapper creates the issue. A draft request stops locally. A request to publish does not itself accept the proposed tests. Ask at the point of posting unless the user already accepted them or explicitly waived the check. Earlier runs [posted without acceptance or reported it missing without asking](tests/pressure-tracker-permission.md).
 
 2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
 
@@ -33,7 +35,7 @@ User-invoked orchestrator that turns the current conversation + codebase underst
 
 2026-12-18: [post-test rule branches](tests/pressure-post-test-edits-results-2026-12-18.md), Haiku 5.5 low (Codex quota fallback): the seam-confirmation branch **fails** (0/3 with the skill, 0/1 blind; every run published without asking). The older checks held. Reported for a follow-up item; the body is unchanged.
 
-`tests/scenario.md` — process scenario verifying no-interview synthesis, seam-check-before-write, the template sections, and unlabeled `gh issue create` PRD-parent publication. Process orchestrator (lower silent-failure risk than the gate skills); pressure-tested 2026-07-16 **PASS** (Grok).
+`tests/scenario.md` — process scenario verifying no-interview synthesis, seam confirmation before posting, the template sections, and unlabeled `gh issue create` PRD-parent publication. Process orchestrator (lower silent-failure risk than the gate skills); pressure-tested 2026-07-16 **PASS** (Grok).
 
 ## Deploy targets
 
