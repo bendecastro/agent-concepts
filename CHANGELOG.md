@@ -25,6 +25,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-ready-to-done`: a reviewer no longer rejects a builder's tick on its own step. When a builder disputes how a step should be done, the finished independent work is still reviewed and landed while the question waits for you.
 - `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` no longer starts on the tickets by itself.
 - `bc-optimize-code`: results are saved locally. The agent comments on an issue only when you ask for a comment.
 - `bc-file-findings`, `bc-improve-codebase-architecture` and `bc-prototype`: only the findings you picked are posted to a tracker, with no extra comments, issues or labels. If the planner is missing, drafts stay unplanned and the agent names the pack to install.

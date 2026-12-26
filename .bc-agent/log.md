@@ -4077,3 +4077,6 @@ New council launches start without the parent's chat. Later instructions are red
 
 ## [2026-12-26] implement | Filing only the requested tracker changes
 Picks, kept measurements and ticket drafts no longer lead to extra posts. The architecture and prototype fallbacks keep unplanned drafts when the planner is missing. The spec skill names the next skills without starting them; its confirmation rewrite was dropped after it posted unconfirmed in a test.
+
+## [2026-12-26] implement | Review the assigned step and keep independent work moving
+Spec reviewers accept the assigned tick and regenerated index, not another step. A drain now asks about a disputed method while it reviews and lands finished independent work.
