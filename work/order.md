@@ -84,6 +84,8 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 358-bug-fixing-treats-issue-commands-as-data
 6. 359-small-skill-defects-from-the-standalone-audit
 6. 362-test-audit-learns-from-moving-slow-checks
+6. 369-carry-findings-of-a-dropped-child-result
+6. 370-models-of-event-orders-can-fail
 6. 360-council-plan-improvement-round-and-seat-vote
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
