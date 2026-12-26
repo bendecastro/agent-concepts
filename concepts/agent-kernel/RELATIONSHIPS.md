@@ -45,6 +45,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
   Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md#standalone-use)
 
+- incoming from [bc-optimize-code](../bc-optimize-code/RELATIONSHIPS.md): adapts this concept — optional, when recording a kept improvement.
+  Naming an issue does not request a comment. Keep the measurement locally unless the owner asks for one.
+  Source: [bc-optimize-code/CONCEPT.md](../bc-optimize-code/CONCEPT.md#standalone-use)
+
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): adapts this concept — optional, when adding a regression check.
   The check must reject the regression before it is trusted.
   Source: [bc-performance-guardrails/CONCEPT.md](../bc-performance-guardrails/CONCEPT.md#standalone-use)

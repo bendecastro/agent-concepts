@@ -47,6 +47,15 @@
       "reason": "A request for the parent does not authorize implementation issues. Name the next skills without starting them."
     },
     {
+      "from": "bc-optimize-code",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "recording a kept improvement",
+      "source": "concepts/bc-optimize-code/CONCEPT.md#standalone-use",
+      "reason": "Naming an issue does not request a comment. Keep the measurement locally unless the owner asks for one."
+    },
+    {
       "from": "bc-diagnosing-bugs",
       "to": "agent-kernel",
       "relation": "adapts",
