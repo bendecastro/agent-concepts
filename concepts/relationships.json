@@ -309,6 +309,15 @@
     },
     {
       "from": "bc-draft-to-ready",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing a plan in a tracker",
+      "source": "concepts/bc-draft-to-ready/CONCEPT.md#standalone-use",
+      "reason": "A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume."
+    },
+    {
+      "from": "bc-draft-to-ready",
       "to": "bc-grilling",
       "relation": "loads",
       "required": true,
@@ -857,7 +866,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-domain-modeling/body/SKILL.md",
-      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add."
+      "reason": "In a visible-layout hybrid project the project's glossary role is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add."
     },
     {
       "from": "bc-ready-to-done",
@@ -884,7 +893,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-idea-to-draft/body/SKILL.md",
-      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule."
+      "reason": "In a visible-layout hybrid project the project's glossary role is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
       "from": "bc-draft-to-ready",
@@ -893,7 +902,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-draft-to-ready/body/SKILL.md",
-      "reason": "In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule."
+      "reason": "In a visible-layout hybrid project the project's glossary role is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule."
     },
     {
       "from": "bc-idea-to-draft",
@@ -902,7 +911,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-idea-to-draft/body/SKILL.md",
-      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; the intake points to it."
+      "reason": "The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; the intake points to it."
     },
     {
       "from": "bc-draft-to-ready",
@@ -911,7 +920,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-draft-to-ready/body/SKILL.md",
-      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; planning points to it."
+      "reason": "The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; planning points to it."
     },
     {
       "from": "bc-draft-to-ready",
@@ -938,7 +947,7 @@
       "required": true,
       "when": "visible-layout hybrid project",
       "source": "concepts/bc-wiki-maintain/body/SKILL.md",
-      "reason": "The shared-glossary rule for a hybrid project's root glossary.md has one home in bc-domain-modeling; maintenance points to it."
+      "reason": "The shared-glossary rule for a hybrid project's glossary role has one home in bc-domain-modeling; maintenance points to it."
     },
     {
       "from": "bc-work-sync",

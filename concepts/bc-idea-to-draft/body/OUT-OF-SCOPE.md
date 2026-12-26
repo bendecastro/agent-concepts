@@ -1,6 +1,6 @@
 # Recording rejected requests
 
-Record a rejected enhancement in the project's **work-dropped** folder (resolved as in [SKILL.md](SKILL.md#where-project-files-go)) so future triage can dedupe recurring requests and see why the decision was made. Record the reason every time: a rejection without one cannot be re-evaluated and will be re-argued.
+Record a rejected enhancement in the project's rejection record (the work-dropped folder where the project maps one) so future triage can dedupe recurring requests and see why the decision was made. Record the reason every time: a rejection without one cannot be re-evaluated and will be re-argued.
 
 ## With a "Where things go" table
 
@@ -27,7 +27,7 @@ Number the item as the work-item rules say. Where they forbid numbering (a git w
 
 ## Without a table
 
-Use `.bc-agent/out-of-scope/<concept>.md`, one file per concept:
+Only if the project still uses `.bc-agent/out-of-scope/`, use `<concept>.md` there; otherwise follow [Where project files go in SKILL.md](SKILL.md#where-project-files-go).
 
 ```md
 # Dark Mode
@@ -45,7 +45,7 @@ Durable, substantive reason. Reference project scope, technical constraints, or 
 
 ## Rules
 
-- Check the work-dropped folder during triage before recommending new work.
+- Check the project's rejection record (the work-dropped folder where the project maps one) during triage before recommending new work.
 - When a new request matches an existing record, add the issue to its prior requests instead of creating a second record. Why: one record per concept keeps the reason in one place.
 - Record only rejected enhancements, not bugs and not already-implemented features.
 - If the maintainer reconsiders, edit or remove the record and proceed through normal triage; with a table, `git mv` the item to the work-drafts folder and replace the rejection under `## Outcome` with a note that it was reconsidered.

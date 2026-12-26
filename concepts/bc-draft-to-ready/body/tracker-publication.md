@@ -1,5 +1,7 @@
 # Tracker publication
 
+Before any write on this page, check that the user did not narrow the request (see **Tracker or no tracker** in `SKILL.md`). This covers issues, labels, edits and closing.
+
 ## Parent
 
 5. **Publish the PRD parent issue (tracker mode only; skip without a tracker).** The parent is a planning/coordination artifact, not a drainable implementation task, so do **not** label it `ready-for-agent`. Its body is a coordination pointer, not a second copy of the PRD (a duplicated PRD drifts from the canonical one): the problem/solution summary plus `Planning artifacts: <path of the work item or change folder>` (use the intended project path, not a temporary assembly path).

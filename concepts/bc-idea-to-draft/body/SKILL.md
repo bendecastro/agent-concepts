@@ -43,7 +43,7 @@ Use the repo's configured label names if `.bc-agent/conventions/planning-workflo
 
 ## Sort, then the owner picks
 
-1. **Gather context** for each idea. Read the full request and whatever evidence its source carries (comments, labels, author, dates or PR diff). Read the glossary, relevant records in the decisions folder and prior triage notes. Search the codebase by domain concept for an existing implementation with the project's local search tools (`wiki_search.py` where a vault is present, otherwise a bounded `rg` search), and read the work-dropped folder for a similar rejected request. For a bug, reproduce it when that is bounded, or say it is unverified.
+1. **Gather context** for each idea. Read the full request and whatever evidence its source carries (comments, labels, author, dates or PR diff). Read the glossary, relevant records in the decisions folder and prior triage notes. Search the codebase by domain concept for an existing implementation with the project's local search tools (`wiki_search.py` if it is installed and runs, otherwise a bounded `rg` search), and read the work-dropped folder for a similar rejected request. For a bug, reproduce it when that is bounded, or say it is unverified.
 2. **Propose one bin** per idea with a one-line reason:
    - **draft**: the owner has decided they want it, and its `Why:` and `Done when:` can be written from what they said.
    - **keep as idea**: worth remembering, not yet decided or too vague to state a `Done when:`.
@@ -85,7 +85,7 @@ Write `Open questions: none` when there are none. The item has one step: `- [ ] 
 
 ## Owner away
 
-If the owner is away or asked you not to wait, file nothing: no item, label, comment or commit. Put the sort list in your closing reply and wherever the project files owner questions, then stop.
+If the owner is away or asked you not to wait, file nothing they have not confirmed: no item, label, comment or commit. File ideas they already picked (see [Sort, then the owner picks](#sort-then-the-owner-picks)) as usual. Then put the sort list for the rest in your closing reply and wherever the project files owner questions. Leave that list uncommitted, then stop.
 
 ## Make it ready
 

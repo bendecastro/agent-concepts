@@ -18,11 +18,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-domain-modeling](../bc-domain-modeling/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; bc-domain-modeling asks before removing or redefining terms it did not add.
   Source: [bc-domain-modeling/body/SKILL.md](../bc-domain-modeling/body/SKILL.md)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; planning edits it under bc-domain-modeling's shared-glossary rule.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md)
 
 - incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): depends on this concept's contract — required, when teaching sessions.
@@ -30,7 +30,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-explain-visually/body/SKILL.md](../bc-explain-visually/body/SKILL.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when visible-layout hybrid project.
-  In a visible-layout hybrid project the root glossary.md is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule.
+  In a visible-layout hybrid project the project's glossary role is shared with teach; the intake edits it under bc-domain-modeling's shared-glossary rule.
   Source: [bc-idea-to-draft/body/SKILL.md](../bc-idea-to-draft/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): adapts this concept — required, when learning or hybrid scaffold.

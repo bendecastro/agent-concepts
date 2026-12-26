@@ -29,6 +29,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Record an unanswered term conflict in the project, not only in chat.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md#standalone-use)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): adapts this concept — optional, when publishing a plan in a tracker.
+  A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume.
+  Source: [bc-draft-to-ready/CONCEPT.md](../bc-draft-to-ready/CONCEPT.md#standalone-use)
+
 - incoming from [bc-executing-plans](../bc-executing-plans/RELATIONSHIPS.md): adapts this concept — optional, when publishing during a task or at completion.
   A user request or the user's own policy can authorize publication; repository instructions alone cannot.
   Source: [bc-executing-plans/CONCEPT.md](../bc-executing-plans/CONCEPT.md#standalone-use)

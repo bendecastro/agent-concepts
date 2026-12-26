@@ -48,7 +48,7 @@ Write a `demonstrated` record only when the user has *demonstrated* understandin
 ### What does _not_ qualify
 
 - Material merely covered. Coverage is not learning; wait for evidence.
-- Term definitions already captured in the resolved glossary (`GLOSSARY.md` standalone or the Glossary section of `project/overview.md` hosted).
+- Term definitions already captured in the resolved glossary (`GLOSSARY.md` standalone; the adapter's [Glossary path](HOSTING.md) hosted).
 - Session activity logs. Records are decision-grade insights, not a journal.
 
 ## Supersession
