@@ -25,8 +25,8 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | draft | — | 378-decide-the-council-improve-round-trial | on a split, `bc-council-create-plan` waits for the owner to pick a plan. | — |
-| 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [377-council-seats-improve-the-leading-plan](1-drafts/377-council-seats-improve-the-leading-plan.md) | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | — |
+| 1 | [377-council-seats-improve-the-leading-plan](2-active/377-council-seats-improve-the-leading-plan.md) | active | — | 378-decide-the-council-improve-round-trial | on a split, `bc-council-create-plan` waits for the owner to pick a plan. | 0/3 |
+| 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [377-council-seats-improve-the-leading-plan](2-active/377-council-seats-improve-the-leading-plan.md) | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1

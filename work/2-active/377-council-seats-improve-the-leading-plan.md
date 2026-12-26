@@ -12,7 +12,9 @@ Plan driver: pi · anthropic/claude-opus-5-6:low
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: no owner ballot and one comparable trial → reuse one ranking, one count, one manifest and the seat profiles; no vote service or new schema
 State model: see Requirements, State model
-Plan review: pending
+Plan review: independent reviewer 2026-12-26 (pi · anthropic/claude-opus-5-6:high): state model approved once three gaps are closed (no way out below two results, which rankings count, second tie); shorter resume rules, 10 test sessions instead of 19
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6:low
 Who else runs this: a service team settles a reliability question before voting; two CLI maintainers’ advisors can break a tie without a tracker or a results file.
 
 ## Decisions
