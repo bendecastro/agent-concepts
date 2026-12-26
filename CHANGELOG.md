@@ -21,6 +21,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-setup-project`: work estimates now include Pi sessions started by a subagent’s own subagents, at any depth.
 - `bc-ready-to-done`: the publish check works where `python3` has no PyYAML: `uv` fetches it for that one read. Without `uv` it still says "ASK" and names the command to run.
 
 ## [0.21.0] - 2026-12-25

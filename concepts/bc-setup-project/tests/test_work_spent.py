@@ -1,7 +1,9 @@
 """work_spent.py: the `Spent:` line from scrubbed, hand-made Pi, Claude Code and Codex session files."""
+from itertools import permutations
 import json
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 
@@ -166,6 +168,30 @@ def test_work_index_json_parses_the_spent_line_and_check_warns_on_a_malformed_on
     assert "3-done/2026-11/002-bad.md has a malformed Spent: line" in check.stderr
     assert "001-good" not in check.stderr
     assert "004-unmeasured" not in check.stderr
+
+
+def test_pi_descendants_count_once_in_every_file_order(tmp_path, monkeypatch):
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+    proj = project(tmp_path)
+    pi = tmp_path / "pi"
+    folder = pi
+    for name in ("main", "child", "grand"):
+        pi_session(folder, name, proj, ["2026-11-01T10:05:00Z", "2026-11-01T10:10:00Z"],
+                   mention=ITEM if name == "main" else "step", tokens=100)
+        folder = folder / "sessions" / name / name
+    for tool in ("PI", "CLAUDE", "CODEX"):
+        monkeypatch.setenv(f"WORK_SPENT_{tool}_SESSIONS", str(tmp_path / tool.lower()))
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    spent = runpy.run_path(str(SCRIPT))["spent"]
+    # Path sorting normally puts descendants first. Exercise all six orders.
+    original_lt = Path.__lt__
+    for order in permutations(pi.rglob("*.jsonl")):
+        monkeypatch.setattr(Path, "__lt__", lambda a, b: order.index(a) < order.index(b)
+                            if a in order and b in order else original_lt(a, b))
+        sessions = spent(proj / "work", ITEM)["sessions"]
+        assert sorted(Path(s["file"]).stem for s in sessions) == ["child", "grand", "main"]
+        assert sum(s["tokens"] for s in sessions) == 300
 
 
 def test_pi_child_sessions_of_a_matched_parent_count_in_any_folder_within_the_period(tmp_path):

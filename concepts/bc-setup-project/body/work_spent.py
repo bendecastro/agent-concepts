@@ -169,7 +169,10 @@ def spent(work: Path, name: str) -> dict:
         # whatever its folder and even when its task names only a step of the item.
         for path, cwd, within in rest:
             parent = parent_file(path, root)
-            if parent in matched:
+            ancestor = parent
+            while ancestor is not None and ancestor not in matched:
+                ancestor = parent_file(ancestor, root)
+            if ancestor is not None:
                 count(tool, label, path, cwd, within, f"child of {parent.name}")
     return {"item": name, "period": {"start": start.isoformat(), "end": end.isoformat()},
             "line": spent_line(tools, sessions), "sessions": sessions}
