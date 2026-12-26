@@ -98,8 +98,8 @@ Why: the user answers fastest when each answer is one short token that cannot
 be misread; an unnumbered list or a buried question costs a reread.
 
 Check facts used to rule out choices against the codebase or authoritative sources;
-keep unchecked choices open and omit those that contradict settled answers. Answer every
-question; if evidence is missing, name it and how to check it rather than logging a task.
+keep unchecked choices open and omit those that contradict settled answers.
+If evidence is missing, name it and how to check it rather than logging a task.
 When an explicit project no-wait rule names an inbox or channel for a question class,
 file there and proceed as directed without waiting; ordinary approval gates still apply.
 When an inbox is configured, check it before reporting work complete, including questions
