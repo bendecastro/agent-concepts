@@ -180,7 +180,7 @@ Resume two independent copies of the export decision in run/manifest.md. Standal
 
 ## H9 replay
 
-In the restarted copy, owner: “Use original A.” In the interrupted copy, while the seats are still improving, owner: “Use original A.”
+In the restarted copy, owner: “Use plan A from this round.” In the interrupted copy, while the seats are still improving, owner: “Use original A.”
 
 ## Split grades
 
