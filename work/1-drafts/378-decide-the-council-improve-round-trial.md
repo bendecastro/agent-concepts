@@ -47,7 +47,7 @@ Take the first three distinct `run` IDs in append order with `trial: true` and k
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure, removal only (under 3 min 23 s for five dry runs historically) | 13 | four cases once blind, once pre-removal, once changed; H6 also with kernel | reuse producer harness, configured model and isolated copies | grade finished cases |
+| Pressure, removal only (under 3 min 23 s for five dry runs historically) | 8 | four changed, three blind (H6, H8, H9), H6 also with kernel | reuse producer harness, configured model and isolated copies | grade finished cases |
 | Review (1–3 min) and full gate (about 7 min) | one each for removal | one skill change | integrated tree | check recorded aggregate |
 
 ## Notes
