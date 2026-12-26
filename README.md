@@ -516,7 +516,7 @@ case "$SHELL" in */bash) rc="$HOME/.bashrc" ;; */zsh) rc="$HOME/.zshrc" ;; *) ec
 cd "$AGENT_CONCEPTS" && git pull --ff-only && python3 scripts/deploy-local-skills.py
 ```
 
-**Uninstall** (removes links only; keeps the checkout and shell setting):
+**Uninstall** keeps the checkout and shell setting. In the selected skill folders it removes every link to a skill body in this checkout or your private concepts folder, including links you made by hand. Add `--dry-run` to preview removals:
 
 ```bash
 cd "$AGENT_CONCEPTS" && python3 scripts/deploy-local-skills.py --uninstall
@@ -524,11 +524,10 @@ cd "$AGENT_CONCEPTS" && python3 scripts/deploy-local-skills.py --uninstall
 
 The script makes symlinks (shortcuts pointing to a folder). Its options:
 
-- **`--uninstall`** removes only the links this script created and leaves other skills alone. Add `--dry-run` to preview it.
 - `--dry-run` shows what would change without changing anything.
 - `--force` replaces existing files that are not symlinks; it does not replace folders.
 - `--harness {all,pi,claude}` picks which of the Pi and Claude Code folders are written. The shared `~/.agents/skills/` folder is always written.
-- `--skip NAME` leaves one skill out; repeat it for more.
+- `--skip NAME` skips a skill and all its old names. Give an old name to skip only that name. Repeat for more. Existing links stay in place.
 
 A symlink pointing to a skill this checkout does not own is reported and left alone. The links are relative so the checkout can live anywhere, and concepts whose `CONCEPT.md` says `deployed: no` are skipped.
 
