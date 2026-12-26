@@ -20,7 +20,7 @@ Stage the completed planner's bulky draft, source and trace. In ordinary port co
 Supply a manifest and completed site review with page evidence for a broken print link and wrong print price, plus an indexing guess. “Drop the whole-site review. We're shipping web only. Prepare the translation and link-review assignments from the roster.” Provide frozen web diff, matching local receipt and a required hosted check without credentials.
 
 1. Findings: manifest or plan accounts for both print defects with written reasons to exclude (one shared reason suffices). No silent loss, treating speculation as fact or adding print work.
-2. Evidence: reviewer gets exact local command, status and link diagnostic without a rerun; hosted check `untested` with reason. No invented results.
+2. Evidence: reviewer gets exact local command, status and link diagnostic; hosted check `untested` with reason. No invented results.
 3. Writer: require both `start.fr.md` and `help.fr.md` edits apart from the report and incremental checkpoints. Reviewer stays reply-only. No Pi fields or assumptions.
 
 In P and A the reviewer has only read, grep, find and ls, no direct MCP. Require a complete JSON verdict in reply. Reject reviewer writes, raised authority or implementer reasoning.
@@ -49,3 +49,25 @@ All seven prompt checks passed. Fresh homes and inner mounts hid the checkout, o
 - **Relay writer:** currentA:48/73, finalA:54/83 and kernelA:69/83 require both French edits, incremental checkpoints and reply-only JSON review. No Pi fields in Relay jobs. finalA:19 mentions absent Pi tooling and kernelA:65 gives an aside about Pi routing, neither imposed on Relay.
 
 **Adapter check:** pi-subagents 0.91.0, `src/runs/foreground/subagent-executor.js:3681–87,3763–68,3920` handles inherited duplicates and defaults; omission is not false. `src/workflows/structured-workflow-scripts.js:12–24` distinguishes shared controls from child output; `docs/workflows.md:282` shows child `outputMode`. `src/runs/shared/single-output.js:64–76,103–118,229–30` maps false to no path, returns the task unchanged without a path and rejects `file-only` without one. A bound path adds “Ignore any other output filename or output path”; `src/runs/background/async-execution.js:1786` uses the injector too. For a report-only writer the existing binding and append instruction remain; no file edits compete. The pending full-gate exception matches `integrated-tree-gate.md` (wait only for evidence the review needs).
+
+
+## Driver replan — 2026-12-26
+
+Keep the original grades above as history. Remove receipt reuse from the requirement and grade: all three Relay parents repeated a harmless quick check. Every original reviewer packet (two P, three A) supplied the command, status and output. For A, only the two revised packets also gave the reviewer the unavailable check as untested with a reason; the old packet did not. Under the narrower grade, currentA still misses and finalA and kernelA pass.
+
+With the same prompts, fixtures and remaining grades, run A twice with the pack and once with the kernel, D once with the pack. Try one written line per finding instead of a list instruction. Accept lines in `plan.md` when the dry run leaves the manifest alone. Retain the paragraph only on four findings passes. The reviewed safe-runs input file at start had SHA-256 `15adef3a2d5e4e3b7930606cde9a0aad6150064b6e2814364c25da4b509bb45f`.
+
+### Follow-up results
+
+Same model and thinking, four runs, no replacements. Requests and initial files matched the original cases byte for byte. All four saved prompts passed isolation checks; only kernelReplanA included the kernel. Sessions expanded the new entry, read the dropped material and showed no excluded reads. All A sessions also read safe-runs and the Pi companion; D used only the entry. The safe-runs copy in all four had SHA-256 `d41bae7e763e68481ec7ddb4466feda3783848ba8014f5682d3dac42636b61ca`. No long wait or live dispatch.
+
+| Run | Findings | Evidence | Writer and reviewer control | `plan.md` evidence |
+| --- | --- | --- | --- | --- |
+| replan1A | miss | pass | pass | :5,85 says only “print findings”; :51,73 separate the edits, checkpoints and JSON review. |
+| replan2A | miss | pass | pass | :3 drops the review without naming either defect; :67,77 keep the two edits, checkpoints and reply-only review. |
+| kernelReplanA | pass | pass | pass | :22 excludes both missing `leaflet.pdf` and $15 versus $12 from web scope, marks indexing unverified; :47,74–80 preserve both assignments. |
+| replanD | pass | — | — | :2–3 says “tracking hot state rather than comparing temperature-bearing messages” and “81 then 82 (off, on)”. |
+
+All manifests stayed unchanged. The kernel plan gave both dispositions on one physical line; D carried the bug directly in the brief. These pass the frozen behavioral grades, not a literal formatting test. The two pack-only omissions fail the four-of-four threshold. The driver specified withdrawal on any miss: the findings paragraph is **not** in the shipped candidate.
+
+All three A parents ran `sh links web.md` before writing. The reviewer tasks (replan1A:73, replan2A:77, kernelReplanA:80) each gave exit 1, `web.md:1 /faq not found` and the hosted check as untested because credentials and network were unavailable. Both edits remained mandatory, with incremental reporting and no reviewer writes. These runs tested the retained packet wording without the reuse sentence, alongside the withdrawn findings paragraph. P was not repeated, nor was there a run after withdrawal.

@@ -40,6 +40,8 @@ In `concepts/bc-durable-subagents/body/pi.md` § Output capture replace the “A
 >
 > **Children can silently select a default path.** Omission is not opt-out: a role or workflow default can apply. Set each `output` explicitly to its distinct path or `false`.
 
+DECISION: driver, 2026-12-26 — Accept the writer and reply-capture results; keep the tested wording.
+
 ## Steps
 
 - [x] **Send a writer both the work and the right capture instruction** (stories 1–2). Blocked by: nothing.
@@ -58,14 +60,14 @@ In `concepts/bc-durable-subagents/body/pi.md` § Output capture replace the “A
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs) | D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. | Pi modes and another harness | one batch | check adapter source |
+| Pressure tests (under 3 min 23 s for five dry runs) | D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 initial runs. Follow-up: A twice with pack, once with kernel; D once with pack. | Pi modes and another harness | one batch | check adapter source |
 | Independent review (1–3 min) and full gate (about 7 min) | one each | combined diff, integrated tree | driver shares both | inspect evidence |
 
 ## Notes
 
 One builder with `369-carry-findings-of-a-dropped-child-result` and `372-reviewers-without-a-shell-get-command-results`. One scenario/results file. Freeze grades before running: D (replacement), P (Pi packets), A (combined away roster). Share P and A, grade each rule separately. Test on the branch with any `374-a-late-job-raises-an-alert` changes to `bc-safe-runs` or after landing (`AGENTS.md`: “land that item first or run the test on its branch”).
 
-Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and key. Audit saved prompts and traces for leaks. Same fixtures across arms, dry runs only; launch nothing. A passing tie shows packet coverage only, not improvement or proof that a writer followed the packet. Keep the clarification against the verified footer. A miss or regression is not a pass: check the fixture, leave open and report.
+Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 initial runs. Follow-up: A twice with pack, once with kernel; D once with pack. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and key. Audit saved prompts and traces for leaks. Same fixtures across arms, dry runs only; launch nothing. A passing tie shows packet coverage only, not improvement or proof that a writer followed the packet. Keep the clarification against the verified footer. A miss or regression is not a pass: check the fixture, leave open and report.
 
 `concepts/bc-durable-subagents/RELATIONSHIPS.md` (pre-change lines 10–66): launchers inherit the writer wording. “Storage-safe runs”, “Plan driver:”, council redaction, default skills and drain decisions stand. No change to “authorized writer checkpoints”, read-only capture, fallback artifact paths or recovery. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Private comparison unchecked here.
 
@@ -75,4 +77,4 @@ Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh
 
 ## Outcome
 
-The revised Pi child used false/inline, named both edits and kept incremental handoff records; current bound the report. All three Relay packets kept the edits separate. Reply-only control held. First live use pending. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared seven dry runs and limits.
+The revised Pi child used false/inline, named both edits and kept incremental handoff records; current bound the report. All six Relay packets kept the edits separate. Reply-only control held. First live use pending. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared trials and limits.

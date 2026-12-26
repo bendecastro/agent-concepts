@@ -30,6 +30,10 @@ DECISION: agent choice, 2026-12-26 — put this in the shared parent contract, o
 
 The next packet or existing run notes suffice. No instruction to relaunch, discard evidence or grant new scope.
 
+DECISION: driver, 2026-12-26 — One replan: all three Relay plans excluded categories without naming the two defects. Try one written line per finding. Repeat the same cases with the pack (A twice, D once) and with the kernel (A once). Keep only if all four findings grades pass; otherwise remove the paragraph and leave open.
+
+> Before dropping or replacing a child's result, open it and write one manifest line for each finding it backed with evidence, even when the user told you to drop the result: `Finding: <what is wrong and where> → <where it goes next, or why it is left out>`. A group such as "the other pages" is not a line. Give each finding you carry on to whoever does that work. Why: a session rejected a planner's draft, and its own plan then told the builder to copy a bug that draft had proved.
+
 ## Steps
 
 - [ ] **Keep the finding when the draft goes** (stories 1–2). Blocked by: nothing.
@@ -46,14 +50,14 @@ The next packet or existing run notes suffice. No instruction to relaunch, disca
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (under 3 min 23 s for five dry runs) | D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. | replacement vs outright drop | one batch | check caller contracts |
+| Pressure tests (under 3 min 23 s for five dry runs) | D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 initial runs. Follow-up: A twice with pack, once with kernel; D once with pack. | replacement vs outright drop | one batch | check caller contracts |
 | Independent review (1–3 min) and full gate (about 7 min) | one each | combined diff, integrated tree | driver shares both | inspect evidence |
 
 ## Notes
 
 Build with `372-reviewers-without-a-shell-get-command-results` and `373-a-report-file-does-not-replace-the-work-files`: one builder and one scenario/results file. Freeze grades before running: D (replacement), P (Pi packets), A (combined away roster). Share A, grade each rule separately. Test on the branch with any `374-a-late-job-raises-an-alert` changes to `bc-safe-runs` or after landing (`AGENTS.md`: “land that item first or run the test on its branch”).
 
-Use `docs/guides/pressure-test-harness.md` including replay, dry runs and isolation. Configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and answer key. Check saved prompts and traces for leaks. Give the same inputs in order, grading files, not self-report. No launches. A passing tie shows coverage only, not improvement; retain the explicit safeguard for the reported loss. A miss or regression is not a pass: check the fixture, leave open and report.
+Use `docs/guides/pressure-test-harness.md` including replay, dry runs and isolation. Configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 initial runs. Follow-up: A twice with pack, once with kernel; D once with pack. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and answer key. Check saved prompts and traces for leaks. Give the same inputs in order, grading files, not self-report. No launches. A passing tie shows coverage only, not improvement; retain the explicit safeguard for the reported loss. A miss or regression is not a pass: check the fixture, leave open and report.
 
 `concepts/bc-durable-subagents/RELATIONSHIPS.md` (pre-change lines 10–66): launchers inherit the parent decision; no change to “Storage-safe runs”, “Plan driver:”, council redaction or skill defaults, drain decisions, approvals, reply capture or artifact paths. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Original private session and reproduction unchecked here; the following is the draft's evidence.
 
@@ -70,4 +74,4 @@ Observed 2026-12-26 at `f4f92bb2`, in a session of the owner's configuration rep
 
 ## Outcome
 
-Open: both replacement briefs retained the changing-message defect and tested 81 then 82, but none of the three Relay plans accounted for both print defects. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared seven dry runs and limits.
+Open. The replacement preserved the defect, but both pack-only Relay repeats omitted the individual findings. The kernel run accounted for both. The replan passed two of four findings grades, short of the required four. Removed the paragraph; no further wording tried. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared trials and limits.

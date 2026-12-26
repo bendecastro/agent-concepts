@@ -60,8 +60,6 @@ If no commit was made, it records `Commit: none` and `Branch: none`. The worker 
 
 **4. Recover before relaunch.** When a result is missing or a run failed, read [recovery.md](recovery.md) first.
 
-Before dropping or replacing a child's result, list the findings it backed with evidence. Carry each into the work that follows, or record in the manifest why not. Why: a session rejected a planner's draft, and its own plan then told the builder to copy a bug that draft had proved.
-
 **Secure on receipt; integrate before dependent dispatch.** On the first turn a completed worktree result is in front of the parent — a completion wake, status poll, or user report — validate it and record the verified base, tip and branch or the validated handoff patch path in the run manifest. Keep that commit range reachable or keep the patch in the durable run folder until integration is verified. Integrate immediately by default. Land each completed worktree branch as its own merge or cherry-pick of that branch's commits, never several branches combined into one commit; a deliberate squash is allowed when the run manifest records it with each squashed branch's tip, and those branches then stay until an explicit discard. Why: the removal proof in `bc-safe-runs` (the tip is an ancestor of `HEAD`, or `git cherry HEAD <tip>` prints only `-` lines) cannot match a combined commit, so its worktrees are kept. Review of the result or unrelated work may go first; record the pending integration in the manifest before dispatching either. For a patch review, give the reviewer the durable patch path recorded in the manifest. Integrate before dispatching anything that builds on the result. This is completion-wake behavior, never a reason to block or wait on the launch turn; rule 2 remains intact.
 
 **Full gate on the integrated tree.** When integrating a run, read [integrated-tree-gate.md](integrated-tree-gate.md) before the full gate or independent review.
@@ -99,7 +97,7 @@ Before accepting the result, search the child's transcript or event log once per
 - **Read-only:** `Return your complete report in your final result, in <existing role format>.` The parent or harness saves it. No path-writing or checkpoint instruction in this task.
 - **Authorized writer:** `Write your findings to <artifact path>. Append them as you establish them; do not hold everything for a single write at the end. Your reply summarizes that file.` If the task changes files, put this first: `Create or edit <work files>. The report does not replace these changes.`
 
-If the child has no shell, never ask it to run a command. Before dispatch, run the ones its verdict needs and put each command, its exit status and the relevant output in the packet or a file it can read. Reuse a result from the same revision and inputs. Mark a check you cannot or may not run `untested` with the reason; a full gate running alongside the review stays pending. Why: two reviewers were told to run a script they had no shell for.
+If the child has no shell, never ask it to run a command. Before dispatch, run the ones its verdict needs and put each command, its exit status and the relevant output in the packet or a file it can read. Mark a check you cannot or may not run `untested` with the reason; a full gate running alongside the review stays pending. Why: two reviewers were told to run a script they had no shell for.
 
 Then add the shared bullets and the applicable scoped worker bullets:
 
