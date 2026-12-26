@@ -95,7 +95,9 @@ Before accepting the result, search the child's transcript or event log once per
 `bc-dispatching-parallel-agents` defines the packet (scope, goal, constraints, evidence, output contract). Before constructing the task or selecting an output binding, check the child's assigned authority. Use exactly one delivery instruction:
 
 - **Read-only:** `Return your complete report in your final result, in <existing role format>.` The parent or harness saves it. No path-writing or checkpoint instruction in this task.
-- **Authorized writer:** `Write your findings to <artifact path>. Append them as you establish them; do not hold everything for a single write at the end. Your reply summarizes that file.`
+- **Authorized writer:** `Write your findings to <artifact path>. Append them as you establish them; do not hold everything for a single write at the end. Your reply summarizes that file.` If the task changes files, put this first: `Create or edit <work files>. The report does not replace these changes.`
+
+If the child has no shell, never ask it to run a command. Before dispatch, run the ones its verdict needs and put each command, its exit status and the relevant output in the packet or a file it can read. Mark a check you cannot or may not run `untested` with the reason; a full gate running alongside the review stays pending. Why: two reviewers were told to run a script they had no shell for.
 
 Then add the shared bullets and the applicable scoped worker bullets:
 

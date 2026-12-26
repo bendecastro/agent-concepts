@@ -62,9 +62,9 @@ Before constructing `task` or `output`, check assigned write authority and the *
 
 - **Reply capture:** set `output: "<distinct absolute path>"` to capture a read-only child's complete result. Do not duplicate the path as a task instruction. Preserve an existing `outputSchema` (in `options` on a single launch, a direct field on a workflow child) and the structured result, not a rendered summary.
 - **Parent-save:** when a binding would direct a read-only child to write, set boolean `output: false` on that `runs.all` / `runs.run` child object, or on the top-level single launch (`subagent({ agent, task, output: false })`). Set `outputMode: "inline"` (placed like `outputSchema`) if the launch otherwise inherits `"file-only"`. The parent saves the full reply immediately to the manifest path (e.g. `notes.md` above); if the receipt is incomplete, retrieve the full retained result first. Keep needed shell tools in place. Do not turn off `outputSchema` to turn off path capture.
-- **Authorized checkpointing:** give the writer a distinct absolute `output` path and tell it to append as it goes. The binding already tells it the path; do not repeat it in the task.
+- **Authorized checkpointing:** when the task names files to create or edit, set `output: false` (and `outputMode: "inline"` as under Parent-save) and name the reserved report file in the task. Why: a bound path adds "Ignore any other output filename or output path" after the task, and a planner took that path as the only file it could write. For a writer that only reports, bind a distinct absolute `output` path, tell it to append as it goes, and do not repeat the path in the task.
 
-**Children can silently select a shared default path.** Omission is not opt-out: a configured default such as `<cwd>/context.md` can be selected for each child, aborting a workflow with a same-path collision before any child runs. Set each `output` explicitly to its distinct path or `false`.
+**Children can silently select a default path.** Omission is not opt-out: a role or workflow default can apply. Set each `output` explicitly to its distinct path or `false`.
 
 ## Failure modes observed on this machine
 
