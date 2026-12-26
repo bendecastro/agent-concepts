@@ -141,7 +141,9 @@ def move(source: Path, target: Path) -> str:
         return "taken" if os.path.lexists(source) else "claimed"
     try:
         os.rename(source, target)
-    except FileNotFoundError:
+    except OSError:  # macOS says EINVAL, not ENOENT, when a rival takes the last file and removes its folder
+        if os.path.lexists(source):
+            raise
         return "claimed"
     return "moved"
 

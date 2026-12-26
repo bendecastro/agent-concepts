@@ -1,6 +1,7 @@
 """Walk the mechanical cells of the session-handoff state model in throwaway stores."""
 from __future__ import annotations
 
+import errno
 import hashlib
 import itertools
 import json
@@ -270,6 +271,26 @@ def test_a_legacy_file_another_migration_moved_first_is_claimed_not_a_collision(
     assert (code, out.splitlines()[1]) == (
         0, f"Migrated 0 file(s) from {repo / '.handoffs'}; claimed by another session: {taken}")
     assert list(files(store)) == ["active/a.md"]
+
+
+@pytest.mark.parametrize("taken", [True, False])
+def test_a_failed_rename_means_claimed_only_when_the_file_is_gone(repo, store, run, monkeypatch, taken):
+    source = handoff(repo / ".handoffs/active")
+    rename = os.rename
+
+    def refused(src, dst, **kwargs):  # macOS reports EINVAL when a rival takes the last file and its folder
+        if taken:
+            rename(src, dst, **kwargs)
+        raise OSError(errno.EINVAL, "Invalid argument")
+
+    monkeypatch.setattr(os, "rename", refused)
+    code, out, err = run(repo, "resolve")
+    if taken:
+        assert (code, out.splitlines()[1]) == (
+            0, f"Migrated 0 file(s) from {repo / '.handoffs'}; claimed by another session: {source}")
+    else:
+        assert (code, source.exists()) == (1, True)
+        assert "Invalid argument" in err
 
 
 def parallel(folder, count, *args):

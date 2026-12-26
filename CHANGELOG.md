@@ -16,6 +16,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-finishing-development-branch` and `bc-work-sync`: before a push, the agent checks every address the remote sends to. If one is outside your permission, it names that address and pushes nothing through that remote. Pushes from these two and `bc-ready-to-done` no longer take tags along.
 - `bc-durable-subagents`: reviewers that cannot run commands now get the results they need from the parent, and a check nobody could run is marked untested with the reason. On Pi, a child that must change files is now told which files to change, separately from where its report goes. Tested in dry runs only.
 
+### Fixed
+
+- `bc-handoff`: on a Mac, several sessions moving old handoffs at the same moment no longer stop with "Invalid argument" when another session already moved the file.
+
 ## [0.22.0] - 2026-12-26
 
 ### Added
