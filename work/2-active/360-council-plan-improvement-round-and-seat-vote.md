@@ -12,7 +12,7 @@ Plan driver: pi · anthropic/claude-opus-5-6:low
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: resolve a split without the clerk choosing → one optional Touch 2 branch reusing the manifest, packets and draft checklist
 Plan review: re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), state model approved, plan blocked only on the missing without-skill test arm; arm restored exactly as asked 2026-12-26
-Held by: pi 01a2b245 since 2026-12-26 12:45 +00:00
+Held by: pi 01a2b245 since 2026-12-26 12:37 +00:00
 Rounds: 2 blocking reviews, 0 replans
 Who else runs this: a service team split on queueing can delegate after settling reliability needs; a two-advisor CLI project with no work table can settle a tie and still receive a standalone plan.
 
