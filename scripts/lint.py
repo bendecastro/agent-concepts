@@ -1175,7 +1175,7 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
         content = data.decode("utf-8", errors="replace")
         scan = pattern
         # IGNORECASE also matches these non-ASCII letters against ASCII. Don't filter them out.
-        if literals and not any(c in content for c in "İıſK"):
+        if literals and not any(c in content for c in "\u0130\u0131\u017f\u212a"):
             folded = data.lower()
             if not any(term in folded for term in literals):
                 if fallback is None:

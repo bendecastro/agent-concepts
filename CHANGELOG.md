@@ -11,10 +11,10 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
-- `bc-code-review`: before relying on a clean event-order model, check what actually happened in each run and ask someone else to compare the final model with the plan for missing events, including interruptions inside a step.
+- `bc-code-review`: when a small model of possible event orders finds no problem, the agent now judges that from what happened in each run, and asks someone who did not write the model to look for missing events before relying on it.
 - `bc-safe-runs`: the agent now also notices a long job that is stuck or late, not only one that finishes, and reports what the queue or log says without stopping the job.
 - `bc-finishing-development-branch` and `bc-work-sync`: before a push, the agent checks every address the remote sends to. If one is outside your permission, it names that address and pushes nothing through that remote. Pushes from these two and `bc-ready-to-done` no longer take tags along.
-- `bc-durable-subagents`: reviewers that cannot run commands now get the results they need from the parent, and a check nobody could run is marked untested with the reason. On Pi, asking a child for a report no longer stops it from editing its files.
+- `bc-durable-subagents`: reviewers that cannot run commands now get the results they need from the parent, and a check nobody could run is marked untested with the reason. On Pi, a child that must change files is now told which files to change, separately from where its report goes. Tested in dry runs only.
 
 ## [0.22.0] - 2026-12-26
 

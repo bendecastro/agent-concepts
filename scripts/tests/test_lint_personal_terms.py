@@ -154,15 +154,15 @@ class PersonalTermsTests(unittest.TestCase):
         self.track("a.md", "")
         terms = st.sampled_from(("Fake", "fake-42", "a+b", "~/path", "i", "s", "k", "café", "�",
                                  "re:^fake-[0-9]+$", "re:fake-[0-9]", "re:(ab)"))
-        chunks = st.sampled_from(("FAKE", "fake-42", "a+b", "~/Path", "CAFÉ", "ab", "İ", "ı", "ſ", "K",
+        chunks = st.sampled_from(("FAKE", "fake-42", "a+b", "~/Path", "CAFÉ", "ab", "\u0130", "\u0131", "\u017f", "\u212a",
                                   "_", "é", "0", ".", " ", "\n", "\r", "\u2028")).map(str.encode)
 
         @given(st.lists(terms, min_size=1, max_size=8),
                st.lists(chunks | st.binary(max_size=4), max_size=20).map(b"".join))
-        @example(["i"], "İ".encode())
-        @example(["i"], "ı".encode())
-        @example(["s"], "ſ".encode())
-        @example(["k"], "K".encode())
+        @example(["i"], "\u0130".encode())
+        @example(["i"], "\u0131".encode())
+        @example(["s"], "\u017f".encode())
+        @example(["k"], "\u212a".encode())
         @example(["Fake", "fake-42", "re:fake-[0-9]+"], b"FAKE-42 fake-42")
         @example(["absent", "re:^fake-[0-9]+$"], b"first\nfake-42")
         @example(["absent", "café", "�"], b"\xff CAF\xc3\x89")

@@ -33,7 +33,7 @@ Who else runs this: a contributor with a long private-terms list; one with no li
 
 ## Steps
 
-- [ ] **Speed up lint without losing a finding.** Blocked by: nothing. In `scripts/tests/test_lint_personal_terms.py`, add `test_ordered_matches_equal_full_scan` to `PersonalTermsTests`. Use its `self.deny`, `self.track` and `self.check()` with a Hypothesis property over valid synthetic lists and file contents. Reuse one tracked path across examples. Use `write_bytes` for malformed UTF-8. Compare ordered severity and complete messages to a direct, unfiltered line-by-line search of the escaped literals and raw regexes with the original word edges and flags. Pin the four special letters, overlap and regex-only hits as fixed examples. Include files with no candidates and no fallback. Make the test fail if special-letter handling or regex-only matches are dropped. Apply requirements 1–4 in `scripts/lint.py`.
+- [x] **Speed up lint without losing a finding.** Blocked by: nothing. In `scripts/tests/test_lint_personal_terms.py`, add `test_ordered_matches_equal_full_scan` to `PersonalTermsTests`. Use its `self.deny`, `self.track` and `self.check()` with a Hypothesis property over valid synthetic lists and file contents. Reuse one tracked path across examples. Use `write_bytes` for malformed UTF-8. Compare ordered severity and complete messages to a direct, unfiltered line-by-line search of the escaped literals and raw regexes with the original word edges and flags. Pin the four special letters, overlap and regex-only hits as fixed examples. Include files with no candidates and no fallback. Make the test fail if special-letter handling or regex-only matches are dropped. Apply requirements 1–4 in `scripts/lint.py`.
   - Done when the findings and timing check passes and the guarded runner passes `scripts/tests/test_lint_personal_terms.py`, `scripts/tests/test_pre_commit_personal_terms.py`, `scripts/tests/test_release_check.py` and `scripts/tests/test_lint_standalone_skills.py`. The hook must still catch staged hits hidden by clean working bytes. Record counts and timings. No model runs: this changes Python only.
   - Out of scope: persistent or shared caches, a new matcher or dependency, changing which files lint reads, rewriting Git access, a timing gate, or reducing how often lint runs.
 
@@ -67,6 +67,8 @@ Observed 2026-12-26 at `db7426f4`. Report: `2026-12-26-repo-report-and-release-0
 - **Overlaps.** No open draft.
 
 ## Outcome
+
+DECISION: driver, 2026-12-26 — close on the typical run, not every run. Five alternating pairs after one warm-up, load 2.4 to 3.8, equal findings each time: base 7.3 to 12.6 s, candidate 3.7 to 5.8 s; medians 10.6 and 4.2 s, median paired ratio 2.57 (processor time 2.56). Four of five candidate runs were under 5 s; the fifth took 5.8 s, so the bar of every run under 5 s was missed. Most of what is left is reading and decoding files.
 
 Implemented the per-file literal filter and moved relative path calculation out of the line loop. The ordered-match property failed when special-letter handling or regex fallback was removed. All four targeted files passed (85 tests and 4 subtests in 17.26 s), including the staged hit hidden by clean working bytes.
 
