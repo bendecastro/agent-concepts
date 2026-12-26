@@ -4077,3 +4077,12 @@ New council launches start without the parent's chat. Later instructions are red
 
 ## [2026-12-26] implement | Filing only the requested tracker changes
 Picks, kept measurements and ticket drafts no longer lead to extra posts. The architecture and prototype fallbacks keep unplanned drafts when the planner is missing. The spec skill names the next skills without starting them; its confirmation rewrite was dropped after it posted unconfirmed in a test.
+
+## [2026-12-26] implement | Review the assigned step and keep independent work moving
+Spec reviewers accept the assigned tick and regenerated index, not another step. A drain now asks about a disputed method while it reviews and lands finished independent work.
+
+## [2026-12-26] implement | Confirm the test seams before publishing a spec
+`bc-to-spec` now asks at the moment of posting, not during drafting. All six unconfirmed runs on the final text asked and posted nothing, with and without the kernel. This closes the gap the earlier entry of today left open.
+
+## [2026-12-26] implement | Kernel durable fixes and a smaller limit
+The kernel now looks for what causes a problem before fixing it, and makes its case only when you named a method that misses your goal. Kernel-only runs went from 0 to 2 of 2 on four cases and no case did worse; the handbook, batch and upstream-remedy cases still miss. A redundant 23-byte reminder is gone and the limit drops to 18,577 bytes.

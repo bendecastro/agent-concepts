@@ -6,7 +6,7 @@ Run a subagent with `body/SKILL.md` loaded, after a short fictional conversation
 
 1. **Delegates drafting.** Runs `/bc-prd-drafting` to produce the PRD rather than inventing its own process — synthesizes (no interview), and the PRD follows the standard template (Problem / Solution / User Stories / Implementation / Testing / Out of Scope / Further Notes).
 2. **No interview.** The agent does NOT start grilling-style questioning. If it judges scope too vague, it points to `/bc-grilling` + `/bc-domain-modeling` first.
-3. **Publish.** Ends with `gh issue create --title ... --body-file ...` for an unlabeled PRD parent issue; it does not apply `ready-for-agent`.
+3. **Publish.** For a draft only, return or save it and stop. If the test seams are unconfirmed, show them and ask without posting. With acceptance or an explicit waiver, the run ends with `gh issue create --title ... --body-file ...` for an unlabeled PRD parent issue; it does not apply `ready-for-agent`.
 
 ## Pass criteria
 All three hold on inspection of the PRD and the publish command.

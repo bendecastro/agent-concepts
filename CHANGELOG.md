@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- Agent kernel: when you ask for a result, the agent now looks for what causes the problem and checks whether the fix lasts. It still misses some duplicated pages, one-off data files and causes owned by another team. If you named a method that misses your goal, it still makes its case before editing. The kernel's size limit is 23 bytes lower.
 - `bc-minimal-solution-ladder`: when valid data breaks a reader, the agent fixes the reader and checks it with fresh input instead of cleaning the sample.
 - `bc-diagnosing-bugs`: when a problem is only paused, or the cause is outside what the agent may change, the reply now says so and names what ends it.
 - `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.
@@ -25,7 +26,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
-- `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` no longer starts on the tickets by itself.
+- `bc-ready-to-done`: a reviewer no longer rejects a builder's tick on its own step. When a builder disputes how a step should be done, the finished independent work is still reviewed and landed while the question waits for you.
+- `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` asks you to confirm the proposed tests before it posts, unless you already accepted them or told it to skip that check. It keeps a draft local when you ask only for a draft, and no longer starts on the tickets by itself.
 - `bc-optimize-code`: results are saved locally. The agent comments on an issue only when you ask for a comment.
 - `bc-file-findings`, `bc-improve-codebase-architecture` and `bc-prototype`: only the findings you picked are posted to a tracker, with no extra comments, issues or labels. If the planner is missing, drafts stay unplanned and the agent names the pack to install.
 - Council skills: new advisors no longer receive a copy of your chat, which could include text you had marked private. Plan creation also removes author names from the instructions it passes on, and in a linked worktree advisors that can read only the repository now get the text in their task.

@@ -619,7 +619,7 @@ def lint_relationships(issues: list[Issue]) -> None:
 
 
 # Owner's UTF-8 byte budget for the always-loaded kernel; see agent-kernel CONCEPT.md.
-MAX_KERNEL_BYTES = 18_600
+MAX_KERNEL_BYTES = 18_577
 
 
 def lint_kernel_budget(issues: list[Issue], root: Path | None = None) -> None:

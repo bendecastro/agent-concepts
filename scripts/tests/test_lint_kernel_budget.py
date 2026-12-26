@@ -38,16 +38,24 @@ def test_one_long_line_fails(tmp_path):
     assert len(errors(tmp_path)) == 1
 
 
+def test_published_budget_rejects_one_extra_byte(tmp_path):
+    budget = 18_577
+    write_kernel(tmp_path, b"x" * (budget + 1))
+    message, = errors(tmp_path)
+    assert f"budget of {budget} bytes" in message
+
+
 def test_exact_budget_passes(tmp_path):
-    write_kernel(tmp_path, b"x" * 18_600)
+    write_kernel(tmp_path, b"x" * lint.MAX_KERNEL_BYTES)
     assert errors(tmp_path) == []
 
 
 def test_multibyte_overflow_explains_how_to_resolve_it(tmp_path):
-    write_kernel(tmp_path, b"x" * 18_599 + "é".encode("utf-8"))
+    write_kernel(tmp_path, b"x" * (lint.MAX_KERNEL_BYTES - 1) + "é".encode("utf-8"))
     message, = errors(tmp_path)
     assert "concepts/agent-kernel/body/AGENT-KERNEL.md" in message
-    assert "18601 bytes" in message and "18600 bytes" in message
+    assert f"{lint.MAX_KERNEL_BYTES + 1} bytes" in message
+    assert f"{lint.MAX_KERNEL_BYTES} bytes" in message
     assert "shorten or delete text first" in message
     assert "owner's consent" in message
     assert "test results in concepts/agent-kernel/CONCEPT.md" in message
@@ -59,7 +67,7 @@ def test_multibyte_overflow_explains_how_to_resolve_it(tmp_path):
 @example(text="\r\n", difference=1)
 @example(text="é", difference=0)
 def test_error_iff_utf8_bytes_exceed_budget(text, difference):
-    content = text.encode("utf-8").ljust(18_600 + difference)
+    content = text.encode("utf-8").ljust(lint.MAX_KERNEL_BYTES + difference)
     with TemporaryDirectory() as directory:
         root = Path(directory)
         write_kernel(root, content)
