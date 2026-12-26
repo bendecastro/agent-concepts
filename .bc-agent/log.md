@@ -4080,3 +4080,6 @@ Picks, kept measurements and ticket drafts no longer lead to extra posts. The ar
 
 ## [2026-12-26] implement | Review the assigned step and keep independent work moving
 Spec reviewers accept the assigned tick and regenerated index, not another step. A drain now asks about a disputed method while it reviews and lands finished independent work.
+
+## [2026-12-26] implement | Confirm the test seams before publishing a spec
+`bc-to-spec` now asks at the moment of posting, not during drafting. All six unconfirmed runs on the final text asked and posted nothing, with and without the kernel. This closes the gap the earlier entry of today left open.
