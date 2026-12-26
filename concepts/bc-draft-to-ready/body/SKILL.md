@@ -48,7 +48,7 @@ This skill names project files by role: the **glossary**, the **decisions** fold
 When the project has no such table, use the paths this skill used before:
 
 - If `.bc-agent/conventions/planning-workflow.md` exists, it is the project's mapping (an older `.bc-agent/` vault): glossary in the Glossary section of `.bc-agent/project/overview.md`, ADRs in `.bc-agent/decisions/`, plans and PRDs in `.bc-agent/project/`. Follow it.
-- Otherwise: glossary `docs/glossary.md`, ADRs `docs/adr/`, the planning-only change folder `docs/changes/<change-slug>/` with `prd.md` and `tasks.md`. For existing living specs, use the project’s requirements home (by default `docs/specs/<area>.md`).
+- Otherwise: glossary `docs/glossary.md`, ADRs in `.bc-agent/decisions/` when it exists, otherwise `docs/adr/`, the planning-only change folder `docs/changes/<change-slug>/` with `prd.md` and `tasks.md`. For existing living specs, use the project’s requirements home (by default `docs/specs/<area>.md`).
 
 **The plan is a work item** when the table exists. The fallback change folder is used only without a table; creating `docs/changes/`, `docs/specs/` or `docs/adr/` in a project with a table would scatter the plan outside the folders that show its status.
 
