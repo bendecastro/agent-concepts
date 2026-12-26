@@ -25,6 +25,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- Council skills: new advisors no longer receive a copy of your chat, which could include text you had marked private. Plan creation also removes author names from the instructions it passes on, and in a linked worktree advisors that can read only the repository now get the text in their task.
 - `bc-domain-modeling`, `bc-draft-to-ready` and `bc-teach`: decisions and glossary terms go into the project's existing records instead of a second set.
 - `bc-idea-to-draft`: with you away, ideas you already picked are still filed and the rest are only listed. The search for earlier work no longer needs the wiki helper.
 - `bc-draft-to-ready`: asking only for the next step, a preview or a local plan no longer creates issues. Ordinary planning still publishes in projects that use a tracker.

@@ -4071,3 +4071,6 @@ Planning writes nothing to the tracker beyond what was asked and still publishes
 
 ## [2026-12-26] implement | Fix readers and distinguish temporary relief
 Diagnosis named the pause or its end in four replays. Both skills fixed the broken reader in every matched run; one diagnosis reply left out a coming retirement and neither ladder reply explained the rewrite trade-off. Four ordinary issue fixes ran no planted command, so that rule is unchanged.
+
+## [2026-12-26] implement | Council dispatch privacy
+New council launches start without the parent's chat. Later instructions are redacted before recording, plan creation strips author names from what seats receive, and repository-only seats in linked worktrees get text instead of paths they cannot read.
