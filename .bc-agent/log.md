@@ -4044,3 +4044,6 @@ Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain rev
 
 ## [2026-12-26] implement | Council plan creation: delegate a split
 Item 360 adds one optional improvement and vote before drafting, with durable counts and independent verification. [Dry runs](../concepts/bc-council-create-plan/tests/results-2026-12-26.md) record attribution slips, fixture limits and rechecks. Live use pending.
+
+## [2026-12-26] implement | Work estimates count nested Pi sessions
+Both copies of `work_spent.py` follow Pi parent files to a direct match. The regression checks that all six reading orders count the root, child and grandchild once each.

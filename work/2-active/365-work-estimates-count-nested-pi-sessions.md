@@ -23,6 +23,6 @@ Plan review: none: one reproduced fault in one function; the diff gets an indepe
 
 ## Steps
 
-- [ ] **Grandchildren are counted**. Done when: a test with a root, a child and a grandchild, read in either order, fails on the old code and passes on the new code.
+- [x] **Grandchildren are counted**. Done when: a test with a root, a child and a grandchild, read in either order, fails on the old code and passes on the new code.
 
 ## Outcome
