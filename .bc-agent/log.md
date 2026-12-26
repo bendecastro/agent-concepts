@@ -4044,3 +4044,6 @@ Claude Code, Codex, Pi and Muse load the implementer sentence, and the drain rev
 
 ## [2026-12-26] implement | Council plan creation: delegate a split
 Item 360 adds one optional improvement and vote before drafting, with durable counts and independent verification. [Dry runs](../concepts/bc-council-create-plan/tests/results-2026-12-26.md) record attribution slips, fixture limits and rechecks. Live use pending.
+
+## [2026-12-26] implement | Install instructions match what installs
+Checked both README commands against the public skill list, corrected Pi and council instructions, and clarified guardrail timing and pressure-test gaps. The contributor installer skips old names with their skill and explains which links uninstall removes.
