@@ -10,7 +10,7 @@ Work in an isolated workspace when it reduces risk. Detect existing isolation fi
 <!-- copy-of: bc-durable-subagents#bc-durable-subagents -->
 Load `bc-safe-runs`. Else: project runner (guarded pytest if configured; no custom `--basetemp`), temp/build output in `mktemp -d` outside `/tmp`, targeted tests. Before full suites/worktrees/fan-out, run configured storage check (none: skip, say so); stop on critical/unknown/unavailable.
 
-Reuse the once-per-base baseline. Before removing a worktree or deleting its branch, prove its commits are in `HEAD` and record that proof (section Cleanup below); remove with `git worktree remove`, never `--force`. Why: native isolation still consumes disk.
+Reuse the once-per-base baseline. Before removing a worktree or deleting its branch, prove its commits are in `HEAD`, or meet an exception named in section Cleanup below, and record that proof; remove with `git worktree remove`, never `--force`. Why: native isolation still consumes disk.
 
 ## Step 0: detect current state
 
@@ -61,7 +61,7 @@ Run the project’s bounded setup and baseline check before making changes; reus
 
 Prune owned worktrees when they are done. Do not ask. Why: leftover worktrees go stale, waste disk, and the next session cannot tell whether they are still in use.
 
-Done means integration passes the proof recorded in the manifest (below), or discard was explicitly confirmed. Superseded or squash-merged without that proof is unclear: keep it. Exception: a run with a manifest may use `bc-safe-runs`' saved-leftovers proof.
+Done means integration passes the proof recorded in the manifest (below), or discard was explicitly confirmed. Superseded or squash-merged without that proof is unclear: keep it. Exception: a run with a manifest may use `bc-safe-runs`' saved-leftovers proof for both the worktree and its branch; follow its steps instead of the proof and How below. The do-not-prune list still applies.
 
 Before removing, prove the integration. After integrating a worker result, prove its tip is an ancestor of `HEAD` (`git merge-base --is-ancestor <tip> HEAD`), or prove every worker commit is patch-equivalent in `HEAD` (`git cherry HEAD <tip>` succeeds and prints only `-` lines, no `+`; empty output alone is not proof without ancestry). A resolved-pick proof matches each commit `git cherry` marks `+` to one named commit in `HEAD` carrying the same change, differing only where a conflict was resolved; record both SHAs. Record the tip, landed HEAD and proof in the run manifest before cleanup. If your subagent tool already removed the worktree after capturing its patch, there is nothing to remove. Why: integration without recorded cleanup leaks worktrees; deletion without proof loses work.
 
@@ -76,7 +76,7 @@ Owned means this agent created the worktree, or it lives under a known project-l
 Do not prune when:
 
 - The workspace is harness-owned, detached, user-managed, or of unknown origin. Native isolation cleans itself.
-- Unique unmerged work remains and the user did not confirm discard.
+- Unique unmerged work remains, the user did not confirm discard, and the saved-leftovers proof does not cover it.
 - Unrelated user changes are present.
 - The user chose to keep the branch/worktree.
 - An open PR still needs this workspace for review iteration.
