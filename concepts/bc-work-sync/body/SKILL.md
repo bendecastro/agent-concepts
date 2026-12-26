@@ -76,7 +76,7 @@ The fallback does not change the owner-approval gate.
 5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. List the commits the push would send (`git log @{u}..`); if any is not from this sync and the owner has not approved sending it, do not push: name it and ask. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
 
 <!-- copy-of: bc-finishing-development-branch#4-execute-safely -->
-Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing, name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
+Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing through that remote; name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
 
 In the close-out, name `/bc-draft-to-ready` as the owner's next command for promoted items (not installed: also tell the user to install the Agent Concepts `bc-draft-to-ready` pack); do not run it.
 

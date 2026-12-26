@@ -61,7 +61,7 @@ Do not add a hidden default. Ask the user to pick. If nobody can answer and no c
 - Keep: report branch/path and stop.
 - Discard: require typed confirmation after listing branch, commits, and path. Never discard unrelated user changes.
 
-Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing, name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
+Before a push, including one for a PR, run `git remote get-url --push --all <remote>`. If the permission does not cover every address it prints, push nothing through that remote; name the extra one and ask. Push with `git push --no-follow-tags <remote> HEAD:refs/heads/<branch>`; add a tag or another branch only if the permission names it. Why: Git settings can add addresses, branches or tags to a plain push.
 
 ### Optional: prepare a reviewable commit series
 

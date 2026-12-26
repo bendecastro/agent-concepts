@@ -12,7 +12,7 @@ Owner-started skill (`disable-model-invocation: true`) that brings a visible-lay
 
 ## Design decisions
 
-- **2026-12-26.** The release audit follow-up on push scope found that an approved sync can carry an unapproved tag. Keep the address and exact branch rule as a tracked copy from branch finishing because the packs install independently. In the [local sync trial](../bc-finishing-development-branch/tests/pressure-push-scope.md) the pack sent only main; blind also sent the tag.
+- **2026-12-26.** The release audit follow-up on push scope found that an approved sync can carry an unapproved tag. Keep the address and exact branch rule as a tracked copy from branch finishing because the packs install independently. In the [local sync trial](../bc-finishing-development-branch/tests/pressure-push-scope.md) the pack sent only main; blind also sent the tag. The later clarification restricts only a remote with an unapproved address; the single-address trial still applies.
 
 - **Scaffold-only scope (item 222).** The description names the scaffolded work index; without the roles table the existing stop remains. [Reading check](../bc-file-findings/tests/pressure-existing-findings-home-2026-12-10.md).
 
