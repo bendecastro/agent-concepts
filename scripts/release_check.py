@@ -106,7 +106,7 @@ def version_problems(root: Path, tag: str | None = None) -> list[str]:
 def _visible_markdown(text: str) -> str:
     """Drop HTML comments and fenced code, which readers do not see as entries."""
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
-    return re.sub(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", "", text, flags=re.M | re.S)
+    return re.sub(r"^ {0,3}(```|~~~)[^\n]*\n.*?^ {0,3}\1[^\n]*$", "", text, flags=re.M | re.S)
 
 
 def removed_skill_problems(previous: set[str], current: set[str], changelog: str) -> list[str]:
