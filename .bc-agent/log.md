@@ -4128,3 +4128,6 @@ The owner dropped it: seen once, and two wordings failed their trials. It reopen
 
 ## [2026-12-26] lint | Tidied research files and leftovers
 Moved 49 loose files in `docs/research/` into folders: release audits and stranger runs into `release-checks/`, each other study into its own. Fixed links in live pages; finished items, results and this log keep their old paths. Removed two gate markers committed by accident. A session now rereads a skill it has just changed (`AGENTS.md`, Deploy).
+
+## [2026-12-26] test | Old builds and release proof in the test audit
+Kept the older-file trace and release prerequisite after paired Tally and Price audits and Dispatch and Hosted controls. Install wording tied and the cuts missed one derived label. Dispatch still missed both pass-identity faults.

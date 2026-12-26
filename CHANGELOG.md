@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-audit-tests-and-ci`: the audit now checks whether a reused build contains the current code and what makes every release or deploy run the full check before recommending shorter CI or release-only checks.
 - `bc-council-create-plan`: you no longer pick a plan when the advisors disagree. You answer their open questions, they vote again, and if they still disagree they all improve the leading plan once and vote on the results. An outside model breaks a tie. You see each result and can name a plan or stop at any time. Tested in dry runs only.
 - `bc-code-review`: when a small model of possible event orders finds no problem, the agent now judges that from what happened in each run, and asks someone who did not write the model to look for missing events before relying on it.
 - `bc-safe-runs`: the agent now also checks once on a long job that is stuck or late, and reports what the queue or log says without stopping the job. It does not reliably keep watching after that first check.
