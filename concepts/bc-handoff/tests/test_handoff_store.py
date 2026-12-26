@@ -286,11 +286,24 @@ def test_a_failed_rename_means_claimed_only_when_the_file_is_gone(repo, store, r
     monkeypatch.setattr(os, "rename", refused)
     code, out, err = run(repo, "resolve")
     if taken:
+        assert code == 0, err
         assert (code, out.splitlines()[1]) == (
             0, f"Migrated 0 file(s) from {repo / '.handoffs'}; claimed by another session: {source}")
     else:
         assert (code, source.exists()) == (1, True)
         assert "Invalid argument" in err
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root searches every folder")
+def test_a_rename_refused_in_an_unsearchable_folder_is_not_claimed(repo, run):
+    source = handoff(repo / ".handoffs/active")
+    source.parent.chmod(0o600)
+    try:
+        code, _, err = run(repo, "resolve")
+    finally:
+        source.parent.chmod(0o700)
+    assert (code, source.exists()) == (1, True)
+    assert "Permission denied" in err
 
 
 def parallel(folder, count, *args):

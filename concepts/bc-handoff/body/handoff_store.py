@@ -142,9 +142,11 @@ def move(source: Path, target: Path) -> str:
     try:
         os.rename(source, target)
     except OSError:  # macOS says EINVAL, not ENOENT, when a rival takes the last file and removes its folder
-        if os.path.lexists(source):
-            raise
-        return "claimed"
+        try:
+            os.lstat(source)
+        except FileNotFoundError:
+            return "claimed"
+        raise
     return "moved"
 
 
