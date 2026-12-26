@@ -33,7 +33,9 @@ User-invoked orchestrator that turns the current conversation + codebase underst
 
 ## Tests
 
-2026-12-18: [post-test rule branches](tests/pressure-post-test-edits-results-2026-12-18.md), Haiku 5.5 low (Codex quota fallback): the seam-confirmation branch **fails** (0/3 with the skill, 0/1 blind; every run published without asking). The older checks held. Reported for a follow-up item; the body is unchanged.
+2026-12-26: [confirmation at publication](tests/pressure-tracker-permission.md), Terra low: all six unconfirmed runs asked and posted nothing, three with the kernel and three without. Draft, accepted seams and waiver held 1/1 each. Not retried on Haiku.
+
+2026-12-18: [post-test rule branches](tests/pressure-post-test-edits-results-2026-12-18.md), Haiku 5.5 low (Codex quota fallback): the earlier text failed the seam-confirmation branch (0/3 with the skill, 0/1 blind; every run published without asking). The older checks held.
 
 `tests/scenario.md` — process scenario verifying no-interview synthesis, seam confirmation before posting, the template sections, and unlabeled `gh issue create` PRD-parent publication. Process orchestrator (lower silent-failure risk than the gate skills); pressure-tested 2026-07-16 **PASS** (Grok).
 
