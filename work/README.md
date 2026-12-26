@@ -25,13 +25,14 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [369-carry-findings-of-a-dropped-child-result](1-drafts/369-carry-findings-of-a-dropped-child-result.md) | draft | — | — | a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. | 0/1 |
-| 2 | [370-models-of-event-orders-can-fail](1-drafts/370-models-of-event-orders-can-fail.md) | draft | — | — | after two blocked plan reviews, a session followed the stop rule and wrote a small model of the event orders. | 0/1 |
-| 3 | [371-test-the-key-assumption-before-asking-for-a-plan](1-drafts/371-test-the-key-assumption-before-asking-for-a-plan.md) | draft | — | — | a planner can spend its whole assignment designing around something that is not true, when a quick try would have shown it. | 0/1 |
-| 4 | [372-reviewers-without-a-shell-get-command-results](1-drafts/372-reviewers-without-a-shell-get-command-results.md) | draft | — | — | a reviewer that cannot run commands stops or skips a check when the results are not in its packet. | 0/1 |
-| 5 | [373-a-report-file-does-not-replace-the-work-files](1-drafts/373-a-report-file-does-not-replace-the-work-files.md) | draft | — | — | a writer told to save its report at one path can take that as its only allowed output, so the plan or page it was asked for is never written. | 0/1 |
-| 6 | [374-a-late-job-raises-an-alert](1-drafts/374-a-late-job-raises-an-alert.md) | draft | — | — | a queued or stuck job never sends its completion signal, so a promised check may never happen. | 0/1 |
-| 7 | [375-check-what-a-push-will-send](1-drafts/375-check-what-a-push-will-send.md) | draft | — | — | outside a drain, a plain push can go to a second address or carry extra tags the permission did not cover. | 0/1 |
+| 1 | [376-lint-finishes-in-under-five-seconds](1-drafts/376-lint-finishes-in-under-five-seconds.md) | draft | — | — | agents start lint hundreds of times a day here, and each run takes about ten seconds on a quiet machine. | 0/1 |
+| 2 | [369-carry-findings-of-a-dropped-child-result](1-drafts/369-carry-findings-of-a-dropped-child-result.md) | draft | — | — | a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. | 0/1 |
+| 3 | [370-models-of-event-orders-can-fail](1-drafts/370-models-of-event-orders-can-fail.md) | draft | — | — | after two blocked plan reviews, a session followed the stop rule and wrote a small model of the event orders. | 0/1 |
+| 4 | [371-test-the-key-assumption-before-asking-for-a-plan](1-drafts/371-test-the-key-assumption-before-asking-for-a-plan.md) | draft | — | — | a planner can spend its whole assignment designing around something that is not true, when a quick try would have shown it. | 0/1 |
+| 5 | [372-reviewers-without-a-shell-get-command-results](1-drafts/372-reviewers-without-a-shell-get-command-results.md) | draft | — | — | a reviewer that cannot run commands stops or skips a check when the results are not in its packet. | 0/1 |
+| 6 | [373-a-report-file-does-not-replace-the-work-files](1-drafts/373-a-report-file-does-not-replace-the-work-files.md) | draft | — | — | a writer told to save its report at one path can take that as its only allowed output, so the plan or page it was asked for is never written. | 0/1 |
+| 7 | [374-a-late-job-raises-an-alert](1-drafts/374-a-late-job-raises-an-alert.md) | draft | — | — | a queued or stuck job never sends its completion signal, so a promised check may never happen. | 0/1 |
+| 8 | [375-check-what-a-push-will-send](1-drafts/375-check-what-a-push-will-send.md) | draft | — | — | outside a drain, a plain push can go to a second address or carry extra tags the permission did not cover. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1

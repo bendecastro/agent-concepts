@@ -16,6 +16,9 @@ python3 scripts/lint.py
 python3 -m pytest -q <the affected test files>   # or the machine's guarded pytest runner
 ```
 
+Try an installer by hand only under `env -i` with a throwaway `HOME`. Why: on 2026-12-26 two trial
+installs replaced only `HOME`; `XDG_STATE_HOME` still led them to the real install record.
+
 ## Full gate
 
 Owner: the session that integrates changes. `scripts/gate` holds every step (install,

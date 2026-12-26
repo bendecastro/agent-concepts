@@ -4095,3 +4095,6 @@ Two of four wordings from an advisor council landed: name what still runs on eve
 
 ## [2026-12-26] deploy | Prepare release 0.22.0
 Version, changelog and README pins moved to 0.22.0. The release audit is written alongside; tag and npm follow the stranger test.
+
+## [2026-12-26] implement | Session review: test order, installer trials, slow lint
+AGENTS.md says to land or branch from text another open item is changing before testing against it. The validation page says how to try an installer by hand. Slow lint is filed as draft 376.
