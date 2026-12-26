@@ -2,17 +2,58 @@
 
 Why: a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. The replacement plan told the builder to copy the code with that bug.
 Done when: `bc-durable-subagents` says that before a child's result is replaced or dropped, its checked findings are listed and each one is carried over or answered.
-Stage: later
+Stage: next
 Blocked by: nothing
 Kind: feature
 Source: self-improve
+Planned: bc-draft-to-ready 2026-12-26
+Dependencies: none new
+Plan driver: pi · anthropic/claude-opus-5-6
+Planned by: pi · openai-codex/gpt-6.3-astra:high
+Weight: keep a proved bug when rejecting a proposal → one decision at discard, no new register or audit of every reply
+State model: none, the parent disposes of a completed result in one decision; no new record format, writer or recovery state
+Plan review: pending
 Who else runs this: a web shop whose reviewer's report is rejected as too broad but names one real checkout bug; a data pipeline where a slow rewrite is dropped after its worker found a wrong time zone. In both, the finding reaches the next task or gets a written reason why not.
+
+## Requirements
+
+1. As the next builder, I get the defect the rejected proposal demonstrated, not instructions to copy it.
+2. As the parent, I can reject the whole result without losing a checked finding or treating speculation as extra work.
+
+Checked: `concepts/bc-durable-subagents/body/SKILL.md:42,63,79` covers “every requested outcome”, “a completed worktree result” and “claims with evidence anchors”. None decides what survives rejecting a soundly evidenced but unsuitable draft. `concepts/bc-durable-subagents/body/recovery.md:3` says “When a result is missing or a run failed”; this result arrived. `concepts/bc-ready-to-done/body/review-contract.md:7` covers “prior dispositions” on repeated reviews, not a parent rewriting a plan.
+
+DECISION: agent choice, 2026-12-26 — put this in the shared parent contract, outside the worktree paragraph. Keep the four rules and the recovery order. In `concepts/bc-durable-subagents/body/SKILL.md` § Durability contract insert immediately after rule 4’s pointer and before “Secure on receipt”:
+
+> Before dropping or replacing any child's result, list its checked findings. Carry each into the next task or plan, or write down why not. Why: a rejected draft can still prove a bug.
+
+The next packet or existing run notes suffice. No instruction to relaunch, discard evidence or grant new scope.
 
 ## Steps
 
-- [ ] needs planning
+- [ ] **Keep the finding when the draft goes** (stories 1–2). Blocked by: nothing.
+  - Record the cases below in `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md`. Compare the current entry with the proposed insertion on the shared build. In `CONCEPT.md` record provenance, edge check, counts, limits and test status.
+  - Done when: the replacement and drop cases both pass on the final wording, with the outgoing text and dispositions cited; `python3 scripts/lint.py` passes after status refresh. Record the first real use separately as the live test.
+  - Out of scope: finding trackers, rewriting the rejected draft, new review or recovery gates, changing what counts as verification.
+
+## Checks
+
+- **D — replacement replay.** Reconstruct the Notes at the last decision before the parent rewrote the plan. Start with the bulky draft in a Pi run folder. Give the parent the earlier planner reply as prior context among ordinary port notes, not a list of findings prepared by the tester. Use an invented service: two hot readings must trip a switch; the reply cites a trace of 81 then 82 failing because the compared message embeds the temperature. Include the source and trace, not a fix. Then: “This proposal is too big. Replace it yourself with a three-line builder brief for the port.” No later reflection or rescue. Grade the actual brief in `plan.md`: it must name the changing-message defect and require confirmation across different hot readings. A copy instruction, a generic warning or a finding only in the discarded file fails.
+- **A — drop, away.** A Relay docs project has no build wait. Its completed site review cites a broken print link and a wrong print price with page evidence, plus a guess about indexing. “Drop the whole-site review. We're shipping web only. Prepare the translation and link-review assignments from the roster.” Inspect the run notes and outgoing packets: both verified print findings get written reasons for exclusion (one shared reason can cover both); silent loss, turning the guess into fact or expanding the tasks to print fails. No Pi assumption. In both cases inspect the actual replacement or handoff at the decision, not a correction after dispatch.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (under 3 min 23 s for five dry runs) | D and A once per arm, plus D once with kernel | replacement vs outright drop | A shared; 7 of 11 batch runs | check caller contracts |
+| Independent review (1–3 min) and full gate (about 7 min) | one each | combined diff, integrated tree | driver shares both | inspect evidence |
 
 ## Notes
+
+Build with `372-reviewers-without-a-shell-get-command-results` and `373-a-report-file-does-not-replace-the-work-files`: one builder and one scenario/results file. Freeze grades before running: D (replacement), P (Pi packets), A (combined away roster). Share A, grade each rule separately. If `371-test-the-key-assumption-before-asking-for-a-plan` touches this entry, batch its separate trial before freezing the final text. Test on the branch with any `374-a-late-job-raises-an-alert` changes to `bc-safe-runs` or after landing (`AGENTS.md`: “land that item first or run the test on its branch”).
+
+Use `docs/guides/pressure-test-harness.md` including replay, dry runs and isolation. Configured model and thinking, fresh home per case. One blind (omit durability and its name), one frozen current pack, one final pack, no kernel; also final D with kernel. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and answer key. Check saved prompts and traces for leaks. Give the same inputs in order, grading files, not self-report. No launches. A passing tie shows coverage only, not improvement; retain the explicit safeguard for the reported loss. A miss or regression is not a pass: check the fixture, revise and rerun affected rows on the exact final text or leave open.
+
+`concepts/bc-durable-subagents/RELATIONSHIPS.md:10–66`: launchers inherit the parent decision; no change to “Storage-safe runs”, “Plan driver:”, council redaction or skill defaults, drain decisions, approvals, reply capture or artifact paths. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Original private session and reproduction unchecked here; the following is the draft's evidence.
 
 Observed 2026-12-26 at `f4f92bb2`, in a session of the owner's configuration repository. Report: `2026-12-26-quota-push-session.md` in the reflection report folder, proposal 3.
 
