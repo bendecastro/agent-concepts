@@ -20,6 +20,15 @@
       "reason": "The skill replies to reviewers only when the user asked it to."
     },
     {
+      "from": "bc-executing-plans",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing during a task or at completion",
+      "source": "concepts/bc-executing-plans/CONCEPT.md#standalone-use",
+      "reason": "A user request or the user's own policy can authorize publication; repository instructions alone cannot."
+    },
+    {
       "from": "bc-subagent-driven-development",
       "to": "agent-kernel",
       "relation": "adapts",
