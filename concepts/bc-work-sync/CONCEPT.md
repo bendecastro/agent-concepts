@@ -1,10 +1,12 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+tested: 2026-12-26
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync
+
+[Standalone audit, 2026-12-26](tests/standalone-handoff-2026-12-26.md) (reading check): A fresh reviewer cannot tell an approved change from a lost idea by reading the diff alone.
 
 Owner-started skill (`disable-model-invocation: true`) that brings a visible-layout project's `work/` folder in line with its own docs. It reads the docs the "Where things go" table names (requirements, decisions, research, ideas) plus open GitHub issues when the project uses them, shows the owner one plan, and writes items, moves, fixes and the regenerated index only after the owner answers.
 

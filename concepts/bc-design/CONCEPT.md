@@ -1,10 +1,12 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-25 on Terra low: a redesign starts from the real screen, command line 2 of 2 runs (old text 0 of 1), web shop 2 of 2 runs (old text 0 of 2), both on the final wording (tests/pressure-real-screen.md); 2026-12-21 item 308 on Terra low: required report lines tested and did not hold (a-v2 B 2 of 2 runs, c-v2 B 1 of 2 runs; report lines written in 13 of 13 runs with the changed body); the tested body is not on master, the deployed body is item 304's (tests/pressure-308-results-2026-12-21.md); 2026-12-20 item 304 on Terra low (failing fixtures also Terra high): Added elements while building b 2/2 (A 0/1), mid-batch failure c2 2/2 (A 0/1), ordinary-use c3 2/2 (tie), review-mode Added elements b2 2/2 (tie, gate waived by owner); sticky/confusable/shared-action checks a 0/2 and failure focus c 0/2 at low and high (tests/pressure-universal-and-accretion-results-2026-12-20.md); earlier: 2026-12-10 Terra low passed the ordinary and single-colour critique treatment (../bc-unslop/tests/pressure-style-and-judgment-results-2026-12-10.md); 2026-12-10: existing design home and single-commit seed dry run PASS (tests/pressure-existing-design-home-2026-12-10.md; ../bc-performance-guardrails/tests/pressure-single-commit-seed-results-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
-tested: 2026-12-25
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-design
+
+[Standalone audit, 2026-12-26](tests/standalone-handoff-2026-12-26.md) (reading check): Relative links lose their base when the worker receives only a copied brief.
 
 ## What it is
 

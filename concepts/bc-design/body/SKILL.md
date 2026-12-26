@@ -25,7 +25,7 @@ Capture and critique the changed result, even for one colour. Start a redesign o
 
 If capture is impossible, say why and report the work **visually unverified**, never visually verified. Screenshots do not prove keyboard handling, focus order, ARIA or behavior: check those separately using the non-visual checks in [principles.md](principles.md) and report what was and wasn't checked. A model score is never a ship criterion.
 
-When delegating any visible change, copy the capture rule, screenshot checklist and added-elements rule into the worker’s task text, along with the owner’s screenshot if there is one.
+When delegating any visible change, copy the capture rule, screenshot checklist and added-elements rule into the worker’s task text, along with the owner’s screenshot if there is one. In the copy, turn each relative link into that file's full path; if the worker cannot read it, paste the linked part instead.
 
 When a dedicated UI-designer agent is available, it can run the loop on presentation-only scope and report behavior bugs rather than fix them; the orchestrator opens the final images. For redesigns, when delegation is available and authorized, a fresh independent reviewer sees the brief, checklist, diff and captures, not the designer's reasoning, and returns located defects, no score. The reviewer builds the added-elements list as § Report says. Without one, self-critique against the checklist and state that no independent review was done; never call self-critique independent.
 

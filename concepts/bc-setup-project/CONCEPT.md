@@ -7,10 +7,12 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-25: order check names `--place`, 244 tests passed, 6 skipped (tests/work-index-place-message-results-2026-12-25.md).
 # 2026-12-25: first-policy proposal held in 2 of 2 runs without a checkout (tests/installed-paths-2026-12-25.md).
 # 2026-12-25: kernel offer, 6 of 7 cases held in 2 of 2 runs each; a present kernel is still mentioned in 2 of 2 (tests/pressure-kernel-survey.md).
-tested: 2026-12-25
+tested: 2026-12-26
 deployed: 2026-06-21
 ---
 # Concept: bc-setup-project
+
+[Standalone audit, 2026-12-26](tests/standalone-setup-2026-12-26.md) (reading check): migrations use the current lint list rather than one machine’s inventory. Setup suggests commands outside its pack, so closeout names the optional installs.
 
 User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible layout (work items in `work/`, decisions and research in `docs/`, `docs/glossary.md`, agent mechanics in `.bc-agent/`); learning and knowledge keep the `.bc-agent/` vault. Hybrid adds the paths the hosted `bc-teach` adapter maps. The visible layout has deterministic tests but has not yet been pressure-tested with a consuming agent.
 

@@ -165,7 +165,12 @@ EOF
 }
 PROMOTION_PROMPT="$(promotion_prompt)"
 
-log 'invoking verified Pi headless promotion agent (gpt-5.6-luna, max)'
+if [[ -n "${PROMOTION_MODEL:-}" ]]; then
+  model_args=(--model "$PROMOTION_MODEL")
+else
+  model_args=(--model 'openai-codex/gpt-5.6-luna:max' --thinking max)
+fi
+log "invoking Pi headless promotion agent: ${model_args[*]}"
 set +e
 (
   cd "$VAULT_ROOT"
@@ -173,8 +178,7 @@ set +e
     --print \
     --no-session \
     --approve \
-    --model 'openai-codex/gpt-5.6-luna:max' \
-    --thinking max \
+    "${model_args[@]}" \
     --skill "$PROMOTION_SKILL" \
     "$PROMOTION_PROMPT"
 )

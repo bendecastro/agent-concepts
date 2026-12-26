@@ -56,6 +56,7 @@ def make_repo(log: str) -> tuple[tempfile.TemporaryDirectory[str], Path, Path]:
 
 def runner_env(repo: Path, vault: Path, pi: Path, **extra: str) -> dict[str, str]:
     env = os.environ.copy()
+    env.pop("PROMOTION_MODEL", None)
     env.update({
         "AGENT_CONCEPTS": str(ROOT),
         "VAULT_ROOT": str(vault),
@@ -498,6 +499,11 @@ class FailureNotificationTests(unittest.TestCase):
             self.assertIn("PROMOTION_REQUIRED=0", result.stdout)
             self.assertFalse(marker.exists())
 
+            pi = self.write_command(directory, "pi", 'touch "$VAULT_ROOT/agent-ran"\n')
+            env.update(PI_BIN=str(pi), PROMOTION_MODEL="provider/id")
+            run(BASH, str(RUNNER), cwd=repo, env=env)
+            self.assertFalse((vault / "agent-ran").exists())
+
 
 class PromotionRunnerTests(unittest.TestCase):
     def write_pi(self, directory: Path, body: str) -> Path:
@@ -508,6 +514,31 @@ class PromotionRunnerTests(unittest.TestCase):
 
     def write_classify(self, body: str) -> str:
         return f"cat > \"$CLASSIFY_PATH\" <<'EOF'\n{body.rstrip()}\nEOF\n"
+
+    def test_failed_pi_receives_selected_model_once_without_retry(self) -> None:
+        override = "provider/a * ' $(touch marker)"
+        defaults = ["--model", "openai-codex/gpt-5.6-luna:max", "--thinking", "max"]
+        for model in (override, None, ""):
+            temp, repo, vault = make_repo("## [2026-08-10] first\n")
+            with self.subTest(model=model), temp:
+                args = repo.parent / "args"
+                pi = self.write_pi(repo, 'printf "%s\\0" "$@" >> "$ARGS_FILE"\nexit 23\n')
+                env = runner_env(repo, vault, pi, ARGS_FILE=str(args))
+                if model is not None:
+                    env["PROMOTION_MODEL"] = model
+                base = git(repo, "rev-parse", "HEAD")
+                result = run(BASH, str(RUNNER), cwd=repo, env=env, check=False)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("promotion agent failed with exit status 23", result.stderr)
+                argv = args.read_text().split("\0")
+                self.assertEqual(argv.count("--model"), 1)
+                self.assertEqual(argv.count("--thinking"), 0 if model else 1)
+                expected = ["--model", model] if model else defaults
+                self.assertEqual(argv[argv.index("--model"):argv.index("--skill")], expected)
+                self.assertIn(expected[1], result.stdout)
+                self.assertFalse((vault / "marker").exists())
+                self.assertEqual(git(repo, "rev-parse", "HEAD"), base)
+                self.assertEqual(git(repo, "status", "--porcelain"), "")
 
     def test_runner_creates_exact_range_commit(self) -> None:
         temp, repo, vault = make_repo("## [2026-08-10] first\n\n## [2026-08-14] last\n")

@@ -1,10 +1,12 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-23 item 324 step 4: `.bc-agent/handoffs/` accepted and left out of the page scan, four detector CLI tests (tests/test_visible_layout_lint.py; three watched red then green, the fourth red under a planted mutation), no pressure run; 2026-12-18 post-qmd fallbacks PASS on Haiku low (Codex quota out): cross-vault per-vault reader (blind used grep) and systemctl-unavailable timer skip with no follow-up task (both arms) (tests/pressure-post-test-edits-results-2026-12-18.md); earlier: Shipped wording passed the single better lead and inconclusive lookup on Terra low (tests/pressure-bounded-better-lead-results-2026-12-10.md); 2026-12-10 timer skip branches: Terra low held 2/2 through setup close-out (../bc-setup-project/tests/pressure-project-fit-results-2026-12-10.md); 2026-12-10 Terra low passed ordinary lookup and the stale-hit/untracked-page treatment (../bc-council-chain/tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-12-08 done and dropped calendar-month check covered by the visible-layout CLI regression; 2026-12-07 wiki_search.py lookup across checkout, skill folders and pi install npm/git layouts (104): shell-resolution unit tests only (scripts/tests/test_wiki_search_lookup.py), read path not pressure-rerun. Read-path scenario 5 (search absent) passed 3/3 on Haiku low against a 1/3 master baseline (2026-11-28); scenarios 1-4 not rerun with that wording. Installed search and lint ran in one Terra low close-out per arm; visible-layout lint and promotion gates were not pressure-tested by that fixture.
-tested: 2026-12-23
+tested: 2026-12-26
 deployed: 2026-08-23
 ---
 # Concept: bc-wiki-maintain
+
+[Promotion model, 2026-12-26](tests/promotion-model-2026-12-26.md): `PROMOTION_MODEL` is opt-in. Keeping the explicit default and never retrying another provider prevents a change in Pi defaults from silently rerouting scheduled vault data.
 
 Explicit maintenance pass for a project-local Markdown agent wiki. It runs a deterministic
 health detector first, promotes durable evidence from the vault's append-only `log.md` into the

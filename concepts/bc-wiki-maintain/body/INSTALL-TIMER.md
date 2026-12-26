@@ -57,4 +57,5 @@ edit it only when `$wiki_skill_dir` is elsewhere. The lint-all and all-vault ser
 runner README use the same notifier; install it once with this step.
 
 Resolve `PI_BIN` with `command -v pi` falling back to `$HOME/.local/bin/pi`.
+If this account cannot use the runner's default model, add `Environment=PROMOTION_MODEL=<provider/id>` to the copied service.
 If a matching slug-suffixed unit already exists for this `VAULT_ROOT`, report it and skip.
