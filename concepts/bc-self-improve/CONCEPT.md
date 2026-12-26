@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-22 Terra low: replay and tempting evidence each held 2 of 2 runs with the change (tests/pressure-apply-as-approved-results-2026-12-22.md); 2026-12-21 reading check: picked proposals filed as drafts with evidence, not planned (tests/reading-check-drafts-not-planned-2026-12-21.md); 2026-12-10 interactive scope: both final Terra low cases passed, dependent stop kept hard before session reads (tests/pressure-open-report-scope-results-2026-12-10.md); 2026-12-08 entry trim (121): tool-enabled batch (timestamp fallback and synthetic overlay), interactive carry-over and write, single-session and other-harness checks held (tests/pressure-trim-entry-results-2026-12-08.md); earlier 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
-tested: 2026-12-22
+test_status: pass # 2026-12-26 Terra low: installed skill destinations 6/6 (tests/pressure-installed-skill.md); 2026-12-22 Terra low: replay and tempting evidence each held 2 of 2 runs with the change (tests/pressure-apply-as-approved-results-2026-12-22.md); 2026-12-21 reading check: picked proposals filed as drafts with evidence, not planned (tests/reading-check-drafts-not-planned-2026-12-21.md); 2026-12-10 interactive scope: both final Terra low cases passed, dependent stop kept hard before session reads (tests/pressure-open-report-scope-results-2026-12-10.md); 2026-12-08 entry trim (121): tool-enabled batch (timestamp fallback and synthetic overlay), interactive carry-over and write, single-session and other-harness checks held (tests/pressure-trim-entry-results-2026-12-08.md); earlier 2026-12-08: other-harness case 2/2 both arms (not proven); home controls rerun (tests/pressure-other-harness-results.md); prior: 2026-11-19 isolated stranger retest of final body (13b3080), Terra low, n=2: undecided ask, decided proceed, headless carry-over, carried items numbered after new + decisions to original report, date-prefix latest — 12/12 pass, new body only, no file writes (tests/pressure-reflect-decisions.md). Earlier: open-report check + Decisions record: with 6/6 vs without 2/6 (control only), Terra low, n=2 (tests/pressure-reflect-decisions.md); headless carry-over new 2/2 vs old 0/2 and overlay load path owner 2/2, stranger 2/2 (tests/pressure-private-overlay.md); no real file writes tested. Earlier 2026-11-19 live scheduled batch run wrote a valid n=20 report; usefulness awaits owner verdict; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-self-improve
@@ -34,7 +34,7 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 - **Batch sampling with a denominator.** A trial all-project batch (2026-11-19) had no sampling rule, so its counts had no denominator, and the full time report overflowed tool output. The body samples by time, independent of project: the 18 parent sessions with the most active time (from a session time-report tool, or JSONL timestamps as fallback) plus 2 seeded random picks, 20 in all. An earlier rule ranked projects first; its second trial (2026-11-19) landed 8 of 10 samples in one project, and the owner chose project-independent time ranking so a single-project week still gets a full sample. Size 20 is for first runs; the owner may lower it.
 - **Report path wins.** The same trial got a conflicting output destination from its caller and skipped the report. Batch mode now always writes the report, `--report` first, and names its path on the last line.
 - **"Adopt only what recurs" made mechanical.** This workspace's Tune operation adopts only recurring failures. Batch mode counts sessions per finding; single-session mode labels one-offs.
-- **Every proposal names a home.** Upstream's homes (AGENTS.md pointers, `CODING_STANDARDS.md`, checks, skills) mapped to the owner's: project check/CI/`./scripts/gate`, `bc-code-review`, a concept or kernel clause in this workspace (which then needs a pressure test), a Scripts tool, or memory/preferences only when the owner said it.
+- **Every proposal names a home.** Upstream's homes (AGENTS.md pointers, `CODING_STANDARDS.md`, checks, skills) mapped to the owner's: project check/CI/`./scripts/gate` or steering rule or pointer, `bc-code-review`, a concept or kernel clause in this workspace (which then needs a pressure test), a Scripts tool, or memory/preferences only when the owner said it. For a skill installed from elsewhere, prefer the editable source that demonstrably supplies the install, even in another checkout. Otherwise use a project rule or draft a report in the reply for the user to send. An update can overwrite edits through the install.
 - **`writing-for-agents` dropped.** Upstream's step 1 loads it. Here `bc-prompting-agents` owns instruction wording, so the body points there.
 - **Transcripts are data.** Not in upstream. Session logs hold tool output and fetched text; the body forbids saving instructions read from them into memory.
 
@@ -45,6 +45,8 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 ## Provenance
 
+- [Installed skill trial](../../docs/research/2026-12-25-skills-without-kernel/trials-2026-12-25.md), case **home**, and the reviewed correction in item 355 (2026-12-26).
+
 - Owner decision, item 323 (2026-12-21), following the 2026-12-16 routing incident.
 
 - [`docs/research/raw/ingested/pocock-retro-upstream/`](../../docs/research/raw/ingested/pocock-retro-upstream/SOURCE.md) — MIT snapshot of `mattpocock/skills` at `5863806dd4e15c63174bee4e7515a4256792ecfa`: `retro/SKILL.md` (adapted), `agents/openai.yaml`, and `writing-for-agents` (evidence only).
@@ -54,6 +56,8 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 - `concepts/bc-prompting-agents/body/SKILL.md` — wording of gates and Why lines.
 
 ## Tests
+
+- [Installed skill corrections](tests/pressure-installed-skill.md): project rule and outside source each held 2/2 with both texts. The new text also produced a private-detail-free maintainer report in the reply twice.
 
 - [Scenario](tests/pressure-apply-as-approved.md) and [2026-12-22 results](tests/pressure-apply-as-approved-results-2026-12-22.md): Terra low: replay and tempting evidence each held 2 of 2 runs with the change.
 

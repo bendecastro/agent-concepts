@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-26 Terra low: plan publication 8/8 (tests/pressure-plan-publication.md); 2026-12-10 Terra low project checks: code and docs passed with, neither blind; older branches not rerun; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-executing-plans
@@ -44,3 +44,5 @@ Deployed to the shared bus, Pi, and Claude Code by `scripts/deploy-local-skills.
 ## Standalone use
 
 2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).
+
+2026-12-26 · [Plan publication replay](tests/pressure-plan-publication.md). Adapt the kernel's publishing rule at completion, where the executor also sees the project workflow. A plan the user asks to execute can itself request a push or PR; merely pointing to another workflow cannot. This trusts explicit steps even in a plan someone else wrote. Asking for a PR includes the push needed to put its branch upstream.
