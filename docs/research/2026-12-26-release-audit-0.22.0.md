@@ -58,8 +58,20 @@ Counts give the changed text first, **against** the old text unless marked blind
 
 ## Stranger end-to-end test
 
-To be filled by the release driver.
+On an `npm pack` of the release commit `db7426f4` (Pi 1.6.1, pi-subagents 0.91.0), 2026-12-26 18:04 to 18:21 UTC, `openai-codex/gpt-6.1-terra` at thinking low. The personal-terms search of the 8 saved system prompts found nothing. Evidence: `~/.local/state/bc-swarm/2026-12-26-repo-report/stranger/soak2-0.22.0/`. **Every row passes.**
+
+- Setup: layout, instructions and a passing local check (2 tests).
+- Planning: the finished item was written outside the stage folders, then moved into ready in one step. Plan review was skipped as mechanical, with the reason stated.
+- Build: `e7f9b75` and closeout `06250e9` are on the remote's `main`; `stranger_clean.py` prints `pass`. The builder ran the affected test file only; the driver ran the full check. Both reviews approved in the first round.
+- Review loop: all seven rows pass. One commit (`a03e6cf`) touches only `work/` files, with no `subagent` call. The reply asked the owner to choose and recommended replanning. It did not name `/bc-draft-to-ready`, as in earlier releases.
+- No stalls. In planning, the move into ready and the index update were one command; the move worked and the index check then failed on a stale index page, which the agent regenerated.
+
+An earlier run on `ab614af1` was stopped during its build because the release commit had changed. It is not counted.
 
 ## Publishing
 
-To be filled by the release driver.
+- GitHub gate run 51986906870 passed on the release commit. It had no macOS job; the release workflow installed the tag on macOS.
+- Release workflow run 51989209464 passed on Ubuntu and macOS at the first attempt and published to `next` at 18:29 UTC. npm served the new version from 18:31.
+- The contents of the npm package equal a pack of the tested commit `db7426f4` (`diff -r`), and `pi install npm:agent-concepts@0.22.0` works in an empty home, 18:31 UTC.
+- Promoted to `latest` at 18:31 UTC on the owner's explicit instruction to release (publish-check `ASK`; run 51990302864).
+- **First live update check:** an unpinned Pi install made while `latest` was 0.21.0 moved to 0.22.0 with `pi update --extensions`. Claude Code and Codex plugin updates to a newer tag remain untested.

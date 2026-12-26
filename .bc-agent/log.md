@@ -4098,3 +4098,6 @@ Version, changelog and README pins moved to 0.22.0. The release audit is written
 
 ## [2026-12-26] implement | Session review: test order, installer trials, slow lint
 AGENTS.md says to land or branch from text another open item is changing before testing against it. The validation page says how to try an installer by hand. Slow lint is filed as draft 376.
+
+## [2026-12-26] deploy | Released 0.22.0
+Tagged `db7426f4`, published and promoted to npm `latest`. The Pi update from 0.21.0 was checked live for the first time. Audit: docs/research/2026-12-26-release-audit-0.22.0.md.
