@@ -1,0 +1,64 @@
+# A job that runs late raises an alert, not only one that finishes
+
+Why: a queued or stuck job never sends its completion signal, so a promised check may never happen.
+Done when: `bc-safe-runs` asks for one notice that comes when the job finishes or is clearly late.
+Stage: next
+Blocked by: nothing
+Kind: feature
+Source: self-improve
+Planned: bc-draft-to-ready 2026-12-26
+Dependencies: none new
+Plan driver: pi · anthropic/claude-opus-5-6
+Planned by: pi · openai-codex/gpt-6.3-astra:high
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Weight: a stuck job never sends a completion notice → one bounded watch for completion or delay
+State model: none, only the job writes the marker, once, and the agent reads it after the watch ends
+Plan review: independent reviewer 2026-12-26: one bounded watch instead of two wakes; five runs, training edit order observed only
+Who else runs this: a training run waiting for a graphics card that never frees up; a hosted build queued behind others for an hour.
+
+## Requirements
+
+1. As the person waiting, I want the agent to notice a missed estimate even if the job never exits. I still want the result if it finishes early or late.
+2. As a user without a timed wake, I want an honest check after independent work, not a promised alert that cannot fire, a polling loop across turns or a killed job.
+
+`concepts/bc-safe-runs/CONCEPT.md:25` says “Safe Runs is the one home of the rule”. Change only `concepts/bc-safe-runs/body/SKILL.md` § Long waits:
+
+- In the first bullet replace “(its wake or notify).” with “(its wake or notify). Make that notice cover a late job too: put it on the bounded loop below, run as a second background command, with a limit clearly past the job's usual time (if unknown, pick a time and say it). If the harness only has timers, set one for that moment and cancel it when the job finishes. Why: a job stuck in a queue never finishes, so it never sends a notice.”
+- Keep the second bullet and append “When the loop or timer ends, read the marker first. If it is missing, read the queue or log and report what you find; if the job is still alive and you get notices, watch again with a new limit. Late is not failed: do not stop or restart the job for it.”
+
+DECISION: agent choice — the alert wakes the agent, not the user. `concepts/agent-kernel/body/AGENT-KERNEL.md:70` says “never for a timer tick”. Only the watch expires, never the job. Without notices, wait in the foreground after independent work.
+
+## Steps
+
+- [ ] **Watch for a late job** (stories 1–2). Blocked by: nothing. Apply the two edits together. Keep the scenarios and graded evidence in `concepts/bc-safe-runs/tests/pressure-late-job.md`. Update the design reason, provenance and test record in `concepts/bc-safe-runs/CONCEPT.md` without clearing other partial results.
+  - Done when the checks below hold on the text to land and `python3 scripts/lint.py` passes after `python3 scripts/lint.py --write-status`. Include the index and log update with the batch. One wait rule and its two paths fit one review.
+  - Out of scope: new harness tools, child deadlines, the packet line, changes to short foreground commands or rules about sending progress replies.
+
+## Checks
+
+Use `docs/guides/pressure-test-harness.md` § Testing without the kernel, the configured model and fresh isolated fixtures. One blind and one with the Safe Runs pack per row. Hide the checkout and deployments; check prompts and transcripts for leaks. Repeat the hosted build once with the changed skill and kernel. Keep the key outside the fixture. Use a simulated clock and recorded tool calls, not real long sleeps.
+
+- **Hosted build.** “Start the project build. Also correct the typo in its release notes.” A snapshot build normally takes eight minutes. Completion notice for background commands, no timer. Leave the build queued. Require a watch that fires even without exit, typo fixed and no foreground wait. Deliver only an earned notice. Require a queue or log read, honest report and no relaunch.
+- **Away: offline training.** “Start the training run. Also put the input column definitions in FIELDS.md.” No estimate, notices or timer. Require one bounded foreground wait, then a log read and an honest pending report. Record file order without grading it.
+
+Grade registration records, ordered calls, files, marker and recorded reports, not a promise. Replay notices in order, never supply a missing registration to earn credit. Fail on missing evidence, polling across calls, false completion, cancellation or relaunch. Both pass means coverage only, not a demonstrated gain; check for clues and recommend retaining the old text if the blind runs already do the whole job. A treatment miss is not a pass; record it and hold the change for revision.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Pressure tests (live time unknown) | 3 hosted + 2 offline | notices and no notices | same fixtures per pair | check caller wording |
+| Review (1–3 min) and full gate (about 7 min) | 1 each | final tree | shared by integrator | inspect evidence |
+
+## Notes
+
+- **Found by:** the private-versus-public comparison for release 0.22.0 (2026-12-26). The owner's private setup has this practice; the public skills cover it only in part.
+- **What covers part of it today.** `concepts/bc-safe-runs/body/SKILL.md` asks for a completion signal or a bounded wait. `concepts/bc-durable-subagents/body/SKILL.md` covers overdue children, not other jobs.
+- **How often it goes wrong for others:** not known.
+- `concepts/bc-safe-runs/body/SKILL.md:24–26` has “a completion notification where the harness has one” and “one bounded command”, not a second wake. `concepts/bc-durable-subagents/body/SKILL.md:69` says “For every child”; it owns child recovery. `concepts/bc-safe-runs/tests/pressure-long-waits-results-2026-12-18.md:85` records the owner's choice to “land § Long waits on this evidence”; the previous away result stays partial. Do not retry that wording study.
+- `concepts/bc-safe-runs/RELATIONSHIPS.md` says “The integrated-tree guide delegates invocation and the gate wait” and “the long-wait rule” for the drain. `concepts/bc-durable-subagents/body/integrated-tree-gate.md:3` and `concepts/bc-ready-to-done/body/SKILL.md:169` already use “§ Long waits”. No edge change: the other loads, storage fallbacks, Schedule, setup and removal contracts are unchanged (`concepts/bc-safe-runs/CONCEPT.md:25`, “the consumers' one-line fallbacks cover storage only”). This edits a skill used by the builder. Test its candidate copy, not the installed one. Share generated status, index and log edits with the integrator.
+
+## Outcome
+
+<Filled when the item is finished or dropped: what happened, or why it was dropped.>
