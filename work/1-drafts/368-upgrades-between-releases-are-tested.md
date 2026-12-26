@@ -7,8 +7,6 @@ Blocked by: nothing
 Kind: tests
 Source: repository report 2026-12-26
 
-Low priority: the owner said on 2026-12-26 that only two people use the skills today, so release and update work can be relaxed. Plan it when there are more users.
-
 ## Steps
 
 - [ ] 1. needs planning (bc-draft-to-ready)
