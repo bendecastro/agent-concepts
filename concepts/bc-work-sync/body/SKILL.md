@@ -64,7 +64,7 @@ Look for each of these. Before drafting the plan, read [PLAN.md](PLAN.md) for it
 
 ## After the owner approves
 
-Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and reserve a distinct report path for the reviewer; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions. Request the complete final review in the existing format. The parent saves it on receipt; disable any binding that would direct the reviewer to write.
+Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else: create a run folder that survives a reboot, write `manifest.md` there (key → artifact path → reviewer → model + thinking → task), state the folder path in chat, and reserve a distinct report path for the reviewer; quote run-wide owner instructions in `## Owner instructions` (`none given` if empty), copy to packets, keep one open pointer to reread before waiting; never delegate data destruction, out-of-policy publishing or breaking quoted restrictions. Request the complete final review as specified in step 4. The parent saves it on receipt; disable any binding that would direct the reviewer to write.
 
 The fallback does not change the owner-approval gate.
 
@@ -72,7 +72,7 @@ The fallback does not change the owner-approval gate.
    Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. Approved Promote lines go to `bc-idea-to-draft` as PLAN.md says; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
 2. Run `python3 .bc-agent/scripts/work_index.py --place` for the new items, regenerate with `python3 .bc-agent/scripts/work_index.py`, then run `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.
 3. Commit only your own changes, with a subject naming the sync.
-4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available), apply the fixes, re-run step 2 and commit them.
+4. Get an independent review of the diff (a fresh reviewer subagent, or the owner when none is available). Give either reviewer the diff, approved plan and answers, relevant sources, project rules and check results. Ask for mismatches with the approvals, lost or duplicated work and item, link or index errors, with locations and evidence, or explicit clearance. Apply the fixes, re-run step 2 and commit them.
 5. Publishing: run the publish policy check for this repo, its remote and the current branch, if the machine has one; the overlay named at the top of this skill names it, so read that file now if you have not. Then check the matched rule's `when:` conditions yourself. List the commits the push would send (`git log @{u}..`); if any is not from this sync and the owner has not approved sending it, do not push: name it and ask. If there is no matching rule, or the check is not available, ask. Do not restate the policy.
 
 In the close-out, name `/bc-draft-to-ready` as the owner's next command for promoted items (not installed: also tell the user to install the Agent Concepts `bc-draft-to-ready` pack); do not run it.
