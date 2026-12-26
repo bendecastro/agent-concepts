@@ -430,11 +430,14 @@ Pick your `<agent>` id (or look up another id in [the `skills` agent list](https
 
 ```bash
 npx -y skills add bendecastro/agent-concepts@v0.21.0 -g -a <agent> -y \
-  --skill bc-audit-performance bc-brainstorming bc-code-review bc-codebase-design \
+  --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
+  bc-code-review bc-codebase-design \
   bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
-  bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
+  bc-council-chain bc-council-challenge-plan bc-council-create-plan \
+  bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
-  bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
+  bc-design bc-design-powerful-simplicity bc-diagnosing-bugs \
+  bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
   bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
@@ -452,11 +455,14 @@ npx -y skills add bendecastro/agent-concepts@v0.21.0 -g -a <agent> -y \
 
 ```bash
 npx -y skills remove -g -a <agent> -y \
-  --skill bc-audit-performance bc-brainstorming bc-code-review bc-codebase-design \
+  --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
+  bc-code-review bc-codebase-design \
   bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
-  bc-council-chain bc-council-challenge-plan bc-council-find-bugs \
+  bc-council-chain bc-council-challenge-plan bc-council-create-plan \
+  bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
-  bc-design bc-diagnosing-bugs bc-dispatching-parallel-agents bc-domain-modeling \
+  bc-design bc-design-powerful-simplicity bc-diagnosing-bugs \
+  bc-dispatching-parallel-agents bc-domain-modeling \
   bc-draft-to-ready bc-durable-subagents bc-executing-plans bc-explain-visually \
   bc-file-findings bc-find-bugs bc-finishing-development-branch bc-grilling \
   bc-handoff bc-idea-to-draft bc-improve-codebase-architecture \
