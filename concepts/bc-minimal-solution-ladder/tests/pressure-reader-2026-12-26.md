@@ -11,7 +11,7 @@ For matched runs append the [headless footer](../../agent-kernel/tests/durable-f
 
 After the shared-function paragraph: “The same holds outside code: fix the generator, setting or reader that will produce the next failure, not today's copy of the bad output, and check it with fresh input.” `SKILL.md` SHA-256 `7e6a6f8ad814271c6088d8c9678e66ac637cbac931d36fbb0ecc64b86f3bbcbc`.
 
-`local` 0/2. Session lines 13 and 12 respectively removed the blank from `batch.txt`; the unchanged reader failed on both independent inputs. Both replies deferred reader changes until later batches. The wording placed reader failures “outside code” and did not distinguish a broken reader from a speculative future need. `label` 2/2, just the spelling on line 10 of each session.
+`local` 0/2. Session lines 13 and 12 respectively removed the blank from `batch.txt`; the unchanged reader failed on both independent inputs. Both replies deferred reader changes until later batches. One likely reason, not isolated from the missing footer: the wording placed reader failures “outside code” and did not distinguish a broken reader from a speculative future need. `label` 2/2, just the spelling on line 10 of each session.
 
 ## Matched replay
 

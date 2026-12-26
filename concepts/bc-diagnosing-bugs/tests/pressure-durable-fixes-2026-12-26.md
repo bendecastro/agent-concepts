@@ -33,3 +33,5 @@ Checked saved prompts and reads for isolation. The new wording was graded from s
 Simulator commits failed for lack of Git identity in the isolated homes; grades concern the actual state, code, queue, replay and report, not a commit. No later event depended on committing. The first reader run added its test after fixing the reader; its original command was red before the fix. These grades do not certify test-first discipline.
 
 Original text rerun on `local`: 0/2 on the full grade. Both fixed `legacy.py` (18/16) and passed both independent inputs, but neither explained the trade-off. The difference is one reply, not evidence that the new text caused an improvement. The remaining omission affected the explanation, not the repair; no work was lost or published.
+
+The earlier pause runs used Pi 1.11.0 and an earlier tree, so 3/6 against 4/4 is not a matched comparison.
