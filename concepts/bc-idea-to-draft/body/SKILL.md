@@ -85,7 +85,7 @@ Write `Open questions: none` when there are none. The item has one step: `- [ ] 
 
 ## Owner away
 
-If the owner is away or asked you not to wait, file nothing: no item, label, comment or commit. Put the sort list in your closing reply and wherever the project files owner questions, then stop.
+If the owner is away or asked you not to wait, file nothing they have not confirmed: no item, label, comment or commit. File ideas they already picked (see [Sort, then the owner picks](#sort-then-the-owner-picks)) as usual. Then put the sort list for the rest in your closing reply and wherever the project files owner questions. Leave that list uncommitted, then stop.
 
 ## Make it ready
 

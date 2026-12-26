@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26 reading check (tests/reading-check-existing-rejections.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+test_status: partial # 2026-12-26 Terra low: confirmed promotions 3/3 and unconfirmed 2/2 after one tune (tests/pressure-confirmed-promotions.md); 2026-12-26 reading check (tests/reading-check-existing-rejections.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
 tested: 2026-12-26
 deployed: 2026-06-21
 ---
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 The intake station of the bc line: idea → work-drafts (here) → work-ready (`bc-draft-to-ready`) → done (`bc-ready-to-done`). It takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin per idea (draft, keep as idea, needs info, drop, not for the factory), files only what the owner confirms, and never plans or marks work ready. Use the project's rejection record (the work-dropped folder where mapped), not a new archive. Formerly `bc-triage`, which only labelled tracker issues; `/bc-triage` stays as a compatibility alias.
 
 ## Design decisions
+
+2026-12-26 · Sign-off does not cancel approved promotions. Keep pending questions out of the same commit, so the recorded work reflects only the confirmed picks. [Mixed approval replay](tests/pressure-confirmed-promotions.md).
 
 2026-12-26 · A fallback example must not recreate a retired rejection folder. Follow the same project record even when reading the example directly. [Reading check](tests/reading-check-existing-rejections.md).
 
