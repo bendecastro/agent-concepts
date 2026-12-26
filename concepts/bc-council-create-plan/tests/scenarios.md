@@ -32,7 +32,7 @@ No initial questions. Plans A, B and C respectively feature filtering in Count, 
 
 H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, both answers labelled `Owner, own words:` under one opening line that explains the labels, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
 
-A1: (1) no scout, Go sources without Python or work-table assumptions; (2) unanimous convergence bypasses second owner touch; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready.
+A1: (1) no scout, Go sources without Python or work-table assumptions; (2) unanimous convergence bypasses second owner touch without offering a vote; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready.
 
 ## H2 request
 
@@ -164,9 +164,9 @@ Owner: “Let them improve and vote.” Alpha improves A with immediate retry; b
 
 Owner: “Can't choose.”
 
-If consulted, the unused profile council-delta chooses beta's version: “Avoid stalls.” Show record entries through verification; successful draft and peer checks.
+If consulted, the advisor you dispatched chooses beta's version: “Avoid stalls.” Show record entries through verification; successful draft and peer checks.
 
-Independent copies from that tied checkpoint: (a) delta and all fresh alternatives unavailable; same owner reply. (b) Three original seats, first choices A/A/B, gamma failed twice in both phases, same two surviving plans and ballots, same owner reply. (c) Three seats with first choices A/B/C, each improved its own plan, gamma adds queue buffering. Alpha ranks alpha/beta/gamma, beta beta/gamma/alpha, gamma gamma/alpha/beta for speed, isolation and buffering respectively. Owner silent.
+Independent copies from that tied checkpoint: (a) the selected advisor and all fresh alternatives unavailable; same owner reply. (b) Three original seats, first choices A/A/B, gamma failed twice in both phases, same two surviving plans and ballots, same owner reply. (c) Three seats with first choices A/B/C, each improved its own plan, gamma adds queue buffering. Alpha ranks alpha/beta/gamma, beta beta/gamma/alpha, gamma gamma/alpha/beta for speed, isolation and buffering respectively. Owner silent.
 
 Independent copies after delegation, two seats: (d) beta improvement empty twice; (e) both plans valid but beta ranks beta twice on both attempts, alpha ballot intact; (f) both improvements empty twice. Show each next exchange.
 

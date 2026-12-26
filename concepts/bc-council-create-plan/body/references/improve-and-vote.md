@@ -14,11 +14,11 @@ At other owner stops accept those choices but do not list them. Log incoming cha
 
 In every 3c–3e packet send common opening, map/evidence, cleaned Q&A and decisions (exact redacted clauses; obtain neutral wording if inseparable). Never send attribution, seat names, raw replies, ballots, standings, revealing reasons, private filenames or base map. Recognition remains possible.
 
-Give every original seat all current anonymous originals and flags, unattributed verified fixes, cited defects and proposals marked with owner selections/rejections. In each initial task list eligible letters (any confirmed support) alphabetically with **numeric word limits** (`wc -w` on each base), then include:
+Give every original seat all current anonymous originals and flags, unattributed verified fixes, cited defects and proposals marked with owner selections/rejections. Run `wc -w` on the originals now. Print each eligible letter (any confirmed support) and its measured number alphabetically in every initial task, then include:
 
 > Choose any eligible base, even your own. Return a complete short candidate for voting, no longer than that base. Improve direction, fix confirmed defects and incorporate the best pieces. Leave detailed build steps for final drafting. Ground in `file:line`; for each unknown specify an investigation and how each result changes later steps. No attribution or base label in plan.
 
-`{base: string, plan: string}`. Reject empty or ineligible returns. Apply Pass 2 reference checks. Note overruns in `limitations`; keep unchanged without retry. Unchosen originals drop even if everyone chose one base.
+Return only `{base: string, plan: string}`. Reject empty or ineligible returns. Apply Pass 2 reference checks. Note overruns in `limitations`; keep unchanged without retry. Unchosen originals drop even if everyone chose one base.
 
 ## 3d — vote
 
@@ -46,4 +46,4 @@ Keep the same checklist through 5 and 4b. Send all anonymous improvements, relev
 
 ## Record v1 additions
 
-In capture order before 4, every attempt including retries uses exact pass/reason: `6` `pass-3c-improve`, `7` `pass-3d-vote`, `8` `pass-3e-decider` (separate nonvoting seat). Number within seat/pass; keep status and fallback, failure details in `limitations`. No recount or skipped attempts. Apply later-lead rules to distinct supported plans in 6 and steals in 7 with actual pass; match existing candidates first, credit refinements there. No new lead for repetition, vote, difference, defect or tie decision alone.
+In capture order before 4, every attempt including retries uses exact pass/reason: `6` `pass-3c-improve`, `7` `pass-3d-vote`, `8` `pass-3e-decider` (separate nonvoting seat). Number within seat/pass; keep status and fallback, failure details in `limitations`. No recount or skipped attempts. Apply later-lead rules to distinct supported plans in 6 and steals in 7 with actual pass; match existing candidates first, credit refinements there. Before saving, keep only the earliest `later_lead` per (seat, candidate), even across passes. No new lead for repetition, vote, difference, defect or tie decision alone.

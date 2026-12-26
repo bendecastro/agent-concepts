@@ -31,7 +31,7 @@ Send the same full shared log to every seat including those asking nothing, plus
 
 ## 3 — cross-examination
 
-Send **full** anonymous files by path and flags, not summaries. Ask each for the best coherent backbone (self or peer), compatible pieces worth attaching, defects with evidence and effect on spine, irreducible tradeoffs with their cases and only new owner questions exposed by comparison.
+Even on resume, check references before dispatch. Send **full** anonymous files by path and separate flags naming each broken `file:line`, not summaries. Ask each for the best coherent backbone (self or peer), compatible pieces worth attaching, defects with evidence and effect on spine, irreducible tradeoffs with their cases and only new owner questions exposed by comparison.
 
 `{spineChoice: {plan: string, why: string}, steals: [{source: string, piece: string}], evidencedDefects: [{claim: string, citation: string, impact: string}], ownerForks: [string], followUpQuestions?: [string]}`
 
