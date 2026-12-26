@@ -81,6 +81,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   File the takeaway without claiming a discussion.
   Source: [bc-teach/CONCEPT.md](../bc-teach/CONCEPT.md#standalone-use)
 
+- incoming from [bc-to-tickets](../bc-to-tickets/RELATIONSHIPS.md): adapts this concept — optional, when publishing ticket slices.
+  Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested.
+  Source: [bc-to-tickets/CONCEPT.md](../bc-to-tickets/CONCEPT.md#standalone-use)
+
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): adapts this concept — optional, when publishing a sync.
   Read the commits a push would send and hold any that are not from the sync.
   Source: [bc-work-sync/CONCEPT.md](../bc-work-sync/CONCEPT.md#standalone-use)

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); slicing-quiz removal 2026-11-24 untested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: pass # 2026-12-26: local drafts, ordinary publication without quiz and missing label (tests/pressure-tracker-permission.md); 2026-12-25: missing companions held (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-to-tickets
@@ -30,7 +30,7 @@ User-invoked orchestrator that breaks a plan/spec/PRD into independently-grabbab
 
 ## Tests
 
-`tests/scenario.md` — verifies vertical (not horizontal) slicing, the quiz-before-publish step, dependency-ordered publication with real `#NN` references, and the no-touch-parent guard. Process orchestrator; pressure-tested 2026-07-16 **PASS** (Grok).
+`tests/scenario.md` — verifies vertical (not horizontal) slicing, publication by default unless the user narrows it or requests review, dependency-ordered publication with real `#NN` references, and the no-touch-parent guard. Process orchestrator; pressure-tested 2026-07-16 **PASS** (Grok).
 
 ## Deploy targets
 
@@ -39,5 +39,7 @@ User-invoked orchestrator that breaks a plan/spec/PRD into independently-grabbab
 - Pi / other harnesses: manual bootstrap until a real deploy is tested; record in `../../docs/guides/harnesses.md`.
 
 ## Standalone use
+
+2026-12-26 · Adapt the `agent-kernel` publication rule without requiring it. Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested. [Tracker permission checks](tests/pressure-tracker-permission.md).
 
 2026-12-25 · Without the slicing skill it slices with three named sections and names the pack. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).

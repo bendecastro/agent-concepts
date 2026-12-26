@@ -29,6 +29,15 @@
       "reason": "The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings."
     },
     {
+      "from": "bc-to-tickets",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing ticket slices",
+      "source": "concepts/bc-to-tickets/CONCEPT.md#standalone-use",
+      "reason": "Invoking the wrapper requests issues, but a draft or preview request does not. Review first when requested."
+    },
+    {
       "from": "bc-diagnosing-bugs",
       "to": "agent-kernel",
       "relation": "adapts",
