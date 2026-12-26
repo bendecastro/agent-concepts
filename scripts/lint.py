@@ -1364,7 +1364,12 @@ def main() -> int:
             for error in errors:
                 print(f"ERROR: relationship graph: {error}")
             return 1
-        for path in relationships.write_views(ROOT, edges):
+        try:
+            changed = relationships.write_views(ROOT, edges)
+        except ValueError as exc:
+            print(f"ERROR: relationship graph: {exc}")
+            return 1
+        for path in changed:
             print(f"wrote {path}")
         return 0
 
