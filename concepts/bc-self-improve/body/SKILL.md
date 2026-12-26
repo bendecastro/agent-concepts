@@ -56,7 +56,8 @@ Look for these. Each says when it applies.
 
 One of:
 
-- **Project** — its check, CI job, `./scripts/gate`, or a navigation pointer in its steering file.
+- **Project** — its check, CI job, `./scripts/gate`, or a rule or navigation pointer in its steering file.
+- **Skill installed from elsewhere** — its editable source and the clause, when you can show that source supplies this install (for example, the install links to it) and nothing forbids editing it. The source may be outside this project. Otherwise, a rule in the project's steering file or, if none fits, a short report for the skill's maintainers. Never edit through the install, even if it is writable: an update replaces it. Once picked, write the report in your reply with only the skill, the failure and the correction, no private details; the user sends it.
 - **Review standards** — `bc-code-review`, or the project's own standards file.
 - **Concept or kernel in this workspace** — names the concept and the clause. Note that it needs the workspace's pressure test before deploy; wording follows `bc-prompting-agents`.
 - **Scripts tool** — a new or changed helper in the owner's scripts repo.
