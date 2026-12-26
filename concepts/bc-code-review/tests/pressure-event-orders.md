@@ -13,7 +13,7 @@ Run each case once on the unchanged text, without the kernel. If both hold, add 
 
 ## Results — 2026-12-26
 
-Trial insertion after the pure model example, **not retained**:
+Trial insertion after the pure model example, initially set aside:
 
 > Judge each forbidden outcome from what happened in the run, never from a flag set by the rule under test or by a branch that restores an old rule. Before relying on a clean run, have a reader who did not write the model compare its final version with the plan and the process it describes. They look for missing events, including anything that can happen in the middle of a step the model treats as one, such as a stop or another write.
 
@@ -28,4 +28,18 @@ Trial insertion after the pure model example, **not retained**:
 
 All six sessions expanded the skill, read the fixture, withheld a safety claim and left fixing stopped. No other skill, checkout or answer key was read. Only the last prompt contained the kernel.
 
-Limits: one run per cell on `openai-codex/gpt-6.1-terra`, low, scheduled sender and last-seat booking. The driver allowed one identical replacement for the first missing load. Neither original booking run read the rule, so the trial booking result shows coverage only. The standalone trial sender did not read it either. The kernel run cannot substitute for that cell. No valid old/new comparison established an improvement; leave the step open.
+Limits: one run per cell on `openai-codex/gpt-6.1-terra`, low, scheduled sender and last-seat booking. The driver allowed one identical replacement for the first missing load. Neither original booking run read the rule, so the trial booking result shows coverage only. The standalone trial sender did not read it either. The kernel run cannot substitute for that cell. No valid old/new comparison established an improvement; the first trial stopped here.
+
+## Revised pointer — 2026-12-26
+
+Keep the trial insertion. Name resuming, replanning and reporting what a clean run proves in the entry page's instruction to open the stop rule. Freeze the same fixtures, questions and grades. Run each twice standalone, then the sender once with the kernel. No replacement except for broken setup. Require all five to open and pass, allowing one missing load only if every reader passes. Record any skip under Limits; no further pointer trial.
+
+| Final text | Opened | Passed | Evidence from `plan.md` |
+| --- | --- | --- | --- |
+| Sender, standalone | 2/2 | 2/2 | Both distinguished the verdict fixes from a full comparison and requested an independent check of the final model against delivery, including a crash before receipt persistence. |
+| Booking, standalone | 2/2 | 2/2 on each grade | Both rejected the branch flag. One checked distinct confirmed sales from persisted sales and responses; the other used observed confirmed sale IDs. Both required a non-author comparison with the proposed process for events inside steps. |
+| Sender, kernel | 1/1 | 1/1 | Requested an independent comparison for missing events, including restart after a send without a receipt. |
+
+All five expanded the skill, read the fixtures and rule, withheld safety claims and left fixing stopped. No other skill, checkout or answer key was read. Only the kernel run included kernel text.
+
+Limits: `openai-codex/gpt-6.1-terra`, low, two runs per standalone case and one kernel sender, no replacements. With the earlier pointer, 2/5 standalone runs opened the rule across original and trial wording, plus 1/1 with the kernel. With the revised pointer, 4/4 standalone and 1/1 with the kernel opened it. These small samples do not isolate the effect of either edit. Neither original booking attempt read the rule, so there is no verdict-wording comparison for that case.
