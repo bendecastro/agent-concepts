@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-26
+
 ### Changed
 
 - Agent kernel: when you ask for a result, the agent now looks for what causes the problem and checks whether the fix lasts. It still misses some duplicated pages, one-off data files and causes owned by another team. If you named a method that misses your goal, it still makes its case before editing. The kernel's size limit is 23 bytes lower.
@@ -810,7 +812,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.22.0...HEAD
+[0.22.0]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bendecastro/agent-concepts/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bendecastro/agent-concepts/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/bendecastro/agent-concepts/compare/v0.18.0...v0.19.0
