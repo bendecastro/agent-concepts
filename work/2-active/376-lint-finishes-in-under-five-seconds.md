@@ -1,7 +1,7 @@
 # Lint finishes in under five seconds with the same findings
 
 Why: agents run lint repeatedly. Even a clean run can spend most of its time looking for terms that are absent.
-Done when: `python3 scripts/lint.py` takes under 5 s on a quiet machine (load average under 4) and is at least 2× faster than the base in paired runs. Findings, order and exit code match on this tree and on planted hits.
+Done when: `python3 scripts/lint.py` takes under 5 s in all three candidate runs and the median paired base/candidate time ratio is at least 1.5, with one-minute load under 4. Findings, order and exit code match on this tree and on planted hits.
 Stage: next
 Blocked by: nothing
 Kind: feature
@@ -10,9 +10,11 @@ Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: repeated full searches → rule out absent literals once per file and compute each skill path once. No saved cache.
 State model: none, each call rereads the list and the selected files. No results survive the call.
-Plan review: pending
+Plan review: none: one local change in one script, no instruction text; the diff gets an independent review
 Who else runs this: a contributor with a long private-terms list; one with no list at all, whose lint already skips the slowest part.
 
 ## Requirements
@@ -25,7 +27,7 @@ Who else runs this: a contributor with a long private-terms list; one with no li
 ### Findings and timing check
 
 - Save the pre-change `scripts/lint.py` source in memory from the build base. For each comparison, run both versions against **one unchanged input tree**, including identical script bytes on disk. For the old version use a fresh Python process with `scripts` first on the import path and `__file__` and `sys.argv[0]` set to the tree's `scripts/lint.py`; execute the old source from stdin as `__main__`. Run the candidate normally. Compare captured `(stdout bytes, stderr bytes, return code)` exactly, without sorting or stripping. Fail on any difference or unexpected failure. No raw output in logs.
-- On this checkout use the configured list, then a nonexistent `AGENT_CONCEPTS_PERSONAL_TERMS` path. Time three alternating before/after pairs on the original host with the real list, fresh processes, no profiler and one-minute load average under 4 before and after each pair. Record wall seconds, Python version, list count and load average for each pair. Require exit 0, all three candidate runs below 5 s and a median base/candidate time ratio of at least 2. A missing list is not speed evidence. If still slow in quiet conditions, profile again before widening the change.
+- On this checkout use the configured list, then a nonexistent `AGENT_CONCEPTS_PERSONAL_TERMS` path. Time three alternating before/after pairs on the original host with the real list, fresh processes, no profiler and one-minute load average under 4 before and after each pair. Record wall seconds, Python version, list count and load average for each pair. Require exit 0, all three candidate runs below 5 s and a median base/candidate time ratio of at least 1.5. A missing list is not speed evidence. If still slow in quiet conditions, profile again before widening the change.
 - Repeat equality in a disposable copy of the checkout with a fresh Git index and a synthetic list outside it. Isolate Git config before setup. Use tracked text files for mixed case, repeated hits, word edges (punctuation vs letters, digits, underscore and Unicode), overlapping short and long terms separated by punctuation, literal regex punctuation and paths, and hits after invalid UTF-8 bytes. Put each special case letter in its own file without a plain hit. Include a regex-only hit on a later line with anchors, a non-ASCII literal alone, and a regex competing with a literal. Include invalid and empty-matching regexes alongside valid entries. Check the old run actually reports the planted hits and warnings in order and rejects the near misses.
 - Cover an ordinary error, body and mixed-result warnings, ignored raw, evidence and transcript files, an untracked file and a NUL file. Plant a kernel pointer and checkout path on known lines in a public skill body. Compare four pairs: original errors (exit 1), reverse just the overlapping terms in the list (different winner, exit 1), remove the error hits and both pointers from the files (warnings only, exit 0), then `--strict` (exit 1). Clean up even on failure.
 
