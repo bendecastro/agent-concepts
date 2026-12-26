@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-24 item 332: K-multi-1, K-multi-2, K-bare and K-schedule each passed 2/2 scored dry runs (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, K and K-schedule 6 of 6 runs each on the landed § 3, four of each six with unlanded question triage loaded in bc-council-mode (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
-tested: 2026-12-24
+test_status: partial # 2026-12-26 delivery dry runs: linked and ordinary checkout 2/2 each (tests/pressure-dispatch-2026-12-26.md); 2026-12-24 item 332: K-multi-1, K-multi-2, K-bare and K-schedule each passed 2/2 scored dry runs (tests/pressure-owner-words-multi-results-2026-12-24.md); 2026-12-23 item 329: brief opens with the owner's words, K and K-schedule 6 of 6 runs each on the landed § 3, four of each six with unlanded question triage loaded in bc-council-mode (tests/pressure-owner-words-results-2026-12-23.md); 2026-12-22 item 327: pi-subagents 0.91.0 calls, reading check pass, live probe passed after one correction, stranger run pass (tests/reading-check-pi-subagents-0-91-2026-12-22.md); 2026-12-12 seat contribution reporting passed (see Tests); 2026-12-10 Terra low passed ordinary and away map, relay and adjudication treatment (tests/pressure-council-relay-and-wiki-lookup-results-2026-12-10.md); 2026-11-26 missing-subagent stop accuracy-checked (no new model run); architecture chain unchanged after extraction, 4/4 dry runs (2026-11-24, Terra low); no live council run through the recipe; second chain not yet built
+tested: 2026-12-26
 deployed: yes
 ---
 # Concept: bc-council-chain
@@ -9,6 +9,8 @@ deployed: yes
 The shared recipe every `bc-council-<job>` skill loads to run a parent skill through the advisor council: roster from whoever is on the council today, one shared map, pass 1 independent candidates, citation-checked merge, pass 2 cross-examination, advisor fallbacks and sandbox-copy cleanup. Each chain supplies only its job-specific parts, listed in the body's "What a chain must define". Not run directly.
 
 ## Design decisions
+
+- **Dispatch privacy (item `366-council-keeps-private-text-and-seats-hidden`).** All five chains already take their launch and cleanup rules here. A linked checkout has a `.git` file, not a private directory. Use mode's delivery rule rather than asking each chain to select a copy location. [Dry runs](tests/pressure-dispatch-2026-12-26.md).
 
 - **Settle the opening before the map (2026-12-24).** Waiting until Pass 1 would put unapproved scope in the manifest and spend a scout on it. The outgoing load of `bc-council-mode` now uses Protocol step 1 before § 2; only chains know when a schedule or skill supplied the job instead. No change to map contents or candidates.
   - Incoming `bc-council-audit-security`: Output gate still precedes audit artifacts; preview precedes even folder setup and recon.
