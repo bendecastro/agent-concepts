@@ -25,6 +25,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` no longer starts on the tickets by itself.
+- `bc-optimize-code`: results are saved locally. The agent comments on an issue only when you ask for a comment.
+- `bc-file-findings`, `bc-improve-codebase-architecture` and `bc-prototype`: only the findings you picked are posted to a tracker, with no extra comments, issues or labels. If the planner is missing, drafts stay unplanned and the agent names the pack to install.
 - Council skills: new advisors no longer receive a copy of your chat, which could include text you had marked private. Plan creation also removes author names from the instructions it passes on, and in a linked worktree advisors that can read only the repository now get the text in their task.
 - `bc-domain-modeling`, `bc-draft-to-ready` and `bc-teach`: decisions and glossary terms go into the project's existing records instead of a second set.
 - `bc-idea-to-draft`: with you away, ideas you already picked are still filed and the rest are only listed. The search for earlier work no longer needs the wiki helper.

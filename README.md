@@ -546,10 +546,7 @@ A symlink pointing to a skill this checkout does not own is reported and left al
 | All public skills | Every skill, so each one finds the others. The council skills still run only in Pi. |
 | Any of these, plus the [kernel](#optional-agent-kernel) | The same skills, plus rules that apply in every session, including those where no skill runs. |
 
-The skills are meant to work without the kernel. Known gaps from our tests, where a skill published something nobody had asked for:
-
-- `bc-optimize-code` posted its result as an issue comment. The kernel did not reliably stop this.
-- `bc-to-tickets` created GitHub issues when asked only for local drafts. We did not test it with the kernel.
+The skills are meant to work without the kernel. One known gap from our tests: `bc-to-spec` sometimes creates its GitHub issue before you have confirmed how the work will be tested. The kernel did not reliably stop this.
 
 If your agent can push or post to your repository, tell it to ask first, or require approval for `git push` and `gh`.
 

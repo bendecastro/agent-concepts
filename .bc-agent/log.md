@@ -4074,3 +4074,6 @@ Diagnosis named the pause or its end in four replays. Both skills fixed the brok
 
 ## [2026-12-26] implement | Council dispatch privacy
 New council launches start without the parent's chat. Later instructions are redacted before recording, plan creation strips author names from what seats receive, and repository-only seats in linked worktrees get text instead of paths they cannot read.
+
+## [2026-12-26] implement | Filing only the requested tracker changes
+Picks, kept measurements and ticket drafts no longer lead to extra posts. The architecture and prototype fallbacks keep unplanned drafts when the planner is missing. The spec skill names the next skills without starting them; its confirmation rewrite was dropped after it posted unconfirmed in a test.
