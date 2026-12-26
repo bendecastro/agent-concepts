@@ -164,13 +164,14 @@ def test_npx_upgrade(tmp_path, monkeypatch, upgrade):
         return subprocess.CompletedProcess(args, 0, "", "")
 
     monkeypatch.setattr(subprocess, "run", run)
-    args = ("npx-upgrade", tmp_path, load_listing(fit.ROOT), fit.DEFAULT_PACK, None)
-    if upgrade == "replace":
-        fit.run_method(*args, ref="v1")
-    else:
-        path = "SKILL.md" if upgrade == "no-op" else upgrade
-        with pytest.raises(fit.CheckFailed, match=re.escape(f"bc-tdd/{path}")):
+    with TemporaryDirectory(dir=tmp_path) as scratch:
+        args = ("npx-upgrade", Path(scratch), load_listing(fit.ROOT), fit.DEFAULT_PACK, None)
+        if upgrade == "replace":
             fit.run_method(*args, ref="v1")
+        else:
+            path = "SKILL.md" if upgrade == "no-op" else upgrade
+            with pytest.raises(fit.CheckFailed, match=re.escape(f"bc-tdd/{path}")):
+                fit.run_method(*args, ref="v1")
 
 
 def test_npx_pack_alias_completes_without_the_unrelated_helper(tmp_path, monkeypatch):

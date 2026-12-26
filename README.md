@@ -492,7 +492,7 @@ Remove it with `npx -y agent-concepts@0.21.0 kernel remove <instructions-path>`;
 npx -y skills update -g -y
 ```
 
-**To move to a newer release**, run the install command again with the new tag; it replaces each skill it names. A skill dropped from the new release stays until you remove it: the [changelog](CHANGELOG.md) gives the command.
+**To move to a newer release**, run the install command again with the new tag; it replaces each skill it names. A skill dropped or renamed in the new release stays until you remove it with `npx -y skills remove -g -y --skill <old-name>`, which removes it for every agent; the [changelog](CHANGELOG.md) lists the names.
 
 </details>
 

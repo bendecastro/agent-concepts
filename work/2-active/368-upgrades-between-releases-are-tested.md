@@ -82,3 +82,5 @@ and add after its code block:
 `scripts/fresh_install_test.py` has a new default method, `npx-upgrade`. It installs a copy of the checkout with one file changed, one added and one missing, installs the checkout over it, and compares every skill file. All four broken upgrades in its tests fail for the reason they name. With the real `skills@1.9.0` it takes about 1.8 seconds. Installing the v0.21.0 export and then this checkout over it, by hand, matched all 62 skill folders both times.
 
 The README now tells `npx skills` users to run the install command again with the new tag. The Pi rehearsal in the release guide installs unpinned before promotion, so the update can move it. No live Pi update was run.
+
+Diff review, 2026-12-26: changes needed. The README pointed to removal commands the changelog does not always give; it now gives one command itself, checked with two agents installed. Known limit: only `bc-tdd` differs between the two copies, so an upgrade that skipped every other skill would pass.

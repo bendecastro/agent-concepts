@@ -200,8 +200,8 @@ so a bad version on `latest` reaches every stranger at their next update.
     throwaway Pi home: `D=$(mktemp -d); HOME=$D PI_CODING_AGENT_DIR=$D/.pi/agent pi install npm:agent-concepts`.
     Set both variables, because `PI_CODING_AGENT_DIR` wins over `HOME`. After `latest` moves, run
     `HOME=$D PI_CODING_AGENT_DIR=$D/.pi/agent pi update --extensions` and check that `version` in
-    `$D/.pi/agent/npm/node_modules/agent-concepts/package.json` is the new one. If `latest` has
-    already moved, record the update as untested.
+    `$D/.pi/agent/npm/node_modules/agent-concepts/package.json` is the new one. Then run
+    `rm -rf "$D"`. If `latest` has already moved, record the update as untested.
 
     `ASK:` (exit 2) means ask the owner before dispatching. On `MATCH:`, verify the rule's
     `when` conditions yourself, then run `gh workflow run release.yml -f action=promote -f version=MAJOR.MINOR.PATCH`.
