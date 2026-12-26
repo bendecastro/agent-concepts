@@ -40,7 +40,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
   pick; the shared filing and planning skills own their respective contracts.
   [Record locations](body/record-locations.md) are hints, not required tools.
 
-- **Say what stays before moving a slow check (2026-12-26).** A slow check moved to release leaves its fault unseen until then, though a small version often catches the same fault. The replacement must be shown to catch a named product fault, because a test can also be made to fail by editing the test itself. Rules about false passes and about tracing one failure were tried and dropped: reports already found those problems without them.
+- **Say what stays before moving a slow check (2026-12-26).** A slow check moved to release leaves its fault unseen until then, though a small version often catches the same fault. The replacement must be shown to catch a named product fault, because a test can also be made to fail by editing the test itself. Rules about false passes and about tracing one failure were tried and dropped. Reports already found missing checks, wrong commits and masked failures without them; the false-pass rule did not make reports catch edits during a run, and only one of twelve runs with it noticed an old pass surviving a newer failure.
 
 ## Provenance
 
@@ -65,7 +65,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Tests
 
-[Everyday stand-in, 2026-12-26](tests/pressure-everyday-stand-in-results-2026-12-26.md) ([scenario](tests/pressure-everyday-stand-in.md)): on three projects outside the browser, reports that kept a cheap check for the slow fault went from 2 to 6 of 6, and reports that named a product fault the everyday check must catch went from 0 to 3 of 3. No text caught both ways an old pass can cover the wrong code.
+[Everyday stand-in, 2026-12-26](tests/pressure-everyday-stand-in-results-2026-12-26.md) ([scenario](tests/pressure-everyday-stand-in.md)): on two local projects, reports that kept a cheap check for the slow fault went from 2 to 6 of 6. Across those and a hosted-CI project, reports that asked for proof with a product fault went from 0 to 9 of 9. No text caught both ways an old pass can cover the wrong code.
 
 [Slow checks, 2026-12-24](tests/pressure-slow-checks-results-2026-12-24.md): both service reports answered all four questions. Both browser extension reports missed fixed waits and the next limiting path. After clarifying the call log, one of two approved comparisons repeated a recorded run. The project had allowed that run and the report named the mistake. The owner accepted all three misses.
 

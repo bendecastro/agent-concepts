@@ -25,14 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [368-upgrades-between-releases-are-tested](2-active/368-upgrades-between-releases-are-tested.md) | active | — | — | the fresh-install test checks the same names twice. | 2/2 |
-| 2 | [362-test-audit-learns-from-moving-slow-checks](2-active/362-test-audit-learns-from-moving-slow-checks.md) | active | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 1/1 |
-| 3 | [369-carry-findings-of-a-dropped-child-result](1-drafts/369-carry-findings-of-a-dropped-child-result.md) | draft | — | — | a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. | 0/1 |
-| 4 | [370-models-of-event-orders-can-fail](1-drafts/370-models-of-event-orders-can-fail.md) | draft | — | — | after two blocked plan reviews, a session followed the stop rule and wrote a small model of the event orders. | 0/1 |
+| 1 | [369-carry-findings-of-a-dropped-child-result](1-drafts/369-carry-findings-of-a-dropped-child-result.md) | draft | — | — | a session dropped a planner's draft for good reasons and lost a verified bug the planner had found. | 0/1 |
+| 2 | [370-models-of-event-orders-can-fail](1-drafts/370-models-of-event-orders-can-fail.md) | draft | — | — | after two blocked plan reviews, a session followed the stop rule and wrote a small model of the event orders. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 279
+- [Done](3-done/): 281
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

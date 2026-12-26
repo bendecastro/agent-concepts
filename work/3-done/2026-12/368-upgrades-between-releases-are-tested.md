@@ -3,8 +3,11 @@
 Why: the fresh-install test checks the same names twice. An update that does nothing passes.
 Done when: before npm publication, the documented skills upgrade in one home replaces old bytes, removes a file and delivers a new one. Skipping the upgrade fails.
 Stage: now
-Held by: pi 01a2b2c7 since 2026-12-26 17:20 UTC
 Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: tests
 Source: repository report 2026-12-26
 Planned: bc-draft-to-ready 2026-12-26
@@ -84,3 +87,7 @@ and add after its code block:
 The README now tells `npx skills` users to run the install command again with the new tag. The Pi rehearsal in the release guide installs unpinned before promotion, so the update can move it. No live Pi update was run.
 
 Diff review, 2026-12-26: changes needed. The README pointed to removal commands the changelog does not always give; it now gives one command itself, checked with two agents installed. Known limit: only `bc-tdd` differs between the two copies, so an upgrade that skipped every other skill would pass.
+
+Full gate at `cb0edf91`: 2220 passed, 16 skipped.
+
+Spent: 1h 19m active, 15.1M tokens, $11.54 (estimated; pi 5 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

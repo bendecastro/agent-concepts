@@ -4,9 +4,12 @@ Why: `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says
 Done when: an advisor council has judged the lessons below against other projects, and the skill carries only those that change what an agent does, in about 150 added words or fewer, with overlapping text cut.
 Stage: now
 Blocked by: nothing
+Rounds: 0 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: owner
-Held by: pi 01a2b2c7 since 2026-12-26 17:05 UTC
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: self
@@ -65,4 +68,8 @@ Edits 1 and 3 landed, 37 words net. Edits 2 and 4 were dropped: today's text, an
 - Asked for proof with a product fault: 0 of 9 before, 9 of 9 after.
 - Asked for a run record with starts, ends or waits: 0 of 3 before, 3 of 3 after.
 
-Every planted row matched or beat the old text in nine runs of the exact final wording. One detail outside those rows got weaker: only one of three final reports on the Python project added up its two short sleeps, against three of three before. All three final reports on the hosted project worked out its sleep loop. Results: `concepts/bc-audit-tests-and-ci/tests/pressure-everyday-stand-in-results-2026-12-26.md`.
+Every planted row matched or beat the old text in nine runs of the exact final wording. Writing predictions before seeing any result stayed at 4 of 6 across the two local projects (Python 1 to 2 of 3, Node 3 to 2 of 3). One detail outside those rows got weaker: only one of three final reports on the Python project added up its two short sleeps, against three of three before. All three final reports on the hosted project worked out its sleep loop. Results: `concepts/bc-audit-tests-and-ci/tests/pressure-everyday-stand-in-results-2026-12-26.md`.
+
+Full gate at `cb0edf91`: 2220 passed, 16 skipped.
+
+Spent: 1h 32m active, 19M tokens, $15.42 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
