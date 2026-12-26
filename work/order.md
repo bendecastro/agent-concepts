@@ -69,6 +69,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 346-safe-runs-covers-rented-machines-and-worker-memory
 6. 347-builder-handoff-shows-each-new-test-can-fail
 6. 348-pool-command-limit-counts-the-wait
+6. 361-other-projects-stay-readable-beside-an-unknown-numbered-folder
 6. 353-kernel-durable-fix-rule-reaches-pages-and-data
 6. 354-filing-skills-ask-before-posting-to-a-tracker
 6. 355-self-improve-finds-a-lasting-home-for-installed-skill-fixes
