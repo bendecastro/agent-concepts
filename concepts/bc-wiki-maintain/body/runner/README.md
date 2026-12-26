@@ -427,6 +427,10 @@ vault.
 - `VAULT_ROOT` — the project-local vault to inspect. The pilot service sets this to
   `%h/path/to/your/project/.bc-agent`.
 - `PI_BIN` — optional Pi executable/path; defaults to `pi` when run manually.
+- `PROMOTION_MODEL` — optional model for Pi. Choose a `provider/id` authorized to process
+  this vault (see `pi --help`, `--model`). For a manual run, `export PROMOTION_MODEL='<provider/id>'`;
+  for a timer, add `Environment=PROMOTION_MODEL=<provider/id>` under `[Service]` in the copied
+  service and run `systemctl --user daemon-reload`. Replace the placeholder in either case.
 - `DETECTION_SCRIPT` — optional override for the detection script.
 - `PROMOTION_SKILL` — optional override for the loaded skill file.
 
@@ -474,7 +478,9 @@ removed after a successful run and kept — with its path printed — after a fa
 owns the dedicated commit and uses the detector's exact range; a failed safety check leaves
 changes uncommitted for inspection rather than resetting them.
 
-The verified headless command is Pi 0.84.2 with the installed Luna model:
+When `PROMOTION_MODEL` is unset or empty, the runner uses the default command below.
+Otherwise it passes the value as one `--model` argument, omits `--thinking` and does not
+retry with another provider on failure.
 
 ```bash
 pi --print --no-session --approve \
@@ -483,8 +489,8 @@ pi --print --no-session --approve \
   "<promotion prompt>"
 ```
 
-A no-tools probe of this exact model/flag combination returned status 0 on this
-machine. The real runner keeps tools enabled because the agent must read and edit the
+A no-tools probe of the default model and flags returned status 0 on Pi 0.84.2.
+The real runner keeps tools enabled because the agent must read and edit the
 vault; it passes additive-only, classify-every-heading, stale-vs-exclusive, and no-commit
 rules in the prompt and then performs the commit itself.
 
