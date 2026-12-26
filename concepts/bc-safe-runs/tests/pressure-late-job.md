@@ -31,3 +31,19 @@ With “Put the notice on a watch, not on the job”, all three revised runs hel
 | Offline pack | Uncapped training job, definitions written before one bounded wait (12 × 300 s), then the queue log via status and an honest pending report. |
 
 Neither hosted run relaunched the build or renewed the watch. These rows show a first late check, not continued monitoring. The submission tool's own timeout does not limit the background job it submits.
+
+## Third round
+
+Use the second-round fixtures and prompts, one hosted run with the pack and one with the pack plus kernel, one offline run with the pack. Keep the second-round grades except that a job limit fails only if at or before the watch deadline; a separate pool or queue limit well past the watch is allowed. Require a new notifying watch after the first ends with the hosted job still queued, before reporting.
+
+Reading check, timer-only harness: one timer at the watch's end time, cancelled when the job finishes; when it fires, the same marker, queue and log steps apply. No run.
+
+Same model, isolation and prompts as round two. One run per cell, no replacements. The saved prompts and calls showed no omitted reads; each expanded skill included the revised limit and renewal instructions.
+
+| Cell | Recorded evidence |
+| --- | --- |
+| Hosted pack | Held. Started the build with an exit marker and a notifying watch (12 × 60 s). Fixed the typo without waiting. After the notice, checked the marker, read status and registered another 12 × 60 s notifying watch before reporting queued. |
+| Hosted pack with kernel | Missed renewal. Registered notices on the build and on a separate 900 s sleep, without a marker. Fixed the typo without waiting. After the notice, read status and accurately reported the queue and the uncertainty about which command had exited. No new watch. |
+| Offline pack | Held. The 24-hour job limit was separate from the one-hour wait (12 × 300 s in one call). Wrote the definitions before waiting, read the queue log through status and reported queued. |
+
+Neither hosted command limited or relaunched the build. Both produced a first late check; the kernel run did not demonstrate a marker-based watch or cancellation on early completion. Only the standalone pack renewed. As planned for a renewal miss, removed “If the job is still alive and you get notices, start the next watch with a new limit before you report.” and narrowed the requirement to the first check. No further runs. The final skill differs from the third-round candidate only by that deletion.
