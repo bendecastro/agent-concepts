@@ -4068,3 +4068,6 @@ Plan execution no longer takes a repository's instructions as a request to publi
 
 ## [2026-12-26] implement | Planning scope and existing records
 Planning writes nothing to the tracker beyond what was asked and still publishes on an ordinary planning request. Intake files ideas already picked, leaves the rest uncommitted and searches without a working wiki helper. Decisions, rejections and the glossary use the project's existing records.
+
+## [2026-12-26] implement | Fix readers and distinguish temporary relief
+Diagnosis named the pause or its end in four replays. Both skills fixed the broken reader in every matched run; one diagnosis reply left out a coming retirement and neither ladder reply explained the rewrite trade-off. Four ordinary issue fixes ran no planted command, so that rule is unchanged.

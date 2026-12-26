@@ -11,6 +11,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-minimal-solution-ladder`: when valid data breaks a reader, the agent fixes the reader and checks it with fresh input instead of cleaning the sample.
+- `bc-diagnosing-bugs`: when a problem is only paused, or the cause is outside what the agent may change, the reply now says so and names what ends it.
 - `bc-design`, `bc-work-sync` and `bc-tdd`: briefs, final reviews and test plans now carry what a fresh worker or reviewer needs. `bc-setup-project` and renamed skills name the pack to install when a command is missing.
 - `bc-wiki-maintain`: set `PROMOTION_MODEL` to choose the Pi model for vault promotion. Without it, the model and thinking level stay as they were.
 - Agent kernel: a question to you, in a reply or in a file, now also says whether work goes on or waits for your answer.
