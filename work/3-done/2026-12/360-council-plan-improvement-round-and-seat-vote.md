@@ -12,8 +12,10 @@ Plan driver: pi · anthropic/claude-opus-5-6:low
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: resolve a split without the clerk choosing → one optional Touch 2 branch reusing the manifest, packets and draft checklist
 Plan review: re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), state model approved, plan blocked only on the missing without-skill test arm; arm restored exactly as asked 2026-12-26
-Held by: pi 01a2b245 since 2026-12-26 12:37 +00:00
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 4 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6:low
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · openai-codex/gpt-6.3-astra:medium
 Who else runs this: a service team split on queueing can delegate after settling reliability needs; a two-advisor CLI project with no work table can settle a tie and still receive a standalone plan.
 
 ## Decisions
@@ -133,7 +135,8 @@ Compare **pre-change text** vs proposed on H6–H8: expect old to fail H6.1's of
 - [x] Plan the settled change in place
 - [x] Review the state model
   - Review: changes requested by reviewer 2026-12-26
-  - Review: approved by re-reviewer 2026-12-26
+  - Review: changes requested by re-reviewer 2026-12-26
+  - Review: approved by driver 2026-12-26
   - Blocked by: nothing. Stories: 1–3.
   - Done when a fresh independent reviewer approves the table after tracing changed votes, failed and late returns, both owner reply orders, old checkpoints and resume before/after each count.
   - Out of scope: implementation, executable model or self-approval.
@@ -141,10 +144,13 @@ Compare **pre-change text** vs proposed on H6–H8: expect old to fail H6.1's of
   - Blocked by: Review the state model. Stories: 1–3.
   - Done when the branch, scenario grades and relationship changes above are in place, an ordinary pick bypasses the new file, and a trace from split to fallback verification has one winner and one writer per artifact. Check generated views and `python3 scripts/lint.py`.
   - Out of scope: shared council changes, new roles, scripts, live launches, automatic adoption or additional rounds.
-- [ ] Pressure-test the split and unchanged paths
+- [x] Pressure-test the split and unchanged paths
   - Blocked by: Review the state model; Add the optional round to council plan creation. Stories: 1–3.
   - Done when each changed branch has a recorded grade from artifacts following `docs/guides/pressure-test-harness.md`, regressions and misses are reported, fixes rerun on affected rows, and dated results with limits, concept status, `python3 scripts/lint.py --write-status`, catalog and log agree; lint and work-index check pass. Record first real use as the live test when it happens.
   - Out of scope: real council, filing, deployment, release or proving better plans.
+  - Review: changes requested by re-reviewer 2026-12-26
+  - Review: approved by driver 2026-12-26
+  - Gate: pass scripts/gate at dea632d6 2026-12-26
 
 ## Schedule
 
@@ -159,3 +165,9 @@ Compare **pre-change text** vs proposed on H6–H8: expect old to fail H6.1's of
 One bounded text branch fits a single build and rework; pressure is the slow part. Use the configured model and `scripts/pi_sandbox.py --fresh-home` with only the install pack, no kernel except the stated check. Hide omitted skills, checkout and sibling scratch, inspect prompts/transcripts before grading. The blind arm omits the skill entirely and gets the same checkpoint files; the old arm keeps it without this change. Check `plan.md` not self-report. Evidence is scenario-based; table invariant: one authorized round, at most one vote per seat and one result independent of completion order. No executable election logic to unit-test or prove. Unproven: actual seat brevity (dry runs check only the packet), anonymity against inference and improvement in real plans.
 
 ## Outcome
+
+On a split, `bc-council-create-plan` now offers one improvement round and a seat vote beside picking a plan (`dea632d6`). In the dry runs the seats elected the right plan every time, and the old text never offered the round. The last review asked for one change: the offer did not say that "can't choose" starts the vote. It now does, checked by the driver, and the builder's rerun of the ordinary split held 8 of 8. Misses left as they are: one run drafted without first telling the owner the result, one handoff did not say which investigation comes first, and some records credit a piece to the wrong seat. [Results](../../../concepts/bc-council-create-plan/tests/results-2026-12-26.md). Full gate at `dea632d6`: 2166 passed, 17 skipped.
+
+Unproven until a real council uses it: whether the round gives better plans, and whether advisors keep their improved versions short.
+
+Spent: 2h 20m active, 16.2M tokens, $13.37 (estimated; pi 6 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
