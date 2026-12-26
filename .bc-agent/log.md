@@ -4086,3 +4086,6 @@ Spec reviewers accept the assigned tick and regenerated index, not another step.
 
 ## [2026-12-26] implement | Kernel durable fixes and a smaller limit
 The kernel now looks for what causes a problem before fixing it, and makes its case only when you named a method that misses your goal. Kernel-only runs went from 0 to 2 of 2 on four cases and no case did worse; the handbook, batch and upstream-remedy cases still miss. A redundant 23-byte reminder is gone and the limit drops to 18,577 bytes.
+
+## [2026-12-26] implement | Test upgrades between releases
+The fresh-install test compares every skill file after installing the checkout over a changed copy, so an upgrade that does nothing now fails. The README tells `npx skills` users to install again over the old release instead of removing first.
