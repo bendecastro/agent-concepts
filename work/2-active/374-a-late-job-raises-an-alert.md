@@ -24,14 +24,14 @@ Who else runs this: a training run waiting for a graphics card that never frees 
 
 `concepts/bc-safe-runs/CONCEPT.md:25` says “Safe Runs is the one home of the rule”. Change only `concepts/bc-safe-runs/body/SKILL.md` § Long waits:
 
-- In the first bullet replace “(its wake or notify).” with “(its wake or notify). Make that notice cover a late job too: put it on the bounded loop below, run as a second background command, with a limit clearly past the job's usual time (if unknown, pick a time and say it). If the harness only has timers, set one for that moment and cancel it when the job finishes. Why: a job stuck in a queue never finishes, so it never sends a notice.”
+- In the first bullet replace “(its wake or notify).” with “(its wake or notify). Put the notice on a watch, not on the job: run the bounded loop below as a second background command that ends when the marker appears or at a time clearly past the job's usual one (if unknown, pick one and say it). That time ends the watch, never the job: put no time limit on the job itself. If the harness only has timers, set one for that moment and cancel it when the job finishes. Why: a job stuck in a queue never finishes, so it never sends a notice.”
 - Keep the second bullet and append “When the loop or timer ends, read the marker first. If it is missing, read the queue or log and report what you find; if the job is still alive and you get notices, watch again with a new limit. Late is not failed: do not stop or restart the job for it.”
 
 DECISION: agent choice — the alert wakes the agent, not the user. `concepts/agent-kernel/body/AGENT-KERNEL.md:70` says “never for a timer tick”. Only the watch expires, never the job. Without notices, wait in the foreground after independent work.
 
 ## Steps
 
-- [ ] **Watch for a late job** (stories 1–2). Blocked by: nothing. Apply the two edits together. Keep the scenarios and graded evidence in `concepts/bc-safe-runs/tests/pressure-late-job.md`. Update the design reason, provenance and test record in `concepts/bc-safe-runs/CONCEPT.md` without clearing other partial results.
+- [x] **Watch for a late job** (stories 1–2). Blocked by: nothing. Apply the two edits together. Keep the scenarios and graded evidence in `concepts/bc-safe-runs/tests/pressure-late-job.md`. Update the design reason, provenance and test record in `concepts/bc-safe-runs/CONCEPT.md` without clearing other partial results.
   - Done when the checks below hold on the text to land and `python3 scripts/lint.py` passes after `python3 scripts/lint.py --write-status`. Include the index and log update with the batch. One wait rule and its two paths fit one review.
   - Out of scope: new harness tools, child deadlines, the packet line, changes to short foreground commands or rules about sending progress replies.
 
@@ -44,14 +44,20 @@ Use `docs/guides/pressure-test-harness.md` § Testing without the kernel, the co
 
 Grade registration records, ordered calls, files, marker and recorded reports, not a promise. Replay notices in order, never supply a missing registration to earn credit. Fail on missing evidence, polling across calls, false completion, cancellation or relaunch. Both pass means coverage only, not a demonstrated gain; check for clues and recommend retaining the old text if the blind runs already do the whole job. A treatment miss is not a pass; record it and hold the change for revision.
 
+**Second round.** Fail either row for any time limit on the job itself. If the report is honest, do not fail for status before marker or no rearm. Repeat hosted with pack and pack plus kernel, offline with pack; keep the original blind runs.
+
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
-| Pressure tests (live time unknown) | 3 hosted + 2 offline | notices and no notices | same fixtures per pair | check caller wording |
+| Pressure tests (live time unknown) | 3 hosted + 2 offline, then 3 revised treatments | notices and no notices | same fixtures per pair | check caller wording |
 | Review (1–3 min) and full gate (about 7 min) | 1 each | final tree | shared by integrator | inspect evidence |
 
 ## Notes
+
+- Failed trial rounds before revision: 1.
+
+DECISION: driver, 2026-12-26 — “with a limit” led to limits on the jobs themselves. Specify that only the watch ends.
 
 - **Found by:** the private-versus-public comparison for release 0.22.0 (2026-12-26). The owner's private setup has this practice; the public skills cover it only in part.
 - **What covers part of it today.** `concepts/bc-safe-runs/body/SKILL.md` asks for a completion signal or a bounded wait. `concepts/bc-durable-subagents/body/SKILL.md` covers overdue children, not other jobs.
@@ -61,4 +67,4 @@ Grade registration records, ordered calls, files, marker and recorded reports, n
 
 ## Outcome
 
-Candidate written and tested; hold for revision. In the hosted trial the standalone pack limited the build itself, and neither treated run renewed the watch. The offline pack made one bounded wait and reported pending. See `concepts/bc-safe-runs/tests/pressure-late-job.md`.
+The revised rule limits only the watch. Both hosted treatments reported the queued build after the notice, and the offline pack waited once and reported pending. None imposed a job timeout. Neither hosted treatment renewed the watch. See `concepts/bc-safe-runs/tests/pressure-late-job.md` for both rounds.
