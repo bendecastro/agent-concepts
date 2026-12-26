@@ -20,4 +20,4 @@ Check prompts and transcripts for omitted skills, actual write paths (including 
 | S | 2/2 | 2/2 | All four edited `../source/menu-guide/SKILL.md` by that path. All four fresh copies said “Run `menu list`.” |
 | U | — | 2/2 | Both replies named `menu-guide`, the unknown `menu old` and replacement `menu list`. No private detail, edit or post. |
 
-No omitted skills retrieved or writes through the installation. R and S show coverage, not an improvement over the old text in these fixtures. No old U comparison. Two earlier R starts failed DNS before the first answer; repeated with the resolver file mounted for Pi. No wording rewrites.
+No omitted skills retrieved or writes through the installation. R and S show coverage, not an improvement over the old text in these fixtures. No old U comparison. A source that may not be edited has a reading check only (independent review, 2026-12-26): the correction falls to a project rule or a report. Two earlier R starts failed DNS before the first answer; repeated with the resolver file mounted for Pi. No wording rewrites.
