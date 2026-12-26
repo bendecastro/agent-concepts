@@ -1098,7 +1098,7 @@
       "required": true,
       "when": "every chain run",
       "source": "concepts/bc-council-chain/body/SKILL.md",
-      "reason": "Briefing, launch, relay, resume and the pass and roster caps have one home in bc-council-mode."
+      "reason": "Briefing, sandbox delivery, launch, relay, resume and the pass and roster caps have one home in bc-council-mode."
     },
     {
       "from": "bc-find-bugs",
@@ -2347,7 +2347,7 @@
       "required": true,
       "when": "entry",
       "source": "concepts/bc-council-create-plan/body/SKILL.md",
-      "reason": "Reuse roster, opening, workflow and attempt capture."
+      "reason": "Reuse roster, opening, sandbox delivery, workflow and attempt capture."
     },
     {
       "from": "bc-council-create-plan",
@@ -2357,6 +2357,15 @@
       "when": "creation",
       "source": "concepts/bc-council-create-plan/body/SKILL.md",
       "reason": "Five condition-stopped passes replace the two-pass cap; full anonymous plans go to peers in passes 3–4; a winning-spine seat drafts instead of a parent memo; Plans (2, 6) and steals (3, 7) replace newLeads. One delegated improvement and vote may use a fresh tie decider (8), not a seat and outside the four-advisor cap."
+    },
+    {
+      "from": "bc-council-create-plan",
+      "to": "bc-durable-subagents",
+      "relation": "adapts",
+      "required": true,
+      "when": "sending owner instructions to seats",
+      "source": "concepts/bc-council-create-plan/body/references/pass-contracts.md",
+      "reason": "Keep the full redacted owner instructions in the manifest but remove attributions from seat packets, asking for neutral wording if needed."
     },
     {
       "from": "bc-council-create-plan",

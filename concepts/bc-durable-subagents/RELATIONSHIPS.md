@@ -17,6 +17,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): adapts this concept — required, when sending owner instructions to seats.
+  Keep the full redacted owner instructions in the manifest but remove attributions from seat packets, asking for neutral wording if needed.
+  Source: [bc-council-create-plan/body/references/pass-contracts.md](../bc-council-create-plan/body/references/pass-contracts.md)
+
 - incoming from [bc-council-create-plan](../bc-council-create-plan/RELATIONSHIPS.md): loads this concept — required, when entry.
   Manifest, durable output capture and recovery precede relaunch.
   Source: [bc-council-create-plan/body/SKILL.md](../bc-council-create-plan/body/SKILL.md)

@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - loads `bc-council-mode` — required, when every chain run.
-  Briefing, launch, relay, resume and the pass and roster caps have one home in bc-council-mode.
+  Briefing, sandbox delivery, launch, relay, resume and the pass and roster caps have one home in bc-council-mode.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

@@ -12,12 +12,16 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-council-mode` — required, when entry.
-  Reuse roster, opening, workflow and attempt capture.
+  Reuse roster, opening, sandbox delivery, workflow and attempt capture.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-draft-to-ready` — required, when the owner has not requested a standalone plan.
   The unified plan, owner words, Q&A and decisions are settled input; investigations stay open.
   Source: [body/SKILL.md](body/SKILL.md)
+
+- adapts `bc-durable-subagents` — required, when sending owner instructions to seats.
+  Keep the full redacted owner instructions in the manifest but remove attributions from seat packets, asking for neutral wording if needed.
+  Source: [body/references/pass-contracts.md](body/references/pass-contracts.md)
 
 - loads `bc-durable-subagents` — required, when entry.
   Manifest, durable output capture and recovery precede relaunch.
