@@ -138,6 +138,41 @@ if outcome != 'empty':
     assert (result.returncode == 0) == (outcome == "dropped"), result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("upgrade", ["replace", "no-op", "SKILL.md", "retired-upgrade-probe.md", "scripts/confirm-red.py"])
+def test_npx_upgrade(tmp_path, monkeypatch, upgrade):
+    def run(args, *, env, **kwargs):
+        if args[:2] != ("skills", "add"):
+            pytest.fail(f"unexpected command: {args}")
+        source = Path(args[2])
+        installed = Path(env["HOME"]) / ".agents/skills"
+        updating = installed.exists()
+        helper = installed / "bc-tdd"
+        if updating and upgrade == "no-op":
+            return subprocess.CompletedProcess(args, 0, "", "")
+        if updating and upgrade in ("SKILL.md", "retired-upgrade-probe.md"):
+            stale = (helper / upgrade).read_bytes()
+        for name in args[args.index("--skill") + 1:]:
+            body = source / "concepts" / name / "body"
+            target = installed / name
+            if target.exists():
+                shutil.rmtree(target)
+            shutil.copytree(body if body.exists() else source / "skills" / name, target)
+        if updating and upgrade in ("SKILL.md", "retired-upgrade-probe.md"):
+            (helper / upgrade).write_bytes(stale)
+        if updating and upgrade == "scripts/confirm-red.py":
+            (helper / upgrade).unlink()
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    args = ("npx-upgrade", tmp_path, load_listing(fit.ROOT), fit.DEFAULT_PACK, None)
+    if upgrade == "replace":
+        fit.run_method(*args, ref="v1")
+    else:
+        path = "SKILL.md" if upgrade == "no-op" else upgrade
+        with pytest.raises(fit.CheckFailed, match=re.escape(f"bc-tdd/{path}")):
+            fit.run_method(*args, ref="v1")
+
+
 def test_npx_pack_alias_completes_without_the_unrelated_helper(tmp_path, monkeypatch):
     def run(args, *, env, **kwargs):
         skills_dir = Path(env["HOME"]) / ".agents" / "skills"

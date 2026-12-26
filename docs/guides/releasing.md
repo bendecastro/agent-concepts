@@ -196,6 +196,13 @@ so a bad version on `latest` reaches every stranger at their next update.
     python3 scripts/publish-check.py --repo "$PWD" --remote "$(git remote get-url origin)" --tag vMAJOR.MINOR.PATCH --action release_promote
     ```
 
+    Before dispatching, while `latest` is still the previous release, install it unpinned in a
+    throwaway Pi home: `D=$(mktemp -d); HOME=$D PI_CODING_AGENT_DIR=$D/.pi/agent pi install npm:agent-concepts`.
+    Set both variables, because `PI_CODING_AGENT_DIR` wins over `HOME`. After `latest` moves, run
+    `HOME=$D PI_CODING_AGENT_DIR=$D/.pi/agent pi update --extensions` and check that `version` in
+    `$D/.pi/agent/npm/node_modules/agent-concepts/package.json` is the new one. If `latest` has
+    already moved, record the update as untested.
+
     `ASK:` (exit 2) means ask the owner before dispatching. On `MATCH:`, verify the rule's
     `when` conditions yourself, then run `gh workflow run release.yml -f action=promote -f version=MAJOR.MINOR.PATCH`.
     The `set-latest` job refuses a version that is not the one on `next`. Confirm with
@@ -279,8 +286,8 @@ comments on one issue it opened earlier. Reporting jobs run one at a time to avo
 issues; in a burst of failures GitHub may drop a waiting report, so not every failed run gets
 its own comment.
 
-The test runs the update commands against the same tag. Moving an install from one tag to a
-newer one has not been tested yet; until it is, the safe way is to uninstall and install again
-with the new tag. For the unpinned npm Pi install, check by hand after a release that
-`pi update --extensions` on an install of the previous version moves it to the new one
-(plain `pi update` updates only Pi itself). Do that in a throwaway Pi home: set both `HOME` and `PI_CODING_AGENT_DIR` to a `mktemp -d` folder (for example `D=$(mktemp -d); HOME=$D PI_CODING_AGENT_DIR=$D/.pi/agent pi install npm:agent-concepts@<previous>`), because `PI_CODING_AGENT_DIR`, when set, wins over `HOME` and the install would land in your real Pi config.
+`npx-upgrade` installs a copy of this checkout with one file changed, one added and one missing,
+then installs the checkout over it and compares every skill file. The other methods run their
+update commands against the same version, so moving a Claude Code or Codex plugin to a newer tag
+is not tested: uninstall, then install again with the new tag. The Pi update is checked by hand
+in step 12.
