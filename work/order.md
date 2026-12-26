@@ -86,6 +86,11 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 362-test-audit-learns-from-moving-slow-checks
 6. 369-carry-findings-of-a-dropped-child-result
 6. 370-models-of-event-orders-can-fail
+6. 371-test-the-key-assumption-before-asking-for-a-plan
+6. 372-reviewers-without-a-shell-get-command-results
+6. 373-a-report-file-does-not-replace-the-work-files
+6. 374-a-late-job-raises-an-alert
+6. 375-check-what-a-push-will-send
 6. 360-council-plan-improvement-round-and-seat-vote
 6. 319-move-note-format-seo-and-herdr-skills-to-private
 6. 320-move-bc-teach-to-private
