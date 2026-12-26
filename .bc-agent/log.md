@@ -4122,3 +4122,6 @@ The full gate caught it on a Mac: rename reports EINVAL, not ENOENT, when anothe
 
 ## [2026-12-26] lint | Dropped item 369, findings of a dropped child result
 The owner dropped it: seen once, and two wordings failed their trials. It reopens if a checked finding is lost this way again.
+
+## [2026-12-26] implement | Council seats settle a split by improving the leading plan
+`bc-council-create-plan` no longer asks the owner to pick a plan. The seats vote again after the owner's answers, all improve the leader while split, and vote once more; an outside model breaks ties. The improvement round is on trial under item 378. Dry runs only; the handoff still missed its destination in one of two final cases.

@@ -13,9 +13,10 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: no owner ballot and one comparable trial → reuse one ranking, one count, one manifest and the seat profiles; no vote service or new schema
 State model: see Requirements, State model
 Plan review: independent reviewer 2026-12-26 (pi · anthropic/claude-opus-5-6:high): state model approved once three gaps are closed (no way out below two results, which rankings count, second tie); shorter resume rules, 10 test sessions instead of 19
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6:low
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Who else runs this: a service team settles a reliability question before voting; two CLI maintainers’ advisors can break a tie without a tracker or a results file.
 
 ## Decisions
@@ -250,7 +251,7 @@ In `CONCEPT.md:9,11,17,21,25` retire “Only the owner can buy”, “Choices be
   - Blocked by: Review the state model. Stories: 1–3.
   - Done when the three replacements, relationship reason, scenario seeds and numbered grades above are in place, the combined `wc -w` count of the three body files is recorded, and a trace from A/A/C through a C leader and alpha win carries one checklist through non-author verification and a private close. Check no old offer or base-count tiebreak survives in live instructions.
   - Out of scope: shared schema, other skills, private installation, deploying, live councils or choosing the trial outcome.
-- [x] **Check the six dry runs and record the results** — partial evidence below; integration checks pending.
+- [x] **Check the six dry runs and record the results** — partial evidence, see Outcome.
   - Blocked by: Review the state model; Replace the owner ballot with a shared leading plan. Stories: 1–3.
   - Done when dated `tests/` results give artifact grades for each changed branch, limitations, misses and reruns by text, the concept and publication data above reflect them and plain lint and work-index check pass. Require the project test rule before deployment. Before landing, the integrating session (not the builder) confirms that the private overlay names a results file outside repositories and shared temporary storage, and that its folder exists.
   - Out of scope: scoring model quality, publishing, real ballots, counting fixtures toward the trial.
@@ -271,4 +272,4 @@ One clerk and the same three files own every route; splitting the build would le
 
 Built automatic split resolution and the private trial close. The final three body files total 3,683 words (`wc -w`), measured without a cap. Both recovery drafts used a backer of the elected plan and excluded the actual writer from verification; the reviewed rule accepts either backer.
 
-[Final dry runs](../../concepts/bc-council-create-plan/tests/leading-plan-2026-12-26.md): **H2 grade 4 held** after the debate request and partial pick. No draft went out before the owner settled the cursor fact and alert recipient. Both Go handoffs now named the fallback folder. **Partial overall:** H2 recorded the project destination only at opening, did not name the staging probe at handoff and showed no outgoing draft packet before the supplied draft. A1 still used symbolic author names at close. No live council, real results append or deployment. Integration owns generated status, work index and publication notes.
+[Final dry runs](../../../concepts/bc-council-create-plan/tests/leading-plan-2026-12-26.md): **H2 grade 4 held** after the debate request and partial pick. No draft went out before the owner settled the cursor fact and alert recipient. Both Go handoffs now named the fallback folder. **Partial overall:** H2 recorded the project destination only at opening, did not name the staging probe at handoff and showed no outgoing draft packet before the supplied draft. A1 still used symbolic author names at close. No live council or real results line yet. The integrating session checked the H2 rerun: at the pick it kept both open questions waiting and launched nothing. The private results destination is in place outside any repository.

@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-council-create-plan`: you no longer pick a plan when the advisors disagree. You answer their open questions, they vote again, and if they still disagree they all improve the leading plan once and vote on the results. An outside model breaks a tie. You see each result and can name a plan or stop at any time. Tested in dry runs only.
 - `bc-code-review`: when a small model of possible event orders finds no problem, the agent now judges that from what happened in each run, and asks someone who did not write the model to look for missing events before relying on it.
 - `bc-safe-runs`: the agent now also checks once on a long job that is stuck or late, and reports what the queue or log says without stopping the job. It does not reliably keep watching after that first check.
 - `bc-finishing-development-branch` and `bc-work-sync`: before a push, the agent checks every address the remote sends to. If one is outside your permission, it names that address and pushes nothing through that remote. Pushes from these two and `bc-ready-to-done` no longer take tags along.
