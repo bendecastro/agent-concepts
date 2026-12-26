@@ -43,7 +43,7 @@ For spine clashes even alongside splits or forks, send all seats only disputed f
 
 ### Touch 2 — awaiting_forks
 
-Show latest confirmed firsts and reasons by alias alongside verified facts, disputes, forks with cases, follow-ups and steals verbatim. With no questions, report firsts and proceed. Never solicit a pick. Wait only for missing tradeoffs, spine rulings and follow-ups, even after “approved”. Record cumulatively; “you decide” delegates that question to seats. Confirm conflicts with recorded decisions. Only here, before voting again or improving, allow a ruling or one authorized extra 3b on disputed facts; reassess with answers intact. Steals need no answer.
+Show latest confirmed firsts and reasons by alias alongside verified facts, disputes, forks with cases, follow-ups and steals verbatim. With no questions, report firsts and proceed. Never solicit a pick. Until each shown tradeoff, spine ruling and follow-up is answered, do not vote, improve or draft, even after “approved”, a pick or a call for more debate. Ask only for missing parts. Record cumulatively; only words like “you decide” hand questions to seats. Confirm conflicts with recorded decisions. On disputed facts take a ruling or, only before voting again or improving, one authorized extra 3b; reassess with answers intact. Steals need no answer.
 
 After answers: an explicit choice controls; otherwise unanimous firsts (≥2) go to 4. For splits or fewer votes follow [the vote](improve-and-vote.md).
 
@@ -62,7 +62,7 @@ Send full anonymous plans, cleaned Q&A and decisions without attribution. Use th
 - Originals: all comparison steals (including second vote); improvements: only final-vote steals targeting winner, plus owner selections. For a hybrid take the union for its chosen parts. Earlier proposals alone never bind improvements. Integrate remaining applicable pieces or give one-line conflicts.
 - Binding investigations from the spine and each integrated steal: retain checks and conditional steps as unknowns. Include verified fixes and open side disputes verbatim with citations, keeping disputes open.
 
-Lead returns `{markdown: string, contradictions: [string]}` read-only. Put every binding-steal contradiction and every declined candidate's one-line reason in `contradictions`. Save markdown exactly and save `contradictions` beside it. After failed fresh retry use another backer in the last effective count for that slate, in seat order, else ask for a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
+Lead returns `{markdown: string, contradictions: [string]}` read-only. Put every binding-steal contradiction and every declined candidate's one-line reason in `contradictions`. Save markdown exactly and save `contradictions` beside it. After failed fresh retry use another seat that backed the plan in its slate's last count, else ask for a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
 
 ## 5 — verify
 

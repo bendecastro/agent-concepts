@@ -2,13 +2,13 @@
 
 Use [creation packets](pass-contracts.md), including interrupts, retries and Touch 2. Wait out live work before closing each phase. Checkpoint before dispatch and on capture: round, phase, frozen slate, private letter→author→base, answers, attempt keys/IDs/paths/status/retries, ballots, counts, result, notification and actual author per version. Separate returns by round/phase/seat/attempt. Missing key: recover or park. Take first valid in launch order per seat and phase. Checkpoint accepted returns before advancing; log but ignore later arrivals.
 
-Invalid, empty, failed or timed out: one fresh retry per seat per phase, not another on top of the transport retry. Keep findings; note gaps in `limitations`. Continue with ≥2 valid comparisons, improvements or ballots. Below two, nothing wins: report it once, keep what is valid, ask any open question and wait. Say that the owner can have the missing work tried again, name a saved plan, or stop. Do the same when no outsider can break a tie. No other stop lists these choices.
+Invalid, empty, failed or timed out: one fresh retry per seat per phase, not another on top of the transport retry. Keep findings; note gaps in `limitations`. Continue with ≥2 valid comparisons, improvements or ballots. Below two, nothing wins: report it once, keep what is valid, ask any open question and wait. Say that the owner can have the missing work tried again, name a saved plan, or stop. No other stop lists these choices.
 
 ## Original vote
 
 If firsts split and Touch 2 asked the owner anything, wait for the answers, then have every original seat rank the unchanged originals again with Pass 3's packet plus those answers. These rankings replace the earlier ones; a seat without a valid new one has no vote. If nothing was asked, count the comparison rankings, using 3b's where it ran. A split means disagreement on first place, even 2–1. Never hold a third vote on the originals, even for new questions.
 
-In voting and improvement packets send opening, map/evidence, cleaned Q&A and decisions. Hide authors, seat labels, raw replies, ballots, standings, revealing reasons, private filenames and keys. Recognition remains possible.
+In voting and improvement packets send opening, map/evidence, cleaned Q&A and decisions. Hide authors, seat labels, raw replies, ballots, standings, revealing reasons, private filenames and keys.
 
 ## Count either slate
 
