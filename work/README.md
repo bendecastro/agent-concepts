@@ -41,7 +41,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 14 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
 | 15 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
 
-- [Ideas](0-ideas.md): 51, no review recorded
+- [Ideas](0-ideas.md): 52, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 266
