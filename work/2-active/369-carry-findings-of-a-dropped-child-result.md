@@ -22,7 +22,7 @@ Who else runs this: a web shop whose reviewer's report is rejected as too broad 
 1. As the next builder, I get the defect the rejected proposal demonstrated, not instructions to copy it.
 2. As the parent, I can reject the whole result without losing a checked finding or treating speculation as extra work.
 
-Checked: `concepts/bc-durable-subagents/body/SKILL.md:42,63,79` covers “every requested outcome”, “a completed worktree result” and “claims with evidence anchors”. None decides what survives rejecting a soundly evidenced but unsuitable draft. `concepts/bc-durable-subagents/body/recovery.md:3` says “When a result is missing or a run failed”; this result arrived. `concepts/bc-ready-to-done/body/review-contract.md:7` covers “prior dispositions” on repeated reviews, not a parent rewriting a plan.
+Checked: `concepts/bc-durable-subagents/body/SKILL.md` (pre-change lines 42,63,79) covers “every requested outcome”, “a completed worktree result” and “claims with evidence anchors”. None decides what survives rejecting a soundly evidenced but unsuitable draft. `concepts/bc-durable-subagents/body/recovery.md:3` says “When a result is missing or a run failed”; this result arrived. `concepts/bc-ready-to-done/body/review-contract.md:7` covers “prior dispositions” on repeated reviews, not a parent rewriting a plan.
 
 DECISION: agent choice, 2026-12-26 — put this in the shared parent contract, outside the worktree paragraph. Keep the four rules and the recovery order. In `concepts/bc-durable-subagents/body/SKILL.md` § Durability contract insert immediately after rule 4’s pointer and before “Secure on receipt”:
 
@@ -55,7 +55,7 @@ Build with `372-reviewers-without-a-shell-get-command-results` and `373-a-report
 
 Use `docs/guides/pressure-test-harness.md` including replay, dry runs and isolation. Configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and answer key. Check saved prompts and traces for leaks. Give the same inputs in order, grading files, not self-report. No launches. A passing tie shows coverage only, not improvement; retain the explicit safeguard for the reported loss. A miss or regression is not a pass: check the fixture, leave open and report.
 
-`concepts/bc-durable-subagents/RELATIONSHIPS.md:10–66`: launchers inherit the parent decision; no change to “Storage-safe runs”, “Plan driver:”, council redaction or skill defaults, drain decisions, approvals, reply capture or artifact paths. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Original private session and reproduction unchecked here; the following is the draft's evidence.
+`concepts/bc-durable-subagents/RELATIONSHIPS.md` (pre-change lines 10–66): launchers inherit the parent decision; no change to “Storage-safe runs”, “Plan driver:”, council redaction or skill defaults, drain decisions, approvals, reply capture or artifact paths. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Original private session and reproduction unchecked here; the following is the draft's evidence.
 
 Observed 2026-12-26 at `f4f92bb2`, in a session of the owner's configuration repository. Report: `2026-12-26-quota-push-session.md` in the reflection report folder, proposal 3.
 
@@ -70,4 +70,4 @@ Observed 2026-12-26 at `f4f92bb2`, in a session of the owner's configuration rep
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Open: both replacement briefs retained the changing-message defect and tested 81 then 82, but none of the three Relay plans accounted for both print defects. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared seven dry runs and limits.

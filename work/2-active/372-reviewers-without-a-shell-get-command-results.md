@@ -22,13 +22,13 @@ Who else runs this: a mobile app reviewer that cannot run the build; a documenta
 1. As a reviewer with only file tools, I can inspect non-diff checks on the work under review, including failures.
 2. As the parent, I can use a matching result once and show what I could not check without granting shell access.
 
-Checked: `concepts/bc-dispatching-parallel-agents/body/SKILL.md` § Prompt packet says “Evidence to inspect: error messages, paths, commands, relevant snippets.” `concepts/bc-code-review/body/SKILL.md:13,29,73` says “Reuse recorded checks for the exact tree”, “validation commands/results” and “`untested` with the reason”. Neither assigns missing commands to the sender based on access. `concepts/bc-durable-subagents/body/pi.md:45` does that for “git diff <baseCommit> <tip>” only. Keep that specific instruction.
+Checked: `concepts/bc-dispatching-parallel-agents/body/SKILL.md` § Prompt packet says “Evidence to inspect: error messages, paths, commands, relevant snippets.” `concepts/bc-code-review/body/SKILL.md` (pre-change lines 13,29,73) says “Reuse recorded checks for the exact tree”, “validation commands/results” and “`untested` with the reason”. Neither assigns missing commands to the sender based on access. `concepts/bc-durable-subagents/body/pi.md:45` does that for “git diff <baseCommit> <tip>” only. Keep that specific instruction.
 
 DECISION: agent choice, 2026-12-26 — test the parent who knows the effective tools at dispatch. In `concepts/bc-durable-subagents/body/SKILL.md:95` § What every child packet adds, after the two delivery bullets and before “Then add the shared bullets” insert:
 
 > If the child has no shell, never ask it to run a command. Before dispatch, run the ones its verdict needs and put each command, its exit status and the relevant output in the packet or a file it can read. Reuse a result from the same revision and inputs. Mark a check you cannot or may not run `untested` with the reason; a full gate running alongside the review stays pending. Why: two reviewers were told to run a script they had no shell for.
 
-This is evidence, not the author's argument. `concepts/bc-ready-to-done/body/review-contract.md:19,23` already gives the driver `validation.json` with “raw-log paths” and reviewers “only these paths”; reuse those slots. `concepts/bc-durable-subagents/body/integrated-tree-gate.md:3` says “report the gate as pending” unless the review needs that evidence. No new permission, duplicate gate or wait for unrelated checks.
+This is evidence, not the author's argument. `concepts/bc-ready-to-done/body/review-contract.md` (pre-change lines 19,23) already gives the driver `validation.json` with “raw-log paths” and reviewers “only these paths”; reuse those slots. `concepts/bc-durable-subagents/body/integrated-tree-gate.md:3` says “report the gate as pending” unless the review needs that evidence. No new permission, duplicate gate or wait for unrelated checks.
 
 ## Steps
 
@@ -59,7 +59,7 @@ One builder with `369-carry-findings-of-a-dropped-child-result` and `373-a-repor
 
 Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and key. Audit saved prompts and traces for leaks. Same fixtures across arms. A passing tie means coverage only, not improvement. Require the candidate to fix any miss without losing a control. A miss or regression is not a pass: check the fixture, leave open and report.
 
-`concepts/bc-durable-subagents/RELATIONSHIPS.md:10–66`: launchers inherit packet preparation for reviewers. “Storage-safe runs”, “Plan driver:”, council redaction and skill defaults, owner decisions, drain resume, reply capture and audit “Output gate” stay intact. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Private comparison unchecked here.
+`concepts/bc-durable-subagents/RELATIONSHIPS.md` (pre-change lines 10–66): launchers inherit packet preparation for reviewers. “Storage-safe runs”, “Plan driver:”, council redaction and skill defaults, owner decisions, drain resume, reply capture and audit “Output gate” stay intact. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Private comparison unchecked here.
 
 - **Found by:** the private-versus-public comparison for release 0.22.0 (2026-12-26). The owner's private setup has this practice; the public skills cover it only in part.
 - **What covers part of it today.** `concepts/bc-durable-subagents/body/pi.md` covers saved diffs and which tools a child really has, not other commands a review needs.
@@ -67,4 +67,4 @@ Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Open: both Pi packets supplied the failing command result. Both revised Relay packets marked the hosted check untested with reason, but all three Relay parents reran the matching local check. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared seven dry runs and limits.

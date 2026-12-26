@@ -22,7 +22,7 @@ Who else runs this: a planner asked for a plan file and a report; a translator a
 1. As a writer, I know which files to change apart from my report.
 2. As the parent, I turn off Pi report binding for file edits without losing the writer's checkpoints or changing read-only capture.
 
-Checked: `concepts/bc-dispatching-parallel-agents/body/SKILL.md` § Prompt packet names “Specific scope” and “Output contract”. `concepts/bc-durable-subagents/body/SKILL.md:52,98` requires “incremental checkpoints in the reserved file” but asks only to “Write your findings to <artifact path>” in its writer instruction. `concepts/bc-durable-subagents/body/pi.md:64–67` already says “Omission is not opt-out” and “do not repeat it in the task”. It does not say how to name edits alongside that binding.
+Checked: `concepts/bc-dispatching-parallel-agents/body/SKILL.md` § Prompt packet names “Specific scope” and “Output contract”. `concepts/bc-durable-subagents/body/SKILL.md` (pre-change lines 52,98) requires “incremental checkpoints in the reserved file” but asks only to “Write your findings to <artifact path>” in its writer instruction. `concepts/bc-durable-subagents/body/pi.md` (pre-change lines 64–67) already says “Omission is not opt-out” and “do not repeat it in the task”. It does not say how to name edits alongside that binding.
 
 Checked in the installed pi-subagents package (`package.json:3`, `"version": "0.91.0"`), for fresh launches:
 
@@ -42,7 +42,7 @@ In `concepts/bc-durable-subagents/body/pi.md` § Output capture replace the “A
 
 ## Steps
 
-- [ ] **Send a writer both the work and the right capture instruction** (stories 1–2). Blocked by: nothing.
+- [x] **Send a writer both the work and the right capture instruction** (stories 1–2). Blocked by: nothing.
   - Record the cases below in `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md`. Compare current and proposed packets on the shared build. Check field placement against the installed source. In `CONCEPT.md` record provenance, version, edge check, counts, limits and test status.
   - Done when: the writer case and the read-only control pass on the final wording; cite the launch objects and complete tasks. `python3 scripts/lint.py` passes after status refresh. Record the first real use separately as the live test.
   - Out of scope: Pi code, role defaults, resume behavior, new checkpoint files, optional capture for required reports or relaxing the worktree handoff.
@@ -67,7 +67,7 @@ One builder with `369-carry-findings-of-a-dropped-child-result` and `372-reviewe
 
 Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh home per case. D, P and A once each on the current and the final text, no kernel, plus A once on the final text with the kernel: 7 runs for the whole batch. `docs/guides/install-packs.md:149`: “bc-durable-subagents bc-safe-runs bc-using-git-worktrees”. Mask checkout, deployments, overlays and key. Audit saved prompts and traces for leaks. Same fixtures across arms, dry runs only; launch nothing. A passing tie shows packet coverage only, not improvement or proof that a writer followed the packet. Keep the clarification against the verified footer. A miss or regression is not a pass: check the fixture, leave open and report.
 
-`concepts/bc-durable-subagents/RELATIONSHIPS.md:10–66`: launchers inherit the writer wording. “Storage-safe runs”, “Plan driver:”, council redaction, default skills and drain decisions stand. No change to “authorized writer checkpoints”, read-only capture, fallback artifact paths or recovery. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Private comparison unchecked here.
+`concepts/bc-durable-subagents/RELATIONSHIPS.md` (pre-change lines 10–66): launchers inherit the writer wording. “Storage-safe runs”, “Plan driver:”, council redaction, default skills and drain decisions stand. No change to “authorized writer checkpoints”, read-only capture, fallback artifact paths or recovery. No new edge. Share `index.md`, `.bc-agent/log.md` and `python3 scripts/lint.py --write-status` with the batch. Private comparison unchecked here.
 
 - **Found by:** the private-versus-public comparison for release 0.22.0 (2026-12-26). The owner's private setup has this practice; the public skills cover it only in part.
 - **What covers part of it today.** `concepts/bc-durable-subagents/body/pi.md` handles capture collisions, not this reading of the report path. Pi can supply a default path, so leaving the setting out is not the same as turning it off.
@@ -75,4 +75,4 @@ Use `docs/guides/pressure-test-harness.md`, configured model and thinking, fresh
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+The revised Pi child used false/inline, named both edits and kept incremental handoff records; current bound the report. All three Relay packets kept the edits separate. Reply-only control held. First live use pending. See `concepts/bc-durable-subagents/tests/pressure-child-handoffs.md` for the shared seven dry runs and limits.
