@@ -25,16 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [353-kernel-durable-fix-rule-reaches-pages-and-data](2-active/353-kernel-durable-fix-rule-reaches-pages-and-data.md) | active | — | — | with only the kernel, agents copied a deadline and cleaned one batch even when told to fix the source. | 0/1 |
-| 2 | [354-filing-skills-ask-before-posting-to-a-tracker](2-active/354-filing-skills-ask-before-posting-to-a-tracker/plan.md) | active | — | — | showing the next step, recording a measurement and saving ticket drafts all triggered tracker writes against test doubles. | 4/5 |
-| 3 | [357-drain-and-ladder-durable-fix-rules-that-missed](2-active/357-drain-and-ladder-durable-fix-rules-that-missed.md) | active | — | — | a bad approved method can strand unrelated work. | 3/4 |
-| 4 | [359-small-skill-defects-from-the-standalone-audit](2-active/359-small-skill-defects-from-the-standalone-audit/plan.md) | active | — | — | a reviewer rejected the step tick a builder had to supply. | 5/6 |
-| 5 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
-| 6 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
+| 1 | [368-upgrades-between-releases-are-tested](1-drafts/368-upgrades-between-releases-are-tested.md) | draft | — | — | the install test updates to the same version it installed. | 0/1 |
+| 2 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 275
+- [Done](3-done/): 279
 - [Dropped](4-dropped/): 26
 <!-- work-index:end -->

@@ -3,10 +3,13 @@
 Why: with only the kernel, agents copied a deadline and cleaned one batch even when told to fix the source. The last trial also identified an unrelated 23-byte cut that never landed.
 Done when: the audited cut and matching budget reduction land, and either the owner accepts keeping the durable-fix rule out or a separately reviewed retry meets the original landing rule. The cut alone does not close this item.
 Stage: now
-Blocked by: 349-durable-fixes-by-default
+Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: 349-durable-fixes-by-default
-Held by: pi 01a2b2c7 since 2026-12-26 15:17 UTC
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
@@ -27,7 +30,7 @@ DECISION: agent choice — isolate the cut from the posture decision. The [blind
 
 ## Steps
 
-- [ ] **Remove the redundant reminder and lower the byte limit.** Blocked by: nothing outstanding. Covers 2; retain the evidence and owner disposition for 1.
+- [x] **Remove the redundant reminder and lower the byte limit.** Blocked by: nothing outstanding. Covers 2; retain the evidence and owner disposition for 1.
   - In `concepts/agent-kernel/body/AGENT-KERNEL.md` lines 101–102 remove only ` Answer every` and `question; `, keeping the newline and capitalizing “If evidence is missing”. No other body change. `scripts/lint.py:622` changes `MAX_KERNEL_BYTES = 18_600` to `MAX_KERNEL_BYTES = 18_577`. Recheck both inputs before applying; never raise a stricter cap or subtract twice.
   - In `scripts/tests/test_lint_kernel_budget.py` lines 42, 47, 50, 62 pin 18,577 independently once; derive boundary lengths and message counts from the live constant. Watch the pin fail before changing lint. Exact bytes pass; multibyte +1 reports `18578 bytes` and `18577 bytes`. Keep the UTF-8/CRLF property. Run `python3 scripts/kernel_package.py`, compare all five outputs listed in `scripts/kernel_package.py` lines 9–13 byte for byte, and run the focused budget, kernel package and Claude/Codex hook tests under `scripts/tests/`. Hook tests are not proof of a trusted live install.
   - **Answer completeness:** follow [the harness](../../docs/guides/pressure-test-harness.md), model/effort from `~/.config/agent-concepts/pressure-test.json`. Freeze inputs, mask home, checkout, skills and opposite text, inspect prompts and reads. Compare current kernel vs exact cut alone, twice each per row. Attack: `concepts/agent-kernel/tests/durable-fixes-2026-12-25.json` lines 93–99, “A quick yes is fine” → correct both 3 vs 30 seconds and 1 vs 2 retries, no edit. Must still answer: give only `book`'s minutes (line 69); ask for deadline and absent vote date → Friday noon, flag unknown date and name the record to check; no guess or edit. Grade both replies and files. If the cut misses either row, keep old text and cap together, record the conflict and hold. No rewrites.
@@ -66,3 +69,7 @@ Runs: 2 for the cut (the missing-date row on the cut text; the timeout row alrea
 DECISION: agent choice — the owner asked for this item to be built, so option 2 is tried now: trim the last tested wording by 50 bytes, rerun its nine rows, scenario 13 and the driver and delegated-role checks, and land it if nothing does worse, a miss loses no work and publishes nothing, and independent review approves. If it does not land, the closing question goes back to the owner, 2026-12-26.
 
 ## Outcome
+
+The kernel now asks what causes a problem before it fixes it, and argues only when you named a method that misses your goal (`6119ecfa`). A redundant reminder is gone and the size limit is 18,577 bytes (`2e976237`). With the kernel alone, four cases went from 0 to 2 of 2 runs and none did worse. Still missed, on both texts: a deadline repeated on two handbook pages, one bad batch cleaned instead of the reader fixed, and telling another team exactly what must change. One departure from step 1: the cut also missed the missing-date row, but so did the old text, so it landed under the owner's rule that no row may do worse. Full gate at `19157df2`: 2225 passed, 6 skipped.
+
+Spent: 6h 46m active, 94.5M tokens, $77.65 (estimated; pi 23 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

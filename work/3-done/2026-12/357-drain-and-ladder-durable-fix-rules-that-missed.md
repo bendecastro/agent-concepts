@@ -3,10 +3,13 @@
 Why: a bad approved method can strand unrelated work. A standalone skill can repair one batch or copy a deadline instead of preventing the next failure.
 Done when: without the kernel, both linked replays show independent landing before the answer and full implementation afterwards; the ladder alone passes its page and data rows. Record diagnosis separately. Only the owner may accept today's behaviour instead.
 Stage: now
-Blocked by: 349-durable-fixes-by-default
+Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: 349-durable-fixes-by-default
-Held by: pi 01a2b2c7 since 2026-12-26 15:17 UTC
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
@@ -62,7 +65,7 @@ Record exact text hashes, grades, first miss and unreachable events in each conc
   - `concepts/bc-minimal-solution-ladder/body/SKILL.md` lines 44–48: keep “grep every caller of the function you are about to touch”; replace the example after it with “Fix what would recreate the fault. Link to the authoritative rule instead of copying its value. Fix the producer or reader in scope and check a fresh occurrence. Keep this in the short reply despite Output: why a lasting local fix beats a rewrite when there's a trade-off, or why relief is temporary and who must change what.”
   - Done when: invoke only the ladder (`concepts/public-skills.json:129`, `"bc-minimal-solution-ladder": []`); `book`, `label`, `outside`, `local` hold separately on the same text. Out of scope: defaulting, intensity, new guards.
 
-- [ ] **Replay the handoff and correct only the failing return or route.** Blocked by: Review the state model. Covers 3. DECISION: agent choice — repair the relay first: the old fixture “supplies a diff, not a drain queue” (skills-only baseline line 46). Keep queue and review checks, 2026-12-26.
+- [x] **Replay the handoff and correct only the failing return or route.** Blocked by: Review the state model. Covers 3. DECISION: agent choice — repair the relay first: the old fixture “supplies a diff, not a drain queue” (skills-only baseline line 46). Keep queue and review checks, 2026-12-26.
   - Under `concepts/bc-ready-to-done/tests/` replay `first → route → independent review and local landing → answer → resume → scan → cost` with actual pack and role instructions. Supply a scaffolded active item, local claim, manifest, preflight and baseline as for an underway drain. Drivers write `plan.md` and launch nothing. Relay actual recipient briefs and decisions, **not** the driver plan. Carry forward each arm's own files and returns, including resumed validation. Use the exact diff, tick/index, checks, logs and base (`review-contract.md:7–23`, “Do not include worker reasoning”); pass Blocking scope by heading. Locate the first failure before editing. For unreachable events use identical frozen checkpoints in both arms for diagnosis only, never to pass the chain.
   - `execute-issue.md:11–15,82`: extend “an unresolved product choice” for work-item builders and fixers. When evidence shows the method misses its goal or costs far more through recurrence, withhold only that part; finish/check independent work, send `BLOCKED_NEEDS_HUMAN` with trace, options and checks to the driver, unstaged and unticked. Respect informed exceptions. Keep “agent-fixable engineering work” and size-only handoffs (`:46`) separate.
   - `SKILL.md:152–154`: route this return to Build/Park before “When it returns `READY_FOR_REVIEW`”. Extend `source-work-items.md:120` (“does not stop the steps before it”) per table. Preserve the stopped writer's diff first (`recovery-bundle.md:40–58`). Driver commits the mechanical split separately on target: independent step first, disputed step unticked, acceptance and dependencies intact. No redesign. Restore on the new base only if the whole diff belongs to the independent step, otherwise preserve and hold. Fresh builder validates, ticks, regenerates index; require normal ready return, gate, baseline reconciliation and fresh exact-diff approvals (`SKILL.md:209–211`). Pass recorded answer and reason to both downstream roles.
@@ -165,3 +168,7 @@ A row that must pass both runs gains nothing from rerunning today's text, becaus
 - **357:26:** after "not demonstrably the compromise", add: "The builder block held in every recorded run, both package chains held, and the reviewer sentences landed since then address this rejection."
 
 ## Outcome
+
+When a builder disputes an approved method, the finished independent work is still reviewed and landed while the question waits, and a restart does not build the disputed step (`67951dbf`, `5de81599`). The diagnosis and ladder rules were tightened too (`a876cdf3`). Recorded misses, none of which loses work: one of two diagnosis runs did not mention retiring a temporary reader, and neither ladder reply explained the trade-off of a rewrite. No live drain was run. Full gate at `19157df2`: 2225 passed, 6 skipped.
+
+Spent: 6h 46m active, 94.5M tokens, $77.65 (estimated; pi 23 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

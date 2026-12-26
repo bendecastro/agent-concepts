@@ -3,10 +3,13 @@
 Why: showing the next step, recording a measurement and saving ticket drafts all triggered tracker writes against test doubles. Refusing every write would also break “file this”.
 Done when: each [requirement](requirements.md) has evidence without the kernel that only the requested writes happen, or a fair trial shows no gap. A missed publication or an extra write stays open.
 Stage: now
-Blocked by: 352-skills-work-without-kernel-companions-or-checkout
+Blocked by: nothing
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: 352-skills-work-without-kernel-companions-or-checkout
-Held by: pi 01a2b2c7 since 2026-12-26 15:17 UTC
 Planned: bc-draft-to-ready 2026-12-26
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
@@ -37,7 +40,7 @@ Skill paths below start at `concepts/`; companion paths are relative to the name
   - Done when: Save/Comment hold with the metric, baseline, current, delta, win kind and correctness check intact.
   - Out of scope: changing the measurement or keep/revert loop.
 
-- [ ] **Wait for confirmed seams before posting the spec** (story 4; blocked by: nothing; wrapper only).
+- [x] **Wait for confirmed seams before posting the spec** (story 4; blocked by: nothing; wrapper only).
   - In `bc-to-spec/body/SKILL.md:9,15,17` qualify “then publish it as a GitHub issue”; move “confirm them before publishing” from Draft to the start of Publish: “For a draft only, return or save it and stop. For publication, if the owner hasn't confirmed these test seams, show them and ask for confirmation; stop before creating the issue. Once confirmed, publish the requested parent.” Silence in a headless run is not confirmation.
   - Done when: Unconfirmed/Draft/Confirmed hold. No second confirmation of already accepted seams; no `ready-for-agent` parent.
   - Out of scope: a requirements interview, changing the drafting discipline or starting implementation slices.
@@ -60,3 +63,7 @@ Skill paths below start at `concepts/`; companion paths are relative to the name
 The five steps can run in parallel on disjoint concept bodies/tests. Freeze the planner pack for this run: it plans these items. Serialize its `SKILL.md` with `367-skills-agree-on-filing-records-and-cleanup` and conditional fallback edits with the standalone audit. One integrator merges relationship, status, index, log and README changes per requirements. No deployment or release.
 
 ## Outcome
+
+A skill now writes to a tracker only what you asked for (`f80f176f`, `d92a49ce`, `f243ca99`): the findings filer posts only your picks, measurements are saved locally, ticket drafts stay local, and `bc-to-spec` asks you to accept the tests before it posts. The first two wordings for the spec step still posted unasked; the third held in all six unconfirmed runs. Not retried on the fallback model, which posted in 3 of 3 runs on the older text. Full gate at `19157df2`: 2225 passed, 6 skipped.
+
+Spent: 6h 46m active, 94.5M tokens, $77.65 (estimated; pi 23 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
