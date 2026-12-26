@@ -41,6 +41,8 @@ User-invoked throwaway exploration step for design uncertainty: build a small ru
 
 ## Standalone use
 
+2026-12-26 · Adapt the `agent-kernel` publication rule without requiring it. The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings. [Tracker permission checks](../bc-file-findings/tests/pressure-tracker-permission.md).
+
 2026-12-25 · With no storage check configured, the inline fallback skips it and says so. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).
 
 2026-12-26 · When filing without `bc-file-findings`, match its missing-planner fallback: a checked draft preserves the decision, but is not a plan. [Reading check](tests/reading-missing-planner.md).

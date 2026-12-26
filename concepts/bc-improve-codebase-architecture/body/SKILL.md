@@ -66,7 +66,7 @@ If the owner rejects a candidate for a load-bearing reason, offer to record a de
 
 ## 4. Record every finding
 
-Load `bc-file-findings` and file as it says. If unavailable, wait for the owner’s pick and use the project’s existing findings home; without one, report the next action in chat. With the table, the fallback stays chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner’s reason, the rest → ideas lines. Number only from the main checkout; run `work_index.py --place`, `work_index.py` and `work_index.py --check`, then plan each filed item with `bc-draft-to-ready` in the same reply if installed. If the planner is missing, leave the drafts unplanned without `Planned:`, say so and name the Agent Concepts `bc-improve-codebase-architecture` pack.
+Load `bc-file-findings` and file as it says. If unavailable, wait for the owner’s pick and use the project’s existing findings home; without one, report the next action in chat. If the tracker is the work home, file the requested picks there. Add other issues, labels or comments only when requested. With the table, the fallback stays chosen → numbered items in work-drafts, rejected → work-dropped (archive placement per project work-item rules) with the owner’s reason, the rest → ideas lines. Number only from the main checkout; run `work_index.py --place`, `work_index.py` and `work_index.py --check`, then plan each filed item with `bc-draft-to-ready` in the same reply if installed. If the planner is missing, leave the drafts unplanned without `Planned:`, say so and name the Agent Concepts `bc-improve-codebase-architecture` pack.
 
 What this review supplies to it:
 

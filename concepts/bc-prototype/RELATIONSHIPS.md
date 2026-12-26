@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when filing a verdict in a hosted queue without the shared filer.
+  The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - hands off to `bc-draft-to-ready` — optional, when after scaffolded filing without the shared filer, if the planner is installed.
   The planner takes the draft and verdict writeup, not prototype code. Without it the checked draft stays unplanned.
   Source: [body/SKILL.md](body/SKILL.md#handoff-to-the-bc-loop)

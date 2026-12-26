@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when filing findings in a hosted queue without the shared filer.
+  The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - depends on `bc-codebase-design`'s contract — required, when organic exploration.
   The friction-signal list and deletion test have one home in bc-codebase-design, so builder roles that load it get the same signals the review uses.
   Source: [body/SKILL.md](body/SKILL.md#1-explore)

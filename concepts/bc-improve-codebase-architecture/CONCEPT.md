@@ -93,4 +93,6 @@ The 2026-11-12 visible-layout change is **not yet pressure-tested**: the routing
 
 ## Standalone use
 
+2026-12-26 · Adapt the `agent-kernel` publication rule without requiring it. The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings. [Tracker permission checks](../bc-file-findings/tests/pressure-tracker-permission.md).
+
 2026-12-26 · When filing without `bc-file-findings`, match its missing-planner fallback: a checked draft preserves the decision, but is not a plan. [Reading check](tests/reading-missing-planner.md).

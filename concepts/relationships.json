@@ -2,6 +2,33 @@
   "schema": 1,
   "edges": [
     {
+      "from": "bc-file-findings",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing a pick in a hosted work home",
+      "source": "concepts/bc-file-findings/CONCEPT.md#standalone-use",
+      "reason": "The pick requests the issue, not other tracker writes."
+    },
+    {
+      "from": "bc-improve-codebase-architecture",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing findings in a hosted queue without the shared filer",
+      "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md#standalone-use",
+      "reason": "The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings."
+    },
+    {
+      "from": "bc-prototype",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "filing a verdict in a hosted queue without the shared filer",
+      "source": "concepts/bc-prototype/CONCEPT.md#standalone-use",
+      "reason": "The fallback limits tracker writes to the requested picks and extras, as in bc-file-findings."
+    },
+    {
       "from": "bc-diagnosing-bugs",
       "to": "agent-kernel",
       "relation": "adapts",
