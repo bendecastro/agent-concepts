@@ -1080,8 +1080,8 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
         if required:
             issues.append(Issue("ERROR", f"personal terms: list missing at {display(config)}; use --no-personal-terms to opt out"))
         return
-    except OSError as exc:
-        issues.append(Issue("WARN", f"personal terms: cannot read {display(config)}: {exc.strerror}"))
+    except (OSError, UnicodeError) as exc:
+        issues.append(Issue("WARN", f"personal terms: cannot read {display(config)}: {exc}"))
         return
     alternatives = []
     for line in lines:
@@ -1093,9 +1093,9 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
                 if re.fullmatch(term[3:], ""):
                     issues.append(Issue("WARN", f"personal terms: regex matches empty text in {display(config)}"))
                     continue
-            except re.error as exc:
+            except (re.error, OverflowError) as exc:
                 issues.append(Issue("WARN", f"personal terms: invalid regex in {display(config)}: {exc}"))
-                return
+                continue
             alternatives.append(term[3:])
         else:
             alternatives.append(re.escape(term))
@@ -1129,7 +1129,7 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
                     blobs[name] = sha
             tracked = sorted(blobs)
         elif staged_only:
-            names = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "--ignore-submodules=all", "-z")
+            names = git("diff", "--cached", "--name-only", "--diff-filter=ACMRT", "--ignore-submodules=all", "-z")
             tracked = os.fsdecode(names).split("\0")
         else:
             tracked = git("ls-files", "-z").decode().split("\0")
