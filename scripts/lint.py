@@ -317,13 +317,14 @@ def lint_standalone_skills(issues: list[Issue], root: Path | None = None) -> Non
             if not path.is_file() or "__pycache__" in path.parts:
                 continue
             text = read(path)
+            relative = path.relative_to(root)
             prose = text
             if path.suffix == ".md":
                 prose = re.sub(r"<!--.*?-->", lambda m: "\n" * m.group().count("\n"), text, flags=re.S)
             for number, (line, visible) in enumerate(zip(text.split("\n"), prose.split("\n")), 1):
                 if STANDALONE_ALLOW.search(line):
                     continue
-                where = f"{path.relative_to(root)}:{number}"
+                where = f"{relative}:{number}"
                 if match := pointer.search(visible):
                     issues.append(Issue("ERROR", f"{where}: points at the kernel ({match.group()!r}), which the user may "
                                                  "not have; write the rule out, or add <!-- standalone-allow: reason -->"))
@@ -1084,6 +1085,8 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
         issues.append(Issue("WARN", f"personal terms: cannot read {display(config)}: {exc}"))
         return
     alternatives = []
+    literals = []
+    fallback_terms = []
     for line in lines:
         term = line.strip()
         if not term or term.startswith("#"):
@@ -1098,15 +1101,25 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
                 issues.append(Issue("WARN", f"personal terms: invalid regex in {display(config)}: {exc}"))
                 continue
             alternatives.append(term[3:])
+            fallback_terms.append(term[3:])
         else:
             alternatives.append(re.escape(term))
+            if term.isascii():
+                literals.append(term.lower().encode())
+            else:
+                fallback_terms.append(re.escape(term))
     if not alternatives:
         if required:
             issues.append(Issue("ERROR", f"personal terms: no usable terms in {display(config)}; "
                                 "use --no-personal-terms to opt out"))
         return
+
+    def compile_terms(terms):
+        return re.compile(r"(?<!\w)(?:" + "|".join(terms) + r")(?!\w)", re.IGNORECASE)
+
     try:
-        pattern = re.compile(r"(?<!\w)(?:" + "|".join(alternatives) + r")(?!\w)", re.IGNORECASE)
+        pattern = compile_terms(alternatives)
+        fallback = compile_terms(fallback_terms) if literals and fallback_terms else None
     except re.error as exc:
         issues.append(Issue("WARN", f"personal terms: invalid regex in {display(config)}: {exc}"))
         return
@@ -1159,8 +1172,17 @@ def lint_personal_terms(issues: list[Issue], root: Path | None = None, *,
             continue
         if b"\0" in data:
             continue
-        for number, text in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1):
-            for match in pattern.finditer(text):
+        content = data.decode("utf-8", errors="replace")
+        scan = pattern
+        # IGNORECASE also matches these non-ASCII letters against ASCII. Don't filter them out.
+        if literals and not any(c in content for c in "İıſK"):
+            folded = data.lower()
+            if not any(term in folded for term in literals):
+                if fallback is None:
+                    continue
+                scan = fallback
+        for number, text in enumerate(content.splitlines(), 1):
+            for match in scan.finditer(text):
                 issues.append(Issue(severity, f"personal term in {name}:{number}: {match.group(0)!r}"))
 
 
