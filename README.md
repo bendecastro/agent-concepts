@@ -72,7 +72,7 @@ Each concept records its sources ([hard rules](AGENTS.md)). Pressure tests chall
 
 ## The workflow
 
-`bc-setup-project` needs `python3` on your PATH. In Pi, start with `/skill:bc-setup-project`. This guide shortens `/skill:<name>` to `/<name>`.
+`bc-setup-project` needs `python3` on your PATH. Commands below are written `/<name>`; in Pi, type `/skill:<name>`.
 
 ```mermaid
 flowchart LR

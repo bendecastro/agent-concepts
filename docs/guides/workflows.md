@@ -6,7 +6,7 @@ For project setup, planning and building, see [the planning loop](pipeline.md).
 
 ## How to start a skill
 
-In Pi, type `/skill:bc-find-bugs src/billing` to look for bugs in `src/billing`. This guide shortens `/skill:bc-find-bugs` to `/bc-find-bugs`, and likewise for other skills. Text after the name is the skill's argument.
+Type a slash command with the skill's name, for example `/bc-find-bugs src/billing`. In Pi, put `skill:` in front: `/skill:bc-find-bugs src/billing`. This guide writes the short form. Text after the name is the skill's argument.
 
 Some skills also start when you ask for them by name or describe the job ("diagnose this crash", "swarm this"). Others start only from the slash command, because they write reports or files you should ask for on purpose. The entries below say which.
 

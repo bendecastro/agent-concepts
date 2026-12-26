@@ -1,6 +1,6 @@
 # The plan→execute loop
 
-In Pi, type `/skill:bc-draft-to-ready` to start planning. This guide shortens `/skill:<name>` to `/<name>`.
+Type `/bc-draft-to-ready` to start planning. In Pi, put `skill:` in front of every skill name here: `/skill:bc-draft-to-ready`.
 
 Use `/bc-draft-to-ready` to turn an idea into ready work. Build it in a normal session or use `/bc-ready-to-done` to build the queue while you're away.
 
@@ -34,7 +34,7 @@ Terms such as PRD, ADR, driver and preflight are defined in the [glossary](../..
    │
    ▼   /bc-ready-to-done ── unattended execution (AFK) ──┐
    │     loop: claim next ready item or issue                         │
-   │       └► fresh worker: tdd OR bc-diagnosing-bugs ─► validate        │
+   │       └► fresh worker: bc-tdd OR bc-diagnosing-bugs ─► validate        │
    │            └► deterministic gate ─► tiered review                │
    │                 (tier 1: combined; tier 2: Spec + Standards axes)
    │                 └► same-worktree rework/re-review (up to 3 cycles)

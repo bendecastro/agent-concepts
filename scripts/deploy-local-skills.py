@@ -39,7 +39,7 @@ frontmatter, such as a `model:` pin, is ignored. It never writes to that folder.
 Examples:
   deploy-local-skills.py --dry-run
   deploy-local-skills.py --harness claude
-  deploy-local-skills.py --skip teach --skip bc-wiki-maintain
+  deploy-local-skills.py --skip bc-teach --skip bc-wiki-maintain
   deploy-local-skills.py --uninstall --dry-run
 """
 
