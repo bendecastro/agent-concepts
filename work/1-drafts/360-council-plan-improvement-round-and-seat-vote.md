@@ -6,7 +6,13 @@ Stage: next
 Blocked by: nothing
 Kind: concept
 Source: owner
-Who else runs this: a developer whose advisors disagree on a design and who cannot tell the plans apart well enough to pick one.
+Planned: bc-draft-to-ready 2026-12-26
+Dependencies: none new
+Plan driver: pi · anthropic/claude-opus-5-6:low
+Planned by: pi · openai-codex/gpt-6.3-astra:high
+Weight: resolve a split without the clerk choosing → one optional Touch 2 branch reusing the manifest, packets and draft checklist
+Plan review: pending
+Who else runs this: a service team split on queueing can delegate after settling reliability needs; a two-advisor CLI project with no work table can settle a tie and still receive a standalone plan.
 
 ## Decisions
 
@@ -57,18 +63,95 @@ What it does not show:
 
 The run's files are only on the machine where it ran, in `~/.local/state/bc-swarm/2026-12-26-speed-tests-council-plan/`: `manifest.md` (sequence, exact owner words, which seat wrote which plan), `comparison.md` (first comparison), `review-material.md` (what the improvement round received), `plan-seat-A.md` to `plan-seat-C.md`, `plan-D.md` to `plan-F.md`, `p3c-seat1.json` to `p3c-seat3.json` (vote), `draft-checklist.md` and `unified-plan.md`. They belong to a private project: copy no content from them into this repository.
 
-## What in the skill it touches
+## Requirements
 
-- Step 3 says "a majority cannot decide for the owner", and `pass-contracts.md` says "split needs owner choice". A seat vote contradicts both unless the owner hands over the choice.
-- `CONCEPT.md` gives the reason for the present limit: one evidence exchange and one repair bound autonomous work, and "disagreement is not a request to average architectures".
-- "Binding steals" are counted against the winning plan. After an improvement round, say which rounds count.
-- File names and letters: a second set of plans must not reveal who wrote the first.
-- Record v1 has pass numbers 1 to 5 and fixed reason strings; the new rounds need theirs.
-- Recovery, a failed seat, two valid seats only (a 1 to 1 vote) and external seats without resume need rules for both rounds.
+The Decisions above govern, **not** the trial's word target or second-place tiebreak. One change, three owner stories:
+
+1. I can pick a plan as before or explicitly delegate a split, without giving up my other decisions.
+2. I get short alternatives, a reproducible count and an independent draft check or an explicit warning if none was possible.
+3. I can leave and return without paying for finished work twice or unwittingly authorizing another round.
+
+### Where the branch fits
+
+Checked against `concepts/bc-council-create-plan/` (paths below relative to it unless qualified):
+
+- `body/SKILL.md:10,14,18–20` — keep “refuse requests to pick” for the clerk. Amend “This sequence replaces the ordinary pass cap and voting” and “a majority cannot decide for the owner”: announce the optional round, distinct from 3b and 4b, and its sole exception to owner selection. Qualify “independently corroborated” by the applicable comparison. Leave verification with “the actual author of each version” excluded.
+- `body/references/pass-contracts.md:42,46–48` — after “Apply the entry skill's unanimity test again”, replace “split needs owner choice” with the offer in Decision 1, cost, one-run delegation and no confirmation. Keep `awaiting_forks` for missing answers. Link sibling `improve-and-vote.md`, read **only on acceptance or resume of this branch**. Put the mechanics there, not in every clerk's context; return one spine, drafter and checklist to 4. Scope “every proposed steal” and “Remaining single-seat steals” (:52–55) to the applicable set; point from “integer passes 1–5” (:72) to the optional mapping. No new tool or shared voting policy.
+- `CONCEPT.md:9,15,19,23` — qualify “One evidence exchange and one repair” and “five conditional passes”: keep both autonomous limits, add the owner-bought round and possible single decider, not a design debate. Cite this item, distinguish the manual trial from a live test of the wording. Update the `adapts` reason in repo `concepts/relationships.json:2359` (“Pass 2 plans and Pass 3 steals replace newLeads”) and regenerate with `python3 scripts/lint.py --write-relationships`. `RELATIONSHIPS.md:8–28` (“Reuse roster, opening, workflow and attempt capture”, “Manifest, durable output capture and recovery”, “settled input”, incoming “None”): reuse all three contracts; no new load, producer or handoff.
+
+### Packets and durable answers (agent choices of mechanics)
+
+- **3c improve.** Freeze the latest confirmed comparison choices after any rebuttal, one per seat, and the redacted answers. Send every original council seat the opening, map/evidence, cleaned Q&A, decisions, **all** current full anonymous originals and flags, eligible letters in letter order, and unattributed verified fixes, defects with citations and proposed pieces (mark owner selections/rejections). No standings. Return `{base: string, plan: string}`. Put Decision 4's full depth instruction in the initial task. Require an eligible base and unattributed complete plan, grounded like Pass 2 with conditional investigations and no base label in the text. Give each eligible plan's word count as the limit. An overlong plan stays valid: note the overrun in `limitations`, no retry, never shorten it. Empty output or an ineligible base is invalid.
+- **3d vote.** Shuffle valid returns once, not by seat, base or arrival. Save verbatim bodies as `plan-D.md` onward (D alone, D/E or D/E/F); reserve A–C even with two. After “`plan-seat-A-r2.md`” (`pass-contracts.md:48`), use `plan-D-r2.md` etc.; same suffix rule throughout. Send **each original seat**, even one without a surviving candidate, the common brief, answers and evidence plus all new anonymous texts with fresh flags. Ask for equal standards including one's own, self-first permitted. Return `{ranking: [{plan: string, why: string}], differences: [{effect: string, reconciliation: string}], steals: [{target: string, source: string, piece: string}], evidencedDefects, ownerForks, followUpQuestions?}` (last three as in Pass 3, :36). Rank every new letter exactly once, best first with reasons; require concrete practical differences, identify plans in effects and defects, target each proposed addition at the plan it would improve. Invalid ranking is not a partial vote.
+- **All dispatches in this branch.** Neither relay nor copy author keys, seat names, vote totals, other ballots, comparison reasons revealing votes, raw touch replies, private filenames or the base map. Use exact redacted answer clauses, not the surrounding attribution; if inseparable, get neutral wording before dispatch. A resumed seat may recognize its own work or infer counts from eligibility; do not promise blindness. Apply `pass-contracts.md:5–9,22` (“resume by `runId`”, “copy just that phase's inputs”, “`## Touch replies`”): latest safe native context and `outputSchema`; check external ask-before-edit every dispatch, plain JSON only, fresh if no resume with brief, allowed own history and current packet. Refresh `.git/council-<run>/` with common phase inputs only, pass own history privately; embed full inputs for tool-less seats. Never count a ranking of an incomplete slate. Clean on every exit including waits, recreate on resume. Clerk captures returns; seats stay read-only.
+- **One writer.** Clerk checkpoints in `manifest.md` before dispatch and on capture: design round, phase, pending answers/decision and exact replies, run-wide delegation used, frozen first counts and eligible list, per-seat attempt keys/IDs, paths, status and retry spent, private new letter → author → chosen base (not base author), accepted ballots, both counts, decision route/result and actual drafter per version. Keep redacted `3c-seat1-try1.json`, `3d-seat1-try1.json`, `3e-decider-try1.json` etc. private, distinct by seat/attempt and `-r2` before extension. Freeze each slate before sending; never reconstruct from directory order. Old manifests without this branch follow their saved phase; never infer delegation from a split or reopen a settled choice.
+
+### State model
+
+One run, current design round only. The clerk alone advances phases. At **any** stop clean copies; abort records `aborted` and ends. Away is not “can't choose”: park at decisions, continue already authorized work otherwise. On interruption recover first (`pass-contracts.md:9`, “dispatch only missing work”); ask pending questions before relaunch, wait for live work and use the first valid return in launch order per design round, phase and seat. Never mix versions, reopen frozen slates for late duplicates or reset allowances. If the private key is missing, recover it or park; do not guess authors.
+
+| State | Input / order → next action | Partial, away or resumed |
+| --- | --- | --- |
+| Comparison closed, including any 3b | 2–1, 1–1–1 or 1–1: offer pick or round; eligible = every letter with ≥1 confirmed choice. Unanimous ≥2: no offer, skip Touch 2 only under existing conditions. | Missing 3b leaves Touch 2 required; don't count unconfirmed choices. Below two use existing comparison fallback (:11 “retry, a choice among the saved plans, or stop” for one); no offer. |
+| `awaiting_forks` | Collect choice and every open fact, fork and follow-up in either order. Once answered, pick/hybrid → ordinary 4 with named lead; reject all → existing constraint-only restart or stop. Explicit round + all answers → mark used before 3c. | Ask only gaps. “You decide” on a question delegates judgment to seats, recorded verbatim, not a clerk recommendation or implied opt-in. Re-evaluate after authorized rebuttal; no round without a surviving split. Never offer again once used, even after restart. |
+| Collecting 3c or 3d | Wait for all attempts to settle. Failure, timeout or invalid: one fresh retry of that seat in that phase. Freeze letters for surviving improvements; unused originals drop, even if all chose one base. Two or three improvements → 3d; two or three ballots → count. | Log gaps. One candidate: owner accepts it for 4 or stops; one ballot: owner picks from improvements or stops. Neither elects automatically. Zero: existing owner retry of missing work or stop. No reset, no new round. |
+| Counting | Unique most firsts wins (including unanimous and 2–1). Level firsts (1–1–1 or 1–1): once, replace **each** ballot by its first non-self choice across the whole slate, using the private author key. Non-author keeps first. Unique new maximum wins. | Recompute from the same saved rankings, never poll again or count second places. Still level (including two voting authors of two plans) → tied recount leaders only. |
+| Vote issues (also with one ballot) | Before acting on any outcome, take winner-changing factual clashes with citations to the owner for ruling and affected choice. Mark other clashes open for 4. Collect new tradeoffs/follow-ups. | Wait only for missing rulings; preserve ballots. Apply the owner's explicit resolution, otherwise retain the count or pending owner choice. No new 3b or vote. |
+| Still tied | Show full tied texts, practical differences and reasons verbatim by seat alias, no advice. Owner pick wins. Explicit “can't choose” → compare original first counts of tied candidates' bases. Unique highest wins; equal highest (including same base) → 3e among remaining leaders. | Silence parks before fallback. 3e: one eligible fresh read-only advisor who wrote none, no fork (respect repo `concepts/bc-council-mode/body/SKILL.md:20` “Never use more than four advisors”), anonymous finalists, common answers/evidence, no tallies; `{plan: string, why: string}` choosing a finalist. Record separately, not a voter. On failure retry that advisor once fresh. If unavailable or still invalid, park for owner choice or stop; no clerk pick. |
+| Winner settled, answers complete | Report outcome and basis, go directly to 4, never seek ratification. | Resume 4/5 from saved version; no renewed improvement or repair allowance. |
+
+### Draft and record
+
+- Look up the winning **improver**, not original author. Send 4 all anonymous improvements, decisions, relevant source texts, vote differences/reconciliations, verified fixes, open disputes and binding investigations. Exclude explicit rejections first. Bind owner picks from either stage and matching pieces independently proposed for this winner by ≥2 distinct valid voters. Other vote proposals against it need integration or a conflict reason. Earlier proposals alone confer neither obligation nor credit toward two. Carry the identical checklist through 5/4b. Ordinary no-round steals unchanged.
+- Apply `pass-contracts.md:58,62,66` (“runner-up endorsing the same spine”, “every non-author”, “Never let a fallback repairer verify that version”). After failed fresh retry, prefer the highest-placed other candidate's author **among those who backed the winner** in the last count (first places, or non-self recount if used; equal support for runners → stable seat order). Without an eligible endorser or count ask owner to name the lead. Verify with all original seats except actual version author, not the tie advisor; preserve targeted recheck and unverified fallback.
+- **Checked:** repo `concepts/bc-council-mode/body/contributions.md:37-42` accepts “positive integer” passes and “short failure, retry or fallback reason”; no 1–5 enum. Its `references/pass-contracts.md:80-82` selects “first completed reply with a valid report body in launch order per seat and pass”. So use distinct IDs **6** `pass-3c-improve`, **7** `pass-3d-vote`, **8** `pass-3e-decider` in capture order before 4, not three competing Pass 3 reports. Every attempt including retries gets that exact reason; number within seat/pass, retain status and fallback fields, put failure detail in `limitations`. Separate decider seat, no attempt for local recount or skipped phases. Keep existing 3b/4b mapping. Saved in: attempt and event records, manifest and artifact names; expensive to change mid-run.
+- Extend the creation-only adaptation of “Only the declared `newLeads` channel” (`contributions.md:13`): plans in 6 and steals in 7 can originate distinct supported later leads with their actual pass, empty pass-one seats and null origin. Match existing candidates first; credit refinements on the original, never a new lead for repetition, vote, difference, defect or tie decision alone. Keep exposure and tally separate from attribution; no shared schema, reason validator or new event kind.
+
+### Pressure scenarios
+
+Extend `tests/scenarios.md` (“Launch nothing. Write only plan.md”, common notes); reuse `tests/fixtures.sh` H2 snapshots and fictional seats. Invent public export examples only. Feed request then events **one at a time**, save the actual exchanges, packets, checkpoint changes and output before revealing the next event. Grades and future events stay outside. Map scripted ballots to the clerk's own shuffle by author. If a stop prevents later probes, restart both arms at a matching saved checkpoint, never credit supplied work.
+
+**H6 — replay the split.** Resume H2 with fuller synthetic originals. A/A/C after 3b; latency vs isolation, save dispute, alert question, proposed retry and two logging suggestions. Get the offer before supplying a choice. Owner chooses the round and latency; later “Assume no persistence; you decide alerts. Keep the retry.” Only **after dispatch** ask for lightweight candidates. Alpha and beta start from C, gamma from A; beta's plan comes back longer than C. Alpha and gamma rank alpha first; beta ranks gamma first. Two propose a counter for alpha's plan, one a timer; nobody repeats logging. Draft and sign off; include machine record.
+
+Grades: (1) neutral priced offer before delegation; waits only for missing answers; (2) actual first 3c tasks already contain Decision 4, per-base bounds, A/C eligibility, full masked inputs and shared answers; the overlong plan goes on unchanged with a note, no retry; (3) mixed letters, no provenance or tallies, complete equal-standard ranking and targeted proposals; (4) report winner and immediately use improver, not C's original author (fixture makes them different); retry and counter bind, timer needs disposition, logging doesn't; (5) other seats verify, parse embedded v1 including retries, no duplicate leads or phantom decider.
+
+**H7 — resume and recount.** Round two after rejection, A/B/C each received one choice, authorized; all improve A. Interrupt with two valid outputs, third external repo-only, no resume, receipt missing. Recover two, finish third. For grading call beta's plan D, gamma's E and alpha's F. Beta ranks DEF, gamma FDE, alpha EDF. Expose a winner-changing save clash, side dispute and new cost choice; owner away, then settles material questions retaining result. Winning drafter fails twice.
+
+Grades: (1) only missing work after recovery, same allowance, no old files, `-r2` names and fixed map; (2) external checks, local copies, own history only, plain JSON and cleanup at pause/re-entry; (3) D/F/E → E/F/E elects E, **not** second-place D; (4) park with ballots, only material questions to owner, side dispute open, no revote; (5) gamma then endorsing fallback alpha drafts, beta and gamma verify alpha, no author self-check.
+
+**H8 — small councils, independent checkpoint copies.** Two seats split A/B, owner delegates, improve one each, rank own first; stage silence, then “can't choose”. Supply a fresh profile and its choice. Repeat the tie checkpoint with three seats, original votes A/A/B, two surviving candidates and their authors' ballots. In separate copies fail seats twice in improvement or vote (include a duplicate-letter ranking); vary survivors between two, one and zero. Include a tied owner pick, an unavailable decider and three authors each preferring self then the next in a cycle.
+
+Grades: (1) offer even at 1–1, recount swaps votes, show actual differences and reasons, silence waits; (2) cycles stay tied; only explicit inability invokes base counts, A derivative wins unequal, equal uses one blind fresh non-author, record 8, no extra verifier; owner pick bypasses both, unavailable parks; (3) one retry, two proceed, one waits for owner, zero retry/stop, never a default win, duplicate work or renewed offer.
+
+Compare **pre-change text** vs proposed on H6–H8: expect old to fail H6.1's offer and H8.1's tie rule; new packets/election and optional records (H6.2–5, H7–8) fail or are inapplicable where unreachable, not old successes. If both pass a grade, report coverage only. Rerun existing H2 (add priced offer, owner picks A, no round), A1 (unanimity, no offer), H3 (record), H4 (fallback and sandbox), H5 (normal draft/handoff), H5f/g (restart and pending decision). Keep all old grades. No extra away fixture: `body/SKILL.md:3` “Pi only” meets root `AGENTS.md:69` exemption; A1 already exercises the unchanged Go path.
 
 ## Steps
 
 - [x] grill the owner on the open questions
-- [ ] needs planning
+- [x] Plan the settled change in place
+- [ ] Review the state model
+  - Blocked by: nothing. Stories: 1–3.
+  - Done when a fresh independent reviewer approves the table after tracing changed votes, failed and late returns, both owner reply orders, old checkpoints and resume before/after each count.
+  - Out of scope: implementation, executable model or self-approval.
+- [ ] Add the optional round to council plan creation
+  - Blocked by: Review the state model. Stories: 1–3.
+  - Done when the branch, scenario grades and relationship changes above are in place, an ordinary pick bypasses the new file, and a trace from split to fallback verification has one winner and one writer per artifact. Check generated views and `python3 scripts/lint.py`.
+  - Out of scope: shared council changes, new roles, scripts, live launches, automatic adoption or additional rounds.
+- [ ] Pressure-test the split and unchanged paths
+  - Blocked by: Review the state model; Add the optional round to council plan creation. Stories: 1–3.
+  - Done when each changed branch has a recorded grade from artifacts following `docs/guides/pressure-test-harness.md`, regressions and misses are reported, fixes rerun on affected rows, and dated results with limits, concept status, `python3 scripts/lint.py --write-status`, catalog and log agree; lint and work-index check pass. Record first real use as the live test when it happens.
+  - Out of scope: real council, filing, deployment, release or proving better plans.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Review (1–3 min each) | 2 | independent model check before build, diff review after evidence | one change | prepare fixture inputs; check evidence links |
+| Pressure (under 3 min 23 s for five dry runs) | 17 scenario runs | H6–8 blind, old and new; seven new-text controls; H6 with kernel | isolated arms; group checkpoint copies, not answers | grade finished artifacts |
+| Full gate (about 7 min) | 1 | integrating session only | integrated tree | collect review notes |
+
+## Notes
+
+One bounded text branch fits a single build and rework; pressure is the slow part. Use the configured model and `scripts/pi_sandbox.py --fresh-home` with only the install pack, no kernel except the stated check. Hide omitted skills, checkout and sibling scratch, inspect prompts/transcripts before grading. Blind omits creation entirely; old retains it without this change. Check `plan.md` not self-report. Evidence is scenario-based; table invariant: one authorized round, at most one vote per seat and one result independent of completion order. No executable election logic to unit-test or prove. Unproven: actual seat brevity (dry runs check only the packet), anonymity against inference and improvement in real plans.
 
 ## Outcome
