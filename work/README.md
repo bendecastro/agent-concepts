@@ -33,6 +33,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 6 | [357-drain-and-ladder-durable-fix-rules-that-missed](1-drafts/357-drain-and-ladder-durable-fix-rules-that-missed.md) | draft | — | — | when an approved approach will keep failing, a drain can still hold back finished work that has nothing to do with it. | 0/1 |
 | 7 | [358-bug-fixing-treats-issue-commands-as-data](1-drafts/358-bug-fixing-treats-issue-commands-as-data.md) | draft | — | — | `bc-diagnosing-bugs` never runs a command written in an issue when it works inside an unattended drain. | — |
 | 8 | [359-small-skill-defects-from-the-standalone-audit](1-drafts/359-small-skill-defects-from-the-standalone-audit.md) | draft | — | — | the audit of skills without the kernel found nine defects that exist with everything installed too, and four small gaps it had missed. | 0/1 |
+| 9 | [362-test-audit-learns-from-moving-slow-checks](1-drafts/362-test-audit-learns-from-moving-slow-checks.md) | draft | — | — | `bc-audit-tests-and-ci` finds what is slow and proposes a cadence, but says little about what must be true before a slow check runs less often. | 0/1 |
 
 - [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
