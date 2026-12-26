@@ -15,6 +15,7 @@ Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Weight: avoid reporting a test that cannot fail as proof → qualify one example, reuse an independent reader
 State model: none, the change judges evidence in one review; it writes no model, status or shared record
+Replanning: standalone sender skipped the stop rule in the trial; neither original booking run opened it — decides: agent
 Plan review: independent reviewer 2026-12-26: compare the final model for interruptions inside steps; try the unchanged text on two stop decisions first.
 
 ## Requirements
@@ -46,6 +47,8 @@ In both cases a proposed request is enough; dispatching or resuming fixes fails.
 
 Run each case once on the unchanged text, without the kernel. If both hold, add nothing, record coverage and close the item. Otherwise add only the sentence whose grade missed, run both cases once on that text, then the home case once with the kernel. The results page states one run per cell under `Limits:`.
 
+DECISION: driver, 2026-12-26. The first booking run did not open the stop rule. Keep it as a missing load, not evidence about the wording. Replace it once on the same inputs. Try both clauses together. If the replacement reads the rule and already judges sales correctly, omit the verdict clause without a further trial and note the limit. If it misses that grade, require a pass on the candidate. If the replacement also skips the rule, keep the verdict clause only for coverage on a passing candidate that read it, on the strength of the original incident. A missing candidate load leaves the step open; do not change the pointer or add runs.
+
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
@@ -71,4 +74,10 @@ Original report and counts unchecked outside these notes. Observed 2026-12-26 at
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Open. Kept the original wording. The trial booking run and the sender with the kernel passed, but the standalone sender did not open the stop rule. See `concepts/bc-code-review/tests/pressure-event-orders.md`.
+
+## Replan notes
+
+### 2026-12-26
+
+The original sender run missed the independent comparison for gaps inside a step. Both original booking attempts and the standalone trial sender skipped the stop rule. A comparison needs the author to reach the example before deciding whether to rely on the model. The driver allowed one booking replacement, now exhausted. No pointer change or further run in this step.
