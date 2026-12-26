@@ -7,6 +7,7 @@ Blocked by: nothing
 Rounds: 0 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Kind: concept
 Source: owner
 Planned: advisor council 2026-12-26
@@ -48,4 +49,19 @@ Two small sample projects, neither a browser project nor tied to a machine pool,
 
 ## Steps
 
-- [ ] **Apply the edits that make a difference.** Blocked by: nothing. Build the sample projects, measure today's text, then the edited texts, and keep only what the rule above allows. Done when: the skill carries the surviving edits, the scenarios and all counts are in the concept's `tests/`, and an independent reviewer approves.
+- [x] **Apply the edits that make a difference.** Blocked by: nothing. Build the sample projects, measure today's text, then the edited texts, and keep only what the rule above allows. Done when: the skill carries the surviving edits, the scenarios and all counts are in the concept's `tests/`, and an independent reviewer approves.
+
+## Outcome
+
+Edits 1 and 2 landed, 69 words more in the body. The install wording (edit 3) and both cuts were dropped.
+
+- Found the outdated program under test: 0 of 3 reports before, 3 of 3 after.
+- Asked for release enforcement before moving a check: 1 of 3 before, 3 of 3 after. This one is closer than it looks: read loosely, today's text ties on that project. It stays because, on the project with no release path, none of today's three reports asked what would run the moved check and all three later ones did. That comparison was made after the runs.
+- Recurring installs were already found 3 of 3 times, so edit 3 bought nothing. With both cuts, one of three reports no longer labelled its summed sleeps as derived.
+- On two projects from item 362, no row was lower than with today's text. Neither text catches both ways an old pass can cover the wrong code.
+
+Results: `concepts/bc-audit-tests-and-ci/tests/pressure-old-builds-and-release-proof-results-2026-12-26.md`.
+
+Full gate at `b8a43d19`: 2224 passed, 16 skipped.
+
+Spent: 20m active, 3.5M tokens, $4.07 (estimated; pi 2 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
