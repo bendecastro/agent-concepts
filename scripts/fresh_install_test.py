@@ -19,6 +19,9 @@ package.json `files`, unpacks it and installs the unpacked folder (Pi 1.6 record
 `.tgz` path but loads no skills from it). It packs the checkout even with `--ref`; the release
 workflow's checkout is the tag, so that is the tarball the release publishes.
 
+`npx-upgrade` installs all skills from a modified local copy, then installs this checkout
+in the same HOME and checks every skill file after each install, even with `--ref`.
+
 No logins, API keys or model calls. The agent CLIs come from PATH; each workflow chooses their
 versions. `--drop-needed SKILL` installs the pack without one of its needed skills, to show the
 check fails when a needed skill is missing. With `--method npx-pack` alone, exit 3 means the
@@ -60,7 +63,7 @@ PUBLISH_SKILL = "bc-ready-to-done"
 PUBLISH_RELPATH = "scripts/publish-check.py"
 KERNEL_PLUGIN_ID = "agent-kernel@agent-concepts"
 KERNEL_SOURCE = ROOT / "concepts/agent-kernel/body/AGENT-KERNEL.md"
-METHODS = ("pi", "pi-npm", "claude", "codex", "claude-kernel", "codex-kernel", "npx-all", "npx-pack")
+METHODS = ("pi", "pi-npm", "claude", "codex", "claude-kernel", "codex-kernel", "npx-all", "npx-pack", "npx-upgrade")
 # Files the npm package must carry besides the skill bodies; npm adds README and LICENSE itself.
 PACKED_ALWAYS = ("package.json", "README.md", "LICENSE")
 PACKED_REQUIRED = ("LICENSE", "packages/agent-kernel-pi/index.js", "packages/agent-kernel-pi/AGENT-KERNEL.md",
@@ -544,9 +547,49 @@ def check_listed(label: str, expected: set[str], listed: dict[str, Path], drop: 
     print(f"  ok: {label}: {len(listed)} skills listed, as expected", flush=True)
 
 
+def skill_files(folder: Path) -> dict[str, bytes | None]:
+    files = {}
+    for path in folder.rglob("*"):
+        relative = path.relative_to(folder)
+        if "__pycache__" in relative.parts or path.is_dir():
+            continue
+        # Keep dangling links in the inventory so they count as leftover paths.
+        files[relative.as_posix()] = path.read_bytes() if path.is_file() else None
+    return files
+
+
+def run_npx_upgrade(box: Sandbox, expected: set[str]):
+    previous = box.root / "previous"
+    for folder in ("concepts", "skills", ".claude-plugin"):
+        shutil.copytree(ROOT / folder, previous / folder)
+    helper = previous / "concepts" / HELPER_SKILL / "body"
+    with (helper / "SKILL.md").open("a", encoding="utf-8") as skill:
+        skill.write("\nPrevious release.\n")
+    (helper / "retired-upgrade-probe.md").touch()
+    (helper / HELPER_RELPATH).unlink()
+
+    for label, source in (("after install", previous), ("after upgrade", ROOT)):
+        agent = NpxSkills(box, [str(source)], "all")
+        agent.install()
+        listed = agent.listed()
+        check_listed(label, expected, listed)
+        for name in sorted(expected):
+            body = source / "concepts" / name / "body"
+            wanted = skill_files(body if body.is_dir() else source / "skills" / name)
+            actual = skill_files(listed[name])
+            if wanted != actual:
+                paths = wanted.keys() ^ actual.keys()
+                paths.update(p for p in wanted.keys() & actual.keys() if wanted[p] != actual[p])
+                differences = ", ".join(f"{name}/{p}" for p in sorted(paths)[:5])
+                raise CheckFailed(f"{label}: installed files differ: {differences}")
+
+
 def run_method(method: str, scratch: Path, listing: dict[str, list[str]], pack: str, drop: str | None,
                ref: str | None = None):
     box = Sandbox(scratch, method)
+    print(f"== {method} (HOME={box.home})", flush=True)
+    if method == "npx-upgrade":
+        return run_npx_upgrade(box, expected_skills(listing))
     sources = install_sources(ref)
     if method == "pi":
         agent, expected = PiPackage(box, sources["pi"]), expected_skills(listing)
@@ -564,7 +607,6 @@ def run_method(method: str, scratch: Path, listing: dict[str, list[str]], pack: 
         agent, expected = NpxSkills(box, sources["npx"], "all"), expected_skills(listing)
     else:
         agent, expected = NpxSkills(box, sources["npx"], pack, drop), expected_skills(listing, pack)
-    print(f"== {method} (HOME={box.home})", flush=True)
     agent.install()
     if method == "pi-npm":
         agent.check_kernel_prompt()

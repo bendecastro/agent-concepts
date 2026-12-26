@@ -486,11 +486,13 @@ npx -y agent-concepts@0.21.0 kernel install <instructions-path>
 
 Remove it with `npx -y agent-concepts@0.21.0 kernel remove <instructions-path>`; this deletes only the kernel's marked block.
 
-**Refresh, for every agent** (stays on the release you installed; to move to a newer release, remove the skills and install again with the new tag):
+**Refresh, for every agent** (stays on the release you installed):
 
 ```bash
 npx -y skills update -g -y
 ```
+
+**To move to a newer release**, run the install command again with the new tag; it replaces each skill it names. A skill dropped from the new release stays until you remove it: the [changelog](CHANGELOG.md) gives the command.
 
 </details>
 

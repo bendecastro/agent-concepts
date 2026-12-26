@@ -26,6 +26,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- README: with `npx skills`, move to a newer release by running the install command again with the new tag. Removing first can leave the old files when another agent is installed.
 - `bc-ready-to-done`: a reviewer no longer rejects a builder's tick on its own step. When a builder disputes how a step should be done, the finished independent work is still reviewed and landed while the question waits for you.
 - `bc-to-tickets`: asking for drafts or a preview no longer creates issues, and a missing label is caught before the first issue. `bc-to-spec` asks you to confirm the proposed tests before it posts, unless you already accepted them or told it to skip that check. It keeps a draft local when you ask only for a draft, and no longer starts on the tickets by itself.
 - `bc-optimize-code`: results are saved locally. The agent comments on an issue only when you ask for a comment.
