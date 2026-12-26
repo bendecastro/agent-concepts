@@ -29,6 +29,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Record an unanswered term conflict in the project, not only in chat.
   Source: [bc-domain-modeling/CONCEPT.md](../bc-domain-modeling/CONCEPT.md#standalone-use)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): adapts this concept — optional, when publishing a plan in a tracker.
+  A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume.
+  Source: [bc-draft-to-ready/CONCEPT.md](../bc-draft-to-ready/CONCEPT.md#standalone-use)
+
 - incoming from [bc-explain-visually](../bc-explain-visually/RELATIONSHIPS.md): adapts this concept — optional, when answering an informational question.
   The skill states the no-edit boundary itself.
   Source: [bc-explain-visually/CONCEPT.md](../bc-explain-visually/CONCEPT.md#standalone-use)

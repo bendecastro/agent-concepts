@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- adapts `agent-kernel` — optional, when publishing a plan in a tracker.
+  A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume.
+  Source: [CONCEPT.md](CONCEPT.md#standalone-use)
+
 - loads `bc-code-review` — required, when before handing a final plan to the unattended queue.
   Step 7 applies the independent-check rule, naming bc-draft-to-ready in the request so the state-model marker check applies, and records its outcome before work-ready publication or a ready-for-agent label; on a drain-handed-off replan, sets Plan review: pending and stops at handoff for the driver's separate check.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)

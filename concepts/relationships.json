@@ -300,6 +300,15 @@
     },
     {
       "from": "bc-draft-to-ready",
+      "to": "agent-kernel",
+      "relation": "adapts",
+      "required": false,
+      "when": "publishing a plan in a tracker",
+      "source": "concepts/bc-draft-to-ready/CONCEPT.md#standalone-use",
+      "reason": "A planning request includes issues in tracker mode, but a preview or local plan does not authorize tracker writes, even on resume."
+    },
+    {
+      "from": "bc-draft-to-ready",
       "to": "bc-grilling",
       "relation": "loads",
       "required": true,
