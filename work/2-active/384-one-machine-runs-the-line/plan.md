@@ -14,11 +14,11 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), third check of replan revision A; all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 6 blocking reviews, 1 replans
+Rounds: 8 blocking reviews, 1 replans
+Waiting on owner: may the policy reader check only the current Sequence coordination setting and local evidence, dropping the search through history for an earlier one?
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
-Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
@@ -44,6 +44,20 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+
+  **Agent Rework Brief, 2026-12-27.** Deferred: the first review and three reworks are used up, and nothing of this step has landed. The last candidate passes its 524 tests. Still open, all in `sequence_policy.py`:
+  - Git reads zero-padded tree modes (`0100644`, `040000`), the reader's own tree walk does not, so a marker there is missed. Found by both reviewers.
+  - Names in the tree are encoded with the process locale. Under a Latin-1 locale a non-ASCII link target or folder is missed.
+  - When `git cat-file` exits without an answer (an offline blobless clone), the reader crashes instead of answering `reconcile`.
+  - The refusal of a damaged object has no test.
+
+  Most blocking findings in all four rounds come from one requirement: finding an earlier marker anywhere in reachable history. Offered to the owner: read only the marker at HEAD, the registration and the status on this machine. That removes the history walk and its findings, lets Git's own path lookup return for HEAD, and keeps every refusal that rests on local evidence. It gives up two cases, both only on a clone never registered here: one whose committed marker was removed counts as ordinary again (rank only; line and run still need registration), and one whose marker was changed from managed to standalone can be registered as standalone. Either answer needs a changed plan or a new run: change the affected state-model rows and have the plan checked before building.
+
+  The next step (protect) is built and its first review's findings are fixed, on top of the last candidate of this step; it has not been reviewed again. Both diffs are saved locally in validated recovery bundles.
 
 - [ ] **Protect and reopen the checkout.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy. Stories 2–4. Implement locked initialization, driver transitions and the cooperating writer contract in [Requirements](requirements.md), including non-landing commits. Exercise with rank and line peers on disposable checkouts.
   Done when: an outside commit while idle needs no status update; the first landed-copy proof reopens saves, intervening commits advance only expected tip and the next landing reconciles them. Immediate, early and final gates protect the right tips. Missing status never opens writes.
