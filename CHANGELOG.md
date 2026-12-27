@@ -12,7 +12,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Changed
 
 - `bc-durable-subagents` shows when to group Pi reviews: one workflow reports only after all children finish, so group work that feeds one decision.
-- `bc-plan-slicing` places installs with the driver before the final gate, with rollback, or in a separate item that starts after installation.
+- `bc-plan-slicing` places installs with the driver before the final gate, with rollback, or puts the installed check in a separate item. For projects that release only gated versions, it now calls for a separate post-release check. Both test plans gated before release but included deployment in the check item.
 - `bc-safe-runs` tells agents to try a push, or a wrapper or hook around it, only in a throwaway repository or with `--dry-run`, so a test cannot publish unread commits.
 - `bc-durable-subagents`: the example command stamps each manifest entry with the time it is written.
 - `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-self-improve` and `bc-file-findings`: a review now recommends everything worth doing, in order, and you accept it with `all`. Before, most recommended a single finding. Findings that rule each other out still get one pick, and with nothing worth doing it recommends nothing. In the test audit, `all` leaves out anything that removes or reduces a check; you name those yourself. `bc-council-improve-architecture` and `bc-council-audit-performance` close the same way.
