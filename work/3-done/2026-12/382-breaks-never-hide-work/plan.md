@@ -18,7 +18,6 @@ Rounds: 1 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
-Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
@@ -36,6 +35,7 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer (Spec) 2026-12-27
   Review: approved by bc-drain-reviewer (Standards) 2026-12-27
   Gate: pass checkpoint tests, lint and index check at c026f2e1 2026-12-27
+  Gate: pass scripts/gate at bb2704c9 2026-12-27
 
 ## Notes
 
@@ -50,3 +50,5 @@ Coordinate edits to continuation and the work-data contract with the entry and c
 | Local full gate (about 7 min) | 1 | Integrator on final tree | Share compatible changes | Prepare evidence links |
 
 ## Outcome
+
+Landed 2026-12-27. The continuation helper no longer uses up a break that holds text: it stops, leaves the line unchanged and asks how to repair the break. New breaks are written without text, and old files still read as before. Ordinary breaks stop once, as before. The continuation skill itself is not deployed yet; `384-one-machine-runs-the-line` and `385-agents-run-the-line` carry that on.

@@ -18,7 +18,6 @@ Who else runs this: a registry service with an interrupted delivery recovers its
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
-Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
@@ -64,6 +63,7 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer (Spec) 2026-12-27
   Review: approved by bc-drain-reviewer (Standards) 2026-12-27
   Gate: pass targeted tests, lint and index check at cf1be164 2026-12-27
+  Gate: pass scripts/gate at bb2704c9 2026-12-27
 
 ## Notes
 
@@ -154,6 +154,12 @@ Dispatch 5 returned approved, all prior findings resolved; the review step is ti
 | Local full gate (about 7 min) | 1 | Integration tree | Share compatible changes | Prepare rollout notes |
 
 ## Outcome
+
+### Landed 2026-12-27
+
+Carrying on, planning and draining all look at waiting handoffs, active work and the saved line before choosing anything, and settle competing work in one question. The shared check is `concepts/bc-handoff/body/work-entry.md`. An order chosen at the start is not asked again. In projects with a work index the three skills need the current `bc-setup-project` pack and choose no work without it.
+
+Two small misses were accepted after trials: on a request that only says to plan, the planner may read the drafts before it asks about the order; and a drain that uses only a tracker skips the list of waiting handoffs. Nothing here runs the line; that is `385-agents-run-the-line`.
 
 ### Trace installed entry paths
 

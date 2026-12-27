@@ -4167,3 +4167,6 @@ Generated and reviewed project instructions route through `bc-handoff` before ra
 
 ## [2026-12-27] implement | Check the saved line before draining
 Route indexed drains through read-only discovery and retain the settled scope on recovery. [Pressure results](../concepts/bc-ready-to-done/tests/pressure-work-entry-results-2026-12-27.md): the resumed drain kept its scope; some trials skipped the handoff listing.
+
+## [2026-12-27] implement | The saved line is checked before choosing work
+Closed 382-breaks-never-hide-work and 383-agents-ask-about-the-line after the full gate. 384-one-machine-runs-the-line is deferred at its review limit and waits for an owner answer; 385-agents-run-the-line waits for it.

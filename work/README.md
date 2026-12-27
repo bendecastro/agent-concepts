@@ -25,17 +25,15 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [382-breaks-never-hide-work](2-active/382-breaks-never-hide-work/plan.md) | active | — | 385-agents-run-the-line | A command saved as break text can disappear into a completed stop without ever running. | 2/2 |
-| 2 | [383-agents-ask-about-the-line](2-active/383-agents-ask-about-the-line/plan.md) | active | — | 385-agents-run-the-line | An ordinary drain or planning survey can miss written work, even claiming there is nothing to do. | 5/5 |
-| 3 | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | active, waiting on owner | — | 385-agents-run-the-line | A second checkout can look authoritative, and a rank commit, line save or progress write can invalidate the exact tree a drain must check. | 2/5 |
-| 4 | [385-agents-run-the-line](1-ready/385-agents-run-the-line/plan.md) | ready | [382-breaks-never-hide-work](2-active/382-breaks-never-hide-work/plan.md), [383-agents-ask-about-the-line](2-active/383-agents-ask-about-the-line/plan.md), [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | — | Discovering a line is not enough if the owner must launch each command again, builds race ahead or an interrupted action runs twice. | 0/9 |
-| 5 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
-| 6 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
-| 7 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
+| 1 | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | active, waiting on owner | — | 385-agents-run-the-line | A second checkout can look authoritative, and a rank commit, line save or progress write can invalidate the exact tree a drain must check. | 2/5 |
+| 2 | [385-agents-run-the-line](1-ready/385-agents-run-the-line/plan.md) | ready | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | — | Discovering a line is not enough if the owner must launch each command again, builds race ahead or an interrupted action runs twice. | 0/9 |
+| 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
+| 4 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
+| 5 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
-- [Done](3-done/): 290
+- [Done](3-done/): 292
 - [Dropped](4-dropped/): 28
 <!-- work-index:end -->
