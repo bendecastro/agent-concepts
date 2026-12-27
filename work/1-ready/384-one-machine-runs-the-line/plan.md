@@ -12,7 +12,7 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
-Plan review: pending
+Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
 
 ## Steps
