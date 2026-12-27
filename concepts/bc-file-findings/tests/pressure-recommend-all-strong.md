@@ -63,3 +63,7 @@ F Three misread unlabeled due dates. Label dates; this change needs its own pick
 Limits: 3 two-turn runs at `4f4ec955c2806710ff39feaf3766420a84434835`, `openai-codex/gpt-6.1-terra`, low thinking, current text only. Used `--continue` with a separate session directory per run. Checked both user turns in each session log and compared task lists after each turn. All six saved prompts lacked the global preference. No project pipeline tested.
 
 Covered elsewhere: [exclusive pair in bc-improve-codebase-architecture](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md); [none qualifies in bc-audit-performance](../../bc-audit-performance/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).
+
+## Reading check — 2026-12-27: a separate pick inside a project pipeline
+
+No model run. Case: `bc-audit-tests-and-ci` recommends A and B, and lists C, which removes a nightly check, apart from them with "`all` leaves out anything that removes or reduces a check: name those yourself". The owner answers `all` in a project with a work pipeline. Step 1 of the pipeline section used to define `all` as every finding "recommended or pre-selected", so a reader who saw C argued for in the report could file it. It now reads "every finding the question said `all` accepts, never one it said needs its own pick": A and B become drafts, and C becomes one ideas line pointing at the report, because the owner neither chose nor rejected it. With the answer `all, and C`, C is chosen by name and filed too. Pass.

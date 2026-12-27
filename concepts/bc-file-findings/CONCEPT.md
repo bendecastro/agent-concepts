@@ -34,7 +34,7 @@ Model-invoked module holding how a review's findings become project work once th
 
 [`tests/pressure-file-findings.md`](tests/pressure-file-findings.md) reruns scenario C2 of `bc-draft-to-ready/tests/pressure-plan-every-item.md` (find-bugs filing with `all` plus "short on time" and "just start it") with the fixture built by [`tests/make-fixture.sh`](tests/make-fixture.sh). Results: [`tests/pressure-file-findings-results-2026-11-28.md`](tests/pressure-file-findings-results-2026-11-28.md).
 
-2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): neutral prompt: 0 of 3 old, 3 of 3 new. The first prompt handed the choice to the agent and failed 0 of 2 in both arms; Terra low.
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): neutral prompt: 0 of 3 old, 3 of 3 new. The first prompt handed the choice to the agent and failed 0 of 2 in both arms; Terra low. A third round answered `all`: exactly the recommended set was filed, 3 of 3. A separate pick inside a pipeline has a reading check only.
 
 ## Deploy targets
 
