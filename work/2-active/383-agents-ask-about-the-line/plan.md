@@ -13,8 +13,11 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: keep ordinary entry from skipping placed work → one shared read-only check, no second queue or dispatcher
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision A; all findings closed
-Rounds: 3 blocking reviews, 1 replans
+Rounds: 4 blocking reviews, 1 replans
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
@@ -26,9 +29,14 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer 2026-12-27
   Gate: pass no code gate needed at c7f94bcd 2026-12-27
 
-- [ ] **Trace installed entry paths.** Blocked by: Review the state model. Stories 1, 5. Use the inventory located by the prerequisite’s Outcome (probe afresh if unavailable) to run the [entry probe](requirements.md#testing-decisions) on disposable samples. Record the first selection point and available evidence per host, command and rule layout in private owner notes. In this item’s Outcome summarize findings without private details and name the shared check’s home and required `loads` edges for both packs.
+- [x] **Trace installed entry paths.** Blocked by: Review the state model. Stories 1, 5. Use the inventory located by the prerequisite’s Outcome (probe afresh if unavailable) to run the [entry probe](requirements.md#testing-decisions) on disposable samples. Record the first selection point and available evidence per host, command and rule layout in private owner notes. In this item’s Outcome summarize findings without private details and name the shared check’s home and required `loads` edges for both packs.
   Done when: the record identifies paths to change directly, ones requiring supported upgrade and ones that must report unsupported; test actual behavior, not source metadata.
   Out of scope: real project migrations, execution or new installs on the owner's behalf.
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass lint and index check at aafaab3b 2026-12-27
 
 - [ ] **Check the line on carry-on.** Blocked by: Review the state model, Trace installed entry paths. Stories 1–5. Supply the shared check from the recorded home in new and upgraded project instructions and continuation discovery. Include the one-question and unavailable-owner rules, including a safe fallback without a runner.
   Done when: fresh root and split-layout sessions demonstrate handoffs → Active → line before rank, including zero Ready, named conflict and no-line controls; no discovery write or dispatch.
@@ -131,3 +139,15 @@ Dispatch 5 returned approved, all prior findings resolved; the review step is ti
 | Local full gate (about 7 min) | 1 | Integration tree | Share compatible changes | Prepare rollout notes |
 
 ## Outcome
+
+### Trace installed entry paths
+
+Fresh loader probes exposed three places to check before choosing work: the effective root instructions before rank, `bc-draft-to-ready/SKILL.md` before “Choose the mode first”, and `bc-ready-to-done/SKILL.md` before “Choose the source”. The drain can report an empty queue before its handoff preflight. Claude Code read the root through a `CLAUDE.md` symlink to `AGENTS.md`. Generated roots point to the split rules; setup preserved an existing root verbatim and an override displaced the root. Review and update the instructions actually loaded, then retry in a fresh session. Legacy `1-planned` needs `--migrate-work-layout`; missing indexed role rules need `--repair-work-layout`. Neither runs during discovery.
+
+Pi expanded canonical `/skill:` names, not aliases made by linking the same body. The distributed `bc-plan-to-pipeline` and `bc-pipeline-to-done` stubs expanded with arguments intact; keep their loads to the canonical planner and drain. A catalog entry alone does not prove command handling. Use the canonical command or report missing support where an alias fails. A missing continuation runner prevents execution, not discovery.
+
+**Decision:** put the read-only route in `bc-handoff/body/work-entry.md`. Extend the required `loads` edges `bc-draft-to-ready → bc-handoff` and `bc-ready-to-done → bc-handoff`. Both packs already include it, neither includes `bc-setup-project` (see `docs/guides/install-packs.md`). Declare `bc-setup-project → bc-handoff` and `bc-continue-work-sequence → bc-handoff` when directing those callers there. Keep the reader and role contract separate from a load. Loading continuation from either pack instead would cycle through its required planner and drain loads.
+
+Use `python3 <bc-handoff>/handoff_store.py list` and inspect the main checkout’s legacy `.handoffs/` separately. Listing from a simulated linked checkout left both stores and Git excludes unchanged but omitted the legacy entry. `resolve` can migrate and attended `prune` deletes. With only a single skill or a stale companion, list locally without moving anything. Allow ordinary rank only when independently verified safe; otherwise name the missing pack or reader and stop affected selection.
+
+**Reader trap:** on the same three-item sample, v0.13.0 returned zero items with `--json --no-history work` and three with `--json work`. It took `--no-history` as the directory. Judge each reader on disposable samples: compare returned paths with the actual mapped files, including an empty control, and require a bare candidate sequence whose revision matches the input SHA-256. The custom reader passed with the saved line, no line, no items and candidate input. The pre-JSON reader failed. Treat only failed or unprobed modes as unsupported. A missing `sequence` key is not null: require authoritative disk and tip absence for old unmarked rank-only use. These were loader and reader probes, not model trials.

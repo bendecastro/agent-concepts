@@ -4151,3 +4151,5 @@ The slicing rule separates driver installs with rollback from checks that start 
 ## [2026-12-27] implement | Stop before Sequence breaks with text
 Guarded break consumption without changing v1 reads. New breaks omit text; legacy notes need author review.
 The incident replay saved a decision, the locked library replay gave a chat-only handoff, and the isolated helper refused direct consumption. Continuation remains undeployed.
+## [2026-12-27] test | Trace where agents choose work
+Disposable entry probes found that a linked skill alias need not register a command and that an older reader can report an empty queue for a populated folder. The saved-line item records where to check before selection and why both packs can share the handoff skill.
