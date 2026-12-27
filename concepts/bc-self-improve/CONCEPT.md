@@ -72,6 +72,8 @@ Owner-invoked retrospective over one Pi session or a batch of them. It reads tar
 
 2026-12-21 [reading check](tests/reading-check-drafts-not-planned-2026-12-21.md): picked proposals are filed as drafts with evidence by this skill and not planned; pass. A reading check, not a model run; the first real reflection after it is the live check.
 
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): 0 of 3 old, 2 of 3 with the first wording, 3 of 3 with the wording kept; Terra low.
+
 ## Deploy
 
 Deployed via `scripts/deploy-local-skills.py` to the shared bus (`~/.agents/skills/bc-self-improve`, `~/.pi/agent/skills/bc-self-improve`, `~/.claude/skills/bc-self-improve`).

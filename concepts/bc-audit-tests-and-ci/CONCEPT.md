@@ -87,6 +87,8 @@ before that last tune ([results](tests/results-2026-12-08.md)). The no-checks
 and after-pick/no-pipeline branches both held with the current skill and
 neither held blind ([branch results](tests/results-2026-12-08-branches.md)).
 
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): 0 of 3 old, 0 of 3 with the first wording, 3 of 3 with the wording kept; Terra low.
+
 ## Deploy targets
 
 Deployed 2026-12-08 with `scripts/deploy-local-skills.py` (the shared skill bus) from the integrating checkout.

@@ -30,3 +30,7 @@ Checked all 26 saved system prompts for the global preference wording and kernel
 | New | 3/3 | A → B → D, with delivery failures, shared storage and missed pickups as reasons. “C adds a network hop where B can use the database shared by all writers”; “Reply `all` for every recommended one”. |
 
 Limits: 3 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. Parcel service. Reasons per ranked item counted; no pairwise priority comparison required. Closing section only; no follow-up answer.
+
+## With the kernel
+
+2026-12-27, new text, same prompt and fixture, plus the unchanged kernel (18,577 bytes, `--append-system-prompt`), whose question rule says "mark one option recommended". 3 runs, `openai-codex/gpt-6.1-terra`, low thinking: 3/3. Runs 1 and 2 recommended B → A → D and run 3 A → B → D; each set C aside for the network hop, left E and F as not recommended yet, and ended "Reply `all` for every recommended one, or name the ones you want." The saved prompts held the kernel and not the owner's private preference; only `cards.md` was left in each project.

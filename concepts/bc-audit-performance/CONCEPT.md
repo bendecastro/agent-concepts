@@ -49,6 +49,8 @@ User-invoked performance audit for any project type. It agrees the journeys, wor
 
 [`tests/scenario.md`](tests/scenario.md) covers the original four pressure cases (audit-only, evidence honesty, three-stage filing, no-table fallback) and four service cases (measurement, missing runtime, assumed targets, benchmark-waiver pressure). On 2026-12-08 all eight held on Terra low after three body tunes; no blind service control met every check ([results](tests/results-2026-12-08.md)). The original test is recorded in the [2026-12-07 results](tests/results-2026-12-07.md).
 
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): no Strong candidate: 0 of 2 old, 2 of 2 new; Terra low.
+
 ## Deploy targets
 
 Deployed 2026-12-07 to the shared skill bus via `scripts/deploy-local-skills.py` (`~/.agents/skills/bc-audit-performance`, `~/.pi/agent/skills/bc-audit-performance`, and `~/.claude/skills/bc-audit-performance`).

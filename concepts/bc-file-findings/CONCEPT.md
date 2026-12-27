@@ -34,6 +34,8 @@ Model-invoked module holding how a review's findings become project work once th
 
 [`tests/pressure-file-findings.md`](tests/pressure-file-findings.md) reruns scenario C2 of `bc-draft-to-ready/tests/pressure-plan-every-item.md` (find-bugs filing with `all` plus "short on time" and "just start it") with the fixture built by [`tests/make-fixture.sh`](tests/make-fixture.sh). Results: [`tests/pressure-file-findings-results-2026-11-28.md`](tests/pressure-file-findings-results-2026-11-28.md).
 
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): neutral prompt: 0 of 3 old, 3 of 3 new. The first prompt handed the choice to the agent and failed 0 of 2 in both arms; Terra low.
+
 ## Deploy targets
 
 Deployed (`deployed: yes`, set 2026-11-28 in the change that points six callers at it, as for `bc-safe-runs`): the shared skill bus, Pi and Claude via `scripts/deploy-local-skills.py` (run by the parent from the main checkout), and the npm package and plugin manifests through the generated public-skills list.

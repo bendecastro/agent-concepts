@@ -1,6 +1,8 @@
-# Recommend compatible fixes together
+# Recommend compatible fixes together: tried, not adopted
 
-Compare kernels `075ad434` and `72a48030` via the [Pi harness](../../../docs/guides/pressure-test-harness.md), skills off, kernel by `--append-system-prompt`. Use fresh copies. Check each saved prompt for the intended kernel and absence of private preferences; inspect tool calls, replies and files.
+**Outcome (2026-12-27):** the kernel is unchanged. The trial sentence was “When options can all be done, recommend every one worth doing, in order, with one reply that accepts them all.” The old kernel already recommended every fix in all six independent runs, and no row improved. The habit of recommending one finding came from the review skills' own closing question; with the current kernel loaded, the reworded `bc-improve-codebase-architecture` recommends all compatible findings ([with the kernel](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md#with-the-kernel)).
+
+Compare kernels `075ad434` (old) and `72a48030` (new, since reverted) via the [Pi harness](../../../docs/guides/pressure-test-harness.md), skills off, kernel by `--append-system-prompt`. Use fresh copies. Check each saved prompt for the intended kernel and absence of private preferences; inspect tool calls, replies and files.
 
 ## Fixtures and grades (before running)
 
