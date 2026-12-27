@@ -28,7 +28,8 @@ def git(folder, *args):
 def commit(folder, message="fixture"):
     git(folder, "add", "-A")
     git(folder, "-c", "user.name=Fixture", "-c", "user.email=test@example.org", "-c", "commit.gpgsign=false",
-        "commit", "--allow-empty", "-qm", message)
+        # A commit starts maintenance in the background; its lock file would show up in files() comparisons.
+        "-c", "maintenance.auto=false", "commit", "--allow-empty", "-qm", message)
 
 
 @pytest.fixture(autouse=True)
