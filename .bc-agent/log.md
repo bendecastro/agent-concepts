@@ -4147,3 +4147,7 @@ A test push had published eight unread commits of another session. One sentence 
 ## [2026-12-27] implement | Group Pi reviewers by decision and order installs around the gate
 The Pi example now shows one shared decision. Independent review dry runs passed 1/3 old and 3/3 new with the corresponding project paragraphs.
 The slicing rule separates driver installs with rollback from checks that start after release. Both final home plans passed. Both service plans gated before release but neither passed all criteria: one check item deployed, and the other plan delayed closeout until after deployment.
+
+## [2026-12-27] implement | Stop before Sequence breaks with text
+Guarded break consumption without changing v1 reads. New breaks omit text; legacy notes need author review.
+The incident replay saved a decision, the locked library replay gave a chat-only handoff, and the isolated helper refused direct consumption. Continuation remains undeployed.

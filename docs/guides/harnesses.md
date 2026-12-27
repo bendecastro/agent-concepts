@@ -131,6 +131,8 @@ The [launch contract](../../concepts/bc-durable-subagents/body/SKILL.md#what-eve
 - When you make a skill discoverable without a bootstrap prompt, update this guide, its `CONCEPT.md` and `index.md` as described in the [repository's deploy instructions](../../AGENTS.md). For an OpenCode deployment, include the exact path used for discovery. When testing manual use in Gemini or another tool, record what worked, whether it handled the frontmatter, and any script or tool limits.
 - See [contributor prompts](bootstrap.md#contributor-steps) for workspace maintenance and testing.
 
+For isolated [Sequence continuation tests](../../concepts/bc-continue-work-sequence/tests/pressure-breaks-never-hide-work-2026-12-27.md), load the skill with its matching `checkpoint.py` and a project reader supporting candidate validation. A missing helper or one that consumes break text is unsupported: upgrade before continuing. This skill is not deployed.
+
 ### Portability rules
 
 - **Keep host paths out of pressure evidence.** The Pi sandbox replaces the home and agent-folder paths in saved prompt JSON. Workspace lint and the portability check flag host paths in non-exempt tracked files.

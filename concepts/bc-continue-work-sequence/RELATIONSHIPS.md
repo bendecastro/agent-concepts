@@ -20,7 +20,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
 - depends on `bc-setup-project`'s contract — required, when reading and checkpointing a project Sequence.
-  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation.
+  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text.
   Source: [CONCEPT.md](CONCEPT.md#provenance)
 
 ## Incoming

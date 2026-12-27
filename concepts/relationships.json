@@ -161,7 +161,7 @@
       "required": true,
       "when": "reading and checkpointing a project Sequence",
       "source": "concepts/bc-continue-work-sequence/CONCEPT.md#provenance",
-      "reason": "Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation."
+      "reason": "Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text."
     },
     {
       "from": "bc-continue-work-sequence",

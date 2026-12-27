@@ -264,6 +264,7 @@ def transition(seq, request):
         if 'live' in definition:
             progress['frozen'][key] = names
     if step['kind'] == 'break':
+        require('text' not in step, f"{step['id']}: break text needs reviewed repair")
         done.append(dict(record, outcome='Session break'))
         progress['stop'] = dict(kind='break', at=step['id'], reason='Session break',
                                 next=remaining[1]['id'] if len(remaining) > 1 else None)

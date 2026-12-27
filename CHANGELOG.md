@@ -11,6 +11,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-setup-project` explains how to write textless Sequence breaks and review notes on old breaks without losing work.
+
 - `bc-durable-subagents` shows when to group Pi reviews: one workflow reports only after all children finish, so group only work that feeds one decision.
 - `bc-plan-slicing` puts the driver in charge of pre-gate installs and rollback. If release requires a passing gate, a separate item checks the installation after release.
 - `bc-safe-runs` tells agents to try a push, or a wrapper or hook around it, only in a throwaway repository or with `--dry-run`, so a test cannot publish unread commits.

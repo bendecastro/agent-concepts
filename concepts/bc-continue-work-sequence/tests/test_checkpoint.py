@@ -30,7 +30,8 @@ def git(root, *args):
 
 
 @pytest.fixture
-def project(tmp_path):
+def project(tmp_path, monkeypatch):
+    monkeypatch.setenv('GIT_CONFIG_GLOBAL', str(tmp_path / 'gitconfig'))
     root = tmp_path / 'project'
     (root / 'work').mkdir(parents=True)
     (root / '.bc-agent/scripts').mkdir(parents=True)
@@ -116,6 +117,74 @@ def refused(root, match, **values):
     with pytest.raises(ValueError, match=match):
         checkpoint(root, request(root, **values))
     assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize('move_to_task', [False, True])
+def test_reviewed_break_repair(project, move_to_task):
+    note = dict(BREAK, text='  Review “café”\nthen stop  ')
+    pin = save(project)['current']
+    edit(project, [TASK, note])
+    done = save(project, action='complete', owner='same-run', effect='complete', reason='log')
+    assert done['completed'] == [dict(pin, outcome='log')]
+    refused(project, 'pause.*repair')
+    decision = dict(action='decision', reason='Review break repair', authorized=False)
+    stopped = save(project, **decision)
+    assert stopped == dict(done, seen=reader(project)['planRevision'],
+                           stop=dict(kind='decision', at='pause', next='pause', reason=decision['reason']))
+    later = dict(TASK, id='later')
+    edit(project, [TASK, note, later])
+    assert save(project, **decision) == dict(stopped, seen=reader(project)['planRevision'])
+    assert reader(project)['plan']['steps'][1] == note
+    refused(project, 'pause.*repair', emptyConfirmed=True)
+    stale = request(project, **decision)
+    task = dict(id='review', kind='task', text=note['text'])
+    edit(project, [TASK, task, BREAK, later] if move_to_task else [TASK, BREAK, later])
+    path = project / 'work/sequence.md'
+    repaired = path.read_bytes()
+    with pytest.raises(ValueError, match='stale revision'):
+        checkpoint(project, stale)
+    assert path.read_bytes() == repaired
+    if move_to_task:
+        refused(project, 'authority', authorized=False)
+        result = checkpoint(project, request(project))
+        assert result['hint'] == dict(old='pause', new='review')
+        assert result['sequence']['progress']['current'] == dict(id='review', assignment=dict(step=task))
+        done = save(project, action='complete', owner='same-run', effect='complete', reason='review log')
+    after = save(project)
+    assert after['completed'] == done['completed'] + [dict(id='pause', assignment=dict(step=BREAK), outcome='Session break')]
+    assert after['stop'] == dict(kind='break', at='pause', next='later', reason='Session break')
+
+
+def test_inserted_break_overrides_hint_and_only_one_writer_stops(project):
+    first = dict(BREAK, id='first')
+    edit(project, [first, TASK])
+    prior = save(project)
+    edit(project, [first, dict(BREAK, text='Note'), TASK])
+    refused(project, 'pause.*repair')
+    args = request(project, action='decision', reason='Review break repair')
+    result = competing_invocations(project, args)
+    assert result['hint'] == dict(old='read', new='pause')
+    stopped = result['sequence']['progress']
+    assert stopped['completed'] == prior['completed']
+    assert stopped['stop'] == dict(kind='decision', at='pause', next='pause', reason=args['reason'])
+    refused(project, 'pause.*repair')
+
+
+def test_completed_legacy_break_is_history_not_work(project):
+    old = dict(BREAK, text='Old instruction')
+    path = project / 'work/sequence.md'
+    edit(project, [old, TASK])
+    seq = reader(project)
+    record = dict(id='pause', assignment=dict(step=old), outcome='Session break')
+    progress = dict(seq['progress'], seen=seq['planRevision'], completed=[record],
+                    stop=dict(kind='break', at='pause', next='read', reason='Session break'))
+    path.write_bytes(path.read_bytes() + f'\r\n```progress\r\n{json.dumps(progress)}\r\n```\r\n'.encode())
+    git(project, 'add', 'work/sequence.md')
+    git(project, 'commit', '-qm', 'Old writer consumed a note')
+    assert reader(project, path.read_bytes())['progress'] == progress
+    edit(project, [old, TASK, dict(BREAK, id='end')])
+    assert save(project) == dict(progress, seen=reader(project)['planRevision'], stop=None,
+                                 current=dict(id='read', assignment=dict(step=TASK)))
 
 
 def test_live_writer_and_recovery(project):
@@ -207,10 +276,17 @@ def test_refuse_other_checkout_and_untrusted_history(project):
     refused(project, 'history')
 
 
-@pytest.mark.parametrize('point', ['sync', 'lock', 'source', 'author', 'temp', 'partial', 'rename', 'readback'])
+@pytest.mark.parametrize('point', ['sync', 'lock', 'source', 'author', 'temp', 'partial', 'rename', 'readback',
+                                   'decision-lock'])
 def test_interrupted_pin(project, monkeypatch, point):
     work = project / 'work'
     path = work / 'sequence.md'
+    if point == 'decision-lock':
+        point = 'lock'
+        edit(project, [dict(BREAK, text='Review me')])
+        args = request(project, action='decision', reason='Review break repair')
+    else:
+        args = request(project)
     original = path.read_bytes()
     lock = work / 'sequence.md.lock'
     sync, replace = os.fsync, os.replace
@@ -237,7 +313,6 @@ def test_interrupted_pin(project, monkeypatch, point):
         if point == 'readback':
             dst.write_bytes(foreign)
 
-    args = request(project)
     with monkeypatch.context() as patch:
         patch.setattr(os, 'fsync', interrupt)
         patch.setattr(os, 'replace', rename)
@@ -264,14 +339,42 @@ def cli(project, args):
                           capture_output=True, text=True, cwd=project.parent)
 
 
-def test_competing_invocations(project):
-    args = request(project)
+@pytest.mark.parametrize('authorized', [True, False, None])
+@pytest.mark.parametrize('text', ['/bc-council-find-bugs', 'Review “café”\n$(example)', None])
+def test_break_consumption_depends_only_on_text(project, text, authorized):
+    step = BREAK if text is None else dict(BREAK, text=text)
+    edit(project, [step])
+    path = project / 'work/sequence.md'
+    before = path.read_bytes()
+    args = request(project, authorized=authorized, emptyConfirmed=True)
+    if authorized is None:
+        del args['authorized']
+    result = cli(project, args)
+    if text is not None:
+        assert result.returncode == 1 and not result.stdout
+        assert 'pause' in result.stderr and 'repair' in result.stderr
+        assert path.read_bytes() == before
+    else:
+        assert result.returncode == 0
+        progress = reader(project)['progress']
+        assert progress['completed'] == [dict(id='pause', assignment=dict(step=BREAK), outcome='Session break')]
+        assert progress['stop'] == dict(kind='break', at='pause', next=None, reason='Session break')
+    assert list(path.parent.iterdir()) == [path]
+
+
+def competing_invocations(project, args):
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(lambda _: cli(project, args), range(2)))
     assert sorted(r.returncode for r in results) == [0, 1]
     winner, loser = sorted(results, key=lambda r: r.returncode)
     assert 'lock' in loser.stderr or 'stale revision' in loser.stderr
-    assert json.loads(winner.stdout)['sequence'] == reader(project)
+    result = json.loads(winner.stdout)
+    assert result['sequence'] == reader(project)
+    return result
+
+
+def test_competing_invocations(project):
+    competing_invocations(project, request(project))
     refused(project, 'coordination')
     assert save(project, action='complete', effect='complete', owner='same-run', reason='log')['current'] is None
 

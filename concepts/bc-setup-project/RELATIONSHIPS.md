@@ -110,7 +110,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md)
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): depends on this concept's contract — required, when reading and checkpointing a project Sequence.
-  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation.
+  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text.
   Source: [bc-continue-work-sequence/CONCEPT.md](../bc-continue-work-sequence/CONCEPT.md#provenance)
 
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.

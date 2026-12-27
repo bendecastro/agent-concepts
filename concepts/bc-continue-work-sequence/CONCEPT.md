@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
-tested: 2026-12-20
+tested: 2026-12-27
 deployed: no
 ---
 # Concept: bc-continue-work-sequence
@@ -16,7 +16,11 @@ Planning uses [draft-to-ready](../bc-draft-to-ready/body/SKILL.md) through plann
 
 The installed reader validates result shape and bindings. The helper keeps report evidence unchanged through review and cites the decision in the completion outcome. This lets a committed pending report advance without permitting altered findings or a rewritten resolved result. It cannot verify owner messages or external effects.
 
+The approved break model (item 382) keeps old notes readable. Guard consumption, not parsing: a completed break is history, and an unfinished one with text still needs a safe decision checkpoint. Neither a note nor its repair authorizes work.
+
 ## Tests
+
+[Break replay](tests/pressure-breaks-never-hide-work-2026-12-27.md): the new skill saved a decision in the incident and gave only a chat handoff under lock. The old incident run consumed the break. Tested as an isolated copy, not a public install.
 
 [Installed-reader tests](tests/test_checkpoint.py) exercise transitions, protected history, edit order, lock contention, interrupted saves and recovery in temporary projects. Batch cases cover fixed and live selection, blockers, divider edits, advice, interruptions and exact outstanding names. Investigation cases check committed pending → reviewed history, scoped opt-in, exact proposals, no-ops, interruption and release refusal. They do not measure instruction following.
 

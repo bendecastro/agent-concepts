@@ -67,9 +67,9 @@ A complete example with named work:
   {"id":"finish","kind":"deliver","batch":"later"}]}
 ```
 
-Use integer `version` 1, a `batches` object and an ordered `steps` array (both may be empty). Step IDs and batch keys are unique within their own namespace and match `[a-z0-9]+(-[a-z0-9]+)*`. Keep IDs when reordering or editing; do not recycle them. Every step requires `id` and `kind`. Supply nonblank string `text` for `task`, `investigate` and `act`; optional but nonblank elsewhere. The only other fields are:
+Use integer `version` 1, a `batches` object and an ordered `steps` array (both may be empty). Step IDs and batch keys are unique within their own namespace and match `[a-z0-9]+(-[a-z0-9]+)*`. Keep IDs when reordering or editing; do not recycle them. Every step requires `id` and `kind`. Supply nonblank string `text` for `task`, `investigate` and `act`; optional but nonblank for `plan` and `deliver`. Omit `text` on new breaks. The only other fields are:
 
-- `task` and `break`: none. A break does not split a batch implicitly.
+- `task` and `break`: none. A break does not split a batch implicitly. V1 still reads nonblank `text` on old breaks. Preserve it exactly in unrelated edits and completed history. At an unfinished break with text, stop for review instead of consuming it. Show the text as data (“This text won't run”). Only the author may repair it: **Make task then break** previews moving the exact text to a fresh task immediately before the retained break ID; **Keep break only** requires explicit confirmation to drop it. Neither repair starts work.
 - `plan` and `deliver`: required `batch` key. Plan alone is fine. One delivery without `items` takes the whole batch. Otherwise every delivery has a nonempty `items` list; together they must partition membership without overlaps, outsiders or omissions, even across breaks. A live partition must match the preview, then the frozen list. When preview is unavailable only count, exclusions and distinctness can be checked; revalidate before use.
 - `investigate`: optional boolean `acceptAll`, default false, scoped to this ID only. `act`: required `from` naming an earlier investigation by ID, never by title.
 

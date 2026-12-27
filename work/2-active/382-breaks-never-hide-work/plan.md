@@ -14,6 +14,10 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: prevent a silent skip without invalidating old files → guard the one transition, not the v1 reader
 Plan review: approved by reviewer (pi · anthropic/claude-opus-5-6:high) 2026-12-27, no findings
 Who else runs this: a library with a standalone line stops for old notes too; a documentation site with no line or dashboard has no new step.
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
@@ -24,9 +28,14 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer 2026-12-27
   Gate: pass no code gate needed at 6a71dfac 2026-12-27
 
-- [ ] **Refuse to consume text.** Blocked by: Review the state model. Stories 1–3. Change the continuation helper, skill and shared authoring guidance together. Add the installed-reader regression cases and paired replays in [Requirements](requirements.md).
+- [x] **Refuse to consume text.** Blocked by: Review the state model. Stories 1–3. Change the continuation helper, skill and shared authoring guidance together. Add the installed-reader regression cases and paired replays in [Requirements](requirements.md).
   Done when: direct `next` fails without changing bytes; safe `decision` points at the break; unsafe runs give chat only. Repaired and ordinary stops, completed history and both writer orders pass. Record the pressure evidence and fresh-install result.
   Out of scope: editor or server changes, a new schema, command dispatch, or editing any real line.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass checkpoint tests, lint and index check at c026f2e1 2026-12-27
 
 ## Notes
 

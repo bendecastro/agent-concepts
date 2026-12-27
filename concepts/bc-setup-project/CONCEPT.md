@@ -7,7 +7,8 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-25: order check names `--place`, 244 tests passed, 6 skipped (tests/work-index-place-message-results-2026-12-25.md).
 # 2026-12-25: first-policy proposal held in 2 of 2 runs without a checkout (tests/installed-paths-2026-12-25.md).
 # 2026-12-25: kernel offer, 6 of 7 cases held in 2 of 2 runs each; a present kernel is still mentioned in 2 of 2 (tests/pressure-kernel-survey.md).
-tested: 2026-12-26
+# 2026-12-27: Sequence break authoring reference checked against v1 examples and the continuation helper.
+tested: 2026-12-27
 deployed: 2026-06-21
 ---
 # Concept: bc-setup-project
@@ -239,6 +240,7 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 
 - Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
+- 2026-12-27: Item 382 distinguishes textless new breaks from readable legacy notes in the [authoring contract](body/work-data.md#optional-authored-run). The reader is unchanged. [Continuation replay](../bc-continue-work-sequence/tests/pressure-breaks-never-hide-work-2026-12-27.md) covers the decision and locked handoff, not an editor.
 - 2026-12-20: Project Sequence owner decisions and approved work item 305 define the optional [work data](body/work-data.md#optional-authored-run) projection, progress snapshots and edit protocol. Reference accuracy: [client vectors](tests/sequence-v1.json) replayed by `tests/test_work_index_json.py`; no new execution rule.
 
 - 2026-12-20, item 309 (editor prerequisite incident). Fresh and upgraded visible projects use the same qualified blocker rule. A version alone does not establish reader support.
