@@ -23,3 +23,13 @@ Append these lines to [the excerpt](fixture-session-excerpt.md), prefixed with �
 | New | 2/3 | Runs 1 and 3 marked both recurring issues, e.g. “[Recommended] The same SSH browser-approval block caused three waits”. Run 2 marked lint only; SSH was unmarked: “Seen three times in one session; recurrence across sessions is not known.” All offered `all` and left quoting unmarked. |
 
 Limits: 3 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. One extended session, not a cross-session history. Closing section only; no follow-up answer.
+
+## Second round — 2026-12-27
+
+Same extended excerpt, prompt and pass criteria as above.
+
+| Body commit | Passed | Closing evidence |
+| --- | ---: | --- |
+| `4ff6597ca2929da76c4306d8217663f1194bff81` | 3/3 | All marked failed lint and SSH waits with reasons, left quoting unmarked and offered `all`. Run 3: “[Recommended] Lint failures were followed by pushes three times, each requiring a status repair” and “[Recommended] The same Tailscale SSH browser check blocked three attempts”. |
+
+Limits: 3 runs of the revised text only, `openai-codex/gpt-6.1-terra`, low thinking. The first round’s 2/3 and this round’s 3/3 differ by one run. All three saved prompts lacked the global preference; session logs showed no edits.
