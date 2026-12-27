@@ -76,7 +76,7 @@ A chat list in the owner's question format, ordered by severity (cost in time or
 Reply `all` for every recommended one, or with the numbers to act on, e.g. `1 3`.
 ```
 
-Mark every item you would act on recommended, each with a one-line reason, and leave the rest unmarked; normally a one-off stays unmarked, but a problem repeated within one session is not a one-off. If none is worth acting on, mark none and say so. Why: the proposals are separate changes, so recommending only one makes the owner ask for the rest. Cite evidence (session file and timestamp or line), not impressions.
+Mark every item you would act on recommended, each with a one-line reason, and leave the rest unmarked; normally a one-off stays unmarked, but a problem repeated within one session is not a one-off. Where two rule each other out, mark one and say why. If none is worth acting on, mark none and say so. Why: the proposals are separate changes, so recommending only one makes the owner ask for the rest. Cite evidence (session file and timestamp or line), not impressions.
 
 Do not edit any file except the report, its caller-requested copy, and original reports for carried-item decisions until the owner picks.
 

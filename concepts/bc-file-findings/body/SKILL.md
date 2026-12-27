@@ -11,7 +11,7 @@ How a finished review's findings become project work. The calling skill produced
 
 Wait for the owner's answer before filing anything. Why: a review proposes; only the owner decides what becomes work, and an item filed on the agent's own judgment reads as a decision nobody made.
 
-If the caller has not asked yet, ask now and recommend every finding its evidence supports acting on, not only the first: list them in the order to do them, name the rest as not recommended yet, and say that `all` files the recommended ones. Keep any finding the caller says needs its own pick out of `all`.
+If the caller has not asked yet, ask now and recommend every finding its evidence supports acting on, not only the first: list them in the order to do them, name the rest as not recommended yet, and say that `all` files the recommended ones. Where two rule each other out, recommend one and say why; if none qualifies, recommend none and say so. Keep any finding the caller says needs its own pick out of `all`.
 
 When the message that invokes you already carries that answer (for example `all`), it is the answer: with a work pipeline, file and plan in that same reply (unless the user explicitly asks to review the drafts before planning); without one, follow the filing branch below in the same reply. Do not end the reply on a summary of what you will file. Do not ask again which findings to file.
 
@@ -20,7 +20,7 @@ When the message that invokes you already carries that answer (for example `all`
 A project has one when `.bc-agent/AGENTS.md` has a "Where things go" table with work-drafts, work-dropped and ideas roles. Resolve each role's path from that table. Do all four steps in one reply, without stopping between them; the filing is finished only when every draft you filed has a `Planned:` line. If the user explicitly asks to review the drafts before planning, stop after committing the durable drafts with a named next action.
 
 1. **Give every finding exactly one home.**
-   - **Chosen** (`all` means every finding the caller pre-selected) → a numbered work item in work-drafts, made from the project's work-item template, with the caller's `Kind:` and `Source:` lines and the contents the caller names.
+   - **Chosen** (`all` means every finding the question recommended or pre-selected) → a numbered work item in work-drafts, made from the project's work-item template, with the caller's `Kind:` and `Source:` lines and the contents the caller names.
    - **Rejected** → a numbered work item in work-dropped whose `## Outcome` states the owner's reason. Why: a recorded "no, because" stops the next review re-proposing it.
    - **Everything else** (findings the owner neither chose nor rejected) → one line each in the ideas file, pointing at the report.
 

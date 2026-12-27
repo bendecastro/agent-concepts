@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: pass # 2026-12-27 Terra low: closing with no Strong finding: old 0/2, new 2/2 (tests/pressure-recommend-all-strong.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-27
 deployed: yes
 ---
 # Concept: bc-audit-performance

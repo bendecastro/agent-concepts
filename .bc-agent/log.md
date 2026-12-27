@@ -4136,4 +4136,4 @@ Kept the older-file trace and release prerequisite after paired Tally and Price 
 Both kernels recommended all substantive fixes in the service and handbook but rarely sequenced them. The new kernel missed the numbered storage choice and reply format in every run. Bare yes held in both arms.
 
 ## [2026-12-27] implement | Reviews recommend everything worth doing
-Five review and filing skills recommended one finding where all could be done; now `all` accepts every recommended one. Old against new wording went from 0 to every run in each skill's final trial. A matching kernel sentence was tried and not adopted: the old kernel already recommended every fix.
+Four review skills recommended one finding where all could be done, and filing had no default; now `all` accepts every recommended one. The final wording passed every run; the old wording passed none in the paired rounds. A matching kernel sentence was tried and not adopted: the old kernel already recommended every fix.
