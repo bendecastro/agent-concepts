@@ -12,10 +12,9 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
-Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed
+Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), third check of replan revision A; all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 3 blocking reviews, 0 replans
-Replanning: earlier enrollment must be found from repository content, whatever the checkout's shape or settings — decides: agent
+Rounds: 6 blocking reviews, 1 replans
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -39,7 +38,7 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Gate: pass sample probe on Linux and macOS, lint and index check at 011ccc19 2026-12-27
 
 - [ ] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
-  Done when: fresh and migrated fixtures pass the authority table, including an independently verified standalone checkpoint, managed replica, contradictory copies, uncommitted marker and missing binding. No private data in public output.
+  Done when: fresh and migrated fixtures pass the authority table and generated checkout test for reading, setup and registration. Prove an independent standalone checkpoint, managed replica refusal, contradictory copies, uncommitted marker and missing binding. No private data in public output.
   Out of scope: automatic enrollment, failover or treating settings as a lock.
   Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
@@ -78,6 +77,63 @@ Owner offer, filed as a question while the replan proceeds: read only the curren
 Expected change: the affected state-model rows, the step's Done when, and the generated test in Testing Decisions. Nothing else.
 
 Dispatch 1: planner, revision A, input the commit that adds this note.
+
+Revision A, agent judgment 2026-12-27. Candidate 4 input audit (who can change it without committing → permitted effect relative to verified evidence):
+
+| Input | Control and limit |
+| --- | --- |
+| Project argument, real path, links, work, nearest `.git`, Git top, directory/common dir, index, objects, alternates | Caller/filesystem owner → shape can remove line/run; redirected proof or copied registration removes rank too. Candidate accepted any ancestor as top. |
+| Process environment, Git executable/config (including `core.worktree`, log/diff), worktree and info attributes | Caller, installer or local administrator → ignore for content or restrict; never substitute another repository or hide history. Candidate's `-m` obeyed `log.diffMerges=off`. |
+| Refs, symbolic branch, HEAD, tip, parents, shallow boundary, grafts and replacements | Git user → can select existing commits without committing; verify actual tip and registration ancestry, never infer empty history from an unresolved HEAD or let a traversal setting suppress available parents. |
+| Tree paths, modes, instruction blobs and linked targets; working instructions, staged bytes, cleanliness | Commit fixes content at its ID; local user can move refs, withhold objects or edit files/index → only verified committed content establishes policy; edits can veto, not grant. |
+| Installed reader/index version, path and bytes; requested mode, branch, tip, agreement and dry run | Installer/caller → verify prerequisites, never take arguments, project copies or a digest alone as authority. |
+| Common-dir registration (version, anchor, main, branch, mode, copy agreement) and status presence | Local writer → only authorized registration can establish identity; stray records restrict. Status cannot enroll; managed phase checks remain separate. Candidate skipped main-path contradiction when branch proof was absent. |
+| HOME/XDG selection, private binding, shared settings/default, machine map and actual hostname | Caller, settings owner or host administrator → only verified private managed routing may select a writer, never enroll or override status. |
+
+Walk against the revised model:
+
+1. Unregistered managed clone redirected to parent or unrelated top → read only. No leftover registration to mask the wrong root.
+2. Managed replica subfolder, own instructions absent or unmarked → read only by root policy; after removal → read only by root history.
+3. Managed only in a merge, later dropped or replaced → read only, no standalone registration, even with merge output off or diffs hidden. Both merge parents alone would miss the merge tree.
+4. Clean unmarked subfolder, link, detached or other branch, unborn or non-Git project → ordinary rank, no line/run.
+5. Registered standalone with consistent ancestry on feature branch, detached or in a verified linked worktree → rank only besides reading. A copy carrying the original registration at another path → read only, even detached. Branch checks still gate line/run.
+6. Truly unborn with either registration or status alone → read only. Test each separately without refs so the empty-history path actually runs.
+
+DECISION: driver, agent choice, 2026-12-27. Report the commit named by HEAD as the revision and judge only its reachable history. Enrollment confined to another branch or later than that commit does not count: a clone that has not pulled cannot see it, and scanning every ref would let an unmerged branch stop ordinary work. An enrolled checkout moved before enrollment still reads only if registration or status remains. Line and run require the registered branch.
+
+Changed the policy model and unfinished policy acceptance, not the landed protocol or trial count. The generated cases use fixture facts, not Git's diff output or the reader's baseline verdict.
+
+The driver made the header, index and two paragraph moves, which the planner role cannot write.
+
+Dispatch 2: independent plan check of revision A, input this diff against the commit that adds this note.
+
+Dispatch 2 returned changes requested (blocking review 4; plan check A, the first plan review to block). Prior mechanisms: enrollment hidden from the reader is resolved in the model but only partial in its proof, because the generated test may drop a marker by ordinary commits only, which both rejected readers pass; ordinary rank lost without evidence is resolved except where `AGENTS.md` is itself a link, which has no stated outcome; untested refusals are resolved. New: which earlier markers count as contrary was left open. Same approach, because reading content at every commit settles all three once it says how links and history are read.
+
+DECISION: agent choice, 2026-12-27.
+
+1. Enrollment and its removal or replacement are crossed independently in the generated test: each by an ordinary commit or inside a merge, including a merge that keeps the other parent's file.
+2. Linked instructions (root or project `AGENTS.md` committed as a link) are read through the link, at HEAD and at every reachable commit. A target without a marker, a missing target or one outside the repository changes nothing: ordinary rank stays. A marker found through a link, now or earlier, is evidence but never a valid enrollment: read only, reconcile. The link shape joins the generated test.
+3. Contrary history depends on what HEAD says. No marker at HEAD: any earlier marker means lost enrollment, repaired by committing the marker again. Standalone at HEAD: only an earlier managed marker counts, so a corrected typo does not. Managed at HEAD: earlier markers do not matter, so an approved move from standalone to managed works. Leaving managed mode is not supported by this version.
+
+Dispatch 3: planner, correction of revision A (same replan), input this candidate.
+
+Revision A correction, walk 3: cross ordinary and merge-only managed enrollment with ordinary and merge removal or standalone replacement. A merge keeping the other parent’s file exposes the first reader; enrollment and loss both in merges with `log.diffMerges=off` expose candidate 4. All read only; no standalone registration. Linked instructions with unmarked, missing or external targets preserve rank absent contrary evidence; a linked marker at HEAD means read only. For earlier linked and regular markers alike, any marker then absence requires restoration; typo → standalone and approved standalone → managed pass the history check, managed → standalone fails.
+
+The driver placed the planner's two replacement sentences in the sections its role cannot write.
+
+Dispatch 4: independent plan check of the corrected revision A, input this diff against `46d31e1c`.
+
+Dispatch 4 returned changes requested (blocking review 5; plan check A corrected, the second plan review to block). Both earlier plan findings are resolved in substance: removal inside merges is crossed, and linked instructions have outcomes. One new path, caused by point 2 of the last decision: a marker once committed through a link could never be repaired, because history stays. Material progress and a concrete fix, so continue.
+
+DECISION: agent choice, 2026-12-27; replaces point 2 where they differ. Only a marker through a link at HEAD refuses by itself and is never valid enrollment. Earlier markers count by one rule, whether they were in a regular file or behind a link: unmarked HEAD, any earlier marker is lost enrollment; standalone HEAD, only an earlier managed marker is contrary; managed HEAD, none are. The repair is one valid marker committed in a regular root `AGENTS.md`. Linked history is still read, so a linked managed marker followed by an unmarked or standalone file stays read only.
+
+Dispatch 5: planner, second correction of revision A (same replan), input this candidate.
+
+Blocking review 6 is the first review of the next step, Protect and reopen the checkout, built early on an unlanded copy; it does not concern this revision.
+
+Dispatch 6: independent plan check of the second correction of revision A, input this diff against `46d31e1c`.
+
+Dispatch 6 approved the revision (diff sha256 `db610c053974679b2e9b8f6899ab11ccf15f03e4ee802cc74a9c337eae005c85`), no findings.
 
 ## Schedule
 
