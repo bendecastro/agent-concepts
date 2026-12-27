@@ -22,8 +22,7 @@ From the owner, 2026-12-27: recommend all the strong ones by default; change eve
 
 Agent decisions, 2026-12-27:
 
-- **Kernel and skills.** The kernel holds the general rule. Each skill also carries its own sentence, because people install skills without the kernel.
-- **Kernel size stays within its limit.** Two shortened Why lines make room; the limit is not raised.
+- **Skills only; the kernel stays as it is.** Each skill carries its own sentence, because people install skills without the kernel. A kernel sentence was written and tested on 2026-12-27, then dropped: the old kernel already recommended every fix in six of six runs and no row improved. With the unchanged kernel loaded, the new architecture review text passed three of three.
 - **Skills without a Strong rating** recommend every finding whose evidence supports acting on it. In `bc-self-improve` a one-off normally stays unmarked, so single incidents do not become rules.
 - **The test audit's `all` leaves out anything that removes or reduces a check.** The owner picks those by name after reading what stops being caught; the skill already required that.
 - **Findings that rule each other out get one pick. With nothing worth doing, recommend nothing.**
@@ -48,8 +47,8 @@ Already right: `bc-find-bugs` and `bc-council-audit-security` pre-select every c
 ## Steps
 
 - [ ] **Five skills recommend every strong finding** — Blocked by: nothing. Files: `body/SKILL.md`, `CONCEPT.md` and `tests/pressure-recommend-all-strong.md` of `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-self-improve` and `bc-file-findings`; `docs/guides/workflows.md`. Branch `recommend-all-strong`. Done when old and new text have run on the same prompts, the new text meets the criteria written before the runs, and an independent review approves. Out of scope: skills that already pre-select every confirmed finding.
-- [ ] **The kernel says it for every question** — Blocked by: nothing. Files: `concepts/agent-kernel/body/AGENT-KERNEL.md`, its generated package copies, `CONCEPT.md` and a paired test. Branch `recommend-all-kernel`. Done when lint accepts the size, options that can all be done get a combined recommendation, exclusive options still get one, a bare yes still works, and an independent review approves. Out of scope: raising the size limit.
-- [ ] **Land it and drop the private copy** — Blocked by: both steps above. Done when the full gate passes on the integrated tree, the changelog, index and log name the change, it is pushed as the publish policy allows, the owner's harness copies of the kernel hold the sentence, and the private preference line is gone. Out of scope: the release, which is the owner's.
+- [x] **Try the same rule in the kernel** — Blocked by: nothing. Tested old against new and not adopted; result in `concepts/agent-kernel/tests/pressure-recommend-all.md`.
+- [ ] **Land it and drop the private copy** — Blocked by: both steps above. Done when the full gate passes on the integrated tree, the changelog, index and log name the change, it is pushed as the publish policy allows, the installed copies of the five skills hold the new text, and the private preference line is gone. Out of scope: the release, which is the owner's.
 
 ## Notes
 

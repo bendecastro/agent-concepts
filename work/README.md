@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [380-recommend-every-strong-finding](2-active/380-recommend-every-strong-finding.md) | active | — | — | a review that finds several separate things worth doing recommends only one, so the owner has to ask for the rest. | 0/3 |
+| 1 | [380-recommend-every-strong-finding](2-active/380-recommend-every-strong-finding.md) | active | — | — | a review that finds several separate things worth doing recommends only one, so the owner has to ask for the rest. | 1/3 |
 | 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
