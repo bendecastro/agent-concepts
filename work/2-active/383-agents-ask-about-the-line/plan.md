@@ -19,10 +19,12 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories 1–5. A fresh reviewer other than the planner checks [entry outcomes](requirements.md#state-model), including absent versus unknown, changes after an answer and mixed installations.
+- [x] **Review the state model.** Blocked by: nothing. Stories 1–5. A fresh reviewer other than the planner checks [entry outcomes](requirements.md#state-model), including absent versus unknown, changes after an answer and mixed installations.
   Done when: the independent reviewer approves states, events, orderings and versions.
   Out of scope: implementation and reusing plan approval.
   Review: changes requested by bc-drain-reviewer 2026-12-27
+  Review: approved by bc-drain-reviewer 2026-12-27
+  Gate: pass no code gate needed at c7f94bcd 2026-12-27
 
 - [ ] **Trace installed entry paths.** Blocked by: Review the state model. Stories 1, 5. Use the inventory located by the prerequisite’s Outcome (probe afresh if unavailable) to run the [entry probe](requirements.md#testing-decisions) on disposable samples. Record the first selection point and available evidence per host, command and rule layout in private owner notes. In this item’s Outcome summarize findings without private details and name the shared check’s home and required `loads` edges for both packs.
   Done when: the record identifies paths to change directly, ones requiring supported upgrade and ones that must report unsupported; test actual behavior, not source metadata.
@@ -116,6 +118,8 @@ Dispatch 4: independent plan check of the corrected revision A, input this diff 
 Dispatch 4 returned approved, all prior findings resolved. The answer is now a permission that only a change to something the question named, or an explicit stop, can end; readiness is rechecked and never re-asked.
 
 Dispatch 5: fresh state-model review of the approved revision, input the commit that lands it.
+
+Dispatch 5 returned approved, all prior findings resolved; the review step is ticked.
 
 ## Schedule
 
