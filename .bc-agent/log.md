@@ -4173,3 +4173,10 @@ Closed 382-breaks-never-hide-work and 383-agents-ask-about-the-line after the fu
 ## [2026-12-27] implement | Sequence authority belongs to the reviewed checkout
 Setup separates the owner’s marker commit from local registration. The reader checks the current setting and local evidence, not past settings. Managed writes remain disabled.
 [Paired trials](../concepts/bc-setup-project/tests/pressure-sequence-coordination.md) covered enrollment, refresh, a replica without its binding and an offline atlas. The continuation skill remains undeployed.
+
+## [2026-12-27] implement | Protect and reopen the managed checkout
+Separate the short checkout lock from durable gate and landing protection. Verify replay from the merge base and retain unchanged claims from the latest target. Sequence checkpoints on managed checkouts stay refused until a drain can continue past them. No project enrolled.
+[Interrupted writes](../concepts/bc-ready-to-done/tests/pressure-checkout-status.md): each scenario held in 1 of 1 dry run per arm; missing lock evidence also affected both interrupted-save trials with the skills.
+
+## [2026-12-27] implement | Verify replayed work indexes
+Allow stale generated tables in original commits without dropping surrounding text. Check ignored submodule moves and exercise checkout refusals against individual guard removals.

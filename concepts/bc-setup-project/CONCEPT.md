@@ -9,6 +9,7 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-25: kernel offer, 6 of 7 cases held in 2 of 2 runs each; a present kernel is still mentioned in 2 of 2 (tests/pressure-kernel-survey.md).
 # 2026-12-27: Sequence break authoring reference checked against v1 examples and the continuation helper.
 # 2026-12-27: reviewed enrollment and additive refresh each held in 1 of 1 run (tests/pressure-sequence-coordination.md).
+# 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (../bc-ready-to-done/tests/pressure-checkout-status.md).
 tested: 2026-12-27
 deployed: 2026-06-21
 ---
@@ -19,6 +20,8 @@ deployed: 2026-06-21
 User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible layout (work items in `work/`, decisions and research in `docs/`, `docs/glossary.md`, agent mechanics in `.bc-agent/`); learning and knowledge keep the `.bc-agent/` vault. Hybrid adds the paths the hosted `bc-teach` adapter maps. The visible layout has deterministic tests but has not yet been pressure-tested with a consuming agent.
 
 ## Design decisions
+
+[Checkout status](body/work-data.md#managed-checkout) implements [decision 0008](../../docs/decisions/0008-sequence-authority.md). Setup checks the drain's outstanding runs and claims and never initializes during ordinary registration. The helper verifies replay against Git and the installed index, not a remembered starting tip. The drain consumes the lock contract; continuation stays refused on managed checkouts; other scaffold, index, stage and role consumers need no new data. No change to layout, teaching, design, wiki or validation rules.
 
 For indexed carry-on (item `383-agents-ask-about-the-line`), both generated instruction files point to [one read-only check](../bc-handoff/body/work-entry.md). A root can run before split rules, so changing only the latter would still allow pickup first. Existing instructions get a [reviewed edit](body/MIGRATIONS.md#indexed-work-entry), not a silent rewrite. Vault task pages keep the session-handoff check.
 

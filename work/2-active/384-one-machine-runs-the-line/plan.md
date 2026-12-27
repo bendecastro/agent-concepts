@@ -14,7 +14,7 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision C, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 12 blocking reviews, 3 replans
+Rounds: 13 blocking reviews, 3 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -68,9 +68,18 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 
   The next step (protect) is built and its first review's findings are fixed, on top of the last candidate of this step; it has not been reviewed again. Both diffs are saved locally in validated recovery bundles.
 
-- [ ] **Protect and reopen the checkout.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy. Stories 2–4. Implement locked initialization, driver transitions and the cooperating writer contract in [Requirements](requirements.md), including non-landing commits. Exercise with rank and line peers on disposable checkouts.
+- [x] **Protect and reopen the checkout.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy. Stories 2–4. Implement locked initialization, driver transitions and the cooperating writer contract in [Requirements](requirements.md), including non-landing commits. Exercise with rank and line peers on disposable checkouts.
   Done when: an outside commit while idle needs no status update; the first landed-copy proof reopens saves, intervening commits advance only expected tip and the next landing reconciles them. Immediate, early and final gates protect the right tips. Missing status never opens writes. Prove revision C’s five orders with generated real Git histories, including a landing after mid-run replay. Test one refusal per guard, including a forged landing tip, stale pre-save or wrong-action evidence, copied manifest, status replacement during a transaction, hidden commits beneath a save (including a revert) or replay replacement, inspection after outside movement in safe, more than one merge base, a changed holder on another item, and a claim that only an older replay target carried. Verify a second replay succeeds, and one whose target holds the gated tip but not the closeout.
   Out of scope: a second manifest, blanket batch-long pause, dashboard UI or automatic retries.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass targeted tests on Linux and macOS, lint and index check at 1586a4e0 2026-12-27
 
 - [ ] **Recover without relaxing the gate.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy, Protect and reopen the checkout. Stories 3–5. Wire recovery and the proved exact-tip checkpoint path into the owning workflow. Run the failure, pressure and installation matrix and publish the shared contract with the change.
   Done when: both platforms demonstrate crash exclusion and verified release or explicit refusal. A real named fixture passes from checkpoint through clean closeout on the proved path; otherwise affected delivery stays disabled with the blocking evidence. Report every unproved combination, never as supported.
@@ -79,6 +88,8 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 ## Notes
 
 This changes its own drain. Exercise isolated installed copies, not the live driver. Coordinate shared setup, continuation and drain edits with entry and break work. Supply the policy check independently of whether new discovery callers have landed; wire those callers on integration. The owner's dashboard consumes the contract later, not a prerequisite for testing it. Recheck the registered header dependency before pickup.
+
+Known limit of the approved replay rule: every replacement tree must be readable by the installed index reader. If one commit leaves an item the reader rejects and a later one repairs it, replaying both is refused, and in the final phase the run stays protected with that reason. Nothing is lost. A driver that regenerates the index before each commit sees the error first.
 
 ## Replan notes
 

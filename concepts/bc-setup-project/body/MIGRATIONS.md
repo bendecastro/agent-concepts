@@ -17,7 +17,7 @@ version was unavailable, so check each section.
 
 ## Sequence coordination
 
-For fresh indexed setup or either layout migration, finish and commit the layout first. A refresh, repair, preview or `--apply` never enrolls. Offer the owner a separate choice: stay unmarked (ordinary rank only), `standalone-v1` (one local writer, no shared dashboard) or `managed-v1` (shared dashboard, writes and runs still disabled). Preserve existing instructions and markers. Never change mode to clear a refusal. Check the owner’s records: the [reader](work-data.md#sequence-coordination) does not look for earlier settings on an unregistered copy.
+For fresh indexed setup or either layout migration, finish and commit the layout first. A refresh, repair, preview or `--apply` never enrolls. Offer the owner a separate choice: stay unmarked (ordinary rank only), `standalone-v1` (one local writer, no shared dashboard) or `managed-v1` (shared dashboard, registration alone grants no writes). Preserve existing instructions and markers. Never change mode to clear a refusal. Check the owner’s records: the [reader](work-data.md#sequence-coordination) does not look for earlier settings on an unregistered copy.
 
 1. With explicit approval, verify the project, canonical main path, target branch and full commit ID against the owner's records, not just this checkout. Stop for dirt, other writers, a live or interrupted drain, conflicting copies or uncertain claims. Reconcile first. In the approved root, substitute the reviewed values for `MODE BRANCH TIP`. Preview with `--dry-run`, then run:
    `python3 -I "<skill-dir>/scaffold.py" --root "$PWD" --sequence-mode MODE BRANCH TIP`
@@ -25,6 +25,7 @@ For fresh indexed setup or either layout migration, finish and commit the layout
 2. After the owner's commit, verify the **new** full tip and committed marker on the target. Register only the approved main, not a second standalone clone. For managed mode, quiesce the old writer and reconcile history, progress, claims, installations and routing on **every** copy. Verify the committed marker on each; never assume a commit propagated. Only then add `--copies-reconciled` to this command in each approved managed checkout:
    `python3 -I "<skill-dir>/scaffold.py" --root "$PWD" --register-sequence MODE BRANCH NEW_TIP`
 3. Run the [policy check](work-data.md#sequence-coordination) again. Preserve any existing registration or contrary evidence for reconciliation; never replace it by hand. Registration neither initializes write status nor starts work.
+4. Only for approved first managed setup, on each reconciled copy follow [Managed checkout](work-data.md#managed-checkout) to establish absence of outstanding work and call `init`. Never initialize to clear lost or interrupted state.
 
 ## Indexed work entry
 

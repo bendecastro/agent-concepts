@@ -14,6 +14,11 @@ function barrier(message: string) {
   console.log(message);
   readSync(0, Buffer.alloc(1));
 }
+if (file === 'rank') {
+  const {rank} = await import('./rank');
+  rank(identity, action, flock);
+  process.exit(0);
+}
 barrier('ready');
 if (lstatSync(file).isSymbolicLink()) process.exit(3);
 const fd = openSync(file, constants.O_RDWR | constants.O_NOFOLLOW);

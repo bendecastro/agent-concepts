@@ -26,7 +26,7 @@ MARKER = re.compile(r'^\s*sequence\s+coordination\b', re.I | re.M)
 REMEDY = {
     'setup': 'Run project setup to record Sequence coordination.',
     'local': 'Verify local authority and the v1 line checks.',
-    'managed': 'Managed writes and runs are not enabled yet.',
+    'managed': 'Managed checkpoints are not enabled yet. Check local checkout status before other work.',
     'replica': 'Continue on the authoritative machine after verifying the route.',
     'restore': 'Restore the shared settings binding on this machine.',
     'invalid': 'Correct the shared settings, machine names or binding.',
@@ -274,7 +274,7 @@ def resolve(root):
         allowed = ['read']
     if decision == 'local':
         allowed.extend(['line', 'run'])
-    # Managed rank, line and run stay disabled pending the checkout status interlock.
+    # Managed permissions require a separate locked checkout transaction.
     return dict(decision=decision, revision=head, allowed=allowed,
                 remedy=REMEDY[decision.partition(':')[0]], **evidence)
 

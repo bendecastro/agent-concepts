@@ -1,5 +1,7 @@
 # Issue source
 
+Before any issue-linked target update, apply [checkout protection](checkout-coordination.md).
+
 The GitHub issue source of [bc-ready-to-done](SKILL.md). The unit of work is one issue, its claim key is `issue-<n>`, and its contract is the issue body or latest `## Agent Brief`. Everything here is specific to issues; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
 
 ## Where issues and work items meet

@@ -1,5 +1,7 @@
 # Work-item source
 
+Before claim moves, promotion, ticks, parking or other target writes, apply [checkout protection](checkout-coordination.md).
+
 The work-item source of [bc-ready-to-done](SKILL.md). The unit of work is one work item, its claim key is `item-<slug>` (the item's file or folder name without `.md`), and its contract is the item: its `plan.md` steps and `requirements.md` for a large item, its steps for a small one. Resolve the optional work-shelved, work-drafts, work-ready, work-active and work-done folders and the ideas file through the project's "Where things go" table, and follow the work-item rules in `.bc-agent/AGENTS.md`. Everything here is specific to work items; the claim protocol, packets, review, landing, recovery and safety live in [SKILL.md](SKILL.md).
 
 ## Eligibility
@@ -111,7 +113,13 @@ A deferred step or one that builds nothing (including a final check) changes non
 
 ### Review-range rewrite
 
-At closeout, check each step's latest `Review:` verdict. Rewrite its range only if the verdict is an approval with a resolvable range whose end commit is not an ancestor of the target tip, and the step's manifest landing record or replay pairs identify an equivalent range on that target. Verify with Git: the ranges must have the same number of commits and the same `git patch-id --stable` for each commit, in order. A stable patch ID ignores whitespace; it does not override a changed-diff finding from the review comparison.
+At closeout, check each step's latest `Review:` verdict. Rewrite its range only if the verdict is an approval with a resolvable range whose end commit is not an ancestor of the target tip, and the step's manifest landing record or replay pairs identify an equivalent range on that target. Verify with Git: the ranges must have the same number of commits and the same `git patch-id --stable` for each commit, in order. On a managed replay, verify the generated index separately as in [checkout coordination](checkout-coordination.md#replay). Regeneration can change the patch ID. For each old and new commit compare the first field of this pipeline from the project root (check both commands succeeded, and count an empty diff only against another empty diff):
+
+```sh
+git show --format= --binary "$commit" -- . ':(exclude)work/README.md' | git patch-id --stable
+```
+
+A stable patch ID ignores whitespace; it does not override a changed-diff finding from the review comparison.
 
 Replace only the range on that line, add an indented `Review note: reviewed as <old range>` under the same step, and report the replacement. Both lines are closeout records. Otherwise leave the records as they are and let the project's check report any invalid closeout; a changed diff needs focused re-review. Do not add a range to a plain approval or rewrite a `Gate:` line.
 

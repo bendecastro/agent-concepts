@@ -1,5 +1,7 @@
 # Resuming an interrupted run
 
+Before changing the target on resume, apply [checkout protection](checkout-coordination.md).
+
 Repeat the [coordination check](SKILL.md#choose-the-source) before resuming; a recorded permission can be stale.
 
 For the marker acquisition path, see [Select, classify, and claim](SKILL.md#select-classify-and-claim).

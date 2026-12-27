@@ -11,9 +11,13 @@ Two clones can have the same history, remote and branch. A request can name its 
 
 Record the mode in committed root instructions. After the owner commits it, register the approved path, target branch and enrollment commit outside the tracked tree. Use the [installed policy reader](../../concepts/bc-setup-project/body/work-data.md#sequence-coordination) rather than executing project code to authorize a checkpoint. Managed routing also needs private machine evidence.
 
+Keep the [checkout lock](../../concepts/bc-setup-project/body/work-data.md#managed-checkout) separate from the replaceable status. Use short transactions around changes, not a drain-long lock. Only the driver changes phase; a verified between-landing save advances the expected tip without renewing the driver. Store evidence in the existing manifest.
+
+Compute each replay from the unique merge base with the new target. A saved start tip can omit an unpushed rank change or cease to be an ancestor after the first replay. Verify regenerated indexes separately so a table conflict cannot hide a lost edit. Use the latest replay target and actual claim additions to distinguish imported holders from this run's obligations. A replay during work can reopen after proof; a rejected publication invalidates the old gate.
+
 ## Alternatives considered
 
-A private marker alone can disappear and make a replica look unmarked. Committing machine settings exposes private routes. Requiring a byte-identical project index would block unrelated local changes and every installed reader update.
+Locking the status inode loses exclusion on replacement. Holding the checkout lock for a whole gate would lose the refusal on process death and block useful work between landings. A private marker alone can disappear and make a replica look unmarked. Committing machine settings exposes private routes. Requiring a byte-identical project index would block unrelated local changes and every installed reader update.
 
 ## Consequences
 
