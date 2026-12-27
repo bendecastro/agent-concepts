@@ -40,7 +40,7 @@ See the concept's `## Tests` section for details.
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-draft-to-ready](../concepts/bc-draft-to-ready/CONCEPT.md) | pressure | 2026-12-26 | 2026-12-18 |
-| [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-26 | 2026-12-07 |
+| [bc-durable-subagents](../concepts/bc-durable-subagents/CONCEPT.md) | pressure | 2026-12-27 | 2026-12-07 |
 | [bc-executing-plans](../concepts/bc-executing-plans/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-explain-visually](../concepts/bc-explain-visually/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-finishing-development-branch](../concepts/bc-finishing-development-branch/CONCEPT.md) | pressure | 2026-12-26 | yes |

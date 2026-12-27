@@ -4137,3 +4137,6 @@ Both kernels recommended all substantive fixes in the service and handbook but r
 
 ## [2026-12-27] implement | Reviews recommend everything worth doing
 Four review skills recommended one finding where all could be done, and filing had no default; now `all` accepts every recommended one. In every run the final wording recommended the right set, or nothing when nothing qualified; three runs with nothing to recommend left out a closing question the test wanted, and that was ruled unnecessary. The old wording passed none of the paired runs. A matching kernel sentence was tried and not adopted: the old kernel already recommended every fix.
+
+## [2026-12-27] implement | Stamp manifest events as they are written
+Added one shell append example to `bc-durable-subagents`. Two of three old runs and all three new runs matched the write minute throughout; one old run reused its first clock reading.
