@@ -103,6 +103,39 @@ For a present file `sequence` has these fields:
 - `status` in descending precedence: `invalid`, `conflict`, the recorded stop kind, `running` with a current assignment, otherwise `ready`. `steps` lists `{id,status}` in authored order (`completed`, `current`, `upcoming`). `batches` maps each key to `{mode,items}` with mode `fixed`, `live` or `frozen` and ordered names or null for an unavailable live preview. `diagnostics` lists `{id,message}` for affected batches without invalidating unrelated steps. Do not use a diagnosed batch until reconciled.
 - For unreadable, malformed or unsupported input, including a symlink or nonregular file, `status` is `invalid`. Inconsistent saved assignments, bindings or frozen records instead report `conflict`. In either case `diagnostics` contains `{id,message}` entries (`id` may be null). Hashes are null when unavailable. `plan`, `progress`, `pending` and `batches` are null and `steps` is empty. Ordinary item data remains available and JSON still exits successfully.
 
+### Sequence coordination
+
+[Reviewed setup](MIGRATIONS.md#sequence-coordination) records exactly one line in the target branch's committed root `AGENTS.md`: `Sequence coordination: standalone-v1` or `Sequence coordination: managed-v1`. The reader checks the tree at `HEAD`, not working edits or earlier settings. In a subfolder it also checks that folder’s committed `AGENTS.md`: a marker there or reached through a link requires reconciliation. An unmarked, missing or outside link target changes nothing.
+
+On an unregistered copy without local status, removing the committed marker restores ordinary rank only, not line saves or runs. If the committed mode changed from managed to standalone, that copy can be registered as standalone with approval. The reader does not discover the old mode. A leftover registration or status still blocks an unmarked copy.
+
+From the independently approved main root, before selection, a run or a write and again before saving, run the installed sibling check:
+
+```sh
+python3 -I "<bc-setup-project-dir>/sequence_policy.py" "$PWD"
+```
+
+Read `allowed`, not exit status. `read` means inspection only; report source, commit `revision` (null before the first commit) and age if known. `rank` preserves ordinary local ranking under existing checks. `line` allows a local line save subject to the v1 checks below. `run` still needs explicit continuation and independent authorization for each effect. A missing or unreadable answer stops affected work: install the current `bc-setup-project` pack. `remedy` can be shown; keep local routes, settings and diagnostics private.
+
+| `decision` | Meaning |
+| --- | --- |
+| `setup` | Unmarked, no contrary evidence. Keep rank; enroll before line work. |
+| `local` | Verified standalone. All four operations, never a shared writer. |
+| `identity`, `upgrade` | Verify checkout and target, or upgrade. Only keep ordinary rank if listed, for example on an unregistered standalone copy. |
+| `managed:press`, `replica:press` | Target is `press`; the second result means this is another machine. Route there after verification, never fail over. Neither result enables writes or runs yet, even without a line. |
+| `restore`, `invalid`, `mapping` | Restore the binding or settings, correct invalid values or reconcile aliases. No fallback. |
+| `reconcile` | Conflicting, malformed or unreadable evidence: instructions that are not UTF-8, a missing Git object, or a marker read through a link. This includes a registration that disagrees with the committed mode or managed status on a standalone copy. Preserve the evidence and resolve the conflict before retrying. |
+
+Local registration at `<git-common-dir>/bc-drain/checkout.json` binds the enrollment commit (`project`, reported as `enrollment`), canonical main and target. Example produced by setup, not a template to copy:
+
+```json
+{"version":1,"project":"1111111111111111111111111111111111111111","main":"/sample/book","branch":"main","policy":"managed-v1","copiesAgree":true}
+```
+
+Standalone omits `copiesAgree` and needs no private configuration. The registered commit must still be an ancestor with the same setting. Shallow checkouts can keep ordinary rank but never authorize a line save or run. `indexRevision` is the SHA-256 of the installed sibling `work_index.py`, not the project copy; use the same trusted installation throughout. The policy check doesn't replace history, ownership, reader compatibility or safe-save checks.
+
+Managed only: `${XDG_CONFIG_HOME:-~/.config}/agent-concepts/sequence-binding.json` is private to this machine, for example `{"version":1,"settings":"/sample/shared.json","default":"press"}`. Shared settings might be `{"sequenceMachine":"press","machineNames":{"Ink.lab":"press"}}`. Only omission of `sequenceMachine` in valid settings uses the agreed default. Match the actual hostname exactly, then case-insensitively by full name or its first label; conflicting targets stop. An unmapped hostname stays unchanged. Transfer requires the same all-copy reconciliation as enrollment. Keep mixed installations disabled. Reserve `<git-common-dir>/bc-drain/write-status.json` and the checkout lock for managed coordination; registration creates neither.
+
 ### Coordinated edits (v1)
 
 Older item readers can ignore `sequence`. An editor needs a supporting reader and a known valid base. A missing key, unknown version, unreadable file or invalid/conflicting state is **not** absence. Do not repair by overwriting, stripping progress or silently converting versions.

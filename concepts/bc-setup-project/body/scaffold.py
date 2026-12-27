@@ -39,6 +39,7 @@ import datetime as _dt
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 import urllib.parse
@@ -3388,7 +3389,7 @@ def main() -> int:
                     help="overwrite existing files under .bc-agent/ (never files outside it, never "
                          "deletes; root AGENTS.md needs --force-root)")
     ap.add_argument("--force-root", action="store_true",
-                    help="also overwrite an existing root AGENTS.md")
+                    help="also overwrite an existing root AGENTS.md unless it records Sequence coordination")
     ap.add_argument("--allow-earlier-layout", action="store_true",
                     help="code/ops/hybrid: create missing visible-layout files even when earlier-layout "
                          "paths exist under .bc-agent/ (they stay untouched)")
@@ -3396,6 +3397,12 @@ def main() -> int:
                     help="code/ops/hybrid: add the GitHub Actions gate workflow even without an existing one")
     ap.add_argument("--dry-run", action="store_true", help="report what would happen; write nothing")
     migrations = ap.add_mutually_exclusive_group()
+    migrations.add_argument("--sequence-mode", nargs=3, metavar=("MODE", "BRANCH", "TIP"),
+                            help="append one reviewed standalone-v1 or managed-v1 marker after setup")
+    migrations.add_argument("--register-sequence", nargs=3, metavar=("MODE", "BRANCH", "TIP"),
+                            help="register the reviewed checkout after committing the marker")
+    ap.add_argument("--copies-reconciled", action="store_true",
+                    help="confirm all managed copies, claims and progress were reconciled")
     migrations.add_argument("--repair-work-layout", action="store_true",
                             help="restore only missing .bc-agent/AGENTS.md for an indexed split layout")
     migrations.add_argument("--move-glossary", action="store_true",
@@ -3408,6 +3415,19 @@ def main() -> int:
     ap.add_argument("--apply", action="store_true",
                     help="with either migration mode: perform the plan and stage it (never commits)")
     args = ap.parse_args()
+    if args.copies_reconciled and not args.register_sequence:
+        ap.error("--copies-reconciled only applies to --register-sequence")
+    if args.sequence_mode or args.register_sequence:
+        if args.apply or args.force or args.force_root or args.add_github_actions or args.allow_earlier_layout:
+            ap.error("choose Sequence coordination separately after committing setup or migration")
+        try:
+            policy = runpy.run_path(str(Path(__file__).resolve().with_name('sequence_policy.py')))
+            policy['enroll'](Path(args.root), *(args.sequence_mode or args.register_sequence),
+                             register=bool(args.register_sequence), agreed=args.copies_reconciled, dry_run=args.dry_run)
+        except (OSError, ValueError, RuntimeError, KeyError, subprocess.CalledProcessError):
+            print("Stopped: verify clean approved checkout, branch, tip and coordination evidence.")
+            return 1
+        return 0
     if args.add_github_actions and args.migrate_work_layout:
         print("ERROR: --add-github-actions does not apply to --migrate-work-layout.")
         return 1
@@ -3494,6 +3514,10 @@ def main() -> int:
     for dest, content, is_root in planned:
         exists = dest.exists()
         may_overwrite = args.force_root if is_root else (args.force and vault in dest.parents)
+        if exists and is_root and may_overwrite and re.search(
+                rb"(?im)^\s*sequence\s+coordination\b", dest.read_bytes()):
+            print("Keeping root AGENTS.md: review Sequence coordination by hand.")
+            may_overwrite = False
         if exists and not may_overwrite:
             skipped.append(dest)
             continue

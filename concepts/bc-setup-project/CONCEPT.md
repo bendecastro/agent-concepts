@@ -8,6 +8,7 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-25: first-policy proposal held in 2 of 2 runs without a checkout (tests/installed-paths-2026-12-25.md).
 # 2026-12-25: kernel offer, 6 of 7 cases held in 2 of 2 runs each; a present kernel is still mentioned in 2 of 2 (tests/pressure-kernel-survey.md).
 # 2026-12-27: Sequence break authoring reference checked against v1 examples and the continuation helper.
+# 2026-12-27: reviewed enrollment and additive refresh each held in 1 of 1 run (tests/pressure-sequence-coordination.md).
 tested: 2026-12-27
 deployed: 2026-06-21
 ---
@@ -235,6 +236,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 
 ## Provenance
 
+Approved state model for `384-one-machine-runs-the-line`, [decision 0008](../../docs/decisions/0008-sequence-authority.md): the committed marker travels with a clone; checkout registration does not. The installed policy and index govern line saves, not a project-supplied reader.
+
 - `341-gate-proves-every-test-ran`: the split-run omissions and empty selection recorded in `337-gate-tests-run-in-pieces-on-several-machines` motivated the [full-gate replay](tests/pressure-full-gate-proof.md).
 - `331-record-plan-and-build-drivers`, requirements § Checker, § Checker tests, § Rule text and § Template (2026-12-24): five attribution fields, pairing, archive scope, warning cutoff and writer responsibilities.
 
@@ -270,6 +273,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
+
+[Enrollment, refresh, replica refusal and standalone checkpoints](tests/pressure-sequence-coordination.md): paired trials on disposable copies.
 
 [Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): The generated root and split rules are exercised without the setup skill present.
 

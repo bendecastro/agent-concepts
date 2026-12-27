@@ -133,7 +133,7 @@ The [launch contract](../../concepts/bc-durable-subagents/body/SKILL.md#what-eve
 
 For indexed carry-on, planning or a drain, verify the effective project instructions and `bc-handoff/work-entry.md` in a fresh session. An override may replace the root file; a catalog or duplicate skill link doesn't prove a command loaded. Use the canonical skill if an alias fails. The [setup pack](install-packs.md#bc-setup-project) supplies discovery without a continuation runner.
 
-For isolated [Sequence continuation tests](../../concepts/bc-continue-work-sequence/tests/pressure-breaks-never-hide-work-2026-12-27.md), load the skill with its matching `checkpoint.py` and a project reader supporting candidate validation. A missing helper or one that consumes break text is unsupported: upgrade before continuing. This skill is not deployed.
+For isolated [Sequence continuation tests](../../concepts/bc-continue-work-sequence/tests/pressure-breaks-never-hide-work-2026-12-27.md), load the skill with its matching `checkpoint.py` and the installed sibling `bc-setup-project` containing `sequence_policy.py` and `work_index.py`. Use [reviewed enrollment](../../concepts/bc-setup-project/body/MIGRATIONS.md#sequence-coordination) on a disposable project; never copy a registration into a second clone. A missing helper or one that consumes break text is unsupported: upgrade before continuing. This skill is not deployed.
 
 ### Portability rules
 

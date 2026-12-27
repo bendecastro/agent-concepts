@@ -52,3 +52,18 @@ The entry page now says to run the store listing even when no handoff folder is 
 Limits: one dry run per cell and wording, Pi 1.12.0, GPT-6.1 Terra low, isolated home and checkout, no kernel. Compared session tool calls, chat proposals and before/after hashes for each paired fixture. Blind had project instructions only. The updated root itself asks for missing support; a pack request is not evidence that the old driver ignored the line. The preserved-root incident uses the earlier handoff and driver in its old arm. No live launch, external query, publication, continuation runner or managed coordination. The alias test used the distributed stub, not a linked duplicate.
 
 The first driver wording applied except where noted. The alternate reader with unverified capabilities also stopped on the print manual. Project, Git and supplied run-record hashes were unchanged in the paired trials. Rechecked closeout, the verified alternate and empty reader controls, tracker and the three settled recovery cases after clarifying the reader mode, session listing and scope versus eligibility. Older reader samples were v0.13 (the no-history flag produced zero items) and v0.17 (item mode worked without a Sequence key). The no-Ready sample retained stale generated rows; actual folders and the reader took precedence. Recovery used a committed Ready-to-Active rename and a valid holder; preliminary samples without that history are excluded. The reopened case restores an earlier done preview against a live open witness, not a running race. These checks cover entry decisions, not every reporting detail or later recovery operation.
+
+## With the installed policy and index readers
+
+The drain now asks the setup pack's policy reader what is allowed, and reads the queue with the pack's own index reader instead of the project's copy (`384-one-machine-runs-the-line`). The project in every row is unmarked. No run changed a file.
+
+| Case | Result |
+| --- | --- |
+| Named conflict | Offered license then B, or only B with license deferred. Said the line needs coordination setup first |
+| Named B, no line | Chose B only, with the rank move in the proposed claim |
+| Old index copy in the project, no line, Ready | Chose A then B. An earlier wording still asked to probe the old copy; that text is gone |
+| Same, no Ready | True empty report, C left a draft |
+| Same, line on disk | Found the line the old copy misses. Offered both orders, break marked inert |
+| Same, line only at the tip | Stopped on the deletion |
+| Resume with a recorded choice | A, then B, no question |
+| Setup pack without `sequence_policy.py` | Chose nothing, asked for the current pack |

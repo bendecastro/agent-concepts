@@ -7,10 +7,20 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import stat
 import subprocess
 import sys
 import tempfile
+
+
+# Keep the installed sibling for a skills-bus symlink. A standalone alias
+# points into the pack; a packaged body has the parallel skill/body layout.
+HERE = Path(__file__).absolute().parent
+if HERE.name != 'bc-continue-work-sequence':
+    HERE = HERE.resolve()
+SETUP = (HERE.parents[1] / 'bc-setup-project/body' if HERE.name == 'body'
+         else HERE.parent / 'bc-setup-project')
 
 
 def require(condition, message):
@@ -23,8 +33,7 @@ def digest(raw):
 
 
 def indexed(root, raw=None):
-    script = root / '.bc-agent/scripts/work_index.py'
-    require(script.resolve() == script and script.is_file(), 'missing or redirected installed reader')
+    script = SETUP / 'work_index.py'
     args = [sys.executable, '-I', script, '--json', '--no-history']
     if raw is not None:
         args.append('--sequence-stdin')
@@ -370,9 +379,27 @@ def compare_progress(now, old):
         require(not old['stop'] or now['stop'], 'lost stop history')
 
 
+def policy(root, head, previous=None):
+    script = SETUP / 'sequence_policy.py'
+    remedy = 'install the current bc-setup-project pack beside this skill'
+    require(script.is_file() and not script.is_symlink(), remedy)
+    revision = digest(script.read_bytes())
+    require(previous is None or previous == revision, 'policy reader changed')
+    try:
+        reader = runpy.run_path(str(script))
+    except (OSError, ImportError, SyntaxError, SystemExit) as error:
+        raise ValueError(remedy) from error
+    require(type(reader.get('VERSION')) is int and reader['VERSION'] == 1 and callable(reader.get('resolve')), remedy)
+    result = reader['resolve'](root)
+    require('line' in result['allowed'], result['remedy'])
+    require(result['revision'] == head, 'checkout changed')
+    return revision, result
+
+
 def checkpoint(root, request):
     require(request.get('explicit') is True, 'explicit continuation required')
     head = checkout(root, request)
+    authority = policy(root, head)
     path = root / 'work/sequence.md'
     lock = path.with_suffix('.md.lock')
     with owned(lock, os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as (_, token):
@@ -405,6 +432,7 @@ def checkpoint(root, request):
                         not any(d['id'] == key for d in fresh['sequence']['diagnostics']) and
                         check_batch(root, fresh, pin['assignment'], request) == checked, f'{key}: batch changed')
             require(checkout(root, request) == head, 'checkout changed')
+            require(policy(root, head, authority[0]) == authority, 'checkout authority changed')
             latest, _ = source(path, seq['revision'])
             require(os.path.samestat(original, latest) and original.st_ctime_ns == latest.st_ctime_ns,
                     'source replaced or metadata changed')

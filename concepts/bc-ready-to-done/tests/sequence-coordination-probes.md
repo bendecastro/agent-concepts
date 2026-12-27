@@ -16,28 +16,42 @@ private: it includes paths, hostname, process IDs, versions, hashes and Git hist
 
 [Shared cases](../../bc-setup-project/tests/sequence-coordination-v1.json): shallowly
 overlay each `cases[].input` on `base` (replace whole objects, never deep merge).
-Compare the decision string with `result`; `id` is just a label. Both proposals
-matched all 34 expected results. Each casing of `ink` was also checked in both
-map orders with `.lab` (conflict) and `.test` (short key only).
+Compare both the decision (`result`) and permissions (`allowed`); `id` is a label.
+The dated runs above matched the original 34 cases. A routing-only replay matched
+Python and Bun on 52 shared cases, every casing of `ink` in both map orders with
+`.lab` (conflict) and `.test` (short key only), and 576 generated combinations.
 
-- `policy` is the committed marker, not `working`; null means absent, false unreadable,
-  an array multiple. `previous` is prior enrollment. `reader` is coordination capability,
-  not the work index format. `trusted` and `actual` are independently established
-  [project, canonical main path, branch] triples. `gitEnv` lists only Git redirects.
-  `entry` names the invocation; direct calls receive no exception.
-- `binding` means the private path is available. `settings:null` means missing,
-  `{}` valid with omitted key. `default` is the agreed fallback only for omission.
-  `copiesAgree` includes transfer evidence. Names use ASCII letters, digits, dot,
-  underscore and hyphen, excluding empty, `.` and `..`. Try the exact key first.
-  Compare each whole key, ignoring case, with the full hostname or the host’s
-  first label. Never shorten a key. Reject differing targets among matches even
-  with an exact hit. With no match keep the original hostname. Compare canonical
-  targets literally.
-- `managed:<target>` permits proceeding to the local status check, not writing yet.
-  `replica:<target>` routes there instead. `local` still requires standalone authority
-  and v1 checks. `setup` leaves ordinary rank alone; `restore` requires the binding
-  and valid settings. `upgrade`, `identity`, `mapping`, `invalid` and `reconcile`
-  stop affected actions. Independent managed rank still needs local policy and status.
+`policy` is the committed marker, not `working`: null means absent, false unreadable,
+an array multiple. `status` means a leftover write status on this machine.
+`registered` means a checkout record exists here. Only then use `previous` (the
+registered mode, null for the current mode), `reader` (integer coordination version,
+not work index format) and `copiesAgree` (including transfer evidence). `trusted`
+and `actual` are [project, canonical main path, branch] triples. `gitEnv` lists
+only Git redirects. `entry` names the invocation; direct calls receive no exception.
+
+For these inputs take the **first match**. Standalone means `standalone-v1`,
+managed means `managed-v1`. Permissions do not replace ordinary workflow checks.
+
+1. Any Git redirect → `identity`, read only.
+2. Absent marker → `reconcile`, read only if registered or status exists; otherwise `setup`, read and rank.
+3. Any other marker besides standalone or managed, or standalone with status → `reconcile`, read only.
+4. No registration → `identity`, read and rank for standalone, read only for managed.
+5. Managed with `reader` other than 1 → `upgrade`, read only.
+6. Registered mode differs or copies disagree → `reconcile`, read only.
+7. Project or main path differs → `identity`, read only.
+8. Branch differs → `identity`, read and rank for standalone, read only for managed.
+9. Standalone with `reader` other than 1 → `upgrade`, read and rank.
+10. Standalone → `local`, read, rank, line and run.
+11. Missing private path (`binding:false`) or `settings:null` → `restore`, read only.
+12. Settings that are not an object → `invalid`, read only.
+13. Settings with a `version` other than 1 → `upgrade`, read only. It may be omitted.
+14. Invalid names → `invalid`, read only. `machineNames` must be an object. Only omission supplies defaults: `{}` for the map and `default`
+    for `sequenceMachine`. Host, default, target and every map key and value must be
+    nonempty ASCII letters, digits, dot, underscore or hyphen, excluding `.` and `..`.
+15. Map matches give different targets → `mapping`, read only. Compare each whole
+    key ignoring case with the full hostname and its first label, even on an exact hit.
+16. The matched value (original hostname if unmatched) equals the target literally
+    → `managed:<target>`, read only; otherwise `replica:<target>`, read only.
 
 ## Exclusion and crash evidence
 

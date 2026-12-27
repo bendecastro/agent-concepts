@@ -1,5 +1,7 @@
 # Resuming an interrupted run
 
+Repeat the [coordination check](SKILL.md#choose-the-source) before resuming; a recorded permission can be stale.
+
 For the marker acquisition path, see [Select, classify, and claim](SKILL.md#select-classify-and-claim).
 
 A drain dies between phases more easily than it fails: a killed pane, a lost harness session, a restarted machine. Claims, worktrees, and uncommitted diffs all outlive it. Recover before relaunching — dispatching a fresh drain over live state pays again for work already on disk and can strand a reviewed diff that nobody is left to land.

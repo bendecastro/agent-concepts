@@ -15,6 +15,17 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Sequence coordination
+
+For fresh indexed setup or either layout migration, finish and commit the layout first. A refresh, repair, preview or `--apply` never enrolls. Offer the owner a separate choice: stay unmarked (ordinary rank only), `standalone-v1` (one local writer, no shared dashboard) or `managed-v1` (shared dashboard, writes and runs still disabled). Preserve existing instructions and markers. Never change mode to clear a refusal. Check the owner’s records: the [reader](work-data.md#sequence-coordination) does not look for earlier settings on an unregistered copy.
+
+1. With explicit approval, verify the project, canonical main path, target branch and full commit ID against the owner's records, not just this checkout. Stop for dirt, other writers, a live or interrupted drain, conflicting copies or uncertain claims. Reconcile first. In the approved root, substitute the reviewed values for `MODE BRANCH TIP`. Preview with `--dry-run`, then run:
+   `python3 -I "<skill-dir>/scaffold.py" --root "$PWD" --sequence-mode MODE BRANCH TIP`
+   Show the single appended line in root `AGENTS.md`. Leave it unstaged for the owner to review and commit. If already committed, check it instead of appending. A working or staged line grants nothing.
+2. After the owner's commit, verify the **new** full tip and committed marker on the target. Register only the approved main, not a second standalone clone. For managed mode, quiesce the old writer and reconcile history, progress, claims, installations and routing on **every** copy. Verify the committed marker on each; never assume a commit propagated. Only then add `--copies-reconciled` to this command in each approved managed checkout:
+   `python3 -I "<skill-dir>/scaffold.py" --root "$PWD" --register-sequence MODE BRANCH NEW_TIP`
+3. Run the [policy check](work-data.md#sequence-coordination) again. Preserve any existing registration or contrary evidence for reconciliation; never replace it by hand. Registration neither initializes write status nor starts work.
+
 ## Indexed work entry
 
 Arrived in: unreleased
@@ -36,10 +47,10 @@ in an empty disposable folder as the source of the exact text:
    If missing, copy that bullet and the **Start non-trivial work** row from the fresh
    `.bc-agent/AGENTS.md`. Merge in the effective file, preserving local paths and holder rules.
    Replace any competing direct jump to rank; don't append conflicting instructions.
-3. With approval, apply only the reviewed edits. Verify the installed `bc-handoff` pack and
-   project reader in a fresh session: even with no Ready items, a saved step must appear
-   before any empty report, without moving handoffs or changing the project. If the reader
-   lacks `sequence`, review the shipped `work_index.py` against local changes before upgrading.
+3. With approval, apply only the reviewed edits. Verify the installed `bc-handoff` and
+   `bc-setup-project` packs in a fresh session: even with no Ready items, a saved step must appear
+   before any empty report, without moving handoffs or changing the project. Discovery runs the
+   installed readers, so an older index copy in the project doesn't matter here.
 
 ## Session handoffs
 
@@ -263,6 +274,8 @@ For an existing visible-layout project:
    `--check` report. Item `number` is still a string, now also allowing four or more digits.
 
 ## Drafts and ready work folders
+
+After committing the layout, offer [Sequence coordination](#sequence-coordination) separately, never while staging this migration.
 
 Arrived in: 0.13.0
 

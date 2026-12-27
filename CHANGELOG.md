@@ -13,6 +13,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Choosing the line confirms scope without starting it.
 - `bc-ready-to-done` checks the saved line before choosing a queue and keeps the agreed scope when resuming.
+- `bc-handoff`, `bc-draft-to-ready` and `bc-ready-to-done` now need the current `bc-setup-project` pack in projects with a work index. They read the queue with its index reader, not the project's copy, and choose no work if the pack is missing. The [install commands](docs/guides/install-packs.md) include it.
+- `bc-setup-project` offers [reviewed Sequence enrollment](concepts/bc-setup-project/body/MIGRATIONS.md#sequence-coordination) separately from refresh and migration. The reader checks the current commit and local records, not past settings. Managed registration does not enable writes or runs.
 - Indexed projects created by `bc-setup-project` now check the saved line before rank, without picking up handoffs or starting a run. Existing projects can [review the entry edit](concepts/bc-setup-project/body/MIGRATIONS.md#indexed-work-entry).
 - `bc-setup-project` explains how to write textless Sequence breaks and review notes on old breaks without losing work.
 

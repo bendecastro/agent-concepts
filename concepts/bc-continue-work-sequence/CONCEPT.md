@@ -1,6 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
+# 2026-12-27: authorized break and refusal on its copy held in 1 of 1 run (../bc-setup-project/tests/pressure-sequence-coordination.md).
 tested: 2026-12-27
 deployed: no
 ---
@@ -9,6 +10,8 @@ deployed: no
 Explicit continuation of indexed project tasks, named batches, investigations and accepted actions through a session break. The [checkpoint helper](body/checkpoint.py) derives one progress change from the installed reader and revalidates the proposed bytes with it. Run evidence and authorization belong to the caller: neither a local lock nor v1 data authenticates them. No scheduler, work launcher or extra lease.
 
 ## Provenance
+
+Approved state model for `384-one-machine-runs-the-line`, [decision 0008](../../docs/decisions/0008-sequence-authority.md): the committed marker travels with a clone; checkout registration does not. The installed policy and index govern line saves, not a project-supplied reader.
 
 The entry model in `383-agents-ask-about-the-line` separates [discovery](../bc-handoff/body/work-entry.md) from an explicit continuation. A scope answer doesn't invoke the checkpoint helper.
 
@@ -21,6 +24,8 @@ The installed reader validates result shape and bindings. The helper keeps repor
 The approved break model (item 382) keeps old notes readable. Guard consumption, not parsing: a completed break is history, and an unfinished one with text still needs a safe decision checkpoint. Neither a note nor its repair authorizes work.
 
 ## Tests
+
+[Enrollment, refresh, replica refusal and standalone checkpoints](../bc-setup-project/tests/pressure-sequence-coordination.md): paired trials on disposable copies.
 
 [Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): This checks discovery without the runner, not an explicit invocation or dispatch.
 

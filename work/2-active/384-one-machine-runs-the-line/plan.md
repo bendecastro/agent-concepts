@@ -37,7 +37,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Review: approved by bc-drain-reviewer (Spec) 2026-12-27
   Gate: pass sample probe on Linux and macOS, lint and index check at 011ccc19 2026-12-27
 
-- [ ] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
+- [x] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
   Done when: fresh and migrated fixtures pass the authority table and generated checkout test for reading, setup and registration using HEAD and local evidence only. Verify the seven revision B outcomes below. Prove an independent standalone checkpoint, managed replica refusal, contradictory copies, uncommitted marker and missing binding. No private data in public output.
   Out of scope: automatic enrollment, failover or treating settings as a lock.
   Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
@@ -48,6 +48,15 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass targeted tests on Linux and macOS, lint and index check at 2c3755aa 2026-12-27
+
+  Landed under revision B, which answers the brief below. For later: a settings version written `1.0` is refused by the installed reader but cannot be told from `1` in JavaScript; say "the integer 1" in the contract, or accept both, before managed writes are enabled.
 
   **Agent Rework Brief, 2026-12-27.** Deferred: the first review and three reworks are used up, and nothing of this step has landed. The last candidate passes its 524 tests. Still open, all in `sequence_policy.py`:
   - Git reads zero-padded tree modes (`0100644`, `040000`), the reader's own tree walk does not, so a marker there is missed. Found by both reviewers.

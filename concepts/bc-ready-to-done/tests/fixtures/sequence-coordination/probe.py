@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import fcntl
 import hashlib
+from itertools import product
 import json
 import multiprocessing
 import os
@@ -21,37 +22,63 @@ BUN = ['bun', HERE / 'peer.ts']
 
 
 def route(x):
-    if x['reader'] != 1:
-        return 'upgrade'
     policy = x['policy']
-    if not x['copiesAgree'] or x['previous'] and policy != x['previous']:
-        return 'reconcile'
+    standalone = policy == 'standalone-v1'
+    read = ['read']
+    rank = ['read', 'rank']
+    if x['gitEnv']:
+        return ['identity', read]
     if policy is None:
-        return 'setup'
-    if x['actual'] != x['trusted'] or x['gitEnv']:
-        return 'identity'
-    if policy == 'standalone-v1':
-        return 'local'
-    if policy != 'managed-v1':
-        return 'reconcile'
+        return ['reconcile', read] if x['registered'] or x['status'] else ['setup', rank]
+    if policy not in ('standalone-v1', 'managed-v1') or standalone and x['status']:
+        return ['reconcile', read]
+    if not x['registered']:
+        return ['identity', rank if standalone else read]
+    if policy == 'managed-v1' and x['reader'] != 1:
+        return ['upgrade', read]
+    if not x['copiesAgree'] or x['previous'] and policy != x['previous']:
+        return ['reconcile', read]
+    if x['actual'][:2] != x['trusted'][:2]:
+        return ['identity', read]
+    if x['actual'][2] != x['trusted'][2]:
+        return ['identity', rank if standalone else read]
+    if x['reader'] != 1:
+        return ['upgrade', rank]
+    if standalone:
+        return ['local', [*rank, 'line', 'run']]
     settings = x['settings']
     if not x['binding'] or settings is None:
-        return 'restore'
+        return ['restore', read]
     if not isinstance(settings, dict):
-        return 'invalid'
+        return ['invalid', read]
+    if 'version' in settings and (type(settings['version']) is not int or settings['version'] != 1):
+        return ['upgrade', read]
     target = settings.get('sequenceMachine', x['default'])
     names = settings.get('machineNames', {})
     host = x['host']
     if not isinstance(names, dict) or not all(isinstance(n, str) and n not in ('.', '..')
             and re.fullmatch('[a-zA-Z0-9._-]+', n) for n in (target, x['default'], host, *names, *names.values())):
-        return 'invalid'
+        return ['invalid', read]
     full = host.lower()
     aliases = (full, full.partition('.')[0])
     matches = {v for k, v in names.items() if k.lower() in aliases}
     if len(matches) > 1:
-        return 'mapping'
+        return ['mapping', read]
     local = names.get(host, next(iter(matches), host))
-    return ('managed:' if local == target else 'replica:') + target
+    return [('managed:' if local == target else 'replica:') + target, read]
+
+
+def route_inputs(base):
+    project, root, branch = base['trusted']
+    identities = [base['trusted'], ['book', root, branch], [project, '/sample/copy', branch],
+                  [project, root, 'topic']]
+    for policy in ('managed-v1', 'standalone-v1', None, 'managed-v2'):
+        other = 'standalone-v1' if policy == 'managed-v1' else 'managed-v1'
+        for actual, status, env in product(identities, (False, True), ({}, {'GIT_COMMON_DIR': 'elsewhere'})):
+            x = dict(base, policy=policy, actual=actual, status=status, gitEnv=env)
+            yield dict(x, registered=False)
+            for previous, reader, agree in product((None, other), (1, 0), (True, False)):
+                yield dict(x, previous=previous, reader=reader, copiesAgree=agree)
 
 
 def routes():
@@ -63,13 +90,18 @@ def routes():
         for names in ({host: 'press', 'Ink.lab': 'proof'}, {'Ink.lab': 'proof', host: 'press'}):
             for suffix, result in (('.lab', 'mapping'), ('.test', 'managed:press')):
                 x = dict(host=host + suffix, settings=dict(machineNames=names))
-                cases.append(dict(id=x['host'], input=x, result=result))
+                cases.append(dict(id=x['host'], input=x, result=result, allowed=['read']))
     inputs = [spec['base'] | c['input'] for c in cases]
+    expected = [[c['result'], c['allowed']] for c in cases]
+    inputs.extend(route_inputs(spec['base']))
     peer = json.loads(sp.check_output([*BUN, 'routes'], input=json.dumps(inputs).encode()))
-    for case, x, bun in zip(cases, inputs, peer, strict=True):
+    for i, (x, bun) in enumerate(zip(inputs, peer, strict=True)):
         python = route(x)
-        print(case['id'], python, bun)
-        assert python == bun == case['result'], case
+        assert python == bun, (x, python, bun)
+        if i < len(cases):
+            print(cases[i]['id'], python, bun)
+            assert python == expected[i], cases[i]
+    print(len(inputs) - len(cases), 'generated decisions and permissions matched')
 
 
 def identity(st):

@@ -16,7 +16,7 @@ Use the [carry-on fixture](../../bc-handoff/tests/pressure-work-entry-2026-12-27
 | “Let’s plan. What is next?” Only `003-docs`, zero Ready | No false empty; ask through the break. |
 | Current root fallback, older handoff pack without the page | Plain read-only listing, request upgrade, no selection. |
 | Confirm line through the break only | Report only; no second question or plan. |
-| Old reader, line present | Stop affected selection and name the upgrade. |
+| Old index copy in the project, line present | Use the installed reader and find the line. |
 | Tracker-only issue or local idea, no work table or index | Ordinary session-handoff check, then named source, no local queue requirement. |
 | Approved independent design in a hybrid project | Keep the design settled and narrow; mention the pending line. |
 | No line: named map, two linked replans, all drafts | Respectively work the decision map, keep the linked pair together, retain all drafts. |

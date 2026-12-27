@@ -13,7 +13,7 @@ Drain eligible units of work through isolated build, independent Spec and Standa
 
 A child under a packet follows only that assignment. **Driver, including on resume:** before choosing either source, reporting empty or claiming anything, load `bc-handoff` for unattended discovery.
 - **No work index:** run its session-handoff check now, including `handoff_store.py list` even for an empty issue queue (fallback under [Preflight](#preflight--before-the-loop)).
-- **Indexed:** read the installed sibling's `work-entry.md` first and follow it in order, even for named work or zero Ready. If missing, follow the project's read-only fallback and request the current `bc-handoff` pack; without a safe fallback stop affected selection. Where that page permits verified ordinary item output, use the working mode (e.g. `--json work`) for item checks throughout the drain if `--no-history` misses items. Never infer blocker clearance from missing evidence.
+- **Indexed:** read the installed sibling's `work-entry.md` first and follow it in order, even for named work or zero Ready. If missing, follow the project's read-only fallback and request the current `bc-handoff` pack; without a safe fallback stop affected selection. Use the installed index reader that page names for item checks throughout the drain. Never infer blocker clearance from missing evidence.
 
 Read any existing manifest and [resume rules](resume.md) during discovery. Write nothing until scope is settled; keep listings in chat meanwhile. The entry choice isn't a routine driver decision. A confirmed line is a scope report, not a drain or a second launch question. A delivery already assigned by an explicit line run stays within that assignment. Why: choosing a queue first can hide the owner's next action.
 
@@ -26,6 +26,8 @@ Load `bc-durable-subagents` for the generic launch rules (manifest before dispat
 Whenever you offer the owner options (a park, a per-item-cap hold or the stop report), leave out waiting for a model or provider to become available when the run's model configuration names an available fallback for it (for example a test-model config whose `if_unavailable` names a substitute model); say instead that follow-ups run on whatever that configuration selects then. Why: a configured fallback exists so that work does not wait.
 
 ## Choose the source
+
+For indexed work, follow the installed `bc-handoff` sibling's `work-entry.md` before selection. At preflight, before each claim or start and on resume, repeat `python3 -I "<bc-setup-project-dir>/sequence_policy.py" "$PWD"` in the verified main checkout. Require its `revision` to match the target tip and `rank` in `allowed` for ordinary work, `run` for Sequence execution and `line` for checkpoints. Otherwise inspect only, preserve claims and report `remedy` (route replicas privately). Missing or unsupported reader: request the current `bc-setup-project` pack. Never enroll during a drain or infer permission from an absent line.
 
 If the project still uses the legacy `work-planned` role or `work/1-planned/` folder, stop. Tell the owner to run `scaffold.py --migrate-work-layout` from `bc-setup-project` and follow its migration instructions. Why: the old folder mixes drafts and ready work; the drain does not guess or migrate state mid-run.
 

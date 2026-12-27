@@ -32,6 +32,7 @@ def git(root, *args):
 @pytest.fixture
 def project(tmp_path, monkeypatch):
     monkeypatch.setenv('GIT_CONFIG_GLOBAL', str(tmp_path / 'gitconfig'))
+    monkeypatch.delenv('GIT_CONFIG_COUNT', raising=False)
     root = tmp_path / 'project'
     (root / 'work').mkdir(parents=True)
     (root / '.bc-agent/scripts').mkdir(parents=True)
@@ -39,7 +40,13 @@ def project(tmp_path, monkeypatch):
     shutil.copy(CONCEPTS / 'bc-setup-project/body/work_index.py', root / '.bc-agent/scripts')
     (root / 'work/sequence.md').write_bytes(document([TASK, BREAK], '\r\n'))
     git(root, 'init', '-q', '-b', 'main')
-    git(root, 'commit', '--allow-empty', '-qm', 'fixture')
+    (root / 'AGENTS.md').write_text('Sequence coordination: standalone-v1\n')
+    git(root, 'add', 'AGENTS.md')
+    git(root, 'commit', '-qm', 'fixture')
+    evidence = root / '.git/bc-drain/checkout.json'
+    evidence.parent.mkdir()
+    evidence.write_text(json.dumps(dict(version=1, project=git(root, 'rev-parse', 'HEAD').decode().strip(),
+                                        main=str(root), branch='main', policy='standalone-v1')))
     return root
 
 
@@ -111,11 +118,24 @@ def test_edit_while_pinned_and_breaks(project, suffix):
     assert save(project)['current']['id'] == 'added'
 
 
-def refused(root, match, **values):
+def installed_client(root):
+    # Supply a test pack for protocol variations; a project file cannot extend the reader.
+    skills = root.parent / 'skills'
+    setup = skills / 'bc-setup-project'
+    helper = skills / 'bc-continue-work-sequence/checkpoint.py'
+    setup.mkdir(parents=True, exist_ok=True)
+    helper.parent.mkdir(exist_ok=True)
+    shutil.copy(SCRIPT, helper)
+    shutil.copy(CONCEPTS / 'bc-setup-project/body/sequence_policy.py', setup)
+    shutil.copytree(root / '.bc-agent/scripts', setup, dirs_exist_ok=True)
+    return runpy.run_path(str(helper))['checkpoint']
+
+
+def refused(root, match, client=checkpoint, **values):
     path = root / 'work/sequence.md'
     original = path.read_bytes()
     with pytest.raises(ValueError, match=match):
-        checkpoint(root, request(root, **values))
+        client(root, request(root, **values))
     assert path.read_bytes() == original
 
 
@@ -253,6 +273,7 @@ def test_refuse_other_checkout_and_untrusted_history(project):
     clone = project.parent / 'clone'
     git(project, 'clone', '-q', str(project), str(clone))
     refused(clone, 'authoritative', main=str(project))
+    refused(clone, 'setup')
     git(project, 'switch', '-qc', 'other')
     refused(project, 'branch')
     git(project, 'switch', '-q', 'main')
@@ -407,20 +428,20 @@ def test_source_and_lock_refusals(project):
     save(project)
     path.write_bytes(path.read_bytes().replace(b'Read handoffs', b'Different task', 1))
     stops('conflict')
-    script = project / '.bc-agent/scripts/work_index.py'
+    client = installed_client(project)
+    script = project.parent / 'skills/bc-setup-project/work_index.py'
     script.write_text('print("{}")')
-    stops('unsupported reader')
+    refused(project, 'unsupported reader', client=client)
     assert not lock.exists()
 
 
 def test_noop_resume_verifies_candidate_support(project):
     save(project)
-    args = request(project, action='resume', owner='same-run', effect='outstanding')
-    script = project / '.bc-agent/scripts/work_index.py'
+    client = installed_client(project)
+    script = project.parent / 'skills/bc-setup-project/work_index.py'
     # Old reader ignores candidate bytes; it cannot safely support continuation.
     script.write_text('print(' + repr(json.dumps({'sequence': reader(project)})) + ')')
-    result = cli(project, args)
-    assert result.returncode == 1 and 'reader' in result.stderr
+    refused(project, 'reader', client=client, action='resume', owner='same-run', effect='outstanding')
 
 
 def test_progress_only_and_protected_drift(project):
@@ -674,7 +695,7 @@ def test_qualified_wait_reopened_and_older_reader(project, monkeypatch):
         legacy = json.loads(json.dumps(old))
         del legacy['items'][0][field]
         script.write_text('print(' + repr(json.dumps(legacy)) + ')')
-        refused(project, 'schema:1000-api.*upgrade', **values)
+        refused(project, 'schema:1000-api.*upgrade', client=installed_client(project), **values)
 
 
 @pytest.mark.parametrize('folder', [None, '1-shelved', '1-drafts', '1-ready', '2-active', '3-done/2026-12', '4-dropped/2026-12'])
@@ -751,7 +772,7 @@ if '--sequence-stdin' in sys.argv:
     (ready / '002-new.md').write_bytes((ready / '012-intro.md').read_bytes())
 runpy.run_path(str(Path(__file__).with_name("reader.py")), run_name="__main__")
 """)
-    refused(project, 'batch changed', items=NAMES, members=members)
+    refused(project, 'batch changed', client=installed_client(project), items=NAMES, members=members)
 
 
 def test_exact_names_and_item_header(project):
@@ -796,7 +817,7 @@ if 'sequence' in data:
     data['format_version'] = 4
 print(json.dumps(data))
 """)
-    refused(project, 'unsupported work data', items=[INTRO], members={INTRO: proof})
+    refused(project, 'unsupported work data', client=installed_client(project), items=[INTRO], members={INTRO: proof})
 
 
 def test_ambiguous_planning_effect_and_competing_writer(project):
@@ -963,3 +984,122 @@ def test_interrupted_action_rechecks_source_effect_and_release(project):
     assert response['sequence']['progress']['stop'] is None
     done = save(project, **dict(RECOVER, reason='Verified fix one'), binding=binding)
     assert done['completed'][-1] == dict(pin, outcome='Verified fix one')
+
+
+@pytest.mark.parametrize('change', ['replaced', 'missing', 'symlink', 'ignores-candidate'])
+def test_unsupported_project_reader_never_runs(project, change):
+    args = request(project)
+    script = project / '.bc-agent/scripts/work_index.py'
+    data = {'sequence': reader(project)} if change == 'ignores-candidate' else {}
+    script.unlink()
+    if change == 'symlink':
+        script.symlink_to(CONCEPTS / 'bc-setup-project/body/work_index.py')
+    elif change != 'missing':
+        script.write_text('open("executed", "w").close()\nprint(' + repr(json.dumps(data)) + ')')
+    result = cli(project, args)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)['sequence']['progress']['current']
+    assert not (project / 'executed').exists()
+    assert not (project / 'work/sequence.md.lock').exists()
+
+
+@pytest.mark.parametrize('defect', ['missing', 'old', 'symlink'])
+def test_requires_current_installed_policy(project, defect):
+    client = installed_client(project)
+    script = project.parent / 'skills/bc-setup-project/sequence_policy.py'
+    script.unlink()
+    if defect == 'old':
+        script.write_text('VERSION = 0\ndef resolve(root): return dict(allowed=["line"], remedy="")')
+    elif defect == 'symlink':
+        script.symlink_to(CONCEPTS / 'bc-setup-project/body/sequence_policy.py')
+    # Neither a project copy nor a stale helper's optimistic answer is a fallback.
+    shutil.copy(CONCEPTS / 'bc-setup-project/body/sequence_policy.py', project / '.bc-agent/scripts')
+    refused(project, 'install.*bc-setup-project', client=client)
+
+
+@pytest.mark.parametrize('action,change', [
+    *[(action, 'registration') for action in ('next', 'resume', 'complete', 'blocked', 'decision')],
+    *[('resume', change) for change in ('marker', 'branch', 'symlink', 'pack', 'both', 'policy', 'git', 'work', 'anchor')],
+])
+def test_policy_rechecked_after_candidate(project, monkeypatch, action, change):
+    client = installed_client(project)
+    if action != 'next':
+        save(project)
+    git(project, 'commit', '--allow-empty', '-qm', 'later tip')
+    args = request(project, action=action, owner='same-run', reason='log',
+                   effect='complete' if action == 'complete' else 'outstanding')
+    path = project / 'work/sequence.md'
+    original = path.read_bytes()
+    pack = project.parent / 'skills/bc-setup-project'
+    record = project / '.git/bc-drain/checkout.json'
+    run = subprocess.check_output
+
+    def race(cmd, **kwargs):
+        result = run(cmd, **kwargs)
+        if '--sequence-stdin' in cmd:
+            if change == 'registration':
+                record.unlink()
+            elif change == 'marker':
+                (project / 'AGENTS.md').write_text('Sequence coordination: managed-v1\n')
+                git(project, 'commit', '-qam', 'changed enrollment')
+            elif change == 'branch':
+                git(project, 'switch', '-qc', 'topic')
+            elif change == 'symlink':
+                (pack / 'work_index.py').unlink()
+                (pack / 'work_index.py').symlink_to(project / '.bc-agent/scripts/work_index.py')
+            elif change == 'pack':
+                (pack / 'work_index.py').unlink()
+            elif change == 'both':
+                (pack / 'work_index.py').write_text('print("{}")')
+                shutil.copy(pack / 'work_index.py', project / '.bc-agent/scripts')
+            elif change == 'policy':
+                (pack / 'sequence_policy.py').unlink()
+            elif change == 'git':
+                monkeypatch.setenv('GIT_INDEX_FILE', 'other')
+            elif change == 'work':
+                path.parent.rename(project / 'moved')
+                path.parent.symlink_to(project / 'moved')
+            else:
+                value = json.loads(record.read_text())
+                value['project'] = git(project, 'rev-parse', 'HEAD').decode().strip()
+                record.write_text(json.dumps(value))
+        return result
+
+    monkeypatch.setattr(subprocess, 'check_output', race)
+    with pytest.raises(ValueError):
+        client(project, args)
+    assert path.read_bytes() == original and list(path.parent.iterdir()) == [path]
+
+
+@pytest.mark.parametrize('action', ['next', 'resume', 'complete', 'blocked', 'decision'])
+def test_managed_refusal_precedes_lock_even_with_attestations(project, monkeypatch, action):
+    if action != 'next':
+        save(project)
+    args = request(project, action=action, owner='same-run', reason='log',
+                   effect='complete' if action == 'complete' else 'outstanding')
+    (project / 'AGENTS.md').write_text('Sequence coordination: managed-v1\n')
+    git(project, 'commit', '-qam', 'managed')
+    record = project / '.git/bc-drain/checkout.json'
+    data = json.loads(record.read_text())
+    data.update(project=git(project, 'rev-parse', 'HEAD').decode().strip(), policy='managed-v1', copiesAgree=True)
+    record.write_text(json.dumps(data))
+    monkeypatch.setenv('XDG_CONFIG_HOME', str(project.parent))
+    path = project / 'work/sequence.md'
+    original = path.read_bytes()
+    lock = path.with_suffix('.md.lock')
+    lock.write_bytes(b'other writer')
+    with pytest.raises(ValueError, match='Restore the shared settings binding'):
+        checkpoint(project, args)
+    result = cli(project, args)
+    assert result.returncode == 1 and 'Restore the shared settings binding' in result.stderr
+    assert lock.read_bytes() == b'other writer' and path.read_bytes() == original
+
+
+def test_alias_uses_installed_pack_not_launch_directory(project):
+    installed_client(project)
+    alias = project.parent / 'alias'
+    alias.symlink_to(project.parent / 'skills/bc-continue-work-sequence', target_is_directory=True)
+    result = subprocess.run([sys.executable, '-I', alias / 'checkpoint.py', project],
+                            input=json.dumps(request(project)), capture_output=True, text=True, cwd=project)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout)['sequence'] == reader(project)

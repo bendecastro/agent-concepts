@@ -28,8 +28,12 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/pickup.md](body/pickup.md#brief)
 
 - depends on `bc-setup-project`'s contract — required, when resolving project roles, listing handoffs or checking indexed work.
-  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and indexed discovery relies on work_index.py JSON item paths, ranks, qualified dependency witnesses and Sequence output. The root Session handoffs first line routes indexed projects to work-entry.md and vaults to the session-handoff check, with a plain listing when the corresponding instructions are missing.
+  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and indexed discovery relies on work_index.py JSON item paths, ranks, qualified dependency witnesses and Sequence output. The root Session handoffs first line routes indexed projects to work-entry.md and vaults to the session-handoff check, with a plain listing when the corresponding instructions are missing. The installed policy reader separates ordinary rank from line authority.
   Source: [CONCEPT.md](CONCEPT.md)
+
+- loads `bc-setup-project` — optional, when checking indexed work authority.
+  Uses the installed Sequence policy reader before acting on indexed work.
+  Source: [body/work-entry.md](body/work-entry.md)
 
 ## Incoming
 

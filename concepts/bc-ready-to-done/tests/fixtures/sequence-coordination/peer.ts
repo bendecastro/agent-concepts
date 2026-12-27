@@ -29,22 +29,31 @@ appendFileSync('wins', action + '\n');
 if (action === 'child') Bun.spawn(['sleep', '2'], {stdout:'ignore', stderr:'ignore'}).unref();
 barrier('held');
 
-function route(x: any): string {
-  if (x.reader !== 1) return 'upgrade';
-  if (!x.copiesAgree || (x.previous && x.previous !== x.policy)) return 'reconcile';
-  if (x.policy === null) return 'setup';
-  if (JSON.stringify(x.actual) !== JSON.stringify(x.trusted) || Object.keys(x.gitEnv).length) return 'identity';
-  if (x.policy === 'standalone-v1') return 'local';
-  if (x.policy !== 'managed-v1') return 'reconcile';
-  if (!x.binding || x.settings === null) return 'restore';
+function route(x: any): [string, string[]] {
+  const standalone = x.policy === 'standalone-v1';
+  const read = ['read'];
+  const rank = ['read', 'rank'];
+  if (Object.keys(x.gitEnv).length) return ['identity', read];
+  if (x.policy === null) return x.registered || x.status ? ['reconcile', read] : ['setup', rank];
+  if ((!standalone && x.policy !== 'managed-v1') || (standalone && x.status)) return ['reconcile', read];
+  if (!x.registered) return ['identity', standalone ? rank : read];
+  if (x.policy === 'managed-v1' && x.reader !== 1) return ['upgrade', read];
+  if (!x.copiesAgree || (x.previous && x.previous !== x.policy)) return ['reconcile', read];
+  if (x.actual[0] !== x.trusted[0] || x.actual[1] !== x.trusted[1]) return ['identity', read];
+  if (x.actual[2] !== x.trusted[2]) return ['identity', standalone ? rank : read];
+  if (x.reader !== 1) return ['upgrade', rank];
+  if (standalone) return ['local', [...rank, 'line', 'run']];
+  if (!x.binding || x.settings === null) return ['restore', read];
   const object = (s: any) => s && typeof s === 'object' && !Array.isArray(s);
   const name = (s: any) => typeof s === 'string' && /^[a-zA-Z0-9._-]+$/.test(s) && s !== '.' && s !== '..';
+  if (!object(x.settings)) return ['invalid', read];
+  if ('version' in x.settings && x.settings.version !== 1) return ['upgrade', read];
   const {machineNames: names = {}, sequenceMachine: target = x.default} = x.settings;
-  if (!object(x.settings) || !object(names) || ![x.host, x.default, target, ...Object.entries(names).flat()].every(name)) return 'invalid';
+  if (!object(names) || ![x.host, x.default, target, ...Object.entries(names).flat()].every(name)) return ['invalid', read];
   const full = x.host.toLowerCase();
   const aliases = [full, full.split('.')[0]];
   const matches = Object.keys(names).filter(k => aliases.includes(k.toLowerCase())).map(k => names[k]);
-  if (new Set(matches).size > 1) return 'mapping';
+  if (new Set(matches).size > 1) return ['mapping', read];
   const local = Object.hasOwn(names, x.host) ? names[x.host] : matches[0] ?? x.host;
-  return (local === target ? 'managed:' : 'replica:') + target;
+  return [(local === target ? 'managed:' : 'replica:') + target, read];
 }

@@ -86,6 +86,7 @@ same meaning.
 - **orchestrator** — a skill the owner starts that runs a sequence of other skills, such as bc-draft-to-ready or bc-ready-to-done.
 - **council** — a group of read-only advisors whose findings the parent weighs.
 - **advisor** — one member of a council: a read-only subagent, ideally on its own model, whose profile name starts with `council-` (bc-council-mode).
+- **Sequence coordination** — the project’s choice at `HEAD` between a single local writer (standalone) and shared routing (managed). [Checkout registration](concepts/bc-setup-project/body/work-data.md#sequence-coordination) identifies the approved copy separately.
 - **checkout** — a local copy of a repository on your machine.
 - **symlink** — a shortcut to a file or folder; deploying links each skill's `body/` into an agent's skills folder this way.
 - **worktree** — a separate checkout of the repository where a worker makes changes without touching the main one.

@@ -116,7 +116,8 @@
     ],
     "bc-grilling": [],
     "bc-handoff": [
-      "bc-domain-modeling"
+      "bc-domain-modeling",
+      "bc-setup-project"
     ],
     "bc-idea-to-draft": [
       "bc-domain-modeling"
@@ -171,6 +172,7 @@
       "bc-plan-slicing",
       "bc-prd-drafting",
       "bc-safe-runs",
+      "bc-setup-project",
       "bc-tdd"
     ],
     "bc-research": [],

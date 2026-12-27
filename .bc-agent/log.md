@@ -4170,3 +4170,6 @@ Route indexed drains through read-only discovery and retain the settled scope on
 
 ## [2026-12-27] implement | The saved line is checked before choosing work
 Closed 382-breaks-never-hide-work and 383-agents-ask-about-the-line after the full gate. 384-one-machine-runs-the-line is deferred at its review limit and waits for an owner answer; 385-agents-run-the-line waits for it.
+## [2026-12-27] implement | Sequence authority belongs to the reviewed checkout
+Setup separates the owner’s marker commit from local registration. The reader checks the current setting and local evidence, not past settings. Managed writes remain disabled.
+[Paired trials](../concepts/bc-setup-project/tests/pressure-sequence-coordination.md) covered enrollment, refresh, a replica without its binding and an offline atlas. The continuation skill remains undeployed.
