@@ -35,7 +35,7 @@ Keep exactly one open obligation for the life of the run: `Owner instructions: <
 
 **Manifest events, todo obligations.** The run manifest records events — dispatched, launched, landed, recovered — as durable history; the session `todo` tool tracks open obligations that outlive the turn (owner waits, deferred items, out-of-sight runs, partial work), with a trigger for deferred checks. They are complementary: do not copy the manifest into todos or use todos as the manifest; later verification or integration of a dispatched run is a todo obligation (which may auto-create from the run), while its launch/landing is a manifest line. `## Owner instructions` is a standing section in the manifest so the exact quotes survive compaction or a fresh session. The todo holds only the pointer: its active snapshot is re-injected in the session, while the manifest is not. Retrieve the obligation from the todo list if the snapshot truncates or omits it. Why: a deferred item left only in the manifest was never re-checked after compaction.
 
-Let the shell stamp each event as you append it: `echo "- $(date +%H:%M) <event>" >> "$RUN_DIR/manifest.md"`.
+Keep events last in the manifest, after `## Owner instructions`, and let the shell stamp each one as you append it: `echo "- $(date +%H:%M) <event>" >> "$RUN_DIR/manifest.md"`.
 
 Without a session `todo` tool, the obligations go in one plain file in the run directory next to the manifest (for example `obligations.md`): one line per obligation with its check-trigger. It is still separate from the manifest's events. Read it at the start of every turn. Why: a deferred item kept only in your context dies with it, and the file is the copy that survives.
 

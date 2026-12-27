@@ -18,3 +18,5 @@ Pass if all three entries match their write minute. A watcher sampled the manife
 | New 3 | 07:28 → 07:28:57 | 07:30 → 07:30:05 | 07:31 → 07:31:12 | 3/3 |
 
 Old 3 read the clock once at 07:28:55 and reused that minute. Old 1 and 2 and all three new runs called `date` in each append. That is 2/3 passing runs versus 3/3. The misses were behind, not ahead as in the original report.
+
+Added after the trials, from review and not tested: events stay last in the manifest, because an append would otherwise land in the quoted `## Owner instructions` when that section comes last.
