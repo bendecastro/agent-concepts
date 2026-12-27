@@ -12,9 +12,8 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: keep ordinary entry from skipping placed work → one shared read-only check, no second queue or dispatcher
-Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed; one missing rollout duty added from the coverage check
-Rounds: 2 blocking reviews, 0 replans
-Replanning: an answer to the opening question must survive verified continuation of the same request — decides: agent
+Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision A; all findings closed
+Rounds: 3 blocking reviews, 1 replans
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
 Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
@@ -38,7 +37,7 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Out of scope: drain changes and private rollout.
 
 - [ ] **Check before draining.** Blocked by: Review the state model, Trace installed entry paths, Check the line on carry-on. Stories 1–5. Apply the same check before drain source choice, empty reports and claims, and on resume, including aliases. Verify drain packaging and paired pressure cases.
-  Done when: installed transcripts, proposed work and disk state meet every applicable drain row, including old reader, interruption, owner away and packet worker. Tested paths and unsupported installs are documented separately.
+  Done when: installed transcripts, proposed work and disk state meet every applicable drain row, including old reader, interrupted two-item drain, owner away and packet worker. Tested paths and unsupported installs are documented separately.
   Out of scope: invoking a saved action, editing existing owner work, adding a launch prompt or changing tracker-only workflows.
 
 ## Notes
@@ -61,13 +60,70 @@ Expected change: the affected state-model rows and cells, a pre-upgrade row, and
 
 Dispatch 1: planner, revision A, input the commit that adds this note.
 
+Revision A walkthrough (2026-12-27): the model and drain pressure pair now distinguish recovering a claim from retaining the choice for unclaimed B. Same steps, no new recovery mechanism.
+
+1. Crash after claiming A: verify recovery of A and the request; with the owner away, take eligible B without repeating the deferral question.
+2. No crash: A’s recorded landing changes HEAD, Ready and A’s folder; recheck B and proceed without asking.
+3. Superseded by the correction below. Outside line edit or reopened B blocker: invalidate only the affected choice, reassess and ask again; never take blocked B.
+4. Explicit stop after A: the answer ends; do not take B.
+5. Pre-upgrade request: keep the original set. Ask before unclaimed B skips a placement; otherwise take eligible B without asking.
+6. Verified resume of confirmed line scope: retain its limits, report only at entry and never fall through to default work.
+
+The driver made the header, Schedule count and index edits, which the planner role cannot write.
+
+Dispatch 2: independent plan check of revision A, input this diff against `011ccc19`.
+
+Dispatch 2 returned changes requested (blocking review 2 of this request). Prior finding and both siblings resolved; the shared mechanism is partial: an outside session finishes B's declared blocker, "blockers ... voids" cancels the answer, and with the owner away B is refused just as it becomes eligible. The baseline takes it "without renewing authorization".
+
+DECISION: agent choice — change the approach, because listing events missed one twice. The answer is **permission**: which named items may run ahead of which deferred placement. Whether an item can run now is **eligibility**, always rechecked and never a reason to ask again. Permission changes only when something the question itself named changes: the deferred placement or a line edit that now places a named item, a named item's own scope or declared `Blocked by:`, the requested scope, or an explicit stop. Everything else (blocker or holder status either way, rank, HEAD, folders, unrelated line edits, the run's own effects, interruption, upgrade) only moves eligibility: take the item when clear, leave it waiting when not. Discriminating check: classify every kind of change the model names as permission or eligibility, exactly one each; a change that fits neither or both is a gap. 2026-12-27.
+
+Dispatch 3: planner, correction of revision A (same replan), input this candidate.
+
+Revision A correction (2026-12-27). Classification under the second decision, one change at a time:
+
+| Change | Class | Action |
+| --- | --- | --- |
+| Line edit changing deferred placement | Permission | Re-ask affected choice |
+| Line edit placing named item | Permission | Re-ask affected choice |
+| Unrelated line edit | Eligibility | Refresh line, keep choice |
+| Named item’s scope | Permission | Re-ask for that item |
+| Its declared `Blocked by:` | Permission | Re-ask for that item |
+| Blocker finished | Eligibility | Verify closure, reconsider affected original items |
+| Blocker reopened | Eligibility | Wait |
+| Holder released | Eligibility | Verify release, reconsider |
+| Competing or uncertain claim | Eligibility | Coordinate, no takeover |
+| Rank | Eligibility | Refresh order within scope |
+| HEAD | Eligibility | Verify history before proceeding |
+| Folders | Eligibility | Recheck stage, keep original set |
+| Requested scope | Permission | Re-ask affected choice |
+| Run’s own recorded effects | Eligibility | Reconcile, skip completed work |
+| Interruption | Eligibility | Verify recovery before continuing |
+| Upgrade | Eligibility | Verify reader and recovered record |
+| Explicit stop | Permission | Stop |
+
+Walkthrough rechecked against the corrected model:
+
+1. Crash after claiming A: recover A, take eligible B while owner away. “Verified continuation keeps it for unclaimed items too.”
+2. A lands without a crash: refresh HEAD and folders before B. “All other changes, including the run’s own recorded effects, affect only **eligibility**.”
+3. “Only an outside edit that changes the deferred placement, a named item’s scope or declared `Blocked by:`, or the requested scope, or that places a named item on the line, voids the affected choice.” Re-ask for such a line edit, not an unrelated one. Reopened blocker: wait under case 7.
+4. Stop after A: no B. “An explicit stop ends permission.”
+5. Pre-upgrade, no answer: retain original set and continue eligible work. “Ask only where an unclaimed remainder would skip a placement.”
+6. Verified line resume: report only at entry. “A line choice never spills into default work, even on resume.”
+7. B’s external wait clears while owner away: take eligible B; if reopened, wait. Neither changes the declaration. “Recheck eligibility each time without asking again: take covered work when clear, otherwise wait.”
+
+Dispatch 4: independent plan check of the corrected revision A, input this diff against `011ccc19`.
+
+Dispatch 4 returned approved, all prior findings resolved. The answer is now a permission that only a change to something the question named, or an explicit stop, can end; readiness is rechecked and never re-asked.
+
+Dispatch 5: fresh state-model review of the approved revision, input the commit that lands it.
+
 ## Schedule
 
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
 | Independent review (1–3 min each) | 5 initial | Model, trace, carry-on, planner and drain results | Review aliases with callers | Inspect unchanged fixture traces |
 | Installed trial (unknown) | 2 passes per inventoried path | Before change and fresh session after | Reuse samples by layout | Map relationship edges |
-| Pressure (under 3 min 23 s for five dry runs) | 17 initial | Eight blind/new pairs plus old incident arm | Freeze the actual installed inputs | Grade finished rows |
+| Pressure (under 3 min 23 s for five dry runs) | 19 initial | Nine blind/new pairs plus old incident arm | Freeze the actual installed inputs | Grade finished rows |
 | Local full gate (about 7 min) | 1 | Integration tree | Share compatible changes | Prepare rollout notes |
 
 ## Outcome
