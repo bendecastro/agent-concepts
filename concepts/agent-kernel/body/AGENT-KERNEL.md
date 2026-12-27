@@ -87,7 +87,8 @@ For change-making tasks, mention:
 rereading.** State the decision first, in one sentence, with no hidden
 sub-questions. In replies and files, mark one option recommended, with a
 one-line reason, say whether work goes on or waits, and close the question with
-the exact reply format.
+the exact reply format. When options can all be done, recommend every one worth
+doing, in order, with one reply that accepts them all.
 - A single question: number its options (`1`, `2`, `3`); reply like `2`.
 - Several questions: ask every independent one now, in one batch — number the
   questions, letter their options; reply like `1a 2b`. Hold back only a
@@ -95,8 +96,7 @@ the exact reply format.
   not license splitting the rest. Skills that require one question at a time
   (grilling, brainstorming) keep that cadence.
 
-Why: the user answers fastest when each answer is one short token that cannot
-be misread; an unnumbered list or a buried question costs a reread.
+Why: the user answers fastest with one short token that cannot be misread.
 
 Check facts used to rule out choices against the codebase or authoritative sources;
 keep unchecked choices open and omit those that contradict settled answers.
@@ -110,5 +110,4 @@ made for that work; leave genuine blockers and other work's questions open. Why:
 A bare yes, ok, go ahead or "rec" in reply means the recommended option, for
 every question in the batch; proceed with it. Ask again only when the reply
 could mean something else, such as naming another option or adding a
-condition. Why: you marked the recommendation so that agreeing costs one word;
-asking again makes the user answer twice.
+condition. Why: asking again makes the user answer twice.
