@@ -15,6 +15,7 @@ Weight: keep ordinary entry from skipping placed work → one shared read-only c
 Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed; one missing rollout duty added from the coverage check
 Rounds: 1 blocking reviews, 0 replans
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
+Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
