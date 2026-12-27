@@ -16,7 +16,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - depends on `bc-draft-to-ready`'s contract — required, when a planning session meets a waiting session handoff.
-  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning gets list-and-choose instead of a pickup.
+  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning uses read-only discovery on indexed projects and list-and-choose elsewhere.
   Source: [body/pickup.md](body/pickup.md#unattended-reads)
 
 - depends on `bc-ready-to-done`'s contract — required, when a drain reads a session handoff.
@@ -37,9 +37,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   work-entry.md owns read-only discovery and the single scope choice before selection.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md)
 
-- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when the start of a planning session no other session launched.
-  bc-handoff owns the session-handoff check: list-and-choose with the owner present, unattended reads without. The same fallback as the drain applies when the check is missing.
-  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#choose-the-mode-first)
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when choosing planning work outside a packet or an already selected continuation batch.
+  Use work-entry.md before mode choice or survey on indexed projects, the session-handoff check elsewhere. Keep unattended rechecks and the project fallback for missing support.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#before-choosing-work)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when the preflight, each unit's start or resume, and closeout.
   bc-handoff owns the session-handoff check and the unattended reads rules. The drain names its own moments and records; without that check it uses the project line's plain listing or reports that none was made.

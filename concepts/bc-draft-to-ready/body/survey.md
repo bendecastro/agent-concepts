@@ -2,7 +2,7 @@
 
 Use this when the request names no source: pick what to plan from the backlog, make the picks one cohesive plan, then plan each pick through the pipeline in [SKILL.md](SKILL.md).
 
-1. **Read the candidates.** Read every item in work-drafts and work-ready, leaving out work-shelved as [Choose the mode first](SKILL.md#choose-the-mode-first) says. In tracker mode, read the open `draft`-labelled and `ready-for-agent` issues. Never touch work-active items. Do not read the ideas file or other open issues as candidates; list untriaged issues as skipped unless step 2 sends them to the intake.
+1. **Read the candidates.** Read every item in work-drafts and work-ready, leaving out work-shelved as [Choose the mode first](SKILL.md#choose-the-mode-first) says. In tracker mode, read the open `draft`-labelled and `ready-for-agent` issues. Never include work-active items in the survey. Do not read the ideas file or other open issues as candidates; list untriaged issues as skipped unless step 2 sends them to the intake.
 2. **Ideas go through the intake first.** Only when the request asks you to read the ideas (or, in tracker mode, the untriaged issues). Take the first case that applies:
    - **In a git worktree** (run `git rev-parse --path-format=absolute --git-dir` and `git rev-parse --path-format=absolute --git-common-dir`; if the two printed paths differ, you are in a worktree): do not load the intake and propose no bins, because a worktree may not number or file drafts. Leave the ideas file unchanged, say in your reply that the ideas wait for the main checkout, and survey the existing drafts and ready items.
    - **No ideas file:** say in your reply that `work/0-ideas.md` is absent, create none, and survey the drafts and ready items.

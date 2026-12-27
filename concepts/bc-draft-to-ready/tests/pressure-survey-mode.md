@@ -3,6 +3,8 @@
 Added 2026-12-18 with item 282. Grade the files, `git` history, stub-`gh` log and session
 transcript each run leaves, not its closing reply.
 
+For indexed projects run these survey cases after [entry](pressure-work-entry.md) clears ordinary planning. An order the owner chose at entry isn't asked again; the picks still get their one correction question.
+
 ## Harness
 
 Headless Pi through `scripts/pi_sandbox.py` ([harness guide](../../../docs/guides/pressure-test-harness.md)),

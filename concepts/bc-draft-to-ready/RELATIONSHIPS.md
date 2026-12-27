@@ -27,9 +27,9 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Step 1 grills by default when the owner is present, skipping a draft's Settled: answers and asking only its Open questions: and genuine gaps; drain handoffs, replans and away runs stay evidence-only, and skill handoffs ask only genuine gaps.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
-- loads `bc-handoff` — required, when the start of a planning session no other session launched.
-  bc-handoff owns the session-handoff check: list-and-choose with the owner present, unattended reads without. The same fallback as the drain applies when the check is missing.
-  Source: [body/SKILL.md](body/SKILL.md#choose-the-mode-first)
+- loads `bc-handoff` — required, when choosing planning work outside a packet or an already selected continuation batch.
+  Use work-entry.md before mode choice or survey on indexed projects, the session-handoff check elsewhere. Keep unattended rechecks and the project fallback for missing support.
+  Source: [body/SKILL.md](body/SKILL.md#before-choosing-work)
 
 - loads `bc-idea-to-draft` — optional, when survey mode, when the request asks to read the ideas, in the main checkout.
   The one exception to no nested orchestrators (owner, 2026-12-16): ideas enter as drafts through the intake's sort and light grill, the survey ends its turn on the intake's sort list and picks only drafts the owner confirmed. Step 1 then reads the intake's Settled: and Open questions: lines and grills only what is open.
@@ -68,7 +68,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Plan driver:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence. Map mode runs the project's work-index check with a map's move to work-done staged and commits the move only once the check passes.
+  Uses the project’s roles and reader contract for indexed discovery before selection. Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Plan driver:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence. Map mode runs the project's work-index check with a map's move to work-done staged and commits the move only once the check passes.
   Source: [CONCEPT.md](CONCEPT.md)
 
 - depends on `bc-tdd`'s contract — required.
@@ -122,7 +122,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-grilling/body/SKILL.md](../bc-grilling/body/SKILL.md)
 
 - incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when a planning session meets a waiting session handoff.
-  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning gets list-and-choose instead of a pickup.
+  Unattended planning settles what cannot be re-checked under that skill's absent-owner rules; attended planning uses read-only discovery on indexed projects and list-and-choose elsewhere.
   Source: [bc-handoff/body/pickup.md](../bc-handoff/body/pickup.md#unattended-reads)
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): hands off to this concept — optional, when after scaffolded filing when planning follows.

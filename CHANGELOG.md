@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Choosing the line confirms scope without starting it.
 - Indexed projects created by `bc-setup-project` now check the saved line before rank, without picking up handoffs or starting a run. Existing projects can [review the entry edit](concepts/bc-setup-project/body/MIGRATIONS.md#indexed-work-entry).
 - `bc-setup-project` explains how to write textless Sequence breaks and review notes on old breaks without losing work.
 

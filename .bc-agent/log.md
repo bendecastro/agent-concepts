@@ -4161,3 +4161,6 @@ Only the hostname can lose its domain. Both peers passed the corrected vectors o
 
 ## [2026-12-27] implement | indexed carry-on checks the saved line
 Generated and reviewed project instructions route through `bc-handoff` before rank without picking up handoffs. [Paired dry runs](../concepts/bc-handoff/tests/pressure-work-entry-2026-12-27.md) record the named-choice and Active-order corrections and Git metadata limits. The no-skill fallback held after revision; a vault still consulted indexed instructions despite the redirect.
+
+## [2026-12-27] implement | planning checks the saved line before selection
+`bc-draft-to-ready` uses the indexed entry check before mode choice, not for packet work. [Dry runs](../concepts/bc-draft-to-ready/tests/pressure-work-entry-results-2026-12-27.md) distinguished the distributed alias from a duplicate link and exposed early reads, an unnecessary order question and missed handoff listings. The shared entry page now lets independent named work go on without an order question and always runs the listing; repeats held except that a bare survey request still reads the drafts before asking.
