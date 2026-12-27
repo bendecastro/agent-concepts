@@ -38,6 +38,8 @@ In any command you type, also one that deletes nothing, use no zsh-only shorthan
 
 Every command or script that runs git in a throwaway repository (a test fixture, a bug repro, a practice copy) starts with `export GIT_CONFIG_GLOBAL=<scratch folder>/gitconfig`. Moving `HOME` is not enough. Why: when `XDG_CONFIG_HOME` still points at the real settings, `git config --global` overwrites them; a reviewer's script did this, and for 50 minutes commits in three projects carried a made-up name and email.
 
+Try a `git push`, or a wrapper or hook around it, only in a throwaway repository with a local bare remote, or with `--dry-run`. Why: a test push in a real project published another session's eight commits, which nobody had read first.
+
 ## Temporary safety copies
 
 When you save a temporary safety copy — for example, a pre-change backup or rescued evidence kept until a recovery is verified — write a `KEEP.md` alongside it with `Reason: <what it protects>` and `Keep until: YYYY-MM-DD` (when you expect to verify the change or recovery). Use an appropriate project-approved location outside disposable scratch. Keep lasting records in their proper home.

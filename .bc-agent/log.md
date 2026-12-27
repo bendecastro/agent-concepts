@@ -4140,3 +4140,6 @@ Four review skills recommended one finding where all could be done, and filing h
 
 ## [2026-12-27] implement | Stamp manifest events as they are written
 Added one shell append example to `bc-durable-subagents`. Two of three old runs and all three new runs matched the write minute throughout; one old run reused its first clock reading.
+
+## [2026-12-27] implement | bc-safe-runs: test pushes stay out of real projects
+A test push had published eight unread commits of another session. One sentence beside the throwaway-repository rule; reading check, as a one-sentence mechanical rule.
