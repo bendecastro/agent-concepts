@@ -323,6 +323,15 @@ def test_agent_extras_row_allows_declared_bc_agent_entries(tmp_path):
     assert findings(report, "role-path") == []
 
 
+def test_shelf_reader_record_is_allowed(tmp_path):
+    # bc-setup-project's shelf rules read this committed file by path.
+    root = scaffold(tmp_path / "p")
+    write(root / ".bc-agent/shelf-readers.md", "Shelf readers verified: v3\n")
+    code, report = lint(root)
+    assert findings(report, "agent-mechanics") == []
+    assert code == 0
+
+
 def test_session_handoffs_folder_is_allowed_while_another_extra_folder_is_not(tmp_path):
     root = scaffold(tmp_path / "p")
     write(root / ".bc-agent/handoffs/active/x.md", "# Handoff\n")

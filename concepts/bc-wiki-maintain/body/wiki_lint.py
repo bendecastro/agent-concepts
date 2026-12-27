@@ -400,6 +400,8 @@ TEACH_OWNED_DIRS = {"learning", "sources", "concepts", "sessions", "questions"}
 HYBRID_TEACH_ENTRIES = TEACH_OWNED_DIRS | {"index.md"}
 # Private, git-ignored session handoffs: written by bc-handoff, not by the scaffold.
 SESSION_HANDOFFS_ENTRY = "handoffs"
+# Committed by hand, not by the scaffold: the record bc-setup-project's shelf rules read by path.
+SHELF_READERS_ENTRY = "shelf-readers.md"
 AGENT_EXTRAS_ROLE = "agent-extras"
 TEACH_WORKSPACE_ROLE = "teach-workspace"
 
@@ -428,7 +430,7 @@ def agent_mechanics_findings(project: Path, table: dict[str, str], agents_text: 
     Obsidian settings are retired in this layout, so a leftover one is reported.
     """
     vault = project / ".bc-agent"
-    allowed = AGENT_MECHANICS_ENTRIES | {SESSION_HANDOFFS_ENTRY} | agent_extras(agents_text)
+    allowed = AGENT_MECHANICS_ENTRIES | {SESSION_HANDOFFS_ENTRY, SHELF_READERS_ENTRY} | agent_extras(agents_text)
     if table.get(TEACH_WORKSPACE_ROLE):
         allowed |= HYBRID_TEACH_ENTRIES
     found = []
