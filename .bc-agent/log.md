@@ -4131,3 +4131,6 @@ Moved 49 loose files in `docs/research/` into folders: release audits and strang
 
 ## [2026-12-26] test | Old builds and release proof in the test audit
 Kept the older-file trace and release prerequisite after paired Tally and Price audits and Dispatch and Hosted controls. Install wording tied and the cuts missed one derived label. Dispatch still missed both pass-identity faults.
+
+## [2026-12-27] test | Recommending compatible fixes together
+Both kernels recommended all substantive fixes in the service and handbook but rarely sequenced them. The new kernel missed the numbered storage choice and reply format in every run. Bare yes held in both arms.
