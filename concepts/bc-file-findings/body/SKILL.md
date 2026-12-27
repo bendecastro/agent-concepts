@@ -11,6 +11,8 @@ How a finished review's findings become project work. The calling skill produced
 
 Wait for the owner's answer before filing anything. Why: a review proposes; only the owner decides what becomes work, and an item filed on the agent's own judgment reads as a decision nobody made.
 
+If the caller has not asked yet, ask now and recommend every finding its evidence supports acting on, not only the first: list them in the order to do them, name the rest as not recommended yet, and say that `all` files the recommended ones. Keep any finding the caller says needs its own pick out of `all`.
+
 When the message that invokes you already carries that answer (for example `all`), it is the answer: with a work pipeline, file and plan in that same reply (unless the user explicitly asks to review the drafts before planning); without one, follow the filing branch below in the same reply. Do not end the reply on a summary of what you will file. Do not ask again which findings to file.
 
 ## With a project work pipeline
