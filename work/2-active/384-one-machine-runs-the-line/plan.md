@@ -12,11 +12,10 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
-Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), third check of replan revision A; all findings closed
+Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), first check of replan revision B, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 8 blocking reviews, 1 replans
+Rounds: 8 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
-Replanning: the owner drops the search through history; the policy reader checks only the current setting and local evidence — decides: agent
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -39,7 +38,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Gate: pass sample probe on Linux and macOS, lint and index check at 011ccc19 2026-12-27
 
 - [ ] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
-  Done when: fresh and migrated fixtures pass the authority table and generated checkout test for reading, setup and registration. Prove an independent standalone checkpoint, managed replica refusal, contradictory copies, uncommitted marker and missing binding. No private data in public output.
+  Done when: fresh and migrated fixtures pass the authority table and generated checkout test for reading, setup and registration using HEAD and local evidence only. Verify the seven revision B outcomes below. Prove an independent standalone checkpoint, managed replica refusal, contradictory copies, uncommitted marker and missing binding. No private data in public output.
   Out of scope: automatic enrollment, failover or treating settings as a lock.
   Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
   Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
@@ -165,6 +164,33 @@ DECISION: driver, agent choice, 2026-12-27; replaces both earlier decisions wher
 Expected change: the enrollment paragraph, the state-model rows that name history or earlier markers, the generated test, and the step's Done when. Nothing else; the rejected history cases leave the tests with the search.
 
 Dispatch 7: planner, revision B, input the commit that adds this note.
+
+The driver made the header, index and two paragraph edits, which the planner role cannot write.
+
+Revision B, 2026-12-27. The policy table and unfinished reader step now distinguish identical HEADs by local evidence, not by searching prior commits. Candidate 6’s `prior_marker` in `decide` and `enroll` would still refuse walks 1 and 3. Keep the registration check, not that search.
+
+Reader inputs and limits (`sequence_policy.py`, candidate 6):
+
+- Project path, links, work and Git paths, nearest `.git`, physical top, common directory, index, objects, alternates and shallow boundary: shape can deny line/run; redirects or grafts deny rank too.
+- Refs, HEAD, branch, trees, root and project instructions and link targets: select revision and committed policy. Only a regular root marker enrolls. Missing proof restricts; no substitute objects.
+- Environment, Git configuration, attributes, working and staged bytes, cleanliness: never grant. With no commit a working marker can veto rank.
+- Registration version, main, branch, approved commit and ancestry, mode and copy agreement: only authorized matching registration establishes identity. Contradictions veto rank. Status presence can veto; verified managed phase gates writes, never enrolls.
+- Installed reader and trusted index version, path and bytes: missing or unsupported proof disables affected operations. Requested mode, branch, tip, setup/register choice and agreement must match verified prerequisites; dry run writes nothing.
+- HOME/XDG, private binding, shared settings, default, machine map and actual hostname select or deny the managed writer only. No fallback; standalone needs none.
+
+Walks (otherwise valid checkout, no leftover status unless stated):
+
+1. Unregistered, setting removed → ordinary rank and setup, no line/run.
+2. Registered, setting removed → read only, reconcile even without status.
+3. Unregistered, managed → standalone → rank only until explicit registration; then eligible for local line/run under v1 checks.
+4. Registered managed, HEAD standalone → read only, no standalone registration.
+5. Registered standalone, HEAD managed → read only, reconcile before managed use.
+6. Shallow unmarked and unregistered standalone copies → both retain rank, neither line/run.
+7. Offline blobless copy lacking required HEAD content → read only, `reconcile` even if Git exits silently.
+
+Dispatch 8: independent plan check of revision B, input this diff against `2c3755aa`.
+
+Dispatch 8 approved the revision (diff sha256 `1af44f3f6285b558f1ede3c0275d1ee32dc26da0a722fd90029ca2741420b69a`), no findings. Two cautions for the builder: Git's lookup prints the same answer for an absent path and an unreadable folder behind a link, so check a second way; and keep `--no-replace-objects` on every read, with a test.
 
 ## Schedule
 
