@@ -14,6 +14,10 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
@@ -24,9 +28,14 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer 2026-12-27
   Gate: pass no code gate needed at c026f2e1 2026-12-27
 
-- [ ] **Prove the checkout protocol on samples.** Blocked by: Review the state model. Stories 1–5. Run the [bounded probes](requirements.md#testing-decisions) first. Record the manifest event map, actual wait/liveness evidence, shared lock operation and order, routing and refusal vectors, and clean-tip result.
+- [x] **Prove the checkout protocol on samples.** Blocked by: Review the state model. Stories 1–5. Run the [bounded probes](requirements.md#testing-decisions) first. Record the manifest event map, actual wait/liveness evidence, shared lock operation and order, routing and refusal vectors, and clean-tip result.
   Done when: each host has a reproducible supported path or named correction and disabled capability; the later steps have actual race and dirty-progress evidence to work from.
   Out of scope: live enrollment, changing an owner's settings, dashboard implementation.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Gate: pass sample probe on Linux and macOS, lint and index check at 011ccc19 2026-12-27
 
 - [ ] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
   Done when: fresh and migrated fixtures pass the authority table, including an independently verified standalone checkpoint, managed replica, contradictory copies, uncommitted marker and missing binding. No private data in public output.
@@ -54,3 +63,26 @@ This changes its own drain. Exercise isolated installed copies, not the live dri
 | Local full gate (about 7 min) | 1 | Integration tree | Share compatible changes | Prepare rollout evidence |
 
 ## Outcome
+
+### Checkout samples, 2026-12-27
+
+[Probe results and rerun](../../../concepts/bc-ready-to-done/tests/sequence-coordination-probes.md): Linux and macOS both support nonblocking exclusive `flock(2)` on persistent `<git-common-dir>/bc-drain/write.lock`, then the v1 sibling for one line operation. Pin identity; never replace the lock or pass its descriptor. Replace and sync `write-status.json` beside it under lock. The current direct helper wrote through `final`; keep managed operation disabled pending coordinated upgrades and retest. With pinned progress only, the index check passed but a clean gate failed. Use the proved detached exact commit for checks only, comparing authoritative bytes, index and HEAD before and after. No proof means no delivery.
+
+**Driver event map.** References are in `concepts/bc-ready-to-done/body/`: W = `source-work-items.md`, D = `SKILL.md`. Each target change below starts protected before mutation. Record old/new HEAD and result in the original manifest and advance expected tip under lock. Return to `safe` only with verified ownership, reconciled baseline and no check pending on this tip. A failure or unexplained difference stays protected for recovery.
+
+| Event and evidence | Phase before → during → after; proof to reopen |
+| --- | --- |
+| Start and baseline (D:97–101 “starting commit and tree SHA”) | idle → safe after excluding outstanding work, recording run, branch, tip, manifest and next check-in. Isolated baseline, builders and reviews do not mutate target. |
+| Claim or resume (W:37,49 “committed `git mv`”, “Held by:”) | safe → mutation → safe after claim, holder and index commit verified. Track remote claim separately. |
+| Replan dispatch notes, approved revision, promotion or restored wait (W:66–71,138 “commit the approved plan revision locally”) | safe → mutation → safe per target commit after plan evidence, blockers, original claim, placement and index match. Isolated planning itself stays safe. |
+| Review-only tick, split, deferral, park or hold (W:77,85,98,122–128 “deferring commit”) | safe → mutation → safe after verdict, step records, location and retained claim agree. These and the preceding bookkeeping commits are not landings. |
+| Landing (D:213–217,244 “exact landed copy checks”, “a normal outcome”) | safe → landing → safe after reviewed hash, landed commit, HEAD and copy disposition. A recorded `keep:` with verified landing suffices. For an immediate check go directly to early or final. |
+| Intervening saves, next landing or premature end (D:217 “last landed commit recorded in the manifest”) | safe stays safe; saves advance only expected tip. Verify every intervening commit and record new baseline; renew affected review/checks. Reconcile before early termination, never gate an unrecorded tip. |
+| Early or final gate (D:217–221 “checked commit and tree SHA”) | landing or safe → early → safe only on recorded pass with work continuing. Final → closeout only on pass and original-set accounting; failed or stopped runs stay protected. |
+| Repair after a failed final gate (D:219 “rerun the failed gate on the corrected tree”) | final → landing → final without reopening. Validate the fix, review independently, land and prove the copy, then rerun the gate. If the fix cannot land, stop protected. |
+| Closeout and publication (W:146 “commit the closeout records”; D:221 “publication tip”) | final → closeout → publication or local release. Verify blockers, permitted records, index and clean checks on the new tip. Keep authorization, push result and any release preparation protected. |
+| Replay with work left (D:227 “continue on the replayed tip”) | safe → mutation → safe after proof if no check is pending. For both replay paths include verified owner rank and line commits in order, record old/new pairs and compare reviewed diffs. Omitting owner commits lost edits in the probe. |
+| Replay after rejected push (D:227 “the old gate does not count”) | publication → mutation → final without reopening. Apply the same replay proof, regate, refresh closeout and recheck authorization before retrying. |
+| Claim release (W:146 “after publication”; D:284 “local closeout is complete”) | publication or local closeout → release → idle only after accounting for all claims and verifying tip. With no pending landing, safe → release → idle after the same accounting. |
+
+**Wait evidence.** D:101 records “checkout and log paths, completion marker and result”; D:169 sends completion notification “to the driver”. The sampled manifest recorded a baseline attempt with marker and later result, and a builder launch with job ID and deadline, not a periodic heartbeat. A deadline alone is not a driver check-in. Record the actual watch window; `states()` kept a matching live wait safe but refused after missed check-in, lost job or manifest, or contradictory ownership. Neither PID nor age clears protection.

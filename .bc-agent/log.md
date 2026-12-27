@@ -4153,3 +4153,8 @@ Guarded break consumption without changing v1 reads. New breaks omit text; legac
 The incident replay saved a decision, the locked library replay gave a chat-only handoff, and the isolated helper refused direct consumption. Continuation remains undeployed.
 ## [2026-12-27] test | Trace where agents choose work
 Disposable entry probes found that a linked skill alias need not register a command and that an older reader can report an empty queue for a populated folder. The saved-line item records where to check before selection and why both packs can share the handoff skill.
+## [2026-12-27] test | Checkout coordination samples
+Python and Bun excluded one another on both tested systems. A detached clone passed the clean gate with progress left in the original checkout. The old direct helper still wrote during a protected check; managed operation remains unproved.
+
+## [2026-12-27] test | Correct hostname and replay samples
+Only the hostname can lose its domain. Both peers passed the corrected vectors on Linux and macOS. The event map now distinguishes continuing replay from protected publication and final-gate repair.
