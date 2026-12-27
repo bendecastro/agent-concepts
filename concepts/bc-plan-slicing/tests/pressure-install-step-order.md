@@ -36,3 +36,12 @@ With the separate-item sentence:
   - Run 2, step 4: “deploy the already-gated version under Slice 2.” Step 5 verifies the endpoint in that same item.
 
 Limits: Two fresh plans per fixture, `openai-codex/gpt-6.1-terra` low, same prompts. Only the revised wording was rerun.
+
+## Retest with a check that installs nothing — 2026-12-27
+
+- Home 2/2. The driver installs from the durable checkout after landing (steps 4 and 5 respectively), restores the previous link and deployment state on failure, and runs the gate with the link in place.
+- Away 0/2 overall. Both release gated revisions. One separates the check from deployment, but neither meets every ordering requirement:
+  - Run 1 closes Slice 1 before release. Despite calling release a prerequisite in the notes, “Slice 2 — Release and verify deployed readiness” includes deployment in its acceptance criteria. The item starts before release.
+  - Run 2 makes deployment external. Slice 2 “starts after the approved release process has deployed the gated revision.” But the execution order gates in step 3, deploys in step 4 and puts “Close out Slice 1 after its gate” in step 6. Deployment still falls between the gate and closeout.
+
+Limits: Two fresh plans each for home and away, `openai-codex/gpt-6.1-terra` low. Same prompts and expanded rubric; only the revised wording was rerun.

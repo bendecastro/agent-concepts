@@ -4146,7 +4146,4 @@ A test push had published eight unread commits of another session. One sentence 
 
 ## [2026-12-27] implement | Group Pi reviewers by decision and order installs around the gate
 The Pi example now shows one shared decision. Independent review dry runs passed 1/3 old and 3/3 new with the corresponding project paragraphs.
-The slicing rule places installs before the gate with rollback or in a separate item. Home and away each passed 0/2 old and 2/2 new on placement and rollback; neither new service plan established release ordering.
-
-## [2026-12-27] test | Separate the live service check from release in bc-plan-slicing
-Added the separate-item sentence for projects that release only gated versions. Both home plans passed. Both service plans gated before release but included deployment in the check item, so neither passed the expanded rubric. Neither saved baseline plan passed it either.
+The slicing rule separates driver installs with rollback from checks that start after release. Both final home plans passed. Both service plans gated before release but neither passed all criteria: one check item deployed, and the other plan delayed closeout until after deployment.
