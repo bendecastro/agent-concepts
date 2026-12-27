@@ -12,7 +12,7 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: prevent a silent skip without invalidating old files → guard the one transition, not the v1 reader
-Plan review: none: the owner asked for no further checks (2026-12-27); two independent council seats checked the source plan and the first step is an independent review
+Plan review: pending
 Who else runs this: a library with a standalone line stops for old notes too; a documentation site with no line or dashboard has no new step.
 
 ## Steps

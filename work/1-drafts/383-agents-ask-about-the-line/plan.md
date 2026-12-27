@@ -12,7 +12,7 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: keep ordinary entry from skipping placed work → one shared read-only check, no second queue or dispatcher
-Plan review: none: the owner asked for no further checks (2026-12-27); two independent council seats checked the source plan and the first step is an independent review
+Plan review: pending
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
 
 ## Steps
