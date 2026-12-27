@@ -12,13 +12,13 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
-Plan review: approved 2026-12-27 by round-3-reviewer (pi · anthropic/claude-sonnet-5-6:medium), after the replan the owner chose; both earlier blocking findings closed, four small notes applied
-Rounds: 2 blocking reviews, 1 replans
+Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of the audit correction, no findings
+Rounds: 3 blocking reviews, 1 replans
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories 1–6. Have a fresh reviewer other than the planner challenge [the tables](requirements.md#state-model), including prior manual effects, receipt replay, stale pins and mid-delivery changes.
+- [ ] **Review the state model.** Blocked by: nothing. Stories 1–6. Have a fresh reviewer other than the planner challenge [the tables](requirements.md#state-model), including prior manual effects, receipt replay, stale pins and mid-delivery changes. Verify the landed managed checkpoint and recovery interface first; if checkpoints remain refused, stop with `Replanning: managed checkpoints unavailable — decides: agent`.
   Done when: the independent reviewer approves states, orderings, host/version pairings and stop outcomes.
   Out of scope: implementation or substituting plan review.
 
@@ -27,27 +27,27 @@ Who else runs this: a standalone package plans only its named drafts without das
   Out of scope: changing global invocation flags, real owner work, privileged services or dashboard issuance.
 
 - [ ] **Continue and recover one assignment.** Blocked by: Review the state model, Find the guarded invocation path. Stories 1, 3, 6. Connect the entry result to explicit continuation. Implement the transition and effect rules for tasks, breaks, investigations and source-bound actions. Keep unproved action paths blocked.
-  Done when: installed-reader/helper tests show exactly one first pin or stop, old acknowledgment on edited future, bound consent and no replay after interrupted effects, uncertain checkpoints or divergence.
+  Done when: installed-reader/helper tests show exactly one first pin or stop, chat-only fallback when unwritable, one-way entry, current enrollment with full progress checks, protected recovery or named handoff, old acknowledgment for suffix edits mid-action or after effect, renewed review before affected dispatch, bound consent and no replay after interrupted effects, uncertain checkpoints or divergence.
   Out of scope: arbitrary command execution, a new progress format or lease.
 
 - [ ] **Dispatch only the confirmed command.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 1–3. Implement the proved host route or narrowly scoped adapter, including target-skill guards. Prove exact entry confirmation first, then the independent receipt-verifier fixture.
-  Done when: a constrained actual workflow runs once without repasting. Negative authority cases and unsupported hosts stop; the receipt fixture accepts only matching trusted evidence. No second ordering or launch prompt.
+  Done when: a constrained actual workflow runs once without repasting. Exact literal arguments survive; ambiguous targets, expansion alone, negative authority cases and unsupported hosts stop; the receipt fixture accepts only matching trusted evidence. Contrast agreement to run with order/deferral alone on segments with and without commands. No second ordering or launch prompt.
   Out of scope: receipt issuance, shell fallback, new hardware or relaxing command-specific interaction.
 
 - [ ] **Plan only the ordered drafts.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 3, 4. Apply exact batch membership, freezing, evidence and order checks to the helper and named planner through planner closeout.
-  Done when: fixed and live runs retain exact order across rank changes and save valid advice. Missing or held members stop, and planning alone makes no build claim.
+  Done when: fixed and live runs retain exact order across rank changes and save valid advice. Before `next`, blocked, duplicate or reversed Plan/Build names an editable repair without pinning. For newly blocked or legacy pins, recheck before first claim and on recovery: only unresolved drafts proceed in order against actual closeouts in the original planner, separately if necessary; otherwise retain pin and name handoff, never request a pinned edit. Missing or held members, duplicate Plan, reversed stage order and unproved planner closeout cannot advance. Planning alone makes no build claim.
   Out of scope: survey edits, changing default rank or authoring a delivery.
 
 - [ ] **Deliver without overtaking.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment, Plan only the ordered drafts. Stories 3–5. Apply named limits through selection, review, landing and original-run recovery. Test separate closeouts on real disposable targets.
-  Done when: traces show serial claims and reviews, ordered landings, exact-tip evidence and accounting for every member, including unreached members after a stop. Unsafe groups and unknown effects cannot advance.
+  Done when: traces show serial claims and reviews, ordered landings, exact-tip evidence and accounting for every member, including unreached members after a stop. Unsafe groups across subsets or batches stop before `next` with an editable repair. Before first claim and on recovery test changed blockers and legacy pins: retain pin, judge unresolved members against real closeouts, continue serially in original drain with separate closeouts where needed and possible (B proceeds once A closes, `test_same_delivery_waits_for_closeout`), otherwise stop and name handoff without asking for a split. No overtaking waits or recoveries, no replay of unknown effects.
   Out of scope: changing ordinary drain parallelism, building upstream items or silently splitting an authored group.
 
 - [ ] **Close out a shared gate.** Blocked by: Review the state model, Deliver without overtaking. Stories 3–5. Share final gate, closeout and permitted publication only for adjacent independent builds in one authorized delivery. Run the shared-gate rehearsal in [Requirements](requirements.md#testing-decisions).
-  Done when: intervening rank and line commits reconcile without touching staging, the final gate checks the protected exact tip and required boundaries force separate deliveries.
+  Done when: intervening rank and line commits reconcile without touching staging, proved landed Active members allow only independent successors without replay or early completion, the final gate checks the protected exact tip and required boundaries force separate deliveries.
   Out of scope: combining distinct deliveries or changing publication rights.
 
-- [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list and packs in the same change, as [Requirements](requirements.md) says; never install into the real home.
-  Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Publish only verified capabilities; missing real dispatch blocks execution readiness. Lint in the worktree shows no error; a missing-link warning is expected until the next step. If a case still fails, keep `deployed: no` and stop the item with `Replanning: <case> — decides: agent`.
+- [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list, install packs, `package.json`, README commands and status in the same change, as [Requirements](requirements.md) says; never install into the real home.
+  Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Verify all five consumers on deployment and rollback in disposable copies. Publish only verified capabilities; missing real dispatch blocks execution readiness. Lint in the worktree shows no error; a missing-link warning is expected until the next step. If a case still fails, keep `deployed: no` and stop the item with `Replanning: <case> — decides: agent`.
   Out of scope: the real install, dashboard rollout, owner data repair, deployment by assumption or release.
 
 - [ ] **Install and prove.** Blocked by: Review the state model, Rehearse the installed line. Stories 1–6. Driver-run, no builder, straight after the previous step lands and before the batch's final gate. From the permanent main checkout run `python3 scripts/deploy-local-skills.py`, then check the installed skill in fresh sessions of each supported host on disposable projects, then run `python3 scripts/lint.py`. Tick this step in its own commit before the final gate.
@@ -77,5 +77,21 @@ The planner and drain may be building themselves. Use disposable installed copie
 - Outcome each must reach: links point only to the permanent main checkout; the final gate runs on a tree whose `deployed:` value matches the installed links; a failed installed check returns `deployed:` to `no` before the gate; nothing outside the allowed closeout records changes after the gate.
 - Owner decision, 2026-12-27: keep the install here as its own last step, in the order that shipped 333-council-create-plan-skill: land, install from the main checkout, check in fresh sessions, final gate, closeout.
 - Changed: the rehearsal step now ends with `deployed: yes` and no real install; a new last step installs and checks; its Schedule row and the packaging paragraph of `requirements.md` follow that order. The other steps stand.
+
+### 2026-12-27 — Pre-build contract audit
+
+Trigger: the audit found cases where valid helper data did not establish execution order, authority or recovery. Agent correction, not another blocking review or replan. Previous Plan review: approved 2026-12-27 by round-3-reviewer (pi · anthropic/claude-sonnet-5-6:medium), after the replan the owner chose; both earlier blocking findings closed, four small notes applied
+
+- **Ordered named work → Deliver / Close out:** (1) proved landed Active waits for the shared gate, never rebuilds or clears dependencies; (2) first unresolved authored position outranks helper buckets, including waits and recovery; (3) refuse unsafe groups across subsets/batches before claim without invalidating existing data. `bc-continue-work-sequence/tests/test_checkpoint.py::test_same_delivery_waits_for_closeout` returns `waiting` within one delivery; `bc-ready-to-done/body/SKILL.md` requires “exact landed copy checks” before the next step.
+- **Command authority → Continue / Dispatch:** (4) distinguish combined adoption from scope alone, explicit continuation, silence and new runs after breaks (`bc-handoff/body/work-entry.md`: “Confirmation here settles scope only”); (5) require canonical target and lossless literal tail, not host expansion (Pi `_expandSkillCommand` trims arguments); (6) record verified effects with old `seen` before stopping for changed scope (`bc-setup-project/body/work-data.md`: “Keep the old `seen`”).
+- **Ordered named work → Plan:** (7) enforce stage order, reject duplicate Plan and recover unproved promotion; `bc-continue-work-sequence/body/checkpoint.py` keys `suggestions` by batch, not step.
+- **State model → Review / Continue:** (8) chat only when no valid stop write (`checkpoint.py`: “no affected step”); (9) dead protected driver needs supported recovery or named handoff; (10) owner chose current setting plus local evidence, not marker history; retain `checkpoint.py::history` (“completed history diverged”). Rejected designing nested locks and crash transactions here: 384-one-machine-runs-the-line owns recovery. Its protection candidate’s `bc-ready-to-done/body/checkout-coordination.md` says managed checkpoints “are always refused for now”; if still true at landing, replan rather than ship standalone only.
+- **Packaging → Rehearse / Install:** (11) pair deployment and rollback across list, packs, Pi manifest, README commands and status (`scripts/pi_package.py`, `scripts/tests/test_install_packs.py` (`test_readme_all_skills_commands_match_public_listing`), `scripts/lint.py`). Extend existing checks and rehearsals, no additional runs.
+
+Run 20261227T202039Z-one-machine, dispatch 11 (plan check), rejected candidate sha256 15eb148200f3364bc473dc6c6b59d62775b828795d13c3dc3b92fedbfc4b1c0e.
+- Repair came too late for immutable pins: check before `next`, then recheck unresolved Plan/Build members for serial recovery or handoff.
+- Command-free agreement was ambiguous: contrast assent to run through the stop with order alone, with and without commands.
+- Also cover suffix edits during dispatch and require managed progress compatibility from start through release.
+- Dispatch 13 approved the corrected candidate (diff sha256 `91e27058efc21b3b8519dd3a5009909508546ddf52d58ea25185b60ab4259558`), no findings.
 
 ## Outcome
