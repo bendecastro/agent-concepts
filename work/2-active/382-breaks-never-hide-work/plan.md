@@ -18,9 +18,11 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories 1–3. Have a fresh reviewer other than the planner challenge [the table](requirements.md#state-model), including a repair racing a checkpoint and old writers.
+- [x] **Review the state model.** Blocked by: nothing. Stories 1–3. Have a fresh reviewer other than the planner challenge [the table](requirements.md#state-model), including a repair racing a checkpoint and old writers.
   Done when: the reviewer approves the states, writer orders and version pairs.
   Out of scope: implementation or substituting plan review.
+  Review: approved by bc-drain-reviewer 2026-12-27
+  Gate: pass no code gate needed at 6a71dfac 2026-12-27
 
 - [ ] **Refuse to consume text.** Blocked by: Review the state model. Stories 1–3. Change the continuation helper, skill and shared authoring guidance together. Add the installed-reader regression cases and paired replays in [Requirements](requirements.md).
   Done when: direct `next` fails without changing bytes; safe `decision` points at the break; unsafe runs give chat only. Repaired and ordinary stops, completed history and both writer orders pass. Record the pressure evidence and fresh-install result.
