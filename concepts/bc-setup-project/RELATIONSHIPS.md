@@ -31,6 +31,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The generated pickup rule, work-item template and work_index.py --check warning rely on the Planned: line bc-draft-to-ready writes once an item is planned, and on its existing-work-item settled-source mode. The generated Kind: map rule sends map items to its map mode instead of a builder.
   Source: [body/scaffold.py](body/scaffold.py)
 
+- loads `bc-handoff` — required, when proposing indexed carry-on instructions.
+  work-entry.md owns read-only discovery and the single scope choice before selection.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - hands off to `bc-idea-to-draft` — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
   The issue triage item leaves the interactive disposition of open issues to the owner.
   Source: [body/starter-items.md](body/starter-items.md#issue-triage)
@@ -149,8 +153,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Relies on the work-item template, Kind placement in order.md and work_index.py --check. Numbers items under its worktree numbering rule.
   Source: [bc-find-bugs/CONCEPT.md](../bc-find-bugs/CONCEPT.md)
 
-- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and its root **Session handoffs first** line calls the session-handoff check by name and holds the plain listing for a session without it.
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): depends on this concept's contract — required, when resolving project roles, listing handoffs or checking indexed work.
+  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and indexed discovery relies on work_index.py JSON item paths, ranks, qualified dependency witnesses and Sequence output. The root Session handoffs first line routes indexed projects to work-entry.md and vaults to the session-handoff check, with a plain listing when the corresponding instructions are missing.
   Source: [bc-handoff/CONCEPT.md](../bc-handoff/CONCEPT.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

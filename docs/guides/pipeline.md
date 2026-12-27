@@ -62,6 +62,8 @@ Run `/bc-setup-project` once. For a fresh code project it creates a root `AGENTS
 - Decisions and research go in `docs/decisions/` and `docs/research/`; the domain glossary is `docs/glossary.md`.
 - `.bc-agent/` holds agent mechanics: `AGENTS.md` (including the **Where things go** table), `map.md`, `log.md`, `conventions/`, `references/`, `templates/`, and `scripts/`, plus git-ignored session handoffs in `handoffs/`. The planning and execution skills use the table to find project paths.
 
+For indexed projects, “carry on” starts with [read-only discovery](../../concepts/bc-handoff/body/work-entry.md): waiting handoffs, Active work, then the saved Sequence before ordinary rank. When those choices compete, one question settles scope; it doesn't launch a run. For existing instructions use the [reviewed entry edit](../../concepts/bc-setup-project/body/MIGRATIONS.md#indexed-work-entry).
+
 Setup can also offer a `publish.yaml` push-authorization rule if the project will use unattended pushes.
 
 ### What the pipeline needs

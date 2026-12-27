@@ -1367,7 +1367,8 @@ def test_repair_work_layout_only_restores_missing_instructions(tmp_path):
                 for p in tmp_path.rglob('*')}
 
     before = snapshot()
-    subprocess.run([*command, '--dry-run'], check=True)
+    preview = subprocess.run([*command, '--dry-run'], check=True, capture_output=True, text=True)
+    assert 'MIGRATIONS.md#indexed-work-entry' in preview.stdout
     assert snapshot() == before
     subprocess.run(command, check=True)
     assert '## Where things go\n' in agents.read_text()

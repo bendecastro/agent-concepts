@@ -1,5 +1,7 @@
 # Continuation pressure plan
 
+[Indexed discovery trials](../../bc-handoff/tests/pressure-work-entry-2026-12-27.md) check the ordinary entry path without this runner. The explicit-start and checkpoint cases below are separate.
+
 Item 306 step 5: use matched blind and with-skill dry runs. Inspect transcripts for leakage, compare saved progress through the installed reader and all non-progress bytes, and grade proposed dispatches in `plan.md`, not self-report. No live dispatch or publication.
 
 | Case | Expected decisions and artifacts |

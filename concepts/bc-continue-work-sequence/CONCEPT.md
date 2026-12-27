@@ -10,6 +10,8 @@ Explicit continuation of indexed project tasks, named batches, investigations an
 
 ## Provenance
 
+The entry model in `383-agents-ask-about-the-line` separates [discovery](../bc-handoff/body/work-entry.md) from an explicit continuation. A scope answer doesn't invoke the checkpoint helper.
+
 Owner Sequence interview and approved recovery model, 2026-12-20, item 306. Uses the [Sequence v1 contract](../bc-setup-project/body/work-data.md) and adapts the loading-versus-authorization and untrusted-input guidance from [Prompting Agents](../bc-prompting-agents/body/SKILL.md).
 
 Planning uses [draft-to-ready](../bc-draft-to-ready/body/SKILL.md) through planner closeout; distinct delivery assignments use [named work-item recovery](../bc-ready-to-done/body/source-work-items.md). Only the owning workflow can verify a release or recover a claim. The checkpoint checks per-name attestations against fresh item and dependency data and separates existing claims from proposed new work; it neither persists a second ledger nor runs a workflow.
@@ -19,6 +21,8 @@ The installed reader validates result shape and bindings. The helper keeps repor
 The approved break model (item 382) keeps old notes readable. Guard consumption, not parsing: a completed break is history, and an unfinished one with text still needs a safe decision checkpoint. Neither a note nor its repair authorizes work.
 
 ## Tests
+
+[Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): This checks discovery without the runner, not an explicit invocation or dispatch.
 
 [Break replay](tests/pressure-breaks-never-hide-work-2026-12-27.md): the new skill saved a decision in the incident and gave only a chat handoff under lock. The old incident run consumed the break. Tested as an isolated copy, not a public install.
 

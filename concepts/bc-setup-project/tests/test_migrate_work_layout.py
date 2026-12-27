@@ -70,6 +70,7 @@ def test_work_layout_dry_run_and_apply_preserve_order_and_archive(legacy):
     order = (legacy / "work/order.md").read_bytes()
     dry = migrate(legacy)
     assert dry.returncode == 0, dry.stdout + dry.stderr
+    assert "MIGRATIONS.md#indexed-work-entry" in dry.stdout
     assert "work/1-planned/002-folder -> work/1-ready/002-folder" in dry.stdout
     for reason in ("Waiting on owner", "Kind: map", "Replanning"):
         assert reason in dry.stdout

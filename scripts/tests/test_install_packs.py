@@ -109,3 +109,10 @@ def test_every_pack_contains_its_skill_and_is_closed_under_needs(raw):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_setup_pack_delivers_the_indexed_work_entry_check():
+    root = SCRIPTS.parent
+    members = install_packs.packs(install_packs.load_listing(root))["bc-setup-project"]
+    assert "bc-handoff" in members
+    assert (root / "concepts/bc-handoff/body/work-entry.md").is_file()

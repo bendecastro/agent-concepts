@@ -19,6 +19,8 @@ User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible lay
 
 ## Design decisions
 
+For indexed carry-on (item `383-agents-ask-about-the-line`), both generated instruction files point to [one read-only check](../bc-handoff/body/work-entry.md). A root can run before split rules, so changing only the latter would still allow pickup first. Existing instructions get a [reviewed edit](body/MIGRATIONS.md#indexed-work-entry), not a silent rewrite. Vault task pages keep the session-handoff check.
+
 - **Notes beside work stages (2026-12-26).** Rejecting every extra numbered folder hid real completions; ignoring one could hide a reopened copy. Both dependency queries now check names and file types without reading notes. Even dates can begin item names. The [JSON tests](tests/test_work_index_json.py) caught both blanket refusal and skipping the folder, and verified recovery after removing a suspect entry. With `test_visible_layout.py`: 416 passed, 10 skipped. The published clearance rule and the planning, delivery and sync checks stay the same.
 
 - **Installed paths (2026-12-25).** Migration accepts the planning page with or without the old
@@ -268,6 +270,8 @@ Item 303 (owner, 2026-12-20): an indexed split pipeline lacked its role table. `
 - Owner decision 2026-11-24: every item in work-planned gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule, `Planned:` marker).
 
 ## Tests
+
+[Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): The generated root and split rules are exercised without the setup skill present.
 
 - [Session handoffs](tests/test_session_handoffs.py), 2026-12-23: ignore file and root line in every archetype, reruns on older projects, kept ignore files, the vault pointer.
 

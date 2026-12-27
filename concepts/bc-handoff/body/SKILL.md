@@ -10,6 +10,12 @@ Write a document that lets a fresh agent continue this work, or pick up
 one that is waiting. A handoff is a **transit document**: it captures
 state and carries it, and it is dead once the work lands.
 
+Without a work index (including vaults with `.bc-agent/tasks/active.md`),
+carry on via the [session-handoff check](#session-handoff-check) below.
+Only for indexed work selection, including carry-on, read
+[work-entry.md](work-entry.md) **before any store command** instead.
+Explicit pickup still follows this page.
+
 **Announce at the start:** "Using the bc-handoff skill to [write / pick up]
 a handoff."
 

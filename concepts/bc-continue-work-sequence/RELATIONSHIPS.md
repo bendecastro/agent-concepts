@@ -11,6 +11,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Preserves independent planning review, publication and planner closeout.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
+- loads `bc-handoff` — required, when checking work without an explicit continuation request.
+  work-entry.md owns read-only discovery and the single scope choice before selection.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 - adapts `bc-prompting-agents` — required, when distinguishing a saved task from authority to act.
   Adapts the loading-versus-authorization and untrusted-input guidance for explicit continuation.
   Source: [CONCEPT.md](CONCEPT.md#provenance)

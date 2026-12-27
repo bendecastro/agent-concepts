@@ -183,6 +183,7 @@
     "bc-self-improve": [],
     "bc-setup-project": [
       "bc-domain-modeling",
+      "bc-handoff",
       "bc-naming-things",
       "bc-teach",
       "bc-wiki-maintain"

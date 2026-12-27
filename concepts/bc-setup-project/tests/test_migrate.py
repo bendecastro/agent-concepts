@@ -122,6 +122,7 @@ def test_dry_run_writes_nothing_and_prints_sections_in_order(tmp_path):
     assert out.splitlines()[0] == f"Repo: {root}"
     assert "Branch: main" in out
     assert "Archetype: code (from --archetype)" in out
+    assert "MIGRATIONS.md#indexed-work-entry" in out
     positions = [out.index("\n" + name + "\n") for name in SECTIONS]
     assert positions == sorted(positions)
     assert "--migrate --apply" in out.splitlines()[-1]

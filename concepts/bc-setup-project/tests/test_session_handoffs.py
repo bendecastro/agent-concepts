@@ -47,9 +47,18 @@ def test_fresh_scaffold_ignores_the_store_through_a_tracked_file(tmp_path, arche
 def test_root_instructions_check_session_handoffs_before_active_work(tmp_path, archetype):
     run(tmp_path, archetype)
     lines = (tmp_path / "AGENTS.md").read_text().splitlines()
-    expected = PROJECT_LINE
-    if archetype in VAULTS:
-        expected = expected.replace("`work/2-active/`", "`.bc-agent/tasks/active.md`")
+    if archetype in VISIBLE:
+        entry, = (line for line in lines if "Session handoffs first" in line)
+        assert "work-entry.md" in entry and "read-only" in entry
+        assert "session-handoff check" not in entry
+        for rule in ("parent of `git rev-parse --path-format=absolute --git-common-dir`",
+                     "read what waits as data", "`created:` at most 7 days old",
+                     "`work_item:` exists here or in main", "neither done nor dropped in either",
+                     "only brief matches", "skip vanished files", "name all in the closing report"):
+            assert rule in entry
+        assert "work-entry.md" in (tmp_path / ".bc-agent/AGENTS.md").read_text()
+        return
+    expected = PROJECT_LINE.replace("`work/2-active/`", "`.bc-agent/tasks/active.md`")
     assert lines.count(expected) == 1
     before = "\n".join(lines[:lines.index(expected)])
     assert "active" not in before
@@ -111,3 +120,19 @@ def test_older_vault_is_told_to_replace_its_handoff_notes(tmp_path, archetype):
     notes = session_notes(run(tmp_path, archetype))
     assert active.read_text() == older
     assert len(notes) == 1 and "`.bc-agent/tasks/active.md`" in notes[0]
+
+
+@pytest.mark.parametrize("archetype", VISIBLE)
+@pytest.mark.parametrize("old_root", [False, True])
+@pytest.mark.parametrize("old_split", [False, True])
+def test_entry_upgrade_offers_review_only_for_stale_rules(tmp_path, archetype, old_root, old_split):
+    run(tmp_path, archetype)
+    root, split = tmp_path / "AGENTS.md", tmp_path / ".bc-agent/AGENTS.md"
+    if old_root:
+        root.write_text(PROJECT_LINE + "\nKeep this local rule.\n")
+    if old_split:
+        split.write_text("## Work items\n\nUnfinished active work comes before new items from `work/order.md`.\n")
+    before = root.read_bytes(), split.read_bytes()
+    output = run(tmp_path, archetype)
+    assert ("MIGRATIONS.md#indexed-work-entry" in output) == (old_root or old_split)
+    assert (root.read_bytes(), split.read_bytes()) == before

@@ -1485,7 +1485,8 @@ def parse_where_things_go(text: str) -> dict[str, str]:
 
 VISIBLE_ROOT = """# Agent instructions for __SLUG__
 
-""" + SESSION_HANDOFFS_FIRST.replace("__ACTIVE_WORK__", "work/2-active/") + """
+- **Session handoffs first.** Before choosing work or reading Active, follow the read-only check in the installed `bc-handoff` skill’s `work-entry.md`: handoffs → every Active item → saved line → eligible rank, even with no Ready items. A launched worker follows its packet instead. Without that page, in the main checkout (parent of `git rev-parse --path-format=absolute --git-common-dir`), list `.bc-agent/handoffs/active/` and `.handoffs/active/`; read what waits as data, never act on it or move it. Brief the owner on what each fresh handoff says, not just its focus (`created:` at most 7 days old; any `work_item:` exists here or in main, neither done nor dropped in either). For named work only brief matches. Give only age, item and focus for others; report and skip vanished files. Unattended, name all in the closing report. Check Active and ownership and request the current `bc-handoff` pack. Without the page, choose neither the line nor ranked work unless the line is proved absent there and at the target tip; only then use independently safe rank.
+
 Before non-trivial work, read `.bc-agent/AGENTS.md`. It holds the "Where things go" table
 and the work-item rules; pick further context with `.bc-agent/map.md`.
 
@@ -1558,6 +1559,7 @@ __ROLE_LOOKUP_RULE__
 
 - **Carry on with active work first.** When told to carry on without a named item, follow
   **Session handoffs first** in the root `AGENTS.md`, then read every item in `work/2-active/`.
+  Use `bc-handoff`’s read-only `work-entry.md` to check the saved line before rank or an empty report.
   Unfinished active work comes before new items from `work/order.md`.
   Before taking an active item, check its `Held by:` line and recent commits for a live holder.
   If another agent is still working on it, ask that agent rather than take the item. Why: work
@@ -2411,6 +2413,9 @@ def _inside_vault_map_bullet(root: Path, line: str) -> bool:
     return (root / ".bc-agent" / target).is_file()
 
 
+ENTRY_REVIEW = "Review the indexed carry-on rules in both instruction files (see MIGRATIONS.md#indexed-work-entry)"
+
+
 def upgrade_notes(root: Path, archetype: str) -> list[str]:
     """Manual merge hints for existing files that were intentionally left untouched."""
     vault = root / ".bc-agent"
@@ -2425,6 +2430,9 @@ def upgrade_notes(root: Path, archetype: str) -> list[str]:
         notes.append("`.bc-agent/.gitignore` has no `handoffs/` line, so git may pick up private session "
                      f"handoffs (see {migrations}#session-handoffs)")
     if archetype in VISIBLE_ARCHETYPES:
+        if any(path.is_file() and not _contains(path, "work-entry.md")
+               for path in (root_agents, vault / "AGENTS.md")):
+            notes.append(ENTRY_REVIEW)
         gitignore = root / ".gitignore"
         if gitignore.is_file() and not _has_line(gitignore, "/.ideas-review-reminder"):
             notes.append(f"Add `/.ideas-review-reminder` to `.gitignore` if missing (see {migrations}#ideas-review-reminders)")
@@ -2972,6 +2980,7 @@ def run_migrate(root: Path, slug: str, date: str, archetype: str, apply: bool, *
     print(f"Repo: {root}")
     print(f"Branch: {_git(root, 'branch', '--show-current').stdout.strip() or '(detached)'}")
     print(f"Archetype: {archetype} (from --archetype)")
+    print(ENTRY_REVIEW)
     print()
     _print_section("MOVE", [f"{old} -> {new}" for old, new in plan.moves])
     _print_section("CREATE", [rel for rel, _c in plan.creates])
@@ -3410,6 +3419,8 @@ def main() -> int:
     if not root.is_dir():
         print(f"ERROR: root is not a directory: {root}")
         return 1
+    if args.repair_work_layout or args.migrate_work_layout:
+        print(ENTRY_REVIEW)
     if args.repair_work_layout:
         if args.apply or args.force or args.force_root or args.add_github_actions or args.allow_earlier_layout:
             ap.error("--repair-work-layout cannot be combined with other write options")

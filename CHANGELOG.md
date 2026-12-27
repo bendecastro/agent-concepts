@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- Indexed projects created by `bc-setup-project` now check the saved line before rank, without picking up handoffs or starting a run. Existing projects can [review the entry edit](concepts/bc-setup-project/body/MIGRATIONS.md#indexed-work-entry).
 - `bc-setup-project` explains how to write textless Sequence breaks and review notes on old breaks without losing work.
 
 - `bc-durable-subagents` shows when to group Pi reviews: one workflow reports only after all children finish, so group only work that feeds one decision.

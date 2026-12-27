@@ -15,6 +15,32 @@ Sections that arrived after that version may apply; projects without a stamp pre
 Each section's own check still decides whether its steps are needed. `unknown` means the
 version was unavailable, so check each section.
 
+## Indexed work entry
+
+Arrived in: unreleased
+
+For code, ops and hybrid, check the instructions a fresh session actually loads, including
+root-only rules, overrides and any `CLAUDE.md` link. An old handoff check can move files;
+an old Active → rank rule can skip saved work. Setup, `--migrate`, `--migrate-work-layout` and
+`--repair-work-layout` don't update the existing root rule for you.
+
+Offer this diff for review, not a forced refresh. Use a fresh scaffold of the same archetype
+in an empty disposable folder as the source of the exact text:
+
+1. Replace just the root **Session handoffs first** bullet with its new counterpart (insert
+   before any work selection if missing). Keep the pointer to `.bc-agent/AGENTS.md` in a split layout.
+2. In **Carry on with active work first**, immediately before “Unfinished active work”, insert:
+
+   > Use `bc-handoff`’s read-only `work-entry.md` to check the saved line before rank or an empty report.
+
+   If missing, copy that bullet and the **Start non-trivial work** row from the fresh
+   `.bc-agent/AGENTS.md`. Merge in the effective file, preserving local paths and holder rules.
+   Replace any competing direct jump to rank; don't append conflicting instructions.
+3. With approval, apply only the reviewed edits. Verify the installed `bc-handoff` pack and
+   project reader in a fresh session: even with no Ready items, a saved step must appear
+   before any empty report, without moving handoffs or changing the project. If the reader
+   lacks `sequence`, review the shipped `work_index.py` against local changes before upgrading.
+
 ## Session handoffs
 
 Arrived in: 0.19.0
@@ -35,7 +61,7 @@ vault's `.bc-agent/tasks/active.md` still has a "Temporary handoff notes" sectio
    non-trivial work" row from the fresh scaffold's `.bc-agent/AGENTS.md`, keeping local changes.
 4. In a vault, move any notes still in "Temporary handoff notes" to "In flight", then replace that
    section with the fresh scaffold's "Session handoffs" section.
-5. Leave an old `.handoffs/` folder to `bc-handoff`, which moves it on its next run. Keep a
+5. Leave an old `.handoffs/` folder to `bc-handoff`, which can migrate it on explicit pickup, not during discovery. Keep a
    `.handoffs/` line in the root `.gitignore` until that folder is gone.
 
 ## Cross-project blockers

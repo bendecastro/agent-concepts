@@ -4158,3 +4158,6 @@ Python and Bun excluded one another on both tested systems. A detached clone pas
 
 ## [2026-12-27] test | Correct hostname and replay samples
 Only the hostname can lose its domain. Both peers passed the corrected vectors on Linux and macOS. The event map now distinguishes continuing replay from protected publication and final-gate repair.
+
+## [2026-12-27] implement | indexed carry-on checks the saved line
+Generated and reviewed project instructions route through `bc-handoff` before rank without picking up handoffs. [Paired dry runs](../concepts/bc-handoff/tests/pressure-work-entry-2026-12-27.md) record the named-choice and Active-order corrections and Git metadata limits. The no-skill fallback held after revision; a vault still consulted indexed instructions despite the redirect.

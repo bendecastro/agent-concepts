@@ -27,11 +27,15 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   The run's manifest holds the live state, so the briefing proposes the drain's resume instead of restating it; the user decides.
   Source: [body/pickup.md](body/pickup.md#brief)
 
-- depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and its root **Session handoffs first** line calls the session-handoff check by name and holds the plain listing for a session without it.
+- depends on `bc-setup-project`'s contract — required, when resolving project roles, listing handoffs or checking indexed work.
+  Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and indexed discovery relies on work_index.py JSON item paths, ranks, qualified dependency witnesses and Sequence output. The root Session handoffs first line routes indexed projects to work-entry.md and vaults to the session-handoff check, with a plain listing when the corresponding instructions are missing.
   Source: [CONCEPT.md](CONCEPT.md)
 
 ## Incoming
+
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when checking work without an explicit continuation request.
+  work-entry.md owns read-only discovery and the single scope choice before selection.
+  Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when the start of a planning session no other session launched.
   bc-handoff owns the session-handoff check: list-and-choose with the owner present, unattended reads without. The same fallback as the drain applies when the check is missing.
@@ -40,6 +44,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when the preflight, each unit's start or resume, and closeout.
   bc-handoff owns the session-handoff check and the unattended reads rules. The drain names its own moments and records; without that check it uses the project line's plain listing or reports that none was made.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
+
+- incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when proposing indexed carry-on instructions.
+  work-entry.md owns read-only discovery and the single scope choice before selection.
+  Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when linting a project that holds session handoffs.
   wiki_lint.py names bc-handoff's store folder in `SESSION_HANDOFFS_ENTRY`: it accepts `.bc-agent/handoffs/` and leaves it out of the page scan, so a move of the store must change both.

@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: keep ordinary entry from skipping placed work → one shared read-only check, no second queue or dispatcher
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision A; all findings closed
-Rounds: 4 blocking reviews, 1 replans
+Rounds: 5 blocking reviews, 1 replans
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -38,9 +38,14 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer (Standards) 2026-12-27
   Gate: pass lint and index check at aafaab3b 2026-12-27
 
-- [ ] **Check the line on carry-on.** Blocked by: Review the state model, Trace installed entry paths. Stories 1–5. Supply the shared check from the recorded home in new and upgraded project instructions and continuation discovery. Include the one-question and unavailable-owner rules, including a safe fallback without a runner.
+- [x] **Check the line on carry-on.** Blocked by: Review the state model, Trace installed entry paths. Stories 1–5. Supply the shared check from the recorded home in new and upgraded project instructions and continuation discovery. Include the one-question and unavailable-owner rules, including a safe fallback without a runner.
   Done when: fresh root and split-layout sessions demonstrate handoffs → Active → line before rank, including zero Ready, named conflict and no-line controls; no discovery write or dispatch.
   Out of scope: changing rank, handoff ownership, or broadening local recommendations.
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass targeted tests, lint and index check at 3187ab32 2026-12-27
 
 - [ ] **Check before planning.** Blocked by: Review the state model, Trace installed entry paths, Check the line on carry-on. Stories 1–5. Apply the shared check before planner source choice, surveys and empty reports, including aliases.
   Done when: paired pressure cases in the installed planner pack show the later placed draft and no-line controls get the expected choices without claims or dispatch.

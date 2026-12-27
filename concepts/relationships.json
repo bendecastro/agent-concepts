@@ -873,9 +873,9 @@
       "to": "bc-setup-project",
       "relation": "depends_on_contract",
       "required": true,
-      "when": "project has a Where things go table",
+      "when": "resolving project roles, listing handoffs or checking indexed work",
       "source": "concepts/bc-handoff/CONCEPT.md",
-      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and its root **Session handoffs first** line calls the session-handoff check by name and holds the plain listing for a session without it."
+      "reason": "Resolves work-active, decisions, research, glossary, ideas and work-dropped in the scaffolded table, with its earlier paths as fallback. handoff_store.py also reads work-done, work-dropped, work-active, work-ready, work-drafts, work-shelved and work-planned from rows whose first cell is the role and whose second cell starts with the path in backticks, with the default folders as fallback. The scaffold's `.bc-agent/.gitignore` line `handoffs/` keeps the store out of git, with an exclude line as fallback, and indexed discovery relies on work_index.py JSON item paths, ranks, qualified dependency witnesses and Sequence output. The root Session handoffs first line routes indexed projects to work-entry.md and vaults to the session-handoff check, with a plain listing when the corresponding instructions are missing."
     },
     {
       "from": "bc-ready-to-done",
@@ -2465,6 +2465,24 @@
       "when": "the owner has not requested a standalone plan",
       "source": "concepts/bc-council-create-plan/body/SKILL.md",
       "reason": "The unified plan, owner words, Q&A and decisions are settled input; investigations stay open."
+    },
+    {
+      "from": "bc-setup-project",
+      "to": "bc-handoff",
+      "relation": "loads",
+      "required": true,
+      "when": "proposing indexed carry-on instructions",
+      "source": "concepts/bc-setup-project/body/SKILL.md",
+      "reason": "work-entry.md owns read-only discovery and the single scope choice before selection."
+    },
+    {
+      "from": "bc-continue-work-sequence",
+      "to": "bc-handoff",
+      "relation": "loads",
+      "required": true,
+      "when": "checking work without an explicit continuation request",
+      "source": "concepts/bc-continue-work-sequence/body/SKILL.md",
+      "reason": "work-entry.md owns read-only discovery and the single scope choice before selection."
     }
   ]
 }

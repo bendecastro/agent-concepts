@@ -266,7 +266,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-security-audit bc-durable-su
 ### bc-setup-project
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-modeling bc-naming-things bc-teach bc-wiki-maintain
+npx skills add <source> -g -a <agent> -y --skill bc-setup-project bc-domain-modeling bc-handoff bc-naming-things bc-teach bc-wiki-maintain
 ```
 
 ### bc-subagent-driven-development
