@@ -14,7 +14,8 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by re-reviewer (pi · openai-codex/gpt-6.3-astra:medium), second check, after a reviewer (pi · anthropic/claude-opus-5-6:high); all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 3 blocking reviews, 0 replans
+Replanning: earlier enrollment must be found from repository content, whatever the checkout's shape or settings — decides: agent
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -40,6 +41,10 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 - [ ] **Resolve one writer from committed policy.** Blocked by: Review the state model, Prove the checkout protocol on samples. Stories 1, 2. Implement the authorized setup/migration and installed generic policy reader through entry, drain, continuation and direct checkpoint paths. Ship synthetic settings and policy vectors. Keep managed writes and runs off until initialized and proved.
   Done when: fresh and migrated fixtures pass the authority table, including an independently verified standalone checkpoint, managed replica, contradictory copies, uncommitted marker and missing binding. No private data in public output.
   Out of scope: automatic enrollment, failover or treating settings as a lock.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
 
 - [ ] **Protect and reopen the checkout.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy. Stories 2–4. Implement locked initialization, driver transitions and the cooperating writer contract in [Requirements](requirements.md), including non-landing commits. Exercise with rank and line peers on disposable checkouts.
   Done when: an outside commit while idle needs no status update; the first landed-copy proof reopens saves, intervening commits advance only expected tip and the next landing reconciles them. Immediate, early and final gates protect the right tips. Missing status never opens writes.
@@ -52,6 +57,27 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 ## Notes
 
 This changes its own drain. Exercise isolated installed copies, not the live driver. Coordinate shared setup, continuation and drain edits with entry and break work. Supply the policy check independently of whether new discovery callers have landed; wire those callers on integration. The owner's dashboard consumes the contract later, not a prerequisite for testing it. Recheck the registered header dependency before pickup.
+
+## Replan notes
+
+### 2026-12-27
+
+Request `20261227T154415Z-line`, revision A. Original approved source: this item at `d9ec89b3` (plan review approved 2026-12-27); baseline: the unchanged setup, entry and drain at that commit. Binding: the state model's "Never fall back to standalone, unmarked or omitted-key default", "contrary prior enrollment" pauses affected writes and runs, and "Ordinary rank unchanged" for a verified unmarked project. Steps 1 and 2 stay valid. The policy step is built but not landed (candidate `refs/bc-drain/384-policy-candidate-4`).
+
+Trigger: two blocking reviews in a row of "Resolve one writer from committed policy", both axes each time, on repository shapes the model never named.
+
+- First review: a marker dropped or added inside a merge, or hidden by Git attributes, was not found, so a formerly managed project could register a standalone writer. Unmarked projects opened through a link, in a subfolder, on a detached HEAD, without commits or without Git lost ordinary rank with nothing against them. Required: the first is refused, the second keeps rank.
+- Second review: accepting subfolders opened a new path. With `core.worktree` pointing at a parent folder, or in a subfolder of a managed repository, the committed marker at the top of the repository is never read and the answer is `setup` with rank. Required: read only. `log.diffMerges=off` still hides a marker added inside a merge. The refusal for a repository without commits but with leftover checkout evidence had no test.
+
+Not a Level 3 candidate: the reader writes nothing.
+
+DECISION: agent choice — stop deriving enrollment from Git's diffs and from the folder's shape. (1) Enrollment belongs to the repository. Find it by files: the nearest `.git` above the real project path. If Git reports another top level, the checkout is redirected and only reading is allowed. (2) Evidence is content: the text of the instructions file at the top of that repository, and of the project folder's own when it is a subfolder, in HEAD and in every commit reachable from it, read as blobs without diffs, attributes or log settings. (3) Everything else about the checkout (link, linked worktree, subfolder, detached or other branch, shallow, alternates) can only take away line authority, never rank, and never add anything. (4) An uncommitted change (settings, attributes, working files, environment) may only lower what is allowed; authorized registration is the one exception. A shallow history that cannot show the past keeps rank as today. Discriminating check: one generated test crosses checkout shape, where the marker was committed, how it went away and uncommitted influences, and judges each result from what the fixture did, not from the reader: ever enrolled never gives `setup` or a contrary registration; never enrolled and not redirected always keeps rank; no uncommitted influence raises permission. 2026-12-27.
+
+Owner offer, filed as a question while the replan proceeds: read only the current committed setting and drop the search for earlier enrollment. That removes the hidden-merge, attributes and log-setting findings and the two registration refusals, not the redirect or subfolder ones.
+
+Expected change: the affected state-model rows, the step's Done when, and the generated test in Testing Decisions. Nothing else.
+
+Dispatch 1: planner, revision A, input the commit that adds this note.
 
 ## Schedule
 
