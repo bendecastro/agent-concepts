@@ -12,10 +12,9 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
-Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), first check of replan revision B, no findings
+Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision C, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 9 blocking reviews, 2 replans
-Replanning: the protect step cannot always get past a commit that arrives from elsewhere during a run — decides: agent
+Rounds: 12 blocking reviews, 3 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -61,7 +60,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   The next step (protect) is built and its first review's findings are fixed, on top of the last candidate of this step; it has not been reviewed again. Both diffs are saved locally in validated recovery bundles.
 
 - [ ] **Protect and reopen the checkout.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy. Stories 2–4. Implement locked initialization, driver transitions and the cooperating writer contract in [Requirements](requirements.md), including non-landing commits. Exercise with rank and line peers on disposable checkouts.
-  Done when: an outside commit while idle needs no status update; the first landed-copy proof reopens saves, intervening commits advance only expected tip and the next landing reconciles them. Immediate, early and final gates protect the right tips. Missing status never opens writes.
+  Done when: an outside commit while idle needs no status update; the first landed-copy proof reopens saves, intervening commits advance only expected tip and the next landing reconciles them. Immediate, early and final gates protect the right tips. Missing status never opens writes. Prove revision C’s five orders with generated real Git histories, including a landing after mid-run replay. Test one refusal per guard, including a forged landing tip, stale pre-save or wrong-action evidence, copied manifest, status replacement during a transaction, hidden commits beneath a save (including a revert) or replay replacement, inspection after outside movement in safe, more than one merge base, a changed holder on another item, and a claim that only an older replay target carried. Verify a second replay succeeds, and one whose target holds the gated tip but not the closeout.
   Out of scope: a second manifest, blanket batch-long pause, dashboard UI or automatic retries.
 
 - [ ] **Recover without relaxing the gate.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy, Protect and reopen the checkout. Stories 3–5. Wire recovery and the proved exact-tip checkpoint path into the owning workflow. Run the failure, pressure and installation matrix and publish the shared contract with the change.
@@ -209,7 +208,7 @@ DECISION: driver, agent choice, 2026-12-27.
 
 - The start of a replay is computed, not remembered: the merge base of the recorded tip and the new target. The pairs cover every commit from there to the recorded tip in order, whoever made it and whenever. No pairs means the recorded tip is itself in the new target. This one rule replaces the run's first tip and the previous target as bases, and covers orders 2, 3 and 5. A merge commit in that range, or more than one merge base, stays refused.
 - Replay is accepted in `mutation` as well as `final`, with the same proof. From `mutation` the ordinary `reopen` leads back to `safe`. `final` still never reopens.
-- Release refuses only claims this run is responsible for. A `Held by:` line that already stands in the new target the run was replayed onto belongs to someone else, unless the run's own manifest names that item. Setup and start stay strict and say whose claim stops them.
+- Release refuses only claims this run is responsible for. A `Held by:` line that already stands in the new target the run was replayed onto belongs to someone else, unless the run's own manifest records claiming that item (first written as "names that item"; corrected before the plan check, because a selected item that someone else claims first would block release for good). Setup and start stay strict and say whose claim stops them.
 - Before the text is final, test the rule on generated histories with real Git: idle saves pushed or not, starts, claims, landings, saves while safe, pushes from elsewhere with and without a claim, replays in both phases, a rejected publication, release. Forbidden: a healthy run with no accepted way to idle; a saved order or line change missing from the end result; another holder's claim changed; a release with a claim of the run's own; writes open while a check needs the tip.
 
 The untested guards the review names get tests when the step is built again; they need no plan change.
@@ -217,6 +216,42 @@ The untested guards the review names get tests when the step is built again; the
 Offered to the owner, since both reviews block on it: let the driver alone compare replayed commits and have the helper only record the new tip. Work goes on with keeping the proof.
 
 Expected change: the replay and claim-release rows of the driver event map, the two rows and the paragraph on checkout status in requirements.md, this step's Done when. Request `20261227T202039Z-one-machine`, dispatch 20: planner, revision C, input the commit that adds this note.
+
+Revision C, 2026-12-27. The first two landed steps and their evidence stand. The three replay and claim-release rows of the driver event map are replaced; the other transitions stand. Candidate 2’s `advance` requires final, nonempty pairs and ancestry from the start or prior target; `unclaimed` rejects even imported claims. These walks distinguish those checks from the revised model.
+
+Walks: B base, S idle rank save, A safe line save, C claim, L landing, K closeout, T and U successive teammate targets. A prime marks the replacement on the new target. M means safe → mutation → proof → reopen → safe with no pending check. F means replay in final → fresh gate → closeout → publication → release to idle on success, without reopening. Each list starts after the named merge base.
+
+1. Start B, record C and reopen; target B–T. Base B, M with C:C′ → T–C′; dispatch and land L normally.
+2. Start B, target B–T–U. Base B, M with [] and HEAD U; work continues even across two commits.
+3. B–S unpushed, start S, land L; target B–T. Base B, landing → F with S:S′, L:L′ → T–S′–L′; rank kept through release.
+4. B–L passes final, records K, push rejected by B–T carrying another item’s claim. Base B, publication → F with L:L′ → T–L′; after pass write K′, not K:K′. Leave that holder unchanged; release succeeds, next start names and refuses that holder. With an outstanding claim the manifest records as this run’s, release refuses even if the line stands on T. An item this run selected but never claimed, claimed by someone else on T, does not stop release.
+5. After walk 1 at T–C′ save A; target T–U. Base T, M with C′:C″, A:A′ → U–C″–A′. Continue to landing; neither B nor C is the start.
+6. Push S before starting at S, land L; target B–S–T. Base S, landing → F with L:L′ only → T–L′; S already stands once.
+7. After walk 3’s first replay but before gating, T advances to U. Base T, stay final for S′:S″, L′:L″ → U–S″–L″, then finish F. The original unpushed S is not an ancestor of U.
+8. B–L versus B–T editing a distant line of the same item. Base B, M with L:L′ preserves both edits if the reviewed diff still matches. Apply the replay rule in requirements.md to conflicts (walk 15); a changed reviewed diff stops in mutation before reopening.
+9. B–S versus B–T independently containing S’s change. Base B, M with S:S′ where S′ is an explicit empty commit on T; [] would drop a pair. Likewise B–L versus T containing L: L:L′ with empty L′ satisfies replay-tree proof, but D’s changed reviewed diff stops the driver in mutation under the old approval.
+10. B–C and B–S joined by merge J versus B–T. Base B, safe → mutation, no valid linear pairs through J; refuse and stay protected. Likewise refuse without a unique base.
+11. B–L passes final, records K; the push is rejected by B–L–T, whose author had fetched L. Base L is the pre-closeout tip, publication → F with [] and HEAD T, then a fresh gate on T, fresh closeout and retry. K is not in T, and must not be paired.
+12. B–C–G (recorded give-back) versus B–C–G–T (another holder claims that item). Base G, M with [] and HEAD T. Release from safe succeeds: this run never added T’s holder line. Against B–T instead, C conflicts with T’s claim and replay is refused.
+13. B–C versus B–T, claims of adjacent items. Base B, M with C:C′ → T–C′. Only the index conflicts; regenerate it for C′. Both holders remain; work continues.
+14. Start at unpushed B–S, land L; teammate claims another item on B–T. Base B, landing → F with S:S′, L:L′ → T–S′–L′. Resolve the index conflict at S′, check each replacement’s index and release with rank and teammate’s claim intact.
+15. B–S versus B–T, different edits to the same `work/order.md` line. Base B, refuse S:S′ in either phase. Abort cleanly back to S; no replay recorded. From safe → mutation, prove unchanged with no pending check and `reopen` to safe. In final stop protected, naming `work/order.md`.
+
+Trial, 2026-12-27, on a disposable copy of candidate 2 with real Git and both writers: 23 generated histories, 22 with a replay. Unchanged helper: 16 failed, among them all four orders the review found. Under the rule: 22 passed, and all 107 existing checkout tests. The remaining one was walk 11: the trial measured the empty list against the closeout instead of the pre-closeout tip. Walk 12 came from reading the trial’s claim check, which compared items instead of lines; it was not run. Of 15 deliberate breaks, 12 were caught; the three missed (an older replay target, more than one merge base, a changed holder) are now named in the step.
+
+Driver clarification: keep candidate 2’s pre-closeout boundary and regenerate K after the new gate; empty replacements do not bypass the driver’s existing reviewed-diff comparison. Neither requires new state.
+
+Dispatch 22, plan check of revision C (diff sha256 `d1864f9a51a5478253dcc250e43d7a56113f397cde03fb7bcce0f49ebc0a81ca`): changes requested, blocking review 11. (Review 10 was the policy step's first review under revision B: outdated shared vectors, two untested rules, odd link names. It is in rework and changes no plan.) New path: claims and rank saves on both sides also rewrite the generated work index, so replaying one onto the other always conflicts in `work/README.md`, and the text refuses every conflict. The built candidate already allows that file when it equals what the installed index reader writes for the tree; the text never said so, and the trial's claims did not rewrite the index. Minor: walk 12 names no merge base, and in its natural reading the claim itself conflicts. Prior findings: mid-run replay and the untested guards resolved; the foreign claim and the unpushed save partial, for the index alone.
+
+Why continue: the rule for bases, phases and claims held; what is missing is one exception that is already built and tested. Discriminating check this time: the trial is repeated with claims and saves that rewrite the index on both sides.
+
+Dispatch 23: planner, correction of these two findings only. Same revision C, no new replan. Dispatch 24: the trial, extended.
+
+Dispatch 23 corrected both findings (requirements.md grew by 159 words against the base). Dispatch 24, the extended trial, with claims, give-backs, saves and closeouts that rewrite the index on both sides: 38 generated histories and the 107 existing checkout tests passed, and every healthy history reached idle. It includes walks 11 to 15, two rejected publications in a row, a target holding part of the run's commits, and a run that ends without a landing after a replay. Stale or hand-edited indexes were refused. All 25 deliberate breaks were caught, among them the three the first trial missed. Limits: bounded linear histories, one landing each; an interruption in the middle of a replay is not modelled and belongs to the recovery step.
+
+Dispatch 25: second plan check of revision C, after the correction.
+
+Dispatch 25 approved the revision (diff sha256 `f6bf0c3a56ec58f1d48d10b7e86594c762f030bf9733faf5cf92760713a08826`), no findings. For the builder, from its side notes: the drain's own page still says to stop on the first conflict and needs the index exception; rewriting a review range compares patch IDs, which a regenerated index changes, so compare without the index; a commit that changes hand-written text around the index table must not lose it in a replay. Blocking review 12 was the policy step's second under revision B: the shared vectors did not say which refusal wins. In rework, no plan change.
 
 ## Schedule
 
@@ -246,8 +281,8 @@ Expected change: the replay and claim-release rows of the driver event map, the 
 | Early or final gate (D:217–221 “checked commit and tree SHA”) | landing or safe → early → safe only on recorded pass with work continuing. Final → closeout only on pass and original-set accounting; failed or stopped runs stay protected. |
 | Repair after a failed final gate (D:219 “rerun the failed gate on the corrected tree”) | final → landing → final without reopening. Validate the fix, review independently, land and prove the copy, then rerun the gate. If the fix cannot land, stop protected. |
 | Closeout and publication (W:146 “commit the closeout records”; D:221 “publication tip”) | final → closeout → publication or local release. Verify blockers, permitted records, index and clean checks on the new tip. Keep authorization, push result and any release preparation protected. |
-| Replay with work left (D:227 “continue on the replayed tip”) | safe → mutation → safe after proof if no check is pending. For both replay paths include verified owner rank and line commits in order, record old/new pairs and compare reviewed diffs. Omitting owner commits lost edits in the probe. |
-| Replay after rejected push (D:227 “the old gate does not count”) | publication → mutation → final without reopening. Apply the same replay proof, regate, refresh closeout and recheck authorization before retrying. |
-| Claim release (W:146 “after publication”; D:284 “local closeout is complete”) | publication or local closeout → release → idle only after accounting for all claims and verifying tip. With no pending landing, safe → release → idle after the same accounting. |
+| Replay with work left (D “continue on the replayed tip”) | safe → mutation → safe by `reopen` only after exact proof and no pending check. Reconcile saves first. For both paths follow the [replay conflict and abort rule](requirements.md#state-model). On both paths compute the unique merge base with the new target, verify every ordered pair through the recorded pre-closeout tip (including idle and safe saves), record pairs and compare reviewed diffs. Empty list only when the pre-closeout tip is already in target; verify HEAD equals target then. |
+| Replay after rejected push (D “the old gate does not count”) | publication → final → closeout → publication, never safe. Replay in final with the same proof, excluding old closeout records. Gate the new tip afresh, then write and record fresh closeout commits (no pairs for old ones), check the publication tip and recheck authorization before retrying. |
+| Claim release (W “after publication”; D “local closeout is complete”) | From publication, local closeout or safe without landings, verify tip and account for claims before release to idle. Leave unchanged claims from the latest verified replay target alone unless a recorded commit of this run added that same line. Refuse outstanding own or unexplained claims. Setup and next start still stop and identify any holder. |
 
 **Wait evidence.** D:101 records “checkout and log paths, completion marker and result”; D:169 sends completion notification “to the driver”. The sampled manifest recorded a baseline attempt with marker and later result, and a builder launch with job ID and deadline, not a periodic heartbeat. A deadline alone is not a driver check-in. Record the actual watch window; `states()` kept a matching live wait safe but refused after missed check-in, lost job or manifest, or contradictory ownership. Neither PID nor age clears protection.
