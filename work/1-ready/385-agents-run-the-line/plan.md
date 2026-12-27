@@ -12,10 +12,8 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
-Plan review: pending
-Rounds: 2 blocking reviews, 0 replans
-Needs owner: decide whether installing the new skill stays the last step here or becomes its own small item
-Replanning: the plan installs the new skill at a point where the final gate cannot pass — decides: owner
+Plan review: approved 2026-12-27 by round-3-reviewer (pi · anthropic/claude-sonnet-5-6:medium), after the replan the owner chose; both earlier blocking findings closed, four small notes applied
+Rounds: 2 blocking reviews, 1 replans
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
 ## Steps
@@ -48,9 +46,13 @@ Who else runs this: a standalone package plans only its named drafts without das
   Done when: intervening rank and line commits reconcile without touching staging, the final gate checks the protected exact tip and required boundaries force separate deliveries.
   Out of scope: combining distinct deliveries or changing publication rights.
 
-- [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. After landing and the final gate, the integrating driver, not a builder, does the real install and fresh-session check in [Requirements](requirements.md).
-  Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Publish only verified capabilities; missing real dispatch blocks execution readiness. The driver ticks this step only after the installed check.
-  Out of scope: dashboard rollout, owner data repair, deployment by assumption or release.
+- [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list and packs in the same change, as [Requirements](requirements.md) says; never install into the real home.
+  Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Publish only verified capabilities; missing real dispatch blocks execution readiness. Lint in the worktree shows no error; a missing-link warning is expected until the next step. If a case still fails, keep `deployed: no` and stop the item with `Replanning: <case> — decides: agent`.
+  Out of scope: the real install, dashboard rollout, owner data repair, deployment by assumption or release.
+
+- [ ] **Install and prove.** Blocked by: Review the state model, Rehearse the installed line. Stories 1–6. Driver-run, no builder, straight after the previous step lands and before the batch's final gate. From the permanent main checkout run `python3 scripts/deploy-local-skills.py`, then check the installed skill in fresh sessions of each supported host on disposable projects, then run `python3 scripts/lint.py`. Tick this step in its own commit before the final gate.
+  Done when: the links resolve to the main checkout, each supported host finds the skill and refuses to start it without the owner, and lint reports no error and no missing-link warning. The batch's one full gate then runs on that exact tree. On a failed check, follow the rollback in [Requirements](requirements.md) before any gate.
+  Out of scope: repeating the rehearsals, running a real project's line, or releasing.
 
 ## Notes
 
@@ -64,6 +66,7 @@ The planner and drain may be building themselves. Use disposable installed copie
 | Host trials (unknown) | 2 passes per intended host | Probe and candidate or refusal | Harmless skill, supported council and one-item delivery | Prepare negative cases |
 | Pressure (under 3 min 23 s for five dry runs) | 21 initial | Ten blind/new pairs plus old incident arm | Freeze installed bodies per pair | Grade completed rows |
 | Disposable real rehearsals (unknown) | 4 positive paths plus 6 stop variants | Break/return, flexible, end (step 8), shared gate (step 7); isolate refusal causes | Reuse checked fixtures, not prior approvals | Check independent evidence |
+| Installed check (unknown) | 1 per supported host | Each host reads the links itself | All hosts after one install | Prepare closeout notes |
 | Local full gate (about 7 min) | 1 | Integration tree | Share compatible changes | Prepare support matrix |
 
 ## Replan notes
@@ -72,7 +75,7 @@ The planner and drain may be building themselves. Use disposable installed copie
 
 - Trigger: two blocking plan reviews in a row, both on the real install of `bc-continue-work-sequence`. The first: an install run from a builder's temporary worktree leaves links that break when that worktree is removed. The second, after the correction: with `deployed: yes` landed and the install held until after the final gate, `scripts/lint.py` finds no link and the gate fails before the install may run; a failed installed check would leave `deployed: yes` without a link; and a tick after the gate is not an allowed closeout record.
 - Outcome each must reach: links point only to the permanent main checkout; the final gate runs on a tree whose `deployed:` value matches the installed links; a failed installed check returns `deployed:` to `no` before the gate; nothing outside the allowed closeout records changes after the gate.
-- Pending owner choice: keep the install here as its own last step in the order that shipped 333-council-create-plan-skill (land, install from the main checkout, check in fresh sessions, final gate, closeout; recommended), or cut it: this item keeps `deployed: no` and a small follow-up item installs the skill. The cut removes both findings here, but agents cannot run a line until the follow-up is done, and that item needs the same order.
-- Expected change: the last step of `## Steps`, a new install step after it, its Schedule row, and the packaging paragraph of `requirements.md`. The other steps stand.
+- Owner decision, 2026-12-27: keep the install here as its own last step, in the order that shipped 333-council-create-plan-skill: land, install from the main checkout, check in fresh sessions, final gate, closeout.
+- Changed: the rehearsal step now ends with `deployed: yes` and no real install; a new last step installs and checks; its Schedule row and the packaging paragraph of `requirements.md` follow that order. The other steps stand.
 
 ## Outcome
