@@ -48,7 +48,7 @@ See the concept's `## Tests` section for details.
 | [bc-idea-to-draft](../concepts/bc-idea-to-draft/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-27 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |
-| [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-12-25 | yes |
+| [bc-plan-slicing](../concepts/bc-plan-slicing/CONCEPT.md) | pressure | 2026-12-27 | yes |
 | [bc-prd-drafting](../concepts/bc-prd-drafting/CONCEPT.md) | pressure | 2026-12-22 | yes |
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | pressure | 2026-12-21 | yes |
 | [bc-prototype](../concepts/bc-prototype/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |

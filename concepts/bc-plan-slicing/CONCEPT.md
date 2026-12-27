@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-16 Terra low: direct print assessment 1 of 1 run vs blind 0 of 1 (tests/pressure-shelf-split.md); 2026-12-10 Terra low passed both prefactor treatments (../bc-ready-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-draft-to-ready/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-27 install ordering home and away each old 0/2, new 2/2; release order unresolved; 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-22 item 322: incoming job packet review; 2026-12-16 Terra low: direct print assessment 1 of 1 run vs blind 0 of 1 (tests/pressure-shelf-split.md); 2026-12-10 Terra low passed both prefactor treatments (../bc-ready-to-done/tests/pressure-parallel-build-and-slicing-results-2026-12-10.md); 2026-12-10 planning run facts: Terra low retry passed real ordering, execution Notes, and no drain-run count, and a fresh slow-replay fixture passed Notes placement (blind missed) (../bc-draft-to-ready/tests/pressure-planner-records-run-facts-results-2026-12-10.md); 2026-12-10 Schedule dry runs: Terra low 4/4 overall vs blind 0/4 (bc-safe-runs/tests/pressure-schedule-results-2026-12-10.md); no-approval-stop change passed 2026-11-24 (Terra low); wide-refactor and unsafe-split checks not exercised; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-27
 deployed: yes
 ---
 # Concept: bc-plan-slicing
@@ -9,6 +9,8 @@ deployed: yes
 Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbable **vertical tracer-bullet slices**, dependency-ordered, and finalized by the agent without stopping for human approval. Holds the reusable *slicing* behavior; it does NOT publish and does NOT touch any parent issue. The user-invoked `bc-to-tickets` wraps it with GitHub publication, and `bc-draft-to-ready` publishes its output as part of the planning run.
 
 ## Design decisions
+
+- 2026-12-27 (planning incident): Put install ordering in the slice rules: the planner chooses the item boundary while it can still separate proof of deployment from a gate that must precede release.
 
 2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions. Other edges accounted for below.
 
@@ -55,6 +57,7 @@ Model-invoked discipline that breaks a plan/spec/PRD into independently-grabbabl
 
 ## Tests
 
+- [Install step ordering](tests/pressure-install-step-order.md), 2026-12-27.
 - [Qualified waits, 2026-12-20](../bc-setup-project/tests/pressure-qualified-waits.md): Terra low paired dry runs; planning placeholder corrected on retry. First real use is the live test.
 
 `tests/scenario.md` — verifies vertical (not horizontal) slicing, fresh-context and qualitative drain-lifecycle sizing, the expand–contract exception, finalizing without an approval stop (draft-and-wait only on explicit request), the no-publish / no-touch-parent boundary, and dependency-ordered handback. The 2026-08-17 direct pressure pass exercised the former token-threshold policy; current qualitative-sizing expectations were updated 2026-09-26 and were partly exercised on 2026-11-24, when the removal of the approval quiz passed on Terra low (finalizes without asking; still waits when asked to review first; baseline sliced horizontally). Prior pressure also ran transitively via `bc-to-tickets` (then named `to-issues`) and `bc-draft-to-ready`.

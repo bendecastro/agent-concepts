@@ -16,15 +16,15 @@ Put the required launch disclosures and, when applicable, rough estimates for th
 
 Run the project's or machine's storage health check, if one exists (check the project's and machine's agent instructions and docs), before multi-worker launch or managed worktree creation; stop/report on critical or unknown health, or if an existing check cannot run. If no storage health check is configured, skip it and note that in one line in the report. Why: harness-managed isolation still allocates storage.
 
-Example: the inspection-only `reviewer` is allowlisted for reply capture when its effective tools are all on the allowlist (see Output capture); the inspection-only `scout` needs shell. Reserve both paths in the manifest.
+A workflow reports only when its last child ends. In this example both children inform one decision: can we remove the old API? The inspection-only `reviewer` is allowlisted for reply capture when its effective tools are all on the allowlist (see Output capture); the inspection-only `scout` needs shell. Reserve both paths in the manifest.
 
 ```js
 subagent_workflow({
   script: `
     const OUT = "<run dir, absolute>/";  // e.g. the expanded ~/.local/state/bc-swarm/2026-08-18-dsh-recon/
     return await runs.all([
-      { key: "review", agent: "reviewer", output: OUT + "review.md", task: "Return the complete review in the required format." },
-      { key: "notes", agent: "scout", output: false, task: "Return the complete findings with evidence anchors." },
+      { key: "review", agent: "reviewer", output: OUT + "review.md", task: "Review the API removal for compatibility. Return the complete review in the required format." },
+      { key: "notes", agent: "scout", output: false, task: "Find remaining callers of the old API. Return the complete findings with evidence anchors." },
     ]);
   `,
 })

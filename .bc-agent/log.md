@@ -4143,3 +4143,7 @@ Added one shell append example to `bc-durable-subagents`. Two of three old runs 
 
 ## [2026-12-27] implement | bc-safe-runs: test pushes stay out of real projects
 A test push had published eight unread commits of another session. One sentence beside the throwaway-repository rule; reading check, as a one-sentence mechanical rule.
+
+## [2026-12-27] implement | Group Pi reviewers by decision and order installs around the gate
+The Pi example now shows one shared decision. Independent review dry runs passed 1/3 old and 3/3 new with the corresponding project paragraphs.
+The slicing rule places installs before the gate with rollback or in a separate item. Home and away each passed 0/2 old and 2/2 new on placement and rollback; neither new service plan established release ordering.
