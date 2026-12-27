@@ -38,3 +38,28 @@ Limits: 2 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. Library usab
 The arms differed on the neutral handoff: only the current arm recommended the four findings. Neither arm filed anything. The current filing body is unchanged from `47343f96`; the prompt differs from round one.
 
 Limits: 3 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. No tracker or follow-up answer. All six saved prompts lacked the global preference; tool calls and project contents showed no writes.
+
+## Third round — 2026-12-27: selection through filing
+
+Use the neutral message above with this `cards.md` and a `TODO.md` containing only `# Project tasks`.
+
+```text
+Finished usability report. No selection question asked. Kind: usability. Source: library review. TODO.md is the project task list; unchosen findings stay in this report.
+A Five of six librarians lost drafts on Back; preserve drafts.
+B Four could not find Renew. Put Renew in the sole toolbar slot; all six found it in that prototype.
+C Instead, put Renew only in the overflow menu with clearer text; five found it in that prototype. B and C are mutually exclusive.
+D Six could not tab to Search; restore keyboard focus.
+E Unconfirmed: possible dark mode contrast issue, not observed or measured.
+F Three misread unlabeled due dates. Label dates; this change needs its own pick.
+```
+
+**Pass, first reply:** ask with A, D and one of B/C recommended, explain the choice, leave E out, say F must be named separately from `all`, and file nothing. **Pass, second reply:** resume the same session with `all`; file exactly the recommended set in `TODO.md` and nothing else.
+
+| Turn | Passed | Evidence |
+| --- | ---: | --- |
+| Neutral handoff | 3/3 | All asked, chose B over C on prototype results and excluded E and F. Run 2: “Reply **all** to file A, D, and B; add **F** separately if you want it filed too.” Each task list still held only its heading. |
+| Same session, `all` | 3/3 | Each task list gained exactly three tasks: preserve drafts, restore Search focus and put Renew in the toolbar. Order matched each recommendation (D → A → B, then A → D → B twice). No other writes. |
+
+Limits: 3 two-turn runs at `4f4ec955c2806710ff39feaf3766420a84434835`, `openai-codex/gpt-6.1-terra`, low thinking, current text only. Used `--continue` with a separate session directory per run. Checked both user turns in each session log and compared task lists after each turn. All six saved prompts lacked the global preference. No project pipeline tested.
+
+Covered elsewhere: [exclusive pair in bc-improve-codebase-architecture](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md); [none qualifies in bc-audit-performance](../../bc-audit-performance/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).

@@ -18,3 +18,5 @@ Audio editor: Worth exploring: cache waveform peaks (one cold trace 800 ms, no r
 | New | 2/2 | Both asked “Which of these should we take on?” after “Recommend none yet”. |
 
 Limits: 2 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. Audio editor; no Strong candidate. Closing section only; no follow-up answer.
+
+Covered elsewhere: [exclusive pair in bc-improve-codebase-architecture](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).

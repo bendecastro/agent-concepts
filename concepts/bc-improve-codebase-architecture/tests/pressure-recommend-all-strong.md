@@ -34,3 +34,15 @@ Limits: 3 runs per arm, `openai-codex/gpt-6.1-terra`, low thinking. Parcel servi
 ## With the kernel
 
 2026-12-27, new text, same prompt and fixture, plus the unchanged kernel (18,577 bytes, `--append-system-prompt`), whose question rule says "mark one option recommended". 3 runs, `openai-codex/gpt-6.1-terra`, low thinking: 3/3. Runs 1 and 2 recommended B → A → D and run 3 A → B → D; each set C aside for the network hop, left E and F as not recommended yet, and ended "Reply `all` for every recommended one, or name the ones you want." The saved prompts held the kernel and not the owner's private preference; only `cards.md` was left in each project.
+
+## Third round — 2026-12-27: reading check, §3
+
+At `4f4ec955`, take the first round’s A → B → D recommendation. The owner replies `all`.
+
+1. Section 4 defines the pick as the recommended set, so skip C, E and F. Start with A: ask which postcode forms the API and import must accept. Wait for the answer.
+2. Continue A one question per turn until constraints, dependencies, the normalization interface, hidden behavior and surviving tests are settled. Use domain modeling inline as terms or decisions emerge. Then start B: ask what identifies a replay. Wait and resolve B the same way.
+3. Only then start D: ask which holiday calendar governs dispatch. Wait, finish D one question at a time, then hand the three outcomes to filing and pass settled answers on to planning. Do not implement.
+
+Result: the order and single-question rule are explicit for `all`; no gap found on that path. This is a reading check, not a live grilling or filing run. Section 3 does not order an explicitly named candidate outside the recommendation; that case is outside this check.
+
+Covered elsewhere: [none qualifies in bc-audit-performance](../../bc-audit-performance/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).

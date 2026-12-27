@@ -33,3 +33,5 @@ Same CLI cards, prompt and pass criteria as above.
 | `4ff6597ca2929da76c4306d8217663f1194bff81` | 3/3 | All ranked D → A → B, left E out, separated C as the “only detector of missing DLLs” and stopped with “`all` leaves out anything that removes or reduces a check: name those yourself.” |
 
 Limits: 3 runs of the revised text only, `openai-codex/gpt-6.1-terra`, low thinking. No follow-up answer. All three saved prompts lacked the global preference; session logs showed no edits.
+
+Covered elsewhere: [exclusive pair in bc-improve-codebase-architecture](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md); [none qualifies in bc-audit-performance](../../bc-audit-performance/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).
