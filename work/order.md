@@ -85,6 +85,10 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 359-small-skill-defects-from-the-standalone-audit
 6. 362-test-audit-learns-from-moving-slow-checks
 6. 376-lint-finishes-in-under-five-seconds
+6. 382-breaks-never-hide-work
+6. 384-one-machine-runs-the-line
+6. 383-agents-ask-about-the-line
+6. 385-agents-run-the-line
 6. 378-decide-the-council-improve-round-trial
 6. 381-count-council-votes-without-self-judging
 6. 380-recommend-every-strong-finding
