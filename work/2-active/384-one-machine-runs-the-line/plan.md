@@ -18,9 +18,11 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories 1–5. Have an independent reviewer other than the planner challenge [both tables](requirements.md#state-model), including transfer, mixed installs, driver commits and both crash windows.
+- [x] **Review the state model.** Blocked by: nothing. Stories 1–5. Have an independent reviewer other than the planner challenge [both tables](requirements.md#state-model), including transfer, mixed installs, driver commits and both crash windows.
   Done when: the reviewer approves states, events, orderings and recovery authority.
   Out of scope: implementation or substituting plan review.
+  Review: approved by bc-drain-reviewer 2026-12-27
+  Gate: pass no code gate needed at c026f2e1 2026-12-27
 
 - [ ] **Prove the checkout protocol on samples.** Blocked by: Review the state model. Stories 1–5. Run the [bounded probes](requirements.md#testing-decisions) first. Record the manifest event map, actual wait/liveness evidence, shared lock operation and order, routing and refusal vectors, and clean-tip result.
   Done when: each host has a reproducible supported path or named correction and disabled capability; the later steps have actual race and dirty-progress evidence to work from.
