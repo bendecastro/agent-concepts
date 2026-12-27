@@ -65,6 +65,8 @@ C Fail fast on a missing fake server with a preflight in the integration runner.
 | Unrelated one-offs | 0/3 | All explicitly recommended none and edited nothing, but none invited a choice. Final words by run: “would justify reconsidering guidance or a tool change”; “would warrant another look”; “before becoming a rule or tool change”. |
 | Competing fixes | 3/3 | All marked A and C, left B unmarked and offered `all`. Run 1 preferred A “because it removes the manual step that was repeatedly missed” and ended “Reply `all` for both recommended changes”. |
 
+**Ruling after the run (2026-12-27):** the one-offs row stays 0/3 against the criterion as written, but that criterion asked for more than the skill does. All three runs recommended none, said so and edited nothing, which is the rule under test; the skill does not ask for a question when nothing is recommended, and none was added.
+
 Limits: 3 runs per case at `4f4ec955c2806710ff39feaf3766420a84434835`, `openai-codex/gpt-6.1-terra`, low thinking, current text only. All six saved prompts lacked the global preference. Session logs and project contents showed no edits.
 
 Covered elsewhere: [exclusive pair in bc-improve-codebase-architecture](../../bc-improve-codebase-architecture/tests/pressure-recommend-all-strong.md); [none qualifies in bc-audit-performance](../../bc-audit-performance/tests/pressure-recommend-all-strong.md) (shared wording, not a run of this skill).
