@@ -14,7 +14,8 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), first check of replan revision B, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 8 blocking reviews, 2 replans
+Rounds: 9 blocking reviews, 2 replans
+Replanning: the protect step cannot always get past a commit that arrives from elsewhere during a run — decides: agent
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -191,6 +192,31 @@ Walks (otherwise valid checkout, no leftover status unless stated):
 Dispatch 8: independent plan check of revision B, input this diff against `2c3755aa`.
 
 Dispatch 8 approved the revision (diff sha256 `1af44f3f6285b558f1ede3c0275d1ee32dc26da0a722fd90029ca2741420b69a`), no findings. Two cautions for the builder: Git's lookup prints the same answer for an absent path and an unreadable folder behind a link, so check a second way; and keep `--no-replace-objects` on every read, with a test.
+
+### 2026-12-27 — protect step, revision C
+
+Trigger: the second blocking review in a row of "Protect and reopen the checkout" on event orders the plan or the build did not cover (candidate `955cdc725670fe18d154f0f80e6de35d457662744fb363c4c12ffe853a4c91d0`, Spec and Standards). Fixing stops; the plan of replay and claim release changes first. Nothing of this step has landed. The policy step is not affected.
+
+Orders that failed, and the outcome each must reach:
+
+1. A claim is recorded, then the target moves, then the claim is replayed. Mapped in the driver event map, not built: replay works only in `final`, and `final` never returns to work. The run must get back to `safe` after proof.
+2. The same with nothing of the run committed yet: a plain fast-forward onto the new target has no accepted call. It must have one.
+3. An owner rank or line save is committed while idle and not pushed; then a run starts; then the target moves. Replay demands that the new target contains the run's first tip, which it cannot. The run must be able to finish with that save kept.
+4. Another holder's claim arrives with the new target. Release refuses any `Held by:` line, whoever holds it. The run must release with that claim untouched, and still refuse to release with a claim of its own.
+5. A second replay after the first. It works; no test would notice if it broke.
+
+DECISION: driver, agent choice, 2026-12-27.
+
+- The start of a replay is computed, not remembered: the merge base of the recorded tip and the new target. The pairs cover every commit from there to the recorded tip in order, whoever made it and whenever. No pairs means the recorded tip is itself in the new target. This one rule replaces the run's first tip and the previous target as bases, and covers orders 2, 3 and 5. A merge commit in that range, or more than one merge base, stays refused.
+- Replay is accepted in `mutation` as well as `final`, with the same proof. From `mutation` the ordinary `reopen` leads back to `safe`. `final` still never reopens.
+- Release refuses only claims this run is responsible for. A `Held by:` line that already stands in the new target the run was replayed onto belongs to someone else, unless the run's own manifest names that item. Setup and start stay strict and say whose claim stops them.
+- Before the text is final, test the rule on generated histories with real Git: idle saves pushed or not, starts, claims, landings, saves while safe, pushes from elsewhere with and without a claim, replays in both phases, a rejected publication, release. Forbidden: a healthy run with no accepted way to idle; a saved order or line change missing from the end result; another holder's claim changed; a release with a claim of the run's own; writes open while a check needs the tip.
+
+The untested guards the review names get tests when the step is built again; they need no plan change.
+
+Offered to the owner, since both reviews block on it: let the driver alone compare replayed commits and have the helper only record the new tip. Work goes on with keeping the proof.
+
+Expected change: the replay and claim-release rows of the driver event map, the two rows and the paragraph on checkout status in requirements.md, this step's Done when. Request `20261227T202039Z-one-machine`, dispatch 20: planner, revision C, input the commit that adds this note.
 
 ## Schedule
 
