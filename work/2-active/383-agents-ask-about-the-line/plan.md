@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: keep ordinary entry from skipping placed work → one shared read-only check, no second queue or dispatcher
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision A; all findings closed
-Rounds: 6 blocking reviews, 1 replans
+Rounds: 7 blocking reviews, 1 replans
 Who else runs this: a registry service with an interrupted delivery recovers its holder first; a static manual without a line or dashboard keeps ordinary planning and rank.
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -56,9 +56,14 @@ Held by: pi 01a2b7cd since 2026-12-27 15:44 UTC
   Review: approved by bc-drain-reviewer (Standards) 2026-12-27
   Gate: pass targeted tests, lint and index check at 19de29e3 2026-12-27
 
-- [ ] **Check before draining.** Blocked by: Review the state model, Trace installed entry paths, Check the line on carry-on. Stories 1–5. Apply the same check before drain source choice, empty reports and claims, and on resume, including aliases. Verify drain packaging and paired pressure cases.
+- [x] **Check before draining.** Blocked by: Review the state model, Trace installed entry paths, Check the line on carry-on. Stories 1–5. Apply the same check before drain source choice, empty reports and claims, and on resume, including aliases. Verify drain packaging and paired pressure cases.
   Done when: installed transcripts, proposed work and disk state meet every applicable drain row, including old reader, interrupted two-item drain, owner away and packet worker. Tested paths and unsupported installs are documented separately.
   Out of scope: invoking a saved action, editing existing owner work, adding a launch prompt or changing tracker-only workflows.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-27
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-27
+  Gate: pass targeted tests, lint and index check at cf1be164 2026-12-27
 
 ## Notes
 

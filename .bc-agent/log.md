@@ -4164,3 +4164,6 @@ Generated and reviewed project instructions route through `bc-handoff` before ra
 
 ## [2026-12-27] implement | planning checks the saved line before selection
 `bc-draft-to-ready` uses the indexed entry check before mode choice, not for packet work. [Dry runs](../concepts/bc-draft-to-ready/tests/pressure-work-entry-results-2026-12-27.md) distinguished the distributed alias from a duplicate link and exposed early reads, an unnecessary order question and missed handoff listings. The shared entry page now lets independent named work go on without an order question and always runs the listing; repeats held except that a bare survey request still reads the drafts before asking.
+
+## [2026-12-27] implement | Check the saved line before draining
+Route indexed drains through read-only discovery and retain the settled scope on recovery. [Pressure results](../concepts/bc-ready-to-done/tests/pressure-work-entry-results-2026-12-27.md): the resumed drain kept its scope; some trials skipped the handoff listing.

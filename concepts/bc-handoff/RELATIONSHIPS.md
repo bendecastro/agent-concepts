@@ -41,8 +41,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Use work-entry.md before mode choice or survey on indexed projects, the session-handoff check elsewhere. Keep unattended rechecks and the project fallback for missing support.
   Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#before-choosing-work)
 
-- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when the preflight, each unit's start or resume, and closeout.
-  bc-handoff owns the session-handoff check and the unattended reads rules. The drain names its own moments and records; without that check it uses the project line's plain listing or reports that none was made.
+- incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when before source choice or resumption, at preflight, each unit’s start or resume, and closeout.
+  bc-handoff owns read-only indexed discovery, scope on recovery, the session-handoff check and unattended reads. The driver keeps the listings and settled scope in its manifest.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when proposing indexed carry-on instructions.
