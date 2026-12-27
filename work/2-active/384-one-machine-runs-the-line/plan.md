@@ -15,7 +15,8 @@ Weight: survive missing local state and interrupted Git writes → one committed
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), third check of replan revision A; all findings closed
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
 Rounds: 8 blocking reviews, 1 replans
-Waiting on owner: may the policy reader check only the current Sequence coordination setting and local evidence, dropping the search through history for an earlier one?
+Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
+Replanning: the owner drops the search through history; the policy reader checks only the current setting and local evidence — decides: agent
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -148,6 +149,22 @@ Blocking review 6 is the first review of the next step, Protect and reopen the c
 Dispatch 6: independent plan check of the second correction of revision A, input this diff against `46d31e1c`.
 
 Dispatch 6 approved the revision (diff sha256 `db610c053974679b2e9b8f6899ab11ccf15f03e4ee802cc74a9c337eae005c85`), no findings.
+
+Request `20261227T202039Z-one-machine`, revision B. Input: this item at the commit that adds this note. Baseline and binding requirements as in revision A, except where the owner's decision changes them.
+
+OWNER DECISION, 2026-12-27: check only the current Sequence coordination setting, plus what this machine has recorded. Drop the search through history for an earlier one. Accepted loss, only on a copy never registered here: a project whose committed setting was removed counts as ordinary again (rank only), and one changed from managed to standalone can be registered as standalone.
+
+DECISION: driver, agent choice, 2026-12-27; replaces both earlier decisions where they differ.
+
+1. Enrollment is the text of the repository's top `AGENTS.md`, and the project folder's own when it is a subfolder, in the tree of the commit HEAD names. No other commit is read for enrollment. The one exception stays: a registration on this machine names the commit it approved, and that commit must still be an ancestor carrying the same setting.
+2. Local evidence keeps its force: an unmarked HEAD with a leftover registration or status only reads, and so does a registration whose policy differs from HEAD's setting. This is what protects registered machines.
+3. Links are followed inside HEAD's tree with Git's own path lookup. A setting reached through a link refuses by itself; an unmarked, missing or outside target changes nothing.
+4. A HEAD, tree or instructions object that cannot be read, or Git ending without an answer, is `reconcile`, never an absent file and never a crash.
+5. Line and run still need full history and the registered branch. A shallow copy keeps rank.
+
+Expected change: the enrollment paragraph, the state-model rows that name history or earlier markers, the generated test, and the step's Done when. Nothing else; the rejected history cases leave the tests with the search.
+
+Dispatch 7: planner, revision B, input the commit that adds this note.
 
 ## Schedule
 
