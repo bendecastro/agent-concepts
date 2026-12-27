@@ -86,6 +86,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 362-test-audit-learns-from-moving-slow-checks
 6. 376-lint-finishes-in-under-five-seconds
 6. 378-decide-the-council-improve-round-trial
+6. 381-count-council-votes-without-self-judging
 6. 380-recommend-every-strong-finding
 6. 370-models-of-event-orders-can-fail
 6. 371-test-the-key-assumption-before-asking-for-a-plan
