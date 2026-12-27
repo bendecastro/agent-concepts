@@ -1,6 +1,6 @@
 ---
 name: bc-improve-codebase-architecture
-description: Scan a codebase for deep-module opportunities, present a visual temp-file report, then grill through one chosen refactor candidate for the bc planning loop.
+description: Scan a codebase for deep-module opportunities, present a visual temp-file report, recommend every strong candidate in order, then grill through the ones the owner picks for the bc planning loop.
 disable-model-invocation: true
 argument-hint: "[area/folder/problem]"
 ---
@@ -56,11 +56,11 @@ Each candidate card includes:
 - **Recommendation strength** — Strong / Worth exploring / Speculative.
 - **Provenance** — for a card seeded by an observation, quote the observation (the ideas-file line, or without the table the inbox entry's exact `source` value) and every concrete evidence link it declares and you verified. A missing or unverified link invalidates the card: discard it with an explicit reason rather than silently omitting the link.
 
-End with a top recommendation and ask: **"Which of these would you like to explore?"** That ask is the last thing on the page. Do not implement yet.
+End with the recommendation: every Strong candidate, in the order to do them, each with a short reason for its place. Name the other candidates as not recommended yet. Where two Strong candidates rule each other out, recommend one of the pair and say why. With no Strong candidate, recommend none and say so. Then ask: **"Which of these should we take on? Reply `all` for every recommended one, or name the ones you want."** That ask is the last thing on the page. Do not implement yet. Why: the candidates are separate pieces of work, so recommending only one makes the owner ask for the rest.
 
-## 3. Grill the chosen candidate
+## 3. Grill the chosen candidates
 
-When the owner picks one, run `bc-grilling` one question at a time to resolve constraints, dependencies, the deepened module shape, what sits behind the seam, and what tests survive; run `bc-domain-modeling` inline for terminology and decision records that crystallize.
+Take the chosen candidates in the recommended order. For each, run `bc-grilling` one question at a time to resolve constraints, dependencies, the deepened module shape, what sits behind the seam, and what tests survive; run `bc-domain-modeling` inline for terminology and decision records that crystallize.
 
 If the owner rejects a candidate for a load-bearing reason, offer to record a decision record in the decisions role so future architecture reviews don't re-suggest it. Skip it for temporary "not now" reasons.
 
@@ -70,7 +70,7 @@ Load `bc-file-findings` and file as it says. If unavailable, wait for the owner�
 
 What this review supplies to it:
 
-- **Chosen** findings get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report when there is one, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-draft-to-ready` so the owner is not asked them again.
+- **Chosen** findings (`all` means every recommended one) get `Kind: architecture` and `Source: improve-codebase-architecture`, cite the report when there is one, and carry the grilling outcomes. Pass the grilling's settled answers to `bc-draft-to-ready` so the owner is not asked them again.
 - With an ideas file, undecided findings (including discarded observations still worth watching) point at the report when there is one.
 - When the review used an ideas file, delete each ideas line that seeded a chosen or rejected finding, in the same commit as its item; replace a line that seeded an "everything else" finding instead of adding a second line. Why: the ideas file lists only what is undecided, and a decided line left there would seed the next review again.
 

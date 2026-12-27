@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26 old builds and release proof: both target rows 3/3, Dispatch still missed both identity faults (tests/pressure-old-builds-and-release-proof-results-2026-12-26.md); 2026-12-26 everyday stand-in and run record: final text 9 runs on 3 projects, every planted row at or above the old text; one unplanted timing detail weaker, no text caught both pass-identity faults (tests/pressure-everyday-stand-in-results-2026-12-26.md); 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: partial # 2026-12-27 Terra low: closing recommends all and keeps check reductions out of `all`: old 0/3, final 3/3 (tests/pressure-recommend-all-strong.md); 2026-12-26 old builds and release proof: both target rows 3/3, Dispatch still missed both identity faults (tests/pressure-old-builds-and-release-proof-results-2026-12-26.md); 2026-12-26 everyday stand-in and run record: final text 9 runs on 3 projects, every planted row at or above the old text; one unplanted timing detail weaker, no text caught both pass-identity faults (tests/pressure-everyday-stand-in-results-2026-12-26.md); 2026-12-24 slow checks: fixed waits and next limiting path each missed in both home runs; 1 of 2 approved comparisons retimed a recorded checkout; 2026-12-23 recorded repeats and skips passed 2/2; unrecorded runs and same period: reading check (tests/repeats-and-skips/results.md); 2026-12-10 Terra low orientation replay: recorded and measured fixtures passed with, neither blind; older branches not rerun (tests/pressure-orientation-results-2026-12-10.md); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-27
 deployed: yes
 ---
 # Concept: bc-audit-tests-and-ci
@@ -43,6 +43,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 - **Say what stays before moving a slow check (2026-12-26).** A slow check moved to release leaves its fault unseen until then, though a small version often catches the same fault. The replacement must be shown to catch a named product fault, because a test can also be made to fail by editing the test itself. Rules about false passes and about tracing one failure were tried and dropped. Reports already found missing checks, wrong commits and masked failures without them; the false-pass rule did not make reports catch edits during a run, and only one of twelve runs with it noticed an old pass surviving a newer failure.
 
 - **Trace the tested artifact and the release path (2026-12-26).** A current checkout can run an old executable, and a tag check need not protect a hotfix. The [paired runs](tests/pressure-old-builds-and-release-proof-results-2026-12-26.md) retained both prompts but not extra install wording or the two cuts. These are source checks before proposing changes; timing permissions and the setup, selection, filing and planning handoffs are unchanged.
+- **Recommend every candidate worth doing (2026-12-27, owner).** Owner: the report recommended one finding where every strong one was worth doing, and the owner had answered “all” to such a question on 2026-12-12 and again on 2026-12-27. A single pick stays right only where candidates rule each other out. `all` leaves out anything that removes or reduces a check, because the owner must choose that after reading what stops being caught.
 
 ## Provenance
 
@@ -85,6 +86,8 @@ the final wording of the expectations clause; the other ten ran on the wording
 before that last tune ([results](tests/results-2026-12-08.md)). The no-checks
 and after-pick/no-pipeline branches both held with the current skill and
 neither held blind ([branch results](tests/results-2026-12-08-branches.md)).
+
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): 0 of 3 old, 0 of 3 with the first wording, 3 of 3 with the wording kept; Terra low.
 
 ## Deploy targets
 

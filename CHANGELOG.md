@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-self-improve` and `bc-file-findings`: a review now recommends everything worth doing, in order, and you accept it with `all`. Before, most recommended a single finding. Findings that rule each other out still get one pick, and with nothing worth doing it recommends nothing. In the test audit, `all` leaves out anything that removes or reduces a check; you name those yourself. `bc-council-improve-architecture` and `bc-council-audit-performance` close the same way.
 - `bc-audit-tests-and-ci`: the audit now checks whether a reused build contains the current code and what makes every release or deploy run the full check before recommending shorter CI or release-only checks.
 - `bc-council-create-plan`: you no longer pick a plan when the advisors disagree. You answer their open questions, they vote again, and if they still disagree they all improve the leading plan once and vote on the results. An outside model breaks a tie. You see each result and can name a plan or stop at any time. Tested in dry runs only.
 - `bc-code-review`: when a small model of possible event orders finds no problem, the agent now judges that from what happened in each run, and asks someone who did not write the model to look for missing events before relying on it.

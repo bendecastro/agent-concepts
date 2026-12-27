@@ -4131,3 +4131,9 @@ Moved 49 loose files in `docs/research/` into folders: release audits and strang
 
 ## [2026-12-26] test | Old builds and release proof in the test audit
 Kept the older-file trace and release prerequisite after paired Tally and Price audits and Dispatch and Hosted controls. Install wording tied and the cuts missed one derived label. Dispatch still missed both pass-identity faults.
+
+## [2026-12-27] test | Recommending compatible fixes together
+Both kernels recommended all substantive fixes in the service and handbook but rarely sequenced them. The new kernel missed the numbered storage choice and reply format in every run. Bare yes held in both arms.
+
+## [2026-12-27] implement | Reviews recommend everything worth doing
+Four review skills recommended one finding where all could be done, and filing had no default; now `all` accepts every recommended one. In every run the final wording recommended the right set, or nothing when nothing qualified; three runs with nothing to recommend left out a closing question the test wanted, and that was ruled unnecessary. The old wording passed none of the paired runs. A matching kernel sentence was tried and not adopted: the old kernel already recommended every fix.

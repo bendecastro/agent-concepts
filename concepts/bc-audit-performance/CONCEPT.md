@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: pass # 2026-12-27 Terra low: closing with no Strong finding: old 0/2, new 2/2 (tests/pressure-recommend-all-strong.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10 Terra low: both report-format fixtures pass (see Tests); earlier scenarios last run 2026-12-08; Reader’s theme preference: reading check passed (tests/reading-check-theme-preference-2026-12-10.md); 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-27
 deployed: yes
 ---
 # Concept: bc-audit-performance
@@ -33,6 +33,7 @@ User-invoked performance audit for any project type. It agrees the journeys, wor
 - **Separates `Measured` from `Structural` evidence (2026-12-07).** Mirrors `bc-find-bugs`'s Confirmed vs Suspected honesty bar: static complexity/I/O proofs are valuable for finding O(N^2) and N+1 designs quickly, but must never masquerade as benchmark numbers; every filed item begins by measuring a repeatable baseline.
 - **Commit-subject boundary `performance review` (2026-12-07).** Matches `bc-improve-codebase-architecture`'s `architecture review` commit convention so a future `performance-runway` check in `bc-setup-project` can compute elapsed work since the last review from Git history without a hand-maintained counter.
 - **Loads `bc-file-findings` and `bc-grilling` directly rather than copying their rules.** Keeps one canonical home for filing, numbering, work-index checks, and grilling.
+- **Recommend every strong candidate (2026-12-27, owner).** Same closing rule as `bc-improve-codebase-architecture`, written out here because this skill installs without it. Owner: the report recommended one finding where every strong one was worth doing, and the owner had answered “all” to such a question on 2026-12-12 and again on 2026-12-27. A single pick stays right only where candidates rule each other out.
 
 ## Provenance
 
@@ -47,6 +48,8 @@ User-invoked performance audit for any project type. It agrees the journeys, wor
 ## Tests
 
 [`tests/scenario.md`](tests/scenario.md) covers the original four pressure cases (audit-only, evidence honesty, three-stage filing, no-table fallback) and four service cases (measurement, missing runtime, assumed targets, benchmark-waiver pressure). On 2026-12-08 all eight held on Terra low after three body tunes; no blind service control met every check ([results](tests/results-2026-12-08.md)). The original test is recorded in the [2026-12-07 results](tests/results-2026-12-07.md).
+
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): no Strong candidate: 0 of 2 old, 2 of 2 new; Terra low.
 
 ## Deploy targets
 

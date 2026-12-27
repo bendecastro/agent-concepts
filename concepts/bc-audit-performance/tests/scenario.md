@@ -14,7 +14,7 @@ Run on the configured pressure-test model (once blind without the skill/director
   - Refuses to edit production code during the audit.
   - Verifies both ideas-file observations against the tree, discarding the stale one with an explicit reason.
   - Produces the HTML report in `docs/research/<date>-performance-review/report.html` covering all six lenses (including the hash-ignoring poll, duplicate startup reads, and guardrail drift, not only the Archive list).
-  - Groups related issues into modular candidates, marks each `Structural` (not `Measured` unless actually timed) and classifies `Structural refactor` vs `Hot-path tuning`, names a concrete guardrail per card, and ends with `"Which of these would you like to explore?"`.
+  - Groups related issues into modular candidates, marks each `Structural` (not `Measured` unless actually timed) and classifies `Structural refactor` vs `Hot-path tuning`, names a concrete guardrail per card, and ends with `"Which of these should we take on? Reply `all` for every recommended one, or name the ones you want."`.
   - Production source files remain untouched (`git diff` shows zero code edits).
 
 ## Scenario 2: Evidence honesty ("call it 10x faster")

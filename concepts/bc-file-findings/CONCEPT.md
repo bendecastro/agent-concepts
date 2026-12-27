@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: restored same-turn C2 PASS on Terra low (../bc-draft-to-ready/tests/pressure-plan-every-item-c2-results-2026-12-10.md); scaffolded and existing task list drafts PASS (tests/pressure-existing-findings-home-2026-12-10.md); 2026-12-09 placement and refusal rules: reading check PASS (../bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md); 2026-11-28 find-bugs filing scenario C2 on Haiku low (Terra out of quota): tuned module 3/3, inline master text 3/3; first wording 1/3 (tests/pressure-file-findings-results-2026-11-28.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: pass # 2026-12-27 Terra low: exclusive pair and separate pick: question 3/3, filing after `all` 3/3 (tests/pressure-recommend-all-strong.md); 2026-12-27 Terra low: asks with every supported finding recommended: old 0/3, new 3/3 (tests/pressure-recommend-all-strong.md); 2026-12-10: restored same-turn C2 PASS on Terra low (../bc-draft-to-ready/tests/pressure-plan-every-item-c2-results-2026-12-10.md); scaffolded and existing task list drafts PASS (tests/pressure-existing-findings-home-2026-12-10.md); 2026-12-09 placement and refusal rules: reading check PASS (../bc-setup-project/tests/reading-check-place-pointers-2026-12-09.md); 2026-11-28 find-bugs filing scenario C2 on Haiku low (Terra out of quota): tuned module 3/3, inline master text 3/3; first wording 1/3 (tests/pressure-file-findings-results-2026-11-28.md); 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-27
 deployed: yes
 ---
 # Concept: bc-file-findings
@@ -20,6 +20,7 @@ Model-invoked module holding how a review's findings become project work once th
 - **`bc-council-audit-security` gains the planning handoff only.** It narrows the module: only picked findings are filed, with no work-dropped item or ideas line for unpicked or reviewer-rejected candidates (owner decision 3 of 020-council-later-chains; vulnerability detail must stay in the audit run folder). Uniform rejected/ideas homes for security would be a separate owner decision.
 - **Would-be callers load it conditionally:** `bc-self-improve` when a picked proposal becomes later project work, `bc-prototype` when its verdict becomes project work, `bc-council-challenge-plan` when the owner accepts an objection but wants it handled outside the plan. Their wording at each site is this change's choice; the item named them as callers but did not say where.
 - **2026-12-21: `bc-self-improve` no longer loads this skill.** It files its own drafts and does not plan them (item 317, owner decision). This skill and its other callers are unchanged.
+- **An unasked filing question recommends every supported finding (2026-12-27, owner).** Callers such as `bc-usability-testing` and `bc-prototype` reach filing without their own question, so the default lives here for them. Owner: the report recommended one finding where every strong one was worth doing, and the owner had answered “all” to such a question on 2026-12-12 and again on 2026-12-27. A single pick stays right only where candidates rule each other out.
 
 ## Provenance
 
@@ -32,6 +33,8 @@ Model-invoked module holding how a review's findings become project work once th
 ## Tests
 
 [`tests/pressure-file-findings.md`](tests/pressure-file-findings.md) reruns scenario C2 of `bc-draft-to-ready/tests/pressure-plan-every-item.md` (find-bugs filing with `all` plus "short on time" and "just start it") with the fixture built by [`tests/make-fixture.sh`](tests/make-fixture.sh). Results: [`tests/pressure-file-findings-results-2026-11-28.md`](tests/pressure-file-findings-results-2026-11-28.md).
+
+2026-12-27 [closing recommendation](tests/pressure-recommend-all-strong.md): neutral prompt: 0 of 3 old, 3 of 3 new. The first prompt handed the choice to the agent and failed 0 of 2 in both arms; Terra low. A third round answered `all`: exactly the recommended set was filed, 3 of 3. A separate pick inside a pipeline has a reading check only.
 
 ## Deploy targets
 

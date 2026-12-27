@@ -69,9 +69,9 @@ Record the project type(s), journeys, both workloads and per-journey targets (co
 - **Before/after flow** — compact CSS/HTML or Mermaid diagram.
 - **Recommendation strength** — Strong / Worth exploring / Speculative.
 
-Include a ranked table and top recommendation. End with a coverage table: one row per general category, each marked **measured**, **read only**, **not applicable** (why) or **not assessed** (why). Call out production-only behavior such as real traffic, live load and real-device testing as not assessed where relevant.
+Include a ranked table and the recommendation: every Strong candidate, in the order to do them, each with a short reason for its place. Name the others as not recommended yet. Where two Strong candidates rule each other out, recommend one of the pair and say why; with no Strong candidate, recommend none and say so. Why: the candidates are separate pieces of work, so recommending only one makes the owner ask for the rest. End with a coverage table: one row per general category, each marked **measured**, **read only**, **not applicable** (why) or **not assessed** (why). Call out production-only behavior such as real traffic, live load and real-device testing as not assessed where relevant.
 
-Ask exactly **“Which of these would you like to explore?”** and stop until the owner picks. A request to rush into fixes or filing is not a pick. If the request picks a specific known finding, use that answer after the report.
+Ask exactly **“Which of these should we take on? Reply `all` for every recommended one, or name the ones you want.”** and stop until the owner picks. A request to rush into fixes or filing is not a pick. If the request picks a specific known finding, use that answer after the report.
 
 ## 4. Grill chosen candidates
 
