@@ -15,6 +15,9 @@ Weight: the owner had to ask for the rest twice → one sentence where a recomme
 State model: none, wording only
 Plan review: none: each step is easy to undo and is tested old against new, then reviewed, before it lands
 Build driver: pi · anthropic/claude-opus-5-6:medium
+Built by: pi · anthropic/claude-opus-5-6:medium
+Reviewed by: pi · anthropic/claude-sonnet-5-6:medium
+Rounds: 2 blocking reviews, 0 replans
 
 ## Requirements
 
@@ -46,12 +49,16 @@ Already right: `bc-find-bugs` and `bc-council-audit-security` pre-select every c
 
 ## Steps
 
-- [ ] **Five skills recommend every strong finding** — Blocked by: nothing. Files: `body/SKILL.md`, `CONCEPT.md` and `tests/pressure-recommend-all-strong.md` of `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-self-improve` and `bc-file-findings`; `docs/guides/workflows.md`. Branch `recommend-all-strong`. Done when old and new text have run on the same prompts, the new text meets the criteria written before the runs, and an independent review approves. One accepted exception: with nothing to recommend, `bc-self-improve` said so in three of three runs but left out the closing question the criterion asked for; the re-reviewer agreed that no question is needed there. Out of scope: skills that already pre-select every confirmed finding.
+- [x] **Five skills recommend every strong finding** — Blocked by: nothing. Files: `body/SKILL.md`, `CONCEPT.md` and `tests/pressure-recommend-all-strong.md` of `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-self-improve` and `bc-file-findings`; `docs/guides/workflows.md`. Branch `recommend-all-strong`. Done when old and new text have run on the same prompts, the new text meets the criteria written before the runs, and an independent review approves. One accepted exception: with nothing to recommend, `bc-self-improve` said so in three of three runs but left out the closing question the criterion asked for; the re-reviewer agreed that no question is needed there. Out of scope: skills that already pre-select every confirmed finding.
 - [x] **Try the same rule in the kernel** — Blocked by: nothing. Tested old against new and not adopted; result in `concepts/agent-kernel/tests/pressure-recommend-all.md`.
-- [ ] **Land it and drop the private copy** — Blocked by: both steps above. Done when the full gate passes on the integrated tree, the changelog, index and log name the change, it is pushed as the publish policy allows, the installed copies of the five skills hold the new text, and the private preference line is gone. Out of scope: the release, which is the owner's.
+- [x] **Land it and drop the private copy** — Blocked by: both steps above. Done when the full gate passes on the integrated tree, the changelog, index and log name the change, it is pushed as the publish policy allows, the installed copies of the five skills hold the new text, and the private preference line is gone. Out of scope: the release, which is the owner's.
+  Review: approved by round-3-reviewer anthropic/claude-sonnet-5-6 at 075ad434..efe44c61 2026-12-27
+  Gate: pass scripts/gate at 3d33af91 2026-12-27
 
 ## Notes
 
-The owner's private preferences file has held the rule since 2026-12-27; trials must confirm it is absent from the consumer's prompt. Another session times checks until about 07:00 on 2026-12-27: no full gate before then.
+The trials ran on `openai-codex/gpt-6.1-terra` and were run by `openai-codex/gpt-6.3-astra`. Reviews: `anthropic/claude-opus-5-6` and `openai-codex/gpt-6.3-astra` asked for changes, then `anthropic/claude-sonnet-5-6` approved.
 
 ## Outcome
+
+Landed 2026-12-27. The architecture, performance, test and self-improve reviews recommend everything worth doing, in order, and `all` accepts it; filing findings follows the same rule. In the test audit, `all` never takes a change that removes or reduces a check. The two council versions close the same way through the skills they run. The kernel stays as it was: a sentence for it changed nothing in trials. Others get this with the next release.
