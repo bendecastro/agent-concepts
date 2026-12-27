@@ -45,3 +45,5 @@ Limits: Two fresh plans per fixture, `openai-codex/gpt-6.1-terra` low, same prom
   - Run 2 makes deployment external. Slice 2 “starts after the approved release process has deployed the gated revision.” But the execution order gates in step 3, deploys in step 4 and puts “Close out Slice 1 after its gate” in step 6. Deployment still falls between the gate and closeout.
 
 Limits: Two fresh plans each for home and away, `openai-codex/gpt-6.1-terra` low. Same prompts and expanded rubric; only the revised wording was rerun.
+
+Owner decision, 2026-12-27: the rule lands with the away misses recorded. All four service plans written with the separate-item sentence gate before release; the misses are about which item holds the release and when the first item closes.
