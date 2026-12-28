@@ -111,7 +111,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): depends on this concept's contract — optional, when saving in a managed main checkout.
   Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
-  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#3-present-candidates-as-a-visual-report)
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#write-expectations-before-measuring)
 
 - incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): hands off to this concept — required, when the project has no checks.
   Setup owns adding checks when there are none; the audit does not design a first gate.
@@ -183,7 +183,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit.
-  Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md)
+  Source: [bc-improve-codebase-architecture/body/SKILL.md](../bc-improve-codebase-architecture/body/SKILL.md#1-explore)
 
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): depends on this concept's contract — required, when using the default because the project has no guardrail home.
   Only the default guardrails page uses the scaffold template; the project’s established home takes precedence.

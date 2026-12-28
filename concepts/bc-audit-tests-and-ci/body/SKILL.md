@@ -11,6 +11,8 @@ Audit a project's tests, local gate and CI: what each costs, what it catches and
 
 ## Write expectations before measuring
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 If the check entry points are unfamiliar, briefly read the runner or workflow declarations to find what the project actually invokes. That orientation can come first. Before timing checks or reading evidence of what they cost, caught or missed, write the owner's and your own expectations as separate hypotheses. If the report destination isn't known yet, use a unique temporary note (`mktemp` on Unix); remove it after carrying the hypotheses into the report. Record “none stated” only for an owner who gave no view; always make your own testable prediction. E.g. “Owner: CI takes longest. Agent: the local gate repeats CI's slowest check.” Keep the original note unchanged as you read; carry it into the final table. Why: audit claims that reverse a starting belief are as important as ones that confirm it.
 
 ## 1. Explore the records
@@ -38,8 +40,6 @@ Propose a new tool only as a **time-boxed pilot** on a small named surface. Stat
 The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, otherwise use dark theme (no emoji).
 
 Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
-
-If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
 
 For HTML with the table, save `<research>/<YYYY-MM-DD>-tests-and-ci-review/report.html` and commit with `tests and ci review` in the subject. Without the table, save `tests-and-ci-review-<timestamp>.html` in the system temp directory; don't commit it. Tell the owner the path and open it if supported.
 

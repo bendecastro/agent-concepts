@@ -13,7 +13,7 @@ production monitoring is outside scope, and no checks means a setup handoff.
 
 ## Design decisions
 
-2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. [Reading check](tests/reading-check-saving-2026-12-28.md).
+2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. It sits before the expectations, which can be the first write. [Reading check](tests/reading-check-saving-2026-12-28.md).
 
 - **Count invocations and verify execution.** A stage duration hides how often people and agents run the same check elsewhere. Compare recorded totals, not assumed time saved: runs may overlap or cover different revisions. A passing job proves neither that every test ran nor that a conditional skip fired; check the test outcomes.
 

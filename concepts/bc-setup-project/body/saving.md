@@ -41,17 +41,22 @@ mkdir -p "$(dirname "$W")" && mkdir "$W" && pwd -P > "$W/checkout.txt" && echo "
 
 If the folder exists, use another slug. Put each finished new file in it under the path it is meant for, such as `$W/docs/report.html`. For a change to an existing file, write in `$W/changes.md` which lines to add or remove. Don't copy the whole file: it may change while you wait.
 
-If you had already changed the checkout, take out your changes only:
+If you had already changed the checkout, take out your changes only. Never stash or reset.
 
-1. Copy your work to the folder and compare each copy with `cmp`.
-2. Unstage your paths: `git restore --staged -- <path>`.
-3. Delete a new file once its copy matches. Put back a file that only you changed: `git restore -- <path>`.
-4. In `work/order.md` remove just your line, then run `python3 .bc-agent/scripts/work_index.py`.
-5. Run `git status --short`. None of your changes may be left.
+1. Copy your new files to the folder and compare each copy with `cmp`. Write your changes to existing files in `changes.md`.
+2. If you staged any of your paths, unstage those only: `git restore --staged -- <path>`.
+3. Run `git diff -- <path>` for each existing file you changed, as a command of its own, and read it before you restore or delete anything. In one command, `git restore` would wipe someone else's edit before you see it. If the diff also shows a change that isn't yours, the file is shared: leave it exactly as it is, your lines included, and name it to the owner. Only `work/order.md` differs; see step 5.
+4. In a later command, delete a new file once its copy matches. Put back a file only if every change in it is yours: `git restore -- <path>`.
+5. In `work/order.md` remove just your line, even if others changed the file too. Then run `python3 .bc-agent/scripts/work_index.py`.
+6. Run `git status --short`. Of your changes, only those in shared files may be left, plus the `work/README.md` the script wrote from them.
 
-If a file also holds someone else's change, leave that file and name it. Never stash or reset.
+Then tell the owner:
 
-Then tell the owner which run holds the checkout and its phase (or the reason and remedy the command gave, and any changed paths that aren't yours), the folder, and that `save` will finish it. Don't keep checking. Don't post or close anything in a tracker that points at an unsaved file, and don't plan drafts that aren't filed yet.
+- which run holds the checkout and its phase, or the reason and remedy the command gave;
+- every path `git status` still shows as changed, and which of them hold your lines;
+- the folder, and that `save` will finish it.
+
+Don't keep checking. Don't post or close anything in a tracker that points at an unsaved file, and don't plan drafts that aren't filed yet.
 
 ## 4. When the owner says `save`
 

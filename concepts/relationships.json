@@ -919,7 +919,7 @@
       "relation": "depends_on_contract",
       "required": true,
       "when": "project has a Where things go table",
-      "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md",
+      "source": "concepts/bc-improve-codebase-architecture/body/SKILL.md#1-explore",
       "reason": "Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
@@ -2202,7 +2202,7 @@
       "relation": "depends_on_contract",
       "required": false,
       "when": "saving in a managed main checkout",
-      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#3-present-candidates-as-a-visual-report",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#write-expectations-before-measuring",
       "reason": "Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project."
     },
     {

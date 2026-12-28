@@ -23,6 +23,8 @@ Without a table, check for an existing legacy observation inbox or disposition l
 
 ## 1. Explore
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 Read the glossary and the decision records first, so candidates use the project's names and do not re-suggest a recorded rejection.
 
 **With the table.** Observations other agents made between reviews are lines in the ideas file. Read the lines that name a module, seam or architecture friction, and the most recent `*-architecture-review/` folder in the research role, if any. Treat each observation as a hypothesis: verify its module, seam and evidence against the current tree before it can seed a candidate, and say in the report which observations you discarded and why. Why: an observation was true when written; the code may have moved since.
@@ -36,8 +38,6 @@ Then explore organically for the friction signals in `bc-codebase-design` § Fri
 The owner needs a ranked, cited brief to decide what to explore. Default to standalone, self-contained HTML. Use the reader’s stated theme preference, if any.
 
 Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
-
-If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
 
 For HTML, use the existing project or legacy report surface:
 

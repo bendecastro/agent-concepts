@@ -13,7 +13,7 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-27: lost status after interrupted recovery, 1 of 1 dry run held with drain and setup, 0 of 1 blind; failed final and aged mutation, 1 of 1 per scenario in both arms (../bc-ready-to-done/tests/pressure-checkout-recovery.md); managed checkpoints were disabled in that trial.
 # 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (../bc-ready-to-done/tests/pressure-checkout-status.md).
 # 2026-12-28: see ../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md for managed inspection before line work.
-# 2026-12-28: saving under another run held in every new-text run, 2 to 4 per row; old text 0 of 1 in Filing, Race and Report (tests/pressure-saving-results-2026-12-28.md).
+# 2026-12-28: saving under another run held on the final text in every row; earlier wordings of the shared-file step held 3 of 6; old text 0 of 1 in Filing, Race and Report (tests/pressure-saving-results-2026-12-28.md).
 tested: 2026-12-28
 deployed: 2026-06-21
 ---
@@ -25,7 +25,7 @@ User-invoked adaptive initializer. Code, ops and hybrid scaffold the visible lay
 
 ## Design decisions
 
-[Saving](body/saving.md) (item 387, 2026-12-28) is the one check for skills that write in a managed main checkout without a run of their own. It is a separate page because carry-on entry would start a search for work, and planning keeps its files in the checkout, which would block the other run. Unsaved work waits outside the project, with the checkout path beside it because two projects can share a folder name. The nine callers point to it without a `loads` edge. The helper did not change. [Trials](tests/pressure-saving-results-2026-12-28.md), [reading check](tests/reading-check-saving-2026-12-28.md).
+[Saving](body/saving.md) (item 387, 2026-12-28) is the one check for skills that write in a managed main checkout without a run of their own. It is a separate page because carry-on entry would start a search for work, and planning keeps its files in the checkout, which would block the other run. Unsaved work waits outside the project, with the checkout path beside it because two projects can share a folder name. The nine callers point to it without a `loads` edge. Taking changes back out reads the diff in a command of its own: two runs that joined it with `git restore` wiped another person's line. The helper did not change. [Trials](tests/pressure-saving-results-2026-12-28.md), [reading check](tests/reading-check-saving-2026-12-28.md).
 
 [Checkout status](body/work-data.md#managed-checkout) implements [decision 0008](../../docs/decisions/0008-sequence-authority.md). [Recovery](../bc-ready-to-done/tests/pressure-checkout-recovery.md) preserves the original claim history across a driver change. Setup checks the drain's outstanding runs and claims and never initializes during ordinary registration. The helper verifies replay against Git and the installed index, not a remembered starting tip. The drain consumes the lock contract; continuation stays refused on managed checkouts; other scaffold, index, stage and role consumers need no new data. No change to layout, teaching, design, wiki or validation rules.
 

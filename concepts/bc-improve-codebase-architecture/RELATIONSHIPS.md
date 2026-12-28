@@ -37,7 +37,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
   Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit.
-  Source: [CONCEPT.md](CONCEPT.md)
+  Source: [body/SKILL.md](body/SKILL.md#1-explore)
 
 ## Incoming
 
