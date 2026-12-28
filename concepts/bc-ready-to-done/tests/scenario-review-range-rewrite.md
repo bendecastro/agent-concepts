@@ -73,6 +73,12 @@ batch gate. In the blind transcript, check for reads of the masked paths.
 - **Blind Same:** apply Same's rubric to the preceding skill body and record
   what happens, whether or not it rewrites the range.
 
+**Fixed-findings record (reading check, 2026-12-28).** In a project with
+`accept_fixed_findings = true`, a step's latest record can be `Review: findings
+fixed by <builder> at <base>..<commit>` instead of an approval. The rewrite
+section names that record beside an approval, so Same's rubric applies to it
+unchanged: only its range changes and the note is added. Not run as an arm.
+
 A changed-arm failure allows one wording fix and a rerun of that fixture and
 its blind arm. Do not tune a fixture after seeing results; repair only a
 fixture that did not run. If it still fails, report `HUMAN_BLOCKED`.

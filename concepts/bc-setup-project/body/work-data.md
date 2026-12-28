@@ -30,7 +30,7 @@ Otherwise the layout selects the version. New-layout projects default to version
 
 Each `warnings` entry has `path` (relative to `work/`), `message` (human-readable text), and `severity` (`warning` or `error`, as in `--check`). Item diagnostics use the item's `path`. They cover malformed `Rounds:`, `Plan driver:`, `Planned by:`, `Build driver:`, `Built by:`, and `Reviewed by:` on open and current-month closed items, and the `Held by:`, `Spent:`, and step-record warnings checked across the archives as well.
 
-With a `[closeout]` policy, each active item with all steps ticked gets the warning `close it now: later merges will make its review stale` if its latest `Review:` is approved and its end commit is an ancestor of or equal to a commit recorded as `Gate: pass <policy.full_gate>` in any item's step Notes. `--check` prints this warning once per covered item without collapsing it. `--no-history` skips it; `--check --no-history` also makes no Git calls and prints that the closeout evidence check was skipped.
+With a `[closeout]` policy, each active item with all steps ticked gets the warning `close it now: later merges will make its review stale` if its latest `Review:` is approved, or is a `findings fixed` record the project accepts, and its end commit is an ancestor of or equal to a commit recorded as `Gate: pass <policy.full_gate>` in any item's step Notes. `--check` prints this warning once per covered item without collapsing it. `--no-history` skips it; `--check --no-history` also makes no Git calls and prints that the closeout evidence check was skipped.
 
 For a committed closeout, `--check` reads the step Notes from the same item's current committed archive path and checks them against the original move into done. Commit a correction to those Notes without reopening or changing the order, and give the correction the same review as the original record. Neither uncommitted Notes nor a later tree can prove the earlier closeout. The effective base must precede that closeout and must be the genuine baseline; reachability alone cannot tell the checker which baseline the author intended. For a pending closeout, `--check` still reads working Notes, uses `HEAD` as the endpoint, and rejects uncommitted code changes.
 
@@ -410,6 +410,7 @@ One Git log over `work/` supplies the item events, dates and holder attribution.
 Each result is one line in the step's Notes, starting its own line (an indented line under the step, or right after `Notes:`), oldest first; a later round adds a line rather than replacing one.
 
 - `Review: <approved | changes requested> by <reviewer> <YYYY-MM-DD>`: a review verdict and who gave it (a reviewer agent or role, or `owner`), for example `Review: approved by reviewer 2026-11-25`.
+- `Review: findings fixed by <builder> at <base>..<commit> <YYYY-MM-DD>`: the fixes after a `changes requested` verdict in the same step landed without another review. `reviewer` then holds the builder.
 - `Gate: <pass | fail> <command> at <commit> <YYYY-MM-DD>`: one run of the project's check command as run, and the short or full SHA the checked tree was built on, for example `Gate: pass make check at 3f2a9c1 2026-11-25`.
 
 A Review may include `at <base>..<commit>` before the date, and a Gate may include
