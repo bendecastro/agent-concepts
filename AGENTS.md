@@ -129,3 +129,5 @@ The prefix is consistent so `grep "^## \[" .bc-agent/log.md | tail -5` shows rec
 - Concept names are dash-case and unique across the workspace.
 - Skills that run a parent skill through the advisor council (`bc-council-mode`) are named `bc-council-<job>`, with the job as verb-object (`bc-council-improve-architecture`). Why: the owner is building a family of council chains, and a shared prefix groups them in skill lists and slash-command completion.
 - This workspace's value comes from encoding the user's specific workflows, not generic skill-list scraping. When ingesting, ask what's idiosyncratic about how the user wants it — then encode the workflow in a generic, copyable form and put the personal specifics (which machine, which path, which private tool) in a private concept or overlay.
+
+Sequence coordination: managed-v1
