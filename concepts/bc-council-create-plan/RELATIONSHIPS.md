@@ -29,4 +29,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-None.
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — optional, when running an adopted council planning command.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, the owner's questions, redaction and standalone or planner handoff.
+  Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#command-checks)

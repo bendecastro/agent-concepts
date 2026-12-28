@@ -18,7 +18,7 @@ user's word.
 
 ## Design decisions
 
-The [entry trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md) distinguish agreement to run from order alone. The optional runner receives the decision after discovery; without it entry stops.
+The [entry trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md) distinguish agreement to run from order alone. The optional runner receives the decision and [reviewed command bindings](../bc-continue-work-sequence/tests/pressure-command-authority.md) after discovery; without it entry stops.
 
 Indexed work selection uses [work entry](body/work-entry.md), not pickup. The scaffold’s root line supplies a plain listing without that page; vaults without an index keep the session-handoff check. The approved entry model (item `383-agents-ask-about-the-line`) puts discovery beside the store's read-only listing, already in planning and drain packs. The installed work index supplies roles, item evidence and the [Sequence snapshot](../bc-setup-project/body/work-data.md#optional-authored-run), not permission or checkout authority.
 

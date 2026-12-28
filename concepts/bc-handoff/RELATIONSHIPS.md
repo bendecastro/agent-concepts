@@ -8,7 +8,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Outgoing
 
 - hands off to `bc-continue-work-sequence` — optional, when the owner agrees to run the reviewed line.
-  Pass the exact answer and scope straight to continuity checks. Without the runner stop; order alone never starts a run.
+  Pass the exact answer, scope and reviewed command bindings straight to continuity checks. Without the runner stop; order alone never starts a run.
   Source: [body/work-entry.md](body/work-entry.md#one-choice-for-order-and-scope)
 
 - depends on `bc-domain-modeling`'s contract — required, when glossary discovery in legacy projects.

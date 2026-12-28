@@ -7,6 +7,26 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- loads `bc-council-audit-performance` — optional, when running an adopted council performance audit.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, scope, roster, measurement rules, report and filing choices.
+  Source: [body/SKILL.md](body/SKILL.md#command-checks)
+
+- loads `bc-council-audit-security` — optional, when running an adopted council security audit.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, the output gate, execution boundary, fresh verification, report and filing choices.
+  Source: [body/SKILL.md](body/SKILL.md#command-checks)
+
+- loads `bc-council-challenge-plan` — optional, when running an adopted council plan challenge.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, roster, the attacked plan’s ownership, report and filing choices.
+  Source: [body/SKILL.md](body/SKILL.md#command-checks)
+
+- loads `bc-council-create-plan` — optional, when running an adopted council planning command.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, the owner's questions, redaction and standalone or planner handoff.
+  Source: [body/SKILL.md](body/SKILL.md#command-checks)
+
+- loads `bc-council-find-bugs` — optional, when running an adopted council bug hunt.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, scope, roster, reproduction, report and filing choices.
+  Source: [body/SKILL.md](body/SKILL.md#command-checks)
+
 - loads `bc-draft-to-ready` — required, when planning outstanding named drafts.
   Preserves independent planning review, publication and planner closeout.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
@@ -34,5 +54,5 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): hands off to this concept — optional, when the owner agrees to run the reviewed line.
-  Pass the exact answer and scope straight to continuity checks. Without the runner stop; order alone never starts a run.
+  Pass the exact answer, scope and reviewed command bindings straight to continuity checks. Without the runner stop; order alone never starts a run.
   Source: [bc-handoff/body/work-entry.md](../bc-handoff/body/work-entry.md#one-choice-for-order-and-scope)

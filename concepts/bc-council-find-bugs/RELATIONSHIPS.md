@@ -29,4 +29,6 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-None.
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — optional, when running an adopted council bug hunt.
+  Only the installed pinned command supplies the skill. Preserve Pi requirements, scope, roster, reproduction, report and filing choices.
+  Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#command-checks)

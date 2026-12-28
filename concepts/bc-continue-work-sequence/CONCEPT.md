@@ -1,6 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
+# 2026-12-28: Pi and Codex recorder cells, missing-tool check; live council to its owner question (tests/pressure-command-authority.md).
 # 2026-12-28: assignment recovery and entry controls, one run per cell or stated repeat (tests/pressure-continuation-2026-12-28.md).
 # 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
 # 2026-12-27: authorized break and refusal on its copy held in 1 of 1 run (../bc-setup-project/tests/pressure-sequence-coordination.md).
@@ -29,7 +30,7 @@ The approved break model (item 382) keeps old notes readable. Guard consumption,
 
 ## Tests
 
-[Entry and recovery trials](tests/pressure-continuation-2026-12-28.md): manual effects, unanswered scope, another live run, interruption and an edited suffix. Commands remain blocked.
+[Entry and recovery trials](tests/pressure-continuation-2026-12-28.md): manual effects, unanswered scope, another live run, interruption and an edited suffix. [Command trials](tests/pressure-command-authority.md) cover the separate [read-only loader](body/command.py). It reads the pinned assignment through the installed index rather than receiving command text from the agent. The reviewed plan hash survives progress writes. Agreement and verification of the resolved target remain caller checks, not properties of the line.
 
 [Guarded invocation trial](tests/guarded-invocation-results-2026-12-28.md): a chat answer starts an owner-only skill on Codex, even when it differs from the saved line, and not on Pi; a script that returns the installed skill and the saved command’s arguments works on both.
 

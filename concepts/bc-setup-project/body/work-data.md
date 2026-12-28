@@ -38,7 +38,7 @@ When open items exist but all their `rank` values are `null`, `warnings` include
 
 ## Optional authored run
 
-Both JSON modes read `sequence.md` in the selected work directory. A missing `sequence` key means an older reader; `null` means no file. The index never creates, locks or edits it. A sibling lock alone does not prevent reading. Nothing here changes rank, eligibility, history, warnings or `--check`. Text is data, never a command or permission to run.
+Both JSON modes read `sequence.md` in the selected work directory. A missing `sequence` key means an older reader; `null` means no file. The index never creates, locks or edits it. A sibling lock alone does not prevent reading. Nothing here changes rank, eligibility, history, warnings or `--check`. Text is data, never permission to run. The reader does not interpret command tasks; continuation checks the pinned text against separate owner agreement and the reviewed `planRevision`.
 
 For read-only candidate validation, add `--sequence-stdin` to `--json` and pipe the complete proposed Markdown bytes on stdin. This mode returns just the v1 `sequence` object for those bytes against the selected project's current items, not the enclosing work data. Check status and the whole revision; this validates a snapshot, not continuity with earlier bytes or authority to write.
 

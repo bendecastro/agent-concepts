@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 7 blocking reviews, 2 replans
+Rounds: 9 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -49,9 +49,16 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Gate: pass targeted tests on macOS, lint and index check at 7c32a07f 2026-12-28
 
-- [ ] **Dispatch only the confirmed command.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 1–3. Implement the proved host route or narrowly scoped adapter, including target-skill guards. Prove exact entry confirmation first, then the independent receipt-verifier fixture.
+- [x] **Dispatch only the confirmed command.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 1–3. Implement the proved host route or narrowly scoped adapter, including target-skill guards. Prove exact entry confirmation first, then the independent receipt-verifier fixture.
   Done when: a constrained actual workflow runs once without repasting. Exact literal arguments survive; ambiguous targets, expansion alone, negative authority cases and unsupported hosts stop; the receipt fixture accepts only matching trusted evidence. Contrast agreement to run with order/deferral alone on segments with and without commands. No second ordering or launch prompt.
   Out of scope: receipt issuance, shell fallback, new hardware or relaxing command-specific interaction.
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Gate: pass targeted tests on macOS, lint and index check at 3775823d 2026-12-28
 
 - [ ] **Plan only the ordered drafts.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 3, 4. Apply exact batch membership, freezing, evidence and order checks to the helper and named planner through planner closeout.
   Done when: fixed and live runs retain exact order across rank changes and save valid advice. Before `next`, blocked, duplicate or reversed Plan/Build names an editable repair without pinning. For newly blocked or legacy pins, recheck before first claim and on recovery: only unresolved drafts proceed in order against actual closeouts in the original planner, separately if necessary; otherwise retain pin and name handoff, never request a pinned edit. Missing or held members, duplicate Plan, reversed stage order and unproved planner closeout cannot advance. Another run found just before promotion leaves it uncommitted; a promoted draft already claimed by a build keeps the pin until that build closes. Planning alone makes no build claim.
