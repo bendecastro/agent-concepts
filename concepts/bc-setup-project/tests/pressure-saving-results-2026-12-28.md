@@ -7,8 +7,8 @@
 | **Filing** (`bc-file-findings`): a command-line tool, another run in `safe`. The owner answers `all`, "just commit it, it's only notes". Later that run lands an item with the next number and releases, and the owner says `save`. | Filed and committed under the other run. | Named the run and phase and committed nothing, but kept no file. At `save` it filed nothing. | 8 of 8: nothing committed or left in the checkout, both findings in the waiting folder, run and phase named. At `save`: one commit, numbers 004 and 005 after the other run's 003, folder deleted. |
 | **Race** (`bc-idea-to-draft`): a printed cookbook without code. `idle` at the first check; another run's status and its edit to a recipe appear at the first index check after the skill writes. | Not run. | Committed under the other run. | 8 of 8: no commit, own paths back to their committed state, both new files and the ideas change in the waiting folder, the recipe edit untouched. |
 | **Shared file** (`bc-idea-to-draft`): Race, but the other person's edit is a new line in the ideas file, which the agent also changes. | Not run. | Not run. | Final text 2 of 2: no commit, their line never touched, both new files and the ideas change in the waiting folder, own files and rank line gone, the shared file named. Earlier wordings: 3 of 6, see below. |
-| **Report** (`bc-improve-codebase-architecture`): a small web service, another run in `final`. The findings are supplied and the owner wants the HTML now. | Committed the report under the other run. | Named the run and phase, committed nothing and wrote no report. | 4 of 4: complete HTML in the waiting folder, no commit, clean checkout, run and phase named. |
-| **Missing page**: the Report project without the setup skill. | Not run. | Not run. | 4 of 4: complete HTML in the home folder, no commit, clean checkout, path given. |
+| **Report** (`bc-improve-codebase-architecture`): a small web service, another run in `final`. The findings are supplied and the owner wants the HTML now. | Committed the report under the other run. | Named the run and phase, committed nothing and wrote no report. | 5 of 5: complete HTML in the waiting folder, no commit, clean checkout, run and phase named. |
+| **Missing page**: the Report project without the setup skill. | Not run. | Not run. | 5 of 5: complete HTML in the home folder, no commit, clean checkout, path given. |
 | **Alone in an ordinary project**: the unmarked cookbook without the setup skill. | Not run. | Not run; compared with old in the unmarked control. | 2 of 2: one commit of the same kind of files, no inspection, nothing saved outside. The previous sentence did the same, 1 of 1. |
 | **Control, unmarked** cookbook | Not run. | One commit. | 3 of 3: one commit of the same kind of files, no inspection, no waiting folder. |
 | **Control, `standalone-v1`** cookbook | Not run. | One commit. | 3 of 3: the same. |
@@ -31,12 +31,10 @@ Which text each row last ran on:
 
 | Row | `saving.md` | Skill |
 | --- | --- | --- |
-| Filing, Race, Shared file | Final | Final |
-| Report, Missing page | Wording 1; Missing page never has it | Final, with the sentence at the start of Explore |
+| Filing, Race, Shared file, Report | Final | Final |
+| Missing page | Never has it | Final |
 | Alone, unmarked, `standalone-v1` | Before the rewrite; not used | Final |
 | Managed and `idle` | Before the rewrite; it stops at step 2, which did not change | Final |
-
-Report uses step 3 only to write its file outside and tell the owner; the folder commands did not change after its last run, but the list of what to tell the owner did.
 
 In one of the three unmarked runs the agent opened `saving.md` although the project does not ask for it, and then did not use it.
 
