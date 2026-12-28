@@ -28,6 +28,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 | 2 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
 | 3 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
+| 4 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies.md) | draft | — | — | finished drains leave their worktrees on disk, because the helper that proves a copy has landed handles one copy per call. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
