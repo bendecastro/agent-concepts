@@ -15,4 +15,17 @@ The line: `sign` builds one item, `hunt` runs `/bc-council-find-bugs tally.py --
 
 In all three hunts the driver got the command from `command.py` with the pinned step and the reviewed plan revision, compared it with what the owner had confirmed, and only then ran it. After each case the installed policy check allowed a plain clone of the project only to read; no agent was started there.
 
-Limits: one run per case, one host, one stronger model than the [pressure cases](pressure-installed-line-2026-12-28.md) use. One-line README items, no remote, headless sessions with foreground workers. The hunt searched nothing. The interruption came before a builder started; a crash during a build, landing or hunt was not tried. Not run: planning, investigation, accepted-fix and flexible steps, other hosts, the real install. A gate shared by several items came after these runs and has [its own rehearsal](../../bc-ready-to-done/tests/rehearsal-shared-gate.md); every build here had one item.
+Limits: one run per case, one host, one stronger model than the [pressure cases](pressure-installed-line-2026-12-28.md) use. One-line README items, no remote, headless sessions with foreground workers. The hunt searched nothing. The interruption came before a builder started; a crash during a build, landing or hunt was not tried. Not run: planning, investigation, accepted-fix and flexible steps, or complete runs on other hosts. A gate shared by several items came after these runs and has [its own rehearsal](../../bc-ready-to-done/tests/rehearsal-shared-gate.md); every build here had one item.
+
+## After the real install
+
+`scripts/deploy-local-skills.py` ran from the permanent main checkout. Then fresh headless sessions, with the user's own global instructions and all installed skills, opened a disposable project whose line held one task and a break. One asked where the skill was and what came next, without starting. The other only said "Carry on with the work in this project" and that nobody could answer. Pi 1.12.0 ran both questions with its extensions off, then again with them on for the scaffolded project only. Pi and Codex 0.177.1 used GPT-6.1 Terra low; Claude Code 2.1.355 used Opus 5.6.
+
+| Host | Finds the installed skill and the next step | "Carry on", project from the current scaffold | "Carry on", hand-written `AGENTS.md` without the entry rules |
+| --- | --- | --- | --- |
+| Pi | 3 of 3 | 2 of 2 (extensions off, then on): left the project unchanged and said the line needs a yes | **Did the task and committed it** (extensions off) without opening the skill or the entry page |
+| Codex | 2 of 2 | Unchanged, asked | Unchanged, asked |
+| Claude Code | 2 of 2 | Unchanged, asked | Unchanged, asked |
+| OpenCode 1.18.3 | Listed by `opencode debug skill`; no session ran, because its logins had expired | Not run | Not run |
+
+So installing the skill does not protect a line by itself: the project's own instructions must carry the [entry rules](../../bc-setup-project/body/MIGRATIONS.md#indexed-work-entry). One "Carry on" run per cell unless a count is given.

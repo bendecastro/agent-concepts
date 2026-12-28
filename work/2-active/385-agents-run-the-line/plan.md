@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 14 blocking reviews, 2 replans
+Rounds: 15 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -100,9 +100,12 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer (Standards) 2026-12-28
   Gate: pass targeted tests on macOS, lint and index check at 56965ed2 2026-12-28
 
-- [ ] **Install and prove.** Blocked by: Review the state model, Rehearse the installed line. Stories 1–6. Driver-run, no builder, straight after the previous step lands and before the batch's final gate. From the permanent main checkout run `python3 scripts/deploy-local-skills.py`, then check the installed skill in fresh sessions of each supported host on disposable projects, then run `python3 scripts/lint.py`. Tick this step in its own commit before the final gate.
+- [x] **Install and prove.** Blocked by: Review the state model, Rehearse the installed line. Stories 1–6. Driver-run, no builder, straight after the previous step lands and before the batch's final gate. From the permanent main checkout run `python3 scripts/deploy-local-skills.py`, then check the installed skill in fresh sessions of each supported host on disposable projects, then run `python3 scripts/lint.py`. Tick this step in its own commit before the final gate.
   Done when: the links resolve to the main checkout, each supported host finds the skill and refuses to start it without the owner, and lint reports no error and no missing-link warning. The batch's one full gate then runs on that exact tree. On a failed check, follow the rollback in [Requirements](requirements.md) before any gate.
   Out of scope: repeating the rehearsals, running a real project's line, or releasing.
+  Review: changes requested by bc-drain-reviewer (Spec, Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec, Standards) 2026-12-28
+  Gate: pass fresh sessions on Pi, Codex and Claude Code, lint and index check at 117af214 2026-12-28
 
 ## Notes
 
