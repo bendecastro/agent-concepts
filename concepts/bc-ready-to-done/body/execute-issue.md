@@ -72,7 +72,7 @@ Include the Test levels record, a compact changed-file list, criterion-to-eviden
 
 A fresh rework worker receives the same worktree, the round's review packet paths, compact unresolved findings and dispositions, and a driver-computed **implicated row set**: the acceptance-matrix rows tied to those findings. Read the packet's `diff.patch`, `acceptance-matrix.json`, and `validation.json` instead of re-deriving them.
 
-Verify each finding against the code, make only sound in-scope fixes, and add or update a regression test where appropriate. Then re-evidence a **narrowed** scope rather than the whole matrix:
+Verify each finding against the code, make only sound in-scope fixes, and follow the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework) for tests. Then re-evidence a **narrowed** scope rather than the whole matrix:
 
 - every implicated row;
 - every additional row whose mapped files your fix actually touched—you know what you changed, and `packet.json` carries the matrix→file map;

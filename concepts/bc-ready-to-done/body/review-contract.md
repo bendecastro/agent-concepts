@@ -1,6 +1,6 @@
 # Independent review contract
 
-The driver dispatches fresh, read-only reviewers: no edits, commits, pushes, issue mutations, resets, cleanup, or worktree management. Review independence is costly but necessary because one axis must not anchor the other or let implementation reasoning substitute for observable evidence. The economy rules below reduce *repeated* review of already-approved work; they never reduce the standard that both axes stand approved on the exact landed diff.
+The driver dispatches fresh, read-only reviewers: no edits, commits, pushes, issue mutations, resets, cleanup, or worktree management. Review independence is costly but necessary because one axis must not anchor the other or let implementation reasoning substitute for observable evidence. For code, use the [drain’s round and landing rule](SKILL.md#independent-lean-review-and-bounded-rework).
 
 ## Scope for every packet
 
@@ -34,7 +34,7 @@ The driver records a tier before dispatch and reports it per issue.
 
 **Tier 1 — one combined reviewer.** Ordinary slices only. The single reviewer works both scopes explicitly and reports which it covered. A tier-1 approval stands for both axes.
 
-Tier 1 escalates permanently to tier 2 when the deterministic pre-review gate rejects a worker packet, or when a tier-1 reviewer returns any Critical finding. Observed sloppiness and observed severity both buy more scrutiny, not less. Escalation is one-way; a tier is never lowered mid-issue.
+Tier 1 escalates permanently to tier 2 when the deterministic pre-review gate rejects a worker packet, or when a tier-1 reviewer returns any Critical finding. Escalation sets the tier for the next required review; it does not add a round (see the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework)). Escalation is one-way; a tier is never lowered mid-issue.
 
 ## Independent scopes
 
@@ -108,7 +108,7 @@ An approval is a durable record bound to the exact diff it examined, not a one-t
 {"axis": "spec", "round": 1, "diff_sha256": "<packet diff hash>", "verdict": "approved", "baseline_reliance": ["<failing ID>"]}
 ```
 
-After each rework round the driver computes the new reviewed diff and evaluates invalidation **per axis, deterministically from the diff delta**—never from a model's judgment:
+Only when the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework) calls for another review, the driver computes the new reviewed diff and evaluates invalidation **per axis, deterministically from the diff delta**—never from a model's judgment:
 
 | Axis | Standing approval is invalidated when the rework delta… |
 |---|---|
@@ -118,11 +118,11 @@ After each rework round the driver computes the new reviewed diff and evaluates 
 
 The axis that raised the findings always re-reviews. An axis holding a standing approval re-reviews only when a trigger fires. The last row is the fail-safe: ambiguity costs one review, never an assumption. A tier-1 approval covers both axes and is invalidated by either axis's trigger.
 
-Before landing, the driver verifies that every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff. Any mismatch—including one caused by a rebase—forces a focused re-review of that axis before the driver commits the step. This is what keeps "both axes approved the landed diff" literally true while removing repeated review of untouched scope.
+For a landing on approval, the driver verifies that every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff. Any mismatch—including one caused by a rebase—forces a focused re-review of that axis before the driver commits the step. This is what keeps "both axes approved the landed diff" literally true while removing repeated review of untouched scope.
 
 ## Focused re-review
 
-A fresh re-review receives the round's packet, previous findings/dispositions, and its assigned axis and scope. Load `bc-code-review` and apply its Re-review scope rule when assigning scope; use the standing approval rules above to determine which axes re-review. Output uses the same schema.
+When the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework) calls for re-review, the fresh reviewer receives the round's packet, previous findings/dispositions, and its assigned axis and scope. Load `bc-code-review` and apply its Re-review scope rule when assigning scope; use the standing approval rules above to determine which axes re-review. Output uses the same schema.
 
 ## Independent plan check (bounded replanning)
 

@@ -20,7 +20,7 @@ Leave pre-existing in-flight local bundles exactly as they are: no migration or 
 
 - `READY`: open and eligible (`ready-for-agent`).
 - `IN_PROGRESS`: claimed build/review/rework (`ready-for-agent` + `in-progress-agent`; the remote claim branch is authoritative).
-- `LANDED`: approved, committed, pushed, and closed.
+- `LANDED`: reviewed under the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework), committed, pushed, and closed.
 - `HUMAN_BLOCKED`: requires a human decision, unavailable access/resource, contract clarification, or irreparable issue-local environment repair that only a human can perform (remove ready/in-progress; add `needs-human`).
 - `REWORK_DEFERRED`: findings remain agent-fixable but the rework-round limit or no-progress rule is exhausted (keep ready, remove in-progress, add `rework-for-agent`, and post an Agent Rework Brief).
 - `SYSTEMIC_FAILURE`: repeated tooling/base/environment failure; stop the run and explicitly classify affected issues.
@@ -72,7 +72,7 @@ Keep `ready-for-agent`, add `rework-for-agent`, remove `in-progress-agent`, and 
 
 ## Landing
 
-**Local step landing.** If the project has a table and an item names `#<n>`, check the issue's step and move the item from work-ready to work-active if needed. This update touches only the linked item and is the only content in the landing commit outside the reviewed diff. Leave the item active even if this was its last step. If no item names `#<n>`, change no work file and report "no work item"; creating one is planning, outside the reviewed diff. Without a table, skip the update.
+**Local step landing.** If the project has a table and an item names `#<n>`, check the issue's step and move the item from work-ready to work-active if needed. This update touches only the linked item and is the only content in the landing commit outside the final gated diff. Leave the item active even if this was its last step. If no item names `#<n>`, change no work file and report "no work item"; creating one is planning, outside the final gated diff. Without a table, skip the update.
 
 **Batch closeout.** After the batch gate passes, fill any completed linked item's `## Outcome` with issue numbers, step commits and validation, move it into the work-done month folder `<YYYY-MM>/` (create the month folder when missing), and regenerate and check the work index. Commit these records before the single batch push. Never write a `Status:` line or a live-cursor page such as `.bc-agent/tasks/active.md`; the folder is the status. Only after the target-branch push succeeds, and only with separate authorization for issue mutations, close the issue with commit and batch validation evidence and remove both `in-progress-agent` and `ready-for-agent` (closing does not clear labels). Then release the claim and evaluate PRD closeout. Worktree and local branch release require the core's landing proof.
 

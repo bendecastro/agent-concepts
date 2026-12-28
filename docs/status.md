@@ -24,7 +24,7 @@ See the concept's `## Tests` section for details.
 |---|---|---|---|
 | [agent-kernel](../concepts/agent-kernel/CONCEPT.md) | pressure | 2026-12-26 | 2026-11-15 |
 | [bc-audit-tests-and-ci](../concepts/bc-audit-tests-and-ci/CONCEPT.md) | pressure | 2026-12-28 | yes |
-| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-26 | yes |
+| [bc-code-review](../concepts/bc-code-review/CONCEPT.md) | pressure | 2026-12-28 | yes |
 | [bc-codebase-design](../concepts/bc-codebase-design/CONCEPT.md) | pressure | 2026-12-22 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-council-challenge-plan](../concepts/bc-council-challenge-plan/CONCEPT.md) | pressure | 2026-12-25 | yes |

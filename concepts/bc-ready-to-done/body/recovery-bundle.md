@@ -53,9 +53,9 @@ Only a successfully round-tripped bundle permits destructive worktree release. D
 
 First verify manifest version, repository/remote/issue identity, all artifact hashes, safe paths/types, and the expected changed-file set.
 
-**Matching base SHA:** restore the tracked patch and safe untracked regular files into a clean issue worktree; verify the entire status/diff and changed-file set, then recompute and require the canonical captured-tree OID exactly; run relevant validation before continuing focused review/rework.
+**Matching base SHA:** restore the tracked patch and safe untracked regular files into a clean issue worktree; verify the entire status/diff and changed-file set, then recompute and require the canonical captured-tree OID exactly; run relevant validation before continuing under the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework).
 
-**Changed base SHA:** apply the tracked patch with a three-way mechanism, restore only validated safe untracked files, inspect the **entire** resulting diff for conflicts/scope, and run relevant validation. The old captured-tree OID identifies the captured input but cannot equal a tree integrated onto a different base. Treat all prior approvals as invalid and run full fresh Spec and Standards review.
+**Changed base SHA:** apply the tracked patch with a three-way mechanism, restore only validated safe untracked files, inspect the **entire** resulting diff for conflicts/scope, and run relevant validation. The old captured-tree OID identifies the captured input but cannot equal a tree integrated onto a different base. Treat all prior approvals as invalid and apply the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rework).
 
 Never overwrite an existing unrelated path, guess through an ambiguous conflict, or extract an archive before member validation.
 

@@ -4231,3 +4231,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] deploy | Turn on the saved line in this project
 
 `AGENTS.md` now ends with `Sequence coordination: managed-v1`, by the owner's decision. Agents and the shared dashboard check for a running job before they write in this checkout ([saving.md](../concepts/bc-setup-project/body/saving.md)). Each copy is registered on its own machine; nothing about machines is recorded here.
+
+## [2026-12-28] implement | One code round and selective state-model review
+
+Owner decisions: [drain code fixes](../concepts/bc-ready-to-done/tests/pressure-code-round.md) normally land after first-round findings are fixed and checked. [Planning](../concepts/bc-draft-to-ready/tests/pressure-state-review.md) keeps the table but reserves its review step for changes to saved data with multiple writing programs or machines. Dry runs only; no deploy.

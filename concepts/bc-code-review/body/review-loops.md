@@ -8,7 +8,7 @@ These two contracts bind whoever reviews or fixes in a fix-and-re-review loop, w
 
 ## Review loops: when to stop fixing
 
-This is the one home of the stop rule for every fix-and-re-review loop: interactive, `bc-subagent-driven-development` and `bc-ready-to-done`.
+These stops govern interactive and `bc-subagent-driven-development` loops. For code in a `bc-ready-to-done` drain, enter this loop only when its SKILL.md § Independent lean review and bounded rework calls for a second review. Rule 3 and the blocking-review count still apply from the first review.
 
 After each **blocking review** (one with Critical or Important findings) of the same change or work item, sort its blocking findings:
 

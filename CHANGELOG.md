@@ -15,6 +15,9 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-ready-to-done` now defaults to one code review round. After a blocking review, fix each finding test-first, rerun affected tests and the gate, then land. Review again for a redesign or risk of losing or overwriting owner data.
+- `bc-draft-to-ready` puts a state-model review before building only for changes to saved data written by multiple programs or machines. Other items cover risky cases in build tests. The table trigger is unchanged.
+
 - Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints can keep verified progress unstaged while gates check a clean copy of the commit.
 - `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Planning and draining use one question to confirm a run through the next stop with the displayed commands. Only agreeing to the order does not start a run. The continuation skill checks the pinned command and reads only the installed council skill, never a project copy. It refuses a line that builds before it plans, plans a batch twice or builds in an impossible order, and names the edit.
 - `bc-draft-to-ready` plans drafts named by the saved line in that order and stops at the first that cannot go ahead. On a managed checkout, planning and carry-on check again before the first write and each commit, and commit nothing while another run holds the checkout.
