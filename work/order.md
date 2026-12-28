@@ -89,10 +89,10 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 383-agents-ask-about-the-line
 6. 384-one-machine-runs-the-line
 6. 385-agents-run-the-line
+6. 387-saved-findings-wait-for-a-running-job
 6. 378-decide-the-council-improve-round-trial
 6. 381-count-council-votes-without-self-judging
 6. 386-run-limit-follows-the-work
-6. 387-saved-findings-wait-for-a-running-job
 6. 380-recommend-every-strong-finding
 6. 370-models-of-event-orders-can-fail
 6. 371-test-the-key-assumption-before-asking-for-a-plan
