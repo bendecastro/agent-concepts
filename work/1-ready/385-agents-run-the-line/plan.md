@@ -12,8 +12,8 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
-Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of the audit correction, no findings
-Rounds: 3 blocking reviews, 1 replans
+Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
+Rounds: 4 blocking reviews, 2 replans
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
 ## Steps
@@ -21,13 +21,15 @@ Who else runs this: a standalone package plans only its named drafts without das
 - [ ] **Review the state model.** Blocked by: nothing. Stories 1–6. Have a fresh reviewer other than the planner challenge [the tables](requirements.md#state-model), including prior manual effects, receipt replay, stale pins and mid-delivery changes. Verify the landed managed checkpoint and recovery interface first; if checkpoints remain refused, stop with `Replanning: managed checkpoints unavailable — decides: agent`.
   Done when: the independent reviewer approves states, orderings, host/version pairings and stop outcomes.
   Out of scope: implementation or substituting plan review.
+  Notes:
+  Review: changes requested by bc-drain-reviewer 2026-12-28
 
 - [ ] **Find the guarded invocation path.** Blocked by: Review the state model. Stories 1–3. Run the [host trial](requirements.md#testing-decisions) with a harmless restricted skill then a constrained real council path and a one-item disposable delivery. Record resolution, tools, evidence and capability per intended host.
   Done when: each host has demonstrated guarded dispatch, a specific adapter to prove, or a named refusal. A checkpoint or dry run alone fails this test.
   Out of scope: changing global invocation flags, real owner work, privileged services or dashboard issuance.
 
 - [ ] **Continue and recover one assignment.** Blocked by: Review the state model, Find the guarded invocation path. Stories 1, 3, 6. Connect the entry result to explicit continuation. Implement the transition and effect rules for tasks, breaks, investigations and source-bound actions. Keep unproved action paths blocked.
-  Done when: installed-reader/helper tests show exactly one first pin or stop, chat-only fallback when unwritable, one-way entry, current enrollment with full progress checks, protected recovery or named handoff, old acknowledgment for suffix edits mid-action or after effect, renewed review before affected dispatch, bound consent and no replay after interrupted effects, uncertain checkpoints or divergence.
+  Done when: installed-reader/helper tests show exactly one first pin or stop, chat-only fallback when unwritable, one-way entry, current enrollment with full progress checks, protected recovery or named handoff, old acknowledgment for suffix edits mid-action or after effect, renewed review before affected dispatch, bound consent and no replay after interrupted effects, uncertain checkpoints or divergence. With an unrelated drain live in `safe`, a Plan-first and a Build-first line each get no pin, dispatch or stop save, and chat names that run and phase; the same drain starting after a Plan or task pin stops the commit and keeps the pin. A driver that died in `safe` is recovered before any checkpoint. A task’s own uncommitted output is committed or accounted for before `complete`.
   Out of scope: arbitrary command execution, a new progress format or lease.
 
 - [ ] **Dispatch only the confirmed command.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 1–3. Implement the proved host route or narrowly scoped adapter, including target-skill guards. Prove exact entry confirmation first, then the independent receipt-verifier fixture.
@@ -35,11 +37,11 @@ Who else runs this: a standalone package plans only its named drafts without das
   Out of scope: receipt issuance, shell fallback, new hardware or relaxing command-specific interaction.
 
 - [ ] **Plan only the ordered drafts.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 3, 4. Apply exact batch membership, freezing, evidence and order checks to the helper and named planner through planner closeout.
-  Done when: fixed and live runs retain exact order across rank changes and save valid advice. Before `next`, blocked, duplicate or reversed Plan/Build names an editable repair without pinning. For newly blocked or legacy pins, recheck before first claim and on recovery: only unresolved drafts proceed in order against actual closeouts in the original planner, separately if necessary; otherwise retain pin and name handoff, never request a pinned edit. Missing or held members, duplicate Plan, reversed stage order and unproved planner closeout cannot advance. Planning alone makes no build claim.
+  Done when: fixed and live runs retain exact order across rank changes and save valid advice. Before `next`, blocked, duplicate or reversed Plan/Build names an editable repair without pinning. For newly blocked or legacy pins, recheck before first claim and on recovery: only unresolved drafts proceed in order against actual closeouts in the original planner, separately if necessary; otherwise retain pin and name handoff, never request a pinned edit. Missing or held members, duplicate Plan, reversed stage order and unproved planner closeout cannot advance. Another run found just before promotion leaves it uncommitted; a promoted draft already claimed by a build keeps the pin until that build closes. Planning alone makes no build claim.
   Out of scope: survey edits, changing default rank or authoring a delivery.
 
-- [ ] **Deliver without overtaking.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment, Plan only the ordered drafts. Stories 3–5. Apply named limits through selection, review, landing and original-run recovery. Test separate closeouts on real disposable targets.
-  Done when: traces show serial claims and reviews, ordered landings, exact-tip evidence and accounting for every member, including unreached members after a stop. Unsafe groups across subsets or batches stop before `next` with an editable repair. Before first claim and on recovery test changed blockers and legacy pins: retain pin, judge unresolved members against real closeouts, continue serially in original drain with separate closeouts where needed and possible (B proceeds once A closes, `test_same_delivery_waits_for_closeout`), otherwise stop and name handoff without asking for a split. No overtaking waits or recoveries, no replay of unknown effects.
+- [ ] **Deliver without overtaking.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment, Plan only the ordered drafts. Stories 3–5. Apply named limits through selection, review, landing, original-run recovery and a stopped member’s return. Reconcile the texts that forbid that return: `bc-continue-work-sequence/body/SKILL.md` (“Never reclaim active work”) and `bc-ready-to-done/body/resume.md` (“do not adopt or restore it on resume”, meant for unpublished claims). Test separate closeouts on real disposable targets.
+  Done when: traces show serial claims and reviews, ordered landings, exact-tip evidence and accounting for every member, including unreached members after a stop. Unsafe groups across subsets or batches stop before `next` with an editable repair. Before first claim and on recovery test changed blockers and legacy pins: retain pin, judge unresolved members against real closeouts, continue serially in original drain with separate closeouts where needed and possible (B proceeds once A closes, `test_same_delivery_waits_for_closeout`), otherwise stop and name handoff without asking for a split. Extend `test_claim_and_recovery` and the managed progress tests: a member deferred and one held for replanning each save their stop while the holder stands, then lose it and the run is released; helper `resume` refuses until the original run has started again, committed the holder and reopened (standalone: only the holder commit), then returns `recover`. Also cover a stop too late to save, a run still open, a driver that dies between `start` and the holder commit, another holder or no matching record (chat, pin kept), and a suffix-only line save that does not stop the next member. No overtaking waits or recoveries, no replay of unknown effects.
   Out of scope: changing ordinary drain parallelism, building upstream items or silently splitting an authored group.
 
 - [ ] **Close out a shared gate.** Blocked by: Review the state model, Deliver without overtaking. Stories 3–5. Share final gate, closeout and permitted publication only for adjacent independent builds in one authorized delivery. Run the shared-gate rehearsal in [Requirements](requirements.md#testing-decisions).
@@ -93,5 +95,42 @@ Run 20261227T202039Z-one-machine, dispatch 11 (plan check), rejected candidate s
 - Command-free agreement was ambiguous: contrast assent to run through the stop with order alone, with and without commands.
 - Also cover suffix edits during dispatch and require managed progress compatibility from start through release.
 - Dispatch 13 approved the corrected candidate (diff sha256 `91e27058efc21b3b8519dd3a5009909508546ddf52d58ea25185b60ab4259558`), no findings.
+
+### 2026-12-28 — Replan 2, returning members and other runs
+
+Request 20261227T202039Z-one-machine, dispatch 56. Trigger: the step “Review the state model” was blocked (blocking review 4; `review-packet/385/model-1/verdict.json` in the run folder), judged on the unlanded saved-progress candidate of 384-one-machine-runs-the-line. The plan approval of 2026-12-27 (dispatch 13) no longer applies. Agent decisions by the driver; no owner choice.
+
+Findings, outcomes and places:
+
+- **A returned member had no way back.** A deferral or hold leaves a pinned Build in work-active without `Held by:` and releases the run; `checkpoint.py` `check_member` then refuses `blocked`, `decision` and `resume`. Now: save the stop first, or hand off in chat with the pin kept; on return the original run starts again, restores its holder and reopens before helper `resume`. In rows Stop, Own pin and the new “Pinned Build member returns Active”; Deliver step; stopped-member pressure case.
+- **Another run's `safe` read as permission.** `checkpoint_lock` accepts any live `safe` run. Now a new row, “Run holding the checkout”, compares run and manifest before `next`, `resume`, dispatch, first target write and commit. In Continue and Plan steps and the regression list.
+- **Three notes:** suffix-only edit and later members (row “Plan edit”, Deliver); outputs accounted for before the checkpoint (row “Exclusive, independently verified effects”, Continue); driver dead in `safe` (row Managed, Continue).
+
+What tells the missed cases apart: earlier rounds listed situations. This time every folder and holder combination that `check_member` accepts or refuses, and every reading of “idle/safe”, was compared with the rows.
+
+Sibling search, returning members (state → order → outcome):
+
+- Active, holder kept, but `Replanning:` or `Waiting on owner:` added → the index reports that state instead of `held`, so stop and resume are both refused. New: save before that commit; return only once the line is cleared.
+- Active, no holder, run still open (approved replan in the same drain, or driver died before release) → `start` is refused because the run is not idle. New: restore in its own `safe`, after `recover` if needed, or finish and release first.
+- Run started again, driver dies before or after the holder commit → `recover` the original run, with `interrupted:"record"` if the commit has no result; then continue. Row Managed, Deliver tests.
+- Stop after an earlier landing → `safe` still allows the save while the holder stands; from the final gate on there is no way back to `safe`, so chat only. This narrows the review's “after any landing”.
+- Active with another holder, or no matching deferral record → chat, pin kept, never reclaimed.
+- Any other local holder in work-active → `start` is refused; chat, pin kept.
+- Parked draft → the stop can still be saved; after promotion `resume` returns `outstanding`, then the original drain starts and claims. Ready without a claim → same. Ready or draft with a holder → competing claim, stop. Done → counted once with closeout evidence. Shelved, dropped or missing → existing named-work rules stop it.
+- Plan member draft or ready → existing promotion rules. Plan member promoted and then claimed by a build → helper refuses the planning pin while Active. New: chat, pin kept until that build closes; done still needs planner closeout evidence.
+- Task, investigation and finding actions have no member or holder → existing inactivity, effect and binding rules suffice.
+
+Sibling search, “idle/safe” as permission:
+
+- First pin of any kind, including Build → no original run exists yet, so `idle` only.
+- Plan, task, filing or finding action pinned in `idle`, then another drain starts → recheck before the first target write and the commit; keep the work, no commit.
+- Between two serial closeouts, or between `next` and `start` → another run may take the checkout; pin kept, chat.
+- Break, `finished` and stop saves in another run's `safe` → not saved, chat.
+- `complete` of an effect verified before that run started → allowed in its `safe`: it moves neither HEAD nor status, and refusing it would only invite a replay.
+- Protected phases → helper already refuses. Standalone has no status → judge by manifests, claims, worktrees and live sessions.
+
+Every case works with the calls 384-one-machine-runs-the-line has now; none is missing. The driver rechecks this if its landed text differs. No step, dependency, stored format or Schedule count changed; repeated reviews are outside the initial counts. Other prose in `requirements.md` was shortened to make room, without dropping a rule.
+
+Dispatch 57 approved this revision (diff sha256 `b2b6dfed46ac7a246a076e6ffdf7f11955bf111c08792e3d48f130c154de92a8`), no findings, after running both returns through disposable repositories. Two notes for the Deliver builder: reacquire a released remote claim before restoring the holder, and also reconcile “Mark the unit ineligible for the rest of this run” in `bc-ready-to-done/body/SKILL.md`.
 
 ## Outcome
