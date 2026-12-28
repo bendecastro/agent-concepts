@@ -14,9 +14,8 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
 Rounds: 15 blocking reviews, 2 replans
-Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
-Built by: pi · openai-codex/gpt-6.3-astra:medium
+Built by: pi · anthropic/claude-opus-5-6:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
@@ -106,6 +105,7 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: changes requested by bc-drain-reviewer (Spec, Standards) 2026-12-28
   Review: approved by bc-drain-reviewer (Spec, Standards) 2026-12-28
   Gate: pass fresh sessions on Pi, Codex and Claude Code, lint and index check at 117af214 2026-12-28
+  Gate: pass scripts/gate at 3d835708 2026-12-28
 
 ## Notes
 
@@ -185,3 +185,20 @@ Every case works with the calls 384-one-machine-runs-the-line has now; none is m
 Dispatch 57 approved this revision (diff sha256 `b2b6dfed46ac7a246a076e6ffdf7f11955bf111c08792e3d48f130c154de92a8`), no findings, after running both returns through disposable repositories. Two notes for the Deliver builder: reacquire a released remote claim before restoring the holder, and also reconcile “Mark the unit ineligible for the rest of this run” in `bc-ready-to-done/body/SKILL.md`.
 
 ## Outcome
+
+### Landed 2026-12-28
+
+With one yes, an agent works through a project's saved line up to the next break or an earlier step you name. The skill is `/bc-continue-work-sequence`; asking to carry on, plan or drain offers the same run.
+
+- **Continue and recover** (`279ec2d0`, `3775823d`): one step at a time, and after a crash it carries on from the records or stops; it never guesses an effect.
+- **Saved commands** (`caf87fc5`): starts a council saved on the line, on Pi and Codex, only when it matches what the owner confirmed. Anything else is refused by name.
+- **Planning** (`e5af6d4e`, `24b4f1c4`): plans exactly the named drafts, in order.
+- **Delivery** (`147cc0fc`): builds a batch in its own order and saves its place when an item stops, returns or changes rank.
+- **Shared gate** (`56965ed2`): independent items in a batch can share one final test run.
+- **Installed** (`117af214`): four real runs on a copied or linked install passed: break and return, saved end, an earlier step than the break, and recovery after a killed driver. The real install was then checked in fresh Pi, Codex and Claude Code sessions.
+
+GPT-6.3 Astra built the Continue and Dispatch steps; Opus 5.6 built from the planning step on.
+
+Known limits: complete runs were tried on Pi only, with builds, breaks and a stand-in for the council. Planning had a scripted review; investigations and accepted fixes were tried only up to the saved decision. A crash during a build or landing and a flexible step were not tried. Trials show better stops and returns, not that overtaking is impossible, and an in-run replan was fully recorded in one of four trials. A project without the setup's entry rules is not protected: there Pi did a saved task without asking. No real project has its line switched on yet.
+
+Spent: 9h 26m active, 103.1M tokens, $92.18 (estimated; pi 37 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
