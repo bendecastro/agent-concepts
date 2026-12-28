@@ -350,7 +350,7 @@
       "required": true,
       "when": "filing rejected findings in a project with work items",
       "source": "concepts/bc-file-findings/body/SKILL.md#with-a-project-work-pipeline",
-      "reason": "Uses the generated work-item rules for archive placement of rejected items."
+      "reason": "Uses the generated work-item rules for archive placement of rejected items. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
       "from": "bc-setup-project",
@@ -866,7 +866,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-idea-to-draft/CONCEPT.md",
-      "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule."
+      "reason": "Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
       "from": "bc-ready-to-done",
@@ -920,7 +920,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-improve-codebase-architecture/CONCEPT.md",
-      "reason": "Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule."
+      "reason": "Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
       "from": "bc-diagnosing-bugs",
@@ -938,7 +938,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-prototype/CONCEPT.md",
-      "reason": "Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped."
+      "reason": "Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
       "from": "bc-handoff",
@@ -1100,7 +1100,7 @@
       "required": true,
       "when": "project has a Where things go table",
       "source": "concepts/bc-work-sync/body/SKILL.md",
-      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule. Audits qualified waits using live work-index records, not local arrays."
+      "reason": "Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule. Audits qualified waits using live work-index records, not local arrays. In a managed main checkout, follows setup's saving.md before each write and commit."
     },
     {
       "from": "bc-setup-project",
@@ -2188,6 +2188,24 @@
       "reason": "The reworded kernel principle stands alone and points to Safe Runs for the optional Schedule format."
     },
     {
+      "from": "bc-audit-performance",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "saving in a managed main checkout",
+      "source": "concepts/bc-audit-performance/body/SKILL.md#3-present-candidates-as-a-visual-report",
+      "reason": "Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project."
+    },
+    {
+      "from": "bc-audit-tests-and-ci",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "saving in a managed main checkout",
+      "source": "concepts/bc-audit-tests-and-ci/body/SKILL.md#3-present-candidates-as-a-visual-report",
+      "reason": "Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project."
+    },
+    {
       "from": "bc-code-review",
       "to": "bc-minimal-solution-ladder",
       "relation": "loads",
@@ -2573,6 +2591,24 @@
       "when": "the owner agrees to run the reviewed line",
       "source": "concepts/bc-handoff/body/work-entry.md#one-choice-for-order-and-scope",
       "reason": "Pass the exact answer, scope and reviewed command bindings straight to continuity checks. Without the runner stop; order alone never starts a run."
+    },
+    {
+      "from": "bc-self-improve",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "saving in a managed main checkout",
+      "source": "concepts/bc-self-improve/body/SKILL.md#decisions-record",
+      "reason": "Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project."
+    },
+    {
+      "from": "bc-usability-testing",
+      "to": "bc-setup-project",
+      "relation": "depends_on_contract",
+      "required": false,
+      "when": "saving in a managed main checkout",
+      "source": "concepts/bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter",
+      "reason": "Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project."
     }
   ]
 }

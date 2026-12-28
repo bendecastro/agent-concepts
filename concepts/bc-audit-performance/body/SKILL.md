@@ -57,6 +57,8 @@ The owner needs a ranked, cited brief to decide what to explore. Default to stan
 
 Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 For HTML with the table, save `<research>/<YYYY-MM-DD>-performance-review/report.html` and commit with `performance review` in the subject for runway checks. Without the table, use `performance-review-<timestamp>.html` in `$TMPDIR` (or `/tmp` / `%TEMP%`); never commit speculative HTML. Report the path and open it if supported.
 
 Record the project type(s), journeys, both workloads and per-journey targets (confirmed or `assumed`), and what ran or why it couldn't. Lead each card with the user-visible cost and modular direction:

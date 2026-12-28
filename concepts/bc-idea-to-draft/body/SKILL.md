@@ -61,6 +61,8 @@ Ask only questions whose answer changes the bin or the draft's `Why:` or `Done w
 
 ## Filing each bin
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 - **draft**: with work folders, a numbered item in work-drafts, shaped as [What a draft holds](#what-a-draft-holds). Number items only from the main checkout; in a worktree, write an ideas line instead, per the project's numbering rule. Tracker: add the `draft` label and post one comment holding `Settled:` and `Open questions:` in the same shape; create no `work/` folder in a tracker-only project.
 - **keep as idea**: the idea stays in, or gets, one ideas-file line. Tracker: `needs-triage` stays, and a project with an ideas file also gets the line.
 - **needs info**: post triage notes with established facts and the specific questions, and set `needs-info`. Without a tracker, put the question wherever the project files owner questions.

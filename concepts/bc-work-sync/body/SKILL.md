@@ -68,6 +68,8 @@ Before launching the fresh reviewer in step 4, load `bc-durable-subagents`. Else
 
 The fallback does not change the owner-approval gate.
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 1. Write items from `.bc-agent/templates/work-item.md` under the project's work-item rules in `.bc-agent/AGENTS.md`. Number new items as those rules say. Link to the docs an item comes from instead of copying their content. Set a `Kind:` line when the doc makes the kind clear (a bug, a security fix, a feature, ...).
    Apply approved idea verdicts as [PLAN.md](PLAN.md#applying-the-ideas-review) says. Approved Promote lines go to `bc-idea-to-draft` as PLAN.md says; do not plan them. Keep untouched lines and update `Last reviewed:` after applying the verdicts.
 2. Run `python3 .bc-agent/scripts/work_index.py --place` for the new items, regenerate with `python3 .bc-agent/scripts/work_index.py`, then run `python3 .bc-agent/scripts/work_index.py --check` and the project's own lint.

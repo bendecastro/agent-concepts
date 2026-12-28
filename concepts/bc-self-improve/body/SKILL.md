@@ -94,6 +94,8 @@ When the owner picks, append to that report file, before starting work:
 One line per proposal number, every number covered: a number the owner did not pick is `declined` unless the owner defers it. For carried items, map the displayed numbers back to their original proposal numbers and append their decisions to each original report at its recorded path, not the carrying report. Update a line as its work lands.
 Why: the record is what makes a report decided and lets the next reflection see what was done.
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 When applying a pick now, apply exactly what the owner approved: the picked line's finding and proposal, not its evidence. Fit grammar, terms and structure to the file and name the tool or path the action needs, without changing what an agent must do. A Why line may restate the finding, nothing more. Any new condition, rationale, exception, alternative, scope change or further rule is a new proposal. Leave it out of the edit, list it in your reply in the Output format numbered after the report's highest proposal number, and apply it only if the owner picks it. Until then only the report may also contain it.
 Why: on 2026-12-16 an extra condition revived a rule the owner had removed and steered review routing for five days before anyone noticed.
 

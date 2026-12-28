@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: pass # 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
-tested: 2026-12-21
+test_status: pass # 2026-12-28 reading check: saving waits for another run (tests/reading-check-saving-2026-12-28.md); 2026-12-10: H report-format dry run passes (see Tests); two-vendor and same-model replay dry runs PASS (tests/pressure-same-model-replay-2026-12-10.md); 2026-12-08: CLI lab 4/4 vs blind 3/4; web home dry runs 9/9, including E 2/2 after filing clarification (tests/pressure-cli-lab-results.md); prior: dry-run pressure tests pass: 6/6 on 2026-12-04 (A–E, Control) + 3/3 on 2026-12-07 (F–H, item 094 + dark HTML report); Reader’s theme preference: reading check passed (../bc-audit-performance/tests/reading-check-theme-preference-2026-12-10.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md)
+tested: 2026-12-28
 deployed: yes
 ---
 # Concept: bc-usability-testing
@@ -9,6 +9,8 @@ deployed: yes
 User-invoked **agent-assisted exploratory usability review** (a friction pass). Fresh tester agents, one per persona, drive the real product build in a throwaway profile with synthetic fixtures and log friction with evidence; a separate replayer agent replays every finding in a clean run; the orchestrating session dedupes, ranks (blocking / major / minor / polish, confidence kept separate) and labels (bug / quality of life / feature request), then files through `bc-file-findings`. A scoring mode measures recall and precision against a human friction list; a calibration procedure picks models for the tester and replayer roles.
 
 ## Why
+
+2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. [Reading check](tests/reading-check-saving-2026-12-28.md).
 
 - **Replay in a one-model harness (item 222).** A separate fresh session keeps the replay distinct even when a second vendor is unavailable. Disclose same-model replay; no replay evidence still means unconfirmed. [Dry runs](tests/pressure-same-model-replay-2026-12-10.md).
 

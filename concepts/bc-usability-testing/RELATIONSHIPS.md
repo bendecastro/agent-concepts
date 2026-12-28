@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Scratch folders and cleanup have one home in bc-safe-runs.
   Source: [body/SKILL.md](body/SKILL.md#1-set-up-a-disposable-world)
 
+- depends on `bc-setup-project`'s contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [body/SKILL.md](body/SKILL.md#5-sort-and-report-sorter)
+
 ## Incoming
 
 None.

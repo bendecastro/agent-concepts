@@ -16,7 +16,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
 
 - depends on `bc-setup-project`'s contract — required, when filing rejected findings in a project with work items.
-  Uses the generated work-item rules for archive placement of rejected items.
+  Uses the generated work-item rules for archive placement of rejected items. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [body/SKILL.md](body/SKILL.md#with-a-project-work-pipeline)
 
 ## Incoming

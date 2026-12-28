@@ -4219,3 +4219,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] deploy | Publish bc-continue-work-sequence
 
 [Real runs from copied and symlinked installs](../concepts/bc-continue-work-sequence/tests/installed-line-results-2026-12-28.md) and [ten pressure cases](../concepts/bc-continue-work-sequence/tests/pressure-installed-line-2026-12-28.md) held, so it is `deployed: yes` in the public list, packs and guides. Deploy and rollback were tried in a disposable home; the [real install](../concepts/bc-continue-work-sequence/tests/installed-line-results-2026-12-28.md#after-the-real-install) was then checked in fresh Pi, Codex and Claude Code sessions. In a project without the entry rules, Pi did a saved task without asking; the guide now says so.
+
+## [2026-12-28] implement | Saved findings wait for a running job
+
+[Trials](../concepts/bc-setup-project/tests/pressure-saving-results-2026-12-28.md): nine skills that write in the main checkout now follow one page, `saving.md`, when the project is managed. With it, every run kept the text outside the project and committed nothing under another run; the old text either committed or kept nothing. The helper did not change and no project is enrolled.

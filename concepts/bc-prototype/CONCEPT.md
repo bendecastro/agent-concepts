@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26: missing planner reading check (tests/reading-missing-planner.md); 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: partial # 2026-12-28 reading check: saving waits for another run (tests/reading-check-saving-2026-12-28.md); 2026-12-26: missing planner reading check (tests/reading-missing-planner.md); 2026-12-10: research role and shared-task-list verdict PASS (tests/pressure-existing-verdict-home-2026-12-10.md); writeup home changed to the research role 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: rename-stations edit 4a881b2e is rename-only (tests/reading-check-rename-stations-2026-12-18.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-28
 deployed: 2026-06-21
 ---
 # Concept: prototype
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 User-invoked throwaway exploration step for design uncertainty: build a small runnable artifact for logic/state or UI direction, record the answer, then delete or absorb it before production implementation.
 
 ## Design decisions
+
+2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. The sentence sits before the verdict, not before the prototype code, which is throwaway. [Reading check](tests/reading-check-saving-2026-12-28.md).
 
 - **A user-named verdict destination overrides the default (item 222 review).** With a scaffold table, report where later work looks (the research role) and offer to move the writeup.
 - **Verdict follows the project’s record home (item 222).** The dated research folder is the scaffold default. Keep the verdict in the project’s own research or decision record otherwise; the scratch prototype is not a requirements source. [Pressure results](tests/pressure-existing-verdict-home-2026-12-10.md).

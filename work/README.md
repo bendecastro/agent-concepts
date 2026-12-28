@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [387-saved-findings-wait-for-a-running-job](2-active/387-saved-findings-wait-for-a-running-job.md) | active | — | — | on a project with managed coordination, five skills commit in the main checkout without checking whether another run holds it, so they can commit in the middle… | 1/3 |
+| 1 | [387-saved-findings-wait-for-a-running-job](2-active/387-saved-findings-wait-for-a-running-job.md) | active | — | — | on a project with managed coordination, five skills commit in the main checkout without checking whether another run holds it, so they can commit in the middle… | 3/3 |
 | 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 | 3 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
 | 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |

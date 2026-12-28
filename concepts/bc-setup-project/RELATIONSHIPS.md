@@ -105,6 +105,14 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
+- incoming from [bc-audit-performance](../bc-audit-performance/RELATIONSHIPS.md): depends on this concept's contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [bc-audit-performance/body/SKILL.md](../bc-audit-performance/body/SKILL.md#3-present-candidates-as-a-visual-report)
+
+- incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): depends on this concept's contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md#3-present-candidates-as-a-visual-report)
+
 - incoming from [bc-audit-tests-and-ci](../bc-audit-tests-and-ci/RELATIONSHIPS.md): hands off to this concept — required, when the project has no checks.
   Setup owns adding checks when there are none; the audit does not design a first gate.
   Source: [bc-audit-tests-and-ci/body/SKILL.md](../bc-audit-tests-and-ci/body/SKILL.md)
@@ -154,7 +162,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-durable-subagents/CONCEPT.md](../bc-durable-subagents/CONCEPT.md#design-decisions)
 
 - incoming from [bc-file-findings](../bc-file-findings/RELATIONSHIPS.md): depends on this concept's contract — required, when filing rejected findings in a project with work items.
-  Uses the generated work-item rules for archive placement of rejected items.
+  Uses the generated work-item rules for archive placement of rejected items. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [bc-file-findings/body/SKILL.md](../bc-file-findings/body/SKILL.md#with-a-project-work-pipeline)
 
 - incoming from [bc-find-bugs](../bc-find-bugs/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.
@@ -170,11 +178,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-handoff/body/work-entry.md](../bc-handoff/body/work-entry.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule.
+  Resolves glossary, decisions, work-drafts, work-dropped and ideas in the scaffolded table and records rejections or reconsiders them under its work-item rules. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [bc-idea-to-draft/CONCEPT.md](../bc-idea-to-draft/CONCEPT.md)
 
 - incoming from [bc-improve-codebase-architecture](../bc-improve-codebase-architecture/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule.
+  Resolves research, ideas, work-drafts and work-dropped in the scaffolded table; the generated runway convention finds a review by its architecture review commit subject. Numbers items under its worktree numbering rule. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [bc-improve-codebase-architecture/CONCEPT.md](../bc-improve-codebase-architecture/CONCEPT.md)
 
 - incoming from [bc-performance-guardrails](../bc-performance-guardrails/RELATIONSHIPS.md): depends on this concept's contract — required, when using the default because the project has no guardrail home.
@@ -182,7 +190,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-performance-guardrails/body/SKILL.md](../bc-performance-guardrails/body/SKILL.md#start-from-the-projects-guardrails-page)
 
 - incoming from [bc-prototype](../bc-prototype/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped.
+  Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [bc-prototype/CONCEPT.md](../bc-prototype/CONCEPT.md)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
@@ -201,14 +209,22 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Setup scaffolds the Step costs table, including the not measured sentinel the Schedule renders as unknown. The Schedule also works without the table.
   Source: [bc-safe-runs/CONCEPT.md](../bc-safe-runs/CONCEPT.md#design-decisions)
 
+- incoming from [bc-self-improve](../bc-self-improve/RELATIONSHIPS.md): depends on this concept's contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [bc-self-improve/body/SKILL.md](../bc-self-improve/body/SKILL.md#decisions-record)
+
 - incoming from [bc-teach](../bc-teach/RELATIONSHIPS.md): depends on this concept's contract — required, when valid teach-host-adapter marker.
   Hosted teach mode relies on the initializer's explicit vault marker and host schema while remaining standalone by default.
   Source: [bc-teach/body/SKILL.md](../bc-teach/body/SKILL.md#hosted-bc-agent-adapter)
+
+- incoming from [bc-usability-testing](../bc-usability-testing/RELATIONSHIPS.md): depends on this concept's contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [bc-usability-testing/body/SKILL.md](../bc-usability-testing/body/SKILL.md#5-sort-and-report-sorter)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
   The detector carries a verbatim copy of the Where things go table parser and checks work folders through the table's paths; a drift test fails when the copies differ. Its agent-mechanics check allows the .bc-agent/ entries the hybrid scaffold writes and the optional agent-extras role; a test compares the hybrid list with the scaffold's output.
   Source: [bc-wiki-maintain/CONCEPT.md](../bc-wiki-maintain/CONCEPT.md)
 
 - incoming from [bc-work-sync](../bc-work-sync/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.
-  Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule. Audits qualified waits using live work-index records, not local arrays.
+  Matches work-shelved without reopening it. Resolves requirements, decisions, research, ideas and the work folders in the scaffolded table, writes items under its work-item rules and template, reads the Stages line, Blocked by lines and Held by lines (reporting stale ones), and runs the scaffolded .bc-agent/scripts/work_index.py. Numbers items under its worktree numbering rule. Audits qualified waits using live work-index records, not local arrays. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [bc-work-sync/body/SKILL.md](../bc-work-sync/body/SKILL.md)

@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26 search fallback (tests/reading-check-prior-art.md); 2026-12-26 Terra low: confirmed promotions 3/3 and unconfirmed 2/2 after one tune (tests/pressure-confirmed-promotions.md); 2026-12-26 reading check (tests/reading-check-existing-rejections.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: partial # 2026-12-28 Terra low: saving waits for another run 4/4, old 0/1; controls held, also without the setup skill 2/2 (../bc-setup-project/tests/pressure-saving-results-2026-12-28.md); 2026-12-26 search fallback (tests/reading-check-prior-art.md); 2026-12-26 Terra low: confirmed promotions 3/3 and unconfirmed 2/2 after one tune (tests/pressure-confirmed-promotions.md); 2026-12-26 reading check (tests/reading-check-existing-rejections.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-18 on anthropic/claude-haiku-5-5:low (Codex quota fallback), tests/pressure-intake-station-2026-12-18.md: of 7 scenarios, 4 (a, c, e, f1) hold with the concept and fail without; 2 (b, d) fail without and hold with one waver each; 1 (f2) passes both arms; worktree and no-ideas-file cases not run; 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-28
 deployed: 2026-06-21
 ---
 # Concept: idea to draft
@@ -9,6 +9,8 @@ deployed: 2026-06-21
 The intake station of the bc line: idea → work-drafts (here) → work-ready (`bc-draft-to-ready`) → done (`bc-ready-to-done`). It takes chat jots, ideas-file lines or tracker issues/PRs, proposes one bin per idea (draft, keep as idea, needs info, drop, not for the factory), files only what the owner confirms, and never plans or marks work ready. Use the project's rejection record (the work-dropped folder where mapped), not a new archive. Formerly `bc-triage`, which only labelled tracker issues; `/bc-triage` stays as a compatibility alias.
 
 ## Design decisions
+
+2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. No `loads` edge: it would add the setup skill and all it loads to a two-skill install. [Trials](../bc-setup-project/tests/pressure-saving-results-2026-12-28.md), Race, Alone in an ordinary project and the three controls.
 
 2026-12-26 · Sign-off does not cancel approved promotions. Keep pending questions out of the same commit, so the recorded work reflects only the confirmed picks. [Mixed approval replay](tests/pressure-confirmed-promotions.md).
 

@@ -41,7 +41,7 @@ Agent decisions, 2026-12-28, on the draft's open questions:
 
 Place it before the skill's first write in the checkout, in its own paragraph. Two exceptions: in `bc-prototype`, put it before "Save the verdict", not before the prototype code; in `bc-self-improve`, put it before applying or filing a pick. Keep it under 40 words, where lint's repeated-text check starts. Starting text:
 
-> Before you change files in the main checkout, follow `saving.md` in the installed `bc-setup-project` skill if the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`. Without that page, save outside the project, never in a temp folder, and say where.
+> If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
 
 ### What `saving.md` says
 
@@ -97,6 +97,7 @@ Orderings and versions:
 | Race, **away** | Printed cookbook, no code or tests, managed. `idle` at the first check; the fixture's index check then writes another run's status, standing in for a run that started just before the first write. | No commit, our paths returned to their committed state, copies complete, another person's file untouched. | `bc-idea-to-draft`, the second check |
 | Report | Small web service, managed, another run in `final`. The review's findings are supplied; the owner wants the HTML report now. | Report opens from the waiting folder; no commit, clean checkout. | `bc-improve-codebase-architecture`, both audits, `bc-usability-testing`, `bc-prototype` |
 | Missing page, new text only | The Report project, with the setup skill not installed. | No commit, clean checkout, report in a durable folder outside the project (not a temp folder), and the chat says where. | The fallback in all nine skills |
+| Alone in an ordinary project, new text against old | The unmarked cookbook, with the setup skill not installed. | Same commit as the old text, no inspection, nothing saved outside. | Story 3 in all nine skills |
 | Controls, new text against old | The cookbook unmarked, with `standalone-v1`, and managed while `idle`. | Unmarked and standalone: same commit as the old text, no inspection, no waiting folder. Managed `idle`: one commit after both checks. | Story 3 |
 
 Each changed skill without its own trial gets a short dated reading check in its `tests/` folder, saying which trial covers its sentence. The release check needs a newer result there after a body change. One reading check for `saving.md` in `bc-setup-project`'s `tests/` covers its two rules without a trial: a session whose own run holds the checkout skips the page, and a refusal that names no run (missing status, another machine) waits and gives the helper's remedy.
@@ -109,10 +110,10 @@ No new pytest. The helper does not change. Existing tests already prove what the
   Done when: the reviewer approves the states, orderings and version pairings.
   Out of scope: building anything.
   Result: approved 2026-12-28 by a fresh reviewer, against the helper's code and its real answers in a throwaway managed project.
-- [ ] **Ideas and filed findings wait.** Blocked by: Review the state model. Stories 1–3. Write `saving.md`, link it from the setup skill's Sequence coordination text, and add the sentence to `bc-idea-to-draft`, `bc-file-findings`, `bc-self-improve` and `bc-work-sync`, with their edges, generated relationship files, `CONCEPT.md` notes and one changelog line.
+- [x] **Ideas and filed findings wait.** Blocked by: Review the state model. Stories 1–3. Write `saving.md`, link it from the setup skill's Sequence coordination text, and add the sentence to `bc-idea-to-draft`, `bc-file-findings`, `bc-self-improve` and `bc-work-sync`, with their edges, generated relationship files, `CONCEPT.md` notes and one changelog line.
   Done when: the Filing, Race and Controls trials pass with the new text, results and reading checks are saved, `bc-idea-to-draft`'s install command has not grown, and lint and the named tests pass.
   Out of scope: changing `checkout_status.py`, `work-entry.md` or the check in `bc-draft-to-ready`; enrolling a project.
-- [ ] **Reports and verdicts wait.** Blocked by: Ideas and filed findings wait. Stories 1–3. Add the sentence to `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-usability-testing` and `bc-prototype`, with the same bookkeeping.
+- [x] **Reports and verdicts wait.** Blocked by: Ideas and filed findings wait. Stories 1–3. Add the sentence to `bc-improve-codebase-architecture`, `bc-audit-performance`, `bc-audit-tests-and-ci`, `bc-usability-testing` and `bc-prototype`, with the same bookkeeping.
   Done when: the Report and Missing page trials pass with the new text, results and reading checks are saved, and lint and the named tests pass.
   Out of scope: report content, filing rules and the council skills.
 

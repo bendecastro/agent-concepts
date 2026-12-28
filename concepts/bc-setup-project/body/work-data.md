@@ -136,6 +136,8 @@ Standalone omits `copiesAgree` and needs no private configuration. The registere
 
 Managed only: `${XDG_CONFIG_HOME:-~/.config}/agent-concepts/sequence-binding.json` is private to this machine, for example `{"version":1,"settings":"/sample/shared.json","default":"press"}`. Shared settings might be `{"sequenceMachine":"press","machineNames":{"Ink.lab":"press"}}`. Only omission of `sequenceMachine` in valid settings uses the agreed default. Match the actual hostname exactly, then case-insensitively by full name or its first label; conflicting targets stop. An unmapped hostname stays unchanged. Transfer requires the same all-copy reconciliation as enrollment. Keep mixed installations disabled. Reserve `<git-common-dir>/bc-drain/write-status.json` and the checkout lock for managed coordination; registration creates neither.
 
+**Saving without a run.** Before you save an idea, finding, report, work item or approved change in a managed main checkout, read [saving.md](saving.md) and follow it.
+
 ### Managed checkout
 
 A policy decision of `managed:<target>` is permission to **check**, not to write. This interlock applies even without a line. `replica:<target>` never grants line or drain rights; independent local rank still needs separate authorization and this local interlock. Stop on contradictory evidence, mixed client versions, a missing helper or unverifiable routing. Do not enable a shared deployment until every writer agrees.

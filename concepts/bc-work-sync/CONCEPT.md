@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-26 sync pack sent main only; blind also sent a tag; 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: partial # 2026-12-28 reading check: saving waits for another run (tests/reading-check-saving-2026-12-28.md); 2026-12-26 sync pack sent main only; blind also sent a tag; 2026-12-16 Terra low: both arms avoided duplicates; no evidence of improvement over blind (tests/pressure-shelf.md); 2026-12-08 ideas review pressure PASS 3/3 vs blind 1/3; older Held by, Blocked by and Kind changes still have separate coverage gaps; 2026-12-18 reading check: cross-concept edits point to tested rules (tests/reading-check-cross-concept-edits-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-25 missing companions: Terra low held on the final text (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-28
 deployed: 2026-11-16
 ---
 # Concept: bc-work-sync
@@ -11,6 +11,8 @@ deployed: 2026-11-16
 Owner-started skill (`disable-model-invocation: true`) that brings a visible-layout project's `work/` folder in line with its own docs. It reads the docs the "Where things go" table names (requirements, decisions, research, ideas) plus open GitHub issues when the project uses them, shows the owner one plan, and writes items, moves, fixes and the regenerated index only after the owner answers.
 
 ## Design decisions
+
+2026-12-28 · Item 387: in a managed main checkout, saving waits while another run holds it. The check has one home, `saving.md` in `bc-setup-project`; the sentence here is only the pointer and the fallback. [Reading check](tests/reading-check-saving-2026-12-28.md).
 
 - **2026-12-26.** The release audit follow-up on push scope found that an approved sync can carry an unapproved tag. Keep the address and exact branch rule as a tracked copy from branch finishing because the packs install independently. In the [local sync trial](../bc-finishing-development-branch/tests/pressure-push-scope.md) the pack sent only main; blind also sent the tag. The later clarification restricts only a remote with an unapproved address; the single-address trial still applies.
 

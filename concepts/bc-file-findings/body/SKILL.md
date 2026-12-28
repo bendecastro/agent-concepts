@@ -19,6 +19,8 @@ When the message that invokes you already carries that answer (for example `all`
 
 A project has one when `.bc-agent/AGENTS.md` has a "Where things go" table with work-drafts, work-dropped and ideas roles. Resolve each role's path from that table. Do all four steps in one reply, without stopping between them; the filing is finished only when every draft you filed has a `Planned:` line. If the user explicitly asks to review the drafts before planning, stop after committing the durable drafts with a named next action.
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 1. **Give every finding exactly one home.**
    - **Chosen** (`all` means every finding the question said `all` accepts, never one it said needs its own pick) → a numbered work item in work-drafts, made from the project's work-item template, with the caller's `Kind:` and `Source:` lines and the contents the caller names.
    - **Rejected** → a numbered work item in work-dropped whose `## Outcome` states the owner's reason. Why: a recorded "no, because" stops the next review re-proposing it.

@@ -15,6 +15,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   A proposal homed in a concept or kernel clause is worded per bc-prompting-agents and pressure-tested before deploy.
   Source: [body/SKILL.md](body/SKILL.md#every-proposal-names-its-home)
 
+- depends on `bc-setup-project`'s contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [body/SKILL.md](body/SKILL.md#decisions-record)
+
 ## Incoming
 
 None.

@@ -23,6 +23,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Run safety applies to the normal run and any permitted fresh/used comparison.
   Source: [body/SKILL.md](body/SKILL.md#1-explore-the-records)
 
+- depends on `bc-setup-project`'s contract — optional, when saving in a managed main checkout.
+  Follows setup's saving.md before each write and commit, so nothing is saved under another run. Without that page, saves outside the project.
+  Source: [body/SKILL.md](body/SKILL.md#3-present-candidates-as-a-visual-report)
+
 - hands off to `bc-setup-project` — required, when the project has no checks.
   Setup owns adding checks when there are none; the audit does not design a first gate.
   Source: [body/SKILL.md](body/SKILL.md)

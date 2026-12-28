@@ -83,6 +83,8 @@ The owner needs a ranked, cited brief to decide what to explore. Default to stan
 
 Use another format if the reader cannot open HTML, asked for another format, or the result fits in a few lines. Say which reason applies in one line; keep the evidence and coverage gaps in the brief.
 
+If the committed root `AGENTS.md` sets `Sequence coordination: managed-v1`, follow `saving.md` in installed `bc-setup-project` before changing the main checkout; without that page, save outside the project, never in a temp folder, and say where.
+
 Keep the Markdown summary (`report.md`) in the run folder, with the raw tester/replayer logs. For HTML:
 
 - In a project whose `.bc-agent/AGENTS.md` has a "Where things go" table, save `report.html` under `<research>/<YYYY-MM-DD>-usability-review/report.html` and copy the referenced tester and replayer screenshots into a relative `screenshots/` subfolder beside it (so every `<img>` renders cleanly without broken absolute or scratch-folder paths). Keep a copy in the run folder too. Without that table, write `report.html` and its `screenshots/` copy in the run folder.

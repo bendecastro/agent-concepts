@@ -24,7 +24,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#rules)
 
 - depends on `bc-setup-project`'s contract — required, when project has a Where things go table.
-  Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped.
+  Uses existing project records first and falls back to the scaffold research, decisions and requirements roles when mapped. In a managed main checkout, follows setup's saving.md before each write and commit.
   Source: [CONCEPT.md](CONCEPT.md)
 
 ## Incoming
