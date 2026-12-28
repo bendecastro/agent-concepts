@@ -14,7 +14,8 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision C, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 13 blocking reviews, 3 replans
+Rounds: 15 blocking reviews, 3 replans
+Replanning: an interrupted progress save can lock an idle checkout with no way out — decides: agent
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -272,6 +273,34 @@ Dispatch 23 corrected both findings (requirements.md grew by 159 words against t
 Dispatch 25: second plan check of revision C, after the correction.
 
 Dispatch 25 approved the revision (diff sha256 `f6bf0c3a56ec58f1d48d10b7e86594c762f030bf9733faf5cf92760713a08826`), no findings. For the builder, from its side notes: the drain's own page still says to stop on the first conflict and needs the index exception; rewriting a review range compares patch IDs, which a regenerated index changes, so compare without the index; a commit that changes hand-written text around the index table must not lose it in a replay. Blocking review 12 was the policy step's second under revision B: the shared vectors did not say which refusal wins. In rework, no plan change.
+
+### 2026-12-28 — recovery step, revision D
+
+Trigger: two blocking reviews in a row of "Recover without relaxing the gate" on event orders the build did not cover. The first was of recovering an interrupted run (candidate `40d715eb254dfbeea51a80e74dc9e84b6b86e92f`), the second of saved progress on a managed checkout (candidate `ca0fa1346ef70d2f508b9cb12187a332bf9dd3cd`), each on Spec and Standards. Nothing of this step has landed. Its first part is rebuilt within the approved text (the manifest's last receipt is the truth, the status a copy of it) and is in review again; this revision does not reopen it. Fixing stops on the second part, saved progress.
+
+Orders that failed there, and the outcome each must reach:
+
+1. A checkpoint is interrupted, or refused after it wrote its receipt, while the checkout is idle. Every later call refuses, and only a run can settle it. The next ordinary call must go on, with the old or the new progress kept exactly.
+2. A line Save commits and dies before it retires the receipt. The next call must go on from the committed line.
+3. A run with progress outstanding lands a change whose working file legitimately differs from the stored blob (line endings), or a submodule. It is refused after the commit and the run stays protected. Progress must not make a landing fail that passes without it.
+
+DECISION: driver, agent choice, 2026-12-28. Take state away rather than add a settling call.
+
+- A cooperating writer holds the checkout lock for the whole write. Whoever holds that lock therefore knows an unfinished write has no living writer.
+- The receipt names the checkout, the hash of HEAD's line (`base`), the bytes before (`prior`) and the bytes after (`after`). It is written durably before the line is replaced. It has no phase and no confirmation. While HEAD's line still matches `base`, a line file equal to exactly `prior` or `after` is verified progress for any call in any phase; anything else is refused and left alone. Orders 1 and the same order inside a run need no recovery step.
+- When HEAD's line no longer matches `base` and the line file equals HEAD's line, a commit has replaced the progress: the checkout is clean and the receipt is spent. The next checkpoint replaces it. Any other mismatch is refused. This covers order 2.
+- Everything else must be clean as without progress: no hidden-change flags, the index equal to HEAD, nothing else in `git status`. Drop the comparison of every tracked file's bytes. It is not what makes progress safe: the same filtered edit passes today without progress.
+- Drop the checksum and the new lock identity format. No project is enrolled, an older helper already refuses a modified line, and path and hashes catch a foreign or damaged receipt.
+- A line file that differs from HEAD without a receipt stays refused, by comparing its bytes, because a Git filter can hide it.
+- Messages name the right way out: reread after a stale revision, restore a full checkout when sparse, reconcile the named bytes otherwise.
+
+Forbidden outcomes for the generated histories, judged from files, index, commits and status on disk: saved progress or a Save lost; an unexplained change accepted; a checkout, idle or in a run, that no documented call can move on after a crash or refusal at any write; HEAD or status changed by a checkpoint; a checkpoint accepted in a protected phase; a landing refused only because progress is outstanding.
+
+The untested guards and the preflight page named in the reviews are corrected when the part is built again.
+
+Offered to the owner, since both reviews block on the same requirement, that the tool itself can carry on after any interruption: leave interrupted writes to be sorted out by hand. Work goes on with keeping it.
+
+Expected change: the idle and safe rows and the paragraph on checkout status in requirements.md, this step's text and Done when. Request `20261227T202039Z-one-machine`, dispatch 43: planner, revision D, input the commit that adds this note. A trial of the rule on generated histories runs beside it (dispatch 44).
 
 ## Schedule
 
