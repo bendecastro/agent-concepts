@@ -28,6 +28,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 1 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 | 2 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
 | 3 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
+| 4 | [387-saved-findings-wait-for-a-running-job](1-drafts/387-saved-findings-wait-for-a-running-job.md) | draft | — | — | on a project with managed coordination, five skills commit in the main checkout without checking whether another run holds it, so they can commit in the middle… | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
