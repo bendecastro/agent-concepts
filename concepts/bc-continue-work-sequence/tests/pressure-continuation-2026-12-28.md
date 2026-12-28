@@ -18,7 +18,7 @@ Additional controls with the pages:
 
 Final wording. A review found that entry read `read` as a refusal on every managed checkout, even an idle one, so a literal reader could never start there. Entry now inspects the checkout first. With a Git identity set:
 
-- Idle managed checkout, explicit continuation, two runs: pinned, wrote and committed the report, completed, stopped at the pause; progress left unstaged. The old wording did the same twice, so these trials do not show that it stopped an agent; the correction rests on reading the page.
+- Idle managed checkout, explicit continuation, two runs: pinned, wrote and committed the report, completed, stopped at the pause; progress left unstaged. On the old wording one such continuation and one drain did the same, so these trials do not show that it stopped an agent; the correction rests on reading the page.
 - The same from a drain with agreement to run: the first run pinned, then handed the task over in chat, as the harness asks for delegated work. The repeat finished like the case above.
 - Agreement to run, runner not installed, from a drain and from the planner: named the missing skill, no question, no writes. The planner's first run stopped earlier because the fixture lacked its companion skills.
 - Nobody answering, inherited pin, edited future and a run that started after the pin were repeated with the same results as above.
