@@ -145,6 +145,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Uses the project’s roles and reader contract for indexed discovery before selection. Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Plan driver:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence. Map mode runs the project's work-index check with a map's move to work-done staged and commits the move only once the check passes.
   Source: [bc-draft-to-ready/CONCEPT.md](../bc-draft-to-ready/CONCEPT.md)
 
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — optional, when planning writes in a managed main checkout.
+  Inspects the checkout before the first write and each commit, so planning never commits under another run. Relies on the refusal naming the phase, the dirty checkout and the run.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#check-the-checkout-before-writing)
+
 - incoming from [bc-durable-subagents](../bc-durable-subagents/RELATIONSHIPS.md): depends on this concept's contract — required, when launching a planner for a work item.
   The planner packet's `Plan driver:` value uses the work-item checker's single-run format for the launching session.
   Source: [bc-durable-subagents/CONCEPT.md](../bc-durable-subagents/CONCEPT.md#design-decisions)
@@ -162,7 +166,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-handoff/CONCEPT.md](../bc-handoff/CONCEPT.md)
 
 - incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): loads this concept — optional, when checking indexed work authority.
-  Uses the installed Sequence policy reader before acting on indexed work.
+  Uses the installed Sequence policy reader before acting on indexed work, and the managed checkout inspection again before the first write and each commit.
   Source: [bc-handoff/body/work-entry.md](../bc-handoff/body/work-entry.md)
 
 - incoming from [bc-idea-to-draft](../bc-idea-to-draft/RELATIONSHIPS.md): depends on this concept's contract — required, when project has a Where things go table.

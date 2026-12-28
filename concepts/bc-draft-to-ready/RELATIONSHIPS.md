@@ -71,6 +71,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Uses the project’s roles and reader contract for indexed discovery before selection. Excludes work-shelved from batch planning and uses project move checks before named planning. Resolves roles in the scaffolded table and writes the plan as a work item from the generated work-item template, including its `Planned:`, `Plan driver:`, `Planned by:`, `Weight:`, `State model:` and `Plan review:` lines. Numbers items under its worktree numbering rule, publishes complete items with cleared review to work-ready (directly for a new plan or by moving an existing draft), and replans in work-drafts or work-active, superseding steps and completing Replan notes under the work-item rules. Requires upgraded readers before qualified declarations and checks the published blocker evidence. Map mode runs the project's work-index check with a map's move to work-done staged and commits the move only once the check passes.
   Source: [CONCEPT.md](CONCEPT.md)
 
+- loads `bc-setup-project` — optional, when planning writes in a managed main checkout.
+  Inspects the checkout before the first write and each commit, so planning never commits under another run. Relies on the refusal naming the phase, the dirty checkout and the run.
+  Source: [body/SKILL.md](body/SKILL.md#check-the-checkout-before-writing)
+
 - depends on `bc-tdd`'s contract — required.
   Step 2 checks whether existing tools or an exhaustive table satisfy Level 2 before asking about a new property library; only the owner can waive a required level.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)
@@ -98,7 +102,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-code-review/body/review-loops.md](../bc-code-review/body/review-loops.md#review-loops-when-to-stop-fixing)
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when planning outstanding named drafts.
-  Preserves independent planning review, publication and planner closeout.
+  Hands over the exact names in the line's order. The planner follows them without a survey, stops at the first that cannot go ahead, and preserves independent planning review, publication and planner closeout.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#batch-checks)
 
 - incoming from [bc-council-challenge-plan](../bc-council-challenge-plan/RELATIONSHIPS.md): hands off to this concept — required, when after the owner's answers are written into the plan.

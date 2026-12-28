@@ -669,3 +669,33 @@ def test_task_output_precedes_completion(managed, staged):
     call(root, 'start', absent=ABSENT)
     pin(root, **done)
     assert [row['id'] for row in reader(root)['progress']['completed']] == ['read']
+
+
+@pytest.mark.parametrize('promoted', [False, True])
+def test_planner_tells_its_own_changes_from_another_run(managed, promoted):
+    """The two refusals bc-draft-to-ready reads right before a commit."""
+    root = managed
+    ready = next((root / 'work/1-ready').glob('012-intro*'))
+
+    def inspect():
+        return subprocess.run([sys.executable, '-I', HELPER, root, 'inspect'], capture_output=True, text=True)
+
+    def change():
+        if promoted:
+            git(root, 'mv', ready, root / 'work/1-ready/013-intro.md')
+        else:
+            (root / 'work/1-ready/030-maps.md').write_text('# Maps\n')
+
+    call(root, 'init', absent=ABSENT)
+    assert inspect().returncode == 0
+    change()
+    own = inspect()
+    assert own.returncode and 'phase idle' in own.stderr and 'dirty checkout' in own.stderr
+    git(root, 'add', '-A')
+    git(root, 'commit', '-qm', 'plan')
+    assert inspect().returncode == 0
+    call(root, 'start', absent=ABSENT)
+    (root / 'work/1-ready/040-late.md').write_text('# Late\n')
+    other = inspect()
+    assert other.returncode and 'phase safe' in other.stderr and 'run sample holds this checkout' in other.stderr
+    assert 'phase idle' not in other.stderr

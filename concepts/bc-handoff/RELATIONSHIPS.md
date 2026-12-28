@@ -36,7 +36,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md)
 
 - loads `bc-setup-project` — optional, when checking indexed work authority.
-  Uses the installed Sequence policy reader before acting on indexed work.
+  Uses the installed Sequence policy reader before acting on indexed work, and the managed checkout inspection again before the first write and each commit.
   Source: [body/work-entry.md](body/work-entry.md)
 
 ## Incoming

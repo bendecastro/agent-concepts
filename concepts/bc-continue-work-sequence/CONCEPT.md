@@ -1,6 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
+# 2026-12-28: Build before its Plan saved the repair without a pin, one run (../bc-draft-to-ready/tests/pressure-named-drafts-2026-12-28.md).
 # 2026-12-28: Pi and Codex recorder cells, missing-tool check; live council to its owner question (tests/pressure-command-authority.md).
 # 2026-12-28: assignment recovery and entry controls, one run per cell or stated repeat (tests/pressure-continuation-2026-12-28.md).
 # 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
@@ -23,6 +24,8 @@ The entry model in `383-agents-ask-about-the-line` separates [discovery](../bc-h
 Owner Sequence interview and approved recovery model, 2026-12-20, item 306. Uses the [Sequence v1 contract](../bc-setup-project/body/work-data.md) and adapts the loading-versus-authorization and untrusted-input guidance from [Prompting Agents](../bc-prompting-agents/body/SKILL.md).
 
 Planning uses [draft-to-ready](../bc-draft-to-ready/body/SKILL.md) through planner closeout; distinct delivery assignments use [named work-item recovery](../bc-ready-to-done/body/source-work-items.md). Only the owning workflow can verify a release or recover a claim. The checkpoint checks per-name attestations against fresh item and dependency data and separates existing claims from proposed new work; it neither persists a second ledger nor runs a workflow.
+
+`next` refuses a line whose order only its author can repair: a Build before its Plan, a second Plan of a batch, a Build that waits for a later one or lists a member before its own prerequisite. It looks across batches and subsets. A prerequisite listed first in one Build stays valid and `resume` returns the other member as waiting. An existing pin is never sent back for an edit: `resume` judges only unresolved members against real closeouts. A pinned Plan can therefore finish while its drafts wait for later Builds; refusing there would hold back the very Builds they wait for. [Order trial](../bc-draft-to-ready/tests/pressure-named-drafts-2026-12-28.md).
 
 The installed reader validates result shape and bindings. The helper keeps report evidence unchanged through review and cites the decision in the completion outcome. This lets a committed pending report advance without permitting altered findings or a rewritten resolved result. It cannot verify owner messages or external effects.
 

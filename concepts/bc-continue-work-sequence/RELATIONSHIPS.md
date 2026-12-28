@@ -28,7 +28,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#command-checks)
 
 - loads `bc-draft-to-ready` — required, when planning outstanding named drafts.
-  Preserves independent planning review, publication and planner closeout.
+  Hands over the exact names in the line's order. The planner follows them without a survey, stops at the first that cannot go ahead, and preserves independent planning review, publication and planner closeout.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
 - loads `bc-handoff` — required, when entering indexed work, including explicit continuation.

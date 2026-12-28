@@ -95,8 +95,47 @@ def check_member(root, item, proof, planning, request):
             require(proof.get('ownership') == 'released' or
                     item['folder'] == 'ready' and proof.get('ownership') == 'before-claim',
                     f'{name}: verify original claim or release')
-    require((not planning and active) or (not active and not holder), f'{name}: competing claim')
+    require(not (planning and active), f'{name}: competing claim; keep any pin until that build closes')
+    require(active or not holder, f'{name}: competing claim')
     return active
+
+
+def check_order(first, later, names, rows, unresolved):
+    # Other waits are checked per member; these can be repaired by editing the line.
+    own = names(first)
+    for i, name in enumerate(own):
+        for dep in rows[name][0]['waits_on'] if name in unresolved else []:
+            require(dep not in own[i + 1:], f"{first['id']}: {name} waits for {dep}, listed after it; "
+                                            f"give {first['id']} items with {dep} before {name}")
+    for position, step in enumerate(later):
+        if step['kind'] != 'deliver':
+            continue
+        planner = [s['id'] for s in later[:position] if s['kind'] == 'plan' and set(names(s)) & set(names(step))]
+        for name in [n for n in names(first) if n in unresolved]:
+            for dep in rows[name][0]['waits_on']:
+                if dep in names(first) or dep not in names(step):
+                    continue
+                require(name not in rows[dep][0]['blockers'], f'{name}: dependency cycle with {dep}; repair the items')
+                back = any(set(rows[n][0]['blockers']) & set(names(first)) for n in names(step) if n in rows)
+                repair = (f"split {first['id']} or {step['id']}, each also waits for the other" if back else
+                          f"move {' and '.join([*planner, step['id']])} earlier, before {first['id']}")
+                raise ValueError(f"{first['id']}: {name} waits for {dep} in {step['id']}; {repair}")
+
+
+def check_next(seq, names, rows, unresolved):
+    steps = seq['plan']['steps']
+    position = len(seq['progress']['completed'])
+    step, later = steps[position], steps[position + 1:]
+    plans = [s for s in steps if s['kind'] == 'plan' and s['batch'] == step['batch']]
+    if len(plans) > 1 and plans[-1] in steps[position:]:
+        raise ValueError(f"{plans[-1]['id']}: {plans[0]['id']} already plans {step['batch']}; remove {plans[-1]['id']}")
+    if step['kind'] == 'deliver':
+        for plan in later:
+            both = [n for n in names(step) if n in names(plan)] if plan['kind'] == 'plan' else []
+            require(not both, f"{step['id']}: builds {', '.join(both)} before {plan['id']} plans it; "
+                              f"move {plan['id']} before {step['id']}")
+        # A prerequisite listed first in one Build stays valid: resume returns the other as waiting.
+        check_order(step, later, names, rows, unresolved)
 
 
 def check_batch(root, data, assignment, request):
@@ -108,8 +147,8 @@ def check_batch(root, data, assignment, request):
     scope = step.get('items', names)
     members = request['members']
     require(set(members) == set(scope), 'verify exact member evidence')
-    deliveries = [s.get('items', names) for s in data['sequence']['plan']['steps']
-                  if s['kind'] == 'deliver' and s['batch'] == step['batch']]
+    seq = data['sequence']
+    deliveries = [s for s in seq['plan']['steps'] if s['kind'] == 'deliver' and s['batch'] == step['batch']]
     rows = {}
     for row in data['items']:
         rows.setdefault(row['name'], []).append(row)
@@ -122,11 +161,18 @@ def check_batch(root, data, assignment, request):
                     require(rows[name][0]['folder'] == 'done', f'{name}: reconcile prior closeout')
         graph = {n: rows[n][0]['waits_on'] for n in names}
         TopologicalSorter(graph).prepare()
-        partitions = [deliveries] if deliveries else []
+
+        def named(s):
+            return s.get('items') or seq['batches'][s['batch']]['items'] or []
+
+        unresolved = [n for n in scope if members[n]['effect'] != 'complete']
+        if request['action'] == 'next':
+            check_next(seq, named, rows, unresolved)
+            # A pinned Plan can finish whatever the later Builds' order: each is refused at its own turn.
+            for i, delivery in enumerate(deliveries if planning else []):
+                check_order(delivery, deliveries[i + 1:], named, rows, unresolved)
         if planning and request['action'] == 'complete':
-            partitions.append(request['suggestion']['groups'])
-        for groups in partitions:
-            order = {member: i for i, group in enumerate(groups) for member in group}
+            order = {member: i for i, group in enumerate(request['suggestion']['groups']) for member in group}
             for name, deps in graph.items():
                 for dep in deps:
                     require(dep not in order or order[dep] <= order[name], f'{name}: move {dep} earlier')
@@ -140,7 +186,8 @@ def check_batch(root, data, assignment, request):
         require(item['state'] not in ('waiting-on-owner', 'replanning', 'shelved', 'dropped'),
                 f"{name}: {item['state']}")
         require(not deliveries or (item['header']['kind'] or '').lower() != 'map', f'{name}: map in build scope')
-        if item['folder'] != 'done':
+        # A planned draft keeps its waits for its Build.
+        if item['folder'] != 'done' and not (planning and proof['effect'] == 'complete'):
             declarations = [d.strip() for d in (proof['blocked_by'] or '').split(',')]
             external_waits(item, proof, declarations)
             for dep in declarations:
@@ -150,8 +197,10 @@ def check_batch(root, data, assignment, request):
                     if not planning:
                         waiting.setdefault(name, []).append(dep)
                     continue
+                repair = ('move it earlier' if request['action'] == 'next' else
+                          f"keep the pin and return to the original {'planner' if planning else 'drain'} once it closes")
                 require(len(rows.get(dep, [])) == 1 and rows[dep][0]['folder'] == 'done',
-                        f'{name}: verify unique completed {dep} or move it earlier')
+                        f'{name}: verify unique completed {dep} or {repair}')
         if proof['effect'] == 'complete':
             require(item['folder'] == 'done' or planning and item['folder'] == 'ready', f'{name}: unverified completion')
         else:

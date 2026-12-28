@@ -732,7 +732,8 @@ def test_divider_and_protected_drift(project):
     tail = b'```progress' + path.read_bytes().split(b'```progress')[1]
     batch(project, [PLAN, first, BREAK, second], definition, tail)
     values.update(action='resume', owner='same-run', effect='outstanding')
-    refused(project, '018-index.*012-intro.*earlier', **values)
+    # Planning can finish; the reversed Build is refused at its own turn.
+    assert checkpoint(project, request(project, **values))['outstanding'] == NAMES
     batch(project, [dict(PLAN, text='replace'), BUILD], definition, tail)
     refused(project, 'conflict', **values)
     batch(project, [PLAN, first, BREAK, dict(second, items=[INDEX])], definition, tail)
@@ -749,6 +750,240 @@ def test_same_delivery_waits_for_closeout(project):
     assert result['outstanding'] == [INTRO] and result['waiting'] == {INDEX: [INTRO]}
     members[INTRO] = close(project, INTRO, members[INTRO])
     assert checkpoint(project, request(project, **values))['outstanding'] == [INDEX]
+
+
+RESUME = dict(action='resume', owner='same-run', effect='outstanding')
+DOCS = dict(items=NAMES)
+
+
+def line(root, steps, progress=None, **batches):
+    path = root / 'work/sequence.md'
+    (root / 'work/0-ideas.md').touch()
+    plan = json.dumps(dict(version=1, batches=batches, steps=steps))
+    path.write_text(f'```sequence\n{plan}\n```\n')
+    if progress:
+        saved = dict(reader(root)['progress'], seen=reader(root)['planRevision']) | progress
+        path.write_text(path.read_text() + f'```progress\n{json.dumps(saved)}\n```\n')
+
+
+def build(name, *items, batch='docs'):
+    return dict(id=name, kind='deliver', batch=batch) | (dict(items=list(items)) if items else {})
+
+
+@pytest.mark.parametrize('steps,batches,match', [
+    # A Build before the Plan of the same names: same batch, a subset, another batch, a live draft list.
+    ([build('build'), PLAN], dict(docs=DOCS), 'build: builds 012-intro, 018-index before prep.*move prep before build'),
+    ([build('build', INTRO), PLAN, build('rest', INDEX)], dict(docs=DOCS),
+     'build: builds 012-intro before prep.*move prep before build'),
+    ([build('build'), BREAK, dict(PLAN, batch='more')], dict(docs=DOCS, more=dict(items=[INDEX])),
+     'build: builds 018-index before prep.*move prep before build'),
+    ([build('build'), dict(PLAN, batch='more')], dict(docs=DOCS, more=dict(live=dict(folder='draft', take=1))),
+     'build: builds 012-intro before prep.*move prep before build'),
+    ([PLAN, dict(PLAN, id='again')], dict(docs=DOCS), 'again: prep already plans docs; remove again'),
+])
+def test_reversed_or_duplicate_plan_names_the_repair(project, steps, batches, match):
+    line(project, steps, **batches)
+    members = {n: item(project, n, '1-drafts') for n in NAMES}
+    refused(project, match, items=NAMES, members={n: members[n] for n in steps[0].get('items', NAMES)})
+    assert reader(project)['progress']['current'] is None
+
+
+def test_duplicate_plan_added_after_the_first_closed(project):
+    line(project, [PLAN], docs=DOCS)
+    members = {n: item(project, n, '1-drafts') for n in NAMES}
+    save(project, items=NAMES, members=members)
+    members = {n: planned(project, n, members[n]) for n in NAMES}
+    advice = dict(groups=[NAMES], reason='Both short')
+    done = save(project, items=NAMES, members=members, suggestion=advice, **PLANNED)
+    line(project, [PLAN, dict(PLAN, id='again'), BUILD], done, docs=DOCS)
+    refused(project, 'again: prep already plans docs; remove again', items=NAMES, members=members)
+    line(project, [PLAN, BUILD, dict(PLAN, id='again')], done, docs=DOCS)
+    members = {n: dict(members[n], effect='outstanding') for n in NAMES}
+    refused(project, 'again: prep already plans docs; remove again', items=NAMES, members=members)
+    line(project, [PLAN, BUILD], done, docs=DOCS)
+    assert save(project, items=NAMES, members=members)['current']['id'] == 'first'
+
+
+def test_two_finished_plans_from_an_older_helper_block_nothing(project):
+    again = dict(PLAN, id='again')
+    advice = dict(groups=[NAMES], reason='Both short')
+    history = [dict(id=s['id'], assignment=dict(step=s, batch=DOCS, items=NAMES), outcome='review records') for s in (PLAN, again)]
+    line(project, [PLAN, again, BUILD], dict(completed=history, suggestions=dict(docs=advice)), docs=DOCS)
+    members = {n: item(project, n) for n in NAMES}
+    assert save(project, items=NAMES, members=members)['current']['id'] == 'first'
+
+
+@pytest.mark.parametrize('steps,batches,waits,match', [
+    ([build('one', INTRO), BREAK, build('two', INDEX)], dict(docs=DOCS), {INTRO: INDEX},
+     'one: 012-intro waits for 018-index in two; move two earlier, before one'),
+    ([build('one'), build('two', batch='more')], dict(docs=dict(items=[INTRO]), more=dict(items=[INDEX])), {INTRO: INDEX},
+     'one: 012-intro waits for 018-index in two; move two earlier, before one'),
+    ([build('one', INTRO, '020-links'), build('two', INDEX, '030-maps')], dict(docs=dict(items=[*NAMES, '020-links', '030-maps'])),
+     {INTRO: INDEX, '030-maps': '020-links'},
+     'one: 012-intro waits for 018-index in two; split one or two, each also waits for the other'),
+    ([build('one'), build('two', batch='more')],
+     dict(docs=dict(items=[INTRO, '020-links']), more=dict(items=[INDEX, '030-maps'])),
+     {INTRO: INDEX, '030-maps': '020-links'},
+     'one: 012-intro waits for 018-index in two; split one or two, each also waits for the other'),
+    ([build('one'), build('two', batch='more')], dict(docs=dict(items=[INTRO]), more=dict(items=[INDEX])),
+     {INTRO: INDEX, INDEX: INTRO}, '012-intro: dependency cycle with 018-index; repair the items'),
+    ([build('one'), dict(PLAN, batch='more'), build('two', batch='more')],
+     dict(docs=dict(items=[INTRO]), more=dict(items=[INDEX])), {INTRO: INDEX},
+     'one: 012-intro waits for 018-index in two; move prep and two earlier, before one'),
+    ([build('one')], dict(docs=DOCS), {INTRO: INDEX},
+     'one: 012-intro waits for 018-index, listed after it; give one items with 018-index before 012-intro'),
+])
+def test_impossible_build_order_names_the_repair(project, steps, batches, waits, match):
+    line(project, steps, **batches)
+    names = {n for definition in batches.values() for n in definition['items']}
+    members = {n: item(project, n, blocked=waits.get(n, 'nothing')) for n in names}
+    ordered = batches['docs']['items']
+    args = dict(items=ordered, members={n: members[n] for n in steps[0].get('items', ordered)})
+    refused(project, match, **args)
+    reason = 'Reviewed repair needed'
+    stopped = save(project, action='blocked', reason=reason, **args)
+    assert stopped['current'] is None and stopped['stop']['at'] == 'one'
+
+
+def planned(root, name, record):
+    (root / 'work' / record['path']).unlink()
+    return record | dict(item(root, name, blocked=record['blocked_by']), effect='complete', evidence='approved, planner closeout')
+
+
+PLANNED = dict(action='complete', owner='same-run', effect='complete', reason='review records')
+
+
+def test_live_plan_keeps_order_across_ranks(project):
+    live = dict(live=dict(folder='draft', take=2))
+    line(project, [PLAN], docs=live)
+    members = {n: item(project, n, '1-drafts') for n in [INTRO, INDEX, '020-links']}
+    order = project / 'work/order.md'
+    order.write_text(f'1. {INDEX}\n2. {INTRO}\n3. 020-links\n')
+    names = [INDEX, INTRO]
+    refused(project, 'membership', items=NAMES, members={n: members[n] for n in NAMES})
+    # Before the pin a new rank changes the preview, so the reviewed list is stale.
+    order.write_text(f'1. 020-links\n2. {INDEX}\n3. {INTRO}\n')
+    refused(project, 'membership', items=names, members={n: members[n] for n in names})
+    order.write_text(f'1. {INDEX}\n2. {INTRO}\n3. 020-links\n')
+    values = dict(items=names, members={n: members[n] for n in names})
+    save(project, **values)
+    order.write_text(f'1. 020-links\n2. {INTRO}\n3. {INDEX}\n')
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == names
+    values['members'][INDEX] = planned(project, INDEX, members[INDEX])
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == [INTRO]
+    assert reader(project)['progress']['frozen'] == {'docs': names}
+
+
+def pinned(step, definition, names):
+    return dict(current=dict(id=step['id'], assignment=dict(step=step, batch=definition, items=names)))
+
+
+def test_legacy_reversed_pin_judges_only_real_closeouts(project):
+    """An older helper pinned these; nothing may ask for an edit to them."""
+    first, second = build('one', INDEX), build('two', INTRO)
+    line(project, [first, second], pinned(first, DOCS, NAMES), docs=DOCS)
+    intro = item(project, INTRO)
+    proof = item(project, INDEX, blocked=INTRO)
+    values = dict(items=NAMES, members={INDEX: proof})
+    refused(project, '018-index: verify unique completed 012-intro or keep the pin and return to the original drain',
+            **values, **RESUME)
+    close(project, INTRO, intro)
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == [INDEX]
+
+
+def test_legacy_plan_pin_judges_only_unresolved_drafts(project):
+    again = dict(PLAN, id='again')
+    names = [*NAMES, '020-links']
+    docs = dict(items=names)
+    reversed_builds = [build('one', INDEX), build('two', INTRO, '020-links')]
+    line(project, [PLAN, again, *reversed_builds], pinned(PLAN, docs, names), docs=docs)
+    waits = {INDEX: INTRO}
+    members = {n: item(project, n, '1-drafts', waits.get(n, 'nothing')) for n in names}
+    values = dict(items=names, members=members)
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == names
+    for n in NAMES:
+        members[n] = planned(project, n, members[n])
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == ['020-links']
+    members['020-links'] = planned(project, '020-links', members['020-links'])
+    advice = dict(groups=[names], reason='Intro first')
+    assert save(project, **values, **PLANNED, suggestion=advice)['current'] is None
+
+
+def test_planned_draft_keeps_its_waits_for_its_build(project, monkeypatch):
+    monkeypatch.setenv('XDG_STATE_HOME', str(project.parent))
+    registry = project.parent / 'agent-concepts/projects.json'
+    registry.parent.mkdir()
+    upstream = project.parent / 'schema'
+    registry.write_text(json.dumps(dict(version=1, projects=dict(client=str(project), schema=str(upstream)))))
+    api = item(upstream, '1000-api')
+    line(project, [PLAN, build('maps', batch='more'), build('one')], docs=DOCS, more=dict(items=['030-maps']))
+    maps = dict(item(project, '030-maps'), source='client')
+    members = {n: dict(item(project, n, '1-drafts'), source='client') for n in NAMES}
+    values = dict(items=NAMES, members=members)
+    save(project, **values)
+    # Planning finds both waits; neither can close before this Plan does.
+    members[INTRO] = planned(project, INTRO, dict(members[INTRO], blocked_by='030-maps, schema:1000-api'))
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == [INDEX]
+    members[INDEX] = planned(project, INDEX, dict(members[INDEX], blocked_by=INTRO))
+    save(project, **values, **PLANNED, suggestion=dict(groups=[NAMES], reason='Intro first'))
+    more = dict(items=['030-maps'], members={'030-maps': maps})
+    save(project, **more)
+    more['members']['030-maps'] = dict(close(project, '030-maps', maps), source='client')
+    save(project, **more, **PLANNED)
+    for n in NAMES:
+        members[n] = dict(members[n], effect='outstanding')
+    refused(project, 'schema:1000-api.*open', **values)
+    close(upstream, '1000-api', api)
+    assert save(project, **values)['current']['id'] == 'one'
+
+
+def test_reordering_one_build_after_its_plan_froze_the_batch(project):
+    docs = dict(items=[INDEX, INTRO])
+    line(project, [PLAN, BUILD], docs=docs)
+    members = {n: item(project, n, '1-drafts') for n in NAMES}
+    values = dict(items=[INDEX, INTRO], members=members)
+    save(project, **values)
+    for n, wait in ((INDEX, INTRO), (INTRO, 'nothing')):
+        members[n] = planned(project, n, dict(members[n], blocked_by=wait))
+    done = save(project, **values, **PLANNED, suggestion=dict(groups=[NAMES], reason='Intro first'))
+    for n in NAMES:
+        members[n] = dict(members[n], effect='outstanding')
+    refused(project, 'first: 018-index waits for 012-intro, listed after it; give first items with 012-intro before 018-index',
+            **values)
+    line(project, [PLAN, build('first', *NAMES)], done, docs=docs)
+    save(project, **values)
+    result = checkpoint(project, request(project, **values, **RESUME))
+    assert result['outstanding'] == [INTRO] and result['waiting'] == {INDEX: [INTRO]}
+
+
+def test_plan_pin_waits_for_an_outside_closeout(project):
+    line(project, [PLAN], pinned(PLAN, dict(items=[INDEX]), [INDEX]), docs=dict(items=[INDEX]))
+    blocker = item(project, INTRO)
+    values = dict(items=[INDEX], members={INDEX: item(project, INDEX, '1-drafts', INTRO)})
+    refused(project, 'keep the pin and return to the original planner', **values, **RESUME)
+    close(project, INTRO, blocker)
+    assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == [INDEX]
+
+
+def test_promoted_draft_claimed_by_a_build_keeps_the_pin(project):
+    line(project, [PLAN], docs=dict(items=[INTRO]))
+    record = item(project, INTRO, '1-drafts')
+    values = dict(items=[INTRO], members={INTRO: record})
+    pin = save(project, **values)
+    # Interrupted between promotion and closeout: the folder alone proves nothing.
+    (project / 'work' / record['path']).unlink()
+    record.update(item(project, INTRO), effect='unknown')
+    values['suggestion'] = dict(groups=[[INTRO]], reason='One short draft')
+    refused(project, 'not eligible', **values, **PLANNED)
+    refused(project, 'not eligible', **values, **RESUME)
+    ready = record['path']
+    record.update(item(project, INTRO, '2-active', extra='Held by: pi 01a293f2 since 2026-12-20 17:43 UTC'), effect='complete')
+    (project / 'work' / ready).unlink()
+    for args in (PLANNED, RESUME, dict(RESUME, action='blocked', reason='claimed')):
+        refused(project, '012-intro: competing claim; keep any pin until that build closes', **values, **args)
+    assert reader(project)['progress'] == pin
+    values['members'][INTRO] = close(project, INTRO, record)
+    assert save(project, **values, **PLANNED)['completed'][0]['id'] == 'prep'
 
 
 @pytest.mark.parametrize('step,folder', [(PLAN, '1-drafts'), (BUILD, '1-ready')])

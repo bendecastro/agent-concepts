@@ -4203,3 +4203,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Load only the agreed command
 
 [Dispatch trials](../concepts/bc-continue-work-sequence/tests/pressure-command-authority.md): the installed reader binds command loading to the pin and reviewed plan. The caller checks agreement, host and target separately. The recorder ran once on agreement and not on a mismatch. The council without its tool stopped; with it, one real run reached its owner question.
+
+## [2026-12-28] implement | Plan only the ordered drafts
+
+[Trials](../concepts/bc-draft-to-ready/tests/pressure-named-drafts-2026-12-28.md): the old planner skipped a held draft and planned the third, and committed while another run held the checkout. The new one stopped in both cases, in every run, and planned a draft that only waited for an earlier one. `next` names the edit for a line in an impossible order; existing pins are never sent back for one.

@@ -93,7 +93,8 @@
       "bc-plan-slicing",
       "bc-prd-drafting",
       "bc-research",
-      "bc-safe-runs"
+      "bc-safe-runs",
+      "bc-setup-project"
     ],
     "bc-durable-subagents": [
       "bc-safe-runs"

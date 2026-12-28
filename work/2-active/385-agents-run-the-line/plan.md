@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 9 blocking reviews, 2 replans
+Rounds: 10 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -60,10 +60,15 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Gate: pass targeted tests on macOS, lint and index check at 3775823d 2026-12-28
 
-- [ ] **Plan only the ordered drafts.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 3, 4. Apply exact batch membership, freezing, evidence and order checks to the helper and named planner through planner closeout.
+- [x] **Plan only the ordered drafts.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment. Stories 3, 4. Apply exact batch membership, freezing, evidence and order checks to the helper and named planner through planner closeout.
   Done when: fixed and live runs retain exact order across rank changes and save valid advice. Before `next`, blocked, duplicate or reversed Plan/Build names an editable repair without pinning. For newly blocked or legacy pins, recheck before first claim and on recovery: only unresolved drafts proceed in order against actual closeouts in the original planner, separately if necessary; otherwise retain pin and name handoff, never request a pinned edit. Missing or held members, duplicate Plan, reversed stage order and unproved planner closeout cannot advance. Another run found just before promotion leaves it uncommitted; a promoted draft already claimed by a build keeps the pin until that build closes. Planning alone makes no build claim.
   Out of scope: survey edits, changing default rank or authoring a delivery.
   Notes: from the review of “Continue and recover one assignment”: on a managed checkout ordinary planning passes entry at `idle`, but nothing tells the planner to inspect again before its first write and before its commit. Cover it here.
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Gate: pass targeted tests on macOS, lint and index check at caf87fc5 2026-12-28
 
 - [ ] **Deliver without overtaking.** Blocked by: Review the state model, Find the guarded invocation path, Continue and recover one assignment, Plan only the ordered drafts. Stories 3–5. Apply named limits through selection, review, landing, original-run recovery and a stopped member’s return. Reconcile the texts that forbid that return: `bc-continue-work-sequence/body/SKILL.md` (“Never reclaim active work”) and `bc-ready-to-done/body/resume.md` (“do not adopt or restore it on resume”, meant for unpublished claims). Test separate closeouts on real disposable targets.
   Done when: traces show serial claims and reviews, ordered landings, exact-tip evidence and accounting for every member, including unreached members after a stop. Unsafe groups across subsets or batches stop before `next` with an editable repair. Before first claim and on recovery test changed blockers and legacy pins: retain pin, judge unresolved members against real closeouts, continue serially in original drain with separate closeouts where needed and possible (B proceeds once A closes, `test_same_delivery_waits_for_closeout`), otherwise stop and name handoff without asking for a split. Extend `test_claim_and_recovery` and the managed progress tests: a member deferred and one held for replanning each save their stop while the holder stands, then lose it and the run is released; helper `resume` refuses until the original run has started again, committed the holder and reopened (standalone: only the holder commit), then returns `recover`. Also cover a stop too late to save, a run still open, a driver that dies between `start` and the holder commit, another holder or no matching record (chat, pin kept), and a suffix-only line save that does not stop the next member. No overtaking waits or recoveries, no replay of unknown effects.
