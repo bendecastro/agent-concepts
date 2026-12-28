@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 12 blocking reviews, 2 replans
+Rounds: 13 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -81,9 +81,14 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Gate: pass targeted tests on macOS, lint and index check at 24b4f1c4 2026-12-28
 
-- [ ] **Close out a shared gate.** Blocked by: Review the state model, Deliver without overtaking. Stories 3–5. Share final gate, closeout and permitted publication only for adjacent independent builds in one authorized delivery. Run the shared-gate rehearsal in [Requirements](requirements.md#testing-decisions).
+- [x] **Close out a shared gate.** Blocked by: Review the state model, Deliver without overtaking. Stories 3–5. Share final gate, closeout and permitted publication only for adjacent independent builds in one authorized delivery. Run the shared-gate rehearsal in [Requirements](requirements.md#testing-decisions).
   Done when: intervening rank and line commits reconcile without touching staging, proved landed Active members allow only independent successors without replay or early completion, the final gate checks the protected exact tip and required boundaries force separate deliveries.
   Out of scope: combining distinct deliveries or changing publication rights.
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Gate: pass targeted tests on macOS, lint and index check at 147cc0fc 2026-12-28
 
 - [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list, install packs, `package.json`, README commands and status in the same change, as [Requirements](requirements.md) says; never install into the real home.
   Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Verify all five consumers on deployment and rollback in disposable copies. Publish only verified capabilities; missing real dispatch blocks execution readiness. Lint in the worktree shows no error; a missing-link warning is expected until the next step. If a case still fails, keep `deployed: no` and stop the item with `Replanning: <case> — decides: agent`.

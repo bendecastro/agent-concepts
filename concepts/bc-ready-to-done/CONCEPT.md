@@ -6,12 +6,15 @@ test_status: partial # 2026-12-27 drain entry: settled recovery and old-reader c
 # 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (tests/pressure-checkout-status.md).
 # 2026-12-28: one run per entry control and stated repeat; see ../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md.
 # 2026-12-28: pinned Build: a full stop 2 of 2, return 6 of 7, rank change 3 of 3 after three fixes, blocker first on a yes 3 of 4, in-run replan fully recorded 1 of 4; small later wording changes are listed there (tests/pressure-ordered-delivery.md).
+# 2026-12-28: one gate for independent names: scripted rehearsal on real helpers passed 3 of 3 cases; model trials show no difference from the old wording (tests/rehearsal-shared-gate.md).
 tested: 2026-12-28
 deployed: 2026-11-25
 ---
 # Concept: bc-ready-to-done
 
 **2026-12-28 — A confirmed line narrows the drain.** The drain may skip a stuck item and build others in parallel; a line's owner agreed to an order, so there the first unresolved name stops everything behind it. These rules sit on [their own page](body/line-delivery.md), loaded only for a pinned Build, so ordinary drains neither pay for them nor change. That page alone owns a stopped member's return; `SKILL.md`, `resume.md` and the continuation skill only point to it. [Trials](tests/pressure-ordered-delivery.md).
+
+**2026-12-28 — Independent names in one pin share a gate.** The helpers already allowed it: a landed, still active name comes back under `recover`, and `complete` refuses it until it is closed. So the page only says when to share, what never joins, and that a landed name is checked, not built again. [Rehearsal](tests/rehearsal-shared-gate.md).
 
 [Drain entry trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md): the shared choice can hand off to continuation before a queue opens. An assigned delivery keeps its existing scope and recovery checks.
 

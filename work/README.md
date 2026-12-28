@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [385-agents-run-the-line](2-active/385-agents-run-the-line/plan.md) | active | — | — | Discovering a line is not enough if the owner must launch each command again, builds race ahead or an interrupted action runs twice. | 6/9 |
+| 1 | [385-agents-run-the-line](2-active/385-agents-run-the-line/plan.md) | active | — | — | Discovering a line is not enough if the owner must launch each command again, builds race ahead or an interrupted action runs twice. | 7/9 |
 | 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 | 3 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
 | 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |

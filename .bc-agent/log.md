@@ -4211,3 +4211,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Deliver without overtaking
 
 [Trials](../concepts/bc-ready-to-done/tests/pressure-ordered-delivery.md): a pinned Build now follows its own page in the drain. With it, a deferred first item was stopped and released completely, and could come back in the same run; the old wording did neither. No arm overtook. Rank-change runs chose the right item but failed at the claim commit, a manifest path with `..` or an owner's commit made while idle; after fixing all three, 3 of 3 claimed it.
+
+## [2026-12-28] implement | Share one gate in a confirmed line
+
+[Rehearsal](../concepts/bc-ready-to-done/tests/rehearsal-shared-gate.md): independent items in one pinned Build land one by one, then share the final gate, closeout and push. The helpers already allowed it, so only the page and tests changed. A scripted driver on real Git passed all three cases; model trials showed no difference from the old wording.

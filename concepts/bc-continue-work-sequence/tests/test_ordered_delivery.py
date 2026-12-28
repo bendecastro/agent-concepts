@@ -10,8 +10,8 @@ import pytest
 from test_checkout_recovery import recovery
 from test_checkout_status import (ABSENT, HELPER, call, git, head, managed, peer, project, reindex,
                                   status, tree)
-from test_checkpoint import (BREAK, BUILD, DOCS, INDEX, INTRO, NAMES, TASK, checkpoint, close, item, line,
-                             reader, request)
+from test_checkpoint import (BREAK, BUILD, DOCS, INDEX, INTRO, NAMES, TASK, build, checkpoint, close, item,
+                             line, reader, request)
 from test_managed_progress import LINE, clean_copy
 
 HOLDER = 'pi 01a293f2 since 2026-12-20 17:43 UTC'
@@ -22,11 +22,21 @@ RUN = 'request 31 / run 41'
 def delivery(managed):
     """The second name waits for the first; a break and a later task follow."""
     item(managed, INDEX, blocked=INTRO)
-    line(managed, [BUILD, BREAK, TASK], docs=DOCS)
-    commit(managed, 'line')
-    call(managed, 'init', absent=ABSENT)
-    save(managed, 'next')
-    return managed
+    return pinned(managed, [BUILD, BREAK, TASK])
+
+
+@pytest.fixture
+def independent(managed):
+    """Neither name waits for the other, so both can land before one gate."""
+    return pinned(managed, [BUILD, BREAK, TASK])
+
+
+def pinned(root, steps):
+    line(root, steps, docs=DOCS)
+    commit(root, 'line')
+    call(root, 'init', absent=ABSENT)
+    save(root, 'next', scope=steps[0].get('items', NAMES))
+    return root
 
 
 def commit(root, message):
@@ -51,10 +61,11 @@ def member(root, name, **values):
     return proof | values
 
 
-def ask(root, action, holder=None, **values):
-    members = {n: member(root, n) for n in NAMES}
+def ask(root, action, holder=None, scope=NAMES, proof=(), **values):
+    members = {n: member(root, n) for n in scope}
     if holder:
         members[INTRO]['holder'] = holder
+    members[INTRO].update(proof) if INTRO in members else None
     if action != 'next':
         values = dict(owner='confirmed-inactive', effect='outstanding') | values
     return checkpoint(root, request(root, action=action, items=NAMES, members=members, **values))
@@ -93,14 +104,14 @@ def hold(root, name, holder=HOLDER, marker=''):
     target.write_text(text.replace('Blocked by:', (f'Held by: {holder}\n' if holder else '') + marker + 'Blocked by:'))
 
 
-def claim(root, name):
-    call(root, 'protect', phase='mutation')
+def claim(root, name, **event):
+    call(root, 'protect', phase='mutation', **event)
     hold(root, name)
     record(root, f'claim {name}')
 
 
-def land(root, name):
-    call(root, 'protect', phase='landing')
+def land(root, name, **event):
+    call(root, 'protect', phase='landing', **event)
     (root / f'{name}.txt').write_text('built\n')
     record(root, f'land {name}')
 
@@ -110,14 +121,15 @@ def closed(root, name):
     path.write_text(path.read_text() + '\n## Outcome\n\nBuilt and checked.\n')
 
 
-def finish(root, name):
-    """The final gate on a clean copy of the exact tip, then closeout and release."""
+def finish(root, *names):
+    """One final gate on a clean copy of the exact tip, then every closeout and the release."""
     call(root, 'protect', phase='final')
-    copy = clean_copy(root, 'gate-' + name)
-    assert (copy / f'{name}.txt').read_text() == 'built\n'
+    copy = clean_copy(root, 'gate-' + names[0])
+    assert all((copy / f'{name}.txt').read_text() == 'built\n' for name in names)
     call(root, 'protect', phase='closeout', gate='passed', command='check', tree=tree(root))
-    closed(root, name)
-    record(root, f'close {name}', reopen=False)
+    for name in names:
+        closed(root, name)
+        record(root, f'close {name}', reopen=False)
     assert call(root, 'release', claims='released', disposition='local') == {'phase': 'idle'}
 
 
@@ -164,6 +176,87 @@ def test_serial_closeouts_in_one_run(delivery):
     owners = [json.loads(row.partition(': ')[2])['run'] for row in
               (root.parent / 'manifest.md').read_text().splitlines() if row.startswith('Checkout owner: ')]
     assert owners == ['sample', 'sample']
+
+
+def results(root, field):
+    rows = (root.parent / 'manifest.md').read_text().splitlines()
+    return [json.loads(row.partition(': ')[2])[field] for row in rows if row.startswith('Checkout result: ')]
+
+
+def test_independent_names_share_one_gate(independent):
+    root = independent
+    base = head(root)
+    seen = reader(root)['progress']['seen']
+    start(root)
+    claim(root, INTRO)
+    land(root, INTRO)
+    landed = head(root)
+    # Landed and still held: enough to choose the next name, never enough to count as done.
+    assert groups(ask(root, 'resume')) == ([INDEX], [INTRO], {})
+    for proof in ({}, dict(effect='complete')):
+        refused(root, 'unverified completion' if proof else 'outstanding', action='complete',
+                effect='complete', reason='landed', proof=proof)
+    refused(root, 'unverified completion', proof=dict(effect='complete'))
+    peer(root, 'rank')
+    peer(root, 'line')
+    saves = git(root, 'rev-list', '--reverse', landed + '..HEAD').decode().split()
+    for missing in ([], saves[:1], saves[1:], saves[::-1]):
+        with pytest.raises(ValueError, match='intervening|parent'):
+            call(root, 'protect', phase='mutation', intervening=missing)
+    assert groups(ask(root, 'resume')) == ([INDEX], [INTRO], {})
+    staged = git(root, 'ls-files', '-s')
+    claim(root, INDEX, intervening=saves)
+    line_and_rank = [row for row in staged.splitlines() if row.endswith((b'order.md', b'sequence.md'))]
+    assert len(line_and_rank) == 2 and set(line_and_rank) <= set(git(root, 'ls-files', '-s').splitlines())
+    land(root, INDEX)
+    assert groups(ask(root, 'resume')) == ([], NAMES, {})
+    tip = head(root)
+    finish(root, *NAMES)
+    trace = git(root, 'log', '--reverse', '--format=%s', base + '..HEAD').decode().splitlines()
+    assert trace == [f'claim {INTRO}', f'land {INTRO}', 'rank', 'line', f'claim {INDEX}', f'land {INDEX}',
+                     f'close {INTRO}', f'close {INDEX}']
+    phases = results(root, 'phase')
+    gates = [t for t, phase, before in zip(results(root, 'tip'), phases, [None, *phases]) if phase == 'final' != before]
+    assert gates == [tip] and 'early' not in phases
+    assert (root / 'work/order.md').read_bytes() == git(root, 'show', saves[0] + ':work/order.md')
+    done = save(root, 'complete', effect='complete', reason='one gate, both closeouts')
+    assert done['current'] is None and done['seen'] == seen
+
+
+@pytest.mark.parametrize('between', [[], [TASK], [BREAK]])
+def test_another_step_never_joins_the_gate(managed, between):
+    first, second = build('first', INTRO), build('second', INDEX)
+    root = pinned(managed, [first, *between, second])
+    start(root)
+    claim(root, INTRO)
+    land(root, INTRO)
+    only = dict(scope=[INTRO])
+    refused(root, 'outstanding', action='complete', effect='complete', reason='landed', **only)
+    refused(root, 'verify exact member evidence', scope=[INDEX])
+    assert groups(ask(root, 'resume', **only)) == ([], [INTRO], {})
+    finish(root, INTRO)
+    save(root, 'complete', effect='complete', reason='closed', **only)
+    after = save(root, 'next', scope=[INDEX]) if not between else checkpoint(root, request(root))['sequence']['progress']
+    expected = (between or [second])[0]
+    assert (after['current'] or after['completed'][-1])['id'] == expected['id']
+
+
+def test_recovery_goes_on_after_a_landed_name(independent):
+    root = independent
+    subprocess.run([sys.executable, '-c', 'from test_ordered_delivery import *; root = Path(sys.argv[1]); '
+                    'start(root); claim(root, INTRO); land(root, INTRO)', root], cwd=Path(__file__).parent, check=True)
+    tip = head(root)
+    records = git(root, 'rev-list', '--reverse', '-2', 'HEAD').decode().split()
+    facts = dict(recovery(root), claims=[['work/' + member(root, INTRO)['path'], 'Held by: ' + HOLDER]])
+    refused(root, 'recover that run')
+    with pytest.raises(ValueError, match='record'):
+        call(root, 'recover', **facts)
+    call(root, 'recover', **dict(facts, records=records))
+    assert head(root) == tip and groups(ask(root, 'resume')) == ([INDEX], [INTRO], {})
+    claim(root, INDEX)
+    land(root, INDEX)
+    finish(root, *NAMES)
+    assert git(root, 'log', '--format=%s', '--', INTRO + '.txt').decode().splitlines() == [f'land {INTRO}']
 
 
 @pytest.mark.parametrize('marker', ['', 'Replanning: revise the check — decides: agent\n'])

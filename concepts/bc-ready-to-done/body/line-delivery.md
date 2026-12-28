@@ -14,6 +14,14 @@ Just before each name is claimed or continued, have the continuation run `resume
 
 An edit to later steps of the line changes nothing here: finish the pinned names. Review the edit before the next step.
 
+## Share one gate
+
+Names in this pin that don't wait for each other share one final gate, one closeout and one authorized publication. Run them once, after the last name lands or when the line stops. Why: a gate per name costs time and proves nothing more about the tree you publish.
+
+- **Never share across steps.** A later Build, even the very next step, is its own delivery and starts only after this pin is completed. So does anything behind a task or a break.
+- **Landed is not closed.** If a name needs an earlier one released or approved, not just built, it waits for that as well, under the rule above for a name that waits.
+- **A landed name keeps its claim and stays Active.** `resume` lists it under `recover` until it closes. That is not work to do again. Before you claim the next name, on recovery and at a stop, check it against the manifest: its landing record, reviewed diff and landed-copy proof, with that commit (or its recorded replacement after a replay) still in the target's history. If anything disagrees, stop and reconcile; don't rebuild it. Report it as landed and waiting for the gate, never as done.
+
 ## When the first name can't go on
 
 A wait, hold, owner question, deferral, failed check, competing claim or unknown effect stops the line there. Don't skip to another name. Do all of this now, in this order. Why: a saved stop alone leaves the claim and the checkout held by a run that has stopped.
