@@ -2599,6 +2599,12 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
                  for key, (name, _, fields, form) in STEP_RECORDS.items() for record in records[key] if record[fields[0]] is None]
     if malformed:
         return malformed + missing_review + missing_gate
+    # Refuse before the range is used: an empty one would take the no-code shortcut below.
+    if review and review["result"] == "findings fixed" and not accepted_review(review, steps, policy):
+        line = f"`Review: {review['text']}`"
+        if policy.accept_fixed_findings:
+            return [f"{label}: missing first review: expected an earlier `Review: changes requested` on the same step before {line}"] + missing_gate
+        return [f"{label}: latest Review: line is not an approval: {line}"] + missing_gate
     if review and not review.get("base"):
         return [f"{label}: `Review: {review['text']}` has no <base>..<commit> range; {review_hint}"] + missing_gate
     base_text = review["base"] if review else base_record["commit"] if base_record else None
@@ -2629,10 +2635,7 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
     if review is not None:
         line = f"`Review: {review['text']}`"
         if not accepted_review(review, steps, policy):
-            if policy.accept_fixed_findings and review["result"] == "findings fixed":
-                errors.append(f"{label}: missing first review: expected an earlier `Review: changes requested` on the same step before {line}")
-            else:
-                errors.append(f"{label}: latest Review: line is not an approval: {line}")
+            errors.append(f"{label}: latest Review: line is not an approval: {line}")
         elif end is None:
             errors.append(f"{label}: {review['commit']} does not resolve to one commit: {line}")
         elif not git.reaches(end, final):

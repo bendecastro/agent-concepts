@@ -155,6 +155,20 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.close("002-new", *self.fixed_findings(enabled=False))
         self.assertRejects("latest Review: line is not an approval")
 
+    def empty_fixed_range(self, enabled):
+        """A latest record whose range holds no change, on an item that did change code."""
+        _, fixed, _ = self.fixed_findings(enabled=enabled)
+        end = fixed.split("..")[1].split()[0]
+        self.close("002-new", f"Review: findings fixed by builder at {end}..{end} {DAY}")
+
+    def test_fixed_findings_empty_range_default_off(self):
+        self.empty_fixed_range(enabled=False)
+        self.assertRejects("latest Review: line is not an approval")
+
+    def test_fixed_findings_empty_range_needs_first_review(self):
+        self.empty_fixed_range(enabled=True)
+        self.assertRejects("missing first review")
+
     def test_fixed_findings_full_gate(self):
         notes = self.fixed_findings()
         self.write(f"work/{ACTIVE}", item(*notes))
