@@ -40,7 +40,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#provenance)
 
 - loads `bc-ready-to-done` — required, when delivering named work items or recovering their claims.
-  Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release.
+  Hands over the pinned names. The drain's line-delivery.md keeps their order, stops at the first that cannot go on, and alone says how a stopped member returns. Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
 - depends on `bc-setup-project`'s contract — required, when reading and checkpointing a project Sequence.

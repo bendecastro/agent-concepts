@@ -618,6 +618,26 @@ def test_claim_and_recovery(project):
     record.update(holder=holder)
     result = checkpoint(project, request(project, **values))
     assert result['recover'] == [INTRO] and not result['outstanding']
+    path = project / 'work' / record['path']
+    held = path.read_text()
+    holding = f'Held by: {holder}\n'
+    for marker in ('', 'Replanning: revise the check — decides: agent\n'):
+        # The stop is saved while the holder stands; the commit that follows removes it.
+        stopped = save(project, **(values | dict(action='blocked', reason='deferred')))
+        assert stopped['stop']['kind'] == 'blocked' and stopped['current']['id'] == 'first'
+        for gone in dict.fromkeys(('', marker)):
+            path.write_text(held.replace(holding, gone))
+            for action in ('resume', 'blocked', 'decision'):
+                refused(project, 'original claim', **(values | dict(action=action, reason='too late')))
+        path.write_text(held.replace(holding, 'Held by: someone else\n'))
+        refused(project, 'original claim', **values)
+        if marker:
+            path.write_text(held + marker)
+            refused(project, 'original claim', **values)
+        path.write_text(held)
+        refused(project, 'original run', **(values | dict(members={INTRO: {
+            k: v for k, v in record.items() if k != 'run'}})))
+        assert checkpoint(project, request(project, **values))['recover'] == [INTRO]
     released = close(project, INTRO, record)
     values['members'][INTRO] = released
     values.update(action='complete', effect='complete', reason='verified closeout')
@@ -889,6 +909,22 @@ def test_legacy_reversed_pin_judges_only_real_closeouts(project):
             **values, **RESUME)
     close(project, INTRO, intro)
     assert checkpoint(project, request(project, **values, **RESUME))['outstanding'] == [INDEX]
+
+
+def test_legacy_pin_with_its_prerequisite_listed_second(project):
+    """The helper only sorts; the first name waits until the owner lets the second close first."""
+    names = [INDEX, INTRO]
+    docs = dict(items=names)
+    line(project, [BUILD], pinned(BUILD, docs, names), docs=docs)
+    members = {INDEX: item(project, INDEX, blocked=INTRO), INTRO: item(project, INTRO)}
+    values = dict(items=names, members=members)
+    result = checkpoint(project, request(project, **values, **RESUME))
+    assert result['waiting'] == {INDEX: [INTRO]} and result['outstanding'] == [INTRO]
+    asked = save(project, **(values | RESUME | dict(action='decision', reason='May the original drain build 012-intro first?')))
+    assert asked['current']['assignment']['items'] == names and asked['stop']['at'] == 'first'
+    members[INTRO] = close(project, INTRO, members[INTRO])
+    result = checkpoint(project, request(project, **values, **RESUME))
+    assert result['outstanding'] == [INDEX] and not result['waiting']
 
 
 def test_legacy_plan_pin_judges_only_unresolved_drafts(project):

@@ -134,7 +134,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when delivering named work items or recovering their claims.
-  Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release.
+  Hands over the pinned names. The drain's line-delivery.md keeps their order, stops at the first that cannot go on, and alone says how a stopped member returns. Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#batch-checks)
 
 - incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): adapts this concept — optional, when a packet removes or renames a user-visible name.

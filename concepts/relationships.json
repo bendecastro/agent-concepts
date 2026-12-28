@@ -197,7 +197,7 @@
       "required": true,
       "when": "delivering named work items or recovering their claims",
       "source": "concepts/bc-continue-work-sequence/body/SKILL.md#batch-checks",
-      "reason": "Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release."
+      "reason": "Hands over the pinned names. The drain's line-delivery.md keeps their order, stops at the first that cannot go on, and alone says how a stopped member returns. Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release."
     },
     {
       "from": "bc-continue-work-sequence",

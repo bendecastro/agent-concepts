@@ -674,6 +674,6 @@ if __name__ == '__main__':
                 print(json.dumps(state))
         else:
             project, action, manifest = sys.argv[1:]
-            print(json.dumps(transition(Path(project), action, Path(manifest))))
+            print(json.dumps(transition(Path(project), action, Path(os.path.abspath(manifest)))))
     except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(f'Stopped: {error}')

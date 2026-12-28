@@ -133,8 +133,9 @@ def test_owned_run_and_checkin(managed):
     root = managed
     call(root, 'init', absent=ABSENT)
     manifest = evidence(root, 'start', absent=ABSENT)
-    active = json.loads(subprocess.check_output([sys.executable, '-I', HELPER, root, 'start', manifest]))
+    active = json.loads(subprocess.check_output([sys.executable, '-I', HELPER, root, 'start', root / '../manifest.md']))
     assert active['phase'] == 'safe' and active['expectedTip'] == head(root)
+    assert active['manifest'] == str(manifest)
     path = status(root)
     for key in active:
         path.write_text(json.dumps({k: v for k, v in active.items() if k != key}))

@@ -4207,3 +4207,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Plan only the ordered drafts
 
 [Trials](../concepts/bc-draft-to-ready/tests/pressure-named-drafts-2026-12-28.md): the old planner skipped a held draft and planned the third, and committed while another run held the checkout. The new one stopped in both cases, in every run, and planned a draft that only waited for an earlier one. `next` names the edit for a line in an impossible order; existing pins are never sent back for one.
+
+## [2026-12-28] implement | Deliver without overtaking
+
+[Trials](../concepts/bc-ready-to-done/tests/pressure-ordered-delivery.md): a pinned Build now follows its own page in the drain. With it, a deferred first item was stopped and released completely, and could come back in the same run; the old wording did neither. No arm overtook. Rank-change runs chose the right item but failed at the claim commit, a manifest path with `..` or an owner's commit made while idle; after fixing all three, 3 of 3 claimed it.
