@@ -14,15 +14,19 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
 Rounds: 4 blocking reviews, 2 replans
+Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
+Build driver: pi · anthropic/claude-opus-5-6
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
 ## Steps
 
-- [ ] **Review the state model.** Blocked by: nothing. Stories 1–6. Have a fresh reviewer other than the planner challenge [the tables](requirements.md#state-model), including prior manual effects, receipt replay, stale pins and mid-delivery changes. Verify the landed managed checkpoint and recovery interface first; if checkpoints remain refused, stop with `Replanning: managed checkpoints unavailable — decides: agent`.
+- [x] **Review the state model.** Blocked by: nothing. Stories 1–6. Have a fresh reviewer other than the planner challenge [the tables](requirements.md#state-model), including prior manual effects, receipt replay, stale pins and mid-delivery changes. Verify the landed managed checkpoint and recovery interface first; if checkpoints remain refused, stop with `Replanning: managed checkpoints unavailable — decides: agent`.
   Done when: the independent reviewer approves states, orderings, host/version pairings and stop outcomes.
   Out of scope: implementation or substituting plan review.
   Notes:
   Review: changes requested by bc-drain-reviewer 2026-12-28
+  Review: approved by bc-drain-reviewer 2026-12-28
+  Gate: pass no code gate needed at 4af93c82 2026-12-28
 
 - [ ] **Find the guarded invocation path.** Blocked by: Review the state model. Stories 1–3. Run the [host trial](requirements.md#testing-decisions) with a harmless restricted skill then a constrained real council path and a one-item disposable delivery. Record resolution, tools, evidence and capability per intended host.
   Done when: each host has demonstrated guarded dispatch, a specific adapter to prove, or a named refusal. A checkpoint or dry run alone fails this test.
