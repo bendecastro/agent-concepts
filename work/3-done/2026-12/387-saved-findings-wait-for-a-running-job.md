@@ -1,7 +1,5 @@
 # Skills that save ideas or findings wait for a running job
 
-Held by: pi 01a2b7cd since 2026-12-28 12:35 UTC
-
 Why: on a project with managed coordination, five skills commit in the main checkout without checking whether another run holds it, so they can commit in the middle of its landing or final test.
 Done when: each of these skills commits nothing while another run holds the project, says which run and phase it is waiting for, and keeps what it wanted to save.
 Stage: next
@@ -16,7 +14,9 @@ Planned by: pi · anthropic/claude-opus-5-6:high
 Build driver: pi · anthropic/claude-opus-5-6:medium
 Weight: a saved note can land under another run's review or final test → one short page beside the existing checkout helper and one sentence per skill, no new script
 Plan review: fresh independent reviewer, approved 2026-12-28 after one round of fixes
-Rounds: 1 blocking reviews, 0 replans
+Built by: pi · anthropic/claude-opus-5-6:low
+Reviewed by: pi · anthropic/claude-opus-5-6:high
+Rounds: 3 blocking reviews, 0 replans
 Settled:
 - The skills are `bc-idea-to-draft`, `bc-file-findings`, `bc-self-improve`, and the report commits of `bc-improve-codebase-architecture` and `bc-audit-performance` (owner, 2026-12-28).
 - Land it before the first project turns on `managed-v1` (owner, 2026-12-28).
@@ -126,3 +126,13 @@ No new pytest. The helper does not change. Existing tests already prove what the
 - `bc-idea-to-draft`'s "Owner away" leaves its sort list uncommitted; in a managed checkout that keeps the checkout dirty; not changed here.
 
 ## Outcome
+
+Landed 2026-12-28 as `72a81c63` to `23e585e8`. Full gate on `23e585e8`: 3,397 passed, 18 skipped.
+
+- One page, `concepts/bc-setup-project/body/saving.md`, says how to wait, and nine skills point to it: the owner's five plus `bc-audit-tests-and-ci`, `bc-work-sync`, `bc-usability-testing` and `bc-prototype`.
+- While another run holds a managed checkout they commit nothing, name the run and its phase, keep the text in a private folder outside the project, and finish when the owner says `save`. Other projects save as before.
+- On the final page the trials held for ideas and findings, a run starting partway, a shared file and a report. An earlier wording of the shared-file step held 3 of 6 times.
+
+Limits: one small test model in throwaway projects; no real project is managed yet. Direct requests that skip the entry check, such as a local merge in `bc-finishing-development-branch`, are not covered.
+
+Spent: 3h 18m active, 21M tokens, $15.96 (estimated; pi 5 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
