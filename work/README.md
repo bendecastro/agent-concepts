@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | active, replanning | — | 385-agents-run-the-line | A second checkout can look authoritative, and a rank commit, line save or progress write can invalidate the exact tree a drain must check. | 4/5 |
+| 1 | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | active | — | 385-agents-run-the-line | A second checkout can look authoritative, and a rank commit, line save or progress write can invalidate the exact tree a drain must check. | 4/5 |
 | 2 | [385-agents-run-the-line](1-ready/385-agents-run-the-line/plan.md) | ready | [384-one-machine-runs-the-line](2-active/384-one-machine-runs-the-line/plan.md) | — | Discovering a line is not enough if the owner must launch each command again, builds race ahead or an interrupted action runs twice. | 0/9 |
 | 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
 | 4 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |

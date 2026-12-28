@@ -12,10 +12,9 @@ Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
-Plan review: approved 2026-12-27 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision C, no findings
+Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision D, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 15 blocking reviews, 3 replans
-Replanning: an interrupted progress save can lock an idle checkout with no way out — decides: agent
+Rounds: 17 blocking reviews, 4 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -83,7 +82,15 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Gate: pass targeted tests on Linux and macOS, lint and index check at 1586a4e0 2026-12-27
 
 - [ ] **Recover without relaxing the gate.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy, Protect and reopen the checkout. Stories 3–5. Wire recovery and the proved exact-tip checkpoint path into the owning workflow. Run the failure, pressure and installation matrix and publish the shared contract with the change.
+  Build it in two parts under the [recovery and saved progress rules](requirements.md#state-model): first recovering a run, which can land on its own with checkpoints still refused; then saved progress. Tick with the second. Messages name the way out: reread after a stale revision, restore a full checkout when sparse, put back the newer manifest, reconcile the named bytes otherwise.
   Done when: both platforms demonstrate crash exclusion and verified release or explicit refusal. A real named fixture passes from checkpoint through clean closeout on the proved path; otherwise affected delivery stays disabled with the blocking evidence. Report every unproved combination, never as supported.
+  Both parts pass revision D's walks as generated real Git histories, with a death or refusal at every write. Judge files, index, commits, manifest and status on disk, never helper verdicts. Forbidden:
+  - Recovery: a phase, gate or save that the status proves is dropped; a run with valid receipts cannot be recovered; authorized restore cannot bring an idle checkout back.
+  - Saved progress: progress or a Save is lost; an unexplained change is accepted; no documented call moves a checkout on, idle or in a run; a checkpoint changes HEAD or status, or is accepted in a protected phase; a landing is refused only because progress is outstanding.
+  - Allowed exceptions, each refused with its remedy: a Save stopped before its commit; a killed writer's lock and temporary file, removed by hand; restore while another holder's claim stands on the branch. A lock, pin or manifest damaged from outside also stops for reconciliation by hand.
+  A write that returns an error counts as a death at that point, also after its rename; no write quarantines the lock.
+
+  One refusal test per guard. For recovery: status matching no result, status naming another run, HEAD without the status's tip or a later renewal's, unlisted or unverified save, live previous driver, exit that cannot be confirmed, missing authorization or absence proof. For saved progress: differing line without a receipt (also when a filter hides it), receipt of another checkout, damaged receipt, `base` mismatch, line matching none of the hashes, staged line or other index change, hidden-change flag, other dirt, protected phase, unexpected HEAD, stale revision, source changed before the write. For setup: a lock that is not empty or is a link. A checkpoint refused before its write leaves no receipt, or the earlier one unchanged. Also cover a line removed at HEAD and a checkout without one.
   Out of scope: new release rights, automatic lock breaking, moving existing work or enabling a shared deployment with old writers.
 
 ## Notes
@@ -91,6 +98,11 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 This changes its own drain. Exercise isolated installed copies, not the live driver. Coordinate shared setup, continuation and drain edits with entry and break work. Supply the policy check independently of whether new discovery callers have landed; wire those callers on integration. The owner's dashboard consumes the contract later, not a prerequisite for testing it. Recheck the registered header dependency before pickup.
 
 Known limit of the approved replay rule: every replacement tree must be readable by the installed index reader. If one commit leaves an item the reader rejects and a later one repairs it, replaying both is refused, and in the final phase the run stays protected with that reason. Nothing is lost. A driver that regenerates the index before each commit sees the error first.
+
+Known limits of recovery and saved progress (revision D):
+- The status check accepts a line put back by hand to HEAD's bytes, or to the bytes before the last checkpoint. A continuation still compares its revision and execution evidence. Raw edits are out of scope.
+- A lost status cannot show which run was current, so a false absence statement can pick the wrong one. If the manifest also lost its newest receipts, recovery may not notice.
+- Process start times come from `ps`. A stepped system clock can make a live driver look gone, so a successor must still confirm its exit.
 
 ## Replan notes
 
@@ -276,7 +288,7 @@ Dispatch 25 approved the revision (diff sha256 `f6bf0c3a56ec58f1d48d10b7e86594c7
 
 ### 2026-12-28 — recovery step, revision D
 
-Trigger: two blocking reviews in a row of "Recover without relaxing the gate" on event orders the build did not cover. The first was of recovering an interrupted run (candidate `40d715eb254dfbeea51a80e74dc9e84b6b86e92f`), the second of saved progress on a managed checkout (candidate `ca0fa1346ef70d2f508b9cb12187a332bf9dd3cd`), each on Spec and Standards. Nothing of this step has landed. Its first part is rebuilt within the approved text (the manifest's last receipt is the truth, the status a copy of it) and is in review again; this revision does not reopen it. Fixing stops on the second part, saved progress.
+Trigger: two blocking reviews in a row of "Recover without relaxing the gate" on event orders the build did not cover. The first was of recovering an interrupted run (candidate `40d715eb254dfbeea51a80e74dc9e84b6b86e92f`), the second of saved progress on a managed checkout (candidate `ca0fa1346ef70d2f508b9cb12187a332bf9dd3cd`), each on Spec and Standards. Nothing of this step has landed. Its first part was rebuilt within the approved text (the manifest's last receipt is the truth, the status a copy of it), but its re-review blocked again, so this revision covers both parts; see "Addition" below. Fixing stops on both.
 
 Orders that failed there, and the outcome each must reach:
 
@@ -301,6 +313,81 @@ The untested guards and the preflight page named in the reviews are corrected wh
 Offered to the owner, since both reviews block on the same requirement, that the tool itself can carry on after any interruption: leave interrupted writes to be sorted out by hand. Work goes on with keeping it.
 
 Expected change: the idle and safe rows and the paragraph on checkout status in requirements.md, this step's text and Done when. Request `20261227T202039Z-one-machine`, dispatch 43: planner, revision D, input the commit that adds this note. A trial of the rule on generated histories runs beside it (dispatch 44).
+
+**Addition, recovering a run.** The re-review of the first part (candidate `6db9c1bb326848f9e30e0574041c4906f230ce65`, Spec and Standards, blocking review 16) blocked on orders no earlier review named, the second time in a row for that part. Orders that failed, and the outcome each must reach:
+
+1. The manifest lost its newest receipts (an old copy written back) while the status is intact and further on. Refuse and stay protected.
+2. A line Save advanced the status in safe, then HEAD was put back by hand. Refuse: a verified save is missing.
+3. The manifest holds a line that is no valid request (a refused one, or ordinary text beginning with "Checkout: "). A run whose receipts are all valid stays recoverable.
+4. The status is lost in idle after the owner committed. Authorized restore works at the present HEAD.
+
+DECISION: driver, agent choice, 2026-12-28.
+
+- Receipts alone are the history. Recovery reads owner, successor and result lines, plus the one request it was called with, and does not look for the request behind an older receipt. A death between Git and its receipt is proved by the successor's own request, as built. An empty `interrupted` is the same as none.
+- A readable status is a copy of one of this run's receipts; in safe its tip may be further on by verified saves. If it matches none, the manifest is incomplete: refuse, whatever is authorized. If it matches an older receipt than the last, the last one counts, as built.
+- In safe, HEAD must be reached from the last receipt's tip by listed, verified saves, and the status's tip must lie on that path.
+- With the status lost and no unfinished run in the given manifest, restore asks for exactly the proof that first setup asks for, at whatever clean HEAD the registered branch has. The old tip is not compared.
+- Known limits, stated: which run was current cannot be told from a lost status; start times come from `ps`.
+
+DECISION: driver, agent choice, 2026-12-28, on the planner's walks. Four places where the two rules above gave a wrong answer; these rulings replace the sentences they contradict.
+
+- *Line back at an old HEAD.* HEAD's line A; checkpoints B, then C; a Save commits; an ordinary commit reverts it to A. HEAD and file are both A and Git is clean, but `base` matches again and A is neither `prior` nor `after`: refused by every call. The disk is identical to a line reset by hand, so the rule cannot separate them. Ruling: a line equal to HEAD's is always clean.
+- *Status tip on the path.* Start at T0, Save S1 publishes, Save S2 dies before the status, a recovery writes its receipt at S2 and dies. The status's S1 is not on the path from S2 to HEAD, so a healthy run was refused for good. Starting at a renewal's receipt would also skip the driver's review of the saves before it. Ruling: list saves from the last receipt that is not a renewal; HEAD must contain the status's tip and every later renewal's.
+- *Finished run, lagging status.* A release or restore writes its receipt and dies; the owner then commits. The status is readable, so the "lost" rule did not apply, and recovery refused the moved HEAD. Ruling: publish idle at any clean HEAD that contains that receipt's tip. The status must still match one of this run's receipts.
+- *Smaller cases.* A power cut can leave half a result line. Its status was never published, so owner, successor and result lines that cannot be parsed are skipped, in ordinary calls too; a lost published one still shows as a status that matches nothing. An idle status beside an unfinished manifest means `start` died before publishing: repeat `start`, never `recover`. A driver that has exited but is not yet reaped by its parent counts as gone. An overdue check-in alone is no damage.
+- *Failed writes and first setup (plan check, blocking review 17).* The landed protect step quarantines the lock (one byte) when a folder sync fails after a rename, and refuses everything afterwards; both candidates kept that, so one disk error closed an idle checkout or a run with valid results for good. The quarantine dates from when the status was the truth. Now both possible files are decidable: a run's last result settles an old or a new status, a missing first status is restored, and the line equals `prior` or `after` under the old and the new receipt. Ruling: no write quarantines; it reports the error and changes nothing else. A lock found nonempty is outside damage and stays refused. First setup that died between lock and pin: authorized `init` finishes an empty, unpinned lock when no status exists; the pin is written to a temporary file and renamed, so it is whole or absent.
+- *Exceptions to "a documented call moves it on".* The three named in Done when keep their approved reconciliation by hand. Automatic lock breaking stays out of scope: an editor that takes only the sibling lock may be alive.
+- Sync the line's folder before reporting success or writing the next receipt. Otherwise a power cut after the second receipt can undo the first rename and leave A, which that receipt does not name.
+
+**Walks, saved progress.** Letters are whole line files; a receipt is written base/prior/after. "Clean" lets the next ordinary call continue. Idle and safe give the same answer for a checkpoint, because it changes neither HEAD nor status. After a hard kill the sibling lock and temporary file go first, by hand.
+
+| Order | HEAD, receipt, file | Answer |
+| --- | --- | --- |
+| First checkpoint dies before the line is replaced | A, A/A/B, A | Clean, old progress |
+| First checkpoint dies after it | A, A/A/B, B | Clean, new progress |
+| Second checkpoint dies before | A, A/B/C, B | Clean, earlier progress |
+| Second checkpoint dies after | A, A/B/C, C | Clean, new progress |
+| Refused after the receipt, another file appears | A, A/B/C, B or C | Refused for that file only; clean once it is gone |
+| Save D dies before its commit, file not yet replaced | A, A/A/B, B | Clean |
+| Save D dies before its commit, file replaced | A, A/A/B, D | Refused, kept; reconcile with the retained draft |
+| Save D dies after its commit | D, A/A/B, D | Clean, receipt spent. Idle continues. In safe the status is behind HEAD: `recover` with the retained draft, as built |
+| The same later, before or after the status update | D, A/A/B, D | Same disk: spending writes nothing |
+| Next checkpoint E after that | D, D/D/E, D or E | Clean |
+| Rank commit | A, A/A/B, B | Clean; HEAD's line did not change, only the expected tip moves |
+| Landing | A, A/A/B, B | Clean; recorded and reopened as without progress |
+| Landing adds a CRLF file, or a submodule | A, A/A/B, B | Clean: `git status` shows neither. A dirty submodule is refused as without progress |
+| Replay in final, line unchanged | A, A/A/B, B | Clean at the new tip |
+| Replay in final, target changes the line to E | A, A/A/B, B | Git refuses to move the checkout over B, HEAD stays. A conflict on `work/sequence.md`: stay protected and name it. If HEAD is forced to E, the file B is refused |
+| Dead driver recovered with progress outstanding | A, A/A/B, B | Clean in any phase; recovery touches neither receipt nor line |
+| Checkpoint back to exactly HEAD's line | A, A/B/A, B or A | Clean both ways |
+| `prior` equal to `after` | A, A/B/B, B | Clean. An unchanged checkpoint writes no receipt |
+| Line reset to HEAD by hand | A, A/B/C, A | Clean (known limit) |
+| Save reverted by a later commit | A, A/B/C, A | Clean |
+| Line removed at HEAD and on disk | none, A/A/B, none | Clean, receipt spent |
+
+Checked on 2026-12-28 with Git 2.56.1 on Linux: a scratch model of the first wording of this rule on real repositories gave these answers for the file states above, except the two rows with A/B/C and file A, which it refused; the ruling changes them and was traced, not rerun. The trial covers the helpers themselves.
+
+**Walks, recovering a run.** T is the start tip, S1 and S2 later saves, M a recorded commit, X an outside commit. All were traced against the rule and candidate 2's code, not run.
+
+| Order | On disk | Answer |
+| --- | --- | --- |
+| Manifest lost its newest receipts | Results: start (safe, T). Status: final, T | Matches no result: refuse, stay final. Put back the newer manifest, then recover |
+| Save known to the status, HEAD put back | Last result safe T, status safe S1, HEAD T | HEAD lacks S1: refuse. Move HEAD back to S1, then recover listing S1 |
+| Refused request or ordinary "Checkout: " text | Results valid | Not read. Recover; the call's own request must be the last such line |
+| Status lost in idle after an owner commit | Last result release at T, HEAD X | Restore with first setup's proof at X → idle. The same without any run in the manifest |
+| Two dead recoveries in a row | Results: protect final T, recover, recover. Status: copy of the first | An older result matches, the last counts: final at T after the latest successor's exit is confirmed |
+| The same in safe after saves | Results: start T, recover S2. Status safe S1, HEAD S2 | HEAD contains S1, nothing to list: safe at S2 |
+| Renewal after a peer save | Results: start T, renew S1. Status and HEAD S1 | List S1 from T, not from the renewal: safe at S1 |
+| The same, HEAD put back to T | Status S1 or lost | HEAD lacks the renewal's S1: refuse |
+| Status older than the last result | Results: protect mutation T, record M. Status mutation T, HEAD M | The last counts: mutation at M |
+| Status names another run | Any | Refuse and name that run; recover it from its own manifest |
+| Release dies before idle, then an owner commit | Last result release T, status closeout T, HEAD X after T | Idle at X. If X lacks T: refuse |
+| Restore dies before idle, status lost | Last result restore, HEAD T or X | Restore again with the same proof → idle |
+| Restore of an abandoned run dies, status intact | Results: start T, restore T. Status safe T | Matches start; the run is over: idle at any clean HEAD containing T |
+
+What tells this revision apart: earlier checks asked whether a call accepts what the last one left. These name the bytes and results on disk after each death, also with a second death or an ordinary commit on top.
+
+Revision D, 2026-12-28, planner. Changed: the idle and safe rows, two paragraphs on saved progress and recovery and the named-delivery sentence in requirements.md; this step; the known limits. The driver event map needed no change: no row contradicts the decisions. Landed steps and their evidence stand.
 
 ## Schedule
 
