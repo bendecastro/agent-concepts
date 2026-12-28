@@ -15,7 +15,6 @@ Weight: survive missing local state and interrupted Git writes → one committed
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision D, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
 Rounds: 20 blocking reviews, 4 replans
-Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:high
@@ -110,6 +109,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Review: approved by bc-drain-reviewer (Standards) 2026-12-28
   Gate: pass targeted tests and installed delivery on Linux and macOS for saved progress, lint and index check at a36074fd 2026-12-28
+  Gate: pass scripts/gate at c71dafe8 2026-12-28
 
 ## Notes
 
@@ -418,9 +418,22 @@ Revision D, 2026-12-28, planner. Changed: the idle and safe rows, two paragraphs
 
 ## Outcome
 
+### Landed 2026-12-28
+
+A project can name one machine as the only one that starts and records work on its saved line. The setting is `Sequence coordination: managed-v1` in the committed `AGENTS.md`; each machine keeps its own registration beside the repository. Without the setting nothing changes.
+
+- **Who may write** (`1586a4e0`): one reader answers read, rank, line and run for every caller and never falls back to a weaker mode.
+- **Protected checkout** (`c5a35cd1`): a run holds the main checkout while it lands, checks and publishes. Rank and line saves get through between landings, never during them, and commits redone on someone else's push are proved complete before the run goes on.
+- **Recovery** (`a36074fd`): after a crash the next call or a confirmed successor carries on from the run's own records. What cannot be proved is refused with the way out.
+- **Saved progress** (`2ee838d9`): the place in the line is kept uncommitted on a managed checkout, survives a stop at every write, and never blocks a landing.
+
+Checked on Linux and macOS: 1169 tests of the seven affected files, an installed run of one item through closeout on each, and safeguards broken on purpose. Agent dry runs are one per case.
+
+Known limits: a line put back by hand to the committed text is accepted; a lost status cannot show which run was current; a stepped system clock can mislead the check that a driver is gone, so a successor confirms its exit; a save stopped before its commit is sorted out by hand. Replay was proved on short, linear histories. No real project is enrolled, and the dashboard has not used the shared contract yet.
+
 ### Checkout samples, 2026-12-27
 
-[Probe results and rerun](../../../concepts/bc-ready-to-done/tests/sequence-coordination-probes.md): Linux and macOS both support nonblocking exclusive `flock(2)` on persistent `<git-common-dir>/bc-drain/write.lock`, then the v1 sibling for one line operation. Pin identity; never replace the lock or pass its descriptor. Replace and sync `write-status.json` beside it under lock. The current direct helper wrote through `final`; keep managed operation disabled pending coordinated upgrades and retest. With pinned progress only, the index check passed but a clean gate failed. Use the proved detached exact commit for checks only, comparing authoritative bytes, index and HEAD before and after. No proof means no delivery.
+[Probe results and rerun](../../../../concepts/bc-ready-to-done/tests/sequence-coordination-probes.md): Linux and macOS both support nonblocking exclusive `flock(2)` on persistent `<git-common-dir>/bc-drain/write.lock`, then the v1 sibling for one line operation. Pin identity; never replace the lock or pass its descriptor. Replace and sync `write-status.json` beside it under lock. The current direct helper wrote through `final`; keep managed operation disabled pending coordinated upgrades and retest. With pinned progress only, the index check passed but a clean gate failed. Use the proved detached exact commit for checks only, comparing authoritative bytes, index and HEAD before and after. No proof means no delivery.
 
 **Driver event map.** References are in `concepts/bc-ready-to-done/body/`: W = `source-work-items.md`, D = `SKILL.md`. Each target change below starts protected before mutation. Record old/new HEAD and result in the original manifest and advance expected tip under lock. Return to `safe` only with verified ownership, reconciled baseline and no check pending on this tip. A failure or unexplained difference stays protected for recovery.
 
@@ -440,3 +453,5 @@ Revision D, 2026-12-28, planner. Changed: the idle and safe rows, two paragraphs
 | Claim release (W “after publication”; D “local closeout is complete”) | From publication, local closeout or safe without landings, verify tip and account for claims before release to idle. Leave unchanged claims from the latest verified replay target alone unless a recorded commit of this run added that same line. Refuse outstanding own or unexplained claims. Setup and next start still stop and identify any holder. |
 
 **Wait evidence.** D:101 records “checkout and log paths, completion marker and result”; D:169 sends completion notification “to the driver”. The sampled manifest recorded a baseline attempt with marker and later result, and a builder launch with job ID and deadline, not a periodic heartbeat. A deadline alone is not a driver check-in. Record the actual watch window; `states()` kept a matching live wait safe but refused after missed check-in, lost job or manifest, or contradictory ownership. Neither PID nor age clears protection.
+
+Spent: 31h 17m active, 370.9M tokens, $317.49 (estimated; pi 125 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
