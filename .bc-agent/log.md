@@ -4227,3 +4227,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Check results pages against the runs before review
 
 [Trials](../concepts/bc-ready-to-done/tests/pressure-review-claims-2026-12-28.md): builders and the driver's gate now check each sentence on a results page against the runs. On the harder fixture the reworded builder text held in 2 of 2 runs and the old text in 1 of 2; the gate named the overclaim in 1 of 2 runs, and with the old text in 0 of 2. A second rule, listing each new rule with its test in the handoff, was tried and left out: the old text already did that in 2 of 2 runs on the first fixture.
+
+## [2026-12-28] deploy | Turn on the saved line in this project
+
+`AGENTS.md` now ends with `Sequence coordination: managed-v1`, by the owner's decision. Agents and the shared dashboard check for a running job before they write in this checkout ([saving.md](../concepts/bc-setup-project/body/saving.md)). Each copy is registered on its own machine; nothing about machines is recorded here.
