@@ -116,7 +116,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
 
 - loads `bc-setup-project` — required, when checking indexed work authority.
-  Uses the installed Sequence policy reader and managed checkout helper to protect target edits, verify replay, recover the original owner or a successor and release claims.
+  Uses the installed Sequence policy reader and managed checkout helper to protect target edits, verify unstaged progress and replay, recover the original owner or a successor and release claims.
   Source: [body/SKILL.md](body/SKILL.md#choose-the-source)
 
 - depends on `bc-tdd`'s contract — required, when deterministic pre-review gate.
@@ -134,7 +134,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 ## Incoming
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when delivering named work items or recovering their claims.
-  Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run; no managed checkpoint handback.
+  Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run. Checkpoint the outcome after verified release.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#batch-checks)
 
 - incoming from [bc-dispatching-parallel-agents](../bc-dispatching-parallel-agents/RELATIONSHIPS.md): adapts this concept — optional, when a packet removes or renames a user-visible name.

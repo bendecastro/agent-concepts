@@ -11,7 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
-- Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints stay refused.
+- Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints can keep verified progress unstaged while gates check a clean copy of the commit.
 - `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Choosing the line confirms scope without starting it.
 - `bc-ready-to-done` checks the saved line before choosing a queue and keeps the agreed scope when resuming.
 - `bc-handoff`, `bc-draft-to-ready` and `bc-ready-to-done` now need the current `bc-setup-project` pack in projects with a work index. They read the queue with its index reader, not the project's copy, and choose no work if the pack is missing. The [install commands](docs/guides/install-packs.md) include it.

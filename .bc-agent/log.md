@@ -4187,3 +4187,7 @@ Keep the original manifest, verify interrupted commits and replay, and resume th
 ## [2026-12-28] implement | Resume the last proved checkout phase
 
 Recover across repeated interruptions and an unfinished Git operation. Require independent authorization after status loss. [Recovery trials](../concepts/bc-ready-to-done/tests/pressure-checkout-recovery.md) cover a failed final gate, a lost status and an older manifest written back. Results alone are the history: a status that matches none stops, a malformed request strands nobody, and ordinary commits in idle don't block an authorized restore.
+
+## [2026-12-28] implement | Keep managed checkpoints off the gated commit
+
+The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-checkout) covers either side of the line rename. Check the raw line, hidden index flags and Git status, not every blob: valid line-ending conversions and submodules must not strand a landing. Gate the recorded commit in a clean copy. Read CRLF as LF when comparing index prose on replay. No project enrolled. [Two trials](../concepts/bc-ready-to-done/tests/pressure-checkout-status.md) with progress outstanding held with the skills and not without.

@@ -301,7 +301,7 @@ def source(path, expected):
         info = os.fstat(fd)
         require(stat.S_ISREG(info.st_mode), 'not a regular sequence.md')
         raw = stream.read(2 * 1024**2 + 1)
-    require(digest(raw) == expected, 'stale revision')
+    require(digest(raw) == expected, 'stale revision; reread work/sequence.md before retrying')
     return info, raw
 
 
@@ -391,9 +391,22 @@ def policy(root, head, previous=None):
         raise ValueError(remedy) from error
     require(type(reader.get('VERSION')) is int and reader['VERSION'] == 1 and callable(reader.get('resolve')), remedy)
     result = reader['resolve'](root)
-    require('line' in result['allowed'], result['remedy'])
+    require('line' in result['allowed'] or result['decision'].startswith('managed:'), result['remedy'])
     require(result['revision'] == head, 'checkout changed')
     return revision, result
+
+
+@contextmanager
+def interlock(root, authority):
+    if not authority['decision'].startswith('managed:'):
+        yield None
+        return
+    script = SETUP / 'checkout_status.py'
+    require(script.is_file() and not script.is_symlink(), 'install the current checkout helper')
+    helper = runpy.run_path(str(script))
+    require('checkpoint_lock' in helper, 'upgrade the checkout helper')
+    with helper['checkpoint_lock'](root) as receipt:
+        yield receipt
 
 
 def checkpoint(root, request):
@@ -402,12 +415,13 @@ def checkpoint(root, request):
     authority = policy(root, head)
     path = root / 'work/sequence.md'
     lock = path.with_suffix('.md.lock')
-    with owned(lock, os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as (owner, token):
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW
+    with interlock(root, authority[1]) as receipt, owned(lock, os.open(lock, flags, 0o600)) as (owner, token):
         owner.write(f'checkpoint pid={os.getpid()}\n'.encode())
         owner.flush()
         data = indexed(root)
         seq = data['sequence']
-        require(seq['revision'] == request['revision'], 'stale revision')
+        require(seq['revision'] == request['revision'], 'stale revision; reread work/sequence.md before retrying')
         original, raw = source(path, seq['revision'])
         history(root, head, seq, request['verified'])
         progress = transition(seq, request)
@@ -446,6 +460,8 @@ def checkpoint(root, request):
         require(same(result['progress'], progress), 'unexpected candidate progress')
         if unchanged:
             recheck()
+            if receipt:
+                receipt([lock])
             return dict(sequence=result, hint=hint, **response)
         fd, name = tempfile.mkstemp(dir=path.parent, prefix='.sequence-')
         temp = Path(name)
@@ -455,11 +471,16 @@ def checkpoint(root, request):
             stream.flush()
             os.fsync(fd)
             require(os.path.samestat(identity, source(temp, result['revision'])[0]), 'temporary file replaced')
+            if receipt:
+                recheck()
+                receipt([lock, temp], seq['revision'], result['revision'])
             recheck()
             os.replace(temp, path)
             saved, contents = source(path, result['revision'])
             require(os.path.samestat(identity, saved) and contents == candidate, 'failed readback')
             require(os.path.samestat(token, lock.lstat()), 'lock replaced during save')
+            if receipt:
+                receipt([lock])
     return dict(sequence=result, hint=hint, **response)
 
 

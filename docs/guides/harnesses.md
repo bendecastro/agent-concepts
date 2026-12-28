@@ -10,7 +10,7 @@ Strangers install the Pi package from npm as `npm:agent-concepts`, unpinned, whi
 
 ### Managed checkouts
 
-Use matching installed siblings in a fresh session. Verify the resolved paths, not just skill names: an alias or older override may still select another reader. The [checkout protocol](../../concepts/bc-setup-project/body/work-data.md#managed-checkout) needs a local filesystem with `flock`, process identity and the original durable manifest. After a restart use [run recovery](../../concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run), never a replacement run. A harness that cannot verify these facts must stop. Standalone registration needs no shared routing. Managed checkpoints and named Sequence delivery are disabled; the disposable trials do not authorize a shared deployment.
+Use matching installed siblings in a fresh session. Verify the resolved paths, not just skill names: an alias or older override may still select another reader. The [checkout protocol](../../concepts/bc-setup-project/body/work-data.md#managed-checkout) needs a local filesystem with `flock`, process identity and the original durable manifest. After a restart use [run recovery](../../concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run), never a replacement run. A harness that cannot verify these facts must stop. Standalone registration needs no shared routing. Managed checkpoints and named Sequence delivery need progress receipts and exact clean copies for checks; the disposable trials do not authorize a shared deployment.
 
 ### Which durable-fix checks reach the agent?
 

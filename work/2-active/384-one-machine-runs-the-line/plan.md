@@ -14,7 +14,7 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision D, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 19 blocking reviews, 4 replans
+Rounds: 20 blocking reviews, 4 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -81,7 +81,7 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Review: approved by bc-drain-reviewer (Standards) 2026-12-27
   Gate: pass targeted tests on Linux and macOS, lint and index check at 1586a4e0 2026-12-27
 
-- [ ] **Recover without relaxing the gate.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy, Protect and reopen the checkout. Stories 3–5. Wire recovery and the proved exact-tip checkpoint path into the owning workflow. Run the failure, pressure and installation matrix and publish the shared contract with the change.
+- [x] **Recover without relaxing the gate.** Blocked by: Review the state model, Prove the checkout protocol on samples, Resolve one writer from committed policy, Protect and reopen the checkout. Stories 3–5. Wire recovery and the proved exact-tip checkpoint path into the owning workflow. Run the failure, pressure and installation matrix and publish the shared contract with the change.
   Build it in two parts under the [recovery and saved progress rules](requirements.md#state-model): first recovering a run, which can land on its own with checkpoints still refused; then saved progress. Tick with the second. Messages name the way out: reread after a stale revision, restore a full checkout when sparse, put back the newer manifest, reconcile the named bytes otherwise.
   Done when: both platforms demonstrate crash exclusion and verified release or explicit refusal. A real named fixture passes from checkpoint through clean closeout on the proved path; otherwise affected delivery stays disabled with the blocking evidence. Report every unproved combination, never as supported.
   Both parts pass revision D's walks as generated real Git histories, with a death or refusal at every write. Judge files, index, commits, manifest and status on disk, never helper verdicts. Forbidden:
@@ -105,6 +105,11 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Review: approved by bc-drain-reviewer (Standards) 2026-12-28
   Gate: pass targeted tests on Linux and macOS for the recovery part, lint and index check at f8715077 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Gate: pass targeted tests and installed delivery on Linux and macOS for saved progress, lint and index check at a36074fd 2026-12-28
 
 ## Notes
 

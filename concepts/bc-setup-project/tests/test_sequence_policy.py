@@ -100,7 +100,7 @@ def test_shared_decisions(project, monkeypatch, case):
     assert result['decision'] == case['result']
     assert result['allowed'] == case['allowed']
     if case['result'].startswith('managed:'):
-        assert 'not enabled yet' in result['remedy']
+        assert 'idle or safe' in result['remedy']
     assert str(project.parent) not in json.dumps(result)
 
 

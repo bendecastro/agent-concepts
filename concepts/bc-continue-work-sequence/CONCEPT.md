@@ -1,13 +1,14 @@
 ---
 test_kind: pressure
 test_status: pass
+# 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
 # 2026-12-27: authorized break and refusal on its copy held in 1 of 1 run (../bc-setup-project/tests/pressure-sequence-coordination.md).
-tested: 2026-12-27
+tested: 2026-12-28
 deployed: no
 ---
 # Concept: bc-continue-work-sequence
 
-A leftover checkpoint lock identifies the process, never permission to remove it. [Managed progress trials](../bc-ready-to-done/tests/pressure-checkout-recovery.md) did not establish exact checkout equivalence. The helper still refuses managed checkpoints.
+A leftover checkpoint lock identifies the process, never permission to remove it. [Managed progress trials](../bc-ready-to-done/tests/pressure-checkout-recovery.md) did not establish exact checkout equivalence. The [managed helper tests](tests/test_managed_progress.py) exercise a separate durable progress receipt, raw line checks and gates on clean copies. A checkpoint cannot change checkout status or HEAD.
 
 Explicit continuation of indexed project tasks, named batches, investigations and accepted actions through a session break. The [checkpoint helper](body/checkpoint.py) derives one progress change from the installed reader and revalidates the proposed bytes with it. Run evidence and authorization belong to the caller: neither a local lock nor v1 data authenticates them. No scheduler, work launcher or extra lease.
 

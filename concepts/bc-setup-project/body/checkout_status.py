@@ -1,6 +1,7 @@
 """Short managed-checkout transactions. See work-data.md for the peer contract."""
 from contextlib import contextmanager
 import fcntl
+import hashlib
 from itertools import takewhile
 import json
 import os
@@ -41,13 +42,71 @@ def authorize(root, local_rank):
     return result
 
 
+def line_base(root):
+    return hashlib.sha256(git(root, 'cat-file', 'blob', 'HEAD:work/sequence.md', raw=True)).hexdigest()
+
+
+def verify_line(root):
+    line = root / 'work/sequence.md'
+    receipt = root / '.git/bc-drain/progress.json'
+    if not os.path.lexists(line):
+        return
+    info = regular(line)
+    require(info.st_size <= 2 * 1024**2, 'sequence.md exceeds 2 MiB')
+    mode = '100755' if info.st_mode & 0o100 else '100644'
+    require(git(root, 'ls-tree', 'HEAD', '--', 'work/sequence.md').startswith(mode + ' '),
+            'dirty checkout; reconcile untracked or changed mode of work/sequence.md')
+    base = line_base(root)
+    actual = hashlib.sha256(line.read_bytes()).hexdigest()
+    if actual == base:
+        return
+    require(os.path.lexists(receipt), 'dirty checkout; reconcile work/sequence.md: line differs from HEAD')
+    regular(receipt)
+    try:
+        record = policy['read_object'](receipt)
+    except ValueError as error:
+        raise ValueError(f'reconcile invalid progress.json: {error}') from error
+    require(record.keys() == {'root', 'base', 'prior', 'after'} and record['root'] == str(root)
+            and all(isinstance(v, str) and re.fullmatch('[0-9a-f]{64}', v)
+                    for v in (record['base'], record['prior'], record['after'])),
+            'reconcile invalid progress.json')
+    # The outer lock excludes a live writer; either side of the rename is valid.
+    require(record['base'] == base and actual in (record['prior'], record['after']),
+            'reconcile work/sequence.md bytes with progress.json and HEAD')
+
+
 def clean(root, owned=()):
     sibling_lock = root / 'work/sequence.md.lock'
     require(sibling_lock in owned or not os.path.lexists(sibling_lock), 'reconcile sibling lock')
+    options = ('-c', 'core.fsmonitor=false', '--no-optional-locks')
+    for entry in git(root, *options, 'ls-files', '-v', '-z', raw=True).split(b'\0'):
+        tag = entry[:1]
+        if tag.lower() == b's' or tag.islower():
+            flag = 'skip-worktree' if tag.lower() == b's' else 'assume-unchanged'
+            raise ValueError(f'{os.fsdecode(entry[2:])!r}: for sparse checkout restore a full checkout; '
+                             f'otherwise clear with git update-index --no-{flag} -- <path>')
+    verify_line(root)
     exclude = [':(exclude,literal)' + str(p.relative_to(root)) for p in owned]
-    require(not git(root, '--no-optional-locks', 'status', '--porcelain', '--untracked-files=all',
-                    '--ignore-submodules=none', '--', '.', *exclude),
-            'dirty checkout; reconcile before drain can finish')
+    changes = git(root, *options, 'status', '--porcelain', '-z', '--untracked-files=all',
+                  '--ignore-submodules=none', '--', '.', *exclude, raw=True)
+    require(changes in (b'', b' M work/sequence.md\0'), 'dirty checkout; reconcile before drain can finish')
+
+
+@contextmanager
+def checkpoint_lock(root):
+    with locked(root) as (state, tip, check, _):
+        require(state['phase'] in ('idle', 'safe'), 'protected checkout')
+        require(tip == state.get('expectedTip', tip), 'unexpected HEAD')
+
+        def receipt(owned, prior=None, after=None):
+            # An earlier writer may have died between its rename and this sync.
+            sync_directory(root / 'work')
+            if prior:
+                record = dict(root=str(root), base=line_base(root), prior=prior, after=after)
+                persist(root / '.git/bc-drain/progress.json', record, lambda: check(owned))
+            check(owned)
+
+        yield receipt
 
 
 PROTECT = {
@@ -244,7 +303,10 @@ def locked(root, setup=None, local_rank=False, *, recovery=None):
         age = f'{int(time.time()) - updated}s' if type(updated) is int else 'unknown'
         phase = state.get('phase', 'unknown')
         if phase == 'idle':
-            who = 'no run holds this checkout; correct the request'
+            who = 'no run holds this checkout; fix what is named here, then retry'
+        elif phase == 'safe' and 'run' in state:
+            who = (f"run {state['run']} holds this checkout; fix what is named here, then retry, "
+                   'or recover that run from its manifest if its driver has stopped')
         elif 'run' in state:
             who = f"only the driver of run {state['run']} may continue; recover that run from its manifest"
         elif any(map(os.path.lexists, (pin, path))):
@@ -258,6 +320,14 @@ def locked(root, setup=None, local_rank=False, *, recovery=None):
             os.close(fd)
 
 
+def sync_directory(path):
+    directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
 def persist(path, state, check):
     """An error after the replacement leaves whole old or new bytes; the next call decides from disk."""
     data = state if isinstance(state, bytes) else (json.dumps(state, allow_nan=False) + '\n').encode()
@@ -266,16 +336,12 @@ def persist(path, state, check):
     token = os.fstat(fd)
     try:
         with os.fdopen(fd, 'wb', buffering=0):
-            require(os.write(fd, data) == len(data), 'short status write')
+            require(os.write(fd, data) == len(data), f'short write of {path.name}')
             os.fsync(fd)
             check()
             require(os.path.samestat(token, regular(temp)) and temp.read_bytes() == data, 'temp changed')
             os.replace(temp, path)
-            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-            try:
-                os.fsync(directory)
-            finally:
-                os.close(directory)
+            sync_directory(path.parent)
             require(os.path.samestat(token, regular(path)) and path.read_bytes() == data, 'status readback')
     finally:
         if temp.exists() and os.path.samestat(token, temp.lstat()):
@@ -575,7 +641,7 @@ def verify_peer(root, parent, commit):
 
 def index_prose(root, revision):
     reader = runpy.run_path(str(Path(__file__).with_name('work_index.py')))
-    text = git(root, 'cat-file', 'blob', f'{revision}:{INDEX}', raw=True).decode('utf-8')
+    text = git(root, 'cat-file', 'blob', f'{revision}:{INDEX}', raw=True).decode('utf-8').replace('\r\n', '\n')
     start, end = reader['START'], reader['END']
     require(text.count(start) == 1 and text.count(end) == 1 and text.index(start) < text.index(end),
             'ambiguous work index markers')

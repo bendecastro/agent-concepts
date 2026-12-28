@@ -9,9 +9,10 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-25: kernel offer, 6 of 7 cases held in 2 of 2 runs each; a present kernel is still mentioned in 2 of 2 (tests/pressure-kernel-survey.md).
 # 2026-12-27: Sequence break authoring reference checked against v1 examples and the continuation helper.
 # 2026-12-27: reviewed enrollment and additive refresh each held in 1 of 1 run (tests/pressure-sequence-coordination.md).
-# 2026-12-27: lost status after interrupted recovery, 1 of 1 dry run held with drain and setup, 0 of 1 blind; failed final and aged mutation, 1 of 1 per scenario in both arms (../bc-ready-to-done/tests/pressure-checkout-recovery.md); managed checkpoints remain disabled.
+# 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
+# 2026-12-27: lost status after interrupted recovery, 1 of 1 dry run held with drain and setup, 0 of 1 blind; failed final and aged mutation, 1 of 1 per scenario in both arms (../bc-ready-to-done/tests/pressure-checkout-recovery.md); managed checkpoints were disabled in that trial.
 # 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (../bc-ready-to-done/tests/pressure-checkout-status.md).
-tested: 2026-12-27
+tested: 2026-12-28
 deployed: 2026-06-21
 ---
 # Concept: bc-setup-project

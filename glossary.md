@@ -87,6 +87,7 @@ same meaning.
 - **council** — a group of read-only advisors whose findings the parent weighs.
 - **advisor** — one member of a council: a read-only subagent, ideally on its own model, whose profile name starts with `council-` (bc-council-mode).
 - **Checkout protection** — the [managed checkout status](concepts/bc-setup-project/body/work-data.md#managed-checkout) that keeps writers off a tip during target edits, replay, checks and publication. Unlike the short operating-system lock, it survives the driver. [Recovery](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) changes who can continue the run, not which checks it owes.
+- **Progress receipt** — the [managed checkout’s local record](concepts/bc-setup-project/body/work-data.md#managed-checkout) of the line bytes before and after a checkpoint. It explains one unstaged change, not a gate result or permission to act.
 - **Sequence coordination** — the project’s choice at `HEAD` between a single local writer (standalone) and shared routing (managed). [Checkout registration](concepts/bc-setup-project/body/work-data.md#sequence-coordination) identifies the approved copy separately.
 - **checkout** — a local copy of a repository on your machine.
 - **symlink** — a shortcut to a file or folder; deploying links each skill's `body/` into an agent's skills folder this way.

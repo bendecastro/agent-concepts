@@ -114,7 +114,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-code-review/CONCEPT.md](../bc-code-review/CONCEPT.md)
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): depends on this concept's contract — required, when reading and checkpointing a project Sequence.
-  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text. Requires committed policy, independent registration and fresh permission at each checkpoint. Identify the sibling lock writer without breaking its lock. Managed checkpoints stay refused.
+  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text. Requires committed policy, independent registration and fresh permission at each checkpoint. Identify the sibling lock writer without breaking its lock. Managed checkpoints require the checkout lock and durable progress receipt in idle or safe.
   Source: [bc-continue-work-sequence/CONCEPT.md](../bc-continue-work-sequence/CONCEPT.md#provenance)
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when checking indexed work authority.
@@ -190,7 +190,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#choose-the-source)
 
 - incoming from [bc-ready-to-done](../bc-ready-to-done/RELATIONSHIPS.md): loads this concept — required, when checking indexed work authority.
-  Uses the installed Sequence policy reader and managed checkout helper to protect target edits, verify replay, recover the original owner or a successor and release claims.
+  Uses the installed Sequence policy reader and managed checkout helper to protect target edits, verify unstaged progress and replay, recover the original owner or a successor and release claims.
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md#choose-the-source)
 
 - incoming from [bc-safe-runs](../bc-safe-runs/RELATIONSHIPS.md): depends on this concept's contract — optional, when a project has a Step costs table.

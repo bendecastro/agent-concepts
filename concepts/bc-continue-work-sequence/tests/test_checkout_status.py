@@ -1,6 +1,7 @@
 """Disposable managed main and independent run evidence, never a live queue."""
 from contextlib import contextmanager, nullcontext
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -100,12 +101,27 @@ def test_an_outside_commit_while_idle_needs_no_status_update(managed):
     assert json.loads(status(root).read_text()) == {'phase': 'idle'}
 
 
-def test_managed_checkpoints_stay_refused(managed):
+@pytest.mark.parametrize('phase', ['idle', 'safe', 'mutation', 'landing', 'early', 'final', 'closeout', 'publication'])
+def test_managed_checkpoint_windows(managed, phase):
     root = managed
-    start(root)
-    with pytest.raises(ValueError, match='Managed checkpoints are not enabled'):
+    if phase == 'idle':
+        call(root, 'init', absent=ABSENT)
+    else:
+        advance_to(root, phase)
+    before = head(root), status(root).read_bytes(), git(root, 'ls-files', '-s')
+    if phase in ('idle', 'safe'):
         checkpoint(root, request(root))
-    assert not git(root, 'status', '--porcelain')
+        assert reader(root)['progress']['current']['id'] == 'read'
+        receipt = json.loads(status(root).with_name('progress.json').read_text())
+        assert set(receipt) == {"root", "base", "prior", "after"} and receipt["root"] == str(root)
+        assert receipt['base'] == receipt['prior'] == hashlib.sha256(git(root, 'show', 'HEAD:work/sequence.md')).hexdigest()
+        assert receipt['after'] == hashlib.sha256((root / 'work/sequence.md').read_bytes()).hexdigest()
+        assert git(root, 'status', '--porcelain') == b' M work/sequence.md\n'
+    else:
+        with pytest.raises(ValueError, match='protected checkout'):
+            checkpoint(root, request(root))
+        assert not git(root, 'status', '--porcelain')
+    assert before == (head(root), status(root).read_bytes(), git(root, 'ls-files', '-s'))
 
 
 def start(root):
@@ -420,6 +436,9 @@ def peer(root, kind, crash=None):
             before = path.read_bytes()
             after = (before.replace(b'Read handoffs', b'Read reviews') if kind == 'line'
                      else b'1. 018-index\n2. 012-intro\n')
+            if after == before:
+                after = (before.replace(b'Read reviews', b'Read handoffs') if kind == 'line'
+                         else b'1. 012-intro\n2. 018-index\n')
             if kind == 'line':
                 assert reader(root, after)['progress'] == reader(root)['progress']
             check(owned)
@@ -432,6 +451,8 @@ def peer(root, kind, crash=None):
             assert path.read_bytes() == after
             if kind == 'rank':
                 reindex(root)
+            if crash == 'indexed':
+                raise InterruptedError()
             if crash == 'edited-index':
                 with (root / 'work/README.md').open('a') as stream:
                     stream.write('Extra\n')
@@ -446,6 +467,8 @@ def peer(root, kind, crash=None):
                 raise InterruptedError()
             commit = head(root)
             assert helper['verify_peer'](root, tip, commit) == kind
+            if kind == 'line':
+                assert after == git(root, 'show', 'HEAD:work/sequence.md') == path.read_bytes()
             if state['phase'] == 'safe':
                 publish(dict(state, expectedTip=commit), owned=owned, new_tip=commit)
             else:
@@ -740,7 +763,7 @@ def test_status_failure_cannot_open_writers(managed, monkeypatch, fault):
             m.setattr(os, 'replace', corrupt)
         else:
             m.setattr(os, 'fsync', fail_sync)
-        with pytest.raises(ValueError, match='short status write' if fault == 'short' else None):
+        with pytest.raises(ValueError, match='short write of' if fault == 'short' else None):
             call(root, 'reopen', proof='exact', pending=False)
     if fault == 'directory':  # The proof held and both files say safe; a failed sync closes nothing.
         peer(root, 'rank')
@@ -1208,3 +1231,28 @@ def test_merge_tree_failure_is_not_an_empty_diff(managed, monkeypatch):
     monkeypatch.setattr(subprocess, 'run', fail)
     with pytest.raises(ValueError, match='replay proof needs Git'):
         runpy.run_path(str(HELPER))['verify_replay'](managed, base, tip, base, tip)
+
+
+@pytest.mark.parametrize('flag', ['assume-unchanged', 'skip-worktree'])
+@pytest.mark.parametrize('edit', [False, True])
+def test_hidden_files_block_managed_writers(managed, flag, edit):
+    start(managed)
+    path = 'work/0-ideas.md'
+    git(managed, 'update-index', '--' + flag, path)
+    if edit:
+        (managed / path).write_text('unreviewed\n')
+    assert not git(managed, 'status', '--porcelain')
+    with pytest.raises(ValueError) as error:
+        peer(managed, 'rank')
+    assert path in str(error.value) and '--no-' + flag in str(error.value)
+
+
+def test_first_rank_regeneration_replays_over_crlf_index(managed):
+    index = managed / 'work/README.md'
+    index.write_bytes(index.read_bytes().replace(b'\n', b'\r\n'))
+    git(managed, 'commit', '-qam', 'CRLF index')
+    base = head(managed)
+    start(managed)
+    peer(managed, 'rank')
+    assert b'\r\n' not in index.read_bytes()
+    runpy.run_path(str(HELPER))['verify_replay'](managed, base, head(managed), base, head(managed))

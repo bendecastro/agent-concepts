@@ -26,7 +26,7 @@ MARKER = re.compile(r'^\s*sequence\s+coordination\b', re.I | re.M)
 REMEDY = {
     'setup': 'Run project setup to record Sequence coordination.',
     'local': 'Verify local authority and the v1 line checks.',
-    'managed': 'Managed checkpoints are not enabled yet. Check local checkout status before other work.',
+    'managed': 'Use the managed checkout helper. Checkpoint only in verified idle or safe.',
     'replica': 'Continue on the authoritative machine after verifying the route.',
     'restore': 'Restore the shared settings binding on this machine.',
     'invalid': 'Correct the shared settings, machine names or binding.',
