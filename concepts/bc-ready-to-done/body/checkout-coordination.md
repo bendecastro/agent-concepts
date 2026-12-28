@@ -23,6 +23,14 @@ Require success and the intended result **before** proceeding. Only the owning d
 
 **At every release**, verify the recorded tip and account for claims. Leave another holder's `Held by:` line alone only if it stands unchanged on the same item on the latest verified replay target and no recorded commit of this run added it. Selecting an item isn't claiming it. Outstanding own or unexplained claims stop release. Setup and the next start still stop and identify any holder.
 
+## Recover the original run
+
+Even after hours without an answer, don't clear busy status. Keep drafts and refuse rank, line and checkpoints. Find the original manifest and follow [resume](resume.md) read-only. Compare run, process identity and scheduled jobs, actual worktrees and claims (including remote claims), original packets and approvals, commits, landed-copy proofs, gate logs and publication. A recorded `keep:` with verified landed commit and HEAD completes the landed-copy check; don't start recovery just because the copy remains. Preserve it.
+
+Follow **Managed checkout** in the installed setup skill's `work-data.md`, including **Missing or invalid status**. Only the same driver or a verified successor after confirmed exit may `recover`. Never bypass a missing manifest, unknown job, conflicting driver or unexplained tip. Check the last durable result, even after another interruption during recovery. If Git finished without a result, prove the exact reviewed operation; for replay check both chains below. A proved terminal result can finish its idle publication. Otherwise resume the recorded phase, not a later one. Recovery grants no gate credit.
+
+After final failure keep the batch and claims protected through the normal reviewed repair, landing and fresh final gate. Don't publish or mark done on a baseline, previous pass or partial result. Only authorized setup may `restore` after positive proof of no outstanding work.
+
 ## Replay
 
 With work left, reconcile saves and `protect` into `mutation` before replay. After a rejected push `protect` from `publication` back into `final`; if already in final stay there. Preserve the old chain and evidence.

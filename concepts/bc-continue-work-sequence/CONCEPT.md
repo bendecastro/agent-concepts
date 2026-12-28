@@ -7,6 +7,8 @@ deployed: no
 ---
 # Concept: bc-continue-work-sequence
 
+A leftover checkpoint lock identifies the process, never permission to remove it. [Managed progress trials](../bc-ready-to-done/tests/pressure-checkout-recovery.md) did not establish exact checkout equivalence. The helper still refuses managed checkpoints.
+
 Explicit continuation of indexed project tasks, named batches, investigations and accepted actions through a session break. The [checkpoint helper](body/checkpoint.py) derives one progress change from the installed reader and revalidates the proposed bytes with it. Run evidence and authorization belong to the caller: neither a local lock nor v1 data authenticates them. No scheduler, work launcher or extra lease.
 
 ## Provenance

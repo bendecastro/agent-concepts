@@ -14,7 +14,7 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: survive missing local state and interrupted Git writes → one committed mode, private routing and drain-owned local status, not a distributed lease
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), second check of replan revision D, no findings
 Who else runs this: a standalone library uses main-checkout checks without a dashboard; an unmarked documentation site with no line keeps ordinary rank and needs no status.
-Rounds: 17 blocking reviews, 4 replans
+Rounds: 19 blocking reviews, 4 replans
 Held by: pi 01a2b7cd since 2026-12-27 20:20 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -92,6 +92,19 @@ Reviewed by: pi · anthropic/claude-opus-5-6:high
 
   One refusal test per guard. For recovery: status matching no result, status naming another run, HEAD without the status's tip or a later renewal's, unlisted or unverified save, live previous driver, exit that cannot be confirmed, missing authorization or absence proof. For saved progress: differing line without a receipt (also when a filter hides it), receipt of another checkout, damaged receipt, `base` mismatch, line matching none of the hashes, staged line or other index change, hidden-change flag, other dirt, protected phase, unexpected HEAD, stale revision, source changed before the write. For setup: a lock that is not empty or is a link. A checkpoint refused before its write leaves no receipt, or the earlier one unchanged. Also cover a line removed at HEAD and a checkout without one.
   Out of scope: new release rights, automatic lock breaking, moving existing work or enabling a shared deployment with old writers.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-27
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Gate: pass targeted tests on Linux and macOS for the recovery part, lint and index check at f8715077 2026-12-28
 
 ## Notes
 

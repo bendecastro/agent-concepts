@@ -402,7 +402,9 @@ def checkpoint(root, request):
     authority = policy(root, head)
     path = root / 'work/sequence.md'
     lock = path.with_suffix('.md.lock')
-    with owned(lock, os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as (_, token):
+    with owned(lock, os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)) as (owner, token):
+        owner.write(f'checkpoint pid={os.getpid()}\n'.encode())
+        owner.flush()
         data = indexed(root)
         seq = data['sequence']
         require(seq['revision'] == request['revision'], 'stale revision')

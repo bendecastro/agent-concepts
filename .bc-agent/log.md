@@ -4180,3 +4180,10 @@ Separate the short checkout lock from durable gate and landing protection. Verif
 
 ## [2026-12-27] implement | Verify replayed work indexes
 Allow stale generated tables in original commits without dropping surrounding text. Check ignored submodule moves and exercise checkout refusals against individual guard removals.
+## [2026-12-27] implement | Recover protected checkouts
+
+Keep the original manifest, verify interrupted commits and replay, and resume the recorded phase under a verified successor. Checkpoint locks identify their writer. [Recovery trials](../concepts/bc-ready-to-done/tests/pressure-checkout-recovery.md) found an unproved progress-only difference, so managed checkpoints remain disabled.
+
+## [2026-12-28] implement | Resume the last proved checkout phase
+
+Recover across repeated interruptions and an unfinished Git operation. Require independent authorization after status loss. [Recovery trials](../concepts/bc-ready-to-done/tests/pressure-checkout-recovery.md) cover a failed final gate, a lost status and an older manifest written back. Results alone are the history: a status that matches none stops, a malformed request strands nobody, and ordinary commits in idle don't block an authorized restore.

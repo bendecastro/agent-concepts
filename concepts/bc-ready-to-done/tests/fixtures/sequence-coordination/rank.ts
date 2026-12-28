@@ -45,7 +45,8 @@ export function rank(policy: string, python: string, flock: (fd: number, flags: 
     assert.equal(JSON.parse(receipts[0]!.slice(17)).action, 'start');
     const result = JSON.parse(receipts.at(-1)!.slice(17));
     for (const key of ['phase', 'updated', 'nextCheck']) assert.equal(result[key], state[key]);
-    const owner = JSON.parse(lines[start].slice(16));
+    const successor = lines.slice(start).findLast(line => line.startsWith('Checkout successor: '));
+    const owner = JSON.parse(successor ? successor.slice(20) : lines[start].slice(16));
     assert.equal(owner.run, state.run);
     assert.equal(owner.root, process.cwd());
     const birth = execFileSync('ps', ['-p', String(owner.pid), '-o', 'stat=', '-o', 'lstart='],

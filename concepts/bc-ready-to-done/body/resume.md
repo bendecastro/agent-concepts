@@ -1,6 +1,6 @@
 # Resuming an interrupted run
 
-Before changing the target on resume, apply [checkout protection](checkout-coordination.md).
+Before changing the target on resume, apply [checkout protection](checkout-coordination.md#recover-the-original-run). In managed mode gather the evidence below read-only, even if recovery itself was interrupted. Check the last manifest result, not just the published status. Don't adopt work, launch, release claims or change the checkout until exclusive recovery succeeds. A failed final gate stays final: identify the failing step, preserve unpushed work and claims, review and land the fix normally, then rerun the full gate on the corrected recorded tip. Neither a baseline nor an early pass substitutes.
 
 Repeat the [coordination check](SKILL.md#choose-the-source) before resuming; a recorded permission can be stale.
 

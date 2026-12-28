@@ -5,7 +5,8 @@ Personal terms: lint errors or warns on hits from an optional private `~/.config
 
 ## Concepts
 
-[Checkout coordination samples](concepts/bc-ready-to-done/tests/sequence-coordination-probes.md): Python/Bun exclusion, routing vectors and exact-tip delivery on Linux and macOS. The [managed checkout interlock](concepts/bc-ready-to-done/tests/pressure-checkout-status.md) now guards cooperating writers.
+[Interrupted checkout recovery](concepts/bc-ready-to-done/tests/pressure-checkout-recovery.md): resume the last proved phase, including after status loss.
+[Checkout coordination samples](concepts/bc-ready-to-done/tests/sequence-coordination-probes.md): Python/Bun exclusion, routing vectors and exact-tip delivery on Linux and macOS. The [managed checkout interlock](concepts/bc-ready-to-done/tests/pressure-checkout-status.md) guards cooperating writers across [driver recovery](concepts/bc-ready-to-done/tests/pressure-checkout-recovery.md).
 
 [Standalone checks, 2026-12-25](concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md): publication, unattended work and regression checks.
 

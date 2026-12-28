@@ -20,11 +20,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#provenance)
 
 - loads `bc-ready-to-done` — required, when delivering named work items or recovering their claims.
-  Preserves the original request, claims, protected checkout intervals, recovery and delivery gates.
+  Preserves the original request, claims, protected checkout intervals and delivery gates. Resume only the original run; no managed checkpoint handback.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
 - depends on `bc-setup-project`'s contract — required, when reading and checkpointing a project Sequence.
-  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text. Requires committed policy, independent registration and fresh permission at each checkpoint. Managed checkouts stay refused.
+  Uses the installed work index for Sequence v1 snapshots, investigation result bindings, diagnostics and read-only candidate validation. Legacy break text stays readable but prevents consumption; new breaks omit text. Requires committed policy, independent registration and fresh permission at each checkpoint. Identify the sibling lock writer without breaking its lock. Managed checkpoints stay refused.
   Source: [CONCEPT.md](CONCEPT.md#provenance)
 
 - loads `bc-setup-project` — required, when checking indexed work authority.

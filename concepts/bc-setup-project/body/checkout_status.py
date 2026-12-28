@@ -1,6 +1,7 @@
 """Short managed-checkout transactions. See work-data.md for the peer contract."""
 from contextlib import contextmanager
 import fcntl
+from itertools import takewhile
 import json
 import os
 from pathlib import Path
@@ -69,50 +70,79 @@ def append(manifest, records):
         os.fsync(stream.fileno())
 
 
-def recorded(manifest):
-    """The last recorded owner, still alive, and every result recorded after it."""
+def journal(manifest):
+    """Other lines may hold any text, also a character cut in half; checkout lines are ASCII JSON."""
+    return manifest.read_text('utf-8', 'replace').splitlines()
+
+
+def recorded(manifest, *, recovering=False):
+    """A successor inherits the entire run, including claims and gate obligations."""
     regular(manifest)
     info, history = None, []
-    for line in manifest.read_text().splitlines():
-        if line.startswith('Checkout owner: '):
-            info, history = json.loads(line[16:]), []
-        elif line.startswith('Checkout result: '):
-            history.append(json.loads(line[17:]))
+    for line in journal(manifest):
+        label, found, value = line.partition(': ')
+        if not found or label not in ('Checkout owner', 'Checkout successor', 'Checkout result'):
+            continue
+        try:
+            value = json.loads(value)
+        except ValueError:
+            continue  # A write cut short by a crash; its status was never published.
+        if label == 'Checkout owner':
+            info, history = value, []
+        elif label == 'Checkout successor':
+            require(info and all(value[k] == info[k] for k in ('root', 'run')), 'invalid succession')
+            info = value
+        else:
+            require(not recovering or isinstance(value, dict) and is_oid(value.get('tip')), 'invalid checkout receipt')
+            history.append(value)
+    if recovering and all(r.get('action') == 'restore' and r.get('phase') == 'idle' for r in history):
+        return None, []  # Also when a start was cut before its result: it never ran.
     require(isinstance(info, dict) and type(info['pid']) is int and info['pid'] > 1, 'missing or invalid owner')
-    require(process(info['pid']) == info['birth'], 'owner no longer live')
+    if recovering:
+        require(isinstance(info.get('birth'), str) and info['birth'].strip(), 'invalid owner birth')
+    else:
+        require(process(info['pid']) == info['birth'], 'owner no longer live')
     return info, history
 
 
 def process(pid):
     result = subprocess.check_output(['ps', '-p', str(pid), '-o', 'stat=', '-o', 'lstart='],
                                      env=dict(os.environ, LC_ALL='C', TZ='UTC'), text=True).split()
-    require(result and result[0][0] not in 'ZX', 'driver exited')
-    return ' '.join(result[1:])
+    require(len(result) > 1, 'driver birth unavailable')
+    return '' if result[0][0] in 'ZX' else ' '.join(result[1:])  # Exited, not yet reaped by its parent.
 
 
-def validate(root, state, new_owner=None):
+def matches(state, receipt):
+    return (all(receipt.get(k) == state[k] for k in ('phase', 'updated', 'nextCheck'))
+            and (state['phase'] == 'safe' or receipt.get('tip') == state['expectedTip']))
+
+
+def validate(root, state, new_owner=None, *, recovering=False):
     if state == {'phase': 'idle'}:
         return
     require(set(state) == {'phase', 'run', 'manifest', 'branch', 'expectedTip', 'updated', 'nextCheck'}
-            and state['phase'] in PROTECT
+            and isinstance(state['phase'], str) and state['phase'] in PROTECT
             and all(isinstance(state[k], str) and state[k] for k in ('run', 'manifest', 'branch'))
             and is_oid(state['expectedTip'])
             and git(root, 'symbolic-ref', 'HEAD') == 'refs/heads/' + state['branch'], 'invalid status')
+    now = int(time.time())
     require(type(state['updated']) is type(state['nextCheck']) is int
-            and 0 < state['updated'] <= int(time.time()) <= state['nextCheck'], 'missed check-in')
+            and 0 < state['updated'] <= min(now, state['nextCheck'])
+            and (recovering or now <= state['nextCheck']), 'missed check-in')
+    if recovering:
+        return
     info, history = (new_owner, None) if new_owner else recorded(Path(state['manifest']))
     require(info['run'] == state['run'] and info['root'] == str(root), 'owner mismatch')
     if not new_owner:
         require(history and all(isinstance(r, dict) and is_oid(r.get('tip')) for r in history)
                 and history[0].get('action') == 'start'
-                and all(history[-1].get(k) == state[k] for k in ('phase', 'updated', 'nextCheck'))
-                and (state['phase'] == 'safe' or history[-1].get('tip') == state['expectedTip']),
+                and matches(state, history[-1]),
                 'manifest status disagrees')
 
 
 def event_for(root, manifest, action, tip):
     regular(manifest)
-    lines = [line[10:] for line in manifest.read_text().splitlines() if line.startswith('Checkout: ')]
+    lines = [line[10:] for line in journal(manifest) if line.startswith('Checkout: ')]
     require(lines, 'missing manifest evidence')
     event = json.loads(lines[-1])
     require(isinstance(event, dict) and event['action'] == action and event['root'] == str(root)
@@ -120,8 +150,13 @@ def event_for(root, manifest, action, tip):
     return event
 
 
+def snapshot(path):
+    info = regular(path)
+    return info.st_dev, info.st_ino, path.read_bytes()
+
+
 @contextmanager
-def locked(root, setup=None, local_rank=False):
+def locked(root, setup=None, local_rank=False, *, recovery=None):
     path = root / '.git/bc-drain/write-status.json'
     lock = path.with_name('write.lock')
     pin = path.with_name('write.identity')
@@ -137,8 +172,8 @@ def locked(root, setup=None, local_rank=False):
             clean(root)
             require(event_for(root, setup, 'init', tip).get('absent') == ABSENT, 'verify no outstanding work')
             unclaimed(root)
-            flags |= os.O_CREAT | os.O_EXCL
-        elif not any(map(os.path.lexists, (lock, pin, path))):
+            flags |= os.O_CREAT  # An unpinned empty lock is a setup that died here; finish it.
+        elif not any(map(os.path.lexists, (pin, path))):
             raise ValueError('no checkout status')
         fd = os.open(lock, flags, 0o600)
         try:
@@ -148,22 +183,35 @@ def locked(root, setup=None, local_rank=False):
         token = os.fstat(fd)
         identity = f'{token.st_dev}:{token.st_ino}\n'.encode()
         if setup:
-            with pin.open('xb') as stream:
-                require(stream.write(identity) == len(identity), 'short identity write')
-                stream.flush()
-                os.fsync(stream.fileno())
+            def unpinned():
+                require(os.path.samestat(token, regular(lock)) and not os.fstat(fd).st_size
+                        and not os.path.lexists(pin), 'existing checkout evidence')
+            persist(pin, identity, unpinned)
 
         def stable():
             regular(pin)
             require(os.path.samestat(token, regular(lock)) and pin.read_bytes() == identity
-                    and not os.fstat(fd).st_size, 'checkout lock replaced or quarantined')
+                    and not os.fstat(fd).st_size, 'checkout lock replaced or damaged')
 
         stable()
         authority = authorize(root, local_rank)
+        if recovery:
+            evidence = snapshot(recovery)
         if not setup:
-            original = regular(path)
-            state = policy['read_object'](path)
-            validate(root, state)
+            original = snapshot(path) if not recovery or os.path.lexists(path) else None
+            if original:
+                try:
+                    state = policy['read_object'](path)
+                    validate(root, state, recovering=bool(recovery))
+                except ValueError:
+                    if not recovery:
+                        raise
+                    require(state.get('branch') in (None, git(root, 'symbolic-ref', '--short', 'HEAD')),
+                            'invalid status: branch differs')
+                    require(state.get('manifest', str(recovery)) == str(recovery), 'original manifest required')
+                    state = {}
+                if recovery and state:
+                    require(str(recovery) == state.get('manifest'), 'original manifest required')
         clean(root)
 
         def check(owned=(), new_tip=None):
@@ -171,9 +219,11 @@ def locked(root, setup=None, local_rank=False):
             if setup:
                 require(not os.path.lexists(path), 'unexpected status')
             else:
-                require(os.path.samestat(original, regular(path)) and policy['read_object'](path) == state,
-                        'status changed')
-                validate(root, state)
+                require(snapshot(path) == original if original else not os.path.lexists(path), 'status changed')
+                if recovery:
+                    require(snapshot(recovery) == evidence, 'manifest changed')
+                else:
+                    validate(root, state)
             expected = dict(authority, revision=new_tip or authority['revision'])
             require(authorize(root, local_rank) == expected, 'checkout authority changed')
             clean(root, owned)
@@ -182,8 +232,8 @@ def locked(root, setup=None, local_rank=False):
             def before_replace():
                 check(**changes)
                 if records:
-                    append(Path(result.get('manifest') or state['manifest']), records)
-            persist(path, result, before_replace, fd)
+                    append(recovery or Path(result.get('manifest') or state['manifest']), records)
+            persist(path, result, before_replace)
 
         yield state, authority['revision'], check, publish
         stable()
@@ -197,8 +247,9 @@ def locked(root, setup=None, local_rank=False):
             who = 'no run holds this checkout; correct the request'
         elif 'run' in state:
             who = f"only the driver of run {state['run']} may continue; recover that run from its manifest"
-        elif any(map(os.path.lexists, (lock, pin, path))):
-            who = 'recover the original run from its manifest; never initialize again to clear this'
+        elif any(map(os.path.lexists, (pin, path))):
+            who = ('recover the original run from its manifest; never initialize again to clear this; '
+                   'if no run remains, use authorized restore with full absence evidence')
         else:
             who = 'use authorized setup after proving no run, claim, worktree or landing is outstanding'
         raise ValueError(f'phase {phase}, age {age}: {error}; {who}') from error
@@ -207,12 +258,12 @@ def locked(root, setup=None, local_rank=False):
             os.close(fd)
 
 
-def persist(path, state, check, lock_fd):
-    data = (json.dumps(state, allow_nan=False) + '\n').encode()
+def persist(path, state, check):
+    """An error after the replacement leaves whole old or new bytes; the next call decides from disk."""
+    data = state if isinstance(state, bytes) else (json.dumps(state, allow_nan=False) + '\n').encode()
     fd, name = tempfile.mkstemp(dir=path.parent, prefix='.status-')
     temp = Path(name)
     token = os.fstat(fd)
-    replaced = False
     try:
         with os.fdopen(fd, 'wb', buffering=0):
             require(os.write(fd, data) == len(data), 'short status write')
@@ -220,17 +271,12 @@ def persist(path, state, check, lock_fd):
             check()
             require(os.path.samestat(token, regular(temp)) and temp.read_bytes() == data, 'temp changed')
             os.replace(temp, path)
-            replaced = True
             directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
             try:
                 os.fsync(directory)
             finally:
                 os.close(directory)
             require(os.path.samestat(token, regular(path)) and path.read_bytes() == data, 'status readback')
-    except (OSError, ValueError):
-        if replaced:
-            os.ftruncate(lock_fd, 1)  # quarantine this inode on uncertain durability
-        raise
     finally:
         if temp.exists() and os.path.samestat(token, temp.lstat()):
             temp.unlink()
@@ -273,12 +319,107 @@ def unclaimed(root, history=()):
             require(held.isdisjoint(added), 'reconcile outstanding local claims')
 
 
+def descends(root, old, new):
+    return subprocess.run(['git', '--no-replace-objects', 'merge-base', '--is-ancestor', old, new],
+                          cwd=root, stderr=subprocess.DEVNULL).returncode == 0
+
+
+def recover(root, state, tip, event, manifest):
+    owner, history = recorded(manifest, recovering=True)
+    restoring = event['action'] == 'restore'
+    ended = True
+    if owner is not None:
+        require(owner['run'] == event['run'] == state.get('run', event['run']) and owner['root'] == str(root),
+                'wrong run')
+        require(history[0].get('action') == 'start', 'invalid checkout receipts: need start')
+        last = history[-1]
+        ended = last['phase'] == 'idle'
+        require(last['action'] in ('release', 'restore') if ended else last['phase'] in PROTECT,
+                'invalid terminal receipt' if ended else 'invalid receipt phase')
+    if state:
+        # A readable status copies one of these receipts; otherwise the manifest lost some.
+        require(any(matches(state, r) for r in history),
+                'manifest status disagrees; find the complete manifest')
+    elif ended:
+        # No run is left, so this is first setup again: HEAD may have moved in idle.
+        require(restoring, 'use authorized restore with full absence evidence')
+        require(event.get('authorized') is True, 'setup authorization required for restore')
+        require(event.get('absent') == ABSENT, 'verify no outstanding run, claim, worktree or landing')
+        unclaimed(root)
+        return {'phase': 'idle'}, event
+    try:
+        present = process(owner['pid']) == owner['birth']
+    except subprocess.CalledProcessError:
+        try:
+            os.kill(owner['pid'], 0)
+        except ProcessLookupError:
+            present = False
+        else:
+            raise ValueError('cannot confirm previous driver exit; verify process identity')
+    require(not present or event['pid'] == owner['pid'], 'previous driver still present; only it may recover')
+    if ended:
+        require(descends(root, last['tip'], tip), 'unexpected HEAD; the end of the run is missing from it')
+        return {'phase': 'idle'}, None
+    if restoring or not state:
+        require(event.get('authorized') is True, 'setup authorization required for restore or lost-status recover')
+    if not state:
+        require(not restoring, 'unfinished run; use recover')
+        require(event.get('absent') == ['runs'], 'verify no other run holds this checkout')
+    require(event.get('jobs') == 'settled', 'reconcile jobs')
+    require(event.get('proof') == 'exact', 'reconcile exact proof')
+    held = sorted([path.decode(), line.decode()] for path, line in claims(root, 'HEAD'))
+    require(event.get('claims') == held, 'reconcile claims')
+    require(event.get('worktrees') == git(root, 'worktree', 'list', '--porcelain'), 'reconcile worktrees')
+    require(event.get('records') == [r['tip'] for r in history if r['action'] == 'record'],
+            'reconcile recorded commits and landings')
+    gates = {'early': ('failed', 'pending', 'passed'), 'final': ('failed', 'pending', 'passed'),
+             'closeout': ('passed',), 'publication': ('passed',)}
+    require(event.get('gate') in gates.get(last['phase'], ('none',)), 'reconcile gate evidence')
+    if restoring:
+        require(event.get('absent') == ABSENT, 'verify no outstanding run, claim, worktree or landing')
+        require(len(event['worktrees'].split('\nworktree ')) == 1, 'outstanding worktree; reconcile before restore')
+        unclaimed(root, history)
+        require(not present, 'driver still present; use recover')
+        require(not event['records'], 'recorded commits; use recover')
+        require(all(r['phase'] in ('safe', 'mutation') for r in history), 'protected history; use recover')
+        require(tip == last['tip'], 'unexpected HEAD; use recover')
+        require(state['expectedTip'] == tip, 'expected tip differs; use recover')
+        return {'phase': 'idle'}, event
+    result = dict(phase=last['phase'], expectedTip=last['tip'], run=owner['run'], manifest=str(manifest),
+                  branch=git(root, 'symbolic-ref', '--short', 'HEAD'))
+    interrupted = event.get('interrupted')
+    if interrupted is not None:
+        require(interrupted in ('record', 'replay') and tip != last['tip'], 'unknown interrupted operation or result already recorded')
+        require(all(k in event for k in (('parent', 'tree') if interrupted == 'record' else ('onto', 'pairs'))),
+                f'supply {interrupted} evidence to recover')
+        intent = dict(event, action=interrupted)
+        return advance(root, result, tip, intent, history), intent
+    if result['phase'] == 'safe':
+        saves = event.get('intervening', [])
+        expected = state.get('expectedTip', last['tip'])
+        if tip != last['tip'] and tip != expected:
+            require(saves and saves[-1] == tip, 'unexpected HEAD; reconcile interrupted save')
+            kind = verify_peer(root, expected if state or len(saves) == 1 else saves[-2], tip)
+            blob = git(root, 'rev-parse', f'{tip}:{PEERS[kind]}')
+            require(event.get('saved') == dict(kind=kind, blob=blob), 'missing intended peer bytes')
+        verify_saves(root, history, saves, tip)
+        renewed = takewhile(lambda r: r['action'] == 'renew', reversed(history))
+        for known in (expected, *(r['tip'] for r in renewed)):
+            require(descends(root, known, tip), 'unexpected HEAD; a verified save is missing from it')
+        result['expectedTip'] = tip
+    else:
+        require(tip == last['tip'], 'unexpected HEAD; provide exact record or replay evidence')
+    return result, event
+
+
 def transition(root, action, manifest):
     setup = action == 'init'
-    with locked(root, manifest if setup else None) as (state, tip, _, publish):
+    recovery = manifest if action in ('recover', 'restore') else None
+    with locked(root, manifest if setup else None, recovery=recovery) as (state, tip, _, publish):
         event = event_for(root, manifest, action, tip)
         now = int(time.time())
         records = []
+        operation = event
         if action in ('init', 'start'):
             unclaimed(root)
             require(event.get('absent') == ABSENT, 'verify no outstanding work')
@@ -286,10 +427,16 @@ def transition(root, action, manifest):
             result = {'phase': 'idle'}
         else:
             driver(event)
-            if action == 'start':
+            if recovery or action == 'start':
+                info = dict(root=str(root), run=event['run'], pid=event['pid'], birth=process(event['pid']))
+                require(info['birth'], 'driver exited')
+            if recovery:
+                result, operation = recover(root, state, tip, event, manifest)
+                if action == 'recover' and operation:
+                    records.append(('successor', info))
+            elif action == 'start':
                 require(state['phase'] == 'idle', 'another run owns checkout')
                 require(isinstance(event['run'], str) and event['run'], 'missing run')
-                info = dict(root=str(root), run=event['run'], pid=event['pid'], birth=process(event['pid']))
                 records.append(('owner', info))
                 history = []
                 result = dict(phase='safe', run=event['run'], manifest=str(manifest),
@@ -302,24 +449,30 @@ def transition(root, action, manifest):
             if result['phase'] != 'idle':
                 result.update(updated=now, nextCheck=event['nextCheck'])
                 validate(root, result, info)
-            receipt = dict(action=action, tip=tip, phase=result['phase'],
-                           updated=result.get('updated'), nextCheck=result.get('nextCheck'))
-            if action == 'replay':
-                receipt['onto'] = event['onto']
-            records.append(('result', receipt))
-        require(event_for(root, manifest, action, tip) == event, 'manifest changed')
+            if operation:
+                receipt = dict(action=operation['action'], tip=tip, phase=result['phase'],
+                               updated=result.get('updated'), nextCheck=result.get('nextCheck'))
+                if operation['action'] == 'replay':
+                    receipt['onto'] = operation['onto']
+                records.append(('result', receipt))
+        if not recovery:
+            require(event_for(root, manifest, action, tip) == event, 'manifest changed')
         publish(result, records)
         return result
+
+
+def verify_saves(root, history, saves, expected):
+    base = next(entry['tip'] for entry in reversed(history) if entry['action'] != 'renew')
+    for commit in saves:
+        verify_peer(root, base, commit)
+        base = commit
+    require(base == expected, 'reconcile intervening saves first')
 
 
 def advance(root, state, tip, event, history):
     phase, old, action = state['phase'], state['expectedTip'], event['action']
     if phase == 'safe' and action != 'renew':
-        base = next(entry['tip'] for entry in reversed(history) if entry['action'] != 'renew')
-        for commit in event.get('intervening', []):
-            verify_peer(root, base, commit)
-            base = commit
-        require(base == old, 'reconcile intervening saves first')
+        verify_saves(root, history, event.get('intervening', []), old)
     if action == 'replay':
         require(phase in ('final', 'mutation'), 'replay outside final or mutation')
         onto = event['onto']

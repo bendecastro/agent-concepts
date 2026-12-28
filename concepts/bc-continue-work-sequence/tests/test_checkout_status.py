@@ -742,6 +742,10 @@ def test_status_failure_cannot_open_writers(managed, monkeypatch, fault):
             m.setattr(os, 'fsync', fail_sync)
         with pytest.raises(ValueError, match='short status write' if fault == 'short' else None):
             call(root, 'reopen', proof='exact', pending=False)
+    if fault == 'directory':  # The proof held and both files say safe; a failed sync closes nothing.
+        peer(root, 'rank')
+        assert call(root, 'renew')['phase'] == 'safe'
+        return
     with pytest.raises(ValueError):
         peer(root, 'rank')
 
@@ -982,12 +986,27 @@ def test_invalid_run_history(managed, bad):
         peer(managed, 'rank')
 
 
-@pytest.mark.parametrize('output', ['', 'Z birth', 'X birth'])
-def test_unusable_process_identity(monkeypatch, output):
+def test_unusable_process_identity(monkeypatch):
     helper = runpy.run_path(str(HELPER))
-    monkeypatch.setattr(subprocess, 'check_output', lambda *args, **kwargs: output)
-    with pytest.raises(ValueError, match='driver exited'):
+    monkeypatch.setattr(subprocess, 'check_output', lambda *args, **kwargs: '')
+    with pytest.raises(ValueError, match='birth unavailable'):
         helper['process'](os.getpid())
+
+
+@pytest.mark.parametrize('state', ['Z', 'X'])
+def test_an_exited_driver_is_never_recorded(managed, monkeypatch, state):
+    root = managed
+    call(root, 'init', absent=ABSENT)
+    lookup = subprocess.check_output
+
+    def exited(args, **kw):
+        if args[0] == 'ps' and 'lstart=' in args:
+            return state + ' birth'
+        return lookup(args, **kw)
+
+    monkeypatch.setattr(subprocess, 'check_output', exited)
+    refused(root, 'start', 'driver exited', absent=ABSENT)
+    assert json.loads(status(root).read_text()) == {'phase': 'idle'}
 
 
 @pytest.mark.parametrize('text,reason', [('', 'missing manifest'), ('Checkout: []', 'action or baseline'),
@@ -1036,18 +1055,49 @@ def test_setup_refuses_status_that_appears_under_lock(managed):
             publish({'phase': 'idle'})
 
 
-def test_short_identity_write(managed, monkeypatch):
-    original = Path.open
+@pytest.mark.parametrize('cut', ['write', 'fsync', 'replace', 'renamed'])
+@pytest.mark.parametrize('target', ['pin', 'status'])
+def test_interrupted_setup_can_be_finished(managed, monkeypatch, target, cut):
+    root = managed
+    name = 'renamed' if cut == 'renamed' else cut
+    real = os.replace if name == 'renamed' else getattr(os, name)
+    pin = status(root).with_name('write.identity')
 
-    def short(path, *args, **kwargs):
-        stream = original(path, *args, **kwargs)
-        if path.name == 'write.identity':
-            write = stream.write
-            stream.write = lambda data: write(data[:-1])
-        return stream
+    def die(*args):
+        if name == 'write' and not stat.S_ISREG(os.fstat(args[0]).st_mode) or target == 'status' and not pin.exists():
+            return real(*args)
+        if name == 'renamed':
+            real(*args)
+        raise KeyboardInterrupt
 
-    monkeypatch.setattr(Path, 'open', short)
-    refused(managed, 'init', 'short identity write', absent=ABSENT)
+    with monkeypatch.context() as m, pytest.raises(KeyboardInterrupt):
+        m.setattr(os, 'replace' if name == 'renamed' else name, die)
+        call(root, 'init', absent=ABSENT)
+    remedy = 'recover the original run' if pin.exists() else 'no checkout status; use authorized setup'
+    if not status(root).exists():
+        refused(root, 'renew', remedy)
+    with pytest.raises(ValueError):
+        call(root, 'init')
+    if not pin.exists():
+        call(root, 'init', absent=ABSENT)
+    elif not status(root).exists():
+        call(root, 'restore', absent=ABSENT, authorized=True)
+    call(root, 'start', absent=ABSENT)
+    peer(root, 'rank')
+
+
+@pytest.mark.parametrize('damage', ['bytes', 'hardlink', 'symlink'])
+def test_setup_never_adopts_a_damaged_lock(managed, damage):
+    lock = status(managed).with_name('write.lock')
+    if damage == 'bytes':
+        lock.write_bytes(b'!')
+    else:
+        other = lock.with_name('other')
+        other.touch()
+        lock.symlink_to(other) if damage == 'symlink' else os.link(other, lock)
+    with pytest.raises(ValueError):
+        call(managed, 'init', absent=ABSENT)
+    assert not lock.with_name('write.identity').exists() and not status(managed).exists()
 
 
 @pytest.mark.parametrize('when', ['before', 'after'])
@@ -1083,8 +1133,8 @@ def test_persist_detects_interference(tmp_path, monkeypatch, fault):
 
     monkeypatch.setattr(os, 'replace', swap)
     reason = 'status readback' if fault == 'status-inode' else 'temp changed'
-    with (tmp_path / 'lock').open('wb') as lock, pytest.raises(ValueError, match=reason):
-        helper['persist'](path, {'phase': 'idle'}, check, lock.fileno())
+    with pytest.raises(ValueError, match=reason):
+        helper['persist'](path, {'phase': 'idle'}, check)
     assert path.exists() == (fault == 'status-inode')
 
 
