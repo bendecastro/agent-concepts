@@ -188,6 +188,7 @@ Skills marked `/name` are ones you type yourself (`/skill:name` in Pi); the rest
 | [bc-executing-plans](concepts/bc-executing-plans/body/SKILL.md) | Works through a written plan step by step in the current session. | automatically |
 | [bc-subagent-driven-development](concepts/bc-subagent-driven-development/body/SKILL.md) | Works through a written plan by giving each step to a fresh helper agent, with a review after each one. | automatically |
 | [bc-ready-to-done](concepts/bc-ready-to-done/body/SKILL.md) | Builds the work you already planned and settled while you are away, with every step reviewed by a separate agent before it is merged. | [`/bc-ready-to-done`](docs/guides/workflows.md#bc-ready-to-done) |
+| [bc-continue-work-sequence](concepts/bc-continue-work-sequence/body/SKILL.md) | Continues the order of work you saved for a project, one step at a time, and stops at the next break. It starts only when you say so. | [`/bc-continue-work-sequence`](docs/guides/workflows.md#bc-continue-work-sequence) |
 | [bc-finishing-development-branch](concepts/bc-finishing-development-branch/body/SKILL.md) | When a piece of work is done, helps you decide whether to merge it, open a pull request, keep it for later or throw it away. | automatically |
 | [bc-design](concepts/bc-design/body/SKILL.md) | Keeps what users see consistent in `docs/design/`: colours, sizes and wording are defined once and reused, and visual changes require screenshots and critique. | automatically |
 | [bc-design-powerful-simplicity](concepts/bc-design-powerful-simplicity/body/SKILL.md) | Opt-in design stance on top of bc-design: remove before hiding, hide before cluttering, power in layers. [Some checks failed](concepts/bc-design-powerful-simplicity/tests/pressure-results-2026-12-20.md). | when you opt in |
@@ -434,7 +435,8 @@ Pick your `<agent>` id (or look up another id in [the `skills` agent list](https
 npx -y skills add bendecastro/agent-concepts@v0.22.0 -g -a <agent> -y \
   --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
   bc-code-review bc-codebase-design \
-  bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
+  bc-codebase-docs bc-continue-work-sequence bc-council-audit-performance \
+  bc-council-audit-security \
   bc-council-chain bc-council-challenge-plan bc-council-create-plan \
   bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \
@@ -459,7 +461,8 @@ npx -y skills add bendecastro/agent-concepts@v0.22.0 -g -a <agent> -y \
 npx -y skills remove -g -a <agent> -y \
   --skill bc-audit-performance bc-audit-tests-and-ci bc-brainstorming \
   bc-code-review bc-codebase-design \
-  bc-codebase-docs bc-council-audit-performance bc-council-audit-security \
+  bc-codebase-docs bc-continue-work-sequence bc-council-audit-performance \
+  bc-council-audit-security \
   bc-council-chain bc-council-challenge-plan bc-council-create-plan \
   bc-council-find-bugs \
   bc-council-improve-architecture bc-council-mode bc-delegate-investigation \

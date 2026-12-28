@@ -24,6 +24,7 @@ Words with a set meaning here, such as gate, worktree and seam, are defined in t
 | During a task, when the need comes up | [bc-diagnosing-bugs](#bc-diagnosing-bugs), [bc-code-review](#bc-code-review), [bc-swarm](#bc-swarm), [bc-optimize-code](#bc-optimize-code), [bc-prototype](#bc-prototype) |
 | At a set point in your work | [bc-self-improve](#bc-self-improve) after a session that went slowly or wrong, or over many sessions after a stretch of work; [bc-council-create-plan](#bc-council-create-plan) before you have a plan; [bc-council-challenge-plan](#bc-council-challenge-plan) before a plan is split into steps; [bc-to-spec and bc-to-tickets](#bc-to-spec-and-bc-to-tickets) after a planning conversation; [bc-idea-to-draft](#bc-idea-to-draft) when you have new ideas or issues to sort; [bc-find-bugs](#bc-find-bugs-and-bc-council-find-bugs), [bc-council-audit-security](#bc-council-audit-security) and [bc-usability-testing](#bc-usability-testing) before a release |
 | When work is ready and you want it built while you are away | [bc-ready-to-done](#bc-ready-to-done) |
+| When you saved an order of work and want it to go on | [bc-continue-work-sequence](#bc-continue-work-sequence) |
 | When something starts to hurt or has piled up | [bc-improve-codebase-architecture](#bc-improve-codebase-architecture-and-bc-council-improve-architecture), [bc-audit-performance](#bc-audit-performance-and-bc-council-audit-performance), [bc-audit-tests-and-ci](#bc-audit-tests-and-ci), [bc-work-sync](#bc-work-sync), [bc-wiki-maintain](#bc-wiki-maintain) |
 | Across many sessions | [bc-teach](#bc-teach) |
 
@@ -200,6 +201,16 @@ The shared project supplies [JSON fixtures](../../concepts/bc-setup-project/test
 - **What you get:** claimed work built in separate worktrees, checked and independently reviewed before the driver lands it. A question that needs your judgment parks that item rather than stopping the queue.
 - **What gets filed:** completed steps and their results go on the work item, or the GitHub issue is closed after its change lands. Items waiting on you record the blocker instead. See the [planning loop guide](pipeline.md#the-two-halves) for details.
 - **Example:** after `/bc-draft-to-ready` marks the first item ready, run `/bc-ready-to-done max-parallel=1` to build and review ready work one item at a time.
+
+### bc-continue-work-sequence
+
+- **When:** a project has a saved order of work in `work/sequence.md` (the line) and you want it to go on, for example after a break.
+- **Before the first run:** set the project up with `bc-setup-project`, then ask the agent to turn on [Sequence coordination](../../concepts/bc-setup-project/body/MIGRATIONS.md#sequence-coordination) in the mode for one machine or for a shared dashboard. It is a separate choice that setup never makes for you; without it the skill stops. [Write the line](../../concepts/bc-setup-project/body/work-data.md#optional-authored-run) as steps, each with a short ID that you choose.
+- **Start:** `/bc-continue-work-sequence` (slash command only). Asking to carry on, plan or drain offers the same run when the project has a line.
+- **What it asks:** which steps to run and where to stop, if you haven't said. It shows each saved command for your confirmation first.
+- **What you get:** the steps run in order: planning, builds, tasks, investigations and accepted fixes. It stops at the next break, at the last step you agreed to, or at the first step that cannot go on, and saves its place where that is safe.
+- **Limits:** a saved council command needs Pi, `pi-subagents` and that council's own pack. If one is missing, the skill names it and stops. It loads saved commands on Pi and Codex only. Complete runs were tried on Pi only, with builds, one council command (a stand-in) and breaks. Planning steps were tried only with a scripted review, and investigations and accepted fixes only up to the saved decision or handoff.
+- **Example:** the line stopped at a break, and the step after it has the ID `check`. Run `/bc-continue-work-sequence run it from check to its end`.
 
 ## When something starts to hurt or has piled up
 

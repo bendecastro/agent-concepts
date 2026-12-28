@@ -9,10 +9,14 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+### Added
+
+- `bc-continue-work-sequence` continues the order of work saved in a project's `work/sequence.md`, only when you ask, and stops at the next break or the last step you agreed to. Its [install pack](docs/guides/install-packs.md#bc-continue-work-sequence) brings the skills it uses. Saved council commands need Pi. The project must first [turn on Sequence coordination](concepts/bc-setup-project/body/MIGRATIONS.md#sequence-coordination). Complete runs were tried on Pi only, with builds, breaks and a stand-in for the council.
+
 ### Changed
 
 - Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints can keep verified progress unstaged while gates check a clean copy of the commit.
-- `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Planning and draining use one question to confirm a run through the next stop with the displayed commands. Only agreeing to the order does not start a run. The continuation skill checks the pinned command and reads only the installed council skill, never a project copy. It refuses a line that builds before it plans, plans a batch twice or builds in an impossible order, and names the edit. It is not yet distributed.
+- `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Planning and draining use one question to confirm a run through the next stop with the displayed commands. Only agreeing to the order does not start a run. The continuation skill checks the pinned command and reads only the installed council skill, never a project copy. It refuses a line that builds before it plans, plans a batch twice or builds in an impossible order, and names the edit.
 - `bc-draft-to-ready` plans drafts named by the saved line in that order and stops at the first that cannot go ahead. On a managed checkout, planning and carry-on check again before the first write and each commit, and commit nothing while another run holds the checkout.
 - `bc-ready-to-done` checks the saved line before choosing a queue and keeps the agreed scope when resuming. A Build from a confirmed line is [delivered in its order](concepts/bc-ready-to-done/body/line-delivery.md): the first item that cannot go on stops it, and a deferred item can return to the same run. Items in that Build that don't wait for each other share one final gate and one push; a later step never joins them. Ordinary drains are unchanged.
 - `bc-handoff`, `bc-draft-to-ready` and `bc-ready-to-done` now need the current `bc-setup-project` pack in projects with a work index. They read the queue with its index reader, not the project's copy, and choose no work if the pack is missing. The [install commands](docs/guides/install-packs.md) include it.

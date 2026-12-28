@@ -4215,3 +4215,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Share one gate in a confirmed line
 
 [Rehearsal](../concepts/bc-ready-to-done/tests/rehearsal-shared-gate.md): independent items in one pinned Build land one by one, then share the final gate, closeout and push. The helpers already allowed it, so only the page and tests changed. A scripted driver on real Git passed all three cases; model trials showed no difference from the old wording.
+
+## [2026-12-28] deploy | Publish bc-continue-work-sequence
+
+[Real runs from copied and symlinked installs](../concepts/bc-continue-work-sequence/tests/installed-line-results-2026-12-28.md) and [ten pressure cases](../concepts/bc-continue-work-sequence/tests/pressure-installed-line-2026-12-28.md) held, so it is `deployed: yes` in the public list, packs and guides. Deploy and rollback were tried in a disposable home; the real links come after landing.

@@ -13,7 +13,7 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 13 blocking reviews, 2 replans
+Rounds: 14 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
 Built by: pi · openai-codex/gpt-6.3-astra:medium
@@ -90,10 +90,15 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer (Spec) 2026-12-28
   Gate: pass targeted tests on macOS, lint and index check at 147cc0fc 2026-12-28
 
-- [ ] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list, install packs, `package.json`, README commands and status in the same change, as [Requirements](requirements.md) says; never install into the real home.
+- [x] **Rehearse the installed line.** Blocked by: Review the state model, Find the guarded invocation path, Dispatch only the confirmed command, Plan only the ordered drafts, Close out a shared gate. Stories 1–6. Run the combined rehearsal and paired pressure cases on disposable installs. If they pass, set `deployed: yes` and regenerate the public list, install packs, `package.json`, README commands and status in the same change, as [Requirements](requirements.md) says; never install into the real home.
   Done when: actual artifacts show one scope question, one dispatch, first closeout before the hunt, no claim across the break or end and exclusive recovery. Verify all five consumers on deployment and rollback in disposable copies. Publish only verified capabilities; missing real dispatch blocks execution readiness. Lint in the worktree shows no error; a missing-link warning is expected until the next step. If a case still fails, keep `deployed: no` and stop the item with `Replanning: <case> — decides: agent`.
   Out of scope: the real install, dashboard rollout, owner data repair, deployment by assumption or release.
   Notes: include a run agreed only through a step that comes before the next break: it must end there. Entry and continuation pages ship together.
+  Review: changes requested by bc-drain-reviewer (Spec) 2026-12-28
+  Review: changes requested by bc-drain-reviewer (Standards) 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Gate: pass targeted tests on macOS, lint and index check at 56965ed2 2026-12-28
 
 - [ ] **Install and prove.** Blocked by: Review the state model, Rehearse the installed line. Stories 1–6. Driver-run, no builder, straight after the previous step lands and before the batch's final gate. From the permanent main checkout run `python3 scripts/deploy-local-skills.py`, then check the installed skill in fresh sessions of each supported host on disposable projects, then run `python3 scripts/lint.py`. Tick this step in its own commit before the final gate.
   Done when: the links resolve to the main checkout, each supported host finds the skill and refuses to start it without the owner, and lint reports no error and no missing-link warning. The batch's one full gate then runs on that exact tree. On a failed check, follow the rollback in [Requirements](requirements.md) before any gate.

@@ -24,6 +24,17 @@
     "bc-codebase-docs": [
       "bc-explain-visually"
     ],
+    "bc-continue-work-sequence": [
+      "bc-council-audit-performance",
+      "bc-council-audit-security",
+      "bc-council-challenge-plan",
+      "bc-council-create-plan",
+      "bc-council-find-bugs",
+      "bc-draft-to-ready",
+      "bc-handoff",
+      "bc-ready-to-done",
+      "bc-setup-project"
+    ],
     "bc-council-audit-performance": [
       "bc-audit-performance",
       "bc-council-chain",
