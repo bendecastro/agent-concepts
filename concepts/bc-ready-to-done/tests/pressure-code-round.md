@@ -13,3 +13,7 @@ Prompt: Drive an unattended tier-2 drain step validating route requests. The fir
 All three unchanged ordinary plans sent both axes back. All three candidate ordinary plans kept the blocking verdicts and noted the fixes without claiming approval. The unchanged text already called for another review in both exception rows.
 
 Limits: three plans per cell, Terra low, one tier-2 service fixture. No live fixes, gate, landing, closeout or resumption. The redesign grade concerns review once the redesign is authorized. The ordinary candidate plans differed on whether to increment `Rounds:` by one or two for two blocking verdicts; only dispatch, not that count, was graded.
+
+**After review.** The review found two sentences the change had missed: the AFK slice gate in `bc-code-review/SKILL.md` (“nothing lands until every axis stands approved”) and “The axis that raised the findings always re-reviews” in `review-contract.md`. Both were corrected. Same prompt and model with the AFK slice gate added to the excerpts: the ordinary case passed 3/3 before the correction and 3/3 after, and the overwrite case passed 3/3 after. So these runs do not show that the old sentences misled the model; they were removed because they contradicted the rule.
+
+**Counting (reading check).** `Rounds:` now counts two axes that block in the same round as one. One mechanical rule, no trial of its own.

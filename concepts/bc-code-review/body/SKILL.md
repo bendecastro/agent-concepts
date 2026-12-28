@@ -98,7 +98,7 @@ This does not license adding defensive code for impossible states — see *Findi
 
 ## AFK slice gate
 
-Inside `/bc-ready-to-done`, the reviewed artifact is a worker’s uncommitted, GREEN worktree, and nothing lands until every axis stands approved on the exact diff being landed. A rebase that changes that diff invalidates the approval it carried, so the driver obtains fresh approval before retrying push or close.
+Inside `/bc-ready-to-done`, the reviewed artifact is a worker’s uncommitted, GREEN worktree, and nothing lands before its first review. Whether a blocking review needs another round before landing is decided by the drain's `SKILL.md` § Independent lean review and bounded rework. A diff that lands on approval needs every axis approved on that exact diff; a rebase that changes it invalidates the approval.
 
 **The drain owns its own parameters and this section does not restate them.** Which tier applies, how many reviewers a round dispatches and which axes a rework round re-runs all live in `bc-ready-to-done`' review contract (when the loop stops lives in Review loops below), and reading them from there is not optional politeness — an earlier version of this section carried its own copy of the cycle budget and dispatch rule, both of which silently went stale when that loop changed. One home per fact applies to canon describing canon.
 
@@ -116,7 +116,7 @@ Apply this section only when making a final plan available for unattended execut
 
 Flag any unproven assumption stated as fact that would change the plan if wrong; say which step depends on it.
 
-If the plan check is discretionary, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and the drain's approval on the exact diff).
+If the plan check is discretionary, you can skip it, but must give a one-line reason grounded in the work: it is mechanical, low-risk and reversible; it is cheap to undo and nothing builds on it before a named later check that catches the same errors; or the user asked to skip. Confidence and self-review are not reasons. This never waives a required review or human approval (including for one-way doors and any review the drain requires).
 
 Record `Plan review: <who, verdict>` for an approving verdict on the plan as it stands, `Plan review: none: <reason>` for a valid skip, or `Plan review: pending` otherwise. Only approval or a valid skip clears the handoff. A review merely requested, unavailable or asking for changes leaves the plan pending: keep it out of the unattended queue, report the outcome and end the turn rather than waiting on the user. In bounded drain replanning, return the verdict and concrete findings to the driver for its progress decision, including which prior findings the evidence closes, which recur and what new paths remain; approval of a plan never approves its review-only step.
 

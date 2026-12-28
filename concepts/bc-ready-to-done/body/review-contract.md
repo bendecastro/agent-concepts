@@ -116,7 +116,7 @@ Only when the [code-round rule](SKILL.md#independent-lean-review-and-bounded-rew
 | Standards | adds or removes a file; changes dependencies, privilege/security-relevant code, or installed/launcher topology; or changes or deletes a test |
 | Both | that axis raised the findings being reworked; the base SHA changed; or the delta cannot be mapped deterministically |
 
-The axis that raised the findings always re-reviews. An axis holding a standing approval re-reviews only when a trigger fires. The last row is the fail-safe: ambiguity costs one review, never an assumption. A tier-1 approval covers both axes and is invalidated by either axis's trigger.
+When another review is due, the axis that raised the findings re-reviews. An axis holding a standing approval re-reviews only when a trigger fires. The last row is the fail-safe: ambiguity costs one review, never an assumption. A tier-1 approval covers both axes and is invalidated by either axis's trigger.
 
 For a landing on approval, the driver verifies that every axis holds a standing approval whose `diff_sha256` equals the final reviewed diff. Any mismatch—including one caused by a rebase—forces a focused re-review of that axis before the driver commits the step. This is what keeps "both axes approved the landed diff" literally true while removing repeated review of untouched scope.
 
