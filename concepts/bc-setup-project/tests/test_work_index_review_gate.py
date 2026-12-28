@@ -123,3 +123,11 @@ def test_ranged_review_and_tree_gate_parse_without_closeout_config(tmp_path):
     review = step["review"][0]
     assert (review["reviewer"], review["base"], review["commit"]) == ("reviewer", "1111111", "2222222")
     assert step["gate"][0]["commit"] == "2222222"
+
+
+def test_json_keeps_fixed_findings_distinct_from_approval(tmp_path):
+    text = "findings fixed by builder at 1234567..abcdef1 2026-12-28"
+    project(tmp_path, **{"work/2-active/001-thing.md": plan(f"- [x] Build. Notes: Review: {text}\n")})
+    step = json.loads(run(tmp_path, "--json").stdout)["items"][0]["steps"][0]
+    assert step["review"] == [{"result": "findings fixed", "reviewer": "builder", "base": "1234567",
+                               "commit": "abcdef1", "date": "2026-12-28", "text": text}]

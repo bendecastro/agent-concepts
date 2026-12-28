@@ -143,7 +143,7 @@ ATTRIBUTION_LINE = re.compile(rf"^({'|'.join(ATTRIBUTION.values())}):[ \t]*(.*)$
 AGENT_TOKEN = r"[^\s,:·()\[\]{}<>]+"
 AGENT_ATTRIBUTION = re.compile(rf"(?:{AGENT_TOKEN} · )?(?!self(?:$|:)){AGENT_TOKEN}(?::{AGENT_TOKEN})?")
 STEP = re.compile(r"^- \[([ xX])\] ?(.*)$")
-REVIEW = re.compile(r"^(approved|changes requested) by (\S.*?)(?: at ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}))? (\d{4}-\d{2}-\d{2})$")
+REVIEW = re.compile(r"^(approved|changes requested|findings fixed) by (\S.*?)(?: at ([0-9a-f]{7,40})\.\.([0-9a-f]{7,40}))? (\d{4}-\d{2}-\d{2})$")
 GATE = re.compile(r"^(pass|fail) (\S.*?) at ([0-9a-f]{7,40})(?: \(tree ([0-9a-f]{7,40})\))? (\d{4}-\d{2}-\d{2})$")
 BASE = re.compile(r"^([0-9a-f]{7,40})$")
 SPENT = re.compile(r"^(.+?) active, (.+?) tokens, (.+?) \(estimated; (.+)\)$")
@@ -2264,6 +2264,7 @@ class CloseoutPolicy(NamedTuple):
     ignored_paths: frozenset[str]
     release_paths: frozenset[str]
     release_subject: re.Pattern | None
+    accept_fixed_findings: bool
 
 
 def read_work_index_config(project: Path) -> tuple[CloseoutPolicy | None, tuple[list[str], str] | None, bytes]:
@@ -2305,6 +2306,9 @@ def read_work_index_config(project: Path) -> tuple[CloseoutPolicy | None, tuple[
         full_gate = settings.get("full_gate")
         if not isinstance(full_gate, str) or not full_gate.strip():
             raise ValueError("closeout.full_gate must be a non-empty string")
+        accept_fixed = settings.get("accept_fixed_findings", False)
+        if not isinstance(accept_fixed, bool):
+            raise ValueError("closeout.accept_fixed_findings must be a boolean")
         boundary = settings.get("boundary_commit")
         if boundary is not None and (not isinstance(boundary, str) or not BASE.fullmatch(boundary)):
             raise ValueError("closeout.boundary_commit must be a Git commit SHA")
@@ -2317,7 +2321,7 @@ def read_work_index_config(project: Path) -> tuple[CloseoutPolicy | None, tuple[
         tested_folders = frozenset(folder.rstrip("/") for folder in paths("tested_markdown_folders"))
         policy = CloseoutPolicy(full_gate, boundary, paths("tested_markdown"), tested_folders,
                                 paths("ignored_paths"), release_paths,
-                                re.compile(release_subject) if release_subject else None)
+                                re.compile(release_subject) if release_subject else None, accept_fixed)
         return policy, questions, contents
     except (ValueError, re.error) as error:
         raise WorkIndexError(f"{WORK_INDEX_CONFIG}: {error}") from error
@@ -2441,6 +2445,20 @@ def latest_record(records: list[dict]) -> dict | None:
     return ranked[-1][1] if ranked else None
 
 
+def accepted_review(review: dict, steps: list[dict], policy: CloseoutPolicy) -> bool:
+    if review["result"] != "findings fixed" or not policy.accept_fixed_findings:
+        return review["result"] == "approved"
+    # The latest record may come from any step. Only its own earlier lines count.
+    for step in steps:
+        blocked = False
+        for record in step["review"]:
+            if record is review:
+                return blocked
+            if record["result"] == "changes requested" and record["date"] <= review["date"]:
+                blocked = True
+    return False
+
+
 def passed_full_gate(record: dict, policy: CloseoutPolicy) -> bool:
     return record["result"] == "pass" and record["command"] == policy.full_gate
 
@@ -2450,7 +2468,7 @@ def close_now_warnings(work: Path, policy: CloseoutPolicy, steps_by_path: dict[s
     for path, steps in steps_by_path.items():
         if path.startswith("2-active/") and steps and all(step["checked"] for step in steps):
             review = latest_record([record for step in steps for record in step["review"]])
-            if review and review["result"] == "approved" and review.get("commit"):
+            if review and accepted_review(review, steps, policy) and review.get("commit"):
                 reviews[path] = review["commit"]
     if not reviews:
         return []
@@ -2492,14 +2510,14 @@ def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) 
     return changed - (candidates & release_paths)
 
 
-def sibling_coverage(git: Git, steps: list[dict], final: str) -> dict[str, set[str]]:
+def sibling_coverage(git: Git, steps: list[dict], final: str, policy: CloseoutPolicy) -> dict[str, set[str]]:
     """Paths in the approved net diff, indexed by commits inside its range."""
     coverage = {}
     rejected = {git.commit(r["commit"]) for step in steps for r in step["review"]
                 if r["result"] == "changes requested" and r.get("commit")}
     for step in steps:
         review = latest_record(step["review"])
-        if not review or review["result"] != "approved" or not review.get("base"):
+        if not review or not accepted_review(review, [step], policy) or not review.get("base"):
             continue
         if any(not r["result"] for r in step["review"]):
             continue  # An undated malformed verdict could supersede this approval.
@@ -2610,8 +2628,11 @@ def closeout_errors(git: Git, closeout: Closeout, prefix: str, policy: CloseoutP
         errors.append(f"{label} changes code paths ({shown}) but has no Gate: line; {missing_gate_hint}")
     if review is not None:
         line = f"`Review: {review['text']}`"
-        if review["result"] != "approved":
-            errors.append(f"{label}: latest Review: line is not an approval: {line}")
+        if not accepted_review(review, steps, policy):
+            if policy.accept_fixed_findings and review["result"] == "findings fixed":
+                errors.append(f"{label}: missing first review: expected an earlier `Review: changes requested` on the same step before {line}")
+            else:
+                errors.append(f"{label}: latest Review: line is not an approval: {line}")
         elif end is None:
             errors.append(f"{label}: {review['commit']} does not resolve to one commit: {line}")
         elif not git.reaches(end, final):
@@ -2690,7 +2711,7 @@ def closeout_evidence(work: Path, policy: CloseoutPolicy, config_bytes: bytes) -
                 path = work / c.path.removeprefix(prefix)
                 text = pending[path] = read_text(path)
             steps[c] = parse_steps(text, closeout=True)
-        coverage = {c: sibling_coverage(git, steps[c], commit or head) for c in group} if len(group) > 1 else {}
+        coverage = {c: sibling_coverage(git, steps[c], commit or head, policy) for c in group} if len(group) > 1 else {}
         for c in group:
             siblings = [paths for other, paths in coverage.items() if other != c]
             found_errors = closeout_errors(git, c, prefix, policy, commit or head, steps[c], siblings)

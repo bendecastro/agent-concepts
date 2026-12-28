@@ -311,6 +311,14 @@ final code, or a `Base:` commit for docs-only edits. Put the exact `full_gate` c
 `Gate: pass <command> at <commit> <YYYY-MM-DD>` on an indented line in the step's Notes,
 not the header. Run these checks in a full Git checkout.
 
+By default only an approval satisfies the review check. To accept fixes after a blocking
+review without requiring another round, set `accept_fixed_findings = true` in `[closeout]`
+(boolean, default `false`). Keep the earlier `Review: changes requested` in the same step's
+Notes and add `Review: findings fixed by <builder> at <base>..<commit> <YYYY-MM-DD>`
+for the complete corrected range. This counts like an approval for closeout, sibling coverage
+and the close-now warning, but stays `findings fixed` in JSON. The same range, conflict,
+freshness and full-gate checks apply. Update any project-specific hooks that check approvals too.
+
 For review freshness only, another item can account for a later non-release edit to a
 reviewed path. Both moves must be pending together or archived in the same commit. Each
 edit needs a valid latest step approval whose range includes that commit and whose net

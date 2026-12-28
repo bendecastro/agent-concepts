@@ -29,6 +29,8 @@ User-invoked AFK executor (renamed from `bc-pipeline-to-done` 2026-12-18 and fro
 
 ## Design decisions
 
+The driver substitutes a ranged `findings fixed` record for the landing note only when the project opts in. This records the builder’s fix without attributing another verdict to the reviewer. (Owner decision, 2026-12-28.)
+
 [Checkout protection](body/checkout-coordination.md) follows [decision 0008](../../docs/decisions/0008-sequence-authority.md). The installed setup helper controls short transactions. A mid-run replay can reopen after proof; a publication retry needs a fresh gate and closeout. The existing manifest, review and wait contracts supply evidence without changing launch, removal, approval, validation or replan rules. Handoffs and named delivery delegate to the same drain; they grant no new authority. [Interrupted-write trials](tests/pressure-checkout-status.md) and [recovery trials](tests/pressure-checkout-recovery.md).
 
 **2026-12-27 — Check before choosing a queue.** The old preflight came after the empty-queue exit. [Indexed discovery](../bc-handoff/body/work-entry.md) now precedes even source choice. The manifest keeps the owner's order decision separate from eligibility: a prerequisite in another project can reopen without changing that decision. Only the driver selects work; a packet or an explicit delivery assignment isn't a new drain request. [Pressure cases](tests/pressure-work-entry.md).

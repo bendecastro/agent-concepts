@@ -131,6 +131,59 @@ class TestCloseoutEvidence(unittest.TestCase):
         return (f"Review: approved by reviewer at {self.base[:10]}..{review_end[:10]} {DAY}",
                 f"Gate: pass make verify at {gate[:10]} {DAY}")
 
+    def fixed_findings(self, enabled=True):
+        if enabled:
+            self.write(CONFIG, SETTINGS + "accept_fixed_findings = true\n")
+        self.open_item()
+        rejected = self.code("two\n")
+        fixed = self.code("three\n")
+        review, gate = self.evidence(fixed, fixed)
+        return (self.evidence(rejected, rejected)[0].replace("approved", "changes requested"),
+                review.replace("approved by reviewer", "findings fixed by builder"), gate)
+
+    def test_fixed_findings_require_opt_in_and_prior_blocker(self):
+        blocked, fixed, gate = self.fixed_findings()
+        for enabled in (False, True):
+            self.write(CONFIG, SETTINGS + f"accept_fixed_findings = {str(enabled).lower()}\n")
+            for previous in ([], [blocked], [blocked.replace("changes requested", "approved")]):
+                with self.subTest(enabled=enabled, previous=previous):
+                    self.write(f"work/{ACTIVE}", item(*previous, fixed, gate))
+                    self.stage()
+                    self.assertCloseNow(enabled and previous == [blocked])
+
+    def test_fixed_findings_default_off(self):
+        self.close("002-new", *self.fixed_findings(enabled=False))
+        self.assertRejects("latest Review: line is not an approval")
+
+    def test_fixed_findings_full_gate(self):
+        notes = self.fixed_findings()
+        self.write(f"work/{ACTIVE}", item(*notes))
+        self.stage()
+        self.assertCloseNow(True)
+        self.close("002-new", *notes)
+        self.assertPasses()
+
+    def test_fixed_findings_need_first_review_on_same_step(self):
+        blocked, fixed, gate = self.fixed_findings()
+        self.close("002-new", blocked + "\n- [x] Other step.\n  Notes:", fixed, gate)
+        self.assertRejects("missing first review")
+
+    def test_fixed_findings_stale(self):
+        blocked, fixed, _ = self.fixed_findings()
+        end = self.code("four\n")
+        self.close("002-new", blocked, fixed, self.evidence(end, end)[1])
+        self.assertRejects("review is stale")
+
+    def test_fixed_findings_need_gate(self):
+        blocked, fixed, _ = self.fixed_findings()
+        self.close("002-new", blocked, fixed)
+        stderr = self.assertRejects("has no Gate:")
+        self.assertNotIn("malformed", stderr)
+
+    def test_fixed_findings_boolean_only(self):
+        self.write(CONFIG, SETTINGS + "accept_fixed_findings = 1\n")
+        self.assertRejects("closeout.accept_fixed_findings must be a boolean")
+
     def test_gate_covered_active_item_warns_in_check_and_json(self) -> None:
         reviewed = self.code("two\n")
         gated = self.code("three\n")
@@ -430,6 +483,14 @@ class TestCloseoutEvidence(unittest.TestCase):
                 self.assertEqual("002-a.md" in cold[1], order != "R", cold)
                 self.assertEqual("gate is stale" in cold[1], order != "R", cold)
                 self.assertEqual("review is stale" in cold[1], "U" in order, cold)
+
+    def test_sibling_fixed_findings(self):
+        self.open_item("003-b")
+        blocked, fixed, gate = self.fixed_findings()
+        first = blocked.replace("changes requested", "approved")
+        self.close("003-b", first, gate, commit=False)
+        self.close("002-new", blocked, fixed, gate, commit=False)
+        self.assertPasses()
 
     def test_sibling_step_ranges(self):
         for name in ("002-a", "003-b", "004-c"):

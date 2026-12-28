@@ -4235,3 +4235,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | One code round and selective state-model review
 
 Owner decisions: [drain code fixes](../concepts/bc-ready-to-done/tests/pressure-code-round.md) normally land after first-round findings are fixed and checked. [Planning](../concepts/bc-draft-to-ready/tests/pressure-state-review.md) keeps the table but reserves its review step for changes to saved data with multiple writing programs or machines. Two axes that block in one round count once on the `Rounds:` line.
+
+## [2026-12-28] implement | Opt-in closeout after fixing review findings
+
+The work index accepts a ranged `findings fixed` record after a blocking review in the same step when configured. The driver records the corrected range instead of a landing note. Approval-only projects and full-gate requirements stay unchanged.

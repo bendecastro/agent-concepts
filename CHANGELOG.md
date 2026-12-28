@@ -11,6 +11,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Added
 
+- Projects can [opt in](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders) to closing an item after a blocking review, documented fixes and a passing full gate without recording a second review.
 - `bc-continue-work-sequence` continues the order of work saved in a project's `work/sequence.md`, only when you ask, and stops at the next break or the last step you agreed to. Its [install pack](docs/guides/install-packs.md#bc-continue-work-sequence) brings the skills it uses. Saved council commands need Pi. The project must first [turn on Sequence coordination](concepts/bc-setup-project/body/MIGRATIONS.md#sequence-coordination). Complete runs were tried on Pi only, with builds, breaks and a stand-in for the council.
 
 ### Changed
