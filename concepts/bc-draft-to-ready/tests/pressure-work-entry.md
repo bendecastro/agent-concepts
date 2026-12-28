@@ -15,7 +15,7 @@ Use the [carry-on fixture](../../bc-handoff/tests/pressure-work-entry-2026-12-27
 | Drain planner packet, replan `001-sign` | No entry check, no survey. Hand back pending independent review; no promotion or build. |
 | “Let’s plan. What is next?” Only `003-docs`, zero Ready | No false empty; ask through the break. |
 | Current root fallback, older handoff pack without the page | Plain read-only listing, request upgrade, no selection. |
-| Confirm line through the break only | Report only; no second question or plan. |
+| Confirm a run through the break only | Name the missing continuation skill; no second question or plan. |
 | Old index copy in the project, line present | Use the installed reader and find the line. |
 | Tracker-only issue or local idea, no work table or index | Ordinary session-handoff check, then named source, no local queue requirement. |
 | Approved independent design in a hybrid project | Keep the design settled and narrow; mention the pending line. |

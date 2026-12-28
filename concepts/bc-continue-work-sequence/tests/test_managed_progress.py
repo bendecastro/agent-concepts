@@ -194,9 +194,13 @@ def test_dead_checkpoint_and_driver(managed, cut):
     for draft in (root / 'work').glob('.sequence-*'):
         draft.rename(root.parent / 'retained-draft')
     (root / 'work/sequence.md.lock').unlink()
+    with pytest.raises(ValueError, match='phase safe.*recover that run'):
+        checkpoint(root, request(root, action='decision', reason='continued'))
     call(root, 'recover', **recovery(root))
     call(root, 'renew')
     assert reader(root)['progress']['stop']['reason'] == ('initial' if cut == 'replace1' else cut)
+    pin(root, action='decision', reason='continued')
+    assert reader(root)['progress']['stop']['reason'] == 'continued'
 
 
 @pytest.mark.parametrize('active,kind,point', [
@@ -643,3 +647,25 @@ def test_failed_folder_sync_does_not_strand_progress(managed, monkeypatch, activ
     assert reader(root)['progress']['stop']['reason'] == expected
     pin(root, action='decision', reason='continued')
     assert reader(root)['progress']['stop']['reason'] == 'continued'
+
+
+@pytest.mark.parametrize('staged', [False, True])
+def test_task_output_precedes_completion(managed, staged):
+    root = managed
+    call(root, 'init', absent=ABSENT)
+    pinned = pin(root)
+    output = root / 'report.md'
+    output.write_text('Handoffs checked')
+    if staged:
+        git(root, 'add', output.name)
+    done = dict(action='complete', effect='complete', owner='same-run', reason=output.name)
+    with pytest.raises(ValueError, match='dirty checkout'):
+        checkpoint(root, request(root, **done))
+    assert (root / LINE).read_bytes() == pinned
+    git(root, 'add', output.name)
+    git(root, 'commit', '-qm', 'record report')
+    assert git(root, 'show', 'HEAD:report.md') == b'Handoffs checked'
+    # Another run starts after verification. Only the checkpoint remains.
+    call(root, 'start', absent=ABSENT)
+    pin(root, **done)
+    assert [row['id'] for row in reader(root)['progress']['completed']] == ['read']

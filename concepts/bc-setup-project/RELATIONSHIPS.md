@@ -32,7 +32,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/scaffold.py](body/scaffold.py)
 
 - loads `bc-handoff` — required, when proposing indexed carry-on instructions.
-  work-entry.md owns read-only discovery and the single scope choice before selection.
+  work-entry.md owns read-only discovery and the single run choice before selection.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - hands off to `bc-idea-to-draft` — optional, when existing codebase with confirmed open GitHub issues and accepted issue triage.
@@ -118,7 +118,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-continue-work-sequence/CONCEPT.md](../bc-continue-work-sequence/CONCEPT.md#provenance)
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when checking indexed work authority.
-  Uses the installed Sequence policy reader before acting on indexed work.
+  Uses the installed policy reader and managed checkout inspection to match the run and manifest before acting.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md#establish-continuity)
 
 - incoming from [bc-council-audit-security](../bc-council-audit-security/RELATIONSHIPS.md): depends on this concept's contract — required, when filing into a work pipeline.

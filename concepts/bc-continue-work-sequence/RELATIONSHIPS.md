@@ -11,8 +11,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Preserves independent planning review, publication and planner closeout.
   Source: [body/SKILL.md](body/SKILL.md#batch-checks)
 
-- loads `bc-handoff` — required, when checking work without an explicit continuation request.
-  work-entry.md owns read-only discovery and the single scope choice before selection.
+- loads `bc-handoff` — required, when entering indexed work, including explicit continuation.
+  work-entry.md owns ordered discovery and the single run choice. Never repeat entry after handoff.
   Source: [body/SKILL.md](body/SKILL.md)
 
 - adapts `bc-prompting-agents` — required, when distinguishing a saved task from authority to act.
@@ -28,9 +28,11 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [CONCEPT.md](CONCEPT.md#provenance)
 
 - loads `bc-setup-project` — required, when checking indexed work authority.
-  Uses the installed Sequence policy reader before acting on indexed work.
+  Uses the installed policy reader and managed checkout inspection to match the run and manifest before acting.
   Source: [body/SKILL.md](body/SKILL.md#establish-continuity)
 
 ## Incoming
 
-None.
+- incoming from [bc-handoff](../bc-handoff/RELATIONSHIPS.md): hands off to this concept — optional, when the owner agrees to run the reviewed line.
+  Pass the exact answer and scope straight to continuity checks. Without the runner stop; order alone never starts a run.
+  Source: [bc-handoff/body/work-entry.md](../bc-handoff/body/work-entry.md#one-choice-for-order-and-scope)

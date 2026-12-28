@@ -4,10 +4,13 @@ test_status: partial # 2026-12-27 drain entry: settled recovery and old-reader c
 # 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (tests/pressure-checkout-status.md).
 # 2026-12-27: lost status after interrupted recovery, 1 of 1 dry run held with drain and setup, 0 of 1 blind; failed final and aged mutation, 1 of 1 per scenario in both arms (tests/pressure-checkout-recovery.md); managed checkpoints were disabled in that trial.
 # 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (tests/pressure-checkout-status.md).
+# 2026-12-28: one run per entry control and stated repeat; see ../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md.
 tested: 2026-12-28
 deployed: 2026-11-25
 ---
 # Concept: bc-ready-to-done
+
+[Drain entry trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md): the shared choice can hand off to continuation before a queue opens. An assigned delivery keeps its existing scope and recovery checks.
 
 [Sequence coordination](../bc-setup-project/body/work-data.md#sequence-coordination) gates indexed selection and recovery even without a saved line (384-one-machine-runs-the-line).
 

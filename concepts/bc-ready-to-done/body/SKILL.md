@@ -15,7 +15,7 @@ A child under a packet follows only that assignment. **Driver, including on resu
 - **No work index:** run its session-handoff check now, including `handoff_store.py list` even for an empty issue queue (fallback under [Preflight](#preflight--before-the-loop)).
 - **Indexed:** read the installed sibling's `work-entry.md` first and follow it in order, even for named work or zero Ready. If missing, follow the project's read-only fallback and request the current `bc-handoff` pack; without a safe fallback stop affected selection. Use the installed index reader that page names for item checks throughout the drain. Never infer blocker clearance from missing evidence.
 
-Read any existing manifest and [resume rules](resume.md) during discovery. Write nothing until scope is settled; keep listings in chat meanwhile. The entry choice isn't a routine driver decision. A confirmed line is a scope report, not a drain or a second launch question. A delivery already assigned by an explicit line run stays within that assignment. Why: choosing a queue first can hide the owner's next action.
+Read any existing manifest and [resume rules](resume.md) during discovery. Write nothing until scope is settled; keep listings in chat meanwhile. The entry choice isn't a routine driver decision. Follow the run result in `work-entry.md` instead of opening a queue. For a delivery it already assigned, recheck scope and eligibility there without another entry choice or handoff. Why: choosing a queue first can hide the owner's next action.
 
 ## Owner instructions and decisions
 

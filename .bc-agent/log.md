@@ -4195,3 +4195,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] test | Confirming an owner-only command
 
 [Host trials](../concepts/bc-continue-work-sequence/tests/guarded-invocation-results-2026-12-28.md): a chat answer alone started the skill on Codex, even when it differed from the saved line, and not on Pi. Loading the installed skill through a small script after agreement worked on both; it started nothing without agreement or on a changed line.
+
+## [2026-12-28] implement | Continue one authorized assignment
+
+[Entry and recovery trials](../concepts/bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md): a run answer reached the first pin, order alone did not. The caller matches the checkout run before acting. Commands remain blocked.

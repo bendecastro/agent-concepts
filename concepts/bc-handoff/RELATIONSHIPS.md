@@ -7,6 +7,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Outgoing
 
+- hands off to `bc-continue-work-sequence` — optional, when the owner agrees to run the reviewed line.
+  Pass the exact answer and scope straight to continuity checks. Without the runner stop; order alone never starts a run.
+  Source: [body/work-entry.md](body/work-entry.md#one-choice-for-order-and-scope)
+
 - depends on `bc-domain-modeling`'s contract — required, when glossary discovery in legacy projects.
   Legacy glossary discovery and rename proposals have one home in bc-domain-modeling.
   Source: [body/SKILL.md](body/SKILL.md)
@@ -37,8 +41,8 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
 
 ## Incoming
 
-- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when checking work without an explicit continuation request.
-  work-entry.md owns read-only discovery and the single scope choice before selection.
+- incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — required, when entering indexed work, including explicit continuation.
+  work-entry.md owns ordered discovery and the single run choice. Never repeat entry after handoff.
   Source: [bc-continue-work-sequence/body/SKILL.md](../bc-continue-work-sequence/body/SKILL.md)
 
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when choosing planning work outside a packet or an already selected continuation batch.
@@ -50,7 +54,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [bc-ready-to-done/body/SKILL.md](../bc-ready-to-done/body/SKILL.md)
 
 - incoming from [bc-setup-project](../bc-setup-project/RELATIONSHIPS.md): loads this concept — required, when proposing indexed carry-on instructions.
-  work-entry.md owns read-only discovery and the single scope choice before selection.
+  work-entry.md owns read-only discovery and the single run choice before selection.
   Source: [bc-setup-project/body/SKILL.md](../bc-setup-project/body/SKILL.md)
 
 - incoming from [bc-wiki-maintain](../bc-wiki-maintain/RELATIONSHIPS.md): depends on this concept's contract — required, when linting a project that holds session handoffs.

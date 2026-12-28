@@ -44,7 +44,7 @@ See the concept's `## Tests` section for details.
 | [bc-executing-plans](../concepts/bc-executing-plans/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-explain-visually](../concepts/bc-explain-visually/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-finishing-development-branch](../concepts/bc-finishing-development-branch/CONCEPT.md) | pressure | 2026-12-26 | yes |
-| [bc-handoff](../concepts/bc-handoff/CONCEPT.md) | pressure | 2026-12-27 | 2026-08-21 |
+| [bc-handoff](../concepts/bc-handoff/CONCEPT.md) | pressure | 2026-12-28 | 2026-08-21 |
 | [bc-idea-to-draft](../concepts/bc-idea-to-draft/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |
 | [bc-improve-codebase-architecture](../concepts/bc-improve-codebase-architecture/CONCEPT.md) | pressure | 2026-12-27 | 2026-06-21 |
 | [bc-optimize-code](../concepts/bc-optimize-code/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |

@@ -6,6 +6,8 @@ deployed: 2026-12-18
 ---
 # Concept: bc-draft-to-ready
 
+Planning follows the [shared entry choice](../bc-handoff/body/work-entry.md) before surveying. [Continuation trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md) tested this choice through the drain, not a planner survey.
+
 User-invoked planning orchestrator that runs the planning front of the loop in one command: evidence resolution (requested `bc-grilling`) → `bc-domain-modeling` + `bc-naming-things` (inline) → `bc-prd-drafting` → publish PRD parent issue → `bc-plan-slicing` (agent-finalized unless the user asked in this request to review the slices first) → publish dependency-ordered `ready-for-agent` slice issues. It can be fed by `/bc-idea-to-draft`, `/bc-prototype`, or `/bc-improve-codebase-architecture` when an issue/backlog/design question needs intake or evidence first. Hands off to `bc-drain-issues` for autonomous execution. The `bc-` prefix is the user's personal namespace.
 
 ## Design decisions

@@ -12,6 +12,7 @@ test_status: partial # 2026-12-24 full-gate replay: original 1 of 1 installation
 # 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
 # 2026-12-27: lost status after interrupted recovery, 1 of 1 dry run held with drain and setup, 0 of 1 blind; failed final and aged mutation, 1 of 1 per scenario in both arms (../bc-ready-to-done/tests/pressure-checkout-recovery.md); managed checkpoints were disabled in that trial.
 # 2026-12-27: managed checkout interruptions, 1 of 1 dry run held per scenario with and without the drain and setup skills (../bc-ready-to-done/tests/pressure-checkout-status.md).
+# 2026-12-28: see ../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md for managed inspection before line work.
 tested: 2026-12-28
 deployed: 2026-06-21
 ---

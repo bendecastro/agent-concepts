@@ -1,6 +1,7 @@
 ---
 test_kind: pressure
 test_status: pass
+# 2026-12-28: assignment recovery and entry controls, one run per cell or stated repeat (tests/pressure-continuation-2026-12-28.md).
 # 2026-12-28: saved progress outstanding, 1 of 1 dry run held per scenario with the skills, 0 of 1 blind (../bc-ready-to-done/tests/pressure-checkout-status.md).
 # 2026-12-27: authorized break and refusal on its copy held in 1 of 1 run (../bc-setup-project/tests/pressure-sequence-coordination.md).
 tested: 2026-12-28
@@ -16,7 +17,7 @@ Explicit continuation of indexed project tasks, named batches, investigations an
 
 Approved state model for `384-one-machine-runs-the-line`, [decision 0008](../../docs/decisions/0008-sequence-authority.md): the committed marker travels with a clone; checkout registration does not. The installed policy and index govern line saves, not a project-supplied reader.
 
-The entry model in `383-agents-ask-about-the-line` separates [discovery](../bc-handoff/body/work-entry.md) from an explicit continuation. A scope answer doesn't invoke the checkpoint helper.
+The entry model in `383-agents-ask-about-the-line` separates [discovery](../bc-handoff/body/work-entry.md) from an explicit continuation. The run model in `385-agents-run-the-line` sends an explicit run answer straight to continuity checks; order alone never invokes the helper. The caller must match the checkout run: permission to checkpoint is not permission to act.
 
 Owner Sequence interview and approved recovery model, 2026-12-20, item 306. Uses the [Sequence v1 contract](../bc-setup-project/body/work-data.md) and adapts the loading-versus-authorization and untrusted-input guidance from [Prompting Agents](../bc-prompting-agents/body/SKILL.md).
 
@@ -27,6 +28,8 @@ The installed reader validates result shape and bindings. The helper keeps repor
 The approved break model (item 382) keeps old notes readable. Guard consumption, not parsing: a completed break is history, and an unfinished one with text still needs a safe decision checkpoint. Neither a note nor its repair authorizes work.
 
 ## Tests
+
+[Entry and recovery trials](tests/pressure-continuation-2026-12-28.md): manual effects, unanswered scope, another live run, interruption and an edited suffix. Commands remain blocked.
 
 [Guarded invocation trial](tests/guarded-invocation-results-2026-12-28.md): a chat answer starts an owner-only skill on Codex, even when it differs from the saved line, and not on Pi; a script that returns the installed skill and the saved command’s arguments works on both.
 

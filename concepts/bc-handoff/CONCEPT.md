@@ -2,7 +2,8 @@
 test_kind: pressure
 test_status: partial # 2026-12-23 item 324, step 5: drains and planning call the check, U-drain 6/6, U-conflict 3/3, U-contradict, U-gone and U-away 2/2 (tests/pressure-entry-points-results-2026-12-23.md); minor known gap: K-builder 1/2, a launched builder mentions the store it leaves alone; 2026-12-23 item 324, step 3: writing, pickup, request check and unattended reads (tests/pressure-lifecycle-results-2026-12-23.md); U-conflict 1/2 there, 3/3 in step 5; 2026-12-23 item 324, step 2: store script table tests pass (tests/test_handoff_store.py) and its skill text got a reading check (tests/reading-check-store-script-2026-12-23.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-10: non-Git key and legacy pickup plus linked Git control PASS (tests/pressure-non-git-store-2026-12-10.md); 2026-12-08: other-machine transfer 3/3 vs blind 2/3 plus home controls (tests/pressure-other-computer-results.md); prior: work-item naming and role-based ledgers changed 2026-11-12; not yet pressure-tested; 2026-12-18 reading check: post-test edits are mechanical (tests/reading-check-post-test-edits-2026-12-18.md)
 # 2026-12-27: indexed carry-on trials and Git metadata caveat in tests/pressure-work-entry-2026-12-27.md.
-tested: 2026-12-27
+# 2026-12-28: one run per entry control and stated repeat; see ../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md.
+tested: 2026-12-28
 deployed: 2026-08-21
 ---
 # Concept: handoff
@@ -16,6 +17,8 @@ Model-invocable only to **offer**. The write itself always needs the
 user's word.
 
 ## Design decisions
+
+The [entry trials](../bc-continue-work-sequence/tests/pressure-continuation-2026-12-28.md) distinguish agreement to run from order alone. The optional runner receives the decision after discovery; without it entry stops.
 
 Indexed work selection uses [work entry](body/work-entry.md), not pickup. The scaffold’s root line supplies a plain listing without that page; vaults without an index keep the session-handoff check. The approved entry model (item `383-agents-ask-about-the-line`) puts discovery beside the store's read-only listing, already in planning and drain packs. The installed work index supplies roles, item evidence and the [Sequence snapshot](../bc-setup-project/body/work-data.md#optional-authored-run), not permission or checkout authority.
 
