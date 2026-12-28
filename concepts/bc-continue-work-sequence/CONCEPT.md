@@ -28,6 +28,8 @@ The approved break model (item 382) keeps old notes readable. Guard consumption,
 
 ## Tests
 
+[Guarded invocation trial](tests/guarded-invocation-results-2026-12-28.md): a chat answer starts an owner-only skill on Codex, even when it differs from the saved line, and not on Pi; a script that returns the installed skill and the saved command’s arguments works on both.
+
 [Enrollment, refresh, replica refusal and standalone checkpoints](../bc-setup-project/tests/pressure-sequence-coordination.md): paired trials on disposable copies.
 
 [Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): This checks discovery without the runner, not an explicit invocation or dispatch.

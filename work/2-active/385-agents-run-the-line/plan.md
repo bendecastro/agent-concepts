@@ -13,9 +13,11 @@ Plan driver: pi · anthropic/claude-opus-5-6
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: make saved order binding without a general launcher → one guarded handoff into existing skills and one checkpoint at a time
 Plan review: approved 2026-12-28 by bc-drain-reviewer (pi · anthropic/claude-opus-5-6:high), check of replan 2, no findings
-Rounds: 4 blocking reviews, 2 replans
+Rounds: 6 blocking reviews, 2 replans
 Held by: pi 01a2b7cd since 2026-12-28 04:05 UTC
 Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:high
 Who else runs this: a standalone package plans only its named drafts without dashboard receipts; an issue-only service with no line keeps its normal drain.
 
 ## Steps
@@ -28,9 +30,15 @@ Who else runs this: a standalone package plans only its named drafts without das
   Review: approved by bc-drain-reviewer 2026-12-28
   Gate: pass no code gate needed at 4af93c82 2026-12-28
 
-- [ ] **Find the guarded invocation path.** Blocked by: Review the state model. Stories 1–3. Run the [host trial](requirements.md#testing-decisions) with a harmless restricted skill then a constrained real council path and a one-item disposable delivery. Record resolution, tools, evidence and capability per intended host.
+- [x] **Find the guarded invocation path.** Blocked by: Review the state model. Stories 1–3. Run the [host trial](requirements.md#testing-decisions) with a harmless restricted skill then a constrained real council path and a one-item disposable delivery. Record resolution, tools, evidence and capability per intended host.
   Done when: each host has demonstrated guarded dispatch, a specific adapter to prove, or a named refusal. A checkpoint or dry run alone fails this test.
   Out of scope: changing global invocation flags, real owner work, privileged services or dashboard issuance.
+  Notes: Pi and Codex each have a specific adapter to prove; Claude Code and OpenCode stay refused until tried. Results: `concepts/bc-continue-work-sequence/tests/guarded-invocation-results-2026-12-28.md`.
+  Review: changes requested by bc-drain-reviewer 2026-12-28
+  Review: changes requested by bc-drain-reviewer 2026-12-28
+  Review: approved by bc-drain-reviewer (Spec) 2026-12-28
+  Review: approved by bc-drain-reviewer (Standards) 2026-12-28
+  Gate: pass lint and index check, evidence only, at 04540b2a 2026-12-28
 
 - [ ] **Continue and recover one assignment.** Blocked by: Review the state model, Find the guarded invocation path. Stories 1, 3, 6. Connect the entry result to explicit continuation. Implement the transition and effect rules for tasks, breaks, investigations and source-bound actions. Keep unproved action paths blocked.
   Done when: installed-reader/helper tests show exactly one first pin or stop, chat-only fallback when unwritable, one-way entry, current enrollment with full progress checks, protected recovery or named handoff, old acknowledgment for suffix edits mid-action or after effect, renewed review before affected dispatch, bound consent and no replay after interrupted effects, uncertain checkpoints or divergence. With an unrelated drain live in `safe`, a Plan-first and a Build-first line each get no pin, dispatch or stop save, and chat names that run and phase; the same drain starting after a Plan or task pin stops the commit and keeps the pin. A driver that died in `safe` is recovered before any checkpoint. A task’s own uncommitted output is committed or accounted for before `complete`.
