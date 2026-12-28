@@ -168,6 +168,7 @@ When it returns `READY_FOR_REVIEW`, the driver—not a model reviewer—must det
 - every acceptance-matrix row has evidence—on a rework round, carried-forward plus newly re-evidenced rows together, with the matrix→file map proving every row the fix touched was actually re-evidenced;
 - status, changed-file list, and diff are in scope;
 - targeted validation passed except for failures allowed by [baseline reconciliation](#reconcile-baseline-evidence); match claimed commands and results to execution evidence and reject an unrun check reported as run;
+- each sentence on a results page in the diff matches the runs it describes, above all "every", "each", "all" and "final", including text you edited yourself;
 - no files are staged and no unrelated files are present;
 - validation evidence and raw logs are outside the worktree.
 - the handoff contains the Test levels record from the `bc-tdd` skill (section Test levels): accept a block with non-empty L1, L2 and L3 lines, or a `Test levels: not applicable: <reason>` line with a non-empty reason when test-first does not apply. Reject a missing or empty record. The short form does not waive applicable checks; the truth of the level or applicability claims is the Spec reviewer's audit.

@@ -60,6 +60,7 @@ Before handoff:
 - include the Test levels record from the `bc-tdd` skill (section Test levels): non-empty L1, L2 and L3 lines when test-first applies, or `Test levels: not applicable: <reason>` otherwise. A full block remains valid. The short form does not replace targeted validation.
 - for each new test or changed assertion, list with your commands/results the break, its command and the test that failed on it: the failing run from before the code existed, if it failed for the reason in the test's name, otherwise a break of that rule in a disposable copy. No new test and no changed assertion, nothing to list. Why: a test that passes whatever the code does otherwise surfaces only at review and costs a rework round.
 - write any status line or log entry that summarizes test results (for example a concept's `test_status` or a `.bc-agent/log.md` line) last, copying each count from the results table and naming its unit ("2 of 3 runs", "5 of 5 checks in one run"), even when the packet supplies a draft. Why: summaries written ahead of their table claimed more than it showed in 4 of 10 items of one drain.
+- once a results page is written, take its sentences one by one and check each against the logs of the runs it describes, not against a run list or your own table, above all "every", "each", "all" and "final"; correct any that says more than the runs show. Why: in one drain, about 16 of 55 blocking reviews found a results page claiming more than its trials showed.
 
 Return:
 

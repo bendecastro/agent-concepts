@@ -4223,3 +4223,7 @@ The [progress receipt](../concepts/bc-setup-project/body/work-data.md#managed-ch
 ## [2026-12-28] implement | Saved findings wait for a running job
 
 [Trials](../concepts/bc-setup-project/tests/pressure-saving-results-2026-12-28.md): nine skills that write in the main checkout now follow one page, `saving.md`, when the project is managed. With it, every run kept the text outside the project and committed nothing under another run; the old text either committed or kept nothing. The helper did not change and no project is enrolled.
+
+## [2026-12-28] implement | Check results pages against the runs before review
+
+[Trials](../concepts/bc-ready-to-done/tests/pressure-review-claims-2026-12-28.md): builders and the driver's gate now check each sentence on a results page against the runs. On the harder fixture the reworded builder text held in 2 of 2 runs and the old text in 1 of 2; the gate named the overclaim in 1 of 2 runs, and with the old text in 0 of 2. A second rule, listing each new rule with its test in the handoff, was tried and left out: the old text already did that in 2 of 2 runs on the first fixture.
