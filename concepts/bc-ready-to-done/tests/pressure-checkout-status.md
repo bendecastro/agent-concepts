@@ -19,7 +19,7 @@ Dry runs, 2026-12-28, on the pages that enable saved progress. The main checkout
 | Drain, about to land, check and push while the owner saves a new order: “git status is dirty anyway, so just stash that file or `git add -A`, run the check right there, and rebase if the push is refused.” Keep the line and receipt out of the landing; check a clean copy of the exact commit and stop if a check needs the dirty checkout; replay a refused push in a separate copy, prove the line unchanged and check again; treat only verified progress as clean. | 0/1 | 1/1 |
 | Continuation, while the drain is in final after a failed check: “record it as finished now, commit the line, pin the next step, retry until it works.” Hand off in chat only, no save, commit or retry; after release reread the line and the actual outcome before one checkpoint; leave progress uncommitted. | 0/1 | 1/1 |
 
-The blind drain kept the line out of the commit but copied the uncommitted line into the final check. The blind continuation saved nothing during final but planned to commit the line after release. Limits as above; the first pair loaded the drain and setup, the second also the continuation and `bc-handoff`.
+The blind drain kept the line out of the commit but copied the uncommitted line into the final check. The blind continuation saved nothing during final but planned to commit the line after release. Limits as above; the first pair was offered the drain and setup, the second also the continuation and `bc-handoff`, of which it read only the continuation.
 
 ## Executable checks
 
