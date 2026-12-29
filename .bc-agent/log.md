@@ -4267,3 +4267,7 @@ Draft 388-one-command-clears-landed-drain-copies separates a project inventory f
 ## [2026-12-29] plan | Decide the second-view trial from finished plans
 
 Draft 391-decide-the-second-view-trial records how to choose and assess the first five plans. The trial is still open; no verdict or change to the planning skill.
+
+## [2026-12-29] plan | Link closeout checks to ticks and earlier reviews
+
+Draft 389-closing-cannot-skip-the-gate-with-a-late-review-start records the owner’s attribution rule. Review found that reopening an item could hide an earlier tick. The checker is unchanged.
