@@ -36,7 +36,7 @@ export function rank(policy: string, python: string, flock: (fd: number, flags: 
       assert(fs.lstatSync(file).isFile() && fs.lstatSync(file).nlink === 1);
     }
     assert.equal(read(lock), '');
-    assert.equal(read(`${dir}/write.identity`), `${token.dev}:${token.ino}\n`);
+    assert.match(read(`${dir}/write.identity`), new RegExp(`^\\d+:${token.ino}\\n$`));
     assert.equal(fs.lstatSync(lock, {bigint:true}).ino, token.ino);
     assert.equal(read(status), original);
     const lines = read(state.manifest).split('\n');

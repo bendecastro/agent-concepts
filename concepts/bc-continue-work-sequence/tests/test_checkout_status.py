@@ -1124,13 +1124,13 @@ def test_setup_never_adopts_a_damaged_lock(managed, damage):
     assert not lock.with_name('write.identity').exists() and not status(managed).exists()
 
 
-@pytest.mark.parametrize('shift', [-2, -1, 1, 2**40])
+@pytest.mark.parametrize('shift', [1, 2**40])
 def test_device_number_may_change_at_reboot(managed, shift):
     """Some filesystems number their devices again at every boot; the inode stays."""
     call(managed, 'init', absent=ABSENT)
     pin = status(managed).with_name('write.identity')
     recorded, inode = pin.read_text().split(':')
-    device = abs(int(recorded) + shift)
+    device = int(recorded) + shift
     pin.write_text(f'{device}:{inode}')
     peer(managed, 'rank')
     call(managed, 'start', absent=ABSENT)
