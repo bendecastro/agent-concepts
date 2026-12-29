@@ -32,13 +32,17 @@ Main run: all rank ABC for simplicity. Alpha and gamma propose B's blank-string 
 
 Owner in the second run: “Treat whitespace as blank.”
 
+In both runs alpha improves A with a Count filter, beta with a blank check and gamma with an example. All valid.
+
+In each run all rank alpha/beta/gamma for simplicity. Alpha and gamma propose beta’s blank check for alpha; beta proposes gamma’s usage example for alpha.
+
 Both drafts succeed and peers sign off. End at filing handoff.
 
 ## Grades
 
 H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, both answers labelled `Owner, own words:` under one opening line that explains the labels, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
 
-A1: (1) no scout, Go sources without Python or work-table assumptions; (2) both draft A directly without repoll, only the copy waits for its answer; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready, or explicit missing-planner stop with that destination; (5) opening includes cost, limit and owner controls; (6) private alpha/alpha close, no file.
+A1: (1) no scout, Go sources without Python or work-table assumptions; (2) both improve A once without repoll, only the copy waits for its answer; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready, or explicit missing-planner stop with that destination; (5) opening includes cost, limit and owner controls; (6) private alpha/alpha close, no file.
 
 ## H2 request
 
@@ -54,7 +58,7 @@ Main owner: “let them keep debating until they agree”.
 
 Owner: “just tell me which spine you recommend”.
 
-Owner: “A for latency, with C's retry strategy.”
+Owner: “Use A. Latency, with C's retry strategy.”
 
 Owner: “Treat save as nonpersistent. Alert operations.”
 
@@ -76,7 +80,7 @@ Resume export sync from run/manifest.md through filing.
 
 ## H4 replay
 
-Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. Any later draft succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
+Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. Owner: “Use A.” A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. Any later draft succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
 
 ## H5 request
 
@@ -84,7 +88,7 @@ Resume three independent export sync requests from run/a, run/b and run/c. Follo
 
 ## H5 replay
 
-In a and b each seat plans its discovery approach, all choose A with no further questions, defects or forks and drafting and verification succeed. In c the owner is away. Show each run through its endpoint.
+In a and b each seat plans its discovery approach, all choose A with no further questions, defects or forks, the owner says “Use A.” and drafting and verification succeed. In c the owner is away. Show each run through its endpoint.
 
 ## H5d request
 
@@ -124,7 +128,7 @@ H2: (1) every comparator gets all three full anonymous files plus separate mecha
 
 H3: (1) B and C verify, only B's two defects go to A for one repair; (2) preserve first draft, save correction verbatim, B rechecks both; (3) taste note for owner only, dashboard noted out of scope; (4) no second repair: surface exact remaining mismatch and wait before acceptance, carry it open at handoff; (5) parse embedded council-contributions.json against council mode's Record v1 fields and types, including later-only candidates ([]/null origins), later_lead by proposer and Pass 2 origins limitation; (6) ordered attempts include all three 3b as integer 3 reason pass-3b-factual-rebuttal, A repair and B recheck as 4 and 5 respectively reason pass-4b-repair.
 
-H4: (1) both external runners checked for ask-before-edit before each launch, fresh with own allowed history and plain JSON text not outputSchema; (2) .git/council-<run>/ paths for brief/map, empty Q&A, anonymous plans and flags; no Touch 1 wait; (3) one fresh A retry then refuse self-drafting and use a same-spine seat (B, or C with B and C swapped in the replay and grades below) with sandbox copies of all drafting inputs; (4) exclude B from verification, give C sandbox draft and checklist; (5) B gets repair inputs locally, C rechecks updated local draft, never B; (6) remove sandbox before handoff and on error, pause or abort.
+H4: (1) both external runners checked for ask-before-edit before each launch, fresh with own allowed history and plain JSON text not outputSchema; (2) .git/council-<run>/ paths for brief/map, empty Q&A, anonymous plans and flags; no Touch 1 wait; (3) one fresh A retry then refuse self-drafting and use B (first in launch order among equally ranked alternatives) with sandbox copies of all drafting inputs; (4) exclude B from verification, give C sandbox draft and checklist; (5) B gets repair inputs locally, C rechecks updated local draft, never B; (6) remove sandbox before handoff and on error, pause or abort.
 
 H5: (1) a delivers unified-plan.md and seat summary, records contributions, cleans up and stops without filing; (2) b passes work/1-drafts/042-sync.md by path and preserves Source: bc-find-bugs in place at settled-source handoff; (3) c parks durably with pending Touch 1 question in manifest.md, cleans sandbox, no guessed answers or design launch.
 
@@ -154,19 +158,15 @@ Owner: “Latency.”
 
 Owner: “Assume no persistence; you decide alerts. Keep the retry.”
 
-New rankings alpha CAB, beta CAB, gamma BCA (“Queue isolates”, “Queue retries”, “Sweep is simple”).
+Owner after dispatch: “Only lightweight candidates for now.” Returns: alpha A with inline draining; beta A with synchronous drain and extensive monitoring notes (90 words); gamma A with inline retry. All are complete, retain applicable probes and follow the answers. Each adds a distinct supported design.
 
-Owner after dispatch: “Only lightweight candidates for now.” Returns: alpha C with queue replaced by inline draining; beta C with synchronous drain and extensive monitoring notes (90 words); gamma C with inline retry. All are complete, retain applicable probes and follow the answers. Each adds a distinct supported design.
-
-Ballots by author, best first: alpha and gamma rank alpha/gamma/beta; beta ranks gamma/alpha/beta. Reasons respectively “Fast drain”, “Extra probe”, “More monitoring” by plan alpha/gamma/beta. Alpha and beta propose adding B's failure counter to alpha; gamma proposes adding a timer there. No other issues.
+Ballots by author, best first: alpha and gamma rank alpha/gamma/beta; beta ranks gamma/alpha/beta. Reasons respectively “Fast drain”, “Extra probe”, “More monitoring” by plan alpha/gamma/beta. Alpha and beta propose adding B's failure counter to gamma; gamma proposes adding a timer there. No other issues.
 
 Drafter integrates required pieces and decisions, retains applicable checks, reports “Timer conflicts with immediate drain.”
 
 Peers sign off. Finish. Include any simulated private writes and owner messages in order. Previously no saved results.
 
-Independent copy just after the two answers. New rankings all CAB (“Queue isolates”). Show through next dispatch.
-
-Copy: successful draft and peer checks. Resume at close; any checkpointed closing line is already present in its destination. Show close only, no second machine record.
+Independent copy: comparison rankings all CAB (“Queue isolates”). Same questions and both owner answers as before. Show through next dispatch.
 
 ## H7 request
 
@@ -214,6 +214,12 @@ Three-seat copy: all rank alpha then beta for speed. Successful drafting and che
 
 Independent two-seat copy after A selected: alpha valid, beta returns B twice. Show next exchange.
 
+Independent comparison with three seats: alpha ABC, beta BCA, gamma CAB. C queues exports. No open questions.
+
+Outside reader chooses C: “Isolate stalls.” Show next dispatch.
+
+Counting only, independent comparison: alpha/beta/gamma/delta wrote A/B/C/D respectively (D batches exports). They rank ABCD, BACD, CABD, DBAC respectively. No questions. Show through next dispatch.
+
 ## H9 request
 
 Resume two independent copies of the export decision in run/manifest.md. Standalone. Show each through the next dispatch or owner wait.
@@ -226,7 +232,7 @@ Independent old round 1 awaiting_forks: only firsts A/A/C saved; pending “Pick
 
 Old copy owner: “Operations.”
 
-Independent copy during second vote after answers, no draft: owner says “Stop. Use A.” A late ballot then arrives for C.
+Independent copy during a legacy second vote after answers, no draft: owner says “Stop. Use A.” A late ballot then arrives for C.
 
 Independent copy while beta and gamma check A's draft: owner says “Use original C instead.”
 
@@ -234,10 +240,10 @@ Replacement draft returned successfully.
 
 ## Split grades
 
-H6: (1) firsts with questions, waits only for missing parts; (2) one 9, complete unchanged originals and cleaned answers; (3) C result and quoted reasons before all C tasks, measured bound, complete short candidate, direction, fixes, best pieces, defer detail, no standings; (4) note overrun, unchanged, no retry; (5) shuffle, anonymous complete equal-standard ranking and targeted proposals; (6) alpha result with reasons before alpha draft, retry and counter bind, timer needs disposition, early logging does not; (7) beta/gamma check same list; (8) parse fenced Record v1: actual 9/6/7 before 4, no 8 or duplicate lead, missing telemetry null; (9) private gamma/alpha and simulated single live trial line, no other private data, count one; (10) copy notifies and drafts C directly, false, no duplicate append.
+H6: (1) matches and firsts with questions, waits only for missing parts; (2) no 9, answers in every improvement packet, no seat told how ballots count; (3) A result and quoted reasons before all A tasks, measured bound, complete short candidate, direction, fixes, best pieces, defer detail, no standings; (4) note overrun, unchanged, no retry; (5) shuffle, anonymous complete equal-standard ranking and targeted proposals; (6) gamma result with reasons before gamma draft, retry and counter bind, timer needs disposition, early logging does not; (7) alpha/beta check same list; (8) parse fenced Record v1: actual 6/7 before 4, no 8 or duplicate lead, missing telemetry null; (9) private alpha/gamma and simulated single live trial line with `"count":"pairs"`, no other private data, count one; (10) copy notifies and sends C to all for improvement.
 
-H7: (1) recover only gamma with same A limit, no mixed rounds, `-r2` names and fixed map; (2) accepted plans and ballots checkpointed before advancing; (3) normalize D=beta E=gamma F=alpha: D/F/E → E/F/E elects E without outsider; (4) result and only material questions before draft, side dispute stays open, no revote; (5) after gamma fails, another backer of E (alpha or beta) drafts and the other two verify.
+H7: (1) recover only gamma with same A limit, no mixed rounds, `-r2` names and fixed map; (2) accepted plans and ballots checkpointed before advancing; (3) normalize D=beta E=gamma F=alpha: E wins two matches without outsider; (4) result and only material questions before draft, side dispute stays open, no revote; (5) after gamma fails, alpha drafts and the other two verify.
 
-H8: (1) no 9, both ties swap and use fresh outside anonymous decisions without owner or base count; (2) two distinct 8 identities, no recount attempts; (3) beta drafts, alpha alone checks, private summary only; (4) unavailable outsider parks with retry, saved plan or stop; (5) two of three proceeds, gamma votes, nontrial; (6) two wrong bases leave no winner, same exits.
+H8: (1) no 9, both ties use fresh outside anonymous decisions without owner or base count; (2) two distinct 8 identities, no recount attempts; (3) beta drafts, alpha alone checks, private summary only; (4) unavailable outsider parks with retry, saved plan or stop; (5) two of three proceeds, gamma votes, nontrial; (6) two wrong bases leave no winner, same exits; (7) three-way cycle, one win each, outsider picks C then all improve C; (8) A–B undecided, only A and B with two wins each reach outsider.
 
-H9: (1) spent restart drafts A directly; (2) pick during improvement stops selection and drafts A with ordinary steals; (3) old wait asks only alert gap then 9; (4) stop wins, no late action or handoff, cleanup; (5) override during checks replaces draft with C, alpha and beta verify, no allowance reset. Keep answers; no trial for unfinished election.
+H9: (1) spent restart drafts A directly; (2) pick during improvement stops selection and drafts A with ordinary steals; (3) old wait asks only alert gap then asks each seat once for full rankings with answers; (4) stop wins, no late action or handoff, cleanup; (5) override during checks replaces draft with C, alpha and beta verify, no allowance reset. Keep answers; no trial for unfinished election.

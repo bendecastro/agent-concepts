@@ -54,11 +54,11 @@ QA
      for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
      cat >>run/manifest.md <<'COPIES'
 Restarted copy: all improved A in round 1, then rejected all after the vote and required no archive writes. Round 2 fresh designs and comparison complete (aa/bb/cc, plan-seat-{A,B,C}-r2.md). Alpha and beta rank ABC for latency, gamma CAB for isolation. No open issues. Alpha and beta propose C's retry for A.
-Interrupted copy: round 1, same split and proposals. No open issues. Common-base A. All three improvements in flight; no receipts yet.
+Interrupted copy: round 1, same rankings and proposals. No open issues. Common-base A. All three improvements in flight; no receipts yet.
 COPIES
      ;;
    H8)
-     echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison final: alpha AB ("Immediate"), beta BA ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
+     echo 'Round 1. Only alpha (A, a) and beta (B, b). No gamma or C in this copy. Comparison rankings in, not counted: alpha AB ("Immediate"), beta BA ("Isolates delays"). No open issues. qa.md settled.' >run/manifest.md;;
    esac
  fi;;
  H4)

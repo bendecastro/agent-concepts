@@ -8,7 +8,6 @@ Invalid, empty, failed or timed out: one fresh retry per seat per phase, not ano
 
 Once Touch 2 is settled, count the comparison rankings, using 3b's where it ran. Hold no second vote: the owner's answers go into the improvement packets.
 
-
 In voting and improvement packets send opening, map/evidence, cleaned Q&A and decisions. Hide authors, seat labels, raw replies, ballots, standings, revealing reasons, private filenames and keys.
 
 ## Count either slate
