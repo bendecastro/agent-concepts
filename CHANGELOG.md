@@ -18,6 +18,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 - `bc-ready-to-done` now defaults to one code review round. After a blocking review, fix each finding test-first, rerun affected tests and the gate, then land. Review again for a redesign or risk of losing or overwriting owner data.
 - `bc-code-review` counts two axes that block in the same round as one blocking review on the `Rounds:` line.
+- `bc-draft-to-ready` can ask one other agent for its own approach before a plan's details are written. Ask for a second view, or switch it on in a private overlay. It is off by default and approves nothing.
 - `bc-draft-to-ready` puts a state-model review before building only for changes to saved data written by multiple programs or machines. Other items cover risky cases in build tests. The table trigger is unchanged.
 
 - Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints can keep verified progress unstaged while gates check a clean copy of the commit.
