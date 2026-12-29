@@ -13,6 +13,10 @@ Planned by: pi · anthropic/claude-opus-5-6
 Weight: a different approach while changing it is still cheap → one page read only when asked for or switched on, one extra agent run, no new role, approval or tracker
 State model: none, instruction text only; the trial is counted from a line in each plan
 Plan review: none: small text change the owner chose from three options; its diff gets an independent review
+Rounds: 1 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · anthropic/claude-opus-5-6
+Reviewed by: pi · openai-codex/gpt-6.3-astra:high
 Who else runs this: a solo web project in a harness without subagents — skips it and says so; a team service with models from one maker — uses a fresh agent there and records `same maker`.
 
 ## Decisions

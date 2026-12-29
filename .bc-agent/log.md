@@ -4251,3 +4251,7 @@ Owner decisions: no seat judges its own plan, every council improves the winning
 ## [2026-12-29] implement | Council plan votes exclude authors from each match
 
 Count the comparison once and improve even unanimous winners. Restart the private trial with paired counts only. Dry runs covered ties, overrides and legacy recovery; H9 and A1 needed explicit replay author maps.
+
+## [2026-12-29] implement | A second view of a plan before its details
+
+`bc-draft-to-ready` can ask one agent from another maker for its own approach while the plan is half a page (item 390). Off by default; a private overlay switches it on for five plans, then draft 391 decides. Lesson: "if this overlay exists, it switches the step on" was read in 1 of 6 runs; telling the planner to read the file before drafting gave 5 of 6.
