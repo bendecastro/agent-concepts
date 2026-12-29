@@ -51,7 +51,7 @@ Agent choices:
 
 ## Outcome
 
-Landed 2026-12-29 as `12119ca1` to `6a6fd371`. Full gate on `9e6f4af9`: all four pieces passed.
+Landed 2026-12-29 as `12119ca1` to `6a6fd371`. Full gate on `9e6f4af9`: 3,417 passed, 18 skipped.
 
 - Planning reads the switch before drafting. When it is on, one read-only agent from another maker writes its own approach, then gives at most three suggestions. The planner decides, tells the user about any cut to something they asked for, and records one line.
 - The private overlay switches it on for the owner's next five larger plans; `391-decide-the-second-view-trial` decides after that.
