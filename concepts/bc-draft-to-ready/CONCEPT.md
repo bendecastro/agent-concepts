@@ -14,6 +14,8 @@ User-invoked planning orchestrator that runs the planning front of the loop in o
 
 ## Design decisions
 
+2026-12-29 · The owner chose an early [second view](body/second-view.md) because reviews judge correctness, not size or direction. In council runs, a promise nobody questioned kept producing faults. The step is off by default; a request or a private overlay switches it on.
+
 2026-12-28 · `385-agents-run-the-line`: [Named drafts from the line](body/SKILL.md#named-drafts-from-the-line) stop at the first draft that cannot go ahead. The away rule moves on to the next item, which is right for picks but breaks an order the owner wrote. [Check the checkout before writing](body/SKILL.md#check-the-checkout-before-writing) covers every planner on a managed checkout: entry inspects once, and another run can start while the plan is written. The planner's own changes make `inspect` refuse, so it reads the phase in the refusal rather than the exit code. [Trials](tests/pressure-named-drafts-2026-12-28.md).
 
 [Edge check](RELATIONSHIPS.md): `bc-continue-work-sequence` now passes the ordered names; `bc-handoff` carries the same checkout sentence for ordinary carry-on. A drain's planning child still follows its packet, and the drain keeps its own checkout protocol. Filing and review skills that load this one get the check through it. Skills that only file drafts, ideas or reports in the main checkout do not pass entry and are unchanged.
@@ -165,6 +167,8 @@ User-invoked planning orchestrator that runs the planning front of the loop in o
 - Owner decision 2026-11-24: every filed item gets the `bc-draft-to-ready` treatment before it starts (filing-time handoff, pickup rule and `Planned:` provenance).
 
 ## Tests
+
+- [Second view before requirements](tests/pressure-second-view.md): paired dry runs and a default-off check; the first real dispatch is the live test.
 
 - [Planning entry](tests/pressure-work-entry.md): [results and limits](tests/pressure-work-entry-results-2026-12-27.md).
 
