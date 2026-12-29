@@ -4247,3 +4247,7 @@ After a reboot, btrfs gave `/home` another device number, so the pinned `device:
 ## [2026-12-29] plan | Council votes by matches between plans; every council improves the winner
 
 Owner decisions: no seat judges its own plan, every council improves the winning plan before drafting, no second vote on the originals, and the improve-round trial restarts at zero. Item 381 is ready; draft 378 waits for it.
+
+## [2026-12-29] implement | Council plan votes exclude authors from each match
+
+Count the comparison once and improve even unanimous winners. Restart the private trial with paired counts only. Dry runs covered ties, overrides and legacy recovery; H9 and A1 needed explicit replay author maps.

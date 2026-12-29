@@ -144,7 +144,7 @@ Change `tests/scenarios.md` and, where named, `tests/fixtures.sh`. Keep dated re
 
 ## Steps
 
-- [ ] **Count by matches and always improve the winner**
+- [x] **Count by matches and always improve the winner**
   - Blocked by: nothing. Stories: 1–3.
   - Done when the replacements above are in place; a trace of every state-model row against the new text finds one winner, one round and one writer; H6, H8, H9 and A1 have a recorded grade per numbered check from their artifacts, with H6 also run blind without the skill; H2, H4, H5 and H7 have a reading check; relationship views, status, index and log are regenerated; and `python3 scripts/lint.py` passes.
   - Out of scope: other council skills, more judges per match, a counting script, live councils, changing the trial's three-round rule, and releasing.

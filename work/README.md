@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [381-count-council-votes-without-self-judging](2-active/381-count-council-votes-without-self-judging.md) | active | — | 378-decide-the-council-improve-round-trial | seats often put their own plan first, so a self-vote can decide which plan wins. | 0/1 |
+| 1 | [381-count-council-votes-without-self-judging](2-active/381-count-council-votes-without-self-judging.md) | active | — | 378-decide-the-council-improve-round-trial | seats often put their own plan first, so a self-vote can decide which plan wins. | 1/1 |
 | 2 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | the closing check decides whether an item changed code only from where its latest review record starts, so a range that starts after the code changes closes th… | 0/1 |
 | 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [381-count-council-votes-without-self-judging](2-active/381-count-council-votes-without-self-judging.md) | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
 | 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
