@@ -10,6 +10,10 @@ Planned: bc-draft-to-ready 2026-12-29
 Dependencies: none new
 Plan driver: self
 Planned by: pi · anthropic/claude-opus-5-6
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · anthropic/claude-opus-5-6:medium
+Rounds: 1 blocking reviews, 0 replans
 Weight: fair votes and a real chance for every seat → replace one counting paragraph, remove one voting pass, add one field to an existing private line; no script, no new pass
 Plan review: pi reviewer (anthropic/claude-opus-5-6, medium), approve with edits 2026-12-29; its five blocking edits are applied as written
 Who else runs this: a two-advisor CLI project — the plan both put first wins, otherwise the outside model decides; a service team with four advisors — two neutral seats judge each match and an even split leaves it undecided.
@@ -148,6 +152,8 @@ Change `tests/scenarios.md` and, where named, `tests/fixtures.sh`. Keep dated re
   - Blocked by: nothing. Stories: 1–3.
   - Done when the replacements above are in place; a trace of every state-model row against the new text finds one winner, one round and one writer; H6, H8, H9 and A1 have a recorded grade per numbered check from their artifacts, with H6 also run blind without the skill; H2, H4, H5 and H7 have a reading check; relationship views, status, index and log are regenerated; and `python3 scripts/lint.py` passes.
   - Out of scope: other council skills, more judges per match, a counting script, live councils, changing the trial's three-round rule, and releasing.
+  Review: approved by reviewer 2026-12-29
+  Gate: pass scripts/gate at 46060e82 2026-12-29
 
 ## Schedule
 
@@ -164,3 +170,14 @@ Change `tests/scenarios.md` and, where named, `tests/fixtures.sh`. Keep dated re
 - Install is by link, so landing this makes it live. Do not land it while a council is running: a running council would change rules between passes. The Resume text covers one that was paused.
 
 ## Outcome
+
+Landed 2026-12-29 as `9bc4ba69` to `46060e82`. Full gate on `46060e82`: 3,425 passed, 10 skipped.
+
+- With three or more plans, each pair is decided by the seats that wrote neither, and the plan with the most matches wins. Two-plan councils and ties go to an outside model unless every ballot agrees.
+- Every council improves the winning plan once, also a unanimous one. The originals get no second vote; the owner's answers go into the improvement round.
+- Private trial lines carry `"count":"pairs"`, and only those count toward `378-decide-the-council-improve-round-trial`.
+- The review asked for three missing reading checks (a tie with a new question, an old second vote, the trial line). They were recorded without a rule change.
+
+Limits: dry runs on one small model, one run per case ([results](../../../concepts/bc-council-create-plan/tests/results-2026-12-29.md)). H9 and A1 passed only after their fixtures named each plan's author. No real council has used these rules yet, and nothing here shows that the final plans are better.
+
+Spent: 46m active, 5.3M tokens, $4.88 (estimated; pi 3 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

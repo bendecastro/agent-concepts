@@ -90,7 +90,6 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 384-one-machine-runs-the-line
 6. 385-agents-run-the-line
 6. 387-saved-findings-wait-for-a-running-job
-6. 381-count-council-votes-without-self-judging
 6. 389-closing-cannot-skip-the-gate-with-a-late-review-start
 6. 378-decide-the-council-improve-round-trial
 6. 386-run-limit-follows-the-work
