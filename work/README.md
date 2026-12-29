@@ -25,10 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | the closing check decides whether an item changed code only from where its latest review record starts, so a range that starts after the code changes closes th… | 0/1 |
-| 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
-| 3 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
-| 4 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies.md) | draft | — | — | finished drains leave their worktrees on disk, because the helper that proves a copy has landed handles one copy per call. | 0/1 |
+| 1 | [390-a-second-view-before-the-details](2-active/390-a-second-view-before-the-details.md) | active | — | 391-decide-the-second-view-trial | plan reviews ask whether a plan is right, not whether it should be simpler or different, and by then the plan is too long to change cheaply. | 0/2 |
+| 2 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | the closing check decides whether an item changed code only from where its latest review record starts, so a range that starts after the code changes closes th… | 0/1 |
+| 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
+| 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
+| 5 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies.md) | draft | — | — | finished drains leave their worktrees on disk, because the helper that proves a copy has landed handles one copy per call. | 0/1 |
+| 6 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | [390-a-second-view-before-the-details](2-active/390-a-second-view-before-the-details.md) | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | — |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
