@@ -95,6 +95,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 378-decide-the-council-improve-round-trial
 6. 386-run-limit-follows-the-work
 6. 388-one-command-clears-landed-drain-copies
+6. 392-the-owner-approves-the-winning-plan-before-the-draft
 6. 391-decide-the-second-view-trial
 6. 380-recommend-every-strong-finding
 6. 370-models-of-event-orders-can-fail
