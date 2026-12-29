@@ -13,8 +13,6 @@ Skip it, and record why (step 4), when you cannot launch an agent, or when sever
    3. Leave faults in the details to the later plan review. Leave settled decisions alone unless evidence contradicts one.
    ```
 
-3. **Decide each suggestion yourself:** take it, or give one line on why not. One that would remove or change something the user asked for is not yours to take: keep what they asked for, and tell them the suggestion in your reply with what it would save, so they can choose it. Do not send the result back for another opinion. Why: a second round turns advice into one more approval, and an idea you turn down silently is a choice the user never got.
+3. **Decide each suggestion yourself:** take it, or give one line on why not. One that would remove or change something the user asked for is not yours to take: keep what they asked for, and tell them the suggestion in your reply (in the run report if they are away) with what it would save, so they can choose it. Do not send the result back for another opinion. Why: a second round turns advice into one more approval, and an idea you turn down silently is a choice the user never got.
 
 4. **Record one line** in the plan's Notes, or in the PRD when there is no work item: `Second view: <model> · <taken> of <offered> taken · <what changed in the plan because of it, or nothing>`. Add `same maker` when no other was available. If you skipped it: `Second view: skipped, <reason>`.
-
-When replanning after two blocking reviews, start from the stopped design and ask first what could be dropped.
