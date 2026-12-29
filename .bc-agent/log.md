@@ -4255,3 +4255,7 @@ Count the comparison once and improve even unanimous winners. Restart the privat
 ## [2026-12-29] implement | A second view of a plan before its details
 
 `bc-draft-to-ready` can ask one agent from another maker for its own approach while the plan is half a page (item 390). Off by default; a private overlay switches it on for five plans, then draft 391 decides. Lesson: "if this overlay exists, it switches the step on" was read in 1 of 6 runs; telling the planner to read the file before drafting gave 5 of 6.
+
+## [2026-12-29] plan | Size the drain limit from open steps
+
+Draft 386-run-limit-follows-the-work defines counted launches and a fixed starting limit. Independent review held promotion on explicit owner increases and recovery coverage.

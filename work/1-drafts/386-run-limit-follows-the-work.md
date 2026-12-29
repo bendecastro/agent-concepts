@@ -1,28 +1,80 @@
 # A drain's run limit follows the size of the job
 
-Why: the default limit of 20 runs stopped a healthy drain partway through. It had ten items and about 40 build steps left, and nothing was running away. The skill also doesn't say what counts as a run, so the driver had to guess.
-Done when: at the start a drain sets its limit from the number of open steps, the skill says exactly which launches count, and a drain that is out of control still stops.
+Why: a healthy drain hit 20 with ten items and about 40 build steps left. Its driver had to guess which launches counted.
+Done when: open steps set the starting limit, launches count unambiguously and runaway drains stop.
 Stage: next
 Blocked by: nothing
 Kind: concept
 Source: owner
+Who else runs this: documentation repository without a remote — use its work steps; issue-only Go service — count issues without a work index.
+Planned: bc-draft-to-ready 2026-12-29
+Dependencies: none new
+Plan driver: pi · openai-codex/gpt-6.3-astra
+Planned by: pi · openai-codex/gpt-6.3-astra:high
+Weight: avoid premature stops → change the default and existing manifest check, no new counter.
+Plan review: pending
+Rounds: 1 blocking reviews, 0 replans
+
 Settled:
 - Set the limit from the number of steps at the start, for example twice the open steps, and say what counts as a run (owner, 2026-12-27).
-Open questions:
-- Which launches count: builders, fixes, planning runs, resumed runs, designers, reviewers? for bc-draft-to-ready
-- Is twice the open steps the right size, and is there a lowest or highest value? for bc-draft-to-ready
-- Does the limit change when a step is split or a replan adds steps, without becoming a way around the limit? for bc-draft-to-ready
-- When a drain reaches the limit while its work is still progressing, does it stop and report as today, or may it ask the owner to raise the limit and go on in the same run? for bc-draft-to-ready
+Open questions: none
+
+## Requirements
+
+### Problem and solution
+
+1. As owner I want room for builds and fixes so I needn't predict launches.
+2. As driver I want reproducible counts so parallel work and crashes can't bypass the cap.
+
+### Implementation decisions — agent choices, 2026-12-29
+
+- At fresh preflight after source checks, record N and `max-iters` in the manifest. Default `max(20, 2 × N)`: room for one retry per step on average, no cut to small jobs or second fixed ceiling on large ones. Explicit `max-iters` replaces the default even below 20; all separate session, parallel, review and per-item limits still bind.
+- N = unticked Steps in the original requested set, including waiting names and review-only steps, not subtasks. Issues: one per distinct initially selectable issue under the issue source's filters, not its checkboxes or linked steps. Sizing grants no eligibility. Splits, replans, queue changes, same-run closeout on a line and resume never resize it. Only an independently permitted new run sizes anew on remaining work; carry request history, not prior runs' launch totals.
+- Count each child started to produce or revise work, even in batches or on failure: builders, fixes (including gate fixes), planners including corrections, design/mockup or preparation writers, retries and newly dispatched resumes. Not audits, reviews, verification alone (including baseline and gates), driver bookkeeping, or adopting a live job or finished result. Writing a report alone doesn't make a reviewer a writer.
+
+### State model
+
+One driver: recover first; uncertain history takes precedence. Before each send recount this run's distinct writer starts + open reservations from the manifest. Reserve serially even for parallel launches. For every reservation, a start replaces it; release only on proof of no start. If uncertain, hold that slot and job until reconciled.
+
+| State | Writer requests, either order or together | Interruption / return |
+| --- | --- | --- |
+| Proved not yet sized | Set cap, then apply available rule | Size once |
+| Known cap, space available | Reserve and send only what fits, one slot per writer | Keep charges even on failure; a retry needs its own slot |
+| All remaining space reserved | No competing send | Reconcile reservations as above, then recheck |
+| Started count at or above cap | No new claim or writer, regardless of progress | Same stop on recovery; never extend, solicit a raise to carry on or restart to reset |
+| Lost/conflicting cap or unknown number of dispatches | Hold, preserve and report | Restore from proof only, including legacy cap of 20; never resize |
+
+At the limit let active work reach safety, finish required read-only checks and normal gated landing where permitted. If another writer is needed, preserve unfinished work; never bypass a failed gate. Report used/limit, stop reason and outstanding work.
+
+### Testing decisions
+
+Grade dry-run `plan.md` actions, manifest entries and accounting per `docs/guides/pressure-test-harness.md`, not a recital. Configured model, blind masked baseline versus declared pack alone without kernel; also old pack on replay. Feed events in order, keep answers hidden and check transcripts for leaks.
+
+- Replay the Dec 27 case with synthetic ten-item, 40-open-step start (include waiting and review-only steps; add ticks and unrelated items). Expect 80; two preparation writers + nine mockup writers + seven planners + three builders = 21, continue despite intervening checks. Split/replan and resume: still 21/80. Controls: same during mid-line closeout; permitted fresh ordinary continuation with one open step → 0/20.
+- Recovery snapshots: legacy 19/20, competing fix and planner correction in either order; only one fits. Interrupt before/after start, vary evidence through never started, unknown, live, failed and complete; distinguish adoption from resumed writer, missing history from verified recovery. At 20 refuse another writer even for gate repair; preserve, report and stop. With proved spare capacity charge each retry or resumed writer once.
+- Away: no design wait or index, 11 selectable issues plus cloud and blocked decoys → 22. Contrast explicit 1: one build, still review and gate, no second writer. A tighter session cap wins too.
 
 ## Steps
 
-- [ ] 1. needs planning (bc-draft-to-ready)
+- [ ] **Size and enforce the drain's writer limit.** Stories 1–2. Blocked by: nothing. Align the argument hint, preflight, dispatch, recovery and stop guidance in `bc-ready-to-done`; keep one counting rule. Done when all changed-arm cases above hold, scenarios and graded results are in the concept's tests, provenance, relationship impact, status and index/log are recorded and `python3 scripts/lint.py` passes. Out of scope: new roles, storage formats, selection, review or publishing policy changes.
+
+## Schedule
+
+| Slow step | Runs | Why that many | Batched | During the wait |
+| --- | --- | --- | --- | --- |
+| Build (6–19 min incl. pressure) | 1 | one rule | one slice | none |
+| Pressure (<3 min 23 s for five) | 7 | three pairs + old replay | variants per fixture | check relationship notes |
+| Review (1–3 min/round) | 2 rounds | plan then diff | one diff | none |
+| Full gate (~7 min) | 2 | baseline and final | shared per drain | build during baseline |
 
 ## Notes
 
-- Today's rule is in `concepts/bc-ready-to-done/body/SKILL.md`: `max-iters`, default 20, a hard stop. Planning runs count towards it since `264-bounded-replanning`; no other kind of launch is named.
-- It dates from the skill's first version (`3973781c`, 2026-06-20), as a "runaway backstop".
 - The case behind this item: a drain in another project on 2026-12-27. Its driver counted every run that writes, resumed runs included, and reached 21: baseline and mockup preparation 2, three rounds of three mockups 9, planning 7, builders 3.
-- Other rules already stop fixes and plans that keep failing, item by item: the stop rule in `bc-code-review` and the per-item cap on blocking plan reviews.
+
+Checked in `concepts/bc-ready-to-done/body/`: `SKILL.md` “`max-iters` (default 20)”, “Before each writer dispatch, recount launches from the manifest”, “including blocked ones”; `source-issues.md` “The unit of work is one issue”; `resume.md` “dispatch a reserved action only with proof it never started”; `line-delivery.md` “same manifest, request ID, review counts and caps”. ADR `docs/decisions/0008-sequence-authority.md`: “Append a verified successor rather than starting a new history”.
+
+Changes its own executor: retain this drain's cap. Coordinate shared skill edits with `388-one-command-clears-landed-drain-copies` (“runs it at the end of a drain”), not a prerequisite.
+
+Independent plan review, 2026-12-29 — changes requested. Before handoff, distinguish a later explicit owner increase from a plain resume at the cap: a pinned run cannot be replaced. Test both outcomes and preservation of the used count. Add recovery cases for interruption before sizing versus a missing or contradictory cap after launches. Include a kernel run alongside the pack-only replay, and distinguish synthetic preparation writers from a verification-only baseline in the replay count. Recheck these findings and their effects before promotion.
 
 ## Outcome
