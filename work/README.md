@@ -29,7 +29,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
 | 3 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |
 | 4 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
-| 5 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | — |
+| 5 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1

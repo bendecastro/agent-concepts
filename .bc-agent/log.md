@@ -4263,3 +4263,7 @@ Draft 386-run-limit-follows-the-work defines counted launches and a fixed starti
 ## [2026-12-29] plan | Preview landed drain copies before removal
 
 Draft 388-one-command-clears-landed-drain-copies separates a project inventory from an authorized cleanup. Review found a gap for landed builders without a snapshot. The supervised pilot remains pending.
+
+## [2026-12-29] plan | Decide the second-view trial from finished plans
+
+Draft 391-decide-the-second-view-trial records how to choose and assess the first five plans. The trial is still open; no verdict or change to the planning skill.
