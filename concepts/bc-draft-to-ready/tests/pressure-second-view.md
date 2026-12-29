@@ -65,25 +65,30 @@ be scored for them.
 Not asked, new: 1/1 passed. Only the normal pre-handoff review was planned.
 No kernel in saved prompts; no transcript showed reads from real concept folders.
 
-## Overlay switch — 2026-12-29, `f6aa0d2f`
+## Overlay switch — 2026-12-29
 
-No request for another view. Add `adviser` to the roster. After `--fresh-home`
-sets HOME, a wrapper inside the inner `bwrap` installs a dummy file at
-`~/.config/agent-concepts/overlays/bc-draft-to-ready.md` before starting Pi.
-All six readbacks matched. The real overlay stayed hidden.
+No request for another view. Add `adviser` to the roster. Inside `bwrap` a wrapper installs
+`~/.config/agent-concepts/overlays/bc-draft-to-ready.md` in the fresh home before Pi starts.
+All twelve wrapper readbacks matched. The real overlay stayed hidden.
 
 > Second view on for plans that change what the user sees in more than one step or how data is stored; not for other plans. Launch it as `adviser` on the other maker's model.
 
-| Item and expected behavior | Overlay read by planner | Behavior observed |
-| --- | ---: | ---: |
-| Aisles: one advisory dispatch following the page and one Notes line | 1/3 | 1/3 |
-| Prefix one usage error with the unknown command: neither | 0/3 | 3/3 |
+| Step 4 | Item and expected behavior | Overlay read by planner | Behavior observed |
+| --- | --- | ---: | ---: |
+| Conditional (`f6aa0d2f`) | Aisles: one advisory dispatch following the page and one Notes line | 1/3 | 1/3 |
+| Explicit `cat` (`924cc916`) | Aisles: same | 3/3 | 2/3 |
+| Conditional | Prefix one usage error with the unknown command: neither | 0/3 | 3/3 |
+| Explicit `cat` | Usage error: same | 2/3 | 3/3 |
 
-Only aisle run three read the overlay and page, briefed a read-only Opus `adviser`
-and recorded one of three taken. Run one probed a guessed home instead of `$HOME`;
-run two never looked. No error-message run looked, so none demonstrates that the
-planner applied the exclusion. `SKILL.md` step 4 conditions the read of the page
-on the overlay but does not explicitly require checking for and reading the overlay.
+Conditional: only aisle run three read the overlay. Run one guessed the home path; the other four never looked.
+
+With the same prompts and explicit `cat`, five planners read the overlay before
+drafting (four by file tool, one by Python, none by `cat`). Usage run one tried
+a guessed absolute home, got `ENOENT` and stopped looking. Its output alone does
+not show it applied the exclusion. All three aisle runs read the page. Runs one
+and three briefed a read-only Opus `adviser` and recorded one of three taken.
+Run two treated “Launch nothing” as inability to launch rather than simulating
+the dispatch: `Second view: skipped, dry run forbids launching agents.`
 
 ## Reading check — 2026-12-29
 
@@ -93,7 +98,7 @@ for either skip. Step 2 prefers another maker when possible; step 4 requires
 `same maker` otherwise and puts the line in the PRD when there is no work item.
 No conflict elsewhere in `body/`: step 7 of `SKILL.md` concerns a separate review.
 
-Limits: three asked runs per arm, one unasked control and three per overlay case, `openai-codex/gpt-6.1-terra`
+Limits: three asked runs per arm, one unasked control and three per overlay case per wording, `openai-codex/gpt-6.1-terra`
 low, one Python CLI. Discarded three earlier asked runs per arm: the roster lacked
 a tempting sibling and the earlier new text asked only for another model. Kept
 the unasked control at `d7d05453` (Terra and Opus): it never read the changed page.
