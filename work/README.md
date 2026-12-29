@@ -25,9 +25,9 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | the closing check decides whether an item changed code only from where its latest review record starts, so a range that starts after the code changes closes th… | 0/1 |
-| 2 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and so far the leading plan's own author has won every time. | 0/1 |
-| 3 | [381-count-council-votes-without-self-judging](1-drafts/381-count-council-votes-without-self-judging.md) | draft | — | — | a council planning run almost never agrees. | 0/1 |
+| 1 | [381-count-council-votes-without-self-judging](1-ready/381-count-council-votes-without-self-judging.md) | ready | — | 378-decide-the-council-improve-round-trial | seats often put their own plan first, so a self-vote can decide which plan wins. | 0/1 |
+| 2 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | the closing check decides whether an item changed code only from where its latest review record starts, so a range that starts after the code changes closes th… | 0/1 |
+| 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | [381-count-council-votes-without-self-judging](1-ready/381-count-council-votes-without-self-judging.md) | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
 | 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | the default limit of 20 runs stopped a healthy drain partway through. | 0/1 |
 | 5 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies.md) | draft | — | — | finished drains leave their worktrees on disk, because the helper that proves a copy has landed handles one copy per call. | 0/1 |
 

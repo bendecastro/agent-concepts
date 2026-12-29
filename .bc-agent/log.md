@@ -4243,3 +4243,7 @@ The work index accepts a ranged `findings fixed` record after a blocking review 
 ## [2026-12-29] implement | The checkout lock survives a reboot
 
 After a reboot, btrfs gave `/home` another device number, so the pinned `device:inode` of every managed checkout on that machine stopped matching and all saves were refused, `restore` included. `checkout_status.py` now compares the pinned identity by inode; within one transaction, device and inode of descriptor and path are still compared. Owner's choice over resetting each lock by hand.
+
+## [2026-12-29] plan | Council votes by matches between plans; every council improves the winner
+
+Owner decisions: no seat judges its own plan, every council improves the winning plan before drafting, no second vote on the originals, and the improve-round trial restarts at zero. Item 381 is ready; draft 378 waits for it.
