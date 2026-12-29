@@ -45,6 +45,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Fixed
 
+- Managed checkouts keep working after a reboot. On filesystems such as btrfs the disk's device number can change at boot, and every save was refused as “checkout lock replaced or damaged”. A replaced or altered lock is still refused.
 - `bc-handoff`: on a Mac, several sessions moving old handoffs at the same moment no longer stop with "Invalid argument" when another session already moved the file.
 
 ## [0.22.0] - 2026-12-26

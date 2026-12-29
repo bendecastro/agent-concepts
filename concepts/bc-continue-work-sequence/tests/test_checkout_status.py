@@ -1124,6 +1124,31 @@ def test_setup_never_adopts_a_damaged_lock(managed, damage):
     assert not lock.with_name('write.identity').exists() and not status(managed).exists()
 
 
+@pytest.mark.parametrize('shift', [-2, -1, 1, 2**40])
+def test_device_number_may_change_at_reboot(managed, shift):
+    """Some filesystems number their devices again at every boot; the inode stays."""
+    call(managed, 'init', absent=ABSENT)
+    pin = status(managed).with_name('write.identity')
+    recorded, inode = pin.read_text().split(':')
+    device = abs(int(recorded) + shift)
+    pin.write_text(f'{device}:{inode}')
+    peer(managed, 'rank')
+    call(managed, 'start', absent=ABSENT)
+    assert pin.read_text() == f'{device}:{inode}'
+
+
+@pytest.mark.parametrize('change', [
+    lambda dev, ino: f'{dev}:{int(ino) + 1}\n', lambda dev, ino: f'{dev}:1{ino}\n', lambda dev, ino: f'{ino}\n',
+    lambda dev, ino: f'{dev}:{ino}', lambda dev, ino: f'x:{ino}\n', lambda dev, ino: f':{ino}\n', lambda dev, ino: ''])
+def test_any_other_identity_drift_is_refused(managed, change):
+    call(managed, 'init', absent=ABSENT)
+    pin = status(managed).with_name('write.identity')
+    pin.write_text(change(*pin.read_text().strip().split(':')))
+    with pytest.raises(ValueError, match='lock replaced or damaged'):
+        peer(managed, 'rank')
+    refused(managed, 'start', 'lock replaced or damaged', absent=ABSENT)
+
+
 @pytest.mark.parametrize('when', ['before', 'after'])
 def test_lock_replaced_during_transaction(managed, when):
     start(managed)

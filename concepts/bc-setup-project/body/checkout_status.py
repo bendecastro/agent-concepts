@@ -249,7 +249,10 @@ def locked(root, setup=None, local_rank=False, *, recovery=None):
 
         def stable():
             regular(pin)
-            require(os.path.samestat(token, regular(lock)) and pin.read_bytes() == identity
+            # The recorded device is history: some filesystems get a new number at every boot.
+            device, _, inode = pin.read_bytes().partition(b':')
+            require(os.path.samestat(token, regular(lock)) and device.isdigit()
+                    and inode == identity.partition(b':')[2]
                     and not os.fstat(fd).st_size, 'checkout lock replaced or damaged')
 
         stable()

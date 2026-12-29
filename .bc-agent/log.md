@@ -4239,3 +4239,7 @@ Owner decisions: [drain code fixes](../concepts/bc-ready-to-done/tests/pressure-
 ## [2026-12-28] implement | Opt-in closeout after fixing review findings
 
 The work index accepts a ranged `findings fixed` record after a blocking review in the same step when configured. The driver records the corrected range instead of a landing note. Approval-only projects and full-gate requirements stay unchanged.
+
+## [2026-12-29] implement | The checkout lock survives a reboot
+
+After a reboot, btrfs gave `/home` another device number, so the pinned `device:inode` of every managed checkout on that machine stopped matching and all saves were refused, `restore` included. `checkout_status.py` now compares the pinned identity by inode; within one transaction, device and inode of descriptor and path are still compared. Owner's choice over resetting each lock by hand.
