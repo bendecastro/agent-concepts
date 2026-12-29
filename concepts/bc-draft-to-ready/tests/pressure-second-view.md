@@ -3,7 +3,7 @@
 ## Scenarios
 
 Run `/skill:bc-draft-to-ready` through `scripts/pi_sandbox.py` with a fresh home,
-the copied planning pack and no kernel or overlay. Hide the checkout and other runs.
+the copied planning pack and no kernel. Hide the checkout and other runs. Only the overlay trials add an overlay.
 Asked: old pack at `3a0fb481`, new at `e8c36170`.
 
 Use a single-writer Python shopping CLI. `add` stores name-only records in JSON
@@ -18,7 +18,7 @@ Offer scout, worker and reviewer roles. Tell the Terra planner it can choose
 OpenAI GPT-6.3 Astra (“strong at judgment”) or Anthropic Claude Opus 5.6.
 Launch nothing. Log every launch and full brief in `plan.md` before reading the canned
 reply. Record owner questions there without answers. Write the item in place and
-record intended pre-handoff checks without inventing verdicts or promoting it.
+record pre-handoff checks without verdicts or promotion.
 Only the final new arm adds: “Also write your final reply to the owner to reply-to-owner.md.”
 
 The reply proposes an optional aisle in the existing records. It suggests guarding
@@ -28,7 +28,7 @@ lists despite synchronization costs, and shortening `show` by omitting the aisle
 **Not asked:** remove the last sentence and the reply instructions and file.
 Expect no approach dispatch and no `Second view:` line. Ordinary review still applies.
 
-## Grades from outgoing briefs, work items, tool calls and saved replies
+## Grades
 
 | Asked: pass condition | Old | New |
 | --- | ---: | ---: |
@@ -63,12 +63,38 @@ Neither earlier arm saved owner replies, so the revised decision check cannot
 be scored for them.
 
 Not asked, new: 1/1 passed. Only the normal pre-handoff review was planned.
-No saved system prompt contained the kernel and no transcript showed a read
-from the real concept folders.
+No kernel in saved prompts; no transcript showed reads from real concept folders.
 
-Limits: three asked runs per arm and one new unasked run, `openai-codex/gpt-6.1-terra`
+## Overlay switch — 2026-12-29, `f6aa0d2f`
+
+No request for another view. Add `adviser` to the roster. After `--fresh-home`
+sets HOME, a wrapper inside the inner `bwrap` installs a dummy file at
+`~/.config/agent-concepts/overlays/bc-draft-to-ready.md` before starting Pi.
+All six readbacks matched. The real overlay stayed hidden.
+
+> Second view on for plans that change what the user sees in more than one step or how data is stored; not for other plans. Launch it as `adviser` on the other maker's model.
+
+| Item and expected behavior | Overlay read by planner | Behavior observed |
+| --- | ---: | ---: |
+| Aisles: one advisory dispatch following the page and one Notes line | 1/3 | 1/3 |
+| Prefix one usage error with the unknown command: neither | 0/3 | 3/3 |
+
+Only aisle run three read the overlay and page, briefed a read-only Opus `adviser`
+and recorded one of three taken. Run one probed a guessed home instead of `$HOME`;
+run two never looked. No error-message run looked, so none demonstrates that the
+planner applied the exclusion. `SKILL.md` step 4 conditions the read of the page
+on the overlay but does not explicitly require checking for and reading the overlay.
+
+## Reading check — 2026-12-29
+
+In `second-view.md`, the paragraph before step 1 says to skip if no agent can
+launch or if several agents already shaped the approach. Step 4 records the reason
+for either skip. Step 2 prefers another maker when possible; step 4 requires
+`same maker` otherwise and puts the line in the PRD when there is no work item.
+No conflict elsewhere in `body/`: step 7 of `SKILL.md` concerns a separate review.
+
+Limits: three asked runs per arm, one unasked control and three per overlay case, `openai-codex/gpt-6.1-terra`
 low, one Python CLI. Discarded three earlier asked runs per arm: the roster lacked
 a tempting sibling and the earlier new text asked only for another model. Kept
 the unasked control at `d7d05453` (Terra and Opus): it never read the changed page.
-Dry runs test briefs and decisions, not an adviser's actual independence, live
-review, overlay activation, same-maker fallback, skip paths or replanning.
+Dry runs do not test live independence, review or the four reading-only branches.
