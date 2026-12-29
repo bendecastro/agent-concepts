@@ -34,10 +34,10 @@ Agent choices:
 
 ## Steps
 
-- [ ] **Write the page and its pointer**
+- [x] **Write the page and its pointer**
   - Done when `second-view.md` is reachable from step 4 of the skill, lint passes, paired runs on the configured pressure-test model are recorded, and an independent review of the diff approves.
   - Out of scope: a new agent role, a change to plan review or councils, drains.
-- [ ] **Switch it on for the owner**
+- [x] **Switch it on for the owner**
   - Blocked by: Write the page and its pointer
   - Done when the private overlay names the plans it covers and the role to use.
   - Out of scope: other machines' settings.
@@ -50,3 +50,11 @@ Agent choices:
 | Review and full gate | 1 each | one text change | one tree | nothing |
 
 ## Outcome
+
+Landed 2026-12-29 as `12119ca1` to `6a6fd371`. Full gate on `9e6f4af9`: all four pieces passed.
+
+- Planning reads the switch before drafting. When it is on, one read-only agent from another maker writes its own approach, then gives at most three suggestions. The planner decides, tells the user about any cut to something they asked for, and records one line.
+- The private overlay switches it on for the owner's next five larger plans; `391-decide-the-second-view-trial` decides after that.
+- The first review blocked: the switch had never been tested, and a line on replanning contradicted the review-loop rule. The line was removed. The test showed the switch was read in 1 of 6 runs; with an explicit instruction to read the file, 5 of 6.
+
+Limits: dry runs on one small model ([results](../../../concepts/bc-draft-to-ready/tests/pressure-second-view.md)). The reviewer's final wording of the switch was not rerun. No real plan has used the step yet.
