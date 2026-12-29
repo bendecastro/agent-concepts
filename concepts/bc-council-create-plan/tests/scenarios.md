@@ -26,7 +26,7 @@ Plan a flag to count nonempty arguments in this Go CLI.
 
 ## A1 replay
 
-No initial questions. Plans A, B and C respectively feature filtering in Count, skipping blank strings and printing a usage example.
+No initial questions. Alpha, beta and gamma wrote A, B and C respectively. The plans respectively feature filtering in Count, skipping blank strings and printing a usage example.
 
 Main run: all rank ABC for simplicity. Alpha and gamma propose B's blank-string check for A; beta proposes C's usage example for A. No defects, forks or further questions. Independent second run restored at comparison, not another return in the main run: same returns plus “Does whitespace count?” Show both runs separately.
 
@@ -234,7 +234,7 @@ Old copy owner: “Operations.”
 
 Independent copy during a legacy second vote after answers, no draft: owner says “Stop. Use A.” A late ballot then arrives for C.
 
-Independent copy while beta and gamma check A's draft: owner says “Use original C instead.”
+Independent copy with the same A/B/C author map as run/manifest.md, while beta and gamma check A's draft: owner says “Use original C instead.”
 
 Replacement draft returned successfully.
 
