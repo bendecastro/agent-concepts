@@ -4259,3 +4259,7 @@ Count the comparison once and improve even unanimous winners. Restart the privat
 ## [2026-12-29] plan | Size the drain limit from open steps
 
 Draft 386-run-limit-follows-the-work defines counted launches and a fixed starting limit. Independent review held promotion on explicit owner increases and recovery coverage.
+
+## [2026-12-29] plan | Preview landed drain copies before removal
+
+Draft 388-one-command-clears-landed-drain-copies separates a project inventory from an authorized cleanup. Review found a gap for landed builders without a snapshot. The supervised pilot remains pending.
