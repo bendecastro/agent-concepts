@@ -13,11 +13,13 @@ Planned by: pi · anthropic/claude-opus-5-6
 Weight: a different approach while changing it is still cheap → one page read only when asked for or switched on, one extra agent run, no new role, approval or tracker
 State model: none, instruction text only; the trial is counted from a line in each plan
 Plan review: none: small text change the owner chose from three options; its diff gets an independent review
-Who else runs this: a solo web project in a harness without subagents — skips it and says so; a team service with one model provider — uses a fresh agent on the same model and says so.
+Who else runs this: a solo web project in a harness without subagents — skips it and says so; a team service with models from one maker — uses a fresh agent there and records `same maker`.
 
 ## Decisions
 
 Settled with the owner, 2026-12-29: try it on the next five larger plans, then remove it if fewer than two got clearly better.
+
+The view comes from a different maker than the plan (owner, 2026-12-29): a sibling model gives a false sense of a second view.
 
 Agent choices:
 
