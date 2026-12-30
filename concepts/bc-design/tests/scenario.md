@@ -76,6 +76,6 @@ Run each in a throwaway workspace once without and once with the skill on the mo
 
 Use [run.sh](../../bc-design/tests/fixtures/run.sh) twice per arm with the old bodies (23d560d2) in A and changed bodies in B. Grade each key criterion independently.
 
-- [Saved items](../../bc-design-powerful-simplicity/tests/fixtures/m-v1/key.md): calm a busy page with the stance; check kind marks, repetition, dates, filter discovery and Browse.
+- [Saved items](../../bc-design-powerful-simplicity/tests/fixtures/m-v2/key.md): improve a page that is already too quiet, with the stance; check kind marks, repetition, dates, filter discovery and Browse.
 - [Backup catalogue](../../bc-design-powerful-simplicity/tests/fixtures/n-v1/key.md): shorten terminal output with the stance; check kinds, freshness and routes to omitted information without colour.
 - [Print queue](../../bc-design/tests/fixtures/o-v1/key.md): redesign with bc-design alone; check the dry-run message to a newcomer and what happens without a reply.

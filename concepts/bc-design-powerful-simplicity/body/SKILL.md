@@ -67,13 +67,21 @@ Set this stance aside for rare, first-time or one-shot use; safety-critical, mon
 
 ## 9. Check the result
 
+Answer these three in the written critique of every capture, and fix what fails before you report. A cue they call for counts as **required by something requested**.
+
+- **Kinds.** Which kinds of thing are listed, and what mark sets each apart before its words are read?
+- **Way in.** What can the person see or do that this capture doesn't show, and which visible words lead there?
+- **Removed.** What did this change or an earlier one take away, and who does its job now?
+
+Then look wider:
+
 - Widen without touching anything. What started competing for attention merely because it fit?
 - Try one item, then many. Can a short list end and differences be compared without opening every item?
 - Use the common action, then leave it. Did it become a hunt? Did tools accumulate or the person lose their place?
 - Close every optional view. Apply bc-design principle 2: can you still tell whether it's safe to proceed?
 - Look away and back. What did you read first (bc-design checklist 9)?
 - During bc-design's stretch of ordinary use (25), what kept asking for attention?
-- What did this change remove? Keeping a dense screen exactly as it is can be right; explain what the density makes possible.
+- Keeping a dense screen exactly as it is can be right; explain what the density makes possible.
 
 ## Lineage
 
