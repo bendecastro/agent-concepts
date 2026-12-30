@@ -23,7 +23,7 @@ Changing any skill. What the owner picks becomes its own item, with a pressure t
 
 ## Steps
 
-- [ ] **Research the schools and write them up**
+- [x] **Research the schools and write them up**
   - Four independent tracks: clear cues; mastery and power; character and warmth; the case against simplicity.
   - Done when: `docs/research/2026-12-30-design-schools-beyond-simplicity/` holds one report per track and a README with one merged, ranked list of candidates, each tied to a checked source.
 - [ ] **The owner picks what to adopt**

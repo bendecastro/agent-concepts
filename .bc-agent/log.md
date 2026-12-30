@@ -4287,3 +4287,7 @@ Item 392-the-owner-approves-the-winning-plan-before-the-draft: the clerk checks 
 ## [2026-12-30] implement | The council go-ahead item is done
 
 Item 392-the-owner-approves-the-winning-plan-before-the-draft: reruns on the final text showed the clerk also stopped the owner on a clear change; that rule now covers only things the plan already has. Full gate passed.
+
+## [2026-12-30] ingest | Design schools beyond simplicity
+
+Four researched reports and one merged candidate list for `bc-design-powerful-simplicity`; no skill changed. The owner picks next (item 393-design-schools-that-complement-powerful-simplicity).
