@@ -91,6 +91,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 385-agents-run-the-line
 6. 387-saved-findings-wait-for-a-running-job
 6. 390-a-second-view-before-the-details
+6. 393-design-schools-that-complement-powerful-simplicity
 6. 389-closing-cannot-skip-the-gate-with-a-late-review-start
 6. 378-decide-the-council-improve-round-trial
 6. 386-run-limit-follows-the-work
