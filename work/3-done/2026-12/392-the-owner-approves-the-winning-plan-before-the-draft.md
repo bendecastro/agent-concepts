@@ -13,7 +13,6 @@ Planned by: pi · anthropic/claude-opus-5-6:low
 Weight: catch unwanted choices before the plan is written out → one owner stop and a second look by the clerk; no extra agent run, file format or pass
 State model: see Requirements, State model
 Plan review: independent reviewers 2026-12-30 (pi · anthropic/claude-opus-5-6:medium first): approved after three rounds; five findings on skipped pages, needless stops, an old sentence, open questions and missing tests, then one test mismatch, all fixed
-Held by: pi 01a2c748 since 2026-12-30 14:29 UTC
 Rounds: 2 blocking reviews, 0 replans
 Build driver: pi · anthropic/claude-opus-5-6:low
 Built by: pi · openai-codex/gpt-6.3-astra:low
@@ -157,6 +156,7 @@ Runs, on the configured pressure-test model: G1 and G2 blind and changed, G1 cha
   - Review: approved by bc-drain-reviewer 2026-12-30
   - Review: approved by re-reviewer 2026-12-30
   - Gate: pass python3 scripts/lint.py at d8817cc8 2026-12-30
+  - Gate: pass scripts/gate at 02da03a8 2026-12-30
 
 ## Schedule
 
@@ -174,3 +174,10 @@ Runs, on the configured pressure-test model: G1 and G2 blind and changed, G1 cha
 
 ## Outcome
 
+`bc-council-create-plan` shows the owner the winning plan on one plain page and waits for a go-ahead before any advisor drafts it. After each reply the clerk searches the plan first. It comes back when the owner asks for or misses something the plan already has, contradicts an earlier answer, misreads the plan or can be read two ways, or when the page left something out. A clear change goes to the drafting advisor as binding.
+
+Landed in `b88122d0`; `02da03a8` corrects one quotation in the results, as the second review asked. Two reviews approved the change. The full gate passed on tree `5b44bcf2`.
+
+Dry runs only, on the weaker pressure-test model: [results](../../../concepts/bc-council-create-plan/tests/results-2026-12-30.md). Not proven: the text of the page in two restart cases, and any live council.
+
+Spent: 58m active, 11.6M tokens, $9.48 (estimated; pi 4 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

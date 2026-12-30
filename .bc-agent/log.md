@@ -4283,3 +4283,7 @@ Item 392-the-owner-approves-the-winning-plan-before-the-draft: one page in plain
 ## [2026-12-30] implement | Approval before the council drafts
 
 Item 392-the-owner-approves-the-winning-plan-before-the-draft: the clerk checks the chosen plan and each reply before drafting. Sidebar, Go filter and restart dry runs, including wording and fixture corrections: [results](../concepts/bc-council-create-plan/tests/results-2026-12-30.md).
+
+## [2026-12-30] implement | The council go-ahead item is done
+
+Item 392-the-owner-approves-the-winning-plan-before-the-draft: reruns on the final text showed the clerk also stopped the owner on a clear change; that rule now covers only things the plan already has. Full gate passed.
