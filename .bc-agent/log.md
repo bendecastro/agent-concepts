@@ -4303,3 +4303,7 @@ Item 378-decide-the-council-improve-round-trial: another seat won two of the fir
 ## [2026-12-30] deploy | Released 0.23.0
 
 Tagged `aaa83c51`, published and promoted to npm `latest`. The first new-user test caught a stopped review that nobody recorded (0 of 5 replays, 4 of 5 on 0.22.0); `bc-code-review` now says who records it (5 of 5). Audit: docs/research/release-checks/2026-12-30-release-audit-0.23.0.md.
+
+## [2026-12-30] implement | Show the owner the exact words of an instruction change
+
+`AGENTS.md` Implement/Update: quote the exact words when asking for approval, and show them again if they change. Draft 397-replay-the-stopped-review-before-landing-its-rules filed. Both from a review of the 0.23.0 release session.

@@ -92,6 +92,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 387-saved-findings-wait-for-a-running-job
 6. 390-a-second-view-before-the-details
 6. 389-closing-cannot-skip-the-gate-with-a-late-review-start
+6. 397-replay-the-stopped-review-before-landing-its-rules
 6. 386-run-limit-follows-the-work
 6. 388-one-command-clears-landed-drain-copies
 6. 391-decide-the-second-view-trial
