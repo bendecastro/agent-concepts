@@ -34,7 +34,7 @@ Left out of the short list: M4 and M5 (teaching expert routes; useful later, wea
 
 ## What the evidence does not support
 
-- **An icon on every fact.** No report found support for repeating the same calendar or pin on each row. In Byrne's experiment, icons shared by half the items lost their advantage (4.20 s, against an average of 3.89 s with blank icons and 3.06 s for a unique simple icon).
+- **An icon on every fact.** No report found support for repeating the same calendar or pin on each row. In Byrne's experiment, icons shared by half the items lost their advantage (4.20 s, against an average of 3.89 s with blank icons and 3.06 s for a unique simple icon). Correction, same day: that experiment timed finding files in icon grids, so it does not show that a small repeated mark naming a value, such as a calendar beside a date, is harmful.
 - **An icon to explain an unclear word.** Unfamiliar phone icons were understood 45% of the time alone, 78% with a label, and the label alone reached 79%.
 - **Abandoning simplicity.** The same studies found that starting with less speeds up everyday work.
 
@@ -48,4 +48,4 @@ No study tested a calm daily tool over months, or a mixed list like the one that
 
 ## Owner's picks
 
-2026-12-30: candidates 1 to 5 ("A to E (recommended): four missing rules, plus the check that catches misses"). Built in item `394-quiet-has-a-limit`. Candidates 6 to 8 are not adopted.
+2026-12-30: candidates 1 to 5 ("A to E (recommended): four missing rules, plus the check that catches misses"). Built in item `394-quiet-has-a-limit`. Candidates 6 to 8 are not adopted. Tested as separate rules, 1 to 5 did not all hold; a broader wording that covers their aim replaced them ([results](../../../concepts/bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md)).

@@ -1,7 +1,7 @@
 # Quiet has a limit
 
 Why: `bc-design-powerful-simplicity` says how to make an interface quieter but not when quiet has gone too far, so screens built with it end up with buttons that read as plain text, rows whose kinds look alike and filters nobody would find.
-Done when: the owner's five adopted rules are in the skills, each has held on the pressure-test model or is left out with that recorded, and the change is on `master`.
+Done when: the skills count guessing, remembering and checking as costs on any kind of surface, the wording has held on the pressure-test model without costing calm in the owner's eyes, whatever did not hold is recorded, and the change is on `master`.
 Stage: now
 Blocked by: nothing
 Kind: concept
@@ -17,10 +17,12 @@ Held by: pi 01a2c748 since 2026-12-30 17:45 +00:00
 2. A to C are taste and go in the opt-in stance. D and E are checks any design should pass and go in `bc-design` (agent judgment).
 3. E applies to a new or redesigned screen, not to one changed control. Why: it costs an extra look each time.
 4. A rule that does not hold after one rewording is left out and reported to the owner. Why: rules added to this stance in item 308 did not hold.
+5. The goal widened (owner, 2026-12-30): "this is about changing the philospy so it can work in any situation", with complements to it and calm kept. A four-advisor council wrote a broader wording and the owner approved testing it ("1").
+6. The broader wording replaces rules A to E. After the owner picked the calmer screen from five unlabelled pairs (new on three, no difference on one, old on the terminal), the terminal sentence was cut to one line, then removed because that did not hold.
 
 ## Wording
 
-The contract. Tighten only without dropping a condition.
+**Superseded by decisions 5 and 6.** The wording that lands is the diff of the two skill bodies; the first proposal is kept here as the record of what was tested.
 
 **Stance, `concepts/bc-design-powerful-simplicity/body/SKILL.md`**
 
@@ -43,7 +45,7 @@ Consumer model from `~/.config/agent-concepts/pressure-test.json`. Arm A has tod
 
 ## Steps
 
-- [ ] **Write the rules and run the pressure tests**
+- [x] **Write the rules and run the pressure tests**
   - Done when: wording, fixtures and results are committed, with each rule marked held or left out.
 - [ ] **Review and land**
   - Done when: an independent review has approved the diff, the full gate has passed on the integrated tree and the change is pushed.

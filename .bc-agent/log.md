@@ -4292,6 +4292,6 @@ Item 392-the-owner-approves-the-winning-plan-before-the-draft: reruns on the fin
 
 Four researched reports and one merged candidate list for `bc-design-powerful-simplicity`; no skill changed. The owner picks next (item 393-design-schools-that-complement-powerful-simplicity).
 
-## [2026-12-30] test | Two of five quiet-limit rules land
+## [2026-12-30] test | Powerful simplicity counts guessing as a cost
 
-Item 394-quiet-has-a-limit: the newcomer check and the bare-text condition are in `bc-design`; the three rules for `bc-design-powerful-simplicity` did not hold in their final form and are left out.
+Item 394-quiet-has-a-limit: the stance now says to quiet the screen, not its meaning, and stops at moments; `bc-design` gains the "First look" by a fresh agent. Five separate rules, a blurred-words question and a terminal sentence were tested and left out.

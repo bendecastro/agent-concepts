@@ -3,13 +3,15 @@ name: bc-design-powerful-simplicity
 description: >-
   Choose between usable interface designs by removing distractions and layering power.
   Only on explicit or standing opt-in, including “What would Ben think?” and “Build this in Ben's design language”.
-  Skip on opt-out, rare, first-time or one-shot use, safety-critical, monitoring or destructive steps, legally required content, games, art, brand spectacle, marketing pages and long-form documents. An explicit brief or expressed user preference wins.
+  Skip on opt-out and for legally required content, games, art, brand spectacle, marketing pages and long-form documents. Set aside only at moments of rare, first-time or one-shot use, safety-critical steps, live alarms, and destructive or hard-to-undo steps. An explicit brief or expressed user preference wins.
 ---
 # Powerful simplicity
 
 Start from what the person came to do and ask as little of their attention as you can: remove what doesn't serve it, layer in power for those who reach for it, keep them oriented and undisturbed, and never override a choice they already made.
 
 **Remove before hiding. Hide before cluttering. Power in layers.**
+
+**Quiet the screen, not its meaning.** Guessing, remembering and checking cost attention too. If the job now takes more of them, the result is harder, not simpler, even if you removed nothing. Give back the smallest cue that fixes it.
 
 Load `bc-design` for method and verification. If it is not installed, the stance still applies, but say its method and checks were not used and tell the user to install the Agent Concepts `bc-design-powerful-simplicity` pack. This is a stance, not a standard: choose between designs that would each pass review, respecting project requirements, accessibility and platform conventions.
 
@@ -57,7 +59,7 @@ A small pleasure can earn its place without saving time. It must never delay or 
 
 ## 8. Where it stops
 
-Set this stance aside for rare, first-time or one-shot use; safety-critical, monitoring or destructive steps; legally required content; games, art and brand spectacle; marketing pages and long-form documents. An explicit brief or expressed user preference always takes precedence.
+Set this stance aside for rare, first-time or one-shot use; safety-critical steps, live alarms, destructive or hard-to-undo steps; legally required content; games, art and brand spectacle; marketing pages and long-form documents. Judge each moment, not the whole product; there, clear beats quiet. An explicit brief or expressed user preference always takes precedence.
 
 ## 9. Check the result
 
