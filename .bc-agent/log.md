@@ -4295,3 +4295,7 @@ Four researched reports and one merged candidate list for `bc-design-powerful-si
 ## [2026-12-30] test | Powerful simplicity counts guessing as a cost
 
 Item 394-quiet-has-a-limit: the stance now says to quiet the screen, not its meaning, and stops at moments; `bc-design` gains the "First look" by a fresh agent. Five separate rules, a blurred-words question and a terminal sentence were tested and left out.
+
+## [2026-12-30] lint | The council's improve round stays
+
+Item 378-decide-the-council-improve-round-trial: another seat won two of the first three counted rounds, so by the owner's rule every seat keeps improving the leading plan. Item 395-look-again-at-the-council-improve-round takes the next five. No skill change.

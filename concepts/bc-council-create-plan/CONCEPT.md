@@ -22,9 +22,9 @@ Load council mode for the brief, roster, workflow and Record v1. Adapt the pass 
 
 Item 392-the-owner-approves-the-winning-plan-before-the-draft records the owner’s 2026-12-30 decision after a sidebar summary left out three icons.
 
-Item 381-count-council-votes-without-self-judging records the owner’s 2026-12-29 decisions. Restart the three-round trial at zero: count only trial lines marked `"count":"pairs"`.
+Item 381-count-council-votes-without-self-judging records the owner’s 2026-12-29 decisions. The three-round trial restarted at zero, counting only trial lines marked `"count":"pairs"`.
 
-Item 377-council-seats-improve-the-leading-plan records the owner’s 2026-12-26 decisions. Item 378-decide-the-council-improve-round-trial asks whether anyone other than the original author wins. Run folders disappear: close privately with both profiles and, when configured, append one anonymous run ID, the profiles and a trial flag outside repositories. Count complete live shared-base elections, not overrides without an election or the identity of a fallback drafter. No overlay is required.
+Item 377-council-seats-improve-the-leading-plan records the owner’s 2026-12-26 decisions. Item 378-decide-the-council-improve-round-trial asked whether anyone other than the original author wins: another seat won two of the first three rounds, so the round stays. Item 395-look-again-at-the-council-improve-round checks the next five. Run folders disappear: close privately with both profiles and, when configured, append one anonymous run ID, the profiles and a trial flag outside repositories. Count complete live shared-base elections, not overrides without an election or the identity of a fallback drafter. No overlay is required.
 
 Item 360-council-plan-improvement-round-and-seat-vote records the owner’s decisions after a manual trial, not a live test of this wording. Owner session 2026-12-23 and investigation decision 2026-12-24; item 333-council-create-plan-skill, requirements and checked state model. Brief collection belongs to item 332-council-brief-collects-all-owner-prompts.
 

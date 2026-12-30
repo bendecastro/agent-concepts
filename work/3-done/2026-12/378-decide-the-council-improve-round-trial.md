@@ -27,9 +27,13 @@ Settled with the owner on 2026-12-26. **Restarted at zero on 2026-12-29:** only 
 
 Before the change, when seats chose freely which plan to improve: two rounds on 2026-12-26, both won by the author of the plan the winner grew from. One round on 2026-12-27 with a shared leading plan was won by its author, but counted without self-judging another seat's version wins it. None of the three counts toward the trial.
 
+## Outcome
+
+2026-12-30: in the first three qualifying rounds the leading plan's author won one and another seat won two. **The round stays**, with the skill and its recording unchanged. The owner confirmed closing on this result. The rows name who led and who won; the run details behind them were not rechecked. The next look is `395-look-again-at-the-council-improve-round`.
+
 ## Requirements
 
-Leave in drafts until `381-count-council-votes-without-self-judging` lands **and** three qualifying rounds exist. The owner wants to stop paying for alternatives if the same author always wins. Read the results file named by `~/.config/agent-concepts/overlays/bc-council-create-plan.md` privately. The producer's proposed contract is in `377-council-seats-improve-the-leading-plan` under “Private close”; check the landed text first. No file or too few rows: wait, don't infer outcomes from deleted runs or start councils.
+Left in drafts until `381-count-council-votes-without-self-judging` lands **and** three qualifying rounds exist. The owner wants to stop paying for alternatives if the same author always wins. Read the results file named by `~/.config/agent-concepts/overlays/bc-council-create-plan.md` privately. The producer's proposed contract is in `377-council-seats-improve-the-leading-plan` under “Private close”; check the landed text first. No file or too few rows: wait, don't infer outcomes from deleted runs or start councils.
 
 Take the first three distinct `run` IDs in append order with `trial: true`, `count: "pairs"` and known `leader` and `winner` profiles. Each is one live round in which **all original seats** improved the same elected leader and at least two valid final ballots led to an election, including by outside tiebreak. Every council now improves the winner, so a unanimous first vote qualifies too. Compare the original author's profile to the winning improver's, not a fallback drafter's. No line without `count`, pre-change rounds, direct drafts, incomplete improvements, unelected picks, fixtures or duplicates. Resolve conflicting or damaged evidence privately before counting. Keep only the aggregate comparison here, never private lines, IDs or profiles.
 
@@ -38,7 +42,7 @@ Take the first three distinct `run` IDs in append order with `trial: true`, `cou
 
 ## Steps
 
-- [ ] **Apply the three-round rule**
+- [x] **Apply the three-round rule**
   - Blocked by: 381-count-council-votes-without-self-judging and three qualifying results. Story: stop paying for an unused alternative.
   - Done when the aggregate and the matching outcome above are recorded. For removal, require paired dry-run evidence and lint on the actual revision; for retention, check that the five-round follow-up exists and the skill diff is empty.
   - Out of scope: collecting extra rounds, publishing evidence, estimating quality or changing the owner's threshold.
