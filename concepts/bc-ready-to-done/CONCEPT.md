@@ -8,7 +8,8 @@ test_status: partial # 2026-12-27 drain entry: settled recovery and old-reader c
 # 2026-12-28: pinned Build: a full stop 2 of 2, return 6 of 7, rank change 3 of 3 after three fixes, blocker first on a yes 3 of 4, in-run replan fully recorded 1 of 4; small later wording changes are listed there (tests/pressure-ordered-delivery.md).
 # 2026-12-28: one gate for independent names: scripted rehearsal on real helpers passed 3 of 3 cases; model trials show no difference from the old wording (tests/rehearsal-shared-gate.md).
 # 2026-12-28: results page checked against the logs, Terra low, harder fixture: reworded builder text held in 2 of 2 runs, its first wording in 0 of 2, old text in 1 of 2; the driver's gate named the overclaim in 1 of 2 runs, with the old text in 0 of 2; a list of new rules with their tests was tried and left out: no defect shown, old text held in 2 of 2 runs on the first fixture (tests/pressure-review-claims-2026-12-28.md).
-tested: 2026-12-28
+# 2026-12-30: the current text reviewed changed diffs again in 5 of 5 dry runs, so a clarifying sentence was not added (tests/pressure-approval-after-rebase-results-2026-12-30.md).
+tested: 2026-12-30
 deployed: 2026-11-25
 ---
 # Concept: bc-ready-to-done
