@@ -4299,3 +4299,7 @@ Item 394-quiet-has-a-limit: the stance now says to quiet the screen, not its mea
 ## [2026-12-30] lint | The council's improve round stays
 
 Item 378-decide-the-council-improve-round-trial: another seat won two of the first three counted rounds, so by the owner's rule every seat keeps improving the leading plan. Item 395-look-again-at-the-council-improve-round takes the next five. No skill change.
+
+## [2026-12-30] deploy | Released 0.23.0
+
+Tagged `aaa83c51`, published and promoted to npm `latest`. The first new-user test caught a stopped review that nobody recorded (0 of 5 replays, 4 of 5 on 0.22.0); `bc-code-review` now says who records it (5 of 5). Audit: docs/research/release-checks/2026-12-30-release-audit-0.23.0.md.

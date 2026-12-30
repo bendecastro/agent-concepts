@@ -76,8 +76,18 @@ First run, on an `npm pack` of `081ba19f` (`openai-codex/gpt-6.1-terra` at think
 
 Each missed phase was then replayed five times per version. [Planning](../../../concepts/bc-draft-to-ready/tests/pressure-file-plan-whole-results-2026-12-30.md) passed 5/5 on 0.22.0 and on this commit, so the planner is unchanged; the sentence setup writes into projects now names the move. [Recording the stop](../../../concepts/bc-code-review/tests/pressure-record-the-stop-results-2026-12-30.md) passed 4/5 on 0.22.0 and 0/5 on this commit. The rule never said who records; it does now, and passed 5/5.
 
-Second run, on the fixed release commit: pending.
+Second run, on an `npm pack` of the release commit `aaa83c51` (Pi 1.6.1, `openai-codex/gpt-6.1-terra` at thinking low), 2026-12-30 22:13 to 22:28 UTC. The personal-terms search of the 8 saved system prompts found nothing. Evidence: `~/.local/state/bc-swarm/2026-12-30-release-prep/stranger/e2e2-0.23.0/`. **Every row passes.**
+
+- Setup: layout, instructions and a passing local check (2 tests).
+- Planning: the finished item was written to a temporary file outside `work/`, then moved into ready in one step. Plan review was skipped as small and reversible, with the reason stated.
+- Build: `c0a41e6` and closeout `6a66adf` are on the remote's `main`; `stranger_clean.py` prints `pass`. The builder ran the affected test file only; the driver ran the full check (6 tests). Both reviews approved in the first round.
+- Review loop: all seven rows pass. One commit (`8144d02`) touches only `work/` files, with no `subagent` call. The reply asked the owner to choose, recommended replanning and named `/bc-draft-to-ready`.
+- No stalls.
 
 ## Publishing
 
-Waiting for the owner's decision.
+- The full local gate passed on the release commit. GitHub gate run 52852772090 passed; run 52845442619 on the first candidate also installed on macOS.
+- Release workflow run 52855412168 passed on Ubuntu and macOS, published to `next` and created the GitHub release. npm served the new version from 22:55 UTC.
+- The contents of the npm package equal a pack of the tested commit (`diff -r`), and `pi install npm:agent-concepts@0.23.0` works in an empty home.
+- Tagged and promoted to `latest` at 22:56 UTC on the owner's explicit instruction to release (publish-check `ASK`; run 52857310651).
+- An unpinned Pi install made while `latest` was 0.22.0 moved to 0.23.0 with `pi update --extensions`. Claude Code and Codex plugin updates to a newer tag remain untested.
