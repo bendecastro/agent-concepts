@@ -9,7 +9,6 @@ Source: owner, chat 2026-12-30; research item `393-design-schools-that-complemen
 Who else runs this: a terminal tool has no buttons to shape, but must still tell kinds of entry apart and name what it left out; a design made with `bc-design` alone gets only the two general rules (D and E), never the owner's taste.
 Weight: stop over-quieting → about 200 words in two existing skills; no new skill, file or report section
 Plan review: none: the owner adopted the rules from a sourced study; the finished diff gets an independent review
-Held by: pi 01a2c748 since 2026-12-30 17:45 +00:00
 
 ## Decisions
 
@@ -47,8 +46,15 @@ Consumer model from `~/.config/agent-concepts/pressure-test.json`. Arm A has tod
 
 - [x] **Write the rules and run the pressure tests**
   - Done when: wording, fixtures and results are committed, with each rule marked held or left out.
-- [ ] **Review and land**
+- [x] **Review and land**
   - Done when: an independent review has approved the diff, the full gate has passed on the integrated tree and the change is pushed.
 
 ## Outcome
 
+`bc-design-powerful-simplicity` now counts guessing, remembering and checking as costs: a screen that needs more of them is not simpler. It steps aside for moments such as a reset or a live alarm, not for whole products. `bc-design` gains the "First look": a fresh agent gets only the result and the task, and the maker fixes what it guessed wrong.
+
+The five rules first adopted, a question about blurred words and a terminal sentence were tested and left out. [Results](../../../concepts/bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md), including the owner's unlabelled comparison: new calmer on three of five surfaces, no difference on one, old calmer on the terminal, whose sentence was then removed.
+
+Landed in `f64c36d4`, `7972cf06`, `aee051a0`, `ab2cc092` and `0ab776ae`. The final review approved with notes, all fixed except one wording the tests had already passed. The full gate passed on tree `2baa3f87`; this closing commit changes only `work/`.
+
+Not proven: how fast a person finds things, live alarms, and speech as heard. The terminal result no longer names its `--detail` flag.
