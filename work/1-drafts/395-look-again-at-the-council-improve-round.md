@@ -23,4 +23,4 @@ Keep in drafts until five more qualifying rounds exist; never start councils to 
 
 ## Notes
 
-Carried over from item 378 (owner, 2026-12-26): the release after 0.22.0 waits for one real council that ran the improve round. Three have now run. Check one of those runs for problems, then ask the owner whether to release.
+Item 378 also made the release after 0.22.0 wait for one real council that ran the improve round (owner, 2026-12-26). One of the three was checked on 2026-12-30: both votes recounted correctly and nothing in it blocks a release. The owner then approved preparing the release.
