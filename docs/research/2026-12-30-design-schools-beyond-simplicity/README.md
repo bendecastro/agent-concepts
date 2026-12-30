@@ -48,4 +48,4 @@ No study tested a calm daily tool over months, or a mixed list like the one that
 
 ## Owner's picks
 
-Not yet made.
+2026-12-30: candidates 1 to 5 ("A to E (recommended): four missing rules, plus the check that catches misses"). Built in item `394-quiet-has-a-limit`. Candidates 6 to 8 are not adopted.

@@ -6,12 +6,10 @@ Stage: now
 Blocked by: nothing
 Kind: docs
 Source: owner, chat 2026-12-30
-Needs owner: pick which findings to adopt, once the research is written up
-Held by: pi 01a2c748 since 2026-12-30 17:18 +00:00
 
 ## Problem
 
-`bc-design-powerful-simplicity` says how to make an interface quieter, but not when quiet has gone too far. Its three sources (Epicenter Design, Calm Technology, Apple deference) mostly pull towards less. The [first research](../../docs/research/2026-12-20-powerful-simplicity/README.md) warned that "quiet becomes invisible", and the skill does not carry that warning. In a product built with it, the owner now finds buttons that read as plain text, rows whose kinds look alike and search filters nobody would discover.
+`bc-design-powerful-simplicity` says how to make an interface quieter, but not when quiet has gone too far. Its three sources (Epicenter Design, Calm Technology, Apple deference) mostly pull towards less. The [first research](../../../docs/research/2026-12-20-powerful-simplicity/README.md) warned that "quiet becomes invisible", and the skill does not carry that warning. In a product built with it, the owner now finds buttons that read as plain text, rows whose kinds look alike and search filters nobody would discover.
 
 ## Solution
 
@@ -26,7 +24,11 @@ Changing any skill. What the owner picks becomes its own item, with a pressure t
 - [x] **Research the schools and write them up**
   - Four independent tracks: clear cues; mastery and power; character and warmth; the case against simplicity.
   - Done when: `docs/research/2026-12-30-design-schools-beyond-simplicity/` holds one report per track and a README with one merged, ranked list of candidates, each tied to a checked source.
-- [ ] **The owner picks what to adopt**
+- [x] **The owner picks what to adopt**
   - Done when: the picks are recorded in the research folder and each adopted group has a work item.
 
 ## Outcome
+
+Four reports and one merged list of eight candidates in `docs/research/2026-12-30-design-schools-beyond-simplicity/`. The owner adopted candidates 1 to 5 on 2026-12-30; `394-quiet-has-a-limit` builds them. No skill changed here.
+
+Spent: 37m active, 11.6M tokens, $17.60 (estimated; pi 5 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
