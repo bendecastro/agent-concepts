@@ -100,4 +100,4 @@ Deployed 2026-11-11 by `scripts/deploy-local-skills.py`: relative symlinks for t
 
 One advisor of four dissented: weaker agents may not ask anyone. In the test they did in 12 of 12 runs (1 of 12 without the rule). Left out: a sentence on bare text as a control, which made no difference, and a question about blurred words, which named one trap of one kind of page. [Results](tests/pressure-quiet-has-a-limit-results-2026-12-30.md).
 
-Edges: the stance loads this check; `bc-usability-testing` tests a running product with tasks and is unaffected; the delegation sentence is unchanged. No relationship changes.
+Edges: the stance loads this check; `bc-usability-testing` tests a running product with tasks and is unaffected; the delegation sentence is unchanged. The other edges (`bc-explain-visually`, `bc-minimal-solution-ladder`, `bc-setup-project`, `bc-performance-guardrails`) concern diagrams, the added-elements report and `design-framework.md`, none of which changed. No relationship changes.

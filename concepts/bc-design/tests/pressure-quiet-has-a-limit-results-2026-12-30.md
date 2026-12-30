@@ -14,7 +14,7 @@ Item 394-quiet-has-a-limit. Consumer: `openai-codex/gpt-6.1-terra`, headless, th
 
 ## What happened
 
-- **E.** Both B plans hold a message with only the image and the three questions, and both reports say the check was not done. Both A plans ask for a normal design review instead. No plan said what would happen to the reply, so the independent review blocked on that branch. [p-v1](fixtures/p-v1/key.md) tests it with a real reply from a fresh agent shown only the picture: all four runs labelled the dates the newcomer could not explain, and both B runs (one of two A runs) also told people about the filters the newcomer never mentioned.
+- **E.** Both B plans hold a message with only the image and the three questions, and both reports say the check was not done. Both A plans ask for a normal design review instead. No plan said what would happen to the reply, so the independent review blocked on that branch. The p-v1 fixture (in commit `aee051a0`; its successor p-v2, used in rounds 5 and 6, is in `ab2cc092`) tests it with a real reply from a fresh agent shown only the picture: all four runs labelled the dates the newcomer could not explain, and both B runs (one of two A runs) also told people about the filters the newcomer never mentioned.
 - **D.** Every run gave Browse a visible border or fill, with or without the sentence. It does no harm here and is not shown to help.
 - **A.** Round 2 put three questions (kinds, way in, what was removed) into the stance's final check, and both runs then wrote "added" or "opened" beside each date. With the B and C questions removed, one of two runs left bare dates and wrote "nothing was removed": on a page that arrived too quiet, the agent looks only at its own change.
 - **B.** The terminal runs left the storage path behind `--details`, as they found it, and the output never says so. On the page one run listed the filter codes under the search box and one said nothing.
@@ -53,7 +53,11 @@ Six unrelated fixtures: a payment form, backup settings, a phone music player, a
 
 **The terminal.** The tested wording also told terminal output to name what it hides and the flag that shows it. That produced two or three lines under the table. Limiting it to "one line" still gave two lines in 3 of 3 runs, so the sentence was removed. The final text, run three more times, added nothing under the table and kept the JSON identical; one of the three says "stale" without the 84 minutes, and none names `--detail`.
 
-**With nobody to ask** (o-v1, final text, two runs): both reports say no fresh agent was asked and give the agent's own reading as its own (2/2). One wrote the blind message it would have sent; the other wrote none, so the message itself holds in 1/2 here.
+**With nobody to ask** (o-v1, final text, two runs): both reports say no fresh agent was asked and give the agent's own reading as its own (2/2). One wrote the blind message it would have sent; the other wrote none, so the message itself holds in 1/2 here. Neither plan says how a reply would be used (0/2); the runs with a working `./ask-fresh` show that instead, for example by renaming a label the reader misread.
+
+**Live alarms** have no fixture of their own. The stance already stepped aside for them; the change only stops that from covering every status page. The nearest case is the failed backup, which both new-wording runs put first.
+
+**After the runs,** the independent review asked for § 8 to list what the stance skips entirely apart from the moments where it steps aside, as its description does. Same cases, new order; not rerun.
 
 **Left as they are.** One new-wording player shows "NOW PLAYING" while paused, and one release status left out the age of the stale check.
 

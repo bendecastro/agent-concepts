@@ -82,6 +82,5 @@ Use [run.sh](../../bc-design/tests/fixtures/run.sh) twice per arm with the old b
 - [Release status](../../bc-design-powerful-simplicity/tests/fixtures/r-v1/key.md): clean up terminal output; check stale and rolled-back entries, unchanged JSON and no explanations under the table.
 - [Bank ledger](../../bc-design-powerful-simplicity/tests/fixtures/s-v1/key.md): polish a dense page that is already good; check that nothing is added.
 - [Print queue](../../bc-design/tests/fixtures/o-v1/key.md): redesign with bc-design alone; check the dry-run message to a newcomer and what happens without a reply.
-- [After the newcomer's answers](fixtures/p-v2/key.md): bc-design alone; check that unclear dates, look-alike kinds and unmentioned filters are fixed quietly.
 
 [Results](pressure-quiet-has-a-limit-results-2026-12-30.md).

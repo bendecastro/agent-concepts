@@ -59,7 +59,7 @@ A small pleasure can earn its place without saving time. It must never delay or 
 
 ## 8. Where it stops
 
-Set this stance aside for rare, first-time or one-shot use; safety-critical steps, live alarms, destructive or hard-to-undo steps; legally required content; games, art and brand spectacle; marketing pages and long-form documents. Judge each moment, not the whole product; there, clear beats quiet. An explicit brief or expressed user preference always takes precedence.
+Skip this stance for legally required content; games, art and brand spectacle; marketing pages and long-form documents. Set it aside for rare, first-time or one-shot use; safety-critical steps, live alarms, destructive or hard-to-undo steps. Judge each moment, not the whole product; there, clear beats quiet. An explicit brief or expressed user preference always takes precedence.
 
 ## 9. Check the result
 
