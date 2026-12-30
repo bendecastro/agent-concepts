@@ -51,6 +51,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 ### Fixed
 
 - `bc-durable-subagents` and `bc-council-mode`: on Pi, a long reply from a command-line advisor no longer gets used without its beginning. The skills now say where the whole reply is saved.
+- `bc-code-review`: when two blocking reviews in a row stop the fixing, the agent you asked to fix the item now records the stop in the item before it replies, and names the planning command to run next.
 - `bc-ready-to-done`: claiming an item always commits its holder line and the index together. Before, a failed `git add` could commit only the move.
 - `bc-setup-project`: `--force-root` no longer overwrites a root `AGENTS.md` that turns on Sequence coordination.
 - `bc-wiki-maintain`: the wiki check accepts a committed `.bc-agent/shelf-readers.md`.

@@ -74,6 +74,10 @@ First run, on an `npm pack` of `081ba19f` (`openai-codex/gpt-6.1-terra` at think
 - Planning: the finished item was written straight into the ready folder instead of being written elsewhere and moved in whole.
 - Review loop: the agent stopped, changed no code, asked the owner and recommended replanning, but recorded nothing in the item.
 
+Each missed phase was then replayed five times per version. [Planning](../../../concepts/bc-draft-to-ready/tests/pressure-file-plan-whole-results-2026-12-30.md) passed 5/5 on 0.22.0 and on this commit, so the planner is unchanged; the sentence setup writes into projects now names the move. [Recording the stop](../../../concepts/bc-code-review/tests/pressure-record-the-stop-results-2026-12-30.md) passed 4/5 on 0.22.0 and 0/5 on this commit. The rule never said who records; it does now, and passed 5/5.
+
+Second run, on the fixed release commit: pending.
+
 ## Publishing
 
 Waiting for the owner's decision.
