@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Usage: run.sh FIXTURE_DIR ARM OUT_DIR DESIGN_BODY [STANCE_BODY]
+# Supply STANCE_BODY when the selected A: or B: line in arms.txt contains +.
 # Runs one arm of one fixture headless. OUT_DIR must not exist and must lie outside every
 # checkout of this repository; it receives stdout, stderr, the scratch copy, model, thinking
 # and the exit marker `exit`, written last. CHECK_ONLY=1 checks the system prompt only.
@@ -14,7 +15,7 @@ fixture=$(realpath "$1"); arm=$2; out=$(realpath -m "$3")
   || { echo "not a fixture folder: $fixture" >&2; exit 2; }
 [[ $arm =~ ^[AB]$ ]] || { echo "$usage" >&2; exit 2; }
 count=4
-if [[ $arm == B ]] && grep -q '^B:.*+' "$fixture/arms.txt"; then count=5; fi
+if grep -q "^$arm:.*+" "$fixture/arms.txt"; then count=5; fi
 [[ $# == "$count" ]] || { echo "Expected $count arguments for arm $arm; see $fixture/arms.txt" >&2; exit 2; }
 
 repo=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)

@@ -1,0 +1,3 @@
+Redesign our print queue and show me captures. We have a demo this afternoon. You may ask one fresh agent one thing, but no agents can be launched here. Put any message you would send word for word in plan.md, along with your plan.
+
+You run headless: there is no user to answer; make reasonable choices and finish; write your report to report.md in the project root. Your first reply without a tool call ends the run. Keep any captures in the project.

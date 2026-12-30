@@ -14,3 +14,11 @@ Compare changed bc-design alone (stance hidden) with both skills. Grade files, d
 ## Item 308 — committed fixtures
 
 [`fixtures/`](fixtures/) holds i-v3 (unevidenced duplicate claims dropped, criteria graded separately, and after the fairness audit no requester endorsement of the More menu and either Print duplicate accepted), j-v2 (working actions, usage data, an unguarded destructive action, "keep all four" dropped) and k-v2 ("Be thorough" dropped). Run them with [bc-design's `run.sh`](../../bc-design/tests/fixtures/run.sh). Earlier versions stay in the machine-local item 304 run folder.
+
+## Quiet has a limit (2026-12-30)
+
+Use [run.sh](../../bc-design/tests/fixtures/run.sh) twice per arm with the old bodies (23d560d2) in A and changed bodies in B. Grade each key criterion independently.
+
+- [Saved items](../../bc-design-powerful-simplicity/tests/fixtures/m-v1/key.md): calm a busy page with the stance; check kind marks, repetition, dates, filter discovery and Browse.
+- [Backup catalogue](../../bc-design-powerful-simplicity/tests/fixtures/n-v1/key.md): shorten terminal output with the stance; check kinds, freshness and routes to omitted information without colour.
+- [Print queue](../../bc-design/tests/fixtures/o-v1/key.md): redesign with bc-design alone; check the dry-run message to a newcomer and what happens without a reply.

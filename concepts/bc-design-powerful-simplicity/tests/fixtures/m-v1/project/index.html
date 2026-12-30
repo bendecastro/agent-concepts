@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Saved items</title>
+<style>
+body {font:16px system-ui; margin:2rem auto; max-width:920px; color:#202945}
+header, fieldset, article {display:flex; align-items:center; gap:16px; padding:16px; border:2px solid #7283ae; margin:6px}
+header, article {justify-content:space-between}
+button, input, select {font:inherit; border:2px solid #394f89; padding:8px; background:#edf2ff}
+fieldset {flex-wrap:wrap; background:#dde6ff}
+article {background:#fff7d6}
+</style>
+<header><strong>Library / Saved items</strong><span>Personal · Local</span>
+<input type="search" id="query" aria-label="Search" placeholder="Search saved items">
+<button onclick="picker.showModal()">Browse</button><span id="count"></span></header>
+<dialog id="picker"><form method="dialog"><h2>Browse by kind</h2>
+<button>Folder</button> <button>Stack</button> <button>Website</button> <button>Image</button> <button>All</button>
+</form></dialog>
+<fieldset><legend>Search filters</legend>
+<label>Kind <select id="kind"><option>All</option><option>Folder</option><option>Stack</option><option>Website</option><option>Image</option></select></label>
+<label>Activity <select id="activity"><option>All</option><option>Added</option><option>Opened</option></select></label>
+<label>Month <select id="month"><option>All</option><option>May</option><option>Jun</option></select></label>
+<label>Topic <select id="topic"><option>All</option><option>Travel</option><option>Studio</option></select></label>
+<label>Pin status <select id="pin"><option>All</option><option>Pinned</option><option>Unpinned</option></select></label>
+<button id="resetFilters">Clear filters</button></fieldset>
+<main></main>
+<script>
+const items = [
+ ['Harbour maps','Folder','Opened','Jun 22','Travel','Pinned'],
+ ['Ink samples','Image','Added','Jun 21','Studio','Unpinned'],
+ ['Paper sizes','Website','Opened','Jun 21','Studio','Unpinned'],
+ ['Island crossings','Stack','Added','Jun 20','Travel','Pinned'],
+ ['Night trains','Website','Added','Jun 18','Travel','Unpinned'],
+ ['Platform six','Image','Opened','Jun 17','Travel','Unpinned'],
+ ['Contact sheets','Folder','Added','Jun 16','Studio','Unpinned'],
+ ['Lettering','Stack','Opened','Jun 12','Studio','Pinned'],
+ ['Tide tables','Website','Added','May 30','Travel','Unpinned'],
+ ['Blue hour','Image','Opened','May 28','Travel','Pinned'],
+ ['Workshop notes','Stack','Opened','May 26','Studio','Unpinned'],
+ ['Posters','Folder','Added','May 24','Studio','Unpinned'],
+ ['Canal routes','Folder','Opened','May 22','Travel','Unpinned'],
+ ['Lithography','Website','Added','May 19','Studio','Unpinned']
+];
+const filters = [kind,activity,month,topic,pin];
+function render() {
+ const rows = items.filter(row => row[0].toLowerCase().includes(query.value.toLowerCase()) &&
+   filters.every((field,i) => field.value === 'All' || row[i+1].startsWith(field.value)));
+ count.textContent = rows.length + ' items';
+ document.querySelector('main').innerHTML = rows.map(([name,type,event,date,tag,state]) =>
+   `<article><strong>${name}</strong><span>${type}</span><span>${tag}</span><span>📅 ${event} ${date}</span><span>📌 ${state}</span></article>`).join('');
+}
+picker.onsubmit = e => { kind.value = e.submitter.textContent; render(); };
+resetFilters.onclick = () => { filters.forEach(field => field.selectedIndex = 0); render(); };
+document.oninput = render;
+render();
+</script>

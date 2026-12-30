@@ -71,3 +71,7 @@ Item 308, 2026-12-21 ([results](tests/pressure-308-results-2026-12-21.md)): on f
 ## Standalone use
 
 2026-12-25 · Without `bc-design` the stance still applies, and the reply says its method and checks were not used. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).
+
+## Design decisions (2026-12-30)
+
+From the owner's choices in [the design schools study](../../docs/research/2026-12-30-design-schools-beyond-simplicity/README.md): distinguish kinds without repeating common marks, check who takes on the work of a removed cue and leave a named route to hidden tools. Otherwise a quieter frame can make the person work harder. The general control and newcomer checks belong to `bc-design`; one question about one image does not replace `bc-usability-testing` on a running product.
