@@ -69,7 +69,10 @@ Counts give the changed text first, **against** the old text unless marked blind
 
 ## Stranger end-to-end test
 
-Not run yet.
+First run, on an `npm pack` of `081ba19f` (`openai-codex/gpt-6.1-terra` at thinking low), 2026-12-30 21:29 to 21:45 UTC: **two rows missed, so this commit was not tagged.** Setup and build pass, and the personal-terms search of the 8 saved system prompts found nothing. Evidence: `~/.local/state/bc-swarm/2026-12-30-release-prep/stranger/e2e-0.23.0/`.
+
+- Planning: the finished item was written straight into the ready folder instead of being written elsewhere and moved in whole.
+- Review loop: the agent stopped, changed no code, asked the owner and recommended replanning, but recorded nothing in the item.
 
 ## Publishing
 
