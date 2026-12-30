@@ -6,6 +6,8 @@ deployed: yes
 ---
 # Concept: bc-code-review
 
+**Recording a review stop (2026-12-30).** A request to fix, continue or ship makes the session responsible for committing the stop before replying; a review alone does not. [Replay results](tests/pressure-record-the-stop-results-2026-12-30.md).
+
 **Drain code review stops (owner decision, 2026-12-28).** The drain decides whether code enters a repeat loop. This does not change interactive or subagent-driven review, the first-review stored-state stop or the drain’s separate planning checks. [Dry runs](../bc-ready-to-done/tests/pressure-code-round.md).
 
 Model-invoked review discipline for both sides of code review: independently assess a fixed diff for Spec fidelity and Standards quality, then request/receive feedback skeptically and constructively.
