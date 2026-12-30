@@ -217,9 +217,9 @@ A work item is one feature or plan. Template: [templates/work-item.md](templates
   is usable, record `Waiting on owner: <question>` and name the item in the run report. Leave it
   in drafts and start the next eligible ready item in the same run.
 - **Publish only complete plans to ready.** Apply `bc-draft-to-ready`'s readiness checks
-  before putting the complete item in `work/1-ready/`. A new plan may enter ready directly;
-  move an existing draft there with `git mv`. Keep incomplete plans in `work/1-drafts/` and
-  active items in place. `bc-ready-to-done` picks up ready items only after their blockers
+  before putting the complete item in `work/1-ready/`. Write a new plan outside
+  `work/` on the same filesystem, then rename it whole into ready; move an existing draft there
+  with `git mv`. Keep incomplete plans in `work/1-drafts/` and active items in place. `bc-ready-to-done` picks up ready items only after their blockers
   finish. Readiness comes from the folder; do not write a `Ready for agent:` line.
 - **`Waiting on owner: <question>` parks an item.** If the item is in `1-ready/`, move it back
   to `1-drafts/`. Record the owner's answer before removing the line. For an already-parked
