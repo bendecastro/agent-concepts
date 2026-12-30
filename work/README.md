@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [392-the-owner-approves-the-winning-plan-before-the-draft](1-ready/392-the-owner-approves-the-winning-plan-before-the-draft.md) | ready | — | — | the owner first sees the whole result when the plan is already written out, checked and corrected. | 0/1 |
+| 1 | [392-the-owner-approves-the-winning-plan-before-the-draft](2-active/392-the-owner-approves-the-winning-plan-before-the-draft.md) | active | — | — | the owner first sees the whole result when the plan is already written out, checked and corrected. | 0/1 |
 | 2 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | Starting review after code lands can hide a missing full gate. | 0/1 |
 | 3 | [378-decide-the-council-improve-round-trial](1-drafts/378-decide-the-council-improve-round-trial.md) | draft | — | — | the round costs about two runs per seat, and the owner does not want all seats doing it if the leading plan's own author always wins. | 0/1 |
 | 4 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |

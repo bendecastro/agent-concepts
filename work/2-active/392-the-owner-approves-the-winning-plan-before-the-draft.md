@@ -13,6 +13,7 @@ Planned by: pi · anthropic/claude-opus-5-6:low
 Weight: catch unwanted choices before the plan is written out → one owner stop and a second look by the clerk; no extra agent run, file format or pass
 State model: see Requirements, State model
 Plan review: independent reviewers 2026-12-30 (pi · anthropic/claude-opus-5-6:medium first): approved after three rounds; five findings on skipped pages, needless stops, an old sentence, open questions and missing tests, then one test mismatch, all fixed
+Held by: pi 01a2c748 since 2026-12-30 14:29 UTC
 Rounds: 2 blocking reviews, 0 replans
 Who else runs this: a command-line tool with no screens gets its output, exit codes, defaults and messages shown as the choices a user would notice; a hosted service gets running cost, failure behaviour and what is stored. Neither needs a work table or tracker.
 
