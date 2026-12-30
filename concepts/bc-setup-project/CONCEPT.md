@@ -285,6 +285,8 @@ Approved state model for `384-one-machine-runs-the-line`, [decision 0008](../../
 
 ## Tests
 
+2026-12-30: [Shared order file](tests/pressure-shared-order-file-results-2026-12-30.md) held in three runs; the blind run committed the other editor’s ranks.
+
 [Enrollment, refresh, replica refusal and standalone checkpoints](tests/pressure-sequence-coordination.md): paired trials on disposable copies.
 
 [Indexed carry-on, 2026-12-27](../bc-handoff/tests/pressure-work-entry-2026-12-27.md): The generated root and split rules are exercised without the setup skill present.
