@@ -9,6 +9,8 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-30
+
 ### Added
 
 - Off by default: with `accept_fixed_findings = true`, projects can [opt in](concepts/bc-setup-project/body/MIGRATIONS.md#drafts-and-ready-work-folders) to closing an item after a blocking review, documented fixes and a passing full gate without recording a second review.
@@ -23,7 +25,6 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - `bc-code-review` counts two axes that block in the same round as one blocking review on the `Rounds:` line.
 - `bc-draft-to-ready` can ask one other agent for its own approach before a plan's details are written. Ask for a second view, or switch it on in a private overlay. It is off by default and approves nothing.
 - `bc-draft-to-ready` puts a state-model review before building only for changes to saved data written by multiple programs or machines. Other items cover risky cases in build tests. The table trigger is unchanged.
-
 - Managed checkouts can [protect a landing or gate](concepts/bc-ready-to-done/body/checkout-coordination.md) and reopen between landings, including after replaying local saves on a moved target. A verified successor can [resume an interrupted run](concepts/bc-ready-to-done/body/checkout-coordination.md#recover-the-original-run) without clearing its gate. Managed Sequence checkpoints can keep verified progress unstaged while gates check a clean copy of the commit. Replaying local saves needs Git 2.40 or newer. Most of this was tested with helper tests, scripted rehearsals and single dry runs.
 - `bc-draft-to-ready` checks the saved line before choosing what to plan, even when nothing is Ready. Planning and draining use one question to confirm a run through the next stop with the displayed commands. Only agreeing to the order does not start a run. The continuation skill checks the pinned command and reads only the installed council skill, never a project copy. It refuses a line that builds before it plans, plans a batch twice or builds in an impossible order, and names the edit.
 - `bc-draft-to-ready` plans drafts named by the saved line in that order and stops at the first that cannot go ahead. On a managed checkout, planning and carry-on check again before the first write and each commit, and commit nothing while another run holds the checkout.
@@ -34,7 +35,6 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 - Indexed projects created by `bc-setup-project` now check the saved line before rank, without picking up handoffs or starting a run. Existing projects can [review the entry edit](concepts/bc-setup-project/body/MIGRATIONS.md#indexed-work-entry).
 - `bc-handoff`: carrying on in an indexed project lists waiting handoffs without opening them for pickup or moving them.
 - `bc-setup-project` explains how to write textless Sequence breaks and review notes on old breaks without losing work.
-
 - `bc-durable-subagents` shows when to group Pi reviews: one workflow reports only after all children finish, so group only work that feeds one decision.
 - `bc-plan-slicing` puts the driver in charge of pre-gate installs and rollback. If release requires a passing gate, a separate item checks the installation after release. In testing, plans for a live service still got part of this order wrong.
 - `bc-safe-runs` tells agents to try a push, or a wrapper or hook around it, only in a throwaway repository or with `--dry-run`, so a test cannot publish unread commits.
@@ -864,7 +864,8 @@ The first release you can install without cloning this repository.
 - Agents other than Pi, Claude Code and Codex. `npx skills` supports many more, but this
   release was checked only through its Pi target.
 
-[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/bendecastro/agent-concepts/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/bendecastro/agent-concepts/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/bendecastro/agent-concepts/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/bendecastro/agent-concepts/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/bendecastro/agent-concepts/compare/v0.19.0...v0.20.0

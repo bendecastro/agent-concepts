@@ -29,7 +29,7 @@ For fresh indexed setup or either layout migration, finish and commit the layout
 
 ## Indexed work entry
 
-Arrived in: unreleased
+Arrived in: 0.23.0
 
 For code, ops and hybrid, check the instructions a fresh session actually loads, including
 root-only rules, overrides and any `CLAUDE.md` link. An old handoff check can move files;
