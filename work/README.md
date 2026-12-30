@@ -30,6 +30,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 3 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
 | 4 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 | 5 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |
+| 6 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | the private-versus-public comparison for the release after 0.22.0 found three habits the public skills only partly cover. | — |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
