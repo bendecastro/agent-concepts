@@ -74,4 +74,4 @@ Item 308, 2026-12-21 ([results](tests/pressure-308-results-2026-12-21.md)): on f
 
 ## Tested, not landed (2026-12-30)
 
-Three rules the owner adopted from [the design schools study](../../docs/research/2026-12-30-design-schools-beyond-simplicity/README.md) were tried here: give unlike kinds unlike marks, ask who does a removed cue's job now, and leave a named way in to hidden tools. None held in both runs after one rewording, so the body is unchanged. [Results](../bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md). The closest was the second: it held while the final check asked about kinds, ways in and removals together, and slipped when asked alone.
+Three rules the owner adopted from [the design schools study](../../docs/research/2026-12-30-design-schools-beyond-simplicity/README.md) were tried here: give unlike kinds unlike marks, ask who does a removed cue's job now, and leave a named way in to hidden tools. Two never held in both runs. The second held after one rewording, then failed once the other two rules' questions were taken out, so the body is unchanged. [Results](../bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md).

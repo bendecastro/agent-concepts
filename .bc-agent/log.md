@@ -4294,4 +4294,4 @@ Four researched reports and one merged candidate list for `bc-design-powerful-si
 
 ## [2026-12-30] test | Two of five quiet-limit rules land
 
-Item 394-quiet-has-a-limit: the newcomer check and the bare-text condition are in `bc-design`; the three rules for `bc-design-powerful-simplicity` did not hold after one rewording and are left out.
+Item 394-quiet-has-a-limit: the newcomer check and the bare-text condition are in `bc-design`; the three rules for `bc-design-powerful-simplicity` did not hold in their final form and are left out.
