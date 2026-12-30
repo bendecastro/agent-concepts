@@ -184,6 +184,7 @@ Neither experiment changed an edge. `bc-safe-runs` still owns waits; `bc-council
 
 - [Child handoffs](tests/pressure-child-handoffs.md), 2026-12-26: seven initial dry runs and four follow-ups. Both Pi packets supplied the failing check; only the revised writer disabled report binding. All five revised Relay reviewer packets included the untested hosted check and reason; the original did not. The driver dropped receipt reuse from this rule. Two pack-only Relay follow-ups still omitted the print defects, so neither findings paragraph was retained. First live use pending.
 
+- [Reading check: long replies from a command-line child](tests/reading-check-long-command-line-reply-2026-12-30.md) (2026-12-30): limit and log confirmed in pi-subagents 0.91.0 and seven council runs; pass.
 - [Reading check: pi-subagents 0.91.0 calls](tests/reading-check-pi-subagents-0-91-2026-12-22.md) (2026-12-22, item 327): pass; [live probe](tests/probe-pi-subagents-0-91-calls-results-2026-12-22.md) passed after one correction; stranger run pass.
 
 - [Reading check: gate on a clean tree at the expected commit](tests/reading-check-gate-clean-head-2026-12-18.md) (2026-12-18, item 290): one stop sentence at gate start; pass.

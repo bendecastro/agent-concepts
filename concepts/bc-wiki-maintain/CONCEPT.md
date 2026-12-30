@@ -447,3 +447,5 @@ it is scoped to one vault chosen at install time and is not part of the skill de
   root-level write.
 - The concept's no-staged-tree choice is bounded to the single-writer pilot; concurrent writers
   or a much larger vault may require a staged-tree and semantic-verification design later.
+
+- [Reading check: lint accepts the shelf record](tests/reading-check-shelf-record-2026-12-30.md) (2026-12-30): one lint change, unit tested.

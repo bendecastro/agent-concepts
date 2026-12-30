@@ -378,3 +378,5 @@ recorded in `../bc-teach/CONCEPT.md`. The concept remains `partial` for the unre
 2026-12-25 · Setup checks for an optional installation using its marked-block signature and supplies the survey instructions itself. [Checks without `agent-kernel`](../bc-finishing-development-branch/tests/standalone-2026-12-25.md).
 
 2026-12-25 · Starter items can be done without the skills they mention, and name the install. The generated planning rule says what to do without the planner. Optional extras, so no edge. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).
+
+- [Reading check: helper changes after the last trials](tests/reading-check-helper-changes-2026-12-30.md) (2026-12-30): no agent rule changed; unit tests cover both.
