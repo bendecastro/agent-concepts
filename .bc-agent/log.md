@@ -4271,3 +4271,7 @@ Draft 391-decide-the-second-view-trial records how to choose and assess the firs
 ## [2026-12-29] plan | Link closeout checks to ticks and earlier reviews
 
 Draft 389-closing-cannot-skip-the-gate-with-a-late-review-start records the owner’s attribution rule. Review found that reopening an item could hide an earlier tick. The checker is unchanged.
+
+## [2026-12-30] implement | Work index reads gated history once
+
+`close_now_warnings` started one git process per active item and gate (1,239 calls, 26 of 46 s, in one large project). It now walks the gates' history once and asks per pair only if that walk fails, for example when an old commit is missing. That project's refresh fell from 25.3 to 11.5 s. In a fixture, give commits distinct dates when a test depends on how far `git merge-base` reads.

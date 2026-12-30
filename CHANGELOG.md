@@ -16,6 +16,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- The work index refreshes faster in projects with many active items and recorded gates: it reads git history once for the "close it now" warning instead of once per item and gate. The warnings are unchanged.
 - `bc-ready-to-done` now defaults to one code review round. After a blocking review, fix each finding test-first, rerun affected tests and the gate, then land. Review again for a redesign or risk of losing or overwriting owner data.
 - `bc-code-review` counts two axes that block in the same round as one blocking review on the `Rounds:` line.
 - `bc-draft-to-ready` can ask one other agent for its own approach before a plan's details are written. Ask for a second view, or switch it on in a private overlay. It is off by default and approves nothing.

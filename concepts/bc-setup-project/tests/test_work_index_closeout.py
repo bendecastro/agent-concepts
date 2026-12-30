@@ -229,6 +229,36 @@ class TestCloseoutEvidence(unittest.TestCase):
         self.stage()
         self.assertCloseNow(all(checked) and gate_kind == "full")
 
+    def test_close_now_reads_gated_history_once_for_all_items(self) -> None:
+        covered, gates = [], []
+        for n in range(4):
+            covered.append(self.code(f"reviewed {n}\n"))
+            gates.append(self.code(f"gated {n}\n"))
+            if n == 2:  # the last pair sits on its own branch, so no single gate covers every item
+                self.git("checkout", "-q", "-b", "side", self.base)
+        self.git("checkout", "-q", "main")
+        late = self.code("after every gate\n")
+        for n, tip in enumerate([*covered, late], start=2):
+            self.write(f"work/2-active/{n:03}-item.md", item(self.evidence(tip, tip)[0]))
+        self.write("work/4-dropped/2026-12/010-gates.md", item(*[self.evidence(g, g)[1] for g in [*gates, "f" * 40]]))
+        self.stage()
+        calls, run = [], subprocess.run
+        with mock.patch.object(subprocess, "run", side_effect=lambda args, **kw: calls.append(args) or run(args, **kw)):
+            warned = [w["path"] for w in self.json_warnings() if w["message"] == CLOSE_NOW]
+        self.assertEqual(warned, [f"2-active/{n:03}-item.md" for n in range(2, 6)])
+        self.assertEqual(sum("merge-base" in call or "rev-list" in call for call in calls), 1)
+
+    def test_close_now_still_warns_when_older_history_is_unreadable(self) -> None:
+        # Later dates keep git's ancestor check from reading as far back as the missing commit.
+        with mock.patch.dict(os.environ, GIT_COMMITTER_DATE="2030-01-01T00:00:00Z"):
+            reviewed = self.code("reviewed\n")
+        with mock.patch.dict(os.environ, GIT_COMMITTER_DATE="2030-01-02T00:00:00Z"):
+            gated = self.code("gated\n")
+        self.write(f"work/{ACTIVE}", item(*self.evidence(reviewed, gated)))
+        self.stage()
+        (self.root / ".git/objects" / self.first[:2] / self.first[2:]).unlink()
+        self.assertEqual([w["path"] for w in self.json_warnings() if w["message"] == CLOSE_NOW], [ACTIVE])
+
     def test_close_now_requires_closeout_policy(self) -> None:
         review, gate = self.evidence(self.base, self.base)
         self.write(f"work/{ACTIVE}", item(review, gate))

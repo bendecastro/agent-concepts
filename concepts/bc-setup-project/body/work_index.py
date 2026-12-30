@@ -2478,9 +2478,14 @@ def close_now_warnings(work: Path, policy: CloseoutPolicy, steps_by_path: dict[s
                  if passed_full_gate(gate, policy)}
     gates = {commit for ref in sorted(gate_refs) if (commit := git.commit(ref))}
     message = "close it now: later merges will make its review stale"
+    # One walk for every item and gate: a git process per pair took most of a large project's refresh.
+    # Unreadable older history fails the walk, so then ask about each pair.
+    walk = git.out("rev-list", *sorted(gates)) if gates else ""
+    gated = set((walk or "").split())
     return [Finding(("active items are covered by a passing full gate", message), item_name(path), path, message)
             for path, ref in reviews.items()
-            if gates and (end := git.commit(ref)) and any(git.reaches(end, gate) for gate in gates)]
+            if gates and (end := git.commit(ref))
+            and (end in gated if walk is not None else any(git.reaches(end, gate) for gate in gates))]
 
 
 def gate_changed_paths(git: Git, gate: str, final: str, policy: CloseoutPolicy) -> set[str]:
