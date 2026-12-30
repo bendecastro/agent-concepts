@@ -30,6 +30,8 @@ Item 360-council-plan-improvement-round-and-seat-vote records the owner’s deci
 
 ## Tests
 
+2026-12-30: [Live restrictions, rejection and missing improvements](tests/results-2026-12-30-replies.md) held in two simulations each.
+
 [Home and away scenarios](tests/scenarios.md). [Dry-run results](tests/results-2026-12-24.md) and [the log labels](tests/results-2026-12-25.md). Every creation row held twice on 2026-12-24; six carry over from the set before the last wording change, which does not apply to them. [Split, recount and restart results](tests/results-2026-12-26.md) include the independent misses and fixture limits. [Shared leader dry runs](tests/leading-plan-2026-12-26.md): the final comparison waited for both answers and the Go handoff now named the fallback folder. The comparison recorded the work-table destination only at opening and did not name the staging probe at handoff; the Go close still used symbolic author names. [Match votes and unanimous improvements](tests/results-2026-12-29.md) cover the new count and saved runs. [Approval dry runs](tests/results-2026-12-30.md) cover the sidebar, Go filter, last vote and restarts. First real use of this wording remains its live test. Deployed 2026-12-24 through `scripts/deploy-local-skills.py`; it runs only on Pi.
 
 ## Standalone use
