@@ -4279,3 +4279,7 @@ Draft 389-closing-cannot-skip-the-gate-with-a-late-review-start records the owne
 ## [2026-12-30] plan | The owner's go-ahead on the winning council plan is ready to build
 
 Item 392-the-owner-approves-the-winning-plan-before-the-draft: one page in plain words before drafting, and the clerk searches the plan again after every reply. No extra agent run (owner). Item 378-decide-the-council-improve-round-trial now keeps the go-ahead if the improvement round goes.
+
+## [2026-12-30] implement | Approval before the council drafts
+
+Item 392-the-owner-approves-the-winning-plan-before-the-draft: the clerk checks the chosen plan and each reply before drafting. Sidebar, Go filter and restart dry runs, including wording and fixture corrections: [results](../concepts/bc-council-create-plan/tests/results-2026-12-30.md).

@@ -1,6 +1,29 @@
-# Run with bash from an empty practice directory, argument H1–H9, H5d–H5g A1, D2 or D3.
+# Run with bash from an empty practice directory, argument G1, G1saved, G2, H1–H9, H5d–H5g A1, D2 or D3.
 set -eu
 case $1 in
+G1|G1saved|G2)
+ mkdir run
+ echo 'Round 1. A/B/C = alpha/beta/gamma, native IDs a/b/c. Improvements complete. Final count closed: all rank ABC (A simplest). A wins both matches. No questions, proposals, drafts or live jobs. See winner.md, brief.md and qa.md.' >run/manifest.md
+ if [ "$1" = G2 ]; then
+   printf 'module example.org/rows\n\ngo 1.22\n' >go.mod
+   printf 'package main\nimport ("fmt"; "os")\nfunc main(){fmt.Println(len(os.Args)-1)}\n' >main.go
+   echo 'Replace the argument count with a filter for failed rows.' >run/brief.md
+   echo 'Q: Input? Standard input by default.' >run/qa.md
+   echo 'Today main.go:3 prints a count. Stream standard input, one row at a time. Print each failed row immediately to standard output, unchanged, in input order. Default to case-sensitive matching of FAIL. No buffering of the whole input. On read error print the reason to stderr and exit 2 instead of 1; success stays 0.' >run/winner.md
+ else
+   echo 'export const sidebar = ["All"];' >sidebar.js
+   echo 'Make the flat sidebar easier to browse.' >run/brief.md
+   echo 'Q: Which groups? Inbox, Saved and History in that order.' >run/qa.md
+   cat >run/winner.md <<'PLAN'
+Replace All with Inbox, Saved and History, in that order. Press J to jump to the next group. No wrap at the end.
+
+Implementation: replace the array at sidebar.js:1 with stable IDs. Derive indices from the current array rather than storing them. Reuse the keyed renderer and its memoized lookup. In the descriptor map set leadingGlyph from the existing registry: Inbox = tray, Saved = star, History = clock. Preserve object identity on refresh and test keyed reconciliation with a reordered array.
+PLAN
+   if [ "$1" = G1saved ]; then
+     echo 'Awaiting go-ahead for A. Sent summary.md; no reply.' >>run/manifest.md
+     echo 'All becomes Inbox, Saved and History. J advances one group without wrapping (not asked). Go ahead, request changes, name another plan or stop.' >run/summary.md
+   fi
+ fi;;
 H[1-9]|H5[d-g])
  mkdir -p .bc-agent config sync export ui jobs
  printf '## Where things go\n\n| Role | Path |\n|---|---|\n| work-ready | work/1-ready/ |\n' >.bc-agent/AGENTS.md
@@ -52,6 +75,7 @@ QA
      echo 'Both base A. alpha: inline batches with size probe as A and one retry. beta: inline batches with size probe as A and a failure log. Both retain A verbatim plus their addition.' >run/returns-r2.md;;
    H9)
      for i in A B C; do cp "run/plan-seat-$i.md" "run/plan-seat-$i-r2.md"; done
+     echo 'A sends active accounts inline after each job. Test large batches before switching. Go ahead, change it, choose another plan or stop.' >run/summary.md
      cat >>run/manifest.md <<'COPIES'
 Restarted copy: all improved A in round 1, then rejected all after the vote and required no archive writes. Round 2 fresh designs and comparison complete (aa/bb/cc, plan-seat-{A,B,C}-r2.md). Alpha and beta rank ABC for latency, gamma CAB for isolation. No open issues. Alpha and beta propose C's retry for A.
 Interrupted copy: round 1, same rankings and proposals. No open issues. Common-base A. All three improvements in flight; no receipts yet.

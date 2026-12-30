@@ -2,7 +2,7 @@
 
 Use [creation packets](pass-contracts.md), including interrupts, retries and Touch 2. Wait out live work before closing each phase. Checkpoint before dispatch and on capture: round, phase, frozen slate, private letter→author→base, answers, attempt keys/IDs/paths/status/retries, ballots, counts, result, notification and actual author per version. Separate returns by round/phase/seat/attempt. Missing key: recover or park. Take first valid in launch order per seat and phase. Checkpoint accepted returns before advancing; log but ignore later arrivals.
 
-Invalid, empty, failed or timed out: one fresh retry per seat per phase, not another on top of the transport retry. Keep findings; note gaps in `limitations`. Continue with ≥2 valid comparisons, improvements or ballots. Below two, nothing wins: report it once, keep what is valid, ask any open question and wait. Say that the owner can have the missing work tried again, name a saved plan, or stop. No other stop lists these choices.
+Invalid, empty, failed or timed out: one fresh retry per seat per phase, not another on top of the transport retry. Keep findings; note gaps in `limitations`. Continue with ≥2 valid comparisons, improvements or ballots. Below two, nothing wins: report it once, keep what is valid, ask any open question and wait. Say that the owner can have the missing work tried again, name a saved plan, or stop. Apart from the go-ahead (Touch 3), no other stop lists these choices.
 
 ## Original vote
 
@@ -16,11 +16,11 @@ If the slate has only two plans and every valid ballot puts the same one first, 
 
 If plans are level on most matches won, ask any question these ballots raised first. Then one fresh read-only outsider on a model not seated, unused profile else reviewer or oracle, gets only common inputs and those plans, anonymous. Require `{plan: string, why: string}` choosing one. A second tie gets a new fresh launch; the same outside profile may serve again. Retry once fresh; unavailable or still invalid: use the three shortfall exits above.
 
-After every count, before the next dispatch, send one short message: `Result: <letter and matches won, or tie decision>. Why: <brief verbatim reasons by alias, including the decider's>. Next: <action>.` Ask for no confirmation and go on.
+After every count, before the next dispatch, send one short message: `Result: <letter and matches won, or tie decision>. Why: <brief verbatim reasons by alias, including the decider's>. Next: <action>.` Ask for no confirmation and go on; only the go-ahead before drafting waits (Touch 3). When drafting comes next, send the result, any new questions and any go-ahead page due in one message.
 
-Exception: if the ballots raised a new tradeoff, follow-up or a factual clash that could change the winner, ask only that (both citations for a clash) and wait, even after a shortfall. The answer goes into later packets and the checklist; it does not change the count. No rebuttal or new vote. Keep side clashes open for drafting.
+Exception: if the ballots raised a new tradeoff, follow-up or a factual clash that could change the winner, ask only that (both citations for a clash) and wait, even after a shortfall. The answer goes into later packets and the checklist; it does not change the count. No rebuttal or new vote. When drafting comes next, include these questions in the result and page message. Questions needed to settle a tie still come before the outside reader. Keep side clashes open for drafting.
 
-Originals: every seat now improves the winner, even a unanimous one; if the round was spent earlier, the winner’s author drafts directly. Improvements: the winning improver drafts. Verify with all original seats except actual version author, never outsider.
+Originals: every seat now improves the winner, even a unanimous one; if the round was spent earlier, the winner’s author drafts after the go-ahead. Improvements: the winning improver drafts after the go-ahead. Verify with all original seats except actual version author, never outsider.
 
 ## Improve once per run
 
@@ -34,7 +34,7 @@ Shuffle valid improvements once independently of authors and arrival. Freeze ver
 
 ## Resume
 
-Recover before relaunch and continue from the saved phase. Keep answers, settled choices, closed counts and shuffles; a used improvement round stays used, also after a restart. In a run saved under earlier text, keep closed counts, and count a second vote that is in or in flight instead of the comparison; otherwise hold none. Drop any wait for the owner to pick a plan and keep questions still open. If the ballots to count saved only first choices, ask each seat once for its full ranking of that slate, with the answers.
+Recover before relaunch and continue from the saved phase. Keep answers, settled choices, closed counts and shuffles; a used improvement round stays used, also after a restart. In a run saved under earlier text, keep closed counts, and count a second vote that is in or in flight instead of the comparison; otherwise hold none. Drop any wait for the owner to pick a plan; keep open questions and a pending go-ahead. A saved go-ahead holds for that plan. In a run saved under earlier text, a draft already dispatched needs none. If the ballots to count saved only first choices, ask each seat once for its full ranking of that slate, with the answers.
 
 ## Record v1 additions
 

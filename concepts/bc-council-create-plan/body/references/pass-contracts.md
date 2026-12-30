@@ -45,24 +45,46 @@ For spine clashes even alongside splits or forks, send all seats only disputed f
 
 Show the matches won so far, latest confirmed firsts and reasons by alias alongside verified facts, disputes, forks with cases, follow-ups and steals verbatim. With no questions, report these and proceed. Never solicit a pick. Until each shown tradeoff, spine ruling and follow-up is answered, do not vote, improve or draft, even after “approved”, a pick or a call for more debate. Ask only for missing parts. Record cumulatively; only words like “you decide” hand questions to seats. Confirm conflicts with recorded decisions. On disputed facts take a ruling or, only before improving, one authorized extra 3b; reassess with answers intact. Steals need no answer.
 
-After answers: an explicit choice controls and goes to 4; otherwise follow [the vote](improve-and-vote.md).
+After answers: an explicit choice controls and goes to Touch 3; otherwise follow [the vote](improve-and-vote.md).
 
 **Owner messages at any time.** Handle them before the next action and log them for the next packet and checklist.
 
 - **Stop:** cancel live work, report any saved draft's path, no handoff. Stop wins over anything else in the message.
 - **New restriction:** apply it at once.
-- **Names a saved plan or hybrid:** this replaces the vote's choice. Clarify an unclear reference; a hybrid needs a named drafter. Cancel selection work, keep findings already returned, ignore later ones. Still wait for unanswered questions, then go to Pass 4. If that plan is already being drafted or checked, carry on; otherwise save a new draft version and verify it anew.
+- **Names a saved plan or hybrid:** this replaces the vote's choice. Clarify an unclear reference; a hybrid needs a named drafter. Cancel selection work, keep findings already returned, ignore later ones. Still wait for unanswered questions, then go to Touch 3. If that plan is already being drafted or checked, carry on; otherwise save a new draft version and verify it anew.
 - **Rejects every plan:** ask what must change or whether to stop. Then rerun Pass 2 with fresh seats, the opening, cleaned Q&A and only the new constraint, no earlier designs or disputes. Use `plan-seat-A-r2.md` etc., refresh the sandbox, keep history. Spent allowances stay spent.
+
+### Touch 3 — awaiting_go_ahead
+
+Draft a plan only after the owner approved that plan, whether the vote chose it or they named it. Naming a plan is not a go-ahead, even with “go on”: show its page first. Skip this only if they said in this run that they do not want to see it; “draft now” in Touch 1 does not mean that.
+
+Read the whole plan and the pieces 4 may add. Write the owner about one page in plain words, without file paths or internal names they do not need. Translate technical details into what changes for them; leave out how the code works:
+
+- What they get, compared with today. Use a table where that is easier to read.
+- Every choice someone using or running it would notice: what appears where and when, names, icons, keys, output, messages, defaults, what is remembered, what it costs. Mark each one the owner was never asked about.
+- What they lose or have to relearn, and what is left out.
+- Where the advisors disagreed, and what is still uncertain.
+- What is hard to change later.
+
+Leave out headings with nothing under them. If the page gets long, group small choices in one short list; never drop one. Describe without praise, advice or a verdict. Before sending, go through the plan once more from top to bottom and add any noticeable choice the page lacks, also those buried in technical parts. For a hybrid, say which part comes from which plan. End with the ways to answer: go ahead, ask for changes, name another saved plan, or stop. Save the page in the run folder and wait.
+
+Save each reply, and any go-ahead with the plan it covers, before acting on it. A go-ahead leaves unanswered questions open: ask only those and keep the go-ahead. An answer that changes something on the page counts as a change.
+
+**After every reply, also a go-ahead with a remark, search the plan for each thing it mentions before doing anything else.** Come back to the owner and wait if they ask for or miss something the plan already has (say what it has), the reply conflicts with an earlier answer or rests on a wrong idea of the plan, the page left out or misstated something they would notice, or the reply can be read two ways. Put everything in one message, and answer their questions there. Do not come back with something they already know. A clear change to something the page showed is not a conflict, even if it reverses the plan or looks hard to fit: do not ask about it or warn; send it to 4, where the lead judges whether it breaks the spine. With nothing to come back for, repeat their changes in one line and go on without a second go-ahead.
+
+Pass changes to 4 as owner decisions: their exact words with the lines of the page they answer, without attribution. A choice they postpone does not hold up drafting: pass it as open.
+
+In `manifest.md`, save the state, plan, page path and each reply before acting, not as attempts. On resume send a due page (reuse it if saved); while waiting repeat only the pending page, message or question. A different plan voids the old page. After approval draft without asking again; recover a draft or check already dispatched without a new page. This also applies to older runs: a closed count without a draft dispatch still needs the page.
 
 ## 4 — draft
 
 Send full anonymous plans, cleaned Q&A and decisions without attribution. Use this same checklist for draft, verification and repair:
 
-- Winning spine and owner decisions. Quote proposals verbatim without advice. Exclude rejections first. Bind owner selections from any stage and pieces independently proposed for this winner by ≥2 distinct valid voters. Integrate or cite a seam contradiction.
+- Winning spine and owner decisions, including changes from the go-ahead. Keep postponed choices open; do not fill them in. Quote proposals verbatim without advice. Exclude rejections first. Bind owner selections from any stage and pieces independently proposed for this winner by ≥2 distinct valid voters. Integrate or cite a seam contradiction.
 - Originals: all comparison steals (including a saved second vote); improvements: only final-vote steals targeting winner, plus owner selections. For a hybrid take the union for its chosen parts. Earlier proposals alone never bind improvements. Integrate remaining applicable pieces or give one-line conflicts.
 - Binding investigations from the spine and each integrated steal: retain checks and conditional steps as unknowns. Include verified fixes and open side disputes verbatim with citations, keeping disputes open.
 
-Lead returns `{markdown: string, contradictions: [string]}` read-only. Put every binding-steal contradiction and every declined candidate's one-line reason in `contradictions`. Save markdown exactly and save `contradictions` beside it. After failed fresh retry use the other seat that ranked the plan highest in its slate's last ballots (first in launch order if level), else ask for a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
+Lead returns `{markdown: string, contradictions: [string]}` read-only. If a go-ahead change breaks the spine, the lead writes no draft and returns empty `markdown` with the change and what it breaks in `contradictions`. That is not a failed attempt. Show it to the owner without advice, wait, and send the answer to the same lead, who then drafts as told. Put every binding-steal contradiction and every declined candidate's one-line reason in `contradictions`. Save markdown exactly and save `contradictions` beside it. After failed fresh retry use the other seat that ranked the plan highest in its slate's last ballots (first in launch order if level), else ask for a drafter. If none can draft retain plans and offer retry or stop; on failed repair show draft and exact defect instead. Never substitute driver prose.
 
 ## 5 — verify
 

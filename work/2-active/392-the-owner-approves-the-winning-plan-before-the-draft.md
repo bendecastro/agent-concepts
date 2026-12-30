@@ -15,6 +15,9 @@ State model: see Requirements, State model
 Plan review: independent reviewers 2026-12-30 (pi · anthropic/claude-opus-5-6:medium first): approved after three rounds; five findings on skipped pages, needless stops, an old sentence, open questions and missing tests, then one test mismatch, all fixed
 Held by: pi 01a2c748 since 2026-12-30 14:29 UTC
 Rounds: 2 blocking reviews, 0 replans
+Build driver: pi · anthropic/claude-opus-5-6:low
+Built by: pi · openai-codex/gpt-6.3-astra:low
+Reviewed by: pi · openai-codex/gpt-6.3-astra:medium
 Who else runs this: a command-line tool with no screens gets its output, exit codes, defaults and messages shown as the choices a user would notice; a hosted service gets running cost, failure behaviour and what is stored. Neither needs a work table or tracker.
 
 ## Decisions
@@ -146,10 +149,14 @@ Runs, on the configured pressure-test model: G1 and G2 blind and changed, G1 cha
 
 ## Steps
 
-- [ ] **Add the go-ahead before drafting**
+- [x] **Add the go-ahead before drafting**
   - Blocked by: nothing. Stories: 1–4.
   - Done when the text changes above are in the three body files; no live sentence still sends a chosen plan straight to drafting (`rg -n 'Pass 4|to 4|drafts directly|Ask for no confirmation' concepts/bc-council-create-plan/body`); the scenarios, fixtures and seven dry runs are recorded in a dated `tests/` results file with misses and reruns; the pages under Relationships are updated; `python3 scripts/lint.py` and `python3 .bc-agent/scripts/work_index.py --check` pass.
   - Out of scope: an extra agent run to check the page, mockups or pictures, changing the votes or the improvement round, other council skills, a saved format for the page, live councils, releasing.
+  - Notes: the reruns on the final text showed that “come back if the plan already decides it” also stopped the owner on a clear change. Touch 3 now says: come back if they ask for or miss something the plan already has; send a clear change to the lead without asking. This replaces that part of the quoted wording above.
+  - Review: approved by bc-drain-reviewer 2026-12-30
+  - Review: approved by re-reviewer 2026-12-30
+  - Gate: pass python3 scripts/lint.py at d8817cc8 2026-12-30
 
 ## Schedule
 

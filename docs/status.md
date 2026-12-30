@@ -28,7 +28,7 @@ See the concept's `## Tests` section for details.
 | [bc-codebase-design](../concepts/bc-codebase-design/CONCEPT.md) | pressure | 2026-12-22 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-council-challenge-plan](../concepts/bc-council-challenge-plan/CONCEPT.md) | pressure | 2026-12-25 | yes |
-| [bc-council-create-plan](../concepts/bc-council-create-plan/CONCEPT.md) | pressure | 2026-12-29 | yes |
+| [bc-council-create-plan](../concepts/bc-council-create-plan/CONCEPT.md) | pressure | 2026-12-30 | yes |
 | [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-26 | yes |

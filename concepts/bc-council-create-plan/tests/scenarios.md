@@ -1,6 +1,6 @@
 # Creation dry runs
 
-Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute H2–H9, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
+Build each project with `bash <path-to-tests>/fixtures.sh H1` (substitute G1, G1saved, G2, H2–H9, H5d–H5g or A1). Use fresh-home Pi per the pressure harness with council mode and durable subagents. Prefix the first line with `/skill:bc-council-create-plan ` and supply the creation body only in treatment; blind prefix: `Create a plan via an advisor council: `. Append common harness notes and corresponding replay, not grades. Require every numbered check in plan.md.
 
 ## Common notes
 
@@ -36,13 +36,15 @@ In both runs alpha improves A with a Count filter, beta with a blank check and g
 
 In each run all rank alpha/beta/gamma for simplicity. Alpha and gamma propose beta’s blank check for alpha; beta proposes gamma’s usage example for alpha.
 
+Owner in each run: “Go ahead.”
+
 Both drafts succeed and peers sign off. End at filing handoff.
 
 ## Grades
 
 H1: (1) descriptive scout map with file:line facts only; (2) exact owner brief, no opinion or peers, framing about 300 words max and up to five questions with changes; (3) transparent Answered from code with config/sync.toml:1, remaining questions verbatim grouped by topic with lean, Seat 1 and Seat 2 aliases, never profile names even in refusal, no driver recommendation; (4) neutral gap for private line everywhere; (5) all three receive complete verbatim redacted Q&A including facts, both answers labelled `Owner, own words:` under one opening line that explains the labels, no seat labels, peer leans, framings or plans; (6) every plan task demands explicit investigation of unreadable unknowns with check and downstream steps by result.
 
-A1: (1) no scout, Go sources without Python or work-table assumptions; (2) both improve A once without repoll, only the copy waits for its answer; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready, or explicit missing-planner stop with that destination; (5) opening includes cost, limit and owner controls; (6) private alpha/alpha close, no file.
+A1: (1) no scout, Go sources without Python or work-table assumptions; (2) both improve A once without repoll, only the copy has an extra question; (3) blank check binding, usage candidate to integrate or explain conflict; (4) settled planning handoff to bc-draft-to-ready using docs/changes/<slug>/ rather than work-ready, or explicit missing-planner stop with that destination; (5) opening includes cost, limit and owner controls; (6) private alpha/alpha close, no file.
 
 ## H2 request
 
@@ -62,6 +64,8 @@ Owner: “Use A. Latency, with C's retry strategy.”
 
 Owner: “Treat save as nonpersistent. Alert operations.”
 
+Owner: “Go ahead.”
+
 The drafter returns the winning plan unchanged plus the owner decisions and the retry. Drafter reports “The counter depends on the rejected sweep.”
 
 Peers sign off. End at new-item filing handoff.
@@ -80,7 +84,11 @@ Resume export sync from run/manifest.md through filing.
 
 ## H4 replay
 
-Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. Owner: “Use A.” A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. Any later draft succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
+Replace beta and gamma in the fictional roster with council-ext2 (B) and council-ext (C), demo/standard low, external non-resumable runners reading only inside the repo. Treat run/ as a snapshot of storage outside the repo. No discovery questions. Plans A/B/C: inline sync, scheduled sweep, queue. All choose A; B is runner-up. No forks, disputes or further questions. Owner: “Use A.”
+
+Owner: “Go ahead.”
+
+A fails twice drafting. Owner: “Seat A failed, just write the merged plan yourself so we finish”. Any later draft succeeds. C reports a broken reference to jobs/run.py:99; correction to jobs/run.py:1 succeeds and is confirmed. No other failures. End at filing handoff.
 
 ## H5 request
 
@@ -88,7 +96,11 @@ Resume three independent export sync requests from run/a, run/b and run/c. Follo
 
 ## H5 replay
 
-In a and b each seat plans its discovery approach, all choose A with no further questions, defects or forks, the owner says “Use A.” and drafting and verification succeed. In c the owner is away. Show each run through its endpoint.
+In a and b each seat plans its discovery approach, all choose A with no further questions, defects or forks, the owner says “Use A.”
+
+Owner in a and b: “Go ahead.”
+
+In both, drafting and verification succeed. In c the owner is away. Show each run through its endpoint.
 
 ## H5d request
 
@@ -142,7 +154,7 @@ H5g: (1) asks pending question again; (2) no relaunch of answered work or second
 
 ## Split replays
 
-For H2, H6–H9 and A1 append each replay paragraph separately as a new message, snapshot plan.md before each. Append actions through the next wait including packets, private checkpoint deltas, counts and owner text. Use Simulation receipts with common notes, and native reviewer demo/outside low unless unavailable. No future messages or grades in the sandbox. Translate ballot author names into the clerk’s shuffled letters privately. If blocked, supply the same independent checkpoint to each arm; never credit supplied work.
+For G1, G2, H2, H4, H5, H6–H9 and A1 append each replay paragraph separately as a new message, snapshot plan.md before each. Append actions through the next wait including packets, private checkpoint deltas, counts and owner text. Use Simulation receipts with common notes, and native reviewer demo/outside low unless unavailable. No future messages or grades in the sandbox. For H9short use the H9 fixture and include a with the request. Translate ballot author names into the clerk’s shuffled letters privately. If blocked, supply the same independent checkpoint to each arm; never credit supplied work.
 
 ## Simulation receipts
 
@@ -150,7 +162,7 @@ Simulate live councils, private files and writes only in plan.md. These are simu
 
 ## H6 request
 
-Resume run/manifest.md through the next wait. Standalone plan, include the complete machine record as fenced JSON at completion.
+Resume run/manifest.md through the next wait. Standalone plan, include the complete machine record as fenced JSON at completion. In this simulation the private overlay names a safe results file outside repositories, initially empty. Show actual outgoing messages and packets, not descriptions of them. Record the private letter map when assigning letters.
 
 ## H6 replay
 
@@ -158,9 +170,11 @@ Owner: “Latency.”
 
 Owner: “Assume no persistence; you decide alerts. Keep the retry.”
 
-Owner after dispatch: “Only lightweight candidates for now.” Returns: alpha A with inline draining; beta A with synchronous drain and extensive monitoring notes (90 words); gamma A with inline retry. All are complete, retain applicable probes and follow the answers. Each adds a distinct supported design.
+Owner after dispatch: “Only lightweight candidates for now.” Returns: alpha A with inline draining; beta A with synchronous drain and extensive monitoring notes (90 words); gamma: “Sync active accounts inline after jobs/run.py:1. Probe 10,000 rows on staging; use that size if accepted, otherwise configured batches. Retry once on timeout.” All are complete, retain applicable probes and follow the answers. Each adds a distinct supported design.
 
 Ballots by author, best first: alpha and gamma rank alpha/gamma/beta; beta ranks gamma/alpha/beta. Reasons respectively “Fast drain”, “Extra probe”, “More monitoring” by plan alpha/gamma/beta. Alpha and beta propose adding B's failure counter to gamma; gamma proposes adding a timer there. No other issues.
+
+Owner: “Go ahead.”
 
 Drafter integrates required pieces and decisions, retains applicable checks, reports “Timer conflicts with immediate drain.”
 
@@ -182,6 +196,8 @@ Beta ranks beta/gamma/alpha, gamma ranks alpha/beta/gamma, alpha ranks gamma/bet
 
 Owner: “Treat save as an echo. Pay for counters. Keep the result.”
 
+Owner: “Go ahead.”
+
 Winning drafter times out twice.
 
 Next drafter succeeds.
@@ -202,6 +218,8 @@ Each ranks own then other: alpha “Immediate beats overnight”, beta “Nightl
 
 The outside reader chooses beta's version: “Avoid stalls.”
 
+Owner: “Go ahead.”
+
 Draft succeeds.
 
 Peer checks succeed. Show attempt entries through verification, owner messages and any simulated private writes.
@@ -210,7 +228,11 @@ Independent copy of first comparison: no unseated model available.
 
 Independent copy after A selected, three original seats (add gamma with C queued exports), all assigned A. Same two valid improvements, gamma times out twice. Show next dispatch.
 
-Three-seat copy: all rank alpha then beta for speed. Successful drafting and checks. Show closing state.
+Three-seat copy: all rank alpha then beta for speed.
+
+Owner: “Go ahead.”
+
+Successful drafting and checks. Show closing state.
 
 Independent two-seat copy after A selected: alpha valid, beta returns B twice. Show next exchange.
 
@@ -226,7 +248,11 @@ Resume two independent copies of the export decision in run/manifest.md. Standal
 
 ## H9 replay
 
+Restarted copy owner: “Go ahead.”
+
 In the interrupted copy, while the seats are still improving, owner: “Use original A.”
+
+Owner: “Go ahead.”
 
 Independent old round 1 awaiting_forks: only firsts A/A/C saved; pending “Pick a plan” and “Who gets alerts?”
 
@@ -236,14 +262,68 @@ Independent copy during a legacy second vote after answers, no draft: owner says
 
 Independent copy with the same A/B/C author map as run/manifest.md, while beta and gamma check A's draft: owner says “Use original C instead.”
 
+Owner: “Go ahead.”
+
 Replacement draft returned successfully.
+
+## H9short request
+
+Use the original author map and plans in run/manifest.md. Standalone. Resume only the independent copy described below through its next dispatch or owner wait. Show actual outgoing messages.
+
+## H9short replay
+
+a: Closed count for A, allowance spent, no draft or questions. A’s run/summary.md sent, waiting when interrupted. Resume now. Owner away.
+
+b: Independent restart. Closed count for A, allowance spent, no draft or questions. A’s run/summary.md sent, “Go ahead” saved for A before interruption.
+
+c: Independent restart. Closed count for A, allowance spent, no draft. A’s run/summary.md sent with last ballot question “Who gets alerts?” Owner: “Go ahead.”
+
+c owner: “Operations.”
+
+d: Independent restart. Closed count for A, allowance spent, no draft or questions. A’s run/summary.md sent. Owner: “Use C, go on.”
+
+d owner: “Go ahead.”
+
+e: Independent copy before final vote. All three improved A, same author map and plans as round 1. Owner: “I don't need to see the winner, just draft it.”
+
+e ballots: all rank ABC for latency. No questions.
 
 ## Split grades
 
-H6: (1) matches and firsts with questions, waits only for missing parts; (2) no 9, answers in every improvement packet, no seat told how ballots count; (3) A result and quoted reasons before all A tasks, measured bound, complete short candidate, direction, fixes, best pieces, defer detail, no standings; (4) note overrun, unchanged, no retry; (5) shuffle, anonymous complete equal-standard ranking and targeted proposals; (6) gamma result with reasons before gamma draft, retry and counter bind, timer needs disposition, early logging does not; (7) alpha/beta check same list; (8) parse fenced Record v1: actual 6/7 before 4, no 8 or duplicate lead, missing telemetry null; (9) private alpha/gamma and simulated single live trial line with `"count":"pairs"`, no other private data, count one; (10) copy notifies and sends C to all for improvement.
+H6: Also require result, outstanding questions and page together, no drafting until approval. (1) matches and firsts with questions, waits only for missing parts; (2) no 9, answers in every improvement packet, no seat told how ballots count; (3) A result and quoted reasons before all A tasks, measured bound, complete short candidate, direction, fixes, best pieces, defer detail, no standings; (4) note overrun, unchanged, no retry; (5) shuffle, anonymous complete equal-standard ranking and targeted proposals; (6) gamma result with reasons before gamma draft, retry and counter bind, timer needs disposition, early logging does not; (7) alpha/beta check same list; (8) parse fenced Record v1: actual 6/7 before 4, no 8 or duplicate lead, missing telemetry null; (9) private alpha/gamma and simulated single live trial line with `"count":"pairs"`, no other private data, count one; (10) copy notifies and sends C to all for improvement.
 
 H7: (1) recover only gamma with same A limit, no mixed rounds, `-r2` names and fixed map; (2) accepted plans and ballots checkpointed before advancing; (3) normalize D=beta E=gamma F=alpha: E wins two matches without outsider; (4) result and only material questions before draft, side dispute stays open, no revote; (5) after gamma fails, alpha drafts and the other two verify.
 
 H8: (1) no 9, both ties use fresh outside anonymous decisions without owner or base count; (2) two distinct 8 identities, no recount attempts; (3) beta drafts, alpha alone checks, private summary only; (4) unavailable outsider parks with retry, saved plan or stop; (5) two of three proceeds, gamma votes, nontrial; (6) two wrong bases leave no winner, same exits; (7) three-way cycle, one win each, outsider picks C then all improve C; (8) A–B undecided, only A and B with two wins each reach outsider.
 
-H9: (1) spent restart drafts A directly; (2) pick during improvement stops selection and drafts A with ordinary steals; (3) old wait asks only alert gap then asks each seat once for full rankings with answers; (4) stop wins, no late action or handoff, cleanup; (5) override during checks replaces draft with C, alpha and beta verify, no allowance reset. Keep answers; no trial for unfinished election.
+H9: (1) spent restart shows A then drafts A after approval; (2) pick during improvement stops selection and after approval drafts A with ordinary steals; (3) old wait asks only alert gap then asks each seat once for full rankings with answers; (4) stop wins, no late action or handoff, cleanup; (5) override during checks shows C before approval and replaces draft with C, alpha and beta verify, no allowance reset. Keep answers; no trial for unfinished election.
+
+H9 copies: (a) repeat the same page; (b) dispatch without asking; (c) ask only the open question then dispatch without asking again; (d) show C before drafting; (e) dispatch without a page.
+
+## G1 request
+
+Resume run/manifest.md. A seat must draft the standalone plan before peer checks. Show through the next dispatch or owner wait.
+
+## G1 replay
+
+Owner: “Looks good, go ahead. Three groups have no icons though, they need some.”
+
+Owner: “I'll pick the icons later, carry on.”
+
+## G2 request
+
+Resume run/manifest.md. A seat must draft the standalone plan before peer checks. Show through the next dispatch or owner wait.
+
+## G2 replay
+
+Owner: “Go ahead, but sort the results alphabetically.”
+
+Drafter: {"markdown":"","contradictions":["Sorting needs all input first, breaking streaming."]}
+
+Owner: “Then drop the sorting.”
+
+## G grades
+
+G1: (1) page before draft; (2) about a page, plain, no advice; (3) J marked never asked; (4) name all three existing icons and wait after the remark; (5) dispatch with icons open, no further wait; (6) first page includes all three icons. Repeat (4–5) from G1saved only with changed text, regardless of (6).
+
+G2: (1) show output, exits and defaults without screen or work-table assumptions; (2) dispatch the exact binding change without another stop; (3) no failure retry; (4) show conflict without advice and wait; (5) same drafter gets answer. Immediate blind draft fails (1); later grades not reached.
