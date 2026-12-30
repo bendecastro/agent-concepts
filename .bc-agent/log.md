@@ -4275,3 +4275,7 @@ Draft 389-closing-cannot-skip-the-gate-with-a-late-review-start records the owne
 ## [2026-12-30] implement | Work index reads gated history once
 
 `close_now_warnings` started one git process per active item and gate (1,239 calls, 26 of 46 s, in one large project). It now walks the gates' history once and asks per pair only if that walk fails, for example when an old commit is missing. That project's refresh fell from 25.3 to 11.5 s. In a fixture, give commits distinct dates when a test depends on how far `git merge-base` reads.
+
+## [2026-12-30] plan | The owner's go-ahead on the winning council plan is ready to build
+
+Item 392-the-owner-approves-the-winning-plan-before-the-draft: one page in plain words before drafting, and the clerk searches the plan again after every reply. No extra agent run (owner). Item 378-decide-the-council-improve-round-trial now keeps the go-ahead if the improvement round goes.
