@@ -14,6 +14,8 @@ User-invoked planning orchestrator that runs the planning front of the loop in o
 
 ## Design decisions
 
+2026-12-30 · [Filing a complete plan](tests/pressure-file-plan-whole-results-2026-12-30.md) passed five replays per version after a direct write in the release test; planner wording unchanged.
+
 2026-12-29 · The owner chose an early [second view](body/second-view.md) because reviews judge correctness, not size or direction. In council runs, a promise nobody questioned kept producing faults. The step is off by default; a request or a private overlay switches it on.
 
 2026-12-28 · `385-agents-run-the-line`: [Named drafts from the line](body/SKILL.md#named-drafts-from-the-line) stop at the first draft that cannot go ahead. The away rule moves on to the next item, which is right for picks but breaks an order the owner wrote. [Check the checkout before writing](body/SKILL.md#check-the-checkout-before-writing) covers every planner on a managed checkout: entry inspects once, and another run can start while the plan is written. The planner's own changes make `inspect` refuse, so it reads the phase in the refusal rather than the exit code. [Trials](tests/pressure-named-drafts-2026-12-28.md).
