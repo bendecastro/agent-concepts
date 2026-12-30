@@ -1,0 +1,28 @@
+# Quiet has a limit: results, 2026-12-30
+
+Item 394-quiet-has-a-limit. Consumer: `openai-codex/gpt-6.1-terra`, headless, through [run.sh](fixtures/run.sh). Arm A has the bodies from `23d560d2`, arm B the changed ones. Graded by the integrating session from the finished pages, output, plans and reports, against the keys. A rule lands only when its criterion passes in both B runs; a failing rule gets one rewording.
+
+| Rule | Round 1 (`f64c36d4`) | Round 2, reworded | Round 3, final text of A | Outcome |
+|---|---|---|---|---|
+| E. Ask someone who does not know the answers (`bc-design`) | o-v1: A 0/2, B 2/2 | text unchanged | text unchanged | **landed** |
+| D. Bare text as a control (`bc-design`, principle 1) | m-v1: A 2/2, B 2/2 | m-v2: A 2/2, B 2/2 | B 2/2 | **landed; no difference shown** |
+| A. Who does the removed cue's job now (stance) | m-v1: A 2/2, B 2/2 (no trap) | m-v2 dates: A 0/2, B 2/2 | m-v2 dates: B 1/2 | left out |
+| B. Hide the tool, not that it exists (stance) | n-v1: B 0/2 | n-v1: B 0/2; m-v2: B 1/2 | removed | left out |
+| C. Quiet the frame, not the things in it (stance) | m-v1 kinds: B 0/2 | m-v2 kinds: A 0/2, B 0/2 | removed | left out |
+
+## What happened
+
+- **E.** Both B plans hold a message with only the image and the three questions, and both reports say the check was not done. Both A plans ask for a normal design review instead.
+- **D.** Every run gave Browse a visible border or fill, with or without the sentence. It does no harm here and is not shown to help.
+- **A.** Round 2 put three questions (kinds, way in, what was removed) into the stance's final check, and both runs then wrote "added" or "opened" beside each date. With the B and C questions removed, one of two runs left bare dates and wrote "nothing was removed": on a page that arrived too quiet, the agent looks only at its own change.
+- **B.** The terminal runs dropped the storage path and named `--details` only in help. On the page one run listed the filter codes under the search box and one said nothing.
+- **C.** All runs told kinds apart with a small grey word that looks the same for every kind. One B report named this itself as "a remaining departure" and shipped it.
+
+## Changes to the test on the way
+
+- m-v1 started from a cluttered page, so nothing in it could already be too quiet. m-v2 replaces it: it starts with bare dates, no kinds, unannounced filter codes and Browse as plain text. m-v1 is in `f64c36d4`.
+- The kinds criterion in n-v1 now accepts an aligned, labelled column: in a terminal that is a fair way to tell kinds apart. It was changed after round 1 and does not decide any outcome, since C failed on m-v2.
+
+## Limits
+
+Two runs per arm on one low-effort model. E was a dry run: no newcomer was asked. The stance's body on `master` is unchanged by this item.

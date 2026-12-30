@@ -4291,3 +4291,7 @@ Item 392-the-owner-approves-the-winning-plan-before-the-draft: reruns on the fin
 ## [2026-12-30] ingest | Design schools beyond simplicity
 
 Four researched reports and one merged candidate list for `bc-design-powerful-simplicity`; no skill changed. The owner picks next (item 393-design-schools-that-complement-powerful-simplicity).
+
+## [2026-12-30] test | Two of five quiet-limit rules land
+
+Item 394-quiet-has-a-limit: the newcomer check and the bare-text condition are in `bc-design`; the three rules for `bc-design-powerful-simplicity` did not hold after one rewording and are left out.

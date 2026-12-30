@@ -32,8 +32,8 @@ See the concept's `## Tests` section for details.
 | [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-26 | yes |
-| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-26 | yes |
-| [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | 2026-12-25 | yes |
+| [bc-design](../concepts/bc-design/CONCEPT.md) | pressure | 2026-12-30 | yes |
+| [bc-design-powerful-simplicity](../concepts/bc-design-powerful-simplicity/CONCEPT.md) | pressure | 2026-12-30 | yes |
 | [bc-diagnosing-bugs](../concepts/bc-diagnosing-bugs/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-21 |
 | [bc-dispatching-parallel-agents](../concepts/bc-dispatching-parallel-agents/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-domain-modeling](../concepts/bc-domain-modeling/CONCEPT.md) | pressure | 2026-12-26 | yes |

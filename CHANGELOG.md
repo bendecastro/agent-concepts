@@ -16,6 +16,7 @@ Renames and removals use `### Renamed` and `### Removed` sections; see the
 
 ### Changed
 
+- `bc-design` now has someone who does not know the answers look at a new or redesigned screen: what can be pressed, what is listed, what else is possible? It also says when bare text is too quiet to work as a button.
 - The work index refreshes faster in projects with many active items and recorded gates: it reads git history once for the "close it now" warning instead of once per item and gate. The warnings are unchanged.
 - `bc-ready-to-done` now defaults to one code review round. After a blocking review, fix each finding test-first, rerun affected tests and the gate, then land. Review again for a redesign or risk of losing or overwriting owner data.
 - `bc-code-review` counts two axes that block in the same round as one blocking review on the `Rounds:` line.

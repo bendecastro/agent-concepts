@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-21 owner chose to keep it deployed after item 308's results (inbox answer `keep`); 2026-12-21 item 308 on Terra low: removal line, one-reveal depth, phone guard and voice lead tested on repaired fixtures and did not hold (i-v3, j-v2, k-v2 B 0 of 2 runs each); the tested body is not on master, the deployed body is the 2026-12-20 one (tests/pressure-308-results-2026-12-21.md); deployed by owner exception 2026-12-20 despite plan's fixture-i block; 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-25
+test_status: partial # 2026-12-30 on Terra low: three quiet-limit rules tested and did not hold, body unchanged (../bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md); 2026-12-21 owner chose to keep it deployed after item 308's results (inbox answer `keep`); 2026-12-21 item 308 on Terra low: removal line, one-reveal depth, phone guard and voice lead tested on repaired fixtures and did not hold (i-v3, j-v2, k-v2 B 0 of 2 runs each); the tested body is not on master, the deployed body is the 2026-12-20 one (tests/pressure-308-results-2026-12-21.md); deployed by owner exception 2026-12-20 despite plan's fixture-i block; 2026-12-20 Terra low (failing fixtures also high): d, e, g 2/2 and beat bc-design alone; f, h, h2 hold (expected ties); i remove-before-hiding 0/2 (partial gain), j phone 0/2, k voice 0/2 at low and high; plan blocks deploy on i; fixtures j, k, i judged partly unfair by the council (tests/pressure-results-2026-12-20.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-30
 deployed: yes
 ---
 # Concept: bc-design-powerful-simplicity
@@ -72,6 +72,6 @@ Item 308, 2026-12-21 ([results](tests/pressure-308-results-2026-12-21.md)): on f
 
 2026-12-25 · Without `bc-design` the stance still applies, and the reply says its method and checks were not used. [Checks without companions](../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md).
 
-## Design decisions (2026-12-30)
+## Tested, not landed (2026-12-30)
 
-From the owner's choices in [the design schools study](../../docs/research/2026-12-30-design-schools-beyond-simplicity/README.md): distinguish kinds without repeating common marks, check who takes on the work of a removed cue and leave a named route to hidden tools. Otherwise a quieter frame can make the person work harder. The general control and newcomer checks belong to `bc-design`; one question about one image does not replace `bc-usability-testing` on a running product.
+Three rules the owner adopted from [the design schools study](../../docs/research/2026-12-30-design-schools-beyond-simplicity/README.md) were tried here: give unlike kinds unlike marks, ask who does a removed cue's job now, and leave a named way in to hidden tools. None held in both runs after one rewording, so the body is unchanged. [Results](../bc-design/tests/pressure-quiet-has-a-limit-results-2026-12-30.md). The closest was the second: it held while the final check asked about kinds, ways in and removals together, and slipped when asked alone.

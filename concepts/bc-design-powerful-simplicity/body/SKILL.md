@@ -19,23 +19,17 @@ Installation, a name match or an ordinary design request is not consent. A task 
 
 Take the intent sentence from bc-design. Strip away the shell on paper. Design the smallest complete piece of work, then add back what helps someone understand or change it, most important first. Let the subject give the screen its character. Leave empty space empty. Let a short list end.
 
-**Quiet the frame, not the things in it.** In a list that mixes kinds, let each kind look like itself: a few simple, unlike marks in one fixed place, always beside the words. Leave out a mark that most rows would share.
-
 A reader may want the source up front and the full address in Details. For someone checking a suspicious link, the address is the work.
 
 ## 2. Remove before hiding, hide before cluttering
 
 Would the job still be complete without this feature? If so, leave it out, not in a menu. **If it already exists, propose removal; don't remove it unless asked.** Before filling an overflow menu, name each obsolete, duplicate or system-provided control with its evidence and propose its removal; leave it where it is until approved rather than moving it into overflow. Automate mechanical steps that need no judgment. Choose a default for incidental decisions; add a setting only where real users genuinely differ.
 
-After removing or hiding anything, even a label, an icon or a border, ask who does its job now: the software, nobody, or the person, by guessing, remembering or reading more. If it is the person, put back the smallest cue that relieves them.
-
 ## 3. Power in layers
 
 Keep the everyday path direct and let experts go deeper in the same tool. Open choices from the object that invites them. Put cues where people can act: selecting a transcript passage might reveal **Loop audio** with its shortcut. Clear the cue with the selection.
 
 For what survives removal, show frequent actions quietly where there's room. Let supporting controls contract before hiding them. Reveal on engagement only under real space pressure, subject to bc-design's discovery and input checks. For example, in a cramped inbox row Archive might appear on hover or keyboard focus without moving the subject, remain reachable as focus moves to it and have a visible touch equivalent.
-
-**Hide the tool, not the fact that it exists.** Leave one quiet, named way in where the need arises: a small **Filters** beside the search box, with the filters themselves appearing once someone searches.
 
 ## 4. Composition follows the activity
 
@@ -67,21 +61,13 @@ Set this stance aside for rare, first-time or one-shot use; safety-critical, mon
 
 ## 9. Check the result
 
-Answer these three in the written critique of every capture, and fix what fails before you report. A cue they call for counts as **required by something requested**.
-
-- **Kinds.** Which kinds of thing are listed, and what mark sets each apart before its words are read?
-- **Way in.** What can the person see or do that this capture doesn't show, and which visible words lead there?
-- **Removed.** What did this change or an earlier one take away, and who does its job now?
-
-Then look wider:
-
 - Widen without touching anything. What started competing for attention merely because it fit?
 - Try one item, then many. Can a short list end and differences be compared without opening every item?
 - Use the common action, then leave it. Did it become a hunt? Did tools accumulate or the person lose their place?
 - Close every optional view. Apply bc-design principle 2: can you still tell whether it's safe to proceed?
 - Look away and back. What did you read first (bc-design checklist 9)?
 - During bc-design's stretch of ordinary use (25), what kept asking for attention?
-- Keeping a dense screen exactly as it is can be right; explain what the density makes possible.
+- What did this change remove? Keeping a dense screen exactly as it is can be right; explain what the density makes possible.
 
 ## Lineage
 
