@@ -74,11 +74,9 @@ PACKED_REQUIRED = ("LICENSE", "packages/agent-kernel-pi/index.js", "packages/age
 
 # Lists every skill Pi itself would load, the way a Pi session does (no model call).
 PI_LISTER = r"""
-import { realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-const root = join(dirname(realpathSync(process.argv[2])), "..", "..");
-const pi = await import(pathToFileURL(join(root, "dist", "index.js")).href);
+const pi = await import(pathToFileURL(join(process.argv[2], "dist", "index.js")).href);
 const loader = new pi.DefaultResourceLoader({
   cwd: process.cwd(), agentDir: join(process.env.HOME, ".pi", "agent"),
   noExtensions: true, packageCommandOutput: "ignore",
@@ -94,11 +92,9 @@ if (result.diagnostics.length) process.exit(3);
 # Exercise Pi's own pre-run prompt assembly without starting a provider request.
 # Pi's _prepareRun and _expandSkillCommand are private; changes to either must fail this check.
 PI_KERNEL_PROMPT = r"""
-import { realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-const root = join(dirname(realpathSync(process.argv[2])), "..", "..");
-const pi = await import(pathToFileURL(join(root, "dist", "index.js")).href);
+const pi = await import(pathToFileURL(join(process.argv[2], "dist", "index.js")).href);
 const { session, extensionsResult } = await pi.createAgentSession({
   cwd: process.cwd(), agentDir: join(process.env.HOME, ".pi", "agent"),
   sessionManager: pi.SessionManager.inMemory(),
@@ -235,6 +231,13 @@ def find_helper(base: Path, skill: str, relpath: str) -> Path:
     raise CheckFailed(f"no installed copy of {skill}/{relpath} under {base}")
 
 
+def pi_root(pi: str) -> Path:
+    """The package folder of the `pi` command: npm links to it, pnpm and mise write a launcher script."""
+    linked = Path(pi).resolve().parent.parent.parent
+    beside = Path(pi).parent.parent / "@earendil-works/pi-coding-agent"
+    return beside if not (linked / "dist/index.js").is_file() and beside.is_dir() else linked
+
+
 class PiPackage:
     def __init__(self, box: Sandbox, source: list[str]):
         self.box = box
@@ -246,7 +249,7 @@ class PiPackage:
         self.box.run("pi", "install", *self.source)
 
     def listed(self) -> dict[str, Path]:
-        out = self.box.run("node", str(self.lister), shutil.which("pi") or "pi")
+        out = self.box.run("node", str(self.lister), str(pi_root(shutil.which("pi") or "pi")))
         return {name: Path(base) for name, base in (line.split("\t") for line in out.splitlines())}
 
     def helper(self, listed: dict[str, Path], skill: str, relpath: str) -> Path:
@@ -290,7 +293,7 @@ class PiNpmPackage(PiPackage):
         commands = [f"{alias}={target}" for alias, target in
                     stub_targets(self.box.root / "package/skills").items()]
         try:
-            out = self.box.run("node", str(probe), shutil.which("pi") or "pi", *commands)
+            out = self.box.run("node", str(probe), str(pi_root(shutil.which("pi") or "pi")), *commands)
             prompt = json.loads(out)
         except (CheckFailed, json.JSONDecodeError) as exc:
             raise CheckFailed(f"kernel check could not read Pi system prompt: {exc}") from exc

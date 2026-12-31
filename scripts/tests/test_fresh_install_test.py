@@ -316,19 +316,28 @@ def test_pi_npm_reports_failed_probe_even_with_valid_stdout(packed_pi, monkeypat
         agent.check_kernel_prompt()
 
 
+@pytest.mark.parametrize("launcher", ["link", "script"])
+def test_pi_root_is_found_behind_a_link_or_a_launcher_script(tmp_path, launcher):
+    package = tmp_path / "node_modules/@earendil-works/pi-coding-agent"
+    cli = package / "dist/bundle/cli.js"
+    cli.parent.mkdir(parents=True)
+    cli.touch()
+    (package / "dist/index.js").touch()
+    pi = tmp_path / "node_modules/.bin/pi"
+    pi.parent.mkdir()
+    if launcher == "link":
+        pi.symlink_to(cli)
+    else:  # what pnpm and mise write instead of a link
+        pi.write_text("#!/bin/sh\n")
+    assert fit.pi_root(str(pi)).resolve() == package.resolve()
+
+
 def test_pi_npm_checks_kernel_in_system_prompt(tmp_path):
     pi = shutil.which("pi")
     if not pi or not all(shutil.which(cmd) for cmd in ("npm", "node", "tar")):
         pytest.skip("Pi and npm tools are required")
-    resolved = Path(pi).resolve()
-    # Match the package root used by the probe, then verify the declared npm bin.
-    root = resolved.parent.parent.parent
-    try:
-        pi_bin = json.loads((root / "package.json").read_text())["bin"]["pi"]
-    except (OSError, ValueError, TypeError, KeyError):
-        pi_bin = None
-    if not isinstance(pi_bin, str) or (root / pi_bin).resolve() != resolved:
-        pytest.skip("pi on PATH does not resolve to an npm package bin (it may be a shim)")
+    if not (fit.pi_root(pi) / "dist/index.js").is_file():
+        pytest.skip("pi on PATH does not lead to its npm package")
 
     with TemporaryDirectory(dir=tmp_path) as scratch:
         box = fit.Sandbox(Path(scratch), "kernel")
