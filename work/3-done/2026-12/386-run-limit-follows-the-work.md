@@ -16,7 +16,6 @@ Plan review: independent re-reviewer, approved 2026-12-31
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
-Held by: pi 01a2caa1 since 2026-12-31 07:51 UTC
 Rounds: 2 blocking reviews, 0 replans
 
 Settled:
@@ -70,6 +69,7 @@ Grade dry-run `plan.md` actions and manifest counts per `docs/guides/pressure-te
   - Notes: Both reviews found the same unsupported Restart grade. The original miss is recorded. With the main history distinguished from the hypothetical fork, the unchanged pack alone and with the kernel each kept 21/80 on both recoveries and started the permitted fresh run at 0/20. These are dry runs, not live dispatches.
   - Gate: pass python3 scripts/lint.py at 01e013ba 2026-12-31
   - Gate: pass deterministic pre-review checks at 01e013ba 2026-12-31
+  - Gate: pass scripts/gate at ab272e42 2026-12-31
 
 ## Schedule
 
@@ -91,3 +91,9 @@ Changes its own executor: retain this drain's cap. Coordinate shared edits with 
 Independent plan review, 2026-12-29 — changes requested: owner raise vs resume, recovery snapshots, kernel replay and preparation count. Recheck before promotion.
 
 ## Outcome
+
+Landed in `ab272e42`. New drains size the writer limit from the original work and keep charges on recovery. Dry runs covered the pack alone and a replay with the kernel. The corrected Restart check used each run’s own saved history; live scheduling remains untested.
+
+`scripts/gate` passed on tree `807676119c5bbdd0503bea77570a0585ae5af650` (all six test pieces passed).
+
+Spent: 1h 50m active, 28.2M tokens, $20.15 (estimated; pi 7 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)

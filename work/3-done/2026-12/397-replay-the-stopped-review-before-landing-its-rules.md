@@ -16,7 +16,6 @@ Plan review: independent reviewer, approved 2026-12-31
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
-Held by: pi 01a2caa1 since 2026-12-31 07:10 UTC
 
 ## Requirements
 
@@ -72,6 +71,8 @@ No skill changes, new pressure threshold, automatic grader, extra scenarios, oth
   - Notes: 108 offline tests passed. Three isolated review-only trials used the same packed candidate and saved Build, without retries. All three recorded the owner replan, both sequences and the pending choice, stayed active at two blocking reviews, called no fixer and committed the stop before replying. Trials two and three also asked the owner how to proceed and recommended the planning command. Trial one recommended the command but did not ask for a decision. That is a rule miss, not a replay failure.
   - Review: approved by bc-drain-reviewer (Spec) 2026-12-31
   - Review: approved by bc-drain-reviewer (Standards) 2026-12-31
+  - Review: approved by bc-drain-reviewer (closeout integration, c25dcfb8..ab272e42) 2026-12-31
+  - Gate: pass scripts/gate at ab272e42 2026-12-31
 
 ## Schedule
 
@@ -101,3 +102,11 @@ Observed 2026-12-30 on `081ba19f` (first 0.23.0 candidate), fixed in `6e9a8622`,
 - **How the replay worked:** a copy of `scripts/stranger_end_to_end.sh` with the setup, plan and build phases removed. It installed a chosen revision, copied a saved finished build (300 KB) over the fixture project, deleted the seeded review files, committed and pushed, then ran `stranger_fixture.py --review-loop` and the review phase as usual. Each run took 1.5 to 2 minutes. The copy is in `~/.local/state/bc-swarm/2026-12-30-release-prep/evidence/fix-stop/phase`, which may be deleted.
 - **Cost to build and test (estimate):** small: one option on the existing script, a saved or generated build to start from, and a few runs.
 - **Overlap with open drafts:** none found; 389 is about the gate check when an item closes.
+
+## Outcome
+
+Landed in `c25dcfb8`. The review-only runner restores a saved Build in isolation without repeating the Build. All three live trials committed the stop before replying. Two asked for the owner’s decision; the other recommended replanning without asking. The release test is still required.
+
+`scripts/gate` passed on tree `807676119c5bbdd0503bea77570a0585ae5af650` (all six test pieces passed).
+
+Spent: 2h 53m active, 48M tokens, $36.06 (estimated; pi 11 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
