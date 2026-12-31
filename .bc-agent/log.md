@@ -4338,3 +4338,11 @@ Removed the ban on provisional recommendations. Named who does the lookups and w
 ## [2026-12-31] implement | No second lookup before the council ranks
 
 Owner's decision after two blocking reviews: seats settle disputed facts by citation in the existing rebuttal. Fresh seats after a rejection get the same discovery findings and no earlier dispute.
+
+## [2026-12-31] implement | Research before settling an ordinary plan
+
+`bc-draft-to-ready` now loads `bc-research` for open choices in step 1. [Paired runs](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md) showed more skill reads, not better plans.
+
+## [2026-12-31] implement | Test outside experience against settled choices
+
+Replace the open-choice skill load in `bc-draft-to-ready` with the owner's proposed search and warning. Keep map research unchanged. Adopted under the owner's condition that it helps: nursery warnings 0/5 to 4/5, electricity 0/5 to 3/5 in the [paired comparison](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md).
