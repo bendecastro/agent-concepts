@@ -13,7 +13,7 @@ Dependencies: none new
 Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: avoid hand-built deletion scripts → one batch mode on the existing helper, no second ledger.
-Plan review: independent re-reviewer, approved 2026-12-31 (plan only, not pilot consent)
+Plan review: independent re-reviewer, approved 2026-12-31 (plan only, not pilot consent); the rule on pauses and disk load was added afterwards by the owner and has not been reviewed
 Rounds: 1 blocking reviews, 0 replans
 
 [Requirements, state model and checks](requirements.md)

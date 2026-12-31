@@ -29,6 +29,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 2 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 | 3 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |
 | 4 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | low quota can prompt a model swap, a shell can make a stalled child look busy, and two sizes can look equal without matching. | 0/1 |
+| 5 | [398-drain-ships-its-packet-and-landing-commands](1-drafts/398-drain-ships-its-packet-and-landing-commands.md) | draft | — | — | every drain writes its own scripts for review packets and landing, and one run's version skipped the check that lets a working copy be deleted. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
