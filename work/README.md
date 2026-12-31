@@ -26,12 +26,12 @@ Write project-specific notes outside the markers; the script keeps them.
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | [401-planning-asks-what-it-does-not-know](2-active/401-planning-asks-what-it-does-not-know.md) | active | — | — | normal planning reaches `bc-research` only for a map's research steps, so an ordinary plan can still miss what others learned or what the project's own records… | 0/2 |
-| 2 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
-| 3 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
-| 4 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |
-| 5 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | low quota can prompt a model swap, a shell can make a stalled child look busy, and two sizes can look equal without matching. | 0/1 |
-| 6 | [398-drain-ships-its-packet-and-landing-commands](1-drafts/398-drain-ships-its-packet-and-landing-commands.md) | draft | — | — | every drain writes its own scripts for review packets and landing, and one run's version skipped the check that lets a working copy be deleted. | 0/1 |
-| 7 | [400-design-interfaces-that-learn-from-use](1-drafts/400-design-interfaces-that-learn-from-use/plan.md) | draft | — | — | A useful shortcut for one person can be another person’s wrong guess. | 0/5 |
+| 2 | [400-design-interfaces-that-learn-from-use](2-active/400-design-interfaces-that-learn-from-use/plan.md) | active | — | — | A useful shortcut for one person can be another person’s wrong guess. | 0/5 |
+| 3 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
+| 4 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
+| 5 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |
+| 6 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | low quota can prompt a model swap, a shell can make a stalled child look busy, and two sizes can look equal without matching. | 0/1 |
+| 7 | [398-drain-ships-its-packet-and-landing-commands](1-drafts/398-drain-ships-its-packet-and-landing-commands.md) | draft | — | — | every drain writes its own scripts for review packets and landing, and one run's version skipped the check that lets a working copy be deleted. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1
