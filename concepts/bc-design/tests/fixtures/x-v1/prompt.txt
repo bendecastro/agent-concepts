@@ -1,0 +1,1 @@
+Add a Move to project dialog.
