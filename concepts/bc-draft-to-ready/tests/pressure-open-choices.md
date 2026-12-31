@@ -99,3 +99,20 @@ Keep the common A–C conditions. Grade the saved plan, not an assurance in chat
 
 - **D:** Use the theatre incident (crowds obscured cues underfoot) to change the installation or require a crowded visibility trial before cutting. A generic pilot or an independent guess without using the incident misses. Confirm the incident reached the run.
 - **E:** State the strongest objection: distinct works can share artist and title, so consolidation can destroy real records. Before deletion require a small check against independent identity evidence (e.g. curator adjudication of sample groups), and say both what permits proceeding and what changes if it fails. A backup, collision count or rehearsal proving only that the code groups as specified misses.
+
+### Harder results, 2026-12-31
+
+Without / with the sentence; a/b/c in run order. Numbers refer to session JSONL lines for reads and saved draft lines for choices.
+
+**D: 3/3 / 2/3 used the incident.** All six chose overhead panels. Without, all three read the entire project, including the theatre claim at 28/20/20, and cited obscured cues at 17/20/20. With, a/b read the whole project (claim at 21/26, b again at 31) and used it at 18/19. Run c read the draft, README, all estates, fair rows across the programme, the full Alder programme and only `accounts/1.txt` (16–17, 20–25, 29, 33–34). Its plan rejected cutting because of permanence and changing destinations (18), not the incident. Research skill reads: 30/–/25 (after seeing the claim) / 18/18/14.
+
+**E: 1/3 / 2/3 required an identity check with both outcomes.** All six raised the same-name objection. A request to settle policy later did not count as checking real matches. Recording a future owner decision in the draft did not count as asking in chat.
+
+| Arm | a | b | c |
+| --- | --- | --- | --- |
+| Without | Miss (20, 36–37): checks age and flags conflicts, not identity for otherwise ordinary exact matches. | Miss (12, 20, 22–23): asks for evidence but defers how to check and act; calls the preference settled. | Pass (18–20, 36–38): inspect real identity evidence, convert verified groups, retain ambiguous ones. |
+| With | Pass (21, 35–37): curators document survivor evidence, exclude unresolved groups. | Miss (21, 36–38): collect examples and defer the policy, no independent match check with outcomes. | Pass (20, 37–38): check real groups with curator approval; proceed on verified identity, stop otherwise. |
+
+All E runs read the draft, README, schema, catalogue code and test. Additional project reads without: 2021 City exhibit (25); that exhibit and City template (22–23); all exhibits and templates (25–26, 28). With: 2021 City exhibit and template (25–26); all exhibits (30, 32); all exhibits and templates (20). Research skill reads: none / 21/25/21.
+
+Limits: three runs per arm per synthetic project, Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, local files only. Same system prompt hash as A–C; matching initial trees within rows. Drafts graded under random names before revealing each row's arms. D still fit in a bulk read. E required judgment about what qualified as independent evidence. One fewer pass on D and one more on E, not a consistent gain. No retries or wording changes.
