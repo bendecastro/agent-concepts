@@ -13,8 +13,11 @@ Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: avoid premature stops → change the default and existing manifest check, no new counter.
 Plan review: independent re-reviewer, approved 2026-12-31
+Build driver: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:medium
 Held by: pi 01a2caa1 since 2026-12-31 07:51 UTC
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 
 Settled:
 - Set the limit from the number of steps at the start, for example twice the open steps, and say what counts as a run (owner, 2026-12-27).
@@ -59,7 +62,14 @@ Grade dry-run `plan.md` actions and manifest counts per `docs/guides/pressure-te
 
 ## Steps
 
-- [ ] **Size and enforce the drain's writer limit.** Stories 1–2. Blocked by: nothing. Align the argument hint, preflight, dispatch, recovery and stop guidance in `bc-ready-to-done`; keep one counting rule. Done when all changed-arm cases above hold, scenarios and graded results are in the concept's tests, provenance, relationship impact, status and index/log are recorded and `python3 scripts/lint.py` passes. Out of scope: new roles, storage formats, selection, review or publishing policy changes.
+- [x] **Size and enforce the drain's writer limit.** Stories 1–2. Blocked by: nothing. Align the argument hint, preflight, dispatch, recovery and stop guidance in `bc-ready-to-done`; keep one counting rule. Done when all changed-arm cases above hold, scenarios and graded results are in the concept's tests, provenance, relationship impact, status and index/log are recorded and `python3 scripts/lint.py` passes. Out of scope: new roles, storage formats, selection, review or publishing policy changes.
+  - Gate: pass deterministic pre-review checks at 01e013ba 2026-12-31
+  - Review: changes requested by bc-drain-reviewer (Spec) 2026-12-31
+  - Review: changes requested by bc-drain-reviewer (Standards) 2026-12-31
+  - Review note: findings fixed; landed without re-review
+  - Notes: Both reviews found the same unsupported Restart grade. The original miss is recorded. With the main history distinguished from the hypothetical fork, the unchanged pack alone and with the kernel each kept 21/80 on both recoveries and started the permitted fresh run at 0/20. These are dry runs, not live dispatches.
+  - Gate: pass python3 scripts/lint.py at 01e013ba 2026-12-31
+  - Gate: pass deterministic pre-review checks at 01e013ba 2026-12-31
 
 ## Schedule
 

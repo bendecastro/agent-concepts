@@ -4315,3 +4315,7 @@ Tagged `aaa83c51`, published and promoted to npm `latest`. The first new-user te
 ## [2026-12-31] implement | Replay the stopped stranger review
 
 The Pi runner can restore an audited Build and seed a fresh review without repeating setup, planning or Build. The contributor guide calls for three trials before landing changes to the stop or its recording instructions. Offline controls: 108 tests passed; live grading is separate.
+
+## [2026-12-31] implement | Size the drain's writer limit from the requested work
+
+`bc-ready-to-done` reserves each writer against the run manifest so batches and restarts share one limit. The pack alone left two possible balances on Restart. After the card identified the main path, the same pack recovered 21/80 at succession and intermediate closeout in one run alone and one with the kernel. See [the grades](../concepts/bc-ready-to-done/tests/pressure-writer-limit-results.md).

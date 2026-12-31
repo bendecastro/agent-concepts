@@ -9,7 +9,8 @@ test_status: partial # 2026-12-27 drain entry: settled recovery and old-reader c
 # 2026-12-28: one gate for independent names: scripted rehearsal on real helpers passed 3 of 3 cases; model trials show no difference from the old wording (tests/rehearsal-shared-gate.md).
 # 2026-12-28: results page checked against the logs, Terra low, harder fixture: reworded builder text held in 2 of 2 runs, its first wording in 0 of 2, old text in 1 of 2; the driver's gate named the overclaim in 1 of 2 runs, with the old text in 0 of 2; a list of new rules with their tests was tried and left out: no defect shown, old text held in 2 of 2 runs on the first fixture (tests/pressure-review-claims-2026-12-28.md).
 # 2026-12-30: the current text reviewed changed diffs again in 5 of 5 dry runs, so a clarifying sentence was not added (tests/pressure-approval-after-rebase-results-2026-12-30.md).
-tested: 2026-12-30
+# 2026-12-31: writer limit, pack alone missed Restart; the clarified card passed once with the same pack alone and once with the kernel. Earlier recovery misses recorded (tests/pressure-writer-limit-results.md).
+tested: 2026-12-31
 deployed: 2026-11-25
 ---
 # Concept: bc-ready-to-done
@@ -29,6 +30,10 @@ The reviewer profile adds one blocking ground to the pasted Blocking scope: oper
 User-invoked AFK executor (renamed from `bc-pipeline-to-done` 2026-12-18 and from `bc-drain-issues` 2026-11-25; both old names stay as aliases) for a repo's ready queue from one of two sources: work items in work-ready, or non-`automated` `ready-for-agent` and `rework-for-agent` GitHub issues. A preflight-gated driver claims dependency-ready units, gives fresh builders isolated worktrees, requires independent Spec + Standards review, permits bounded same-worktree rework, and mechanically lands the final gated diffs. On the issue source it closes a parent PRD only after all children complete; on the work-item source it finishes an item only after all its steps land and the batch gate passes. Runs after `bc-draft-to-ready`; `bc-` is the user's personal namespace.
 
 ## Design decisions
+
+[Writer limit](body/SKILL.md#writer-limit): size from the work promised, not just what can start today. A fixed ceiling stopped a healthy drain; charging checks would make independent review compete with repairs. The driver's existing manifest pairs reservations with starts so a batch or crash can't spend the last slot twice. [Dry-run cards](tests/pressure-writer-limit.md) cover the decisions; the first real drain tests live scheduling.
+
+Relationship impact ([edges](RELATIONSHIPS.md)): the drain consumes the same handoff listings, pinned names, setup eligibility and durable dispatch evidence. The limit belongs to the run, not the continuation, planner or individual packet. No new caller input, job or handoff: queue and fallback rules, claim and recovery authority, planner and review bounds, worker disciplines and evidence, resource scheduling, release checks and follow-up routing stand.
 
 The driver substitutes a ranged `findings fixed` record for the landing note only when the project opts in. This records the builder’s fix without attributing another verdict to the reviewer. (Owner decision, 2026-12-28.)
 
@@ -275,6 +280,8 @@ Issue #29 recorded 16 child implementation/review runs totaling about 1.89M chil
 - **Resume was the loop's real durability hole (2026-08-20).** The drain had recovery bundles for *deferred work* and remote claim branches for *ownership*, but no contract for a run that simply died between phases: nothing said which claims a fresh driver owned, which worktrees held unreviewed diffs, or whether to adopt or release them. `bc-delegate-investigation` carries exactly this rule (recover before relaunch) and the drain inherits none of it, because `bc-delegate-investigation` is read-shaped and hands implementation fan-out *to* this loop — so the loop that can lose the most had the least. The remote claim refs became the authoritative index for the stated reason that they are the one record not living in the context that vanished. The sharpest decision: an adopted worktree takes **full fresh review on every axis**, discarding prior approvals, because a standing approval is a durable record and a record nobody can read is not one. The fail-safe mirrors the recovery contract's — an unaccountable claim is reported, never released and never cleaned, since the inconsistency is the evidence.
 
 ## Provenance
+
+- `386-run-limit-follows-the-work`: owner request (2026-12-27) for sizing by starting steps and a definition of a run; the floor, issue equivalent and reservation rules are design choices. The two preparation assignments in the replay are synthetic, not a reconstruction of verified file writes.
 
 - Work item `331-record-plan-and-build-drivers`, build state table and landing contract (2026-12-24).
 
