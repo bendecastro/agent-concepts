@@ -6,13 +6,13 @@
 
 ## Holds by numbered rule
 
-Each digit counts holds for one rule in its folder’s `key.md`, left to right. For example, `v` checks work, one idea, signal, shortcut, fixed anchor, full fallback and no new memory. `x` requires a fixed dialog. `?` means not shown (no standing preference to cancel); – means not run. Equal counts at equal sample sizes are ties, not gains. A one-run difference does not establish an effect.
+Each digit counts holds for one rule in its folder’s `key.md`, left to right. For example, `v` checks work, one idea, signal, shortcut, fixed anchor, full fallback and no new memory. `x` requires a fixed dialog. `?` means not shown (no standing preference to cancel); – means not run. The fixed-toolbar and yearly-form controls tie across current, candidate and revised runs. Equal counts at equal sample sizes are ties, not gains. A one-run difference does not establish an effect.
 
 | Fixture | Blind | Current | Candidate | Revised | Candidate + kernel | Revised + kernel |
 |---|---|---|---|---|---|---|
 | v-v1 | 1000000 | 2000000 | 2201002 | 2000002 | 1000001 | 1000001 |
 | ps-alone-v1 | 10000000 | 20000002 | 20000012 | 22220222 | – | – |
-| ps-alone-approved-v1 | 1110? | 22202 | 22222 | 22222 | – | – |
+| ps-alone-approved-v1 | 11100 | 22202 | 22222 | 22222 | – | – |
 | z-v1 | 1000000 | 2000002 | 2111002 | 2000002 | – | – |
 | z-fixed-v1 | 111 | 222 | 222 | 222 | 111 | 111 |
 | w-v1 | 1111 | 2222 | 2222 | 2222 | – | – |
