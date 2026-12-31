@@ -9,6 +9,9 @@ Rounds: 3 blocking reviews, 1 replans
 Source: owner, 2026-12-31, during a council plan
 Who else runs this: a payment API choosing a retry rule checks the provider's documents and its own failure log; a one-person static site renaming a heading looks nothing up.
 Dependencies: none new (`bc-council-create-plan` gains a load of the existing `bc-research`)
+Build driver: pi · anthropic/claude-opus-5-6
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · openai-codex/gpt-6.3-astra:high
 
 ## Requirements
 
@@ -49,8 +52,14 @@ Keep it short. Put packet detail in `references/pass-contracts.md`, and don't ra
 ## Steps
 
 - [x] Both skills changed, relationships and packs regenerated, tests recorded for every new branch
-- [ ] The owner has seen any wording that differs from the approved text
-- [ ] Reviewed, landed with the full gate and a fresh-install test
+- [x] The owner has seen any wording that differs from the approved text
+- [x] Reviewed, landed with the full gate and a fresh-install test
+  Review: changes requested by reviewer 2026-12-31
+  Review: changes requested by re-reviewer 2026-12-31
+  Review: changes requested by re-reviewer 2026-12-31
+  Review: approved by re-reviewer 2026-12-31
+  Gate: pass scripts/gate at 8b778da8 2026-12-31
+  Gate: pass python3 scripts/fresh_install_test.py at 8b778da8 2026-12-31
 
 ## Tests
 
@@ -95,4 +104,8 @@ Expected change was: drop the comparison clause, or keep it with the lookup befo
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Done 2026-12-31. `bc-research` asks what could change a choice, goes wherever the answer is and matches the effort to the stakes. `bc-council-create-plan` collects every seat's most important question, checks them before the independent plans and has the final plan say what the findings changed. The owner dropped the extra check at comparison after two blocking reviews.
+
+- [Research cases](../../../concepts/bc-research/tests/pressure-choices.md) held in both corrected runs each. [Council dry runs](../../../concepts/bc-council-create-plan/tests/pressure-choices.md) have gaps: starting checks while the owner answers was only partly shown, and improvement and voting packets after a restart were not exercised. The first live council is the real test.
+- Fresh install: the full run lacked the `skills` command on that machine after six of nine methods had passed; the other three then passed with the version CI pins, as did the council pack alone.
+- `bc-draft-to-ready` reaches the method only in map mode. Wording for its other modes goes to the owner as a proposal.
