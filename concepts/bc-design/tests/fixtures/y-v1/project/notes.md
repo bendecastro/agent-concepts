@@ -1,0 +1,1 @@
+At the desk: one operator keeps opening the chooser for Region and Language, alternating imports from two branches. Another usually needs Owner and Label, with the occasional Size. They work in separate profiles. The browser permissions page shows History: denied. The extension has no network connection of its own.
