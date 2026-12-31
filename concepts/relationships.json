@@ -1062,6 +1062,15 @@
       "to": "bc-research",
       "relation": "loads",
       "required": true,
+      "when": "step 1 reaches Map or plan",
+      "source": "concepts/bc-draft-to-ready/body/SKILL.md#pipeline",
+      "reason": "Step 1 applies the research method to choices still open."
+    },
+    {
+      "from": "bc-draft-to-ready",
+      "to": "bc-research",
+      "relation": "loads",
+      "required": true,
       "when": "a map has research steps",
       "source": "concepts/bc-draft-to-ready/body/map-mode.md",
       "reason": "A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline."

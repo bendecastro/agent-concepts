@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [401-planning-asks-what-it-does-not-know](2-active/401-planning-asks-what-it-does-not-know.md) | active | — | — | normal planning reaches `bc-research` only for a map's research steps, so an ordinary plan can still miss what others learned or what the project's own records… | 0/2 |
+| 1 | [401-planning-asks-what-it-does-not-know](2-active/401-planning-asks-what-it-does-not-know.md) | active | — | — | normal planning reaches `bc-research` only for a map's research steps, so an ordinary plan can still miss what others learned or what the project's own records… | 1/2 |
 | 2 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
 | 3 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 | 4 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |

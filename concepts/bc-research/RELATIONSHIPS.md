@@ -18,3 +18,7 @@ None.
 - incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when a map has research steps.
   A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline.
   Source: [bc-draft-to-ready/body/map-mode.md](../bc-draft-to-ready/body/map-mode.md)
+
+- incoming from [bc-draft-to-ready](../bc-draft-to-ready/RELATIONSHIPS.md): loads this concept — required, when step 1 reaches Map or plan.
+  Step 1 applies the research method to choices still open.
+  Source: [bc-draft-to-ready/body/SKILL.md](../bc-draft-to-ready/body/SKILL.md#pipeline)

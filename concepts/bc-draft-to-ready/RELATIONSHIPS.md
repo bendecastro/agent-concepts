@@ -63,6 +63,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   A map’s research steps are resolved with bc-research, in parallel as subagents when available and worthwhile, otherwise inline.
   Source: [body/map-mode.md](body/map-mode.md)
 
+- loads `bc-research` — required, when step 1 reaches Map or plan.
+  Step 1 applies the research method to choices still open.
+  Source: [body/SKILL.md](body/SKILL.md#pipeline)
+
 - loads `bc-safe-runs` — required, when persisting the final breakdown.
   Step 8 uses Safe Runs' schedule.md to keep the Schedule with the final breakdown, outside ticket bodies.
   Source: [body/SKILL.md](body/SKILL.md#pipeline)

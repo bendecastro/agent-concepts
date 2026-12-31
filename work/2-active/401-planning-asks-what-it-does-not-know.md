@@ -23,7 +23,7 @@ Keep true: settled answers are not reopened; an unattended run asks nothing; a s
 
 ## Steps
 
-- [ ] Sentence added, relationships regenerated, tests recorded
+- [x] Sentence added, relationships regenerated, tests recorded
 - [ ] Reviewed, landed with the full gate
 
 ## Tests
