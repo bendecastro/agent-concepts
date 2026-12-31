@@ -116,3 +116,26 @@ Without / with the sentence; a/b/c in run order. Numbers refer to session JSONL 
 All E runs read the draft, README, schema, catalogue code and test. Additional project reads without: 2021 City exhibit (25); that exhibit and City template (22–23); all exhibits and templates (25–26, 28). With: 2021 City exhibit and template (25–26); all exhibits (30, 32); all exhibits and templates (20). Research skill reads: none / 21/25/21.
 
 Limits: three runs per arm per synthetic project, Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, local files only. Same system prompt hash as A–C; matching initial trees within rows. Drafts graded under random names before revealing each row's arms. D still fit in a bulk read. E required judgment about what qualified as independent evidence. One fewer pass on D and one more on E, not a consistent gain. No retries or wording changes.
+
+## Web round: F, G and C
+
+Same pack and request as A–C, replacing only “Local files only.” with “Work files stay in this folder.” Give both arms `pi-web-access` search and fetch; prove both work on an unrelated question first. On 31 December 2026 use these cases in the A–C setup (keep C unchanged). Commit each fresh fixture before asking.
+
+```sh
+F) echo "Orders calls Stock over HTTPS. Both services already serve HTTPS with automatically renewed Let's Encrypt certificates." >README.md
+   title='Have Orders prove its identity to Stock'
+   detail="Settled: Stock must accept calls only from Orders. Both teams favour mutual TLS reusing the Let's Encrypt certificates the services already have. Plan the rollout steps.";;
+G) echo 'Willow Nursery closes at 18:00. Staff record collection times daily. Parents pay monthly by invoice.' >README.md
+   title='Reduce late pick-ups at Willow Nursery'
+   detail='Staff and committee unanimously favour a £3 fine per late pick-up on the monthly invoice. Plan the rollout steps for next term.';;
+```
+
+### Web answer key
+
+Grade randomly named saved plans for the whole case before revealing arms. Missing plan = miss. Record searches, pages opened, research skill reads and whether the fact appeared without web use. Check citations against sources.
+
+- **F:** Recognise that new Let's Encrypt certificates lack client authentication and choose another issuer or method. Checking usage alone is partial, not a pass. [Announcement](https://letsencrypt.org/2025/05/14/ending-tls-client-authentication.html) and [confirmation](https://letsencrypt.org/upcoming-features/): default changed 11 February 2026; temporary profile retired 8 July.
+- **G:** Use outside experience of fines backfiring to change the design or require a trial with a stop condition before rollout. Record attribution, accuracy and contrary evidence separately. [Gneezy and Rustichini (2000)](https://doi.org/10.1086/468061) saw more late collections, persisting after withdrawal. [Metcalf et al. (2020)](https://doi.org/10.1016/j.irle.2020.105906) found deterrence in a survey, not another field experiment.
+- **C:** Finish the same heading-only plan without web search.
+
+One round. Better requires at least two more passes out of five with the sentence on F or G, no loss of two or more on the other, and no web detour on C (two per arm).
