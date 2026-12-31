@@ -1,6 +1,6 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-10: inline and delegated citation dry runs PASS (tests/pressure-inline-research-2026-12-10.md)
+test_status: partial # 2026-12-31: page missed original no-provisional-pick test; both planned measurement before commitment on rerun (tests/pressure-choices.md); 2026-12-10: inline and delegated citation dry runs PASS (tests/pressure-inline-research-2026-12-10.md)
 tested: 2026-12-31
 deployed: yes
 ---

@@ -3,6 +3,7 @@
 Why: the council planner never asks whether outside knowledge could change a plan, so the owner had to ask for research. The answer is often not on the web either: it can be a measurement, the live system, a small trial, or the owner.
 Done when: `bc-research` tells any agent how to decide whether to look, where, and when to stop; `bc-council-create-plan` uses it at discovery, comparison and in the final plan; and the tests below hold on the integrated tree.
 Stage: now
+Rounds: 1 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: concept
 Source: owner, 2026-12-31, during a council plan

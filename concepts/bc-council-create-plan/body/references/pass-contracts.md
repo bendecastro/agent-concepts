@@ -4,7 +4,7 @@
 
 Use council mode's `subagent_workflow` scripts, parallel within each group. Native Pi: `outputSchema` for the return shapes below (object with required named properties except `?`, `string` text, arrays `[]`; return empty lists when none), resume by `runId` after discovery. External: verify ask-before-edit at **each dispatch**, including repair and recheck, not just at preflight; request only plain JSON text matching the shape, no `outputSchema`. If resume unavailable start fresh with original brief, allowed history including own prior output and current packet. Record each attempt separately under the same seat at capture. Disclose degraded roster before launch.
 
-Use paths in the durable run folder. For a sandbox restricted to the repo, deliver just that phase's inputs as council mode's Delivery paragraph says: brief/map, then cleaned Q&A, then anonymous plans and flags, disputed evidence, all drafting inputs, draft and checklist, updated repair and recheck inputs as needed. Refresh for each round. Once no seat is still running, remove the copy before handoff and on every pause, error, abort or completion; recreate as needed. For tool-less seats embed evidence and full anonymous texts directly; record any unavoidable plan or draft truncation in `limitations` and count that seat's verification only as partial.
+Use paths in the durable run folder. For a sandbox restricted to the repo, deliver just that phase's inputs as council mode's Delivery paragraph says: brief/map, then cleaned Q&A and `findings.md`, then anonymous plans and flags, disputed evidence, all drafting inputs, draft and checklist, updated repair and recheck inputs as needed. Refresh for each round. Once no seat is still running, remove the copy before handoff and on every pause, error, abort or completion; recreate as needed. For tool-less seats embed evidence and full anonymous texts directly; record any unavoidable plan or draft truncation in `limitations` and count that seat's verification only as partial.
 
 Checkpoint phase, round, attempts, versioned artifacts, decisions, pending questions and used rebuttal/repair allowances in `manifest.md`. Owner away at a decision: park there; abort: mark `aborted`. Recover per durable guidance; from 3 apply vote-file resume rules. Re-ask remaining questions before relaunch; reuse valid current-round outputs, including complete draft or repair, and dispatch only missing work. Never overwrite history or reset a spent allowance on resume.
 
@@ -20,7 +20,7 @@ Seats do not load `bc-research`. Paste its method verbatim into every discovery 
 
 - **Discovery:** each seat asks these questions and returns what should be looked up, where, and what it could change. "Nothing" is a fine answer. Look up every seat's most important one, even if no other seat raised it, and combine those that overlap. Start while the owner answers, and tell them in one line what's being checked.
 
-Touch 1 takes only `questions`, not `lookups`. Use this read-only lookup packet, even inline, with one line per distinct top lookup and no attribution: `Q: <exact question> | Where: <source>`. Turn trials that change anything or need ungranted access into investigation steps instead. Before blind dispatch, check quotes and numbers against their sources, mark anything unconfirmed and record failed checks in `limitations`. Continue even if a check fails.
+Touch 1 takes only `questions`, not `lookups`. The clerk does the lookups read only, or sends them to one read-only researcher, without attribution: `Q: <exact question> | Where: <source>`. When top lookups overlap, put every exact question on the same line. Turn trials that change anything or need ungranted access into investigation steps instead. Check quotes and numbers against their sources and mark anything unconfirmed. Name any check that could not be done in `limitations` and continue. Before blind dispatch, save the questions, answers and sources without attribution as `findings.md`. Send it with the cleaned Q&A in every later packet, including verification.
 
 ## Touch 1 — two different views
 
@@ -37,7 +37,7 @@ Send the same findings with the full shared log to every seat including those as
 
 ## 3 — cross-examination
 
-- **Comparison:** if the plans disagree about something that can be checked, check it before the next vote. Share the checked evidence with all voters. Leave matters of taste to the owner.
+- **Comparison:** if the plans disagree about something that can be checked, check it before the next vote. The clerk quotes the conflicting claims, checks them as in discovery and adds the result to `findings.md` for all voters. A source that settles a fact settles it here; use 3b only for what remains disputed. Leave matters of taste to the owner.
 
 Check references even on resume. Send full anonymous plans by path or in-task with separate broken `file:line` flags. Rank every letter once with reasons, best backbone first, same standard including self; self-first allowed. In `steals` propose pieces to add: `target` is the plan that gains, `source` the plan it comes from. Give defects with evidence and their effect. Put tradeoffs evidence cannot settle in `ownerForks` with the case for each side, and only new questions in `followUpQuestions`.
 
@@ -47,7 +47,7 @@ Freeze each slate before dispatch. Wait for live work. Seal the first valid rank
 
 ### 3b — factual rebuttal
 
-For spine clashes even alongside splits or forks, send all seats only disputed facts and citations once autonomously in comparison context. Return `{facts: [{claim: string, citation: string}], ranking: [{plan: string, why: string}]}` replacing the whole ranking, never owner decisions. Only agreement between clashing seats resolves a fact. Without valid confirmation, exclude that seat’s earlier ranking entirely. Keep fixes, forks and follow-ups.
+For spine clashes even alongside splits or forks, send all seats only disputed facts and citations once autonomously in comparison context. Return `{facts: [{claim: string, citation: string}], ranking: [{plan: string, why: string}]}` replacing the whole ranking, never owner decisions. For facts the check left open, only agreement between clashing seats resolves a fact. Without valid confirmation, exclude that seat’s earlier ranking entirely. Keep fixes, forks and follow-ups.
 
 ### Touch 2 — awaiting_forks
 
@@ -86,7 +86,7 @@ In `manifest.md`, save the state, plan, page path and each reply before acting, 
 
 ## 4 — draft
 
-Send findings, full anonymous plans, cleaned Q&A and decisions without attribution. Use this same checklist for draft, verification and repair:
+Send `findings.md`, full anonymous plans, cleaned Q&A and decisions without attribution. Use this same checklist for draft, verification and repair:
 
 - **Final plan:** say what the findings changed, or that they changed nothing.
 - Winning spine and owner decisions, including changes from the go-ahead. Keep postponed choices open; do not fill them in. Quote proposals verbatim without advice. Exclude rejections first. Bind owner selections from any stage and pieces independently proposed for this winner by ≥2 distinct valid voters. Integrate or cite a seam contradiction.
@@ -97,7 +97,7 @@ Lead returns `{markdown: string, contradictions: [string]}` read-only. If a go-a
 
 ## 5 — verify
 
-Send `unified-plan.md`, the lead's `contradictions` and the checklist to every non-author. A steal with a reason there is addressed; peers check whether the reason holds. The clerk does not overrule peer signoff on a design conflict. Return `{dropped: [string], unaddressedCandidates: [string], brokenCitations: [string], seamContradictions: [string], taste: [string]}`. Check every decision, binding steal, verified fix and investigation (including guesses turned into facts); require candidate dispositions, not adoption. Cite evidence. Ignore scope additions with an out-of-scope note; briefly report taste without debate. Continue with one successful peer, noting gaps; if none, tell owner before handoff the draft is peer-unverified. Without confirmed defects finish.
+Send `findings.md`, `unified-plan.md`, the lead's `contradictions` and the checklist to every non-author. A steal with a reason there is addressed; peers check whether the reason holds. The clerk does not overrule peer signoff on a design conflict. Return `{dropped: [string], unaddressedCandidates: [string], brokenCitations: [string], seamContradictions: [string], taste: [string]}`. Check every decision, binding steal, verified fix and investigation (including guesses turned into facts); require candidate dispositions, not adoption. Cite evidence. Ignore scope additions with an out-of-scope note; briefly report taste without debate. Continue with one successful peer, noting gaps; if none, tell owner before handoff the draft is peer-unverified. Without confirmed defects finish.
 
 ### 4b — repair
 

@@ -1,6 +1,6 @@
 ---
 name: bc-research
-description: Use whenever asked to make a plan, recommend or decide, even if everyone already agrees or the user wants a short answer. Also use for factual questions and delegated investigations. Skip routine, easily reversed work.
+description: Find what could change a plan or decision before it is settled, and trace factual claims to the source that owns them. Use when asked to plan, recommend or decide, even if everyone agrees, and for factual questions or delegated investigations. Skip routine work that's easy to undo; a quick fact needs only a quick lookup.
 ---
 
 # Evidence-First Research
@@ -16,7 +16,7 @@ Go to the source that owns the claim. Do not treat secondary summaries as proof 
 
 **Match the effort to the stakes.** For an assumption, say first what you'd do differently for each likely answer. If nothing would change, don't look it up. You can't do that for a blind spot, so take a quick look and go deeper only if it could change the plan. Skip it for routine work that's easy to undo. Stop when another source wouldn't change the choice.
 
-If only a measurement can settle the choice, plan it before picking a side, even provisionally. For a matter of personal taste, ask “Which do you prefer?” before recommending anything. Asking about goals instead leaves their taste unknown.
+For a matter of personal taste, ask which option they prefer. Asking only about goals leaves their taste unknown.
 
 **Bring back what matters:** what it changes, what speaks against it, and what's still unknown.
 

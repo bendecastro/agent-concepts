@@ -4330,3 +4330,7 @@ The Pi runner can restore an audited Build and seed a fresh review without repea
 ## [2026-12-31] implement | Research goes where the answer is
 
 `bc-research` now asks what could change a choice, including what agreement might hide. `bc-council-create-plan` shares checks before independent plans and votes and asks the drafter to explain their effect. [Research cases](../concepts/bc-research/tests/pressure-choices.md) and [council dry runs](../concepts/bc-council-create-plan/tests/pressure-choices.md).
+
+## [2026-12-31] test | Research before commitment
+
+Removed the ban on provisional recommendations. Named who checks disputed claims and how every packet gets the findings. Regraded the [page case](../concepts/bc-research/tests/pressure-choices.md) and tested [overlapping leads and an unavailable source](../concepts/bc-council-create-plan/tests/pressure-choices.md).

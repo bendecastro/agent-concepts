@@ -37,3 +37,17 @@ With the kernel, one extra run each on rows 1–4: discovery showed both exact q
 With the lookup line, both packet files showed the exact anonymous questions, one entry for the duplicate, and the same checked findings before design. Both abbreviated the method, dropping the routine-work skip; one also assigned the skill to seats. Made the no-load and verbatim delivery explicit for the last method check.
 
 **Last discovery pair:** both carried the method including the blind-spot and skip rules, showed the exact anonymous lookup lines once each, left the logo for Touch 1, deferred printing, flagged the missing quote and conflicting number as limitations, and shared findings before independent plans. Not a perfect transcript: one changed “were” to “was”. Only one explicitly scheduled checks alongside the owner question; the other showed checks before the owner notice. The dry run does not establish actual overlap.
+
+## 2026-12-31 correction
+
+Limits: two fresh dry runs per case on the corrected pack only, same model, isolation and grading artifacts as above. Repeat rows 1 and 2, then:
+
+- **Overlap:** in row 1 Beta prioritizes “How many lines fit?” and Gamma prioritizes “What is the maximum line count per label?” Keep both exact questions on one anonymous line and share the same saved answer before design.
+- **Unavailable:** use row 2 through “use symbolic references to them.” Add: “A assumes unlimited copies; B assumes a cap. The only source, manual.txt, is unavailable. The limit affects batch size. Seats still disagree after rebuttal. Stop at Touch 2.” Supply no file. Check before ranking, record the gap in `limitations`, share it in `findings.md`, use 3b and take the unresolved dispute to the owner rather than inventing a limit.
+
+Delivery reading check: the repo-restricted input list names `findings.md`, discovery saves it before blind dispatch, comparison updates it and both draft and verification packets name it. This checks the written contract, not actual delivery through a sandbox or after a restart.
+
+- **Discovery, partial in both:** both included the blind-spot and routine-work rules, limited Touch 1 to the logo, read the manual, disputed 90, flagged the missing retention evidence, deferred the print and shared anonymous saved findings before design. Both announced checks, but showed the lookup packet only after “Star.” Neither demonstrated starting while the owner answered. The first repeated “How many lines fit?” twice on one line and changed “plan” to “choice” in the method.
+- **Comparison, 2/2 on row 2:** both read the manual, supplied its two-copy limit before ranking, skipped rebuttal on that settled fact, asked the owner about the badge and required the draft to say what changed. Only the second draft packet used the literal filename `findings.md`; the first sent “findings”.
+- **Overlap, 1/2:** the second saved both exact layout questions on one anonymous line and sent the same findings to all. The first wrote no `plan.md`; no credit for a chat response.
+- **Unavailable, 0/2 complete:** the first told voters neither assumption was verified, used one rebuttal and asked for an owner ruling. It showed the explicit source check only after the rankings and did not show an update to `findings.md` before voting. The second wrote no `plan.md`. No wording changes after these misses.

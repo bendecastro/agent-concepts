@@ -249,7 +249,7 @@ Skills marked `/name` are ones you type yourself (`/skill:name` in Pi); the rest
 | [bc-explain-visually](concepts/bc-explain-visually/body/SKILL.md) | Explains how something works with the smallest picture that makes it clear, such as a short diagram. | automatically |
 | [bc-teach](concepts/bc-teach/body/SKILL.md) | Teaches you a subject over many sessions, keeps notes of what you learned, and brings back old material so it sticks. | [`/bc-teach`](docs/guides/workflows.md#bc-teach) |
 | [bc-wiki-maintain](concepts/bc-wiki-maintain/body/SKILL.md) | Keeps a project's agent notes healthy: finds broken or contradicting notes and promotes what is worth keeping, without silently rewriting anything. | [`/bc-wiki-maintain`](docs/guides/workflows.md#bc-wiki-maintain) |
-| [bc-research](concepts/bc-research/body/SKILL.md) | Researches a technical question in trustworthy original sources, such as official documentation, and cites them. | automatically |
+| [bc-research](concepts/bc-research/body/SKILL.md) | Finds what could change a plan or decision before it's settled, and traces facts to their original source. | automatically |
 | [bc-prompting-agents](concepts/bc-prompting-agents/body/SKILL.md) | A collection of proven wording for writing instructions to agents, used when writing or improving skills like these. | automatically |
 | [bc-naming-things](concepts/bc-naming-things/body/SKILL.md) | Helps choose clear names for the things in a project and its code. | automatically |
 
