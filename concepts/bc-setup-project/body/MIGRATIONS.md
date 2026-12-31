@@ -311,6 +311,11 @@ final code, or a `Base:` commit for docs-only edits. Put the exact `full_gate` c
 `Gate: pass <command> at <commit> <YYYY-MM-DD>` on an indented line in the step's Notes,
 not the header. Run these checks in a full Git checkout.
 
+After upgrading, `--check` can newly reject post-rollout archives with a late review
+start or `Base:`. A committed step tick or an earlier review can [link retained code](work-data.md#review-gate-and-base-stepsreview-stepsgate-stepsbase)
+even when the latest range is empty. Commit valid evidence for the original closeout, not
+a gate on a later tree. Reclosing after rollout does not erase the earlier links.
+
 By default only an approval satisfies the review check. To accept fixes after a blocking
 review without requiring another round, set `accept_fixed_findings = true` in `[closeout]`
 (boolean, default `false`). Keep the earlier `Review: changes requested` in the same step's

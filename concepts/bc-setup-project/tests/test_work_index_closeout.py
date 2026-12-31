@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from itertools import product
 import json
 import os
 from pathlib import Path
@@ -259,6 +260,23 @@ class TestCloseoutEvidence(unittest.TestCase):
         (self.root / ".git/objects" / self.first[:2] / self.first[2:]).unlink()
         self.assertEqual([w["path"] for w in self.json_warnings() if w["message"] == CLOSE_NOW], [ACTIVE])
 
+    def test_unavailable_ancestry_is_nonfatal_for_advisory_probes(self) -> None:
+        self.write(CONFIG, SETTINGS + f'boundary_commit = "{self.base}"\n')
+        run = subprocess.run
+
+        def unavailable(args, **kwargs):
+            if "rev-list" in args or "merge-base" in args:
+                return subprocess.CompletedProcess(args, 128, "", "history unavailable")
+            return run(args, **kwargs)
+
+        with mock.patch.object(subprocess, "run", unavailable):
+            code, stderr = self.check()
+            self.assertEqual(code, 0, stderr)
+            self.assertIn("closeout evidence check skipped", stderr)
+            self.write(f"work/{ACTIVE}", item(*self.evidence(self.first, self.base)))
+            self.stage()
+            self.assertCloseNow(False)
+
     def test_close_now_requires_closeout_policy(self) -> None:
         review, gate = self.evidence(self.base, self.base)
         self.write(f"work/{ACTIVE}", item(review, gate))
@@ -463,6 +481,268 @@ class TestCloseoutEvidence(unittest.TestCase):
 
     def approval(self, base, end):
         return f"Review: approved by reviewer at {base}..{end} {DAY}"
+
+    def test_late_approval_needs_gate_exactly_for_linked_code(self):
+        for tick, earlier, prose, gated in product((False, True), repeat=4):
+            self.git("checkout", "-qf", "--detach", self.base)
+            self.open_item()
+            if tick:
+                self.write(f"work/{ACTIVE}", item())
+            landed = self.code("implemented")
+            end = self.code("prose", "docs/notes.md") if prose else landed
+            notes = [self.approval(landed, end)]
+            if earlier:
+                notes.insert(0, self.approval(self.base, landed))
+            if gated:
+                notes.append(self.evidence(end, end)[1])
+            self.close("002-new", *notes, commit=False)
+            for archived in (False, True):
+                if archived:
+                    self.commit("archive")
+                with self.subTest(case=(tick, earlier, prose, gated, archived)):
+                    if (tick or earlier) and not gated:
+                        self.assertRejects(r"002-new.*src/app.ts.*no Gate:")
+                    else:
+                        self.assertPasses()
+
+    def test_only_a_pre_rollout_close_exempts_linked_history(self):
+        archive = "work/3-done/2026-12/002-new.md"
+        settings = SETTINGS.replace("ignored_paths = [", f'ignored_paths = ["{CONFIG}", ')
+        for tick, prior in product((False, True), ("failed", "passed", "exempt")):
+            exempt = prior == "exempt"
+            self.git("checkout", "-qf", "--detach", self.base)
+            self.open_item()
+            if tick:
+                self.write(f"work/{ACTIVE}", item())
+            linked = self.code("old")
+            earlier = [] if tick else [self.approval(self.base, linked)]
+            self.write(CONFIG, settings + f'boundary_commit = "{linked}"\n')
+            rollout = self.commit("roll out after implementation")
+            self.close("002-new", *earlier, self.approval(rollout, rollout))
+            self.assertRejects("002-new.*src/app.ts.*no Gate:")
+            if prior == "passed":
+                self.write(archive, item(*earlier, self.approval(rollout, rollout), self.evidence(rollout, rollout)[1]))
+                self.commit("correct evidence before reopening")
+                self.assertPasses()
+            closed = self.git("rev-parse", "HEAD")
+            if exempt:
+                self.write(CONFIG, settings + f'boundary_commit = "{closed}"\n')
+            self.git("mv", archive, f"work/{ACTIVE}")
+            reopened = self.commit("reopen")
+            self.close("002-new", *earlier, self.approval(reopened, reopened), commit=False)
+            for archived in (False, True):
+                if archived:
+                    self.commit("close again")
+                with self.subTest(tick=tick, prior=prior, archived=archived):
+                    if exempt:
+                        self.assertPasses()
+                    else:
+                        self.assertRejects("002-new.*src/app.ts.*no Gate:")
+            if exempt:
+                self.git("mv", archive, f"work/{ACTIVE}")
+                self.open_item()
+                if tick:
+                    self.write(f"work/{ACTIVE}", item())
+                new = self.code("new", "src/new.ts")
+                spanning = [] if tick else [self.approval(self.base, new)]
+                self.close("002-new", *spanning, self.approval(new, new))
+                with self.subTest(new=tick):
+                    error = self.assertRejects("002-new.*src/new.ts.*no Gate:")
+                    self.assertNotIn("src/app.ts", error)
+                self.git("mv", archive, f"work/{ACTIVE}")
+                self.git("rm", "src/new.ts")
+                restored = self.commit("restore exempt tree")
+                self.close("002-new", *spanning, self.approval(restored, restored))
+                with self.subTest(restored=tick):
+                    self.assertPasses()
+
+    def test_repeated_step_ticks_link_their_own_landing_but_insertions_do_not(self):
+        for origin, position, inserted in product(("direct", "branch", "merge"), (0, 1), (False, True)):
+            self.git("checkout", "-qf", "--detach", self.base)
+            steps = ["- [ ] Build it."] * (1 if inserted else 2)
+            self.write(f"work/{ACTIVE}", item().replace("- [x] Build it.", "\n".join(steps)))
+            start = self.commit("start")
+            if not inserted:
+                steps.pop(position)
+            steps.insert(position, "- [X] Build it. Notes: landed")
+            plan = item().replace("- [x] Build it.", "\n".join(steps))
+            if origin != "merge":
+                self.write(f"work/{ACTIVE}", plan)
+            landed = self.code("implemented")
+            if origin != "direct":
+                self.git("checkout", "-q", "--detach", start)
+                self.git("merge", "-q", "--no-ff", "--no-commit", landed)
+                self.write(f"work/{ACTIVE}", plan)
+                self.code("merge only", "src/merge.ts")
+            self.write(f"work/{ACTIVE}", plan.replace("[ ]", "[x]"))
+            end = self.commit("finish with prose")
+            self.close("002-new", self.approval(end, end))
+            with self.subTest(origin=origin, position=position, inserted=inserted):
+                if inserted:
+                    self.assertPasses()
+                else:
+                    paths = "src/app.ts, src/merge.ts" if origin == "merge" else "src/app.ts"
+                    self.assertRejects(rf"002-new.*\({paths}\).*no Gate:")
+
+    def test_merge_attributes_the_tick_landing_not_its_neighbors(self):
+        for origin in ("branch", "merge"):
+            self.git("checkout", "-qf", "--detach", self.base)
+            self.open_item()
+            start = self.git("rev-parse", "HEAD")
+            self.git("switch", "-qc", origin)
+            self.code("adjacent", "src/other.ts")
+            plan = "work/1-ready/002-new/plan.md"
+            if origin == "branch":
+                (self.work / ACTIVE).unlink()
+                self.write(plan, item().replace("[x] Build it.", "[X] Build it. Notes: ready"))
+            self.code("mixed", "docs/tested.md")
+            self.git("checkout", "-q", "--detach", start)
+            self.git("merge", "-q", "--no-ff", "--no-commit", origin)
+            if origin == "merge":
+                self.write(f"work/{ACTIVE}", item())
+            merged = self.commit("merge")
+            if origin == "branch":
+                (self.work / ACTIVE).parent.mkdir(exist_ok=True)
+                self.git("mv", plan, f"work/{ACTIVE}")
+                (self.root / plan).parent.rmdir()
+            self.close("002-new", f"Base: {merged}")
+            paths = "docs/tested.md" + (", src/other.ts" if origin == "merge" else "")
+            self.assertRejects(rf"002-new.*\({paths}\).*no Review:", rf"002-new.*\({paths}\).*no Gate:")
+
+    def test_retention_uses_earliest_start_per_path_across_ticks(self):
+        self.open_item()
+        self.write(f"work/{ACTIVE}", item().replace("  Notes:", "- [ ] Finish."))
+        self.write("logs/flaky-tests.tsv", "ignored")
+        self.write("docs/guide/sub/prose.md", "ignored")
+        self.write("docs/guide/test.md", "tested")
+        self.code("temporary")
+        self.write(f"work/{ACTIVE}", item().replace("  Notes:", "- [x] Finish."))
+        end = self.code("one\n")
+        self.close("002-new", self.approval(end, end), commit=False)
+        self.assertRejects(r"002-new.*\(docs/guide/test.md\).*no Gate:")
+        self.git("mv", "work/3-done/2026-12/002-new.md", f"work/{ACTIVE}")
+        self.git("rm", "docs/guide/test.md")
+        restored = self.commit("restore tested Markdown too")
+        self.close("002-new", self.approval(restored, restored))
+        self.assertPasses()
+
+    def test_unreadable_link_history_is_not_an_empty_diff(self):
+        self.open_item()
+        end = self.code("implemented")
+        self.close("002-new", self.approval(self.base, end), self.approval(end, end), commit=False)
+        run = subprocess.run
+        for command in ("merge-base", "log", "diff", "ls-tree", "archive log"):
+            def fail_read(args, **kwargs):
+                if command == "archive log":
+                    matches = "log" in args and any(arg.endswith("/3-done") for arg in args)
+                elif command == "log":
+                    matches = command in args and any("002-new" in arg for arg in args)
+                else:
+                    matches = command in args and (command == "ls-tree" or self.base in args and end in args)
+                if matches:
+                    return subprocess.CompletedProcess(args, 128, "", "history unavailable")
+                return run(args, **kwargs)
+
+            with self.subTest(command=command), mock.patch.object(subprocess, "run", fail_read):
+                self.assertRejects("cannot read git")
+
+    def test_batch_late_review_still_needs_own_current_full_gate(self):
+        self.open_item("003-other")
+        blocked, _, _ = self.fixed_findings()
+        first = self.git("rev-parse", "HEAD")
+        end = self.code("other", "src/unrelated.ts")
+        latest = self.approval(end, end)
+        fixed = latest.replace("approved", "findings fixed")
+        gate = self.evidence(end, end)[1]
+        fail = gate.replace("pass", "fail")
+        stale = self.evidence(first, first)[1]
+        self.close("003-other", *self.evidence(end, end), commit=False)
+        self.close("002-new", commit=False)
+        cases = [
+            ([fixed], "no Gate:"),
+            ([fixed, gate], ""),
+            ([latest.replace("approved", "changes requested"), gate], "not an approval"),
+            ([latest, stale], "gate is stale: src/unrelated.ts"),
+            ([latest, gate, stale.replace(DAY, "2026-12-07")], ""),
+            ([latest, gate, gate.replace("verify", "quick")], "not a passing full gate"),
+            ([latest, fail, gate], "conflicting records"),
+            ([latest, gate, fail], "not a passing full gate"),
+            ([latest, gate.replace(end[:10], "deadbee")], "does not resolve"),
+            ([latest, gate.replace(DAY, f"(tree deadbee) {DAY}")], "is not the tree"),
+        ]
+        wrong = []
+        for notes, reason in cases:
+            self.write("work/3-done/2026-12/002-new.md", item(blocked, *notes))
+            status, error = self.check()
+            if status != bool(reason) or reason not in error or "003-other" in error:
+                wrong.append((notes, reason, error))
+        self.assertEqual(wrong, [])
+
+    def test_committed_corrections_change_review_links_but_not_ticks_or_endpoint(self):
+        self.git("switch", "-qc", "side")
+        side = self.code("side")
+        self.git("switch", "-q", "main")
+        self.open_item()
+        self.open_item("003-tick")
+        self.write(f"work/{ACTIVE}", item().replace("[x]", "[ ]") + "- [ ] Outside Steps.\n")
+        self.commit("add an outcome checklist")
+        self.write("work/2-active/003-tick.md", item())
+        self.write(f"work/{ACTIVE}", item().replace("[x] Build it.", "[ ] Build it. Notes: updated\n- [x] Added.")
+                   + "- [x] Outside Steps.\n")
+        landed = self.code("implemented")
+        end = self.code("prose", "docs/notes.md")
+        latest = self.approval(landed, end)
+        earlier = self.approval(self.base, landed).replace("approved", "changes requested").replace(DAY, "2026-12-07")
+        self.close("002-new", latest, commit=False)
+        self.close("003-tick", earlier, latest, self.evidence(end, end)[1])
+        later = self.code("one\n")
+        folder = "work/3-done/2026-12"
+        invalid = [self.approval(self.base, side), self.approval(landed, self.base), self.approval(self.base, later),
+                   self.approval("deadbee", landed), f"Review: approved by user {DAY}"]
+        actual = []
+
+        def observe():
+            for cold in (False, True):
+                if cold:
+                    self.cache_file().unlink(missing_ok=True)
+                status, error = self.check()
+                if status and self.cache_file().exists():
+                    self.assertNotRegex(self.cache_file().read_text(), "002-new|003-tick")
+                actual.append((status, re.findall(r"(00[23]-\w+).*src/app.ts.*no Gate:", error)))
+
+        observe()
+        self.write(f"{folder}/002-new.md", item(latest, "\n- [x] Earlier step.\n  Notes:", earlier))
+        observe()  # uncommitted
+        self.commit("add a blocking range on another step")
+        observe()
+        self.write(f"{folder}/002-new.md", item(*invalid, latest))
+        self.commit("remove attribution")
+        observe()
+        self.write(f"{folder}/003-tick.md", item(latest))
+        self.commit("remove tick item's review link and gate")
+        observe()
+        self.assertEqual(actual, [(0, [])] * 4 + [(1, ["002-new"])] * 2 + [(0, [])] * 2 + [(1, ["003-tick"])] * 2)
+
+    def test_incomparable_review_starts_survive_a_side_close_outside_rollout_history(self):
+        self.open_item()
+        self.git("switch", "-qc", "side")
+        alternate = self.code("side")
+        self.git("rm", "src/app.ts")
+        deleted = self.commit("side deletion")
+        self.close("002-new", f"Base: {deleted}")
+        (self.work / ACTIVE).parent.mkdir(exist_ok=True)
+        self.git("mv", "work/3-done/2026-12/002-new.md", f"work/{ACTIVE}")
+        self.commit("reopen on side")
+        self.git("switch", "-q", "main")
+        start = self.commit("main only")
+        self.git("rm", "src/app.ts")
+        removed = self.commit("main deletion")
+        self.code("one\n")
+        self.git("merge", "-q", "-s", "ours", "-m", "keep main restoration", "side")
+        end = self.git("rev-parse", "HEAD")
+        self.close("002-new", self.approval(start, removed), self.approval(alternate, deleted),
+                   self.approval(end, end))
+        self.assertRejects(r"002-new.*\(src/app.ts\).*no Gate:")
 
     def assertColdWarm(self, stale_item=None):
         warm = self.check()

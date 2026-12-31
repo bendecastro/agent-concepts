@@ -417,6 +417,30 @@ A Review may include `at <base>..<commit>` before the date, and a Gate may inclu
 `(tree <tree>)` after its commit. With `[closeout]` in the [work index config](MIGRATIONS.md#drafts-and-ready-work-folders),
 `Base: <commit>` can record a docs-only closeout base, and all three labels may start with `- ` inside the Notes.
 
+With `[closeout]`, an empty or prose-only diff from the latest Review base (or `Base:`)
+can still require a ranged approval and a passing full gate. `--check` also looks for code
+linked to this item by:
+
+- A committed step tick. The same first line under `## Steps`, ignoring inline Notes,
+  changed from `[ ]` to `[x]` or `[X]` under the same full item name, even across a move.
+  A step added checked or ticked only in the working copy does not count. A merged tick
+  links its original commit; a tick made in the merge links the diff from its first parent.
+- Any earlier ranged Review in this item's current step Notes, including a blocking verdict.
+  Latest means date, then line order across steps. Both commits must resolve and the base
+  must lead to the end and then to the closeout. Earlier ranges attribute code, not approval.
+
+Each link counts its whole net code diff, including unrelated changes in that landing, but
+not adjacent commits. A path restored at closeout to its earliest linked start drops out;
+if starts are incomparable, it must match them all. An earlier close exempts history only
+through the last move into done on that lineage ancestral to both rollout and closeout.
+A review spanning that move starts there for attribution and restoration. A month move or
+post-rollout close never resets the search.
+
+Pending moves use working Notes and HEAD. Archived moves use committed Notes and the original
+closeout commit. A late approval still covers only its own range. The gate must be current
+across all code, subject to the configured release exceptions. Neither check can establish
+ownership of unlinked changes or recover overwritten review records.
+
 | Field | Source | Reliability |
 |---|---|---|
 | `review[].result`, `reviewer`, `date` | the parts of a `Review:` line; all `null` when it does not match the format (`--check` warns) | best-effort |

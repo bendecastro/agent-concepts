@@ -4307,3 +4307,7 @@ Tagged `aaa83c51`, published and promoted to npm `latest`. The first new-user te
 ## [2026-12-30] implement | Show the owner the exact words of an instruction change
 
 `AGENTS.md` Implement/Update: quote the exact words when asking for approval, and show them again if they change. Draft 397-replay-the-stopped-review-before-landing-its-rules filed. Both from a review of the 0.23.0 release session.
+
+## [2026-12-31] implement | Keep the full gate for linked code after a late review
+
+`bc-setup-project`: the closeout checker follows committed step ticks and earlier review ranges when a late base shows no code. A prose follow-up no longer hides a missing gate for retained code.

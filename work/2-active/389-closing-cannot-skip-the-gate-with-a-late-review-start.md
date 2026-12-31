@@ -13,7 +13,10 @@ Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: Close a demonstrated gate bypass → check existing evidence only when the ordinary code diff is empty.
 Plan review: independent re-reviewer, approved 2026-12-31
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
+Build driver: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:medium
 Held by: pi 01a2caa1 since 2026-12-31 05:55 UTC
 
 ## Requirements
@@ -49,10 +52,17 @@ Reject dirty code pending. Archive corrections count only on commit; recompute a
 
 ## Steps
 
-- [ ] **Require the full gate for linked code.** Blocked by: nothing. Covers stories 1–2. In `concepts/bc-setup-project/tests/test_work_index_closeout.py` watch real Git `--check` cases fail first. L1: tick with code vs tick only at close, file/folder and merge, earlier range on another step vs invalid or unrelated, late changes requested and eligible fixes, Base alone, tested/ignored paths, restored path, siblings, wrong/stale/conflicting or superseded gates, cold/warm corrections both ways (add/remove earlier range; changing Notes cannot erase a tick), history read failure. Assert item/path/missing gate; approval plus current full gate clears it.
+- [x] **Require the full gate for linked code.** Blocked by: nothing. Covers stories 1–2. In `concepts/bc-setup-project/tests/test_work_index_closeout.py` watch real Git `--check` cases fail first. L1: tick with code vs tick only at close, file/folder and merge, earlier range on another step vs invalid or unrelated, late changes requested and eligible fixes, Base alone, tested/ignored paths, restored path, siblings, wrong/stale/conflicting or superseded gates, cold/warm corrections both ways (add/remove earlier range; changing Notes cannot erase a tick), history read failure. Assert item/path/missing gate; approval plus current full gate clears it.
   For each link alone: reject ungated close then unchanged reclose (pending and committed); count pre-rollout work on first close. Reopen an exempt close with valid prose evidence: pass for old links alone, reject for new retained links. Earlier review spanning that close: ignore old-only paths, count new code until restored to the exempt tree.
   L2: exhaust tick link × earlier review link × empty/nonempty prose-only late approval × absent/valid gate × pending/committed on retained code; reject iff linked and ungated. Control: ungated ordinary code fails even unlinked. Not exhaustive over Git graphs.
   Fix the canonical checker, mirror `.bc-agent/scripts/work_index.py` byte for byte, document limits in `work-data.md` and rationale in `CONCEPT.md`. `MIGRATIONS.md`: upgrades can newly fail post-rollout archives; commit valid evidence for the original close, not a later tree. Done when reclose cases, table, controls, existing closeout and mirror tests and lint pass. Out of scope: broader review coverage checks, new evidence or pressure rules.
+  - Gate: pass deterministic pre-review checks at 66b7a1fe 2026-12-31
+  - Review: changes requested by bc-drain-reviewer (Spec) 2026-12-31
+  - Review: changes requested by bc-drain-reviewer (Standards) 2026-12-31
+  - Review note: findings fixed; landed without re-review
+  - Notes: Unreadable ancestry stays advisory for warnings and the rollout probe. Repeated step names no longer hide earlier ticks. Both regressions failed before the fixes; 357 targeted tests passed afterward.
+  - Gate: pass python3 scripts/lint.py at 66b7a1fe 2026-12-31
+  - Gate: pass deterministic pre-review checks at 66b7a1fe 2026-12-31
 
 ## Schedule
 
