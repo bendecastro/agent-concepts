@@ -14,6 +14,7 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: Close a demonstrated gate bypass → check existing evidence only when the ordinary code diff is empty.
 Plan review: independent re-reviewer, approved 2026-12-31
 Rounds: 1 blocking reviews, 0 replans
+Held by: pi 01a2caa1 since 2026-12-31 05:55 UTC
 
 ## Requirements
 
