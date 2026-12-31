@@ -25,12 +25,12 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [397-replay-the-stopped-review-before-landing-its-rules](1-drafts/397-replay-the-stopped-review-before-landing-its-rules.md) | draft | — | — | mistakes in how agents stop after two blocking reviews are found only by the end-to-end test at release, when a fix costs another full gate and another end-to-… | 0/1 |
-| 2 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |
+| 1 | [397-replay-the-stopped-review-before-landing-its-rules](1-ready/397-replay-the-stopped-review-before-landing-its-rules.md) | ready | — | — | mistakes in how agents stop after two blocking reviews are found only by the end-to-end test at release, when a fix costs another full gate and another end-to-… | 0/1 |
+| 2 | [386-run-limit-follows-the-work](1-ready/386-run-limit-follows-the-work.md) | ready | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |
 | 3 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
 | 4 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 | 5 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |
-| 6 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | the private-versus-public comparison for the release after 0.22.0 found three habits the public skills only partly cover. | — |
+| 6 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | low quota can prompt a model swap, a shell can make a stalled child look busy, and two sizes can look equal without matching. | 0/1 |
 
 - [Ideas](0-ideas.md): 53, no review recorded
 - [Shelved](1-shelved/): 1

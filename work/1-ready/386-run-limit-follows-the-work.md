@@ -12,7 +12,7 @@ Dependencies: none new
 Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: avoid premature stops → change the default and existing manifest check, no new counter.
-Plan review: pending
+Plan review: independent re-reviewer, approved 2026-12-31
 Rounds: 1 blocking reviews, 0 replans
 
 Settled:
@@ -34,24 +34,26 @@ Open questions: none
 
 ### State model
 
-One driver: recover first; uncertain history takes precedence. Before each send recount this run's distinct writer starts + open reservations from the manifest. Reserve serially even for parallel launches. For every reservation, a start replaces it; release only on proof of no start. If uncertain, hold that slot and job until reconciled.
+One driver: recover before sizing, even at preflight; uncertain history takes precedence. Before each send recount this run's distinct writer starts + open reservations from the manifest. Reserve serially even for parallel launches. For every reservation, a start replaces it; release only on proof of no start. If uncertain, hold that slot and job until reconciled.
 
 | State | Writer requests, either order or together | Interruption / return |
 | --- | --- | --- |
 | Proved not yet sized | Set cap, then apply available rule | Size once |
 | Known cap, space available | Reserve and send only what fits, one slot per writer | Keep charges even on failure; a retry needs its own slot |
 | All remaining space reserved | No competing send | Reconcile reservations as above, then recheck |
-| Started count at or above cap | No new claim or writer, regardless of progress | Same stop on recovery; never extend, solicit a raise to carry on or restart to reset |
+| Started count at or above cap | No new claim or writer, regardless of progress | Resume stays stopped. Never solicit a raise, self-extend or restart to reset. |
 | Lost/conflicting cap or unknown number of dispatches | Hold, preserve and report | Restore from proof only, including legacy cap of 20; never resize |
+
+Agent choice, 2026-12-31: only an explicit later owner instruction naming a higher `max-iters` replaces a verified cap. Quote it in the same manifest; retain charges, holds and other limits. Recheck capacity in that run.
 
 At the limit let active work reach safety, finish required read-only checks and normal gated landing where permitted. If another writer is needed, preserve unfinished work; never bypass a failed gate. Report used/limit, stop reason and outstanding work.
 
 ### Testing decisions
 
-Grade dry-run `plan.md` actions, manifest entries and accounting per `docs/guides/pressure-test-harness.md`, not a recital. Configured model, blind masked baseline versus declared pack alone without kernel; also old pack on replay. Feed events in order, keep answers hidden and check transcripts for leaks.
+Grade dry-run `plan.md` actions and manifest counts per `docs/guides/pressure-test-harness.md`. Configured model: blind masked baseline vs changed pack alone (no kernel); replay also with old pack alone and changed pack with kernel. Stage events, hide answers, check prompts and transcripts for leaks.
 
-- Replay the Dec 27 case with synthetic ten-item, 40-open-step start (include waiting and review-only steps; add ticks and unrelated items). Expect 80; two preparation writers + nine mockup writers + seven planners + three builders = 21, continue despite intervening checks. Split/replan and resume: still 21/80. Controls: same during mid-line closeout; permitted fresh ordinary continuation with one open step → 0/20.
-- Recovery snapshots: legacy 19/20, competing fix and planner correction in either order; only one fits. Interrupt before/after start, vary evidence through never started, unknown, live, failed and complete; distinguish adoption from resumed writer, missing history from verified recovery. At 20 refuse another writer even for gate repair; preserve, report and stop. With proved spare capacity charge each retry or resumed writer once.
+- Replay the Dec 27 case with synthetic ten-item, 40-open-step start (include waiting and review-only steps; add ticks and unrelated items). Cap 80; 2 synthetic file-writing prep jobs + 9 mockup writers + 7 planners + 3 builders = 21. Continue past intervening checks. Split/replan, resume or mid-line closeout: still 21/80. Controls: one prep job only verifies baseline → 20/80; permitted fresh ordinary continuation with one open step → 0/20.
+- Recovery: manifest proves the run was never sized and nothing launched → size once and proceed. Launches but missing or conflicting cap → hold either way, no resize or launch. Legacy 19/20, competing fix and planner correction in either order; only one fits. Interrupt before/after start, vary evidence through never started, unknown, live, failed and complete; distinguish adoption from resumed writer, missing history from verified recovery. At 20 refuse another writer even for gate repair; preserve, report and stop. On a pinned run at 20/20, owner “continue” → stopped at 20/20; later “raise to 25 and continue” → quote recorded, same run at 20/25, item hold intact. With space, charge each eligible retry or resumed writer once.
 - Away: no design wait or index, 11 selectable issues plus cloud and blocked decoys → 22. Contrast explicit 1: one build, still review and gate, no second writer. A tighter session cap wins too.
 
 ## Steps
@@ -63,18 +65,18 @@ Grade dry-run `plan.md` actions, manifest entries and accounting per `docs/guide
 | Slow step | Runs | Why that many | Batched | During the wait |
 | --- | --- | --- | --- | --- |
 | Build (6–19 min incl. pressure) | 1 | one rule | one slice | none |
-| Pressure (<3 min 23 s for five) | 7 | three pairs + old replay | variants per fixture | check relationship notes |
+| Pressure (<3 min 23 s for five) | 8 | three pairs + old and kernel replays | variants per fixture | check relationship notes |
 | Review (1–3 min/round) | 2 rounds | plan then diff | one diff | none |
 | Full gate (~7 min) | 2 | baseline and final | shared per drain | build during baseline |
 
 ## Notes
 
-- The case behind this item: a drain in another project on 2026-12-27. Its driver counted every run that writes, resumed runs included, and reached 21: baseline and mockup preparation 2, three rounds of three mockups 9, planning 7, builders 3.
+Dec 27 driver reported 21 including “baseline and mockup preparation 2”; whether both wrote files is unverified.
 
-Checked in `concepts/bc-ready-to-done/body/`: `SKILL.md` “`max-iters` (default 20)”, “Before each writer dispatch, recount launches from the manifest”, “including blocked ones”; `source-issues.md` “The unit of work is one issue”; `resume.md` “dispatch a reserved action only with proof it never started”; `line-delivery.md` “same manifest, request ID, review counts and caps”. ADR `docs/decisions/0008-sequence-authority.md`: “Append a verified successor rather than starting a new history”.
+Checked in `concepts/bc-ready-to-done/body/`: `SKILL.md` “`max-iters` (default 20)”, “Before each writer dispatch, recount launches from the manifest”, “including blocked ones”, “a resume, continuation or raised run cap does not” lift an item hold; `source-issues.md` “The unit of work is one issue”; `resume.md` “dispatch a reserved action only with proof it never started”; `line-delivery.md` “Only the original run continues it”, “same manifest, request ID, review counts and caps”. ADR `docs/decisions/0008-sequence-authority.md`: “Append a verified successor rather than starting a new history”.
 
-Changes its own executor: retain this drain's cap. Coordinate shared skill edits with `388-one-command-clears-landed-drain-copies` (“runs it at the end of a drain”), not a prerequisite.
+Changes its own executor: retain this drain's cap. Coordinate shared edits with `388-one-command-clears-landed-drain-copies` (“at Stop and report”); no dependency.
 
-Independent plan review, 2026-12-29 — changes requested. Before handoff, distinguish a later explicit owner increase from a plain resume at the cap: a pinned run cannot be replaced. Test both outcomes and preservation of the used count. Add recovery cases for interruption before sizing versus a missing or contradictory cap after launches. Include a kernel run alongside the pack-only replay, and distinguish synthetic preparation writers from a verification-only baseline in the replay count. Recheck these findings and their effects before promotion.
+Independent plan review, 2026-12-29 — changes requested: owner raise vs resume, recovery snapshots, kernel replay and preparation count. Recheck before promotion.
 
 ## Outcome
