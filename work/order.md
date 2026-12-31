@@ -100,6 +100,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 395-look-again-at-the-council-improve-round
 6. 396-three-small-rules-from-the-private-setup
 6. 398-drain-ships-its-packet-and-landing-commands
+6. 400-design-interfaces-that-learn-from-use
 6. 380-recommend-every-strong-finding
 6. 370-models-of-event-orders-can-fail
 6. 371-test-the-key-assumption-before-asking-for-a-plan
