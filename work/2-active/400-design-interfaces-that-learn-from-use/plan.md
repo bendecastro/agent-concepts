@@ -2,12 +2,11 @@
 
 Why: A useful shortcut for one person can be another person’s wrong guess. Teach agents when learning helps without treating a design preference as permission to collect activity or change behaviour.
 Done when: The installed method works alone and in handoffs, each shipped branch has evidence, the opt-in outcome is explicit, and the final words, checks and follow-up are recorded.
-Stage: unscheduled
+Stage: now
 Blocked by: nothing
 Kind: concept
 Source: bc-council-create-plan
 Planned: bc-draft-to-ready 2026-12-31
-Needs owner: say whether to build this (about 130 test runs)
 Who else runs this: An offline terminal picker keeps assigned digits; a web editor keeps a direct panel choice through a temporary reveal.
 Dependencies: none new
 Plan driver: pi · anthropic/claude-opus-5-6
@@ -16,7 +15,7 @@ Weight: reusable judgment without unsolicited changes → one on-demand design p
 State model: none, only instructions, research, fixtures and test evidence change; synthetic actions and restarts are test inputs, not new shared or saved product state.
 Plan review: independent reviewer, approved 2026-12-31; its notes are applied
 
-[Requirements, exact copy, requests, answer keys and decision rules](requirements.md). Keep this in drafts until the owner authorizes a build and independent plan review clears promotion. No other project is a prerequisite.
+[Requirements, exact copy, requests, answer keys and decision rules](requirements.md). The owner approved building it on 2026-12-31 and sees the final wording before it goes live. No other project is a prerequisite.
 
 ## Steps
 
