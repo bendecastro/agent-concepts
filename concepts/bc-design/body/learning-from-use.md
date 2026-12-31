@@ -51,3 +51,17 @@ What work disappears next time? Compare two different histories. Stop at the sim
 - Replay first use, repeated choices, a wrong guess, a rare alternative and a change of habit.
 - Where relevant, try late results, private use, correction, stopping and clearing. Inspect what was stored and shared as well as what moved.
 - Name any behaviour you couldn’t verify.
+
+## Handing it over
+
+Copy this list into the task of whoever builds it. Add this page’s full path if they can read it.
+
+1. Try a fixed order, a pin and the last choice before inferring habits. Keep the simplest that meets the brief.
+2. Count each successful, deliberate choice once. Don’t store failures, cancellations, automatic openings, duplicates or private use.
+3. Pins, exact input, assigned keys and meaningful orders come before guesses. On a guess, Enter never sends, deletes or changes work.
+4. Keep the full list within reach. Nothing moves while the list is open, even under a resting pointer.
+5. A narrow lead changes nothing. A clear one may, but only between tasks.
+6. Each learned suggestion can be dismissed on its own. Stopping and clearing are separate, and neither deletes work.
+7. After clearing, a restart or a late event brings nothing back.
+8. Keep as little as possible, apart from the person’s work. Share none of it without permission.
+9. Replay first use, repeated choices, a wrong guess, a rare choice, a change of habit, private use, stopping and clearing. Say what you couldn’t check.
