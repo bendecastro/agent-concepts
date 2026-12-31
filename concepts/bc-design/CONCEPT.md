@@ -113,7 +113,7 @@ Edges: the stance loads this check; `bc-usability-testing` tests a running produ
 - **Cut:** comparing checking and recovery effort with a fixed layout. No run did it.
 - **Known gaps,** all from the [combined check](tests/pressure-learning-combined-2026-12-31.md):
   - Handoffs: four of five left out the page (two of three shared ones gave no path, neither isolated one pasted it), and three of five asked for fixed choices instead of the learning requested.
-  - Host picker, five runs: four let a one-use lead change the order; four kept details of failed or retried connections; in three an unsuccessful retry erased an earlier real success; one kept bare undo IDs after clearing; one still saved every event ID while paused; one dropped learned preferences from a private reply, so saving it could lose earlier learning.
+  - Host picker, five runs: four let a one-use lead change the order; four kept details of failed or retried connections; one kept bare undo IDs after clearing; one still saved every event ID while paused; one dropped learned preferences from a private reply, so saving it could lose earlier learning.
   - Filter project: margin and clearing held in all four runs. Its host sends only completed choices, so discarding failures was not tested there; in extra probes three of four stored them.
   - No run replayed the whole list of cases the page asks for. Some opened the page only partly or not at all: both opted-in reviews of learned ranking and one denied-history run skipped it.
   - Dismissal was tested as a command to the program, not as a control a person has to find. One palette that may learn a default did not, through a ticket-handling error the current skill also makes.
