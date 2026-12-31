@@ -32,7 +32,7 @@ Write project-specific notes outside the markers; the script keeps them.
 | 5 | [396-three-small-rules-from-the-private-setup](1-drafts/396-three-small-rules-from-the-private-setup.md) | draft | — | — | low quota can prompt a model swap, a shell can make a stalled child look busy, and two sizes can look equal without matching. | 0/1 |
 | 6 | [398-drain-ships-its-packet-and-landing-commands](1-drafts/398-drain-ships-its-packet-and-landing-commands.md) | draft | — | — | every drain writes its own scripts for review packets and landing, and one run's version skipped the check that lets a working copy be deleted. | 0/1 |
 
-- [Ideas](0-ideas.md): 53, no review recorded
+- [Ideas](0-ideas.md): 55, no review recorded
 - [Shelved](1-shelved/): 1
   - [310-cross-project-drains](1-shelved/310-cross-project-drains.md)
 - [Done](3-done/): 306
