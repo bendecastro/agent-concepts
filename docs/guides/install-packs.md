@@ -98,7 +98,7 @@ npx skills add <source> -g -a <agent> -y --skill bc-council-challenge-plan bc-co
 ### bc-council-create-plan
 
 ```bash
-npx skills add <source> -g -a <agent> -y --skill bc-council-create-plan bc-council-mode bc-durable-subagents bc-safe-runs bc-using-git-worktrees
+npx skills add <source> -g -a <agent> -y --skill bc-council-create-plan bc-council-mode bc-durable-subagents bc-research bc-safe-runs bc-using-git-worktrees
 ```
 
 ### bc-council-find-bugs

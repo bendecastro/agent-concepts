@@ -28,7 +28,7 @@ See the concept's `## Tests` section for details.
 | [bc-codebase-design](../concepts/bc-codebase-design/CONCEPT.md) | pressure | 2026-12-22 | yes |
 | [bc-council-chain](../concepts/bc-council-chain/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-council-challenge-plan](../concepts/bc-council-challenge-plan/CONCEPT.md) | pressure | 2026-12-25 | yes |
-| [bc-council-create-plan](../concepts/bc-council-create-plan/CONCEPT.md) | pressure | 2026-12-30 | yes |
+| [bc-council-create-plan](../concepts/bc-council-create-plan/CONCEPT.md) | pressure | 2026-12-31 | yes |
 | [bc-council-find-bugs](../concepts/bc-council-find-bugs/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-improve-architecture](../concepts/bc-council-improve-architecture/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-council-mode](../concepts/bc-council-mode/CONCEPT.md) | pressure | 2026-12-26 | yes |
@@ -51,7 +51,7 @@ See the concept's `## Tests` section for details.
 | [bc-prompting-agents](../concepts/bc-prompting-agents/CONCEPT.md) | pressure | 2026-12-21 | yes |
 | [bc-prototype](../concepts/bc-prototype/CONCEPT.md) | pressure | 2026-12-28 | 2026-06-21 |
 | [bc-ready-to-done](../concepts/bc-ready-to-done/CONCEPT.md) | pressure | 2026-12-31 | 2026-11-25 |
-| [bc-research](../concepts/bc-research/CONCEPT.md) | pressure | 2026-12-10 | yes |
+| [bc-research](../concepts/bc-research/CONCEPT.md) | pressure | 2026-12-31 | yes |
 | [bc-safe-runs](../concepts/bc-safe-runs/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-28 | 2026-06-21 |
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-12-25 | yes |

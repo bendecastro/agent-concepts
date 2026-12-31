@@ -48,7 +48,7 @@ Keep it short. Put packet detail in `references/pass-contracts.md`, and don't ra
 
 ## Steps
 
-- [ ] Both skills changed, relationships and packs regenerated, tests recorded for every new branch
+- [x] Both skills changed, relationships and packs regenerated, tests recorded for every new branch
 - [ ] The owner has seen any wording that differs from the approved text
 - [ ] Reviewed, landed with the full gate and a fresh-install test
 

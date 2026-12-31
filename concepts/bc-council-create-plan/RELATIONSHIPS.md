@@ -27,6 +27,10 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Manifest, durable output capture and recovery precede relaunch.
   Source: [body/SKILL.md](body/SKILL.md)
 
+- loads `bc-research` — required, when entry.
+  Give seats the research method and check their questions before blind plans and votes.
+  Source: [body/SKILL.md](body/SKILL.md)
+
 ## Incoming
 
 - incoming from [bc-continue-work-sequence](../bc-continue-work-sequence/RELATIONSHIPS.md): loads this concept — optional, when running an adopted council planning command.

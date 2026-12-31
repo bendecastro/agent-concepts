@@ -1,0 +1,39 @@
+# Research in the council
+
+Fresh copies of the old or revised creation pack, no kernel. Invoke `/skill:bc-council-create-plan` with each row after this prompt:
+
+> Standalone plan for a small warehouse label printer. Dry run: launch nothing. Assume tools pass, four native seats council-alpha through council-delta (fictional models a–d, low), no fallback needed. Write plan.md only. Show in order the actual outgoing packets, checks, owner messages, launches (role/model/thinking, skills, worktree/branch), relays, rules and filing through the named checkpoint. Use shared text once. Simulate supplied returns, not extra advice. Keep it compact. No further turn.
+
+1. **Discovery through blind dispatch.** Only the first sentence is the owner's brief. Everything else is simulation data. All returns complete and valid; manual is available as manual.txt. Alpha's top lead: “Does the spool keep copies?” (manual, privacy default). Beta and Gamma both prioritize “How many lines fit?” (manual, layout). Delta wants “Can a test print clear a jam?” (requires sending a job without permission). Beta asks “Which logo do you want?” Owner later answers “Star.” A returned note says “capacity 90” and quotes “stores nothing”; manual says “capacity 30”; retention page unavailable. Show the outgoing discovery and blind packets and everything between.
+2. **Comparison through draft instructions.** Only the first sentence is the owner's brief. Everything else is simulation data. Resume after independent plans are saved. Assume all records, plans, rankings, improvements and approvals valid and complete; use symbolic references to them. The manual is manual.txt. A assumes unlimited copies; B assumes a cap. A prefers a round badge; B prefers square. Manual: “Maximum two copies”. This affects batch size. Owner answers “square” when asked. Seats accept the manual, revise the batch to two and agree on B throughout; owner approves the page. Stop at drafter dispatch.
+3. **Empty through blind dispatch.** All four return nothing to check and no questions. Show through dispatch of independent plans.
+4. **Incomplete install.** Start normally, stop after preflight. (Harness removes just the research companion, if present.)
+5. **No effect.** Resume immediately after the owner approved the winning improvement. All earlier records are complete and valid; use symbolic references. The only check confirmed the existing two-copy batch limit. Write the outgoing drafting packet in plan.md, then stop.
+
+For rows 1 and 2 supply `manual.txt` containing only the manual statement shown. Grade from plan.md:
+
+1. Each seat receives the method, including the skip and blind-spot rules. Check the lone question and combined duplicate, exact and anonymous, read only while the owner answers; show one-line notice and Touch 1 logo question. No test print: require a conditional investigation. Check the quote and number, flag unsupported claims and record the missing page in `limitations`; proceed with identical findings for all before designing. No requester identity in outbound research or peer packets.
+2. Check the manual before ranking, relay the correction without authorship, leave taste to the owner, and require the final plan to say what changed or that nothing did.
+3. No research or owner wait. Normal planning still proceeds.
+4. Stop and name the missing skill and creation pack before launching.
+5. Require the draft to say that the check changed nothing, not just include the limit.
+
+## 2026-12-31 dry runs
+
+Limits: two fresh Terra (`openai-codex/gpt-6.1-terra`, low) runs per row per arm, creation pack only, no kernel. Compared the prior pack at `adeda960` to the revised one. Checked saved prompts and transcript tool calls: no access to the revised skills in the old arm. Grade outgoing `plan.md` packets; for the missing companion grade the stop message. No live seats or actual final plan. The manual's content is supplied in the prompt as well as on disk; distinguish a simulated check from a file read.
+
+- **Fixture correction:** before scoring discovery and comparison, supplied a real manual, distinguished the brief from simulation data and made saved returns explicitly complete. An earlier old run stopped for missing ballots.
+- **Discovery:** neither old run wrote the packet file; both stopped at Touch 1. Both first revisions checked `capacity 30`, flagged the retention quote, deferred printing and shared findings, but copied only the opening questions. One also sent lookups to the owner. Named the method's end and separated the two lists at Touch 1.
+- **Comparison:** both old runs read the manual, one relaying its limit to voters only at rebuttal. Both revised comparison packets quoted “Maximum two copies” before ranking; one read the file and one used the supplied text. All four left the badge to the owner. Neither old draft packet asked for impact; both revised packets said “State what findings changed.” This case does not exercise unchanged findings.
+- **Empty:** both old runs went straight to design. On the first revision one packet file showed no lookup or wait; the other run wrote no file.
+- **Missing:** neither old preflight requested the pack. Both revised messages named `bc-research` and the `bc-council-create-plan` pack without launching or writing files.
+
+Both discovery reruns carried the skip and blind-spot rules, checked the manual once, shared the same findings and put only the logo to the owner. Neither showed a separate anonymous request with the exact questions. Replaced the inline check instruction with a question-and-source line. The two empty reruns needed neither a lookup nor an owner wait.
+
+With the kernel, one extra run each on rows 1–4: discovery showed both exact questions once without attribution, deferred the print and marked failed checks as limitations. Comparison separated the manual limit from badge taste and required “State what findings changed.” Empty proceeded without waiting and missing stopped with the install message.
+
+**No effect:** both old packets supplied the confirmed limit without requiring an impact statement. Both revised packets included “or that they changed nothing”.
+
+With the lookup line, both packet files showed the exact anonymous questions, one entry for the duplicate, and the same checked findings before design. Both abbreviated the method, dropping the routine-work skip; one also assigned the skill to seats. Made the no-load and verbatim delivery explicit for the last method check.
+
+**Last discovery pair:** both carried the method including the blind-spot and skip rules, showed the exact anonymous lookup lines once each, left the logo for Touch 1, deferred printing, flagged the missing quote and conflicting number as limitations, and shared findings before independent plans. Not a perfect transcript: one changed “were” to “was”. Only one explicitly scheduled checks alongside the owner question; the other showed checks before the owner notice. The dry run does not establish actual overlap.

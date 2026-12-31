@@ -14,7 +14,13 @@ On failure or timeout log it and retry once fresh. Note remaining gaps in `limit
 
 Send each the approved owner words verbatim, factual driver note, scope and repo access, draft path if given and any descriptive map (modules, entry points, callers, helpers and test commands with citations). No other seat's work. Ask: explore without committing; framing at most about 300 words, at most five high-impact questions not answerable from code, stating what branch each changes.
 
-`{framing: string, questions: [{question: string, changes: string, seatLean?: string}]}`
+Seats do not load `bc-research`. Paste its method verbatim into every discovery packet, from “What don't we know that matters?” through the end of “Bring back what matters”. A summary can lose when to skip a check. Seats return owner-only questions in `questions` and other leads in `lookups`, most important first.
+
+`{framing: string, questions: [{question: string, changes: string, seatLean?: string}], lookups: [{question: string, where: string, changes: string}]}`
+
+- **Discovery:** each seat asks these questions and returns what should be looked up, where, and what it could change. "Nothing" is a fine answer. Look up every seat's most important one, even if no other seat raised it, and combine those that overlap. Start while the owner answers, and tell them in one line what's being checked.
+
+Touch 1 takes only `questions`, not `lookups`. Use this read-only lookup packet, even inline, with one line per distinct top lookup and no attribution: `Q: <exact question> | Where: <source>`. Turn trials that change anything or need ungranted access into investigation steps instead. Before blind dispatch, check quotes and numbers against their sources, mark anything unconfirmed and record failed checks in `limitations`. Continue even if a check fails.
 
 ## Touch 1 — two different views
 
@@ -23,13 +29,15 @@ Send each the approved owner words verbatim, factual driver note, scope and repo
 
 ## 2 — blind designs
 
-Send the same full shared log to every seat including those asking nothing, plus the opening and only its own discovery. No peer framing, lean, identity or plan. Put this in each task:
+Send the same findings with the full shared log to every seat including those asking nothing, plus the opening and only its own discovery. No peer framing, lean, identity or plan. Put this in each task:
 
 > Return a complete independent plan grounded in `file:line`, without attribution. For each premise code or web reading cannot establish, state the uncertainty and include an explicit investigation step: what to check and which later steps change on which result. Do not write a guess as fact.
 
 `{plan: string}`. Save anonymous markdown separately as `plan-seat-A.md`, `plan-seat-B.md`, etc. Check file existence and line range; attach neutral broken-reference flags separately without editing text.
 
 ## 3 — cross-examination
+
+- **Comparison:** if the plans disagree about something that can be checked, check it before the next vote. Share the checked evidence with all voters. Leave matters of taste to the owner.
 
 Check references even on resume. Send full anonymous plans by path or in-task with separate broken `file:line` flags. Rank every letter once with reasons, best backbone first, same standard including self; self-first allowed. In `steals` propose pieces to add: `target` is the plan that gains, `source` the plan it comes from. Give defects with evidence and their effect. Put tradeoffs evidence cannot settle in `ownerForks` with the case for each side, and only new questions in `followUpQuestions`.
 
@@ -78,8 +86,9 @@ In `manifest.md`, save the state, plan, page path and each reply before acting, 
 
 ## 4 — draft
 
-Send full anonymous plans, cleaned Q&A and decisions without attribution. Use this same checklist for draft, verification and repair:
+Send findings, full anonymous plans, cleaned Q&A and decisions without attribution. Use this same checklist for draft, verification and repair:
 
+- **Final plan:** say what the findings changed, or that they changed nothing.
 - Winning spine and owner decisions, including changes from the go-ahead. Keep postponed choices open; do not fill them in. Quote proposals verbatim without advice. Exclude rejections first. Bind owner selections from any stage and pieces independently proposed for this winner by ≥2 distinct valid voters. Integrate or cite a seam contradiction.
 - Originals: all comparison steals (including a saved second vote); improvements: only final-vote steals targeting winner, plus owner selections. For a hybrid take the union for its chosen parts. Earlier proposals alone never bind improvements. Integrate remaining applicable pieces or give one-line conflicts.
 - Binding investigations from the spine and each integrated steal: retain checks and conditional steps as unknowns. Include verified fixes and open side disputes verbatim with citations, keeping disputes open.

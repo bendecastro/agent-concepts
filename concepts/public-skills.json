@@ -57,7 +57,8 @@
     ],
     "bc-council-create-plan": [
       "bc-council-mode",
-      "bc-durable-subagents"
+      "bc-durable-subagents",
+      "bc-research"
     ],
     "bc-council-find-bugs": [
       "bc-council-chain",

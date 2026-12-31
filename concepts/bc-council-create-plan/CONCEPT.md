@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
 test_status: partial # 2026-12-30 approval: G1 plain-language rerun and G2 held; packet and restart limits in tests/results-2026-12-30.md; 2026-12-29 neutral matches: H6 and H8 held, H9 and A1 held after author-map fixture corrections (tests/results-2026-12-29.md); 2026-12-26 shared leader: early draft fixed and Go fallback folder restored on rerun; project handoff omitted its destination, Go close used symbolic profiles (tests/leading-plan-2026-12-26.md); 2026-12-26 anonymous packets and H4, two of two each (tests/pressure-dispatch-2026-12-26.md); 2026-12-26 split, recount and restart dry runs; misses and bounded rechecks in tests/results-2026-12-26.md; 2026-12-25 on Terra low: labels for own words and accepted recommendations, H5d 2 of 2 runs and H1 2 of 2 runs on the final wording, old text 0 of 1 run of H5d (tests/results-2026-12-25.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-30
+tested: 2026-12-31
 deployed: yes
 ---
 # Council plan creation
@@ -20,6 +20,8 @@ Load council mode for the brief, roster, workflow and Record v1. Adapt the pass 
 
 ## Provenance
 
+Owner, 2026-12-31, item `399-research-goes-where-the-answer-is`. Seats prioritize their own questions so the clerk can combine overlapping checks without choosing between framings. All seats see the same evidence, not who asked. Research does not add a vote or replace the owner’s decisions.
+
 Item 392-the-owner-approves-the-winning-plan-before-the-draft records the owner’s 2026-12-30 decision after a sidebar summary left out three icons.
 
 Item 381-count-council-votes-without-self-judging records the owner’s 2026-12-29 decisions. The three-round trial restarted at zero, counting only trial lines marked `"count":"pairs"`.
@@ -29,6 +31,8 @@ Item 377-council-seats-improve-the-leading-plan records the owner’s 2026-12-26
 Item 360-council-plan-improvement-round-and-seat-vote records the owner’s decisions after a manual trial, not a live test of this wording. Owner session 2026-12-23 and investigation decision 2026-12-24; item 333-council-create-plan-skill, requirements and checked state model. Brief collection belongs to item 332-council-brief-collects-all-owner-prompts.
 
 ## Tests
+
+[Decision fixtures and grades](tests/pressure-choices.md) (2026-12-31). First live use of the research packets is still pending.
 
 2026-12-30: [Live restrictions, rejection and missing improvements](tests/results-2026-12-30-replies.md) held in two simulations each.
 

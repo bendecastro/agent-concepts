@@ -2558,6 +2558,15 @@
     },
     {
       "from": "bc-council-create-plan",
+      "to": "bc-research",
+      "relation": "loads",
+      "required": true,
+      "when": "entry",
+      "source": "concepts/bc-council-create-plan/body/SKILL.md",
+      "reason": "Give seats the research method and check their questions before blind plans and votes."
+    },
+    {
+      "from": "bc-council-create-plan",
       "to": "bc-draft-to-ready",
       "relation": "hands_off",
       "required": true,
