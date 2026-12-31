@@ -43,6 +43,8 @@ Apply bc-design's preference rule to supporting views: width alone opens nothing
 
 Name what the person can stop thinking about. Give ongoing work a familiar signal they can inspect, bring forward and let recede. Prefer a lasting change on the affected object to a separate announcement. Keep a quiet signal visible when it saves repeated checking.
 
+**Fit the person over time.** Finish the requested work first. When people keep hunting for a choice, compare two different histories. If one good fixed path serves both, keep it. If they still need different shortcuts, use `bc-design`’s `learning-from-use.md` when available. Offer at most one idea: what choice would teach the tool, what would come closer, what would stay put and how to reach everything else. If the saving is doubtful, say nothing. Don’t build new memory, even a last choice, or collect activity without approval. Without the page, use the same test; for approved learning, keep practised keys and positions, and let people correct and clear what was learned. In critique, it’s an idea, not a defect.
+
 ## 6. Finish
 
 A small pleasure can earn its place without saving time. It must never delay or compete with the work.
