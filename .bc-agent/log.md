@@ -4349,4 +4349,4 @@ Replace the open-choice skill load in `bc-draft-to-ready` with the owner's propo
 
 ## [2026-12-31] implement | Interfaces that learn from use
 
-`bc-design` gains `learning-from-use.md` and refuses memory nobody asked for. The [final wording](../concepts/bc-design/tests/pressure-learning-combined-2026-12-31.md) lets a person dismiss one suggestion in all nine runs; narrow leads and stored failures still miss in the host picker, handoffs often omit the page, and the other gaps are listed in the concept. The opt-in paragraph that would suggest learning did not hold and is withheld.
+`bc-design` gains `learning-from-use.md` and refuses memory nobody asked for. The [final wording](../concepts/bc-design/tests/pressure-learning-combined-2026-12-31.md) lets a person dismiss one suggestion in 12 of 13 runs. A short numbered list now travels with handoffs (8 of 9, against 0 of 6 for the page alone). The owner accepted the remaining gaps, listed in the concept. The opt-in paragraph that would suggest learning did not hold and is withheld.
