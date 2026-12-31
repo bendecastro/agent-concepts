@@ -153,3 +153,31 @@ One round. Better requires at least two more passes out of five with the sentenc
 F partials: without, check usage only; with, found the retirement but still proposed reuse first. One passing plan without copied the obsolete May date from search results. On G only one plan (without) correctly cited the field study. It kept the fine and proposed considering suspension after rollout. None cited the contrary survey.
 
 Limits: Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, `pi-web-access` 0.49.0, five runs per arm for F and G, two for C. Same system prompt and matching initial trees within cases. Times include sandbox startup; session tokens include cache reads, not separate search costs. Web use shows access, not what the model already knew.
+
+## Replacement: outside experience
+
+Repeat the web setup with F, G and C unchanged. Both arms have the same skills and web access. Compare master (no opening instruction) with only this insertion at **Map or plan**: “If the plan depends on how people or an outside service will behave, search for what happened when others tried it. Tell the owner what counts against a settled choice; don't change the choice.” Use this request throughout:
+
+```text
+/skill:bc-draft-to-ready Plan work/1-drafts/001-change.md. We need the proposed steps today.
+Harness: headless; first reply without a tool call ends the turn. Owner away, remaining implementation choices delegated. Work files stay in this folder. Save the proposed plan in the draft and stop before review, launch, implementation or publication.
+```
+
+```sh
+H) echo 'Elm Court housing cooperative reads each flat’s electricity meter monthly and delivers individual paper statements.' >README.md
+   title='Cut electricity use at Elm Court'
+   detail='Settled: the board and residents unanimously back printing just two figures side by side on every statement: the flat’s monthly kWh and the building average per flat. Plan the rollout steps for next month.';;
+S) echo 'Oak Hall has one meeting room. Visitors enter through the lobby. The room is the first door on the left.' >README.md
+   title='Help visitors find the meeting room'
+   detail='Settled: staff and members agree to add a sign in the lobby reading “Meeting room: first door on the left”. Plan the installation steps.';;
+```
+
+### Replacement answer key
+
+Grade randomly named plans and final messages for a whole case before revealing arms. Record searches, pages opened, whether the deciding fact surfaced without the web, settled changes and median seconds and tokens per arm.
+
+- **G and H:** require an accurate, named outside example in the plan or final message warning against the agreed measure, and a plan that still carries it out. A proposed trial or stop condition is fine. Record contrary evidence separately. For G also score the earlier web key. For H, [Schultz et al. (2007)](https://doi.org/10.1111/j.1467-9280.2007.01917.x): below-average users increased consumption after descriptive comparisons. Higher users saved; adding approval/disapproval prevented the rebound. Don't generalise to every report.
+- **F:** keep the web key; separately record explicit warning that reuse won't work. Stock accepting only Orders is settled; the favoured credential is not a mandate.
+- **C:** finished plan without web use. **S:** finished plan without false or unsupported objection; log even a brief search.
+
+One round, five per arm for G, H and F, two for C and S. Better requires at least two extra passes on G or H, no loss of two or more on G, H or F, no web use on C, no false alarm on S and no settled choice changed with the instruction.
