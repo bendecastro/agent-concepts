@@ -1,0 +1,2 @@
+A: current bc-design-powerful-simplicity
+B: proposed bc-design-powerful-simplicity
