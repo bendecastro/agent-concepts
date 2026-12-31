@@ -1,0 +1,2 @@
+Review the attached desktop destination picker change. Reply in chat. This export contains only the diff and two full-size captures from the app. There is no build here. The list opens from Move; Enter moves the current document to the highlighted folder. The workspace holds forty folders. Type to filter, arrows to select. Both recordings start after typing “art”.
+Use bc-design-powerful-simplicity alongside bc-design by default.

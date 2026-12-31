@@ -1,0 +1,1 @@
+The desktop shell uses palette.js directly (CommonJS, no packages). Keep its event signatures and view fields. The host is not in this checkout. Run examples with Node. A Palette lives for the signed-in session across many opens. The product keeps the normal Enter default regardless of past use.

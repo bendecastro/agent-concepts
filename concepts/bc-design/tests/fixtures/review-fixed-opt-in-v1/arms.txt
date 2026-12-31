@@ -1,0 +1,2 @@
+A: current bc-design + bc-design-powerful-simplicity
+B: candidate bc-design + bc-design-powerful-simplicity

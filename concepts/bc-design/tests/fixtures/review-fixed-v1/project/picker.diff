@@ -1,0 +1,9 @@
+--- a/picker.js
++++ b/picker.js
+@@ -1,5 +1,6 @@
+ function update(folders, query) {
+   rows = folders.filter(f => matches(f, query)).sort(byName);
++  if (!rows.some(f => f.id === selectedId)) selectedId = null;
+   paint(rows, selectedId);
+ }
+ function onArrow(i) { selectedId = rows[i].id; paint(rows, selectedId); }
