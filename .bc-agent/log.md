@@ -4345,4 +4345,4 @@ Owner's decision after two blocking reviews: seats settle disputed facts by cita
 
 ## [2026-12-31] implement | Test outside experience against settled choices
 
-Replace the open-choice skill load in `bc-draft-to-ready` with the owner's proposed search and warning. Keep map research unchanged. Adoption depends on the [paired comparison](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md).
+Replace the open-choice skill load in `bc-draft-to-ready` with the owner's proposed search and warning. Keep map research unchanged. Adopted under the owner's condition that it helps: nursery warnings 0/5 to 4/5, electricity 0/5 to 3/5 in the [paired comparison](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md).

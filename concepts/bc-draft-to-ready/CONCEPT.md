@@ -14,7 +14,7 @@ User-invoked planning orchestrator that runs the planning front of the loop in o
 
 ## Design decisions
 
-- **Outside experience (owner, 2026-12-31).** Loading `bc-research` for open choices did not improve the web-round plans. A direct search when people or outside services affect the outcome improved warnings in both behaviour cases. Warn the owner without overriding a settled choice. Of the [relationships](RELATIONSHIPS.md), only the step 1 research load goes away: map research still uses that skill, handoffs keep their settled scope and subsequent planning gates are unchanged. [Pressure cases and results](tests/pressure-open-choices.md).
+- **Outside experience (owner, 2026-12-31).** Loading `bc-research` for open choices did not improve the web-round plans. A direct search when people or outside services affect the outcome improved warnings in both behaviour cases. Warn the owner without overriding a settled choice. The outside-service case showed no clear gain. No [relationship](RELATIONSHIPS.md) changes: map research still loads `bc-research`, handoffs keep their settled scope and later planning gates are unchanged. [Pressure cases and results](tests/pressure-open-choices.md).
 
 2026-12-30 · [Filing a complete plan](tests/pressure-file-plan-whole-results-2026-12-30.md) passed five replays per version after a direct write in the release test; planner wording unchanged.
 

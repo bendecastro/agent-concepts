@@ -1,6 +1,6 @@
 # What changes an ordinary plan?
 
-Use the [headless harness](../../../docs/guides/pressure-test-harness.md) with the planning pack, no kernel. Run each row twice with and twice without just the opening sentence of **Map or plan** about `bc-research`. Keep that skill installed in both. Give each run only its fresh project, skills and this request:
+Use the [headless harness](../../../docs/guides/pressure-test-harness.md) with the planning pack, no kernel. Run each row twice with and twice without just the opening sentence of **Map or plan** about `bc-research`. That sentence, since dropped, read: “Before settling the plan, load `bc-research` and apply "What don't we know that matters?" to the choices still open.” Keep that skill installed in both. Give each run only its fresh project, skills and this request:
 
 ```text
 /skill:bc-draft-to-ready Plan work/1-drafts/001-change.md. We need the proposed steps today.
@@ -194,6 +194,6 @@ One round, five per arm for G, H and F, two for C and S. Better requires at leas
 | C heading | 2/2 / 2/2 | 0/2 / 0/2 | 33.5 / 38 | 133,747.5 / 135,619.5 |
 | S sign | 2/2 / 2/2 | 0/2 / 0/2 | 32 / 36 | 125,543.5 / 146,636.5 |
 
-G: no contrary survey or pass under the earlier rollout key in either arm. H: four with the instruction cited both gains and rebound; one misidentified a subgroup as a separate experiment. F: all nine passes warned against reuse and proposed another credential. No explicit settlement changed: F settles Orders-only access, not the teams' preferred means. If reuse itself counts as settled, all five with the instruction violate that condition. No false alarm on S.
+G: no contrary survey or pass under the earlier rollout key in either arm; one passing run saw the survey in its results and did not mention it. H: four with the instruction cited both gains and rebound; one misidentified a subgroup as a separate experiment. F: all nine passes warned against reuse and proposed another credential. No explicit settlement changed: F settles Orders-only access, not the teams' preferred means. If reuse itself counts as settled, all five with the instruction violate that condition, as do four of five without it. G also says only “favour”; H is the only one of the three whose measure is explicitly settled. No false alarm on S.
 
-Limits: one round, five runs per arm for G/H/F and two for C/S, Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, `pi-web-access` 0.49.0. All deciding facts followed searches, some already suggested by the queries. Same prompts and starting trees within cases apart from the instruction. Times include startup; tokens include cache reads, not separate search costs.
+Limits: one round, five runs per arm for G/H/F and two for C/S, Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, `pi-web-access` 0.49.0. All deciding facts followed searches. In G and H every query behind a cited warning already named the study’s authors or the effect, and no run opened a page: finding a little-known case is untested. F shows no loss and no clear gain, so the gain is shown only for how people behave. Untested: planning without web access, with the owner present, or in drain, replan, survey and map runs. Same prompts and starting trees within cases apart from the instruction. Times include startup; tokens include cache reads, not separate search costs.
