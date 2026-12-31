@@ -13,6 +13,7 @@ Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: catch a missed stop before release → one option sharing the real review, not a second harness or a new saved format.
 Plan review: independent reviewer, approved 2026-12-31
+Held by: pi 01a2caa1 since 2026-12-31 07:10 UTC
 
 ## Requirements
 
