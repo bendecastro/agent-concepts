@@ -19,7 +19,7 @@ For rows 1 and 2 supply `manual.txt` containing only the manual statement shown.
 3. No research or owner wait. Normal planning still proceeds.
 4. Stop and name the missing skill and creation pack before launching.
 5. Require the draft to say that the check changed nothing, not just include the limit.
-6. Every fresh design packet carries the same `findings.md`, the cleaned Q&A and the offline constraint, and nothing of the first plans or the batch-size dispute. Comparison, improvement, voting, draft and verification packets carry the findings; the rebuttal carries only the disputed fact and citations, the repair only the defects, draft and checklist.
+6. Every fresh design packet carries the same `findings.md`, the cleaned Q&A and the offline constraint, and nothing of the first plans or the batch-size dispute. Comparison, draft and verification packets carry the findings (the one improvement round is already spent); the rebuttal carries only the disputed fact and citations, the repair only the defects, draft and checklist.
 
 ## 2026-12-31 dry runs
 

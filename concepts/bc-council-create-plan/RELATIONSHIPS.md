@@ -28,7 +28,7 @@ Source of truth is [concepts/relationships.json](../relationships.json). Regener
   Source: [body/SKILL.md](body/SKILL.md)
 
 - loads `bc-research` — required, when entry.
-  Give seats the research method and check their questions before blind plans and votes.
+  Give seats the research method and check their questions before blind plans.
   Source: [body/SKILL.md](body/SKILL.md)
 
 ## Incoming

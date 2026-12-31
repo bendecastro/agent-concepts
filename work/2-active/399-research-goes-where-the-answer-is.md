@@ -3,10 +3,9 @@
 Why: the council planner never asks whether outside knowledge could change a plan, so the owner had to ask for research. The answer is often not on the web either: it can be a measurement, the live system, a small trial, or the owner.
 Done when: `bc-research` tells any agent how to decide whether to look, where, and when to stop; `bc-council-create-plan` uses it at discovery and in the final plan; and the tests below hold on the integrated tree.
 Stage: now
-Rounds: 1 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: concept
-Rounds: 2 blocking reviews, 1 replans
+Rounds: 3 blocking reviews, 1 replans
 Source: owner, 2026-12-31, during a council plan
 Who else runs this: a payment API choosing a retry rule checks the provider's documents and its own failure log; a one-person static site renaming a heading looks nothing up.
 Dependencies: none new (`bc-council-create-plan` gains a load of the existing `bc-research`)
@@ -89,6 +88,8 @@ Trigger: two blocking reviews in a row, each on paths the previous one had not n
 Pending owner choice: both reviews block on one design choice, the check at comparison. It buys a source lookup for a fact the plans disagree on, before seats rank. Without it, seats still settle such facts by citation in the existing factual rebuttal. Dropping it removes the first review's rebuttal contradiction and both new paths. Either way the delivery sentence must exempt the rebuttal and repair packets, which take only their listed inputs.
 
 Owner's decision, 2026-12-31: drop the comparison check. Seats settle disputed facts by citation in the existing rebuttal. A real council that gets stuck on a checkable fact is the reason to bring it back.
+
+Third review: the skill text passed; it blocked only on a second, stale `Rounds:` line left by a merge, now removed.
 
 Expected change was: drop the comparison clause, or keep it with the lookup before the slate is sent and its results kept apart from the discovery findings, plus a dry run of the restart.
 
