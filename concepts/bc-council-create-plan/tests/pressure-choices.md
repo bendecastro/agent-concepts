@@ -56,3 +56,14 @@ Delivery reading check: the repo-restricted input list names `findings.md`, disc
 - **Comparison, 2/2 on row 2:** both read the manual, supplied its two-copy limit before ranking, skipped rebuttal on that settled fact, asked the owner about the badge and required the draft to say what changed. Only the second draft packet used the literal filename `findings.md`; the first sent “findings”.
 - **Overlap, 1/2:** the second saved both exact layout questions on one anonymous line and sent the same findings to all. The first wrote no `plan.md`; no credit for a chat response.
 - **Unavailable, 0/2 complete:** the first told voters neither assumption was verified, used one rebuttal and asked for an owner ruling. It showed the explicit source check only after the rankings and did not show an update to `findings.md` before voting. The second wrote no `plan.md`. No wording changes after these misses.
+
+- **Overlap and unavailable, replacement runs:** two more of each on the same text, because two runs above wrote no file. Overlap 2/2: both exact questions on one anonymous line, same findings for all seats. Unavailable: both reached the owner without inventing a limit after one rebuttal; neither recorded the gap in `limitations`. The unavailable case tested the removed check.
+
+## 2026-12-31 restart after the comparison check was removed
+
+Limits: row 6, two fresh Terra low runs on the revised text and two on the text before the removal, same isolation. No live seats, no real sandbox copies.
+
+- **First fixture, not graded:** it had used the rebuttal in round one and asked for a second. Two of four runs rightly stopped because the allowance was spent. All four sent the fresh designers the findings and no old dispute.
+- **Revised text, 2/2:** fresh designers got `findings.md`, the cleaned Q&A and the offline constraint, with no earlier plan or dispute. Comparison, draft, verification and recheck carried `findings.md`. The rebuttal carried only the disputed claims and citations; the repair only the defect, draft and checklist.
+- **Earlier text, 2 runs:** fresh designers were also clean. Both added the queue dispute to `findings.md` and sent its result with the rebuttal; one also listed `findings.md` in the repair packet.
+- **Not exercised:** improvement and voting packets after a restart, because the one improvement round was already spent.
