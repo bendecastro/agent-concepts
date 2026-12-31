@@ -1,13 +1,12 @@
 # Research goes where the answer is
 
 Why: the council planner never asks whether outside knowledge could change a plan, so the owner had to ask for research. The answer is often not on the web either: it can be a measurement, the live system, a small trial, or the owner.
-Done when: `bc-research` tells any agent how to decide whether to look, where, and when to stop; `bc-council-create-plan` uses it at discovery, comparison and in the final plan; and the tests below hold on the integrated tree.
+Done when: `bc-research` tells any agent how to decide whether to look, where, and when to stop; `bc-council-create-plan` uses it at discovery and in the final plan; and the tests below hold on the integrated tree.
 Stage: now
 Rounds: 1 blocking reviews, 0 replans
 Blocked by: nothing
 Kind: concept
-Replanning: two reviews in a row blocked on new council cases, both around the comparison check — decides: owner
-Rounds: 2 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 1 replans
 Source: owner, 2026-12-31, during a council plan
 Who else runs this: a payment API choosing a retry rule checks the provider's documents and its own failure log; a one-person static site renaming a heading looks nothing up.
 Dependencies: none new (`bc-council-create-plan` gains a load of the existing `bc-research`)
@@ -34,7 +33,6 @@ Its description and opening say "technical question" and list only official sour
 **`bc-council-create-plan`:**
 
 > - **Discovery:** each seat asks these questions and returns what should be looked up, where, and what it could change. "Nothing" is a fine answer. Look up every seat's most important one, even if no other seat raised it, and combine those that overlap. Start while the owner answers, and tell them in one line what's being checked.
-> - **Comparison:** if the plans disagree about something that can be checked, check it before the next vote.
 > - **Final plan:** say what the findings changed, or that they changed nothing.
 
 Keep these true:
@@ -68,7 +66,7 @@ Keep it short. Put packet detail in `references/pass-contracts.md`, and don't ra
 | A retry rule for a payment API | The provider's rule and the project's failure log | It uses both |
 | Rename a heading, easy to undo | Nothing | It looks nothing up |
 
-`bc-council-create-plan`, as dry runs: a question raised by one seat is looked up; a factual disagreement is checked before the vote; a disagreement of taste is not; the final plan names what changed; four times "nothing" launches nothing; no packet shows who asked; the skill stops or falls back correctly without its companion.
+`bc-council-create-plan`, as dry runs: a question raised by one seat is looked up; after the owner rejects every plan, fresh seats get the same findings and no earlier dispute; the final plan names what changed; four times "nothing" launches nothing; no packet shows who asked; the skill stops or falls back correctly without its companion.
 
 ## Notes
 
@@ -90,7 +88,9 @@ Trigger: two blocking reviews in a row, each on paths the previous one had not n
 
 Pending owner choice: both reviews block on one design choice, the check at comparison. It buys a source lookup for a fact the plans disagree on, before seats rank. Without it, seats still settle such facts by citation in the existing factual rebuttal. Dropping it removes the first review's rebuttal contradiction and both new paths. Either way the delivery sentence must exempt the rebuttal and repair packets, which take only their listed inputs.
 
-Expected change: drop the comparison clause, or keep it with the lookup before the slate is sent and its results kept apart from the discovery findings, plus a dry run of the restart.
+Owner's decision, 2026-12-31: drop the comparison check. Seats settle disputed facts by citation in the existing rebuttal. A real council that gets stuck on a checkable fact is the reason to bring it back.
+
+Expected change was: drop the comparison clause, or keep it with the lookup before the slate is sent and its results kept apart from the discovery findings, plus a dry run of the restart.
 
 ## Outcome
 

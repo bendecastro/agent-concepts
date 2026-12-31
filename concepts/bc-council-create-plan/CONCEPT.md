@@ -20,7 +20,7 @@ Load council mode for the brief, roster, workflow and Record v1. Adapt the pass 
 
 ## Provenance
 
-Owner, 2026-12-31, item `399-research-goes-where-the-answer-is`. Seats prioritize their own questions so the clerk can combine overlapping checks without choosing between framings. All seats see the same evidence, not who asked. Research does not add a vote or replace the owner’s decisions.
+Owner, 2026-12-31, item `399-research-goes-where-the-answer-is`. Seats prioritize their own questions so the clerk can combine overlapping checks without choosing between framings. All seats see the same evidence, not who asked. Research does not add a vote or replace the owner’s decisions. The owner dropped a lookup at comparison the same day: it ran after the ranking, duplicated the rebuttal and could carry old disputes into a restart.
 
 Item 392-the-owner-approves-the-winning-plan-before-the-draft records the owner’s 2026-12-30 decision after a sidebar summary left out three icons.
 

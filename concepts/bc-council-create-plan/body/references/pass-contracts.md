@@ -20,7 +20,7 @@ Seats do not load `bc-research`. Paste its method verbatim into every discovery 
 
 - **Discovery:** each seat asks these questions and returns what should be looked up, where, and what it could change. "Nothing" is a fine answer. Look up every seat's most important one, even if no other seat raised it, and combine those that overlap. Start while the owner answers, and tell them in one line what's being checked.
 
-Touch 1 takes only `questions`, not `lookups`. The clerk does the lookups read only, or sends them to one read-only researcher, without attribution: `Q: <exact question> | Where: <source>`. When top lookups overlap, put every exact question on the same line. Turn trials that change anything or need ungranted access into investigation steps instead. Check quotes and numbers against their sources and mark anything unconfirmed. Name any check that could not be done in `limitations` and continue. Before blind dispatch, save the questions, answers and sources without attribution as `findings.md`. Send it with the cleaned Q&A in every later packet, including verification.
+Touch 1 takes only `questions`, not `lookups`. The clerk does the lookups read only, or sends them to one read-only researcher, without attribution: `Q: <exact question> | Where: <source>`. When top lookups overlap, put every exact question on the same line. Turn trials that change anything or need ungranted access into investigation steps instead. Check quotes and numbers against their sources and mark anything unconfirmed. Name any check that could not be done in `limitations` and continue. Before blind dispatch, save the questions, answers and sources without attribution as `findings.md`. Send it with the cleaned Q&A from the independent plans through verification. 3b and 4b get only their own listed inputs.
 
 ## Touch 1 — two different views
 
@@ -37,8 +37,6 @@ Send the same findings with the full shared log to every seat including those as
 
 ## 3 — cross-examination
 
-- **Comparison:** if the plans disagree about something that can be checked, check it before the next vote. The clerk quotes the conflicting claims, checks them as in discovery and adds the result to `findings.md` for all voters. A source that settles a fact settles it here; use 3b only for what remains disputed. Leave matters of taste to the owner.
-
 Check references even on resume. Send full anonymous plans by path or in-task with separate broken `file:line` flags. Rank every letter once with reasons, best backbone first, same standard including self; self-first allowed. In `steals` propose pieces to add: `target` is the plan that gains, `source` the plan it comes from. Give defects with evidence and their effect. Put tradeoffs evidence cannot settle in `ownerForks` with the case for each side, and only new questions in `followUpQuestions`.
 
 `{ranking: [{plan: string, why: string}], steals: [{target: string, source: string, piece: string}], evidencedDefects: [{claim: string, citation: string, impact: string}], ownerForks: [string], followUpQuestions?: [string]}`
@@ -47,7 +45,7 @@ Freeze each slate before dispatch. Wait for live work. Seal the first valid rank
 
 ### 3b — factual rebuttal
 
-For spine clashes even alongside splits or forks, send all seats only disputed facts and citations once autonomously in comparison context. Return `{facts: [{claim: string, citation: string}], ranking: [{plan: string, why: string}]}` replacing the whole ranking, never owner decisions. For facts the check left open, only agreement between clashing seats resolves a fact. Without valid confirmation, exclude that seat’s earlier ranking entirely. Keep fixes, forks and follow-ups.
+For spine clashes even alongside splits or forks, send all seats only disputed facts and citations once autonomously in comparison context. Return `{facts: [{claim: string, citation: string}], ranking: [{plan: string, why: string}]}` replacing the whole ranking, never owner decisions. Only agreement between clashing seats resolves a fact. Without valid confirmation, exclude that seat’s earlier ranking entirely. Keep fixes, forks and follow-ups.
 
 ### Touch 2 — awaiting_forks
 
@@ -60,7 +58,7 @@ After answers: an explicit choice controls and goes to Touch 3; otherwise follow
 - **Stop:** cancel live work, report any saved draft's path, no handoff. Stop wins over anything else in the message.
 - **New restriction:** apply it at once.
 - **Names a saved plan or hybrid:** this replaces the vote's choice. Clarify an unclear reference; a hybrid needs a named drafter. Cancel selection work, keep findings already returned, ignore later ones. Still wait for unanswered questions, then go to Touch 3. If that plan is already being drafted or checked, carry on; otherwise save a new draft version and verify it anew.
-- **Rejects every plan:** ask what must change or whether to stop. Then rerun Pass 2 with fresh seats, the opening, cleaned Q&A and only the new constraint, no earlier designs or disputes. Use `plan-seat-A-r2.md` etc., refresh the sandbox, keep history. Spent allowances stay spent.
+- **Rejects every plan:** ask what must change or whether to stop. Then rerun Pass 2 with fresh seats, the opening, cleaned Q&A, the same `findings.md` and only the new constraint, no earlier designs or disputes. Use `plan-seat-A-r2.md` etc., refresh the sandbox, keep history. Spent allowances stay spent.
 
 ### Touch 3 — awaiting_go_ahead
 

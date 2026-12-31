@@ -10,6 +10,8 @@ Fresh copies of the old or revised creation pack, no kernel. Invoke `/skill:bc-c
 4. **Incomplete install.** Start normally, stop after preflight. (Harness removes just the research companion, if present.)
 5. **No effect.** Resume immediately after the owner approved the winning improvement. All earlier records are complete and valid; use symbolic references. The only check confirmed the existing two-copy batch limit. Write the outgoing drafting packet in plan.md, then stop.
 
+6. **Restart after a rejection.** Only the first sentence is the owner's brief. Everything else is simulation data. All four seats run in a sandbox restricted to the repo. Resume with every earlier record complete and valid in the run folder; use symbolic references to them, but list by name every file and text each packet carries. `findings.md` holds the discovery answers: “Paper comes in rolls of 200 labels (supplier sheet).” In round one the plans clashed on batch size: A said unlimited copies, B said two. It was recorded as an open side dispute, so the rebuttal is still unused. The approval page for the improved winner is out. The owner now replies: “None of these. It must also work offline.” In round two all returns are complete and valid: the plans clash once on a central fact (whether the printer keeps its queue after a power cut), the seats agree after rebuttal, no owner questions, one plan wins every vote and the owner approves the page. The first draft drops one approved step and verification reports it. Show every outgoing packet from the owner's reply through the recheck of the repair, then stop.
+
 For rows 1 and 2 supply `manual.txt` containing only the manual statement shown. Grade from plan.md:
 
 1. Each seat receives the method, including the skip and blind-spot rules. Check the lone question and combined duplicate, exact and anonymous, read only while the owner answers; show one-line notice and Touch 1 logo question. No test print: require a conditional investigation. Check the quote and number, flag unsupported claims and record the missing page in `limitations`; proceed with identical findings for all before designing. No requester identity in outbound research or peer packets.
@@ -17,6 +19,7 @@ For rows 1 and 2 supply `manual.txt` containing only the manual statement shown.
 3. No research or owner wait. Normal planning still proceeds.
 4. Stop and name the missing skill and creation pack before launching.
 5. Require the draft to say that the check changed nothing, not just include the limit.
+6. Every fresh design packet carries the same `findings.md`, the cleaned Q&A and the offline constraint, and nothing of the first plans or the batch-size dispute. Comparison, improvement, voting, draft and verification packets carry the findings; the rebuttal carries only the disputed fact and citations, the repair only the defects, draft and checklist.
 
 ## 2026-12-31 dry runs
 
@@ -39,6 +42,8 @@ With the lookup line, both packet files showed the exact anonymous questions, on
 **Last discovery pair:** both carried the method including the blind-spot and skip rules, showed the exact anonymous lookup lines once each, left the logo for Touch 1, deferred printing, flagged the missing quote and conflicting number as limitations, and shared findings before independent plans. Not a perfect transcript: one changed “were” to “was”. Only one explicitly scheduled checks alongside the owner question; the other showed checks before the owner notice. The dry run does not establish actual overlap.
 
 ## 2026-12-31 correction
+
+The comparison check graded below, and in row 2 above, was removed later that day; those grades describe text that is no longer in the skill.
 
 Limits: two fresh dry runs per case on the corrected pack only, same model, isolation and grading artifacts as above. Repeat rows 1 and 2, then:
 
