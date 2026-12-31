@@ -29,5 +29,6 @@ Current investigations:
 - [2026-12-21-skill-reach-blind-spots/](2026-12-21-skill-reach-blind-spots/README.md) — where skills do not reach the agents that should use them.
 - [2026-12-25-skills-without-kernel/](2026-12-25-skills-without-kernel/README.md) — audit of single skills, packs and installs without a checkout.
 - [2026-12-30-design-schools-beyond-simplicity/](2026-12-30-design-schools-beyond-simplicity/README.md) — which other design schools complement or challenge powerful simplicity.
+- [Learning from use](2026-12-31-learning-from-use/README.md) — when a shortcut helps, what a wrong guess costs and why the fixed path matters.
 
 Raw source files are evidence, not current behavior or normative requirements. Keep corrections and interpretation in authored reports, concepts, or work items without rewriting the source.
