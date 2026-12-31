@@ -9,6 +9,7 @@ Source: owner, 2026-12-31, follow-up to 399-research-goes-where-the-answer-is
 Who else runs this: a nursery planning a late fee hears that fines have backfired elsewhere; a one-person static site renaming a heading looks nothing up.
 Dependencies: none new
 Weight: an agreed choice that failed elsewhere reaches the owner before the work starts → two sentences in step 1; no new gate, header line or step
+Built by: pi · openai-codex/gpt-6.3-astra:medium
 State model: none, instruction text only; nothing is stored or shared
 
 ## Requirements
@@ -24,7 +25,7 @@ Keep true: settled answers are not reopened; an unattended run asks nothing; a s
 ## Steps
 
 - [x] First sentence tested and dropped; replacement added and tested against a rule fixed before the runs
-- [ ] Reviewed, landed with the full gate
+- [x] Reviewed, landed with the full gate
 
 ## Tests
 
@@ -38,4 +39,8 @@ Pressure test, with and without the sentence, on a fresh practice project per ru
 
 ## Outcome
 
-<Filled when the item is finished or dropped: what happened, or why it was dropped.>
+Done 2026-12-31. Planning looks up what happened to others when a plan depends on people or an outside service, and tells the owner what counts against an agreed choice without changing it. The owner's words, unchanged.
+
+- [Replacement round](../../../concepts/bc-draft-to-ready/tests/pressure-open-choices.md#replacement-outside-experience): nursery warnings 0/5 to 4/5, electricity 0/5 to 3/5, no loss on certificates, no search for a rename, no false alarm on a sign.
+- Limits: the searches already named the well-known studies, so finding a little-known case is untested, as is planning without web access or with the owner present. Outside services showed no clear gain. Plans that search take about 20 to 30 seconds longer.
+- Independent review approved it with notes on the record, all fixed. Full gate: 829 passed.
