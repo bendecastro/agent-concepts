@@ -14,7 +14,7 @@ Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: reusable judgment without unsolicited changes → one on-demand design page, two entry points and a separately tested opt-in paragraph, not a new skill or runtime.
 State model: none, only instructions, research, fixtures and test evidence change; synthetic actions and restarts are test inputs, not new shared or saved product state.
 Plan review: independent reviewer, approved 2026-12-31; its notes are applied
-Rounds: 1 blocking reviews, 0 replans
+Rounds: 2 blocking reviews, 0 replans
 
 [Requirements, exact copy, requests, answer keys and decision rules](requirements.md). The owner approved building it on 2026-12-31 and sees the final wording before it goes live. No other project is a prerequisite.
 
@@ -40,11 +40,13 @@ Times: `.bc-agent/AGENTS.md` § Step costs. Counts exclude prompt prechecks. Rev
 
 ## Notes
 
-Results, 2026-12-31. The first three steps ran as parallel parts because the wording was fixed; a combined check of 53 runs then used the final text. The opt-in paragraph is withheld. The owner allowed a second rewording for dismissing one suggestion, which held in 12 of 13 runs. The bodies hold the final words; the exact copy in the requirements is the first candidate. Remaining gaps are in `concepts/bc-design/CONCEPT.md`.
+Results, 2026-12-31. The first three steps ran as parallel parts because the wording was fixed; a combined check of 53 runs then used the combined candidate, before the list for handoffs was added; two later rounds tested the text with the list. The opt-in paragraph is withheld. The owner allowed a second rewording for dismissing one suggestion, which held in 12 of 13 runs. The bodies hold the final words; the exact copy in the requirements is the first candidate. Remaining gaps are in `concepts/bc-design/CONCEPT.md`.
 
 First review of the final candidate, 2026-12-31: changes requested. Handoffs fail for their recipients, which only the owner can accept. Two sentences disagreed about proposing memory; the page's now matches the entry. The gap list was incomplete and is corrected. Choosing a fixed order or a pin when learning is requested had no test; a last small round covers it.
 
 Owner decisions after that review, 2026-12-31: fix handoffs with one more approach (a numbered list to copy), then land with every gap written down once a second review and the full checks pass. The handoff step's “both packets work for their recipients” is met only as far as the list arriving; no recipient built anything in either version.
+
+Second review, 2026-12-31: changes requested, all in the evidence records, none in the instructions: a finding of the first review (an incomplete gap list) was only partly fixed, and two claims were worded too strongly. Corrected; the retry claim was replayed in all five pickers and stands.
 
 Agent choice, 2026-12-31: unscheduled rather than a priority promise. One deliverable, not two independent builds: the optional suggestion relies on the shared method when present, but may be omitted. Split the heavy pressure work by observable behaviour rather than by file. The first group checks counting and persistence, the second checks targeting and portable instructions, the third uses one dialog to isolate consent, and the fourth reuses toolbar and picker inputs to test restraint. The final step checks the one installed result. No migration or runner change. Hold candidates away from live symlinks throughout; use scratch copies for intermediate trials so a step cannot expose a partly tested body. Pin current bodies before any edits. If two groups need to change the same words, reconcile before rerunning, not by accepting grades for different candidates.
 
