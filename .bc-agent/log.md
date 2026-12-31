@@ -4311,3 +4311,7 @@ Tagged `aaa83c51`, published and promoted to npm `latest`. The first new-user te
 ## [2026-12-31] implement | Keep the full gate for linked code after a late review
 
 `bc-setup-project`: the closeout checker follows committed step ticks and earlier review ranges when a late base shows no code. A prose follow-up no longer hides a missing gate for retained code.
+
+## [2026-12-31] implement | Replay the stopped stranger review
+
+The Pi runner can restore an audited Build and seed a fresh review without repeating setup, planning or Build. The contributor guide calls for three trials before landing changes to the stop or its recording instructions. Offline controls: 108 tests passed; live grading is separate.

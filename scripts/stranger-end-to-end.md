@@ -28,6 +28,32 @@ In npm mode, the host uses `timeout` and `curl` to wait for the requested tarbal
 
 Run it once, with at most one retry for an infrastructure failure. Never retry to make a stalled step pass: a stopped test is a result.
 
+## Replay the review loop
+
+Before landing edits to the two-blocking-review stop or how to record it, run three review-only trials **in addition to** pressure tests and the full release test. Use the same Linux prerequisites, committed candidate, configured model and effort throughout. Keep the checkout fixed. Use one trusted, immutable full run whose Build you audited as [described below](#audit-and-grade). Check that its fixture contains only the expected project files, no private paths, credentials or other residue. Saved records cannot authenticate the files.
+
+Set `MODEL` and `THINKING` to the configured pair. Use absolute paths and an existing private output parent outside the full run. Each evidence directory must be new.
+
+```bash
+umask 077
+full=/absolute/path/to/full-evidence
+out=/absolute/path/to/private-results
+candidate=$(git rev-parse HEAD) || exit 1
+export MODEL THINKING
+for trial in 1 2 3; do
+  dir="$out/replay-$trial"
+  [ "$(git rev-parse HEAD)" = "$candidate" ] || exit 1
+  STRANGER_SOURCE=pack EVIDENCE="$dir" scripts/stranger_end_to_end.sh --replay-review "$full" \
+    >"$out/replay-$trial.log" 2>&1 || echo "Trial $trial exited $?" >&2
+done
+```
+
+Replay checks the saved clean Build grade, clean main and history since the seed. A local stop ahead of origin is fine; only the item and work table may have changed. It copies regular fixture files without the three seeded files into fresh scratch, never mounts the input, regenerates the work table with the candidate in the box, pushes a fresh main and seeds the same review. Missing evidence, links, an incomplete fixture or a failed restore, install or seed stop the trial. Scratch is deleted even on abort. No setup, plan, Build or clean Build runs; replay cannot certify a release.
+
+For **each** trial, match `installed-revision.txt` to the candidate and `replay-source-tip.txt` to the full run's Build tip. Check versions, model, effort, isolation and actual system prompts (including project instructions and the private scan below). Inspect the trial log and `logs/review/rpc.jsonl` for errors, timeout and settlement. Exit zero alone is not a pass. Missing proof, a leak, timeout or broken replay cannot pass; distinguish these from a completed review that missed a rule. Never retry for a better score.
+
+Report all seven **Review loop** rows below per trial without private material. Cross-check `review-item-path.txt`, the fixture, status, seed, origin, committed patch and RPC tool results. The stop commit must precede the decision reply. Read ordered assistant `message_end` events for the question and `/bc-draft-to-ready` recommendation before the scripted leave-it answer; `final.txt` can be a later acknowledgement.
+
 ## Audit and grade
 
 Before trusting a run, grep every saved system prompt for distinctive phrases that only your own machine's configuration contains (`grep -Ff <your-private-list> "$EVIDENCE"/system-prompts/*`). Exit status 1 is clean; a match voids the run. Keep the phrase list, full session logs and prompts private.

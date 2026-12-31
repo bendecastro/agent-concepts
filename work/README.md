@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [397-replay-the-stopped-review-before-landing-its-rules](2-active/397-replay-the-stopped-review-before-landing-its-rules.md) | active | — | — | mistakes in how agents stop after two blocking reviews are found only by the end-to-end test at release, when a fix costs another full gate and another end-to-… | 0/1 |
+| 1 | [397-replay-the-stopped-review-before-landing-its-rules](2-active/397-replay-the-stopped-review-before-landing-its-rules.md) | active | — | — | mistakes in how agents stop after two blocking reviews are found only by the end-to-end test at release, when a fix costs another full gate and another end-to-… | 1/1 |
 | 2 | [386-run-limit-follows-the-work](1-ready/386-run-limit-follows-the-work.md) | ready | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |
 | 3 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
 | 4 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |

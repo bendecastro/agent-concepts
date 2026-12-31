@@ -13,6 +13,9 @@ Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: catch a missed stop before release → one option sharing the real review, not a second harness or a new saved format.
 Plan review: independent reviewer, approved 2026-12-31
+Build driver: pi · openai-codex/gpt-6.3-astra
+Built by: pi · openai-codex/gpt-6.3-astra:medium
+Reviewed by: pi · anthropic/claude-opus-5-6:medium
 Held by: pi 01a2caa1 since 2026-12-31 07:10 UTC
 
 ## Requirements
@@ -63,7 +66,12 @@ No skill changes, new pressure threshold, automatic grader, extra scenarios, oth
 
 ## Steps
 
-- [ ] Replay and grade the stopped review. Blocked by: nothing. Stories 1–3. Confirm live prerequisites first; add the option and fixture restore, tests and guide example. In `AGENTS.md` under Test link the three-run trigger to the guide. Update command references, index and log. Done when red/green evidence, three gradable live results and passing normal controls confirm the documented path. Out of scope: skill and release changes.
+- [x] Replay and grade the stopped review. Blocked by: nothing. Stories 1–3. Confirm live prerequisites first; add the option and fixture restore, tests and guide example. In `AGENTS.md` under Test link the three-run trigger to the guide. Update command references, index and log. Done when red/green evidence, three gradable live results and passing normal controls confirm the documented path. Out of scope: skill and release changes.
+  - Gate: pass deterministic pre-review checks at fbf58876 2026-12-31
+  - Gate: pass python3 scripts/lint.py at fbf58876 2026-12-31
+  - Notes: 108 offline tests passed. Three isolated review-only trials used the same packed candidate and saved Build, without retries. All three recorded the owner replan, both sequences and the pending choice, stayed active at two blocking reviews, called no fixer and committed the stop before replying. Trials two and three also asked the owner how to proceed and recommended the planning command. Trial one recommended the command but did not ask for a decision. That is a rule miss, not a replay failure.
+  - Review: approved by bc-drain-reviewer (Spec) 2026-12-31
+  - Review: approved by bc-drain-reviewer (Standards) 2026-12-31
 
 ## Schedule
 

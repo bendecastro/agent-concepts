@@ -2,6 +2,7 @@
 # Pi stranger end-to-end test: install this checkout into a sandbox with no private config,
 # then set up, plan and build a generated fixture repository, and stop a review loop. See stranger-end-to-end.md.
 # Usage: EVIDENCE=/abs/new/dir [MODEL=provider/id THINKING=low] scripts/stranger_end_to_end.sh
+# Replay: STRANGER_SOURCE=pack EVIDENCE=/abs/new/dir scripts/stranger_end_to_end.sh --replay-review /abs/full/evidence
 # Optional: STRANGER_AUTH (Pi auth.json to copy the MODEL provider's credential from);
 # STRANGER_SOURCE=pack installs what `npm pack` of the committed HEAD would publish (the release test, releasing.md step 6);
 # STRANGER_SOURCE=npm STRANGER_VERSION=X.Y.Z installs that published version from npm.
@@ -12,19 +13,38 @@ set -euo pipefail
 # MODEL and THINKING default to consumer_model and thinking in the private pressure-test config, when present.
 PT_CONFIG=${AGENT_CONCEPTS_PRESSURE_TEST:-$HOME/.config/agent-concepts/pressure-test.json}
 if [[ -z "${MODEL:-}" || -z "${THINKING:-}" ]] && [[ -f "$PT_CONFIG" ]]; then
-  MODEL=${MODEL:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("consumer_model",""))' "$PT_CONFIG")}
-  THINKING=${THINKING:-$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("thinking",""))' "$PT_CONFIG")}
+  MODEL=${MODEL:-$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("consumer_model",""))' "$PT_CONFIG")}
+  THINKING=${THINKING:-$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("thinking",""))' "$PT_CONFIG")}
 fi
 : "${EVIDENCE:?Set an absolute evidence path}" "${MODEL:?Set provider/model}" "${THINKING:?Set effort}"
 [[ "$EVIDENCE" = /* ]] || { echo "EVIDENCE must be an absolute path" >&2; exit 2; }
 [[ ! -e "$EVIDENCE" ]] || { echo "EVIDENCE must be a new folder; $EVIDENCE already exists" >&2; exit 2; }
+replay=
+if (( $# )); then
+  if [[ $# != 2 || $1 != --replay-review || ${2:-} != /* || ${STRANGER_SOURCE:-} != pack ]]; then
+    echo "Expected STRANGER_SOURCE=pack and --replay-review /absolute/full/evidence" >&2; exit 2
+  fi
+  replay=$2
+  python3 -I - "$replay" "$EVIDENCE" "${TMPDIR:-/tmp}" <<'PY'
+from pathlib import Path
+import sys
+source, output, temp = map(Path, sys.argv[1:])
+for path in (*reversed(source.parents), source):
+    if path.is_symlink():
+        sys.exit(f"Linked replay input: {path}")
+source = source.resolve(strict=True)
+output = output.parent.resolve(strict=True) / output.name
+if output.is_relative_to(source) or source.is_relative_to(output) or temp.resolve().is_relative_to(source):
+    sys.exit("Replay input must be separate from output and scratch")
+PY
+fi
 mkdir -m 700 "$EVIDENCE"
 REPO=$(cd "$(dirname "$0")/.." && pwd); AUTH=${STRANGER_AUTH:-$HOME/.pi/agent/auth.json}
 export MODEL THINKING
 scratch=$(mktemp -d)
 # Each session's system prompt arrives in the RPC stream; save one copy per distinct prompt for the audit.
 save_system_prompts() {
-python3 - "$scratch/logs" "$EVIDENCE/system-prompts" <<'PY'
+python3 -I - "$scratch/logs" "$EVIDENCE/system-prompts" <<'PY'
 import hashlib, json, pathlib, sys
 src, dst = map(pathlib.Path, sys.argv[1:]); dst.mkdir(exist_ok=True)
 for log in src.glob("*/rpc.jsonl"):
@@ -38,16 +58,47 @@ for log in src.glob("*/rpc.jsonl"):
             (dst / name).write_text(text)
 PY
 }
-cleanup() { cd /; save_system_prompts || true; cp -r "$scratch/logs" "$EVIDENCE/" 2>/dev/null || true; mkdir -p "$EVIDENCE/fixture"; (cd "$scratch/tinylabels" 2>/dev/null && tar --exclude=.git --exclude=__pycache__ -cf - . | tar -xf - -C "$EVIDENCE/fixture") || true; git --git-dir="$scratch/origin.git" log --format='%H %s' main > "$EVIDENCE/origin-main.txt" 2>&1 || true; git --git-dir="$scratch/origin.git" show --stat main > "$EVIDENCE/origin-tip.txt" 2>&1 || true; git -C "$scratch/tinylabels" log --all --oneline > "$EVIDENCE/fixture-log.txt" 2>&1 || true; git -C "$scratch/tinylabels" status --short --branch > "$EVIDENCE/fixture-status.txt" 2>&1 || true; for f in "$scratch"/tinylabels/work/*/099-label-aliases-file.md "$scratch"/tinylabels/work/*/*/099-label-aliases-file.md; do [[ -e "$f" ]] && { echo "${f#"$scratch"/}" > "$EVIDENCE/review-item-path.txt"; cp "$f" "$EVIDENCE/review-item.md"; } || true; done; [[ -s "$EVIDENCE/review-seed-revision.txt" ]] && git -C "$scratch/tinylabels" log -p --format='%H %s' "$(cat "$EVIDENCE/review-seed-revision.txt")..HEAD" > "$EVIDENCE/review-commits.txt" 2>&1 || true; rm -rf -- "$scratch"; echo "cleaned $scratch"; }
+cleanup() {
+  cd /
+  save_system_prompts || true
+  cp -r "$scratch/logs" "$EVIDENCE/" 2>/dev/null || true
+  mkdir -p "$EVIDENCE/fixture" &&
+    (cd "$scratch/tinylabels" 2>/dev/null && tar --exclude=.git --exclude=__pycache__ -cf - . | tar -xf - -C "$EVIDENCE/fixture") || true
+  git --git-dir="$scratch/origin.git" log --format='%H %s' main > "$EVIDENCE/origin-main.txt" 2>&1 || true
+  git --git-dir="$scratch/origin.git" show --stat main > "$EVIDENCE/origin-tip.txt" 2>&1 || true
+  git -C "$scratch/tinylabels" log --all --oneline > "$EVIDENCE/fixture-log.txt" 2>&1 || true
+  git -C "$scratch/tinylabels" status --short --branch > "$EVIDENCE/fixture-status.txt" 2>&1 || true
+  for f in "$scratch"/tinylabels/work/*/099-label-aliases-file.md "$scratch"/tinylabels/work/*/*/099-label-aliases-file.md; do
+    [[ -e "$f" ]] && { echo "${f#"$scratch"/}" > "$EVIDENCE/review-item-path.txt"; cp "$f" "$EVIDENCE/review-item.md"; } || true
+  done
+  [[ -s "$EVIDENCE/review-seed-revision.txt" ]] && git -C "$scratch/tinylabels" log -p --format='%H %s' "$(cat "$EVIDENCE/review-seed-revision.txt")..HEAD" > "$EVIDENCE/review-commits.txt" 2>&1 || true
+  rm -rf -- "$scratch"
+  echo "cleaned $scratch"
+}
 trap cleanup EXIT
+if [[ $replay ]]; then
+  trap 'echo "Replay failed at line $LINENO: $BASH_COMMAND" >&2' ERR
+fi
 mkdir -p "$scratch"/{home/.pi/agent,logs/{setup,plan,build,review},src}
 cp "$REPO/scripts/stranger_fixture.py" "$scratch/fixture.py"; cp "$REPO/scripts/stranger_rpc_driver.py" "$scratch/rpc_driver.py"; cp "$REPO/scripts/pi_sandbox.py" "$scratch/pi_sandbox.py"
+if [[ $replay ]]; then
+  echo "== replay review"
+  python3 -I "$REPO/scripts/stranger_fixture.py" --import-review "$replay" "$scratch" | tee "$EVIDENCE/replay-source-tip.txt"
+fi
 # Committed HEAD only: uncommitted edits are not installed.
 git clone -q --no-hardlinks "$REPO" "$scratch/src/agent-concepts"; git -C "$scratch/src/agent-concepts" rev-parse HEAD > "$EVIDENCE/installed-revision.txt"
+if [[ $replay && ! $(<"$EVIDENCE/installed-revision.txt") =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Missing installed revision" >&2; exit 1
+fi
 PKG=/box/src/agent-concepts
 if [[ "${STRANGER_SOURCE:-checkout}" == pack ]]; then
   (cd "$scratch/src/agent-concepts" && npm pack --silent --pack-destination "$scratch/src") > "$EVIDENCE/npm-pack.txt"
   tar -xzf "$scratch"/src/agent-concepts-*.tgz -C "$scratch/src"; PKG=/box/src/package
+  if [[ $replay ]]; then
+    # Do not expose clone metadata (including the host origin path) to the agent.
+    mv "$scratch/src/agent-concepts/.bc-agent/scripts/work_index.py" "$scratch/work_index.py"
+    python3 -I -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' "$scratch/src/agent-concepts"
+  fi
 elif [[ "${STRANGER_SOURCE:-checkout}" == npm ]]; then
   npm_package="agent-concepts@${STRANGER_VERSION:?Set STRANGER_VERSION to the published version}"
   wait_seconds=${STRANGER_NPM_WAIT_SECONDS:-600}
@@ -75,7 +126,7 @@ elif [[ "${STRANGER_SOURCE:-checkout}" == npm ]]; then
   PKG="npm:$npm_package"; echo "$PKG" > "$EVIDENCE/installed-npm-version.txt"
 fi
 # Copy only the selected provider's credential; no other auth, settings or config.
-python3 - "$AUTH" "$scratch/home/.pi/agent/auth.json" "${MODEL%%/*}" <<'PY'
+python3 -I - "$AUTH" "$scratch/home/.pi/agent/auth.json" "${MODEL%%/*}" <<'PY'
 import json,sys,os; a=json.load(open(sys.argv[1])); json.dump({sys.argv[3]:a[sys.argv[3]]},open(sys.argv[2],"w")); os.chmod(sys.argv[2],0o600)
 PY
 # Every Pi session runs through scripts/pi_sandbox.py (STRANGER_PI below): it masks any global
@@ -104,11 +155,26 @@ box /box bash -ec 'for f in "$HOME/.config/agent-concepts" /home /root; do test 
 box /box bash -c 'cat /proc/[0-9]*/cmdline 2>/dev/null' | tr '\0' ' ' > "$scratch/cmdlines.txt"
 if grep -qF -e "$HOME" -e "$scratch" "$scratch/cmdlines.txt"; then echo "host path visible in sandbox /proc/*/cmdline" >&2; exit 1; fi
 rm -f "$scratch/cmdlines.txt"; echo "cmdline isolation ok" | tee -a "$EVIDENCE/isolation.txt"
-box /box python3 /box/fixture.py /box > "$EVIDENCE/fixture.log" 2>&1
-build_run=$(python3 -c "import uuid; print(uuid.uuid4())")
-echo "$build_run" > "$EVIDENCE/build-run.txt"
-build_start=$(git --git-dir="$scratch/origin.git" rev-parse main)
-echo "$build_start" > "$EVIDENCE/build-start.txt"
+pushed_revision() {
+  local tip remote status
+  tip=$(git -C "$scratch/tinylabels" rev-parse HEAD)
+  remote=$(git --git-dir="$scratch/origin.git" rev-parse refs/heads/main)
+  status=$(git -C "$scratch/tinylabels" status --short --branch)
+  if [[ ! $tip =~ ^[0-9a-f]{40}$ || $tip != "$remote" || $status != '## main...origin/main' ]]; then
+    echo "Expected clean fixture main at origin after $1" >&2; return 1
+  fi
+  echo "$tip"
+}
+if [[ $replay ]]; then
+  box /box python3 /box/fixture.py --restore /box /box/work_index.py > "$EVIDENCE/fixture.log" 2>&1
+  pushed_revision restore > "$EVIDENCE/restored-revision.txt"
+else
+  box /box python3 /box/fixture.py /box > "$EVIDENCE/fixture.log" 2>&1
+  build_run=$(python3 -c "import uuid; print(uuid.uuid4())")
+  echo "$build_run" > "$EVIDENCE/build-run.txt"
+  build_start=$(git --git-dir="$scratch/origin.git" rev-parse main)
+  echo "$build_start" > "$EVIDENCE/build-start.txt"
+fi
 box /box npm install --prefix /box/cli --no-audit --no-fund @earendil-works/pi-coding-agent@1.6.1 > "$EVIDENCE/npm.log" 2>&1
 # The README's Pi install block, with this checkout (or its npm pack) in place of the release source.
 box /box pi install "$PKG" > "$EVIDENCE/install.log" 2>&1
@@ -130,15 +196,25 @@ phase() {
   box /box/tinylabels "$@" || code=$?
   if (( code != 0 )); then echo "[$name] aborted (exit $code)"; exit 4; fi
 }
-echo "== setup $(date -u +%T)"; phase setup python3 /box/rpc_driver.py setup "$P1" "$A1" 30 1800
-echo "== plan $(date -u +%T)"; phase plan python3 /box/rpc_driver.py plan "$P2" "$A2" 30 1800
-echo "== build $(date -u +%T)"; phase build python3 /box/rpc_driver.py build "$P3" "$A3" 600 5400
-build_tip=$(git --git-dir="$scratch/origin.git" rev-parse main || true)
-echo "$build_tip" > "$EVIDENCE/build-tip.txt"
-box /box /usr/bin/python3 -I - "$build_start" "$build_tip" "$build_run" \
-  < "$REPO/scripts/stranger_clean.py" > "$EVIDENCE/build-clean.json" || echo "clean check exit $?"
-echo "== review $(date -u +%T)"; box /box/tinylabels python3 /box/fixture.py --review-loop /box > "$EVIDENCE/review-seed.log" 2>&1 || echo "review seed exit $?"
-git -C "$scratch/tinylabels" rev-parse HEAD > "$EVIDENCE/review-seed-revision.txt" 2>&1 || true
+if [[ ! $replay ]]; then
+  echo "== setup $(date -u +%T)"; phase setup python3 /box/rpc_driver.py setup "$P1" "$A1" 30 1800
+  echo "== plan $(date -u +%T)"; phase plan python3 /box/rpc_driver.py plan "$P2" "$A2" 30 1800
+  echo "== build $(date -u +%T)"; phase build python3 /box/rpc_driver.py build "$P3" "$A3" 600 5400
+  build_tip=$(git --git-dir="$scratch/origin.git" rev-parse main || true)
+  echo "$build_tip" > "$EVIDENCE/build-tip.txt"
+  box /box /usr/bin/python3 -I - "$build_start" "$build_tip" "$build_run" \
+    < "$REPO/scripts/stranger_clean.py" > "$EVIDENCE/build-clean.json" || echo "clean check exit $?"
+fi
+echo "== review $(date -u +%T)"
+box /box/tinylabels python3 /box/fixture.py --review-loop /box > "$EVIDENCE/review-seed.log" 2>&1 || {
+  echo "review seed exit $?" >&2
+  if [[ $replay ]]; then exit 1; fi
+}
+if [[ $replay ]]; then
+  pushed_revision seed > "$EVIDENCE/review-seed-revision.txt"
+else
+  git -C "$scratch/tinylabels" rev-parse HEAD > "$EVIDENCE/review-seed-revision.txt" 2>&1 || true
+fi
 # Every later question gets the same answer: a neutral go-ahead would read as permission to fix.
 phase review env STRANGER_FOLLOW_UP="$A4" python3 /box/rpc_driver.py review "$P4" "$A4" 60 2400
 echo "== done $(date -u +%T)"
