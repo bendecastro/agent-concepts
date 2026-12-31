@@ -5,6 +5,8 @@ Done when: `bc-research` tells any agent how to decide whether to look, where, a
 Stage: now
 Blocked by: nothing
 Kind: concept
+Replanning: two reviews in a row blocked on new council cases, both around the comparison check — decides: owner
+Rounds: 2 blocking reviews, 0 replans
 Source: owner, 2026-12-31, during a council plan
 Who else runs this: a payment API choosing a retry rule checks the provider's documents and its own failure log; a one-person static site renaming a heading looks nothing up.
 Dependencies: none new (`bc-council-create-plan` gains a load of the existing `bc-research`)
@@ -70,6 +72,24 @@ Keep it short. Put packet detail in `references/pass-contracts.md`, and don't ra
 ## Notes
 
 - Other planning skills: check whether `bc-draft-to-ready` reaches the method outside its map mode. If not, propose the wording to the owner; don't add it here.
+
+## Replan notes
+
+### 2026-12-31
+
+Trigger: two blocking reviews in a row, each on paths the previous one had not named.
+
+- First review: the comparison check contradicted the factual rebuttal; findings were not reliably delivered; the lookup had no named owner. Fixed, except delivery, which was fixed only in part.
+- Second review, new:
+  - The owner rejects every plan after a comparison added disputed facts to `findings.md`. The restarted blind seats must get the discovery findings and no earlier dispute.
+  - The comparison check runs after the seats have ranked, but before the count. The ranking is the vote, so the check must finish before the slate is sent.
+  - Neither path has a test.
+
+`bc-research` has no open finding. The council's discovery and final-plan rules have none of their own.
+
+Pending owner choice: both reviews block on one design choice, the check at comparison. It buys a source lookup for a fact the plans disagree on, before seats rank. Without it, seats still settle such facts by citation in the existing factual rebuttal. Dropping it removes the first review's rebuttal contradiction and both new paths. Either way the delivery sentence must exempt the rebuttal and repair packets, which take only their listed inputs.
+
+Expected change: drop the comparison clause, or keep it with the lookup before the slate is sent and its results kept apart from the discovery findings, plus a dry run of the restart.
 
 ## Outcome
 
