@@ -14,7 +14,7 @@ User-invoked planning orchestrator that runs the planning front of the loop in o
 
 ## Design decisions
 
-- **Open choices (owner, 2026-12-31).** Agreement can hide a failed trial. Step 1 now loads `bc-research` before settling a plan, not just for research steps on a map. Its method sets the effort; the planner still preserves settled answers and routes any remaining questions through Map or plan. [Pressure cases and results](tests/pressure-open-choices.md).
+- **Outside experience (owner, 2026-12-31).** Loading `bc-research` for open choices did not improve the web-round plans. Test a direct search when people or outside services affect the outcome. Warn the owner without overriding a settled choice. Of the [relationships](RELATIONSHIPS.md), only the step 1 research load goes away: map research still uses that skill, handoffs keep their settled scope and subsequent planning gates are unchanged. [Pressure cases and results](tests/pressure-open-choices.md).
 
 2026-12-30 · [Filing a complete plan](tests/pressure-file-plan-whole-results-2026-12-30.md) passed five replays per version after a direct write in the release test; planner wording unchanged.
 

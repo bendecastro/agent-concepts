@@ -4342,3 +4342,7 @@ Owner's decision after two blocking reviews: seats settle disputed facts by cita
 ## [2026-12-31] implement | Research before settling an ordinary plan
 
 `bc-draft-to-ready` now loads `bc-research` for open choices in step 1. [Paired runs](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md) showed more skill reads, not better plans.
+
+## [2026-12-31] implement | Test outside experience against settled choices
+
+Replace the open-choice skill load in `bc-draft-to-ready` with the owner's proposed search and warning. Keep map research unchanged. Adoption depends on the [paired comparison](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md).
