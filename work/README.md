@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-drafts/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | draft | — | — | Starting review after code lands can hide a missing full gate. | 0/1 |
+| 1 | [389-closing-cannot-skip-the-gate-with-a-late-review-start](1-ready/389-closing-cannot-skip-the-gate-with-a-late-review-start.md) | ready | — | — | Starting review after code lands can hide a missing full gate. | 0/1 |
 | 2 | [397-replay-the-stopped-review-before-landing-its-rules](1-drafts/397-replay-the-stopped-review-before-landing-its-rules.md) | draft | — | — | mistakes in how agents stop after two blocking reviews are found only by the end-to-end test at release, when a fix costs another full gate and another end-to-… | 0/1 |
 | 3 | [386-run-limit-follows-the-work](1-drafts/386-run-limit-follows-the-work.md) | draft | — | — | a healthy drain hit 20 with ten items and about 40 build steps left. | 0/1 |
 | 4 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
