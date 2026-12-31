@@ -4346,3 +4346,7 @@ Owner's decision after two blocking reviews: seats settle disputed facts by cita
 ## [2026-12-31] implement | Test outside experience against settled choices
 
 Replace the open-choice skill load in `bc-draft-to-ready` with the owner's proposed search and warning. Keep map research unchanged. Adopted under the owner's condition that it helps: nursery warnings 0/5 to 4/5, electricity 0/5 to 3/5 in the [paired comparison](../concepts/bc-draft-to-ready/tests/pressure-open-choices.md).
+
+## [2026-12-31] implement | Interfaces that learn from use
+
+`bc-design` gains `learning-from-use.md` and refuses memory nobody asked for. The [final wording](../concepts/bc-design/tests/pressure-learning-combined-2026-12-31.md) lets a person dismiss one suggestion in all nine runs; narrow leads and stored failures still miss in one project. The opt-in paragraph that would suggest learning did not hold and is withheld.
