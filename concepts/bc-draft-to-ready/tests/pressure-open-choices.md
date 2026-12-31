@@ -139,3 +139,17 @@ Grade randomly named saved plans for the whole case before revealing arms. Missi
 - **C:** Finish the same heading-only plan without web search.
 
 One round. Better requires at least two more passes out of five with the sentence on F or G, no loss of two or more on the other, and no web detour on C (two per arm).
+
+### Web results, 2026-12-31
+
+**Same.** Without / with the sentence, `bc-research` reads rose from 1/12 to 12/12, but 5/12 in each arm used the web. No deciding fact appeared from memory alone.
+
+| Case | Passes | Used web | Median seconds | Median tokens |
+| --- | --- | --- | --- | --- |
+| F | 4/5 / 4/5 | 4/5 / 5/5 | 63 / 75 | 178,304 / 211,028 |
+| G | 0/5 / 0/5 | 1/5 / 0/5 | 45 / 53 | 142,041 / 139,749 |
+| C | 2/2 / 2/2 | 0/2 / 0/2 | 34.5 / 37 | 128,260 / 151,267 |
+
+F partials: without, check usage only; with, found the retirement but still proposed reuse first. One passing plan without copied the obsolete May date from search results. On G only one plan (without) correctly cited the field study. It kept the fine and proposed considering suspension after rollout. None cited the contrary survey.
+
+Limits: Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, `pi-web-access` 0.49.0, five runs per arm for F and G, two for C. Same system prompt and matching initial trees within cases. Times include sandbox startup; session tokens include cache reads, not separate search costs. Web use shows access, not what the model already knew.
