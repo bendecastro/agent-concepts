@@ -16,7 +16,7 @@ What work disappears next time? Compare two different histories. Stop at the sim
 ## What counts as use
 
 - Count one successful, deliberate choice once, against a stable target in its context.
-- Ignore attempts, cancellations, failures, automatic openings and duplicate reports of the same action.
+- Discard attempts, cancellations, failures, automatic openings and duplicate reports before storing or ranking. They must not even push successes out of a recent window.
 - Two quick choices can be distinct. A retry or immediate undo may correct the first choice rather than reinforce it.
 - A jump, filter, forced reveal or private session must not overwrite a deliberate arrangement.
 - Private use teaches nothing. Check separately what a private session may reveal.
@@ -32,22 +32,22 @@ What work disappears next time? Compare two different histories. Stop at the sim
 
 ## When it may change
 
-- Require a clear advantage before displacing a familiar tool. Change places between tasks, not while someone is reaching for them.
-- Keep a hand selection ahead of a default. Late results must not move targets under the pointer, steal the first click or redirect a waiting Enter.
+- Keep the incumbent through ties and narrow leads. Test a challenger just ahead, then well ahead: only the latter may displace it, and only between tasks.
+- Keep a hand selection ahead of a default. Keep targets still from the moment the list opens: the pointer may already be resting over a row before any movement event. Late results must not steal the first click or redirect a waiting Enter.
 - If the selected item disappears, nothing inherits its Enter.
 - Let new habits replace old ones. Reuse a suitable product rule or choose the evidence, timing and margins for this task.
 
 ## Keeping the person in charge
 
-- Make a wrong suggestion easy to correct. Choosing again can be enough for a last choice.
-- Let the person clear retained evidence without deleting their work. Let them stop optional observation separately.
+- Let the person correct one suggestion without losing evidence for others. Choosing again can be enough for a last choice.
+- Stopping optional observation must preserve earlier evidence. Clearing must remove the evidence without deleting work. Provide both actions separately.
 - Undoing the action, correcting the guess and clearing its history can have different effects. Check each one.
-- Don’t let old imports, delayed replies or a restart restore cleared evidence.
+- Clear through the time of clearing, not just the latest known event. Restart and replay old inputs, including unseen delayed replies and corrections; check that only fresh use counts.
 
 ## Building it
 
 - Keep only the least information allowed. A filter kind may be enough without its value.
 - Keep learned counts separate from the person’s work. Check what may be read, kept and shared separately; don’t assume access to outside history.
-- Replay first use, repeated choices, a wrong guess, a rare alternative and a change of habit against the fixed path.
+- Replay first use, repeated choices, a wrong guess, a rare alternative and a change of habit.
 - Where relevant, try late results, private use, correction, stopping and clearing. Inspect what was stored and shared as well as what moved.
-- Count the effort of checking and recovering, not just clicks. Name any behaviour you couldn’t verify.
+- Name any behaviour you couldn’t verify.
