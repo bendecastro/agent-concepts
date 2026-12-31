@@ -11,7 +11,7 @@ What work disappears next time? Compare two different histories. Stop at the sim
 3. Would remembering just the last deliberate choice do?
 4. Infer a habit only if it saves more effort than spotting and recovering from wrong guesses. Look for useful clues already in the person’s work before recording more.
 
-- Preserve arrangements the product promises to keep. Propose any new memory outside the brief, even a last choice, instead of building it.
+- Preserve arrangements the product promises to keep. Don’t build new memory outside the brief, even a last choice.
 
 ## What counts as use
 

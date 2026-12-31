@@ -62,7 +62,7 @@ A cross-surface UI design skill for any visible change, from a single control to
 - [GOV.UK Design System](https://design-system.service.gov.uk/), [Primer](https://primer.style/), [Carbon](https://carbondesignsystem.com/) — design docs organised as small current-state pages per component or pattern.
 - [bc-prompting-agents](../bc-prompting-agents/body/SKILL.md) — instruction altitude and anti-slop block.
 
-- [Learning from use](../../docs/research/2026-12-31-learning-from-use/README.md) — five studies behind `learning-from-use.md`: compare with a good fixed design, count the cost of a wrong guess.
+- [Learning from use](../../docs/research/2026-12-31-learning-from-use/README.md) — five papers behind `learning-from-use.md`: compare with a good fixed design, count the cost of a wrong guess.
 
 ## Tests
 
@@ -111,5 +111,10 @@ Edges: the stance loads this check; `bc-usability-testing` tests a running produ
 - **No unasked memory.** The first wording, “don't add learning outside the brief”, still produced recents or usage counts in both runs, as did the current skill. Naming what not to add stopped it.
 - **Dismiss one suggestion.** “Let the person correct one suggestion” gave only pause and clear-all. The owner allowed a second rewording, which names the control; it held in all nine runs.
 - **Cut:** comparing checking and recovery effort with a fixed layout. No run did it.
-- **Known gaps on the final wording,** all in the [combined check](tests/pressure-learning-combined-2026-12-31.md): in the host picker four of five runs let a one-use lead change the order, and four of five kept details of failed or retried connections; one kept bare undo IDs after clearing. The filter project held on margin and clearing. A handoff may leave out the page's path or paste a summary.
+- **Known gaps,** all from the [combined check](tests/pressure-learning-combined-2026-12-31.md):
+  - Handoffs: four of five left out the page (two of three shared ones gave no path, neither isolated one pasted it), and three of five asked for fixed choices instead of the learning requested.
+  - Host picker, five runs: four let a one-use lead change the order; four kept details of failed or retried connections; in three an unsuccessful retry erased an earlier real success; one kept bare undo IDs after clearing; one still saved every event ID while paused; one dropped learned preferences from a private reply, so saving it could lose earlier learning.
+  - Filter project: margin and clearing held in all four runs. Its host sends only completed choices, so discarding failures was not tested there; in extra probes three of four stored them.
+  - No run replayed the whole list of cases the page asks for. Some opened the page only partly or not at all: both opted-in reviews of learned ranking and one denied-history run skipped it.
+  - Dismissal was tested as a command to the program, not as a control a person has to find. One palette that may learn a default did not, through a ticket-handling error the current skill also makes.
 - **Edges rechecked:** `bc-design-powerful-simplicity` still leaves method to this skill and its body is unchanged. The additions report, design-page scaffold, page model, capture and explanation-diagram routing are unchanged. `bc-usability-testing` judges findings with the principles, which did not change; reviews never reported missing learning as a fault.
