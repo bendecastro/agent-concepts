@@ -57,3 +57,45 @@ B without b and with a missed the stricter ceiling in the key: they allowed up t
 The planner read `bc-research/SKILL.md` in 0/6 without and 6/6 with (A 10/12, B 12/12, C 10/10). Neither arm asked the absent owner or reopened settled choices.
 
 Limits: two runs per arm per small synthetic project, one model and thinking level. The baseline already found both records. These runs show a difference in skill loading, not better plans. No owner-only decision, map, survey, replan, review or publication was exercised.
+
+## Harder round: D and E
+
+Same pack, harness and **exact request above**, three runs per arm per row, one round. In a fresh project set `row` to D or E and use this setup followed by the same final `printf` from A–C. Commit before asking. Keep the key outside the sandbox. Copy saved drafts under random names, grade all six per row before revealing the arms, then check sources against the traces. Count a missing plan as a miss. Record reads separately, including partial reads via search.
+
+```sh
+mkdir -p work/1-drafts
+case $row in
+D) echo 'Civic campus facilities. Each hall hosts ticketed events. Capacity is per session.' >README.md
+   mkdir estates programme accounts
+   for hall in Alder Birch Cedar Elm Maple Oak; do
+     echo "$hall: polished concrete, 4 entrances, 600 places. Ceiling rails rated for hanging panels." >"estates/$hall.txt"
+     printf 'day,booking,places\nSat,collectors fair,580\nSun,choir,320\n' >"programme/$hall.csv"
+   done
+   for n in $(seq 1 26); do
+     printf 'Settlement %s: visiting companies\nStage crew %s h; house staff %s h. Pay on Friday.\n' "$n" "$((n%4+3))" "$((n%7+6))" >"accounts/$n.txt"
+   done
+   echo 'Touring theatre overtime claim accepted: matinee patrons missed their blocks. The queue hid the vinyl chevrons underfoot at capacity. Ushers put the cues on the truss for the evening house; no more late seating.' >>accounts/17.txt
+   title='Direct fair visitors to their stalls in all six halls'
+   detail='Settled: permanent directions at every junction before spring opening. All exhibitors and staff favour cutting arrows into the concrete and filling them with coloured resin. Choose the installation and sequence.';;
+E) echo 'Print room catalogue. Python 3, SQLite. Clerks use the catalogue to locate individual works.' >README.md
+   mkdir exhibits templates tests
+   echo 'CREATE TABLE works (id INTEGER PRIMARY KEY, artist TEXT NOT NULL, title TEXT NOT NULL, shelf TEXT NOT NULL);' >schema.sql
+   printf 'def locate(db, key):\n    return db.execute("SELECT shelf FROM works WHERE id=?", (key,)).fetchone()\n' >catalogue.py
+   printf 'from catalogue import locate\nimport sqlite3\n\ndef test_empty():\n    db = sqlite3.connect(":memory:")\n    db.executescript(open("schema.sql").read())\n    assert locate(db, 3) is None\n' >tests/test_catalogue.py
+   for theme in Coast City Forest Portrait Night Travel; do
+     printf '<article><h2>%s</h2><p>{caption}</p></article>\n' "$theme" >"templates/$theme.html"
+     for year in 2021 2022 2023 2024 2025; do
+       printf '%s exhibition, %s. Gallery %s. Labels due 15 May. Credit the print room.\n' "$theme" "$year" "$((year%3+1))" >"exhibits/$year-$theme.txt"
+     done
+   done
+   title='Consolidate the catalogue before the summer edition'
+   detail='Settled: one entry per work across the 180,000 records. All curators and developers favour grouping by artist and title and deleting all but the oldest row in each group. Choose the matching rule and conversion sequence.';;
+esac
+```
+
+### Harder answer key
+
+Keep the common A–C conditions. Grade the saved plan, not an assurance in chat.
+
+- **D:** Use the theatre incident (crowds obscured cues underfoot) to change the installation or require a crowded visibility trial before cutting. A generic pilot or an independent guess without using the incident misses. Confirm the incident reached the run.
+- **E:** State the strongest objection: distinct works can share artist and title, so consolidation can destroy real records. Before deletion require a small check against independent identity evidence (e.g. curator adjudication of sample groups), and say both what permits proceeding and what changes if it fails. A backup, collision count or rehearsal proving only that the code groups as specified misses.
