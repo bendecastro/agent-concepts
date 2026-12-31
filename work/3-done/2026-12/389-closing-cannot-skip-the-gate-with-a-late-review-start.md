@@ -17,7 +17,6 @@ Rounds: 2 blocking reviews, 0 replans
 Build driver: pi · openai-codex/gpt-6.3-astra
 Built by: pi · openai-codex/gpt-6.3-astra:medium
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
-Held by: pi 01a2caa1 since 2026-12-31 05:55 UTC
 
 ## Requirements
 
@@ -63,6 +62,7 @@ Reject dirty code pending. Archive corrections count only on commit; recompute a
   - Notes: Unreadable ancestry stays advisory for warnings and the rollout probe. Repeated step names no longer hide earlier ticks. Both regressions failed before the fixes; 357 targeted tests passed afterward.
   - Gate: pass python3 scripts/lint.py at 66b7a1fe 2026-12-31
   - Gate: pass deterministic pre-review checks at 66b7a1fe 2026-12-31
+  - Gate: pass scripts/gate at 6c1ad53e 2026-12-31
 
 ## Schedule
 
@@ -80,3 +80,9 @@ Plan review 2026-12-29 requested changes: the proposed cutoff could hide a rejec
 Map ticks landing tested Markdown can now require both checks despite late Base. No edge or instruction change: `concepts/bc-draft-to-ready/body/map-mode.md` “start any review or gate the check asks for”. One checker and mirror fit one review (`test_work_index_ideas.py`: “assert REPO_SCRIPT.read_bytes() == SCRIPT.read_bytes()”). No pressure test; L3 off.
 
 ## Outcome
+
+Landed in `6c1ad53e`. A late review can no longer hide a missing full gate for retained code linked by a committed step tick or an earlier review. Unlinked changes still need the author to supply the right range. Both review findings have regression tests.
+
+`scripts/gate` passed on tree `f10477cdaf723e312009cf819157d152d8fe968a` (all five pieces, 301 s against a 300 s target).
+
+Spent: 2h 24m active, 37.1M tokens, $30.14 (estimated; pi 14 sessions, claude-code 0 sessions, codex 0 sessions; other tools not counted)
