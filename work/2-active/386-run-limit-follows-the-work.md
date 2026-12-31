@@ -13,6 +13,7 @@ Plan driver: pi · openai-codex/gpt-6.3-astra
 Planned by: pi · openai-codex/gpt-6.3-astra:high
 Weight: avoid premature stops → change the default and existing manifest check, no new counter.
 Plan review: independent re-reviewer, approved 2026-12-31
+Held by: pi 01a2caa1 since 2026-12-31 07:51 UTC
 Rounds: 1 blocking reviews, 0 replans
 
 Settled:
