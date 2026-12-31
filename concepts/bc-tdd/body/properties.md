@@ -43,6 +43,7 @@ Every Level 2 check must be seen failing for the rule it states, including an ex
 - **New logic:** write the property first and watch it fail, as with any RED.
   For equivalent evidence, write and watch that check fail first instead.
 - **Code that already works:** plant a bug that breaks the stated rule (a mutation, for example dropping the last element or flipping a comparison), watch the check catch it, then revert. Use a disposable copy, as for other tests written after the code.
+- **Several rules in one check** (such as a generated model or an exhaustive table): watch it fail once for each rule it claims. Name any rule it misses as a gap. Why: catching one fault says nothing about the other rules.
 - **Record the evidence** where you already report validation: the mutation, the failing check and input (shrunk when applicable), and the green run after revert. Under `bc-ready-to-done` that is `validation.json`; otherwise your report. Do not create a new evidence file.
 
 ## Pin every failure you find

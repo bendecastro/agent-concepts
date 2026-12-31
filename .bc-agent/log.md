@@ -4319,3 +4319,6 @@ The Pi runner can restore an audited Build and seed a fresh review without repea
 ## [2026-12-31] implement | Size the drain's writer limit from the requested work
 
 `bc-ready-to-done` reserves each writer against the run manifest so batches and restarts share one limit. The pack alone left two possible balances on Restart. After the card identified the main path, the same pack recovered 21/80 at succession and intermediate closeout in one run alone and one with the kernel. See [the grades](../concepts/bc-ready-to-done/tests/pressure-writer-limit-results.md).
+## [2026-12-31] implement | Watch a generated check fail for each rule it claims
+
+`bc-tdd`: one caught fault can hide other untested rules. Added the per-rule check and a four-rule label generator scenario with a Unicode trap.
