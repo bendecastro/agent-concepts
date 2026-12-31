@@ -39,7 +39,7 @@ What work disappears next time? Compare two different histories. Stop at the sim
 
 ## Keeping the person in charge
 
-- Let the person correct one suggestion without losing evidence for others. Choosing again can be enough for a last choice.
+- Give every learned suggestion its own way to dismiss it, such as “Don’t suggest this”. Dismissing one keeps what was learned about the others. For a remembered last choice, choosing again is enough.
 - Stopping optional observation must preserve earlier evidence. Clearing must remove the evidence without deleting work. Provide both actions separately.
 - Undoing the action, correcting the guess and clearing its history can have different effects. Check each one.
 - Clear through the time of clearing, not just the latest known event. Restart and replay old inputs, including unseen delayed replies and corrections; check that only fresh use counts.
