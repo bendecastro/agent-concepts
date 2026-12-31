@@ -56,7 +56,7 @@ See the concept's `## Tests` section for details.
 | [bc-setup-project](../concepts/bc-setup-project/CONCEPT.md) | pressure | 2026-12-28 | 2026-06-21 |
 | [bc-subagent-driven-development](../concepts/bc-subagent-driven-development/CONCEPT.md) | pressure | 2026-12-25 | yes |
 | [bc-swarm](../concepts/bc-swarm/CONCEPT.md) | pressure | 2026-12-25 | 2026-11-28 |
-| [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-12-26 | yes |
+| [bc-tdd](../concepts/bc-tdd/CONCEPT.md) | pressure | 2026-12-31 | yes |
 | [bc-teach](../concepts/bc-teach/CONCEPT.md) | pressure | 2026-12-26 | 2026-06-12 |
 | [bc-using-git-worktrees](../concepts/bc-using-git-worktrees/CONCEPT.md) | pressure | 2026-12-26 | yes |
 | [bc-wiki-maintain](../concepts/bc-wiki-maintain/CONCEPT.md) | pressure | 2026-12-26 | 2026-08-23 |

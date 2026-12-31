@@ -4322,3 +4322,7 @@ The Pi runner can restore an audited Build and seed a fresh review without repea
 ## [2026-12-31] implement | Watch a generated check fail for each rule it claims
 
 `bc-tdd`: one caught fault can hide other untested rules. Added the per-rule check and a four-rule label generator scenario with a Unicode trap.
+
+## [2026-12-31] test | One generated check, several rules
+
+`bc-tdd`: on the Node label fixture, both revised runs saw four separate failures. Each previous run saw one. No planted fault survived to exercise gap reporting.

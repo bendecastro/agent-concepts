@@ -1,7 +1,7 @@
 ---
 test_kind: pressure
-test_status: partial # 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
-tested: 2026-12-26
+test_status: partial # 2026-12-31 per-rule failures: 2 of 2 revised runs, 0 of 2 previous (tests/pressure-multiple-rules-results-2026-12-31.md); 2026-12-22 item 322: pointer reading check (../bc-ready-to-done/tests/reading-check-pointer-triage-2026-12-22.md); 2026-12-21 F5: seeded mutation 1 of 2 final home runs; additions cut (tests/pressure-risk-results-2026-12-21.md); gap: F3 unchanged refactor controls passed but neither run read refactoring.md; 2026-12-10 sizing: Terra low passed ordinary and away treatment (../bc-code-review/tests/pressure-review-sizing-results-2026-12-10.md); 2026-12-10 Level 2 equivalence: Terra low passed 3 of 4 scored treatment fixtures on both wordings; both missed the ordinary P1 ordering fixture, so the prior hard new-property sentence was restored (tests/pressure-level-equivalence-results-2026-12-10.md); 2026-12-10 focused drain handoff: Terra low passed 2 of 2 treatment dry runs (../bc-ready-to-done/tests/pressure-verification-sized-to-project-results-2026-12-10.md); 2026-12-08 entry trim: Terra low 17/17 regression cases; 2026-11-28 storage rules moved to bc-safe-runs: Terra low PASS 5/5 with the module, fallback line alone 4/5 (../bc-safe-runs/tests/pressure-safe-runs.md); 2026-11-27 owner's-answer Dependencies line as waiver: Terra low, new 3 of 3 wrote example tests, old also 3 of 3 (non-discriminating; ../bc-ready-to-done/tests/pressure-planned-dependencies-results-2026-11-27.md); 2026-11-25 inline Storage safety PASS on Terra low (without 4/5, with 5/5; pressure-storage-inline.md); 2026-11-19 test-layout scenario non-discriminating; 2026-12-18 reading check: fixtures include a real sample passed (tests/reading-check-real-sample-fixture-2026-12-18.md); 2026-12-21 reading check: companion links name their moment (tests/reading-check-companion-moment-2026-12-21.md); 2026-12-21 mocking.md link moment: Terra low, bar unmet, SDK-style fake 0 of 4 runs on both wordings, mocking.md read before the first test write 3 of 4 unchanged and 4 of 4 candidate (tests/pressure-mocking-moment-results-2026-12-21.md); 2026-12-25 reading check: missing-companion text, rule trialled elsewhere (../bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md)
+tested: 2026-12-31
 deployed: yes
 ---
 # Concept: tdd
@@ -11,6 +11,8 @@ deployed: yes
 Model-invoked discipline for test-driven development: a red-green-refactor loop that builds features or fixes bugs one vertical slice at a time, testing behavior through public interfaces. The correctness feedback loop that lets an agent run human-in-the-loop or unattended without drifting silently.
 
 ## Design decisions
+
+- **One rule per property, one failure per claim.** A generated model or table can check several properties together without proving that it catches a violation of each.
 
 2026-12-22 · Item 322: distinguish installed disciplines from later handoffs and mentions.
 
@@ -117,6 +119,8 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 
 ## Provenance
 
+- 2026-12-31, owner-approved review finding: a generated check stayed green when six of its nine claimed rules were broken one at a time.
+
 - Item 322, [skill reach research](../../docs/research/2026-12-21-skill-reach-blind-spots/README.md), 2026-12-22.
 
 - Item 321, [owner answer 6](../../docs/research/2026-12-21-proven-programming-schools/owner-answers.md) and [council memo](../../docs/research/2026-12-21-proven-programming-schools/council-memo.md): extra checks on risky changes tested, not adopted.
@@ -139,6 +143,8 @@ Model-invoked discipline for test-driven development: a red-green-refactor loop 
 - [michaelshimeles/skills `evidence-driven-testing`](https://github.com/michaelshimeles/skills) — prompted the blocked-cycle clause (a test that cannot be executed is not a RED). The upstream `untested` result was considered for this skill and rejected (see design decisions). Restated; upstream has no root LICENSE. (2026-09-06)
 
 ## Tests
+
+2026-12-31: [One generated check, several rules](tests/pressure-multiple-rules-results-2026-12-31.md).
 
 2026-12-21 (item 307): [mocking.md link pressure test](tests/pressure-mocking-moment.md), Terra low, 8 runs (unchanged and candidate wording, TypeScript web app and Python CLI, 2 runs each): [bar unmet](tests/pressure-mocking-moment-results-2026-12-21.md). No run of either arm shaped the REST API fake as one function per operation (0 of 4 each); `mocking.md` was read before the first test write in 3 of 4 unchanged and 4 of 4 candidate runs. Runs that read the file still faked `fetch` or `urlopen` and routed by path.
 
