@@ -94,6 +94,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 389-closing-cannot-skip-the-gate-with-a-late-review-start
 6. 397-replay-the-stopped-review-before-landing-its-rules
 6. 386-run-limit-follows-the-work
+6. 399-research-goes-where-the-answer-is
 6. 388-one-command-clears-landed-drain-copies
 6. 391-decide-the-second-view-trial
 6. 395-look-again-at-the-council-improve-round

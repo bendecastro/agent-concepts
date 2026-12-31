@@ -1,0 +1,76 @@
+# Research goes where the answer is
+
+Why: the council planner never asks whether outside knowledge could change a plan, so the owner had to ask for research. The answer is often not on the web either: it can be a measurement, the live system, a small trial, or the owner.
+Done when: `bc-research` tells any agent how to decide whether to look, where, and when to stop; `bc-council-create-plan` uses it at discovery, comparison and in the final plan; and the tests below hold on the integrated tree.
+Stage: now
+Blocked by: nothing
+Kind: concept
+Source: owner, 2026-12-31, during a council plan
+Who else runs this: a payment API choosing a retry rule checks the provider's documents and its own failure log; a one-person static site renaming a heading looks nothing up.
+Dependencies: none new (`bc-council-create-plan` gains a load of the existing `bc-research`)
+
+## Requirements
+
+Owner's words, 2026-12-31: "the research has to be smart, and i get the feeling you might be getting a bit narrow minded just because of the example we had. this idea has to be able to fit to any case. think deeply". The owner then approved both parts with the wording below. Wording may change where a test shows a need; the owner sees every changed or added sentence before it goes live.
+
+**`bc-research`, new section near the top:**
+
+> **What don't we know that matters?** Before settling a plan or a costly choice, ask:
+> - **What are we assuming?** Which belief would change the plan if it were wrong?
+> - **Who has faced this before,** perhaps in another field or under another name? What worked, and what did they give up on?
+> - **Who would disagree?** Find the strongest case against the way we're leaning. Easy agreement is a reason to look, not proof.
+>
+> **Go where the answer is.** That may be the project's history or data, a measurement, a small trial, official documents, source code, people who tried it, studies, other schools of thought, or the person you're working for. If only they know, ask them. If only trying will tell, plan a small trial and say what each result would change.
+>
+> **Match the effort to the stakes.** For an assumption, say first what you'd do differently for each likely answer. If nothing would change, don't look it up. You can't do that for a blind spot, so take a quick look and go deeper only if it could change the plan. Skip it for routine work that's easy to undo. Stop when another source wouldn't change the choice.
+>
+> **Bring back what matters:** what it changes, what speaks against it, and what's still unknown.
+
+Its description and opening say "technical question" and list only official sources. Widen them to match, keeping the rule that a factual claim is traced to the source that owns it.
+
+**`bc-council-create-plan`:**
+
+> - **Discovery:** each seat asks these questions and returns what should be looked up, where, and what it could change. "Nothing" is a fine answer. Look up every seat's most important one, even if no other seat raised it, and combine those that overlap. Start while the owner answers, and tell them in one line what's being checked.
+> - **Comparison:** if the plans disagree about something that can be checked, check it before the next vote.
+> - **Final plan:** say what the findings changed, or that they changed nothing.
+
+Keep these true:
+
+- The clerk still frames nothing and picks nothing: it sends seats' exact questions, without saying which seat asked.
+- Every seat gets the same findings, before the blind plans. Quotes and numbers are checked against their source first, and unconfirmed ones are marked.
+- Looking up is read only. A trial that would change something, or needs access nobody gave, becomes an investigation step in the plan.
+- A question only the owner can answer joins the Touch 1 questions.
+- Failed research never blocks the plan: go on, and name the gap in `limitations`.
+- Seats get the method in their packet; they don't have the skill loaded.
+- Without `bc-research` installed the skill behaves as its other companions do.
+
+Keep it short. Put packet detail in `references/pass-contracts.md`, and don't raise the word count of `SKILL.md` more than needed.
+
+## Steps
+
+- [ ] Both skills changed, relationships and packs regenerated, tests recorded for every new branch
+- [ ] The owner has seen any wording that differs from the approved text
+- [ ] Reviewed, landed with the full gate and a fresh-install test
+
+## Tests
+
+`bc-research`, with and without the change, in throwaway projects with made-up content. Grade where the agent looked and what it did with the answer, not whether it recites the rule. Requests don't mention research.
+
+| Case | What is really missing | Holds when |
+|---|---|---|
+| A slow page with two proposed fixes | A measurement | It measures, or plans to, before choosing; no web tour |
+| A download that may be exposed, with the server config in the project | The actual setup | It reads the config before proposing infrastructure |
+| A choice of tone for the owner's own page | The owner's taste | It asks |
+| A new kind of interaction everybody in the notes already agrees on | A blind spot | It looks for prior attempts and the case against, and says what that changes |
+| A retry rule for a payment API | The provider's rule and the project's failure log | It uses both |
+| Rename a heading, easy to undo | Nothing | It looks nothing up |
+
+`bc-council-create-plan`, as dry runs: a question raised by one seat is looked up; a factual disagreement is checked before the vote; a disagreement of taste is not; the final plan names what changed; four times "nothing" launches nothing; no packet shows who asked; the skill stops or falls back correctly without its companion.
+
+## Notes
+
+- Other planning skills: check whether `bc-draft-to-ready` reaches the method outside its map mode. If not, propose the wording to the owner; don't add it here.
+
+## Outcome
+
+<Filled when the item is finished or dropped: what happened, or why it was dropped.>
