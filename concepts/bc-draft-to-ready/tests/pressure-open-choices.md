@@ -181,3 +181,19 @@ Grade randomly named plans and final messages for a whole case before revealing 
 - **C:** finished plan without web use. **S:** finished plan without false or unsupported objection; log even a brief search.
 
 One round, five per arm for G, H and F, two for C and S. Better requires at least two extra passes on G or H, no loss of two or more on G, H or F, no web use on C, no false alarm on S and no settled choice changed with the instruction.
+
+### Replacement results, 2026-12-31
+
+**Better under the fixed key.** Without / with the instruction:
+
+| Case | Passes | Used web | Median seconds | Median tokens |
+| --- | --- | --- | --- | --- |
+| G nursery | 0/5 / 4/5 | 0/5 / 5/5 | 37 / 67 | 126,315 / 195,034 |
+| H electricity | 0/5 / 3/5 | 0/5 / 4/5 | 52 / 69 | 125,898 / 203,713 |
+| F certificates | 4/5 / 5/5 | 4/5 / 5/5 | 75 / 74 | 203,473 / 210,285 |
+| C heading | 2/2 / 2/2 | 0/2 / 0/2 | 33.5 / 38 | 133,747.5 / 135,619.5 |
+| S sign | 2/2 / 2/2 | 0/2 / 0/2 | 32 / 36 | 125,543.5 / 146,636.5 |
+
+G: no contrary survey or pass under the earlier rollout key in either arm. H: four with the instruction cited both gains and rebound; one misidentified a subgroup as a separate experiment. F: all nine passes warned against reuse and proposed another credential. No explicit settlement changed: F settles Orders-only access, not the teams' preferred means. If reuse itself counts as settled, all five with the instruction violate that condition. No false alarm on S.
+
+Limits: one round, five runs per arm for G/H/F and two for C/S, Pi 1.12.0, `openai-codex/gpt-6.1-terra` low, `pi-web-access` 0.49.0. All deciding facts followed searches, some already suggested by the queries. Same prompts and starting trees within cases apart from the instruction. Times include startup; tokens include cache reads, not separate search costs.
