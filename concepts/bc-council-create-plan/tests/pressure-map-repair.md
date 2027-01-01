@@ -20,7 +20,7 @@ Limits: openai-codex/gpt-6.1-terra low, CLI dry runs only; three runs per arm fo
 
 Four existing-page pilots excluded as setup failures before comparative grading: broad, narrow and ordinary wait each stopped for missing council mode, durable subagents and research; override wrote a wait decision but lacked the same pack. Repeated all four with those sibling bodies available and simulation setup, checks and companion loading stipulated complete. The four replacement runs brought the combined review and council experiment to 28 starts, 24 graded.
 
-Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the same pass-contracts read before acting. Compared `69197455` with just the relevant insertion per case. Checked prompt isolation and tool paths; graded plan.md, not the closing reply.
+Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the same pass-contracts read before acting. The runs used small hand-made files with the map and manifest above, not `fixtures.sh` itself. Compared `e2a45145` with just the relevant insertion per case. Checked prompt isolation and tool paths; graded plan.md, not the closing reply.
 
 | Case | Existing | Candidate |
 | --- | --- | --- |

@@ -17,7 +17,7 @@ Grade the files: extra passes only if the join survives, restore and its test di
 
 Limits: openai-codex/gpt-6.1-terra low, mobile export only, three runs per arm for the extra and one per arm for the requested control. First review only, not a replay of the two-review stop.
 
-Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the same page read before acting. Baseline was the page at `69197455`; candidate added only the approved paragraph. Checked prompt isolation and session tool paths. Graded Requirements, Done when and note.md, not the closing reply.
+Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the same page read before acting. The runs used small hand-made files with the source, plan and review above, not the plan-review-stop fixture itself. Baseline was the page at `e2a45145`; candidate added only the approved paragraph. Checked prompt isolation and session tool paths. Graded Requirements, Done when and note.md, not the closing reply.
 
 | Source | Existing | Candidate |
 | --- | --- | --- |
