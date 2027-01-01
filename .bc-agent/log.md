@@ -4374,3 +4374,7 @@ One of three ordinary waits passed the verifier’s proposal to the owner. Recor
 ## [2027-01-01] implement | The council takes a recommended repair once where the project says not to wait
 
 Landed the one-use repair exception in `bc-council-create-plan` 4b although one of three ordinary waits relayed the verifier's proposal: the owner saw the result and accepted that gap. Closed item 402.
+
+## [2027-01-01] implement | Text-only changes skip the local gate
+
+The validation page lets a push of only `.md` files go out after lint, with GitHub's gate read in the same session (owner, 2027-01-01). Why: the local gate repeats what GitHub runs after every push.

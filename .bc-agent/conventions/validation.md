@@ -35,6 +35,12 @@ rather than queue a duplicate when the schedule permits. Investigate failures; i
 is unavailable or not equivalent, run the gate locally. Never skip mandatory local,
 machine-specific or pre-push checks.
 
+**Text-only changes skip the local gate.** When every file changed since the last push ends in `.md`,
+run `python3 scripts/lint.py`, push, then read the gate workflow's result for that commit in the same
+session. If it fails, fix it before other work. Before a release, always run the full gate.
+Why: on 2027-01-01 a local gate took 10 minutes for a few sentences, and GitHub runs the same one
+after every push.
+
 For a local run, start it in the background with a wake. This project's target is 300 s.
 Never wrap the gate in `timeout`: an over-budget run must finish so you can see which stages were
 slow.
