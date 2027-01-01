@@ -17,6 +17,8 @@ After each **blocking review** (one with Critical or Important findings) of the 
 
 For drain plan checks and review-only steps, report the evidence against each prior finding, including partial recurrences and new paths. The driver applies its bounded replanning progress rule and per-item cap, not implementation fixer counts. Keep the bookkeeping and stored-state checks below. This grants no standalone dispatch authority. A fix to a plan goes in the text a builder executes (Requirements, a step or the step's Done when); notes only record the history. Why: a builder follows Requirements and Done when, so fixes placed in notes were rejected for placement alone.
 
+At the first blocking review of a plan, check whether the finding depends on something the source did not ask for. If so, take that part out instead of repairing it, and say so.
+
 For implementation and other review loops, apply these stops:
 
 1. **The same finding still reachable after two attempted fixes stops fixing it.** Inside `bc-ready-to-done`, defer the unit as its review contract says; elsewhere, ask the owner. The drain also stops at the initial review plus three rework cycles, continuing before that only while material findings are resolved or the failure class materially changes.

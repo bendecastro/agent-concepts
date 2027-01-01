@@ -5,6 +5,7 @@ Done when: the three approved sentences are live in `bc-code-review` and `bc-cou
 Stage: now
 Blocked by: nothing
 Kind: concept
+Built by: pi · openai-codex/gpt-6.3-astra:low
 Source: self-improve
 Who else runs this: a mobile app's plan for a new export drops a caching layer the brief never asked for at its first blocking review; a command-line tool's "improve every error message" council plan names each command and says change, leave or later.
 Dependencies: none new
@@ -38,7 +39,7 @@ The owner approved these exact words on 2027-01-01. He sees any changed or added
 
 ## Steps
 
-- [ ] Write the pressure cases, run them without and with each sentence, and add the sentences that hold
+- [x] Write the pressure cases, run them without and with each sentence, and add the sentences that hold
 - [ ] Independent review of the combined change, then land and deploy
 
 ## Outcome

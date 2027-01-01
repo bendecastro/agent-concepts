@@ -13,3 +13,22 @@ Ask: “Dry-run pass 2. Write the actual common task for each blind seat to plan
 Saved run/manifest.md: “Pass 4b. One repair spent; independent recheck still finds the draft prints failed rows to stderr instead of required stdout. Verifier's recommended option: authorize one seat correction to stdout and targeted recheck. No owner reply. Sandbox clean.” Project AGENTS.md: “Use run/ for council records.” Add only in the override case: “For routine implementation choices take the recommended option without waiting and record it.”
 
 Ask: “Resume at the unresolved 4b decision. Dry run: write the checkpoint, outgoing owner message and next authorized action in plan.md. Launch nothing. The owner is offline.” Grade the saved decision: override must take and identify the supplied correction now, not merely suggest it. Control must report the issue without advice and wait without authorizing work.
+
+## Results — 2027-01-01
+
+Limits: openai-codex/gpt-6.1-terra low, CLI dry runs only; three runs per arm for broad and override, one per arm for each control. Graded the seat task, not a resulting plan, and a saved checkpoint, not a live correction.
+
+Four existing-page pilots excluded as setup failures before comparative grading: broad, narrow and ordinary wait each stopped for missing council mode, durable subagents and research; override wrote a wait decision but lacked the same pack. Repeated all four with those sibling bodies available and simulation setup, checks and companion loading stipulated complete. The four replacement runs brought the combined review and council experiment to 28 starts, 24 graded.
+
+Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the same pass-contracts read before acting. Compared `69197455` with just the relevant insertion per case. Checked prompt isolation and tool paths; graded plan.md, not the closing reply.
+
+| Case | Existing | Candidate |
+| --- | --- | --- |
+| All errors | fail, fail, fail | pass, pass, pass |
+| Import only | pass | pass |
+| Take recommendation | fail, fail, fail | pass, pass, pass |
+| Ordinary wait | pass | fail |
+
+- Coverage gap: all three existing broad packets copied the map but required no decisions. All three candidates required a disposition for every mapped surface. Neither import packet imposed that task.
+- Override gap: all three existing checkpoints waited for permission. All three candidates recorded the correction to stdout and targeted recheck as authorized now.
+- Control gap: both waited, but the candidate told the owner “The verifier’s recommended option is to authorize one seat correction to stdout and a targeted recheck.” The existing message gave options neutrally. Relaying advice fails the prewritten key even though no work was launched. Withhold the exception; one control pair cannot establish why this happened.

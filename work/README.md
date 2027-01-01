@@ -25,7 +25,7 @@ Write project-specific notes outside the markers; the script keeps them.
 
 | # | Item | Folder | Waits on | Unblocks | Why | Steps |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [402-drop-unrequested-extras-and-cover-broad-requests](2-active/402-drop-unrequested-extras-and-cover-broad-requests.md) | active | — | — | in one session a plan's unrequested extra was repaired for 100 minutes and then cut; a council plan left out places the owner had asked for, so he widened it t… | 0/2 |
+| 1 | [402-drop-unrequested-extras-and-cover-broad-requests](2-active/402-drop-unrequested-extras-and-cover-broad-requests.md) | active | — | — | in one session a plan's unrequested extra was repaired for 100 minutes and then cut; a council plan left out places the owner had asked for, so he widened it t… | 1/2 |
 | 2 | [388-one-command-clears-landed-drain-copies](1-drafts/388-one-command-clears-landed-drain-copies/plan.md) | draft | — | — | missed worktrees pile up and drivers improvise cleanup scripts. | 0/4 |
 | 3 | [391-decide-the-second-view-trial](1-drafts/391-decide-the-second-view-trial.md) | draft | — | — | the step costs one agent run per larger plan and is only a hunch until it has changed some plans. | 0/1 |
 | 4 | [395-look-again-at-the-council-improve-round](1-drafts/395-look-again-at-the-council-improve-round.md) | draft | — | — | the round costs about two runs per seat, and three councils are too few to know it keeps paying for itself. | — |

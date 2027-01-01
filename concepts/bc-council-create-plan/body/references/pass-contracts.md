@@ -31,7 +31,7 @@ Touch 1 takes only `questions`, not `lookups`. The clerk does the lookups read o
 
 Send the same findings with the full shared log to every seat including those asking nothing, plus the opening and only its own discovery. No peer framing, lean, identity or plan. Put this in each task:
 
-> Return a complete independent plan grounded in `file:line`, without attribution. For each premise code or web reading cannot establish, state the uncertainty and include an explicit investigation step: what to check and which later steps change on which result. Do not write a guess as fact.
+> Return a complete independent plan grounded in `file:line`, without attribution. For each premise code or web reading cannot establish, state the uncertainty and include an explicit investigation step: what to check and which later steps change on which result. Do not write a guess as fact. When the owner asks for something broad or for the whole app, the plan names every surface on the map and says for each: change, leave (with the reason), or later.
 
 `{plan: string}`. Save anonymous markdown separately as `plan-seat-A.md`, `plan-seat-B.md`, etc. Check file existence and line range; attach neutral broken-reference flags separately without editing text.
 
