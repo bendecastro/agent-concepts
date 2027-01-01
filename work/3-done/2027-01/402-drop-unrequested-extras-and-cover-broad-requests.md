@@ -63,3 +63,4 @@ Done 2027-01-01. All three changes are live, in the words the owner approved.
 - Repair: the same page. The first wording was left out; the replacement took the recommended option once in 3/3 runs (0/1 before) and waited when there was nothing to take or it was already used.
 - Known gap: one of three ordinary waits passed on the verifier's proposal. The owner accepted it.
 - An independent review approved the first two sentences and suggested the replacement's words; the last landing was not reviewed again.
+- Gate: pass scripts/gate at 025799af 2027-01-01, about 11 minutes.
