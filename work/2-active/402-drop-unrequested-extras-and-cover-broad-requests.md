@@ -7,6 +7,7 @@ Blocked by: nothing
 Kind: concept
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
+Waiting on owner: whether the approved words for sentence 3 go live although one of three ordinary waits passed on the verifier's proposal
 Source: self-improve
 Who else runs this: a mobile app's plan for a new export drops a caching layer the brief never asked for at its first blocking review; a command-line tool's "improve every error message" council plan names each command and says change, leave or later.
 Dependencies: none new
