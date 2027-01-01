@@ -96,6 +96,7 @@ The dashboard writes this file when the owner reorders open work items; agents f
 6. 386-run-limit-follows-the-work
 6. 401-planning-asks-what-it-does-not-know
 6. 400-design-interfaces-that-learn-from-use
+6. 402-drop-unrequested-extras-and-cover-broad-requests
 6. 388-one-command-clears-landed-drain-copies
 6. 391-decide-the-second-view-trial
 6. 395-look-again-at-the-council-improve-round
