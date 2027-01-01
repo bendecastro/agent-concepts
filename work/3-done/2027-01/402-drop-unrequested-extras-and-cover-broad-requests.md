@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: concept
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
-Waiting on owner: whether the approved words for sentence 3 go live although one of three ordinary waits passed on the verifier's proposal
 Source: self-improve
 Who else runs this: a mobile app's plan for a new export drops a caching layer the brief never asked for at its first blocking review; a command-line tool's "improve every error message" council plan names each command and says change, leave or later.
 Dependencies: none new
@@ -52,6 +51,15 @@ The owner approved these words on 2027-01-01, to go live if their test holds. Th
 - [x] Write the pressure cases, run them without and with each sentence, and add the sentences that hold
 - [x] Independent review of the combined change, then land and deploy
   Sentences 1 and 2 landed on 2027-01-01; sentence 3 was left out.
-- [ ] Test the replacement for sentence 3 and land it if it holds, or record that it is dropped
+- [x] Test the replacement for sentence 3 and land it if it holds, or record that it is dropped
+  Amended 2027-01-01: landed with one missed control run because the owner accepted that gap.
 
 ## Outcome
+
+Done 2027-01-01. All three changes are live, in the words the owner approved.
+
+- Extras: [first blocking review](../../../concepts/bc-code-review/tests/pressure-first-extra.md), 1/3 to 3/3; a requested behaviour was kept.
+- Coverage: [broad request](../../../concepts/bc-council-create-plan/tests/pressure-map-repair.md), 0/3 to 3/3; a narrow request stayed narrow.
+- Repair: the same page. The first wording was left out; the replacement took the recommended option once in 3/3 runs (0/1 before) and waited when there was nothing to take or it was already used.
+- Known gap: one of three ordinary waits passed on the verifier's proposal. The owner accepted it.
+- An independent review approved the first two sentences and suggested the replacement's words; the last landing was not reviewed again.

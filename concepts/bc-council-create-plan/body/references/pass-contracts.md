@@ -101,7 +101,7 @@ Send `findings.md`, `unified-plan.md`, the lead's `contradictions` and the check
 
 Any confirmed omission, unaddressed candidate, broken reference or seam contradiction: send the lead only the exact defects, draft and checklist for one bounded correction using 4's packet and fallback. Leave taste and out-of-scope notes out of this packet, even as things to ignore; they go to the owner only. Archive original, save `unified-plan-v2.md` and copy verbatim to `unified-plan.md`; version subsequent corrections too. Have reporting verifiers recheck each fix using 5's packet, substituting non-author peers if needed. Never let a fallback repairer verify that version.
 
-If any defect remains or cannot be checked, mark unchecked fixes unverified, clean sandbox, checkpoint pending decision and show exact issue without advice. Wait. Owner decision on the point or authorization buys one seat repair and targeted recheck, then finish if verified or return here. Acceptance as-is keeps the issue explicitly open at handoff. Stop means abort and report draft path.
+If any defect remains or cannot be checked, mark unchecked fixes unverified, clean sandbox, checkpoint pending decision. If the project says to take the recommended option without waiting and a verifier recommended one, take it once and say which. Otherwise show the exact issue without advice and wait. Owner decision on the point or authorization buys one seat repair and targeted recheck, then finish if verified or return here. Acceptance as-is keeps the issue explicitly open at handoff. Stop means abort and report draft path.
 
 ## Record v1
 

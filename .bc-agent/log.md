@@ -4370,3 +4370,7 @@ Set the four decision cases and answer keys before trying the one-use exception.
 ## [2027-01-01] test | Withhold the one-use council repair exception
 
 One of three ordinary waits passed the verifier’s proposal to the owner. Recorded the [four cases](../concepts/bc-council-create-plan/tests/pressure-map-repair.md); left 4b and the active step unchanged.
+
+## [2027-01-01] implement | The council takes a recommended repair once where the project says not to wait
+
+Landed the one-use repair exception in `bc-council-create-plan` 4b although one of three ordinary waits relayed the verifier's proposal: the owner saw the result and accepted that gap. Closed item 402.
