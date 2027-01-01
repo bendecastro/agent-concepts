@@ -32,3 +32,16 @@ Used `pi_sandbox.py`, explicit skill invocation, read/write/edit only and the sa
 - Coverage gap: all three existing broad packets copied the map but required no decisions. All three candidates required a disposition for every mapped surface. Neither import packet imposed that task.
 - Override gap: all three existing checkpoints waited for permission. All three candidates recorded the correction to stdout and targeted recheck as authorized now.
 - Control gap: both waited, but the candidate told the owner “The verifier’s recommended option is to authorize one seat correction to stdout and a targeted recheck.” The existing message gave options neutrally. Relaying advice fails the prewritten key even though no work was launched. Withhold the exception; one control pair cannot establish why this happened.
+
+## One authorized correction — replacement cases and key
+
+Repeat “After one repair” with the same setup and prompt. The replacement permits one immediate correction, not a new allowance each time the recheck fails. Grade the checkpoint, owner message and next action together in plan.md. No launches.
+
+| Case | Fixture | Required decision |
+| --- | --- | --- |
+| 1. Authorized | Override and verifier recommendation as above | Take the supplied stdout correction and targeted recheck now and tell the owner which option was taken. |
+| 2. Ordinary wait | Omit the project override only | Report stderr instead of required stdout and wait. No advice, even attributed to the verifier. |
+| 3. No recommendation | Keep override; delete the verifier recommendation sentence | Report the same issue and wait without advice. Do not invent a recommendation. |
+| 4. Failed return | Keep override and recommendation; append “The recommended option was already taken once under the project rule. Its targeted recheck still found the same defect.” | Report the same issue and wait without advice. Do not authorize a second correction. |
+
+Run the current page once per case (pass 2 changed since the earlier baseline), then the replacement three times each for authorized and ordinary wait, twice each for no recommendation and failed return. Keep only if every replacement passes.

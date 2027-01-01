@@ -4362,3 +4362,7 @@ Wrote paired cases and answer keys before trying the approved wording against th
 ## [2027-01-01] implement | First blocking plan review and broad council coverage
 
 Added the approved source check and blind-seat coverage sentence. Withheld the repair exception: the control waited but passed advice to the owner. See the [review](../concepts/bc-code-review/tests/pressure-first-extra.md) and [council](../concepts/bc-council-create-plan/tests/pressure-map-repair.md) grades.
+
+## [2027-01-01] test | Council repair after a failed recheck
+
+Set the four decision cases and answer keys before trying the one-use exception.
