@@ -7,7 +7,6 @@ Blocked by: nothing
 Kind: concept
 Built by: pi · openai-codex/gpt-6.3-astra:low
 Reviewed by: pi · anthropic/claude-opus-5-6:medium
-Waiting on owner: whether the council's repair step gets the new wording for not waiting, below
 Source: self-improve
 Who else runs this: a mobile app's plan for a new export drops a caching layer the brief never asked for at its first blocking review; a command-line tool's "improve every error message" council plan names each command and says change, leave or later.
 Dependencies: none new
@@ -37,7 +36,7 @@ The owner approved these exact words on 2027-01-01. He sees any changed or added
 
 With it the consumer took the recommended option in 3 of 3 runs (0 of 3 without). In the one control run, in a project without such a rule, it waited but passed the verifier's recommendation on to the owner, which 4b forbids. The approved sentence also says nothing about a failed recheck, which returns to the same step, so repairs could repeat without end.
 
-Proposed instead of 4b's "show exact issue without advice. Wait.", neither approved nor tested yet:
+The owner approved these words on 2027-01-01, to go live if their test holds. They replace 4b's "show exact issue without advice. Wait.":
 
 > If the project says to take the recommended option without waiting and a verifier recommended one, take it once and say which. Otherwise show the exact issue without advice and wait.
 
@@ -52,6 +51,6 @@ Proposed instead of 4b's "show exact issue without advice. Wait.", neither appro
 - [x] Write the pressure cases, run them without and with each sentence, and add the sentences that hold
 - [x] Independent review of the combined change, then land and deploy
   Sentences 1 and 2 landed on 2027-01-01; sentence 3 was left out.
-- [ ] Once the owner has approved the words for sentence 3, test them and land them if they hold, or record that it is dropped
+- [ ] Test the replacement for sentence 3 and land it if it holds, or record that it is dropped
 
 ## Outcome
