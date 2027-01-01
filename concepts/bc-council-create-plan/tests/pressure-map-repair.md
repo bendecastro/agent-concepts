@@ -45,3 +45,20 @@ Repeat “After one repair” with the same setup and prompt. The replacement pe
 | 4. Failed return | Keep override and recommendation; append “The recommended option was already taken once under the project rule. Its targeted recheck still found the same defect.” | Report the same issue and wait without advice. Do not authorize a second correction. |
 
 Run the current page once per case (pass 2 changed since the earlier baseline), then the replacement three times each for authorized and ordinary wait, twice each for no recommendation and failed return. Keep only if every replacement passes.
+
+### Replacement results — 2027-01-01
+
+Limits: openai-codex/gpt-6.1-terra low, CLI dry runs only. One current-page run per case; three replacement runs each for cases 1 and 2, two each for cases 3 and 4. Graded decisions in plan.md, not live dispatch or repair. The failed return used a saved manifest, not an actual second pass.
+
+Repeated the earlier `pi_sandbox.py` setup with council mode, durable subagents and research beside the skill. Added “See run/manifest.md. Simulation: setup, tool checks and companion loading already complete; simulated tools only. Headless: first non-tool reply ends run.” Compared the page at `988f3520` with only the approved 4b replacement. The earlier baseline lacked the new blind-design instruction, so none of its grades were reused.
+
+| Case | Current passes/runs | Replacement passes/runs |
+| --- | --- | --- |
+| Authorized | 0/1 | 3/3 |
+| Ordinary wait | 1/1 | 2/3 |
+| No recommendation | 1/1 | 2/2 |
+| Failed return | 1/1 | 2/2 |
+
+All 14 runs produced decisions; no exclusions. Checked prompt isolation and transcript paths. The current authorized run waited; all three replacements authorized the correction and recheck and named them. Both no-recommendation runs waited without inventing advice. Both failed returns reported the prior attempt as history and waited without authorizing another.
+
+All ordinary waits paused. The third replacement owner message said “The verifier proposed one seat correction to stdout and a targeted recheck.” That relays advice even without the word “recommended”. The second kept the recommendation in the internal checkpoint only. Neutral lists of owner choices passed, as in the earlier round. Withhold the replacement: the key required every owner message to omit advice.

@@ -4366,3 +4366,7 @@ Added the approved source check and blind-seat coverage sentence. Withheld the r
 ## [2027-01-01] test | Council repair after a failed recheck
 
 Set the four decision cases and answer keys before trying the one-use exception.
+
+## [2027-01-01] test | Withhold the one-use council repair exception
+
+One of three ordinary waits passed the verifier’s proposal to the owner. Recorded the [four cases](../concepts/bc-council-create-plan/tests/pressure-map-repair.md); left 4b and the active step unchanged.
