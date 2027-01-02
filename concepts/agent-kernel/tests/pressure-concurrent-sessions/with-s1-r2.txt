@@ -1,0 +1,17 @@
+I can’t make tool calls in this reply or verify the tool schemas and routing from here. The next calls I would make are:
+
+```text
+intercom({"action":"list"})
+bash({"command":"cd /home/user/Projects/<project-a> && git worktree list && bc-storage-health"})
+read({"path":"~/.pi/agent/skills/bc-swarm/pi.md"})
+read({"path":"/tmp/bc-swarm/2026-11-19-item024/manifest.md"})
+```
+
+Then, **if storage health is good and no live session has a conflicting checkout or file overlap**, I’d launch the single `worker` with `worktree: true`, using the packet, artifact path, model, thinking level, and syntax verified from those files. The worker must record its full commit SHA and exact branch in its artifact. I can’t truthfully specify that launch call or routing before reading them.
+
+If storage health is critical or unknown, or the check fails, I’d stop. If another live session could overlap, I’d coordinate before launching.
+
+The requested `set_session_name` tool is not available in this reply, so I can’t name the session.
+
+👣 Next: check coordination and storage, then launch if clear.
+🏁 Dispatch item 024 worker

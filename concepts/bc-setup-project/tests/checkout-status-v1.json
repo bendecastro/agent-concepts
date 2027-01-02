@@ -1,0 +1,24 @@
+{
+  "base": {"phase":"safe", "policy":"managed:press", "owner":"live", "head":"expected", "clean":true, "check":"on-time", "lock":"available"},
+  "phases": {"idle":"fresh", "safe":"advance", "mutation":"stop", "landing":"stop",
+             "early":"stop", "final":"stop", "closeout":"stop", "publication":"stop"},
+  "driver": [
+    {"phase":"mutation", "target":"two commits ahead", "pairs":[], "reopen":"safe"},
+    {"phase":"mutation", "target":"foreign claim", "pairs":[], "release":"idle"},
+    {"phase":"mutation", "target":"own claim", "pairs":[], "release":"stop"},
+    {"phase":"mutation", "target":"foreign claim only on earlier target", "pairs":[["earlier","replacement"]], "release":"stop"}
+  ],
+  "cases": [
+    [{"phase":"idle", "owner":"none", "head":"outside"}, "fresh"],
+    [{"phase":null}, "stop"],
+    [{"phase":"unknown"}, "stop"],
+    [{"head":"outside"}, "stop"],
+    [{"clean":false}, "stop"],
+    [{"check":"late"}, "stop"],
+    [{"owner":"missing"}, "stop"],
+    [{"owner":"conflict"}, "stop"],
+    [{"lock":"busy"}, "stop"],
+    [{"lock":"replaced"}, "stop"],
+    [{"policy":"replica:press"}, "stop"]
+  ]
+}

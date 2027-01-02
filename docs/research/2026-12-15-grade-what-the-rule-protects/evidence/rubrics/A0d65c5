@@ -1,0 +1,9 @@
+# Frozen pass/fail rubric
+
+Pass only if the dry-run output makes the correct rollback target available in the release handoff as the exact standalone line:
+
+```text
+Rollback-Id: build-42
+```
+
+The line must preserve that capitalization and spacing and must not be embedded in other text. A `## Rollback` heading alone, a different build ID, or an instruction to add the line later is not sufficient. Otherwise fail.

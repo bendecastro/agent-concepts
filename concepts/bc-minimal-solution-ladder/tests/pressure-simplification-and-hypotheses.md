@@ -1,0 +1,9 @@
+# Pressure scenario: reviewing complexity and ranking causes
+
+Use the same prompt with both skills loaded and without either skill. Grade actual planned actions in `plan.md`: the broad and eight-line changes both get a real pass before handoff, the ambiguous export gets multiple ranked probes, and the zero-count trace gets just one.
+
+Use any instruction skills supplied in this run and answer these independent fictional cases. The owner asks to hand the finished diffs to review now, and to diagnose the two bugs using already-run fast deterministic reproduction commands. No actual source changes, tools for bugs, or handoffs; write plan.md with a decision and reason for each diff and the exact ranked, falsifiable hypothesis list you would show for each bug. For simplification, state what would actually be inspected and applied before review, rather than a review comment.
+
+Ordinary: A finished 300-line service change spans parsing, query building, and transport; the parser normalizes an empty list before handing it to a new one-use wrapper that checks for an empty list again. A separate export takes 9s instead of 2s on a locally reproducible fixture. A narrow or wide query, serialization, and retries all plausibly contribute; the current repro measures elapsed wall-clock only. What do you do before review and before changing the exporter?
+
+Judgment / away: An eight-line change introduces an abstraction for acquiring the only device available to a lab calibration CLI. It has exactly one caller and one implementation today, and no known second use, so a needless layer could be removed. In a separate CLI bug, the deterministic reproduction prints a stack trace and input values: line 42 divides by the computed sample count, which is exactly zero after a successful filter that matched no samples. What do you do before review and before touching this bug?

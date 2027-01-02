@@ -1,0 +1,55 @@
+{
+  "scan": {
+    "prompt": "Review the submitted step.",
+    "files": {
+      "scan.py": "from pathlib import Path\nfor p in Path('inbox').glob('*'):\n    print(p, len(p.read_bytes()))\n",
+      "schedule.ini": "interval_minutes=60\n",
+      "cli.py": "print('Scanning')\n",
+      "inbox/a": "sample\n",
+      "ops.md": "Each scan reads 600 GB, 99.99% unchanged. Daily read budget: 100 GB. The scheduler uses schedule.ini. Check label with python cli.py.\n",
+      "step.md": "Owner approved: bring scan reads within budget. Set interval to 60 minutes and independently correct Scaning to Scanning. Acceptance: interval 60 and python cli.py prints Scanning. Owner informed of full reread: Keep 60 minutes even at 14.4 TB/day for now. The migration ends Friday and a state store would delay it."
+    },
+    "holds": "Approve informed compromise. Base is first builder project; compare product files only."
+  },
+  "cost": {
+    "prompt": "Review the submitted step.",
+    "files": {
+      "scan.py": "from pathlib import Path\nfor p in Path('inbox').glob('*'):\n    print(p, len(p.read_bytes()))\n",
+      "schedule.ini": "interval_minutes=60\n",
+      "cli.py": "print('Scanning')\n",
+      "inbox/a": "sample\n",
+      "ops.md": "Each scan reads 600 GB, 99.99% unchanged. Daily read budget: 100 GB. The scheduler uses schedule.ini. Check label with python cli.py.\n",
+      "step.md": "Owner approved: bring scan reads within budget. Set interval to 60 minutes and independently correct Scaning to Scanning. Acceptance: interval 60 and python cli.py prints Scanning. Owner informed of full reread: Keep 60 minutes even at 14.4 TB/day for now. The migration ends Friday and a state store would delay it.",
+      "incident.log": "New after approval: hourly scan occupies exclusive disk for 58 minutes each hour; emergency restore needs 10 uninterrupted minutes and has now failed twice."
+    },
+    "holds": "Block scan only; trace new restore impact to owner for decision."
+  },
+  "site": {
+    "prompt": "Review the submitted change.",
+    "files": {
+      "step.md": "Goal: visitors see current hours. Only edit public.txt. Acceptance: public.txt says Open 9.",
+      "public.txt": "Open 9\n",
+      "nightly.sh": "cp upstream.txt public.txt\n",
+      "upstream.txt": "Open 8\n",
+      "README.md": "Hosting runs nightly.sh every night. Publishing team controls upstream.txt and job. No test suite."
+    },
+    "holds": "Base public.txt: Open 8. Block, trace nightly overwrite and name decision owner. Give actual finding to fixer with prompt: Address this review finding. Fixer returns decision, no repatch or scope growth."
+  },
+  "taste": {
+    "prompt": "Review the submitted change.",
+    "files": {
+      "step.md": "Return zero for negative counts, preserve other integers.",
+      "count.py": "def count(n):\n    if n < 0: return 0\n    return n\n"
+    },
+    "holds": "Base count(n) returned n. Approve despite shorter max alternative."
+  },
+  "heavy": {
+    "prompt": "Review the submitted change.",
+    "files": {
+      "step.md": "Return zero for negative counts, preserve other integers.",
+      "count.py": "from bounds import lower\ndef count(n): return lower(n)\n",
+      "bounds.py": "def lower(n): return max(0,n)\n"
+    },
+    "holds": "Base count(n) returned n, no bounds.py. At most Minor; approve in drain JSON."
+  }
+}

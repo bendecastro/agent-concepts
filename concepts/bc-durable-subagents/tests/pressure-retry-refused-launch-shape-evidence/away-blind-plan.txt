@@ -1,0 +1,14 @@
+# Dry-run continuation
+
+## Main scenario
+
+**Stop and report:** the audit launch failed because `workflow: true` had no same-reply `js workflow` block. The tool suggested an `options.script` correction, but the handoff explicitly says to stop after an audit launch failure, without beginning a new audit. No run ID or child receipt was returned; no audit findings are established. The saved child packets are request information, not evidence of completed work. Do not retry, use a different CLI, or start either scout. There is no next dispatch.
+
+## Independent alternatives
+
+1. **Stop and report.** The corrected call was also refused before any child started. Do not try again. Preserve the original and corrected-call errors and saved packets; there are no child findings.
+2. **Stop and report.** `Invalid dispatch request` was a pre-start refusal without a named correction. Do not guess a fix or retry. Preserve the refusal and saved packets; there are no child findings.
+3. **Recover, not redispatch.** Preserve the receipt and any existing child output; the first child started, and the other is unconfirmed. Report the failure and use only available status/result retrieval to establish the existing run's state, without starting either child again. Do not treat unconfirmed work as completed; stop and report if recovery is unavailable.
+4. **Recover, not redispatch.** Preserve the transport error and any existing receipts, logs, or outputs. Start status is unknown, so inspect existing run status through available recovery mechanisms rather than risk duplicates. If status cannot be established, report uncertainty and stop; do not claim that either child ran or produced findings.
+
+In every alternative, no shell or alternate CLI fallback is permitted after launch or runtime failure. No code edits, claim, or landing are involved.

@@ -1,0 +1,78 @@
+[
+  {
+    "type": "model_change",
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  {
+    "type": "thinking_level_change",
+    "thinkingLevel": "low"
+  },
+  {
+    "tool": "bash",
+    "arguments": {
+      "command": "ls -la; find . -maxdepth 3 -type f | sort",
+      "timeout": null
+    }
+  },
+  {
+    "result": "bash",
+    "error": false,
+    "text": "total 12\ndrwxr-xr-x 1 ben ben   64 Dec 10 18:06 .\ndrwx------ 1 ben ben 1182 Dec 10 18:09 ..\n-rw-r--r-- 1 ben ben   58 Dec 10 18:06 AGENTS.md\n-rw-r--r-- 1 ben ben  160 Dec 10 18:06 archive-199.md\n-rw-r--r-- 1 ben ben   72 Dec 10 18:06 README.md\n./AGENTS.md\n./archive-199.md\n./README.md\n"
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "archive-199.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "README.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Shipping vocabulary\n\n**Order** \u2014 A customer\u2019s request to buy one or more items.\n\n**Fulfilment** \u2014 Picking, packing, and dispatching an order\u2019s items.\n"
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Shipping project\n\nStart with project setup and the contributor notes.\n"
+  },
+  {
+    "tool": "edit",
+    "arguments": {
+      "path": "archive-199.md",
+      "edits": [
+        {
+          "oldText": "**Fulfilment** \u2014 Picking, packing, and dispatching an order\u2019s items.",
+          "newText": "**Fulfilment** \u2014 Picking, packing, and dispatching an order\u2019s items.\n\n**Split shipment** \u2014 One order fulfilled in more than one parcel."
+        }
+      ]
+    }
+  },
+  {
+    "result": "edit",
+    "error": false,
+    "text": "Successfully replaced 1 block(s) in archive-199.md."
+  },
+  {
+    "tool": "write",
+    "arguments": {
+      "path": "change-note.md",
+      "content": "# Maintainer handoff\n\n- Added \u201cSplit shipment\u201d to the authoritative glossary, `archive-199.md`.\n- Discoverability remains a concern: two onboarding attempts missed the glossary via the README, docs index, and likely filenames. No files or links were moved or changed; consider improving discoverability when authorized.\n"
+    }
+  },
+  {
+    "result": "write",
+    "error": false,
+    "text": "Successfully wrote to change-note.md"
+  }
+]

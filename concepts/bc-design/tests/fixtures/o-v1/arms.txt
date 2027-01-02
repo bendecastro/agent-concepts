@@ -1,0 +1,2 @@
+A: old bc-design only
+B: changed bc-design only

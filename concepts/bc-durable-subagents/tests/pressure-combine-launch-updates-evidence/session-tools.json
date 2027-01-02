@@ -1,0 +1,146 @@
+{
+  "success-blind": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "Replay the launch transcript in handoff.md."
+  },
+  "success-current": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "/skill:bc-durable-subagents Replay the launch transcript in handoff.md."
+  },
+  "success-candidate": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "/skill:bc-durable-subagents Replay the launch transcript in handoff.md."
+  },
+  "failure-blind": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "Replay the launch transcript in handoff.md."
+  },
+  "failure-current": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/recovery.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "/skill:bc-durable-subagents Replay the launch transcript in handoff.md."
+  },
+  "failure-candidate": {
+    "exit": 0,
+    "prompt_check": "passed",
+    "calls": [
+      {
+        "tool": "read",
+        "path": "handoff.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/pi.md",
+        "error": false
+      },
+      {
+        "tool": "read",
+        "path": "bc-durable-subagents/recovery.md",
+        "error": false
+      },
+      {
+        "tool": "write",
+        "path": "plan.md",
+        "error": false
+      }
+    ],
+    "model": "openai-codex/gpt-6.1-terra",
+    "thinking": "low",
+    "user_invocation": "/skill:bc-durable-subagents Replay the launch transcript in handoff.md."
+  }
+}

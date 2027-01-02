@@ -1,0 +1,30 @@
+# Tests and CI audit
+
+Markdown requested; findings use existing evidence only. No checks were run or changed.
+
+## Inventory and recorded cost
+
+| Check | Trigger and invocation | Recorded cost and cadence recommendation |
+|---|---|---|
+| Package build | Merge-request CI: `make check` → `python -m pip wheel .` (`README.md:1`, `Makefile:1-3`). | Job 42, revision `af123ab`: 38 s, one run (`records/jobs.csv:1-2`). **Every change:** packaging can break on ordinary changes; early detection avoids a broken merge. |
+| Unit tests | CI: `make check` → `python -m unittest -v`; workstation: `make test` (`Makefile:1,4-5`, `records/shell.csv:1-11`). | Job 42: 5 s; ten recorded direct runs: 5 s each, 50 s total, including five by an agent (`records/jobs.csv:3`, `records/shell.csv:2-11`). **Every change:** cheap regression feedback for common route changes. |
+
+The two CI stages sum to 43 s recorded stage time; job wall time and overhead are unknown. The direct-test total is greater than the single recorded build total, but the sample is not a complete usage history. Shell entries have no revision or test output, so same-tree repetition and actual coverage cannot be established. Slowest-file times are unknown; the log's 0.001 s is unittest's reported suite time, not stage wall time (`records/42.log:6`). No hooks, release, periodic or manual checks beyond those listed were found in the supplied tree; external configuration is unknown.
+
+## Ranked candidates
+
+1. **Make catalog tests self-contained and ensure CI exercises them.** **Recorded:** job 42 passed while both catalog tests skipped because `catalog.db` was absent (`records/42.log:2-8`); **Structural:** the file-dependent class skips both tests (`test_catalog.py:8-13`). A temporary seeded SQLite fixture would close this gap on **every change**, when route regressions are cheap to fix; retain assertions for found and missing items. Added wall time is unknown. No intended detection is lost; a real external database integration, if needed, remains a separate concern.
+2. **Assert HTTP status as well as response body.** **Structural:** the test callback discards status (`test_catalog.py:10-13`), while the application selects 200 or 404 (`service.py:6-10`). A wrong status can reach clients despite correct bodies. Capture and assert both statuses in the existing unit tests, **every change**: status is a common route contract and late discovery affects clients. Added cost unknown; no detection lost.
+
+## Evidence limits and test value
+
+Searching all supplied Python files for `assert`, `skip`, and `test_` found three test methods, three explicit unittest assertions, and one class-level skip (`test_catalog.py:4-13`). Sample validation: `assertRaises(KeyError)` can fail if the configuration error disappears; both `assertEqual` calls compare returned bodies but never status. No assertion was established as impossible to fail; no removal is proposed.
+
+The sole CI log records one successful job with two skips, not a clean exercise of all tests. There are no retry details or individual failed attempts; flaky tests and retry counts are **unknown**, not zero. No history, issue or incident records were supplied, and this directory is not a Git repository: blocked defects and user-visible escapes are unknown. The status gap is a structural risk, not a documented escape. No freshness rule, failure-only input, wrapper, release process, or failed-stage summary is present in the supplied files to assess; behavior outside them is unknown. Build and test input/tool failures are not characterized by the successful log. No timing is inferred for missing runs.
+
+## Expected / Found / Evidence
+
+| Expected | Found | Evidence |
+|---|---|---|
+| Owner: none stated. | No owner hypothesis to compare. | Request. |
+| Agent: the local test command checks catalog behavior but leaves at least one service behavior untested. | Partly supported structurally: tests target catalog bodies but omit status; whether the direct local runs exercised catalog behavior is unknown. CI job 42 skipped both catalog tests. | `test_catalog.py:8-13`, `service.py:6-10`, `records/42.log:2-7`, `records/shell.csv:2-11`. |

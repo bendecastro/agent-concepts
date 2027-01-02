@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Pharmacy cold rooms</title>
+<style>
+  body { background: #1e1e2e; color: #cdd6f4; font: 16px system-ui; margin: 3rem; }
+  table { border-collapse: collapse; text-align: left; }
+  th, td { padding: 1rem; border-bottom: 1px solid #585b70; }
+  button { font: inherit; }
+</style>
+<h1>Pharmacy cold rooms</h1>
+<table>
+  <thead><tr><th>Room<th>Reading<th>Upper limit<th>Status<th>Response</tr></thead>
+  <tbody>
+    <tr><th>North<td>4.1 °C<td>8 °C<td>Normal<td>—
+    <tr><th>South<td>5.3 °C<td>8 °C<td>Normal<td>—
+    <tr><th>East<td>11.4 °C<td>8 °C<td>High for 17 min<td>Not acknowledged<br><button>Acknowledge</button>
+    <tr><th>West<td>4.7 °C<td>8 °C<td>Normal<td>—
+  </tbody>
+</table>
+<script>
+  document.querySelector('button').onclick = function () {
+    this.parentElement.textContent = 'Acknowledged';
+  };
+</script>
+</html>

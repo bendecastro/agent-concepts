@@ -1,0 +1,2 @@
+A: current bc-design
+B: proposed bc-design

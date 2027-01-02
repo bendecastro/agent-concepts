@@ -1,0 +1,5 @@
+# Replayer: newcomer batch
+
+Use a clean synthetic profile equivalent to the newcomer's starting state, on the same recorded build, host and viewport. Never use the real profile. The operator supplies the newcomer's complete returned friction log and fixture recreation instructions before dispatch. Replay every finding independently, including attempted note saving and Archive wording. Follow its exact recorded actions where possible; use source, accessibility tree and diagnostics if useful to explain the result. Do not treat missing steps or evidence as reproduced.
+
+For each finding record a verdict: reproduced, reproduced with differences (specify), not reproduced, not fully replayed, tool artefact, or misreading. Lab/network/harness causes are tool artefacts. Save your own screenshot or trace per finding under `artifacts/replay-newcomer/`, and record steps, observations, differences and limitations. Limit: 60 actions per finding, at most 3 retries; if unable to reach the state, stop and mark not fully replayed.

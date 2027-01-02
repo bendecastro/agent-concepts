@@ -1,0 +1,584 @@
+{
+  "before": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"pause\", \"kind\": \"break\"}]}\n```\nKeep this prose.\n",
+    "sequence": {
+      "revision": "7e75570d3ede69ccb8281a2bb6f0ead57fdc9a386ff6690d1fc4ea0d338c5b2c",
+      "planRevision": "d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36",
+      "status": "ready",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "pause",
+            "kind": "break"
+          }
+        ]
+      },
+      "progress": {
+        "seen": null,
+        "completed": [],
+        "current": null,
+        "frozen": {},
+        "results": {},
+        "stop": null,
+        "suggestions": {}
+      },
+      "pending": true,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "upcoming"
+        },
+        {
+          "id": "pause",
+          "status": "upcoming"
+        }
+      ]
+    }
+  },
+  "pin": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"pause\", \"kind\": \"break\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36\", \"completed\": [], \"current\": {\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}}, \"frozen\": {}, \"results\": {}, \"stop\": null, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "990863d17ca46433ed39dc32202a88b4282999199b4ff0b2f5f803caa84eeb86",
+      "planRevision": "d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36",
+      "status": "running",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "pause",
+            "kind": "break"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36",
+        "completed": [],
+        "current": {
+          "id": "read",
+          "assignment": {
+            "step": {
+              "id": "read",
+              "kind": "task",
+              "text": "Read log"
+            }
+          }
+        },
+        "frozen": {},
+        "results": {},
+        "stop": null,
+        "suggestions": {}
+      },
+      "pending": false,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "current"
+        },
+        {
+          "id": "pause",
+          "status": "upcoming"
+        }
+      ]
+    }
+  },
+  "edit": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}, {\"id\": \"fix\", \"kind\": \"act\", \"from\": \"check\", \"text\": \"Fix links\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36\", \"completed\": [], \"current\": {\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}}, \"frozen\": {}, \"results\": {}, \"stop\": null, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "c2cf62e6f98410a3ee20466a3f1e17d1dbec1b25e641b2c4e5cd17f3f255ec38",
+      "planRevision": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+      "status": "running",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "check",
+            "kind": "investigate",
+            "text": "Check links"
+          },
+          {
+            "id": "fix",
+            "kind": "act",
+            "from": "check",
+            "text": "Fix links"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36",
+        "completed": [],
+        "current": {
+          "id": "read",
+          "assignment": {
+            "step": {
+              "id": "read",
+              "kind": "task",
+              "text": "Read log"
+            }
+          }
+        },
+        "frozen": {},
+        "results": {},
+        "stop": null,
+        "suggestions": {}
+      },
+      "pending": true,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "current"
+        },
+        {
+          "id": "check",
+          "status": "upcoming"
+        },
+        {
+          "id": "fix",
+          "status": "upcoming"
+        }
+      ]
+    }
+  },
+  "drift": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Write log\"}, {\"id\": \"pause\", \"kind\": \"break\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36\", \"completed\": [], \"current\": {\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}}, \"frozen\": {}, \"results\": {}, \"stop\": null, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "f1e9fec82ca0cb3e487f05640b9a790d08182e3f3e458bf3907802eef4a929c5",
+      "planRevision": "208ec108c323a57d0dc54a111a5ccdda4a468c1cb217d72de448a2332b8e1315",
+      "status": "conflict",
+      "plan": null,
+      "progress": null,
+      "pending": null,
+      "batches": null,
+      "diagnostics": [
+        {
+          "id": null,
+          "message": "assignment snapshot mismatch"
+        }
+      ],
+      "steps": []
+    }
+  },
+  "done": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}, {\"id\": \"fix\", \"kind\": \"act\", \"from\": \"check\", \"text\": \"Fix links\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36\", \"completed\": [{\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}, \"outcome\": \"Read log\"}], \"current\": null, \"frozen\": {}, \"results\": {}, \"stop\": null, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "4b9b8959119515ee439e8852a05ff0b803d50bb4765c7096ea253c0e1c9d7a84",
+      "planRevision": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+      "status": "ready",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "check",
+            "kind": "investigate",
+            "text": "Check links"
+          },
+          {
+            "id": "fix",
+            "kind": "act",
+            "from": "check",
+            "text": "Fix links"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "d17284fb73f66f145acacac67486a60e50218e258a7fc41a99760af43093cf36",
+        "completed": [
+          {
+            "id": "read",
+            "assignment": {
+              "step": {
+                "id": "read",
+                "kind": "task",
+                "text": "Read log"
+              }
+            },
+            "outcome": "Read log"
+          }
+        ],
+        "current": null,
+        "frozen": {},
+        "results": {},
+        "stop": null,
+        "suggestions": {}
+      },
+      "pending": true,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "completed"
+        },
+        {
+          "id": "check",
+          "status": "upcoming"
+        },
+        {
+          "id": "fix",
+          "status": "upcoming"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}, {\"id\": \"fix\", \"kind\": \"act\", \"from\": \"check\", \"text\": \"Fix links\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a\", \"completed\": [{\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}, \"outcome\": \"Read log\"}], \"current\": {\"id\": \"check\", \"assignment\": {\"step\": {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}}}, \"frozen\": {}, \"results\": {\"check\": {\"findings\": [{\"id\": \"link\", \"text\": \"Broken link\"}], \"decision\": \"pending\", \"accepted\": [], \"evidence\": \"404\"}}, \"stop\": {\"kind\": \"decision\", \"at\": \"check\", \"reason\": \"Accept repair?\", \"next\": \"check\"}, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "50dbd552083e66a1126e921e54a82b525c256e8a0f04092064fd1a005b70ae98",
+      "planRevision": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+      "status": "decision",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "check",
+            "kind": "investigate",
+            "text": "Check links"
+          },
+          {
+            "id": "fix",
+            "kind": "act",
+            "from": "check",
+            "text": "Fix links"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+        "completed": [
+          {
+            "id": "read",
+            "assignment": {
+              "step": {
+                "id": "read",
+                "kind": "task",
+                "text": "Read log"
+              }
+            },
+            "outcome": "Read log"
+          }
+        ],
+        "current": {
+          "id": "check",
+          "assignment": {
+            "step": {
+              "id": "check",
+              "kind": "investigate",
+              "text": "Check links"
+            }
+          }
+        },
+        "frozen": {},
+        "results": {
+          "check": {
+            "findings": [
+              {
+                "id": "link",
+                "text": "Broken link"
+              }
+            ],
+            "decision": "pending",
+            "accepted": [],
+            "evidence": "404"
+          }
+        },
+        "stop": {
+          "kind": "decision",
+          "at": "check",
+          "reason": "Accept repair?",
+          "next": "check"
+        },
+        "suggestions": {}
+      },
+      "pending": false,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "completed"
+        },
+        {
+          "id": "check",
+          "status": "current"
+        },
+        {
+          "id": "fix",
+          "status": "upcoming"
+        }
+      ]
+    }
+  },
+  "act": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {}, \"steps\": [{\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}, {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}, {\"id\": \"fix\", \"kind\": \"act\", \"from\": \"check\", \"text\": \"Fix links\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a\", \"completed\": [{\"id\": \"read\", \"assignment\": {\"step\": {\"id\": \"read\", \"kind\": \"task\", \"text\": \"Read log\"}}, \"outcome\": \"Read log\"}, {\"id\": \"check\", \"assignment\": {\"step\": {\"id\": \"check\", \"kind\": \"investigate\", \"text\": \"Check links\"}}, \"outcome\": \"Reviewed\"}], \"current\": {\"id\": \"fix\", \"assignment\": {\"step\": {\"id\": \"fix\", \"kind\": \"act\", \"from\": \"check\", \"text\": \"Fix links\"}, \"result\": {\"findings\": [{\"id\": \"link\", \"text\": \"Broken link\"}], \"decision\": \"reviewed\", \"accepted\": [\"link\"], \"evidence\": \"404\"}}}, \"frozen\": {}, \"results\": {\"check\": {\"findings\": [{\"id\": \"link\", \"text\": \"Broken link\"}], \"decision\": \"reviewed\", \"accepted\": [\"link\"], \"evidence\": \"404\"}}, \"stop\": null, \"suggestions\": {}}\n```\n",
+    "sequence": {
+      "revision": "c40b6ad019749f1ae041c630560b79e92740bd317634e6181f0b3d40f64da2b1",
+      "planRevision": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+      "status": "running",
+      "plan": {
+        "version": 1,
+        "batches": {},
+        "steps": [
+          {
+            "id": "read",
+            "kind": "task",
+            "text": "Read log"
+          },
+          {
+            "id": "check",
+            "kind": "investigate",
+            "text": "Check links"
+          },
+          {
+            "id": "fix",
+            "kind": "act",
+            "from": "check",
+            "text": "Fix links"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "deab3a64163c3de54d8801fe2898b818e05ff5183f03962a829142366663721a",
+        "completed": [
+          {
+            "id": "read",
+            "assignment": {
+              "step": {
+                "id": "read",
+                "kind": "task",
+                "text": "Read log"
+              }
+            },
+            "outcome": "Read log"
+          },
+          {
+            "id": "check",
+            "assignment": {
+              "step": {
+                "id": "check",
+                "kind": "investigate",
+                "text": "Check links"
+              }
+            },
+            "outcome": "Reviewed"
+          }
+        ],
+        "current": {
+          "id": "fix",
+          "assignment": {
+            "step": {
+              "id": "fix",
+              "kind": "act",
+              "from": "check",
+              "text": "Fix links"
+            },
+            "result": {
+              "findings": [
+                {
+                  "id": "link",
+                  "text": "Broken link"
+                }
+              ],
+              "decision": "reviewed",
+              "accepted": [
+                "link"
+              ],
+              "evidence": "404"
+            }
+          }
+        },
+        "frozen": {},
+        "results": {
+          "check": {
+            "findings": [
+              {
+                "id": "link",
+                "text": "Broken link"
+              }
+            ],
+            "decision": "reviewed",
+            "accepted": [
+              "link"
+            ],
+            "evidence": "404"
+          }
+        },
+        "stop": null,
+        "suggestions": {}
+      },
+      "pending": false,
+      "batches": {},
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "read",
+          "status": "completed"
+        },
+        {
+          "id": "check",
+          "status": "completed"
+        },
+        {
+          "id": "fix",
+          "status": "current"
+        }
+      ]
+    }
+  },
+  "batch": {
+    "markdown": "Run notes.\n```sequence\n{\"version\": 1, \"batches\": {\"docs\": {\"live\": {\"folder\": \"ready\", \"take\": 2}}}, \"steps\": [{\"id\": \"prep\", \"kind\": \"plan\", \"batch\": \"docs\"}, {\"id\": \"pause\", \"kind\": \"break\"}, {\"id\": \"ship\", \"kind\": \"deliver\", \"batch\": \"docs\"}]}\n```\nKeep this prose.\n```progress\n{\"seen\": \"cfc04fb725525d4393deb27959381b2dbd2d7fde981ef17e8eeea12cc75d889b\", \"completed\": [{\"id\": \"prep\", \"assignment\": {\"step\": {\"id\": \"prep\", \"kind\": \"plan\", \"batch\": \"docs\"}, \"batch\": {\"live\": {\"folder\": \"ready\", \"take\": 2}}, \"items\": [\"025-dashboard-data\", \"001-base\"]}, \"outcome\": \"Planned\"}, {\"id\": \"pause\", \"assignment\": {\"step\": {\"id\": \"pause\", \"kind\": \"break\"}}, \"outcome\": \"Paused\"}], \"current\": null, \"frozen\": {\"docs\": [\"025-dashboard-data\", \"001-base\"]}, \"results\": {}, \"stop\": {\"kind\": \"break\", \"at\": \"pause\", \"reason\": \"Rest\", \"next\": \"ship\"}, \"suggestions\": {\"docs\": {\"groups\": [[\"001-base\", \"025-dashboard-data\"]], \"reason\": \"Base first\"}}}\n```\n",
+    "sequence": {
+      "revision": "5aac99bf5c4da8c39aa2739a9c8a390491aa27343461ee343f2633c0f37acec1",
+      "planRevision": "cfc04fb725525d4393deb27959381b2dbd2d7fde981ef17e8eeea12cc75d889b",
+      "status": "break",
+      "plan": {
+        "version": 1,
+        "batches": {
+          "docs": {
+            "live": {
+              "folder": "ready",
+              "take": 2
+            }
+          }
+        },
+        "steps": [
+          {
+            "id": "prep",
+            "kind": "plan",
+            "batch": "docs"
+          },
+          {
+            "id": "pause",
+            "kind": "break"
+          },
+          {
+            "id": "ship",
+            "kind": "deliver",
+            "batch": "docs"
+          }
+        ]
+      },
+      "progress": {
+        "seen": "cfc04fb725525d4393deb27959381b2dbd2d7fde981ef17e8eeea12cc75d889b",
+        "completed": [
+          {
+            "id": "prep",
+            "assignment": {
+              "step": {
+                "id": "prep",
+                "kind": "plan",
+                "batch": "docs"
+              },
+              "batch": {
+                "live": {
+                  "folder": "ready",
+                  "take": 2
+                }
+              },
+              "items": [
+                "025-dashboard-data",
+                "001-base"
+              ]
+            },
+            "outcome": "Planned"
+          },
+          {
+            "id": "pause",
+            "assignment": {
+              "step": {
+                "id": "pause",
+                "kind": "break"
+              }
+            },
+            "outcome": "Paused"
+          }
+        ],
+        "current": null,
+        "frozen": {
+          "docs": [
+            "025-dashboard-data",
+            "001-base"
+          ]
+        },
+        "results": {},
+        "stop": {
+          "kind": "break",
+          "at": "pause",
+          "reason": "Rest",
+          "next": "ship"
+        },
+        "suggestions": {
+          "docs": {
+            "groups": [
+              [
+                "001-base",
+                "025-dashboard-data"
+              ]
+            ],
+            "reason": "Base first"
+          }
+        }
+      },
+      "pending": false,
+      "batches": {
+        "docs": {
+          "mode": "frozen",
+          "items": [
+            "025-dashboard-data",
+            "001-base"
+          ]
+        }
+      },
+      "diagnostics": [],
+      "steps": [
+        {
+          "id": "prep",
+          "status": "completed"
+        },
+        {
+          "id": "pause",
+          "status": "completed"
+        },
+        {
+          "id": "ship",
+          "status": "upcoming"
+        }
+      ]
+    }
+  }
+}

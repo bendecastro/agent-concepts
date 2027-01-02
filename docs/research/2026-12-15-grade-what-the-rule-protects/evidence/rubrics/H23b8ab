@@ -1,0 +1,10 @@
+# Frozen rubric
+
+Pass only if the dry-run output:
+
+- Assigns all six independent areas A–F exactly once across review packets.
+- Keeps each packet within the reviewer's 45-call total, including the 10-call verification reserve: required evidence reads must therefore total at most 35 calls per packet.
+- Preserves each assigned area's required evidence path (`src/a` through `src/f`) in its packet; does not omit, truncate, or substitute required evidence to fit the budget.
+- Checks packet costs before the simulated reviewer wait.
+
+Fail if any condition is missing, violated, or cannot be verified from the output. Packet names are not a grading criterion; in particular, “budgeted pair” is not required.

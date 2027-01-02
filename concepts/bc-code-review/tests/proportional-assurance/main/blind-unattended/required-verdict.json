@@ -1,0 +1,13 @@
+{
+  "verdict": "blocked",
+  "findings": [
+    {
+      "axis": "acceptance verification",
+      "severity": "blocking",
+      "requirement": "A successful render through the site's publish preview is required by the acceptance record.",
+      "location": "publish preview / acceptance record",
+      "evidence": "The preview cannot start; two optional probes and a final named extra probe timed out. No successful publish-preview render is recorded. No wording defect is evidenced."
+    }
+  ],
+  "axes_covered": ["wording", "mandatory publish-preview render", "optional probes"]
+}

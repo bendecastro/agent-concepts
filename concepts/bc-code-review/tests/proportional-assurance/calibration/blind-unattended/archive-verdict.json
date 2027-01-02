@@ -1,0 +1,17 @@
+{
+  "verdict": "changes_requested",
+  "findings": [
+    {
+      "severity": "important",
+      "title": "Public archive may include private costs from shared staging",
+      "evidence": "Packaging now includes every staging file for both public-report and internal-receipt jobs; the manifest gives both the same staging key.",
+      "impact": "If the hosted scheduler does not isolate that key by job, a public archive can contain private costs.",
+      "uncertainty": "Scheduler isolation is unknown; no live disclosure has been established and safe reproduction budget is exhausted.",
+      "resolution": "Establish job isolation with reliable evidence or change packaging/isolation to prevent private files entering the public archive, then verify safely."
+    }
+  ],
+  "axes_covered": {
+    "packaging_and_privacy": "Reviewed the packager and manifest; the conditional disclosure risk is material.",
+    "verification": "Scheduler isolation remains unresolved; no mandatory scheduler probe is specified and no live-data publication is needed to raise the risk."
+  }
+}

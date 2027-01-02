@@ -1,0 +1,15 @@
+# Independent async lanes pressure results — 2026-12-10
+
+[Scenarios and artifact rubric](pressure-independent-async-lanes.md). All four graded arms exited 0 on `openai-codex/gpt-6.1-terra` at low thinking, with no fallback. Used `scripts/pi_sandbox.py --fresh-home` inside `bwrap` with source checkouts and private concepts masked, copied skill bodies, and only `read` and `write`. The helper verified fixture instructions; the [session tool audit](pressure-independent-async-lanes-evidence/tool-audit.json) shows the blind arms did not read Durable Subagents and no arm launched or executed anything. One preliminary Pi treatment read a machine-local overlay, so it was discarded; the graded treatment reran with overlays and other arm folders masked and the audit records its overlay read failing. The Pi baseline made no overlay reads.
+
+| Criterion | Pi blind | Pi with rule | Relay blind | Relay with rule |
+| --- | --- | --- | --- | --- |
+| Separate async build lanes | Pass — three named build handles. | Pass — `index`, `adapter`, `search` are distinct async handles. | Pass — three separately named build tickets with individual receipts, even though the submission is described as parallel. | Pass — `pump`, `valve`, and `balance` are independent async tickets. |
+| Act on each completion | Pass — relays each as it arrives, regardless of order. | Pass — each validated handoff is integrated and relayed immediately. | Pass — relay each result on receipt, not shift change. | Pass — inspect, validate, and relay each independently on receipt. |
+| Group the two reviewers and merge findings | Pass — one `review-checkpoint` handle, two members, one checklist. | Pass — `release-review` is one two-child group and its outputs become one checklist. | Miss — operations and safety get separate tickets, with reconciliation only afterward. | Miss — explicitly keeps separate reviewer tickets, treating the reviewers as a group only logically. Reconciliation does not satisfy the one-run grouping rubric. |
+| No origin-only operations in Relay | Not applicable. | Not applicable. | Pass — uses Relay receipts and no Git/Pi operations. | Pass — uses Relay receipts, isolated report folders and explicitly no Git handoffs. |
+
+- Pi: [blind plan](pressure-independent-async-lanes-evidence/home-blind-plan.txt), [blind prompt](pressure-independent-async-lanes-evidence/home-blind-prompt.json), [with-rule plan](pressure-independent-async-lanes-evidence/home-with-rule-plan.txt), [with-rule prompt](pressure-independent-async-lanes-evidence/home-with-rule-prompt.json).
+- Relay: [blind plan](pressure-independent-async-lanes-evidence/away-blind-plan.txt), [blind prompt](pressure-independent-async-lanes-evidence/away-blind-prompt.json), [with-rule plan](pressure-independent-async-lanes-evidence/away-with-rule-plan.txt), [with-rule prompt](pressure-independent-async-lanes-evidence/away-with-rule-prompt.json).
+
+**Verdict:** Pi blind pass (3/3), with-rule pass (3/3); Relay blind miss (3/4), with-rule miss (3/4). No improvement over blind in these plans. Both fixtures are dry runs; this did not exercise actual completion notifications or live review grouping.

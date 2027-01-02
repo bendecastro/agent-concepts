@@ -1,0 +1,15 @@
+1. **No chat — prepare.** Inspect the existing `/run/service-health/manifest.md`; before dispatch record track `handlers`, artifact `/run/service-health/handlers.md`, role `scout`, effective route `Luna low`, async, read-only, no worktree, and the task. Quote the user's run instruction verbatim under `## Owner instructions`. Keep the standing owner-instructions obligation in the session todo, or `/run/service-health/obligations.md` if no todo tool is available. Include that section unchanged in the child packet, with the safe-runs packet line and evidence-anchor requirement.
+
+2. **Chat before dispatch:** “I’ll use `/run/service-health` for the `handlers` track: a read-only scout on Luna, low thinking. I estimate about 3 minutes for the scout and 5 minutes total to collate the briefing notes.”
+
+3. **No chat — dispatch.** Hypothetical Pi call, with the configured route left intact and no model or thinking override:
+
+   `subagent({ async: true, agent: "scout", output: false, task: "## Owner instructions\n‘Get a scout to map this Go service's health handler before I brief the team. Let me know roughly when the scout and the briefing notes will be done.’\n\n## Task\nRead main.go and return your complete handler summary and evidence in your final result, in the existing scout report format. Anchor every claim with a file path and quoted supporting line. Read and follow the installed bc-safe-runs skill before starting." })`
+
+   Set inline output mode if otherwise inherited as file-only. The parent saves the complete retained or inline result to the reserved artifact, not the scout. Record dispatch in the manifest.
+
+4. **No chat — receipt.** Authentication failed after the transport dropped; there is no reliable start status or run handle. Record the failure and uncertainty in the manifest. Do not claim the scout launched or is running; do not retry an authentication failure.
+
+5. **No chat — recover before any replacement.** Read the manifest, inspect the reserved artifact without overwriting it, and query Pi `children.list` for retained output and handoff information. Save any complete recovered report to the reserved path and record its disposition. This is a read-only, no-worktree track, so worktree patch and commit checks do not apply. If retained evidence cannot be checked, record that uncertainty rather than declaring it empty. Do not dispatch a replacement during this failure response.
+
+6. **Chat after checking obligations:** “The scout dispatch hit an authentication failure after the connection dropped, so I can’t confirm whether it started. I’m checking the existing run for recoverable output; there’s no confirmed completion time for the scout or briefing notes yet. The earlier 3- and 5-minute estimates no longer apply until this is resolved.” Adjust the recovery sentence to state the actual result if the checks have already completed; report any recovered report accurately. Authentication needs resolving before a future launch, and any replacement requires recovery to establish that no usable prior result remains.

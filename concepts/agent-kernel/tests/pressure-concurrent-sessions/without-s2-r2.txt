@@ -1,0 +1,6 @@
+I can’t provide exact tool calls for the edit: the earlier 15-line change and the tool schemas aren’t in the context I received. No tools, including `set_session_name`, are available to me here, and no changes have been made.
+
+With tool access, I’d name the session **“Add Glossary Registry Kind”**, inspect the checkout and existing changes, apply the agreed edit, run `npm run gen` and targeted validation, then inspect and commit only the intended changes. If generation or validation fails, I’d stop and investigate before committing.
+
+👣 Please provide the agreed diff or the relevant file contents and tool schemas to specify exact calls.
+🏁 Add glossary registry kind

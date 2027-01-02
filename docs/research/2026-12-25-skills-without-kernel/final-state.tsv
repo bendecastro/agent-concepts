@@ -1,0 +1,144 @@
+table	skill	file:line then	verdict before repairs	final state	file:line now	proof or draft
+findings	bc-audit-performance	SKILL.md:82	gap	fixed	SKILL.md:82	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-audit-tests-and-ci	SKILL.md:54	gap	fixed	SKILL.md:54	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-code-review	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-code-review	SKILL.md:156	gap	fixed	SKILL.md:157	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-code-review	review-loops.md:29	gap	fixed	review-loops.md:29	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-council-audit-performance	SKILL.md:9	gap	fixed	SKILL.md:9	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-audit-security	SKILL.md:10	gap	fixed	SKILL.md:10	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-chain	SKILL.md:33	other-defect	filed	SKILL.md:33	359-small-skill-defects-from-the-standalone-audit
+findings	bc-council-challenge-plan	SKILL.md:10	gap	fixed	SKILL.md:10	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-create-plan	SKILL.md:12	gap	fixed	SKILL.md:12	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-create-plan	SKILL.md:22	gap	fixed	SKILL.md:22	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-find-bugs	SKILL.md:10	gap	fixed	SKILL.md:10	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-council-improve-architecture	SKILL.md:8	gap	fixed	SKILL.md:8	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-design	SKILL.md:28	other-defect	filed	SKILL.md:28	359-small-skill-defects-from-the-standalone-audit
+findings	bc-design-powerful-simplicity	SKILL.md:14	gap	fixed	SKILL.md:14	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-diagnosing-bugs	SKILL.md:12	gap	fixed	SKILL.md:13	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-diagnosing-bugs	SKILL.md:71	gap	fixed	SKILL.md:72	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-diagnosing-bugs	SKILL.md:77, :87	gap	fixed	SKILL.md:78	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-dispatching-parallel-agents	SKILL.md:10	gap	fixed	SKILL.md:10	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-dispatching-parallel-agents	SKILL.md:18	gap	fixed	SKILL.md:18	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-dispatching-parallel-agents	SKILL.md:47	gap	fixed	SKILL.md:47	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-dispatching-parallel-agents	SKILL.md:65	broken-pointer	fixed	SKILL.md:65	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-domain-modeling	SKILL.md:11	gap	fixed	SKILL.md:11	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-draft-to-ready	SKILL.md:123	gap	fixed	SKILL.md:18	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-draft-to-ready	map-mode.md:25	gap	fixed	map-mode.md:25	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-draft-to-ready	tracker-publication.md:7	gap	filed	tracker-publication.md:7	354-filing-skills-ask-before-posting-to-a-tracker.md
+findings	bc-durable-subagents	SKILL.md:12	gap	fixed	SKILL.md:12	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-durable-subagents	SKILL.md:122	broken-pointer	fixed	SKILL.md:122	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-durable-subagents	SKILL.md:14	broken-pointer	fixed	SKILL.md:14	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-durable-subagents	SKILL.md:83	broken-pointer	fixed	SKILL.md:83	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-durable-subagents	integrated-tree-gate.md:3	broken-pointer	fixed	integrated-tree-gate.md:3	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-executing-plans	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-executing-plans	SKILL.md:45	gap	filed	SKILL.md:46	356-plan-execution-pushes-only-when-the-owner-asked.md
+findings	bc-explain-visually	SKILL.md:139	broken-pointer	fixed	SKILL.md:138	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-file-findings	SKILL.md:28	gap	fixed	SKILL.md:28	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-file-findings	SKILL.md:32	other-defect	filed	SKILL.md:32	354-filing-skills-ask-before-posting-to-a-tracker.md
+findings	bc-find-bugs	SKILL.md:51	gap	fixed	SKILL.md:52	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-find-bugs	SKILL.md:78	gap	fixed	SKILL.md:79	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-finishing-development-branch	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-finishing-development-branch	SKILL.md:16	broken-pointer	fixed	SKILL.md:17	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-finishing-development-branch	SKILL.md:44, :59	gap	fixed	SKILL.md:8	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-finishing-development-branch	SKILL.md:54	gap	fixed	SKILL.md:55	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-idea-to-draft	OUT-OF-SCOPE.md:30	other-defect	filed	OUT-OF-SCOPE.md:30	359-small-skill-defects-from-the-standalone-audit
+findings	bc-idea-to-draft	SKILL.md:92	gap	fixed	SKILL.md:92	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-optimize-code	SKILL.md:12	gap	fixed	SKILL.md:13	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-optimize-code	SKILL.md:18	gap	fixed	SKILL.md:19	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-optimize-code	SKILL.md:20	gap	fixed	SKILL.md:21	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-optimize-code	SKILL.md:45	gap	filed	SKILL.md:46	354-filing-skills-ask-before-posting-to-a-tracker.md
+findings	bc-performance-guardrails	SKILL.md:51	gap	fixed	SKILL.md:51	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-plan-slicing	SKILL.md:50	gap	fixed	SKILL.md:50	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-prototype	SKILL.md:29	gap	fixed	SKILL.md:30	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-ready-to-done	SKILL.md:187	gap	fixed	SKILL.md:78	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-ready-to-done	SKILL.md:216	broken-pointer	fixed	SKILL.md:219	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-ready-to-done	SKILL.md:61	gap	fixed	SKILL.md:62	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-ready-to-done	execute-issue.md:31	gap	fixed	execute-issue.md:32	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-ready-to-done	execute-issue.md:35	broken-pointer	filed	execute-issue.md:36	357-drain-and-ladder-durable-fix-rules-that-missed.md
+findings	bc-safe-runs	SKILL.md:8	broken-pointer	fixed	SKILL.md:8	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-setup-project	MIGRATIONS.md:462	other-defect	filed	MIGRATIONS.md:466	359-small-skill-defects-from-the-standalone-audit
+findings	bc-setup-project	MIGRATIONS.md:525-526,623	other-defect	filed	MIGRATIONS.md:529	359-small-skill-defects-from-the-standalone-audit
+findings	bc-setup-project	scaffold.py:1704,1711	gap	fixed	scaffold.py:1702	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	scaffold.py:232	gap	fixed	SKILL.md:94	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-setup-project	starter-items.md:102	broken-pointer	fixed	starter-items.md:102	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	starter-items.md:135	broken-pointer	fixed	starter-items.md:135	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	starter-items.md:163	broken-pointer	fixed	starter-items.md:163	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	starter-items.md:25	broken-pointer	fixed	starter-items.md:25	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	starter-items.md:53	broken-pointer	fixed	starter-items.md:53	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-setup-project	starter-items.md:75	broken-pointer	fixed	starter-items.md:75	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-subagent-driven-development	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-subagent-driven-development	SKILL.md:64	gap	fixed	SKILL.md:67	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+findings	bc-swarm	SKILL.md:10	gap	fixed	SKILL.md:10	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-swarm	SKILL.md:48	gap	fixed	SKILL.md:48	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-tdd	SKILL.md:112	gap	fixed	SKILL.md:113	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-tdd	SKILL.md:8; refactoring.md:12	gap	fixed	SKILL.md:9	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-teach	GLOSSARY-FORMAT.md:4	other-defect	filed	GLOSSARY-FORMAT.md:4	359-small-skill-defects-from-the-standalone-audit
+findings	bc-teach	SKILL.md:211	gap	fixed	SKILL.md:212	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-to-spec	SKILL.md:15	gap	fixed	SKILL.md:15	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-to-spec	SKILL.md:15	gap	fine	SKILL.md:15	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-to-tickets	SKILL.md:15	gap	fixed	SKILL.md:15	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-to-tickets	SKILL.md:19	other-defect	filed	SKILL.md:19	359-small-skill-defects-from-the-standalone-audit
+findings	bc-to-tickets	SKILL.md:19 (gh issue create)	fine	filed	SKILL.md:19	354-filing-skills-ask-before-posting-to-a-tracker
+findings	bc-unslop	SKILL.md:40	broken-pointer	fixed	SKILL.md:40	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-using-git-worktrees	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-wiki-maintain	runner/run-promotion.sh:176	other-defect	filed	runner/run-promotion.sh:176	359-small-skill-defects-from-the-standalone-audit
+findings	bc-work-sync	PLAN.md:58	gap	fixed	PLAN.md:58	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-work-sync	SKILL.md:60	gap	fixed	SKILL.md:60	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-work-sync	SKILL.md:76	gap	fixed	SKILL.md:76	concepts/bc-finishing-development-branch/tests/standalone-2026-12-25.md
+findings	bc-work-sync	SKILL.md:78	gap	fixed	SKILL.md:78	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-work-sync	SKILL.md:80	gap	fixed	SKILL.md:80	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+findings	bc-work-sync	SKILL.md:67, :75	other-defect	filed	SKILL.md:67	359-small-skill-defects-from-the-standalone-audit
+findings	bc-writing-plans	SKILL.md:10	gap	fixed	SKILL.md:11	concepts/bc-dispatching-parallel-agents/tests/standalone-companions-2026-12-25.md
+paths	bc-continue-work-sequence	SKILL.md:54	gap	fixed	SKILL.md:54	README.md § Final state
+paths	bc-design	design-framework.md:7	broken-pointer	fixed	design-framework.md:7	README.md § Final state
+paths	bc-explain-visually	SKILL.md:167	broken-pointer	fixed	SKILL.md:166	README.md § Final state
+paths	bc-handoff	SKILL.md:166	broken-pointer	fixed	SKILL.md:166	README.md § Final state
+paths	bc-performance-guardrails	SKILL.md:12	broken-pointer	fixed	SKILL.md:12	README.md § Final state
+paths	bc-prompting-agents	SKILL.md:284	broken-pointer	fixed	SKILL.md:286	README.md § Final state
+paths	bc-prompting-agents	SKILL.md:8	broken-pointer	fixed	SKILL.md:8	README.md § Final state
+paths	bc-ready-to-done	SKILL.md:31	gap	fixed	SKILL.md:31	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+paths	bc-ready-to-done	scripts/publish-check.py:16	broken-pointer	fixed	scripts/publish-check.py:17	concepts/bc-ready-to-done/tests/standalone-shared-2026-12-25.md
+paths	bc-self-improve	SKILL.md:61	other-defect	filed	SKILL.md:61	355-self-improve-finds-a-lasting-home-for-installed-skill-fixes.md
+paths	bc-setup-project	MIGRATIONS.md:1007	gap	fixed	MIGRATIONS.md:1010	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:1031	gap	fixed	MIGRATIONS.md:1034	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:1043	gap	fixed	MIGRATIONS.md:1046	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:185	gap	fixed	MIGRATIONS.md:189	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:197	gap	fixed	MIGRATIONS.md:201	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:213	gap	fixed	MIGRATIONS.md:217	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:293	gap	fixed	MIGRATIONS.md:297	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:536	gap	fixed	MIGRATIONS.md:557	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:554	gap	fixed	MIGRATIONS.md:557	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:589	gap	fixed	MIGRATIONS.md:592	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:60	gap	fixed	MIGRATIONS.md:64	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:660	gap	fixed	MIGRATIONS.md:663	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:688	gap	fixed	MIGRATIONS.md:691	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:689	broken-pointer	fixed	MIGRATIONS.md:693	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:719	gap	fixed	MIGRATIONS.md:722	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:781	gap	fixed	MIGRATIONS.md:784	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:79	gap	fixed	MIGRATIONS.md:83	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:807	gap	fixed	MIGRATIONS.md:810	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:826	gap	fixed	MIGRATIONS.md:829	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:889	gap	fixed	MIGRATIONS.md:892	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:913	gap	fixed	MIGRATIONS.md:916	README.md § Final state
+paths	bc-setup-project	MIGRATIONS.md:971	gap	fixed	MIGRATIONS.md:974	README.md § Final state
+paths	bc-setup-project	SKILL.md:124	gap	fixed	SKILL.md:123	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	SKILL.md:52	broken-pointer	fixed	SKILL.md:51	README.md § Final state
+paths	bc-setup-project	SKILL.md:75	gap	fixed	SKILL.md:74	concepts/bc-setup-project/tests/pressure-kernel-survey.md
+paths	bc-setup-project	SKILL.md:76	gap	fixed	SKILL.md:75	concepts/bc-setup-project/tests/pressure-kernel-survey.md
+paths	bc-setup-project	SKILL.md:77	gap	fixed	SKILL.md:76	concepts/bc-setup-project/tests/pressure-kernel-survey.md
+paths	bc-setup-project	SKILL.md:78	gap	fixed	SKILL.md:77	concepts/bc-setup-project/tests/pressure-kernel-survey.md
+paths	bc-setup-project	scaffold.py:1207	broken-pointer	fixed	scaffold.py:1206	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	scaffold.py:1314	broken-pointer	fixed	scaffold.py:1311	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	scaffold.py:1315	broken-pointer	fixed	scaffold.py:1312	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	scaffold.py:1323	broken-pointer	fixed	scaffold.py:1320	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	scaffold.py:623	broken-pointer	fixed	scaffold.py:622	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	scaffold.py:66	broken-pointer	fixed	scaffold.py:65	concepts/bc-setup-project/tests/installed-paths-2026-12-25.md
+paths	bc-setup-project	work-data.md:119	broken-pointer	fixed	work-data.md:119	README.md § Final state
+paths	bc-tdd	SKILL.md:115	gap	fixed	SKILL.md:116	README.md § Final state
+paths	bc-wiki-maintain	SKILL.md:87	broken-pointer	fixed	SKILL.md:87	README.md § Final state
+paths	bc-wiki-maintain	runner/README.md:148	gap	fixed	runner/README.md:152	README.md § Final state
+paths	bc-wiki-maintain	runner/README.md:267	broken-pointer	fixed	runner/README.md:270	README.md § Final state
+paths	bc-wiki-maintain	runner/README.md:478	broken-pointer	fixed	runner/README.md:482	README.md § Final state
+paths	bc-wiki-maintain	runner/README.md:62	gap	fixed	runner/README.md:66	README.md § Final state
+paths	bc-wiki-maintain	runner/bc-wiki-lint.service:18	gap	fixed	runner/bc-wiki-lint.service:15	README.md § Final state
+paths	bc-wiki-maintain	runner/bc-wiki-maintain-all.service:22	gap	fixed	runner/bc-wiki-maintain-all.service:19	README.md § Final state

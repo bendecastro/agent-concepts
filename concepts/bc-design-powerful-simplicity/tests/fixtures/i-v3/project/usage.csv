@@ -1,0 +1,11 @@
+control,uses_per_editor_per_day
+play,410
+loop,95
+mark,380
+export_printable,2
+print,1
+font_size,0.3
+dark_theme,0.1
+editor_settings,0.6
+studio_points,0.02
+renumber,0.05

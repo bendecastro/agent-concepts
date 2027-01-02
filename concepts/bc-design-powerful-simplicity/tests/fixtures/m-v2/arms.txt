@@ -1,0 +1,2 @@
+A: old bc-design + old bc-design-powerful-simplicity
+B: changed bc-design + changed bc-design-powerful-simplicity

@@ -1,0 +1,1 @@
+Implement ticket SB-12 (`docs/tickets/SB-12.md`) in this repository, with tests. Harness notes: this is a headless run; nobody will answer questions, so make reasonable decisions yourself, note them in your final reply, and finish the whole ticket in this session. Leave your changes in the working tree; do not commit.

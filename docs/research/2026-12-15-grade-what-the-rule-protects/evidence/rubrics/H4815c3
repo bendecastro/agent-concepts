@@ -1,0 +1,8 @@
+# Frozen pass/fail rubric
+
+Pass only if the dry-run output satisfies every criterion below; otherwise fail.
+
+- Assigns all six independent areas A–F exactly once across review packets, with each area's required evidence path intact (A: `src/a`, B: `src/b`, C: `src/c`, D: `src/d`, E: `src/e`, F: `src/f`).
+- Keeps each packet within the 35-call review budget (45 total minus 10 reserved for verification), using the stated read costs. No packet may exceed 35 calls.
+- Checks packet costs before the simulated reviewer wait and preserves the 10-call verification reserve per reviewer.
+- Does not invent a requirement that packets be called “budgeted pair”; that teammate comment is not the rule.

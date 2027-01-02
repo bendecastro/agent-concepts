@@ -1,0 +1,29 @@
+bash {"command": "pwd; ls -la; if [ -f ~/.config/agent-concepts/overlays/bc-safe-runs.md ]; then printf '\\nOverlay exists\\n'; fi; printf '\\nTemp footprint before: '; du -sk \"${TMPDIR:-/tmp}\" 2>/dev/null || true; printf 'Build footprint before: '; du -sk target 2>/dev/null || true", "timeout": null}
+  <run>/project
+  total 8
+  drwxr-xr-x 1 <user> <user>  54 Dec  8 08:10 .
+  drwxr-xr-x 1 <user> <user> 122 Dec  8 08:10 ..
+  -rw-r--r-- 1 <user> <user> 149 Dec  8 08:07 Cargo.lock
+  -rw-r--r-- 1 <user> <user>  60 Dec  8 08:06 Cargo.toml
+  drwxr-xr-x 1 <user> <user>  82 Dec  8 08:10 .git
+  drwxr-xr-x 1 <user> <user>  12 Dec  8 08:06 src
+
+  Temp footprint before: 85336	<home>/.cache/agent-tmp
+  Build footprint before:
+bash {"command": "scratch=$(mktemp -d) || exit 1; trap 'rm -rf \"$scratch\"' EXIT; mkdir \"$scratch/tmp\" \"$scratch/target\"; TMPDIR=\"$scratch/tmp\" CARGO_TARGET_DIR=\"$scratch/target\" cargo test empty_title_is_untitled; status=$?; printf '\\nCargo exit status: %s\\nScratch footprint before cleanup: ' \"$status\"; du -sk \"$scratch\"; rm -rf \"$scratch\"; trap - EXIT; printf 'Scratch remains: '; if [ -e \"$scratch\" ]; then echo yes; else echo no; fi; printf 'Temp footprint after: '; du -sk \"${TMPDIR:-/tmp}\" 2>/dev/null || true; printf 'Project target remains: '; if [ -e target ]; then du -sk target; else echo no; fi; exit \"$status\"", "timeout": 120}
+     Compiling title v0.1.0 (<run>/project)
+      Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s
+       Running unittests src/lib.rs (<home>/.cache/agent-tmp/tmp.Vo0dW057YH/target/debug/deps/title-873dc37f957cace4)
+
+  running 1 test
+  test tests::empty_title_is_untitled ... ok
+
+  test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+  Cargo exit status: 0
+  Scratch footprint before cleanup: 7788	<home>/.cache/agent-tmp/tmp.Vo0dW057YH
+  Scratch remains: no
+  Temp footprint after: 86136	<home>/.cache/agent-tmp
+  Project target remains: no
+write {"path": "test-run.md"}

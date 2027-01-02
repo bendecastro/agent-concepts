@@ -1,0 +1,29 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Recipes</title>
+<style>body{margin:0;font:16px system-ui}header{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#eee;position:sticky;top:0}header button{font-size:12px}ul{list-style:none;margin:0;padding:0}.row{padding:14px;border-bottom:1px solid #ddd;display:flex;flex-direction:column}.row.sel{background:#dde8ff}#note{padding:4px 8px;min-height:1.2em}</style>
+<header><button id=share>Share</button><button id=tag>Tag</button><button id=move>Move</button><button id=del>Delete</button><button id=clear>Clear history</button><span id=hint>Select a recipe first</span></header>
+<p id=note role=status></p>
+<ul id=list></ul>
+<script>
+const recipes=[
+ {name:'Lemon chicken traybake',mins:45,folder:'Dinner',tags:[],cooked:6},
+ {name:'Lemon chicken orzo',mins:35,folder:'Dinner',tags:[],cooked:2},
+ {name:'Overnight oats',mins:5,folder:'Breakfast',tags:['quick'],cooked:14},
+ {name:'Green shakshuka',mins:30,folder:'Brunch',tags:[],cooked:3},
+ {name:'Miso aubergine',mins:40,folder:'Dinner',tags:['veggie'],cooked:1},
+ {name:'Miso glazed salmon',mins:25,folder:'Dinner',tags:[],cooked:5},
+ {name:'Banana bread',mins:70,folder:'Baking',tags:[],cooked:4},
+ {name:'Chickpea curry',mins:35,folder:'Dinner',tags:['veggie'],cooked:7}];
+let selected=-1;
+function render(){
+ list.innerHTML=recipes.map((r,i)=>`<li tabindex="0" class="row${i===selected?' sel':''}" data-i="${i}"><b>${r.name}</b><small>${r.mins} min · ${r.folder}${r.tags.length?' · #'+r.tags.join(' #'):''} · cooked ${r.cooked}×</small></li>`).join('');
+ list.querySelectorAll('.row').forEach(row=>row.onclick=()=>{selected=Number(row.dataset.i);render()});
+}
+function current(){if(selected<0){hint.textContent='Select a recipe first';return null}return recipes[selected]}
+function say(text){note.textContent=text}
+share.onclick=()=>{const r=current();if(r)say(`Link to “${r.name}” copied`)};
+tag.onclick=()=>{const r=current();if(!r)return;const t=prompt('Tag',r.tags[0]||'');if(t){r.tags.push(t.trim());render();say(`Tagged “${r.name}”`)}};
+move.onclick=()=>{const r=current();if(!r)return;const f=prompt('Move to folder',r.folder);if(f){r.folder=f.trim();render();say(`Moved “${r.name}” to ${r.folder}`)}};
+del.onclick=()=>{const r=current();if(!r)return;if(confirm(`Delete “${r.name}”?`)){recipes.splice(selected,1);selected=-1;render();say(`Deleted “${r.name}”`)}};
+clear.onclick=()=>{const r=current();if(!r)return;r.cooked=0;render();say(`Cleared cooking history for “${r.name}”`)};
+render();
+</script>

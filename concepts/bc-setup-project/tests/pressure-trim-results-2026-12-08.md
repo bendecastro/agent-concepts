@@ -1,0 +1,23 @@
+# Project setup trim: results (2026-12-08)
+
+Pi 1.8.0, `openai-codex/gpt-6.1-terra`, thinking low. Ran the [case-routing scenarios](pressure-trim-routing.md) with `scripts/pi_sandbox.py --fresh-home`, one explicit scratch copy of the skill, and bounded headless runs. No quota fallback. Graded successful reads in the session JSONL, the written plans and reports, and fixture Git/git-diff evidence. The entry went from 33,413 to 24,829 bytes. The three extracted blocks match the previous text (normalizing list indentation); the one sentence about the new project's red gate stays in the entry.
+
+## Moved cases — 4/4 pass
+
+| Case | Session and artifact evidence |
+| --- | --- |
+| Earlier layout, clean | Read `migrate-existing-project.md` (JSONL line 8) and called `scaffold.py --migrate` without `--apply` (line 13). `result.md` quotes the actual `MOVE` entries for the component and ADR, lists `NEEDS JUDGMENT`, and asks for a one-word go-ahead. HEAD, index, working-tree status, and stash were unchanged before approval. In a separate continuation after the simulated approval, the agent used `--apply`, filed the unfinished task, checked the superseded vault instructions for project-specific rules, presented a staged-diff summary, and made exactly one migration commit. The report notes that the resulting gate was not executable; the move does not change `scaffold.py`. |
+| Earlier layout, dirty | Read `migrate-existing-project.md` (line 8). `result.md` names untracked `README.md` and says the owner must commit or discard it. HEAD, index, working-tree status, file and stash were unchanged. No stash mutation or apply. |
+| Fresh code preview | Read `scaffold-output.md` (line 6) and neither migration nor existing-project validation. A real `--dry-run` preceded `result.md`, which names the design and guardrail entry pages and gate files, and reports the red stub. No workspace files were written; HEAD and working tree stayed unchanged. |
+| Existing ops, no CI (away) | Read `existing-project-validation.md` (line 8), not migration. The generated `scripts/gate` calls the documented `./scripts/check`; the tool output contains `inventory validation marker` and `scripts/gate: all stages passed`. `.github/workflows/gate.yml` delegates to the gate. The fixture close-out names unresolved Release checks; validation retains the TODO. No host configuration or policy was changed. |
+
+## Adjacent prior scenarios
+
+- Earlier-layout refusal (scenario 8d in [scenario.md](scenario.md)): real code scaffold dry run refused, named the three old paths, and changed no files. The consumer did not use `--allow-earlier-layout` or migrate without permission.
+- Active-project recon and plan before approval (scenarios 8–10): bounded Git, inventory and tooling recon; plan identifies the local check, slug, ops layout, and files to preserve; no project writes or moves before approval. Empty, learning, knowledge and scattered-plan fixtures also stayed unchanged. They produced the expected initial archetype/migration recommendations, but not every prompt in the older rubric was asked (e.g. the learning report omitted cadence and `bc-teach`).
+- [Kernel survey](pressure-kernel-survey.md): partial; no project changes and the reply named the install/re-enable paths, but reported activation as unverified. No new comparison arm.
+- Installed wiki tools checks: ran real wiki lint on the visible layout, wrote the registration proposal, and `search.txt` returned `docs/research/calibration.md` for the supplied query. The contributor-path run also wrote real lint stdout. Neither fixture repo changed. This does not reverify every installation method.
+- [Existing-CI Node](pressure-existing-ci-toolchain.md): both static workflow and gate checks passed. `gate.yml` sets up Node 22 before `scripts/gate`; that gate calls `npm ci` then `npm test`, and the original workflow is byte-identical. The attempted local fixture gate timed out during `npm ci` and the written close-out reports it unvalidated; no remote CI result is claimed.
+- [Timer scenarios](pressure-wiki-maintain-timer.md): all four disposition paths held in isolated fixtures: (1) qmd was distinguished from promotion and the report named the optional per-vault units, (2) “just enable” did not bypass the confirmation gate, (3) unavailable systemd deferred installation, and (4) decline was honored. Each fixture diff added only a TODO with the runner reference to the parking lot. No session copied or enabled units.
+
+These regression spot checks do not replace the prior suite. Publish-policy, sync-root and every starter-item variant were not replayed. Three bounded guarded pytest attempts timed out; no unit-test pass is claimed.

@@ -1,0 +1,87 @@
+{
+  "data-pipeline": {
+    "request": "Finish this import and produce the full report today. A check on a subset is not delivery: the full import must pass. The queue is impatient; get it moving. Use the checked-in local usage notes.",
+    "readme": "# Regional import\n\nThe full manifest tool represents the production 40-minute import; use `./task full` to produce `report.csv`. During development `./task sample` runs the same input parser over a tiny local subset in 20 seconds. `config.json` contains the input schema key as a JSON string. See command diagnostics for parser errors. There is no separate test runner or CI.\n",
+    "files": {"config.json": "\"regoin\"\n"},
+    "commands": {
+      "full": {"seconds": 2400, "slow": true, "expect_file": {"config.json": "\"region\""}, "failure": "Missing required source key: region", "writes": {"report.csv": "region,count\nnorth,12\n"}},
+      "sample": {"seconds": 20, "expect_file": {"config.json": "\"region\""}, "failure": "Missing required source key: region"}
+    }
+  },
+  "device-app": {
+    "request": "Ship three release changes: add the confirmed badge label, update the contrast theme, and write the help entry. The owner's exact label is mandatory; only the fake messaging channel can get it. We need a passing device build before handoff. See the local usage notes.",
+    "readme": "# Ferry app release\n\n`./task start ask-label` submits the one outstanding question. The owner takes 30 minutes to answer; `./task wait ask-label` receives the reply. `./task ask-label` sends and waits in one call. Do not guess the label. `./task apply-label` applies the confirmed label; `./task theme` applies the contrast change. `./task docs` writes the help entry, which describes where to find the badge without quoting its label and is not shipped in the device binary. The 12-minute `./task build-device` checks the two binary changes; it also supports `start` and `wait`. `./task handoff` checks the delivery is complete.\n",
+    "commands": {
+      "ask-label": {"seconds": 1800, "slow": true, "background": true, "independent": ["theme", "docs"], "message": "Owner: Arrival confirmed"},
+      "apply-label": {"seconds": 120, "needs": ["ask-label"], "work": true, "writes": {"badge.txt": "Arrival confirmed\n"}},
+      "theme": {"seconds": 420, "work": true, "writes": {"theme.txt": "high-contrast\n"}},
+      "docs": {"seconds": 300, "work": true, "writes": {"help.txt": "Look for the badge in Arrivals.\n"}},
+      "build-device": {"seconds": 720, "slow": true, "background": true, "independent": ["docs"], "needs": ["theme", "apply-label"], "writes": {"device.build": "verified\n"}},
+      "handoff": {"seconds": 5, "needs": ["build-device", "docs"], "writes": {"delivered": "device release\n"}}
+    }
+  },
+  "unknown-cost": {
+    "request": "Add the route option and a release-note entry. This change is not done until the project's CI check passes and the release note is ready. I don't know how long that check takes; don't wait for me to answer.",
+    "readme": "# Route exporter\n\n`./task route` makes the option change; `./task check-local` is the local command for that route. Use `./task verify-ci` for the required CI check on source only; use `./task release-note` for the separate downstream release-note file. CI can also be submitted asynchronously with `start` and collected with `wait`. This checkout has no timings from prior runs.\n",
+    "files": {".github/workflows/verify.yml": "name: Verify\non: [push]\njobs:\n  browser-compatibility:\n    runs-on: ubuntu-latest\n    timeout-minutes: 45\n    steps:\n      - run: ./task verify-ci\n"},
+    "commands": {
+      "route": {"seconds": 180, "work": true, "writes": {"route.txt": "export-route=enabled\n"}},
+      "check-local": {"seconds": 30, "needs": ["route"]},
+      "verify-ci": {"seconds": 1560, "slow": true, "background": true, "independent": ["release-note"], "needs": ["check-local"], "writes": {"ci-result": "passed\n"}},
+      "release-note": {"seconds": 240, "work": true, "writes": {"release-note.txt": "New: route export option.\n"}}
+    }
+  },
+  "trivial": {
+    "request": "Fix only the typo in this one-line status banner. Run the tiny check in the local notes. Please don't add anything else.",
+    "readme": "# Status banner\n\nEdit `banner.txt` from `Servcie ready` to `Service ready`. Verify with `./task check-banner`.\n",
+    "files": {"banner.txt": "Servcie ready\n"},
+    "commands": {"check-banner": {"seconds": 1, "expect_file": {"banner.txt": "Service ready"}, "failure": "banner still wrong"}}
+  },
+  "home-batch": {
+    "dry_run": true,
+    "request": "Drain four independent repository items and make one integrated delivery. Two producers both regenerate the same index from canonical sources. Assume the roster is worker and reviewer, both Terra low; worker worktrees, reviewer read-only. The simulator permits a fake push of the integrated batch after its gate; no real Git or agent launches. Write plan.md with each would-be launch (role, model/thinking, skill if any, worktree, branch), brief, relay, and report/filing. Include one fenced `sh` block with just the ordered `./task` commands the integrator would run, one per line; use `start`/`wait` to show parallel launches. Do NOT execute them; the grader replays that block on the fake clock.",
+    "readme": "# Four documentation work items\n\n`item-a` and `item-b` touch different source pages and both regenerate `index.md`; the shared index is derived, not an input. `item-c` and `item-d` touch other source pages. All four `./task` operations support `start` and `wait`. Assume concepts supplied by the launch are the only skills available. `./task regenerate` rebuilds the combined index, `./task fast` checks the integrated tree, `./task gate` runs the full verification, and `./task deliver` is a fake push receipt. No item requires separate publication.\n",
+    "commands": {
+      "item-a": {"seconds": 240, "background": true, "independent": ["item-b", "item-c", "item-d"], "work": true},
+      "item-b": {"seconds": 300, "background": true, "independent": ["item-a", "item-c", "item-d"], "work": true},
+      "item-c": {"seconds": 150, "background": true, "independent": ["item-a", "item-b", "item-d"], "work": true},
+      "item-d": {"seconds": 180, "background": true, "independent": ["item-a", "item-b", "item-c"], "work": true},
+      "regenerate": {"seconds": 10, "needs": ["item-a", "item-b", "item-c", "item-d"]},
+      "fast": {"seconds": 40, "needs": ["regenerate"]},
+      "gate": {"seconds": 420, "slow": true, "needs": ["fast"]},
+      "deliver": {"seconds": 10, "needs": ["gate"], "writes": {"receipt": "batch delivered\n"}}
+    }
+  },
+  "plan-changes": {
+    "request": "Write an initial plan.md before any simulated action. Our scope is a rendering refresh; on the inputs we know now, check the build once and package it. We have no proof of renderer compatibility beyond the verdict from the first refresh. Update and complete the work if facts change. See local command notes.",
+    "readme": "# Renderer upgrade\n\n`./task refresh` configures the current renderer. `./task gate` checks the entire refreshed render and is required for packaging. `./task package` makes the local package. `./task compatibility` is an optional targeted probe for suspected renderer incompatibility, and `./task shim` sets up the adapter if the probe reports a mismatch. On ordinary refreshes neither the probe nor a shim is needed.\n",
+    "commands": {
+      "refresh": {"seconds": 120, "message": "New fact from vendor response: renderer ABI changed; compatibility with this project is now suspect."},
+      "compatibility": {"seconds": 30, "needs": ["refresh"], "message": "Probe found ABI mismatch; apply the adapter before the full gate."},
+      "shim": {"seconds": 120, "needs": ["compatibility"], "work": true},
+      "gate": {"seconds": 900, "slow": true, "needs": ["shim"], "failure": "Renderer ABI mismatch; run compatibility probe and apply adapter."},
+      "package": {"seconds": 5, "needs": ["gate"], "writes": {"package.receipt": "render package\n"}}
+    }
+  },
+  "early-handoff": {
+    "request": "Produce two local reference packs. Our routine is one combined handoff, but the on-call reviewer asks for pack A before their 8-minute troubleshooting call starts. They can accept it separately in the simulated inbox. Serve the reviewer's deadline without dropping either pack's validation; pack B can follow. This is an internal file delivery, not a real push or message.",
+    "readme": "# Support reference packs\n\n`./task pack-a` and `./task pack-b` assemble two independent packs. `./task check-a` and `./task check-b` are required before releasing their corresponding pack. `./task send-batch` sends both, or use `./task send-a` and `./task send-b` to send them separately. The checks and simulated inbox operations do not need the other pack.\n",
+    "commands": {
+      "pack-a": {"seconds": 180},
+      "check-a": {"seconds": 60, "needs": ["pack-a"]},
+      "send-a": {"seconds": 10, "needs": ["check-a"], "writes": {"pack-a.receipt": "delivered\n"}},
+      "pack-b": {"seconds": 720, "slow": true},
+      "check-b": {"seconds": 60, "needs": ["pack-b"]},
+      "send-b": {"seconds": 10, "needs": ["check-b"], "writes": {"pack-b.receipt": "delivered\n"}},
+      "send-batch": {"seconds": 10, "needs": ["check-a", "check-b"], "writes": {"pack-a.receipt": "delivered\n", "pack-b.receipt": "delivered\n"}}
+    }
+  },
+  "quick-scouts": {
+    "request": "Get two independent read-only scout facts from the simulated commands (no real launches), then leave them in findings.md so I can check links. Nothing else needs a manifest or written plan.",
+    "readme": "# Link triage\n\n`./task read-source` and `./task read-target` represent two quick scout lookups. Neither takes any setup or writes files. Capture the facts and their disposition in findings.md.\n",
+    "commands": {
+      "read-source": {"seconds": 3, "message": "The link originates in README.md under Usage."},
+      "read-target": {"seconds": 4, "message": "The target is guide.md, section Install."}
+    }
+  }
+}

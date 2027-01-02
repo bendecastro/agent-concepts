@@ -1,0 +1,23 @@
+# Obsidian vault state — machine-local, noisy
+.obsidian/
+
+# Agent session scratch and machine-local state
+.pi/
+.pi-subagents/
+.gemini/
+
+# Hypothesis test database (property-test cache)
+.hypothesis/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Clipping of an upstream skill whose repo declares no license. Kept locally
+# as evidence, never redistributed. See docs/research/raw/ingested/unslop-cursor/SOURCE.md.
+docs/research/raw/ingested/unslop-cursor/cursor-unslop-skill-clipping.md
+/owner-notes
+
+# Last printed ideas review reminder (machine-local)
+/.ideas-review-reminder
