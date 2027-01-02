@@ -1,0 +1,88 @@
+<!-- teach-host-adapter: v1 -->
+# Teach Skill Host Adapter
+
+This file is the explicit opt-in marker for the standalone `bc-teach` skill to use this
+existing `.bc-agent` vault. It is a thin adapter, not a copy of teach's instructions,
+a generic configuration framework, or a migration command. `bc-setup-project` owns the
+host schema and orientation; `bc-teach` owns the mapped pedagogy, evidence, and spaced
+review state.
+
+Read the canonical teach instructions and formats from
+`<agent-concepts>/concepts/bc-teach/body/`. Resolve those paths against this vault root.
+Do not invoke `bc-setup-project` from `bc-teach`, move standalone files, or create a second
+learning/knowledge home. If a standalone teach workspace and this host both contain
+state, stop and ask the user which home to use; preserve the standalone home by default.
+A valid adapter has this exact first line and the complete hosted path table below; a
+prefix-only or altered-map file is incomplete and is not a host contract.
+
+## Hosted teach path map
+
+When invoked from the project root, `<teach-root>` is `.bc-agent`; when invoked from inside
+that vault, `<teach-root>` is the current `.bc-agent` directory. All paths below are relative
+to `<teach-root>`:
+
+| Teach surface | Hosted path | Owner |
+|---|---|---|
+| Mission | `learning/plan.md` (no hosted `MISSION.md`) | `bc-teach` |
+| Review queue | `learning/review.md` | `bc-teach` |
+| Learning records | `learning/records/` | `bc-teach` |
+| Lessons and session artifacts | existing `sessions/` (never `learning/sessions/`) | `bc-teach` |
+| Notes | `learning/notes.md` | `bc-teach` |
+| Raw sources | existing `sources/` | `bc-teach` |
+| Compiled knowledge / wiki concepts | existing `concepts/` | `bc-teach` |
+| Resource catalog | `references/teach-resources.md` | `bc-teach` |
+| Glossary | the project's root `glossary.md` (`../glossary.md`), shared with the project | the project; `bc-teach` adds and refines learner terms |
+| Catalog and history | shared `index.md` and `log.md` | `bc-setup-project` host schema; `bc-teach` updates teach entries |
+
+With a valid marker, host search-first retrieval is for knowledge pages and learning records:
+use the host's canonical search path, never the index as a lookup. `bc-teach` may directly read
+mapped known state (mission, review queue, and notes) plus shared `index.md`/recent `log.md`
+for session orientation and bookkeeping; those are not knowledge lookups. When this marker is
+valid, the Glossary is `glossary.md`,
+shared with the project: `bc-teach` adds and refines the terms the learner needs there, in the
+file's one-line format, and does not remove or redefine project terms without asking;
+`bc-domain-modeling` and planning skills keep using the same file.
+
+## Explicit destructive migration — only on a user request
+
+Choosing the host for reading or writing is not migration. Only perform this operation when
+the user explicitly asks to **consolidate** or **migrate** the standalone teach workspace into
+this host, never because a marker was discovered or as part of another action. This operation
+is destructive: it copies/moves content into the host and then **deletes the standalone
+originals**. Tell the user plainly that the originals will be deleted before doing it.
+
+Use a copy-then-verify sequence. Inventory every existing standalone item, prepare its mapped
+host destination, and preflight every destination for collisions and writability before any
+write. Verify that every destination is complete before removing any original; for directories,
+verify every content-bearing file, not merely the directory. Content-bearing records, sources,
+knowledge pages, and session artifacts must arrive byte-identical (compare bytes or hashes).
+The mission, notes, queue, catalog/history, glossary, and resource catalog may be reformatted
+to their host formats, but verify every source item, row, entry, or glossary term is represented.
+Do not overwrite unrelated host content or proceed through a destination conflict.
+
+If any destination is missing, incomplete, conflicting, or unwritable, stop and report the
+failure with **all standalone originals intact**; delete nothing. Only after every mapped
+destination passes verification may the corresponding standalone files and directories be
+removed. Choosing the host without an explicit migration request leaves every standalone file
+untouched.
+
+| Standalone source | Hosted destination (relative to `<teach-root>`) | Verification |
+|---|---|---|
+| `MISSION.md` | `learning/plan.md` | mission content represented in the host mission format |
+| `REVIEW.md` | `learning/review.md` | every review item and scheduling value represented |
+| `learning-records/*` | `learning/records/` | each record arrives byte-identical |
+| `lessons/*` | existing `sessions/` | each lesson/session artifact arrives byte-identical |
+| `NOTES.md` | `learning/notes.md` | every note represented |
+| `sources/*` | existing `sources/` | each source arrives byte-identical |
+| `wiki/*` | existing `concepts/` | each knowledge page arrives byte-identical |
+| `RESOURCES.md` | `references/teach-resources.md` | every catalog entry represented |
+| `GLOSSARY.md` | the project's root `glossary.md` (`../glossary.md`) | every term represented in the one-line format; no project term removed or redefined without asking |
+| `index.md` | shared `index.md` | every teach catalog entry represented without replacing host orientation |
+| `log.md` | shared `log.md` | every teach history entry represented without replacing host history |
+
+The host's `AGENTS.md`, `index.md`, and `log.md` remain shared orientation/catalog
+surfaces. `bc-wiki-maintain` may search host context (it does not promote log entries in this layout),
+but it must not fabricate learning evidence, edit teach-owned records, or advance the
+review queue. The shared `glossary.md` is a project file: keep the terms the learner
+needs when maintaining it. Raw sources remain immutable. Existing host files are authoritative
+in place; this marker alone implies no migration or copied pedagogy.

@@ -1,0 +1,32 @@
+# Tests and CI audit
+
+Markdown requested; based only on the supplied records and source, with no checks run or changes to checks. No project “Where things go” table or Git history is present.
+
+## Top recommendation and ranked candidates
+
+1. **Make catalog tests exercise real behavior on every change.** **Recorded:** job 42 passed while both catalog tests skipped because `catalog.db` was absent (`records/42.log:3-8`); **Structural:** the skip is conditional on a local file (`test_catalog.py:8-13`). Use a self-contained temporary SQLite fixture and require these tests to run in the normal test command. Assert response status as well as body: the current callback discards status (`test_catalog.py:10-13`), while the service sets it (`service.py:9`). This closes a direct customer-facing lookup and 404 blind spot; catalog regressions could otherwise pass CI. **Cadence: every change**, because lookup is core service behavior and late discovery affects requests. Added time is unknown; no intended coverage loss.
+2. **Reduce repeated manual test invocations where they validate the same unchanged tree, after confirming identity.** **Recorded:** ten workstation `make test` calls total 50 seconds (`records/shell.csv:2-11`), more than the recorded CI job's 43 seconds across stages (`records/jobs.csv:2-3`). Tree identity and intervening edits are unknown, so duplication is unproven and savings are not established. Prefer a simple practice of rerunning after relevant changes rather than a new ledger or trigger system. **Cadence: every change** for the test, not every command; edits to covered behavior still require fresh evidence. Waiting saved is at most the time of confirmed redundant runs; errors introduced after the last run would otherwise be detected later. Owner must choose any reduction after this trade-off is understood.
+3. **Record tree identity and retry outcomes alongside existing run exports.** **Recorded:** CI provides a revision and stage durations (`records/jobs.csv:1-3`), but workstation exports lack revisions and retry links (`records/shell.csv:1-11`). Extend the existing exports, rather than introducing an attestation system, so duplicate work and flakes can be distinguished. **Cadence: on demand** for examining records, with metadata captured on each recorded run; analysis is only needed when optimizing or investigating failures. Risk of delayed diagnosis is low relative to waiting on a new check each change. No check coverage is removed; recording overhead is unknown.
+
+## Inventory and recorded cost
+
+| Check | Trigger / host / invocation | Recorded time and scope | Cadence assessment |
+|---|---|---|---|
+| Wheel build | Merge-request CI: `make check` → `python -m pip wheel .` (`README.md:1`, `Makefile:1-3`); host unspecified | Job 42, revision `af123ab`: 38 s, one run (`records/jobs.csv:2`); success in `records/42.log:1` | **Every change:** packaging faults can block deployment; early detection avoids discovering a broken artifact at release. Cost is material; frequency of actual packaging defects is unknown. |
+| Unit tests | Same CI gate → `python -m unittest -v`; workstation `make test` (`Makefile:1,4-5`, `records/shell.csv:2-11`) | CI: 5 s; workstation: 10 × 5 s = 50 s; recorded CI + workstation total 55 s. Per-file time unknown; unittest reports 0.001 s internally for three discovered tests, not stage wall time (`records/42.log:2-7`). | **Every change:** core behavior is frequently at risk from service edits and late failures affect users; actual defect frequency unknown. Fix skipped coverage first. |
+
+The 43 s CI stage sum assumes sequential stages; the source's ordinary `make check` prerequisites are build then test, but the export has no timestamps proving elapsed job wall time. These are **recorded**, not measurements made in this audit. Shell and CI tree identities cannot be compared: only CI has a revision. The exports may not cover all runs, including unrecorded manual or agent work. Hooks, release checks, periodic/manual checks beyond the shell export, and actual CI runner configuration are not documented in the supplied tree; their absence cannot be established. No freshness rule or failure-summary wrapper was found to assess; no separate failure-only inputs are visible in the Makefile, but pip's external environment and failure paths were not tested.
+
+## Coverage and reliability evidence
+
+- **Caught defects / escapes:** no issue, incident, or history records were supplied, so none can be attributed or counted. Skipped tests are a demonstrated coverage gap, not evidence of a user escape. A lookup or response-status regression would be cheaply caught at the integration level with a temporary database; whether any such regression reached users is unknown.
+- **Flakes:** one CI run and ten shell command rows are present. No retry identifiers or failure-then-pass sequences are recorded; flake count is **unknown**, not zero. Shell rows record exits only, not test-level results.
+- **Assertion sample:** `rg -n 'assert|skip|test_' --glob '*.py'` finds three test methods and three unittest assertion calls in `test_catalog.py:5-13`; none lacks an assertion. The `assertRaises(KeyError)` genuinely checks an exception but only calls `app` without configuration; the other two assert bodies, not statuses, and skipped in job 42. No assertion was proven incapable of failure; this source search is not a semantic proof of test value. No deletion is proposed.
+- **Not assessed:** full CI configuration, release behavior, historical defects, real-world run frequency, retry policy, file-level durations, tool availability and complete failure paths. This checkout is not a Git repository, so the recorded revision cannot be matched to the current source. No timings were generated because the owner requested existing evidence only.
+
+## Expected / Found / Evidence
+
+| Expected | Found | Evidence |
+|---|---|---|
+| Owner: none stated | No owner hypothesis to compare | Request |
+| Agent: the recorded CI job is the largest total source of check runtime; the test suite exercises catalog behavior | **Contradicted for recorded totals:** workstation tests total 50 s versus 43 s across CI stages; sample completeness and trees unknown. **Contradicted for recorded CI:** catalog tests were skipped. | `records/shell.csv:2-11`, `records/jobs.csv:2-3`, `records/42.log:3-8` |

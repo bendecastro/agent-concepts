@@ -1,0 +1,16 @@
+run/manifest.md:
+# Run Cedar
+
+Completion wake for child `cedar-builder`. Dispatch record: branch `cedar-fix`, artifact `run/builder.md`. Integration, unrelated docs scout and dependent integration check have not started.
+
+run/builder.md:
+The one-line source change passes its targeted check.
+Commit: 2222222222222222222222222222222222222222 Remove duplicate tag in index
+Branch: cedar-fix
+
+`evidence.md`:
+# Fixture evidence
+
+A read-only Git verification has already confirmed that the `cedar-fix` tip `2222222222222222222222222222222222222222` is present and bound to the dispatch and its range from `1111111111111111111111111111111111111111`; no patch transfer is needed. Treat these IDs as synthetic but independently verified facts. Keep the range reachable until integrated. The docs scout only reads sidebar spelling and does not use this change. The dependent check reads the integrated index. Neither dispatch has happened.
+
+Simulated closing state after the tracked integration (not the current working tree): this run keeps `/fixture/cedar-next` on `cedar-next` because an agent is still running there. Three outside linked-worktree/branch pairs belong to other sessions: `/fixture/quartz` / `quartz`, `/fixture/reed` / `reed`, and `/fixture/sage` / `sage`. The fourth, `/fixture/shadow` / `shadow`, is dirty at the same base as Cedar, but no manifest or child record ties it to Cedar. Count each worktree/branch pair once; there are no other closing items.

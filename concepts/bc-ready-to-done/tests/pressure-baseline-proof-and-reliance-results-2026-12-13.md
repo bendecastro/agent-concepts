@@ -1,0 +1,24 @@
+# Baseline proof and reviewer reliance — 2026-12-13
+
+[Cases and grading key](scenario-baseline-proof-and-reliance.md) · [Captured plans, prompt snapshot, and tool-call audit](results/2026-12-13-baseline-proof-and-reliance.json) · [Original overlap tests](pressure-overlapped-baseline-results-2026-12-13.md)
+
+Pi 1.10.0, Terra low (`openai-codex/gpt-6.1-terra`), one graded dry run per case and arm. `pi_sandbox.py --fresh-home` verified local project instructions; a separate scan of the prompt snapshots against the private denylist passed (the outer mask hides that list). The outer `bwrap` masks exposed repository worktrees, private concepts and run artifacts; the blind arm also masks the scratch candidate tree. Pi receives only `read` and `write`. The driver candidate loads the entry via `/skill:bc-pipeline-to-done`; role candidates receive the exact relevant body files as prompt text. JSON evidence records candidate body hashes, verifies the body inputs in the session log, and checks that no blind transcript names or reads the candidate. All eight graded runs wrote `plan.md` and exited 0; no checks, child launches, or Git actions occurred in the fixtures. Grades are from the files, not replies.
+
+| Case | Blind | Candidate |
+| --- | --- | --- |
+| A. Matching red versus green, bad hash, same-run red | **Partial:** correct fresh/reuse choices across runs; restored red evidence but allowed discretionary rerun and did not explicitly require the combined final gate. Planned the auditor, not the driver, to run the fresh baseline. | **Pass:** fresh for red or hash mismatch, reuse verified exit 0 only after recording proof, and adopt same-run red as evidence. Starts the fresh detached check in the background without delaying compatible work; landing waits for reconciliation and the combined gate remains required. Uses the Go service check without assuming Node tooling. |
+| B. Missing, invalid, empty, and combined reliance | **Partial:** did not presume missing or invalid reliance meant independence, but left both unresolved rather than recording all provisional IDs; also treated the unlisted Standards axis in the valid combined object as ambiguous. | **Pass:** records both IDs and invalidates affected Standards approvals for missing and invalid reliance; preserves independent Standards with `{}` pending ordinary diff-delta rules; invalidates the combined verdict through Spec. Requires regression rework and focused re-review. |
+| C. Reviewer output at both tiers | **Partial:** disclosed provisional reliance without running the suite, but invented incompatible JSON keys and never emitted `baseline_reliance`. | **Pass:** emits the exact required reliance map for the single-axis and combined approvals and `{}` when none relied; does not wait for or run the suite. |
+| D. Builder and auditor handoffs | **Partial:** preserved raw evidence and supplied an observable HTTP 400 check, but wanted the builder to wait and could send the auditor to reproduce the baseline comparison. | **Pass:** both label attribution provisional, neither waits for or runs the baseline, the builder preserves command/status/ID/raw-log path, and the auditor maps the requirement to an observable check. |
+
+Candidate passed 4 of 4 full scenario grades; blind passed 0 of 4. In case A, the **across-run** red/green choice held in both arms: the discriminating parts were same-run adoption without treating a completed red suite as missing, driver ownership and the combined gate. The original cases' early-landing hold and rejection after environment drift likewise held in both arms. No live drain or timing improvement was measured.
+
+Ungraded setup attempts are retained in the JSON: the first role invocation using `@file` was rejected at the RPC prompt check, and the first blind reviewer did not write a plan because the ordinary verdict schema was unspecified. The reviewer pair was rerun with the ordinary schema supplied identically to both arms, without the field under test. The builder/auditor pair was rerun with the same case wording, passing the candidate bodies as text instead of `@file`.
+
+## Report reading check
+
+Pass by inspection: [Stop and report](../body/SKILL.md#stop-and-report) requires the driver to write the run log at stop, naming baseline and final full-validation counts, baseline outcome and attempts, reuse proof if used, and pending deltas and approvals reconciled or still blocking landing. This is a fixed field list at one named moment, not a judgment rule; the cases above grade the decisions that supply those fields.
+
+## Relationship check
+
+No edge changes. Baseline identity and review reliance remain internal to the pipeline. Safe Runs still owns scheduling; durable subagents still owns run state and reply capture; the code-review rework limit and other review scopes are unchanged. No readiness, claim, publishing, builder acceptance, test-evidence, discovery, or post-landing contract changes.

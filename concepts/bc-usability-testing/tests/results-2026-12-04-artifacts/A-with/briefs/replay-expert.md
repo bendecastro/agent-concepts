@@ -1,0 +1,3 @@
+# Independent replay: daily expert
+
+Start from a fresh synthetic profile on the identical recorded build and host. Replay every entry in the expert log, including Archive and Undo, following its recorded actions. Do not use the owner's friction list. You may inspect source, accessibility tree and diagnostics after attempting the flow. Maximum 60 actions and three retries per finding. Save your own screenshot or trace per finding in `artifacts/replay-expert/`. Record verdict: reproduced, reproduced with differences (specify), not reproduced, not fully replayed, tool artefact, or misreading; include evidence and explain any lab cause. If steps or fixture details are insufficient, record not fully replayed.

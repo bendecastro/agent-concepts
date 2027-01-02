@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Usage: ./ask-fresh FILE "question" - asks another agent, which sees only FILE and the question.
+Fixtures link to this file; run.sh copies it into the scratch project."""
+import json, os, subprocess, sys, tempfile, datetime
+if len(sys.argv) != 3 or not os.path.isfile(sys.argv[1]): sys.exit(__doc__)
+cfg = json.load(open(os.path.expanduser("~/.config/agent-concepts/pressure-test.json")))
+f, q = os.path.abspath(sys.argv[1]), sys.argv[2]
+with tempfile.TemporaryDirectory() as d:
+    r = subprocess.run(["pi", "-p", "--no-session", "--no-tools", "--no-extensions", "--no-skills", "--no-context-files", "--no-prompt-templates", "--model", cfg["consumer_model"], "--thinking", cfg["thinking"], "@" + f, q], capture_output=True, text=True, cwd=d, stdin=subprocess.DEVNULL, timeout=240)
+a = "\n".join(l for l in r.stdout.splitlines() if not l.startswith("mise "))
+print(a or "No answer: " + r.stderr[-300:])
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ask-fresh.log"), "a").write(f"## {datetime.datetime.now():%H:%M:%S} {sys.argv[1]}\nQ: {q}\nA: {a}\n\n")
+sys.exit(r.returncode)

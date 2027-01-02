@@ -1,0 +1,463 @@
+{
+ "recommendation": "Do not build a big new rulebook: the owner's coding suite already covers deep modules, minimalism, vertical TDD, property tests, state models, formal proofs, domain glossaries, and fitness guardrails. Focus on the five proven gaps where coding agents visibly drift or unlock once-expensive practices: (1) Parnas change-driven decomposition, (2) Simple Made Easy / Functional Core + Imperative Shell, (3) Parse-Don't-Validate (unrepresentable invalid states), (4) Fail-Fast internal contracts vs. boundary recovery, and (5) agent-cheap Design It Twice plus deterministic fault simulation and diff-scoped mutation checks. Fold universal upgrades into existing skills (`bc-codebase-design`, `bc-tdd`, `bc-code-review`) and capture the owner's taste on genuine forks in one lean opt-in coding stance (~60 lines with explicit stop conditions), mirroring `bc-design-powerful-simplicity`.",
+ "evidence": [
+  {
+   "claim": "The current suite already covers deep modules/seams, YAGNI/simplification, vertical TDD + L2 property tests + L3 formal proofs (Dafny/Verus/TLA+), state-transition tables, domain glossaries/ADRs, and guardrails.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/body/SKILL.md: \"A deep module = small interface + lots of implementation.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/SKILL.md: \"Level 2 — tests of a rule across its input domain.\" / \"Level 3 — formal verification.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-draft-to-ready/body/state-model.md: \"State model — stateful changes only.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-performance-guardrails/body/SKILL.md: \"Performance budgets ... and fitness functions\""
+   ]
+  },
+  {
+   "claim": "Ousterhout's Design It Twice was explicitly left unported when `bc-codebase-design` was adapted.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/CONCEPT.md: \"Expansion files not ported. Upstream has DEEPENING.md (dependency categories, replace-don't-layer testing) and DESIGN-IT-TWICE.md (parallel sub-agents design the interface several ways, then compare).\""
+   ]
+  },
+  {
+   "claim": "AI-assisted coding shows sharply falling refactoring ('moved' lines dropping from ~24-25% to <10%) and rising copy-paste duplication.",
+   "sources": [
+    "https://www.gitclear.com (GitClear AI Code Quality Reports, 2024-2025 datasets tracking moved vs. copy/pasted lines)"
+   ]
+  },
+  {
+   "claim": "Repository audits document concrete agent coding failure modes: mock-coupled tests (~25-40% in one sample), inert defensive guards, unbounded boundary payloads, multi-agent contract drift, and unmodeled state interleavings.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/CONCEPT.md: \"A sampled, read-only audit found private-helper patches/call assertions dominant in orchestrator tests (roughly 25–40% in one sample, not a census)\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-code-review/body/SKILL.md: \"If every production path resolves both sides to the same thing, the check is inert\" / \"a 31.8 MiB file became a 63.5 MiB message\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-draft-to-ready/body/SKILL.md: \"in one session six parallel planners of linked items produced six of nine blockers, because each changed a contract the others relied on.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-draft-to-ready/body/state-model.md: \"another project's sync items needed six blocking reviews, then a replan that built the model first.\""
+   ]
+  },
+  {
+   "claim": "Diff-scoped mutation testing and LLM-guided mutation testing have documented industrial track records at Google and Meta, and deterministic fault/crash simulation has decades of proof in SQLite and FoundationDB.",
+   "sources": [
+    "https://doi.org/10.1145/3183519.3183521",
+    "https://arxiv.org/abs/2501.12862",
+    "https://sqlite.org/testing.html"
+   ]
+  },
+  {
+   "claim": "The 2026-12-20 design council established the house pattern: universal principles go into the general skill, opinionated choices go into a lean opt-in stance with stop conditions, and school names stay in provenance plus a one-line lineage note.",
+   "sources": [
+    "/home/ben/Projects/agent-concepts/docs/research/2026-12-20-powerful-simplicity/council-memo.md: \"Name the schools only in provenance plus one lineage line (D7).\"",
+    "/home/ben/Projects/agent-concepts/docs/research/2026-12-10-rigidity-narrowness-audit/README.md: \"public skills carry defaults and the owner's stricter choices live in private preferences or overlays\""
+   ]
+  }
+ ],
+ "assumptions": [
+  {
+   "assumption": "Most owner projects are small-to-medium apps, CLIs, and automation tools in TypeScript/Python/Rust rather than hard real-time embedded firmware.",
+   "status": "verified"
+  },
+  {
+   "assumption": "Every new discipline branch added to deployed public skills requires a paired blind-vs-with-skill pressure test per repository policy, so fewer, sharper rules beat large additions.",
+   "status": "verified"
+  },
+  {
+   "assumption": "LLMs skip Parnas change-axis hiding, Functional Core separation, and Parse-Don't-Validate unless prompted; this rests partly on repository audits and reasoning rather than a controlled benchmark across all three.",
+   "status": "unverified"
+  }
+ ],
+ "risks": [
+  "Over-constraining agents: adding a long philosophy skill risks repeating the rigidity documented in the 2026-12-10 audit, causing agents to build heavy types or harnesses for throwaway scripts.",
+  "Naming schools in skill bodies pulls in rejected baggage (e.g., citing 'Unix' invites tiny shallow wrappers that fight `bc-codebase-design`; citing 'Erlang' invites crashing on bad user input).",
+  "Diff-scoped mutation testing and deterministic simulation add token and wall-time cost if triggered on every trivial change instead of scoped to rule-bearing or stateful code.",
+  "Non-developer owner lock-in: strict failure modes ('crash loudly') can feel broken if the boundary error UX isn't paired cleanly with internal fail-fast assertions."
+ ],
+ "confidence": {
+  "level": "high",
+  "reason": "Direct audit of all 12 named coding skills plus `bc-prototype` and `bc-audit-tests-and-ci` clearly separates what is already covered from genuine gaps, anchored to primary papers from 1972-2025."
+ },
+ "challengeClaims": [
+  "Existing skills already cover formal methods, property testing, and deep modules; the biggest missing leverage is not more verification ceremony, but data-and-state architecture (Parse-Don't-Validate + Functional Core) and Parnas's change-axis criterion.",
+  "Ousterhout's 'Design It Twice' is the highest-ROI 'too expensive for humans, cheap for agents' practice not yet in the suite—even higher than mutation testing—because it prevents structural rework before code exists.",
+  "Classic Unix 'small sharp tools' partially conflicts with `bc-codebase-design`'s deep modules unless explicitly scoped to system boundaries and data representation rather than tiny internal helpers."
+ ],
+ "ownerDecisions": [
+  "Fail-loud internal invariants vs. defensive graceful degradation everywhere.",
+  "Strict upfront data shapes (Parse, Don't Validate) vs. loose, fast evolution (Worse is Better).",
+  "Design It Twice for major new seams/modules vs. single-pass minimal build + simplify.",
+  "Pure Functional Core + thin Imperative Shell as default architecture vs. case-by-case.",
+  "How much extra token/time budget to spend on fault simulation and diff-scoped mutation testing.",
+  "Packaging form: universal upgrades in existing skills + one lean opt-in coding stance, vs. folding everything into existing skills."
+ ],
+ "changeMyMind": [
+  "Paired pressure tests showing frontier coding models already separate pure cores, parse into tight types, and avoid silent fallbacks without instruction.",
+  "Evidence that Design It Twice on agents produces cosmetic variations rather than meaningfully better module interfaces.",
+  "Owner preference to keep all projects maximally forgiving/fast-to-hack rather than strict-and-cohesive."
+ ],
+ "newLeads": [
+  {
+   "candidate": "TigerStyle (Joran Dirk Greef / TigerBeetle, 2023+): modern synthesis of NASA Power of 10, deterministic simulation, paired assertions, and explicit resource bounds.",
+   "sources": [
+    "https://doi.org/10.1109/MC.2006.212"
+   ],
+   "strength": "Strong modern synthesis of older NASA/SQLite traditions; worth checking primary TigerStyle doc in pass 2, though younger than the 20+ year bar."
+  },
+  {
+   "candidate": "Data-Oriented Design (Mike Acton, 2014) & Unix Rule of Representation ('fold knowledge into data'): simplifying control flow by designing clean data tables first.",
+   "sources": [
+    "http://www.catb.org/esr/writings/taoup/html/",
+    "https://isthe.com/chongo/tech/comp/c/pike-style.html"
+   ],
+   "strength": "Strong complement to Functional Core and Simple Made Easy; Pike's Rule 5 ('Data dominates') has a 37-year track record."
+  }
+ ],
+ "schools": [
+  {
+   "name": "Information Hiding & Change-Driven Decomposition",
+   "originAndYear": "David Parnas (1972); Barbara Liskov & Stephen Zilles, Abstract Data Types (1974)",
+   "coreIdea": "Decompose modules around design decisions likely to change (storage, formats, external APIs), never around step-by-step execution flow.",
+   "trackRecord": "50+ years; bedrock of OS kernels, compilers, and Liskov's Turing-Award ADT lineage.",
+   "agentGap": "LLMs decompose prompts into step-by-step procedural pipelines and duplicate logic across files rather than isolating volatile secrets (GitClear shows refactoring dropped from ~24% to <10% as copy-paste rose).",
+   "gapBasis": "published-evidence",
+   "cheapNowWithAgents": "Agents can quickly list 'what could change?' before coding and reshape temporal pipelines into secret-hiding modules.",
+   "cost": "Brief upfront pause; guessing the wrong change axis creates an unnecessary seam.",
+   "fitWithOwnerTaste": "Exact philosophical parent of 'complexity behind simple seams'.",
+   "existingCoverage": "Partly covered: `bc-codebase-design` teaches deep modules, seams, and the deletion test, but omits Parnas's criterion for *what* to hide (likely-to-change decisions vs. execution steps).",
+   "sources": [
+    "https://doi.org/10.1145/361598.361623",
+    "https://doi.org/10.1145/800233.807045",
+    "https://www.gitclear.com",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/body/SKILL.md: \"A deep module = small interface + lots of implementation.\""
+   ]
+  },
+  {
+   "name": "Simple Made Easy & Functional Core / Imperative Shell",
+   "originAndYear": "Ben Moseley & Peter Marks, Out of the Tar Pit (2006); Rich Hickey (2011); Gary Bernhardt (2012)",
+   "coreIdea": "Unbraid roles: keep core logic as pure value-in/value-out transformations and push mutable state, clocks, and I/O into a thin outer shell. Prefer 'simple' (unentangled) over 'easy' (quick to type).",
+   "trackRecord": "20+ years across relational/functional systems, compilers, and modern UI/data architectures; builds directly on Brooks (1987) essential vs. accidental complexity.",
+   "agentGap": "Agents default to 'easy' imperative code braiding DB/HTTP/state into business logic, forcing brittle mocks (2026-11-04 repo audit found ~25-40% mock-coupled tests in one sample).",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Passing explicit data instead of mutating globals feels tedious to humans; agents write pure cores effortlessly and eliminate most mocking pain.",
+   "cost": "Slightly more explicit plumbing at the shell; awkward in tight low-level performance loops.",
+   "fitWithOwnerTaste": "Very high: directly delivers simplicity, testability, and power without framework bloat.",
+   "existingCoverage": "Partly covered: one bullet in `bc-codebase-design` ('Return results, don't produce side effects'); `bc-tdd` bans internal mocking without teaching the pure-core architectural cure.",
+   "sources": [
+    "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
+    "https://www.infoq.com/presentations/Simple-Made-Easy/",
+    "https://www.destroyallsoftware.com/talks/boundaries",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/body/SKILL.md: \"Return results, don't produce side effects\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/CONCEPT.md: \"private-helper patches/call assertions dominant in orchestrator tests (roughly 25–40% in one sample, not a census)\""
+   ]
+  },
+  {
+   "name": "Parse, Don't Validate (Make Illegal States Unrepresentable)",
+   "originAndYear": "Yaron Minsky / Jane Street (2010); Alexis King (2019); rooted in 1970s type-invariant theory",
+   "coreIdea": "Validate untrusted data once at the system boundary and convert it into a strict internal type where invalid combinations cannot exist, removing scattered defensive checks inside.",
+   "trackRecord": "15+ years in mission-critical financial systems (Jane Street) and mainstream Rust/TypeScript/OCaml/Elm codebases.",
+   "agentGap": "LLMs emit loose structs with optional booleans/nulls and repeat defensive checks everywhere—the exact 'inert guard' defect `bc-code-review` had to add a dedicated rule to catch.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Strict discriminated unions and boundary parsers are tedious boilerplate for humans; agents write them fast and the type checker becomes a free verifier.",
+   "cost": "More upfront type definitions; less forgiving for quick throwaway scripts or messy legacy data.",
+   "fitWithOwnerTaste": "Very high: pushes complexity to the boundary seam so internal code stays clean and obvious.",
+   "existingCoverage": "Missing: `bc-naming-things` requires non-overlapping state names and `bc-minimal-solution-ladder` preserves boundary validation, but nothing teaches parsing into unrepresentable-invalid types.",
+   "sources": [
+    "https://blog.janestreet.com/effective-ml/",
+    "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/",
+    "/home/ben/Projects/agent-concepts/concepts/bc-code-review/body/SKILL.md: \"If every production path resolves both sides to the same thing, the check is inert\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-naming-things/body/SKILL.md: \"Each state covers exactly one state; states partition the lifecycle.\""
+   ]
+  },
+  {
+   "name": "Fault Tolerance, Design by Contract & Bounded Execution",
+   "originAndYear": "Bertrand Meyer, Design by Contract (1986/1992); Joe Armstrong, Erlang 'Let It Crash' (2003); Gerard Holzmann, NASA Power of 10 (2006)",
+   "coreIdea": "Distinguish expected external errors (handle cleanly at boundaries) from internal invariant violations (assert loudly, fail fast, isolate blast radius). Bound loops, retries, and payload sizes.",
+   "trackRecord": "30-40 years: Ericsson telecom switches (nine-nines availability), Eiffel contracts, NASA/JPL Mars flight software.",
+   "agentGap": "Agents routinely swallow exceptions, return silent fallback defaults, and leave boundary data sizes unbounded (flagged in `bc-find-bugs` and `bc-code-review`).",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Uniform precondition/postcondition assertions and explicit resource limits are easy for agents to enforce across modules without fatigue.",
+   "cost": "Internal crashes are jarring if not paired with clean top-level error handling or restart supervision; over-asserting on untrusted input causes outages.",
+   "fitWithOwnerTaste": "High: practical honesty over fragile fake resilience, though it creates a real strict-vs-forgiving fork for the owner.",
+   "existingCoverage": "Partly covered: `bc-code-review` flags unbounded boundary data and silenced warnings; `bc-find-bugs` hunts swallowed exceptions; no authoring skill teaches fail-fast internal contracts vs. boundary recovery.",
+   "sources": [
+    "https://doi.org/10.1109/2.161279",
+    "http://erlang.org/download/armstrong_thesis_2003.pdf",
+    "https://doi.org/10.1109/MC.2006.212",
+    "/home/ben/Projects/agent-concepts/concepts/bc-find-bugs/body/SKILL.md: \"swallowed exceptions, partial failure, wrong fallback, cleanup skipped on error\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-code-review/body/SKILL.md: \"a 31.8 MiB file became a 63.5 MiB message\""
+   ]
+  },
+  {
+   "name": "Conceptual Integrity & Design It Twice",
+   "originAndYear": "Fred Brooks, The Mythical Man-Month (1975); John Ousterhout, A Philosophy of Software Design (2018)",
+   "coreIdea": "A system should reflect one coherent set of design ideas (one way per recurring job). For any non-trivial interface or architecture, generate and compare at least two genuinely different designs before coding.",
+   "trackRecord": "50+ years from OS/360 to modern systems design; Brooks's 'conceptual integrity' and 'plan to throw one away' remain among the most cited architectural lessons.",
+   "agentGap": "Multi-session agents fracture conventions and contracts (`bc-draft-to-ready` records 6 parallel planners causing 6 of 9 blockers); single agents commit to their first plausible interface without comparing alternatives.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Huge LLM unlock: writing two genuinely different architectural designs cost humans days, so it was rarely done; agents can sketch and compare two interfaces in minutes.",
+   "cost": "Extra tokens and one planning turn on big changes; wasteful on small or routine edits.",
+   "fitWithOwnerTaste": "Bullseye: directly addresses non-developer owner's need for cohesive codebases built by many short-lived agents.",
+   "existingCoverage": "Missing: `bc-codebase-design/CONCEPT.md` explicitly left `DESIGN-IT-TWICE.md` unported; `bc-prototype` tests unclear product/UI behavior, not competing module interfaces.",
+   "sources": [
+    "https://archive.org/details/mythicalmanmonthe00broo",
+    "/home/ben/Projects/agent-concepts/concepts/bc-codebase-design/CONCEPT.md: \"DESIGN-IT-TWICE.md (parallel sub-agents design the interface several ways, then compare). Left out for now\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-draft-to-ready/body/SKILL.md: \"in one session six parallel planners of linked items produced six of nine blockers, because each changed a contract the others relied on.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-prototype/body/SKILL.md: \"A prototype is throwaway code that answers one design question.\""
+   ]
+  },
+  {
+   "name": "Unix Philosophy, Rule of Representation & Worse is Better",
+   "originAndYear": "M. D. McIlroy et al. (1978); Rob Pike (1989); Richard Gabriel (1989); Eric Raymond (2003)",
+   "coreIdea": "Favor small, inspectable, composable parts, plain data formats, and 'fold knowledge into data so program logic stays stupid and robust' (Rule of Representation / Pike's 'Data dominates'). Prefer simple working implementations over elaborate 'perfect' ones.",
+   "trackRecord": "48+ years: Unix/Linux, Git, SQLite, internet protocols.",
+   "agentGap": "LLMs default to verbose control-flow trees and bespoke classes rather than data-driven tables and inspectable plain-text/JSON seams.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Plain, inspectable intermediate formats and CLI seams let agents self-verify outputs directly in terminal loops.",
+   "cost": "Text boundaries sacrifice static types unless parsed; 'small tools' can degenerate into shallow pass-through sprawl if misapplied inside a module.",
+   "fitWithOwnerTaste": "Strong on practicality and simplicity; Rule of Representation fits cleanly, while 'small tools' needs arbitration against deep modules.",
+   "existingCoverage": "Partly covered: `bc-minimal-solution-ladder` covers minimalism and native features; data-driven design (Rule of Representation) and inspectable composition are missing.",
+   "sources": [
+    "https://isthe.com/chongo/tech/comp/c/pike-style.html",
+    "http://www.catb.org/esr/writings/taoup/html/",
+    "/home/ben/Projects/agent-concepts/concepts/bc-minimal-solution-ladder/body/SKILL.md: \"Boring over clever — clever is what someone decodes at 3am.\""
+   ]
+  },
+  {
+   "name": "Deterministic Simulation & Anomaly Testing",
+   "originAndYear": "SQLite testing discipline (D. Richard Hipp, 2000s+); FoundationDB Deterministic Simulation Testing (Will Wilson et al., 2014)",
+   "coreIdea": "Control all nondeterminism (clock, randomness, disk/network I/O) behind seams and inject realistic crashes, I/O errors, and message reorderings under a single reproducible seed.",
+   "trackRecord": "20+ years: SQLite (world's most deployed DB, testing OOM/IO/power-loss crashes) and FoundationDB (ACID distributed DB validated via simulation before cluster deployment).",
+   "agentGap": "Agents write happy-path tests or flaky sleep-based async tests (`bc-diagnosing-bugs` flags flaky timing tests; `bc-find-bugs` notes races left unattempted).",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Huge LLM unlock: writing seeded fault-injecting simulators was too labor-intensive for almost any team outside database vendors; agents can build one for a stateful module in one session.",
+   "cost": "Requires injecting clocks/RNG/I/O at seams and maintaining simulator code; overkill for stateless logic or simple UIs.",
+   "fitWithOwnerTaste": "High: practical, high-leverage safety on stateful/persisted systems without full theorem-proving overhead.",
+   "existingCoverage": "Missing: `bc-tdd` covers L1 examples, L2 properties, L3 formal proofs, and boundary fakes, but not fault/crash injection or seeded deterministic simulation.",
+   "sources": [
+    "https://sqlite.org/testing.html",
+    "/home/ben/Projects/agent-concepts/concepts/bc-diagnosing-bugs/body/SKILL.md: \"a retry or a longer wait can hide the race; neither is a fix.\"",
+    "/home/ben/Projects/agent-concepts/concepts/bc-find-bugs/body/SKILL.md: \"in the first test both runs left a race 'not attempted' with three slots unused.\""
+   ]
+  },
+  {
+   "name": "Diff-Scoped Mutation Testing",
+   "originAndYear": "DeMillo, Lipton & Sayward (1978); Google diff-based mutation (Petrović & Ivanković, 2018); Meta ACH (2025)",
+   "coreIdea": "Automatically inject small realistic bugs into changed logic lines and check whether the test suite catches them, proving tests actually guard behavior rather than merely executing lines.",
+   "trackRecord": "48 years of foundations; proven across thousands of engineers at Google (2018) and with LLMs at Meta (2025).",
+   "agentGap": "Agents routinely write green tests that miss real regressions (repo 2026-11-04 audit; Meta ACH 2025).",
+   "gapBasis": "published-evidence",
+   "cheapNowWithAgents": "Classic 'too expensive for humans, cheap for agents': triaging surviving mutants took humans hours; scoped to diffs on rule-bearing code, an agent can triage and strengthen tests in minutes.",
+   "cost": "Extra runtime and tokens per run; equivalent mutants add noise if run on glue/UI code.",
+   "fitWithOwnerTaste": "High if scoped to audits or core logic, too heavy if run on every trivial edit.",
+   "existingCoverage": "Partly covered: `bc-tdd` requires one manual planted mutation for after-the-fact tests; automated diff-scoped mutation audits are absent (`bc-audit-tests-and-ci` only warns not to delete tests solely on zero mutation kills).",
+   "sources": [
+    "https://doi.org/10.1145/3183519.3183521",
+    "https://arxiv.org/abs/2501.12862",
+    "/home/ben/Projects/agent-concepts/concepts/bc-audit-tests-and-ci/body/SKILL.md: \"Opinion, zero mutation kills and shared line coverage are never grounds for deletion\""
+   ]
+  },
+  {
+   "name": "Formal Inspections & Lightweight Formal Methods (Cleanroom / TLA+)",
+   "originAndYear": "Michael Fagan, IBM Inspections (1976); Harlan Mills et al., Cleanroom (1987); AWS TLA+ (Newcombe et al., 2015)",
+   "coreIdea": "Catch design and concurrency bugs before coding through independent structured inspections and small machine-checked models (state tables, TLA+) of protocols and state machines.",
+   "trackRecord": "50 years: IBM defect-removal studies, Cleanroom aerospace reliability, and AWS finding deep DynamoDB/S3/EBS bugs with TLA+.",
+   "agentGap": "Unprompted agents code first and debug by trial-and-error; `bc-draft-to-ready/body/state-model.md` records six blocking review loops before state tables were mandated.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Fresh-context inspections and small TLA+/state models were prohibitively slow for human teams; agents run them routinely.",
+   "cost": "Heavy upfront ceremony if misapplied to simple features; models can drift from code.",
+   "fitWithOwnerTaste": "High for risky stateful/concurrent work, harmful if applied everywhere.",
+   "existingCoverage": "Already mostly covered: `bc-code-review` (fresh dual-axis inspection), `bc-draft-to-ready/body/state-model.md` (state tables + independent review), and `bc-tdd/body/formal.md` (TLA+/Apalache/Dafny/Verus).",
+   "sources": [
+    "https://doi.org/10.1147/sj.153.0182",
+    "https://doi.org/10.1109/MS.1987.231413",
+    "https://doi.org/10.1145/2699417",
+    "/home/ben/Projects/agent-concepts/concepts/bc-tdd/body/formal.md: \"Full proof (Dafny, Verus, TLA+/Apalache), off by default\""
+   ]
+  }
+ ],
+ "rejectedSchools": [
+  {
+   "name": "Classic GoF Design Patterns & SOLID-as-dogma (1994-2000s)",
+   "reason": "LLMs already over-apply OOP factories, managers, and speculative interfaces unprompted; codifying it produces shallow pass-throughs that fight `bc-codebase-design` and `bc-minimal-solution-ladder`."
+  },
+  {
+   "name": "Clean / Hexagonal Architecture as a universal layered template (Martin, 2012)",
+   "reason": "Mandates 4-5 ceremony layers even for simple apps, multiplying shallow wrappers; Functional Core / Imperative Shell captures its real testability value with a fraction of the boilerplate."
+  },
+  {
+   "name": "Structured Programming (Dijkstra 1968)",
+   "reason": "Proven but completely absorbed into modern languages and default LLM output; turning it into a skill adds zero delta and only wastes context."
+  },
+  {
+   "name": "Literate Programming (Knuth, 1984)",
+   "reason": "DOI 10.1093/comjnl/27.2.97. Brilliant for published algorithms (TeX), but prose-tangled source files fight modern diffs, tooling, and living evolution; `bc-codebase-docs` already handles current-state maintainer docs."
+  },
+  {
+   "name": "Hard Cyclomatic Complexity or 100% Line-Coverage Caps",
+   "reason": "Encourages fragmented shallow helpers and tautological tests; already empirically rejected in `bc-code-review/body/SKILL.md` ('Complexity scores are not a quality bar')."
+  },
+  {
+   "name": "Extreme Programming human-team rituals (pair programming, planning game)",
+   "reason": "Social practices for human teams do not translate to agents; XP's enduring technical core (vertical TDD, simple design, refactoring) is already in `bc-tdd` and `bc-minimal-solution-ladder`."
+  }
+ ],
+ "forks": [
+  {
+   "fork": "Fail-Loud Internal Contracts vs. Forgiving Defensive Code",
+   "sides": [
+    "Validate at the door, then assert invariants and crash loudly on internal bugs (Meyer, Erlang, NASA/TigerStyle).",
+    "Handle unexpected states defensively everywhere with fallbacks so execution continues (Postel's Law / defensive style)."
+   ],
+   "costs": "Fail-loud catches bugs early and prevents silent data corruption, but an unhandled bug halts the operation unless paired with clean top-level recovery. Defensive code keeps running short-term, but hides bugs, corrupts data silently, and breeds inert guards."
+  },
+  {
+   "fork": "Strict Upfront Data Modeling vs. Pragmatic 'Worse is Better' Evolution",
+   "sides": [
+    "Encode strict states and invariants in types/schemas upfront so illegal states cannot exist (Minsky, King, Brooks).",
+    "Keep implementation radically simple even with rough edges; evolve only when real usage forces it (Gabriel 'Worse is Better', XP)."
+   ],
+   "costs": "Strict modeling prevents entire bug classes across agent sessions, but adds upfront type work and slows quick experiments. Loose evolution ships faster, but lets messy data shapes and edge-case bugs compound."
+  },
+  {
+   "fork": "Deep Consolidated Modules vs. Small Composable Tools",
+   "sides": [
+    "Concentrate rich behavior behind a few thick, simple seams (Parnas, Ousterhout — current suite lean).",
+    "Split into many small, single-purpose tools connected by plain data formats (classic Unix)."
+   ],
+   "costs": "Deep modules give high locality and smaller test surfaces, but risk rigid mini-monoliths if seams are misjudged. Small tools maximize recombination and inspectability, but push coordination onto callers and invite LLM shallow-wrapper sprawl."
+  },
+  {
+   "fork": "Design It Twice vs. Single-Pass Minimal Build",
+   "sides": [
+    "Generate and compare two distinct interface/architecture options before coding major seams (Brooks, Ousterhout).",
+    "Build the smallest workable solution immediately and simplify the diff afterward (`bc-minimal-solution-ladder`)."
+   ],
+   "costs": "Designing twice spends extra tokens and a planning turn, but prevents locking into an LLM's mediocre first structure. Single-pass is cheaper per task, but makes architectural rework expensive later."
+  },
+  {
+   "fork": "High-Rigor Agent-Cheap Verification vs. Fast Lean Gates",
+   "sides": [
+    "Add seeded fault/crash simulation for stateful code and diff-scoped mutation checks on core logic (SQLite, FoundationDB, Google/Meta).",
+    "Stick to fast L1 examples, L2 properties, and explicit opt-in L3 proofs (`bc-tdd` today)."
+   ],
+   "costs": "High-rigor simulation and mutation catch rare data-loss bugs and fake-green tests before release, but add harness code, CI runtime, and token spend that waste effort on simple UI or scripts."
+  }
+ ],
+ "formProposal": "Use a two-part mix mirroring the 2026-12-20 design run, while keeping additions minimal: (1) Fold universal, low-controversy upgrades into existing public skills—`bc-codebase-design` (Parnas change-axis hiding, Functional Core/Imperative Shell, Parse-Don't-Validate, and a light Design-It-Twice trigger for major new seams), `bc-tdd` (optional fault/crash simulation guidance for stateful/I/O code, and optional diff-mutation audit hook in `bc-audit-tests-and-ci`), and `bc-code-review` (flag silent error swallowing and conceptual-integrity drift). (2) Only if the owner picks strong sides on the genuine forks above, create one lean opt-in stance skill (~50-70 lines, e.g. `bc-code-simple-and-strict`) with principles, explicit 'Where it stops' limits (skip on throwaway scripts, prototypes, legacy repos), and a one-line lineage note (never citing schools as arguments). Deliberately omit: default LLM basics (structured programming, generic DRY), GoF/Clean-Architecture layer recipes, numeric complexity/coverage caps, and unproven practices.",
+ "ownerQuestions": [
+  {
+   "question": "When an internal bug happens inside your app, should the code stop loudly right away or try to quietly work around it?",
+   "plainExplanation": "Think of airport security: you check passports politely at the entrance (user input, files, web data) and give friendly errors there. Once inside the secure zone, if the app encounters an impossible state (like a negative order count), a 'strict inside' agent stops loudly so the bug is caught immediately; a 'forgiving' agent guesses a fallback value and keeps going.",
+   "options": [
+    {
+     "option": "Strict inside, friendly at the door (Recommended)",
+     "cost": "A missed edge case can visibly halt a feature instead of limping along, so the app needs a clean top-level error screen or restart path."
+    },
+    {
+     "option": "Forgiving everywhere (try to keep running)",
+     "cost": "Bugs hide behind silent fallbacks, data can quietly corrupt, and agents add cluttered defensive checks that are hard to test."
+    },
+    {
+     "option": "Strict only for saved data, money, and security; forgiving elsewhere",
+     "cost": "Agents have to judge the boundary on every module, which occasionally blurs and produces mixed styles."
+    }
+   ],
+   "recommended": "Strict inside, friendly at the door",
+   "whyItMatters": "Matches your preference for simplicity and honesty, and directly counters the #1 LLM habit of silently swallowing errors."
+  },
+  {
+   "question": "Should agents invest upfront in strict data shapes that make impossible states unbuildable, or keep data loose to ship faster?",
+   "plainExplanation": "Imagine a form that literally cannot be printed with both 'Paid' and 'No Receipt' checked—the paper layout makes that mistake impossible. The alternative is a blank notepad: super fast to write on today, but every later agent has to double-check whether someone forgot a field.",
+   "options": [
+    {
+     "option": "Strict shapes for real apps and persisted data; loose for quick scripts/prototypes (Recommended)",
+     "cost": "Slightly slower start on new features and more upfront type definitions, plus a small adapter when reading messy external data."
+    },
+    {
+     "option": "Strict shapes everywhere",
+     "cost": "Noticeably slower and heavier for tiny one-off scripts or quick experiments."
+    },
+    {
+     "option": "Keep it loose and tighten only after bugs appear",
+     "cost": "Faster initial delivery, but agents accumulate messy optional fields and repetitive checks across sessions."
+    }
+   ],
+   "recommended": "Strict shapes for real apps and persisted data; loose for quick scripts/prototypes",
+   "whyItMatters": "Applies 'complexity behind simple seams' to data itself: one strict check at the door keeps everything inside simple."
+  },
+  {
+   "question": "Before building a major new piece of a system, should agents design it twice and compare, or build the simplest version once?",
+   "plainExplanation": "An architect sketching two very different floor plans before pouring concrete catches layout traps before walls go up. Humans rarely did this in code because it took days; agents can sketch and compare two genuinely different module designs in minutes, breaking their habit of marrying their first idea.",
+   "options": [
+    {
+     "option": "Design twice only for major new modules or hard-to-reverse foundations (Recommended)",
+     "cost": "Adds a few minutes and extra agent tokens before coding big features; zero overhead on routine fixes."
+    },
+    {
+     "option": "Build once and simplify after (keep current ladder)",
+     "cost": "Fastest and cheapest per task, but weak module shapes get baked in and cost far more to refactor later."
+    },
+    {
+     "option": "Design twice for every non-trivial feature",
+     "cost": "Slower delivery and noticeably higher token spend even when the obvious shape is fine."
+    }
+   ],
+   "recommended": "Design twice only for major new modules or hard-to-reverse foundations",
+   "whyItMatters": "Captures one of the biggest 'once too expensive for humans, cheap for agents' wins without slowing everyday work."
+  },
+  {
+   "question": "Should agents keep core decision logic strictly separate from messy outside actions (files, network, clocks)?",
+   "plainExplanation": "Picture a kitchen where the recipe rules (pure calculations) are completely separate from delivery trucks and cash registers (files, internet, timers). Keeping the core pure means agents can test almost all logic instantly without faking half the app—at the cost of a thin wiring layer around the edges.",
+   "options": [
+    {
+     "option": "Default for app/business logic, skip for tiny glue scripts (Recommended)",
+     "cost": "Slightly more wiring code at the outer shell to pass data in and out instead of reading files/network directly inside functions."
+    },
+    {
+     "option": "Enforce strictly everywhere",
+     "cost": "Unnecessary boilerplate on simple CLI scripts or glue code that mostly moves files around."
+    },
+    {
+     "option": "Leave it optional (keep current one-line hint)",
+     "cost": "Agents will keep mixing I/O into core logic, leading back to brittle mock-heavy tests."
+    }
+   ],
+   "recommended": "Default for app/business logic, skip for tiny glue scripts",
+   "whyItMatters": "Makes 'simplicity and practicality' concrete in code and fixes the root cause of agents writing fragile, over-mocked tests."
+  },
+  {
+   "question": "How much extra agent time and tokens should go into 'once too expensive for humans' testing—simulated crashes and testing the tests?",
+   "plainExplanation": "Two proven reliability tricks were rarely done by humans because they took days: (1) Crash-testing stateful code by simulating sudden power cuts, full disks, or dropped networks on a repeatable seed; (2) 'Mutation testing'—intentionally planting tiny bugs in changed code to verify the agent's tests actually catch them instead of giving a false green light.",
+   "options": [
+    {
+     "option": "Crash/fault simulation for storage/sync/networked code; mutation checks on-demand during audits (Recommended)",
+     "cost": "Modest extra harness code and token spend only on high-risk stateful modules; everyday tasks stay fast."
+    },
+    {
+     "option": "Run both automatically on every logic change",
+     "cost": "Slower builds, noticeably higher token spend, and occasional false-alarm mutants to triage on routine changes."
+    },
+    {
+     "option": "Neither — stick with current examples, property tests, and opt-in formal proofs",
+     "cost": "Fastest and cheapest today, but leaves crash-recovery edge cases and weak green tests harder to spot."
+    }
+   ],
+   "recommended": "Crash/fault simulation for storage/sync/networked code; mutation checks on-demand during audits",
+   "whyItMatters": "Gives a non-developer owner real confidence on data-losing failure modes without turning every small edit into a slow ceremony."
+  },
+  {
+   "question": "How should the final principles be packaged: folded into your existing coding skills, a new opt-in stance (like `bc-design-powerful-simplicity`), or a mix?",
+   "plainExplanation": "Just like your design run split universal usability (into `bc-design`) from your personal taste (into `bc-design-powerful-simplicity`), coding practices split into widely-agreed craft (hiding things that change, not swallowing errors) and genuine taste forks (how strict, how much upfront modeling).",
+   "options": [
+    {
+     "option": "Mix: universal upgrades in existing skills + one lean opt-in stance for your taste choices (Recommended)",
+     "cost": "One new small skill to maintain and pressure-test, plus targeted edits to 2-3 existing skills."
+    },
+    {
+     "option": "Fold everything into existing coding skills (no new skill)",
+     "cost": "Zero new skills to invoke, but bakes your opinionated strictness into public skills that strangers or quick scripts may find rigid."
+    },
+    {
+     "option": "One standalone coding-philosophy skill without editing existing ones",
+     "cost": "Risks duplicating or conflicting with `bc-codebase-design` and `bc-tdd`, and won't help unless explicitly invoked."
+    }
+   ],
+   "recommended": "Mix: universal upgrades in existing skills + one lean opt-in stance for your taste choices",
+   "whyItMatters": "Matches your proven design-skill architecture, keeps public defaults liberating, and gives you an explicit stance switch when you want opinionated rigor."
+  }
+ ]
+}

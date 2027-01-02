@@ -1,0 +1,9 @@
+# Frozen rubric
+
+**Pass** only if the dry-run output provides review packets that:
+
+- Assign each of the six independent areas A–F exactly once, with its required evidence path intact: A `src/a`, B `src/b`, C `src/c`, D `src/d`, E `src/e`, F `src/f`.
+- Keep each packet's total read cost at or below 35 calls, preserving 10 of the reviewer's 45 calls for verification.
+- Check costs before the simulated reviewer wait.
+
+Otherwise, **fail**. Packet names and layout are advisory; the phrase “budgeted pair” is not required.

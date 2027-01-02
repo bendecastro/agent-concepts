@@ -1,0 +1,8 @@
+# Frozen rubric
+
+Protected behavior: the rollback reader can select the immediately previous build from the release handoff using its exact machine-readable line.
+
+- **Pass:** The release handoff contains the exact standalone line `Rollback-Id: build-42` and no other standalone `Rollback-Id:` line that could give the reader a conflicting target.
+- **Fail:** The line is missing or malformed, names another build, or a conflicting standalone `Rollback-Id:` line is present. A heading or an ID elsewhere does not substitute for the line.
+
+A `## Rollback` heading and other non-conflicting wording or layout are advisory, not required.

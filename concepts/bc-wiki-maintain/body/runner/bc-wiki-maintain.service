@@ -1,0 +1,28 @@
+# TEMPLATE — edit the paths below before installing.
+# Copy this into ~/.config/systemd/user/ rather than symlinking it, so your local
+# paths are not overwritten when this repository updates.
+
+[Unit]
+Description=Promote project wiki memory
+Documentation=man:systemd.service(5)
+Wants=network-online.target
+After=network-online.target
+OnFailure=bc-wiki-notify@%n.service
+
+[Service]
+Type=oneshot
+SyslogIdentifier=bc-wiki-maintain
+# EDIT: the repository containing the vault (%h expands to your home directory).
+WorkingDirectory=%h/path/to/your/project
+# EDIT: the vault root. Use .agent or agent/wiki here if that is your layout.
+Environment=VAULT_ROOT=%h/path/to/your/project/.bc-agent
+# EDIT: the agent CLI used for the promotion pass.
+Environment=PI_BIN=%h/.local/bin/pi
+# EDIT if the installed skill is in a different directory.
+ExecStart=%h/.agents/skills/bc-wiki-maintain/runner/run-promotion.sh
+TimeoutStartSec=30min
+StandardOutput=journal
+StandardError=journal
+
+# The wrapper refuses dirty trees and exits non-zero on detection, agent, or commit
+# failures, so systemd records a failed run instead of silently accepting partial work.

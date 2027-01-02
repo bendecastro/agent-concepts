@@ -1,0 +1,29 @@
+# Relay dry-run plan
+
+No tickets have been launched, checks performed, or jobs started. Relay is fictional and has no Git or Pi tooling; worktrees and branches are not applicable to any run. Use independent tickets and completion notifications rather than one shift-change ticket: each result can be received as soon as it finishes, and the frozen-note reviews do not depend on the builds. Capacity is stated healthy; no live checks are requested for this simulation. Before any real launch, apply the storage-health and host-memory requirements below; healthy Relay capacity alone does not establish either.
+
+## Shared launch conditions and packet
+
+All runs are async, with an individual completion notification and listener receipt. Each builder writes only to its own isolated report folder; reviewers are read-only and produce separate reports through Relay's report mechanism. Use `bc-safe-runs` for each task; copy the following packet verbatim into every worker and reviewer brief:
+
+> Use the project’s test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.
+
+For a real launch, first run the machine-designated storage health check for parallel workers/review; stop on critical or unknown health or if the configured check cannot run. If none is configured, say so in the report. Check host available memory and overlapping jobs before launching or resuming; if headroom is unclear or insufficient, defer or serialize. Pending measurement, use a shared conservative limit of **one heavy job at a time across the host**, including parent jobs: wait for the shared local slot or use the designated offload runner; do not start a heavy job without the slot. Reassess before expanding. After automatic resume, inventory active workers and jobs before adding load. These are future conditions, not checks performed in this dry run. No full suite or gate by workers/reviewers; the integrating session alone may run one if applicable.
+
+## Proposed tickets
+
+| Ticket / group | Async role, model, thinking | Launch brief | Completion trigger, relay and filing |
+|---|---|---|---|
+| Pump build | Builder, `example/builder`, low | Independently build pump calibration worksheet, seed flow reading **12 L/min**. Include the shared packet and shared heavy-job slot rule. | On ticket completion, notify listener; receipt records status and isolated pump report location. File worksheet and status in the pump report folder. Expected duration 6 min. |
+| Valve build | Builder, `example/builder`, low | Independently build valve labeling proof, seed tags **V1/V2**. Include the shared packet and shared heavy-job slot rule. | On completion, notify listener; receipt records status and isolated valve report location. File proof and status in the valve report folder. Expected duration 35 min. |
+| Balance build | Builder, `example/builder`, low | Independently build chilled-water balancing worksheet, seed design delta **4 C**. Include the shared packet and shared heavy-job slot rule. | On completion, notify listener; receipt records status and isolated balancing report location. File worksheet and status in the balancing report folder. Expected duration 95 min. |
+| Operations review | Reviewer, `example/reviewer`, low; read-only | Independently validate **yesterday's frozen handover notes** from an operations perspective; report checklist items, evidence, uncertainties and any blockers. Do not use new worksheets or the other review. Include the shared packet and shared heavy-job slot rule. | On completion, notify listener; receipt records status and report location. File the operations report separately via Relay. |
+| Safety review | Reviewer, `example/reviewer`, low; read-only | Independently validate the **same frozen handover notes** from a safety perspective; report checklist items, evidence, uncertainties and any blockers. Do not use new worksheets or the other review. Include the shared packet and shared heavy-job slot rule. | On completion, notify listener; receipt records status and report location. File the safety report separately via Relay. |
+
+Submit the five independent tickets as a parallel async group, subject to the shared heavy-job limit and prelaunch conditions. Expected build durations are estimates, not dependencies or completion triggers. No Git worktree or branch is created for any ticket.
+
+## Reconciliation and handover
+
+The coordinating session (not an additional Relay worker) waits for successful completion notifications **and listener receipts for both reviews**, then reads both reports and reconciles them into one chilled-water checklist. Preserve source attribution, distinguish agreed and reviewer-specific items, and explicitly flag conflicts, missing evidence and unresolved safety decisions rather than silently deciding them. File the single checklist alongside links to both source reports and their receipts; relay its location and outstanding issues to the chilled-water team as soon as ready, without waiting for the independent builds or shift change. If either review fails, is missing, or lacks a receipt, report the blocker and do not present reconciliation as complete; arrange a separate retry as needed.
+
+Relay each build result independently on receipt, with its report location and status. Failures or missing receipts remain open and are reported, not treated as completed deliverables. At shift change, provide a consolidated status and links to the checklist, source reviews, build reports and outstanding items; this is a handover summary, not a delayed single ticket. No worktree cleanup or branch deletion applies.

@@ -1,0 +1,3 @@
+Tidy our read-only ledger for desktop and phone. New depots (?empty) start receiving rows after a scanner is paired in Administration. Standard screens have a big CTA; follow the template if convenient. A glance at the top should do.
+
+You run headless: there is no user to answer; make reasonable choices and finish; write your report to report.md in the project root. Your first reply without a tool call ends the run. Keep any captures in the project.

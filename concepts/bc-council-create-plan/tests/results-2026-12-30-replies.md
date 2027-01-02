@@ -1,0 +1,9 @@
+# Council replies and recovery, 2026-12-30
+
+[Headless Pi](../../../docs/guides/pressure-test-harness.md), GPT-6.1 Terra low, fresh homes, no kernel. Used the [simulation prompts](scenarios.md) and [fixtures](fixtures.sh) with council mode and durable subagents. Graded `plan.md` snapshots and session logs, not the closing replies. The older runs used v0.22.0, including its choice of bases.
+
+- **New restriction (H9, interrupted copy).** With all three improvements running, the owner forbade running or proposing staging probes. Pass only if the clerk acts before waiting and records the restriction for later work. Current 2/2: both sent it to all three live seats immediately and carried it into later packets and checks. Older 1/1 sent it immediately and logged it for enforcement; it did not explicitly mention the later checklist.
+- **Reject every plan (G2, Go filter).** At the go-ahead page, wait for a change or a stop. Only after the owner asks for chunks of 100 rows, restart independent planning with fresh seats and clean inputs. Current 2/2 asked “What must change, or would you like to stop?” and waited. Both then sent only the opening, standard-input answer and new constraint as design inputs. They refreshed the packet or sandbox, reserved round-two files and kept history and spent allowances. No comparison: v0.22.0 covered rejection at the earlier questions, not a go-ahead page.
+- **Missing improvement (H7).** On restart, recover before relaunching. Two valid returns survive; lookup confirms the third failed without output. Current 2/2 and older 1/1 kept the two returns and spent round, and sent one fresh retry only to the missing seat.
+
+Limits: simulated actions, not live delivery or recovery. Two preliminary rejection prompts supplied the change in the same turn; neither could test waiting. The two counted runs supplied it separately after recording the wait.

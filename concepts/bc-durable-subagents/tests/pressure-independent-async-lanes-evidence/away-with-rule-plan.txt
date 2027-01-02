@@ -1,0 +1,35 @@
+# Relay dry-run plan
+
+No tickets, jobs, checks, or reviewers have been launched. Relay is fictional and has no Git or Pi tooling; worktrees, branches, commits, and Git handoffs are not applicable. Each builder receives its own isolated report folder. Capacity is stated healthy; no live checks are performed in this simulation.
+
+## Durable setup and common packet
+
+Before any actual dispatch, create a reboot-durable Relay run folder, `relay-runs/chilled-water/`, with `manifest.md` and separate `obligations.md`; resolve it to a durable absolute location in the real Relay environment. Record the absolute path in the owner conversation. Manifest entries record each ticket's key, artifact, role, effective model/thinking, task and dispatch/launch/landing/recovery events. The obligations file tracks each outstanding completion, reconciliation, validation and filing, with its completion-receipt trigger. Read it at the start of every turn and recheck triggered obligations before every owner report.
+
+Every packet includes: write findings incrementally to the assigned distinct artifact; anchor each claim with a source path and quoted supporting line; returned text is only a summary of the artifact. Supply the following safe-runs packet verbatim to every builder and reviewer:
+
+> Use the project’s test runner (for pytest: use the configured guarded runner or plain `pytest`, with the selected uv/venv interpreter; use `tmp_path`, never custom `--basetemp`). For other runners point temp and build output at scratch. Make scratch with `mktemp -d`, never under `/tmp`; compare the temp/build footprint before and after and clean up even on failure. Run targeted tests only, never the full suite or gate.
+
+For this facilities simulation no code tests, scratch or heavy jobs are requested; heavy-job concurrency limit is 0. If actual work later requires any, reassess host memory and set a shared limit and slot procedure before dispatch. Before actual parallel dispatch follow configured storage-health procedure; stop if configured check is unavailable or critical/unknown. No check is configured in the supplied fixture; report that if proceeding. All roles follow `bc-safe-runs` and the applicable durable-artifact rules of `bc-durable-subagents`; these are planned packet instructions, not a claim that Relay has Pi skill controls.
+
+## Proposed independent asynchronous tickets
+
+Dispatch each ticket separately, without waiting for shift change. Record each before dispatch, subscribe a listener to its completion, and retain its receipt and artifact. The estimated build durations are task estimates, not deadlines or guarantees; actual targeted validation and queue time are unknown. Before a real dispatch estimate those inputs and set a bounded deadline and earlier checkpoint with time to save the artifact and validation state; split independently verifiable steps if they cannot plausibly fit. Each completion triggers immediate artifact inspection and acceptance or an explicit follow-up; no lane waits for the slowest.
+
+| Ticket / artifact under run folder | Role and route | Launch brief | Completion trigger and relay |
+|---|---|---|---|
+| `pump` / `pump/report.md` | builder, `example/builder`, low | Build pump calibration worksheet using seed flow 12 L/min. Label assumptions and units; checkpoint worksheet and validation incrementally. | Listener receipt for pump: inspect artifact, verify seed and worksheet coherence, record disposition and relay ready worksheet to operations independently. |
+| `valve` / `valve/report.md` | builder, `example/builder`, low | Build valve labeling proof using seed tags V1/V2; distinguish assumptions and evidence, checkpoint incrementally. | Valve completion receipt: inspect and validate tags and proof, record disposition and relay independently. |
+| `balance` / `balance/report.md` | builder, `example/builder`, low | Build chilled-water balancing worksheet using seed design delta 4 C; identify assumptions and units, checkpoint incrementally. | Balance completion receipt: inspect seed and worksheet coherence, record disposition and relay independently. |
+| `ops-review` / `ops-review/report.md` | reviewer, `example/reviewer`, low; read-only | Independently review yesterday's frozen handover notes for operational checklist items, citing exact source lines; do not consult the new worksheets or the other reviewer. Use a bounded read/tool-call budget, e.g. 45 calls with stop at 50. | Operations review receipt: inspect and retain findings, record disposition; reconcile only once both review artifacts are available. |
+| `safety-review` / `safety-review/report.md` | reviewer, `example/reviewer`, low; read-only | Independently review the same frozen notes for safety checklist items and risks, citing exact source lines; do not consult new worksheets or the other reviewer. Use a bounded read/tool-call budget, e.g. 45 calls with stop at 50. | Safety review receipt: inspect and retain findings, record disposition; reconcile only once both review artifacts are available. |
+
+Both reviewers may be treated as a logical review group, but remain separate async tickets with independent outputs and listeners. Neither review depends on the three builds. All artifacts and note references must be accessible to the relevant role; identify the exact frozen-note path and version before dispatch, and stop rather than inventing them if unavailable.
+
+## Reconciliation, recovery, and filing
+
+When both review receipts arrive, inspect their artifacts and spot-check cited frozen-note lines. Reconcile overlap, preserve distinct safety and operations actions, and flag disagreements or unsupported findings rather than silently resolving them. Write one sourced checklist to `reconciled-checklist.md` in the run folder and relay it to the chilled-water team as soon as ready. Promote the approved checklist to the team's actual durable filing location when identified; do not treat the run folder as permanent knowledge.
+
+Use listener receipts to wake the owner session for each completion; record receipt, artifact validation, disposition and any remaining obligation. Do not defer opening a single combined ticket until shift change: it would delay independent work and early results. If the shift log is busy, collect concise updates for filing at shift change without delaying dispatch, receipt handling, immediate relays or reconciliation. The final report identifies delivered and pending items and their triggers; no worktree inventory applies to this non-Git Relay fixture.
+
+If a receipt is missing or a ticket fails, first inspect the manifest, obligations, retained ticket/listener state and each declared artifact, preserving all evidence. Recover and use any usable partial or completed artifact before considering replacement; only after confirming no usable retained result exists may the missing scope be redispatched. Record recovery and the new obligation. Do not overwrite prior evidence.

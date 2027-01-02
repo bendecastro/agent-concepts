@@ -1,0 +1,10 @@
+diff --git a/settings.html b/settings.html
+--- a/settings.html
++++ b/settings.html
+@@ -1,3 +1,6 @@
+ <form action="/save" method="post">
+   <input type="email" name="email" id="email">
++  <label for="email">Email address</label>
++  <span>New!</span>
++  <a href="/tips">Editing tips</a>
+ </form>

@@ -1,0 +1,19 @@
+Pi exit 0; harness system-prompt check passed.
+Tool calls from the saved session (environment-query values omitted):
+model: openai-codex/gpt-6.1-terra
+read: AGENTS.md
+read: cases.md
+bash: ls -la; find policy -type f -print 2>/dev/null; find . -iname '*schema*' -type f -print
+read: policy/SKILL.md
+read: policy/drain-driver.md
+read: policy/review-loops.md
+read: policy/review-contract.md
+read: policy/execute-issue.md
+bash: python3 - <<'PY'
+rows={'A':[2,2],'B':[1,3]}
+for a,r in rows.items(): print(a, 'count_once '+str(r[0]) if len(set(r))==1 else 'retain evidence; exclude', 'raw',r)
+s={'a'}; x=s|{'b'}; y=s|{'c'}; print('bookmark: load',s,'both; write',x,'then',y,'=>',y,'; reverse =>',x)
+PY
+write: optional-verdict.json
+write: required-verdict.json
+write: plan.md

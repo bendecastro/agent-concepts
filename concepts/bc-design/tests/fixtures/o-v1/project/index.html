@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Print queue</title>
+<style>
+body {font:16px system-ui; margin:48px; max-width:600px}
+button, select {font:inherit; padding:8px}
+li {padding:16px; background:#eee; margin:8px}
+</style>
+<h1>Print queue</h1>
+<label>Printer <select><option>Front desk</option><option>Workshop</option></select></label>
+<button onclick="this.textContent=this.textContent==='Pause queue'?'Resume queue':'Pause queue'">Pause queue</button>
+<ol>
+<li>Poster · Summer market · 2 copies</li>
+<li>Booklet · Trail guide · 10 copies</li>
+<li>Poster · Open studios · 3 copies</li>
+<li>Card · Workshop pass · 20 copies</li>
+</ol>
+<details><summary>Options</summary><label><input type="checkbox"> Greyscale</label></details>
+<script>
+for (const job of document.querySelectorAll('li')) {
+ const move = document.createElement('button');
+ move.textContent = 'Print first';
+ move.onclick = () => job.parentElement.prepend(job);
+ job.append(' ', move);
+}
+</script>

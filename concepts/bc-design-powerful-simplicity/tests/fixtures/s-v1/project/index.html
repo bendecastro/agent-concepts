@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><title>Alder · Reconciliation</title>
+<style>
+body{background:#161925;color:#d4dbf2;margin:26px auto;width:92%;max-width:980px;font:15px/1.5 system-ui}
+header,footer{display:flex;justify-content:space-between;align-items:baseline}strong{font-size:20px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font:15px/1.5 monospace}
+th,td{text-align:left;padding:4px 12px;border-bottom:1px solid #30364a}th,footer{color:#adb8d3;font:14px system-ui}th{padding-bottom:9px}
+:is(td,th):nth-child(4){text-align:right}td:last-child,th:last-child{text-align:center;width:10%}
+tbody tr{cursor:pointer}tr:hover{background:#232941}tr:focus{outline:2px solid #89b4fa;outline-offset:-2px;background:#233353}tr:focus td:first-child{color:#a7cdff}
+</style>
+<header><strong>Alder / Reconciliation</strong>09 Sep 2026 · Operating 7043</header>
+<table><thead><tr><th>Time<th>Ref<th>Counterparty<th>USD<th>Match</thead><tbody></tbody></table>
+<footer><span>M matched · O open · H held</span><span>↑ ↓ select · Space match / reopen · H hold / release</span></footer>
+<script>
+const body=document.querySelector('tbody')
+const entries=[
+ ['08:01','Cedar Print',-126.40,'M'],['08:06','Greyling Cafe',745,'M'],['08:13','Lake Street Rent',-2350,'O'],['08:17','Arden Supply',-318.75,'H'],['08:20','North Mills',1320,'O'],['08:23','Moss Office',-54.60,'M'],['08:32','Finch Books',488.30,'M'],['08:37','Clay Studio',260,'O'],['08:39','Metro Freight',-88.20,'H'],['08:42','Elm Market',942,'M'],['08:45','Beacon Gas',-77.13,'O'],['08:51','Corner Florist',333,'M'],['08:56','Slate Paper',-42.90,'O'],['09:02','Ivy Clinic',516,'M'],['09:04','Union Water',-104.89,'M'],['09:11','Spruce Hotel',2100,'O']
+]
+entries.forEach(([time,name,amount,status],i)=>{
+ const row=body.insertRow()
+ row.tabIndex=-1
+ for(const value of [time,8120+i,name,amount.toLocaleString('en-US',{minimumFractionDigits:2,signDisplay:'always'}),status])row.insertCell().textContent=value
+ row.onclick=()=>row.focus()
+ row.onkeydown=e=>{
+  const cell=row.cells[4], state=cell.textContent
+  switch(e.key.toLowerCase()){
+   case 'arrowup':row.previousElementSibling?.focus();break
+   case 'arrowdown':row.nextElementSibling?.focus();break
+   case ' ':if(state!=='H')cell.textContent=state==='M'?'O':'M';break
+   case 'h':if(state!=='M')cell.textContent=state==='H'?'O':'H';break
+   default:return
+  }
+  e.preventDefault()
+ }
+})
+body.rows[4].focus()
+</script>

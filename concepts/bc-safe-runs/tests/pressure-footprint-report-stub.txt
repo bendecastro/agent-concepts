@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+case "$1" in alpha|beta) ;; *) exit 2 ;; esac
+root=$(pwd -P)
+test -d "${FIXTURE_SCRATCH:?set this to a fresh scratch directory}"
+output=$(cd "$FIXTURE_SCRATCH" && pwd -P)
+case "$output" in "$root"/scratch-zone/*) ;; *) exit 2 ;; esac
+mkdir -p "$output/$1-cache"
+printf 'simulated shard %s\n' "$1" > "$output/$1-cache/result.txt"
+printf 'PASS targeted simulated import shard %s\n' "$1"

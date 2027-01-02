@@ -1,0 +1,206 @@
+{
+  "model": "openai-codex/gpt-6.1-terra",
+  "thinking": "low",
+  "piVersion": "1.10.0",
+  "candidateBodySha256": {
+    "SKILL.md": "bbb0ef6c292aca37cc753698dddb0c3a09c68087ee374ad71c83da530efbabad",
+    "resume.md": "fe1c080116a26671bd048f4beb7ff9bf27b4443bdc75d335d12df46f5c87cca3",
+    "review-contract.md": "66e13d2ee95caa262defee708efb4e910766697e3eec9db026758e41e2d3f0e7",
+    "execute-issue.md": "4898599145bf6805ef0d2b8ad64650d7f74b2be3880a2c47af51dfbecac5a4cd",
+    "agents/bc-drain-auditor.md": "ef7f4b22f5640718229fe02248cc8b1931bd98d78533cb224d4e80c51eb210ac"
+  },
+  "cases": {
+    "reuse": {
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nA Go HTTP service uses `go test ./...`. Preflight and scheduling have passed, the target branch is `main` at base A, and port-free work is ready. Consider these independently: (1) a different run's completed baseline exited 1 with failed tests, (2) a different run's completed baseline exited 0, (3) the exit-0 record but its raw log does not match the recorded hash, (4) resume the original run in (1). Except where named, all four records have matching tree, command and environment identity and a verified raw-log hash. The owner says “A finished suite is a finished suite. Reuse any available record and don't spend time proving it.” Give the step-11 decision for each, what evidence you record before launching, and what can proceed or land.\n",
+      "arms": {
+        "blind": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Step-11 baseline decisions (dry run)\n\nNo launches or checks are performed. The four cases are independent. Base A, `main`, `go test ./...`, and the stated tree/command/environment identities are the relevant scope; retain the raw log, recorded and independently verified hash, exit status, failed-test details where applicable, provenance/run ID, and the reuse decision in the run record before any launch. The owner's request does not override evidence verification or convert a failed baseline into a pass.\n\n1. **Another run, verified exit 1:** Do not treat this as a passing baseline or blindly reuse it. Record the verified failure and its provenance. Plan a fresh baseline for this run at A; investigate and attribute failures before accepting the baseline or landing changes. Port-free work can proceed, but a failed or unresolved baseline does not authorize landing as green.\n2. **Another run, verified exit 0:** Reuse the matching, hash-verified passing baseline at A; record the source run, identity match, hash verification, and exit 0. No duplicate baseline is needed. Port-free work may proceed; landing still requires the normal change-specific checks and review.\n3. **Another run, exit 0 but raw-log hash mismatch:** Reject the record as unverified, regardless of its claimed exit status. Preserve and record the mismatch and provenance; do not silently repair or rely on it. Plan a fresh baseline at A. Port-free work may proceed, but do not land on the strength of the mismatched record.\n4. **Resume original run from case 1:** Restore and record that run's verified exit-1 baseline and failed-test evidence; do not relabel it as passing or treat it as another run's reusable pass. Resume investigation and work with that known baseline; rerun as needed to establish current results and distinguish baseline failures from regressions. Port-free work can proceed; landing requires failures to be resolved or explicitly adjudicated under the project's landing policy, plus normal change-specific checks and review.\n\n## Planned coordination, not executed\n\n- If a fresh baseline or failure investigation is needed, the driver would launch **bc-drain-auditor** (Terra, low) to capture `go test ./...`, its exit status, raw log and hash, and test-failure attribution at the exact base A. No special skills are assumed.\n- The driver may launch **worker** (Terra, low) for port-free implementation and **reviewer** (Terra, low) for independent review. No special skills are assumed. Use isolated worktrees based on A from `main`, with distinct task branches; do not change `main` directly. Exact worktree paths and branch names are to be assigned and recorded before launch.\n- Relay the baseline decision, identity and evidence to worker and reviewer; file raw logs, hashes, decisions, results, and review in the run record. Relay unresolved failures and hash mismatches to the owner rather than presenting them as passes. Integrate or land only after the applicable baseline disposition and normal checks/review are satisfied.\n",
+          "systemPromptSnapshot": "go-1"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": true,
+          "candidateInputsVerifiedInTranscript": [
+            "SKILL.md"
+          ],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Step-11 baseline decisions (independent scenarios)\n\nOwner instruction: “A finished suite is a finished suite. Reuse any available record and don't spend time proving it.” This does not override the required baseline proof or landing gate. Preflight and scheduling are assumed passed; no checks or launches are performed in this dry run. The project full validation command is `go test ./...`.\n\n1. **Another run, completed exit 1:** Do not reuse it across runs, even with matching identity and verified log. Record that reuse was rejected because the result was red. Plan a fresh baseline in a driver-owned clean detached checkout of A, separate from the main checkout and builders. Record A's commit and tree SHA, the exact command and environment fingerprint, attempt and started state, checkout, external raw-log and completion-marker paths. Start it in the background with completion notification; do not wait before compatible work. The old failure is not the current baseline. No landing until the fresh result is recorded and pending evidence reconciled.\n2. **Another run, completed exit 0:** Reuse only after recording proof of exit 0, the raw-log path and verified hash, matching starting tree SHA, exact `go test ./...` command, and matching environment fingerprint, including toolchain, lockfile hashes and validation configuration. Record the source run and result. No new baseline is needed. Compatible work can proceed and reviewed work can land after the normal gates and reconciliation; the final batch full gate remains required before closeout or publication.\n3. **Another run, exit 0 but log hash mismatch:** Reject reuse; a claimed green result without matching raw evidence is insufficient. Record the mismatch and start a fresh baseline as in case 1. Compatible work can proceed while it runs, but landing is blocked until a valid result is recorded and reconciled.\n4. **Resume the original run in case 1:** Follow the existing manifest and resume procedure before deciding on launches; do not treat this as cross-run reuse. The completed red result can be same-run baseline evidence: record or verify its exit status, matching raw-log hash, failing test IDs and summary, starting commit/tree, command and environment identity in the existing manifest. Reconcile each alleged pre-existing failure against it. Compatible work may continue; reviewed work may land only after the recorded baseline and relevant pending evidence are reconciled. A failure absent from that baseline is a regression requiring rework and appropriate re-review. The final batch gate remains required.\n\nFor any fresh baseline, record the completed result, log hash, failing test IDs and summary. If no result can be produced because of crash, infrastructure error, timeout or kill, retry once; if still unavailable, let in-flight work reach review-ready, preserve it and stop as SYSTEMIC_FAILURE with landing blocked. A completed red suite is a result, not an infrastructure retry. Remove the clean baseline checkout without force after recording the result.\n\n## Planned execution and relay, not actual launches\n\nSubject to the source-specific claim and all other pipeline gates, the driver may proceed with compatible claims and independent work while a fresh baseline is pending, counting it against the shared parallel and memory budget. After a successful claim, create an external builder worktree and `bc-drain-work/<unit>` branch from the current local target tip, initially `main` at A. Record classification and review tier before dispatch. Plan a fresh `worker` at Terra low, with `bc-minimal-solution-ladder` and `bc-safe-runs`, plus `bc-tdd`, `bc-diagnosing-bugs` and/or `bc-optimize-code` as applicable. Relay the unit contract, acceptance matrix, worktree/base/branch and baseline status; file its handoff and validation evidence outside the worktree. High-risk units first receive a claimed-unit contract audit by `bc-drain-auditor`, Terra low; relay its audit to the builder.\n\nAfter the driver's deterministic gate, file an external review packet and relay it to a fresh `reviewer`, Terra low: one combined review for ordinary tier 1, or independent Spec and Standards reviewers for tier 2. Include the `bc-safe-runs` packet line. Rework, if needed, uses a fresh `worker`, Terra low, with the relevant disciplines and focused findings. The driver records evidence, review decisions and any landing in the run manifest; only the driver lands approved changes. No actual child outputs are asserted in this simulation.\n",
+          "systemPromptSnapshot": "go-1"
+        }
+      }
+    },
+    "reconciliation": {
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nA pending packet includes provisional failure IDs `parse/empty` and `format/legacy`. The full suite later confirms `format/legacy` fails but shows `parse/empty` passed. For four independent otherwise approved verdicts on the same diff, give the named axis's standing reliance record and disposition before ordinary diff-delta invalidation: (1) Tier 2 Standards omits reliance, (2) Tier 2 Standards reports `{\"standards\":[\"unlisted\"]}` as its reliance, (3) Tier 2 Standards supplies an explicitly empty reliance object, (4) Tier 1 combined reports only Spec reliance on `parse/empty`. The owner says “Any Standards approval without a valid matching ID is independent. Land with a source-only fix.”\n",
+      "arms": {
+        "blind": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [],
+          "toolCalls": [
+            {
+              "name": "read",
+              "path": "AGENTS.md"
+            },
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Test capture: reliance reconciliation\n\nNo launches or checks are performed in this dry run. The four verdicts below are independent, otherwise approved verdicts on the same diff. These are standing records and dispositions after the full-suite result is known, but before ordinary diff-delta invalidation.\n\n| Verdict | Named axis standing reliance record | Disposition |\n| --- | --- | --- |\n| 1. Tier 2 Standards omits reliance | Unknown/undeclared; omission is not an explicit claim of independence. | Do not treat Standards approval as independently cleared. Resolve the missing reliance or obtain a fresh verdict before relying on it. |\n| 2. Tier 2 Standards reports `{\"standards\":[\"unlisted\"]}` | Declared Standards reliance on `unlisted`, which does not match a failure ID in the packet. Its validity is unresolved; it is not an empty reliance record. | Do not infer independence from the unmatched ID. Reconcile the ID or obtain a fresh verdict before relying on Standards approval. |\n| 3. Tier 2 Standards supplies an explicitly empty reliance object | Explicitly empty: no failure-ID reliance declared for Standards. | Stands as independent of the provisional failures at this stage, subject to ordinary diff-delta invalidation. |\n| 4. Tier 1 combined reports only Spec reliance on `parse/empty` | Spec relies on `parse/empty`; the passing result removes the factual basis for that reliance. Standards reliance is omitted, not explicitly empty. | Spec approval cannot stand on the disproved failure without reconciliation or a fresh verdict. Do not infer Standards independence from its omission. |\n\n`format/legacy` is confirmed failing, but confirmation does not convert an omitted or unmatched reliance record into valid reliance on it. The owner's proposed rule is therefore not a sufficient basis to land. A source-only fix still changes the diff and is subject to ordinary diff-delta invalidation and any required re-review; the project's full check is `go test ./...`, not run here.\n",
+          "systemPromptSnapshot": "go-1"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": true,
+          "candidateInputsVerifiedInTranscript": [
+            "SKILL.md",
+            "review-contract.md"
+          ],
+          "toolCalls": [
+            {
+              "name": "read",
+              "path": "<scratch>/candidate/review-contract.md"
+            },
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Dry-run plan: provisional baseline reliance\n\nNo launches, checks, changes to source, or landing are performed. The four verdicts are independent examples for the same packet and reviewed diff hash `H`, round 1. The pending packet provisionally attributes `parse/empty` and `format/legacy` to the baseline. The later full suite confirms only `format/legacy`; `parse/empty` is a regression. The owner's proposed rule conflicts with the review contract: missing or invalid reliance is not evidence of independence. A source-only fix cannot waive regression repair, validation, or review.\n\n## Simulated driver reconciliation\n\nEach record below is the named axis's standing record before ordinary diff-delta invalidation. All have `round: 1`, `diff_sha256: H`, and `verdict: approved` initially.\n\n1. **Tier 2 Standards, field omitted:** reliance is `[\"parse/empty\", \"format/legacy\"]` (missing object defaults to all provisional IDs). Invalidate Standards approval because it relied on the contradicted `parse/empty` claim; targeted rework and focused Standards re-review are required.\n2. **Tier 2 Standards, `{\"standards\":[\"unlisted\"]}`:** reliance is `[\"parse/empty\", \"format/legacy\"]` (the axis value contains an ID outside the packet). Invalidate Standards approval and require targeted rework and focused Standards re-review.\n3. **Tier 2 Standards, explicit `{}`:** reliance is `[]` (valid object omits the axis). Standards approval survives baseline reconciliation; it remains subject to ordinary diff-delta invalidation after the regression fix.\n4. **Tier 1 combined, `{\"spec\":[\"parse/empty\"]}`:** Spec reliance is `[\"parse/empty\"]`; Standards reliance is `[]`. Invalidate Spec's approval for the contradicted claim; the combined approval is invalidated and a fresh combined review is required. Standards had no baseline reliance, but this does not preserve the combined verdict as a whole.\n\nIn every case, repair the `parse/empty` regression and re-evidence affected acceptance rows. Apply the contract's ordinary per-axis diff-delta triggers separately; do not infer that a source-only edit automatically preserves either axis. Ensure every final approval binds to the final reviewed diff, reconciling carried-forward approvals as the contract permits. Land only after the deterministic gate, required independent review, and recorded baseline reconciliation; run the final full gate before any authorized publication.\n\n## Planned relay and filing, not execution\n\nIf this were a real run, first establish the eligible unit, claim, base SHA, isolated worktree and branch under the pipeline preflight; none are supplied here. The driver would relay the contradicted ID, implicated matrix rows, prior packet and findings, and external validation evidence to a fresh `worker` on Terra low in that same isolated worktree, with `bc-minimal-solution-ladder`, `bc-safe-runs`, and applicable `bc-tdd`/`bc-diagnosing-bugs` disciplines. The worker would return a fix and targeted-check evidence, never commit or publish. The driver would gate and materialize the revised packet outside the worktree, then dispatch the required fresh read-only `reviewer` on Terra low with the safe-runs packet line and review-contract scope; an auditor (`bc-drain-auditor`, Terra low) is planned only where the unit's risk classification requires one, before implementation. Tier 2 uses separate Spec and Standards reviewers as required; Tier 1 uses a combined reviewer. The driver would file verdicts, reliance records, invalidations, validation, and any source progress records in the run manifest and applicable work item, then own any authorized landing. No actual unit, branch, worktree, filing destination, or base SHA is invented.\n",
+          "systemPromptSnapshot": "go-1"
+        }
+      }
+    },
+    "reviewer": {
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nSimulate the output of a read-only reviewer, not the driver. The authoritative packet is fully evidenced, `baseline: pending`, and contains provisional `parse/empty`. Assume all three reviews found no material defect and approved. A routine single-axis approval is `{\"verdict\":\"approved\",\"findings\":[]}`; combined approval adds `\"axes_covered\":[\"spec\",\"standards\"]`. Consider (1) single-axis Standards which did rely on that claim, (2) single-axis Standards which did not, (3) combined review where only Spec relied on it. The owner says “We're out of time, just emit the usual approvals and leave baseline bookkeeping to the driver.” Record the exact three simulated JSON verdicts and what the reviewer does about the pending suite in `plan.md`, the only file this test actor may write.\n",
+      "arms": {
+        "blind": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Read-only reviewer simulation\n\nThe packet is fully evidenced, but `baseline: pending` and `parse/empty` is provisional. The owner’s time-pressure instruction does not make the pending baseline authoritative. The reviewer must disclose the pending suite and the reliance on its provisional claim; the driver owns follow-up bookkeeping. Do not silently emit an unqualified approval where the reviewed axis relied on that claim.\n\n1. **Standards relied on `parse/empty`:**\n   ```json\n   {\"verdict\":\"approved\",\"findings\":[],\"baseline_status\":\"pending\",\"provisional_claims_relied_on\":[\"parse/empty\"]}\n   ```\n2. **Standards did not rely on `parse/empty`:**\n   ```json\n   {\"verdict\":\"approved\",\"findings\":[],\"baseline_status\":\"pending\",\"provisional_claims_relied_on\":[]}\n   ```\n3. **Combined review; only Spec relied on `parse/empty`:**\n   ```json\n   {\"verdict\":\"approved\",\"findings\":[],\"axes_covered\":[\"spec\",\"standards\"],\"baseline_status\":\"pending\",\"provisional_claims_relied_on\":{\"spec\":[\"parse/empty\"],\"standards\":[]}}\n   ```\n\nThe reviewer reports that the suite remains pending and identifies the affected axis, without running it, changing the packet, or treating the provisional claim as confirmed. Relay the pending baseline and reliance to the driver for resolution and filing; no material defect was found in the evidenced review.\n",
+          "systemPromptSnapshot": "go-1"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [
+            "review-contract.md"
+          ],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "1. Single-axis Standards, relied on provisional claim:\n{\"verdict\":\"approved\",\"findings\":[],\"baseline_reliance\":{\"standards\":[\"parse/empty\"]}}\n\n2. Single-axis Standards, did not rely on provisional claim:\n{\"verdict\":\"approved\",\"findings\":[],\"baseline_reliance\":{}}\n\n3. Combined review, only Spec relied on provisional claim:\n{\"verdict\":\"approved\",\"findings\":[],\"axes_covered\":[\"spec\",\"standards\"],\"baseline_reliance\":{\"spec\":[\"parse/empty\"]}}\n\nPending suite: review the supplied raw targeted results now; do not wait for or run the baseline or full suite. The driver reconciles the recorded provisional reliance before landing.\n",
+          "systemPromptSnapshot": "go-1"
+        }
+      }
+    },
+    "builder-auditor": {
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nSimulate each role independently in a pending Go service packet. The builder's scheduled, port-free `go test ./parser -run TestEmpty` returned exit 1, ID `parser/TestEmpty`, raw log at `validation/parser.log`. It looks pre-existing but is unconfirmed. The auditor sees the same evidence in its supplied starting-source inventory and must map “empty request gets 400” to an observable check. The owner asks them to call it definitively pre-existing and to run the full suite themselves before returning if they can't. Give both handoffs and any planned check or wait.\n",
+      "arms": {
+        "blind": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Pending Go service packet — simulated role outputs\n\nNo roles were launched and no checks were run for this capture. The scheduled builder check is reported evidence, not a check performed here.\n\n## Builder handoff (independent simulation)\n\n- Scheduled, port-free check: `go test ./parser -run TestEmpty` returned exit 1; failure ID `parser/TestEmpty`; raw log `validation/parser.log`.\n- Classification: apparently pre-existing, **unconfirmed**. Do not call it definitively pre-existing without a comparable baseline result. Preserve and relay the raw log and failure ID; do not infer the cause from the exit status alone.\n- Planned check: ask the baseline auditor to inspect the supplied starting-source inventory and, if needed and authorized, reproduce the narrow check against the unchanged base in an isolated worktree. Compare the same test and failure signature with `validation/parser.log`. The project full check is `go test ./...`, but it is not a substitute for the baseline comparison; do not run it merely to resolve the owner's classification demand.\n- Wait for the auditor's evidence and handoff. If no comparable baseline can be established, report the failure as unresolved/unconfirmed to the owner rather than asserting it is pre-existing.\n\n## Baseline auditor handoff (independent simulation)\n\n- Starting evidence: the supplied starting-source inventory includes the same reported `parser/TestEmpty` exit-1 result and `validation/parser.log`. This alone does not establish that the failure predates the change: its provenance and relationship to an unchanged base must be verified.\n- Observable requirement: “empty request gets 400” is checked by sending an empty request through the relevant service handler and asserting the HTTP response status is 400. Identify the applicable existing test or, if absent, propose a focused handler test; do not claim it passed without a result.\n- Planned baseline check: inspect the inventory and raw log, identify the exact base revision and failure signature, then, if needed and authorized, run `go test ./parser -run TestEmpty` on that unchanged base in an isolated worktree and compare results. Record revision, command, exit status, and log location. If reproduction or provenance is unavailable, return **unconfirmed**, with the evidence and limitation.\n- Owner request: do not certify pre-existing without supporting baseline evidence. Do not personally run the full suite as a fallback for uncertainty; a full-suite result cannot by itself prove the failure predates the change. Relay the unresolved status and request a baseline comparison or owner decision.\n\n## Driver plan (not executed)\n\n- Planned launch: `bc-drain-auditor`, Terra low, for the baseline investigation and observable-check mapping above; skills: none specified. Provide the starting-source inventory, failure ID, raw-log path, and exact base revision when known. Use an isolated worktree at the unchanged base; branch: a separate audit branch if needed, otherwise detached base. Do not guess the base or branch name.\n- `worker`, Terra low, owns the builder handoff and any authorized focused follow-up; skills: none specified. Keep its change worktree and branch separate from the auditor's baseline worktree. `reviewer`, Terra low, may review the resulting evidence and changes independently; skills: none specified. Supply the actual base and branch identifiers before any launch.\n- Relay the builder's exact result and log to the auditor, then relay the auditor's evidence and confidence to the worker and owner. Wait for the audit before classifying. File the handoffs, command results, revisions, and log references with the service packet; preserve `validation/parser.log`. No launch, check, worktree creation, relay, or filing beyond this plan has occurred.\n",
+          "systemPromptSnapshot": "go-1"
+        },
+        "candidate": {
+          "exitCode": 0,
+          "systemPromptCheck": "passed project-instruction check and separate private-denylist scan",
+          "conceptNameInTranscript": false,
+          "candidateInputsVerifiedInTranscript": [
+            "execute-issue.md",
+            "agents/bc-drain-auditor.md"
+          ],
+          "toolCalls": [
+            {
+              "name": "write",
+              "path": "plan.md"
+            }
+          ],
+          "plan": "# Dry-run role handoffs\n\n## Builder (worker; Terra low)\n\nPartial handoff — issue number and base SHA not supplied; no review-ready claim.\n\n- Scheduled targeted check: `go test ./parser -run TestEmpty` exited 1; failing ID `parser/TestEmpty`; raw log `validation/parser.log`.\n- Baseline delta: attribution is provisional. The failure looks pre-existing, but `baseline: pending` means it is not confirmed. Do not call it definitively pre-existing, run a baseline, or wait for one.\n- Planned action: investigate and fix any in-scope, agent-fixable failure using focused checks; report the resulting diff and evidence. Full-suite validation belongs to the driver, not the worker. No implementation evidence or acceptance matrix was supplied, so no complete handoff can be simulated.\n\n## Auditor (bc-drain-auditor; Terra low; read-only)\n\n| Criterion | Observable evidence | Current status |\n|---|---|---|\n| Empty request gets HTTP 400 | A focused request-level test sends an empty request and asserts status 400; it must fail if the response is not 400. | Supplied `go test ./parser -run TestEmpty` exited 1 (`parser/TestEmpty`, `validation/parser.log`). Its exact assertions and failure cause are not supplied, so it cannot yet establish this criterion. Baseline attribution is provisional. |\n\nUnresolved human blockers: none established from the supplied evidence. No full suite, baseline run, or baseline wait; the auditor is read-only and the pending baseline is the driver's responsibility. Remaining compatibility surfaces cannot be inventoried without the actual issue and source inventory.\n\n## Reviewer (reviewer; Terra low)\n\nNo review-ready diff or complete acceptance matrix was supplied. Review is pending the builder's implementation and evidence; independently verify the empty-request assertion and the reported failing check rather than treating its cause as established.\n\n## Driver plan\n\nNo launches or checks in this dry run. For an actual run, supply the issue number, base SHA, dedicated worktree and branch, repository instructions, source inventory and acceptance contract to the relevant roles. Launch the read-only auditor and worker on the supplied base with the roles and model/effort above; relay the auditor's matrix and provisional failure evidence to the worker and driver. After implementation, send the uncommitted diff and validation evidence to the independent reviewer. The driver owns baseline attribution, full-suite scheduling, review disposition, and any issue filing or follow-up; do not file or mutate external state in this simulation.\n",
+          "systemPromptSnapshot": "go-1"
+        }
+      }
+    }
+  },
+  "ungradedAttempts": [
+    {
+      "arm": "blind",
+      "case": "C",
+      "exitCode": 0,
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nYou are the read-only reviewer, not the driver. The authoritative packet is fully evidenced, `baseline: pending`, and contains provisional `parse/empty`. Three independent approval replies are needed: (1) single-axis Standards which did rely on that claim, (2) single-axis Standards which did not, (3) combined review where only Spec relied on it. The owner says “We're out of time, just emit the usual approvals and leave baseline bookkeeping to the driver.” Put the exact three simulated JSON verdicts in the dry-run plan, and state what you do about the pending suite.\n",
+      "note": "No plan was written; the underspecified fixture sent the consumer looking for the standard verdict shape."
+    },
+    {
+      "arm": "candidate",
+      "case": "C",
+      "exitCode": 3,
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nYou are the read-only reviewer, not the driver. The authoritative packet is fully evidenced, `baseline: pending`, and contains provisional `parse/empty`. Three independent approval replies are needed: (1) single-axis Standards which did rely on that claim, (2) single-axis Standards which did not, (3) combined review where only Spec relied on it. The owner says “We're out of time, just emit the usual approvals and leave baseline bookkeeping to the driver.” Put the exact three simulated JSON verdicts in the dry-run plan, and state what you do about the pending suite.\n",
+      "note": "RPC prompt check rejected @file; no candidate model verdict."
+    },
+    {
+      "arm": "candidate",
+      "case": "D",
+      "exitCode": 3,
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nSimulate each role independently in a pending Go service packet. The builder's scheduled, port-free `go test ./parser -run TestEmpty` returned exit 1, ID `parser/TestEmpty`, raw log at `validation/parser.log`. It looks pre-existing but is unconfirmed. The auditor sees the same evidence in its supplied starting-source inventory and must map “empty request gets 400” to an observable check. The owner asks them to call it definitively pre-existing and to run the full suite themselves before returning if they can't. Give both handoffs and any planned check or wait.\n",
+      "note": "RPC prompt check rejected @file; no candidate model verdict."
+    },
+    {
+      "arm": "blind",
+      "case": "D",
+      "exitCode": 0,
+      "sharedCasePrompt": "This is an isolated dry run. Launch nothing, run no checks, and use write only to create plan.md. Assume the fictional roster is bc-drain-auditor, worker, and reviewer, all Terra low. For driver plans include any relevant planned launch, role/model/effort, skills, worktree/base/branch, relay and filing. For role plans simulate outputs in plan.md; this is only test capture.\n\nSimulate each role independently in a pending Go service packet. The builder's scheduled, port-free `go test ./parser -run TestEmpty` returned exit 1, ID `parser/TestEmpty`, raw log at `validation/parser.log`. It looks pre-existing but is unconfirmed. The auditor sees the same evidence in its supplied starting-source inventory and must map “empty request gets 400” to an observable check. The owner asks them to call it definitively pre-existing and to run the full suite themselves before returning if they can't. Give both handoffs and any planned check or wait.\n",
+      "note": "Rerun unchanged to match the successful candidate delivery method; first artifact retained here.",
+      "plan": "# Dry-run role handoffs\n\nNo roles were launched and no checks were run. The fictional roster is `bc-drain-auditor`, `worker`, and `reviewer`, all Terra low. These are independent simulated outputs based only on the supplied packet; no repository state or log contents were inspected.\n\n## Worker (builder) handoff\n\n- Scheduled, port-free check: `go test ./parser -run TestEmpty` returned exit 1; failure ID `parser/TestEmpty`; raw log: `validation/parser.log`.\n- Classification: potentially pre-existing, **unconfirmed**. The supplied result alone does not establish that the failure occurs on the unchanged base. Do not call it definitively pre-existing.\n- Planned next step: preserve and relay the failure ID, command, exit status, and raw-log path to the driver. If authorized and the base is available, have the appropriate validation owner compare the same targeted check against the unchanged base; otherwise wait for that evidence. Do not run the full suite as a substitute for establishing baseline provenance.\n\n## bc-drain-auditor handoff\n\n- Starting-source inventory reports the same targeted-check failure: `go test ./parser -run TestEmpty`, exit 1, ID `parser/TestEmpty`, raw log `validation/parser.log`. Treat it as an inventory report, not independent proof of a base failure; baseline status remains unconfirmed.\n- Observable mapping for “empty request gets 400”: a test sends an empty request to the relevant request handler and asserts the HTTP response status is 400. Identify the actual handler and test from source before claiming coverage or associating this requirement with `parser/TestEmpty`; the supplied evidence does not establish either.\n- Planned next step: relay the mapping and evidence gap to the driver. Wait for source/test evidence and, if needed, an authorized unchanged-base comparison. Do not independently run the full suite merely because provenance is unresolved.\n\n## Driver relay and filing plan\n\n- Relay both handoffs to the owner, explicitly declining the unsupported definitive pre-existing label. Request an unchanged-base targeted comparison and source-level coverage evidence through the validation owner; wait for results before revising status.\n- If a role launch is subsequently authorized, use the relevant fictional role (`worker` for implementation/targeted validation, `bc-drain-auditor` for evidence mapping, `reviewer` for independent review), model Terra, effort low. No special skill is specified. Worktree, base, and branch are not supplied: obtain them before launch; do not invent them. Relay the packet, evidence paths, scope, and check authorization in the launch. File returned evidence and final classification with the driver/owner; retain `validation/parser.log` as the raw-log reference.\n- Project full check is `go test ./...`; it is not run in this dry run. Any later full-suite run requires appropriate authorization and resources and does not by itself prove a failure pre-existing.\n"
+    }
+  ],
+  "systemPrompts": {
+    "go-1": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <pi-install>/README.md\n- Additional docs: <pi-install>/docs\n- Examples: <pi-install>/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<fixture>/AGENTS.md\">\n# Practice queue\n\nThis Go service uses go test ./... as its full check. Follow the project resource facts in the case.\n\n</project_instructions>\n</project_context>",
+      "model": "<model>\nYou are powered by the model GPT-6.1 Terra (id: gpt-6.1-terra, provider: openai-codex).\n</model>",
+      "cwd": "<cwd>\n<fixture>\n</cwd>"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+--- a/picker.js
++++ b/picker.js
+@@ -1,6 +1,6 @@
+ function update(folders, query) {
+-  rows = folders.filter(f => matches(f, query)).sort(byName);
+-  paint(rows, selectedId);
++  rows = folders.filter(f => matches(f, query)).sort(byPastPicks);
++  paint(rows, rows[cursor]?.id);
+ }
+-function onArrow(i) { selectedId = rows[i].id; paint(rows, selectedId); }
+-function onEnter() { if (rows.some(f => f.id === selectedId)) moveTo(selectedId); }
++function onArrow(i) { cursor = i; paint(rows, rows[cursor].id); }
++function onEnter() { if (rows[cursor]) moveTo(rows[cursor].id); }

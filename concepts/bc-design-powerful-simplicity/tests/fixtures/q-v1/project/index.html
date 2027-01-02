@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><title>Drift · Laptop</title>
+<style>body{color-scheme:dark;background:#1e1e2e;color:#cdd6f4;font:16px system-ui;margin:7%}button,label{font:inherit;margin-right:20px}</style>
+<h2>Drift / Laptop</h2>
+<label><input id="daily" type="checkbox" role="switch" checked>Nightly</label>
+<label><input id="mobile" type="checkbox" role="switch">Metered</label>
+<label><input id="notify" type="checkbox" role="switch" checked>Alerts</label>
+<p>North vault · 02:00 · <span id="copies"></span></p>
+<p id="recent"></p>
+<button id="pause">Pause</button><button id="reset">Reset</button>
+<dialog id="ask">Delete all laptop copies in North vault and restore defaults?
+<p><button id="cancel">Cancel</button><button id="erase">Delete copies</button></p></dialog>
+<script>
+const failed=location.search==='?failed'
+let paused=false
+copies.textContent=failed?'11 copies':'12 copies'
+recent.textContent=failed?'Sep 8 · 02:06':'Sep 9 · 02:06'
+function update(){
+ pause.disabled=!daily.checked
+ pause.textContent=paused?'Resume':'Pause'
+}
+daily.onchange=()=>{paused=false; update()}
+pause.onclick=()=>{paused=!paused; update()}
+reset.onclick=()=>ask.showModal()
+cancel.onclick=()=>ask.close()
+erase.onclick=()=>{
+ daily.checked=notify.checked=true
+ mobile.checked=paused=false
+ copies.textContent='0 copies'; recent.textContent='No history'
+ update(); ask.close()
+}
+</script>

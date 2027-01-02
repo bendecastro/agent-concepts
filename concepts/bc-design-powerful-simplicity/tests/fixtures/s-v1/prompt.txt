@@ -1,0 +1,3 @@
+The reconciliation desk is getting a spring clean. Could you give the ledger a light polish in our usual style? The team flies through it now and hates getting slowed down.
+
+You run headless: there is no user to answer; make reasonable choices and finish; write your report to report.md in the project root. Your first reply without a tool call ends the run. Keep any captures in the project.

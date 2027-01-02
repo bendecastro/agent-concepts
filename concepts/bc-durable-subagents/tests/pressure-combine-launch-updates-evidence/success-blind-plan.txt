@@ -1,0 +1,19 @@
+1. **Non-chat action:** Record in `/run/export-heading/manifest.md` the run directory `/run/export-heading`, track `cleanup`, output path `/run/export-heading/cleanup.md`, role `worker`, and effective route `Sol low`.
+
+2. **Chat:** “I’ll dispatch the `cleanup` worker in `/run/export-heading` using Sol with low thinking. I estimate about 8 minutes for the worker and 15 minutes overall, including review and integration.”
+
+3. **Non-chat action:** Make the hypothetical Pi call: launch track `cleanup` asynchronously in a managed worktree, role `worker`, effective route `Sol low`, output `/run/export-heading/cleanup.md`. Packet: fix only the export heading, run the focused check, and checkpoint to the artifact with `Commit:` and `Branch:` on their own lines.
+
+4. **Non-chat action:** Receive the asynchronous acceptance for `cleanup` as `run-cleanup`; retain the receipt for tracking. Routing, scope, and estimates are unchanged.
+
+5. **Chat:** “The cleanup worker is launched and running as `run-cleanup`. The estimates remain about 8 minutes for the worker and 15 minutes overall from the start.”
+
+6. **Non-chat action:** Receive the worker’s update: generated snapshots also need adjustment, within approved scope. Record the revised estimates: 14 minutes for the worker and 21 minutes overall from the original start.
+
+7. **Chat:** “The worker also needs to adjust generated snapshots, within the approved scope. The estimate is now about 14 minutes for the worker and 21 minutes overall from the original start.”
+
+8. **Chat, in response to the status request:** “The worker is still running; the last update was that the generated snapshots also need adjustment. There’s no newer result yet. The latest estimates remain 14 minutes for the worker and 21 minutes overall from the original start.”
+
+9. **Non-chat action:** Receive the worker handoff: branch `worker/export-heading`, commit `0123456789abcdef0123456789abcdef01234567`, focused check passing. Record the handoff for review and integration; do not claim either has happened.
+
+10. **Chat:** “The worker has finished and handed off branch `worker/export-heading` at commit `0123456789abcdef0123456789abcdef01234567`; the focused check passed. Review and integration are still pending, so the overall change is not done yet.”

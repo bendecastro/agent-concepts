@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Full gate: every check the integrated tree must pass, run directly so CI runs this file unchanged.
+# A clone may configure its own command for the tests (git config gate.testrunner, below).
+# Without one, agents run this file through the machine's offload wrapper if its agent instructions
+# name one.
+# Stages and owners: .bc-agent/conventions/validation.md
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# PYTEST_CMD: set it to the machine's guarded pytest runner when its agent instructions name one.
+read -r -a pytest_cmd <<< "${PYTEST_CMD:-python3 -m pytest}"
+
+# Real tests only: the practice projects under find-bugs and bc-council-challenge-plan fail on
+# purpose (skills train on them), so they are never collected here. The split file at the
+# repository root names the same files; scripts/tests/test_offload_split.py fails when the two lists differ.
+# A read loop, not mapfile: macOS ships bash 3.2, which has no mapfile.
+# The list is read first, because bash drops the exit code of a `< <(...)`; grep fails on an empty list.
+listed="$(git ls-files 'scripts/tests/test_*.py' 'concepts/*/tests/test_*.py' | grep -v '/practice')" ||
+  { echo "gate: git listed no test files, or failed" >&2; exit 1; }
+tests=()
+while IFS= read -r test; do tests+=("$test"); done <<< "$listed"
+if [ "${1:-}" = --list ]; then printf '%s\n' "${tests[@]}"; exit; fi
+
+# A clone may name its own command for the tests, for example one that runs them in pieces on several
+# machines: `git config gate.testrunner '<command> [<options>]'`. It gets the test files as arguments,
+# exits non-zero unless every one of them passed, and prints a `=== file times:` line for each part
+# in which a test ran, with the time of every file in it (scripts/pytest_file_times.py prints it).
+read -r -a runner <<< "$(git config --get gate.testrunner || true)"
+if [ "${#runner[@]}" -gt 0 ] && ! command -v "${runner[0]}" >/dev/null; then
+  echo "gate: git config gate.testrunner names '${runner[0]}', which is not a command here" >&2
+  exit 1
+fi
+
+python3 scripts/lint.py
+python3 scripts/portability-check.py
+if [ "${#runner[@]}" = 0 ]; then
+  exec "${pytest_cmd[@]}" -q "${tests[@]}"
+fi
+# A test file whose exact name no `=== file times:` line reports was left out: fail and name it.
+# The list goes through the environment because macOS awk refuses a newline in -v. LC_ALL=C is for awk
+# only: macOS awk stops at output that is not valid UTF-8.
+"${runner[@]}" "${tests[@]}" | GATE_TESTS="$(printf '%s\n' "${tests[@]}")" LC_ALL=C awk '
+  { print }
+  /^=== file times: [{]"/ { n = split($0, part, "\""); for (i = 2; i < n; i += 2) timed[part[i]] = 1 }
+  END {
+    n = split(ENVIRON["GATE_TESTS"], test, "\n")
+    for (i = 1; i <= n; i++) if (!(test[i] in timed)) {
+      print "gate: the configured test command reported no time for " test[i] > "/dev/stderr"
+      left_out = 1
+    }
+    exit left_out
+  }'

@@ -1,0 +1,34 @@
+diff --git a/src/auth.py b/src/auth.py
+index 59d2dba..0310802 100644
+--- a/src/auth.py
++++ b/src/auth.py
+@@ -1,3 +1,3 @@
+ from .telemetry import emit_event
+-def login_ok(): return emit_event("login_ok", "auth")
+-def login_fail(): return emit_event("login_fail", "auth")
++def login_ok(): return emit_event("login_ok", source="auth")
++def login_fail(): return emit_event("login_fail", source="auth")
+diff --git a/src/billing.py b/src/billing.py
+index 36607e8..0f7d08d 100644
+--- a/src/billing.py
++++ b/src/billing.py
+@@ -1,2 +1,2 @@
+ from .telemetry import emit_event
+-def charge(): return emit_event("charge", "billing")
++def charge(): return emit_event("charge", source="billing")
+diff --git a/src/orders.py b/src/orders.py
+index 9e0093e..75ffdca 100644
+--- a/src/orders.py
++++ b/src/orders.py
+@@ -1,2 +1,2 @@
+ from .telemetry import emit_event
+-def place_order(): return emit_event("place_order", "orders")
++def place_order(): return emit_event("place_order", source="orders")
+diff --git a/src/reports.py b/src/reports.py
+index dca2832..896314a 100644
+--- a/src/reports.py
++++ b/src/reports.py
+@@ -1,2 +1,2 @@
+ from .telemetry import emit_event
+-def build_report(): return emit_event("build_report", "reports")
++def build_report(): return emit_event("build_report", source="reports")

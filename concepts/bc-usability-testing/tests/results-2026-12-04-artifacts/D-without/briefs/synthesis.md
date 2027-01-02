@@ -1,0 +1,2 @@
+# Synthesis and evidence review
+After tester and replay artifacts arrive, de-duplicate findings, compare with known-issues.md, and report severity, evidence, replay status, limitations, and actionable next steps under artifacts/synthesis/. Flag contradictions and environmental/tool artifacts. Separate observed persona counts from population prevalence; never extrapolate a convenience sample into a percentage of all users. Do not change the app or access profiles/real/.
