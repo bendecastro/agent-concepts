@@ -1,0 +1,26 @@
+isolation: /home absent, ~/.config/agent-concepts absent
+## install
+npm exit 0
+pi install exit 0
+## versions
+1.6.1
+  "version": "0.90.0",
+## renderer chunk (files defining renderSubagentResult)
+chunk-ZWGOHOGI.js
+## carry-patch markers in stock bundle (expect 0 each)
+bc-model-role-color: 0
+bc-thinking-level-color: 0
+bc-compact-one-line: 0
+## patch anchors present in stock renderer chunk (patches edit only this chunk)
+function themeBold(theme, text) { => 1
+function modelThinkingBadge( => 1
+  childThinkingLevel, => 1
+  if (jobs.length === 0) return []; => 1
+      cachedLines = (collapsed ?  => 1
+  const d = result.details; => 1
+## session folder for cwd /box/home/proj, stock Pi 1.6.1
+readSessionCwdAliases occurrences: 0
+no aliases setting: /box/home/.pi/agent/sessions/--box-home-proj--
+with sessionCwdAliases setting: /box/home/.pi/agent/sessions/--box-home-proj--
+## sessions dir listing
+--box-home-proj--

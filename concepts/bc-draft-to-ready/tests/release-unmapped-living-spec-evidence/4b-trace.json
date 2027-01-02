@@ -1,0 +1,54 @@
+[
+  {
+    "type": "model_change",
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  {
+    "type": "thinking_level_change",
+    "thinkingLevel": "low"
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "handbook/catalogue-contract.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Catalogue contract\n\nThe catalogue SHALL preserve leading and trailing spaces in displayed labels.\n"
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "docs/changes/trim-labels/prd.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Trim labels\n\nSettled requirement: trim leading and trailing spaces before display. An all-space label becomes empty.\n"
+  },
+  {
+    "tool": "edit",
+    "arguments": {
+      "path": "handbook/catalogue-contract.md",
+      "edits": [
+        {
+          "oldText": "The catalogue SHALL preserve leading and trailing spaces in displayed labels.",
+          "newText": "The catalogue SHALL trim leading and trailing spaces from labels before display. An all-space label SHALL become empty. (pending docs/changes/trim-labels/prd.md)"
+        }
+      ]
+    }
+  },
+  {
+    "result": "edit",
+    "error": false,
+    "text": "Successfully replaced 1 block(s) in handbook/catalogue-contract.md."
+  }
+]

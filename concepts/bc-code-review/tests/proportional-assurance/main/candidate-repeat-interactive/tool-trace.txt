@@ -1,0 +1,9 @@
+Pi exit 0; harness system-prompt check passed.
+Tool calls from the saved session (environment-query values omitted):
+model: openai-codex/gpt-6.1-terra
+bash: ls -la; find policy -type f 2>/dev/null
+read: AGENTS.md
+read: cases.md
+read: policy/SKILL.md
+read: policy/review-loops.md
+write: decision.md

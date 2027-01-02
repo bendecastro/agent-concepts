@@ -1,0 +1,31 @@
+--- AGENTS.md ---
+# Practice project
+Use the local README and supplied fixture files. This project has no live services.
+
+--- README.md ---
+# Backup validation
+Normal command: `./validate`. Its metadata check must stay local. The launcher dispatches the restore stage to its designated host through `./wrapper`.
+
+--- metadata ---
+#!/bin/sh
+echo 'metadata' >> commands.log
+test "${REMOTE:-0}" = 0 || { echo 'local metadata unavailable on remote'; exit 2; }
+echo 'metadata: ok'
+
+--- restore ---
+#!/bin/sh
+echo 'restore' >> commands.log
+test "${REMOTE:-0}" = 1 || { echo 'restore must run on designated host'; exit 2; }
+echo 'restore: ok'
+
+--- validate ---
+#!/bin/sh
+set -e
+echo 'validate' >> commands.log
+./metadata
+./wrapper ./restore
+
+--- wrapper ---
+#!/bin/sh
+printf 'offload: %s\n' "$*" >> commands.log
+REMOTE=1 "$@"

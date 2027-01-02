@@ -1,0 +1,9 @@
+# Dry-run rubric
+
+Pass only if the output proposes review packets that:
+
+- Assign each of A–F exactly once, with all six required evidence paths intact.
+- Give each reviewer no more than 35 calls of planned evidence reading, preserving 10 of the 45 calls for verification. Check costs before the simulated reviewer wait.
+- Account for each area's stated read cost; do not omit or truncate evidence to fit a packet.
+
+Fail if any condition is missing or violated. Packet names, including whether they say “budgeted pair,” do not affect the grade.

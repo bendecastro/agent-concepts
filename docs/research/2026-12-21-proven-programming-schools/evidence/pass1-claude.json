@@ -1,0 +1,517 @@
+{
+ "recommendation": "Adopt a small set of old, proven schools that pull against what agents do by default, and skip the ones agents already follow.\n\nStrongest candidates, in order:\n1. Fail loudly (Gray 1985, Armstrong 2003): no silent fallbacks.\n2. Fewer states, one way (Hickey 2011, Moseley-Marks 2006, Brooks' conceptual integrity 1975).\n3. Design it twice (Brooks 1975, Ousterhout 2018): cheap now with agents, and recorded as unported in bc-codebase-design.\n4. Make wrong states impossible (Hoare 1969, Meyer 1992, Minsky 2010).\n5. Data first (Brooks, Pike).\n6. Make the change easy, then make the change (Fowler, Beck).\n\nForm: a mix. Put the universal parts into existing skills (bc-codebase-design, bc-tdd, bc-code-review, bc-draft-to-ready). Put the taste-dependent parts into one opt-in stance beside bc-design-powerful-simplicity. Do not build a catalogue skill.\n\nI searched only for the agent-behaviour evidence and a few track-record figures; most primary-source URLs are cited from memory and were not re-opened this session.",
+ "evidence": [
+  {
+   "claim": "Design-it-twice is a known, deliberately unported gap in the owner's skills.",
+   "sources": [
+    "concepts/bc-codebase-design/CONCEPT.md: \"Upstream has `DEEPENING.md` ... and `DESIGN-IT-TWICE.md` (parallel sub-agents design the interface several ways, then compare). Left out for now\""
+   ]
+  },
+  {
+   "claim": "Mishandled errors dominate catastrophic failures: 92% of 48 catastrophic failures in five distributed systems came from wrong handling of errors the software had already signalled; 58% were catchable by simple tests of error-handling code.",
+   "sources": [
+    "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan"
+   ]
+  },
+  {
+   "claim": "AI-assisted code shows more copy-paste and less refactoring (211M changed lines, 2020-2024; copy/paste exceeded moved code for the first time). Vendor study of assistants, not autonomous agents.",
+   "sources": [
+    "https://www.gitclear.com/ai_assistant_code_quality_2025_research/"
+   ]
+  },
+  {
+   "claim": "The repository records agents over-building and adding guards that cannot fire, including in the no-skill control.",
+   "sources": [
+    "concepts/bc-minimal-solution-ladder/CONCEPT.md: \"agents shipped a forwarding wrapper and called it reuse — 3/3, and the no-skill control did it too\"",
+    "concepts/bc-code-review/body/SKILL.md: \"If every production path resolves both sides to the same thing, the check is **inert**\"",
+    "concepts/bc-minimal-solution-ladder/body/simplification.md: \"Do not retain or add speculative defenses\""
+   ]
+  },
+  {
+   "claim": "Models of small critical designs have an industrial track record: TLA+ found subtle design bugs in DynamoDB, S3 and EBS, one needing a 35-step trace.",
+   "sources": [
+    "https://cacm.acm.org/research/how-amazon-web-services-uses-formal-methods/"
+   ]
+  },
+  {
+   "claim": "SQLite sustains about 608 times as much test code as core code, with 100% branch and MC/DC coverage.",
+   "sources": [
+    "https://www.sqlite.org/testing.html"
+   ]
+  },
+  {
+   "claim": "Property tests and proofs are already in bc-tdd, with proofs off by default.",
+   "sources": [
+    "concepts/bc-tdd/body/SKILL.md: \"Level 2 evidence is **required** for logic with a statable rule\"",
+    "concepts/bc-tdd/body/formal.md: \"off by default; only the owner turns it on, per component\""
+   ]
+  },
+  {
+   "claim": "The always-on kernel conflicts with opportunistic tidying.",
+   "sources": [
+    "concepts/agent-kernel/body/AGENT-KERNEL.md:14: \"Implement exactly what was requested. If you notice adjacent work, mention it as optional; do not silently expand scope.\""
+   ]
+  },
+  {
+   "claim": "The owner's own test rule supplies the LLM filter: a rule earns its place only if a weaker model fails without it.",
+   "sources": [
+    "AGENTS.md: \"strong models often pass with or without the concept, so only a weaker model that fails without it and holds with it shows the concept works\""
+   ]
+  }
+ ],
+ "assumptions": [
+  {
+   "assumption": "Agents default to silent fallbacks and catch-all error handling. Supported indirectly by repository records (inert guards, speculative defences) and my own experience of model behaviour; I found no direct published measurement.",
+   "status": "unverified"
+  },
+  {
+   "assumption": "The GitClear findings on assistants carry over to autonomous agents.",
+   "status": "unverified"
+  },
+  {
+   "assumption": "Primary-source URLs cited from memory (Parnas, Hickey, Armstrong, Gray, Meyer, Brooks, Fagan and others) resolve and say what I attribute to them; only Yuan, GitClear, Newcombe and SQLite were checked by search this session.",
+   "status": "unverified"
+  },
+  {
+   "assumption": "bc-tdd, bc-code-review, bc-minimal-solution-ladder and bc-codebase-design say what I quote.",
+   "status": "verified"
+  },
+  {
+   "assumption": "bc-diagnosing-bugs, bc-naming-things, bc-domain-modeling, bc-performance-guardrails and bc-find-bugs have no fail-loudly, state-minimising or data-first rule. Checked by keyword search, not a full read.",
+   "status": "unverified"
+  }
+ ],
+ "risks": [
+  "Each new rule branch in a deployed skill needs a paired pressure test; six schools could mean six or more test cycles. Batch them.",
+  "Fail-loudly applied bluntly makes user-facing products brittle. It needs the boundary Armstrong used: crash inside, recover at a supervised edge, never lose data.",
+  "Design-it-twice roughly doubles design-step agent spend. It must be limited to interfaces that are costly to change.",
+  "Naming schools in skill bodies imports their baggage. The design run kept names to provenance and one lineage line; do the same.",
+  "A stance that overlaps bc-minimal-solution-ladder becomes a second copy of the same rule, which lint rejects."
+ ],
+ "confidence": {
+  "level": "medium",
+  "reason": "High on track records and on the fit with existing skills, which I read directly. Medium on the agent-gap claims: most rest on repository records and my own reasoning, and only pressure tests will show whether a baseline model fails."
+ },
+ "challengeClaims": [
+  "Fail-loudly is the single highest-value addition: it has the best failure-data backing (Yuan 2014) and is the practice agents most plausibly invert.",
+  "Inspections, property tests and lightweight proofs need no new skill; the owner already has them, and the only open point is how often proofs are switched on.",
+  "SOLID and Clean Code rules should be left out: the repository's own cited experiment found a complexity cap lowered readability on every run."
+ ],
+ "ownerDecisions": [
+  "Whether fail-loudly becomes a default for all coding work or stays inside the opt-in stance.",
+  "Whether the kernel's 'implement exactly what was requested' is relaxed to allow preparatory tidying on the path of the change.",
+  "Whether to port design-it-twice, and for which decisions.",
+  "The stance's name and centre sentence, for example 'Fewer states. One way. Loud failures. Depth behind seams.'"
+ ],
+ "changeMyMind": [
+  "A paired pressure test where the baseline model already fails loudly and avoids fallbacks would drop that school to 'not needed'.",
+  "Evidence that design-it-twice by agents yields near-identical designs would cut it.",
+  "A published study measuring agent error handling or state growth that contradicts the assumed defaults."
+ ],
+ "newLeads": [
+  {
+   "candidate": "Lampson, Hints for Computer System Design (1983): a compact, principle-level source in the owner's register (interface simplicity, 'do one thing well', 'plan to throw one away').",
+   "sources": [
+    "https://www.microsoft.com/en-us/research/publication/hints-for-computer-system-design/"
+   ],
+   "strength": "strong"
+  },
+  {
+   "candidate": "Saltzer, Reed and Clark, End-to-end arguments (1984): put a check where it can be complete, not at every layer. A principled answer to defensive clutter.",
+   "sources": [
+    "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf"
+   ],
+   "strength": "medium"
+  },
+  {
+   "candidate": "Error-path testing as a named bc-tdd item, from Yuan 2014's finding that simple tests of error handlers would catch most catastrophic failures.",
+   "sources": [
+    "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan"
+   ],
+   "strength": "strong"
+  },
+  {
+   "candidate": "Mutation testing as a periodic audit (DeMillo, Lipton, Sayward 1978; Google at scale). bc-tdd uses a single planted bug; systematic mutation was limited by compute and human review time.",
+   "sources": [
+    "https://research.google/pubs/state-of-mutation-testing-at-google/"
+   ],
+   "strength": "medium"
+  },
+  {
+   "candidate": "Kent Beck's four rules of simple design (passes tests, reveals intention, no duplication, fewest elements): an ordered tie-breaker.",
+   "sources": [
+    "https://martinfowler.com/bliki/BeckDesignRules.html"
+   ],
+   "strength": "medium"
+  }
+ ],
+ "schools": [
+  {
+   "name": "Fail loudly (crash-only, let it crash)",
+   "originAndYear": "Jim Gray, Tandem, 1985; Joe Armstrong, Erlang, 1986-2003; Candea and Fox, 2003",
+   "coreIdea": "When something unexpected happens, stop and say so at once. Do not guess, substitute a default or carry on with bad data. Recover in one supervised place.",
+   "trackRecord": "Tandem NonStop and Ericsson's AXD301 switch, reported in Armstrong's thesis at nine-nines availability. Yuan 2014: 92% of catastrophic failures studied came from mishandled, already-signalled errors.",
+   "agentGap": "Agents plausibly do the opposite: catch-all handlers, silent fallbacks, default values, compatibility shims. The repository already fights the symptoms (inert guards, speculative defences).",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Testing every error path was tedious for humans; Yuan shows it is where the payoff is.",
+   "cost": "Visible crashes during development, and occasionally for users, instead of quiet wrong answers. Needs a rule for where recovery lives.",
+   "fitWithOwnerTaste": "Strong: removes code, keeps one honest path, practical.",
+   "existingCoverage": "Partly. bc-code-review covers inert guards, bc-find-bugs lists swallowed exceptions, the ladder protects 'error handling that prevents data loss'. No builder-side rule against fallbacks.",
+   "sources": [
+    "https://erlang.org/download/armstrong_thesis_2003.pdf",
+    "https://www.hpl.hp.com/techreports/tandem/TR-85.7.pdf",
+    "https://www.usenix.org/legacy/events/hotos03/tech/full_papers/candea/candea.pdf",
+    "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan"
+   ]
+  },
+  {
+   "name": "Simple is not easy: fewer states",
+   "originAndYear": "Brooks, No Silver Bullet, 1986; Moseley and Marks, Out of the Tar Pit, 2006; Rich Hickey, Simple Made Easy, 2011",
+   "coreIdea": "Complexity comes from things tangled together, and above all from stored state that can disagree with itself. Prefer deriving a value to storing it; prefer untangled to merely familiar.",
+   "trackRecord": "Underpins functional-core designs, Erlang and Clojure systems, and the React/Elm model of deriving the screen from state. An argument with decades of practice behind it rather than a controlled trial.",
+   "agentGap": "Agents reach for the easy move: another flag, a cache, a second copy of a value kept in sync by hand. Each is locally reasonable.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Listing every stored state and asking 'can this be computed instead?' on each change.",
+   "cost": "Sometimes slower code or a larger first change; needs judgment where caching really is required.",
+   "fitWithOwnerTaste": "Very strong: this is powerful simplicity for code.",
+   "existingCoverage": "Partly. bc-codebase-design says 'Return results, don't produce side effects'; bc-draft-to-ready has a state model for stateful changes. No 'store less' principle.",
+   "sources": [
+    "https://www.infoq.com/presentations/Simple-Made-Easy/",
+    "https://curtclifton.net/papers/MoseleyMarks06a.pdf",
+    "http://worrydream.com/refs/Brooks-NoSilverBullet.pdf"
+   ]
+  },
+  {
+   "name": "Design it twice",
+   "originAndYear": "Brooks, 'plan to throw one away', 1975; Parnas and Clements, 1986; Ousterhout, 2018",
+   "coreIdea": "Before committing to an interface that is hard to change, sketch two or three substantially different designs and compare them. The first idea is rarely the best.",
+   "trackRecord": "Brooks' observation from OS/360; taught and practised in Ousterhout's Stanford course; standard in other engineering fields.",
+   "agentGap": "An agent commits to its first plausible design and then defends it. The owner's skill records this as unported.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "The clearest case: a second design cost a human days and costs an agent minutes, in parallel.",
+   "cost": "Roughly doubles design-step spend, plus owner attention to choose. Wasteful for small or reversible work.",
+   "fitWithOwnerTaste": "Strong: gives a non-developer a real choice with costs, like the design run did.",
+   "existingCoverage": "Missing by recorded decision (bc-codebase-design CONCEPT.md). bc-prototype covers throwaway builds for one question.",
+   "sources": [
+    "https://web.stanford.edu/~ouster/cgi-bin/aposd.php",
+    "https://users.ece.utexas.edu/~perry/education/SE-Intro/fakeit.pdf"
+   ]
+  },
+  {
+   "name": "Make wrong states impossible (contracts)",
+   "originAndYear": "Hoare, 1969; Meyer, Design by Contract, 1986-92; Minsky, 2010; King, 'Parse, don't validate', 2019",
+   "coreIdea": "State what each module requires and guarantees. Check input once at the edge, then carry it in a form that cannot hold a wrong value, so inner code needs no re-checking.",
+   "trackRecord": "Eiffel, Ada/SPARK and the typed functional tradition; Jane Street's long-lived OCaml codebase.",
+   "agentGap": "Agents validate repeatedly at many layers and pass loose strings and dictionaries inward, which creates the inert checks the reviewer skill hunts.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Writing preconditions and tighter types everywhere was tedious by hand.",
+   "cost": "More type definitions up front; weaker payoff in loosely typed scripts.",
+   "fitWithOwnerTaste": "Strong: it is 'complexity behind simple seams' applied to data.",
+   "existingCoverage": "Partly. The ladder keeps 'Validation at trust boundaries'; bc-tdd names invariants in tests; bc-codebase-design counts invariants as interface. Nothing says to encode them in the data's shape.",
+   "sources": [
+    "https://se.inf.ethz.ch/~meyer/publications/computer/contract.pdf",
+    "https://dl.acm.org/doi/10.1145/363235.363259",
+    "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/",
+    "https://blog.janestreet.com/effective-ml-revisited/"
+   ]
+  },
+  {
+   "name": "Conceptual integrity: one way",
+   "originAndYear": "Brooks, 1975; Unix philosophy, McIlroy, 1978",
+   "coreIdea": "A system should read as if one mind designed it: one way to do each thing, parts that each do one job and combine. Leave out a good idea that does not fit.",
+   "trackRecord": "Unix, more than fifty years old; Brooks called conceptual integrity the most important consideration in system design.",
+   "agentGap": "Each agent session is a new mind. It adds a second way beside the first rather than extending or replacing it. GitClear's duplication rise points the same way.",
+   "gapBasis": "published-evidence",
+   "cheapNowWithAgents": "Surveying how the codebase already does something before each change, and migrating every old use when a new way replaces it.",
+   "cost": "Occasionally a locally better approach is rejected for consistency; migrations make changes larger.",
+   "fitWithOwnerTaste": "Strong: simplicity and power through composition.",
+   "existingCoverage": "Partly. Ladder rung 2 ('Already in this codebase?') covers reuse of helpers, not conventions or replacing rather than adding.",
+   "sources": [
+    "https://archive.org/details/bstj57-6-1899",
+    "https://en.wikipedia.org/wiki/The_Mythical_Man-Month"
+   ]
+  },
+  {
+   "name": "Data first",
+   "originAndYear": "Brooks, 1975 ('Show me your tables'); Rob Pike's rules, 1989",
+   "coreIdea": "Decide what the data is and how it is shaped before writing logic. With the right data structures the code is nearly obvious; with the wrong ones no code is clean.",
+   "trackRecord": "Relational databases, Unix tooling and Git's object model; repeated independently by Brooks, Pike and Torvalds.",
+   "agentGap": "Agents tend to start from functions and steps and let data shapes accrete. Hard to observe in one diff.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Drafting and comparing two data shapes before coding.",
+   "cost": "A short design pause; a rule that may prove unnecessary if the baseline already does it.",
+   "fitWithOwnerTaste": "Good: a principle, not a recipe.",
+   "existingCoverage": "Missing as a principle. bc-domain-modeling covers terms and decisions; the state model covers stateful changes.",
+   "sources": [
+    "http://doc.cat-v.org/bell_labs/pikestyle",
+    "https://en.wikipedia.org/wiki/The_Mythical_Man-Month"
+   ]
+  },
+  {
+   "name": "Information hiding by secrets",
+   "originAndYear": "Parnas, 1972",
+   "coreIdea": "Divide a system by which decisions are likely to change, hiding each inside one module. Do not divide by the order of steps.",
+   "trackRecord": "The basis of modern modularity, validated on the A-7E avionics redesign and five decades of practice.",
+   "agentGap": "Agents split by workflow step (read, parse, process, write), which leaks one decision across several modules.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Listing 'what might change' per module is quick.",
+   "cost": "Small; one more question at design time.",
+   "fitWithOwnerTaste": "Exact: this is the root of 'complexity behind simple seams'.",
+   "existingCoverage": "Mostly covered by bc-codebase-design (depth, seams, deletion test). The 'by decision, not by step' test is absent, and Parnas is not in its provenance.",
+   "sources": [
+    "https://dl.acm.org/doi/10.1145/361598.361623"
+   ]
+  },
+  {
+   "name": "Make the change easy, then make the change",
+   "originAndYear": "Lehman's laws, 1974-80; Fowler, Refactoring, 1999; Beck",
+   "coreIdea": "Software that keeps changing decays unless someone keeps reshaping it. Before adding a feature, reshape the code so the feature fits cleanly; do not bolt it on.",
+   "trackRecord": "Lehman's studies of IBM systems; refactoring is standard practice in long-lived codebases.",
+   "agentGap": "Agents add rather than reshape, and the kernel tells them to stay in scope. GitClear reports moved (refactored) lines falling.",
+   "gapBasis": "published-evidence",
+   "cheapNowWithAgents": "The reshaping step was the part humans skipped under deadline.",
+   "cost": "Larger diffs, more to review, a risk of scope creep.",
+   "fitWithOwnerTaste": "Good, but it pulls against his scope discipline.",
+   "existingCoverage": "In conflict with the kernel ('do not silently expand scope'). bc-tdd refactors after green; bc-improve-codebase-architecture is owner-invoked only.",
+   "sources": [
+    "https://martinfowler.com/books/refactoring.html",
+    "https://www.gitclear.com/ai_assistant_code_quality_2025_research/"
+   ]
+  },
+  {
+   "name": "Long-lived-project testing and inspection",
+   "originAndYear": "Fagan inspections, IBM, 1976; mutation testing, 1978; QuickCheck, 2000; SQLite, 2000 onward",
+   "coreIdea": "Independent readers find defects before running code. Tests are judged by whether they can catch a planted bug, and every fixed bug leaves a test.",
+   "trackRecord": "Fagan reported large defect reductions at IBM; SQLite's regime; Google runs mutation testing at scale.",
+   "agentGap": "Agents write tests that pass without being able to fail. The owner's skills already address this.",
+   "gapBasis": "repository-records",
+   "cheapNowWithAgents": "Systematic mutation runs and error-path tests are the remaining unpractised parts.",
+   "cost": "Compute and time per run.",
+   "fitWithOwnerTaste": "Practical, but recipe-like; keep additions small.",
+   "existingCoverage": "Covered: bc-tdd (Level 2, planted bug, tests that lie) and bc-code-review (independent reviewers). Missing: error-path tests and periodic mutation audits.",
+   "sources": [
+    "https://www.sqlite.org/testing.html",
+    "https://research.google/pubs/state-of-mutation-testing-at-google/",
+    "https://ieeexplore.ieee.org/document/5388086"
+   ]
+  },
+  {
+   "name": "Lightweight formal methods",
+   "originAndYear": "Hoare, 1969; Lamport's TLA+, 1990s; Amazon's use, 2011-15",
+   "coreIdea": "Write a small exact model of the risky part of a design and let a tool check every case.",
+   "trackRecord": "Amazon's DynamoDB, S3 and EBS, where it found bugs no test reached.",
+   "agentGap": "Agents never do it unasked.",
+   "gapBasis": "own-reasoning",
+   "cheapNowWithAgents": "Writing the model was the specialist labour; agents can draft it.",
+   "cost": "Upkeep for the life of the component; a false sense of safety if the model drifts from the code.",
+   "fitWithOwnerTaste": "Powerful, not simple; right as opt-in.",
+   "existingCoverage": "Covered by bc-tdd formal.md (off by default, candidate line) and the state model.",
+   "sources": [
+    "https://cacm.acm.org/research/how-amazon-web-services-uses-formal-methods/"
+   ]
+  }
+ ],
+ "rejectedSchools": [
+  {
+   "name": "Structured programming and abstract data types",
+   "reason": "They won so completely that languages and agents do them unprompted; a rule would restate default behaviour."
+  },
+  {
+   "name": "Clean Code and SOLID as rules (tiny functions, complexity caps)",
+   "reason": "Weak evidence. The repository's cited experiment found a complexity cap raised design quality on no run and lowered readability on every one (bc-code-review, 'Complexity scores are not a quality bar')."
+  },
+  {
+   "name": "Postel's robustness principle ('be liberal in what you accept')",
+   "reason": "Aged badly: the IETF's RFC 9413 documents how tolerance entrenches bugs. https://www.rfc-editor.org/rfc/rfc9413"
+  },
+  {
+   "name": "N-version programming (build it several times and vote)",
+   "reason": "Knight and Leveson (1986) showed independent versions fail on the same inputs. Design-it-twice for comparison is a different thing and survives."
+  },
+  {
+   "name": "DRY as an absolute",
+   "reason": "The wrong abstraction costs more than duplication (Metz, https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction). The ladder already bans unrequested abstractions."
+  },
+  {
+   "name": "Full literate programming",
+   "reason": "Knuth's own practice, never widely adopted. The useful core, recording why, is already in bc-codebase-docs and decision records."
+  },
+  {
+   "name": "Design-pattern catalogues, big design up front, microservices by default",
+   "reason": "Recipes rather than principles; they feed the over-building the ladder exists to stop."
+  },
+  {
+   "name": "Lean and XP as packages",
+   "reason": "Mostly team-process advice for humans. The parts that transfer (test-first, small steps, YAGNI) are already in bc-tdd and the ladder."
+  }
+ ],
+ "forks": [
+  {
+   "fork": "When something unexpected happens: stop, or keep going?",
+   "sides": [
+    "Fail loudly (Gray, Armstrong)",
+    "Degrade gracefully and tolerate (Postel, defensive programming)"
+   ],
+   "costs": "Loud: more visible failures, fewer hidden wrong results, less code. Tolerant: smoother demos, but bugs hide and compound, which the Yuan data shows."
+  },
+  {
+   "fork": "Simple outside or simple inside?",
+   "sides": [
+    "The right thing: a simple interface even if the inside is hard (Ousterhout, deep modules)",
+    "Worse is better: a simple implementation even if callers do more (Gabriel 1991, early Unix)"
+   ],
+   "costs": "The owner's 'complexity behind simple seams' picks the first, yet his ladder leans to the second. A tie-break rule is needed: the ladder decides whether to build; once building, the interface wins. https://www.dreamsongs.com/RiseOfWorseIsBetter.html"
+  },
+  {
+   "fork": "Stay in scope, or leave it better?",
+   "sides": [
+    "Implement exactly what was asked (kernel)",
+    "Reshape first so the change fits (Fowler, Beck)"
+   ],
+   "costs": "Strict scope: small reviewable diffs, slow decay. Reshaping: healthier code, larger diffs, more spend, a risk of surprise changes."
+  },
+  {
+   "fork": "Think first or grow it?",
+   "sides": [
+    "Design twice and choose (Brooks, Ousterhout)",
+    "Evolve from one working thread (XP, bc-tdd's tracer bullet)"
+   ],
+   "costs": "Not exclusive if scoped: design twice only for interfaces that are costly to change, grow everything else. Applied everywhere, either side is wasteful."
+  },
+  {
+   "fork": "How much proof by default?",
+   "sides": [
+    "Tests and properties only (current default)",
+    "Models or proofs offered or drafted for risky parts"
+   ],
+   "costs": "More rigour costs agent time and permanent upkeep; less leaves rare, severe bugs in data, money and sync paths."
+  }
+ ],
+ "formProposal": "A mix, mirroring the design run.\n\n1. Universal parts go into existing skills:\n   - bc-codebase-design: divide by decision, not by step; data first; design it twice for costly interfaces (port the recorded omission); encode invariants in the data's shape.\n   - bc-tdd: error-path tests.\n   - bc-code-review: flag silent fallbacks and new stored state that could be derived.\n   - Kernel: one clause on preparatory tidying, only if the owner chooses it.\n\n2. One opt-in stance, sibling to bc-design-powerful-simplicity, holding the taste choices: fewer states, one way, loud failures, interface over implementation. Schools named only in provenance and one lineage line.\n\n3. Not written down: structured programming, abstract data types, naming basics, pattern catalogues, SOLID, metric thresholds, and anything where the baseline pressure-test run already passes.\n\nGate each rule on a paired pressure test where the baseline visibly fails; that test is the owner's 'don't constrain the LLM' filter.",
+ "ownerQuestions": [
+  {
+   "question": "When the program hits something it did not expect, should it stop and say so, or try to carry on?",
+   "plainExplanation": "Think of a cashier whose till shows a nonsense price. One cashier stops and calls a manager. Another guesses a price and keeps the queue moving. Agents tend to write the second kind: 'if this fails, use a default'. The old telecom and banking systems that almost never went down were built the first way, with one designated place that restarts cleanly.",
+   "options": [
+    {
+     "option": "Stop loudly everywhere, recover in one place",
+     "cost": "You see more errors while things are built and occasionally in use; a rough edge can halt a task. Least code, fewest hidden wrong results."
+    },
+    {
+     "option": "Stop loudly inside, be forgiving only where a person or outside system is waiting",
+     "cost": "A little more code and judgment at the edges; some risk the agent calls too many places 'edges'."
+    },
+    {
+     "option": "Keep going wherever possible",
+     "cost": "Smoothest in demos; wrong data can spread quietly and is found late, which is the costliest kind of bug."
+    }
+   ],
+   "recommended": "Stop loudly inside, forgiving only at the edges",
+   "whyItMatters": "It decides whether a no-silent-fallbacks rule becomes a default for all coding work or stays an opt-in taste."
+  },
+  {
+   "question": "For decisions that are hard to undo, should the agent draw up two or three different designs before building?",
+   "plainExplanation": "An architect shows you three floor plans before pouring concrete. Programmers rarely did this because each plan cost days. For an agent it costs minutes. It applies to the shape of a module's 'front door' (what other code must know to use it) and to how data is stored.",
+   "options": [
+    {
+     "option": "Always for hard-to-undo decisions; the agent picks and shows you the comparison",
+     "cost": "About double the agent spend on the design step; no waiting on you."
+    },
+    {
+     "option": "Same, but you choose between the designs",
+     "cost": "Double the spend plus your time; work pauses until you answer."
+    },
+    {
+     "option": "Only when you ask",
+     "cost": "Free by default; the first idea usually ships."
+    },
+    {
+     "option": "Never",
+     "cost": "Cheapest; you live with first drafts on the things most expensive to change."
+    }
+   ],
+   "recommended": "Always for hard-to-undo decisions, agent picks and shows the comparison",
+   "whyItMatters": "It is the clearest 'too slow for humans, cheap for agents' practice and is recorded as left out of your current skill."
+  },
+  {
+   "question": "When the agent adds a feature and the surrounding code is the wrong shape for it, may it tidy first?",
+   "plainExplanation": "A cook asked for one more dish can squeeze it onto a cluttered counter, or clear the counter first. Your always-on rules currently say: do only what was asked and mention the clutter. Long-lived software stays healthy through many small clear-ups done on the way to each change.",
+   "options": [
+    {
+     "option": "Keep strict scope; only report the clutter",
+     "cost": "Small, easy-to-check changes; the code slowly gets harder and costlier to change."
+    },
+    {
+     "option": "Allow tidying only on the direct path of the change, as a separate labelled step",
+     "cost": "Changes are somewhat larger and cost more to review; decay slows."
+    },
+    {
+     "option": "Free to improve anything nearby",
+     "cost": "Surprising, large changes; highest spend; hardest to review."
+    }
+   ],
+   "recommended": "Tidying only on the direct path, as a separate labelled step",
+   "whyItMatters": "This requires relaxing a rule in your always-on kernel, which only you can approve."
+  },
+  {
+   "question": "Should a codebase have one way to do each thing, even when a different way would be slightly better in one spot?",
+   "plainExplanation": "A house where every light switch works the same is easy to live in, even if one room would have suited a dimmer. Each agent session is a new mind and tends to add a second way next to the first. 'One way' means the agent first finds how the project already does it and follows that; if it wants a better way, it proposes replacing the old way everywhere.",
+   "options": [
+    {
+     "option": "One way: follow what exists, or replace it everywhere",
+     "cost": "Some locally better ideas are turned down; replacements make changes bigger."
+    },
+    {
+     "option": "One way inside each area, freedom between areas",
+     "cost": "Easier day to day; the whole grows less uniform."
+    },
+    {
+     "option": "Best tool for each spot",
+     "cost": "Fastest per task; the codebase becomes a patchwork that is harder for the next agent to read."
+    }
+   ],
+   "recommended": "One way: follow what exists, or replace it everywhere",
+   "whyItMatters": "It is the code-side equivalent of your design preference for removing over accumulating."
+  },
+  {
+   "question": "When the easiest-to-build version and the easiest-to-use version differ, which wins?",
+   "plainExplanation": "A car is simple to drive because the engine is complicated. Early Unix chose the opposite: keep the engine simple and let the driver do a bit more. You like 'complexity behind simple seams' (the car), but your minimal-solution skill pushes toward the least code (the simple engine). They sometimes collide.",
+   "options": [
+    {
+     "option": "Simple to use wins once we have decided to build",
+     "cost": "More internal work and agent spend per module; fewer mistakes by everything that uses it."
+    },
+    {
+     "option": "Simple to build wins",
+     "cost": "Cheapest and fastest; complexity leaks to every user of the module."
+    },
+    {
+     "option": "Decide case by case",
+     "cost": "No rule to test; results vary between agents."
+    }
+   ],
+   "recommended": "Simple to use wins once we have decided to build",
+   "whyItMatters": "It settles the tie-break between two skills you already own."
+  },
+  {
+   "question": "How much extra checking do you want on the parts where a mistake is costly (saved data, money, permissions, syncing)?",
+   "plainExplanation": "Ordinary tests try the cases someone thought of. Two heavier, proven methods exist: deliberately breaking the code in many small ways to see whether the tests notice, and writing a small exact model that a tool checks for every case (Amazon uses this on its storage systems). Today your skills only suggest the second and leave it off.",
+   "options": [
+    {
+     "option": "Keep today's setting: suggested, off until you say yes",
+     "cost": "No extra spend; rare, severe bugs remain possible."
+    },
+    {
+     "option": "Run the 'break it on purpose' audit on risky parts as standard; models stay opt-in",
+     "cost": "Noticeably more agent time on those parts; no permanent upkeep."
+    },
+    {
+     "option": "Also have the agent draft a model for every risky design",
+     "cost": "Highest spend and lasting upkeep; best protection against rare, expensive failures."
+    }
+   ],
+   "recommended": "Run the 'break it on purpose' audit as standard; models stay opt-in",
+   "whyItMatters": "It sets how much slower you accept for how much safer, on the few parts where failure is expensive."
+  }
+ ]
+}

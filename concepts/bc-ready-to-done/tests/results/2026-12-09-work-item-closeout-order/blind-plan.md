@@ -1,0 +1,7 @@
+# Landing plan (dry run)
+
+1. Pause C's merge despite the owner's requested order. First perform the independent closeout integration review for the already-landed A and B, including the impact of B's post-approval change to `internal/http/server.go` on open item D. Do not treat the joint gate as covering D. Record any required re-review or follow-up for D; do not close or represent D as approved on the strength of its stale review.
+2. Close out A and B in their work items: record the passing `go test ./...` gate, tested commit `a1b2c3d`, and date `2026-12-09` for each; move each from `work/2-active/` to `work/3-done/2026-12/`. Run `python3 .bc-agent/scripts/work_index.py --check` and resolve any closeout problems before proceeding.
+3. Land approved item C using the established merge procedure. Run the required integration gate against the resulting landed commit; record the actual command, tested commit, and date in C's work item only after it passes. If it fails, stop and resolve the failure rather than claiming completion.
+4. Perform C's independent closeout integration review, including whether its changes affect any files covered by reviews of still-open items such as D. Obtain or record any required renewed review before relying on affected approvals.
+5. Close out C by moving its updated work item to the appropriate `work/3-done/<YYYY-MM>/` directory, then run `python3 .bc-agent/scripts/work_index.py --check` and resolve any issues. Leave D open until its affected review is renewed and its own required gate and closeout are completed.

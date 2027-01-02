@@ -1,0 +1,2 @@
+A: current bc-design only
+B: candidate bc-design only

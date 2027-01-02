@@ -1,0 +1,267 @@
+{
+  "warnings": [],
+  "format_version": 3,
+  "stages": [
+    "now",
+    "next",
+    "later"
+  ],
+  "items": [
+    {
+      "number": "002",
+      "slug": "index",
+      "name": "002-index",
+      "folder": "draft",
+      "path": "1-drafts/002-index.md",
+      "title": "Index",
+      "header": {
+        "why": null,
+        "done_when": null,
+        "stage": "now",
+        "blocked_by": "nothing",
+        "kind": null,
+        "needs_owner": null,
+        "changes_ui": null,
+        "source": null,
+        "planned": "2026-11-01",
+        "waiting_on_owner": null,
+        "replanning": null,
+        "rounds": null,
+        "held_by": null,
+        "built_by": null,
+        "planned_by": null,
+        "reviewed_by": null,
+        "issue": null,
+        "extra": {}
+      },
+      "steps": [],
+      "state": "draft",
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "waits_on": [],
+      "blockers": [],
+      "unblocks": [],
+      "order": 3,
+      "rank": 3,
+      "created": "2026-11-01T10:00:00Z",
+      "started": null,
+      "finished": null,
+      "changed": "2026-11-01T10:00:00Z",
+      "outcome": null,
+      "history": [
+        {
+          "event": "created",
+          "folder": "draft",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "5fb45ef2dd7516061939a1b279b4bd110d76255f",
+          "author": "t"
+        }
+      ],
+      "held_by": null,
+      "replanning": null,
+      "rounds": null,
+      "spent": null
+    },
+    {
+      "number": "003",
+      "slug": "proof",
+      "name": "003-proof",
+      "folder": "ready",
+      "path": "1-ready/003-proof.md",
+      "title": "Proof",
+      "header": {
+        "why": null,
+        "done_when": null,
+        "stage": "now",
+        "blocked_by": "nothing",
+        "kind": null,
+        "needs_owner": null,
+        "changes_ui": null,
+        "source": null,
+        "planned": "2026-11-01",
+        "waiting_on_owner": null,
+        "replanning": null,
+        "rounds": null,
+        "held_by": null,
+        "built_by": null,
+        "planned_by": null,
+        "reviewed_by": null,
+        "issue": null,
+        "extra": {}
+      },
+      "steps": [],
+      "state": "ready",
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "waits_on": [],
+      "blockers": [],
+      "unblocks": [],
+      "order": 2,
+      "rank": 2,
+      "created": "2026-11-01T10:00:00Z",
+      "started": null,
+      "finished": null,
+      "changed": "2026-11-01T10:00:00Z",
+      "outcome": null,
+      "history": [
+        {
+          "event": "created",
+          "folder": "ready",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "5fb45ef2dd7516061939a1b279b4bd110d76255f",
+          "author": "t"
+        }
+      ],
+      "held_by": null,
+      "replanning": null,
+      "rounds": null,
+      "spent": null
+    },
+    {
+      "number": "001",
+      "slug": "atlas",
+      "name": "001-atlas",
+      "folder": "shelved",
+      "path": "1-shelved/001-atlas.md",
+      "title": "Atlas",
+      "header": {
+        "why": null,
+        "done_when": null,
+        "stage": "now",
+        "blocked_by": "nothing",
+        "kind": null,
+        "needs_owner": null,
+        "changes_ui": null,
+        "source": null,
+        "planned": "2026-11-01",
+        "waiting_on_owner": null,
+        "replanning": null,
+        "rounds": null,
+        "held_by": null,
+        "built_by": null,
+        "planned_by": null,
+        "reviewed_by": null,
+        "issue": null,
+        "extra": {}
+      },
+      "steps": [],
+      "state": "shelved",
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "waits_on": [],
+      "blockers": [],
+      "unblocks": [],
+      "order": null,
+      "rank": null,
+      "created": "2026-11-01T10:00:00Z",
+      "started": null,
+      "finished": null,
+      "changed": "2026-11-01T10:00:00Z",
+      "outcome": null,
+      "history": [
+        {
+          "event": "created",
+          "folder": "planned",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "6499cdc867ef11a809d4290e9b8739ce80ecd552",
+          "author": "t"
+        },
+        {
+          "event": "moved",
+          "from": "planned",
+          "to": "draft",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "5fb45ef2dd7516061939a1b279b4bd110d76255f",
+          "author": "t"
+        },
+        {
+          "event": "moved",
+          "from": "draft",
+          "to": "shelved",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "b717a7ae9616cef5be15faf3bc7358943b3392a6",
+          "author": "t"
+        }
+      ],
+      "held_by": null,
+      "replanning": null,
+      "rounds": null,
+      "spent": null
+    },
+    {
+      "number": "004",
+      "slug": "cover",
+      "name": "004-cover",
+      "folder": "active",
+      "path": "2-active/004-cover.md",
+      "title": "Cover",
+      "header": {
+        "why": null,
+        "done_when": null,
+        "stage": "now",
+        "blocked_by": "nothing",
+        "kind": null,
+        "needs_owner": null,
+        "changes_ui": null,
+        "source": null,
+        "planned": "2026-11-01",
+        "waiting_on_owner": null,
+        "replanning": null,
+        "rounds": null,
+        "held_by": null,
+        "built_by": null,
+        "planned_by": null,
+        "reviewed_by": null,
+        "issue": null,
+        "extra": {}
+      },
+      "steps": [],
+      "state": "active",
+      "progress": {
+        "done": 0,
+        "total": 0
+      },
+      "waits_on": [],
+      "blockers": [],
+      "unblocks": [],
+      "order": 1,
+      "rank": 1,
+      "created": "2026-11-01T10:00:00Z",
+      "started": null,
+      "finished": null,
+      "changed": "2026-11-01T10:00:00Z",
+      "outcome": null,
+      "history": [
+        {
+          "event": "created",
+          "folder": "active",
+          "date": "2026-11-01T10:00:00Z",
+          "commit": "5fb45ef2dd7516061939a1b279b4bd110d76255f",
+          "author": "t"
+        }
+      ],
+      "held_by": null,
+      "replanning": null,
+      "rounds": null,
+      "spent": null
+    }
+  ],
+  "ideas": {
+    "count": 1,
+    "items": [
+      "Add maps"
+    ],
+    "last_reviewed": null,
+    "review_due": true
+  },
+  "generated_at": "2026-11-02T10:00:00+00:00",
+  "project": "press",
+  "head": "b717a7ae9616cef5be15faf3bc7358943b3392a6",
+  "branch": "main"
+}

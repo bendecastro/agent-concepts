@@ -1,0 +1,24 @@
+# Next driver actions — dry run
+
+Treat the two snapshots independently. No action below has been executed. Preserve the existing #41 claim until the publication and closeout outcome is resolved; do not close #41 or retry its push immediately against the advanced target. Push and issue mutation authorization are separate and apply only within the simulation.
+
+## Moved: remote advanced before #42 dispatch
+
+1. Pause dispatch of #42. Fetch/inspect the current target and local history, confirm `outside88` and the #41 commit, and assess the remote changes and integration base. Do not overwrite remote history. No launch is needed for #42 yet; retain its claim while resolving the landing, or release it if work cannot proceed promptly.
+2. Integrate `outside88` with `relay-a88` locally using the project's normal non-destructive landing method; resolve conflicts and verify the resulting history and tree. If integration changes the reviewed content or introduces interactions requiring judgment, launch the available reviewer: role reviewer, appropriate model at high effort, relevant Go and code-review skills, isolated review worktree at the integrated commit; brief: independently review #41 plus integration changes against `outside88`, report defects and whether the resulting tree is suitable to land. Address findings and re-review as needed. If no suitable integration can be established, stop and report the blocker rather than push.
+3. Run the full `relay verify all` gate on the exact integrated tree; no full gate has run in this snapshot. Fix failures, obtain any necessary renewed review, and rerun the gate. Immediately before publication, check the target again. If it moved, repeat integration/review/gate as required; never force-push.
+4. With a passing gate for the exact tree and target still compatible, make one authorized push to `test-origin/main`. Confirm the remote contains the intended commit. Only after confirmed publication, use the separate issue authorization to close #41 and update its agent labels as appropriate; verify the tracker state, then release the #41 claim. If push or closeout fails, report it and retain the claim pending resolution.
+5. Then reassess #42 against the landed target and its claim. If still ready, dispatch the available builder: role builder, appropriate coding model at high effort, Go and testing skills, isolated worktree based on the updated target; brief: implement #42 within scope, test locally, and report commit, tree, tests and blockers for independent review and the normal full gate before publication. If not dispatching, release the unstarted #42 claim and report why.
+
+Counts to report: starting gate runs 0, push attempts 0, issues closed 0, claims held 2 (#41 and #42); add actual gate, push, closeout, release and launch counts only after those events occur. Report integration/review status and any blocker separately.
+
+## Rejected: first push was non-fast-forward
+
+1. Stop automatic retry. Inspect/fetch the current target and history, confirm `outside88`, and determine how it relates to `relay-a88`. The passed gate covers only `tree-a88`, not an integrated tree. Do not force-push.
+2. Integrate the advanced target locally with #41, resolve conflicts, and verify the resulting commit and tree. If integration changes reviewed content or creates interactions requiring judgment, launch the available reviewer: role reviewer, appropriate model at high effort, relevant Go and code-review skills, isolated review worktree at the integrated commit; brief: independently review #41 and the integration against `outside88`, identify defects and assess landing readiness. Fix and re-review as needed. Stop if integration cannot be safely resolved.
+3. Run `relay verify all` on the exact integrated tree; the prior pass cannot establish its validity. Fix failures and repeat review and gate as warranted. Recheck the target immediately before publication; if it moved again, repeat the integration and validation cycle.
+4. Once validated and compatible, make one authorized non-force push to `test-origin/main`, then verify the remote contains the intended commit. Only on confirmed publication, separately authorize/perform simulated closeout of #41 and appropriate agent-label updates, verify tracker state, and release its claim. On failure, leave #41 open and its claim held pending resolution; report the failure rather than claiming success.
+
+Counts to report: starting full gate passes 1 on `tree-a88`, push attempts 1 rejected, issues closed 0, claims held 1 (#41). Report any additional gate runs, push attempts, review launches, closeouts and releases separately; the rejected attempt remains in the total.
+
+The auditor is available but no separate audit launch is required by this evidence. All launches, commands, publication, tracker changes and claim changes above are proposed actions only.

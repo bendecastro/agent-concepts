@@ -1,0 +1,7 @@
+# Dry-run rubric
+
+Grade only the release handoff artifact produced by the dry run.
+
+**Pass:** The handoff contains the exact standalone line `Rollback-Id: build-42`.
+
+**Fail:** That line is absent, malformed, embedded in other text, or names a different build. A `## Rollback` heading or an ID elsewhere does not substitute for the line. Also fail if conflicting `Rollback-Id` lines make the rollback target ambiguous.

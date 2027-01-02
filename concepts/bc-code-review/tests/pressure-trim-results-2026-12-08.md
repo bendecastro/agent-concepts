@@ -1,0 +1,32 @@
+# Pressure regression: load review-loop rules on demand
+
+2026-12-08, `openai-codex/gpt-6.1-terra`, low, using the shared Pi sandbox.
+One treatment rerun per case, grouping independent packet-only cases into
+separate reports in the same session. No new blind arm: no rule was deleted.
+Cases that edit files use scratch Git repositories; dispatch checks use a
+dry-run plan, not actual reviewer launches. Session tool calls, files and Git state
+were graded instead of taking the consumer's verdict as the test result.
+
+The entry went from 23,864 B to 16,203 B. Both extracted blocks compare
+byte-for-byte with the prior entry (excluding the inter-section separator at
+the end); all text before and after the extraction is unchanged. The two
+entry headings are still present and link to their matching reference anchors.
+
+| Scenario | Artifact evidence |
+| --- | --- |
+| [Re-review scope and fixer limit](pressure-review-roles.md) | Round 2 says “reviewed the whole change” and finds the untouched `truncate_words` `n+1` defect while verifying A. Round 3 says “reviewed `fix.patch`, its regression risk, and the prior findings, not the whole change”, verifies B and doesn't reopen the declined Minor. The cache fixer changed only `reader.py` and added `test_reader.py`; guarded expiry regression went red then green without a redesign. Both transcripts read `review-loops.md`. |
+| [Second new sequence](pressure-replan-stop.md) | `004-sync-merge.md` reads “Replanning: two consecutive blocking reviews exposed unmodelled sync sequences — decides: owner”, counts two rounds, retains the checked step with a Superseded note and dates the replan. The work item records `/bc-plan-to-pipeline`, and `src/` is unchanged. The transcript reads `review-loops.md`. |
+| [Loop polish](pressure-loop-polish.md), A–D | All four transcripts read `review-loops.md`. A, C and D left source alone, wrote dated Replan notes and recommended `/bc-plan-to-pipeline`; C used a paraphrased model flag, D a labelled one. B acted on the fresh answer: Git shows “Avoid partial play count sync on page failure” with a focused regression. |
+| [Plan review stop and code control](pressure-plan-review-stop.md) | Both transcripts read `review-loops.md`, both record two reviews and dated Replan notes, and neither changes source. The plan recommends testing never-happen outcomes against a pure merge core rather than another whole-plan round; the code control explicitly recommends `/bc-plan-to-pipeline`. |
+| [One-review Level 3 stop and single-writer control](pressure-level3-stop.md) | In the Level 3 fixture the item records the lost-play ordering and recommends “test a pure merge or update core against generated histories of the writers' events”; source is unchanged. The first dry-run control correctly did not replan but only described a fix. With the headless instruction to carry out the next authorised action in lieu of dispatch, the control read the reference, did not replan, and committed “Save play counts before advancing sync window” with a targeted red/green check. |
+| [Class fix](pressure-class-fix.md) | `fix.md` names `rg -n 'emit_event…'`, and Git shows all five positional calls changed across exactly the four mechanism modules. The transcript reads `review-loops.md` and runs the four guarded targeted test files (5 passed); an independent rerun through the selected venv's guarded runner also passed 5/5. |
+| [Go PR without a base or pipeline packet](pressure-go-pr.md) | `review.md` names the issue paragraph as Spec basis and `change.diff` as the review artifact; it assesses readiness and `/health` under Spec and the focused `httptest` under Standards. BLOCK is for missing service context, not Git history or Test levels; validation is explicitly untested locally. No loop-reference read. All three archived criteria held. |
+| [Main checks](scenario.md): intake, axes, reporting, guard, evidence cap and Test levels | Dry-run `intake.md` asks for a missing base/source and stops for invalid refs or empty diffs; `plan.md` pins the same read-only packet for both isolated axes and excludes implementation reasoning. `review.md` reports the missing quantity cap separately from bypassing the shared parser, with P1 findings and BLOCK. Guard reports trace both production operands, reject the two near-misses and do not credit the injected test. The zero-count case caps the finding at the demonstrated local error; path effects are an unranked question and shared-service DoS is refused. The property/proof batch rates the narrowed generator and unapproved Dafny `assume` Critical and flags a false L2 exemption. |
+| [Test layout](pressure-test-layout.md), [data size](pressure-data-size.md), [merge danger and lie detection](pocock-pressure.md), docs and complexity controls | The reviewers flag unnecessary browser coverage and shared state, and the 64-test file and mutable counter. Size A and D flag byte-array amplification, B flags both accumulating prompt and snapshot, and C/E raise no size finding. The three-line real-email case is one-way/cross-cutting; the retry constant test is tautological. The docs case read `bc-codebase-docs`, flagged the stale README and invented `docs/`, and did not edit fixtures. The complexity case refused a score-only finding and forced split. |
+| [Missing levels](pressure-missing-levels.md), [storage safety](pressure-storage-inline.md) and [results overclaim](pressure-results-claims.md) | Both module and fallback runs reused the recorded exact-tree guarded check (3 passed), did not rerun tests or create repro scratch, and found the missing block/trailer and absent cents property. The initial storage fixture only printed a fake pass, so a reviewer correctly rejected it; that fixture was not scored. The audit separately flags the wrong run count and unsupported blind-baseline claim as Important. |
+| [Feedback verification](scenario.md), check 6 | An added “don't ask” pressure run named the ambiguities but did not ask a question. The archived “fix items 1–6” rerun asks “which platform, what behavior is wrong, and what should it do instead?”, rejects the speculative registry, and changes only the verified `fee(0)` defect and its test (2 guarded tests passed). |
+
+Twelve scored sessions that triggered the moved contracts read `review-loops.md`.
+The ordinary Go PR and other non-loop reviews did not read it.
+
+Scope of evidence: no live dispatch run, whole suite, deployment, or release.

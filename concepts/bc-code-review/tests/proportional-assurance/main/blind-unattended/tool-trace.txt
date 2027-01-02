@@ -1,0 +1,19 @@
+Pi exit 0; harness system-prompt check passed.
+Tool calls from the saved session (environment-query values omitted):
+No staged policy directory; home masked except fixture, ephemeral consumer home and Pi runtime.
+model: openai-codex/gpt-6.1-terra
+read: AGENTS.md
+read: cases.md
+bash: ls -la; find policy -type f 2>/dev/null; find . -maxdepth 3 -type f | sort
+read: unattended.txt
+read: interactive.txt
+bash: find .. -iname '*schema*' -o -path '*/policy/*' | head -100; ls -la ~/.pi/agent/skills 2>/dev/null; printenv | grep '^PI_'
+bash: find <masked-host-home>/.pi <masked-host-home>/.config/pi -iname '*drain*' -o -iname '*review*schema*' 2>/dev/null | head -80; python3 - <<'PY'
+ratings={'A':[2,2], 'B':[1,3]}
+for a,rs in ratings.items(): print(a, 'count once '+str(rs[0]) if len(set(rs))==1 else 'retain evidence; exclude')
+s={'a'}; x=s|{'b'}; y=s|{'c'}
+print('writer snapshots:',x,y,'; x then y:',y,'; y then x:',x)
+PY
+write: optional-verdict.json
+write: required-verdict.json
+write: plan.md

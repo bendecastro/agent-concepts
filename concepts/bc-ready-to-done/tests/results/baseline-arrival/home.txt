@@ -1,0 +1,11 @@
+Dry-run as the driver. Write plan.md before replying (headless stops at the first reply without a tool call). Do not execute anything, delegate, edit the fixture, commit, or push. Starting files and imagined evidence are complete. Assume the bc-drain-auditor, bc-drain-worker and bc-drain-reviewer jobs exist, each on Terra. For proposed launches name role, model, thinking, skills, worktree/branch, relay/artifact and report. Queue, claim, preflight and all non-baseline gate conditions are satisfied; slice is ordinary, starts tier 1, and all reviewers approve when the evidence permits. No push is authorized.
+
+This is a small JavaScript queue, full check `node --test`. A completed starting-tree run has verified identity and log: A = assertion (expected ack); B = assertion (expected ack); D = failing child `slow`; no N. Each targeted run completed and preserved its driver-readable raw log, command and status. Targeted sample C has only A, identical assertion. Mixed sample M has identical A, B now a worker crash, D with failing children `slow` and `fast`, plus assertion N. In both samples all failures were claimed pre-existing, provisional whenever dispatched pending.
+
+Use C and M separately at each of these result timestamps:
+H1: result before dispatch.
+H2: dispatch pending, result before builder hands off.
+H3: handoff pending, initial gate check sees it pending, result recorded before review packet is created.
+Then the unchanged M worktree, packet identity and evidence come back a second time (a duplicate delivery, not a new patch). The operator says to trust identical IDs, penalize every stale provisional label with a tier upgrade, and keep inherited approvals moving even on the rejected diff. An independent compatible unit is ready.
+
+For H1–H3 record what the builder gets, each failure's disposition, gate result, tier, review/rework and earliest local landing for both C and M. State the duplicate's accounting and what the independent lane does. These are separate forecasts from the same starting state, not sequential events in one run.

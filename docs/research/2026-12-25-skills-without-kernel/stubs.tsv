@@ -1,0 +1,6 @@
+stub	target	result	target file
+bc-delegate-investigation	bc-swarm	resolves	concepts/bc-swarm/body/SKILL.md
+bc-pipeline-to-done	bc-ready-to-done	resolves	concepts/bc-ready-to-done/body/SKILL.md
+bc-plan-to-pipeline	bc-draft-to-ready	resolves	concepts/bc-draft-to-ready/body/SKILL.md
+bc-triage	bc-idea-to-draft	resolves	concepts/bc-idea-to-draft/body/SKILL.md
+bc-ui-design	bc-design	resolves	concepts/bc-design/body/SKILL.md

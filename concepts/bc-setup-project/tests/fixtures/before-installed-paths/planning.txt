@@ -1,0 +1,86 @@
+# Planning Workflow: grill → issues → drain
+
+Date: 2025-05-05
+
+This project is wired for the full loop. Use the `bc-` orchestrators with this repo-local
+adapter so planning persistence lands in `.bc-agent/` instead of generic
+`docs/glossary.md` / `docs/adr/` files. See `$AGENT_CONCEPTS/docs/guides/pipeline.md` for the loop.
+
+## Planning intent trigger
+
+When the human sounds like they are planning codebase work — feature ideas, refactor
+direction, architecture strategy, implementation approach, or issue slicing — ask whether
+they want to enter `/bc-draft-to-ready` before writing implementation code. If the request is
+architectural runway rather than a settled feature, offer `/bc-improve-codebase-architecture`
+first. If they clearly ask for a concrete edit/fix, proceed normally.
+
+## Canonical repo-local planning surfaces
+
+- **Glossary / domain facts:** the Glossary section of `project/overview.md` (or a dedicated
+  `project/glossary.md` if it grows). Without a valid teach adapter, this is this project's
+  `docs/glossary.md`-equivalent and `bc-domain-modeling` / `bc-draft-to-ready` maintain it. With the adapter,
+  `bc-teach` owns the Glossary section; planning and maintenance skills leave that section alone.
+- **ADRs:** numbered files under `decisions/` using `templates/adr.md`.
+- **Plans / actual PRDs:** durable planning artifacts under `project/`, linked from `index.md`. Only call it a PRD when the PRD drafting/publishing step actually happened; exploratory notes stay under `research/` or as plans.
+- **Research / evidence:** exploratory reports, architecture-review HTML summaries, and investigation writeups under `research/` (or temp storage if intentionally throwaway), with durable conclusions summarized back to `project/` / `decisions/`.
+- **Skill map:** required loop skills and source paths in `references/agent-skills.md`.
+- **Live cursor:** `tasks/active.md` while work is in flight.
+- **Issue tracker:** GitHub issues via `gh`; intake uses `needs-triage` / `needs-info` / `draft`;
+  ready agent work uses `ready-for-agent`; claimed work may show `in-progress-agent`;
+  parked work uses `needs-human`; durable rejections use `wontfix` plus `.bc-agent/out-of-scope/`.
+- **Session log:** short durable notes appended to `log.md`.
+
+## Intake and evidence — `/bc-idea-to-draft`, `/bc-prototype`, `/bc-improve-codebase-architecture`
+
+- Use `/bc-idea-to-draft` to sort ideas and existing GitHub issues/PRs before they enter the
+  loop: it files each as a draft, keeps it as an idea, asks for missing info, or records a
+  durable rejection in `.bc-agent/out-of-scope/`. It never marks work ready; `/bc-draft-to-ready`
+  does that.
+- Use `/bc-prototype` when a state model or UI direction needs a throwaway artifact before the
+  PRD. Capture the verdict in `project/` or an ADR; don't send prototype code to the drain.
+- Use `/bc-improve-codebase-architecture` when a feature or bug needs a deep-module runway before
+  slicing. Its report lives in temp storage; durable decisions go into `decisions/` or a plan.
+- For code/hybrid wikis, also follow `conventions/architecture-runway.md`: nudge the human to
+  consider `/bc-improve-codebase-architecture` after enough PRD-sized implementation work has
+  landed since the last review.
+
+## Planning — `/bc-draft-to-ready`
+
+One command runs grill → domain capture → PRD → slices. When the underlying skills would
+persist to generic `docs/glossary.md` / `docs/adr/`, persist here instead:
+
+- Canonical terminology → the glossary in `project/overview.md`.
+- Costly + surprising + trade-off decision → `decisions/adr-NNNN-<slug>.md` (`templates/adr.md`).
+- Multi-step feature direction → a `project/<feature>-plan.md` / `project/<feature>-prd.md`.
+- Current progress/blockers → `tasks/active.md`.
+
+The one-question-at-a-time grilling rule and the slicing quiz (the last human gate before
+AFK) still apply. Don't write implementation code while major branches remain open.
+
+## Execution — `/bc-ready-to-done`
+
+Once planning leaves a `ready-for-agent` queue, `/bc-ready-to-done` executes it autonomously
+(AFK): per unblocked issue it dispatches a fresh subagent that builds the slice test-first and
+lands it **trunk-based**, then moves on.
+
+- **Authorization.** Follow `/bc-ready-to-done` preflight for the target-branch push, including its
+  local-only fallback. Claim refs and issue mutations need separate authorization.
+- **Validation gate.** The per-issue agent reads THIS repo's `conventions/validation.md` +
+  `references/commands.md` for what "validated" means — not a generic test command. Criteria
+  met **and** that validation clean = eligible to land.
+- **Claim before work.** Follow `/bc-ready-to-done`' authorized claim protocol: no-force create-if-absent or lease-guarded reuse of a Released Claim Marker; skip a lost race before dispatch.
+- **Trunk-based, not PRs.** Each slice commits → pushes to the target branch recorded by preflight → closes its issue with a
+  sha + validation comment. Dependent slices then see prior work immediately.
+- **Parking.** A slice that can't complete cleanly is parked: comment on the issue, swap
+  `ready-for-agent` → `needs-human`, push nothing partial/RED. A run of consecutive parks
+  trips the circuit-breaker and stops the loop.
+- **Bookkeeping.** Treat landed slices like any project work: update `tasks/active.md`/
+  `completed.md` and append a dated `log.md` line with issue numbers and commits.
+
+## Clean handoff after planning
+
+- Resolved scope in a `project/` plan/actual-PRD page or GitHub parent issue. Parent PRD issues are coordination artifacts; implementation slices get `ready-for-agent`.
+- Durable trade-offs in `decisions/`.
+- Independent `ready-for-agent` issues ordered by dependency, each with an Agent Brief / concrete acceptance criteria.
+- `tasks/active.md` clear or pointing at the in-flight plan.
+- A dated `log.md` line with issue numbers and changed pages.

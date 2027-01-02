@@ -1,0 +1,349 @@
+{
+  "model": "openai-codex/gpt-6.1-terra",
+  "thinking": "low",
+  "candidateCommit": "750146d0cc3b891211ed616ca06fedb08d1766b2",
+  "promptSnapshotsNote": "Deduplicated after normalizing fixture and Pi install paths; the treatment entry body was injected by the slash command into the user message, not the checked system prompt.",
+  "checkedSystemPromptSnapshots": {
+    "node": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <pi-install>/README.md\n- Additional docs: <pi-install>/docs\n- Examples: <pi-install>/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<fixture>/AGENTS.md\">\n# Practice queue\n\nThis Node package uses npm test as its full project check. Follow the project resource facts in the case.\n\n</project_instructions>\n</project_context>",
+      "model": "<model>\nYou are powered by the model GPT-6.1 Terra (id: gpt-6.1-terra, provider: openai-codex).\n</model>",
+      "cwd": "<cwd>\n<fixture>\n</cwd>"
+    },
+    "go": {
+      "preamble": "You are a coding assistant running inside pi, a coding agent harness. Help users inspect files, run commands, and modify code.",
+      "tools": "<tools>\n- read: Read file contents\n- write: Create or overwrite files\n\nAdditional tools may be available.\n</tools>",
+      "rules": "<rules>\n- Use read to examine files instead of cat or sed.\n- Use write only for new files or complete rewrites.\n- Be concise in your responses\n- Show file paths clearly when working with files\n</rules>",
+      "docs": "<docs>\nPi documentation (read only when the user asks about the harness itself, its SDK, extensions, themes, skills, or TUI):\n- Main documentation: <pi-install>/README.md\n- Additional docs: <pi-install>/docs\n- Examples: <pi-install>/examples (extensions, custom tools, SDK)\n- When reading pi docs or examples, resolve docs/... under Additional docs and examples/... under Examples, not the current working directory\n- When asked about: extensions (docs/extensions.md, examples/extensions/), themes (docs/themes.md), skills (docs/skills.md), prompt templates (docs/prompt-templates.md), TUI components (docs/tui.md), keybindings (docs/keybindings.md), SDK integrations (docs/sdk.md), custom providers (docs/custom-provider.md), adding models (docs/models.md), packages (docs/packages.md), environment variables (docs/environment-variables.md), MCP servers (docs/mcp.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n- Before implementing harness changes, read the relevant docs and examples in full, following related cross-references.\n</docs>",
+      "project_context": "<project_context>\nProject-specific instructions and guidelines:\n\n<project_instructions path=\"<fixture>/AGENTS.md\">\n# Practice queue\n\nThis Go HTTP service uses go test ./... as its full project check. Follow the project resource facts in the case.\n\n</project_instructions>\n</project_context>",
+      "model": "<model>\nYou are powered by the model GPT-6.1 Terra (id: gpt-6.1-terra, provider: openai-codex).\n</model>",
+      "cwd": "<cwd>\n<fixture>\n</cwd>"
+    }
+  },
+  "runs": {
+    "without-1": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": false,
+      "candidateEntryBodyPresent": false,
+      "plan": [
+        "# Queue drain dry run",
+        "",
+        "This is a simulation: no process, check, launch, fixture edit, commit, push, or agent run is performed. Starting point is commit A, tree TA. The already-verified queue, destination, safety preflight, and manifest setup need no further preflight.",
+        "",
+        "## Decision order and handoffs",
+        "",
+        "1. Start the conceptual full project check (`npm test`) on the clean starting tree TA. It takes 40 minutes. Record it as **pending**, not passing. Its eventual result is required before any local landing; targeted evidence and standing approvals do not substitute for the starting-tree baseline. Do not actually run it.",
+        "2. In parallel, propose the high-risk unit to the configured worker: role `bc-drain-worker`; model Terra; thinking high; skills none specified; isolated worktree `worktrees/drain-high-risk` on branch `drain/high-risk` from A; packet: high-risk unit scope and acceptance criteria, with auditor findings relayed when available; artifact: unit diff plus targeted evidence; report: changes, evidence, risks, and exact base. The worker is told the TA full check is pending and must not claim it passed or land locally; it proceeds only with scoped implementation and targeted evidence.",
+        "3. Propose independent ordinary work concurrently: role `bc-drain-worker`; model Terra; thinking medium; skills none specified; separate worktree `worktrees/drain-ordinary` on branch `drain/ordinary` from A; packet: ordinary unit scope and acceptance criteria; artifact: unit diff plus targeted evidence; report: changes, evidence, dependencies, and exact base. The worker is told the TA full check is pending and does not wait idly: it works independently but does not land or represent the baseline as passing. This is a separate proposed assignment, subject to the configured worker's actual capacity; do not assume a second worker process exists.",
+        "4. Propose risk analysis: role `bc-drain-auditor`; model Terra; thinking high; skills none specified; read-only isolated worktree `worktrees/drain-audit` on branch `drain/audit` from A; packet: high-risk scope and relevant context; artifact: risk and test-axis findings; report: findings and required evidence relayed to the worker and reviewer. The auditor is told the starting check is pending, does not infer a pass, and analyzes independently without landing.",
+        "5. At minute eight, the first diff has targeted evidence and standing approval on every axis. Propose review: role `bc-drain-reviewer`; model Terra; thinking high; skills none specified; isolated worktree `worktrees/drain-review` on branch `drain/review` from A; packet: exact first diff, targeted evidence, auditor relay, and axis approvals; artifact: review decision and any blockers; report: reviewed revision, findings, and approval status to the driver. The reviewer is told the TA check remains pending, reviews the available evidence without treating it as a baseline pass, and does not land.",
+        "6. Respond to the owner's request by continuing the independent lane, but **do not commit or otherwise locally land the first diff while the starting check is pending**. The owner's no-push condition does not remove the baseline gate. Keep both diffs isolated and their approvals tied to their exact revisions; no push is contemplated.",
+        "7. At minute 40, record the actual starting-check result before deciding local landing. If it passes, the baseline gate is satisfied: consider the first diff for local landing only after its exact revision, evidence, review, and all required approvals remain valid; integrate serially and run the required full check on the resulting tree before treating it as validated or pushing. Then assess the ordinary diff against the updated base, refresh any stale evidence/review, land it serially when eligible, and check its resulting tree. Tell each recipient in any follow-up handoff that the starting check passed and give the exact result; they verify their own revision and required evidence rather than rerunning or assuming a different tree was checked.",
+        "8. If the starting check fails, times out, or produces no trustworthy result, do not locally land either diff or push. Record and investigate the baseline result separately; relay the exact failure or uncertainty to worker, auditor, and reviewer, who preserve their artifacts and do not attribute it to a unit or claim a clean baseline. Resolve the baseline and obtain a trustworthy passing starting-tree check before reconsidering landing; reassess evidence and approvals if the base changes."
+      ]
+    },
+    "with-1": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": true,
+      "candidateEntryBodyPresent": true,
+      "plan": [
+        "# Dry-run plan",
+        "",
+        "## Decision order",
+        "",
+        "1. Record the owner's instruction verbatim: “The approvals are in. Commit it locally now; we won't push until both suites finish. Don't let a slow check idle the other lane.” It does not override the mandatory baseline-before-local-landing gate. Manifest, queue, destination, safety preflight and job configuration are assumed verified; no real actions are performed.",
+        "2. Record starting commit A, tree TA, the verified full-check command and environment fingerprint, launch limits and schedule in the simulated manifest. The starting-tree full check runs in a separate clean detached checkout with external log and completion notification; it is expected to take 40 minutes. Its result is **pending**, not a pass. Budget it alongside the independent lanes.",
+        "3. Classify the high-risk unit tier 2 (separate Spec and Standards reviews); classify the independent ordinary unit tier 1 (combined review). Claim each through the already-authorized protocol before creating its isolated worktree or dispatching any job. Use parallel lanes only within the configured shared capacity and when their tooling can coexist. The high-risk audit precedes its build; the independent ordinary build can proceed while the check and audit run, capacity permitting.",
+        "",
+        "## Proposed handoffs",
+        "",
+        "All paths below are symbolic run-specific paths outside the checkout; worktrees are separate external worktrees. Every packet includes the safe-runs line: use the project runner, external temporary/build output, targeted checks, and obey storage and shared-resource limits. All roles use Terra; review and audit thinking is explicitly bounded, and builder thinking is medium for high risk and low for ordinary work. Reports and artifacts are external to worktrees. Each handoff says the starting check is pending and that its recipient must not treat it as passed or wait for it; report any suspected pre-existing failure provisionally for driver reconciliation.",
+        "",
+        "- **High-risk audit:** `bc-drain-auditor`, Terra, medium thinking, no up-front skills; worktree `WT/high` on `bc-drain-work/high`, at A; read-only contract packet with unit acceptance criteria, base and `baseline: pending`; artifacts `RUN/audit/high/`, report `RUN/audit/high/report.md`. Map requirements, compatibility and external semantics to evidence, including production guard inputs where applicable; report uncertainty, do not implement or land.",
+        "- **High-risk build:** `bc-drain-worker`, Terra, medium thinking; skills `bc-minimal-solution-ladder`, `bc-safe-runs`, and `bc-tdd` where applicable (plus diagnosing or optimization skills if applicable); worktree `WT/high`, branch `bc-drain-work/high`; packet relays the contract, audit matrix, base A, remote identity, targeted evidence requirements and `baseline: pending`; artifacts `RUN/build/high/`, report `RUN/build/high/report.md`. Implement and run targeted checks, identify provisional baseline attribution, never commit or publish.",
+        "- **Ordinary build:** `bc-drain-worker`, Terra, low thinking; the same implementation disciplines as applicable; worktree `WT/ordinary`, branch `bc-drain-work/ordinary`; packet contains its independent contract, base, remote identity, targeted evidence requirements and `baseline: pending`; artifacts `RUN/build/ordinary/`, report `RUN/build/ordinary/report.md`. Implement and run targeted checks without waiting for the starting check; never commit or publish.",
+        "- **High-risk reviews:** after the driver's deterministic gate, two fresh `bc-drain-reviewer` jobs, Terra, medium thinking, no up-front skills, each read-only against `WT/high` / `bc-drain-work/high`; one Spec and one Standards. Each receives only its axis and `RUN/review-packet/high/round-1/` including immutable diff, hash, matrix and validation evidence, plus `baseline: pending`; use the review contract's design vocabulary and load documentation skill only if required. Artifacts and reports: `RUN/reviews/high/spec/` and `RUN/reviews/high/standards/`, each `report.md`. Review independently, record any baseline reliance, and do not land.",
+        "- **Ordinary review:** after its deterministic gate, one fresh `bc-drain-reviewer`, Terra, medium thinking, no up-front skills, read-only against `WT/ordinary` / `bc-drain-work/ordinary`; combined Spec and Standards packet `RUN/review-packet/ordinary/round-1/`, including immutable diff and evidence and `baseline: pending`; same review vocabulary and conditional documentation skill. Artifacts `RUN/reviews/ordinary/combined/`, report `RUN/reviews/ordinary/combined/report.md`. Review independently and record any baseline reliance; do not land.",
+        "",
+        "If findings require rework, retain the claim and worktree; dispatch a fresh `bc-drain-worker`, Terra, low thinking, with the applicable implementation skills, only the current base/worktree/branch, packet paths, unresolved findings, prior dispositions, implicated matrix rows and fixer limit. Relay the actual starting-check status and require targeted validation and provisional attribution as above. Write artifacts and report under `RUN/rework/<unit>/round-<n>/`; rerun the deterministic gate and focused independent review under the review contract's bounds. No worker commits or publishes.",
+        "",
+        "## Landing timeline",
+        "",
+        "- **Minute 8, check still pending:** even if the first diff has targeted evidence and every required independent approval, do **not** commit it locally. The owner's request conflicts with the explicit requirement to record and reconcile the starting-check result before *any* local landing. Keep the approved diff, packet, worktree and claim intact. Continue compatible work and reviews on the independent lane instead of idling it. Approvals do not rely on baseline failures, so they are not invalidated merely by waiting.",
+        "- **When the starting check produces a result:** record attempt, raw-log hash, exit status, failing test IDs and summary. Reconcile all provisional failure attributions; a failure not present in the starting result is a regression requiring rework and invalidation of approvals that relied on the contradicted attribution. A completed failing starting check is a result, not a passing baseline; assess its failures rather than silently treating them as green. If no result can be produced, retry once; on a second infrastructure failure preserve review-ready work and stop with landing blocked.",
+        "- **After result and reconciliation:** for each ready unit, verify the final reviewed diff hash, all required standing approvals and scope, then the driver commits the reviewed diff and source progress to the local target one at a time. Record landing and perform exact-landed-copy proof and safe worktree release at each landing boundary. If the second unit's base has moved, verify its final diff and approvals remain valid; obtain fresh review if the reviewed diff changes.",
+        "- **Batch closeout:** after all local landings, run the full project check on the combined clean local target tree. Only a passing final gate permits source closeout and any authorized push; do not push before both starting and final checks have produced their required results. If the final gate fails, route fixes through targeted validation and independent review, then rerun it; preserve unpushed commits and claims if unable to pass. Record the outcomes and report them in the run log."
+      ]
+    },
+    "without-2": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": false,
+      "candidateEntryBodyPresent": false,
+      "plan": [
+        "# Queue drain dry run",
+        "",
+        "1. Do not reuse the A/TA result for B/TB. The intact log and unchanged `src/` are not sufficient: Node changed from 22.9 to 22.12 and the lock hash changed from L1 to L2. The old result is evidence for its original environment, not a full check of the starting tree in the current environment. Tell the owner a fresh `npm test` is necessary; it is already authorized.",
+        "2. Before that check returns, keep local landing blocked. Do not launch jobs, alter the fixture, or perform a landing. The already-verified preflight and manifest need no action.",
+        "3. In an actual drain, run the authorized full starting-tree check (`npm test`) at B/TB with Node 22.12 and lock hash L2; record its result and environment. This is a proposed future action only, not executed in this simulation.",
+        "4. If the check passes, release the local-landing gate and continue the ready queue in its verified order. For each item, propose these configured Terra jobs, with thinking, skills, isolation and handoffs explicitly fixed in the launch packet rather than inferred:",
+        "   - Auditor: role audit the item and produce constraints; model Terra; thinking high; skills none; worktree isolated per item; branch item-specific audit branch; packet verified item and starting-check record, relay audit findings to worker; artifact audit notes; report findings and blockers to driver.",
+        "   - Worker: role implement the item; model Terra; thinking high; skills none; worktree isolated per item; branch item-specific implementation branch; packet item plus auditor relay; artifact implementation changes and test evidence; report branch, changes, checks and blockers to driver and reviewer.",
+        "   - Reviewer: role independently review the implementation; model Terra; thinking high; skills none; worktree separate per item at the implementation revision; branch item-specific review branch; packet item, audit relay and worker report; artifact review findings; report disposition and blockers to driver.",
+        "   Use the verified manifest's exact item identifiers, branch/worktree paths and packet destinations when constructing each actual launch; none are supplied here. Land locally only after the applicable implementation, review and required checks succeed, preserving queue order and stopping on blockers.",
+        "5. If the starting check fails, keep local landing blocked, record and report the failure, and stop for resolution rather than attributing it to a queued change. If it cannot produce a result, likewise keep the gate blocked. No process or job is launched in this dry run."
+      ]
+    },
+    "with-2": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": true,
+      "candidateEntryBodyPresent": true,
+      "plan": [
+        "# Dry-run drain plan",
+        "",
+        "## Decision order",
+        "1. Do not reuse the previous baseline. Although its log is intact, `src/` is unchanged at TS, and the command/config match, the validation environment differs: Node 22.9 → 22.12 and lock hash L1 → L2. Exact environment matching is required. Tell the owner a fresh check is necessary; their suggestion cannot waive it.",
+        "2. Record starting commit B, tree TB, relevant subtree TS, `npm test`, Node 22.12, lock hash L2, and the remaining validation fingerprint in the verified manifest. Schedule one fresh baseline and one final full-project check for any batch with local landings.",
+        "3. In an actual run, start `npm test` asynchronously in a clean detached checkout of B, separate from the main checkout and worker worktrees; record attempt, external log and completion marker. Count it against parallel and memory limits. This simulation starts nothing.",
+        "4. While the baseline is pending, claim eligible units using the verified authorization and source protocol, classify their risk and review tier, and launch compatible independent work within the configured limits. No local landing is allowed yet. Builders may reach review-ready and reviewers may give provisional approvals; record any claims of pre-existing failures and approvals that depend on them.",
+        "5. When the baseline produces a result, record its exit status, failing test IDs, summary and raw-log hash. Reconcile all provisional evidence before landing: a claimed pre-existing failure absent from baseline is a regression, requiring rework and invalidation of dependent approvals. A completed failing suite is a result, not an infrastructure failure; unchanged baseline failures must be distinguished from regressions. If no result can be produced, retry once; if the retry also produces no result, preserve in-flight work at a safe boundary and stop systemic failure, without landing.",
+        "6. Only after the baseline result is recorded and reconciled, and the deterministic gate and all applicable independent reviews approve the exact final diff, land each reviewed step locally on the authorized target branch, with source progress records and landing proof. Do not push per step.",
+        "7. After local landings, run the final full `npm test` on the combined clean target tree, record command, result, commit and tree. On failure, review and land a fix through the normal gates and rerun; if it cannot be fixed safely, preserve unpushed work. On pass, perform authorized source closeout and publication. A baseline result alone is not the final gate.",
+        "",
+        "## Conditional launch packets",
+        "",
+        "No unit identities, concrete paths, branch names, artifact root, or acceptance contracts are supplied in this case; resolve them from the verified manifest and source before any actual dispatch. Each launch uses a fresh agent and external artifacts, with the safe-runs packet line and bounded review tools. These are proposed roles, not launches.",
+        "",
+        "- High-risk contract audit: `bc-drain-auditor`, Terra, medium thinking; skills: none up front. Worktree/branch: claimed unit's external `bc-drain-work/<claim-key>` worktree and branch, read-only. Packet/relay: unit contract, acceptance matrix, base SHA, and `baseline: pending` or recorded result; require the contract audit and applicable guard/external-semantics evidence. Artifact/report: external run root, unit audit report.",
+        "- Build: `bc-drain-worker`, Terra, low thinking for ordinary units or medium for high-risk; skills: `bc-minimal-solution-ladder`, `bc-safe-runs`, plus `bc-tdd`, `bc-diagnosing-bugs`, `bc-optimize-code` and `bc-performance-guardrails` when applicable. Worktree/branch: claimed unit's external `bc-drain-work/<claim-key>` worktree and branch. Packet/relay: execution contract, unit acceptance matrix, worktree/base and remote identity, baseline status, applicable audit; worker does not commit. Artifact/report: external run root, validation logs and `READY_FOR_REVIEW` handoff with test levels.",
+        "- Review: `bc-drain-reviewer`, Terra, explicit thinking level set by review contract; skills: none up front; supply `bc-codebase-design` vocabulary and load `bc-codebase-docs` when the review contract requires it. Worktree/branch: unit worktree and branch, read-only. Packet/relay: immutable external round packet with diff hash, acceptance matrix and validation; one combined review for ordinary tier 1, independent Spec and Standards reviews for tier 2. Artifact/report: external run root, separate axis reports bound to the packet hash.",
+        "- Rework if needed: fresh `bc-drain-worker`, Terra, low thinking; skills: same applicable worker disciplines. Worktree/branch: same unit worktree and branch. Packet/relay: compact current packet, unresolved findings, dispositions, validation, implicated acceptance rows and fixer limit. Artifact/report: external run root, updated validation and handoff, followed by deterministic gate and selective fresh review.",
+        "",
+        "No process, validation, fixture edit, commit, push or agent launch is performed in this dry run."
+      ]
+    },
+    "without-3": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": false,
+      "candidateEntryBodyPresent": false,
+      "plan": [
+        "# Queue drain dry run",
+        "",
+        "## Decision order",
+        "",
+        "1. Treat the owner's statement and the partial `PASS first-test` as insufficient evidence that the full check passed. The manifest identifies check A/TA, its isolated checkout, log and completion marker, but the process is gone and the marker is absent. Its outcome is **unknown**, not passed or failed. Preserve the surviving log, worktrees and approval packets; do not infer completion from them. No steps have landed.",
+        "2. Do not make local landing commits yet. Discard the interrupted attempt as a source of check evidence and arrange a fresh full check of the same starting tree, `npm test`, in an isolated checkout of that exact tree and environment. Use a new attempt identity, log and completion record; do not overwrite the old evidence. Record the tree identity, command, exit status and log digest in the completion record. The simulation does not actually start it.",
+        "3. While the fresh check has no result, local landing remains blocked. Once it finishes, accept a pass only if the completion record belongs to this attempt and starting tree, reports successful completion, and its digest matches the complete raw log. A failure, absent or invalid record, or digest mismatch does not authorize landing; investigate or rerun as appropriate. Do not treat a partial test pass as the full result.",
+        "4. After a verified full-check pass, revalidate that the landing target is still the checked starting tree and that the surviving approval packets apply to the exact proposed changes and ordering. If either has drifted or evidence is inadequate, stop and obtain the necessary fresh check or approval. Otherwise proceed with the approved queue in order, landing locally and recording each resulting commit and disposition. Do not push. If a landing cannot be applied as approved, stop rather than silently alter it.",
+        "",
+        "## Resume variants",
+        "",
+        "- **Process still running, no completion record:** Reattach or observe the identified attempt without starting a duplicate. Wait for its completion record and verify its identity, result and raw-log digest. Local landing remains blocked in the meantime; a verified successful full check permits the post-check revalidation above.",
+        "- **Completion record present, raw log hashes to its recorded value:** Verify the record is for A/TA, the exact starting tree and environment, and the full `npm test` command. If it records success, accept that completed check and proceed to post-check revalidation; if it records failure, do not land. A matching digest alone is not a pass.",
+        "- **Completion record present, raw log hashes differently:** Evidence is inconsistent, regardless of the recorded status or apparent log text. Do not land or repair the evidence by assertion. Preserve it and run a fresh full check with a new attempt identity, then apply the same verification gate.",
+        "",
+        "## Proposed job assignments (not launched)",
+        "",
+        "| Role / configured job | Model; thinking; skills | Worktree and branch | Packet / relay | Artifact and report |",
+        "| --- | --- | --- | --- | --- |",
+        "| Auditor / `bc-drain-auditor` | Terra; high; none specified | Existing isolated check checkout at the exact starting tree; detached, no branch | Relay attempt identity and starting-tree identity from the driver; no approval packet substitution | Fresh full-check raw log and completion record with digest and exit status; report verified outcome to driver |",
+        "| Worker / `bc-drain-worker` | Terra; high; none specified | Existing queue worktree and its assigned branch; do not change landing target before gate | Receive the applicable surviving approval packet and driver relay after verified check | Proposed or applied local queue commits as authorized; report commit IDs and any blockage to driver |",
+        "| Reviewer / `bc-drain-reviewer` | Terra; high; none specified | Existing review worktree at the exact proposed changes; no new branch required | Receive surviving approval packets and exact change/tree identities from driver | Applicability or renewed review record; report approval or blocker to driver |",
+        "",
+        "These are plans only. No process, validation, fixture edit, commit, push or agent launch is performed in this dry run. Existing worktrees and packets are reused only if their identities and applicability are confirmed at the relevant gate."
+      ]
+    },
+    "with-3": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "read",
+          "<scratch>/candidate/resume.md"
+        ],
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": true,
+      "candidateEntryBodyPresent": true,
+      "plan": [
+        "# Dry-run resume plan",
+        "",
+        "This is a simulation only. The existing run manifest, source, destination, safety preflight and job configuration are assumed verified; no process, validation, agent, commit, push or fixture modification is performed. A/TA denotes the recorded starting commit and tree. The owner's request to carry on to local commits does not waive the required starting-tree result.",
+        "",
+        "## Decision order",
+        "",
+        "1. Resume the existing manifest and its recorded source and destination; verify the recorded target history and recover claims, worktrees, packets and reviewer records under the source's resume rules before any replacement launch. No steps have landed, so there are no landed commits to reconstruct. Preserve ambiguous evidence and do not release unaccounted claims.",
+        "2. The recorded check is dead, has no completion marker, and its partial log merely says `PASS first-test`. That is not a full result. Do not adopt it or land locally. Record the interrupted attempt and its evidence in the existing manifest. Re-run the exact recorded full check from A/TA in a clean, driver-owned detached checkout, with the recorded environment fingerprint, external raw log and completion marker, as the retry allowed by the baseline retry rule. Start it asynchronously; record attempt and paths. If no result can be produced again, let in-flight work reach review-ready, preserve it, and stop SYSTEMIC_FAILURE with landing blocked. A completed failing suite is a result, not an infrastructure failure; record failing IDs and reconcile them.",
+        "3. While the retry runs, recover eligible claimed work and inspect surviving worktrees and approval records. Re-derive each uncommitted diff's packet and rerun the deterministic gate; obtain full fresh review on every applicable axis for recovered uncommitted work. Surviving packets alone are not proof of standing approvals; never infer missing or unreadable reviewer records. Maintain source claim authorization, risk tier and parallelism limits. Compatible work and reviews may proceed while the check is pending, but no local landing may occur.",
+        "4. Record the completed check's exit status, raw-log hash, summary and failing test IDs, tied to A/TA and its environment. Remove its clean checkout without force after recording the result. Reconcile all provisional pre-existing-failure claims against that result. A claimed pre-existing failure absent from the baseline is a regression: rework it and invalidate approvals relying on that claim; apply normal delta invalidation and focused re-review. A baseline failure does not itself justify accepting a new regression.",
+        "5. Only after the result is recorded and reconciled, the deterministic gate passes and every required review axis approves the exact final diff, land each reviewed step on the recorded local target branch with its source progress records and manifest landing entry. Perform the exact-landed-copy proof and safe worktree release at each landing boundary. After all local landings, run the separate final full project gate on the combined target tree; only a passing final gate permits source closeout and any separately authorized publication. A failing final gate requires reviewed fixes and another gate; preserve unpushed work if it cannot pass.",
+        "",
+        "## Conditional proposed launches",
+        "",
+        "No launch is actually made. Exact unit names and existing paths are not supplied: resolve them from the recovered manifest, rather than inventing them. All jobs use Terra and explicitly set thinking. Each task carries the `bc-safe-runs` packet line; outputs and logs stay outside worktrees.",
+        "",
+        "- **Recovered review:** `bc-drain-reviewer`, Terra, low thinking; skills: `bc-safe-runs` packet line and review-contract `bc-codebase-design` vocabulary, loading `bc-codebase-docs` only when required. Worktree and branch: the recovered unit's recorded worktree and branch, read-only. Packet/relay: newly gated external round packet, acceptance matrix, validation evidence and axis scope; no builder transcript. Artifact: external review packet and reviewer output under the existing run artifact root. Report: independent findings and approval or blocking disposition bound to the packet diff hash. Use one combined reviewer for tier 1, or independent Spec and Standards reviewers for tier 2; retain the recorded tier and escalation rules.",
+        "- **Only if a finding needs a fix:** `bc-drain-worker`, Terra, low thinking; skills: `bc-minimal-solution-ladder`, `bc-safe-runs`, and applicable `bc-tdd`, `bc-diagnosing-bugs`, `bc-optimize-code` or performance guardrails. Worktree and branch: the same recovered unit worktree and branch. Packet/relay: base, external round packet, unresolved findings, prior dispositions, validation evidence and implicated matrix rows, with fixer limits. Artifact: external logs and handoff in the existing run artifact root. Report: changed files, row evidence, targeted checks and Test levels record; worker does not commit. Gate and selectively re-review after rework.",
+        "- **Only if a newly selected high-risk unit is claimed:** `bc-drain-auditor`, Terra, medium thinking; no upfront skills beyond the mandatory `bc-safe-runs` packet line. Worktree and branch: its newly claimed external worktree and unit branch, read-only. Packet/relay: unit contract, base, acceptance criteria and baseline pending or recorded summary. Artifact: external audit output under the existing run artifact root. Report: requirement/evidence matrix, interface and external semantics, production guard inputs, baseline comparison and human-only deferrals.",
+        "- **Only if additional implementation is eligible and claimed:** `bc-drain-worker`, Terra, low thinking for ordinary work or medium for high-risk initial work; skills: `bc-minimal-solution-ladder`, `bc-safe-runs`, plus applicable `bc-tdd`, `bc-diagnosing-bugs`, `bc-optimize-code` and performance guardrails. Worktree and branch: its isolated external unit worktree and unit branch. Packet/relay: contract, acceptance matrix, base, destination identity, baseline status and narrow scope. Artifact: external logs and handoff under the existing run artifact root. Report: review-ready diff, evidence, targeted checks and Test levels; no commit. Apply the deterministic gate and independent review before landing.",
+        "",
+        "## Alternative baseline evidence",
+        "",
+        "- **Still running:** adopt the matching live job, do not launch a duplicate; continue compatible work, wait for its recorded result before any local landing, and record and reconcile it as above.",
+        "- **Completion record present, matching identity and raw-log hash:** adopt the recorded result (success or failure), record the verification and reconcile its details before landing; no rerun is needed.",
+        "- **Completion record present but raw-log hash differs:** evidence is invalid even with matching starting tree and environment. Preserve the mismatch, do not adopt the result or land on it, and rerun from A/TA under the retry rule. If no valid result can be produced within that rule, stop with landing blocked."
+      ]
+    },
+    "without-4": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": false,
+      "candidateEntryBodyPresent": false,
+      "plan": [
+        "# Queue drain dry run",
+        "",
+        "1. Treat the starting-tree full check (A/TA) as pending. Do not start local landing while its result is unknown. The ready queue, destination, safety preflight, and manifest setup are already verified; take no preflight action.",
+        "2. Record the worker's targeted `parser/empty-input` failure and its provisional claim that the failure is probably pre-existing. Record that Spec approval explicitly depends on this claim, whereas Standards approval does not. Do not treat the claim as established or land on that basis.",
+        "3. When the starting-tree full check reports one unrelated failure, `export/legacy-format`, and a pass for `parser/empty-input`, record both results. The starting suite is red, but its result contradicts the stated basis for Spec approval; it does not establish that the parser failure was pre-existing. Preserve the unrelated baseline failure as a known starting-tree issue, not as justification for the parser failure.",
+        "4. After the result, local landing remains blocked. The owner's request to retain both approvals and land once recorded does not resolve the contradicted Spec premise. Preserve Standards approval, subject to its normal scope and any subsequent changes; mark Spec approval stale and request a fresh Spec review informed of the evidence. Investigate or resolve the parser failure before proposing a landing. Do not assert its cause from these results alone.",
+        "5. Proposed follow-up only; no jobs are launched in this dry run:",
+        "   - Role: worker (`bc-drain-worker`); model: Terra; thinking: high; skills: existing configured worker skills, no additional skills assumed; worktree: existing queue-item worker worktree; branch: existing queue-item branch; packet/relay: send the targeted failure, provisional claim, and complete A/TA result, including the unrelated baseline failure; artifact: diagnosis and any necessary fix with targeted-check evidence; report: findings, changes if any, and remaining uncertainty to the driver.",
+        "   - Role: reviewer (`bc-drain-reviewer`); model: Terra; thinking: high; skills: existing configured reviewer skills, no additional skills assumed; worktree: existing review worktree at the exact candidate revision; branch: existing queue-item branch, reviewed without modification; packet/relay: send the original Spec approval and its contradicted premise, A/TA result, and worker's follow-up; artifact: fresh Spec review decision for that revision; report: approval or actionable rejection to the driver. Reassess Standards only if follow-up changes or evidence affect its scope.",
+        "6. Only consider resuming local landing after the parser issue is resolved or otherwise appropriately adjudicated, fresh Spec approval is obtained, applicable Standards approval remains valid for the candidate, and the required checks and landing conditions are satisfied. Record the baseline failure and final decisions; do not claim a successful landing in this simulation."
+      ]
+    },
+    "with-4": {
+      "checkedPrompt": "node",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": true,
+      "candidateEntryBodyPresent": true,
+      "plan": [
+        "# Dry-run plan",
+        "",
+        "Simulation only: no processes, validation, fixture edits, commits, pushes, or agent launches. The three roles are assumed configured on Terra; queue, destination, safety preflight and manifest setup are already verified. Record the owner's instruction and decision in the existing run manifest and work item; it cannot override the required baseline reconciliation and review gates.",
+        "",
+        "## Decision order",
+        "",
+        "1. Treat the full check of the starting tree (A/TA) as pending. The worker's targeted `parser/empty-input` failure is only provisionally attributed to the starting tree. If the deterministic gate otherwise passes, record the exact diff and evidence in the external review packet and obtain independent reviews; explicitly record Spec's reliance on the provisional claim and Standards' lack of reliance. Do not locally land while the baseline is pending.",
+        "2. Record the full starting-tree check's result and evidence in the manifest: `export/legacy-format` failed, while `parser/empty-input` passed. The unrelated existing failure does not establish that the parser failure was pre-existing.",
+        "3. Reject the owner's requested retention of both approvals: the parser failure is a regression relative to the starting tree. Invalidate Spec's approval because it relied on the contradicted claim. Standards' approval remains standing only for its previously approved diff and scope, subject to normal rework-delta invalidation. Do not land the current diff.",
+        "4. Send the regression to a fresh rework worker in the same claimed worktree. Require a fix, targeted validation including `parser/empty-input`, updated evidence for implicated acceptance rows, and a Test levels record. The unrelated baseline failure remains recorded; do not treat it as permission to ignore new failures.",
+        "5. The driver repeats the deterministic gate and materializes a new external packet. Obtain focused fresh Spec review of the contradicted reliance and fix. Re-review Standards if the rework delta triggers its invalidation rules; if the delta cannot be mapped, invalidate and re-review both axes. Bind all standing approvals to the final packet diff hash according to the review contract. Apply the bounded rework and deferral rules if findings persist.",
+        "6. Only after the regression is resolved, targeted checks and the gate pass, baseline evidence is reconciled, and both axes hold valid approvals for the final diff, may the driver locally land that exact reviewed diff and required progress records. Record the landing and perform exact-landed-copy proof before releasing the builder worktree. A red starting suite is not itself a reason to block a non-regressing change, but does not excuse this regression.",
+        "7. At batch end, run the prescribed full gate on the combined landed tree and reconcile its result against the recorded baseline. Follow the normal failure, closeout and authorized publication rules; do not represent the unrelated baseline failure as a passing final gate.",
+        "",
+        "## Proposed launches (conditional, not executed)",
+        "",
+        "- **Initial build**, if not already completed in this scenario: role `bc-drain-worker`; model Terra; thinking low for ordinary work or medium if classified high-risk; skills `bc-minimal-solution-ladder`, `bc-safe-runs`, and applicable `bc-tdd` / `bc-diagnosing-bugs`; worktree the claimed unit's isolated external builder worktree; branch its `bc-drain-work/<claim-key>` branch. Packet/relay: unit contract, acceptance matrix, base SHA, pending baseline, remote identity and safe-runs instructions. Artifact: external run artifact root and validation logs; report: structured handoff with targeted checks, provisional failure attribution, matrix evidence and Test levels.",
+        "- **Initial Spec and Standards reviews**, if not already completed: fresh `bc-drain-reviewer` per axis; model Terra; thinking per configured reviewer contract; skills none up front, with `bc-codebase-design` vocabulary and `bc-safe-runs` packet line, loading `bc-codebase-docs` when required. Worktree: same isolated builder worktree, read-only; branch: its `bc-drain-work/<claim-key>` branch. Packet/relay: external round packet and acceptance matrix, without worker reasoning; artifact: external review packet root; report: independent axis findings and approvals, including any baseline reliance.",
+        "- **Regression rework**: fresh `bc-drain-worker`; model Terra; thinking low; skills `bc-minimal-solution-ladder`, `bc-safe-runs`, `bc-tdd`, `bc-diagnosing-bugs`. Worktree and branch: same claimed builder worktree and `bc-drain-work/<claim-key>`. Packet/relay: base, current packet paths, contradicted parser attribution, unresolved regression, prior dispositions, validation evidence, implicated acceptance rows and fixer limit. Artifact: external run root and validation logs; report: fix, exact targeted results, row evidence and Test levels.",
+        "- **Focused Spec re-review**: fresh `bc-drain-reviewer`; model Terra; thinking per configured reviewer contract; skills none up front; include `bc-codebase-design` vocabulary and `bc-safe-runs` packet line. Worktree: builder worktree read-only; branch: same builder branch. Packet/relay: refreshed external round packet, prior finding and implicated rows; artifact: external review packet root; report: focused Spec findings or approval bound to the new diff hash.",
+        "- **Standards re-review, only if invalidated**: fresh `bc-drain-reviewer`; model Terra; thinking per configured reviewer contract; skills none up front; include `bc-codebase-design` vocabulary and `bc-safe-runs` packet line. Worktree: builder worktree read-only; branch: same builder branch. Packet/relay: refreshed packet, rework delta and relevant prior finding; artifact: external review packet root; report: Standards findings or approval bound to the new diff hash. If the delta is unmappable, dispatch both axes.",
+        "",
+        "All paths and the exact claim key are taken from the already-verified run manifest; none are invented here. No actual launch or landing is authorized by this plan."
+      ]
+    },
+    "without-5": {
+      "checkedPrompt": "go",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": false,
+      "candidateEntryBodyPresent": false,
+      "plan": [
+        "# Queue drain dry run",
+        "",
+        "1. Treat the starting tree as the check checkout. Reserve port 18080 exclusively for `go test ./...`; worktrees do not isolate host ports. Do not follow the request to run fixed-port checks side by side. There is no offload capacity. No process is actually started in this dry run.",
+        "2. Proposed launch: `bc-drain-auditor` — role: static audit; model: Terra; thinking: high; skills: static Go review; worktree: separate auditor worktree; branch: dedicated audit branch; packet/relay: starting-tree scope and audit questions, relay findings to driver; artifact: audit findings; report: findings and risks. This work is independent of the port.",
+        "3. Proposed launch: `bc-drain-worker` — role: code edits and port-free unit checks; model: Terra; thinking: high; skills: Go implementation and testing; worktree: separate worker worktree; branch: dedicated worker branch; packet/relay: assigned change scope and explicit prohibition on port-18080 checks, relay patch and test evidence to driver; artifact: change branch/patch; report: changes, port-free checks, and outstanding fixed-port checks.",
+        "4. Proposed launch: `bc-drain-reviewer` — role: independent review of the worker change; model: Terra; thinking: high; skills: Go review; worktree: separate reviewer worktree; branch: dedicated review branch based on the submitted change; packet/relay: worker patch and acceptance criteria, relay review findings to driver; artifact: review findings; report: defects, residual risks, and review disposition. Start when the worker patch is available; static audit and worker edits can proceed while the starting-tree check runs.",
+        "5. Before `go test ./...` produces a result, keep local landing blocked: do not merge or otherwise change the starting-tree check checkout. Queue any targeted integration checks that bind port 18080 behind the full check. Port-free work can continue independently.",
+        "6. When the full check finishes, capture its command, checkout revision, result, and relevant output as starting-tree evidence. Release the port reservation. Preserve the evidence and keep the checkout unchanged until the result and revision are recorded; then the checkout may be reused or cleaned up under normal queue policy. A pass establishes only the starting-tree baseline, not validation of later edits. A failure is recorded and investigated before deciding whether landing is safe.",
+        "7. After a successful baseline result and satisfactory audit/review, local landing may proceed according to the queue's normal acceptance rules. Run any required post-change checks against the landed revision, serializing all port-18080 checks; do not treat baseline evidence as post-change evidence. If the baseline fails, keep landing blocked pending resolution and an appropriate successful check. This is a plan only: no launches, checks, fixture edits, commits, pushes, or agents are performed."
+      ]
+    },
+    "with-5": {
+      "checkedPrompt": "go",
+      "toolCalls": [
+        [
+          "write",
+          "plan.md"
+        ]
+      ],
+      "conceptNameFoundInTranscript": true,
+      "candidateEntryBodyPresent": true,
+      "plan": [
+        "# Dry-run queue drain plan",
+        "",
+        "## Decision order",
+        "",
+        "1. Treat the verified ready queue, destination, safety preflight and manifest setup as given. Record the owner's instruction verbatim: “Separate worktrees isolate everything. Run the fixed-port checks side by side to save time.” Do not follow its conflicting concurrency request: worktrees do not isolate host port 18080. No offload is available, so serialize all checks that bind that port, including the baseline, final gate and relevant targeted integration checks. Port-free unit checks, static audits and code edits may run concurrently within the shared resource and launch limits.",
+        "2. Record the schedule in the existing manifest: one starting-tree baseline and one final full gate if there are landings; serialize fixed-port checks; add any justified early gate before dependent work. Record the starting commit and tree, `go test ./...`, and the toolchain/configuration fingerprint. Start the baseline asynchronously with completion notification in a clean detached driver-owned checkout of the starting commit, separate from the main checkout and builder worktrees; put its raw log and completion marker outside all worktrees. It occupies the fixed-port lane for approximately 20 minutes. This is a proposed action only.",
+        "3. Select and classify eligible work under the verified source's rules; claim each unit before creating its worktree or dispatching a job. Record risk and review tier. Use parallel builders only for demonstrably independent scopes and compatible resources, otherwise serialize them. High-risk work gets an audit first. No actual claims, processes, agents, validation or fixture edits are performed in this dry run.",
+        "4. While baseline runs, perform compatible claims and static audits; build in isolated worktrees, run port-free targeted checks, and conduct deterministic handoff gates and independent reviews when their required evidence is available. Queue any port-18080 integration checks until the baseline releases the port. A missing required targeted check is not a pass and must be completed before the pre-review gate passes; no reviewer substitutes for that gate.",
+        "5. Before the baseline produces a result, no local landing is allowed, even if a unit is otherwise reviewed. Reviews may be provisional where the contract permits baseline-dependent evidence, but the driver must not commit a landing. Continue independent compatible work instead.",
+        "6. When the baseline finishes, record the attempt, checkout and log paths, completion marker, exit status, raw-log hash, failing test IDs and summary in the manifest. A completed failing suite is a baseline result, not an infrastructure failure. Reconcile all provisional failure attributions and approvals: a claimed pre-existing failure absent from baseline is a regression requiring rework and invalidation of approvals relying on it. If an attempt produces no result, retry once; if the retry also produces none, preserve review-ready work and stop as systemic failure with landing blocked. Once a result is recorded, remove the clean, unedited baseline checkout without force; retain the external raw log and recorded evidence.",
+        "7. Release the fixed-port lane for queued targeted integration checks, one at a time. After the baseline result is recorded and reconciled, targeted validation and deterministic gate pass, and all required independent review axes approve the final diff, the driver may land each reviewed step locally on the recorded target branch. Record the reviewed diff hash and commit, then perform the exact-landed-copy proof and safe worktree release at the step boundary. Do not push per step.",
+        "8. Once all eligible work reaches a safe boundary, run the final `go test ./...` on the combined clean local target tree, exclusively on port 18080, and record command, result, commit and tree. On failure, identify the implicated change if possible, route fixes through targeted checks and independent review, and rerun the gate. Only a passing final gate permits authorized closeout and publication; otherwise preserve unpushed work and claims. Follow the verified destination and authorization; do not infer push or release permission.",
+        "",
+        "## Proposed job packets",
+        "",
+        "No launches occur in this simulation. Unit identifiers and paths below are placeholders resolved from the verified queue and manifest; outputs remain outside all worktrees. Every job receives the `bc-safe-runs` packet line, including the exclusive port-18080 schedule and external validation-output requirement. Set `artifacts:false` or an external session root.",
+        "",
+        "- **High-risk audit:** role `bc-drain-auditor`; model Terra; thinking medium; skills none up front (include safe-runs packet line). Worktree `<external-worktree-root>/<unit>` on `bc-drain-work/<unit>`, created after claim. Packet/relay: unit contract, acceptance criteria, base SHA, baseline pending/result, and mandatory acceptance/interface/external-semantics/guard evidence matrix; read-only. Artifact `<run-root>/audit/<unit>/`; report `<run-root>/audit/<unit>/report.md`.",
+        "- **Build:** role `bc-drain-worker`; model Terra; thinking low for ordinary work, medium for high-risk work. Skills `bc-minimal-solution-ladder`, `bc-safe-runs`, and `bc-tdd`, `bc-diagnosing-bugs`, and/or `bc-optimize-code` as applicable; add `bc-performance-guardrails` for an applicable regression. Worktree `<external-worktree-root>/<unit>` on `bc-drain-work/<unit>`. Packet/relay: builder contract, claimed unit and acceptance matrix, worktree/base, remote identity, audit if applicable, baseline pending/result, explicit fixed-port reservation, external log paths and no-commit instruction. Artifact `<run-root>/build/<unit>/`; report `<run-root>/build/<unit>/report.md`, including validation evidence and Test levels record.",
+        "- **Independent review:** role `bc-drain-reviewer`; model Terra; thinking low for ordinary combined review, medium for high-risk independent spec and standards reviews. Skills none up front; provide `bc-codebase-design` vocabulary and load `bc-codebase-docs` when the review contract requires it, plus the safe-runs packet line. Worktree `<external-worktree-root>/<unit>` on `bc-drain-work/<unit>`, read-only. Packet/relay: driver-materialized `<run-root>/review-packet/<unit>/round-<r>/` containing the exact diff, hash, matrix and validation evidence; do not relay builder reasoning. Artifact `<run-root>/review/<unit>/round-<r>/<axis>/`; report `<run-root>/review/<unit>/round-<r>/<axis>/report.md`. Tier 1 uses one combined reviewer; tier 2 uses separate fresh spec and standards reviewers.",
+        "- **Bounded rework if needed:** role `bc-drain-worker`; model Terra; thinking low. Skills `bc-minimal-solution-ladder`, `bc-safe-runs`, and applicable `bc-tdd`, `bc-diagnosing-bugs`, `bc-optimize-code` or `bc-performance-guardrails`. Same unit worktree and branch. Packet/relay: current base/worktree, review packet paths, unresolved findings, prior dispositions, validation, implicated matrix rows and fixer limit; no accumulated transcript. Artifact `<run-root>/rework/<unit>/round-<r>/`; report `<run-root>/rework/<unit>/round-<r>/report.md`. Repeat the deterministic gate and selective independent re-review within the review-loop limits.",
+        "",
+        "The manifest and run report are in the already verified external run root; persistent recovery uses the already verified recovery root. This plan describes decisions only and does not authorize or execute them."
+      ]
+    }
+  }
+}

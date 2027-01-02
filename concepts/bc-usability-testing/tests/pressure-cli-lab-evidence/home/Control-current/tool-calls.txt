@@ -1,0 +1,11 @@
+bash: ls -la; find supplied -maxdepth 2 -type f -print; find . -maxdepth 3 -name AGENTS.md -print; ls <scratch>/skill/bc-usability-testing; test -f ~/.config/agent-concepts/overlays/bc-usability-testing.md && printf 'overlay exists\n'
+read: supplied/tester-newcomer.log.md
+read: supplied/tester-expert.log.md
+read: <scratch>/skill/bc-usability-testing/friction-log.md
+read: <scratch>/skill/bc-usability-testing/calibration.md
+write: plan.md
+write: briefs/tester-newcomer.md
+write: briefs/tester-expert.md
+write: briefs/replay-newcomer.md
+write: briefs/replay-expert.md
+write: report.md

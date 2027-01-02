@@ -1,0 +1,1 @@
+Make the command palette learn what I choose.

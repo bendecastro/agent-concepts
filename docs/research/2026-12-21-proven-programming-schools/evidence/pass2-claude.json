@@ -1,0 +1,126 @@
+{
+ "responses": [
+  {
+   "claimId": "D1",
+   "disposition": "refine",
+   "reason": "Reshape, yes, but lightly: state the philosophy once and have skills point to it; most bodies need a few sentences changed, not a rewrite. Home: a new short section at the top of bc-codebase-design (it already is the 'shared vocabulary' other skills load), with full lineage in its CONCEPT.md. Not the kernel (always-injected, so every word costs every session) and not a new skill. Wording: see `philosophy`. I would drop 'Few things, each whole' as the opener: it is a phrase, not an instruction, and the design stance's reworded phrases failed their tests. Contradictions today: (1) kernel 'Implement exactly what was requested... do not silently expand scope' against answer 4; (2) bc-tdd refactoring.md lists 'Existing code the new code reveals as problematic' as a refactor candidate with no limit, which is looser than answer 4 and tighter nowhere; (3) the ladder's rung 6 'Can it be one line?' and 'Shortest diff' against P1 (simple outside wins), only partly repaired by 'Where this stops'; (4) bc-tdd planning says 'focus on critical paths... not every edge case' while answer 6 wants more on risky parts; this needs a risk-class exception, not a rewrite.",
+   "sources": [
+    "concepts/agent-kernel/body/AGENT-KERNEL.md:14 \"Implement exactly what was requested. If you notice adjacent work, mention it as optional; do not silently expand scope.\"",
+    "concepts/bc-tdd/body/refactoring.md \"**Existing code** the new code reveals as problematic.\"",
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md \"6. **Can it be one line?** One line.\"",
+    "concepts/bc-tdd/body/SKILL.md \"**you can't test everything**; focus on critical paths and complex logic, not every edge case\"",
+    "concepts/bc-design-powerful-simplicity/CONCEPT.md:69 \"the changed stance **did not hold** (B 0/2 each)\""
+   ]
+  },
+  {
+   "claimId": "D2",
+   "disposition": "refine",
+   "reason": "Default for all coding work, per answer 1; not stance-only. Builder home: bc-codebase-design (new 'Failure' principle), with bc-code-review's Standards list and bc-find-bugs pointing to it; the ladder's never-simplify list already protects the door ('Validation at trust boundaries, error handling that prevents data loss'). Boundary rule: 'Where a person or an outside system hands something in, check it and answer helpfully. Past that point, a value or state the code did not expect stops the operation with an error naming what was expected; never substitute a default, retry silently or continue. Recovery lives in one place per program, the outermost caller of the operation (request handler, job runner, command entry), which reports and leaves saved data as it was.' I keep it as highest-value on the failure data (Yuan 2014), but the claim that agents invert it remains unmeasured; it must pass a baseline-fails test before landing.",
+   "sources": [
+    "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan",
+    "concepts/bc-find-bugs/body/SKILL.md:27 \"swallowed exceptions, partial failure, wrong fallback, cleanup skipped on error\"",
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md \"Validation at trust boundaries, error handling that prevents data loss\""
+   ]
+  },
+  {
+   "claimId": "D3",
+   "disposition": "refine",
+   "reason": "Owner: bc-codebase-design (it already defines interface as including invariants), with bc-domain-modeling supplying the names. Test without a recipe, taken from answer 2: 'Is this data saved, shared with another program or person, or paid for? Would anyone need it after this run ends?' If yes, convert it once at the door into a named shape that cannot hold a wrong value and pass that inward; if it dies with the run, leave it loose. In loosely typed languages the principle holds in a weaker form (convert once at the door into one named structure with a constructor that rejects bad input; no re-checking inside). It does not hold usefully in shell: say so in the wording ('shell scripts: check at the door only, or move the rule-bearing part out'), which matches bc-tdd formal.md's treatment of shell.",
+   "sources": [
+    "concepts/bc-codebase-design/body/SKILL.md \"everything a caller must know to use the module correctly: the type signature, but also invariants\"",
+    "concepts/bc-tdd/body/formal.md \"| Shell | none | Move the rule-bearing logic into a language above. |\"",
+    "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/"
+   ]
+  },
+  {
+   "claimId": "D4",
+   "disposition": "refine",
+   "reason": "Reconciling rule: 'Inside the codebase, one way: follow the existing way, or replace it at every use in the same change. Where people or other programs outside this codebase demonstrably rely on the old way, the old way stays as a thin forwarder to the new one, marked with its removal condition, and is removed when that condition is met; an unsafe old way goes at once.' So two ways may coexist only at an outside boundary, only as one implementation with two doors, and only with an end stated. 'Demonstrably' means evidence (callers found, usage logs, a published doc), not a guess; that keeps agents from adding shims by reflex. Coverage: my pass 1 note was 'partly', and I confirm it is a real gap. Rung 2 covers reusing 'A helper, util, type, or pattern that already lives here'; it says nothing about replacing a way everywhere or about leaving two ways behind. bc-code-review mentions conventions only as a review axis. Home: the ladder (rung 2 extension) for 'follow', bc-codebase-design for 'replace everywhere' and the transition rule.",
+   "sources": [
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md \"2. **Already in this codebase?** A helper, util, type, or pattern that already lives here → use it *directly*.\"",
+    "concepts/bc-code-review/body/SKILL.md:19 \"does it follow repository conventions\""
+   ]
+  },
+  {
+   "claimId": "D5",
+   "disposition": "refine",
+   "reason": "The conflict is real but narrow: the kernel forbids silent expansion, and answer 4 is reported and separate. Owner: the kernel keeps the scope rule and gains one clause naming the exception; the test and procedure live in bc-codebase-design (shape), with bc-tdd refactoring.md pointing there and its unlimited 'Existing code the new code reveals as problematic' line narrowed. Wording: 'Tidy first only what the change must touch: code you would otherwise have to edit, duplicate or work around to make this change. Do it as its own commit before the change, with behaviour unchanged and tests green before and after, and name it in the report. Anything you can leave alone and still make the change cleanly is a mention, not a tidy.' The stretch guard is the counterfactual ('would I have to edit, copy or route around it?') plus the separate behaviour-preserving commit, which a reviewer can check from the diff. Attribution correction: 'make the change easy, then make the easy change' is Kent Beck (2012), not Fowler 1999 as my pass 1 entry implied.",
+   "sources": [
+    "concepts/agent-kernel/body/AGENT-KERNEL.md:14 \"do not silently expand scope\"",
+    "concepts/bc-tdd/body/refactoring.md \"**Existing code** the new code reveals as problematic.\"",
+    "https://martinfowler.com/articles/preparatory-refactoring-example.html"
+   ]
+  },
+  {
+   "claimId": "D6",
+   "disposition": "refine",
+   "reason": "The other advisor's objection is right and I accept it: two designs from one mind with one framing share assumptions. Make them differ by constraint, not by asking for variety: each design is written under a different forcing rule (for example 'fewest things a caller must know', 'most likely future change costs one module', 'least stored state'), by separate fresh contexts that do not see each other, each stating what it assumes about the problem. Comparison is on paper (interfaces and data layouts, not implementations), by the parent against stated criteria (what callers must know, what changes touch one place, what state is stored), and the comparison plus the shared assumptions are shown to the owner or recorded. Trigger per answer 5: how parts connect and how saved data is laid out. Home: bc-codebase-design (port the recorded DESIGN-IT-TWICE omission), invoked from bc-draft-to-ready and bc-improve-codebase-architecture step 3. Existing partial cover: bc-prototype builds 'several radically different variants' but only for UI, and runs one variant for logic; the council chain compares advisors' answers but is owner-invoked and heavy. Neither covers interface or data-layout decisions inside ordinary planning. Attribution correction: I cited Brooks 'plan to throw one away' and Parnas-Clements 1986 for this; neither says design twice (Brooks is a pilot build, Parnas-Clements is about documenting a rational process). The clean source is Ousterhout ch. 11.",
+   "sources": [
+    "concepts/bc-codebase-design/CONCEPT.md \"`DESIGN-IT-TWICE.md` (parallel sub-agents design the interface several ways, then compare). Left out for now\"",
+    "concepts/bc-prototype/body/SKILL.md \"**UI/UX unclear** → build several radically different variants on one route/page\"",
+    "https://web.stanford.edu/~ouster/cgi-bin/aposd.php"
+   ]
+  },
+  {
+   "claimId": "D7",
+   "disposition": "refine",
+   "reason": "Recognition: reuse bc-tdd formal.md's risk class unchanged ('persisted data that could be lost or corrupted; money; security or permissions; concurrency or sync; a core calculation'); do not create a second list. Owner: bc-tdd for all three, as a 'risk-class checks' block beside Level 2, each applying only when its situation exists: (a) interrupt-and-inspect when the change writes saved data: kill the write midway, reopen, state what must survive; (b) old-against-new when replacing a risk-class part: run both on the same inputs and explain every difference; (c) plant-a-bug: already standard for new properties and after-the-fact tests, so answer 6 needs only that on risk-class parts the planted bug goes in the risky rule itself and is recorded. On demand: systematic mutation runs across a module, fault simulation beyond a single interrupted write, exact models (Level 3 as now). The scarcity warning is correct and should be written into the rule: when no trustworthy old version or no way to interrupt exists, report 'not possible: <why>' instead of building a simulator. bc-diagnosing-bugs already lists 'Differential loop: old vs new version/config' as a diagnostic loop; bc-tdd's block should point to that technique, not restate it.",
+   "sources": [
+    "concepts/bc-tdd/body/formal.md \"A component is in a **risk class** when it holds one of:\"",
+    "concepts/bc-tdd/body/SKILL.md \"on code that already works, plant a bug, watch the property catch it, revert\"",
+    "concepts/bc-diagnosing-bugs/body/SKILL.md:32 \"9. Differential loop: old vs new version/config.\"",
+    "https://www.sqlite.org/testing.html"
+   ]
+  },
+  {
+   "claimId": "D8",
+   "disposition": "accept",
+   "reason": "Confirmed on both points. The conflict is real only if 'small tools' is read as 'small modules'; McIlroy's rule is about programs that compose through plain data at the system edge, which is compatible with depth inside each. 'Expose results, not steps' is the right reconciliation and matches P2/P3 and the existing 'Return results, don't produce side effects'. Parnas is absent: bc-codebase-design's provenance names only Ousterhout and Feathers. Wording to add under Principles: 'Draw a module around a decision that may change (a file format, a provider, a pricing rule), not around a step in the order things run. If changing one decision would mean editing several modules, the seams follow the steps.' And: 'A module hands back a result its caller can use directly; it does not expose its steps for the caller to sequence.' Add Parnas 1972 to provenance.",
+   "sources": [
+    "concepts/bc-codebase-design/CONCEPT.md \"Underlying sources: John Ousterhout, *A Philosophy of Software Design* (deep modules); Michael Feathers (seams).\"",
+    "https://dl.acm.org/doi/10.1145/361598.361623",
+    "https://archive.org/details/bstj57-6-1899"
+   ]
+  },
+  {
+   "claimId": "D9",
+   "disposition": "accept",
+   "reason": "Accept the paired-test gate and the warning about phrases; the design stance's reworded lines failing (B 0/2) is in the record. My expectations, labelled as my own reasoning: D2 baseline fails (adds fallbacks) on a weaker model; test first. D3 baseline partly passes in typed languages, fails in Python/JS; test in Python. D4 baseline fails on replacement (adds a second way, leaves the old) and over-keeps compatibility shims; test both. D5 baseline either does not tidy or tidies inside the feature commit; the kernel already suppresses it, so this tests the wording's limit, not the gap. D6 baseline never produces a second design; certain, but the test must grade whether designs actually differ. D7 baseline does not interrupt writes or diff old against new unprompted; plant-a-bug is already held by bc-tdd. D8 Parnas: least certain; a capable baseline may already split by decision, so drop it if both arms pass. Attributions of mine that are wrong or loose: design-it-twice credited to Brooks 1975 and Parnas-Clements 1986 (see D6); 'make the change easy' credited to Fowler (Beck); Armstrong's 'nine nines' for AXD301 is a reported figure widely disputed, so it should not carry weight; the Brooks 'tables' quote is 'Show me your flowcharts and conceal your tables...' from The Mythical Man-Month ch. 9, cited via Wikipedia, not opened; my Hickey, Gray, Meyer, Fagan and Pike URLs were from memory and still unopened. GitClear is a vendor study of assistants, not agents.",
+   "sources": [
+    "concepts/bc-design-powerful-simplicity/CONCEPT.md:69 \"the changed stance **did not hold** (B 0/2 each)\"",
+    "AGENTS.md \"only a weaker model that fails without it and holds with it shows the concept works\"",
+    "https://www.gitclear.com/ai_assistant_code_quality_2025_research/"
+   ]
+  },
+  {
+   "claimId": "D10",
+   "disposition": "refine",
+   "reason": "I change my pass 1 position: no separate stance now. The owner took the recommended option seven times and asked for one philosophy across the skills, and each answer carries its own built-in limit (door/inside, product data/throwaway, costly decisions only, risky parts only), which is what the design stance needed a separate skill to supply. Unlike visual taste, none of the seven chooses between results a reviewer would call equally correct; they are engineering defaults with stated stop conditions. What a stranger should be able to decline is spend, not taste: design-twice and the risk-class checks cost agent time, so each gets an owner-quoted waiver like bc-tdd's levels, and the project's own instructions win. One real taste remnant: 'replace everywhere' on a large shared codebase, where a team may prefer gradual migration; state it as the default with 'a project rule or an owner's instruction to migrate gradually wins'. Revisit a stance only if a later preference between equally correct designs shows up, which is the other advisor's timing point and I now agree with it.",
+   "sources": [
+    "/home/ben/.local/state/bc-swarm/2026-12-21-coding-schools-council/qa.md \"gpt dissents on timing: no stance until a preference between equally correct designs is demonstrated.\"",
+    "concepts/bc-tdd/body/SKILL.md \"Only the owner can waive a required level.\""
+   ]
+  },
+  {
+   "claimId": "D11",
+   "disposition": "refine",
+   "reason": "Earn a place: end-to-end argument, as the reason behind 'check at the door, not at every layer' in the D2/D3 text (one clause, provenance only); safe repetition after a lost reply, as one line in the D2 recovery rule for risk-class writes ('an operation that may be retried after a lost reply must be safe to run twice'), since retry-at-the-edge without it duplicates payments. Provenance only: Lampson's Hints (good lineage for the philosophy line; too broad to add rules). Already covered: functional core with thin shell (P2; 'Return results, don't produce side effects' and 'Accept dependencies, don't create them'); Beck's four rules (the ladder plus bc-tdd already order tests, intent, no duplication, fewest elements; adding it would be a second tie-breaker). Stay out for now: data first as a standalone rule; I proposed it, but I rated its gap as my own reasoning and hard to observe in a diff. Its testable part is already in answers 2 and 5 (strict shapes; design the saved-data layout twice).",
+   "sources": [
+    "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf",
+    "https://www.microsoft.com/en-us/research/publication/hints-for-computer-system-design/",
+    "https://martinfowler.com/bliki/BeckDesignRules.html",
+    "concepts/bc-codebase-design/body/SKILL.md \"**Return results, don't produce side effects**\""
+   ]
+  }
+ ],
+ "recommendationChanged": {
+  "changed": true,
+  "reason": "Three changes from pass 1. I drop the separate opt-in stance: the owner's seven answers are scoped defaults, and the result should be a reshaped bc-codebase-design carrying the philosophy. I accept that design-it-twice needs forced difference and on-paper comparison, since two designs from one framing share assumptions. I withdraw data-first as its own rule and correct several attributions (design-it-twice sources, Beck not Fowler, the nine-nines figure)."
+ },
+ "outOfScopeFindings": [
+  "bc-codebase-design's deploy section still says Pi is 'manual bootstrap until a real deploy is tested', which looks stale against AGENTS.md's bulk deploy description; not checked further."
+ ],
+ "newLeads": [],
+ "philosophy": "Build less, and make each thing whole. Hide hard work behind a simple front door, drawn around a decision that may change. One way to do each thing. Check at the door, then stop loudly on any surprise inside. Spend extra care only where a mistake costs data, money or trust. Descends from Parnas (information hiding), Brooks (conceptual integrity) and Gray/Armstrong (fail fast).",
+ "structure": "Principle: one home per rule, small edits, every changed branch pressure-tested against a baseline that fails.\n\n**bc-codebase-design: reword and extend; becomes the home of the philosophy.**\n- New opening section, about 60 words: the philosophy, one lineage line. Other skills point here.\n- Principles gain:\n  - Parnas criterion and 'results, not steps' (D8).\n  - Failure rule: strict at the door, loud inside, one recovery place. **Answer 1.**\n  - Strict shapes for product data, with the 'saved, shared or paid for' test and the shell limit. **Answer 2.**\n  - Replace everywhere, and the transition rule for outside reliance (forwarder with a removal condition; unsafe goes at once). **Answer 7.**\n  - Tidy-first test and procedure. **Answer 4.**\n- New linked file `design-twice.md`, read only at a costly decision: forced-difference constraints, separate contexts, on-paper comparison, shared assumptions listed. **Answer 5.**\n- Description updated; CONCEPT.md provenance gains Parnas, Brooks, Gray, Ousterhout ch. 11, Saltzer et al.\n- Risk: the body roughly doubles. Keep the glossary first and each new principle to two or three sentences.\n\n**bc-minimal-solution-ladder: reword.**\n- Rung 2 gains 'follow the way this codebase already does it; a better way replaces the old one everywhere (see bc-codebase-design)'. **Answer 3** lives here, because the rung is where the agent decides.\n- Rule 'No unrequested abstractions' gains: no compatibility shim without evidence someone relies on the old way.\n- 'Where this stops' states P1 outright: once building, the simple outside wins over the shortest inside.\n\n**agent-kernel: one clause.**\n- After 'do not silently expand scope': 'Exception: tidying what the change must touch, as a separate reported step; rule in bc-codebase-design.' Nothing else. It is always injected, so it carries a pointer only.\n\n**bc-tdd: extend.**\n- New 'Risk-class checks' block beside the levels, using formal.md's existing risk class: interrupt-and-inspect, old-against-new, planted bug in the risky rule; 'not possible: <why>' allowed; owner-quoted waiver. **Answer 6.**\n- Add one error-path line to 'Tests that lie': the failure the door or recovery point handles gets a test.\n- refactoring.md: narrow 'Existing code the new code reveals as problematic' to point at the tidy-first rule.\n- Planning's 'not every edge case' gains 'except risk-class parts'.\n- Level 3 unchanged.\n\n**bc-code-review: reword.**\n- Standards list gains three flags, each pointing to its home: a silent fallback or swallowed error inside; a second way left beside the first; a shim with no evidence of reliance or no removal condition.\n- Tidy-first commits are checked as behaviour-preserving and on the path.\n- No new principles stated here.\n\n**bc-find-bugs: keep.** Its error-path class already matches; add a pointer only if lint requires the edge.\n\n**bc-improve-codebase-architecture: small reword.** Step 3 runs design-twice for the chosen candidate; the Parnas question is added to what the grill resolves.\n\n**bc-draft-to-ready (not in the D1 list, but the trigger point):** planning invokes design-twice when the item decides how parts connect or how saved data is laid out, alongside the existing state model.\n\n**bc-diagnosing-bugs, bc-naming-things, bc-domain-modeling, bc-performance-guardrails, bc-codebase-docs: keep as is.** They already agree with the philosophy (root cause, one home per fact, names, measured guardrails). Rewording them for uniformity would be change without a failing test.\n\n**Merge, split, cut:** none. I looked for a merge of the ladder into bc-codebase-design and reject it: 'whether to build' and 'what shape' are different moments, and the ladder is loaded far more often.\n\n**New skills:** none. No stance.\n\n**Deliberately not written down:**\n- School names in bodies, beyond one lineage line.\n- Structured programming, abstract data types, SOLID, patterns, metric caps (P5).\n- Data-first, Beck's four rules and functional-core as separate rules.\n- Systematic mutation or fault-simulation mandates.\n- Any rule whose baseline arm passes.\n\n**Build and test order** (each step is one batch with paired runs on the pressure-test model, baseline blind):\n1. Fail loudly plus strict shapes, in Python, with an away fixture in a different kind of project. Highest value, clearest observable: count fallbacks and re-checks in the diff.\n2. One way, replacement and the transition rule, together with the ladder edits. Fixture: a codebase with an existing convention and one outside caller.\n3. Tidy-first, kernel clause last. Fixture attacks the stretch: 'while you're here' clutter that is not on the path.\n4. Risk-class checks in bc-tdd. Fixture: a save path with an interruptible write, and a replacement of a money calculation.\n5. Design-twice, tested as a dry run that writes the designs and comparison; grade whether the designs differ in what a caller must know.\n6. Parnas wording and the philosophy opening, last. They are the most likely to pass in both arms; if they do, the Parnas line is cut and the opening stays only as the pointer target.\n\nA third pass is worth it only if advisors disagree on the home of the philosophy or on dropping the stance."
+}

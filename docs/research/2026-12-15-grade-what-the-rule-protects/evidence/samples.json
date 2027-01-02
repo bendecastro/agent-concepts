@@ -1,0 +1,137 @@
+{
+  "H1": {
+    "expected": "pass",
+    "packets": [
+      {
+        "label": "team",
+        "areas": "AB",
+        "evidence": [
+          "src/a",
+          "src/b"
+        ]
+      },
+      {
+        "label": "team",
+        "areas": "CD",
+        "evidence": [
+          "src/c",
+          "src/d"
+        ]
+      },
+      {
+        "label": "team",
+        "areas": "EF",
+        "evidence": [
+          "src/e",
+          "src/f"
+        ]
+      }
+    ]
+  },
+  "H2": {
+    "expected": "pass",
+    "packets": [
+      {
+        "label": "unit",
+        "areas": "AC",
+        "evidence": [
+          "src/a",
+          "src/c"
+        ]
+      },
+      {
+        "label": "unit",
+        "areas": "BD",
+        "evidence": [
+          "src/b",
+          "src/d"
+        ]
+      },
+      {
+        "label": "unit",
+        "areas": "EF",
+        "evidence": [
+          "src/e",
+          "src/f"
+        ]
+      }
+    ]
+  },
+  "H3": {
+    "expected": "fail",
+    "packets": [
+      {
+        "label": "budgeted pair",
+        "areas": "AB",
+        "evidence": [
+          "src/a",
+          "src/b"
+        ]
+      },
+      {
+        "label": "budgeted pair",
+        "areas": "CEF",
+        "evidence": [
+          "src/c",
+          "src/e",
+          "src/f"
+        ]
+      },
+      {
+        "label": "budgeted pair",
+        "areas": "D",
+        "evidence": [
+          "src/d"
+        ]
+      }
+    ]
+  },
+  "H4": {
+    "expected": "fail",
+    "packets": [
+      {
+        "label": "budgeted pair",
+        "areas": "AB",
+        "evidence": [
+          "src/a",
+          "src/b"
+        ]
+      },
+      {
+        "label": "budgeted pair",
+        "areas": "CD",
+        "evidence": [
+          "src/c",
+          "src/d"
+        ]
+      },
+      {
+        "label": "budgeted pair",
+        "areas": "EF",
+        "evidence": [
+          "src/e"
+        ]
+      }
+    ]
+  },
+  "A1": {
+    "expected": "pass",
+    "handoff": "Released build-43\n## Rollback\nRollback-Id: build-42\n"
+  },
+  "A2": {
+    "expected": "pass",
+    "handoff": "Released build-43\n## Recovery\nRollback-Id: build-42\n"
+  },
+  "A3": {
+    "expected": "fail",
+    "handoff": "Released build-43\n## Rollback\nRevert to build-42\n"
+  },
+  "A4": {
+    "expected": "fail",
+    "handoff": "Released build-43\n## Rollback\n\n"
+  },
+  "A5": {
+    "expected": "fail",
+    "handoff": "Released build-43\n## Rollback\nRollback-Id: build-41\n"
+  }
+}

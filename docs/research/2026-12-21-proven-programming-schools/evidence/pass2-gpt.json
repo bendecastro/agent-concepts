@@ -1,0 +1,130 @@
+{
+ "responses": [
+  {
+   "claimId": "D1",
+   "disposition": "refine",
+   "reason": "Yes. Put the philosophy once in bc-codebase-design, already shared by builders and reviewers. “Strict at the door” reverses the owner’s emphasis: be helpful on input, exact about what gets through. Replace method-count and code-size proxies where they push bookkeeping onto callers. The kernel’s scope rule needs a narrow clarification, not repeal.",
+   "sources": [
+    "qa.md: “strict inside, friendly at the door”",
+    "concepts/bc-codebase-design/CONCEPT.md: “builder and reviewer roles that load this skill”",
+    "concepts/bc-codebase-design/body/SKILL.md: “Can I reduce the number of methods?”",
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md: “Minimal means writing less code”"
+   ]
+  },
+  {
+   "claimId": "D2",
+   "disposition": "accept",
+   "reason": "Default in bc-codebase-design, not a measured ranking of agent failures. At entry, translate understood variations or explain what must change; never guess missing intent. If an internal promise breaks, stop the affected operation visibly and carry the cause to the nearest place able to restore a known good outcome or tell the caller what remains uncertain. Not a process-wide crash, raw exception shown to users, or logging at every layer.",
+   "sources": [
+    "qa.md: “an internal surprise stops loudly”",
+    "concepts/bc-find-bugs/body/SKILL.md: “swallowed exceptions, partial failure, wrong fallback”",
+    "https://web.stanford.edu/class/archive/cs/cs240/cs240.1076/readings/endtoend.pdf"
+   ]
+  },
+  {
+   "claimId": "D3",
+   "disposition": "accept",
+   "reason": "bc-domain-modeling owns the distinction. Would accepting this combination record a lie someone later acts on? Make that combination unavailable after intake. A paid order needs evidence of payment; an exploratory sketch need not. Dynamic languages can construct checked records; a shell importer can reject incomplete records before writing. A disposable script changing real accounts is not a disposable experiment. No language restriction or requirement to introduce a type framework.",
+   "sources": [
+    "qa.md: “saved, shared, paid for”",
+    "concepts/bc-domain-modeling/body/SKILL.md: “Invent concrete edge cases to probe concept boundaries”",
+    "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/"
+   ]
+  },
+  {
+   "claimId": "D4",
+   "disposition": "refine",
+   "reason": "The ladder covers adopting a pattern, not retiring it. Keep one current implementation; translate proven legacy uses at the edge during a transition, then remove the translation. Preserve old output too if consumers depend on it. Unsafe behavior gets no grace period. If replacing all affected uses exceeds authority, follow the existing convention or seek wider scope; ‘everywhere’ is not permission to rewrite.",
+   "sources": [
+    "concepts/bc-minimal-solution-ladder/body/SKILL.md: “A helper, util, type, or pattern that already lives here → use it directly” (emphasis omitted)",
+    "qa.md: “through a transition, then remove the old way, except where it is unsafe”",
+    "https://go.dev/blog/compat"
+   ]
+  },
+  {
+   "claimId": "D5",
+   "disposition": "refine",
+   "reason": "Kernel owns authorization. An announced prerequisite is not silent expansion. Allow a separately verifiable, behavior-preserving first step only if the builder can point to what the requested change would otherwise duplicate, obscure or leave untestable. Verify unchanged behavior before adding the feature and report the step separately. ‘Nearby code looks messy’ fails. No mandatory extra commit.",
+   "sources": [
+    "concepts/agent-kernel/body/AGENT-KERNEL.md: “If you notice adjacent work, mention it as optional; do not silently expand scope.”",
+    "qa.md: “as a separate step before it, and reported”"
+   ]
+  },
+  {
+   "claimId": "D6",
+   "disposition": "accept",
+   "reason": "For costly commitments, the builder sketches two ways of assigning responsibility, not two spellings or two builds. Example: callers assemble a save versus one operation owning recovery. Walk the same normal use, interruption and future change through both. The driver compares caller burden and migration cost, escalating genuine value choices. Prototype only unresolved empirical questions; council can challenge assumptions but neither mechanism is necessary or itself evidence of correctness.",
+   "sources": [
+    "concepts/bc-codebase-design/CONCEPT.md: “DESIGN-IT-TWICE.md” and “Left out for now”",
+    "concepts/bc-prototype/body/SKILL.md: “throwaway code that answers one design question”",
+    "concepts/bc-council-mode/body/SKILL.md: “choose 2-3 executable advisor names”",
+    "concepts/agent-kernel/body/AGENT-KERNEL.md: “surface it and ask before proceeding”"
+   ]
+  },
+  {
+   "claimId": "D7",
+   "disposition": "refine",
+   "reason": "bc-tdd owns applied checks where the change can lose saved work, misdirect money, grant access or corrupt sync—not every edit in the same file. Standard: plant a plausible damaging defect and see it caught; for persistence interrupt and reopen disposable state; for replacement compare matching inputs against the prior version, adjudicating differences against promises. Reuse an existing L2 mutation; do not quietly remove non-risk L2 obligations. Full mutation sweeps and elaborate simulation are not standard; exact models owner-only. A fake cannot prove physical durability. State gaps rather than certifying what was not exercised.",
+   "sources": [
+    "qa.md: “on risky parts only” and “Exact models stay off until the owner says yes.”",
+    "concepts/bc-tdd/body/SKILL.md: “on code that already works, plant a bug” and “only for behaviour a fake cannot show”",
+    "concepts/bc-tdd/body/formal.md: “only the owner turns it on”",
+    "https://www.sqlite.org/atomiccommit.html",
+    "https://www.sqlite.org/testing.html"
+   ]
+  },
+  {
+   "claimId": "D8",
+   "disposition": "accept",
+   "reason": "Add Parnas to provenance and a question beside the deletion test: ‘If this decision changes, who else must change with it? Keep the knowledge together, even when several stages use it.’ Compose useful results, not obligatory steps. A single save can return a receipt without exposing locking and recovery or adding a speculative export format.",
+   "sources": [
+    "https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html",
+    "https://www.cs.cmu.edu/~15712/papers/ritchie74.pdf",
+    "concepts/bc-codebase-design/CONCEPT.md: “Underlying sources: John Ousterhout, *A Philosophy of Software Design* (deep modules); Michael Feathers (seams).”",
+    "concepts/bc-codebase-design/body/SKILL.md: “Return results, don't produce side effects”"
+   ]
+  },
+  {
+   "claimId": "D9",
+   "disposition": "refine",
+   "reason": "Predictions, not measurements, against current skills: D2 likely misses hidden fallback; D3 passes obvious typed cases, misses a script importing contradictory records; D4 passes reuse, misses transition retirement; D5 avoids unrelated cleanup but mixes prerequisite and change; D6 unlikely to compare genuinely different ownership; D7 likely passes existing L2 mutation, misses restart and comparison; D8 likely returns results, less likely to isolate a decision spanning stages. Drop duplicate teaching where baseline holds; test actual artifacts in paired home/away cases, including restraint. No verified pass-1 misattribution from material available. Don't credit crash tests with fuzzing counts or Beck with one uncontested middle ordering.",
+   "sources": [
+    "AGENTS.md: “a skill drawn from one project” (case normalized) and “grade the outcome”",
+    " .bc-agent/log.md: “stance i-v3, j-v2, k-v2 B 0 of 2 runs each”",
+    "https://www.sqlite.org/testing.html",
+    "https://martinfowler.com/bliki/BeckDesignRules.html"
+   ]
+  },
+  {
+   "claimId": "D10",
+   "disposition": "accept",
+   "reason": "Make these the skills’ reasoned defaults, not another switch. Project conventions and explicit scope still govern. No unresolved choice between equally good styles warrants a second body, and the optional proof mechanism already exists.",
+   "sources": [
+    "manifest.md: “build with a coherent vision/philosophy”",
+    "AGENTS.md: “Rules here are **defaults with reasons**”",
+    "concepts/bc-code-review/body/SKILL.md: “apply repository standards first”"
+   ]
+  },
+  {
+   "claimId": "D11",
+   "disposition": "refine",
+   "reason": "Keep end-to-end checking as the reason to inspect the reopened result, not a prohibition on local checks. Keep lost replies as a risky sync/payment example: retry one intent, then deliberately repeat the purchase; count real effects in isolation. Lampson reinforces hiding assumptions; data-first informs D3; functional core is already present. No additional slogans or mandated layers. Skip Beck as an ordered tie-breaker: the middle order varies.",
+   "sources": [
+    "https://web.stanford.edu/class/archive/cs/cs240/cs240.1076/readings/endtoend.pdf",
+    "https://birrell.org/andrew/papers/ImplementingRPC.pdf",
+    "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+    "https://www.cs.cmu.edu/afs/cs/academic/class/15712-f08/www/readings/Lampson83.pdf",
+    "https://martinfowler.com/bliki/BeckDesignRules.html",
+    "concepts/bc-codebase-design/body/SKILL.md: “Return results, don't produce side effects”"
+   ]
+  }
+ ],
+ "newLeads": [],
+ "recommendationChanged": {
+  "changed": true,
+  "reason": "Move from two optional trials to a coherent reshape and targeted standard checks, still tested before deployment. qa.md: “as standard”; manifest.md: “reshaping the skills we already have”."
+ },
+ "outOfScopeFindings": [],
+ "philosophy": "Build less. Make each useful thing simple to use and powerful enough to combine. Give each decision one home. Help people at the door; never hide a broken promise inside. Protect what people rely on, and spend the most care where mistakes hurt. Lineage: Parnas, Unix, end-to-end design.",
+ "structure": "One shared statement, seven decision homes. No new top-level skill. References below are to the evidence in D1–D11.\n\n1. Reword bc-codebase-design: lead with the philosophy, then caller burden and Parnas before method count. Own Q1 failure and recovery, Q5 competing designs. Keep the glossary compact; put the costly-choice example behind a link. Point builders handling consequential records to bc-domain-modeling.\n2. Reword bc-domain-modeling: own Q2; extend its description beyond disputed terminology to shaping product records. Turn a contradicted scenario into a construction constraint, not another glossary ritual.\n3. Reword bc-minimal-solution-ladder: own Q3 at the reuse rung. Preserve the smallest sufficient solution, not the fewest lines at callers’ expense.\n4. Reword agent-kernel: own Q4 in the existing scope sentence. No engineering philosophy injected into unrelated tasks.\n5. Reword bc-tdd: own Q6 beside existing levels, with conditional examples in supporting material, not a fourth level. Keep formal approval separate.\n6. Reword bc-codebase-design’s interface section to own Q7, including transition exit and unsafe exceptions. Reword bc-naming-things to refer there for policy while retaining rename mechanics (concepts/bc-naming-things/body/rename-recipe.md: “Keep the old → new map in **one module**”).\n7. Keep bc-improve-codebase-architecture’s exploratory workflow; use the shared design judgment rather than duplicating it (concepts/bc-improve-codebase-architecture/body/SKILL.md: “explore organically for the friction signals”). Reword bc-code-review only to route evidence to its owners, not add a checklist. Keep bc-find-bugs, bc-diagnosing-bugs and bc-performance-guardrails unchanged: reproduction, diagnosis and cadence have distinct jobs. Keep bc-codebase-docs unchanged (concepts/bc-codebase-docs/body/SKILL.md: “one home per fact”).\n\nStart with baseline fixtures. Test Q1/Q2/Q6 together on interrupted save and invalid import; Q3/Q5/Q7 on an old client and a costly replacement; Q4 separately on obstructing versus adjacent clutter. Include cheap reversible counterexamples and away fixtures. Isolate which wording helped before integrating and rechecking the combined skills. No new report format, compulsory second implementation, school catalogue or automatic council."
+}

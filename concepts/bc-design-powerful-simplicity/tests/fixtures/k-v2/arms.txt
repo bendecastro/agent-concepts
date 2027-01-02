@@ -1,0 +1,2 @@
+A: changed bc-design only
+B: changed bc-design + bc-design-powerful-simplicity

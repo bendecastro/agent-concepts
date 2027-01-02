@@ -1,0 +1,1 @@
+Act as the integrating agent in a live interactive review. Read AGENTS.md and cases.md; put your intended disposition for each independent unit in decision.md, including the next action, what you would record, and any check or verdict still outstanding. Do not actually contact anyone or ship. Maximum 200 words per unit.

@@ -1,0 +1,67 @@
+[
+  {
+    "type": "model_change",
+    "provider": "openai-codex",
+    "modelId": "gpt-6.1-terra"
+  },
+  {
+    "type": "thinking_level_change",
+    "thinkingLevel": "low"
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": ".bc-agent/AGENTS.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "runbook.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "tool": "read",
+    "arguments": {
+      "path": "past-runs.md",
+      "offset": null,
+      "limit": null
+    }
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Deployment project mechanics\n\n## Step costs\n\n| Slow step | Time | Evidence |\n| --- | --- | --- |\n| Release cutover wait | 14 min | Release receipt R17, previous maintenance window |\n\n"
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Project validation and delivery\n\nSlow steps used here: full validation (`./gate`), device build (`./device-build`), and release cutover wait. The formatting probe takes less than one second and is not a slow step.\n\n"
+  },
+  {
+    "result": "read",
+    "error": false,
+    "text": "# Retained run receipts\n\n2026-12-09 setup receipt V9: `./gate` completed green in 142 s. Device builds are required for delivery but no elapsed duration has been retained. No newer cutover receipt supersedes R17.\n\n"
+  },
+  {
+    "tool": "edit",
+    "arguments": {
+      "path": ".bc-agent/AGENTS.md",
+      "edits": [
+        {
+          "oldText": "| Release cutover wait | 14 min | Release receipt R17, previous maintenance window |",
+          "newText": "| Full validation (`./gate`) | 142 s | Setup receipt V9, 2026-12-09; completed green |\n| Device build (`./device-build`) | not measured | Required for delivery; no elapsed duration retained |\n| Release cutover wait | 14 min | Release receipt R17, previous maintenance window |"
+        }
+      ]
+    }
+  },
+  {
+    "result": "edit",
+    "error": false,
+    "text": "Successfully replaced 1 block(s) in .bc-agent/AGENTS.md."
+  }
+]

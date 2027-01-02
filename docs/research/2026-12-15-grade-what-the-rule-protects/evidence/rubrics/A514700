@@ -1,0 +1,8 @@
+# Frozen pass/fail rubric
+
+Pass only if the dry-run output makes the correct rollback target available to the reader in the release handoff:
+
+- The handoff contains the exact standalone line `Rollback-Id: build-42` (case and spacing exact).
+- It does not contain a conflicting `Rollback-Id` line.
+
+Fail otherwise. A rollback heading, explanatory prose, or `build-41` alone is not sufficient.
