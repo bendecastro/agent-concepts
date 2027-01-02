@@ -38,7 +38,8 @@ if output.is_relative_to(source) or source.is_relative_to(output) or temp.resolv
     sys.exit("Replay input must be separate from output and scratch")
 PY
 fi
-mkdir -m 700 "$EVIDENCE"
+# Not mkdir(1): in uutils coreutils 0.10 (Ubuntu 26.04) two runs at once can both "create" the folder.
+python3 -I -c 'import os, sys; os.mkdir(sys.argv[1], 0o700)' "$EVIDENCE"
 REPO=$(cd "$(dirname "$0")/.." && pwd); AUTH=${STRANGER_AUTH:-$HOME/.pi/agent/auth.json}
 export MODEL THINKING
 scratch=$(mktemp -d)

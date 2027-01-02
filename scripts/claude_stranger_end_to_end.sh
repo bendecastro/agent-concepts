@@ -10,7 +10,8 @@ set -euo pipefail
 MODEL=${MODEL:-claude-haiku-5-5}; EFFORT=${EFFORT:-low}; CLAUDE_CODE_VERSION=${CLAUDE_CODE_VERSION:-2.1.337}
 [[ "$EVIDENCE" = /* ]] || { echo "EVIDENCE must be an absolute path" >&2; exit 2; }
 [[ ! -e "$EVIDENCE" ]] || { echo "EVIDENCE must be a new folder; $EVIDENCE already exists" >&2; exit 2; }
-mkdir -m 700 "$EVIDENCE"
+# Not mkdir(1): in uutils coreutils 0.10 (Ubuntu 26.04) two runs at once can both "create" the folder.
+python3 -I -c 'import os, sys; os.mkdir(sys.argv[1], 0o700)' "$EVIDENCE"
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 scratch=$(mktemp -d)
 cleanup() {

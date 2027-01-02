@@ -4378,3 +4378,7 @@ Landed the one-use repair exception in `bc-council-create-plan` 4b although one 
 ## [2027-01-01] implement | Text-only changes skip the local gate
 
 The validation page lets a push of only `.md` files go out after lint, with GitHub's gate read in the same session (owner, 2027-01-01). Why: the local gate repeats what GitHub runs after every push.
+
+## [2027-01-02] implement | The stranger scripts claim their evidence folder exactly once
+
+Both stranger scripts now create it with Python's `os.mkdir`. Why: `mkdir` in uutils coreutils 0.10, which GitHub's Ubuntu 26.04 runner uses, reported success to both of two parallel callers in 412 of 1,500 tries (GNU 9.12: none), so `test_unstopped_replay_exclusive_output_and_rpc_abort` failed CI now and then since 2026-12-31.
